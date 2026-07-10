@@ -20,8 +20,8 @@ export function MobileDrawerBottomBar({
 }: MobileDrawerBottomBarProps) {
   const { hasFeature } = usePlan();
   return (
-    <div className="mobile-nav-bar fixed bottom-0 left-0 right-0 z-40 border-t shadow-lg backdrop-blur-lg sm:hidden pb-safe">
-      <div className="flex items-center justify-around px-2 py-2">
+    <div className="mobile-nav-bar pointer-events-none fixed bottom-0 left-0 right-0 z-40 px-3 sm:hidden pb-safe">
+      <div className="pointer-events-auto mb-3 flex items-center justify-around rounded-2xl border border-border px-3 py-1 shadow-lg backdrop-blur-lg">
         {primaryItems.map((item) => {
           const active = pathname === item.to;
           const locked = !!(item.requiredFeature && !hasFeature(item.requiredFeature));
@@ -30,36 +30,36 @@ export function MobileDrawerBottomBar({
               key={item.to}
               to={item.to}
               onClick={onClose}
-              className={`flex flex-col items-center gap-1 rounded-lg px-2 py-1 transition-all ${
+              className={`flex flex-col items-center gap-0.5 rounded-lg px-2 py-1 transition-all ${
                 active
                   ? "text-primary-300 drop-shadow-sm"
                   : locked
-                    ? "text-txt-2 opacity-70 hover:text-txt-2"
-                    : "text-txt-1 hover:text-primary-500"
+                    ? "text-txt-3 opacity-70"
+                    : "text-txt-3 hover:text-txt-1"
               }`}
             >
               <MobileNavIcon
                 icon={item.icon}
                 locked={locked}
-                sizeClassName="h-7 w-7 [&_svg]:h-7 [&_svg]:w-7"
+                sizeClassName="h-5.5 w-5.5 [&_svg]:h-5.5 [&_svg]:w-5.5"
                 active={active}
               />
-              <span className="text-[11px] font-medium">{item.label}</span>
+              <span className="text-[10px] font-medium">{item.label}</span>
             </Link>
           );
         })}
         <button
           onClick={onMoreOpen}
-          className="flex flex-col items-center gap-1 rounded-lg px-2 py-1 text-txt-1 transition-colors hover:text-primary-500"
+          className="flex flex-col items-center gap-0.5 rounded-lg px-2 py-1 text-txt-3 transition-colors hover:text-txt-1"
         >
-          <span className="flex h-7 w-7 items-center justify-center">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <span className="flex h-5.5 w-5.5 items-center justify-center">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <circle cx="12" cy="5" r="1.8" />
               <circle cx="12" cy="12" r="1.8" />
               <circle cx="12" cy="19" r="1.8" />
             </svg>
           </span>
-          <span className="text-[11px] font-medium">{moreLabel}</span>
+          <span className="text-[10px] font-medium">{moreLabel}</span>
         </button>
       </div>
     </div>

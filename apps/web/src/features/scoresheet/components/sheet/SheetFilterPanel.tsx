@@ -17,12 +17,12 @@ interface SheetFilterPanelProps {
 }
 
 const OPERATOR_OPTIONS = [
-  { value: ">" as const, labelKey: "gt" },
-  { value: "<" as const, labelKey: "lt" },
-  { value: ">=" as const, labelKey: "gte" },
-  { value: "<=" as const, labelKey: "lte" },
-  { value: "=" as const, labelKey: "eq" },
-  { value: "!=" as const, labelKey: "neq" },
+  { value: ">" as const, symbol: ">" },
+  { value: "<" as const, symbol: "<" },
+  { value: ">=" as const, symbol: "≥" },
+  { value: "<=" as const, symbol: "≤" },
+  { value: "=" as const, symbol: "=" },
+  { value: "!=" as const, symbol: "≠" },
 ];
 
 interface ConditionCardProps {
@@ -44,13 +44,13 @@ function ConditionCard({
 }: ConditionCardProps) {
   return (
     <div
-      className="rounded-lg grid grid-cols-2 items-end gap-2 border border-border-hi bg-ink-100 p-2.5 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1.2fr)_minmax(0,0.8fr)_auto]"
+      className="rounded-lg grid grid-cols-[minmax(0,4.5rem)_minmax(0,1fr)_auto] items-end gap-2 border border-border-hi bg-ink-100 p-2.5 sm:grid-cols-[minmax(0,1.6fr)_minmax(0,4.5rem)_minmax(0,1fr)_auto]"
       style={{
         animation: "var(--animate-slide-up-fade)",
         animationDelay: `${delayMs}ms`,
       }}
     >
-      <label className="col-span-2 min-w-0 space-y-1 sm:col-span-1">
+      <label className="col-span-3 min-w-0 space-y-1 sm:col-span-1">
         <span className="label mb-0 block text-[11px]">{t("filter.columnLabel")}</span>
         <select
           value={condition.columnId}
@@ -70,11 +70,11 @@ function ConditionCard({
         <select
           value={condition.operator}
           onChange={(e) => onUpdate(condition.id, { operator: e.target.value as FilterCondition["operator"] })}
-          className="input-field w-full"
+          className="input-field w-full text-center font-semibold"
         >
           {OPERATOR_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
-              {t(`filter.operators.${option.labelKey}`)}
+              {option.symbol}
             </option>
           ))}
         </select>
@@ -136,7 +136,7 @@ export function SheetFilterPanel({
 
           {hasConditions && (
             <div
-              className={`inline-flex items-center gap-2 self-start border px-3 py-2 text-sm ${
+              className={`inline-flex items-center gap-2 self-start rounded-full border px-3 py-1.5 text-sm ${
                 matchCount > 0
                   ? "text-primary-500"
                   : "text-warn"
@@ -172,7 +172,7 @@ export function SheetFilterPanel({
                 <button
                   type="button"
                   onClick={() => onSetLogic("AND")}
-                  className={`px-3 py-1 text-[11px] font-semibold ${
+                  className={`rounded-md px-3 py-1 text-[11px] font-semibold ${
                     filterState.logic === "AND" ? "bg-primary-300 text-black" : "text-txt-3 hover:text-txt-1"
                   }`}
                 >
@@ -181,7 +181,7 @@ export function SheetFilterPanel({
                 <button
                   type="button"
                   onClick={() => onSetLogic("OR")}
-                  className={`px-3 py-1 text-[11px] font-semibold ${
+                  className={`rounded-md px-3 py-1 text-[11px] font-semibold ${
                     filterState.logic === "OR" ? "bg-primary-300 text-black" : "text-txt-3 hover:text-txt-1"
                   }`}
                 >
@@ -214,7 +214,7 @@ export function SheetFilterPanel({
 
         {!hasConditions && (
           <div
-            className="border border-dashed px-4 py-3.5 text-sm text-txt-3"
+            className="rounded-lg border border-dashed px-4 py-3.5 text-sm text-txt-3"
             style={{
               animation: "var(--animate-fade-in-up)",
               animationDelay: "80ms",

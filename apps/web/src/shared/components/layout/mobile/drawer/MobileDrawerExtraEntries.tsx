@@ -31,12 +31,12 @@ export function MobileDrawerExtraEntries({
               <Link
                 to={entry.item.to}
                 onClick={onSelect}
-                className={`flex items-center gap-3 border p-3 transition-all active:scale-95 ${
+                className={`flex items-center gap-3 rounded-xl border p-3 transition-all active:scale-95 ${
                   active
                     ? "border-primary-300 bg-primary-50 text-primary-300"
                     : locked
                       ? "border-border bg-ink-200 text-txt-4 opacity-70 hover:bg-ink-300"
-                      : "border-border bg-ink-200 text-txt-2 hover:bg-ink-300"
+                      : "border-border bg-ink-200 text-txt-3 hover:bg-ink-300 hover:text-txt-1"
                 }`}
               >
                 <MobileNavIcon
@@ -70,12 +70,12 @@ export function MobileDrawerExtraEntries({
                     key={item.to}
                     to={item.to}
                     onClick={onSelect}
-                    className={`flex flex-col items-center gap-2 border p-3 transition-all active:scale-95 ${
+                    className={`flex flex-col items-center gap-2 rounded-xl border p-3 transition-all active:scale-95 ${
                       active
                         ? "border-primary-300 bg-primary-50 text-primary-300"
                         : locked
                           ? "border-border bg-ink-200 text-txt-4 opacity-70 hover:bg-ink-300"
-                          : "border-border bg-ink-200 text-txt-2 hover:bg-ink-300"
+                          : "border-border bg-ink-200 text-txt-3 hover:bg-ink-300 hover:text-txt-1"
                     }`}
                   >
                     <MobileNavIcon

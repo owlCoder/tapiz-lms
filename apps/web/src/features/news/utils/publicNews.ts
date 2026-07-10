@@ -11,7 +11,7 @@ export const NEWS_LOCALE_MAP: Record<string, string> = {
 };
 
 export const NEWS_TAG_CLASS =
-  "inline-block px-2 py-0.5 border border-primary-300 text-primary-300 font-mono uppercase tracking-[.12em] text-[0.68rem]";
+  "inline-block px-2 py-0.5 rounded-full border border-primary-300 text-primary-300 font-semibold uppercase tracking-wide text-[0.68rem]";
 
 export function extractFirstImage(markdown: string): string {
   const match = markdown.match(FIRST_IMAGE_REGEX);

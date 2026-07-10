@@ -4,11 +4,12 @@ import { SegmentedTabs } from "../../../../shared/components/ui/segmentedTabs";
 
 interface Props {
   tab: "active" | "pending";
+  activeCount: number;
   pendingCount: number;
   onChange: (nextTab: "active" | "pending") => void;
 }
 
-export function StudentsPageTabs({ tab, pendingCount, onChange }: Props) {
+export function StudentsPageTabs({ tab, activeCount, pendingCount, onChange }: Props) {
   const { t } = useTranslation("subjects");
 
   return (
@@ -21,6 +22,7 @@ export function StudentsPageTabs({ tab, pendingCount, onChange }: Props) {
           id: "active",
           label: t("studentsPage.activeTab"),
           icon: <UserCheck size={14} />,
+          badge: activeCount > 0 ? activeCount : undefined,
         },
         {
           id: "pending",

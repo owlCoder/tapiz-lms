@@ -149,11 +149,11 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
 
         <div>
           {atRisk ? (
-            <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 bg-warn/10 text-warn border border-warn/30">
+            <span className="inline-flex items-center gap-1 rounded-full text-[11px] px-2 py-0.5 bg-warn/10 text-warn border border-warn/30">
               <Info size={10} /> {t("subjectAttendance.atRisk", { absences: overallAbsences, threshold: subject.absenceThreshold })}
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 bg-signal-400/10 text-signal-400 border border-signal-400/30">
+            <span className="inline-flex items-center gap-1 rounded-full text-[11px] px-2 py-0.5 bg-signal-400/10 text-signal-400 border border-signal-400/30">
               <CheckCircle size={10} /> {t("subjectAttendance.inNorm", { absences: overallAbsences })}
             </span>
           )}

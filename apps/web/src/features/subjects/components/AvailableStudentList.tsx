@@ -67,9 +67,9 @@ export function AvailableStudentList({
           <button
             onClick={onBatchEnroll}
             disabled={batchLoading || loadingEnrolled}
-            className="flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+            className="flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1 rounded-sm transition-colors disabled:opacity-50"
           >
-            {batchLoading ? <Spinner /> : <UserPlus />}
+            {batchLoading ? <Spinner /> : <UserPlus size={14} />}
             <span>{t("enrollment.enrollVisible")}</span>
           </button>
         )}
@@ -112,9 +112,9 @@ export function AvailableStudentList({
                     <button
                       onClick={() => onEnroll(s.id)}
                       disabled={enrollLoading === s.id || batchLoading}
-                      className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+                      className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1 rounded-sm transition-colors disabled:opacity-50"
                     >
-                      {enrollLoading === s.id ? <Spinner /> : <UserPlus />}
+                      {enrollLoading === s.id ? <Spinner /> : <UserPlus size={14} />}
                       <span>{t("enrollment.enroll")}</span>
                     </button>
                   </div>

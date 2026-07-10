@@ -33,7 +33,7 @@ export function MobileDrawerLanguageSelector({
             <button
               key={option.value}
               onClick={() => onLanguageChange(option.value)}
-              className={`flex flex-col items-center gap-1 border px-1 py-2.5 transition-colors duration-150 active:scale-95 ${
+              className={`flex flex-col items-center gap-1 rounded-xl border px-1 py-2.5 transition-colors duration-150 active:scale-95 ${
                 active
                   ? "border-primary-300 bg-primary-300/10 text-primary-300"
                   : "border-border bg-ink-200 text-txt-3"

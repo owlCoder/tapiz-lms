@@ -486,7 +486,7 @@
   },
   "detailPanel": {
     "tabStudents": "Hallgatók",
-    "tabAssistants": "Asszisztensek",
+    "tabAssistants": "Oktatói kar",
     "selectSubject": "Válasszon tárgyat a részletekért",
     "selectInactive": "Válasszon inaktív tárgyat a részletekért",
     "inactiveMsgBefore": "A(z) ",

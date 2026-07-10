@@ -24,7 +24,7 @@ export const SubjectCard = memo(function SubjectCard({
     <div
       onClick={onSelect}
       onMouseEnter={onMouseEnter}
-      className={`cursor-pointer p-2.5 px-3 opacity-100 transition-colors duration-150 ${
+      className={`cursor-pointer rounded-lg p-2.5 px-3 opacity-100 transition-colors duration-150 ${
         subject.isActive ? "bg-ink-200" : "bg-ink-100 opacity-65"
       } ${
         highlighted

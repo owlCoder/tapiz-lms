@@ -29,11 +29,11 @@ export function MobileDrawerHeader({ user, roleLabel, onClose }: MobileDrawerHea
         </span>
         {(user?.facultyName || user?.facultyShortName) && (
           <div className="mt-1 flex flex-col gap-0.5">
-            <span className="inline-flex self-start border border-border px-1.5 py-px text-[11px] font-semibold text-txt-3">
+            <span className="inline-flex self-start rounded-full border border-border px-2 py-px text-[11px] font-semibold text-txt-3">
               {user.facultyName ?? user.facultyShortName}
             </span>
             {(user.universityName || user.universityShortName) && (
-              <span className="inline-flex self-start border border-border px-1.5 py-px text-[11px] font-semibold text-txt-4">
+              <span className="inline-flex self-start rounded-full border border-border px-2 py-px text-[11px] font-semibold text-txt-4">
                 {user.universityName ?? user.universityShortName}
               </span>
             )}

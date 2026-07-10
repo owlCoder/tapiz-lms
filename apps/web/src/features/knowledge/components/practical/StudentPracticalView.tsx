@@ -46,7 +46,7 @@ export function StudentPracticalView({ subjectId }: StudentPracticalViewProps) {
                       {activity.activityType}
                     </span>
                     {openUploads && (
-                      <span className="border border-good bg-[rgba(77,214,163,0.1)] px-1.5 py-0.5 text-[10px] text-good">
+                      <span className="rounded-full border border-good/40 bg-good/10 px-1.5 py-0.5 text-[10px] text-good">
                         Upload otvoren
                       </span>
                     )}

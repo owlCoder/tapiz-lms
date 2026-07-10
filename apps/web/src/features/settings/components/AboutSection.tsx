@@ -44,7 +44,7 @@ export function AboutSection() {
         <p className="text-sm text-txt-2 max-w-xs leading-relaxed">
           {t("aboutSection.appDesc")}
         </p>
-        <span className="mt-3 px-2.5 py-1 text-xs font-bold tracking-[0.12em] text-primary-700 bg-primary-50 border border-primary-200">
+        <span className="mt-3 px-2.5 py-1 rounded-full text-xs font-bold tracking-[0.12em] text-primary-700 bg-primary-50 border border-primary-200">
           v{VERSION} · RELEASE
         </span>
       </div>

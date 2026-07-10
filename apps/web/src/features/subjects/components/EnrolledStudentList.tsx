@@ -48,9 +48,9 @@ export function EnrolledStudentList({
           <button
             onClick={onBatchUnenroll}
             disabled={batchUnenrollLoading || loadingEnrolled || enrollLoading !== null}
-            className="inline-flex items-center gap-1 rounded-sm text-xs font-medium text-warn border border-warn px-2.5 py-1.5 hover:bg-warn/10 transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-sm text-xs font-medium text-warn border border-warn px-2.5 py-1 hover:bg-warn/10 transition-colors disabled:opacity-50"
           >
-            {batchUnenrollLoading ? <Spinner color="border-warn" /> : <UserMinus />}
+            {batchUnenrollLoading ? <Spinner color="border-warn" /> : <UserMinus size={14} />}
             <span>{t("enrollment.unenrollVisible")}</span>
           </button>
         )}
@@ -95,9 +95,9 @@ export function EnrolledStudentList({
                     <button
                       onClick={() => onUnenroll(ss.student.id)}
                       disabled={enrollLoading === ss.student.id}
-                      className="shrink-0 ml-2 inline-flex items-center gap-1 rounded-sm text-xs font-medium text-warn border border-warn px-2.5 py-1.5 hover:bg-warn/10 transition-colors disabled:opacity-50"
+                      className="shrink-0 ml-2 inline-flex items-center gap-1 rounded-sm text-xs font-medium text-warn border border-warn px-2.5 py-1 hover:bg-warn/10 transition-colors disabled:opacity-50"
                     >
-                      {enrollLoading === ss.student.id ? <Spinner color="border-warn" /> : <UserMinus />}
+                      {enrollLoading === ss.student.id ? <Spinner color="border-warn" /> : <UserMinus size={14} />}
                       <span>{t("enrollment.unenroll")}</span>
                     </button>
                   </div>

@@ -16,6 +16,7 @@ export const LogoSection = () => {
         letterSpacing: "0.12em",
         padding: "2px 6px",
         border: "1px solid var(--color-primary-500)",
+        borderRadius: 999,
         color: "var(--color-primary-500)",
       }}>
         {__APP_VERSION__}

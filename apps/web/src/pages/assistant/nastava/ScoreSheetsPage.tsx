@@ -8,6 +8,7 @@ import { BulkGradeImportDialog } from "../../../features/grades";
 import { SheetContent } from "../../../features/scoresheet";
 import { SheetList } from "../../../features/scoresheet";
 import { SheetModalsRenderer } from "../../../features/scoresheet";
+import { ImportStudentsConfirmPanel } from "../../../features/scoresheet";
 import { PageHeader } from "@tapizlabs/ui";
 import { applyFormulas } from "../../../utils/scoreSheet";
 import { useSheets, useSheet } from "../../../features/scoresheet";
@@ -33,6 +34,7 @@ export default function ScoreSheetsPage() {
   const [activeSheetId, setActiveSheetId] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<"grid" | "stats">("grid");
   const [showBulkImport, setShowBulkImport] = useState(false);
+  const [showImportStudentsConfirm, setShowImportStudentsConfirm] = useState(false);
 
   const { data: sheets = [], isLoading: loadingSheets } = useSheets(subjectId);
 
@@ -230,7 +232,7 @@ export default function ScoreSheetsPage() {
                   onCellSave: handleCellSave,
                   onDeleteRow: actions.handleDeleteRow,
                   onRowInfoSave: handleRowInfoSave,
-                  onImportStudents: actions.handleImportStudents,
+                  onImportStudents: () => setShowImportStudentsConfirm(true),
                 }}
                 dragHandlers={{
                   dragOverColId,
@@ -244,6 +246,15 @@ export default function ScoreSheetsPage() {
         )}
 
       </div>
+
+      <ImportStudentsConfirmPanel
+        isOpen={showImportStudentsConfirm}
+        onClose={() => setShowImportStudentsConfirm(false)}
+        onConfirm={() => {
+          setShowImportStudentsConfirm(false);
+          actions.handleImportStudents();
+        }}
+      />
 
       {sheet && (
         <BulkGradeImportDialog

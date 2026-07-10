@@ -303,7 +303,7 @@
   },
   "detailPanel": {
     "tabStudents": "Students",
-    "tabAssistants": "Assistants",
+    "tabAssistants": "Teaching staff",
     "selectSubject": "Select a subject for more details",
     "selectInactive": "Select an inactive subject for more details",
     "inactiveMsgBefore": "Subject",
@@ -340,19 +340,19 @@
     "activateTooltip": "Activate subject"
   },
   "assistants": {
-    "title": "Subject assistants",
+    "title": "Subject teaching staff",
     "addLabel": "Add collaborator (email)",
-    "addHint": "Added assistants can manage attendance and sessions, but cannot add or remove other assistants.",
+    "addHint": "Added staff members can manage attendance and sessions, but cannot add or remove other staff.",
     "searchPlaceholder": "Search by name or email...",
     "selectHint": "Select from list or press Enter to add.",
     "owner": "Owner",
-    "coAssistant": "Co-assistant",
+    "coAssistant": "Collaborator",
     "remove": "Remove",
-    "toastAdded": "Assistant added",
-    "toastNotFound": "No assistant found with that email",
+    "toastAdded": "Staff member added",
+    "toastNotFound": "No user found with that email",
     "toastAddError": "Error adding assistant",
     "toastRemoveError": "Error removing assistant",
-    "toastRemoved": "Assistant removed"
+    "toastRemoved": "Staff member removed"
   },
   "materialsPage": {
     "title": "Materials",

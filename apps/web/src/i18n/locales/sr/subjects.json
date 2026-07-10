@@ -303,7 +303,7 @@
   },
   "detailPanel": {
     "tabStudents": "Studenti",
-    "tabAssistants": "Asistenti",
+    "tabAssistants": "Nast. osoblje",
     "selectSubject": "Izaberite predmet za više detalja",
     "selectInactive": "Izaberite neaktivan predmet za više detalja",
     "inactiveMsgBefore": "Predmet",
@@ -340,19 +340,19 @@
     "activateTooltip": "Aktiviraj predmet"
   },
   "assistants": {
-    "title": "Asistenti predmeta",
+    "title": "Nastavno osoblje predmeta",
     "addLabel": "Dodavanje saradnika (e-mail)",
-    "addHint": "Dodati asistenti mogu upravljati prisustvima i terminima, ali ne mogu dodavati ili uklanjati druge asistente.",
+    "addHint": "Dodato nastavno osoblje može upravljati prisustvima i terminima, ali ne može dodavati ili uklanjati drugo osoblje.",
     "searchPlaceholder": "Pretraži po imenu ili e-mail-u...",
     "selectHint": "Izaberi iz liste ili pritisni Enter za dodavanje.",
     "owner": "Vlasnik",
-    "coAssistant": "Ko-asistent",
+    "coAssistant": "Saradnik",
     "remove": "Ukloni",
-    "toastAdded": "Asistent dodat",
-    "toastNotFound": "Asistent sa tim e-mailom nije pronađen",
+    "toastAdded": "Saradnik dodat",
+    "toastNotFound": "Korisnik sa tim e-mailom nije pronađen",
     "toastAddError": "Greška pri dodavanju",
     "toastRemoveError": "Greška pri uklanjanju",
-    "toastRemoved": "Asistent uklonjen"
+    "toastRemoved": "Saradnik uklonjen"
   },
   "materialsPage": {
     "title": "Materijali",

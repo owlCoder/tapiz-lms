@@ -17,7 +17,7 @@ export function PracticalActivityRow({
   return (
     <div className="rounded-lg group border border-border-hi bg-ink-300 px-4 py-3 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender">
           <span className="text-xs font-semibold text-primary-300">
             A{String(index).padStart(2, "0")}
           </span>
@@ -27,17 +27,19 @@ export function PracticalActivityRow({
           <button className="min-w-0 text-left" onClick={onOpen}>
             <span className="flex items-center gap-2">
               <span className="truncate text-base font-semibold text-txt-1 group-hover:text-primary-300">{activity.title}</span>
-              <span className="rounded-lg shrink-0 border border-border-hi bg-ink-400 px-1.5 py-0.5 text-[11px] text-txt-3">
+              <span className="rounded-full shrink-0 border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
                 {activity.activityType}
               </span>
             </span>
           </button>
-          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-txt-4">
-            <span>{t("practical.submissions", { count: activity.submissionCount })}</span>
-            <span className="text-border-hi">•</span>
-            <span>{t("practical.attachments", { count: activity.attachmentCount })}</span>
-            <span className="text-border-hi">•</span>
-            <span>
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+            <span className="rounded-full border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
+              {t("practical.submissions", { count: activity.submissionCount })}
+            </span>
+            <span className="rounded-full border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
+              {t("practical.attachments", { count: activity.attachmentCount })}
+            </span>
+            <span className="rounded-full border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
               {t("practical.uploadRange", {
                 from: formatDate(activity.uploadsOpenAt),
                 to: formatDate(activity.uploadsCloseAt),

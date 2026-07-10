@@ -174,7 +174,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
         )}
 
         {submission && submission.score !== null && (
-          <div className="mt-3 border border-good bg-[rgba(77,214,163,0.06)] px-3 py-2">
+          <div className="mt-3 rounded-lg border border-good/35 bg-good/5 px-3 py-2">
             <p className="text-xs font-semibold text-good">{t("practical.gradeScore", { score: submission.score })}</p>
             {submission.comment && <p className="mt-0.5 text-xs text-txt-2">{submission.comment}</p>}
           </div>

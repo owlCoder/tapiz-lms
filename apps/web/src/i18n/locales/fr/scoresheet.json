@@ -287,5 +287,16 @@
     "placeholder": "ex. col7 + col8 ou IF(col7<>\"\", col7, \"\")",
     "syntaxExamples": "Exemples de syntaxe ?",
     "validFormula": "La formule est valide"
+  },
+  "importStudentsPanel": {
+    "title": "Importer les étudiants",
+    "subtitle": "Synchroniser le tableau avec les étudiants inscrits",
+    "intro": "En confirmant, tous les étudiants actuellement inscrits à la matière sont importés dans le tableau :",
+    "bulletAdd": "Les étudiants absents du tableau seront ajoutés comme nouvelles lignes.",
+    "bulletUpdate": "Les lignes existantes verront les informations de l’étudiant mises à jour (prénom, nom, numéro d’index).",
+    "bulletKeep": "Les points déjà saisis ne changent pas et aucune ligne n’est supprimée.",
+    "note": "Cette action est sûre — elle peut être lancée plusieurs fois sans doublons.",
+    "confirm": "Confirmer l’import",
+    "cancel": "Annuler"
   }
 }
