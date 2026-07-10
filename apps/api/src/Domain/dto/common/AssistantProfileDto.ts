@@ -4,6 +4,4 @@ export interface AssistantProfileDto {
   lastName: string;
   lastLoginAt: Date | null;
   createdAt: Date;
-  universityName: string | null;
-  facultyName: string | null;
 }

@@ -80,8 +80,6 @@ export const assistantProfileSchema = z.object({
   lastName: z.string(),
   lastLoginAt: dateLike.nullable(),
   createdAt: dateLike,
-  universityName: z.string().nullable(),
-  facultyName: z.string().nullable(),
 });
 
 /**
