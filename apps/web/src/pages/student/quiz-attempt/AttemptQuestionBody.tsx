@@ -23,7 +23,7 @@ export function AttemptQuestionBody({
     <div className="flex-1 overflow-y-auto px-6 py-6">
       <div className="mx-auto max-w-2xl space-y-6">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-txt-4">
+          <p className="mb-2 text-xs font-semibold text-txt-4">
             {t("attempt.questionOf", {
               current: currentQ + 1,
               total: totalQ,

@@ -114,7 +114,7 @@
     "maintenanceActive": "Le système est en mode maintenance",
     "maintenanceInactive": "Mode maintenance du système",
     "sessionUnavailable": "Les données de session ne sont pas disponibles.",
-    "sessionActive": "ACTIF",
+    "sessionActive": "Actif",
     "loginLabel": "Connexion",
     "tokenExpiry": "Expiration du jeton",
     "roleLabel": "Rôle",
@@ -125,7 +125,7 @@
     "logoutCancel": "Annuler",
     "logoutConfirm": "Confirmer la déconnexion",
     "logout": "Se déconnecter",
-    "securityHeader": "// SÉCURITÉ · SESSION ACTIVE",
+    "securityHeader": "// Sécurité · session active",
     "jwtDesc": "Tapiz utilise JSON Web Token pour l'authentification. Le jeton est stocké localement et valide jusqu'à l'expiration affichée ci-dessous.",
     "timeJustNow": "À l'instant",
     "timeMinAgo": "Il y a {{count}} min",
@@ -140,7 +140,7 @@
     "code": "404",
     "title": "Page introuvable",
     "subtitle": "Le chemin que vous avez ouvert n'existe pas ou a été supprimé.",
-    "tag": "ERR_ROUTE_NOT_FOUND",
+    "tag": "Err_route_not_found",
     "back": "Retour",
     "home": "Accueil"
   },
@@ -148,7 +148,7 @@
     "code": "403",
     "title": "Accès refusé",
     "subtitle": "Vous n'avez pas la permission d'accéder à cette page.",
-    "tag": "ERR_ACCESS_DENIED",
+    "tag": "Err_access_denied",
     "back": "Retour",
     "home": "Accueil"
   },
@@ -158,14 +158,14 @@
     "title": "Journal des modifications",
     "subtitle": "Toutes les modifications, améliorations et corrections — par ordre chronologique.",
     "badges": {
-      "new": "NOUVEAU",
-      "improved": "AMÉLIORÉ",
-      "fix": "CORRECTION"
+      "new": "Nouveau",
+      "improved": "Amélioré",
+      "fix": "Correction"
     },
     "tags": {
-      "release": "RELEASE",
-      "beta": "STABLE",
-      "hotfix": "CORRECTIF"
+      "release": "Release",
+      "beta": "Stable",
+      "hotfix": "Correctif"
     },
     "empty": "Journal des modifications indisponible.",
     "back": "Retour"
@@ -199,11 +199,55 @@
     "noResults": "Aucune publication ne correspond à la recherche."
   },
   "serverError": {
-    "code": "500",
-    "title": "Erreur interne du serveur",
-    "subtitle": "Une erreur inattendue est survenue. Veuillez réessayer ou contacter le support.",
-    "tag": "ERR_INTERNAL_SERVER",
-    "back": "Retour",
-    "home": "Accueil"
+    "title": "Une nouvelle version est disponible",
+    "subtitle": "Tapiz LMS a été mis à jour en arrière-plan. Rechargez la page pour charger la dernière version.",
+    "tag": "Update_available",
+    "home": "Accueil",
+    "reload": "Recharger la page"
+  },
+  "adminDrawer": {
+    "header": "Administration",
+    "title": "État du système et maintenance",
+    "serverUnavailable": "Serveur indisponible",
+    "allSystemsOk": "Tous les systèmes sont opérationnels",
+    "issuesPresent": "Problèmes détectés",
+    "retry": "Réessayer",
+    "database": "Base de données",
+    "uptime": "Disponibilité",
+    "heap": "HEAP",
+    "cpu": "CPU",
+    "api": "API",
+    "infrastructure": "Infrastructure",
+    "operational": "Opérationnel",
+    "freeMemory": "libre",
+    "latency": "latence",
+    "maintenanceActiveTag": "// Maintenance active",
+    "maintenanceInactiveTag": "Système · maintenance",
+    "maintenanceActiveDesc": "Tous les étudiants et autres utilisateurs voient l'avis de maintenance.",
+    "maintenanceInactiveDescPre": "Lorsque vous démarrez le mode, les utilisateurs seront redirigés vers la page",
+    "maintenanceInactiveDescPage": "« Système en maintenance »",
+    "remaining": "Restant",
+    "stopMaintenance": "Arrêter le mode maintenance",
+    "confirmDuration": "Confirmer le démarrage pour une durée de",
+    "confirmMinutes": "{{count}} minutes",
+    "confirmLogoutWarning": "Tous les étudiants seront déconnectés.",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "durationLabel": "Durée (minutes)",
+    "durationValue": "{{count}} MIN",
+    "durationMin": "1 MIN",
+    "durationMax": "60 MIN",
+    "startMaintenance": "Démarrer le mode maintenance"
+  },
+  "publicMaterial": {
+    "loading": "Chargement...",
+    "linkExpiredTitle": "Lien expiré",
+    "linkExpiredMsg": "Ce lien public vers le matériel a expiré et n'est plus disponible.",
+    "linkNotFoundTitle": "Lien introuvable",
+    "linkNotFoundMsg": "Le lien public que vous recherchez n'existe pas ou a été révoqué.",
+    "filesCount": "Fichiers ({{count}})",
+    "download": "Télécharger",
+    "unavailable": "Indisponible",
+    "noAttachments": "Ce matériel ne contient aucun fichier joint."
   }
 }

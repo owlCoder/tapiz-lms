@@ -35,14 +35,14 @@ export function StudentPracticalView({ subjectId }: StudentPracticalViewProps) {
         return (
           <div key={activity.id}>
             <div
-              className="cursor-pointer border border-border-hi bg-ink-300 px-4 py-3"
+              className="rounded-lg cursor-pointer border border-border-hi bg-ink-300 px-4 py-3"
               onClick={() => setOpenId(expanded ? null : activity.id)}
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="mb-1 flex items-center gap-2">
                     <p className="text-sm font-semibold text-txt-1">{activity.title}</p>
-                    <span className="border border-border-hi bg-ink-400 px-1.5 py-0.5 font-mono text-[10px] text-txt-3">
+                    <span className="rounded-lg border border-border-hi bg-ink-400 px-1.5 py-0.5 text-[11px] text-txt-3">
                       {activity.activityType}
                     </span>
                     {openUploads && (

@@ -4,11 +4,11 @@
   "subtitleFaculty": "Faculty action history · {{count}} records",
   "empty": "No audit records found.",
   "columns": {
-    "time": "TIME",
-    "action": "ACTION",
-    "actor": "ACTOR",
-    "entity": "ENTITY",
-    "meta": "META"
+    "time": "Time",
+    "action": "Action",
+    "actor": "Actor",
+    "entity": "Entity",
+    "meta": "Meta"
   },
   "filter": {
     "allActions": "All actions",

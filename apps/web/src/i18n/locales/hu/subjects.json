@@ -167,7 +167,6 @@
     "new": "Új anyag",
     "actions": "Műveletek",
     "edit": "Szerkesztés",
-    "actions": "Műveletek",
     "delete": "Törlés",
     "deleteTitle": "Anyag törlése",
     "deleteDesc": "Biztos vagy benne? Ez a művelet visszafordíthatatlan, és az összes csatolt fájlt törli.",
@@ -259,8 +258,8 @@
     "createPost": "Bejegyzés létrehozása",
     "editModalTitle": "Bejegyzés szerkesztése",
     "newModalTitle": "Új bejegyzés",
-    "editEyebrow": "SZERKESZTÉS",
-    "createEyebrow": "LÉTREHOZÁS",
+    "editEyebrow": "Szerkesztés",
+    "createEyebrow": "Létrehozás",
     "titleRequired": "A cím megadása kötelező",
     "contentRequired": "A tartalom megadása kötelező",
     "uploadError": "Hiba a fájl feltöltésekor",
@@ -275,7 +274,7 @@
     "clearSchedule": "Időzítés törlése",
     "allowedFormats": "Engedélyezett formátumok: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT",
     "titlePlaceholder": "Adja meg a bejegyzés címét",
-    "preview": "ELŐNÉZET",
+    "preview": "Előnézet",
     "editor": {
       "bold": "Félkövér (Ctrl+B)",
       "italic": "Dőlt (Ctrl+I)",
@@ -290,7 +289,8 @@
       "codeBlock": "Kódblokk",
       "undo": "Visszavonás (Ctrl+Z)",
       "redo": "Újra (Ctrl+Y)"
-    }
+    },
+    "count_few": "{{count}} bejegyzés"
   },
   "list": {
     "emptyActive": "Nincs aktív tantárgya.",
@@ -298,7 +298,8 @@
     "dragTooltip": "Húzza át az átrendezéshez",
     "hiddenSubjects_one": "+{{count}} rejtett tárgy",
     "hiddenSubjects_other": "+{{count}} rejtett tárgy",
-    "upgradeForAccess": "Frissítsen a teljes hozzáférésért"
+    "upgradeForAccess": "Frissítsen a teljes hozzáférésért",
+    "hiddenSubjects_few": "+{{count}} rejtett tantárgy"
   },
   "card": {
     "inactive": "inaktív",
@@ -399,7 +400,9 @@
       "saveEdit": "Módosítások mentése",
       "savingEdit": "Mentés...",
       "updateError": "Nem sikerült módosítani a konzultációs időpontot."
-    }
+    },
+    "attendeesSubtitle_few": "{{count}} megerősített foglalás erre az idősávra",
+    "count_few": "{{count}} idősáv"
   },
   "studentsPage": {
     "title": "Regisztrált hallgatók",

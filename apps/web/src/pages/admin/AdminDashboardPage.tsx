@@ -78,14 +78,14 @@ export default function AdminDashboardPage() {
             {now.getHours() >= 6 && now.getHours() < 12 ? t("greetings.morning") : now.getHours() < 20 ? t("greetings.afternoon") : t("greetings.evening")},{" "}
             <span className="text-primary-300 relative inline-block px-0.5 isolate">
               {user?.firstName ?? "Admin"}
-              <span className="absolute left-0 right-0 -bottom-1 h-1.5 bg-signal-400 -z-10" />
+              <span className="absolute left-0 right-0 -bottom-1 h-1.5 rounded-full bg-signal-400 -z-10" />
             </span>
             <span className="text-signal-400">.</span>
           </h1>
           <div className="font-semibold flex gap-5 flex-wrap text-sm text-txt-2 mt-3.5">
             <span className=" text-[11px] font-semibold text-primary-300">{t("admin.label")}</span>
           </div>
-          <p className="font-mono text-[11px] text-txt-4 mt-2">
+          <p className="text-[12px] text-txt-4 mt-2">
             {t("admin.description")}
           </p>
         </section>
@@ -103,7 +103,7 @@ export default function AdminDashboardPage() {
           {/* 01 · KPI section */}
           <section>
             <SectionHeader num="01" title={t("admin.sections.stats")} />
-            <div className="grid grid-cols-2 lg:grid-cols-4 border border-border bg-border gap-px">
+            <div className="grid grid-cols-2 lg:grid-cols-4 rounded-lg overflow-hidden border border-border bg-border gap-px">
               {isLoading ? (
                 <>
                   {[
@@ -136,7 +136,7 @@ export default function AdminDashboardPage() {
           <section>
             <SectionHeader num="02" title={t("admin.sections.modules")} />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border border-border bg-border gap-px">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 rounded-lg overflow-hidden border border-border bg-border gap-px">
               {SECTIONS.map(({ label, to, desc, icon, accent }) => (
                 <Link
                   key={to}
@@ -144,7 +144,7 @@ export default function AdminDashboardPage() {
                   className="group flex items-center gap-3.5 p-[18px_20px] bg-ink-200 relative hover:bg-ink-300 transition-colors no-underline"
                 >
                   <span className={`absolute left-0 top-0 bottom-0 w-0.75 ${accent} opacity-0 group-hover:opacity-100 transition-opacity`} />
-                  <span className="w-9 h-9 bg-ink-300 border border-border-hi flex items-center justify-center text-primary-300 shrink-0">
+                  <span className="rounded-lg w-9 h-9 bg-ink-300 border border-border-hi flex items-center justify-center text-primary-300 shrink-0">
                     {icon}
                   </span>
                   <span className="min-w-0 flex-1">

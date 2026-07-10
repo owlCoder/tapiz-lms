@@ -26,7 +26,7 @@ export default function LoginLeftPanel() {
 
       {/* Center pitch */}
       <div className="relative z-10 flex-1 flex flex-col justify-center px-10 pb-6 animate-scale-in animate-delay-100">
-        <div className="text-[11px] font-bold uppercase tracking-wider text-txt-3 mb-4">
+        <div className="text-[11px] font-bold text-txt-3 mb-4">
           {t("login.leftPanel.kicker")}
         </div>
         <h1 className="font-display text-[clamp(2.6rem,4vw,3.4rem)] font-bold tracking-[-0.04em] leading-[0.98] m-0 mb-4 text-txt-1">

@@ -105,7 +105,7 @@ export function AssistantPanel({
 
 
   return (
-    <div className="card space-y-4 border border-border bg-ink-100" style={{ animation: "var(--animate-fade-in-up)" }}>
+    <div className="rounded-lg card space-y-4 border border-border bg-ink-100" style={{ animation: "var(--animate-fade-in-up)" }}>
       <div>
         <div className="flex gap-x-2">
           <Users className="flex" />
@@ -181,7 +181,7 @@ export function AssistantPanel({
 
       {isOwner && (
         <div className="border-t border-border pt-2">
-          <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-txt-2">
+          <label className="mb-1 block text-xs font-semibold text-txt-2">
             {t("assistants.addLabel")}
           </label>
           <p className="mb-2 text-xs text-txt-3">

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown, Menu, X } from "@tapizlabs/ui";
@@ -11,16 +11,67 @@ import { useAuth } from "../../../auth";
 
 type FlatItem = { label: string; href: string };
 
+// Shared with effects.css: slide/fade duration for the drawer enter/exit.
+const TRANSITION_MS = 260;
+
+/** Height-animated disclosure body (grid-rows 0fr→1fr, animates both ways). */
+function DrawerGroup({
+  label,
+  open,
+  onToggle,
+  children,
+}: {
+  label: string;
+  open: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div className="lp-mobile-drawer-group">
+      <button type="button" onClick={onToggle} aria-expanded={open} className="lp-mobile-drawer-group-toggle">
+        <span>{label}</span>
+        <ChevronDown size={14} className={open ? "is-open" : ""} />
+      </button>
+      <div className={`lp-mobile-drawer-collapse${open ? " is-open" : ""}`}>
+        <div className="lp-mobile-drawer-collapse-inner">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function MobileNavDrawer({ items }: { items: FlatItem[] }) {
   const { t } = useNamespace("landing");
   const { isAuthenticated } = useAuth();
   const authTarget = useAuthTarget();
   const products = useEcosystemProducts();
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [shown, setShown] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
 
   const close = () => setOpen(false);
+
+  // Enter/exit choreography (same pattern as @tapizlabs/ui SidePanel): sync
+  // mount/hide during render, then the effect only schedules the slide-in
+  // frame or the delayed unmount.
+  if (open && !mounted) setMounted(true);
+  if (!open && shown) setShown(false);
+
+  useEffect(() => {
+    if (open) {
+      const raf = requestAnimationFrame(() => requestAnimationFrame(() => setShown(true)));
+      return () => cancelAnimationFrame(raf);
+    }
+    const timer = setTimeout(() => {
+      setMounted(false);
+      setProductsOpen(false);
+      setSolutionsOpen(false);
+    }, TRANSITION_MS);
+    return () => clearTimeout(timer);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -52,8 +103,13 @@ export function MobileNavDrawer({ items }: { items: FlatItem[] }) {
         <Menu size={18} />
       </button>
 
-      {open && createPortal(
-        <div className="lp-page lp-mobile-drawer" role="dialog" aria-label={t("navbar.menu")} aria-modal="true">
+      {mounted && createPortal(
+        <div
+          className={`lp-page lp-mobile-drawer${shown ? " is-open" : ""}`}
+          role="dialog"
+          aria-label={t("navbar.menu")}
+          aria-modal="true"
+        >
           <div className="lp-mobile-drawer-scrim" onClick={close} />
           <div className="lp-mobile-drawer-panel">
             <button type="button" onClick={close} aria-label={t("navbar.closeMenu")} className="lp-icon-button lp-mobile-close">
@@ -66,48 +122,34 @@ export function MobileNavDrawer({ items }: { items: FlatItem[] }) {
               ))}
             </nav>
 
-            <div className="lp-mobile-drawer-group">
-              <button
-                type="button"
-                onClick={() => setProductsOpen((current) => !current)}
-                aria-expanded={productsOpen}
-                className="lp-mobile-drawer-group-toggle"
-              >
-                <span>{t("navbar.products")}</span>
-                <ChevronDown size={14} className={productsOpen ? "is-open" : ""} />
-              </button>
-              {productsOpen && (
-                <div className="lp-mobile-drawer-group-body">
-                  {products.map((product) => (
-                    <a key={product.key} href={product.url} target="_blank" rel="noopener noreferrer">
-                      <LogoMarkTile variant={product.logoVariant} size={18} />
-                      <span>{product.name}</span>
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
+            <DrawerGroup
+              label={t("navbar.products")}
+              open={productsOpen}
+              onToggle={() => setProductsOpen((current) => !current)}
+            >
+              <div className="lp-mobile-drawer-group-body">
+                {products.map((product) => (
+                  <a key={product.key} href={product.url} target="_blank" rel="noopener noreferrer">
+                    <LogoMarkTile variant={product.logoVariant} size={18} />
+                    <span>{product.name}</span>
+                  </a>
+                ))}
+              </div>
+            </DrawerGroup>
 
-            <div className="lp-mobile-drawer-group">
-              <button
-                type="button"
-                onClick={() => setSolutionsOpen((current) => !current)}
-                aria-expanded={solutionsOpen}
-                className="lp-mobile-drawer-group-toggle"
-              >
-                <span>{t("navbar.solutions")}</span>
-                <ChevronDown size={14} className={solutionsOpen ? "is-open" : ""} />
-              </button>
-              {solutionsOpen && (
-                <div className="lp-mobile-drawer-group-body">
-                  {solutions.map((item) => (
-                    <a key={item.label} href={item.href} onClick={close}>
-                      <span>{item.label}</span>
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
+            <DrawerGroup
+              label={t("navbar.solutions")}
+              open={solutionsOpen}
+              onToggle={() => setSolutionsOpen((current) => !current)}
+            >
+              <div className="lp-mobile-drawer-group-body">
+                {solutions.map((item) => (
+                  <a key={item.label} href={item.href} onClick={close}>
+                    <span>{item.label}</span>
+                  </a>
+                ))}
+              </div>
+            </DrawerGroup>
 
             <div className="lp-mobile-drawer-actions">
               {!isAuthenticated && (

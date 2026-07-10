@@ -55,11 +55,11 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
 
         <div className="px-6 pt-5 pb-4 flex items-start justify-between">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-primary-50 flex items-center justify-center shrink-0">
-              <StepIcon size={18} className="text-primary-600" />
+            <div className="w-10 h-10 rounded-xl bg-tint-lavender flex items-center justify-center shrink-0">
+              <StepIcon size={18} className="text-primary-300" />
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-primary-500 mb-0.5">
+              <p className="text-[11px] font-semibold text-primary-300 mb-0.5">
                 {t("step", { index: stepIndex + 1, total: totalSteps })}
               </p>
               <h3 className="text-base font-semibold text-txt-1 leading-tight">{t(`steps.${step.id}.title`)}</h3>

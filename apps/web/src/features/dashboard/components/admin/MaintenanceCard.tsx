@@ -24,14 +24,14 @@ export function MaintenanceCard({ userId }: { userId: number }) {
   const remS = Math.floor((remaining % 60_000) / 1000);
 
   return (
-    <div className={`flex flex-wrap items-center gap-0 border-b border-t border-border bg-ink-100 text-[11px] font-mono mt-2 ${isActive ? "border-l-[3px] border-l-warn" : ""}`}>
+    <div className={`flex flex-wrap items-center gap-0 overflow-hidden rounded-lg border border-border text-[12px] mt-2 ${isActive ? "bg-tint-peach" : "bg-ink-100"}`}>
       {/* Status label */}
       <div className="flex items-center gap-2.5 px-4 py-2.5 border-r border-border shrink-0">
-        <div className={`w-7 h-7 shrink-0 flex items-center justify-center border relative ${isActive ? "border-warn/40 bg-warn/10 text-warn" : "border-border-hi bg-ink-300 text-primary-300"}`}>
-          {isActive && <span className="absolute inset-0 border border-warn/40 tz-pulse" />}
+        <div className={`w-7 h-7 shrink-0 flex items-center justify-center rounded-md border relative ${isActive ? "border-warn/40 bg-warn/10 text-warn" : "border-primary-300/15 bg-tint-lavender text-primary-300"}`}>
+          {isActive && <span className="absolute inset-0 rounded-md border border-warn/40 tz-pulse" />}
           <Shield size={13} />
         </div>
-        <span className={`tracking-[.06em] font-medium ${isActive ? "text-warn" : "text-txt-3"}`}>
+        <span className={`font-medium ${isActive ? "text-warn" : "text-txt-3"}`}>
           {isActive ? t("maintenance.active") : t("maintenance.inactive")}
         </span>
       </div>
@@ -40,13 +40,13 @@ export function MaintenanceCard({ userId }: { userId: number }) {
       {isActive && (
         <>
           <div className="flex flex-col px-4 py-2.5 border-r border-border">
-            <span className="text-[9px] tracking-[.2em] text-txt-4 uppercase mb-0.5">{t("maintenance.remaining")}</span>
+            <span className="text-[11px] font-semibold text-txt-4 mb-0.5">{t("maintenance.remaining")}</span>
             <span className="font-semibold tracking-[.04em] text-warn">{pad(remM)}:{pad(remS)}</span>
           </div>
           <div className="flex-1" />
           <button
             onClick={stop}
-            className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-warn hover:bg-warn/10 transition-colors tracking-[.08em] uppercase text-[10px] font-medium shrink-0"
+            className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-warn hover:bg-warn/10 transition-colors text-[11px] font-medium shrink-0"
           >
             <Ban size={12} />
             <span>{t("maintenance.stop")}</span>
@@ -58,7 +58,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
       {!isActive && !confirm && (
         <>
           <div className="flex items-center gap-3 px-4 py-2.5 border-r border-border flex-1 min-w-50">
-            <span className="text-[9px] tracking-[.2em] text-txt-4 uppercase shrink-0">{t("maintenance.duration")}</span>
+            <span className="text-[11px] font-semibold text-txt-4 shrink-0">{t("maintenance.duration")}</span>
             <input
               type="range" min={1} max={60} value={duration}
               onChange={e => setDuration(Number(e.target.value))}
@@ -69,7 +69,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
           <div className="flex-1 hidden sm:block" />
           <button
             onClick={() => setConfirm(true)}
-            className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors tracking-[.08em] uppercase text-[10px] font-medium shrink-0"
+            className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors text-[11px] font-medium shrink-0"
           >
             <Shield size={12} />
             <span>{t("maintenance.start")}</span>
@@ -90,13 +90,13 @@ export function MaintenanceCard({ userId }: { userId: number }) {
           <div className="flex shrink-0">
             <button
               onClick={() => { start(duration, userId); setConfirm(false); }}
-              className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-good hover:bg-good/10 transition-colors tracking-[.08em] uppercase text-[10px] font-medium"
+              className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-good hover:bg-good/10 transition-colors text-[11px] font-medium"
             >
               <Check size={12} /> {t("maintenance.confirmBtn")}
             </button>
             <button
               onClick={() => setConfirm(false)}
-              className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors tracking-[.08em] uppercase text-[10px] font-medium"
+              className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors text-[11px] font-medium"
             >
               <X size={12} /> {t("maintenance.cancelBtn")}
             </button>

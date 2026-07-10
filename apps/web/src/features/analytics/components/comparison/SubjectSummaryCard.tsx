@@ -37,7 +37,7 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
       <div className="p-4">
         <div className="flex items-start justify-between mb-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-txt-4">
+            <p className="text-[11px] font-semibold text-txt-4">
               {isPrimary ? t("compare.subjectA") : t("compare.subjectB")}
             </p>
             <p className="mt-1 text-base font-semibold text-txt-1">{subject.name}</p>

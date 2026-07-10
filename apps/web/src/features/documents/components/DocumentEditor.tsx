@@ -154,8 +154,7 @@ export function DocumentEditor({ documentId }: Props) {
 
   return (
     <div
-      className="flex flex-col flex-1 min-h-0 overflow-hidden"
-      style={{ border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)", boxShadow: "0 18px 40px rgba(15, 23, 42, 0.16)" }}
+      className="flex flex-col flex-1 min-h-0 overflow-hidden rounded-lg border border-border bg-ink-300"
     >
       <div
         style={{

@@ -47,15 +47,12 @@ export function PlanStatusCard() {
   return (
     <>
     {showUpgradeDialog && <UpgradePlanDialog onClose={() => setShowUpgradeDialog(false)} />}
-    <div
-      className="border border-border bg-ink-200 flex flex-col"
-      style={{ borderLeft: `3px solid ${accent}` }}
-    >
+    <div className="rounded-lg border border-border bg-ink-200 flex flex-col overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-4 border-b border-border">
         <div className="flex items-center gap-3">
           <div
-            className="text-[11px] px-2 py-0.5 font-bold"
+            className="rounded-full text-[11px] px-2.5 py-0.5 font-semibold"
             style={{
               color: accent,
               background: `color-mix(in srgb, ${accent} 12%, transparent)`,
@@ -67,7 +64,7 @@ export function PlanStatusCard() {
           <div className="font-display text-sm font-semibold text-txt-1">{t("plan.statusTitle")}</div>
         </div>
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 bg-good tz-pulse shrink-0" />
+          <span className="w-1.5 h-1.5 rounded-full bg-good tz-pulse shrink-0" />
           <span className="text-[11px] font-semibold text-good">{t("plan.active")}</span>
         </div>
       </div>
@@ -81,18 +78,18 @@ export function PlanStatusCard() {
             <div className="font-display text-[22px] font-bold leading-none text-txt-1">{planName}</div>
             {canSeePrice && (
               <div className="mt-2">
-                <div className="font-mono text-[12px] text-txt-2">{price}</div>
+                <div className="text-[13px] font-medium text-txt-2">{price}</div>
                 {period && (
-                  <div className="font-mono text-[10px] text-txt-4 mt-1">{period}</div>
+                  <div className="text-[11px] text-txt-4 mt-1">{period}</div>
                 )}
               </div>
             )}
           </div>
-          <p className="font-mono text-[11px] text-txt-3 leading-relaxed">{desc}</p>
+          <p className="text-[12px] text-txt-3 leading-relaxed">{desc}</p>
           {isStarter && (
             <button
               onClick={() => setShowUpgradeDialog(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-border text-txt-3 hover:text-txt-1 hover:border-primary-300 transition-colors text-[11px] font-semibold self-start"
+              className="inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 border border-border text-txt-3 hover:text-txt-1 hover:border-primary-300 transition-colors text-[11px] font-semibold self-start"
             >
               {t("plan.upgradeBtn")}
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -121,14 +118,18 @@ export function PlanStatusCard() {
         {/* Right — features */}
         <div className="px-5 py-4 flex flex-col gap-2">
           <div className="text-[11px] font-semibold text-txt-4 mb-1">{t("plan.featuresLabel")}</div>
-          <ul className="flex flex-col gap-2">
-            {Array.isArray(features) && features.map((f) => (
-              <li key={f} className="flex items-center gap-2 text-[12px] text-txt-2">
-                <span className="shrink-0"><CheckIcon color={accent} /></span>
-                {f}
-              </li>
-            ))}
-          </ul>
+          {Array.isArray(features) && features.length > 0 ? (
+            <ul className="flex flex-col gap-2">
+              {features.map((f) => (
+                <li key={f} className="flex items-center gap-2 text-[12px] text-txt-2">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-tint-lavender"><CheckIcon color={accent} /></span>
+                  {f}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-[12px] leading-relaxed text-txt-4">{t("plan.allStandardFeatures")}</p>
+          )}
         </div>
       </div>
     </div>

@@ -28,9 +28,9 @@ export function PostSchedulePanel({
   const { t } = useTranslation("subjects");
 
   return (
-    <div className="space-y-3 border border-border-hi bg-ink-300 p-3 text-sm">
+    <div className="rounded-lg space-y-3 border border-border-hi bg-ink-300 p-3 text-sm">
       <div className="space-y-1 border-b border-border pb-3">
-        <div className="text-xs font-semibold uppercase tracking-[.12em] text-txt-2">{t("posts.scheduleTitle")}</div>
+        <div className="text-xs font-semibold text-txt-2">{t("posts.scheduleTitle")}</div>
         <p className="text-xs text-txt-4">{t("posts.scheduleHint")}</p>
       </div>
 

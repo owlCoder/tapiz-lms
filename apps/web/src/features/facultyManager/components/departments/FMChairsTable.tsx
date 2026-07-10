@@ -88,7 +88,7 @@ export function FMChairsTable({
           onClick={() => onSelectChair(chair.id)}
           className={`cursor-pointer border-t border-border px-4 py-3 transition-colors ${
             selectedChairId === chair.id
-              ? "border-l-2 border-l-signal-400 bg-signal-400/10"
+              ? "bg-signal-400/10"
               : ""
           }`}
         >

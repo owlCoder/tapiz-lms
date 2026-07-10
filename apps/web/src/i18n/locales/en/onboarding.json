@@ -83,7 +83,7 @@
     "close": "Close guide"
   },
   "adminGuide": {
-    "badge": "TAPIZ LMS · SUPER ADMIN",
+    "badge": "Tapiz LMS · super admin",
     "title": "Guide — Admin panel",
     "intro": "As super administrator you have full access to all system modules. Below is a brief overview of the key sections.",
     "note": "Note",
@@ -113,7 +113,7 @@
     }
   },
   "fmGuide": {
-    "badge": "TAPIZ LMS · FACULTY MANAGER",
+    "badge": "Tapiz LMS · faculty manager",
     "title": "Guide — Faculty manager panel",
     "intro": "As a faculty manager you manage staff and students within your faculty. Below is an overview of key functions.",
     "note": "Note",

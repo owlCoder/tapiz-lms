@@ -11,7 +11,7 @@ interface AddAccountFormProps {
   onDone: (ok: boolean) => void;
 }
 
-const labelCls = "mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3";
+const labelCls = "mb-1.5 block text-xs font-semibold text-txt-3";
 
 interface FormState {
   presetId: string;

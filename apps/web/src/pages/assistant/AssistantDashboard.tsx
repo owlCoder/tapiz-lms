@@ -131,7 +131,7 @@ export default function AssistantDashboard() {
             {(user?.departmentId || user?.chairId) && (
               <section>
                 <SectionHeader num="01" title={t("assistant.sections.institutionContext")} />
-                <div className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
                   <div className="flex flex-col p-4 bg-ink-200">
                     <span className="text-[11px] font-semibold text-txt-4">{t("assistant.institutionCard.departmentLabel")}</span>
                     <span className="mt-1 font-semibold text-txt-1 text-[14px]">{institutionLabel(departmentName) ?? t("assistant.institutionCard.notAssigned")}</span>
@@ -154,7 +154,7 @@ export default function AssistantDashboard() {
             </section>
             <section>
               <SectionHeader num="03" title={t("assistant.sections.kpi")} />
-              <div className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <DashboardKpiCard
                   label={t("assistant.kpi.registeredStudents")}
                   value={String(totalStudents ?? DASH_PLACEHOLDER)}
@@ -189,7 +189,7 @@ export default function AssistantDashboard() {
             </section>
             <section>
               <SectionHeader num="04" title={t("assistant.sections.attendanceSubjects")} />
-              <div className="grid grid-cols-1 gap-px border border-border bg-border lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <AttendanceChart reports={weeklyReports} />
                 <SubjectOverviewCard
                   title={t("assistant.charts.subjectsByAttendance")}
@@ -209,7 +209,7 @@ export default function AssistantDashboard() {
             </section>
             <section>
               <SectionHeader num="05" title={t("assistant.sections.monthly")} />
-              <div className="grid grid-cols-1 gap-px border border-border bg-border lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <SubjectOverviewCard
                   title={t("assistant.charts.monthlyHeadline")}
                   kicker={t("assistant.charts.monthlyKicker")}
@@ -225,9 +225,7 @@ export default function AssistantDashboard() {
                   onPageChange={setMonthlyPage}
                   isAtRisk={(report) => report.studentsAtRisk.length > 0}
                 />
-                <div className="bg-ink-200">
-                  <AtRiskCard students={uniqueAtRisk} monthlyAvg={monthlyAvg} subjectOptions={subjectOptions} />
-                </div>
+                <AtRiskCard students={uniqueAtRisk} monthlyAvg={monthlyAvg} subjectOptions={subjectOptions} />
               </div>
             </section>
             <section>

@@ -40,7 +40,8 @@
     "subjectLabel": "Предмет",
     "subjectNone": "— без предмета —",
     "subjectHint": "Изаберите предмет да бисте могли да поделите форму са његовим асистентима.",
-    "subjectLockedHint": "Предмет се не може мењати након креирања."
+    "subjectLockedHint": "Предмет се не може мењати након креирања.",
+    "subjectLabelShort": "Предмет"
   },
   "card": {
     "active": "Активна",
@@ -107,7 +108,8 @@
     "toastExcelOk": "Excel фајл са одговорима креиран",
     "toastExcelError": "Грешка при извозу у Excel",
     "toastPdfOk": "PDF са подацима креиран",
-    "toastPdfError": "Грешка при извозу у PDF"
+    "toastPdfError": "Грешка при извозу у PDF",
+    "loadError": "Грешка при учитавању одговора."
   },
   "public": {
     "requiredField": "Ово поље је обавезно",
@@ -166,7 +168,8 @@
     "toggleError": "Грешка при промени видљивости резултата.",
     "noResponses": "Нема одговора.",
     "tabTable": "Табела",
-    "tabStats": "Статистика"
+    "tabStats": "Статистика",
+    "generatedBy": "Генерисано преко"
   },
   "share": {
     "title": "Дељење форме",

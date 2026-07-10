@@ -32,7 +32,7 @@ export function AccountList({ accounts, selectedAccountId, onSelect, onAddAccoun
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-txt-3">{t("accounts.title")}</h3>
+        <h3 className="text-xs font-semibold text-txt-3">{t("accounts.title")}</h3>
         <Button type="button" size="sm" variant="ghost" icon={<Icon.Plus size={14} />} onClick={onAddAccount}>
           {t("accounts.add")}
         </Button>

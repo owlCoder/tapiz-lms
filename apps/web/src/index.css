@@ -92,11 +92,7 @@ html.dark {
 /* 2.0: InfoBanner styling now lives in @tapizlabs/ui — the old app-level
    !important color overrides are removed so the component's look applies. */
 
-.kicker {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-}
+/* 2.0: .kicker styling now lives in @tapizlabs/ui theme.css (plain muted label). */
 
 .faculty-logo {
   opacity: 0.88;

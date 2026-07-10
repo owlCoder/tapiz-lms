@@ -4,14 +4,14 @@
     "products": "Termékek",
     "solutions": "Megoldások",
     "features": "Funkciók",
-    "faq": "GYIK",
+    "faq": "Gyik",
     "login": "Bejelentkezés",
     "dashboard": "Irányítópult →",
     "closeMenu": "Menü bezárása",
     "toggleTheme": "Téma váltása"
   },
   "hero": {
-    "badge": "EGY ÖKOSZISZTÉMA, NYOLC TERMÉK",
+    "badge": "Egy ökoszisztéma, nyolc termék",
     "headlinePrefix": "Minden, amire a csapatának szüksége van.",
     "headlineHighlight": "Egyetlen platform.",
     "headlineSuffix": "Egyetlen fiók.",
@@ -139,7 +139,7 @@
     }
   },
   "faq": {
-    "badge": "GYIK",
+    "badge": "Gyik",
     "headline": "Gyakran ismételt kérdések",
     "description": "Minden, amit a Tapiz ökoszisztémáról tudnia kell.",
     "items": [
@@ -176,7 +176,7 @@
   },
   "footer": {
     "tagline": "Egy összekapcsolt termékökoszisztéma oktatáshoz, tervezéshez, építéshez és felügyelethez — egy megosztott identitásra épülve.",
-    "status": "ÁLLAPOT · MŰKÖDIK",
+    "status": "Állapot · működik",
     "columns": {
       "product": "Termék",
       "ecosystem": "Ökoszisztéma",
@@ -186,7 +186,7 @@
     "links": {
       "features": "Funkciók",
       "ecosystem": "Ökoszisztéma",
-      "faq": "GYIK",
+      "faq": "Gyik",
       "login": "Bejelentkezés",
       "register": "Regisztráció",
       "forgotPassword": "Elfelejtett jelszó",
@@ -197,7 +197,7 @@
     "terms": "Felhasználási feltételek",
     "privacyTitle": "Adatvédelmi irányelvek",
     "termsTitle": "Felhasználási feltételek",
-    "legalPrefix": "TAPIZ · JOGI INFORMÁCIÓK",
+    "legalPrefix": "Tapiz · jogi információk",
     "lastUpdated": "Utolsó frissítés: 2026. június 8.",
     "aria": {
       "productLinks": "Footer termék linkek",

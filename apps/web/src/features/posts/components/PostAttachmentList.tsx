@@ -25,7 +25,7 @@ export function PostAttachmentList({ attachments, onDownload, onDelete, deleting
       {attachments.map((att) => (
         <div
           key={att.id}
-          className="flex items-center gap-2 border border-border bg-ink-300 px-2.5 py-1.5"
+          className="rounded-lg flex items-center gap-2 border border-border bg-ink-300 px-2.5 py-1.5"
         >
           <Icon.FileText size={13} className="shrink-0 text-primary-300" />
           <span className="flex-1 truncate text-xs text-txt-2">

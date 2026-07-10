@@ -33,7 +33,7 @@ export function UniversityRow({ u, onEdit, onLicense, onDelete }: Props) {
     <>
       <tr className="hidden md:table-row border-t border-border transition-colors hover:bg-ink-300/50">
         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{u.name}</td>
-        <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{u.shortName}</td>
+        <td className="px-4 py-3 text-txt-3 text-[12px]">{u.shortName}</td>
         <td className="px-4 py-3 text-txt-3 text-[12px]">{u.city ?? "—"}</td>
         <td className="px-4 py-3"><PlanBadge plan={u.plan} /></td>
         <td className="px-4 py-3">{licenseCell}</td>
@@ -45,8 +45,8 @@ export function UniversityRow({ u, onEdit, onLicense, onDelete }: Props) {
             <div className="min-w-0">
               <p className="font-semibold text-txt-1 text-[13px]">{u.name}</p>
               <div className="flex items-center gap-2 mt-0.5">
-                <span className="font-mono text-[10px] text-txt-4">{u.shortName}</span>
-                {u.city && <span className="font-mono text-[10px] text-txt-4">· {u.city}</span>}
+                <span className="text-[11px] text-txt-4">{u.shortName}</span>
+                {u.city && <span className="text-[11px] text-txt-4">· {u.city}</span>}
               </div>
               <div className="flex items-center gap-2 mt-1">
                 <PlanBadge plan={u.plan} />

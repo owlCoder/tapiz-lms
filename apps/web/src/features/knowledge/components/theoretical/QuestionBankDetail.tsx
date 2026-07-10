@@ -31,7 +31,7 @@ function QuestionListSkeleton() {
   return (
     <div className="animate-pulse space-y-2">
       {[0, 1, 2].map((index) => (
-        <div key={index} className="space-y-2 border border-border-hi bg-ink-300 px-4 py-3">
+        <div key={index} className="rounded-lg space-y-2 border border-border-hi bg-ink-300 px-4 py-3">
           <div className="flex justify-between gap-3">
             <div className="flex-1 space-y-2">
               <Skeleton className="h-3 w-32" />

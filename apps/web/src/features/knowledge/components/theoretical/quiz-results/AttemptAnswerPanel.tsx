@@ -25,7 +25,7 @@ export function AttemptAnswerPanel({ attemptId, onClose }: AttemptAnswerPanelPro
           <span className="text-xs font-semibold text-txt-2">
             {t("quiz.colReview")}
             {data && (
-              <span className={`ml-2 font-mono font-normal ${data.percentage >= 50 ? "text-good" : "text-warn"}`}>
+              <span className={`ml-2 font-normal ${data.percentage >= 50 ? "text-good" : "text-warn"}`}>
                 {data.score}/{data.maxScore} bod. ({data.percentage}%)
               </span>
             )}
@@ -69,7 +69,7 @@ export function AttemptAnswerPanel({ attemptId, onClose }: AttemptAnswerPanelPro
                     </p>
                   </div>
                   <span
-                    className={`shrink-0 border px-1.5 py-0.5 font-mono text-[10px] ${
+                    className={`shrink-0 border px-1.5 py-0.5 text-[11px] ${
                       isCorrect ? "border-good bg-good/10 text-good" : "border-warn bg-warn/10 text-warn"
                     }`}
                   >

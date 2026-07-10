@@ -30,7 +30,7 @@ export function TodoAddForm({ onCreate }: Props) {
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={t("todos.placeholder")}
-        className="flex-1 px-3 py-2 text-sm bg-ink-200 border border-border-hi text-txt-1 placeholder:text-txt-4 focus:outline-none focus:border-primary-400 transition-colors"
+        className="rounded-sm flex-1 px-3 py-2 text-sm bg-ink-200 border border-border-hi text-txt-1 placeholder:text-txt-4 focus:outline-none focus:border-primary-400 transition-colors"
       />
       <Button
         variant="primary"

@@ -112,10 +112,10 @@ export default function AdminFacultiesPage() {
 
         <section>
           <SectionHeader num="00" title={t("faculties.sectionUniversity")} />
-          <div className="border border-border bg-ink-200 px-4 py-3 flex items-center gap-4">
+          <div className="rounded-lg border border-border bg-ink-200 px-4 py-3 flex items-center gap-4">
             <label className="text-[11px] font-semibold text-txt-4 shrink-0">{t("faculties.universityLabel")}</label>
             <select
-              className="flex-1 max-w-xs px-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
+              className="rounded-sm flex-1 max-w-xs px-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
               value={selectedUnivId ?? ""}
               onChange={(e) => { setSelectedUnivId(e.target.value ? Number(e.target.value) : null); setPanel(null); }}
             >
@@ -139,7 +139,7 @@ export default function AdminFacultiesPage() {
                 </thead>
                 <tbody>
                   {isLoading ? <FacultySkeletonRows cols={5} /> : faculties.length === 0 ? (
-                    <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("faculties.empty")}</td></tr>
+                    <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm">{t("faculties.empty")}</td></tr>
                   ) : faculties.map((f) => (
                     <FacultyRow
                       key={f.id} f={f}

@@ -14,7 +14,7 @@ export const KpiCard = memo(function KpiCard({ label, value, sub, color, delay =
     <div className="card card-hover py-5 text-center [animation:var(--animate-count-up)]" style={{ animationDelay: `${delay}ms` }}>
       <p className={`text-3xl font-bold ${color}`}>{value}</p>
       {sub && <p className="text-xs mt-0.5">{sub}</p>}
-      <p className="text-xs text-txt-1 mt-2 uppercase tracking-wider font-medium">{label}</p>
+      <p className="text-xs text-txt-1 mt-2 font-medium">{label}</p>
     </div>
   );
 });

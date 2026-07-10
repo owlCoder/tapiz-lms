@@ -24,7 +24,7 @@ export function AtRiskTab({ scopedAtRisk, activeSessionType }: AtRiskTabProps) {
 
   return (
     <div>
-      <p className="mb-2 text-xs font-semibold tracking-wider text-txt-2 uppercase">
+      <p className="mb-2 text-xs font-semibold text-txt-2">
         {t("reportCard.atRiskTitle")}
         {activeSessionType && (
           <span className="ml-1 text-txt-3 normal-case font-normal">
@@ -36,13 +36,13 @@ export function AtRiskTab({ scopedAtRisk, activeSessionType }: AtRiskTabProps) {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-border bg-ink-100">
-              <th className="px-4 py-2.5 text-left text-xs font-semibold tracking-wider text-txt-3 uppercase">
+              <th className="px-4 py-2.5 text-left text-xs font-semibold text-txt-3">
                 {t("reportCard.colStudent")}
               </th>
-              <th className="px-3 py-2.5 text-center text-xs font-semibold tracking-wider text-txt-3 uppercase">
+              <th className="px-3 py-2.5 text-center text-xs font-semibold text-txt-3">
                 {t("reportCard.colAttendance")}
               </th>
-              <th className="px-3 py-2.5 text-center text-xs font-semibold tracking-wider text-txt-3 uppercase">
+              <th className="px-3 py-2.5 text-center text-xs font-semibold text-txt-3">
                 {t("reportCard.colStatus")}
               </th>
             </tr>
@@ -58,7 +58,7 @@ export function AtRiskTab({ scopedAtRisk, activeSessionType }: AtRiskTabProps) {
                     <p className="text-sm font-medium text-txt-1">
                       {student.lastName} {student.firstName}
                     </p>
-                    <p className="font-mono text-xs text-txt-3">
+                    <p className="text-xs text-txt-3">
                       {student.smer} {student.indexNumber}/{student.enrollmentYear}
                     </p>
                   </td>

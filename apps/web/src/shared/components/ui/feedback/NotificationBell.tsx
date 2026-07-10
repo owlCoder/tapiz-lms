@@ -64,7 +64,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
         <Bell size={18} />
         {unreadCount > 0 && (
           <span
-            className="absolute font-mono font-bold flex items-center justify-center leading-none"
+            className="absolute font-bold flex items-center justify-center leading-none"
             style={{
               top: -5,
               right: -6,
@@ -106,7 +106,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
               </span>
               {unreadCount > 0 && (
                 <span
-                  className="text-[10px] font-mono font-bold px-1.5 py-0.5"
+                  className="text-[11px] font-bold px-1.5 py-0.5"
                   style={{
                     background: "rgba(255,165,0,0.12)",
                     border: "1px solid rgba(255,165,0,0.3)",
@@ -173,7 +173,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                       {n.message}
                     </p>
                     {n.subject && (
-                      <p className="text-[10px] font-mono mt-0.5" style={{ color: "var(--color-txt-4)" }}>
+                      <p className="text-[11px] mt-0.5" style={{ color: "var(--color-txt-4)" }}>
                         {n.subject.name}
                       </p>
                     )}

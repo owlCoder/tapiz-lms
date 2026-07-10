@@ -59,10 +59,10 @@
     "assistant": "Oktató",
     "super_admin": "Szuper adminisztrátor",
     "faculty_manager": "Menedzser",
-    "badge_student": "HALLGATÓ",
-    "badge_assistant": "TANÁRI KAR",
-    "badge_manager": "MENEDZSER",
-    "badge_super_admin": "SZUPER ADMIN"
+    "badge_student": "Hallgató",
+    "badge_assistant": "Tanári kar",
+    "badge_manager": "Menedzser",
+    "badge_super_admin": "Szuper admin"
   },
   "sidebar": {
     "logout": "Kijelentkezés",
@@ -106,16 +106,16 @@
     "generating": "Generálás...",
     "preparing": "Előkészítés...",
     "print": "Nyomtatás",
-    "encrypted": "TITKOSÍTVA · TLS 1.3",
+    "encrypted": "Titkosítva · TLS 1.3",
     "backToLogin": "Vissza a bejelentkezéshez",
     "backTo": "← Vissza",
     "understand": "Értettem",
     "new": "ÚJ",
-    "beta": "STABIL",
-    "operational": "MŰKÖDŐKÉPES",
+    "beta": "Stabil",
+    "operational": "Működőképes",
     "version": "v{{version}} · nyilvános",
-    "build": "TAPIZ LMS · VERZIÓ {{version}}",
-    "copyright": "© {{year}} TAPIZ LABS · MINDEN JOG FENNTARTVA",
+    "build": "Tapiz LMS · verzió {{version}}",
+    "copyright": "© {{Year}} tapiz labs · minden jog fenntartva",
     "clearSearch": "Keresés törlése",
     "backToTop": "Vissza a tetejére",
     "active": "Aktív",
@@ -158,12 +158,12 @@
     "noResults": "Nincs találat",
     "typeToSearch": "Írjon a kereséshez",
     "recent": "Legutóbbi",
-    "suggested": "AJÁNLOTT",
+    "suggested": "Ajánlott",
     "navigate": "navigálás",
     "select": "kiválasztás"
   },
   "institutionSetup": {
-    "badge": "TAPIZ LMS · BEÁLLÍTÁSOK",
+    "badge": "Tapiz LMS · beállítások",
     "title": "Fiók összekapcsolása intézménnyel",
     "description": "A fiókja még nincs összekapcsolva egyetemmel és karral. Ez szükséges az adatok helyes megjelenítéséhez.",
     "universityLabel": "Egyetem",
@@ -364,5 +364,9 @@
     "ATTENDANCES_BULK_ADDED_withDuplicates": "{{added}} jelenlét hozzáadva, {{duplicates}} már rögzítve volt.",
     "STUDENTS_BULK_ENROLLED": "{{enrolled}} hallgató beiratkozva.",
     "STUDENTS_BULK_ENROLLED_withDuplicates": "{{enrolled}} hallgató beiratkozva, {{duplicates}} már beiratkozott."
+  },
+  "a11y": {
+    "legalNavigation": "Jogi navigáció",
+    "toggleTheme": "Téma váltása"
   }
 }

@@ -31,13 +31,13 @@ function DrawerSystemStatus() {
   const sysPct = health?.system.memory_usage_percent ?? 0;
 
   const cell = (icon: React.ReactNode, label: string, value: React.ReactNode, sub?: string) => (
-    <div className="bg-ink-200 border border-border-hi py-1.5 px-3">
+    <div className="rounded-sm bg-ink-200 border border-border-hi py-1.5 px-3">
       <div className="flex items-center gap-1.5 mb-2">
         <span className="text-primary-300">{icon}</span>
         <span className="text-[11px] font-semibold text-txt-3">{label}</span>
       </div>
-      <div className="font-mono text-[13px] font-semibold text-txt-1 leading-snug">{value}</div>
-      {sub && <div className="font-mono text-[10px] text-txt-4 mt-1 leading-snug">{sub}</div>}
+      <div className="text-[13px] font-semibold text-txt-1 leading-snug">{value}</div>
+      {sub && <div className="text-[11px] text-txt-4 mt-1 leading-snug">{sub}</div>}
     </div>
   );
 
@@ -48,7 +48,7 @@ function DrawerSystemStatus() {
           <Skeleton className="h-9 w-full" />
           <div className="grid grid-cols-2 gap-px bg-border">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="bg-ink-200 border border-border-hi py-1.5 px-3">
+              <div key={i} className="rounded-sm bg-ink-200 border border-border-hi py-1.5 px-3">
                 <Skeleton className="h-2.5 w-20 mb-2" />
                 <Skeleton className="h-4 w-24 mb-1.5" />
                 <Skeleton className="h-2 w-16" />
@@ -62,11 +62,11 @@ function DrawerSystemStatus() {
             {ok && !isError
               ? <CheckCircle size={13} className="text-good shrink-0" />
               : <Info size={13} className="text-warn shrink-0" />}
-            <span className={`font-mono text-[11px] font-semibold ${ok && !isError ? "text-good" : "text-warn"}`}>
+            <span className={`text-[12px] font-semibold ${ok && !isError ? "text-good" : "text-warn"}`}>
               {isError || !health ? t("adminDrawer.serverUnavailable") : ok ? t("adminDrawer.allSystemsOk") : t("adminDrawer.issuesPresent")}
             </span>
             {(isError || !health) && (
-              <button onClick={refetch} className="ml-auto font-mono text-[10px] text-primary-300 hover:underline">{t("adminDrawer.retry")}</button>
+              <button onClick={refetch} className="ml-auto text-[11px] text-primary-300 hover:underline">{t("adminDrawer.retry")}</button>
             )}
           </div>
 
@@ -145,7 +145,7 @@ function DrawerMaintenance({ userId }: { userId: number }) {
           <div className="font-display text-[17px] font-semibold text-txt-1 leading-tight">
             {isActive ? t("shared.maintenanceActive") : t("shared.maintenanceInactive")}
           </div>
-          <p className="font-mono text-[11px] text-txt-3 leading-relaxed mt-1.5">
+          <p className="text-[12px] text-txt-3 leading-relaxed mt-1.5">
             {isActive
               ? t("adminDrawer.maintenanceActiveDesc")
               : <>{t("adminDrawer.maintenanceInactiveDescPre")} {t("adminDrawer.maintenanceInactiveDescPage")}.</>}
@@ -157,7 +157,7 @@ function DrawerMaintenance({ userId }: { userId: number }) {
         <>
           <div className="flex items-center gap-2.5 px-3 py-2.5 border border-warn/35 bg-warn/8">
             <Clock size={13} className="text-warn shrink-0" />
-            <span className="font-mono text-[13px] font-semibold text-warn">
+            <span className="text-[13px] font-semibold text-warn">
               {t("adminDrawer.remaining")}: {pad(remM)}:{pad(remS)}
             </span>
           </div>
@@ -167,9 +167,9 @@ function DrawerMaintenance({ userId }: { userId: number }) {
         </>
       ) : confirm ? (
         <>
-          <div className="bg-ink-300 border border-border-hi p-3 flex gap-2.5">
+          <div className="rounded-lg bg-ink-300 border border-border-hi p-3 flex gap-2.5">
             <div className="w-0.5 self-stretch bg-warn shrink-0" />
-            <p className="font-mono text-[11px] text-txt-2 leading-relaxed">
+            <p className="text-[12px] text-txt-2 leading-relaxed">
               {t("adminDrawer.confirmDuration")}{" "}
               <span className="text-warn font-semibold">{t("adminDrawer.confirmMinutes", { count: duration })}</span>. {t("adminDrawer.confirmLogoutWarning")}
             </p>
@@ -188,7 +188,7 @@ function DrawerMaintenance({ userId }: { userId: number }) {
           <div className="flex flex-col gap-2">
             <div className="flex justify-between items-center">
               <span className="text-[11px] font-semibold text-txt-3">{t("adminDrawer.durationLabel")}</span>
-              <span className="font-mono text-[13px] font-semibold text-primary-300">{t("adminDrawer.durationValue", { count: duration })}</span>
+              <span className="text-[13px] font-semibold text-primary-300">{t("adminDrawer.durationValue", { count: duration })}</span>
             </div>
             <input
               type="range" min={1} max={60} value={duration}
@@ -196,8 +196,8 @@ function DrawerMaintenance({ userId }: { userId: number }) {
               className="w-full h-0.5 cursor-pointer accent-primary-300"
             />
             <div className="flex justify-between">
-              <span className="font-mono text-[9px] text-txt-4">{t("adminDrawer.durationMin")}</span>
-              <span className="font-mono text-[9px] text-txt-4">{t("adminDrawer.durationMax")}</span>
+              <span className="text-[10px] text-txt-4">{t("adminDrawer.durationMin")}</span>
+              <span className="text-[10px] text-txt-4">{t("adminDrawer.durationMax")}</span>
             </div>
           </div>
           <button onClick={() => setConfirm(true)} className="btn-primary w-full justify-center gap-2 py-3">
@@ -228,7 +228,7 @@ export function AdminDrawer({ open, onClose, userId }: AdminDrawerProps) {
   return (
     <>
       <div className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      <aside className="fixed top-0 right-0 z-50 h-full w-full lg:w-130 bg-ink-100 border-l border-border flex flex-col">
+      <aside className="fixed top-0 right-0 z-50 h-full w-full lg:w-130 rounded-l-2xl max-lg:rounded-none bg-ink-100 border-l border-border flex flex-col">
         <header className="flex items-start justify-between px-5 py-4 border-b border-border shrink-0">
           <div>
             <div className="text-[11px] font-semibold text-txt-3 mb-0.5">{t("adminDrawer.header")}</div>
@@ -236,7 +236,7 @@ export function AdminDrawer({ open, onClose, userId }: AdminDrawerProps) {
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center text-txt-3 hover:text-txt-1 hover:bg-ink-300 border border-border transition-colors mt-0.5 shrink-0"
+            className="rounded-lg w-8 h-8 flex items-center justify-center text-txt-3 hover:text-txt-1 hover:bg-ink-300 border border-border transition-colors mt-0.5 shrink-0"
           >
             <X size={14} />
           </button>

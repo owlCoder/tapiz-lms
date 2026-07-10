@@ -77,19 +77,19 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                 <p className="text-lg font-bold text-primary-700">
                   {isNaN(avg) ? "0" : formatNumber(avg)}
                 </p>
-                <p className="text-[10px] text-txt-3 uppercase tracking-wide">
+                <p className="text-[11px] font-semibold text-txt-3">
                   {t("stats.avg")}
                 </p>
               </div>
               <div className="text-center p-2 bg-ink-100 rounded-lg">
                 <p className="text-lg font-bold" style={{ color: "var(--color-good)" }}>{formatNumber(max)}</p>
-                <p className="text-[10px] text-txt-3 uppercase tracking-wide">
+                <p className="text-[11px] font-semibold text-txt-3">
                   {t("stats.max")}
                 </p>
               </div>
               <div className="text-center p-2 bg-ink-100 rounded-lg">
                 <p className="text-lg font-bold" style={{ color: "var(--color-warn)" }}>{formatNumber(min)}</p>
-                <p className="text-[10px] text-txt-3 uppercase tracking-wide">
+                <p className="text-[11px] font-semibold text-txt-3">
                   {t("stats.min")}
                 </p>
               </div>
@@ -98,7 +98,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                   <p className="text-lg font-bold text-sky-600">
                     {pass}/{vals.length}
                   </p>
-                  <p className="text-[10px] text-txt-3 uppercase tracking-wide">
+                  <p className="text-[11px] font-semibold text-txt-3">
                     {t("stats.passed", { threshold: formatNumber(passThreshold!) })}
                   </p>
                 </div>
@@ -121,7 +121,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
             )}
             {col.maxPoints != null && (
               <div>
-                <p className="text-[10px] text-txt-4 uppercase tracking-wide font-mono font-semibold mb-3">
+                <p className="text-[11px] text-txt-4 font-semibold mb-3">
                   {t("stats.distribution")}
                 </p>
                 <div className="flex items-end gap-2 h-20">

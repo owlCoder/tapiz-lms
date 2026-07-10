@@ -162,7 +162,12 @@
     "colAdded": "Colonne {{name}} ajoutée",
     "colRemoved": "Colonne {{name}} supprimée",
     "rowAdded": "Ajouté",
-    "rowRemoved": "Supprimé"
+    "rowRemoved": "Supprimé",
+    "legendAdded": "Ajouté",
+    "legendChanged": "Modifié",
+    "legendRemoved": "Supprimé",
+    "legendUnchanged": "Inchangé",
+    "tableSummary": "Vue diff tabulaire • {{rows}} lignes, {{cols}} colonnes"
   },
   "versionTable": {
     "colName": "Nom",
@@ -270,5 +275,17 @@
     "range1": "25–50%",
     "range2": "50–75%",
     "range3": "75–100%"
+  },
+  "formula": {
+    "clickColumnHint": "Cliquez sur une colonne pour l'ajouter à la formule :",
+    "exampleGrades": "notes",
+    "exampleSum": "addition",
+    "exampleSumFn": "pareil, somme",
+    "insertColumnTitle": "Insérer col{{id}} ({{name}})",
+    "label": "Formule",
+    "operatorsLabel": "Opérateurs :",
+    "placeholder": "ex. col7 + col8 ou IF(col7<>\"\", col7, \"\")",
+    "syntaxExamples": "Exemples de syntaxe ?",
+    "validFormula": "La formule est valide"
   }
 }

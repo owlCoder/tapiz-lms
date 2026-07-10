@@ -6,7 +6,7 @@ import type { MailboxSendPayload } from "@tapizlabs/sdk/mailbox";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { useSendMail } from "../hooks/useMailbox";
 
-const labelCls = "mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3";
+const labelCls = "mb-1.5 block text-xs font-semibold text-txt-3";
 
 export interface ComposeState {
   accountId: number;

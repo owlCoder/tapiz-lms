@@ -66,7 +66,7 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={handleKeyDown}
-                className="min-w-0 flex-1 border border-primary-300 bg-ink-300 px-2 py-1 text-sm text-txt-1 outline-none"
+                className="min-w-0 flex-1 rounded-sm border border-primary-300 bg-ink-300 px-2 py-1 text-sm text-txt-1 outline-none"
               />
               <Button variant="primary" size="sm" icon={<Check size={10} />} onClick={commitEdit} />
               <Button variant="ghost" size="sm" icon={<X size={10} />} onClick={cancelEdit} />

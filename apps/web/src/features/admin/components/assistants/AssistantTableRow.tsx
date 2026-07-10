@@ -46,11 +46,11 @@ export function AssistantTableRow({ a, allFaculties, allUniversities, onInst, on
   const instInfo = facultyLabel || univLabel ? (
     <div className="flex flex-col gap-0.5">
       {facultyLabel && <span className="text-[11px] font-semibold text-txt-2">{facultyLabel}</span>}
-      {a.departmentName && <span className="font-mono text-[9px] text-txt-4 truncate max-w-35" title={a.departmentName}>{a.departmentName}</span>}
-      {a.chairName && <span className="font-mono text-[9px] text-primary-300 truncate max-w-35" title={a.chairName}>{a.chairName}</span>}
-      {univLabel && !a.departmentName && <span className="font-mono text-[9px] text-txt-4">{univLabel}</span>}
+      {a.departmentName && <span className="text-[10px] text-txt-4 truncate max-w-35" title={a.departmentName}>{a.departmentName}</span>}
+      {a.chairName && <span className="text-[10px] text-primary-300 truncate max-w-35" title={a.chairName}>{a.chairName}</span>}
+      {univLabel && !a.departmentName && <span className="text-[10px] text-txt-4">{univLabel}</span>}
     </div>
-  ) : <span className="font-mono text-[10px] text-txt-4">—</span>;
+  ) : <span className="text-[11px] text-txt-4">—</span>;
 
   const actions = (
     <div className="flex gap-1.5 flex-wrap">
@@ -69,7 +69,7 @@ export function AssistantTableRow({ a, allFaculties, allUniversities, onInst, on
     <>
       <tr className="hidden md:table-row border-t border-border transition-colors hover:bg-ink-300/50">
         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{a.firstName} {a.lastName}</td>
-        <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{a.email}</td>
+        <td className="px-4 py-3 text-txt-3 text-[12px]">{a.email}</td>
         <td className="px-4 py-3">{instInfo}</td>
         <td className="px-4 py-3"><StatusBadge active={a.isActive} /></td>
         <td className="px-4 py-3">{actions}</td>
@@ -79,7 +79,7 @@ export function AssistantTableRow({ a, allFaculties, allUniversities, onInst, on
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="font-semibold text-txt-1 text-[13px]">{a.firstName} {a.lastName}</p>
-              <p className="font-mono text-[11px] text-txt-3 truncate">{a.email}</p>
+              <p className="text-[12px] text-txt-3 truncate">{a.email}</p>
               <div className="mt-0.5">{instInfo}</div>
             </div>
             <StatusBadge active={a.isActive} />

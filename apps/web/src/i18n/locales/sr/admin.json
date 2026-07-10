@@ -5,14 +5,14 @@
     "toggleOpen": "Novi univerzitet",
     "toggleClose": "Zatvori",
     "info": "Pregled svih univerziteta sa upravljanjem podacima, planovima i licencama.",
-    "section": "LISTA UNIVERZITETA",
+    "section": "Lista univerziteta",
     "columns": {
-      "name": "NAZIV",
-      "short": "KRATKO",
-      "city": "GRAD",
-      "plan": "PLAN",
-      "license": "LICENCA",
-      "actions": "AKCIJE"
+      "name": "Naziv",
+      "short": "Kratko",
+      "city": "Grad",
+      "plan": "Plan",
+      "license": "Licenca",
+      "actions": "Akcije"
     },
     "empty": "Nema univerziteta",
     "confirm": {
@@ -86,24 +86,24 @@
       "enrollmentWarn": "Ova akcija briše prethodne podatke o upisu studenta."
     },
     "forms": {
-      "newUniversity": "NOVI UNIVERZITET",
-      "newFaculty": "NOVI FAKULTET",
-      "newManager": "NOVI MENADŽER FAKULTETA"
+      "newUniversity": "Novi univerzitet",
+      "newFaculty": "Novi fakultet",
+      "newManager": "Novi menadžer fakulteta"
     }
   },
   "assistants": {
     "title": "Asistenti",
     "subtitle": "Institucionalna veza i aktivacija · {{count}} član/ova nastavnog osoblja",
-    "section": "LISTA ASISTENATA",
+    "section": "Lista asistenata",
     "empty": "Nema asistenata",
     "info": "Pregled svih asistenata sa mogućnošću pretrage, izmene institucije i aktivacije naloga. Plan se nasleđuje od fakulteta.",
     "searchPlaceholder": "Pretraga po imenu ili e-mail-u...",
     "columns": {
-      "name": "IME I PREZIME",
-      "email": "E-MAIL",
-      "institution": "INSTITUCIJA",
-      "status": "STATUS",
-      "actions": "AKCIJE"
+      "name": "Ime i prezime",
+      "email": "E-mail",
+      "institution": "Institucija",
+      "status": "Status",
+      "actions": "Akcije"
     },
     "confirm": {
       "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
@@ -121,19 +121,19 @@
     "title": "Fakulteti",
     "subtitleSelected": "{{count}} fakulteta · {{name}}",
     "subtitleEmpty": "Odaberi univerzitet za prikaz fakulteta",
-    "sectionUniversity": "ODABIR UNIVERZITETA",
-    "section": "LISTA FAKULTETA",
+    "sectionUniversity": "Odabir univerziteta",
+    "section": "Lista fakulteta",
     "universityLabel": "Univerzitet",
     "empty": "Nema fakulteta",
     "toggleOpen": "Novi fakultet",
     "toggleClose": "Zatvori",
     "info": "Upravljanje fakultetima po univerzitetima — izmena podataka, planova i licenci.",
     "columns": {
-      "name": "NAZIV",
-      "short": "KRATKO",
-      "plan": "PLAN",
-      "license": "LICENCA",
-      "actions": "AKCIJE"
+      "name": "Naziv",
+      "short": "Kratko",
+      "plan": "Plan",
+      "license": "Licenca",
+      "actions": "Akcije"
     },
     "confirm": {
       "deleteTitle": "Obrisati \"{{name}}\"?",
@@ -156,18 +156,18 @@
   "departments": {
     "title": "Departmani i katedre",
     "subtitle": "Hijerarhija organizacionih jedinica",
-    "sectionContext": "ODABIR KONTEKSTA",
-    "sectionDepts": "DEPARTMANI",
-    "sectionChairs": "KATEDRE",
-    "sectionSelectDept": "ODABERITE DEPARTMAN",
+    "sectionContext": "Odabir konteksta",
+    "sectionDepts": "Departmani",
+    "sectionChairs": "Katedre",
+    "sectionSelectDept": "Odaberite departman",
     "universityLabel": "Univerzitet",
     "facultyLabel": "Fakultet",
     "newDept": "Novi departman",
     "newChair": "Nova katedra",
-    "formNewDept": "NOVI DEPARTMAN",
-    "formNewChair": "NOVA KATEDRA",
-    "formEditDept": "IZMENA — {{name}}",
-    "formEditChair": "IZMENA — {{name}}",
+    "formNewDept": "Novi departman",
+    "formNewChair": "Nova katedra",
+    "formEditDept": "Izmena — {{name}}",
+    "formEditChair": "Izmena — {{name}}",
     "emptyDepts": "Nema departmana",
     "emptyChairs": "Kliknite na departman za prikaz katedri",
     "emptyChairsNone": "Nema katedri",
@@ -184,17 +184,17 @@
   "students": {
     "title": "Studenti",
     "subtitle": "Aktivacija i fakultet · {{count}} studenata",
-    "section": "LISTA STUDENATA",
+    "section": "Lista studenata",
     "empty": "Nema studenata",
     "info": "Pregled svih registrovanih studenata sa mogućnošću pretrage, izmene podataka i promene statusa naloga.",
     "searchPlaceholder": "Pretraga po imenu, e-mail-u ili broju indeksa...",
     "columns": {
-      "name": "IME I PREZIME",
-      "email": "E-MAIL",
-      "index": "INDEKS",
-      "status": "STATUS",
-      "institution": "INSTITUCIJA",
-      "actions": "AKCIJE"
+      "name": "Ime i prezime",
+      "email": "E-mail",
+      "index": "Indeks",
+      "status": "Status",
+      "institution": "Institucija",
+      "actions": "Akcije"
     },
     "confirm": {
       "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
@@ -208,17 +208,17 @@
   "facultyManagers": {
     "title": "Menadžeri fakulteta",
     "subtitle": "Upravljanje pristupom po fakultetima · {{count}} menadžera",
-    "section": "LISTA MENADŽERA",
+    "section": "Lista menadžera",
     "empty": "Nema menadžera",
     "toggleOpen": "Novi menadžer",
     "toggleClose": "Zatvori",
     "info": "Pregled i upravljanje menadžerima fakulteta — kreiranje naloga, izmena podataka i kontrola pristupa.",
     "columns": {
       "name": "IME",
-      "email": "E-MAIL",
-      "institution": "INSTITUCIJA",
-      "status": "STATUS",
-      "actions": "AKCIJE"
+      "email": "E-mail",
+      "institution": "Institucija",
+      "status": "Status",
+      "actions": "Akcije"
     },
     "confirm": {
       "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
@@ -328,18 +328,18 @@
     "title": "Licence",
     "subtitle": "Izdavanje, slanje i upravljanje digitalnim licencnim ključevima · {{count}} zapisa",
     "info": "Upravljajte izdavanjem, slanjem i životnim ciklusom licenci na jednom mestu. Plan se izvodi iz aktivne licence, ne menja se ručno.",
-    "issueSection": "NOVA LICENCA",
-    "listSection": "LISTA LICENCI",
+    "issueSection": "Nova licenca",
+    "listSection": "Lista licenci",
     "searchPlaceholder": "Filtriraj po statusu, planu, e-mail-u ili ključu...",
     "empty": "Nema licenci",
     "columns": {
-      "key": "KLJUČ",
-      "plan": "PLAN",
-      "status": "STATUS",
-      "recipient": "PRIMALAC",
-      "binding": "VEZIVANJE",
-      "expires": "ISTEK",
-      "actions": "AKCIJE"
+      "key": "Ključ",
+      "plan": "Plan",
+      "status": "Status",
+      "recipient": "Primalac",
+      "binding": "Vezivanje",
+      "expires": "Istek",
+      "actions": "Akcije"
     },
     "form": {
       "plan": "Plan",
@@ -387,7 +387,7 @@
   },
   "fm": {
     "assistantForm": {
-      "sectionTitle": "NOVI ASISTENT",
+      "sectionTitle": "Novi asistent",
       "firstName": "Ime",
       "lastName": "Prezime",
       "email": "E-mail",
@@ -402,15 +402,15 @@
     "assistants": {
       "title": "Asistenti fakulteta",
       "subtitle": "Nastavno osoblje · {{count}} asistenata",
-      "section": "LISTA ASISTENATA",
+      "section": "Lista asistenata",
       "info": "Pregled i upravljanje asistentima — kreiranje naloga, izmena podataka i kontrola pristupa.",
       "toggleOpen": "Novi asistent",
       "toggleClose": "Zatvori",
       "columns": {
-        "name": "IME I PREZIME",
-        "email": "E-MAIL",
-        "status": "STATUS",
-        "actions": "AKCIJE"
+        "name": "Ime i prezime",
+        "email": "E-mail",
+        "status": "Status",
+        "actions": "Akcije"
       },
       "confirm": {
         "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
@@ -429,11 +429,11 @@
       "subtitle": "Pregled i aktivacija · {{count}} studenata",
       "info": "Pregled svih studenata fakulteta sa mogućnošću pretrage i promene statusa naloga.",
       "columns": {
-        "name": "IME I PREZIME",
-        "email": "E-MAIL",
-        "major": "SMER / INDEKS",
-        "status": "STATUS",
-        "actions": "AKCIJE"
+        "name": "Ime i prezime",
+        "email": "E-mail",
+        "major": "Smer / indeks",
+        "status": "Status",
+        "actions": "Akcije"
       },
       "pending": {
         "tab": "Na čekanju",
@@ -488,9 +488,9 @@
     "departments": {
       "info": "Upravljanje departmanima i katedrama — kreiranje, pregled i brisanje organizacionih jedinica fakulteta.",
       "columns": {
-        "name": "NAZIV",
-        "short": "KRATKO IME",
-        "actions": "AKCIJE"
+        "name": "Naziv",
+        "short": "Kratko ime",
+        "actions": "Akcije"
       },
       "toggleOpenDept": "Novi departman",
       "toggleCloseDept": "Zatvori",
@@ -518,7 +518,7 @@
       "toggleClose": "Zatvori",
       "info": "Dodajte i upravljajte smerovima. Deaktivacija smera onemogućava odabir pri registraciji — postojeći studenti ostaju nepromenjeni.",
       "newTitle": "Novi smer",
-      "section": "LISTA SMEROVA",
+      "section": "Lista smerova",
       "empty": "Nema definisanih smerova",
       "fields": {
         "name": "Naziv smera",
@@ -528,12 +528,12 @@
         "optional": "(opciono)"
       },
       "columns": {
-        "short": "ŠIFRA",
-        "name": "NAZIV",
-        "fullName": "PUNI NAZIV",
-        "english": "ENGLESKI",
-        "status": "STATUS",
-        "actions": "AKCIJE"
+        "short": "Šifra",
+        "name": "Naziv",
+        "fullName": "Puni naziv",
+        "english": "Engleski",
+        "status": "Status",
+        "actions": "Akcije"
       },
       "confirm": {
         "deactivateTitle": "Deaktivirati \"{{name}}\"?",
@@ -606,11 +606,11 @@
     "subtitle": "Upravljanje planovima pretplate i funkcionalnostima",
     "info": "Ovde možete da menjate naziv plana i koje funkcionalnosti sadrži. Promene se odmah primenjuju na sve korisnike tog plana.",
     "columns": {
-      "name": "NAZIV",
-      "label": "NAZIV (PRIKAZ)",
-      "features": "FUNKCIONALNOSTI",
-      "maxSubjects": "MAKS PREDMETA",
-      "actions": "AKCIJE"
+      "name": "Naziv",
+      "label": "Naziv (prikaz)",
+      "features": "Funkcionalnosti",
+      "maxSubjects": "Maks predmeta",
+      "actions": "Akcije"
     },
     "unlimited": "Neograničeno",
     "editTitle": "Izmeni plan",

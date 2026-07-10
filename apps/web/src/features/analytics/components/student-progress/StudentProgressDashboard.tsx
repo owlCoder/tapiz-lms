@@ -31,7 +31,7 @@ function Panel({ icon, title, subtitle, children }: PanelProps) {
   return (
     <div className="card">
       <div className="flex items-center gap-3 mb-5">
-        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+        <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
           {icon}
         </div>
         <div>

@@ -12,21 +12,21 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
   return (
     <>
       <div>
-        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+        <label className="mb-1.5 block text-xs font-semibold text-txt-3">
           {t("quiz.titleLabel")}
         </label>
         <input
           autoFocus
           value={form.title}
           onChange={(event) => setForm((currentForm) => ({ ...currentForm, title: event.target.value }))}
-          className="w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
+          className="rounded-sm w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
           placeholder={t("quiz.titlePlaceholder")}
         />
       </div>
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+          <label className="mb-1.5 block text-xs font-semibold text-txt-3">
             {t("quiz.opensAt")} <span className="text-danger">*</span>
           </label>
           <input
@@ -39,7 +39,7 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+          <label className="mb-1.5 block text-xs font-semibold text-txt-3">
             {t("quiz.closesAt")} <span className="text-danger">*</span>
           </label>
           <input
@@ -55,7 +55,7 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
 
       <div className="grid grid-cols-3 gap-3">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+          <label className="mb-1.5 block text-xs font-semibold text-txt-3">
             {t("quiz.durationLabel")}
           </label>
           <input
@@ -66,11 +66,11 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
               setForm((currentForm) => ({ ...currentForm, durationMinutes: event.target.value }))
             }
             placeholder={t("quiz.durationPlaceholder")}
-            className="w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
+            className="rounded-sm w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+          <label className="mb-1.5 block text-xs font-semibold text-txt-3">
             {t("quiz.maxAttemptsLabel")}
           </label>
           <input
@@ -80,11 +80,11 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
             onChange={(event) =>
               setForm((currentForm) => ({ ...currentForm, maxAttempts: event.target.value }))
             }
-            className="w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
+            className="rounded-sm w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+          <label className="mb-1.5 block text-xs font-semibold text-txt-3">
             {t("quiz.penaltyLabelShort")}{" "}
             <span className="ml-1 normal-case font-normal text-txt-4">(%)</span>
           </label>
@@ -98,14 +98,14 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
               setForm((currentForm) => ({ ...currentForm, penaltyPercent: event.target.value }))
             }
             placeholder={t("quiz.penaltyPlaceholder")}
-            className="w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
+            className="rounded-sm w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
           />
         </div>
       </div>
 
       {/* Opcije kviza */}
       <div className="flex flex-col gap-3 rounded-xl border border-border bg-ink-300/40 p-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-txt-3">{t("quiz.optionsSection")}</p>
+        <p className="text-xs font-semibold text-txt-3">{t("quiz.optionsSection")}</p>
 
         <div className="flex flex-wrap gap-x-5 gap-y-2.5">
           <Checkbox
@@ -132,7 +132,7 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
         </div>
 
         <div className="space-y-2 pt-1">
-          <label className="block text-xs font-semibold uppercase tracking-wide text-txt-3">
+          <label className="block text-xs font-semibold text-txt-3">
             {t("quiz.resultsVisible")}
           </label>
           <div className="flex flex-wrap gap-2">

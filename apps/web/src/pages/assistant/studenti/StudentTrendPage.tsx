@@ -109,9 +109,9 @@ export default function StudentTrendPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
               <div className="lg:col-span-1">
-                <div className="border border-border bg-ink-200 sticky top-6">
+                <div className="rounded-lg border border-border bg-ink-200 sticky top-6 overflow-hidden">
                   <div className="border-b border-border px-4.5 py-3.5 flex items-center gap-2.5">
-                    <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+                    <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
                       <User size={16} />
                     </div>
                     <div>
@@ -129,7 +129,7 @@ export default function StudentTrendPage() {
                         <input
                           type="text"
                           placeholder={t("trendPage.searchPlaceholder")}
-                          className="w-full pl-8 pr-8 py-1.5 bg-ink-300 border border-border text-xs text-txt-1 placeholder:text-txt-4 focus:outline-none focus:border-primary-400"
+                          className="w-full rounded-sm pl-8 pr-8 py-1.5 bg-ink-300 border border-border text-xs text-txt-1 placeholder:text-txt-4 focus:outline-none focus:border-primary-400"
                           value={search}
                           onChange={(e) => handleSearchChange(e.target.value)}
                         />
@@ -194,14 +194,14 @@ export default function StudentTrendPage() {
                     />
 
                     {selectedStudent && (
-                      <div className="border border-border bg-ink-300 p-3">
+                      <div className="rounded-md border border-border bg-ink-300 p-3">
                         <div className="flex items-center gap-2.5">
                           <UserInitialsAvatar firstName={selectedStudent.firstName} lastName={selectedStudent.lastName} size="md" />
                           <div className="min-w-0">
                             <div className="font-display text-sm font-semibold text-txt-1 truncate">
                               {selectedStudent.firstName} {selectedStudent.lastName}
                             </div>
-                            <div className="font-mono text-[10px] text-primary-300 mt-0.5">
+                            <div className="text-[11px] font-medium text-primary-300 mt-0.5">
                               {selectedStudent.smer} {selectedStudent.indexNumber}/{selectedStudent.enrollmentYear}
                             </div>
                             <div className="text-txt-4 truncate text-xs">{selectedStudent.email}</div>
@@ -219,23 +219,23 @@ export default function StudentTrendPage() {
 
               <div className="lg:col-span-2">
                 {!selectedStudent && !loadingStudents && (
-                  <div className="border border-border bg-ink-200 flex flex-col items-center justify-center py-16 text-txt-4">
-                    <User size={36} className="mb-3 opacity-30" />
+                  <div className="rounded-lg border border-border bg-ink-200 flex flex-col items-center justify-center py-16 text-txt-4">
+                    <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-tint-lavender text-primary-300"><User size={22} /></span>
                     <p className="text-sm text-txt-3">{t("trendPage.selectStudent")}</p>
                     <p className="kicker mt-1 text-txt-4 text-center">{t("trendPage.selectStudentHint")}</p>
                   </div>
                 )}
 
                 {selectedStudent && loadingSubjects && (
-                  <div className="border border-border bg-ink-200 flex flex-col items-center justify-center py-12 text-txt-4">
-                    <div className="w-5 h-5 border-2 border-primary-400 border-t-transparent animate-spin mb-2" />
+                  <div className="rounded-lg border border-border bg-ink-200 flex flex-col items-center justify-center py-12 text-txt-4">
+                    <div className="w-5 h-5 rounded-full border-2 border-primary-400 border-t-transparent animate-spin mb-2" />
                     <span className="kicker text-txt-4">{t("trendPage.loadingSubjects")}</span>
                   </div>
                 )}
 
                 {selectedStudent && !loadingSubjects && subjects.length === 0 && (
-                  <div className="border border-border bg-ink-200 flex flex-col items-center justify-center py-12 text-txt-4">
-                    <Book size={28} className="mb-2 opacity-30" />
+                  <div className="rounded-lg border border-border bg-ink-200 flex flex-col items-center justify-center py-12 text-txt-4">
+                    <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-tint-lavender text-primary-300"><Book size={20} /></span>
                     <span className="text-sm text-txt-3">{t("trendPage.noSubjects")}</span>
                   </div>
                 )}

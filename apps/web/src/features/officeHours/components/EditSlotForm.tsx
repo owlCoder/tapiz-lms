@@ -17,7 +17,7 @@ interface EditSlotFormProps {
   onDone: (ok: boolean) => void;
 }
 
-const labelCls = "mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3";
+const labelCls = "mb-1.5 block text-xs font-semibold text-txt-3";
 const inputCls = "w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300";
 
 export function EditSlotForm({ slot, isOpen, onDone }: EditSlotFormProps) {

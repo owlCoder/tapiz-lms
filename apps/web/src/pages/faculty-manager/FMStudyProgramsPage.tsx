@@ -118,9 +118,9 @@ export default function FMStudyProgramsPage() {
               </thead>
               <tbody>
                 {isLoading ? (
-                  <tr><td colSpan={6} className="px-4 py-6 text-center text-txt-4 text-sm font-mono">{tc("common.loading")}</td></tr>
+                  <tr><td colSpan={6} className="px-4 py-6 text-center text-txt-4 text-sm">{tc("common.loading")}</td></tr>
                 ) : programs.length === 0 ? (
-                  <tr><td colSpan={6} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("fm.studyPrograms.empty")}</td></tr>
+                  <tr><td colSpan={6} className="px-4 py-10 text-center text-txt-4 text-sm">{t("fm.studyPrograms.empty")}</td></tr>
                 ) : programs.map((sp) => (
                   <tr key={sp.id} className="border-t border-border transition-colors hover:bg-ink-300/50">
                     <td className={`px-4 py-3 text-[11px] font-bold text-primary-300 ${!sp.isActive ? "opacity-50" : ""}`}>{sp.shortName}</td>

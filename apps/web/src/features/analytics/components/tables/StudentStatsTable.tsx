@@ -100,7 +100,7 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
         header: t("table.index"),
         sortable: true,
         cell: (row) => (
-          <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold font-mono">
+          <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold">
             {row.smer} {row.indexNumber}/{row.enrollmentYear}
           </span>
         ),
@@ -110,7 +110,7 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
         header: t("table.attendance"),
         sortable: true,
         cell: (row) => (
-          <span className="text-xs text-txt-2 font-mono">{row.count}/{totalSessions}</span>
+          <span className="text-xs text-txt-2">{row.count}/{totalSessions}</span>
         ),
       },
       {
@@ -122,7 +122,7 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
           const warn = row.status === "Rizik";
           const ratioColor = ok ? "var(--color-primary-700)" : warn ? "#d97706" : "#dc2626";
           return (
-            <span className="font-mono text-xs font-semibold" style={{ color: ratioColor }}>
+            <span className="text-xs font-semibold" style={{ color: ratioColor }}>
               {row.ratio}%
             </span>
           );
@@ -194,11 +194,11 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
                 <div className="grid grid-cols-3 gap-3 pt-2 text-xs">
                   <div>
                     <div className="text-txt-3">{t("table.attendance")}</div>
-                    <div className="font-mono text-txt-2">{row.count}/{totalSessions}</div>
+                    <div className="text-txt-2">{row.count}/{totalSessions}</div>
                   </div>
                   <div>
                     <div className="text-txt-3">{t("table.percentLabel")}</div>
-                    <div className="font-semibold font-mono" style={{ color: ratioColor }}>{row.ratio}%</div>
+                    <div className="font-semibold" style={{ color: ratioColor }}>{row.ratio}%</div>
                   </div>
                   <div>
                     <div className="text-txt-3">{t("table.status")}</div>

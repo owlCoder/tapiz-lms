@@ -112,7 +112,7 @@ export default function AdminUniversitiesPage() {
               </thead>
               <tbody>
                 {isLoading ? <UniversitySkeletonRows /> : universities.length === 0 ? (
-                  <tr><td colSpan={6} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("universities.empty")}</td></tr>
+                  <tr><td colSpan={6} className="px-4 py-10 text-center text-txt-4 text-sm">{t("universities.empty")}</td></tr>
                 ) : universities.map((u) => (
                   <UniversityRow
                     key={u.id} u={u}

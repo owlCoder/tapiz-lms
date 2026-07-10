@@ -43,7 +43,7 @@ export function AttemptAnswersPanel({ attempt }: AttemptAnswersPanelProps) {
                 </p>
               </div>
               <span
-                className={`shrink-0 border px-1.5 py-0.5 font-mono text-[10px] ${
+                className={`shrink-0 border px-1.5 py-0.5 text-[11px] ${
                   isCorrect ? "border-good bg-good/10 text-good" : "border-warn bg-warn/10 text-warn"
                 }`}
               >

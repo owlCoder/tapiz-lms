@@ -5,14 +5,14 @@
     "toggleOpen": "Nouvelle université",
     "toggleClose": "Fermer",
     "info": "Aperçu de toutes les universités avec données, gestion des plans et des licences.",
-    "section": "LISTE DES UNIVERSITÉS",
+    "section": "Liste des universités",
     "columns": {
       "name": "NOM",
-      "short": "ABRÉV.",
-      "city": "VILLE",
-      "plan": "PLAN",
-      "license": "LICENCE",
-      "actions": "ACTIONS"
+      "short": "Abrév.",
+      "city": "Ville",
+      "plan": "Plan",
+      "license": "Licence",
+      "actions": "Actions"
     },
     "empty": "Aucune université",
     "confirm": {
@@ -86,21 +86,21 @@
       "enrollmentWarn": "Cette action supprime les données d'inscription précédentes de l'étudiant."
     },
     "forms": {
-      "newUniversity": "NOUVELLE UNIVERSITÉ",
-      "newFaculty": "NOUVELLE FACULTÉ",
-      "newManager": "NOUVEAU RESPONSABLE DE FACULTÉ"
+      "newUniversity": "Nouvelle université",
+      "newFaculty": "Nouvelle faculté",
+      "newManager": "Nouveau responsable de faculté"
     }
   },
   "assistants": {
     "title": "Assistants",
     "subtitle": "Lien institutionnel et activation · {{count}} membre(s) du personnel enseignant",
-    "section": "LISTE DES ASSISTANTS",
+    "section": "Liste des assistants",
     "columns": {
-      "name": "NOM ET PRÉNOM",
-      "email": "E-MAIL",
-      "institution": "INSTITUTION",
-      "status": "STATUT",
-      "actions": "ACTIONS"
+      "name": "Nom et prénom",
+      "email": "E-mail",
+      "institution": "Institution",
+      "status": "Statut",
+      "actions": "Actions"
     },
     "empty": "Aucun assistant",
     "info": "Vue d'ensemble de tous les assistants avec recherche, changement d'institution et activation de compte. Le plan est hérité de la faculté.",
@@ -121,14 +121,14 @@
     "title": "Facultés",
     "subtitleSelected": "{{count}} facultés · {{name}}",
     "subtitleEmpty": "Sélectionnez une université pour voir les facultés",
-    "sectionUniversity": "SÉLECTION DE L'UNIVERSITÉ",
-    "section": "LISTE DES FACULTÉS",
+    "sectionUniversity": "Sélection de l'université",
+    "section": "Liste des facultés",
     "columns": {
       "name": "NOM",
-      "short": "ABRÉV.",
-      "plan": "PLAN",
-      "license": "LICENCE",
-      "actions": "ACTIONS"
+      "short": "Abrév.",
+      "plan": "Plan",
+      "license": "Licence",
+      "actions": "Actions"
     },
     "universityLabel": "Université",
     "toggleOpen": "Nouvelle faculté",
@@ -156,18 +156,18 @@
   "departments": {
     "title": "Départements et chaires",
     "subtitle": "Hiérarchie des unités organisationnelles",
-    "sectionContext": "SÉLECTION DU CONTEXTE",
-    "sectionDepts": "DÉPARTEMENTS",
-    "sectionChairs": "CHAIRES",
-    "sectionSelectDept": "SÉLECTIONNEZ UN DÉPARTEMENT",
+    "sectionContext": "Sélection du contexte",
+    "sectionDepts": "Départements",
+    "sectionChairs": "Chaires",
+    "sectionSelectDept": "Sélectionnez un département",
     "universityLabel": "Université",
     "facultyLabel": "Faculté",
     "newDept": "Nouveau département",
     "newChair": "Nouvelle chaire",
-    "formNewDept": "NOUVEAU DÉPARTEMENT",
-    "formNewChair": "NOUVELLE CHAIRE",
-    "formEditDept": "MODIFICATION — {{name}}",
-    "formEditChair": "MODIFICATION — {{name}}",
+    "formNewDept": "Nouveau département",
+    "formNewChair": "Nouvelle chaire",
+    "formEditDept": "Modification — {{name}}",
+    "formEditChair": "Modification — {{name}}",
     "emptyDepts": "Aucun département",
     "emptyChairs": "Cliquez sur un département pour voir les chaires",
     "emptyChairsNone": "Aucune chaire",
@@ -184,14 +184,14 @@
   "students": {
     "title": "Étudiants",
     "subtitle": "Activation et faculté · {{count}} étudiants",
-    "section": "LISTE DES ÉTUDIANTS",
+    "section": "Liste des étudiants",
     "columns": {
-      "name": "NOM ET PRÉNOM",
-      "email": "E-MAIL",
-      "index": "NUMÉRO",
-      "status": "STATUT",
-      "institution": "INSTITUTION",
-      "actions": "ACTIONS"
+      "name": "Nom et prénom",
+      "email": "E-mail",
+      "index": "Numéro",
+      "status": "Statut",
+      "institution": "Institution",
+      "actions": "Actions"
     },
     "empty": "Aucun étudiant",
     "info": "Vue d'ensemble de tous les étudiants enregistrés avec recherche, modification des données et changement de statut de compte.",
@@ -208,13 +208,13 @@
   "facultyManagers": {
     "title": "Responsables de faculté",
     "subtitle": "Gestion des accès par faculté · {{count}} responsables",
-    "section": "LISTE DES RESPONSABLES",
+    "section": "Liste des responsables",
     "columns": {
       "name": "NOM",
-      "email": "E-MAIL",
-      "institution": "INSTITUTION",
-      "status": "STATUT",
-      "actions": "ACTIONS"
+      "email": "E-mail",
+      "institution": "Institution",
+      "status": "Statut",
+      "actions": "Actions"
     },
     "empty": "Aucun responsable",
     "toggleOpen": "Nouveau responsable",
@@ -258,7 +258,7 @@
       "buyerName": "Nom du client",
       "buyerPib": "N° fiscal (PIB)",
       "buyerPibPlaceholder": "chiffres uniquement",
-      "buyerVatId": "N° TVA",
+      "buyerVatId": "N° tva",
       "buyerAddress": "Adresse",
       "buyerCity": "Ville",
       "buyerEmail": "E-mail (pour l'envoi)",
@@ -328,18 +328,18 @@
     "title": "Licences",
     "subtitle": "Émettre, envoyer et gérer les clés de licence numériques · {{count}} enregistrement(s)",
     "info": "Gérez l'émission, l'envoi et le cycle de vie des licences depuis un seul endroit. Les plans sont dérivés des licences actives, sans modification manuelle.",
-    "issueSection": "NOUVELLE LICENCE",
-    "listSection": "LISTE DES LICENCES",
+    "issueSection": "Nouvelle licence",
+    "listSection": "Liste des licences",
     "searchPlaceholder": "Filtrer par statut, plan, e-mail ou clé...",
     "empty": "Aucune licence",
     "columns": {
       "key": "CLÉ",
-      "plan": "PLAN",
-      "status": "STATUT",
-      "recipient": "DESTINATAIRE",
-      "binding": "LIAISON",
-      "expires": "EXPIRATION",
-      "actions": "ACTIONS"
+      "plan": "Plan",
+      "status": "Statut",
+      "recipient": "Destinataire",
+      "binding": "Liaison",
+      "expires": "Expiration",
+      "actions": "Actions"
     },
     "form": {
       "plan": "Plan",
@@ -387,7 +387,7 @@
   },
   "fm": {
     "assistantForm": {
-      "sectionTitle": "NOUVEL ASSISTANT",
+      "sectionTitle": "Nouvel assistant",
       "firstName": "Prénom",
       "lastName": "Nom",
       "email": "E-mail",
@@ -401,12 +401,12 @@
     },
     "assistants": {
       "title": "Assistants de la faculté",
-      "section": "LISTE DES ASSISTANTS",
+      "section": "Liste des assistants",
       "columns": {
-        "name": "NOM ET PRÉNOM",
-        "email": "E-MAIL",
-        "status": "STATUT",
-        "actions": "ACTIONS"
+        "name": "Nom et prénom",
+        "email": "E-mail",
+        "status": "Statut",
+        "actions": "Actions"
       },
       "subtitle": "Personnel enseignant · {{count}} assistants",
       "info": "Vue d'ensemble et gestion des assistants — création de compte, édition et contrôle d'accès.",
@@ -429,11 +429,11 @@
       "subtitle": "Vue d'ensemble et activation · {{count}} étudiants",
       "info": "Vue d'ensemble de tous les étudiants de la faculté avec recherche et changement de statut.",
       "columns": {
-        "name": "NOM ET PRÉNOM",
-        "email": "E-MAIL",
-        "major": "FILIÈRE / NUMÉRO",
-        "status": "STATUT",
-        "actions": "ACTIONS"
+        "name": "Nom et prénom",
+        "email": "E-mail",
+        "major": "Filière / numéro",
+        "status": "Statut",
+        "actions": "Actions"
       },
       "pending": {
         "tab": "En attente",
@@ -482,14 +482,15 @@
       },
       "activate": "Activer la licence",
       "activateError": "Échec de l'activation de la licence.",
-      "activateSuccess": "Licence activée avec succès."
+      "activateSuccess": "Licence activée avec succès.",
+      "idActivationText": "L'ID d'activation est un identifiant unique utilisé lors de l'application de la licence à votre compte ou établissement. Communiquez-le au support si nécessaire."
     },
     "departments": {
       "info": "Gérez les départements et les chaires — créez, consultez et supprimez les unités organisationnelles de la faculté.",
       "columns": {
         "name": "NOM",
-        "short": "ABRÉV.",
-        "actions": "ACTIONS"
+        "short": "Abrév.",
+        "actions": "Actions"
       },
       "toggleOpenDept": "Nouveau département",
       "toggleCloseDept": "Fermer",
@@ -517,7 +518,7 @@
       "toggleClose": "Fermer",
       "info": "Ajoutez et gérez les filières. La désactivation d'une filière la masque lors de l'inscription — les étudiants existants ne sont pas affectés.",
       "newTitle": "Nouvelle filière",
-      "section": "FILIÈRES",
+      "section": "Filières",
       "empty": "Aucune filière définie",
       "fields": {
         "name": "Nom de la filière",
@@ -527,12 +528,12 @@
         "optional": "(optionnel)"
       },
       "columns": {
-        "short": "CODE",
+        "short": "Code",
         "name": "NOM",
-        "fullName": "NOM COMPLET",
-        "english": "ANGLAIS",
-        "status": "STATUT",
-        "actions": "ACTIONS"
+        "fullName": "Nom complet",
+        "english": "Anglais",
+        "status": "Statut",
+        "actions": "Actions"
       },
       "confirm": {
         "deactivateTitle": "Désactiver \"{{name}}\" ?",
@@ -540,6 +541,19 @@
         "activateTitle": "Activer \"{{name}}\" ?",
         "activateDesc": "La filière sera à nouveau disponible lors de l'inscription."
       }
+    },
+    "kpiDashboard": {
+      "absencesSuffix": "absences",
+      "activeAssistants": "Assistants actifs",
+      "activeStudents": "Étudiants actifs",
+      "atRiskStudents": "Étudiants à risque",
+      "atRiskStudentsTitle": "Étudiants à risque",
+      "colPosts": "Annonces",
+      "colQuizzes": "Quiz",
+      "colSubject": "Matière",
+      "loading": "Chargement des analyses...",
+      "subjectActivityTitle": "Activité par matière (30 derniers jours)",
+      "subjects": "Matières"
     }
   },
   "news": {
@@ -593,10 +607,10 @@
     "info": "Vous pouvez modifier le nom et les fonctionnalités incluses. Les changements sont immédiats.",
     "columns": {
       "name": "NOM",
-      "label": "LIBELLÉ",
-      "features": "FONCTIONNALITÉS",
-      "maxSubjects": "MAX COURS",
-      "actions": "ACTIONS"
+      "label": "Libellé",
+      "features": "Fonctionnalités",
+      "maxSubjects": "Max cours",
+      "actions": "Actions"
     },
     "unlimited": "Illimité",
     "editTitle": "Modifier le plan",

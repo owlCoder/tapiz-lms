@@ -162,7 +162,12 @@
     "colAdded": "Колона {{name}} додата",
     "colRemoved": "Колона {{name}} уклоњена",
     "rowAdded": "Додат",
-    "rowRemoved": "Уклоњен"
+    "rowRemoved": "Уклоњен",
+    "legendAdded": "Додато",
+    "legendChanged": "Измењено",
+    "legendRemoved": "Уклоњено",
+    "legendUnchanged": "Непромењено",
+    "tableSummary": "Табеларни приказ разлика • {{rows}} редова, {{cols}} колона"
   },
   "versionTable": {
     "colName": "Назив",
@@ -270,5 +275,17 @@
     "range1": "25–50%",
     "range2": "50–75%",
     "range3": "75–100%"
+  },
+  "formula": {
+    "clickColumnHint": "Кликните на колону да је додате у формулу:",
+    "exampleGrades": "оцене",
+    "exampleSum": "сабирање",
+    "exampleSumFn": "исто, збир",
+    "insertColumnTitle": "Уметни col{{id}} ({{name}})",
+    "label": "Формула",
+    "operatorsLabel": "Оператори:",
+    "placeholder": "нпр. col7 + col8 или IF(col7<>\"\", col7, \"\")",
+    "syntaxExamples": "Примери синтаксе ?",
+    "validFormula": "Формула је исправна"
   }
 }

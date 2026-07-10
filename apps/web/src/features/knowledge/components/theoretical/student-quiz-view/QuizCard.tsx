@@ -27,7 +27,7 @@ export function QuizCard({ quiz, isOpen, onToggleOpen }: QuizCardProps) {
           <div className="mb-1 flex items-center gap-2">
             <p className="truncate text-sm font-semibold text-txt-1">{quiz.title}</p>
             <span
-              className={`shrink-0 border px-1.5 py-0.5 font-mono text-[10px] ${
+              className={`shrink-0 border px-1.5 py-0.5 text-[11px] ${
                 QUIZ_STATUS_CLASSES[quiz.status] ?? "border-border-hi text-txt-4"
               }`}
             >

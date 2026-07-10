@@ -24,7 +24,7 @@ export function MaterialCard({ material }: MaterialCardProps) {
   };
 
   return (
-    <div className="border border-border-hi bg-ink-200">
+    <div className="rounded-lg border border-border-hi bg-ink-200">
       <div className="flex items-start gap-3 px-4 py-3">
         <div className="mt-0.5 shrink-0 rounded-md border border-primary-300/12 bg-primary-300/8 p-2">
           <Icon.Layers size={14} className="text-primary-300" />

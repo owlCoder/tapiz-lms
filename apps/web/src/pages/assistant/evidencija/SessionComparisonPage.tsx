@@ -132,7 +132,7 @@ export default function SessionComparisonPage() {
         {/* Selector card */}
         <div className="rounded-lg border border-border-hi bg-ink-300 p-5">
           <div className="flex items-center gap-3 mb-5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-border-hi bg-ink-200 text-primary-300">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
               <Compare size={16} />
             </div>
             <div>
@@ -153,7 +153,7 @@ export default function SessionComparisonPage() {
             />
 
             <div className="flex sm:items-end sm:pb-2.5 justify-center">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center border border-border-hi bg-ink-200 text-primary-300">
+              <div className="rounded-lg flex h-7 w-7 shrink-0 items-center justify-center border border-border-hi bg-ink-200 text-primary-300">
                 <Compare size={13} />
               </div>
             </div>
@@ -175,7 +175,7 @@ export default function SessionComparisonPage() {
                 A: #{sessionAMeta.sessionNumber} — {sessionAMeta.sessionType}
               </span>
               <span className="text-xs font-bold text-txt-4">vs</span>
-              <span className="border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 text-xs font-medium text-amber-300">
+              <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 text-xs font-medium text-amber-300">
                 B: #{sessionBMeta.sessionNumber} — {sessionBMeta.sessionType}
               </span>
             </div>
@@ -183,7 +183,7 @@ export default function SessionComparisonPage() {
         </div>
 
         {!bothSelected && (
-          <div className="border border-border-hi bg-ink-300">
+          <div className="rounded-lg border border-border-hi bg-ink-300">
             <EmptyState
               icon={<Compare size={38} className="text-primary-300" />}
               message={t("session.comparisonPage.selectBoth")}

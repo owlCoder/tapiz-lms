@@ -63,7 +63,7 @@ export function AboutSection() {
         <Link
           to="/changelog"
           target="_blank"
-          className="flex items-center justify-between px-4 py-3 text-sm font-medium text-txt-1 bg-ink-100 border border-border hover:border-primary-300 hover:text-primary-700 transition-colors"
+          className="rounded-lg flex items-center justify-between px-4 py-3 text-sm font-medium text-txt-1 bg-ink-100 border border-border hover:border-primary-300 hover:text-primary-700 transition-colors"
         >
           <span>{t("aboutSection.changelog")}</span>
           <ExternalLinkIcon />
@@ -71,7 +71,7 @@ export function AboutSection() {
         <Link
           to="/status"
           target="_blank"
-          className="flex items-center justify-between px-4 py-3 text-sm font-medium text-txt-1 bg-ink-100 border border-border hover:border-primary-300 hover:text-primary-700 transition-colors"
+          className="rounded-lg flex items-center justify-between px-4 py-3 text-sm font-medium text-txt-1 bg-ink-100 border border-border hover:border-primary-300 hover:text-primary-700 transition-colors"
         >
           <span className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse inline-block" />

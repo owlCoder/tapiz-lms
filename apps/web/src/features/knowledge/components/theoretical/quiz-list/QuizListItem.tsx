@@ -44,10 +44,10 @@ export function QuizListItem({
   onDelete,
 }: QuizListItemProps) {
   return (
-    <div className="group border border-border-hi bg-ink-300 px-4 py-3 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
+    <div className="rounded-lg group border border-border-hi bg-ink-300 px-4 py-3 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
-          <span className="font-mono text-xs font-semibold text-primary-300">
+          <span className="text-xs font-semibold text-primary-300">
             Q{String(index).padStart(2, "0")}
           </span>
         </div>
@@ -56,7 +56,7 @@ export function QuizListItem({
           <button className="min-w-0 text-left" onClick={() => onViewResults(quiz.id)}>
             <span className="flex flex-wrap items-center gap-2">
               <span className="truncate text-base font-semibold text-txt-1 group-hover:text-primary-300">{quiz.title}</span>
-              <span className={`shrink-0 border px-1.5 py-0.5 font-mono text-[10px] ${QUIZ_STATUS_CLASSES[quiz.status]}`}>
+              <span className={`shrink-0 border px-1.5 py-0.5 text-[11px] ${QUIZ_STATUS_CLASSES[quiz.status]}`}>
                 {t(`quiz.status${quiz.status.charAt(0).toUpperCase() + quiz.status.slice(1)}`)}
               </span>
             </span>

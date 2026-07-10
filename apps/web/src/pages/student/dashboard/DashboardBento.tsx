@@ -40,7 +40,7 @@ export const DashboardBento = React.memo(function DashboardBento({
       {/* Attendance */}
       <div className="flex flex-col gap-1 border-b border-border p-4 sm:border-b-0 sm:border-r">
         <span className="text-[11px] font-semibold text-txt-3">{t("student.blocks.attendance")}</span>
-        <span className="font-mono text-[22px] font-semibold leading-none text-primary-300">
+        <span className="text-[22px] font-semibold leading-none text-primary-300">
           {attendancePct !== null ? `${attendancePct}%` : "-"}
         </span>
         <div className="mt-1 h-1 w-full rounded-full bg-border">
@@ -52,15 +52,15 @@ export const DashboardBento = React.memo(function DashboardBento({
       <div className="flex flex-col gap-1 bg-ink-300/25 p-4">
         <span className="text-[11px] font-semibold text-txt-3">{t("student.bento.status")}</span>
         {perTypeDataList.length === 0 ? (
-          <span className="font-mono text-sm text-txt-3">—</span>
+          <span className="text-sm text-txt-3">—</span>
         ) : atRisk > 0 ? (
           <>
-            <span className="font-mono text-[22px] font-semibold leading-none text-warn">{atRisk}</span>
+            <span className="text-[22px] font-semibold leading-none text-warn">{atRisk}</span>
             <span className="text-[11px] font-semibold text-txt-3">{t("student.bento.atRisk")}</span>
           </>
         ) : (
           <>
-            <span className="font-mono text-[22px] font-semibold leading-none text-good">✓</span>
+            <span className="text-[22px] font-semibold leading-none text-good">✓</span>
             <span className="text-[11px] font-semibold text-txt-3">{t("student.bento.allGood")}</span>
           </>
         )}

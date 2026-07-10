@@ -44,18 +44,23 @@ export default function QRPage() {
   }, [activeQRs]);
 
   const handleGenerate = async () => {
-    if (!effectiveSubjectId || !sessionNumber) return;
+    // Creation requires an EXPLICIT subject pick — no silent fallback to the
+    // first subject while the select still shows the placeholder.
+    if (!subjectId || !subjects.some((s) => s.id === subjectId)) {
+      setError(t("qr.page.errNoSubject"));
+      return;
+    }
     const num = parseInt(sessionNumber);
-    if (isNaN(num) || num < 1) { setError(t("qr.page.errInvalidNumber")); return; }
+    if (!sessionNumber || isNaN(num) || num < 1) { setError(t("qr.page.errInvalidNumber")); return; }
     setLoading(true); setError(null);
     try {
-      const res = await sessionService.generate(effectiveSubjectId, num, sessionType);
-      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(effectiveSubjectId), (prev = []) => {
+      const res = await sessionService.generate(subjectId, num, sessionType);
+      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(subjectId), (prev = []) => {
         const filtered = prev.filter((q) => q.sessionNumber !== num || q.sessionType !== sessionType);
         return [...filtered, res.data];
       });
-      qc.invalidateQueries({ queryKey: qk.sessions(effectiveSubjectId) });
-      qc.invalidateQueries({ queryKey: qk.sessionsActive(effectiveSubjectId) });
+      qc.invalidateQueries({ queryKey: qk.sessions(subjectId) });
+      qc.invalidateQueries({ queryKey: qk.sessionsActive(subjectId) });
     } catch (e: unknown) {
       setError(resolveApiError(e, t("qr.page.errGenerate")));
     } finally { setLoading(false); }
@@ -139,7 +144,7 @@ export default function QRPage() {
               />
             </div>
             <div>
-              <Button variant="primary" fullWidth onClick={handleGenerate} disabled={!effectiveSubjectId} loading={loading} icon={<QrCode size={15} />} size="lg">
+              <Button variant="primary" fullWidth onClick={handleGenerate} disabled={subjects.length === 0} loading={loading} icon={<QrCode size={15} />} size="lg">
                 {loading ? t("qr.page.creating") : t("qr.page.createBtn")}
               </Button>
             </div>
@@ -164,7 +169,7 @@ export default function QRPage() {
 
         {!loadingActive && sortedActiveQRs.length > 0 && (
           <div className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-wider px-1">
+            <p className="text-[12px] font-semibold text-txt-3 px-1">
               {t("qr.page.activeQRs", { count: sortedActiveQRs.length })}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -184,7 +189,7 @@ export default function QRPage() {
 
         {effectiveSubjectId && !loadingActive && sortedActiveQRs.length === 0 && (
           <div className="card text-center py-8">
-            <QrCode size={40} className="mx-auto mb-3 text-primary-700 opacity-70" />
+            <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-tint-lavender text-primary-300"><QrCode size={22} /></span>
             <p className="text-sm">{t("qr.page.noActiveQRs")}</p>
             <p className="text-xs mt-1">{t("qr.page.noActiveQRsHint")}</p>
           </div>

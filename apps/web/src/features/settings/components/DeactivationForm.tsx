@@ -66,7 +66,7 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
 
       <div className="space-y-3">
         <div>
-          <label style={{ display: "block", fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--color-txt-4)", marginBottom: 7 }}>
+          <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "var(--color-txt-4)", marginBottom: 7 }}>
             {t("deactivation.currentPassword")}
           </label>
           <input

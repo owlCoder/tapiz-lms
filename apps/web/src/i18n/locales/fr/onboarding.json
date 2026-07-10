@@ -83,7 +83,7 @@
     "close": "Fermer le guide"
   },
   "adminGuide": {
-    "badge": "TAPIZ LMS · SUPER ADMIN",
+    "badge": "Tapiz LMS · super admin",
     "title": "Guide — Panneau d'administration",
     "intro": "En tant que super administrateur, vous avez un accès complet à tous les modules du système. Voici un bref aperçu des sections principales.",
     "note": "Remarque",
@@ -113,7 +113,7 @@
     }
   },
   "fmGuide": {
-    "badge": "TAPIZ LMS · GESTIONNAIRE DE FACULTÉ",
+    "badge": "Tapiz LMS · gestionnaire de faculté",
     "title": "Guide — Panneau du gestionnaire de faculté",
     "intro": "En tant que gestionnaire de faculté, vous gérez le personnel et les étudiants de votre faculté. Voici un aperçu des fonctions principales.",
     "note": "Remarque",

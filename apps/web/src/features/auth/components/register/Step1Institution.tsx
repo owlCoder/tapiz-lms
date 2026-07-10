@@ -75,7 +75,7 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
             ))}
           </select>
         </SelectWrapper>
-        {loadingFac && <p className="mt-1 text-xs text-txt-3 font-mono">{t("register.institution.loading", "Loading...")}</p>}
+        {loadingFac && <p className="mt-1 text-xs text-txt-3">{t("register.institution.loading", "Loading...")}</p>}
       </div>
 
       <div>
@@ -99,12 +99,12 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
             ))}
           </select>
         </SelectWrapper>
-        {loadingSp && <p className="mt-1 text-xs text-txt-3 font-mono">{t("register.institution.loading", "Loading...")}</p>}
+        {loadingSp && <p className="mt-1 text-xs text-txt-3">{t("register.institution.loading", "Loading...")}</p>}
         {errorSp && (
-          <p className="mt-1 text-xs text-red-500 font-mono">{t("register.institution.loadError", "Failed to load study programs. Please try again.")}</p>
+          <p className="mt-1 text-xs text-red-500">{t("register.institution.loadError", "Failed to load study programs. Please try again.")}</p>
         )}
         {form.facultyId && !loadingSp && !errorSp && studyPrograms.length === 0 && (
-          <p className="mt-1 text-xs text-txt-3 font-mono">{t("register.institution.noPrograms", "No study programs available for this faculty.")}</p>
+          <p className="mt-1 text-xs text-txt-3">{t("register.institution.noPrograms", "No study programs available for this faculty.")}</p>
         )}
       </div>
     </div>

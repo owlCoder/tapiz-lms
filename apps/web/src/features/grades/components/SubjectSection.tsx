@@ -18,7 +18,7 @@ export function SubjectSection({ item }: SubjectSectionProps) {
         onClick={() => setOpen((v) => !v)}
         className="w-full flex items-center gap-2 text-left group"
       >
-        <span className="font-mono text-xs bg-primary-100 text-primary-600/80 px-2 py-0.5 rounded font-semibold">
+        <span className="text-xs bg-primary-100 text-primary-600/80 px-2 py-0.5 rounded font-semibold">
           {item.subject.code}
         </span>
         <span className="text-sm font-semibold ">{item.subject.name}</span>

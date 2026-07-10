@@ -19,8 +19,6 @@ export function SInput({
         display: "block",
         fontSize: 12,
         fontWeight: 600,
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
         color: "var(--color-txt-4)",
         marginBottom: 7,
       }}>

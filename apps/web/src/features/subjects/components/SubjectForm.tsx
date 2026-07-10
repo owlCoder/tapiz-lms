@@ -105,7 +105,7 @@ export function SubjectForm({
                 )}
               </div>
             ) : (
-              <div className="flex items-center gap-2 px-3 h-9.5 border border-border bg-ink-300">
+              <div className="rounded-lg flex items-center gap-2 px-3 h-9.5 border border-border bg-ink-300">
                 <span className={`px-2 py-0.5 text-xs font-semibold ${smerBadge?.bg} ${smerBadge?.text}`}>{smer}</span>
                 <span className="ml-auto text-[10px] font-medium text-warn">{t("form.majorReadonly")}</span>
               </div>
@@ -138,7 +138,7 @@ export function SubjectForm({
               </div>
             ))}
           </div>
-          <p className="font-mono text-[10px] text-txt-4 mt-1.5">{t("form.limitsHint")}</p>
+          <p className="text-[11px] text-txt-4 mt-1.5">{t("form.limitsHint")}</p>
         </div>
       </div>
     </SidePanel>

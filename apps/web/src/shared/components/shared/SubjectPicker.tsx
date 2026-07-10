@@ -65,7 +65,7 @@ export function SubjectPicker({
                 <p className="min-w-0 truncate text-sm font-semibold text-txt-1 sm:text-base">
                   {selectedSubject.name}
                 </p>
-                <span className="text-xs font-mono text-txt-4">
+                <span className="text-xs text-txt-4">
                   {selectedSubject.academicYear}
                 </span>
               </div>
@@ -127,7 +127,7 @@ export function SubjectPicker({
                   >
                     <div className="min-w-0">
                       {subject.code ? (
-                        <p className="mb-1 text-xs font-mono text-primary-300">
+                        <p className="mb-1 text-xs text-primary-300">
                           {subject.code}
                         </p>
                       ) : null}
@@ -135,7 +135,7 @@ export function SubjectPicker({
                         <p className={`min-w-0 truncate text-sm font-semibold ${active ? "text-primary-300" : "text-txt-1"}`}>
                           {subject.name}
                         </p>
-                        <span className="text-xs font-mono text-txt-4">
+                        <span className="text-xs text-txt-4">
                           {subject.academicYear}
                         </span>
                       </div>

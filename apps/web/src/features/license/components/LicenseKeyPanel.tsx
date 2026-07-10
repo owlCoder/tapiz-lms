@@ -56,20 +56,20 @@ export function LicenseKeyPanel() {
           </div>
           <div className="min-w-0">
             <div className="font-display text-base font-semibold text-txt-1 sm:text-lg">{t("fm.license.panelTitle")}</div>
-            <div className="mt-1 font-mono text-[11px] leading-relaxed text-txt-3">{t("fm.license.panelSubtitle")}</div>
+            <div className="mt-1 text-[12px] leading-relaxed text-txt-3">{t("fm.license.panelSubtitle")}</div>
           </div>
         </div>
-        {snapshot?.isTrial && <span className=" text-[11px] font-semibold text-signal-400 border border-signal-400/40 px-2 py-1">{t("licenses.labels.trial")}</span>}
+        {snapshot?.isTrial && <span className="rounded-full text-[11px] font-semibold text-signal-400 border border-signal-400/40 px-2 py-1">{t("licenses.labels.trial")}</span>}
       </div>
       <div className="grid min-w-0 gap-4 p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-3">
-        <div className="border border-border bg-ink-300 px-4 py-3">
+        <div className="rounded-lg border border-border bg-ink-300 px-4 py-3">
           <div>
             <div className=" text-[11px] font-semibold text-txt-4 mb-2">{t("fm.license.fields.plan")}</div>
-            <div className="font-display text-xl font-semibold text-txt-1 uppercase">{t(`shared.plans.${snapshot?.plan ?? "starter"}`)}</div>
+            <div className="font-display text-xl font-semibold text-txt-1">{t(`shared.plans.${snapshot?.plan ?? "starter"}`)}</div>
           </div>
         </div>
 
-        <div className="border border-border bg-ink-300 px-4 py-3">
+        <div className="rounded-lg border border-border bg-ink-300 px-4 py-3">
           <div>
             <div className=" text-[11px] font-semibold text-txt-4 mb-2">{t("fm.license.fields.status")}</div>
             <div className={`inline-flex items-center gap-2 px-2.5 py-1 text-[11px] font-semibold border ${statusTone}`}>
@@ -92,7 +92,7 @@ export function LicenseKeyPanel() {
             copiedLabel={tc("common.copied")}
           />
         ) : (
-          <div className="border border-border bg-ink-300 px-4 py-3" />
+          <div className="rounded-lg border border-border bg-ink-300 px-4 py-3" />
         )}
 
         {activationId ? (
@@ -107,16 +107,16 @@ export function LicenseKeyPanel() {
             copyLabel={tc("common.copy")}
             copiedLabel={tc("common.copied")}
             footer={(
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-txt-4">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-txt-4">
                 {t("fm.license.idActivationText")}
               </div>
             )}
           />
         ) : (
-          <div className="border border-border bg-ink-300 px-4 py-3" />
+          <div className="rounded-lg border border-border bg-ink-300 px-4 py-3" />
         )}
 
-        <div className="border border-border bg-ink-300 px-4 py-3 space-y-2">
+        <div className="rounded-lg border border-border bg-ink-300 px-4 py-3 space-y-2">
           <div className=" text-[11px] font-semibold text-txt-4">{t("fm.license.fields.expires")}</div>
           <div className="flex items-center gap-2 text-[11px] font-semibold text-txt-2">
             <Clock size={13} className="text-signal-400 shrink-0" />
@@ -130,7 +130,7 @@ export function LicenseKeyPanel() {
         </div>
 
         <form
-          className="min-w-0 space-y-2 border border-border bg-ink-300 px-4 py-4 md:col-span-2 xl:col-span-1"
+          className="rounded-lg min-w-0 space-y-2 border border-border bg-ink-300 px-4 py-4 md:col-span-2 xl:col-span-1"
           onSubmit={(e) => { e.preventDefault(); activate.mutate(); }}
         >
           <div className=" text-[11px] font-semibold text-txt-4">{t("fm.license.fields.key")}</div>
@@ -141,7 +141,7 @@ export function LicenseKeyPanel() {
                 value={key}
                 onChange={(e) => setKey(e.target.value.toUpperCase())}
                 placeholder="TPZ-XXXX-XXXX-XXXX-XXXX-XXXX"
-                className={`${inputClass} pr-10 font-mono`}
+                className={`${inputClass} pr-10`}
               />
               <button
                 type="button"
@@ -152,8 +152,8 @@ export function LicenseKeyPanel() {
                 {showEnteredKey ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
             </div>
-            {activate.isError && <div className="font-mono text-[11px] text-danger">{t("fm.license.activateError")}</div>}
-            {activate.isSuccess && <div className="font-mono text-[11px] text-good">{t("fm.license.activateSuccess")}</div>}
+            {activate.isError && <div className="text-[12px] text-danger">{t("fm.license.activateError")}</div>}
+            {activate.isSuccess && <div className="text-[12px] text-good">{t("fm.license.activateSuccess")}</div>}
             <Button variant="primary" type="submit" icon={<LicenseIcon size={14} />} disabled={!key.trim()} loading={activate.isPending}>
               {t("fm.license.activate")}
             </Button>

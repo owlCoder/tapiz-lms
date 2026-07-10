@@ -31,13 +31,13 @@ export function QuestionCard({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="mb-2 flex flex-wrap items-center gap-2">
-            <span className="border border-border-hi bg-ink-300 px-1.5 py-0.5 font-mono text-[10px] text-txt-4">
+            <span className="rounded-lg border border-border-hi bg-ink-300 px-1.5 py-0.5 text-[11px] text-txt-4">
               #{index + 1}
             </span>
-            <span className="border border-border-hi bg-ink-300 px-1.5 py-0.5 text-[10px] text-txt-3">
+            <span className="rounded-lg border border-border-hi bg-ink-300 px-1.5 py-0.5 text-[10px] text-txt-3">
               {typeLabel}
             </span>
-            <span className="border border-border-hi bg-ink-300 px-1.5 py-0.5 text-[10px] text-txt-3">
+            <span className="rounded-lg border border-border-hi bg-ink-300 px-1.5 py-0.5 text-[10px] text-txt-3">
               {question.points} {pointLabel}
             </span>
             <QuestionTagSelector questionTags={question.tags ?? []} />
@@ -83,7 +83,7 @@ export function QuestionCard({
       </div>
 
       {question.explanation && (
-        <div className="border border-border-hi bg-ink-300 px-3 py-2">
+        <div className="rounded-lg border border-border-hi bg-ink-300 px-3 py-2">
           <p className="text-xs italic text-txt-4">
             {explanationPrefix}
             {question.explanation}

@@ -39,8 +39,8 @@ export function MobileDrawerLanguageSelector({
                   : "border-border bg-ink-200 text-txt-3"
               }`}
             >
-              <span className="font-mono text-xs font-bold">{option.short}</span>
-              <span className={`font-mono text-[10px] ${active ? "text-primary-300" : "text-txt-4"}`}>{option.label}</span>
+              <span className="text-xs font-bold">{option.short}</span>
+              <span className={`text-[11px] ${active ? "text-primary-300" : "text-txt-4"}`}>{option.label}</span>
             </button>
           );
         })}

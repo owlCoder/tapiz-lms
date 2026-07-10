@@ -8,7 +8,7 @@ export function LogoMarkTile({
 }: {
   variant: LogoMarkVariant;
   size?: number;
-  tone?: "solid" | "outline";
+  tone?: "solid" | "outline" | "glyph";
 }) {
   return (
     <span className="lp-logo-tile" aria-hidden="true">

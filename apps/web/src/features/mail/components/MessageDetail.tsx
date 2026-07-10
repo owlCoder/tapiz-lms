@@ -105,7 +105,7 @@ export function MessageDetail({ accountId, folderId, message, onDeleted, onReply
 
       {body?.attachments && body.attachments.length > 0 ? (
         <div className="border-t border-border pt-3">
-          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-txt-3">{t("detail.attachments")}</h3>
+          <h3 className="mb-2 text-xs font-semibold text-txt-3">{t("detail.attachments")}</h3>
           <ul className="flex flex-wrap gap-2">
             {body.attachments.map((attachment) => (
               <li key={attachment.index}>

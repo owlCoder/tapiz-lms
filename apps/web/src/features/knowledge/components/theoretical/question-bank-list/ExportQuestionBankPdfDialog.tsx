@@ -64,13 +64,13 @@ export function ExportQuestionBankPdfDialog({ bankName, questions, loading, onCo
       <div className="flex flex-col gap-4">
         {/* PDF title input */}
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+          <label className="mb-1.5 block text-xs font-semibold text-txt-3">
             {t("banks.pdfExportTitleLabel")}
           </label>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
+            className="rounded-sm w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
           />
         </div>
 

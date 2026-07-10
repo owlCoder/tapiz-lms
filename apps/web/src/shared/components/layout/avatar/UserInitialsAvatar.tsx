@@ -1,4 +1,4 @@
-// Square avatar — soft accent chip (accent-soft bg + accent text + inset ring)
+// Rounded avatar — soft accent chip (accent-soft bg + accent text + inset ring)
 // for balanced contrast on both themes.
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -35,6 +35,7 @@ export const UserInitialsAvatar = ({
       style={{
         width: dims,
         height: dims,
+        borderRadius: "var(--radius-md, 8px)",
         background,
         boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${ring} 35%, transparent)`,
         display: "grid",

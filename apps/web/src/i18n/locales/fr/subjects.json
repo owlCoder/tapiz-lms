@@ -99,7 +99,7 @@
       "errYearRange": "L'année d'inscription n'est pas valide.",
       "errGroup": "Le numéro de groupe doit être compris entre 1 et 100.",
       "emailPlaceholder": "email@exemple.com",
-      "majorPlaceholder": "INFO",
+      "majorPlaceholder": "Info",
       "indexPlaceholder": "123",
       "yearPlaceholder": "2023",
       "groupPlaceholder": "—"
@@ -167,7 +167,6 @@
     "new": "Nouveau document",
     "actions": "Actions",
     "edit": "Modifier",
-    "actions": "Actions",
     "delete": "Supprimer",
     "deleteTitle": "Supprimer le document",
     "deleteDesc": "Êtes-vous sûr ? Cette action est irréversible et supprime tous les fichiers joints.",
@@ -259,8 +258,8 @@
     "createPost": "Créer",
     "editModalTitle": "Modifier la publication",
     "newModalTitle": "Nouvelle publication",
-    "editEyebrow": "MODIFIER",
-    "createEyebrow": "CRÉER",
+    "editEyebrow": "Modifier",
+    "createEyebrow": "Créer",
     "titleRequired": "Le titre est obligatoire",
     "contentRequired": "Le contenu est obligatoire",
     "uploadError": "Erreur lors du téléversement",
@@ -275,7 +274,7 @@
     "clearSchedule": "Effacer la planification",
     "allowedFormats": "Formats autorisés : PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT",
     "titlePlaceholder": "Entrez le titre de la publication",
-    "preview": "APERÇU",
+    "preview": "Aperçu",
     "editor": {
       "bold": "Gras (Ctrl+B)",
       "italic": "Italique (Ctrl+I)",
@@ -290,7 +289,8 @@
       "codeBlock": "Bloc de code",
       "undo": "Annuler (Ctrl+Z)",
       "redo": "Rétablir (Ctrl+Y)"
-    }
+    },
+    "count_few": "{{count}} annonces"
   },
   "selfEnrollment": {
     "title": "Inscription aux cours",
@@ -326,7 +326,8 @@
     "dragTooltip": "Glisser pour réorganiser",
     "hiddenSubjects_one": "+{{count}} matière masquée",
     "hiddenSubjects_other": "+{{count}} matières masquées",
-    "upgradeForAccess": "Améliorez pour un accès complet"
+    "upgradeForAccess": "Améliorez pour un accès complet",
+    "hiddenSubjects_few": "+{{count}} matières masquées"
   },
   "card": {
     "inactive": "inactive",
@@ -427,7 +428,9 @@
       "saveEdit": "Enregistrer les modifications",
       "savingEdit": "Enregistrement...",
       "updateError": "Échec de la modification du créneau de consultation."
-    }
+    },
+    "attendeesSubtitle_few": "{{count}} réservations confirmées pour ce créneau",
+    "count_few": "{{count}} créneaux"
   },
   "studentsPage": {
     "title": "Étudiants inscrits",

@@ -5,14 +5,14 @@
     "toggleOpen": "Új egyetem",
     "toggleClose": "Bezárás",
     "info": "Az összes egyetem áttekintése adatokkal, tervvel és licenckezeléssel.",
-    "section": "EGYETEMI LISTA",
+    "section": "Egyetemi lista",
     "columns": {
       "name": "NÉV",
-      "short": "RÖVIDÍTÉS",
-      "city": "VÁROS",
-      "plan": "TERV",
-      "license": "LICENC",
-      "actions": "MŰVELETEK"
+      "short": "Rövidítés",
+      "city": "Város",
+      "plan": "Terv",
+      "license": "Licenc",
+      "actions": "Műveletek"
     },
     "empty": "Nincs egyetem",
     "confirm": {
@@ -86,9 +86,9 @@
       "enrollmentWarn": "Ez a művelet törli a hallgató korábbi beiratkozási adatait."
     },
     "forms": {
-      "newUniversity": "ÚJ EGYETEM",
-      "newFaculty": "ÚJ KAR",
-      "newManager": "ÚJ KARI MENEDZSER"
+      "newUniversity": "Új egyetem",
+      "newFaculty": "Új kar",
+      "newManager": "Új kari menedzser"
     }
   },
   "assistants": {
@@ -96,13 +96,13 @@
     "subtitle": "Intézményi kapcsolat és aktiválás · {{count}} oktatói személyzet",
     "info": "Az összes oktató áttekintése kereséssel, intézményváltással és fiókaktiválással. A terv a kartól öröklődik.",
     "searchPlaceholder": "Keresés névvel vagy e-maillel...",
-    "section": "OKTATÓK LISTÁJA",
+    "section": "Oktatók listája",
     "columns": {
       "name": "NÉV",
-      "email": "E-MAIL",
-      "institution": "INTÉZMÉNY",
-      "status": "STÁTUSZ",
-      "actions": "MŰVELETEK"
+      "email": "E-mail",
+      "institution": "Intézmény",
+      "status": "Státusz",
+      "actions": "Műveletek"
     },
     "empty": "Nincs oktató",
     "confirm": {
@@ -124,14 +124,14 @@
     "toggleOpen": "Új kar",
     "toggleClose": "Bezárás",
     "info": "Karok kezelése egyetemenként — adatok, tervek és licencek szerkesztése.",
-    "sectionUniversity": "EGYETEM KIVÁLASZTÁSA",
-    "section": "KAROK LISTÁJA",
+    "sectionUniversity": "Egyetem kiválasztása",
+    "section": "Karok listája",
     "columns": {
       "name": "NÉV",
-      "short": "RÖVID",
-      "plan": "CSOMAG",
-      "license": "LICENC",
-      "actions": "MŰVELETEK"
+      "short": "Rövid",
+      "plan": "Csomag",
+      "license": "Licenc",
+      "actions": "Műveletek"
     },
     "universityLabel": "Egyetem",
     "empty": "Nincs kar",
@@ -156,18 +156,18 @@
   "departments": {
     "title": "Tanszékek és székek",
     "subtitle": "Szervezeti egységek hierarchiája",
-    "sectionContext": "KONTEXTUS KIVÁLASZTÁSA",
-    "sectionDepts": "TANSZÉKEK",
-    "sectionChairs": "SZÉKEK",
-    "sectionSelectDept": "VÁLASSZON TANSZÉKET",
+    "sectionContext": "Kontextus kiválasztása",
+    "sectionDepts": "Tanszékek",
+    "sectionChairs": "Székek",
+    "sectionSelectDept": "Válasszon tanszéket",
     "universityLabel": "Egyetem",
     "facultyLabel": "Kar",
     "newDept": "Új tanszék",
     "newChair": "Új szék",
-    "formNewDept": "ÚJ TANSZÉK",
-    "formNewChair": "ÚJ SZÉK",
-    "formEditDept": "SZERKESZTÉS — {{name}}",
-    "formEditChair": "SZERKESZTÉS — {{name}}",
+    "formNewDept": "Új tanszék",
+    "formNewChair": "Új szék",
+    "formEditDept": "Szerkesztés — {{name}}",
+    "formEditChair": "Szerkesztés — {{name}}",
     "emptyDepts": "Nincs tanszék",
     "emptyChairs": "Kattintson egy tanszékre a székek megtekintéséhez",
     "emptyChairsNone": "Nincs szék",
@@ -186,14 +186,14 @@
     "subtitle": "Aktiválás és kar · {{count}} hallgató",
     "info": "Az összes regisztrált hallgató áttekintése kereséssel, adatszerkesztéssel és fiókstátusz-változtatással.",
     "searchPlaceholder": "Keresés névvel vagy e-maillel...",
-    "section": "HALLGATÓK LISTÁJA",
+    "section": "Hallgatók listája",
     "columns": {
       "name": "NÉV",
-      "email": "E-MAIL",
-      "index": "AZONOSÍTÓ",
-      "status": "STÁTUSZ",
-      "institution": "INTÉZMÉNY",
-      "actions": "MŰVELETEK"
+      "email": "E-mail",
+      "index": "Azonosító",
+      "status": "Státusz",
+      "institution": "Intézmény",
+      "actions": "Műveletek"
     },
     "empty": "Nincs hallgató",
     "confirm": {
@@ -211,13 +211,13 @@
     "toggleOpen": "Új menedzser",
     "toggleClose": "Bezárás",
     "info": "Kari menedzserek áttekintése és kezelése — fiók létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
-    "section": "MENEDZSEREK LISTÁJA",
+    "section": "Menedzserek listája",
     "columns": {
       "name": "NÉV",
-      "email": "E-MAIL",
-      "institution": "INTÉZMÉNY",
-      "status": "STÁTUSZ",
-      "actions": "MŰVELETEK"
+      "email": "E-mail",
+      "institution": "Intézmény",
+      "status": "Státusz",
+      "actions": "Műveletek"
     },
     "empty": "Nincs menedzser",
     "confirm": {
@@ -328,18 +328,18 @@
     "title": "Licencek",
     "subtitle": "Digitális licenckulcsok kiadása, küldése és kezelése · {{count}} bejegyzés",
     "info": "Kezelje egy helyről a licencek kiadását, kézbesítését és teljes életciklusát. A csomagok aktív licencekből származnak, nem kézzel állítódnak.",
-    "issueSection": "ÚJ LICENC",
-    "listSection": "LICENCLISTA",
+    "issueSection": "Új licenc",
+    "listSection": "Licenclista",
     "searchPlaceholder": "Szűrés státusz, csomag, e-mail vagy kulcs alapján...",
     "empty": "Nincs licenc",
     "columns": {
-      "key": "KULCS",
-      "plan": "CSOMAG",
-      "status": "STÁTUSZ",
-      "recipient": "CÍMZETT",
-      "binding": "HOZZÁRENDELÉS",
-      "expires": "LEJÁRAT",
-      "actions": "MŰVELETEK"
+      "key": "Kulcs",
+      "plan": "Csomag",
+      "status": "Státusz",
+      "recipient": "Címzett",
+      "binding": "Hozzárendelés",
+      "expires": "Lejárat",
+      "actions": "Műveletek"
     },
     "form": {
       "plan": "Csomag",
@@ -387,7 +387,7 @@
   },
   "fm": {
     "assistantForm": {
-      "sectionTitle": "ÚJ ASSZISZTENS",
+      "sectionTitle": "Új asszisztens",
       "firstName": "Keresztnév",
       "lastName": "Vezetéknév",
       "email": "E-mail",
@@ -401,12 +401,12 @@
     },
     "assistants": {
       "title": "Kari asszisztensek",
-      "section": "OKTATÓK LISTÁJA",
+      "section": "Oktatók listája",
       "columns": {
         "name": "NÉV",
-        "email": "E-MAIL",
-        "status": "STÁTUSZ",
-        "actions": "MŰVELETEK"
+        "email": "E-mail",
+        "status": "Státusz",
+        "actions": "Műveletek"
       },
       "subtitle": "Oktatói személyzet · {{count}} asszisztens",
       "info": "Asszisztensek áttekintése és kezelése — fiók létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
@@ -430,10 +430,10 @@
       "info": "Az összes kari hallgató áttekintése kereséssel és fiókstátusz-változtatással.",
       "columns": {
         "name": "NÉV",
-        "email": "E-MAIL",
-        "major": "SZAK / AZONOSÍTÓ",
-        "status": "STÁTUSZ",
-        "actions": "MŰVELETEK"
+        "email": "E-mail",
+        "major": "Szak / azonosító",
+        "status": "Státusz",
+        "actions": "Műveletek"
       },
       "pending": {
         "tab": "Függőben",
@@ -482,14 +482,15 @@
       },
       "activate": "Licenc aktiválása",
       "activateError": "A licenc aktiválása nem sikerült.",
-      "activateSuccess": "A licenc sikeresen aktiválva."
+      "activateSuccess": "A licenc sikeresen aktiválva.",
+      "idActivationText": "Az aktiválási azonosító egy egyedi azonosító, amelyet a licenc fiókjára vagy intézményére való alkalmazásakor használnak. Szükség esetén ossza meg a támogatással."
     },
     "departments": {
       "info": "Kezelje a tanszékeket és székeket — hozzon létre, tekintsen meg és töröljön szervezeti egységeket.",
       "columns": {
         "name": "NÉV",
-        "short": "RÖVID NÉV",
-        "actions": "MŰVELETEK"
+        "short": "Rövid név",
+        "actions": "Műveletek"
       },
       "toggleOpenDept": "Új tanszék",
       "toggleCloseDept": "Bezárás",
@@ -517,7 +518,7 @@
       "toggleClose": "Bezárás",
       "info": "Szakirányok hozzáadása és kezelése. A deaktiválás elrejti a szakirányt a regisztrációból — a meglévő hallgatók nem érintettek.",
       "newTitle": "Új szakirány",
-      "section": "SZAKIRÁNYOK",
+      "section": "Szakirányok",
       "empty": "Nincs meghatározott szakirány",
       "fields": {
         "name": "Szakirány neve",
@@ -529,10 +530,10 @@
       "columns": {
         "short": "KÓD",
         "name": "NÉV",
-        "fullName": "TELJES NÉV",
-        "english": "ANGOL",
-        "status": "ÁLLAPOT",
-        "actions": "MŰVELETEK"
+        "fullName": "Teljes név",
+        "english": "Angol",
+        "status": "Állapot",
+        "actions": "Műveletek"
       },
       "confirm": {
         "deactivateTitle": "Deaktiválja: \"{{name}}\"?",
@@ -540,6 +541,19 @@
         "activateTitle": "Aktiválja: \"{{name}}\"?",
         "activateDesc": "A szakirány ismét elérhető lesz regisztrációkor."
       }
+    },
+    "kpiDashboard": {
+      "absencesSuffix": "hiányzás",
+      "activeAssistants": "Aktív asszisztensek",
+      "activeStudents": "Aktív hallgatók",
+      "atRiskStudents": "Veszélyeztetett hallgatók",
+      "atRiskStudentsTitle": "Veszélyeztetett hallgatók",
+      "colPosts": "Bejegyzések",
+      "colQuizzes": "Kvízek",
+      "colSubject": "Tantárgy",
+      "loading": "Elemzések betöltése...",
+      "subjectActivityTitle": "Aktivitás tantárgyanként (elmúlt 30 nap)",
+      "subjects": "Tantárgyak"
     }
   },
   "news": {
@@ -593,10 +607,10 @@
     "info": "Itt módosíthatja a csomag nevét és a benne szereplő funkciókat. A változások azonnal érvényesek lesznek.",
     "columns": {
       "name": "NÉV",
-      "label": "MEGJELENÍTÉS",
-      "features": "FUNKCIÓK",
-      "maxSubjects": "MAX TÁRGY",
-      "actions": "MŰVELETEK"
+      "label": "Megjelenítés",
+      "features": "Funkciók",
+      "maxSubjects": "Max tárgy",
+      "actions": "Műveletek"
     },
     "unlimited": "Korlátlan",
     "editTitle": "Csomag szerkesztése",

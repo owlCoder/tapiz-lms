@@ -1,14 +1,14 @@
 {
   "statusBar": {
-    "uptime": "VREME RADA",
+    "uptime": "Vreme rada",
     "api": "API",
-    "database": "BAZA",
-    "infrastructure": "INFRASTRUKTURA",
+    "database": "Baza",
+    "infrastructure": "Infrastruktura",
     "operational": "Operativno",
     "allOk": "Svi sistemi rade ispravno",
     "issues": "Prisutni problemi",
     "unavailable": "Server nije dostupan",
-    "adminPanel": "OPERATIVNI PANEL"
+    "adminPanel": "Operativni panel"
   },
   "greetings": {
     "morning": "Dobro jutro",
@@ -27,9 +27,9 @@
   },
   "student": {
     "kpi": {
-      "attendanceRate": "STOPA PRISUSTVA",
-      "present": "PRISUTAN",
-      "absent": "IZOSTAO",
+      "attendanceRate": "Stopa prisustva",
+      "present": "Prisutan",
+      "absent": "Izostao",
       "streak": "NIZ",
       "sessions": "termina",
       "consecutive": "uzastopnih",
@@ -38,38 +38,38 @@
       "thresholdExceeded": "Prekoračen prag!"
     },
     "sections": {
-      "enrollment": "UPIS NA PREDMETE",
-      "subject": "PREDMET",
-      "announcements": "OBJAVE",
-      "materials": "MATERIJALI",
-      "quizzes": "KVIZOVI",
-      "practical": "PRAKT. AKTIV.",
-      "attendanceByType": "PRISUSTVO",
-      "about": "O APLIKACIJI",
-      "officeHours": "KONSULTACIJE",
-      "overview": "PREGLED PREDMETA",
-      "forms": "FORME"
+      "enrollment": "Upis na predmete",
+      "subject": "Predmet",
+      "announcements": "Objave",
+      "materials": "Materijali",
+      "quizzes": "Kvizovi",
+      "practical": "Prakt. aktiv.",
+      "attendanceByType": "Prisustvo",
+      "about": "O aplikaciji",
+      "officeHours": "Konsultacije",
+      "overview": "Pregled predmeta",
+      "forms": "Forme"
     },
     "bento": {
-      "status": "STATUS",
+      "status": "Status",
       "atRisk": "tip(ova) ugroženo",
       "allGood": "sve u redu"
     },
     "blocks": {
-      "enrollment": "UPIS NA PREDMETE",
-      "attendance": "PRISUSTVO",
+      "enrollment": "Upis na predmete",
+      "attendance": "Prisustvo",
       "forSubject": "za izabrani predmet",
-      "announcements": "OBJAVE",
-      "materials": "MATERIJALI",
-      "quizzes": "KVIZOVI",
-      "practical": "PRAKTIČNE AKTIVNOSTI",
-      "subjectSelection": "IZBOR PREDMETA",
+      "announcements": "Objave",
+      "materials": "Materijali",
+      "quizzes": "Kvizovi",
+      "practical": "Praktične aktivnosti",
+      "subjectSelection": "Izbor predmeta",
       "officeHours": "Konsultacije"
     },
     "attendance": {
-      "attendanceCard": "PRISUSTVO",
-      "presentAbsent": "PRISUTAN / IZOSTAO",
-      "recordedSessions": "EVIDENTIRANI TERMINI",
+      "attendanceCard": "Prisustvo",
+      "presentAbsent": "Prisutan / izostao",
+      "recordedSessions": "Evidentirani termini",
       "absent0": "0 izost.",
       "threshold": "{{count}} izost. (prag)",
       "noAttendance": "Nemate evidentiranih prisustva za ovaj tip nastave.",
@@ -80,7 +80,7 @@
     "title": "Studenti u riziku",
     "avgAttendance": "Prosek prisustva: {{pct}}%",
     "monthlyData": "Mesečni podaci",
-    "filterLabel": "PREDMET",
+    "filterLabel": "Predmet",
     "students": "studenata",
     "allSubjects": "Svi predmeti",
     "emptyForSubject": "Nema studenata u riziku za ovaj predmet",
@@ -91,24 +91,24 @@
   "assistant": {
     "heroFallback": "asistent",
     "kpi": {
-      "registeredStudents": "REGISTROVANI STUDENTI",
+      "registeredStudents": "Registrovani studenti",
       "onSubjects": "na {{count}} predmeta",
-      "activeSubjects": "AKTIVNIH PREDMETA",
+      "activeSubjects": "Aktivnih predmeta",
       "inactive": "{{count}} neaktivnih",
       "allActive": "svi aktivni",
-      "avgAttendance": "PROSEČNO PRISUSTVO",
+      "avgAttendance": "Prosečno prisustvo",
       "weeklyAvg": "sedmični prosek",
-      "riskStudents": "STUDENTI U RIZIKU",
+      "riskStudents": "Studenti u riziku",
       "monthlyAvg": "{{pct}}% mesečni prosek"
     },
     "sections": {
-      "licenseStatus": "STATUS LICENCE",
-      "institutionContext": "DEPARTMAN I KATEDRA",
-      "shortcuts": "BRZE PREČICE",
-      "kpi": "KLJUČNI POKAZATELJI",
-      "attendanceSubjects": "PRISUSTVO I PREDMETI",
-      "monthly": "MESEČNI PREGLED I STUDENTI U RIZIKU",
-      "about": "O APLIKACIJI"
+      "licenseStatus": "Status licence",
+      "institutionContext": "Departman i katedra",
+      "shortcuts": "Brze prečice",
+      "kpi": "Ključni pokazatelji",
+      "attendanceSubjects": "Prisustvo i predmeti",
+      "monthly": "Mesečni pregled i studenti u riziku",
+      "about": "O aplikaciji"
     },
     "shortcuts": {
       "qr": "QR prisustvo",
@@ -128,16 +128,16 @@
       "subjectsByAttendance": "Predmeti po prisustvu",
       "weeklyReport": "Sedmični izveštaj",
       "noSubjectData": "Nema podataka o predmetima za ovaj period",
-      "subjectCol": "PREDMET",
-      "sessionsCol": "TERMINI",
-      "avgCol": "PROSEK",
+      "subjectCol": "Predmet",
+      "sessionsCol": "Termini",
+      "avgCol": "Prosek",
       "monthlyHeadline": "Mesečni pregled predmeta",
       "monthlyKicker": "Prisustvo po predmetima",
       "noMonthly": "Nema mesečnih podataka."
     },
     "institutionCard": {
-      "departmentLabel": "DEPARTMAN",
-      "chairLabel": "KATEDRA",
+      "departmentLabel": "Departman",
+      "chairLabel": "Katedra",
       "notAssigned": "Nije dodeljen"
     }
   },
@@ -166,13 +166,13 @@
     }
   },
   "admin": {
-    "label": "SUPER ADMIN · TAPIZ LMS",
+    "label": "Super admin · tapiz LMS",
     "description": "Upravljate informacionim sistemom · Korekcija i pregled podataka",
     "sections": {
-      "system": "STATUS SISTEMA",
-      "stats": "SISTEM U BROJEVIMA",
-      "modules": "MODULI",
-      "about": "O APLIKACIJI"
+      "system": "Status sistema",
+      "stats": "Sistem u brojevima",
+      "modules": "Moduli",
+      "about": "O aplikaciji"
     },
     "kpi": {
       "universities": "Univerziteta",
@@ -203,7 +203,7 @@
     "subtitle": "Tapiz mikroservisi · infrastruktura",
     "unavailable": "Server nije dostupan",
     "checkConnection": "Proverite internet konekciju",
-    "retry": "POKUŠAJ PONOVO",
+    "retry": "Pokušaj ponovo",
     "allOk": "Svi sistemi rade ispravno",
     "issues": "Prisutni problemi",
     "db": "Baza podataka",
@@ -248,9 +248,9 @@
     "allSubjects": "Svi predmeti",
     "allTypes": "SVE",
     "noData": "Nema podataka za ovaj period.",
-    "sessions": "TERMINA",
-    "average": "PROSEK",
-    "maximum": "MAKSIMUM"
+    "sessions": "Termina",
+    "average": "Prosek",
+    "maximum": "Maksimum"
   },
   "pagination": {
     "showing": "Prikazano {{from}}–{{to}} od {{total}}",
@@ -293,7 +293,7 @@
   },
   "plan": {
     "statusTitle": "Status licence",
-    "active": "AKTIVNA",
+    "active": "Aktivna",
     "planLabel": "Plan",
     "featuresLabel": "Uključene funkcije",
     "upgradeBtn": "Nadogradite plan",
@@ -303,7 +303,7 @@
     "starter": {
       "price": "Besplatno",
       "period": "",
-      "badge": "UVEK BESPLATNO",
+      "badge": "Uvek besplatno",
       "desc": "Sve što je potrebno za jedan predmet ili pilotiranje sistema.",
       "features": [
         "Do 2 predmeta",
@@ -317,7 +317,7 @@
     "pro": {
       "price": "0,00",
       "period": "Godišnja licenca",
-      "badge": "NAJPOPULARNIJI",
+      "badge": "Najpopularniji",
       "desc": "Pun pristup svim funkcionalnostima za aktivne asistente i nastavnike.",
       "features": [
         "Neograničen broj predmeta",
@@ -350,19 +350,20 @@
       "contact": "Za pitanja kontaktirajte"
     },
     "upgradePrompt": {
-      "title": "NADOGRADITE PLAN",
+      "title": "Nadogradite plan",
       "subtitle": "Ova funkcionalnost nije dostupna u vašem planu.",
       "cta": "Pogledajte planove"
-    }
+    },
+    "allStandardFeatures": "Ovaj plan uključuje sve standardne funkcije platforme."
   },
   "fm": {
-    "label": "MENADŽER FAKULTETA · TAPIZ LMS",
+    "label": "Menadžer fakulteta · tapiz LMS",
     "sections": {
-      "licenseStatus": "STATUS LICENCE",
-      "facultyOverview": "PREGLED FAKULTETA",
-      "modules": "MODULI",
-      "subjectAnalytics": "ANALITIKA PO PREDMETIMA",
-      "about": "O APLIKACIJI"
+      "licenseStatus": "Status licence",
+      "facultyOverview": "Pregled fakulteta",
+      "modules": "Moduli",
+      "subjectAnalytics": "Analitika po predmetima",
+      "about": "O aplikaciji"
     },
     "kpi": {
       "assistants": "Asistenata",

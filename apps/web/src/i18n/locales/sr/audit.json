@@ -4,11 +4,11 @@
   "subtitleFaculty": "Istorija akcija fakulteta · {{count}} zapisa",
   "empty": "Nema audit zapisa.",
   "columns": {
-    "time": "VREME",
-    "action": "AKCIJA",
-    "actor": "IZVRŠILAC",
-    "entity": "ENTITET",
-    "meta": "META"
+    "time": "Vreme",
+    "action": "Akcija",
+    "actor": "Izvršilac",
+    "entity": "Entitet",
+    "meta": "Meta"
   },
   "filter": {
     "allActions": "Sve akcije",

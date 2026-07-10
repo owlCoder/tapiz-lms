@@ -34,7 +34,7 @@ export function QuestionImportPreview({
   return (
     <div className="space-y-3 border-t border-border pt-3">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-txt-3">
+        <p className="text-xs font-semibold text-txt-3">
           {t("banks.previewTitle", { count: questions.length })}
         </p>
         <Button size="sm" variant="secondary" icon={<Plus size={12} />} onClick={onAddQuestion}>

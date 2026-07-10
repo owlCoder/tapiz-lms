@@ -11,7 +11,7 @@
     "toggleTheme": "Toggle theme"
   },
   "hero": {
-    "badge": "ONE ECOSYSTEM, EIGHT PRODUCTS",
+    "badge": "One ecosystem, eight products",
     "headlinePrefix": "Everything your team needs.",
     "headlineHighlight": "One platform.",
     "headlineSuffix": "One account.",
@@ -176,7 +176,7 @@
   },
   "footer": {
     "tagline": "One ecosystem of connected products for teaching, planning, building and monitoring — built on one shared identity.",
-    "status": "STATUS · OPERATIONAL",
+    "status": "Status · operational",
     "columns": {
       "product": "Product",
       "ecosystem": "Ecosystem",
@@ -197,7 +197,7 @@
     "terms": "Terms of Service",
     "privacyTitle": "Privacy Policy",
     "termsTitle": "Terms of Service",
-    "legalPrefix": "TAPIZ · LEGAL",
+    "legalPrefix": "Tapiz · legal",
     "lastUpdated": "Last updated: June 8, 2026.",
     "aria": {
       "productLinks": "Footer product links",

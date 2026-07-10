@@ -99,10 +99,10 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
         <p className="text-txt-3 mt-1.5 text-sm leading-relaxed">
           {method === "totp" ? (
             <>{t("login.twoFactor.totpDesc")}{" "}
-              <span className="font-semibold text-txt-2 bg-ink-100 px-1.5 py-0.5 rounded-md text-xs font-mono">{email}</span>.</>
+              <span className="font-semibold text-txt-2 bg-ink-100 px-1.5 py-0.5 rounded-md text-xs">{email}</span>.</>
           ) : (
             <>{t("login.twoFactor.emailDesc")}{" "}
-              <span className="font-semibold text-txt-2 bg-ink-100 px-1.5 py-0.5 rounded-md text-xs font-mono">{email}</span>
+              <span className="font-semibold text-txt-2 bg-ink-100 px-1.5 py-0.5 rounded-md text-xs">{email}</span>
               . {t("login.twoFactor.validFor")}.</>
           )}
         </p>

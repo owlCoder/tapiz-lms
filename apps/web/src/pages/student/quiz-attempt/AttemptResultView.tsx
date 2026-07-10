@@ -12,7 +12,7 @@ export function AttemptResultView({ title, result, onClose }: QuizAttemptResultP
       <div className="mx-auto max-w-2xl space-y-6 px-4 py-10">
         <div
           className={`space-y-3 border border-border-hi bg-ink-200 p-6 text-center ${
-            passed ? "border-t-2 border-t-good" : "border-t-2 border-t-warn"
+            "rounded-lg"
           }`}
         >
           <div
@@ -36,7 +36,7 @@ export function AttemptResultView({ title, result, onClose }: QuizAttemptResultP
 
         {result.answers && result.answers.length > 0 && (
           <div className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-txt-4">
+            <p className="text-xs font-semibold text-txt-4">
               {t("attempt.reviewTitle")}
             </p>
             {result.answers.map((answer, index) => {
@@ -64,7 +64,7 @@ export function AttemptResultView({ title, result, onClose }: QuizAttemptResultP
                       </p>
                     </div>
                     <span
-                      className={`shrink-0 border px-2 py-0.5 text-xs font-mono ${
+                      className={`shrink-0 border px-2 py-0.5 text-xs ${
                         correct
                           ? "border-good bg-[rgba(77,214,163,0.08)] text-good"
                           : "border-warn bg-[rgba(255,122,77,0.08)] text-warn"

@@ -27,7 +27,7 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
   return (
     <div className="p-4 h-full">
       <div className="mb-3">
-        <p className="text-xs font-semibold text-txt-2 uppercase tracking-wider">
+        <p className="text-xs font-semibold text-txt-2">
           {selectedDate.toLocaleDateString(dateLocale(), { day: "numeric", month: "long", year: "numeric" })}
         </p>
       </div>
@@ -39,7 +39,7 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
               <div className="flex justify-between items-start gap-2">
                 <div className="min-w-0">
                   {session.subjectName && (
-                    <p className="text-[11px] font-bold text-primary-600 uppercase tracking-wide truncate mb-0.5">
+                    <p className="text-[11px] font-bold text-primary-600 truncate mb-0.5">
                       {session.subjectName}
                     </p>
                   )}

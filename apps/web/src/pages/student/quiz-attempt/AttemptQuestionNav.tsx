@@ -16,7 +16,7 @@ export function AttemptQuestionNav({ questions, currentQ, answers, onSelect }: A
           <button
             key={question.id}
             onClick={() => onSelect(index)}
-            className={`h-8 w-8 shrink-0 border text-xs font-mono font-bold ${
+            className={`h-8 w-8 shrink-0 border text-xs font-bold ${
               current
                 ? "border-primary-300 bg-primary-300 text-black"
                 : answered

@@ -10,8 +10,8 @@ export function StudentsStep({ subjectName, onNext }: { subjectName: string; onN
     <div className="space-y-5">
       <div className="rounded-lg">
         {stepKeys.map((key, i) => (
-          <div key={key} className="flex gap-3 p-4 bg-primary-50 rounded-lg mb-1.5">
-            <div className="w-6 h-6 rounded-full bg-primary-100 text-primary-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+          <div key={key} className="flex gap-3 p-4 bg-tint-lavender rounded-lg mb-1.5">
+            <div className="w-6 h-6 rounded-full bg-primary-300/15 text-primary-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
               {i + 1}
             </div>
             <p className="text-sm text-txt-1 leading-relaxed">
@@ -22,11 +22,11 @@ export function StudentsStep({ subjectName, onNext }: { subjectName: string; onN
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <div className="p-3 rounded-xl bg-primary-50 border border-primary-100">
+        <div className="p-3 rounded-xl bg-tint-lavender border border-primary-300/20">
           <p className="text-xs font-semibold text-txt-1 mb-0.5">{t("students.cardRegTitle")}</p>
           <p className="text-[10px] text-txt-2 font-mono">{t("students.cardRegRoute")}</p>
         </div>
-        <div className="p-3 rounded-xl bg-primary-50 border border-primary-100">
+        <div className="p-3 rounded-xl bg-tint-lavender border border-primary-300/20">
           <p className="text-xs font-semibold text-txt-1 mb-0.5">{t("students.cardEnrollTitle")}</p>
           <p className="text-[10px] text-txt-2">{t("students.cardEnrollRoute")}</p>
         </div>

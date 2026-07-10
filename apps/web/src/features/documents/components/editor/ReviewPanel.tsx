@@ -21,7 +21,7 @@ function StatCell({ label, value }: { label: string; value: number }) {
       <span className="text-base font-semibold tabular-nums" style={{ color: "var(--color-txt-1)" }}>
         {value.toLocaleString()}
       </span>
-      <span className="text-[10px] font-medium uppercase tracking-[0.06em]" style={{ color: "var(--color-txt-4)" }}>
+      <span className="text-[11px] font-medium" style={{ color: "var(--color-txt-4)" }}>
         {label}
       </span>
     </div>

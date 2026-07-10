@@ -14,8 +14,6 @@ const fieldStyle = {
   display: "block",
   fontSize: 12,
   fontWeight: 600,
-  letterSpacing: "0.08em",
-  textTransform: "uppercase" as const,
   color: "var(--color-txt-4)",
   marginBottom: 7,
 };
@@ -26,7 +24,7 @@ function PasswordField({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex items-stretch border border-border-hi bg-ink-100 transition-colors focus-within:border-primary-300 focus-within:shadow-[inset_3px_0_0_var(--color-signal-400)]">
+    <div className="rounded-lg flex items-stretch border border-border-hi bg-ink-100 transition-colors focus-within:border-primary-300 focus-within:shadow-[inset_3px_0_0_var(--color-signal-400)]">
       <span className="grid w-11 shrink-0 place-items-center text-primary-300">
         <Lock size={15} />
       </span>

@@ -20,11 +20,11 @@ export function SubjectRow({ name, code, terms, pct, enrolled, isAtRisk = false 
           {code} · {enrolled} upisanih
           {isAtRisk && <span className="text-warn ml-2">u riziku</span>}
         </div>
-        <div className="h-1 bg-ink-300 border border-border mt-2.5 relative">
-          <div className={`absolute inset-0 ${barColor} transition-[width_.8s_ease]`} style={{ width: pct === 0 ? "2%" : `${pct}%` }} />
+        <div className="rounded-full h-1 bg-ink-300 mt-2.5 relative overflow-hidden">
+          <div className={`absolute inset-0 rounded-full ${barColor} transition-[width_.8s_ease]`} style={{ width: pct === 0 ? "2%" : `${pct}%` }} />
         </div>
       </div>
-      <div className="font-mono text-[13px] text-txt-2 text-right">{terms}</div>
+      <div className="text-[13px] text-txt-2 text-right">{terms}</div>
       <div className={`font-display text-base font-semibold text-right ${isAtRisk || pct < 70 ? "text-warn" : pct === 0 ? "text-txt-4" : ""}`}>{pct}%</div>
     </div>
   );

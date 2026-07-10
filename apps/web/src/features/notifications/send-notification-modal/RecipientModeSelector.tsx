@@ -13,7 +13,7 @@ export function RecipientModeSelector({ mode, onChange }: RecipientModeSelectorP
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-[11px] font-semibold uppercase tracking-widest text-txt-4">
+      <p className="text-[11px] font-semibold text-txt-3">
         {t("modal.recipientLabel")}
       </p>
       <div className="flex gap-1.5">
@@ -24,7 +24,7 @@ export function RecipientModeSelector({ mode, onChange }: RecipientModeSelectorP
               key={currentMode}
               type="button"
               onClick={() => onChange(currentMode)}
-              className={`border px-3 py-1.5 text-xs transition-colors duration-150 ${
+              className={`rounded-md border px-3 py-1.5 text-xs transition-colors duration-150 ${
                 isActive
                   ? "border-primary-300 bg-primary-300/8 text-primary-300"
                   : "border-border-hi bg-ink-300 text-txt-3 hover:border-border"

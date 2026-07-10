@@ -46,12 +46,12 @@ export function SubmissionRow({
   };
 
   return (
-    <div className="border border-border-hi bg-ink-300">
+    <div className="rounded-lg border border-border-hi bg-ink-300">
       <div className="space-y-2 px-4 py-3">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-sm font-medium text-txt-1">{submission.studentName}</p>
-            <p className="text-xs font-mono text-txt-4">
+            <p className="text-xs text-txt-4">
               {submission.smer} {submission.indexNumber}/{submission.enrollmentYear}
             </p>
           </div>
@@ -96,7 +96,7 @@ export function SubmissionRow({
 
       {isGrading && (
         <div className="space-y-3 border-t border-t-border-hi bg-ink-200 px-4 py-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-txt-3">
+          <p className="text-xs font-semibold text-txt-3">
             {t("practical.gradeSection")}
           </p>
           <div className="grid grid-cols-2 gap-3">

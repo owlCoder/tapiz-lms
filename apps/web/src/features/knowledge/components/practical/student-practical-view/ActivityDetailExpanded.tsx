@@ -86,7 +86,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
             {activity.attachments.map((attachment) => (
               <div
                 key={attachment.id}
-                className="flex items-center justify-between border border-border-hi bg-ink-300 px-3 py-2"
+                className="rounded-lg flex items-center justify-between border border-border-hi bg-ink-300 px-3 py-2"
               >
                 <div>
                   <p className="text-xs font-medium text-txt-1">{attachment.fileName}</p>
@@ -143,7 +143,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
             {submission.files.map((file) => (
               <div
                 key={file.id}
-                className="flex items-center justify-between border border-border-hi bg-ink-300 px-3 py-2"
+                className="rounded-lg flex items-center justify-between border border-border-hi bg-ink-300 px-3 py-2"
               >
                 <div>
                   <p className="text-xs font-medium text-txt-1">{file.fileName}</p>

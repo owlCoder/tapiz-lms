@@ -53,7 +53,7 @@ export function ExportAttendancePdfDialog({ sessions, visibleCount, totalCount, 
       }
     >
       <div className="flex flex-col gap-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-txt-3">
+        <p className="text-xs font-semibold text-txt-3">
           {t("exportDialog.scopeLabel")}
         </p>
 
@@ -85,7 +85,7 @@ export function ExportAttendancePdfDialog({ sessions, visibleCount, totalCount, 
           <select
             value={sessionId ?? ""}
             onChange={(e) => setSessionId(Number(e.target.value))}
-            className="w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
+            className="rounded-sm w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
           >
             {sessions.map((s) => (
               <option key={s.id} value={s.id}>

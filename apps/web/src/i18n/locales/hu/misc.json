@@ -114,7 +114,7 @@
     "maintenanceActive": "A rendszer karbantartási módban van",
     "maintenanceInactive": "Rendszer karbantartási mód",
     "sessionUnavailable": "A munkamenet adatai nem érhetők el.",
-    "sessionActive": "AKTÍV",
+    "sessionActive": "Aktív",
     "loginLabel": "Bejelentkezés",
     "tokenExpiry": "Token lejárata",
     "roleLabel": "Szerep",
@@ -125,7 +125,7 @@
     "logoutCancel": "Mégse",
     "logoutConfirm": "Kijelentkezés megerősítése",
     "logout": "Kijelentkezés",
-    "securityHeader": "// BIZTONSÁG · AKTÍV MUNKAMENET",
+    "securityHeader": "// Biztonság · aktív munkamenet",
     "jwtDesc": "A Tapiz JSON Web Tokent használ hitelesítéshez. A token helyileg tárolódik és az alább látható lejáratig érvényes.",
     "timeJustNow": "Éppen most",
     "timeMinAgo": "{{count}} perce",
@@ -140,7 +140,7 @@
     "code": "404",
     "title": "Az oldal nem található",
     "subtitle": "A megnyitott útvonal nem létezik vagy el lett távolítva.",
-    "tag": "ERR_ROUTE_NOT_FOUND",
+    "tag": "Err_route_not_found",
     "back": "Vissza",
     "home": "Főoldal"
   },
@@ -148,7 +148,7 @@
     "code": "403",
     "title": "Hozzáférés megtagadva",
     "subtitle": "Nincs jogosultsága az oldal megtekintéséhez.",
-    "tag": "ERR_ACCESS_DENIED",
+    "tag": "Err_access_denied",
     "back": "Vissza",
     "home": "Főoldal"
   },
@@ -159,13 +159,13 @@
     "subtitle": "Minden változás, fejlesztés és hibajavítás — időrendi sorrendben.",
     "badges": {
       "new": "ÚJ",
-      "improved": "FEJLESZTVE",
-      "fix": "JAVÍTÁS"
+      "improved": "Fejlesztve",
+      "fix": "Javítás"
     },
     "tags": {
-      "release": "RELEASE",
-      "beta": "STABIL",
-      "hotfix": "HOTFIX"
+      "release": "Release",
+      "beta": "Stabil",
+      "hotfix": "Hotfix"
     },
     "empty": "A változásnapló nem elérhető.",
     "back": "Vissza"
@@ -199,11 +199,55 @@
     "noResults": "Nincs a keresésnek megfelelő bejegyzés."
   },
   "serverError": {
-    "code": "500",
-    "title": "Belső szerverhiba",
-    "subtitle": "Váratlan hiba történt. Próbálja újra, vagy lépjen kapcsolatba az ügyfélszolgálattal.",
-    "tag": "ERR_INTERNAL_SERVER",
-    "back": "Vissza",
-    "home": "Főoldal"
+    "title": "Új verzió érhető el",
+    "subtitle": "A Tapiz LMS a háttérben frissült. Töltse újra az oldalt a legújabb verzió betöltéséhez.",
+    "tag": "Update_available",
+    "home": "Kezdőlap",
+    "reload": "Oldal újratöltése"
+  },
+  "adminDrawer": {
+    "header": "Adminisztráció",
+    "title": "Rendszerállapot és karbantartás",
+    "serverUnavailable": "A szerver nem érhető el",
+    "allSystemsOk": "Minden rendszer működik",
+    "issuesPresent": "Problémák észlelve",
+    "retry": "Újra",
+    "database": "Adatbázis",
+    "uptime": "Üzemidő",
+    "heap": "HEAP",
+    "cpu": "CPU",
+    "api": "API",
+    "infrastructure": "Infrastruktúra",
+    "operational": "Működik",
+    "freeMemory": "szabad",
+    "latency": "késleltetés",
+    "maintenanceActiveTag": "// Karbantartás aktív",
+    "maintenanceInactiveTag": "Rendszer · karbantartás",
+    "maintenanceActiveDesc": "Minden hallgató és más felhasználó a karbantartási értesítést látja.",
+    "maintenanceInactiveDescPre": "A mód elindításakor a felhasználók átirányításra kerülnek a(z)",
+    "maintenanceInactiveDescPage": "„Rendszer karbantartás alatt”",
+    "remaining": "Hátralévő",
+    "stopMaintenance": "Karbantartási mód leállítása",
+    "confirmDuration": "Indítás megerősítése a következő időtartamra:",
+    "confirmMinutes": "{{count}} perc",
+    "confirmLogoutWarning": "Minden hallgató ki lesz jelentkeztetve.",
+    "confirm": "Megerősítés",
+    "cancel": "Mégse",
+    "durationLabel": "Időtartam (perc)",
+    "durationValue": "{{Count}} perc",
+    "durationMin": "1 Perc",
+    "durationMax": "60 Perc",
+    "startMaintenance": "Karbantartási mód indítása"
+  },
+  "publicMaterial": {
+    "loading": "Betöltés...",
+    "linkExpiredTitle": "A link lejárt",
+    "linkExpiredMsg": "Ez a nyilvános link lejárt és már nem érhető el.",
+    "linkNotFoundTitle": "A link nem található",
+    "linkNotFoundMsg": "A keresett nyilvános link nem létezik vagy visszavonták.",
+    "filesCount": "Fájlok ({{count}})",
+    "download": "Letöltés",
+    "unavailable": "Nem elérhető",
+    "noAttachments": "Ehhez az anyaghoz nincs csatolt fájl."
   }
 }

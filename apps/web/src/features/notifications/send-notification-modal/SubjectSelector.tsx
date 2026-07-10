@@ -12,7 +12,7 @@ export function SubjectSelector({ subjects, selectedSubjectId, onSelect }: Subje
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-[11px] font-semibold uppercase tracking-widest text-txt-4">
+      <p className="text-[11px] font-semibold text-txt-3">
         {t("modal.subjectLabel")}
       </p>
       {subjects.length === 0 ? (
@@ -26,7 +26,7 @@ export function SubjectSelector({ subjects, selectedSubjectId, onSelect }: Subje
                 key={subject.id}
                 type="button"
                 onClick={() => onSelect(subject.id)}
-                className={`flex flex-col items-start border px-3 py-1.5 text-left transition-colors duration-150 ${
+                className={`flex flex-col items-start rounded-md border px-3 py-1.5 text-left transition-colors duration-150 ${
                   isActive
                     ? "border-primary-300 bg-primary-300/8 text-primary-300"
                     : "border-border-hi bg-ink-300 text-txt-3 hover:border-border"
@@ -34,7 +34,7 @@ export function SubjectSelector({ subjects, selectedSubjectId, onSelect }: Subje
               >
                 <span className="text-xs">{subject.name}</span>
                 <span
-                  className={`mt-0.5 font-mono text-[10px] opacity-80 ${
+                  className={`mt-0.5 text-[11px] opacity-80 ${
                     isActive ? "text-primary-300" : "text-txt-4"
                   }`}
                 >

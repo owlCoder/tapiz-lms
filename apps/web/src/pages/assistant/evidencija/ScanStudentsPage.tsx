@@ -244,7 +244,7 @@ export default function ScanStudentsPage() {
 
           <div className="card space-y-3">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-semibold uppercase tracking-wider">{t("scanStudents.page.feedTitle")}</p>
+              <p className="text-xs font-semibold">{t("scanStudents.page.feedTitle")}</p>
               <span className="text-xs text-txt-3">{t("scanStudents.page.scannedCount", { count: successCount })}</span>
             </div>
             {feed.length === 0 ? (

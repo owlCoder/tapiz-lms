@@ -121,7 +121,7 @@ export function MaterialPublicLinkDialog({ materialId, isOpen = true, onClose }:
           {token && (
             <div className="flex flex-col gap-2 sm:flex-row">
               <input
-                className="flex-1 min-w-0 px-3 py-2 text-xs outline-none bg-ink-400 border border-border-hi text-txt-2 font-mono"
+                className="rounded-sm flex-1 min-w-0 px-3 py-2 text-xs outline-none bg-ink-400 border border-border-hi text-txt-2"
                 value={publicUrl ?? ""}
                 readOnly
                 onClick={e => (e.target as HTMLInputElement).select()}
@@ -144,12 +144,12 @@ export function MaterialPublicLinkDialog({ materialId, isOpen = true, onClose }:
           )}
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold uppercase tracking-wide text-txt-3">
+            <label className="block text-xs font-semibold text-txt-3">
               {t("materials.publicLink.expiryLabel")}
             </label>
             <input
               type="date"
-              className="px-3 py-2 text-sm outline-none bg-ink-400 border border-border-hi text-txt-1"
+              className="rounded-sm px-3 py-2 text-sm outline-none bg-ink-400 border border-border-hi text-txt-1"
               value={expiresInput}
               onChange={e => setExpiresInput(e.target.value)}
               min={new Date().toISOString().slice(0, 10)}

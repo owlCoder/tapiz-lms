@@ -8,7 +8,7 @@ export function FMDashboardKpiCard({ label, value, sub, icon }: { label: string;
         <div className="text-[11px] font-semibold text-txt-3">{label}</div>
       </div>
       <div className="font-display text-[28px] font-bold leading-none text-txt-1">{value}</div>
-      {sub && <div className="font-mono text-[10px] text-txt-4">{sub}</div>}
+      {sub && <div className="text-[11px] text-txt-4">{sub}</div>}
     </div>
   );
 }

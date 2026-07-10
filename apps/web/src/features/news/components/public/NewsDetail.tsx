@@ -9,7 +9,7 @@ interface NewsDetailProps {
 
 export function NewsDetail({ post, typeLabel, formatPostDate }: NewsDetailProps) {
   return (
-    <article className="w-full animate-fade-in-up border border-border-hi bg-ink-200 p-[1.1rem]">
+    <article className="rounded-lg w-full animate-fade-in-up border border-border-hi bg-ink-200 p-[1.1rem]">
       <div className="flex items-center gap-2">
         <span className={NEWS_TAG_CLASS}>{typeLabel}</span>
         <span className="text-xs text-txt-4">{formatPostDate(post.publishedAt ?? post.createdAt)}</span>

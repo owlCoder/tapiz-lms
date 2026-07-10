@@ -27,7 +27,7 @@ export function SessionPicker({
 
   return (
     <div className={className}>
-      <label className={`mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] ${colorClass}`}>{label}</label>
+      <label className={`mb-1.5 block text-[11px] font-semibold ${colorClass}`}>{label}</label>
       <div className="relative">
         <select
           className="input-field w-full appearance-none pr-8 text-sm"

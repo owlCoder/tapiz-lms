@@ -124,7 +124,7 @@
     "rotateBtn": "Rotate QR code",
     "rotateBtnShort": "Rotate code",
     "rotateTitle": "Manually refresh QR code",
-    "sessionExpired": "SESSION EXPIRED",
+    "sessionExpired": "Session expired",
     "sessionNumber": "Session #{{number}}",
     "sessionFallback": "Session",
     "refreshesIn": "refreshes in",
@@ -182,7 +182,8 @@
       "errGenerate": "Error creating QR code",
       "activeQRs": "Active QR codes ({{count}})",
       "noActiveQRs": "No active QR codes",
-      "noActiveQRsHint": "Create a new code"
+      "noActiveQRsHint": "Create a new code",
+      "errNoSubject": "Select a subject before creating a QR code."
     }
   },
   "scanStudents": {

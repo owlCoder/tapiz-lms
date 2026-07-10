@@ -25,7 +25,7 @@ export function MaterialAttachmentList({ attachments, onDownload, onDelete, dele
       {attachments.map((att) => (
         <div
           key={att.id}
-          className="flex items-center gap-2 border border-border bg-ink-300 px-2.5 py-2"
+          className="rounded-lg flex items-center gap-2 border border-border bg-ink-300 px-2.5 py-2"
         >
           <Icon.FileText size={14} className="shrink-0 text-primary-300" />
           <span className="min-w-0 flex-1 truncate text-xs text-txt-2" title={att.fileName}>

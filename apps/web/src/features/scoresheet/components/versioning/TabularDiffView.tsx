@@ -47,14 +47,14 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
                 <table className="w-full text-[11px] border-collapse min-w-max">
                     <thead className="sticky top-0 z-50">
                         <tr style={{ background: "var(--color-ink-400)" }}>
-                            <th className="text-left px-3 py-2 text-[10px] font-semibold uppercase whitespace-nowrap min-w-30"
+                            <th className="text-left px-3 py-2 text-[11px] font-semibold whitespace-nowrap min-w-30"
                                 style={{ color: "var(--color-txt-4)", borderBottom: "1px solid var(--color-border-hi)", background: "var(--color-ink-400)" }}>
                                 Student
                             </th>
                             {columns.map(col => (
                                 <th
                                     key={col.id}
-                                    className="px-3 py-2 text-[10px] font-semibold uppercase whitespace-nowrap text-center min-w-22.5"
+                                    className="px-3 py-2 text-[11px] font-semibold whitespace-nowrap text-center min-w-22.5"
                                     style={{
                                         borderBottom: "1px solid var(--color-border-hi)",
                                         background: col.status === "added" ? "rgba(77,214,163,0.12)"
@@ -127,7 +127,7 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
                                             return (
                                                 <td key={col.id} className="px-3 py-2 text-center" style={tdStyle}>
                                                     {cell.new != null ? (
-                                                        <span className="inline-block px-1.5 py-0.5 text-[10px] font-mono" style={{ background: "rgba(77,214,163,0.15)", color: "var(--color-good)" }}>
+                                                        <span className="inline-block px-1.5 py-0.5 text-[11px]" style={{ background: "rgba(77,214,163,0.15)", color: "var(--color-good)" }}>
                                                             {cell.new}
                                                         </span>
                                                     ) : <span className="text-[10px]" style={{ color: "var(--color-txt-4)" }}>—</span>}
@@ -139,7 +139,7 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
                                             return (
                                                 <td key={col.id} className="px-3 py-2 text-center" style={tdStyle}>
                                                     {cell.old != null ? (
-                                                        <span className="inline-block px-1.5 py-0.5 text-[10px] font-mono line-through" style={{ background: "rgba(255,122,77,0.12)", color: "var(--color-warn)" }}>
+                                                        <span className="inline-block px-1.5 py-0.5 text-[11px] line-through" style={{ background: "rgba(255,122,77,0.12)", color: "var(--color-warn)" }}>
                                                             {cell.old}
                                                         </span>
                                                     ) : <span className="text-[10px]" style={{ color: "var(--color-txt-4)" }}>—</span>}
@@ -151,10 +151,10 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
                                             return (
                                                 <td key={col.id} className="px-3 py-2 text-center" style={tdStyle}>
                                                     <div className="flex flex-col items-center gap-0.5">
-                                                        <span className="inline-block px-1.5 py-0.5 text-[10px] font-mono line-through whitespace-nowrap" style={{ background: "rgba(255,122,77,0.12)", color: "var(--color-warn)" }}>
+                                                        <span className="inline-block px-1.5 py-0.5 text-[11px] line-through whitespace-nowrap" style={{ background: "rgba(255,122,77,0.12)", color: "var(--color-warn)" }}>
                                                             {cell.old ?? "—"}
                                                         </span>
-                                                        <span className="inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold whitespace-nowrap" style={{ background: "rgba(77,214,163,0.15)", color: "var(--color-good)" }}>
+                                                        <span className="inline-block px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap" style={{ background: "rgba(77,214,163,0.15)", color: "var(--color-good)" }}>
                                                             {cell.new ?? "—"}
                                                         </span>
                                                     </div>
@@ -163,7 +163,7 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
                                         }
 
                                         return (
-                                            <td key={col.id} className="px-3 py-2 text-center font-mono text-[10px]" style={{ ...tdStyle, ...rowStyle, color: "var(--color-txt-3)" }}>
+                                            <td key={col.id} className="px-3 py-2 text-center text-[11px]" style={{ ...tdStyle, ...rowStyle, color: "var(--color-txt-3)" }}>
                                                 {cell.new ?? <span style={{ color: "var(--color-txt-4)" }}>—</span>}
                                             </td>
                                         );

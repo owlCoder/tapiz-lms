@@ -60,7 +60,7 @@ export function IdentityFieldsSection({
           )}
         </div>
         <input
-          className="input-field w-full font-mono text-sm"
+          className="input-field w-full text-sm"
           type="email"
           placeholder={t("students.add.emailPlaceholder")}
           value={form.email}

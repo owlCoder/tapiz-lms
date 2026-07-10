@@ -6,7 +6,7 @@ export function AdminKpiCard({ label, value, sub, icon }: { label: string; value
         <div className="text-[11px] font-semibold text-txt-3">{label}</div>
       </div>
       <div className="font-display font-bold text-[28px] leading-none text-txt-1">{value}</div>
-      {sub && <div className="font-mono text-[10px] text-txt-4">{sub}</div>}
+      {sub && <div className="text-[11px] text-txt-4">{sub}</div>}
     </div>
   );
 }

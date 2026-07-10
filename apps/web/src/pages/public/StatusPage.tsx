@@ -17,10 +17,10 @@ function ServiceRow({ name, ok, last, labels }: { name: string; ok: boolean; las
     >
       <div className="flex items-center gap-2.5 flex-1 min-w-0">
         <span className="h-1.5 w-1.5 shrink-0" style={{ background: color }} />
-        <span className="font-mono text-xs sm:text-sm truncate text-txt-2">{name}</span>
+        <span className="text-xs sm:text-sm truncate text-txt-2">{name}</span>
       </div>
       <span
-        className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-bold font-mono whitespace-nowrap shrink-0"
+        className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-bold whitespace-nowrap shrink-0"
         style={{ color, background: `${color}1f`, border: `1px solid ${color}30` }}
       >
         <span className="h-1.5 w-1.5 shrink-0" style={{ background: color }} />
@@ -70,7 +70,7 @@ export default function StatusPage() {
           <Link to="/" className="flex items-center gap-2.5 min-w-0">
             <LogoMark size={24} className="shrink-0" />
             <span className="font-display font-bold text-sm truncate text-txt-1">Tapiz LMS</span>
-            <span className="text-[10px] font-mono shrink-0 ml-0.5 text-txt-4">{t("status.path")}</span>
+            <span className="text-[11px] shrink-0 ml-0.5 text-txt-4">{t("status.path")}</span>
           </Link>
           <Link to="/" className="text-sm transition-colors hover:text-primary-300 shrink-0 ml-4 text-txt-3">
             ← {t("changelog.back")}
@@ -86,7 +86,7 @@ export default function StatusPage() {
             subtitle={t("status.label")}
             className="mb-2"
           />
-          <p className="font-mono text-[11px] mt-1.5 text-txt-4">{dateLabel}</p>
+          <p className="text-[12px] mt-1.5 text-txt-4">{dateLabel}</p>
         </div>
 
         {/* Overall banner */}
@@ -119,9 +119,9 @@ export default function StatusPage() {
           href="https://status.tapiz.site"
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex items-center justify-between gap-3 px-4 sm:px-5 py-4 bg-ink-200 border border-border hover:border-border-hi hover:bg-ink-300 transition-colors no-underline"
+          className="rounded-lg group flex items-center justify-between gap-3 px-4 sm:px-5 py-4 bg-ink-200 border border-border hover:border-border-hi hover:bg-ink-300 transition-colors no-underline"
         >
-          <span className="font-mono text-xs sm:text-sm text-txt-2 group-hover:text-txt-1 transition-colors">
+          <span className="text-xs sm:text-sm text-txt-2 group-hover:text-txt-1 transition-colors">
             {t("status.fullStatusLink")}
           </span>
           <ExternalLink size={14} className="text-txt-4 group-hover:text-primary-300 transition-colors shrink-0" />

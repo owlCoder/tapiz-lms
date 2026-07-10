@@ -53,7 +53,7 @@ export function PublicFormContent({
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--color-primary-700),var(--color-primary-500))]">
                 <LogoMark size={32} />
               </div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-txt-3">Tapiz · Forme</p>
+              <p className="text-[11px] font-semibold text-txt-3">Tapiz · Forme</p>
             </div>
             <h1 className="text-xl font-bold text-txt-1">{form.title}</h1>
             {form.description && <p className="mt-1.5 text-sm leading-relaxed text-txt-2">{form.description}</p>}

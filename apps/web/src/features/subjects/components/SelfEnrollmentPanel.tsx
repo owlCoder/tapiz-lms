@@ -45,7 +45,7 @@ export function SelfEnrollmentPanel() {
   const activeList = activeTab === "dostupni" ? browsable : unenrollableOnly;
 
   return (
-    <div className="border border-border bg-ink-200" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}>
+    <div className="rounded-lg border border-border bg-ink-200" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "60ms" }}>
       {/* Header */}
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <UserPlus size={14} className="text-primary-300 shrink-0" />
@@ -117,12 +117,12 @@ function SubjectEnrollCard({ subject, enrolled, loading, delay, disableEnroll, o
   const { t } = useTranslation("subjects");
   return (
     <div
-      className="flex items-center justify-between gap-3 border border-border bg-ink-300 px-3 py-3 hover:bg-ink-400 transition-colors"
+      className="rounded-lg flex items-center justify-between gap-3 border border-border bg-ink-300 px-3 py-3 hover:bg-ink-400 transition-colors"
       style={{ animationDelay: `${delay}ms` }}
     >
       <div className="min-w-0 flex-1">
         <p className="text-[13px] font-semibold text-txt-1 truncate leading-snug">{subject.name}</p>
-        <span className="font-mono text-[10px] text-txt-4">{subject.code} · {subject.academicYear}</span>
+        <span className="text-[11px] text-txt-4">{subject.code} · {subject.academicYear}</span>
       </div>
 
       <Button

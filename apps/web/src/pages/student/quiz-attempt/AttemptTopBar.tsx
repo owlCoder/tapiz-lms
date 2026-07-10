@@ -40,7 +40,7 @@ export function AttemptTopBar({
             }`}
           >
             <Icon.Clock size={13} />
-            <span className="text-sm font-mono font-bold">{formatCountdown(remaining)}</span>
+            <span className="text-sm font-bold">{formatCountdown(remaining)}</span>
           </div>
         )}
 

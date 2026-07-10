@@ -17,7 +17,6 @@ export const LogoSection = () => {
         padding: "2px 6px",
         border: "1px solid var(--color-primary-500)",
         color: "var(--color-primary-500)",
-        textTransform: "uppercase",
       }}>
         {__APP_VERSION__}
       </span>

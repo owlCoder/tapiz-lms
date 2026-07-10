@@ -42,7 +42,7 @@ export function ReferencesPanel({ editor }: Props) {
       className="flex flex-col gap-0 overflow-y-auto px-4 py-3"
       style={{ borderBottom: "1px solid var(--color-border)", background: "var(--color-ink-200)", maxHeight: 200 }}
     >
-      <div className="mb-2 text-[10px] font-medium uppercase tracking-[0.08em]" style={{ color: "var(--color-txt-4)" }}>
+      <div className="mb-2 text-[11px] font-medium" style={{ color: "var(--color-txt-4)" }}>
         {t("references.toc")}
       </div>
       {headings.length === 0 ? (

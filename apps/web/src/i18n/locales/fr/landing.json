@@ -11,7 +11,7 @@
     "toggleTheme": "Changer de thème"
   },
   "hero": {
-    "badge": "UN ÉCOSYSTÈME, HUIT PRODUITS",
+    "badge": "Un écosystème, huit produits",
     "headlinePrefix": "Tout ce dont votre équipe a besoin.",
     "headlineHighlight": "Une seule plateforme.",
     "headlineSuffix": "Un seul compte.",
@@ -176,7 +176,7 @@
   },
   "footer": {
     "tagline": "Un écosystème de produits connectés pour enseigner, planifier, construire et surveiller — basé sur une identité partagée.",
-    "status": "STATUT · OPÉRATIONNEL",
+    "status": "Statut · opérationnel",
     "columns": {
       "product": "Produit",
       "ecosystem": "Écosystème",
@@ -197,7 +197,7 @@
     "terms": "Conditions d'utilisation",
     "privacyTitle": "Politique de confidentialité",
     "termsTitle": "Conditions d'utilisation",
-    "legalPrefix": "TAPIZ · MENTIONS LÉGALES",
+    "legalPrefix": "Tapiz · mentions légales",
     "lastUpdated": "Dernière mise à jour : 8 juin 2026.",
     "aria": {
       "productLinks": "Liens du footer produit",

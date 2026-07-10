@@ -70,7 +70,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
       <div>
         <div className="mb-1 flex items-center gap-2">
           <h3 className="text-sm font-semibold text-txt-1">{activity.title}</h3>
-          <span className="border border-border-hi bg-ink-400 px-1.5 py-0.5 font-mono text-[10px] text-txt-3">
+          <span className="rounded-lg border border-border-hi bg-ink-400 px-1.5 py-0.5 text-[11px] text-txt-3">
             {activity.activityType}
           </span>
         </div>
@@ -133,7 +133,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
             {activity.attachments.map((attachment) => (
               <div
                 key={attachment.id}
-                className="flex items-center justify-between border border-border-hi bg-ink-300 px-3 py-2"
+                className="rounded-lg flex items-center justify-between border border-border-hi bg-ink-300 px-3 py-2"
               >
                 <div>
                   <p className="text-xs font-medium text-txt-1">{attachment.fileName}</p>
@@ -162,7 +162,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
         )}
       </div>
 
-      <div className="flex items-center justify-between border border-border-hi bg-ink-300 px-4 py-3">
+      <div className="rounded-lg flex items-center justify-between border border-border-hi bg-ink-300 px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
             <Icon.FileText size={15} className="text-primary-300" />
@@ -197,7 +197,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
             {[0, 1, 2].map((index) => (
               <div
                 key={index}
-                className="border border-border-hi bg-ink-300 px-4 py-3"
+                className="rounded-lg border border-border-hi bg-ink-300 px-4 py-3"
               >
                 <div className="flex items-center justify-between">
                   <div className="space-y-1.5">

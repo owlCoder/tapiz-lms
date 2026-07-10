@@ -1,14 +1,14 @@
 {
   "statusBar": {
-    "uptime": "ÜZEMIDŐ",
+    "uptime": "Üzemidő",
     "api": "API",
-    "database": "ADATBÁZIS",
-    "infrastructure": "INFRASTRUKTÚRA",
+    "database": "Adatbázis",
+    "infrastructure": "Infrastruktúra",
     "operational": "Működő",
     "allOk": "Minden rendszer működik",
     "issues": "Problémák észlelve",
     "unavailable": "Szerver nem elérhető",
-    "adminPanel": "ADMIN PANEL"
+    "adminPanel": "Admin panel"
   },
   "greetings": {
     "morning": "Jó reggelt",
@@ -27,10 +27,10 @@
   },
   "student": {
     "kpi": {
-      "attendanceRate": "JELENLÉTI ARÁNY",
-      "present": "JELEN",
-      "absent": "HIÁNYZIK",
-      "streak": "SOROZAT",
+      "attendanceRate": "Jelenléti arány",
+      "present": "Jelen",
+      "absent": "Hiányzik",
+      "streak": "Sorozat",
       "sessions": "alkalom",
       "consecutive": "egymást követő",
       "requirementMet": "Követelmény teljesítve",
@@ -38,38 +38,38 @@
       "thresholdExceeded": "Küszöb túllépve!"
     },
     "sections": {
-      "enrollment": "TÁRGYFELVÉTEL",
-      "subject": "TÁRGY",
-      "announcements": "KÖZLEMÉNYEK",
-      "materials": "ANYAGOK",
-      "quizzes": "KVIZEK",
-      "practical": "GYAK. TEV.",
-      "attendanceByType": "JELENLÉT",
-      "about": "AZ ALKALMAZÁSRÓL",
-      "officeHours": "FOGADÓÓRÁK",
-      "overview": "TÁRGY ÁTTEKINTÉS",
-      "forms": "ŰRLAPOK"
+      "enrollment": "Tárgyfelvétel",
+      "subject": "Tárgy",
+      "announcements": "Közlemények",
+      "materials": "Anyagok",
+      "quizzes": "Kvizek",
+      "practical": "Gyak. tev.",
+      "attendanceByType": "Jelenlét",
+      "about": "Az alkalmazásról",
+      "officeHours": "Fogadóórák",
+      "overview": "Tárgy áttekintés",
+      "forms": "Űrlapok"
     },
     "bento": {
-      "status": "ÁLLAPOT",
+      "status": "Állapot",
       "atRisk": "típus veszélyben",
       "allGood": "minden rendben"
     },
     "blocks": {
-      "enrollment": "TÁRGYFELVÉTEL",
-      "attendance": "JELENLÉT",
+      "enrollment": "Tárgyfelvétel",
+      "attendance": "Jelenlét",
       "forSubject": "a kiválasztott tárgyhoz",
-      "announcements": "KÖZLEMÉNYEK",
-      "materials": "ANYAGOK",
-      "quizzes": "KVIZEK",
-      "practical": "GYAKORLATI TEVÉKENYSÉGEK",
-      "subjectSelection": "TÁRGY VÁLASZTÁS",
+      "announcements": "Közlemények",
+      "materials": "Anyagok",
+      "quizzes": "Kvizek",
+      "practical": "Gyakorlati tevékenységek",
+      "subjectSelection": "Tárgy választás",
       "officeHours": "Fogadóórák"
     },
     "attendance": {
-      "attendanceCard": "JELENLÉT",
-      "presentAbsent": "JELEN / HIÁNYZIK",
-      "recordedSessions": "RÖGZÍTETT ALKALMAK",
+      "attendanceCard": "Jelenlét",
+      "presentAbsent": "Jelen / hiányzik",
+      "recordedSessions": "Rögzített alkalmak",
       "absent0": "0 hiányzás",
       "threshold": "{{count}} hiányzás (küszöb)",
       "noAttendance": "Nincs rögzített jelenlét ehhez az alkalom típushoz.",
@@ -80,7 +80,7 @@
     "title": "Veszélyeztetett hallgatók",
     "avgAttendance": "Átlagos jelenlét: {{pct}}%",
     "monthlyData": "Havi adatok",
-    "filterLabel": "TÁRGY",
+    "filterLabel": "Tárgy",
     "students": "hallgatók",
     "allSubjects": "Minden tárgy",
     "emptyForSubject": "Nincsenek veszélyeztetett hallgatók ehhez a tárgyhoz",
@@ -91,24 +91,24 @@
   "assistant": {
     "heroFallback": "asszisztens",
     "kpi": {
-      "registeredStudents": "REGISZTRÁLT HALLGATÓK",
+      "registeredStudents": "Regisztrált hallgatók",
       "onSubjects": "{{count}} tárgyon",
-      "activeSubjects": "AKTÍV TÁRGYAK",
+      "activeSubjects": "Aktív tárgyak",
       "inactive": "{{count}} inaktív",
       "allActive": "minden aktív",
-      "avgAttendance": "ÁTLAGOS JELENLÉT",
+      "avgAttendance": "Átlagos jelenlét",
       "weeklyAvg": "heti átlag",
-      "riskStudents": "VESZÉLYEZTETETT HALLGATÓK",
+      "riskStudents": "Veszélyeztetett hallgatók",
       "monthlyAvg": "{{pct}}% havi átlag"
     },
     "sections": {
-      "licenseStatus": "LICENC ÁLLAPOT",
-      "institutionContext": "TANSZÉK ÉS RÉSZLEG",
-      "shortcuts": "GYORS PARANCSOK",
-      "kpi": "KULCS MUTATÓK",
-      "attendanceSubjects": "JELENLÉT ÉS TÁRGYAK",
-      "monthly": "HAVI ÁTTEKINTÉS ÉS VESZÉLYEZTETETT HALLGATÓK",
-      "about": "AZ ALKALMAZÁSRÓL"
+      "licenseStatus": "Licenc állapot",
+      "institutionContext": "Tanszék és részleg",
+      "shortcuts": "Gyors parancsok",
+      "kpi": "Kulcs mutatók",
+      "attendanceSubjects": "Jelenlét és tárgyak",
+      "monthly": "Havi áttekintés és veszélyeztetett hallgatók",
+      "about": "Az alkalmazásról"
     },
     "shortcuts": {
       "qr": "QR jelenlét",
@@ -128,16 +128,16 @@
       "subjectsByAttendance": "Tárgyak jelenlét szerint",
       "weeklyReport": "Heti jelentés",
       "noSubjectData": "Nincs tárgyadatok erre az időszakra",
-      "subjectCol": "TÁRGY",
-      "sessionsCol": "ALKALMAK",
-      "avgCol": "ÁTLAG",
+      "subjectCol": "Tárgy",
+      "sessionsCol": "Alkalmak",
+      "avgCol": "Átlag",
       "monthlyHeadline": "Havi tárgy áttekintés",
       "monthlyKicker": "Jelenlét tárgyanként",
       "noMonthly": "Nincs havi adat."
     },
     "institutionCard": {
-      "departmentLabel": "TANSZÉK",
-      "chairLabel": "SZÉK",
+      "departmentLabel": "Tanszék",
+      "chairLabel": "Szék",
       "notAssigned": "Nincs hozzárendelve"
     }
   },
@@ -166,13 +166,13 @@
     }
   },
   "admin": {
-    "label": "SZUPERADMIN · TAPIZ LMS",
+    "label": "Szuperadmin · tapiz LMS",
     "description": "Ön kezeli az információs rendszert · Adatjavítás és ellenőrzés",
     "sections": {
-      "system": "RENDSZER ÁLLAPOT",
-      "stats": "RENDSZER SZÁMOKBAN",
-      "modules": "MODULOK",
-      "about": "AZ ALKALMAZÁSRÓL"
+      "system": "Rendszer állapot",
+      "stats": "Rendszer számokban",
+      "modules": "Modulok",
+      "about": "Az alkalmazásról"
     },
     "kpi": {
       "universities": "Egyetemek",
@@ -203,7 +203,7 @@
     "subtitle": "Tapiz mikro szolgáltatások · infrastruktúra",
     "unavailable": "Szerver nem elérhető",
     "checkConnection": "Ellenőrizze internetkapcsolatát",
-    "retry": "ÚJRA",
+    "retry": "Újra",
     "allOk": "Minden rendszer működik",
     "issues": "Problémák észlelve",
     "db": "Adatbázis",
@@ -246,11 +246,11 @@
     "title": "Jelenlét alkalmanként",
     "subtitle": "Heti jelenléti diagram",
     "allSubjects": "Minden tárgy",
-    "allTypes": "MINDEN",
+    "allTypes": "Minden",
     "noData": "Nincs adat erre az időszakra.",
-    "sessions": "ALKALMAK",
-    "average": "ÁTLAG",
-    "maximum": "MAXIMUM"
+    "sessions": "Alkalmak",
+    "average": "Átlag",
+    "maximum": "Maximum"
   },
   "pagination": {
     "showing": "{{from}}–{{to}} / {{total}} megjelenítve",
@@ -293,7 +293,7 @@
   },
   "plan": {
     "statusTitle": "Licenc állapot",
-    "active": "AKTÍV",
+    "active": "Aktív",
     "planLabel": "Csomag",
     "featuresLabel": "Tartalmazza",
     "upgradeBtn": "Csomag frissítése",
@@ -303,7 +303,7 @@
     "starter": {
       "price": "Ingyenes",
       "period": "",
-      "badge": "MINDAIG INGYENES",
+      "badge": "Mindaig ingyenes",
       "desc": "Minden, ami egy tárgyhoz vagy a rendszer kipróbálásához kell.",
       "features": [
         "Legfeljebb 2 tárgy",
@@ -317,7 +317,7 @@
     "pro": {
       "price": "0,00",
       "period": "Éves licenc",
-      "badge": "LEGNÉPSZERŰBB",
+      "badge": "Legnépszerűbb",
       "desc": "Teljes hozzáférés az összes funkcióhoz aktív oktatók és tanárok számára.",
       "features": [
         "Korlátlan tárgy",
@@ -350,19 +350,20 @@
       "contact": "Kérdések esetén forduljon hozzánk"
     },
     "upgradePrompt": {
-      "title": "FRISSÍTSE CSOMAGJÁT",
+      "title": "Frissítse csomagját",
       "subtitle": "Ez a funkció nem érhető el az Ön csomagjában.",
       "cta": "Csomagok megtekintése"
-    }
+    },
+    "allStandardFeatures": "Ez a csomag a platform összes alapfunkcióját tartalmazza."
   },
   "fm": {
-    "label": "KAR MENEDZSER · TAPIZ LMS",
+    "label": "Kar menedzser · tapiz LMS",
     "sections": {
-      "licenseStatus": "LICENC ÁLLAPOT",
-      "facultyOverview": "KARI ÁTTEKINTÉS",
-      "modules": "MODULOK",
-      "subjectAnalytics": "TANTÁRGYI ANALITIKA",
-      "about": "AZ ALKALMAZÁSRÓL"
+      "licenseStatus": "Licenc állapot",
+      "facultyOverview": "Kari áttekintés",
+      "modules": "Modulok",
+      "subjectAnalytics": "Tantárgyi analitika",
+      "about": "Az alkalmazásról"
     },
     "kpi": {
       "assistants": "Oktatók",

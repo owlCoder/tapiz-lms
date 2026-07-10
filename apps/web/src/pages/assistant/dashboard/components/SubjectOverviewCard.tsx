@@ -36,9 +36,9 @@ export function SubjectOverviewCard({
   isAtRisk,
 }: SubjectOverviewCardProps) {
   return (
-    <div className="flex flex-col bg-ink-200">
+    <div className="flex flex-col rounded-lg border border-border bg-ink-200 overflow-hidden">
       <div className="flex items-center gap-2.5 border-b border-border px-4.5 py-3.5">
-        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+        <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
           <Table size={16} />
         </div>
         <div>

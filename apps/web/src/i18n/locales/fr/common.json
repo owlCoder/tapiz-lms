@@ -59,10 +59,10 @@
     "assistant": "Enseignant",
     "super_admin": "Super administrateur",
     "faculty_manager": "Responsable",
-    "badge_student": "ÉTUDIANT",
-    "badge_assistant": "PERSONNEL ENSEIGNANT",
-    "badge_manager": "RESPONSABLE",
-    "badge_super_admin": "SUPER ADMIN"
+    "badge_student": "Étudiant",
+    "badge_assistant": "Personnel enseignant",
+    "badge_manager": "Responsable",
+    "badge_super_admin": "Super admin"
   },
   "sidebar": {
     "logout": "Déconnexion",
@@ -106,16 +106,16 @@
     "generating": "Génération...",
     "preparing": "Préparation...",
     "print": "Imprimer",
-    "encrypted": "CHIFFRÉ · TLS 1.3",
+    "encrypted": "Chiffré · TLS 1.3",
     "backToLogin": "Retour à la connexion",
     "backTo": "← Retour",
     "understand": "Compris",
-    "new": "NOUVEAU",
-    "beta": "STABLE",
-    "operational": "OPÉRATIONNEL",
+    "new": "Nouveau",
+    "beta": "Stable",
+    "operational": "Opérationnel",
     "version": "v{{version}} · public",
-    "build": "TAPIZ LMS · BUILD {{version}}",
-    "copyright": "© {{year}} TAPIZ LABS · TOUS DROITS RÉSERVÉS",
+    "build": "Tapiz LMS · build {{version}}",
+    "copyright": "© {{Year}} tapiz labs · tous droits réservés",
     "clearSearch": "Effacer la recherche",
     "backToTop": "Retour en haut",
     "active": "Actif",
@@ -158,12 +158,12 @@
     "noResults": "Aucun résultat",
     "typeToSearch": "Tapez pour rechercher",
     "recent": "Récent",
-    "suggested": "SUGGÉRÉ",
+    "suggested": "Suggéré",
     "navigate": "naviguer",
     "select": "sélectionner"
   },
   "institutionSetup": {
-    "badge": "TAPIZ LMS · PARAMÈTRES",
+    "badge": "Tapiz LMS · paramètres",
     "title": "Lier le compte à l'institution",
     "description": "Votre compte n'est pas encore lié à une université et une faculté. Cela est nécessaire pour un affichage correct des données.",
     "universityLabel": "Université",
@@ -364,5 +364,9 @@
     "ATTENDANCES_BULK_ADDED_withDuplicates": "{{added}} présences ajoutées, {{duplicates}} déjà enregistrées.",
     "STUDENTS_BULK_ENROLLED": "{{enrolled}} étudiants inscrits.",
     "STUDENTS_BULK_ENROLLED_withDuplicates": "{{enrolled}} étudiants inscrits, {{duplicates}} déjà inscrits."
+  },
+  "a11y": {
+    "legalNavigation": "Navigation juridique",
+    "toggleTheme": "Changer de thème"
   }
 }

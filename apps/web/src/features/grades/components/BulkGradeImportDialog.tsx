@@ -82,20 +82,20 @@ export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: Bul
     >
       <div className="space-y-4">
         <p className="text-xs text-txt-3">{t("bulkImport.formatHint")}</p>
-        <pre className="rounded border border-border bg-ink-300 px-3 py-2 font-mono text-[11px] text-txt-2 leading-5 select-all overflow-x-auto">
+        <pre className="rounded border border-border bg-ink-300 px-3 py-2 text-[12px] text-txt-2 leading-5 select-all overflow-x-auto">
 {`indexNumber,value\nPR 1/2024,18\nPR 2/2024,12`}
         </pre>
 
         {/* Column selection (only when more than one number column is available). */}
         {columns.length > 1 && (
           <label className="block space-y-1">
-            <span className="text-xs font-semibold uppercase tracking-wide text-txt-4">
+            <span className="text-xs font-semibold text-txt-4">
               {t("bulkImport.columnLabel")}
             </span>
             <select
               value={columnId ?? ""}
               onChange={(e) => setColumnId(Number(e.target.value))}
-              className="h-9 w-full border border-border-hi bg-ink-200 px-3 text-sm text-txt-1 outline-none"
+              className="rounded-sm h-9 w-full border border-border-hi bg-ink-200 px-3 text-sm text-txt-1 outline-none"
             >
               {columns.map((col) => (
                 <option key={col.id} value={col.id}>
@@ -173,7 +173,7 @@ export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: Bul
 
         {/* Commit result. */}
         {commitResult && (
-          <div className="space-y-2 border border-border-hi bg-ink-300 p-3 text-xs">
+          <div className="rounded-lg space-y-2 border border-border-hi bg-ink-300 p-3 text-xs">
             <p className="inline-flex items-center gap-1 font-semibold text-good">
               <Check size={13} />
               {t("bulkImport.result.applied", { count: commitResult.applied })}

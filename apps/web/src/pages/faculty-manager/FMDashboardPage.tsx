@@ -78,12 +78,12 @@ export default function FMDashboardPage() {
               <span className=" text-[11px] font-semibold text-primary-300">{t("fm.label")}</span>
             </div>
             {facultyLabel && (
-              <p className="font-mono text-[11px] text-txt-4 mt-2">{facultyLabel}</p>
+              <p className="text-[12px] text-txt-4 mt-2">{facultyLabel}</p>
             )}
           </div>
 
           {/* Pill stats */}
-          <div className="border border-border bg-ink-200 self-end flex">
+          <div className="rounded-lg border border-border bg-ink-200 self-end flex">
             {[
               { label: t("fm.kpi.assistants"), value: String(assistants.length), loading: loadingAssistants },
               { label: t("fm.kpi.students"),   value: String(students.length),   loading: loadingStudents },
@@ -112,7 +112,7 @@ export default function FMDashboardPage() {
           {/* KPI section */}
           <section>
             <SectionHeader num="01" title={t("fm.sections.facultyOverview")} />
-            <div className="grid grid-cols-1 sm:grid-cols-3 border border-border bg-border gap-px">
+            <div className="grid grid-cols-1 sm:grid-cols-3 rounded-lg overflow-hidden border border-border bg-border gap-px">
               {isLoading ? (
                 <>
                   {[
@@ -142,7 +142,7 @@ export default function FMDashboardPage() {
           {/* Module quick nav */}
           <section>
             <SectionHeader num="02" title={t("fm.sections.modules")} />
-            <div className="grid grid-cols-1 border border-border bg-border gap-px md:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 rounded-lg overflow-hidden border border-border bg-border gap-px md:grid-cols-2 xl:grid-cols-4">
               {SECTIONS.map(({ label, to, desc, icon, accent }) => (
                 <Link
                   key={to}
@@ -150,7 +150,7 @@ export default function FMDashboardPage() {
                   className="group relative flex items-center gap-3.5 bg-ink-200 p-[18px_20px] transition-colors hover:bg-ink-300 no-underline"
                 >
                   <span className={`absolute left-0 top-0 bottom-0 w-0.75 ${accent} opacity-0 group-hover:opacity-100 transition-opacity`} />
-                  <span className="w-9 h-9 bg-ink-300 border border-border-hi flex items-center justify-center text-primary-300 shrink-0">
+                  <span className="rounded-lg w-9 h-9 bg-ink-300 border border-border-hi flex items-center justify-center text-primary-300 shrink-0">
                     {icon}
                   </span>
                   <span className="min-w-0 flex-1">

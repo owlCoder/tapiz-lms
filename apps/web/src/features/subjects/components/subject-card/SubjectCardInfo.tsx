@@ -14,7 +14,7 @@ export function SubjectCardInfo({ subject }: SubjectCardInfoProps) {
       </div>
       {(subject.academicYear || !subject.isActive) && (
         <div className="mt-0.5 flex items-center gap-1.5">
-          {subject.academicYear && <span className="font-mono text-[9px] text-txt-4">{subject.academicYear}</span>}
+          {subject.academicYear && <span className="text-[10px] text-txt-4">{subject.academicYear}</span>}
           {!subject.isActive && (
             <span className="border border-border-hi px-1.5 py-px text-[11px] font-semibold text-txt-3">
               {t("card.inactive")}

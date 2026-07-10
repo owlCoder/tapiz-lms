@@ -40,7 +40,8 @@
     "subjectLabel": "Matière",
     "subjectNone": "— aucune matière —",
     "subjectHint": "Choisissez une matière pour partager le formulaire avec ses assistants.",
-    "subjectLockedHint": "La matière ne peut pas être modifiée après la création."
+    "subjectLockedHint": "La matière ne peut pas être modifiée après la création.",
+    "subjectLabelShort": "Matière"
   },
   "card": {
     "active": "Actif",
@@ -62,7 +63,8 @@
     "btnEdit": "Modifier",
     "btnActivate": "Activer",
     "btnDeactivate": "Désactiver",
-    "btnDelete": "Supprimer"
+    "btnDelete": "Supprimer",
+    "responses_few": "{{count}} réponses"
   },
   "deleteDialog": {
     "title": "Supprimer le formulaire",
@@ -106,7 +108,8 @@
     "toastExcelOk": "Fichier Excel créé",
     "toastExcelError": "Erreur lors de l'export Excel",
     "toastPdfOk": "Fichier PDF créé",
-    "toastPdfError": "Erreur lors de l'export PDF"
+    "toastPdfError": "Erreur lors de l'export PDF",
+    "loadError": "Erreur lors du chargement des réponses."
   },
   "public": {
     "requiredField": "Ce champ est obligatoire",
@@ -165,7 +168,8 @@
     "toggleError": "Erreur lors du changement de visibilité des résultats.",
     "noResponses": "Aucune réponse pour l'instant.",
     "tabTable": "Tableau",
-    "tabStats": "Statistiques"
+    "tabStats": "Statistiques",
+    "generatedBy": "Généré par"
   },
   "share": {
     "title": "Partager le formulaire",
