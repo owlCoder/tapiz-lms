@@ -7,5 +7,4 @@ export { ProfileEditForm } from "./ProfileEditForm";
 export { QrScannerModal } from "./QrScannerModal";
 export { ProfileCard } from "./SettingsProfileCard";
 export { TwoFactorRow } from "./TwoFactorRow";
-export { UpdateCheckPage } from "./UpdateSection";
 export { SettingsCard, SInput, SRow } from "./shared";

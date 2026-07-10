@@ -5,21 +5,15 @@ declare const __APP_VERSION__: string;
 
 export const LogoSection = () => {
   return (
-    <Link to="/login" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
-      <LogoMark />
-      <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 16, color: "var(--color-txt-1)", letterSpacing: "-0.02em" }}>
-        Tapiz
-      </span>
-      <span style={{
-        fontFamily: "var(--font-mono)",
-        fontSize: 9,
-        letterSpacing: "0.12em",
-        padding: "2px 6px",
-        border: "1px solid var(--color-primary-500)",
-        borderRadius: 999,
-        color: "var(--color-primary-500)",
-      }}>
-        {__APP_VERSION__}
+    <Link to="/login" className="flex items-center gap-2.5 no-underline">
+      <LogoMark size={34} />
+      <span className="flex min-w-0 flex-col">
+        <span className="font-display text-[15px] font-bold leading-tight tracking-tight text-txt-1">
+          Tapiz LMS
+        </span>
+        <span className="font-mono text-[10px] font-semibold leading-tight text-primary-300">
+          v{__APP_VERSION__}
+        </span>
       </span>
     </Link>
   );

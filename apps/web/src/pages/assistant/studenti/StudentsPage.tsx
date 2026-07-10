@@ -112,7 +112,7 @@ export default function StudentsPage() {
             <InfoBanner text={tab === "active" ? t("studentsPage.info") : t("studentsPage.pendingInfo")} />
             <div className="flex flex-wrap items-center justify-between gap-2">
               <StudentsPageTabs tab={tab} activeCount={total} pendingCount={pendingRows.length} onChange={setTab} />
-              <div className="flex gap-2">
+              <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
                 <Button
                   variant="primary"
                   onClick={() => actions.setAddStudentOpen(true)}

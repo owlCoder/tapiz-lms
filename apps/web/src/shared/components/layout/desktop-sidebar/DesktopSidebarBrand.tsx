@@ -17,7 +17,7 @@ export function DesktopSidebarBrand({ collapsed, versionLabel }: DesktopSidebarB
           <LogoMark size={32} />
           <div>
             <div className="font-display text-[17px] font-bold tracking-[-0.02em] text-txt-1">Tapiz LMS</div>
-            <div className="text-[11px] font-semibold text-txt-3">{versionLabel}</div>
+            <div className="font-mono text-[10px] font-semibold text-primary-300">{versionLabel}</div>
           </div>
         </div>
       )}

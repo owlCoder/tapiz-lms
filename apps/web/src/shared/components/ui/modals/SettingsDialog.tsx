@@ -6,7 +6,6 @@ import { NAV_SECTION_IDS, NAV_ICONS } from "../../../../config/settingsConstants
 import { SegmentedTabs } from "../segmentedTabs";
 import { AboutSection } from "../../../../features/settings";
 import { AccountSection } from "../../../../features/settings";
-import { UpdateCheckPage } from "../../../../features/settings";
 
 interface SettingsDialogProps {
   onClose: () => void;
@@ -43,7 +42,6 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
 
       {section === "account" && <AccountSection />}
       {section === "about" && <AboutSection />}
-      {section === "update" && <UpdateCheckPage />}
     </SidePanel>
   );
 }
