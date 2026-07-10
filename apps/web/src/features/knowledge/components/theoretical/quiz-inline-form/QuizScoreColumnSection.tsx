@@ -28,7 +28,7 @@ export function QuizScoreColumnSection({
 }: QuizScoreColumnSectionProps) {
   return (
     <div className="rounded-xl border border-border bg-ink-300/40 p-3">
-      <label className="mb-3 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+      <label className="mb-3 block text-xs font-semibold text-txt-3">
         {t("quiz.scoreColumn")}{" "}
         <span className="normal-case font-normal text-txt-4">{t("quiz.scoreColumnOptional")}</span>
       </label>

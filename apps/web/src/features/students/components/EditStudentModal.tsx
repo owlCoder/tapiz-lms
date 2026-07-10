@@ -157,7 +157,7 @@ export function EditStudentModal({ student, isOpen, saving, onSave, onCancel }: 
         <div>
           <label className="block text-xs font-medium text-txt-2 mb-1">{t("students.edit.emailLabel")}</label>
           <input
-            className="input-field w-full font-mono text-sm"
+            className="input-field w-full text-sm"
             value={form.email}
             onChange={(e) => set("email", e.target.value)}
             placeholder={t("students.edit.emailPlaceholder")}

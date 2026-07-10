@@ -56,9 +56,9 @@ export function QuizResults({ quizId, quizTitle, quizStatus, inPanel = false }: 
       {inPanel ? (
         <div className="rounded-xl border border-border bg-ink-200 px-4 py-3">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-txt-3">{t("quiz.resultsSubtitle")}</p>
+            <p className="text-xs font-semibold text-txt-3">{t("quiz.resultsSubtitle")}</p>
             {isLive && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-good/30 bg-good/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-good">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-good/30 bg-good/10 px-2 py-0.5 text-[11px] font-semibold text-good">
                 <span className="h-1.5 w-1.5 rounded-full bg-good animate-pulse" />
                 {t("quiz.liveLabel")}
               </span>
@@ -78,7 +78,7 @@ export function QuizResults({ quizId, quizTitle, quizStatus, inPanel = false }: 
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="truncate font-display text-base font-bold text-txt-1">{quizTitle}</h3>
               {isLive && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-good/30 bg-good/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-good">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-good/30 bg-good/10 px-2 py-0.5 text-[11px] font-semibold text-good">
                   <span className="h-1.5 w-1.5 rounded-full bg-good animate-pulse" />
                   {t("quiz.liveLabel")}
                 </span>

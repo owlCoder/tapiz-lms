@@ -59,7 +59,7 @@ export function RegisterSidePanel({ step, stepsCount, appVersion }: RegisterSide
                 }`}
               >
                 <div
-                  className={`grid h-10 w-10 place-items-center border-r border-border text-[11px] font-mono ${
+                  className={`grid h-10 w-10 place-items-center border-r border-border text-[12px] ${
                     done ? "text-signal-400" : current ? "text-primary-300" : "text-txt-4"
                   }`}
                 >
@@ -70,7 +70,7 @@ export function RegisterSidePanel({ step, stepsCount, appVersion }: RegisterSide
                   <div className={`text-xs ${current ? "font-semibold text-txt-1" : done ? "font-semibold text-txt-2" : "font-normal text-txt-3"}`}>
                     {stepTitles[i]}
                   </div>
-                  <div className="mt-0.5 text-[10px] text-txt-4 font-mono">{stepDescriptions[i]}</div>
+                  <div className="mt-0.5 text-[10px] text-txt-4">{stepDescriptions[i]}</div>
                 </div>
               </div>
             );

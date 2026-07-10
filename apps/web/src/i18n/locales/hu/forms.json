@@ -40,7 +40,8 @@
     "subjectLabel": "Tárgy",
     "subjectNone": "— nincs tárgy —",
     "subjectHint": "Válassz tárgyat, hogy megoszthasd az űrlapot az oktatóival.",
-    "subjectLockedHint": "A tárgy a létrehozás után nem módosítható."
+    "subjectLockedHint": "A tárgy a létrehozás után nem módosítható.",
+    "subjectLabelShort": "Tantárgy"
   },
   "card": {
     "active": "Aktív",
@@ -62,7 +63,8 @@
     "btnEdit": "Szerkesztés",
     "btnActivate": "Aktiválás",
     "btnDeactivate": "Deaktiválás",
-    "btnDelete": "Törlés"
+    "btnDelete": "Törlés",
+    "responses_few": "{{count}} válasz"
   },
   "deleteDialog": {
     "title": "Űrlap törlése",
@@ -106,7 +108,8 @@
     "toastExcelOk": "Excel fájl létrehozva",
     "toastExcelError": "Hiba az Excel exportálásakor",
     "toastPdfOk": "PDF fájl létrehozva",
-    "toastPdfError": "Hiba a PDF exportálásakor"
+    "toastPdfError": "Hiba a PDF exportálásakor",
+    "loadError": "Hiba a válaszok betöltésekor."
   },
   "public": {
     "requiredField": "Ez a mező kötelező",
@@ -165,7 +168,8 @@
     "toggleError": "Hiba az eredmények láthatóságának módosításakor.",
     "noResponses": "Még nincs válasz.",
     "tabTable": "Táblázat",
-    "tabStats": "Statisztika"
+    "tabStats": "Statisztika",
+    "generatedBy": "Készítette"
   },
   "share": {
     "title": "Űrlap megosztása",

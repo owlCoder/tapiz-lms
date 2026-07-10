@@ -11,7 +11,7 @@ export function UpdateCheckPage() {
   const { status, progress, isSuccess, startCheck } = useUpdateCheck();
 
   return (
-    <div className="flex flex-col items-center justify-center border border-border bg-ink-200 p-6 text-center animate-fade-in-up">
+    <div className="rounded-lg flex flex-col items-center justify-center border border-border bg-ink-200 p-6 text-center animate-fade-in-up">
       <div className="w-full">
         <UpdateStatusIcon status={status} isSuccess={isSuccess} />
         <UpdateStatusCopy status={status} isSuccess={isSuccess} />

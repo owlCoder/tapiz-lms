@@ -39,7 +39,7 @@ export function AuditActionFilter({ value, onChange, scope = "admin" }: Props) {
     <select
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="h-8 px-2 text-xs font-mono bg-ink-200 border border-border text-txt-2 rounded focus:outline-none"
+      className="h-8 px-2 text-xs bg-ink-200 border border-border text-txt-2 rounded focus:outline-none"
     >
       <option value="">{t("filter.allActions")}</option>
       {actions.map((a) => (

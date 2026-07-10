@@ -76,7 +76,7 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
           {/* Attachments */}
           {post.attachments.length > 0 && (
             <div className="flex flex-col gap-2">
-              <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-txt-4)" }}>
+              <p className="text-xs font-semibold" style={{ color: "var(--color-txt-4)" }}>
                 Priloženi fajlovi ({post.attachments.length})
               </p>
               <PostAttachmentList

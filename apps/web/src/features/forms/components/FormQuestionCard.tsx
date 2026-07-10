@@ -38,7 +38,7 @@ export function FormQuestionCard({ question, index, total, onUpdate, onRemove, o
             className="text-txt-3 hover:text-txt-2 disabled:opacity-20 transition-colors" title={t("question.moveUp")}>
             <Icon.ChevronUp size={14} />
           </button>
-          <span className="text-xs text-txt-3 font-mono">{index + 1}</span>
+          <span className="text-xs text-txt-3">{index + 1}</span>
           <button onClick={() => onMove(1)} disabled={index === total - 1}
             className="text-txt-3 hover:text-txt-2 disabled:opacity-20 transition-colors" title={t("question.moveDown")}>
             <Icon.ChevronDown size={14} />

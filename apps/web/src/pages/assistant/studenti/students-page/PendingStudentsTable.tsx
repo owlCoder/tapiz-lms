@@ -34,14 +34,14 @@ export function PendingStudentsTable({ students, onApprove, onDelete }: Props) {
       id: "email",
       header: "E-MAIL",
       cell: (s) => (
-        <span className="text-txt-3 font-mono text-[11px]">{s.email}</span>
+        <span className="text-txt-3 text-[12px]">{s.email}</span>
       ),
     },
     {
       id: "smer",
       header: "SMER / INDEKS",
       cell: (s) => (
-        <span className="text-txt-3 font-mono text-[11px]">{smerLabel(s)}</span>
+        <span className="text-txt-3 text-[12px]">{smerLabel(s)}</span>
       ),
     },
     {
@@ -87,12 +87,12 @@ export function PendingStudentsTable({ students, onApprove, onDelete }: Props) {
               <p className="font-semibold text-txt-1 text-[13px]">
                 {s.firstName} {s.lastName}
               </p>
-              <p className="font-mono text-[11px] text-txt-3 truncate">{s.email}</p>
+              <p className="text-[12px] text-txt-3 truncate">{s.email}</p>
               {s.smer && (
-                <p className="font-mono text-[10px] text-txt-4 mt-0.5">{smerLabel(s)}</p>
+                <p className="text-[11px] text-txt-4 mt-0.5">{smerLabel(s)}</p>
               )}
             </div>
-            <span className="text-[10px] font-mono text-primary-300 shrink-0">
+            <span className="text-[11px] text-primary-300 shrink-0">
               {tAdmin("fm.students.pending.tab").toUpperCase()}
             </span>
           </div>

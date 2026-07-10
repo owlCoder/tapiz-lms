@@ -14,7 +14,7 @@ export function PendingPostFileList({ files, onRemove }: PendingPostFileListProp
       {files.map((file, index) => (
         <div
           key={`${file.name}-${index}`}
-          className="flex items-center justify-between border border-border bg-ink-300 px-2.5 py-1.5 text-xs"
+          className="rounded-lg flex items-center justify-between border border-border bg-ink-300 px-2.5 py-1.5 text-xs"
         >
           <div className="flex min-w-0 items-center gap-2">
             <Icon.FileText size={12} className="shrink-0 text-primary-300" />

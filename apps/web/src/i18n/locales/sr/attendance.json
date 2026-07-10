@@ -124,7 +124,7 @@
     "rotateBtn": "Osveži QR kod",
     "rotateBtnShort": "Rotacija koda",
     "rotateTitle": "Ručno osveži QR kod",
-    "sessionExpired": "TERMIN JE ISTEKAO",
+    "sessionExpired": "Termin je istekao",
     "sessionNumber": "Termin #{{number}}",
     "sessionFallback": "Termin",
     "refreshesIn": "osvežava se za",
@@ -182,7 +182,8 @@
       "errGenerate": "Greška pri kreiranju QR koda",
       "activeQRs": "Aktivni QR kodovi ({{count}})",
       "noActiveQRs": "Nema aktivnih QR kodova",
-      "noActiveQRsHint": "Kreirajte novi kod"
+      "noActiveQRsHint": "Kreirajte novi kod",
+      "errNoSubject": "Izaberite predmet pre kreiranja QR koda."
     }
   },
   "scanStudents": {

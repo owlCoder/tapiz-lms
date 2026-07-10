@@ -15,10 +15,10 @@ export function PracticalActivityRow({
   const { t } = useTranslation("knowledge");
 
   return (
-    <div className="group border border-border-hi bg-ink-300 px-4 py-3 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
+    <div className="rounded-lg group border border-border-hi bg-ink-300 px-4 py-3 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
-          <span className="font-mono text-xs font-semibold text-primary-300">
+          <span className="text-xs font-semibold text-primary-300">
             A{String(index).padStart(2, "0")}
           </span>
         </div>
@@ -27,7 +27,7 @@ export function PracticalActivityRow({
           <button className="min-w-0 text-left" onClick={onOpen}>
             <span className="flex items-center gap-2">
               <span className="truncate text-base font-semibold text-txt-1 group-hover:text-primary-300">{activity.title}</span>
-              <span className="shrink-0 border border-border-hi bg-ink-400 px-1.5 py-0.5 font-mono text-[10px] text-txt-3">
+              <span className="rounded-lg shrink-0 border border-border-hi bg-ink-400 px-1.5 py-0.5 text-[11px] text-txt-3">
                 {activity.activityType}
               </span>
             </span>

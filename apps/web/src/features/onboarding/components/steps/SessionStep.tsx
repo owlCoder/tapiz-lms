@@ -38,7 +38,7 @@ export function SessionStep({ subjectId, subjectName, onNext }: SessionStepProps
         </p>
       </div>
 
-      <div className="rounded-xl border border-primary-100 divide-y divide-primary-50">
+      <div className="rounded-xl border border-border divide-y divide-border">
         {[
           { label: t("session.rowSubject"), value: subjectName },
           { label: t("session.rowCount"), value: "1" },

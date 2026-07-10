@@ -43,7 +43,7 @@ export function QuizAttemptHistory({ quizId }: QuizAttemptHistoryProps) {
       <div className="flex items-center gap-3 border-t border-border-hi bg-ink-400 px-4 py-2.5">
         <Trophy size={13} className="shrink-0 text-primary-300" />
         <span className="text-xs font-semibold text-txt-3">{t("quiz.bestScore")}</span>
-        <span className={`font-mono text-xs font-bold ${bestAttempt.percentage >= 50 ? "text-good" : "text-warn"}`}>
+        <span className={`text-xs font-bold ${bestAttempt.percentage >= 50 ? "text-good" : "text-warn"}`}>
           {bestAttempt.score}/{bestAttempt.maxScore} ({formatScorePercent(bestAttempt.score, bestAttempt.maxScore)})
         </span>
         <span className="ml-auto text-[10px] text-txt-4">{t("quiz.attempts_other", { count: attempts.length })}</span>
@@ -61,8 +61,8 @@ export function QuizAttemptHistory({ quizId }: QuizAttemptHistoryProps) {
               }`}
               onClick={() => hasAnswers && setExpandedAttemptId(isExpanded ? null : attempt.attemptId)}
             >
-              <span className="shrink-0 font-mono text-txt-4">#{index + 1}</span>
-              <span className={`font-mono font-bold ${attempt.percentage >= 50 ? "text-good" : "text-warn"}`}>
+              <span className="shrink-0 text-txt-4">#{index + 1}</span>
+              <span className={`font-bold ${attempt.percentage >= 50 ? "text-good" : "text-warn"}`}>
                 {attempt.score}/{attempt.maxScore} ({formatScorePercent(attempt.score, attempt.maxScore)})
               </span>
               <span className="flex-1 text-txt-4">{formatQuizDate(attempt.submittedAt)}</span>

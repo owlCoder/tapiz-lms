@@ -171,7 +171,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
             >
               <div className="flex justify-between items-start mb-2">
                 <div>
-                  <span className="text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>#{i + 1}</span>
+                  <span className="text-xs" style={{ color: "var(--color-txt-4)" }}>#{i + 1}</span>
                   <p className="text-xs mt-0.5" style={{ color: "var(--color-txt-4)" }}>{formatDate(r.submittedAt)}</p>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -207,7 +207,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
               <div className="space-y-2 mt-2 pt-2" style={{ borderTop: "1px solid var(--color-border)" }}>
                 {previewAnswers.map((ans, idx) => (
                   <div key={idx} className="flex flex-col">
-                    <span className="text-[11px] font-medium uppercase tracking-wide mb-0.5" style={{ color: "var(--color-txt-4)" }}>
+                    <span className="text-[11px] font-medium mb-0.5" style={{ color: "var(--color-txt-4)" }}>
                       {ans.label}
                     </span>
                     {renderAnswerMobile(ans.value)}

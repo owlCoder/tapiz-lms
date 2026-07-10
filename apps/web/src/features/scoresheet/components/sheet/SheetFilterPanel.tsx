@@ -44,7 +44,7 @@ function ConditionCard({
 }: ConditionCardProps) {
   return (
     <div
-      className="grid grid-cols-2 items-end gap-2 border border-border-hi bg-ink-100 p-2.5 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1.2fr)_minmax(0,0.8fr)_auto]"
+      className="rounded-lg grid grid-cols-2 items-end gap-2 border border-border-hi bg-ink-100 p-2.5 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1.2fr)_minmax(0,0.8fr)_auto]"
       style={{
         animation: "var(--animate-slide-up-fade)",
         animationDelay: `${delayMs}ms`,
@@ -94,7 +94,7 @@ function ConditionCard({
       <button
         type="button"
         onClick={() => onRemove(condition.id)}
-        className="h-10 w-9 shrink-0 justify-self-end border border-border bg-ink-400 text-lg text-txt-2 transition-colors hover:border-warn/30 hover:bg-warn/8 hover:text-warn"
+        className="rounded-lg h-10 w-9 shrink-0 justify-self-end border border-border bg-ink-400 text-lg text-txt-2 transition-colors hover:border-warn/30 hover:bg-warn/8 hover:text-warn"
         aria-label={t("filter.reset")}
       >
         ×
@@ -122,7 +122,7 @@ export function SheetFilterPanel({
   return (
     <div className="space-y-3.5">
         <div
-          className="flex flex-col gap-3 border border-border-hi bg-ink-100 p-3.5 lg:flex-row lg:items-start lg:justify-between"
+          className="rounded-lg flex flex-col gap-3 border border-border-hi bg-ink-100 p-3.5 lg:flex-row lg:items-start lg:justify-between"
           style={{
             borderColor: "var(--color-border-hi)",
           }}
@@ -168,7 +168,7 @@ export function SheetFilterPanel({
             </div>
             <div className="flex items-center justify-center gap-2">
               <div className="h-px flex-1 bg-primary-300/14" />
-              <div className="inline-flex border border-border-hi bg-ink-200 p-1">
+              <div className="rounded-lg inline-flex border border-border-hi bg-ink-200 p-1">
                 <button
                   type="button"
                   onClick={() => onSetLogic("AND")}

@@ -212,7 +212,7 @@ export default function AdminBillingPage() {
           <div className="mt-4 mb-4 max-w-full sm:max-w-95">
             <AdminSearchInput value={search} onChange={setSearch} placeholder={t("billing.searchPlaceholder")} width={380} />
           </div>
-          <div className="max-w-full overflow-x-auto border border-border bg-ink-200">
+          <div className="rounded-lg max-w-full overflow-x-auto border border-border bg-ink-200">
             <table className="min-w-190 w-full text-left border-collapse">
               <thead className="bg-ink-300 border-b border-border">
                 <tr>{[
@@ -227,15 +227,15 @@ export default function AdminBillingPage() {
               </thead>
               <tbody>
                 {invoices.isLoading ? (
-                  <tr><td colSpan={7} className="px-3 py-8 text-center font-mono text-xs text-txt-4">{tc("common.loading")}</td></tr>
+                  <tr><td colSpan={7} className="px-3 py-8 text-center text-xs text-txt-4">{tc("common.loading")}</td></tr>
                 ) : rows.map((inv) => (
                   <tr key={inv.id} className="border-b border-border last:border-b-0">
-                    <td className="px-3 py-3 font-mono text-xs text-txt-1">{inv.number ?? `#${inv.id}`}</td>
-                    <td className="px-3 py-3 font-mono text-xs text-txt-2">{inv.buyerLegalName ?? inv.buyerName ?? "—"}</td>
+                    <td className="px-3 py-3 text-xs text-txt-1">{inv.number ?? `#${inv.id}`}</td>
+                    <td className="px-3 py-3 text-xs text-txt-2">{inv.buyerLegalName ?? inv.buyerName ?? "—"}</td>
                     <td className="px-3 py-3"><AdminBillingStatusBadge status={inv.status} /></td>
-                    <td className="px-3 py-3 font-mono text-xs text-txt-1 text-right">{formatMinor(inv.totalMinor, inv.currency)}</td>
-                    <td className="px-3 py-3 font-mono text-xs text-txt-3">{formatDate(inv.issueDate)}</td>
-                    <td className="px-3 py-3 font-mono text-xs text-txt-3">{formatDate(inv.dueDate)}</td>
+                    <td className="px-3 py-3 text-xs text-txt-1 text-right">{formatMinor(inv.totalMinor, inv.currency)}</td>
+                    <td className="px-3 py-3 text-xs text-txt-3">{formatDate(inv.issueDate)}</td>
+                    <td className="px-3 py-3 text-xs text-txt-3">{formatDate(inv.dueDate)}</td>
                     <td className="px-3 py-3">
                       <ActionMenu
                         label={t("billing.columns.actions")}
@@ -274,7 +274,7 @@ export default function AdminBillingPage() {
                   </tr>
                 ))}
                 {!invoices.isLoading && rows.length === 0 && (
-                  <tr><td colSpan={7} className="px-3 py-8 text-center font-mono text-xs text-txt-4">{t("billing.empty")}</td></tr>
+                  <tr><td colSpan={7} className="px-3 py-8 text-center text-xs text-txt-4">{t("billing.empty")}</td></tr>
                 )}
               </tbody>
             </table>
@@ -399,7 +399,7 @@ export default function AdminBillingPage() {
               {
                 id: "lines",
                 title: t("billing.form.sectionLines"),
-                meta: <span className="font-mono text-[10px] text-txt-3">{formatMinor(previewTotal, "RSD")}</span>,
+                meta: <span className="text-[11px] text-txt-3">{formatMinor(previewTotal, "RSD")}</span>,
                 content: (
                   <div className="space-y-2">
                     {form.lines.map((line, idx) => (
@@ -423,7 +423,7 @@ export default function AdminBillingPage() {
                     </Button>
 
                     {/* Živi pregled iznosa */}
-                    <div className="mt-3 space-y-1 border-t border-border pt-3 font-mono text-xs">
+                    <div className="mt-3 space-y-1 border-t border-border pt-3 text-xs">
                       <div className="flex justify-between text-txt-3"><span>{t("billing.form.subtotal")}</span><span>{formatMinor(previewSubtotal, "RSD")}</span></div>
                       <div className="flex justify-between text-txt-3"><span>{t("billing.form.vat")}</span><span>{formatMinor(previewVat, "RSD")}</span></div>
                       <div className="flex justify-between text-txt-1 font-semibold"><span>{t("billing.form.total")}</span><span>{formatMinor(previewTotal, "RSD")}</span></div>

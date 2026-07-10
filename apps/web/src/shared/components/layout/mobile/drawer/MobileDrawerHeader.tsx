@@ -24,7 +24,7 @@ export function MobileDrawerHeader({ user, roleLabel, onClose }: MobileDrawerHea
         <p className="text-base font-semibold text-txt-1">
           {user?.firstName} {user?.lastName}
         </p>
-        <span className="inline-flex items-center border border-primary-300 px-2 py-0.5 text-[11px] font-semibold text-primary-300">
+        <span className="inline-flex items-center rounded-full border border-primary-300 px-2 py-0.5 text-[11px] font-semibold text-primary-300">
           {roleLabel}
         </span>
         {(user?.facultyName || user?.facultyShortName) && (

@@ -36,16 +36,16 @@ export function QuestionStatsTable({ questions, compact = false }: QuestionStats
               <ProgressBar value={q.correctPercentage} />
 
               <div className="grid grid-cols-3 gap-1.5 text-[11px]">
-                <div className="border border-border-hi bg-ink-300 px-2 py-1.5">
-                  <p className="text-[10px] uppercase tracking-wide text-txt-4">{t("quiz.qstats.colCorrect")}</p>
-                  <p className="mt-0.5 font-mono text-good">{q.correctCount}</p>
+                <div className="rounded-lg border border-border-hi bg-ink-300 px-2 py-1.5">
+                  <p className="text-[11px] font-semibold text-txt-4">{t("quiz.qstats.colCorrect")}</p>
+                  <p className="mt-0.5 text-good">{q.correctCount}</p>
                 </div>
-                <div className="border border-border-hi bg-ink-300 px-2 py-1.5">
-                  <p className="text-[10px] uppercase tracking-wide text-txt-4">{t("quiz.qstats.colIncorrect")}</p>
-                  <p className="mt-0.5 font-mono text-warn">{q.incorrectCount}</p>
+                <div className="rounded-lg border border-border-hi bg-ink-300 px-2 py-1.5">
+                  <p className="text-[11px] font-semibold text-txt-4">{t("quiz.qstats.colIncorrect")}</p>
+                  <p className="mt-0.5 text-warn">{q.incorrectCount}</p>
                 </div>
-                <div className="border border-border-hi bg-ink-300 px-2 py-1.5">
-                  <p className="text-[10px] uppercase tracking-wide text-txt-4">{t("quiz.qstats.discrimLabel")}</p>
+                <div className="rounded-lg border border-border-hi bg-ink-300 px-2 py-1.5">
+                  <p className="text-[11px] font-semibold text-txt-4">{t("quiz.qstats.discrimLabel")}</p>
                   <div className="mt-0.5">
                     <DiscriminationBadge value={q.discrimination} label={q.discriminationLabel} />
                   </div>
@@ -85,14 +85,14 @@ export function QuestionStatsTable({ questions, compact = false }: QuestionStats
       id: "correct",
       header: t("quiz.qstats.colCorrect"),
       cell: (q) => (
-        <span className="font-mono text-good">{q.correctCount}</span>
+        <span className="text-good">{q.correctCount}</span>
       ),
     },
     {
       id: "incorrect",
       header: t("quiz.qstats.colIncorrect"),
       cell: (q) => (
-        <span className="font-mono text-warn">{q.incorrectCount}</span>
+        <span className="text-warn">{q.incorrectCount}</span>
       ),
     },
     {
@@ -142,10 +142,10 @@ export function QuestionStatsTable({ questions, compact = false }: QuestionStats
               </span>
               <ProgressBar value={q.correctPercentage} />
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-txt-3">
-                <span className="font-mono text-good">
+                <span className="text-good">
                   {t("quiz.qstats.mobileCorrect", { count: q.correctCount })}
                 </span>
-                <span className="font-mono text-warn">
+                <span className="text-warn">
                   {t("quiz.qstats.mobileIncorrect", { count: q.incorrectCount })}
                 </span>
                 <DifficultyBadge difficulty={q.difficulty} />

@@ -31,7 +31,7 @@ export function VersionDiffListView({
   if (changes.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center gap-2 py-8 text-center">
-        <div className="flex h-10 w-10 items-center justify-center border border-good/30 bg-good/15 text-xl text-good">
+        <div className="flex h-10 w-10 items-center justify-center rounded-md border border-good/30 bg-good/15 text-xl text-good">
           ✓
         </div>
         <p className="text-sm font-semibold text-good">{noChangesLabel}</p>
@@ -116,16 +116,16 @@ export function VersionDiffListView({
         }
 
         return (
-          <div key={`col-${index}`} className="flex flex-wrap items-center gap-1.5 border border-violet-300/25 bg-violet-300/8 px-2 py-1.5 text-[11px]">
+          <div key={`col-${index}`} className="flex flex-wrap items-center gap-1.5 rounded-md border border-violet-300/25 bg-violet-300/8 px-2 py-1.5 text-[11px]">
             <span className="flex h-5 w-5 shrink-0 items-center justify-center bg-violet-300/15 text-[10px] font-bold text-violet-300">
               {change.kind === "added" ? "+" : change.kind === "removed" ? "-" : "↔"}
             </span>
             <span className="break-all text-txt-2">
               {change.kind === "renamed" ? (
                 <>
-                  <span className="font-mono text-warn line-through">{change.oldName}</span>
+                  <span className="text-warn line-through">{change.oldName}</span>
                   <span className="mx-1 text-txt-4">→</span>
-                  <span className="font-mono font-semibold text-good">{change.newName}</span>
+                  <span className="font-semibold text-good">{change.newName}</span>
                 </>
               ) : change.kind === "added" ? (
                 colAddedLabel(change.name)

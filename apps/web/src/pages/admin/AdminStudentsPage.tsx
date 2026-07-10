@@ -106,7 +106,7 @@ export default function AdminStudentsPage() {
               </thead>
               <tbody>
                 {isLoading ? <StudentSkeletonRows /> : students.length === 0 ? (
-                  <tr><td colSpan={6} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("students.empty")}</td></tr>
+                  <tr><td colSpan={6} className="px-4 py-10 text-center text-txt-4 text-sm">{t("students.empty")}</td></tr>
                 ) : students.map((s) => (
                   <StudentTableRow
                     key={s.id} s={s}

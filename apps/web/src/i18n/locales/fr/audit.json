@@ -4,11 +4,11 @@
   "subtitleFaculty": "Historique des actions de la faculté · {{count}} enregistrements",
   "empty": "Aucun enregistrement d'audit.",
   "columns": {
-    "time": "HEURE",
-    "action": "ACTION",
-    "actor": "ACTEUR",
-    "entity": "ENTITÉ",
-    "meta": "META"
+    "time": "Heure",
+    "action": "Action",
+    "actor": "Acteur",
+    "entity": "Entité",
+    "meta": "Meta"
   },
   "filter": {
     "allActions": "Toutes les actions",

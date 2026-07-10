@@ -179,7 +179,7 @@ export function LanguagePickerModal() {
                   >
                     {/* Short code badge */}
                     <div
-                      className="flex items-center justify-center w-8 h-8 shrink-0 rounded-md font-mono text-[11px] font-bold"
+                      className="flex items-center justify-center w-8 h-8 shrink-0 rounded-md text-[12px] font-bold"
                       style={{
                         background: isHovered
                           ? "color-mix(in srgb, var(--color-primary-300) 12%, transparent)"

@@ -45,7 +45,7 @@ export function MobileDrawerExtraEntries({
                   sizeClassName="h-6 w-6 [&_svg]:h-6 [&_svg]:w-6"
                   active={active}
                 />
-                <span className="font-mono text-[13px] font-medium">{entry.item.label}</span>
+                <span className="text-[13px] font-medium">{entry.item.label}</span>
               </Link>
             </div>
           );
@@ -84,7 +84,7 @@ export function MobileDrawerExtraEntries({
                       sizeClassName="h-9 w-9 [&_svg]:h-9 [&_svg]:w-9"
                       active={active}
                     />
-                    <span className="text-center font-mono text-[11px] font-medium leading-tight">
+                    <span className="text-center text-[12px] font-medium leading-tight">
                       {item.label}
                     </span>
                   </Link>

@@ -77,7 +77,7 @@ export function MessageList({
         </div>
       ) : (
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-txt-3">{t("messages.title")}</h3>
+          <h3 className="text-xs font-semibold text-txt-3">{t("messages.title")}</h3>
           <Button
             type="button"
             size="sm"

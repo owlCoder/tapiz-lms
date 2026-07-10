@@ -108,7 +108,7 @@ export function StudentsPageDialogs({
               })}
             </p>
             <div className="flex items-center gap-2 rounded-md border border-border bg-ink-100 px-3 py-2">
-              <code className="flex-1 select-all break-all font-mono text-sm text-primary-400">
+              <code className="flex-1 select-all break-all text-sm text-primary-400">
                 {resetResult.temporaryPassword}
               </code>
               <Button variant="secondary" onClick={onCopyPassword} className="shrink-0">

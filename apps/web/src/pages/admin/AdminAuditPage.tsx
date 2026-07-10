@@ -47,7 +47,7 @@ export default function AdminAuditPage() {
     placeholderData: (prev) => prev,
   });
 
-  const selectClass = "h-8 px-2 text-xs font-mono bg-ink-200 border border-border text-txt-2 rounded focus:outline-none";
+  const selectClass = "h-8 px-2 text-xs bg-ink-200 border border-border text-txt-2 rounded focus:outline-none";
 
   return (
     <Layout wide>

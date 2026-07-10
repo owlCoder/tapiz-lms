@@ -11,7 +11,7 @@ function LatestRelease({ release }: { release: Release }) {
   const { t: ts } = useNamespace("settings");
 
   return (
-    <div className="mb-5 border border-border-hi bg-ink-300 px-3.5 py-3 text-left">
+    <div className="rounded-lg mb-5 border border-border-hi bg-ink-300 px-3.5 py-3 text-left">
       <div className="mb-1 flex flex-wrap items-center gap-2">
         <span className="font-display text-[13px] font-bold text-txt-1">
           {ts("updates.latestRelease")} {APP_VERSION}
@@ -48,7 +48,7 @@ export function UpdateReleaseDetails() {
 
   if (loading) {
     return (
-      <div className="mb-5 border border-border bg-ink-300 px-3.5 py-3 text-left animate-pulse">
+      <div className="rounded-lg mb-5 border border-border bg-ink-300 px-3.5 py-3 text-left animate-pulse">
         <div className="h-3 w-32 rounded bg-ink-400 mb-2" />
         <div className="h-2.5 w-48 rounded bg-ink-400" />
       </div>
@@ -58,7 +58,7 @@ export function UpdateReleaseDetails() {
   const latest = releases[0];
   if (!latest) {
     return (
-      <div className="mb-5 border border-border bg-ink-300 px-3.5 py-3 text-left">
+      <div className="rounded-lg mb-5 border border-border bg-ink-300 px-3.5 py-3 text-left">
         <span className="text-sm text-txt-4">{ts("updates.releaseUnavailable")}</span>
       </div>
     );

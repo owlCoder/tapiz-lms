@@ -17,7 +17,7 @@ export function ChairCard({ ch, onEdit, onArchive }: Props) {
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="text-sm font-semibold text-txt-1 truncate">{ch.name}</div>
-          {ch.shortName && <div className="font-mono text-[10px] text-txt-4 mt-0.5">{ch.shortName}</div>}
+          {ch.shortName && <div className="text-[11px] text-txt-4 mt-0.5">{ch.shortName}</div>}
           {!ch.isActive && (
             <span className="inline-block mt-1 text-[11px] font-semibold text-warn">{t("shared.status.archived")}</span>
           )}

@@ -166,7 +166,7 @@ export default function AdminFacultyManagersPage() {
               </thead>
               <tbody>
                 {isLoading ? <ManagerSkeletonRows /> : filtered.length === 0 ? (
-                  <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("facultyManagers.empty")}</td></tr>
+                  <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm">{t("facultyManagers.empty")}</td></tr>
                 ) : filtered.map((m) => (
                   <ManagerTableRow
                     key={m.id} m={m}

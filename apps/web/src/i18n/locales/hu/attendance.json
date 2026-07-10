@@ -122,13 +122,16 @@
     "revokeBtn": "QR kód visszavonása",
     "rotateBtn": "QR kód frissítése",
     "rotateTitle": "QR kód manuális frissítése",
-    "sessionExpired": "FOGLALKOZÁS LEJÁRT",
+    "sessionExpired": "Foglalkozás lejárt",
     "sessionNumber": "Foglalkozás #{{number}}",
     "sessionFallback": "Foglalkozás",
     "refreshesIn": "frissül",
     "tokenTagline": "Egyedi · Időkorlátozott · Foglalkozáshoz és hallgatóhoz kötött",
     "rotateError": "Hiba a QR kód frissítésekor – kérjük próbálja manuálisan.",
-    "revokeError": "Hiba a QR kód visszavonásakor."
+    "revokeError": "Hiba a QR kód visszavonásakor.",
+    "qrAlt": "QR-kód",
+    "revokeBtnShort": "Kód visszavonása",
+    "rotateBtnShort": "Kód cseréje"
   },
   "shared": {
     "present": "Jelen",
@@ -179,7 +182,8 @@
       "errGenerate": "Hiba a QR kód létrehozásakor",
       "activeQRs": "Aktív QR kódok ({{count}})",
       "noActiveQRs": "Nincs aktív QR kód",
-      "noActiveQRsHint": "Hozzon létre új kódot"
+      "noActiveQRsHint": "Hozzon létre új kódot",
+      "errNoSubject": "Válasszon tantárgyat a QR-kód létrehozása előtt."
     }
   },
   "scanStudents": {

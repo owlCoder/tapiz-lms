@@ -94,14 +94,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
       </div>
 
       <div className="flex flex-1 min-h-0 gap-5">
-        <aside
-          className="w-92 shrink-0 flex flex-col min-h-0 overflow-hidden"
-          style={{
-            border: "1px solid var(--color-border-hi)",
-            background: "linear-gradient(180deg, var(--color-ink-300) 0%, var(--color-ink-200) 100%)",
-            boxShadow: "0 18px 40px rgba(0,0,0,0.18)",
-          }}
-        >
+        <aside className="w-92 shrink-0 flex flex-col min-h-0 overflow-hidden rounded-lg border border-border bg-ink-300">
           <div className="flex-1 min-h-0 overflow-y-auto px-2 py-3">
             {wm.isLoading && wm.sections.length === 0 ? (
               <p className="text-xs px-2 py-4" style={{ color: "var(--color-txt-4)" }}>{t("loading")}</p>
@@ -114,7 +107,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                     <button
                       type="button"
                       onClick={() => toggleYear(year)}
-                      className="flex w-full items-center gap-2 px-2 py-1.5 text-left"
+                      className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-ink-200"
                     >
                       <span style={{ color: "var(--color-txt-4)" }}>
                         {expandedYears.has(year) ? <Icon.ChevronDown size={14} /> : <Icon.ChevronRight size={14} />}
@@ -122,7 +115,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                       <span className="shrink-0" style={{ color: "var(--color-primary-300)" }}>
                         <SubjectFolderIcon open={expandedYears.has(year)} />
                       </span>
-                      <span className="text-[11px] uppercase tracking-[0.18em]" style={{ color: "var(--color-txt-4)" }}>
+                      <span className="text-[11px] font-semibold" style={{ color: "var(--color-txt-3)" }}>
                         {year}
                       </span>
                     </button>
@@ -144,7 +137,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                       tabIndex={0}
                       onClick={() => toggleSubject(subject.id)}
                       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && toggleSubject(subject.id)}
-                      className="w-full px-2 py-2 text-left transition-colors cursor-pointer"
+                      className="w-full rounded-md px-2 py-2 text-left transition-colors cursor-pointer hover:bg-ink-200"
                     >
                       <div className="flex items-start gap-2">
                         <span className="mt-0.5 shrink-0" style={{ color: "var(--color-txt-4)" }}>
@@ -219,10 +212,10 @@ export function DocumentsWorkspace({ subjects }: Props) {
           {wm.selectedId ? (
             <DocumentEditor key={wm.selectedId} documentId={wm.selectedId} />
           ) : (
-            <div
-              className="flex-1 flex items-center justify-center text-sm rounded-sm"
-              style={{ color: "var(--color-txt-4)", border: "1px dashed var(--color-border-hi)" }}
-            >
+            <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border-hi text-sm text-txt-4">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-tint-lavender text-primary-300">
+                <Icon.FileText size={20} />
+              </span>
               {t("emptySelection")}
             </div>
           )}

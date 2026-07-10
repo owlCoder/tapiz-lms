@@ -39,7 +39,7 @@ export function VersionDiffToolbar({
         {colCount > 0 && <Badge label={badgeColsLabel} count={colCount} color="#a78bfa" />}
       </div>
 
-      <div className="flex items-center gap-1 border border-border-hi bg-ink-400 p-0.5">
+      <div className="rounded-lg flex items-center gap-1 border border-border-hi bg-ink-400 p-0.5">
         <button
           onClick={() => onViewModeChange("list")}
           title={listViewTitle}

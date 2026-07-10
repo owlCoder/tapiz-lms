@@ -7,7 +7,7 @@ export function DifficultyBadge({ difficulty }: DifficultyBadgeProps) {
   const color = DIFFICULTY_COLORS[difficulty];
 
   return (
-    <span className="text-[10px] font-mono px-1.5 py-0.5 shrink-0" style={{ color, border: `1px solid ${color}`, background: `${color}14` }}>
+    <span className="text-[11px] px-1.5 py-0.5 shrink-0" style={{ color, border: `1px solid ${color}`, background: `${color}14` }}>
       {t(DIFFICULTY_LABEL_KEYS[difficulty])}
     </span>
   );

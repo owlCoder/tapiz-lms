@@ -20,15 +20,15 @@ export function QrStep({ onFinish }: { onFinish: () => void }) {
         <p className="text-xs font-semibold text-txt-1 mb-2">{t("qr.nextTitle")}</p>
         <ul className="space-y-2 text-xs text-txt-2">
           <li className="flex items-start gap-2">
-            <QrCode size={13} className="text-primary-500 mt-0.5 shrink-0" />
+            <QrCode size={13} className="text-primary-300 mt-0.5 shrink-0" />
             <Trans i18nKey="qr.next1" ns="onboarding" components={[<strong />]} />
           </li>
           <li className="flex items-start gap-2">
-            <Users size={13} className="text-primary-500 mt-0.5 shrink-0" />
+            <Users size={13} className="text-primary-300 mt-0.5 shrink-0" />
             <Trans i18nKey="qr.next2" ns="onboarding" components={[<strong />]} />
           </li>
           <li className="flex items-start gap-2">
-            <Activity size={13} className="text-primary-500 mt-0.5 shrink-0" />
+            <Activity size={13} className="text-primary-300 mt-0.5 shrink-0" />
             <Trans i18nKey="qr.next3" ns="onboarding" components={[<strong />]} />
           </li>
         </ul>

@@ -42,20 +42,20 @@ export function StudentStatsRowDesktop({
         {student.lastName} {student.firstName}
       </td>
 
-      <td className="px-4 py-3 font-mono text-txt-2 text-xs">
+      <td className="px-4 py-3 text-txt-2 text-xs">
         <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold">
           {student.smer} {student.indexNumber}/{student.enrollmentYear}
         </span>
       </td>
 
       <td className="px-4 py-3">
-        <span className="text-xs text-txt-2 font-mono">
+        <span className="text-xs text-txt-2">
           {student.count}/{totalSessions}
         </span>
       </td>
 
       <td
-        className="px-4 py-3 font-mono text-xs font-semibold"
+        className="px-4 py-3 text-xs font-semibold"
         style={{ color: ratioColor }}
       >
         {student.ratio}%

@@ -88,13 +88,13 @@
     "checking": "Vérification...",
     "checkUpdates": "Vérifier les mises à jour",
     "upToDate": "L'application est à jour",
-    "tagChecking": "// SYSTÈME · VÉRIFICATION",
-    "tagUpToDate": "// SYSTÈME · À JOUR",
+    "tagChecking": "// Système · vérification",
+    "tagUpToDate": "// Système · à jour",
     "descIdle": "Les mises à jour régulières garantissent les derniers correctifs de sécurité, les optimisations de performances et les améliorations. Cliquez sur le bouton pour vérifier si une nouvelle version est disponible.",
     "descChecking": "Vérification du serveur pour la dernière version en cours...",
     "descUpToDate": "Vous utilisez déjà la dernière version disponible de Tapiz.",
     "latestRelease": "Version",
-    "whatsNew": "NOUVEAUTÉS",
+    "whatsNew": "Nouveautés",
     "loadingRelease": "Chargement des informations de version...",
     "releaseUnavailable": "Informations de version indisponibles."
   }

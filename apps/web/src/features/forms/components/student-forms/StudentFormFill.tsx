@@ -57,7 +57,7 @@ export function StudentFormFill({ formId, subjectId, onBack }: StudentFormFillPr
             <Check size={16} /> {t("student.submittedThanks")}
           </div>
           <h3 className="text-base font-bold text-txt-1">{form.title}</h3>
-          <p className="text-xs font-semibold uppercase tracking-wider text-txt-4">{t("student.yourAnswer")}</p>
+          <p className="text-xs font-semibold text-txt-4">{t("student.yourAnswer")}</p>
           <div className="space-y-4">
             {questions.map((q) => (
               <ReadOnlyAnswerField

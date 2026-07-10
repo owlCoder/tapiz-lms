@@ -11,7 +11,7 @@
     "toggleTheme": "Promeni temu"
   },
   "hero": {
-    "badge": "JEDAN EKOSISTEM, OSAM PROIZVODA",
+    "badge": "Jedan ekosistem, osam proizvoda",
     "headlinePrefix": "Sve što je vašem timu potrebno.",
     "headlineHighlight": "Jedna platforma.",
     "headlineSuffix": "Jedan nalog.",
@@ -176,7 +176,7 @@
   },
   "footer": {
     "tagline": "Jedan ekosistem povezanih proizvoda za nastavu, planiranje, izgradnju i monitoring — izgrađen na zajedničkom identitetu.",
-    "status": "STATUS · OPERATIVAN",
+    "status": "Status · operativan",
     "columns": {
       "product": "Proizvod",
       "ecosystem": "Ekosistem",
@@ -197,7 +197,7 @@
     "terms": "Uslovi korišćenja",
     "privacyTitle": "Politika privatnosti",
     "termsTitle": "Uslovi korišćenja",
-    "legalPrefix": "TAPIZ · PRAVNE NAPOMENE",
+    "legalPrefix": "Tapiz · pravne napomene",
     "lastUpdated": "Poslednja izmena: 8. jun 2026.",
     "aria": {
       "productLinks": "Linkovi ka proizvodu",

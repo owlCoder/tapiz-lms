@@ -137,7 +137,7 @@ export default function NewsPage() {
           )}
 
           {isDetail && loading && (
-            <article className="w-full animate-pulse border border-border-hi bg-ink-200 p-[1.1rem]">
+            <article className="rounded-lg w-full animate-pulse border border-border-hi bg-ink-200 p-[1.1rem]">
               <div className="h-4 w-44 bg-ink-300" />
               <div className="mt-3 h-8 w-[65%] bg-ink-300" />
               <div className="mt-3 h-5 w-[40%] bg-ink-300" />

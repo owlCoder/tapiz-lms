@@ -24,7 +24,7 @@ export function AttemptBottomNav({ currentQ, totalQ, onPrevious, onNext }: Attem
         {t("attempt.previous")}
       </Button>
 
-      <span className="text-xs font-mono text-txt-4">
+      <span className="text-xs text-txt-4">
         {currentQ + 1} / {totalQ}
       </span>
 

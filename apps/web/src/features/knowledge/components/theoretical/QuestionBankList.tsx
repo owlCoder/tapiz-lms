@@ -250,7 +250,7 @@ export function QuestionBankList({ subjectId }: Props) {
         >
           <div className="space-y-4">
             <div className="rounded-xl border border-border bg-ink-200 px-4 py-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-txt-4">{t("banks.tags.panelTitle")}</p>
+              <p className="text-[11px] font-semibold text-txt-4">{t("banks.tags.panelTitle")}</p>
               <p className="mt-1 text-sm text-txt-4">{selectedTagsBank.name}</p>
             </div>
             <BankTagsPanel bankId={selectedTagsBank.id} />

@@ -122,13 +122,16 @@
     "revokeBtn": "Révoquer le code QR",
     "rotateBtn": "Actualiser le code QR",
     "rotateTitle": "Actualiser manuellement le code QR",
-    "sessionExpired": "SESSION EXPIRÉE",
+    "sessionExpired": "Session expirée",
     "sessionNumber": "Séance n°{{number}}",
     "sessionFallback": "Séance",
     "refreshesIn": "se rafraîchit dans",
     "tokenTagline": "Unique · Limité dans le temps · Lié à la séance et à l'étudiant",
     "rotateError": "Erreur lors de l'actualisation du code QR – veuillez réessayer manuellement.",
-    "revokeError": "Erreur lors de la révocation du code QR."
+    "revokeError": "Erreur lors de la révocation du code QR.",
+    "qrAlt": "Code QR",
+    "revokeBtnShort": "Révoquer le code",
+    "rotateBtnShort": "Renouveler le code"
   },
   "shared": {
     "present": "Présent",
@@ -179,7 +182,8 @@
       "errGenerate": "Erreur lors de la création du code QR",
       "activeQRs": "Codes QR actifs ({{count}})",
       "noActiveQRs": "Aucun code QR actif",
-      "noActiveQRsHint": "Créez un nouveau code"
+      "noActiveQRsHint": "Créez un nouveau code",
+      "errNoSubject": "Sélectionnez une matière avant de créer un code QR."
     }
   },
   "scanStudents": {

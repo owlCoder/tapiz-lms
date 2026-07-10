@@ -111,7 +111,7 @@ export function CommandPalette({ navItems }: Props) {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={t("commandPalette.placeholder")}
-            className="cmd-input flex-1 bg-transparent border-none outline-none text-[14px] text-txt-1"
+            className="cmd-input input-bare flex-1 bg-transparent border-none outline-none text-[14px] text-txt-1"
           />
           {query && (
             <button onClick={() => setQuery("")} className="shrink-0 text-txt-4 leading-none hover:text-txt-2">

@@ -1,14 +1,14 @@
 {
   "statusBar": {
-    "uptime": "DURÉE DE FONCTIONNEMENT",
+    "uptime": "Durée de fonctionnement",
     "api": "API",
-    "database": "BASE DE DONNÉES",
-    "infrastructure": "INFRASTRUCTURE",
+    "database": "Base de données",
+    "infrastructure": "Infrastructure",
     "operational": "Opérationnel",
     "allOk": "Tous les systèmes sont opérationnels",
     "issues": "Problèmes détectés",
     "unavailable": "Serveur indisponible",
-    "adminPanel": "PANEL ADMIN"
+    "adminPanel": "Panel admin"
   },
   "greetings": {
     "morning": "Bonjour",
@@ -27,10 +27,10 @@
   },
   "student": {
     "kpi": {
-      "attendanceRate": "TAUX DE PRÉSENCE",
-      "present": "PRÉSENT",
-      "absent": "ABSENT",
-      "streak": "SÉRIE",
+      "attendanceRate": "Taux de présence",
+      "present": "Présent",
+      "absent": "Absent",
+      "streak": "Série",
       "sessions": "séances",
       "consecutive": "consécutives",
       "requirementMet": "Exigence satisfaite",
@@ -38,38 +38,38 @@
       "thresholdExceeded": "Seuil dépassé !"
     },
     "sections": {
-      "enrollment": "INSCRIPTION AUX COURS",
-      "subject": "MATIÈRE",
-      "announcements": "ANNONCES",
-      "materials": "DOCUMENTS",
-      "quizzes": "QUIZZES",
-      "practical": "ACT. PRATIQUES",
-      "attendanceByType": "PRÉSENCE",
-      "about": "À PROPOS DE L'APPLICATION",
-      "officeHours": "HEURES DE CONSULTATION",
-      "overview": "APERÇU DU COURS",
-      "forms": "FORMULAIRES"
+      "enrollment": "Inscription aux cours",
+      "subject": "Matière",
+      "announcements": "Annonces",
+      "materials": "Documents",
+      "quizzes": "Quizzes",
+      "practical": "Act. pratiques",
+      "attendanceByType": "Présence",
+      "about": "À propos de l'application",
+      "officeHours": "Heures de consultation",
+      "overview": "Aperçu du cours",
+      "forms": "Formulaires"
     },
     "bento": {
-      "status": "STATUT",
+      "status": "Statut",
       "atRisk": "type(s) à risque",
       "allGood": "tout va bien"
     },
     "blocks": {
-      "enrollment": "INSCRIPTION AUX COURS",
-      "attendance": "PRÉSENCE",
+      "enrollment": "Inscription aux cours",
+      "attendance": "Présence",
       "forSubject": "pour la matière sélectionnée",
-      "announcements": "ANNONCES",
-      "materials": "DOCUMENTS",
-      "quizzes": "QUIZZES",
-      "practical": "ACTIVITÉS PRATIQUES",
-      "subjectSelection": "SÉLECTION DE LA MATIÈRE",
+      "announcements": "Annonces",
+      "materials": "Documents",
+      "quizzes": "Quizzes",
+      "practical": "Activités pratiques",
+      "subjectSelection": "Sélection de la matière",
       "officeHours": "Heures de consultation"
     },
     "attendance": {
-      "attendanceCard": "PRÉSENCE",
-      "presentAbsent": "PRÉSENT / ABSENT",
-      "recordedSessions": "SÉANCES ENREGISTRÉES",
+      "attendanceCard": "Présence",
+      "presentAbsent": "Présent / absent",
+      "recordedSessions": "Séances enregistrées",
       "absent0": "0 abs.",
       "threshold": "{{count}} abs. (seuil)",
       "noAttendance": "Aucune présence enregistrée pour ce type de séance.",
@@ -80,7 +80,7 @@
     "title": "Étudiants à risque",
     "avgAttendance": "Présence moyenne : {{pct}}%",
     "monthlyData": "Données mensuelles",
-    "filterLabel": "MATIÈRE",
+    "filterLabel": "Matière",
     "students": "étudiants",
     "allSubjects": "Toutes les matières",
     "emptyForSubject": "Aucun étudiant à risque pour cette matière",
@@ -91,24 +91,24 @@
   "assistant": {
     "heroFallback": "assistant",
     "kpi": {
-      "registeredStudents": "ÉTUDIANTS INSCRITS",
+      "registeredStudents": "Étudiants inscrits",
       "onSubjects": "sur {{count}} matières",
-      "activeSubjects": "MATIÈRES ACTIVES",
+      "activeSubjects": "Matières actives",
       "inactive": "{{count}} inactives",
       "allActive": "toutes actives",
-      "avgAttendance": "PRÉSENCE MOYENNE",
+      "avgAttendance": "Présence moyenne",
       "weeklyAvg": "moyenne hebdomadaire",
-      "riskStudents": "ÉTUDIANTS À RISQUE",
+      "riskStudents": "Étudiants à risque",
       "monthlyAvg": "{{pct}}% de moyenne mensuelle"
     },
     "sections": {
-      "licenseStatus": "STATUT DE LA LICENCE",
-      "institutionContext": "DÉPARTEMENT ET CHAIRE",
-      "shortcuts": "RACCOURCIS RAPIDES",
-      "kpi": "INDICATEURS CLÉS",
-      "attendanceSubjects": "PRÉSENCE ET MATIÈRES",
-      "monthly": "APERÇU MENSUEL ET ÉTUDIANTS À RISQUE",
-      "about": "À PROPOS DE L'APPLICATION"
+      "licenseStatus": "Statut de la licence",
+      "institutionContext": "Département et chaire",
+      "shortcuts": "Raccourcis rapides",
+      "kpi": "Indicateurs clés",
+      "attendanceSubjects": "Présence et matières",
+      "monthly": "Aperçu mensuel et étudiants à risque",
+      "about": "À propos de l'application"
     },
     "shortcuts": {
       "qr": "Présence QR",
@@ -128,16 +128,16 @@
       "subjectsByAttendance": "Matières par taux de présence",
       "weeklyReport": "Rapport hebdomadaire",
       "noSubjectData": "Aucune donnée de matière pour cette période",
-      "subjectCol": "MATIÈRE",
-      "sessionsCol": "SÉANCES",
-      "avgCol": "MOYENNE",
+      "subjectCol": "Matière",
+      "sessionsCol": "Séances",
+      "avgCol": "Moyenne",
       "monthlyHeadline": "Aperçu mensuel des matières",
       "monthlyKicker": "Présence par matière",
       "noMonthly": "Aucune donnée mensuelle."
     },
     "institutionCard": {
-      "departmentLabel": "DÉPARTEMENT",
-      "chairLabel": "CHAIRE",
+      "departmentLabel": "Département",
+      "chairLabel": "Chaire",
       "notAssigned": "Non assigné"
     }
   },
@@ -166,13 +166,13 @@
     }
   },
   "admin": {
-    "label": "SUPER ADMIN · TAPIZ LMS",
+    "label": "Super admin · tapiz LMS",
     "description": "Vous gérez le système d'information · Correction et révision des données",
     "sections": {
-      "system": "ÉTAT DU SYSTÈME",
-      "stats": "SYSTÈME EN CHIFFRES",
-      "modules": "MODULES",
-      "about": "À PROPOS DE L'APPLICATION"
+      "system": "État du système",
+      "stats": "Système EN chiffres",
+      "modules": "Modules",
+      "about": "À propos de l'application"
     },
     "kpi": {
       "universities": "Universités",
@@ -203,7 +203,7 @@
     "subtitle": "Microservices Tapiz · infrastructure",
     "unavailable": "Serveur indisponible",
     "checkConnection": "Vérifiez votre connexion Internet",
-    "retry": "RÉESSAYER",
+    "retry": "Réessayer",
     "allOk": "Tous les systèmes sont opérationnels",
     "issues": "Problèmes détectés",
     "db": "Base de données",
@@ -246,11 +246,11 @@
     "title": "Présence par séance",
     "subtitle": "Graphique de présence hebdomadaire",
     "allSubjects": "Toutes les matières",
-    "allTypes": "TOUS",
+    "allTypes": "Tous",
     "noData": "Aucune donnée pour cette période.",
-    "sessions": "SÉANCES",
-    "average": "MOYENNE",
-    "maximum": "MAXIMUM"
+    "sessions": "Séances",
+    "average": "Moyenne",
+    "maximum": "Maximum"
   },
   "pagination": {
     "showing": "Affichage de {{from}} à {{to}} sur {{total}}",
@@ -293,7 +293,7 @@
   },
   "plan": {
     "statusTitle": "Statut de la licence",
-    "active": "ACTIF",
+    "active": "Actif",
     "planLabel": "Forfait",
     "featuresLabel": "Fonctionnalités incluses",
     "upgradeBtn": "Améliorer le forfait",
@@ -303,7 +303,7 @@
     "starter": {
       "price": "Gratuit",
       "period": "",
-      "badge": "TOUJOURS GRATUIT",
+      "badge": "Toujours gratuit",
       "desc": "Tout ce qu'il faut pour une matière ou pour essayer le système.",
       "features": [
         "Jusqu'à 2 matières",
@@ -317,7 +317,7 @@
     "pro": {
       "price": "0,00",
       "period": "Licence annuelle",
-      "badge": "LE PLUS POPULAIRE",
+      "badge": "Le plus populaire",
       "desc": "Accès complet à toutes les fonctionnalités pour les assistants et enseignants actifs.",
       "features": [
         "Matières illimitées",
@@ -350,19 +350,20 @@
       "contact": "Pour toute question, contactez"
     },
     "upgradePrompt": {
-      "title": "AMÉLIOREZ VOTRE FORFAIT",
+      "title": "Améliorez votre forfait",
       "subtitle": "Cette fonctionnalité n'est pas disponible dans votre forfait.",
       "cta": "Voir les forfaits"
-    }
+    },
+    "allStandardFeatures": "Ce plan inclut toutes les fonctionnalités standard de la plateforme."
   },
   "fm": {
-    "label": "GESTIONNAIRE DE FACULTÉ · TAPIZ LMS",
+    "label": "Gestionnaire de faculté · tapiz LMS",
     "sections": {
-      "licenseStatus": "STATUT DE LA LICENCE",
-      "facultyOverview": "APERÇU DE LA FACULTÉ",
-      "modules": "MODULES",
-      "subjectAnalytics": "ANALYTIQUE PAR MATIÈRE",
-      "about": "À PROPOS DE L'APPLICATION"
+      "licenseStatus": "Statut de la licence",
+      "facultyOverview": "Aperçu de la faculté",
+      "modules": "Modules",
+      "subjectAnalytics": "Analytique par matière",
+      "about": "À propos de l'application"
     },
     "kpi": {
       "assistants": "Enseignants",

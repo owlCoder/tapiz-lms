@@ -36,10 +36,10 @@ export function AtRiskCard({
   }, [filterSubject]);
 
   return (
-    <div className="animate-fade-in-up flex h-full flex-col bg-ink-200" style={{ animationDelay: "160ms" }}>
+    <div className="animate-fade-in-up flex h-full flex-col rounded-lg border border-border bg-ink-200 overflow-hidden" style={{ animationDelay: "160ms" }}>
       <div className="flex items-center justify-between gap-3 border-b border-border px-4.5 py-3.5">
         <div className="flex items-center gap-[10px]">
-          <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+          <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
             <Info size={16} />
           </div>
           <div>
@@ -54,7 +54,7 @@ export function AtRiskCard({
           </div>
         </div>
         {students.length > 0 && (
-          <span className="whitespace-nowrap border border-primary-300/30 bg-primary-300/12 px-2.5 py-1 text-[11px] font-semibold text-primary-300">
+          <span className="whitespace-nowrap rounded-full border border-primary-300/30 bg-primary-300/12 px-2.5 py-1 text-[11px] font-semibold text-primary-300">
             {students.length} {t("atRiskCard.students")}
           </span>
         )}
@@ -67,7 +67,7 @@ export function AtRiskCard({
             <select
               value={filterSubject}
               onChange={(e) => setFilterSubject(e.target.value === "all" ? "all" : Number(e.target.value))}
-              className="h-10 w-full border border-border-hi bg-ink-300 px-3 text-sm text-txt-2 outline-none transition-colors focus:border-primary-300"
+              className="rounded-sm h-10 w-full border border-border-hi bg-ink-300 px-3 text-sm text-txt-2 outline-none transition-colors focus:border-primary-300"
             >
               <option value="all">{t("atRiskCard.allSubjects")}</option>
               {subjectOptions.map((s) => (
@@ -86,11 +86,11 @@ export function AtRiskCard({
           />
         ) : (
           <>
-            <div className="grid grid-cols-1 gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {paginatedStudents.map((s, i) => (
                 <div
                   key={`${s.studentId}-${s.subjectName}`}
-                  className="animate-fade-in-up flex flex-col gap-2 bg-ink-200 px-3.5 py-3"
+                  className="animate-fade-in-up flex flex-col gap-2 rounded-md border border-border bg-ink-100 px-3.5 py-3"
                   style={{ animationDelay: `${i * 50}ms` }}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -102,12 +102,12 @@ export function AtRiskCard({
                         {s.subjectName}
                       </div>
                     </div>
-                    <span className="shrink-0 font-mono text-[13px] font-bold text-warn">
+                    <span className="shrink-0 text-[13px] font-bold text-warn">
                       {Math.round(s.attendancePct)}%
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3 border-t border-border pt-2">
-                    <span className="font-mono text-[10px] text-txt-3">
+                    <span className="text-[11px] text-txt-3">
                       {s.attended}/{s.totalSessions} term.
                     </span>
                     <span className="text-[11px] font-semibold text-primary-300">

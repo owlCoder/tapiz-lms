@@ -23,13 +23,13 @@ export function AppIdentityPanel({ version }: AppIdentityPanelProps) {
         <LogoMark size={36} className="shrink-0" />
         <div className="min-w-0">
           <div className="font-display font-bold text-sm text-txt-1 leading-tight">Tapiz LMS</div>
-          <div className="font-mono text-[10px] text-txt-4 leading-snug mt-0.5">
+          <div className="text-[11px] text-txt-4 leading-snug mt-0.5">
             {t("appInfo.appDesc").split("\n").map((line, index) => (
               <span key={`${line}-${index}`}>{line}{index === 0 && <br />}</span>
             ))}
           </div>
         </div>
-        <span className="ml-auto shrink-0 px-2 py-0.5 text-[11px] font-bold text-primary-300 border border-primary-300/30 bg-primary-300/8">
+        <span className="ml-auto shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold text-primary-300 border border-primary-300/30 bg-primary-300/8">
           RELEASE
         </span>
       </div>
@@ -37,8 +37,8 @@ export function AppIdentityPanel({ version }: AppIdentityPanelProps) {
       <div className="flex flex-col gap-1.5">
         {infoRows.map(({ label, value }) => (
           <div key={label} className="flex items-center justify-between py-1.5 border-b border-border last:border-b-0">
-            <span className="font-mono text-[10.5px] text-txt-4">{label}</span>
-            <span className="font-mono text-[10.5px] text-txt-2 font-semibold">{value}</span>
+            <span className="text-[11px] text-txt-4">{label}</span>
+            <span className="text-[11px] text-txt-2 font-semibold">{value}</span>
           </div>
         ))}
       </div>
@@ -48,9 +48,9 @@ export function AppIdentityPanel({ version }: AppIdentityPanelProps) {
           <Link
             key={to}
             to={to}
-            className="group flex items-center justify-between px-3 py-2 bg-ink-300 border border-border hover:border-border-hi hover:bg-ink-400 transition-colors no-underline"
+            className="rounded-sm group flex items-center justify-between px-3 py-2 bg-ink-300 border border-border hover:border-border-hi hover:bg-ink-400 transition-colors no-underline"
           >
-            <span className="font-mono text-[11px] text-txt-2 group-hover:text-txt-1 transition-colors">{t(`appInfo.${key}`)}</span>
+            <span className="text-[12px] text-txt-2 group-hover:text-txt-1 transition-colors">{t(`appInfo.${key}`)}</span>
             <span className="text-txt-4 group-hover:text-primary-300 group-hover:translate-x-0.5 transition-all">
               <ArrowIcon />
             </span>

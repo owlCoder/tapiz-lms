@@ -63,10 +63,10 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
 
   return (
     <>
-      <div className="group border border-border-hi bg-ink-300 px-4 py-4 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
+      <div className="rounded-lg group border border-border-hi bg-ink-300 px-4 py-4 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
         <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
-          <span className="font-mono text-xs font-semibold text-primary-300">
+          <span className="text-xs font-semibold text-primary-300">
             K{String(index).padStart(2, "0")}
           </span>
         </div>
@@ -81,13 +81,13 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
                 {(slot.location || slot.notes) && (
                   <div className="mt-2 flex flex-wrap gap-2 text-xs text-txt-4">
                     {slot.location && (
-                      <span className="inline-flex items-center gap-1 border border-border-hi bg-ink-200 px-2 py-1">
+                      <span className="rounded-lg inline-flex items-center gap-1 border border-border-hi bg-ink-200 px-2 py-1">
                         <Icon.OfficeHours size={11} className="shrink-0 text-primary-300" />
                         <span>{slot.location}</span>
                       </span>
                     )}
                     {slot.notes && (
-                      <span className="inline-flex items-center gap-1 border border-border-hi bg-ink-200 px-2 py-1">
+                      <span className="rounded-lg inline-flex items-center gap-1 border border-border-hi bg-ink-200 px-2 py-1">
                         <Icon.Info size={11} className="shrink-0 text-primary-300" />
                         <span>{slot.notes}</span>
                       </span>
@@ -98,7 +98,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
 
               <div className="flex shrink-0 items-center gap-2 self-start">
                 {role === "assistant" && (
-                  <span className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-mono ${
+                  <span className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[12px] ${
                     isFull
                       ? "border-warn/50 bg-warn/10 text-warn"
                       : "border-primary-300/16 bg-primary-300/8 text-primary-300"
@@ -189,7 +189,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
             {loadingBookings ? (
               <div className="space-y-2">
                 {Array.from({ length: 3 }).map((_, i) => (
-                  <div key={i} className="border border-border-hi bg-ink-300 px-3 py-2.5 space-y-2">
+                  <div key={i} className="rounded-lg border border-border-hi bg-ink-300 px-3 py-2.5 space-y-2">
                     <Skeleton className="h-4 w-32" />
                     <Skeleton className="h-3 w-48" />
                   </div>
@@ -201,10 +201,10 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
               <>
                 <div className="space-y-2">
                   {pagedBookings.map((booking, bookingIndex) => (
-                    <div key={booking.id} className="border border-border-hi bg-ink-300 px-3 py-2.5">
+                    <div key={booking.id} className="rounded-lg border border-border-hi bg-ink-300 px-3 py-2.5">
                       <div className="flex items-start gap-3">
-                        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-border-hi bg-ink-400">
-                          <span className="font-mono text-xs font-semibold text-primary-300">
+                        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border-hi bg-ink-400">
+                          <span className="text-xs font-semibold text-primary-300">
                             {String((page - 1) * PAGE_SIZE + bookingIndex + 1).padStart(2, "0")}
                           </span>
                         </div>

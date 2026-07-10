@@ -15,7 +15,7 @@ export function QuestionBankImportControls({
 
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-4">
+      <label className="mb-1.5 block text-xs font-semibold text-txt-4">
         {t("banks.nameLabel")}
       </label>
       <input
@@ -29,7 +29,7 @@ export function QuestionBankImportControls({
         <input
           value={bankName}
           onChange={(event) => onBankNameChange(event.target.value)}
-          className="h-9 min-w-0 flex-2 border border-border-hi bg-ink-400 px-3 text-sm text-txt-1 outline-none focus:border-primary-300"
+          className="rounded-sm h-9 min-w-0 flex-2 border border-border-hi bg-ink-400 px-3 text-sm text-txt-1 outline-none focus:border-primary-300"
           placeholder={t("banks.namePlaceholder")}
         />
         <Button

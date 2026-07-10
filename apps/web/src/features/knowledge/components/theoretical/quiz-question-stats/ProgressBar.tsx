@@ -8,7 +8,7 @@ export function ProgressBar({ value }: ProgressBarProps) {
       <div className="flex-1 h-1.5 rounded-full overflow-hidden bg-border-hi">
         <div className="h-full rounded-full transition-all" style={{ width: `${value}%`, background: color }} />
       </div>
-      <span className="text-[10px] font-mono w-8 text-right shrink-0 text-txt-3">{value}%</span>
+      <span className="text-[11px] w-8 text-right shrink-0 text-txt-3">{value}%</span>
     </div>
   );
 }

@@ -12,7 +12,7 @@ export function ReadOnlyAnswerField({ question, answer }: ReadOnlyAnswerFieldPro
 
   return (
     <div>
-      <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-txt-4">{question.label}</p>
+      <p className="mb-1.5 text-xs font-semibold text-txt-4">{question.label}</p>
       {display.length === 0 ? (
         <p className="text-sm italic text-txt-4">Bez odgovora</p>
       ) : display.length === 1 ? (
@@ -21,7 +21,7 @@ export function ReadOnlyAnswerField({ question, answer }: ReadOnlyAnswerFieldPro
             href={String(display[0])}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 break-all border-l-2 border-l-primary-600 bg-ink-300 px-3 py-2.5 text-sm text-primary-400"
+            className="flex items-center gap-1.5 break-all rounded-md bg-ink-300 px-3 py-2.5 text-sm text-primary-300"
           >
             <span>{display[0]}</span>
             <Icon.ExternalLink size={12} className="shrink-0" />

@@ -59,10 +59,10 @@
     "assistant": "Наставно особље",
     "super_admin": "Супер Админ",
     "faculty_manager": "Менаџер",
-    "badge_student": "СТУДЕНТ",
-    "badge_assistant": "НАСТАВНО ОСОБЉЕ",
-    "badge_manager": "МЕНАЏЕР",
-    "badge_super_admin": "АДМИНИСТРАТОР"
+    "badge_student": "Студент",
+    "badge_assistant": "Наставно особље",
+    "badge_manager": "Менаџер",
+    "badge_super_admin": "Администратор"
   },
   "sidebar": {
     "logout": "Одјава",
@@ -106,16 +106,16 @@
     "generating": "Генерисање...",
     "preparing": "Припрема...",
     "print": "Штампање",
-    "encrypted": "ШИФРОВАНО · TLS 1.3",
+    "encrypted": "Шифровано · TLS 1.3",
     "backToLogin": "Назад на пријаву",
     "backTo": "← Назад",
     "understand": "Разумем",
-    "new": "НОВО",
-    "beta": "СТАБИЛНО",
-    "operational": "ОПЕРАТИВАН",
+    "new": "Ново",
+    "beta": "Стабилно",
+    "operational": "Оперативан",
     "version": "v{{version}} · јавна",
-    "build": "TAPIZ LMS · ВЕРЗИЈА {{version}}",
-    "copyright": "© {{year}} TAPIZ LABS · СВА ПРАВА ЗАДРЖАНА",
+    "build": "Tapiz LMS · верзија {{version}}",
+    "copyright": "© {{Year}} tapiz labs · сва права задржана",
     "clearSearch": "Обриши претрагу",
     "backToTop": "Назад на врх",
     "active": "Активан",
@@ -158,12 +158,12 @@
     "noResults": "Нема резултата",
     "typeToSearch": "Укуцајте за претрагу страница",
     "recent": "Недавно",
-    "suggested": "ПРЕПОРУЧЕНО",
+    "suggested": "Препоручено",
     "navigate": "навигација",
     "select": "одабери"
   },
   "institutionSetup": {
-    "badge": "TAPIZ LMS · ПОДЕШАВАЊЕ",
+    "badge": "Tapiz LMS · подешавање",
     "title": "Повежи налог са институцијом",
     "description": "Ваш налог још увек није повезан са универзитетом и факултетом. Ово је потребно за исправан приказ података.",
     "universityLabel": "Универзитет",
@@ -364,5 +364,9 @@
     "ATTENDANCES_BULK_ADDED_withDuplicates": "Додато {{added}} присуства, {{duplicates}} већ евидентирано.",
     "STUDENTS_BULK_ENROLLED": "Уписано {{enrolled}} студената.",
     "STUDENTS_BULK_ENROLLED_withDuplicates": "Уписано {{enrolled}} студената, {{duplicates}} већ уписано."
+  },
+  "a11y": {
+    "legalNavigation": "Правна навигација",
+    "toggleTheme": "Промени тему"
   }
 }

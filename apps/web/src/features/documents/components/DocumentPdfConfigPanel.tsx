@@ -115,7 +115,7 @@ function RibbonGroup({ label, children }: { label: string; children: React.React
   return (
     <div className="flex shrink-0 flex-col justify-between px-2 py-1" style={{ borderRight: "1px solid var(--color-border)" }}>
       <div className="flex flex-1 items-center gap-2">{children}</div>
-      <div className="pt-1 text-center text-[8px] font-medium uppercase tracking-[0.08em]" style={{ color: "var(--color-txt-4)" }}>
+      <div className="pt-1 text-center text-[11px] font-medium" style={{ color: "var(--color-txt-4)" }}>
         {label}
       </div>
     </div>

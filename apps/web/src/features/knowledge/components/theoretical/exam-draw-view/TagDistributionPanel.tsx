@@ -23,21 +23,21 @@ export function TagDistributionPanel({
 }: TagDistributionPanelProps) {
   return (
     <div className="rounded-lg space-y-4 border border-border-hi bg-ink-300 p-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-txt-3">{t("quiz.tagDistribTitle")}</p>
+      <p className="text-xs font-semibold text-txt-3">{t("quiz.tagDistribTitle")}</p>
 
       {bankTags.length === 0 ? (
         <p className="text-xs text-txt-4">{t("banks.tags.empty")}</p>
       ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {bankTags.map((tag) => (
-            <div key={tag.id} className="flex items-center justify-between gap-3 border border-border-hi bg-ink-200 px-3 py-2">
+            <div key={tag.id} className="rounded-lg flex items-center justify-between gap-3 border border-border-hi bg-ink-200 px-3 py-2">
               <span className="truncate text-xs font-semibold" style={{ color: tag.color }}>
                 {tag.name}
               </span>
               <input
                 type="number"
                 min={0}
-                className="w-20 border border-border-hi bg-ink-300 px-2 py-1 text-xs text-txt-1 outline-none"
+                className="rounded-sm w-20 border border-border-hi bg-ink-300 px-2 py-1 text-xs text-txt-1 outline-none"
                 value={tagDistribution[tag.id] ?? ""}
                 onChange={(event) =>
                   onTagDistributionChange((currentDistribution) => ({

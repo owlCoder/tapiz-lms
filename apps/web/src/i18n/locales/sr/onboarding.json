@@ -83,7 +83,7 @@
     "close": "Zatvorite vodič"
   },
   "adminGuide": {
-    "badge": "TAPIZ LMS · SUPER ADMIN",
+    "badge": "Tapiz LMS · super admin",
     "title": "eUputstvo — Administratorski panel",
     "intro": "Kao super administrator imate pun pristup svim modulima sistema. Ispod je kratak pregled ključnih sekcija.",
     "note": "Napomena",
@@ -113,7 +113,7 @@
     }
   },
   "fmGuide": {
-    "badge": "TAPIZ LMS · FACULTY MANAGER",
+    "badge": "Tapiz LMS · faculty manager",
     "title": "eUputstvo — Panel menadžera fakulteta",
     "intro": "Kao menadžer fakulteta upravljate osobljem i studentima unutar vašeg fakulteta. Ispod je pregled ključnih funkcija.",
     "note": "Napomena",

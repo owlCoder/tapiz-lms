@@ -6,7 +6,7 @@ export function ProgressBar({ current, total }: { current: number; total: number
           key={i}
           className={`rounded-full transition-all duration-300 ${
             i < current
-              ? "flex-1 h-1 bg-primary-600"
+              ? "flex-1 h-1 bg-primary-300"
               : i === current
                 ? "flex-1 h-1 bg-primary-300"
                 : "w-1.5 h-1.5 bg-ink-200 shrink-0"

@@ -97,24 +97,24 @@ export function StudentDashboardHero({
         ) : (
           <div className="flex flex-1 flex-col border-r border-border bg-ink-300/45 p-3.5 px-4">
             <div className="text-[11px] font-semibold text-txt-3">{enrollmentLabel}</div>
-            <div className="mt-1.5 font-mono text-[22px] font-semibold leading-none text-primary-300">
+            <div className="mt-1.5 text-[22px] font-semibold leading-none text-primary-300">
               {enrolledSubjectsCount}
             </div>
           </div>
         )}
         <div className="flex flex-1 flex-col border-r border-border p-3.5 px-4">
           <div className="text-[11px] font-semibold text-txt-3">{attendanceLabel}</div>
-          <div className="mt-1.5 font-mono text-[22px] font-semibold leading-none text-primary-300">
+          <div className="mt-1.5 text-[22px] font-semibold leading-none text-primary-300">
             {overallAttendancePct !== null ? `${overallAttendancePct}%` : "-"}
           </div>
           {hasSelectedSubject && (
-            <div className="mt-0.5 font-mono text-[9px] text-txt-4">{forSubjectLabel}</div>
+            <div className="mt-0.5 text-[10px] text-txt-4">{forSubjectLabel}</div>
           )}
         </div>
         {facultyLogoUrl && (
           <div className="flex flex-1 flex-col border-r border-border bg-ink-300/25 p-3.5 px-4 last:border-r-0">
             <div className="text-[11px] font-semibold text-txt-3">{enrollmentLabel}</div>
-            <div className="mt-1.5 font-mono text-[22px] font-semibold leading-none text-primary-300">
+            <div className="mt-1.5 text-[22px] font-semibold leading-none text-primary-300">
               {enrolledSubjectsCount}
             </div>
           </div>

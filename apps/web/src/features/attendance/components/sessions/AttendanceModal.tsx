@@ -82,7 +82,7 @@ export function AttendanceModal({ session, enrolledStudents, onClose }: Props) {
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="bg-ink-200 border border-border w-full sm:max-w-lg flex flex-col max-h-[80vh]">
+      <div className="rounded-lg bg-ink-200 border border-border w-full sm:max-w-lg flex flex-col max-h-[80vh]">
 
         <AttendanceModalHeader session={session} onClose={onClose} />
 
@@ -93,10 +93,10 @@ export function AttendanceModal({ session, enrolledStudents, onClose }: Props) {
             <div className="flex flex-col flex-1 overflow-hidden">
               {/* Summary chips */}
               <div className="flex gap-2 px-5 pt-3 pb-0 shrink-0 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 border border-good/25 bg-good/10 text-good text-xs font-medium px-2.5 py-1">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-good/25 bg-good/10 text-good text-xs font-medium px-2.5 py-1">
                   <CheckCircle size={12} />{t("modal.presentBadge", { count: presentCount })}
                 </span>
-                <span className="inline-flex items-center gap-1.5 border border-warn/25 bg-warn/10 text-warn text-xs font-medium px-2.5 py-1">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-warn/25 bg-warn/10 text-warn text-xs font-medium px-2.5 py-1">
                   <X size={12} />{t("modal.absentBadge", { count: absentCount })}
                 </span>
               </div>
@@ -120,7 +120,7 @@ export function AttendanceModal({ session, enrolledStudents, onClose }: Props) {
                   <select
                     value={grupaFilter ?? ""}
                     onChange={(e) => setGrupaFilter(e.target.value === "" ? null : Number(e.target.value))}
-                    className="w-full border border-border-hi bg-ink-400 px-2.5 py-1.5 text-xs text-txt-1 outline-none focus:border-primary-300"
+                    className="rounded-sm w-full border border-border-hi bg-ink-400 px-2.5 py-1.5 text-xs text-txt-1 outline-none focus:border-primary-300"
                   >
                     <option value="">{t("modal.allGroups")}</option>
                     {availableGroups.map(g => (

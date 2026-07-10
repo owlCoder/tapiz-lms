@@ -32,11 +32,11 @@ export function ExamDrawControls({
   return (
     <div className="rounded-lg flex flex-col gap-3 border border-border-hi bg-ink-300 p-4 lg:flex-row lg:items-end">
       <div className="flex flex-col gap-1 lg:flex-1">
-        <label className="text-xs font-semibold uppercase tracking-wide text-txt-4">
+        <label className="text-xs font-semibold text-txt-4">
           {t("examDraw.bankLabel")}
         </label>
         <select
-          className="h-9 w-full border border-border-hi bg-ink-200 px-3 text-sm text-txt-1"
+          className="rounded-lg h-9 w-full border border-border-hi bg-ink-200 px-3 text-sm text-txt-1"
           value={activeBankId ?? ""}
           onChange={(event) => onSelectBank(Number(event.target.value))}
         >
@@ -49,7 +49,7 @@ export function ExamDrawControls({
       </div>
 
       <div className="flex flex-col gap-1 lg:w-32">
-        <label className="text-xs font-semibold uppercase tracking-wide text-txt-4">
+        <label className="text-xs font-semibold text-txt-4">
           {t("examDraw.countLabel")}
         </label>
         <input
@@ -58,7 +58,7 @@ export function ExamDrawControls({
           max={activeBankQuestionCount}
           value={count}
           onChange={(event) => onCountChange(Number(event.target.value))}
-          className="h-9 w-full border border-border-hi bg-ink-200 px-3 text-sm text-txt-1"
+          className="rounded-lg h-9 w-full border border-border-hi bg-ink-200 px-3 text-sm text-txt-1"
         />
       </div>
 

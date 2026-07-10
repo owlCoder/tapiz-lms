@@ -25,7 +25,7 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
       header: t("sessionTable.colSession"),
       cell: (s) => (
         <div className="inline-flex items-center justify-center px-2.5 py-0.5 bg-primary-300/8 border border-primary-300/20">
-          <span className="font-mono text-[11px] font-bold text-primary-300">
+          <span className="text-[12px] font-bold text-primary-300">
             {t("sessionTable.colSession")}&nbsp;{s.sessionNumber}
           </span>
         </div>
@@ -48,7 +48,7 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
       id: "expires",
       header: t("sessionTable.colExpires"),
       cell: (s) => (
-        <span className="font-mono text-xs text-txt-2">
+        <span className="text-xs text-txt-2">
           {formatDate(s.qrExpiresAt)}&nbsp;{formatTime(s.qrExpiresAt)}
         </span>
       ),
@@ -57,7 +57,7 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
       id: "created",
       header: t("sessionTable.colCreated"),
       cell: (s) => (
-        <span className="font-mono text-xs text-txt-3">{formatDateLong(s.createdAt)}</span>
+        <span className="text-xs text-txt-3">{formatDateLong(s.createdAt)}</span>
       ),
     },
   ];

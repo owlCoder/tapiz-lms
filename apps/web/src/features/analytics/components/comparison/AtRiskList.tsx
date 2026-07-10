@@ -51,7 +51,7 @@ export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
               <p className="truncate text-xs font-semibold text-txt-1">
                 {student.firstName} {student.lastName}
               </p>
-              <p className="truncate font-mono text-[10px] text-txt-4">
+              <p className="truncate text-[11px] text-txt-4">
                 {student.smer} / {student.indexNumber}
               </p>
               <div className="flex justify-between items-baseline">

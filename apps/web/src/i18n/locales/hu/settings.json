@@ -88,13 +88,13 @@
     "checking": "Ellenőrzés...",
     "checkUpdates": "Frissítések keresése",
     "upToDate": "Az alkalmazás naprakész",
-    "tagChecking": "// RENDSZER · FRISSÍTÉS",
-    "tagUpToDate": "// RENDSZER · NAPRAKÉSZ",
+    "tagChecking": "// Rendszer · frissítés",
+    "tagUpToDate": "// Rendszer · naprakész",
     "descIdle": "A rendszeres frissítések biztosítják a legújabb biztonsági javításokat, teljesítményoptimalizálásokat és fejlesztéseket. Kattintson az új verzió ellenőrzéséhez.",
     "descChecking": "A szerver ellenőrzése a legújabb verzióért...",
     "descUpToDate": "Már a Tapiz rendszer legújabb elérhető verzióját használja.",
     "latestRelease": "Verzió",
-    "whatsNew": "ÚJDONSÁGOK",
+    "whatsNew": "Újdonságok",
     "loadingRelease": "Verzióinformációk betöltése...",
     "releaseUnavailable": "A verzióinformációk nem elérhetők."
   }

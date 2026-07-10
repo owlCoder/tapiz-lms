@@ -107,7 +107,7 @@ export default function AdminAssistantsPage() {
               </thead>
               <tbody>
                 {isLoading ? <AssistantSkeletonRows /> : assistants.length === 0 ? (
-                  <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("assistants.empty")}</td></tr>
+                  <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm">{t("assistants.empty")}</td></tr>
                 ) : assistants.map((a) => (
                   <AssistantTableRow
                     key={a.id} a={a}

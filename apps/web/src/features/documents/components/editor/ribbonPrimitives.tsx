@@ -35,7 +35,7 @@ export function RibbonGroup({ label, children }: { label: string; children: Reac
   return (
     <div className="flex shrink-0 flex-col justify-between px-2 py-1">
       <div className="flex flex-1 flex-col justify-center gap-1">{children}</div>
-      <div className="pt-1 text-center text-[9px] font-medium uppercase tracking-[0.08em]" style={{ color: "var(--color-txt-4)" }}>
+      <div className="pt-1 text-center text-[11px] font-medium" style={{ color: "var(--color-txt-4)" }}>
         {label}
       </div>
     </div>

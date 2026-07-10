@@ -74,7 +74,7 @@ export function OverviewTab({
 
       {lowestFiltered.length > 0 && (
         <div>
-          <p className="mb-2 text-xs font-semibold tracking-wider uppercase">
+          <p className="mb-2 text-xs font-semibold">
             {t("reportCard.lowestSessions")}
           </p>
           <div className="flex flex-wrap gap-2">

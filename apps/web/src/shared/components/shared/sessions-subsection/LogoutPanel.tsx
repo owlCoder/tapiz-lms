@@ -10,7 +10,7 @@ type LogoutPanelProps = {
 
 export function LogoutPanel({ logoutState, t, onBack, onLogout }: LogoutPanelProps) {
   return (
-    <div className="border border-border bg-ink-200 p-4">
+    <div className="rounded-lg border border-border bg-ink-200 p-4">
       <div className="mb-4 flex items-start gap-3">
         <div className="grid h-9 w-9 shrink-0 place-items-center border border-warn/30 bg-warn/10 text-warn">
           <LogOut size={18} />

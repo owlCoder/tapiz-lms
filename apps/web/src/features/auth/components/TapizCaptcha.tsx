@@ -62,7 +62,7 @@ export function TapizCaptcha({ onVerified }: Props) {
       className="rounded-xl border border-border bg-ink-100 p-4"
       style={{ animation: "var(--animate-fade-in-up)", animationDelay: "260ms" }}
     >
-      <p className="text-xs font-semibold text-txt-2 uppercase tracking-wider mb-1">
+      <p className="text-xs font-semibold text-txt-2 mb-1">
         {t("captcha.title")}
       </p>
       {verified ? (

@@ -73,7 +73,7 @@ export function FMDepartmentsTable({
           onClick={() => onSelectDepartment(dept.id)}
           className={`cursor-pointer border-t border-border px-4 py-3 transition-colors ${
             selectedDepartmentId === dept.id
-              ? "border-l-2 border-l-primary-300 bg-primary-300/10"
+              ? "bg-primary-300/10"
               : ""
           }`}
         >

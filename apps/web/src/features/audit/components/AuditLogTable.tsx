@@ -25,7 +25,7 @@ export function AuditLogTable({ entries, isLoading }: Props) {
       {
         id: "time",
         header: t("columns.time"),
-        className: "whitespace-nowrap font-mono",
+        className: "whitespace-nowrap",
         cell: (entry) => <span className="text-txt-4">{formatDate(entry.createdAt)}</span>,
       },
       {

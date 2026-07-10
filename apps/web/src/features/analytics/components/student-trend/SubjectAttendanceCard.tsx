@@ -109,8 +109,8 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
 
   if (!row || !matrixRow) {
     return (
-      <div className="border border-border bg-ink-200 p-4 flex items-start gap-2.5 self-start w-full">
-        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+      <div className="rounded-lg border border-border bg-ink-200 p-4 flex items-start gap-2.5 self-start w-full">
+        <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
           <Book size={16} />
         </div>
         <div>
@@ -123,10 +123,10 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
   }
 
   return (
-    <div className="border border-border bg-ink-200 flex flex-col animate-fade-in-up">
+    <div className="rounded-lg border border-border bg-ink-200 flex flex-col animate-fade-in-up">
       <div className="border-b border-border px-4.5 py-3.5 flex items-start justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+          <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
             <Book size={16} />
           </div>
           <div className="min-w-0">
@@ -135,25 +135,25 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
           </div>
         </div>
         <div className="text-right shrink-0">
-          <div className={`font-mono text-xl ${atRisk ? "text-warn" : "text-signal-400"}`}>{pctVal}%</div>
-          <div className="font-mono text-[10px] text-txt-4">{present}/{total} termina</div>
+          <div className={`font-display font-semibold text-xl ${atRisk ? "text-warn" : "text-signal-400"}`}>{pctVal}%</div>
+          <div className="text-[11px] text-txt-4">{present}/{total} termina</div>
           {activeType && <div className="kicker text-txt-4 mt-0.5">{activeType}</div>}
         </div>
       </div>
 
       <div className="p-4 flex flex-col gap-3">
-        <div className="h-1 bg-ink-400 overflow-hidden">
+        <div className="h-1 rounded-full bg-ink-400 overflow-hidden">
           <div className={`h-full transition-all duration-500 ${atRisk ? "bg-warn" : "bg-signal-400"}`}
             style={{ width: `${pctVal}%` }} />
         </div>
 
         <div>
           {atRisk ? (
-            <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 bg-warn/10 text-warn border border-warn/30">
+            <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 bg-warn/10 text-warn border border-warn/30">
               <Info size={10} /> {t("subjectAttendance.atRisk", { absences: overallAbsences, threshold: subject.absenceThreshold })}
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 bg-signal-400/10 text-signal-400 border border-signal-400/30">
+            <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 bg-signal-400/10 text-signal-400 border border-signal-400/30">
               <CheckCircle size={10} /> {t("subjectAttendance.inNorm", { absences: overallAbsences })}
             </span>
           )}
@@ -180,7 +180,7 @@ export function SubjectDataFetcher({ subject, student }: SubjectDataFetcherProps
 
   if (statsLoading || matrixLoading) {
     return (
-      <div className="border border-border bg-ink-200 p-4 animate-pulse">
+      <div className="rounded-lg border border-border bg-ink-200 p-4 animate-pulse">
         <div className="h-4 bg-ink-400 rounded w-1/3 mb-2" />
         <div className="h-3 bg-ink-400 rounded w-1/2" />
       </div>
@@ -189,8 +189,8 @@ export function SubjectDataFetcher({ subject, student }: SubjectDataFetcherProps
 
   if (statsError || matrixError || !stats || !matrix) {
     return (
-      <div className="border border-border bg-ink-200 p-4 flex items-start gap-2.5 self-start w-full">
-        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
+      <div className="rounded-lg border border-border bg-ink-200 p-4 flex items-start gap-2.5 self-start w-full">
+        <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
           <Book size={16} />
         </div>
         <div>

@@ -38,7 +38,7 @@ export function PerformerTable({ stats, absenceThreshold }: Props) {
       <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${good ? "bg-primary-100 text-primary-700" : "bg-red-50 text-red-500"}`}>{rank}</span>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-txt-1 truncate">{s.lastName} {s.firstName}</p>
-        <p className="text-xs text-txt-3 font-mono">
+        <p className="text-xs text-txt-3">
           <span className={`${good ? "bg-primary-100 text-primary-700" : "bg-red-50 text-red-500"} px-1 py-0.5 rounded text-xs font-semibold mr-1`}>{s.smer} 
           {s.indexNumber}/{s.enrollmentYear}</span>
         </p>

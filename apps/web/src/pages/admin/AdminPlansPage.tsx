@@ -22,7 +22,7 @@ const FEATURE_WIDTHS = ["w-12", "w-18", "w-14", "w-16", "w-12"] as const;
 
 function PlanTableSkeleton() {
   return (
-    <div className="mt-4 border border-border bg-ink-200">
+    <div className="rounded-lg mt-4 border border-border bg-ink-200">
       <div className="bg-ink-300 border-b border-border px-3 py-2 flex gap-6">
         <Skeleton className="h-3 w-20" />
         <Skeleton className="h-3 w-24" />
@@ -105,7 +105,7 @@ export default function AdminPlansPage() {
           {plans.isLoading ? (
             <PlanTableSkeleton />
           ) : (
-            <div className="mt-4 max-w-full overflow-x-auto border border-border bg-ink-200">
+            <div className="rounded-lg mt-4 max-w-full overflow-x-auto border border-border bg-ink-200">
               <table className="min-w-160 w-full text-left border-collapse">
                 <thead className="bg-ink-300 border-b border-border">
                   <tr>
@@ -124,7 +124,7 @@ export default function AdminPlansPage() {
                   {(plans.data ?? []).map((plan) => (
                     <tr key={plan.id} className="border-b border-border last:border-b-0 hover:bg-ink-300/40 transition-colors">
                       <td className="font-semibold px-3 py-3 text-xs text-txt-1 whitespace-nowrap">{plan.name}</td>
-                      <td className="px-3 py-3 font-mono text-sm font-medium text-txt-1 whitespace-nowrap">{plan.label}</td>
+                      <td className="px-3 py-3 text-sm font-medium text-txt-1 whitespace-nowrap">{plan.label}</td>
                       <td className="px-3 py-3 max-w-xs">
                         <div className="flex flex-wrap gap-1">
                           {plan.features.includes("*") ? (
@@ -139,7 +139,7 @@ export default function AdminPlansPage() {
                           ))}
                         </div>
                       </td>
-                      <td className="px-3 py-3 font-mono text-xs text-txt-3 whitespace-nowrap">
+                      <td className="px-3 py-3 text-xs text-txt-3 whitespace-nowrap">
                         {plan.maxSubjects != null ? plan.maxSubjects : t("plans.unlimited")}
                       </td>
                       <td className="px-3 py-3 whitespace-nowrap">
@@ -150,7 +150,7 @@ export default function AdminPlansPage() {
                     </tr>
                   ))}
                   {(plans.data ?? []).length === 0 && (
-                    <tr><td colSpan={5} className="px-3 py-8 text-center font-mono text-xs text-txt-4">{t("plans.empty")}</td></tr>
+                    <tr><td colSpan={5} className="px-3 py-8 text-center text-xs text-txt-4">{t("plans.empty")}</td></tr>
                   )}
                 </tbody>
               </table>
@@ -215,7 +215,7 @@ export default function AdminPlansPage() {
                       onChange={() => toggleFeature("*")}
                       className="accent-signal-400"
                     />
-                    <span className="font-mono text-[11px] font-semibold text-signal-400">{t("plans.features.all")}</span>
+                    <span className="text-[12px] font-semibold text-signal-400">{t("plans.features.all")}</span>
                   </label>
                   {ALL_FEATURES.map((f) => (
                     <label key={f} className="flex items-center gap-2 cursor-pointer py-1 px-2 rounded hover:bg-ink-300 transition-colors">
@@ -226,7 +226,7 @@ export default function AdminPlansPage() {
                         onChange={() => toggleFeature(f)}
                         className="accent-primary-300"
                       />
-                      <span className="font-mono text-[11px] text-txt-2">
+                      <span className="text-[12px] text-txt-2">
                         {t(`plans.features.${f}`, { defaultValue: f })}
                       </span>
                     </label>

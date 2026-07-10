@@ -49,7 +49,7 @@ export function FMAssistantTableRow({ a, isEditOpen, editForm, onEditFormChange,
       {/* Desktop row */}
       <tr className={`hidden md:table-row border-t border-border transition-colors ${isEditOpen ? "bg-ink-200" : "hover:bg-ink-300/50"}`}>
         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{a.firstName} {a.lastName}</td>
-        <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{a.email}</td>
+        <td className="px-4 py-3 text-txt-3 text-[12px]">{a.email}</td>
         <td className="px-4 py-3"><StatusBadge active={active} /></td>
         <td className="px-4 py-3">{actions}</td>
       </tr>
@@ -64,7 +64,7 @@ export function FMAssistantTableRow({ a, isEditOpen, editForm, onEditFormChange,
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="font-semibold text-txt-1 text-[13px]">{a.firstName} {a.lastName}</p>
-              <p className="font-mono text-[11px] text-txt-3 truncate">{a.email}</p>
+              <p className="text-[12px] text-txt-3 truncate">{a.email}</p>
             </div>
             <StatusBadge active={active} />
           </div>

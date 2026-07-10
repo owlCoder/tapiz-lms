@@ -24,7 +24,9 @@ export function TrendCompareChart({ statsA, statsB, nameA, nameB }: TrendCompare
   if (!hasData) {
     return (
       <div className="flex flex-col items-center justify-center text-center py-12">
-        <BarChartIcon size={28} className="text-txt-3 mb-2" />
+        <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-tint-lavender text-primary-300">
+        <BarChartIcon size={20} />
+        </span>
         <p className="text-xs text-txt-3 mt-0.5">{t("charts.trendCompare.noData")}</p>
       </div>
     );

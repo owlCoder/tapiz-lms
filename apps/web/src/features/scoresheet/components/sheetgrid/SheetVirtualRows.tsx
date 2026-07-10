@@ -40,7 +40,7 @@ function InlineTextCell({ value, isReadOnly, onSave, placeholder, mono }: Inline
           if (e.key === "Enter") commit();
           if (e.key === "Escape") { setDraft(value ?? ""); setEditing(false); }
         }}
-        className={`w-full px-3 py-2 bg-ink-200 border-2 border-primary-300 outline-none text-txt-1 text-xs${mono ? " font-mono" : ""}`}
+        className={`w-full px-3 py-2 bg-ink-200 border-2 border-primary-300 outline-none text-txt-1 text-xs${mono ? "" : ""}`}
         style={{ minWidth: 80 }}
       />
     );
@@ -49,7 +49,7 @@ function InlineTextCell({ value, isReadOnly, onSave, placeholder, mono }: Inline
   return (
     <div
       onDoubleClick={() => { if (!isReadOnly) setEditing(true); }}
-      className={`px-3 py-2 min-h-8 cursor-default text-xs${mono ? " font-mono whitespace-nowrap" : ""} ${value ? "text-txt-1" : "text-txt-3 italic"}`}
+      className={`px-3 py-2 min-h-8 cursor-default text-xs${mono ? " whitespace-nowrap" : ""} ${value ? "text-txt-1" : "text-txt-3 italic"}`}
       title={isReadOnly ? undefined : "Dvaput kliknite da promenite"}
     >
       {value || (placeholder ?? "—")}

@@ -29,7 +29,7 @@ export function DetailModalHeader({
         {showEditButton && (
           <button
             onClick={onStartEdit}
-            className="flex items-center gap-1.5 border border-border-hi bg-ink-300 px-3 py-1.5 text-xs font-medium text-primary-400 transition-colors duration-150"
+            className="rounded-lg flex items-center gap-1.5 border border-border-hi bg-ink-300 px-3 py-1.5 text-xs font-medium text-primary-400 transition-colors duration-150"
           >
             <Icon.Edit size={13} /> {editLabel}
           </button>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, ConfirmDialog, EmptyState } from "@tapizlabs/ui";
+import { Button, ConfirmDialog } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import type { MailboxMessageBodyDto, MailboxMessageDto } from "@tapizlabs/sdk/mailbox";
 import {
@@ -131,11 +131,36 @@ export function MailWorkspace() {
 
   if (!isLoadingAccounts && accounts.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-4 py-12">
-        <EmptyState title={t("empty.title")} description={t("empty.description")} icon={<Icon.Mail size={28} />} />
-        <Button type="button" icon={<Icon.Plus size={14} />} onClick={() => setShowAddAccount(true)}>
-          {t("accounts.add")}
-        </Button>
+      <div className="flex justify-center py-14">
+        <div className="relative w-full max-w-lg overflow-hidden rounded-xl border border-border bg-ink-200 px-8 py-12 text-center">
+          {/* Soft brand glow behind the icon */}
+          <div
+            className="pointer-events-none absolute left-1/2 top-0 h-40 w-80 -translate-x-1/2"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, color-mix(in srgb, var(--color-primary-300) 10%, transparent) 0%, transparent 70%)",
+            }}
+          />
+          <div className="relative flex flex-col items-center gap-4">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-tint-lavender text-primary-300">
+              <Icon.Mail size={24} />
+            </span>
+            <div>
+              <p className="text-[15px] font-semibold text-txt-1">{t("empty.title")}</p>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-txt-3">{t("empty.description")}</p>
+            </div>
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+              {["Gmail", "Outlook", "IMAP"].map((p) => (
+                <span key={p} className="rounded-full border border-border bg-ink-300 px-2.5 py-0.5 text-[11px] font-medium text-txt-3">
+                  {p}
+                </span>
+              ))}
+            </div>
+            <Button type="button" icon={<Icon.Plus size={14} />} onClick={() => setShowAddAccount(true)}>
+              {t("accounts.add")}
+            </Button>
+          </div>
+        </div>
         <AddAccountForm isOpen={showAddAccount} onDone={() => setShowAddAccount(false)} />
       </div>
     );
@@ -163,7 +188,7 @@ export function MailWorkspace() {
           />
           {selectedAccountId !== null ? (
             <div>
-              <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-txt-3">{t("folders.title")}</h3>
+              <h3 className="mb-2 text-xs font-semibold text-txt-3">{t("folders.title")}</h3>
               <FolderList folders={folders} selectedFolderId={selectedFolderId} onSelect={handleSelectFolder} />
             </div>
           ) : null}

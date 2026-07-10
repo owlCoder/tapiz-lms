@@ -5,10 +5,10 @@
   "empty": "Nincs audit rekord.",
   "columns": {
     "time": "IDŐ",
-    "action": "MŰVELET",
-    "actor": "VÉGREHAJTÓ",
-    "entity": "ENTITÁS",
-    "meta": "META"
+    "action": "Művelet",
+    "actor": "Végrehajtó",
+    "entity": "Entitás",
+    "meta": "Meta"
   },
   "filter": {
     "allActions": "Összes művelet",

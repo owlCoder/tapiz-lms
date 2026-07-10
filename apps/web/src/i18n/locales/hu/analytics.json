@@ -81,7 +81,8 @@
     "searchPlaceholder": "Keresés név / azonosító alapján...",
     "noResults": "Nincs találat a megadott szűrőre.",
     "showing": "{{shown}} / {{total}} hallgató megjelenítve",
-    "noStudents": "Nincs a szűrőknek megfelelő hallgató"
+    "noStudents": "Nincs a szűrőknek megfelelő hallgató",
+    "percentLabel": "Százalék"
   },
   "dotGrid": {
     "kicker": "Jelenlét foglalkozásonként",
@@ -148,7 +149,7 @@
     "threshold": "Küszöb: {{count}}",
     "atRisk": "Veszélyzónában: {{absences}} hiányzás (engedélyezett {{threshold}})",
     "inNorm": "Normán belül: {{absences}} hiányzás",
-    "all": "ÖSSZES",
+    "all": "Összes",
     "trendLabel": "Jelenléti trend (4 foglalkozásonkénti csoportok{{type}})",
     "trendType": " · {{type}}",
     "trendTooltipType": "Megmutatja a '{{type}}' jelenlétét 4 egymást követő foglalkozásonkénti csoportokban",
@@ -173,7 +174,8 @@
     "emptyType": "Nincs adat a \"{{type}}\" foglalkozástípushoz.",
     "emptyPeriod": "Nincs tárgy erre az időszakra.",
     "countType_one": "{{count}} tárgy a \"{{type}}\" típushoz",
-    "countType_other": "{{count}} tárgy a \"{{type}}\" típushoz"
+    "countType_other": "{{count}} tárgy a \"{{type}}\" típushoz",
+    "atRiskAlert": "{{count}} hallgató elérte vagy túllépte a megengedett hiányzási küszöböt!"
   },
   "reportCard": {
     "tabOverview": "Áttekintés",

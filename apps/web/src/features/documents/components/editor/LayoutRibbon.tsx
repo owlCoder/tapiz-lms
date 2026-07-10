@@ -114,7 +114,7 @@ export function LayoutRibbon({ pageConfig, editable, editor, onChange }: Props) 
 
       <div className="ml-auto flex items-center px-3">
         <span
-          className="rounded-full px-2.5 py-0.5 text-[11px] font-mono"
+          className="rounded-full px-2.5 py-0.5 text-[12px]"
           style={{ color: "var(--color-txt-3)", background: "var(--color-ink-300)", border: "1px solid var(--color-border)" }}
         >
           {configSummary}

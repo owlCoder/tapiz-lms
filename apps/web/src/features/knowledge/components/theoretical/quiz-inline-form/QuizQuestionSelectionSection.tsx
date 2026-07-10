@@ -47,7 +47,7 @@ export function QuizQuestionSelectionSection({
 }: QuizQuestionSelectionSectionProps) {
   return (
     <div>
-      <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+      <label className="mb-2 block text-xs font-semibold text-txt-3">
         {t("quiz.bankQuestions")}{" "}
         {mode === "edit" && (
           <span className="normal-case font-normal text-txt-4">
@@ -83,7 +83,7 @@ export function QuizQuestionSelectionSection({
 
       {banks.length > 0 && allQuestionsInBank.length === 0 && (
         <div className="rounded-xl rounded-lg border border-dashed border-border-hi bg-ink-300/20 px-4 py-6 text-center">
-          <p className="text-xs font-semibold uppercase tracking-wide text-txt-3">{t("quiz.bankQuestions")}</p>
+          <p className="text-xs font-semibold text-txt-3">{t("quiz.bankQuestions")}</p>
           <p className="mt-2 text-sm text-txt-4">{t("banks.noQuestionsEmpty")}</p>
         </div>
       )}
@@ -93,7 +93,7 @@ export function QuizQuestionSelectionSection({
           <div className="mb-3 rounded-xl border border-border bg-ink-300/40 p-3">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-txt-4">
+                <p className="text-[11px] font-semibold text-txt-4">
                   {t("quiz.bankQuestions")}
                 </p>
                 <p className="text-xs text-txt-3">
@@ -116,7 +116,7 @@ export function QuizQuestionSelectionSection({
                       setForm((currentForm) => ({ ...currentForm, drawCount: event.target.value }))
                     }
                     placeholder={t("quiz.drawCountPlaceholder")}
-                    className="w-20 border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
+                    className="rounded-sm w-20 border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
                   />
                   <span className="text-xs text-txt-4">
                     {t("quiz.drawCountHint", { total: form.selectedQuestionIds.length })}
@@ -127,7 +127,7 @@ export function QuizQuestionSelectionSection({
 
             <div className="space-y-3">
               <div className="space-y-1.5">
-                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-txt-4">
+                <label className="block text-[11px] font-semibold text-txt-4">
                   {t("quiz.randomDrawInputLabel")}
                 </label>
                 <div className="flex gap-2">
@@ -140,7 +140,7 @@ export function QuizQuestionSelectionSection({
                       setForm((currentForm) => ({ ...currentForm, randomCount: event.target.value }))
                     }
                     placeholder="N"
-                    className="w-1/2 shrink-0 border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
+                    className="rounded-sm w-1/2 shrink-0 border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
                   />
                   <Button
                     size="xs"
@@ -156,7 +156,7 @@ export function QuizQuestionSelectionSection({
               </div>
 
               <div className="space-y-1.5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-txt-4">
+                <p className="text-[11px] font-semibold text-txt-4">
                   {t("quiz.actions")}
                 </p>
                 <div className="flex gap-2">
@@ -186,7 +186,7 @@ export function QuizQuestionSelectionSection({
 
             {bankTags.length > 0 && (
               <div className="mt-3 space-y-1.5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-txt-4">
+                <p className="text-[11px] font-semibold text-txt-4">
                   {t("quiz.selectionMode")}
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
@@ -228,7 +228,7 @@ export function QuizQuestionSelectionSection({
                   <input
                     type="number"
                     min={0}
-                    className="w-full border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
+                    className="rounded-sm w-full border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
                     value={tagDistribution[tag.id] ?? ""}
                     onChange={(event) =>
                       setTagDistribution((currentDistribution) => ({

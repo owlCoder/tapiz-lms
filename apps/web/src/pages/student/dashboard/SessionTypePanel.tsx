@@ -42,7 +42,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
             className="rounded-lg border border-border bg-ink-200 py-5 text-center transition-colors hover:border-border-hi hover:bg-ink-300 animate-count-up"
             style={{ animationDelay: `${i * 60}ms` }}
           >
-            <p className={`text-2xl font-bold font-mono ${k.color}`}>{k.value}</p>
+            <p className={`text-2xl font-bold ${k.color}`}>{k.value}</p>
             <p className="text-[11px] font-semibold mt-1.5 text-txt-3">{k.label}</p>
             <p className="text-xs mt-0.5 text-txt-4">{k.sub}</p>
           </div>
@@ -59,7 +59,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
             <div className="relative shrink-0">
               <RadialProgress pct={pct} size={120} />
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-xl font-bold font-mono text-txt-1">{pct}%</span>
+                <span className="text-xl font-bold text-txt-1">{pct}%</span>
                 <span className="text-[10px] text-txt-4">{t("student.attendance.attendanceCard")}</span>
               </div>
             </div>
@@ -134,7 +134,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
                     + " "
                     + new Date(e.recordedAt).toLocaleTimeString(dateLocale(), { hour: "2-digit", minute: "2-digit" })
                   }
-                  className="w-7 h-7 rounded-md font-mono text-[11px] flex items-center justify-center border border-good/30 bg-good/10 text-good cursor-default hover:border-good/60 transition-colors"
+                  className="w-7 h-7 rounded-md text-[12px] flex items-center justify-center border border-good/30 bg-good/10 text-good cursor-default hover:border-good/60 transition-colors"
                 >
                   {e.sessionNumber}
                 </div>

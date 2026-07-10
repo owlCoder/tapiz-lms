@@ -116,11 +116,11 @@ export default function AdminDepartmentsPage() {
 
         <section>
           <SectionHeader num="00" title={t("departments.sectionContext")} />
-          <div className="border border-border bg-ink-200 px-4 py-3 flex flex-wrap items-center gap-4">
+          <div className="rounded-lg border border-border bg-ink-200 px-4 py-3 flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-3">
               <label className="text-[11px] font-semibold text-txt-4 shrink-0">{t("departments.universityLabel")}</label>
               <select
-                className="min-w-55 border border-border bg-ink-300 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300"
+                className="rounded-sm min-w-55 border border-border bg-ink-300 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300"
                 value={selectedUnivId ?? ""}
                 onChange={(e) => { setSelectedUnivId(e.target.value ? Number(e.target.value) : null); setSelectedFacId(null); setSelectedDeptId(null); setPanel(null); }}
               >
@@ -135,7 +135,7 @@ export default function AdminDepartmentsPage() {
                   <Skeleton className="h-9 w-48" />
                 ) : (
                   <select
-                    className="min-w-55 border border-border bg-ink-300 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300"
+                    className="rounded-sm min-w-55 border border-border bg-ink-300 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300"
                     value={selectedFacId ?? ""}
                     onChange={(e) => { setSelectedFacId(e.target.value ? Number(e.target.value) : null); setSelectedDeptId(null); setPanel(null); }}
                   >
@@ -159,7 +159,7 @@ export default function AdminDepartmentsPage() {
               {loadingDept ? (
                 <div className="space-y-2">{Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-16 w-full" />)}</div>
               ) : departments.length === 0 ? (
-                <div className="border border-border px-4 py-8 text-center text-txt-4 text-sm font-mono bg-ink-200">{t("departments.emptyDepts")}</div>
+                <div className="border border-border px-4 py-8 text-center text-txt-4 text-sm bg-ink-200">{t("departments.emptyDepts")}</div>
               ) : (
                 <div className="space-y-2">
                   {departments.map((d) => (
@@ -184,11 +184,11 @@ export default function AdminDepartmentsPage() {
               </div>
 
               {!selectedDeptId ? (
-                <div className="border border-border bg-ink-200 px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("departments.emptyChairs")}</div>
+                <div className="rounded-lg border border-border bg-ink-200 px-4 py-10 text-center text-txt-4 text-sm">{t("departments.emptyChairs")}</div>
               ) : loadingChairs ? (
                 <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-16 w-full" />)}</div>
               ) : chairs.length === 0 ? (
-                <div className="border border-border bg-ink-200 px-4 py-8 text-center text-txt-4 text-sm font-mono">{t("departments.emptyChairsNone")}</div>
+                <div className="rounded-lg border border-border bg-ink-200 px-4 py-8 text-center text-txt-4 text-sm">{t("departments.emptyChairsNone")}</div>
               ) : (
                 <div className="space-y-2">
                   {chairs.map((ch) => (

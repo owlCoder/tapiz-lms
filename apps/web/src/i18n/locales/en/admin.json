@@ -5,14 +5,14 @@
     "toggleOpen": "New university",
     "toggleClose": "Close",
     "info": "Overview of all universities with data, plan and license management.",
-    "section": "UNIVERSITY LIST",
+    "section": "University list",
     "columns": {
-      "name": "NAME",
-      "short": "SHORT",
-      "city": "CITY",
-      "plan": "PLAN",
-      "license": "LICENSE",
-      "actions": "ACTIONS"
+      "name": "Name",
+      "short": "Short",
+      "city": "City",
+      "plan": "Plan",
+      "license": "License",
+      "actions": "Actions"
     },
     "empty": "No universities",
     "confirm": {
@@ -86,21 +86,21 @@
       "enrollmentWarn": "This action deletes the student's previous enrollment data."
     },
     "forms": {
-      "newUniversity": "NEW UNIVERSITY",
-      "newFaculty": "NEW FACULTY",
-      "newManager": "NEW FACULTY MANAGER"
+      "newUniversity": "New university",
+      "newFaculty": "New faculty",
+      "newManager": "New faculty manager"
     }
   },
   "assistants": {
     "title": "Assistants",
     "subtitle": "Institutional link and activation · {{count}} teaching staff member(s)",
-    "section": "ASSISTANT LIST",
+    "section": "Assistant list",
     "columns": {
-      "name": "NAME",
-      "email": "EMAIL",
-      "institution": "INSTITUTION",
-      "status": "STATUS",
-      "actions": "ACTIONS"
+      "name": "Name",
+      "email": "Email",
+      "institution": "Institution",
+      "status": "Status",
+      "actions": "Actions"
     },
     "empty": "No assistants",
     "info": "Overview of all assistants with search, institution change and account activation. Plan is inherited from the faculty.",
@@ -121,14 +121,14 @@
     "title": "Faculties",
     "subtitleSelected": "{{count}} faculties · {{name}}",
     "subtitleEmpty": "Select a university to view faculties",
-    "sectionUniversity": "UNIVERSITY SELECTION",
-    "section": "FACULTY LIST",
+    "sectionUniversity": "University selection",
+    "section": "Faculty list",
     "columns": {
-      "name": "NAME",
-      "short": "SHORT",
-      "plan": "PLAN",
-      "license": "LICENSE",
-      "actions": "ACTIONS"
+      "name": "Name",
+      "short": "Short",
+      "plan": "Plan",
+      "license": "License",
+      "actions": "Actions"
     },
     "universityLabel": "University",
     "empty": "No faculties",
@@ -156,18 +156,18 @@
   "departments": {
     "title": "Departments and chairs",
     "subtitle": "Hierarchy of organizational units",
-    "sectionContext": "CONTEXT SELECTION",
-    "sectionDepts": "DEPARTMENTS",
-    "sectionChairs": "CHAIRS",
-    "sectionSelectDept": "SELECT DEPARTMENT",
+    "sectionContext": "Context selection",
+    "sectionDepts": "Departments",
+    "sectionChairs": "Chairs",
+    "sectionSelectDept": "Select department",
     "universityLabel": "University",
     "facultyLabel": "Faculty",
     "newDept": "New department",
     "newChair": "New chair",
-    "formNewDept": "NEW DEPARTMENT",
-    "formNewChair": "NEW CHAIR",
-    "formEditDept": "EDIT — {{name}}",
-    "formEditChair": "EDIT — {{name}}",
+    "formNewDept": "New department",
+    "formNewChair": "New chair",
+    "formEditDept": "Edit — {{name}}",
+    "formEditChair": "Edit — {{name}}",
     "emptyDepts": "No departments",
     "emptyChairs": "Click on a department to view chairs",
     "emptyChairsNone": "No chairs",
@@ -184,14 +184,14 @@
   "students": {
     "title": "Students",
     "subtitle": "Activation and faculty · {{count}} students",
-    "section": "STUDENT LIST",
+    "section": "Student list",
     "columns": {
-      "name": "NAME",
-      "email": "EMAIL",
-      "index": "INDEX",
-      "status": "STATUS",
-      "institution": "INSTITUTION",
-      "actions": "ACTIONS"
+      "name": "Name",
+      "email": "Email",
+      "index": "Index",
+      "status": "Status",
+      "institution": "Institution",
+      "actions": "Actions"
     },
     "empty": "No students",
     "info": "Overview of all registered students with search, data editing and account status change.",
@@ -208,13 +208,13 @@
   "facultyManagers": {
     "title": "Faculty responsible persons",
     "subtitle": "Access management by faculty · {{count}} responsible persons",
-    "section": "MANAGER LIST",
+    "section": "Manager list",
     "columns": {
-      "name": "NAME",
-      "email": "EMAIL",
-      "institution": "INSTITUTION",
-      "status": "STATUS",
-      "actions": "ACTIONS"
+      "name": "Name",
+      "email": "Email",
+      "institution": "Institution",
+      "status": "Status",
+      "actions": "Actions"
     },
     "empty": "No managers",
     "toggleOpen": "New manager",
@@ -258,7 +258,7 @@
       "buyerName": "Buyer name",
       "buyerPib": "Tax ID (PIB)",
       "buyerPibPlaceholder": "digits only",
-      "buyerVatId": "VAT ID",
+      "buyerVatId": "Vat ID",
       "buyerAddress": "Address",
       "buyerCity": "City",
       "buyerEmail": "Email (for delivery)",
@@ -328,18 +328,18 @@
     "title": "Licenses",
     "subtitle": "Issue, deliver and manage digital license keys · {{count}} record(s)",
     "info": "Manage license issuance, delivery and lifecycle in one place. Plans are derived from active licenses, not toggled manually.",
-    "issueSection": "NEW LICENSE",
-    "listSection": "LICENSE LIST",
+    "issueSection": "New license",
+    "listSection": "License list",
     "searchPlaceholder": "Filter by status, plan, email or key...",
     "empty": "No licenses",
     "columns": {
       "key": "KEY",
-      "plan": "PLAN",
-      "status": "STATUS",
-      "recipient": "RECIPIENT",
-      "binding": "BINDING",
-      "expires": "EXPIRES",
-      "actions": "ACTIONS"
+      "plan": "Plan",
+      "status": "Status",
+      "recipient": "Recipient",
+      "binding": "Binding",
+      "expires": "Expires",
+      "actions": "Actions"
     },
     "form": {
       "plan": "Plan",
@@ -387,7 +387,7 @@
   },
   "fm": {
     "assistantForm": {
-      "sectionTitle": "NEW ASSISTANT",
+      "sectionTitle": "New assistant",
       "firstName": "First name",
       "lastName": "Last name",
       "email": "Email",
@@ -401,12 +401,12 @@
     },
     "assistants": {
       "title": "Faculty assistants",
-      "section": "ASSISTANT LIST",
+      "section": "Assistant list",
       "columns": {
-        "name": "NAME",
-        "email": "EMAIL",
-        "status": "STATUS",
-        "actions": "ACTIONS"
+        "name": "Name",
+        "email": "Email",
+        "status": "Status",
+        "actions": "Actions"
       },
       "subtitle": "Teaching staff · {{count}} assistants",
       "info": "Overview and management of assistants — account creation, data editing and access control.",
@@ -429,11 +429,11 @@
       "subtitle": "Overview and activation · {{count}} students",
       "info": "Overview of all faculty students with search and account status change.",
       "columns": {
-        "name": "NAME",
-        "email": "EMAIL",
-        "major": "MAJOR / INDEX",
-        "status": "STATUS",
-        "actions": "ACTIONS"
+        "name": "Name",
+        "email": "Email",
+        "major": "Major / index",
+        "status": "Status",
+        "actions": "Actions"
       },
       "pending": {
         "tab": "Pending",
@@ -488,9 +488,9 @@
     "departments": {
       "info": "Manage departments and chairs — create, view and delete organizational units of the faculty.",
       "columns": {
-        "name": "NAME",
-        "short": "SHORT NAME",
-        "actions": "ACTIONS"
+        "name": "Name",
+        "short": "Short name",
+        "actions": "Actions"
       },
       "toggleOpenDept": "New department",
       "toggleCloseDept": "Close",
@@ -518,7 +518,7 @@
       "toggleClose": "Close",
       "info": "Add and manage study programs. Deactivating a program hides it from registration — existing students remain unaffected.",
       "newTitle": "New study program",
-      "section": "STUDY PROGRAMS",
+      "section": "Study programs",
       "empty": "No study programs defined",
       "fields": {
         "name": "Program name",
@@ -528,12 +528,12 @@
         "optional": "(optional)"
       },
       "columns": {
-        "short": "CODE",
-        "name": "NAME",
-        "fullName": "FULL NAME",
-        "english": "ENGLISH",
-        "status": "STATUS",
-        "actions": "ACTIONS"
+        "short": "Code",
+        "name": "Name",
+        "fullName": "Full name",
+        "english": "English",
+        "status": "Status",
+        "actions": "Actions"
       },
       "confirm": {
         "deactivateTitle": "Deactivate \"{{name}}\"?",
@@ -606,11 +606,11 @@
     "subtitle": "Manage subscription plans and features",
     "info": "Here you can change a plan label and which features it includes. Changes apply immediately to all users on that plan.",
     "columns": {
-      "name": "NAME",
-      "label": "DISPLAY LABEL",
-      "features": "FEATURES",
-      "maxSubjects": "MAX SUBJECTS",
-      "actions": "ACTIONS"
+      "name": "Name",
+      "label": "Display label",
+      "features": "Features",
+      "maxSubjects": "Max subjects",
+      "actions": "Actions"
     },
     "unlimited": "Unlimited",
     "editTitle": "Edit Plan",

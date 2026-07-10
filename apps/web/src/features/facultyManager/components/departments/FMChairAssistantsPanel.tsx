@@ -77,7 +77,7 @@ export function FMChairAssistantsPanel({
           {title} · {selectedChairName}
         </h3>
       </div>
-      <div className="space-y-4 border border-border bg-ink-200 p-4">
+      <div className="rounded-lg space-y-4 border border-border bg-ink-200 p-4">
         <div ref={searchRef} className="relative">
           <input
             type="text"
@@ -107,7 +107,7 @@ export function FMChairAssistantsPanel({
             </button>
           )}
           {searchOpen && searchFiltered.length > 0 && (
-            <ul className="absolute z-50 mt-1 max-h-52 w-full overflow-y-auto border border-border bg-ink-100 shadow-lg">
+            <ul className="rounded-lg absolute z-50 mt-1 max-h-52 w-full overflow-y-auto border border-border bg-ink-100 shadow-lg">
               {searchFiltered.map((assistant) => (
                 <li
                   key={assistant.id}
@@ -119,14 +119,14 @@ export function FMChairAssistantsPanel({
                   }}
                   className="flex cursor-pointer items-center gap-3 border-b border-border px-3 py-2.5 hover:bg-ink-300 last:border-b-0"
                 >
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center bg-primary-300/15 font-mono text-[10px] font-bold text-primary-300">
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center bg-primary-300/15 text-[11px] font-bold text-primary-300">
                     {assistant.firstName[0]}{assistant.lastName[0]}
                   </div>
                   <div className="min-w-0">
                     <p className="truncate text-[13px] font-semibold text-txt-1">
                       {assistant.firstName} {assistant.lastName}
                     </p>
-                    <p className="truncate font-mono text-[11px] text-txt-4">{assistant.email}</p>
+                    <p className="truncate text-[12px] text-txt-4">{assistant.email}</p>
                   </div>
                 </li>
               ))}
@@ -135,20 +135,20 @@ export function FMChairAssistantsPanel({
         </div>
 
         {chairAssistants.length === 0 ? (
-          <p className="py-4 text-center font-mono text-sm text-txt-4">{emptyLabel}</p>
+          <p className="py-4 text-center text-sm text-txt-4">{emptyLabel}</p>
         ) : (
           <div className="space-y-1">
             {chairAssistants.map((assistant) => (
-              <div key={assistant.id} className="flex items-center justify-between gap-2 border border-border bg-ink-100 px-3 py-2.5">
+              <div key={assistant.id} className="rounded-lg flex items-center justify-between gap-2 border border-border bg-ink-100 px-3 py-2.5">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center bg-primary-300/15 font-mono text-[10px] font-bold text-primary-300">
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center bg-primary-300/15 text-[11px] font-bold text-primary-300">
                     {assistant.firstName[0]}{assistant.lastName[0]}
                   </div>
                   <div className="min-w-0">
                     <p className="truncate text-[13px] font-semibold text-txt-1">
                       {assistant.firstName} {assistant.lastName}
                     </p>
-                    <p className="truncate font-mono text-[11px] text-txt-4">{assistant.email}</p>
+                    <p className="truncate text-[12px] text-txt-4">{assistant.email}</p>
                   </div>
                 </div>
                 <Button

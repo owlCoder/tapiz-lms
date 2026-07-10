@@ -122,13 +122,16 @@
     "revokeBtn": "Поништи QR код",
     "rotateBtn": "Освежи QR код",
     "rotateTitle": "Ручно освежи QR код",
-    "sessionExpired": "ТЕРМИН ЈЕ ИСТЕКАО",
+    "sessionExpired": "Термин је истекао",
     "sessionNumber": "Термин #{{number}}",
     "sessionFallback": "Термин",
     "refreshesIn": "освежава се за",
     "tokenTagline": "Јединствен · Временски ограничен · Везан за термин и студента",
     "rotateError": "Грешка при освежавању QR кода – покушајте ручно.",
-    "revokeError": "Грешка при поништавању QR кода."
+    "revokeError": "Грешка при поништавању QR кода.",
+    "qrAlt": "QR код",
+    "revokeBtnShort": "Опозови код",
+    "rotateBtnShort": "Ротирај код"
   },
   "shared": {
     "present": "Присутан",
@@ -179,7 +182,8 @@
       "errGenerate": "Грешка при креирању QR кода",
       "activeQRs": "Активни QR кодови ({{count}})",
       "noActiveQRs": "Нема активних QR кодова",
-      "noActiveQRsHint": "Креирајте нови код"
+      "noActiveQRsHint": "Креирајте нови код",
+      "errNoSubject": "Изаберите предмет пре креирања QR кода."
     }
   },
   "scanStudents": {

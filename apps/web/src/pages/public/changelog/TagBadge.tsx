@@ -6,7 +6,7 @@ export function TagBadge({ tag, label }: TagBadgeProps) {
 
   return (
     <span
-      className="px-2 py-0.5 text-[10px] font-bold tracking-widest font-mono"
+      className="px-2 py-0.5 text-[10px] font-bold tracking-widest"
       style={{ color: color.color, background: color.bg, border: `1px solid ${color.color}30` }}
     >
       {label}

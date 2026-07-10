@@ -61,14 +61,14 @@ export function DashboardHero({
     <section className="grid grid-cols-1 gap-7 pb-7 pt-2 lg:grid-cols-2">
       <div>
         <div className="mb-3.5 flex items-center gap-3 text-[11px] font-semibold text-txt-3">
-          <span className="h-2 w-2 shrink-0 bg-signal-400 tz-pulse" />
+          <span className="h-2 w-2 rounded-full shrink-0 bg-signal-400 tz-pulse" />
           <span>{dayName} - {dateStr} - {pad(now.getHours())}:{pad(now.getMinutes())}</span>
         </div>
         <h1 className="font-display text-[clamp(32px,5vw,56px)] font-semibold leading-[1.02] tracking-tight text-txt-1">
           {greeting(now.getHours())},{" "}
           <span className="relative isolate inline-block px-0.5 text-primary-300">
             {firstName}
-            <span className="absolute -bottom-1 left-0 right-0 -z-10 h-1.5 bg-signal-400" />
+            <span className="absolute -bottom-1 left-0 right-0 -z-10 h-1.5 rounded-full bg-signal-400" />
           </span>
           <span className="text-signal-400">.</span>
         </h1>
@@ -93,7 +93,7 @@ export function DashboardHero({
         </div>
       </div>
 
-      <div className="flex self-end border border-border bg-ink-200">
+      <div className="rounded-lg flex self-end border border-border bg-ink-200">
         {facultyLogoUrl ? (
           <div className="flex flex-1 items-center gap-2 border-r border-border p-3.5 px-4">
             <img

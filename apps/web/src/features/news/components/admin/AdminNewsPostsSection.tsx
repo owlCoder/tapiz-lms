@@ -19,7 +19,7 @@ function AdminNewsPostsSkeleton() {
   return (
     <div className="space-y-3">
       {Array.from({ length: 4 }).map((_, idx) => (
-        <div key={idx} className="animate-pulse space-y-3 border border-border bg-ink-200 p-4">
+        <div key={idx} className="rounded-lg animate-pulse space-y-3 border border-border bg-ink-200 p-4">
           <div className="h-5 w-56 bg-ink-300" />
           <div className="h-4 w-40 bg-ink-300" />
           <div className="h-4 w-[80%] bg-ink-300" />

@@ -81,7 +81,8 @@
     "searchPlaceholder": "Rechercher par nom / numéro étudiant...",
     "noResults": "Aucun résultat pour le filtre saisi.",
     "showing": "Affichage de {{shown}} sur {{total}} étudiants",
-    "noStudents": "Aucun étudiant ne correspond aux filtres"
+    "noStudents": "Aucun étudiant ne correspond aux filtres",
+    "percentLabel": "Pourcentage"
   },
   "dotGrid": {
     "kicker": "Présences par séance",
@@ -148,7 +149,7 @@
     "threshold": "Seuil : {{count}}",
     "atRisk": "À risque : {{absences}} absences (autorisées {{threshold}})",
     "inNorm": "Dans la norme : {{absences}} absences",
-    "all": "TOUS",
+    "all": "Tous",
     "trendLabel": "Tendance des présences (groupes de 4 séances{{type}})",
     "trendType": " · {{type}}",
     "trendTooltipType": "Affiche les présences pour '{{type}}' en groupes de 4 séances consécutives",
@@ -173,7 +174,8 @@
     "emptyType": "Aucune donnée pour le type de séance \"{{type}}\".",
     "emptyPeriod": "Aucune matière pour cette période.",
     "countType_one": "{{count}} matière pour \"{{type}}\"",
-    "countType_other": "{{count}} matières pour \"{{type}}\""
+    "countType_other": "{{count}} matières pour \"{{type}}\"",
+    "atRiskAlert": "{{count}} étudiants ont atteint ou dépassé le seuil d'absences autorisé !"
   },
   "reportCard": {
     "tabOverview": "Aperçu",

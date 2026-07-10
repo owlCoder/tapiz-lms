@@ -8,7 +8,7 @@ function InfoRow({ label, value, last = false }: { label: string; value: string;
       className="flex items-center justify-between py-3"
       style={{ borderBottom: last ? "none" : "1px solid var(--color-border)" }}
     >
-      <span className="text-xs font-mono" style={{ color: "var(--color-txt-3)" }}>{label}</span>
+      <span className="text-xs" style={{ color: "var(--color-txt-3)" }}>{label}</span>
       <span className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{value}</span>
     </div>
   );
@@ -64,7 +64,7 @@ export function HelpPanel() {
         {/* Details + narrative */}
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
           <div className="rounded-md border p-5" style={{ borderColor: "var(--color-border-hi)", background: "var(--color-ink-100)" }}>
-            <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--color-txt-3)" }}>
+            <div className="mb-3 text-[11px] font-semibold" style={{ color: "var(--color-txt-3)" }}>
               {t("help.detailsTitle")}
             </div>
             <InfoRow label={t("help.versionLabel")} value="v1.0.2" />

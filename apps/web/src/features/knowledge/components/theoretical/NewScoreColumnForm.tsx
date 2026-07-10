@@ -53,7 +53,7 @@ export function NewScoreColumnForm({ sheets, onCreated, onCancel }: Props) {
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder={t("quiz.columnName")}
-          className="w-full border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
+          className="rounded-sm w-full border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
         />
         <input
           type="number"
@@ -61,7 +61,7 @@ export function NewScoreColumnForm({ sheets, onCreated, onCancel }: Props) {
           value={max}
           onChange={(e) => setMax(e.target.value)}
           placeholder={t("quiz.columnMax")}
-          className="w-full border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
+          className="rounded-sm w-full border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
         />
       </div>
 

@@ -1,14 +1,14 @@
 {
   "statusBar": {
-    "uptime": "UPTIME",
+    "uptime": "Uptime",
     "api": "API",
-    "database": "DATABASE",
-    "infrastructure": "INFRASTRUCTURE",
+    "database": "Database",
+    "infrastructure": "Infrastructure",
     "operational": "Operational",
     "allOk": "All systems operational",
     "issues": "Issues detected",
     "unavailable": "Server unavailable",
-    "adminPanel": "ADMIN PANEL"
+    "adminPanel": "Admin panel"
   },
   "greetings": {
     "morning": "Good morning",
@@ -27,10 +27,10 @@
   },
   "student": {
     "kpi": {
-      "attendanceRate": "ATTENDANCE RATE",
-      "present": "PRESENT",
-      "absent": "ABSENT",
-      "streak": "STREAK",
+      "attendanceRate": "Attendance rate",
+      "present": "Present",
+      "absent": "Absent",
+      "streak": "Streak",
       "sessions": "sessions",
       "consecutive": "consecutive",
       "requirementMet": "Requirement met",
@@ -38,38 +38,38 @@
       "thresholdExceeded": "Threshold exceeded!"
     },
     "sections": {
-      "enrollment": "COURSE ENROLLMENT",
-      "subject": "SUBJECT",
-      "announcements": "ANNOUNCEMENTS",
-      "materials": "MATERIALS",
-      "quizzes": "QUIZZES",
-      "practical": "PRACTICAL",
-      "attendanceByType": "ATTENDANCE",
-      "about": "ABOUT APP",
-      "officeHours": "OFFICE HOURS",
-      "overview": "SUBJECT OVERVIEW",
-      "forms": "FORMS"
+      "enrollment": "Course enrollment",
+      "subject": "Subject",
+      "announcements": "Announcements",
+      "materials": "Materials",
+      "quizzes": "Quizzes",
+      "practical": "Practical",
+      "attendanceByType": "Attendance",
+      "about": "About app",
+      "officeHours": "Office hours",
+      "overview": "Subject overview",
+      "forms": "Forms"
     },
     "bento": {
-      "status": "STATUS",
+      "status": "Status",
       "atRisk": "type(s) at risk",
       "allGood": "all good"
     },
     "blocks": {
-      "enrollment": "COURSE ENROLLMENT",
-      "attendance": "ATTENDANCE",
+      "enrollment": "Course enrollment",
+      "attendance": "Attendance",
       "forSubject": "for selected subject",
-      "announcements": "ANNOUNCEMENTS",
-      "materials": "MATERIALS",
-      "quizzes": "QUIZZES",
-      "practical": "PRACTICAL ACTIVITIES",
-      "subjectSelection": "SUBJECT SELECTION",
+      "announcements": "Announcements",
+      "materials": "Materials",
+      "quizzes": "Quizzes",
+      "practical": "Practical activities",
+      "subjectSelection": "Subject selection",
       "officeHours": "Office Hours"
     },
     "attendance": {
-      "attendanceCard": "ATTENDANCE",
-      "presentAbsent": "PRESENT / ABSENT",
-      "recordedSessions": "RECORDED SESSIONS",
+      "attendanceCard": "Attendance",
+      "presentAbsent": "Present / absent",
+      "recordedSessions": "Recorded sessions",
       "absent0": "0 abs.",
       "threshold": "{{count}} abs. (threshold)",
       "noAttendance": "No recorded attendance for this session type.",
@@ -80,7 +80,7 @@
     "title": "At-risk students",
     "avgAttendance": "Avg attendance: {{pct}}%",
     "monthlyData": "Monthly data",
-    "filterLabel": "SUBJECT",
+    "filterLabel": "Subject",
     "students": "students",
     "allSubjects": "All subjects",
     "emptyForSubject": "No at-risk students for this subject",
@@ -91,24 +91,24 @@
   "assistant": {
     "heroFallback": "assistant",
     "kpi": {
-      "registeredStudents": "REGISTERED STUDENTS",
+      "registeredStudents": "Registered students",
       "onSubjects": "on {{count}} subjects",
-      "activeSubjects": "ACTIVE SUBJECTS",
+      "activeSubjects": "Active subjects",
       "inactive": "{{count}} inactive",
       "allActive": "all active",
-      "avgAttendance": "AVERAGE ATTENDANCE",
+      "avgAttendance": "Average attendance",
       "weeklyAvg": "weekly average",
-      "riskStudents": "AT-RISK STUDENTS",
+      "riskStudents": "At-risk students",
       "monthlyAvg": "{{pct}}% monthly average"
     },
     "sections": {
-      "licenseStatus": "LICENSE STATUS",
-      "institutionContext": "DEPARTMENT & CHAIR",
-      "shortcuts": "QUICK SHORTCUTS",
-      "kpi": "KEY INDICATORS",
-      "attendanceSubjects": "ATTENDANCE & SUBJECTS",
-      "monthly": "MONTHLY OVERVIEW & AT-RISK STUDENTS",
-      "about": "ABOUT APP"
+      "licenseStatus": "License status",
+      "institutionContext": "Department & chair",
+      "shortcuts": "Quick shortcuts",
+      "kpi": "Key indicators",
+      "attendanceSubjects": "Attendance & subjects",
+      "monthly": "Monthly overview & at-risk students",
+      "about": "About app"
     },
     "shortcuts": {
       "qr": "QR attendance",
@@ -128,16 +128,16 @@
       "subjectsByAttendance": "Subjects by attendance",
       "weeklyReport": "Weekly report",
       "noSubjectData": "No subject data for this period",
-      "subjectCol": "SUBJECT",
-      "sessionsCol": "SESSIONS",
-      "avgCol": "AVERAGE",
+      "subjectCol": "Subject",
+      "sessionsCol": "Sessions",
+      "avgCol": "Average",
       "monthlyHeadline": "Monthly subject overview",
       "monthlyKicker": "Attendance by subjects",
       "noMonthly": "No monthly data."
     },
     "institutionCard": {
-      "departmentLabel": "DEPARTMENT",
-      "chairLabel": "CHAIR",
+      "departmentLabel": "Department",
+      "chairLabel": "Chair",
       "notAssigned": "Not assigned"
     }
   },
@@ -166,13 +166,13 @@
     }
   },
   "admin": {
-    "label": "SUPER ADMIN · TAPIZ LMS",
+    "label": "Super admin · tapiz LMS",
     "description": "You manage the information system · Data correction and review",
     "sections": {
-      "system": "SYSTEM STATUS",
-      "stats": "SYSTEM IN NUMBERS",
-      "modules": "MODULES",
-      "about": "ABOUT APP"
+      "system": "System status",
+      "stats": "System in numbers",
+      "modules": "Modules",
+      "about": "About app"
     },
     "kpi": {
       "universities": "Universities",
@@ -203,7 +203,7 @@
     "subtitle": "Tapiz microservices · infrastructure",
     "unavailable": "Server unavailable",
     "checkConnection": "Check your internet connection",
-    "retry": "RETRY",
+    "retry": "Retry",
     "allOk": "All systems operational",
     "issues": "Issues detected",
     "db": "Database",
@@ -248,9 +248,9 @@
     "allSubjects": "All subjects",
     "allTypes": "ALL",
     "noData": "No data for this period.",
-    "sessions": "SESSIONS",
-    "average": "AVERAGE",
-    "maximum": "MAXIMUM"
+    "sessions": "Sessions",
+    "average": "Average",
+    "maximum": "Maximum"
   },
   "pagination": {
     "showing": "Showing {{from}}–{{to}} of {{total}}",
@@ -293,7 +293,7 @@
   },
   "plan": {
     "statusTitle": "License status",
-    "active": "ACTIVE",
+    "active": "Active",
     "planLabel": "Plan",
     "featuresLabel": "Included features",
     "upgradeBtn": "Upgrade plan",
@@ -303,7 +303,7 @@
     "starter": {
       "price": "Free",
       "period": "",
-      "badge": "ALWAYS FREE",
+      "badge": "Always free",
       "desc": "Everything needed for one subject or piloting the system.",
       "features": [
         "Up to 2 subjects",
@@ -317,7 +317,7 @@
     "pro": {
       "price": "0.00",
       "period": "Annual license",
-      "badge": "MOST POPULAR",
+      "badge": "Most popular",
       "desc": "Full access to all features for active assistants and teachers.",
       "features": [
         "Unlimited subjects",
@@ -350,19 +350,20 @@
       "contact": "For questions, contact"
     },
     "upgradePrompt": {
-      "title": "UPGRADE YOUR PLAN",
+      "title": "Upgrade your plan",
       "subtitle": "This feature is not available in your current plan.",
       "cta": "View plans"
-    }
+    },
+    "allStandardFeatures": "This plan includes all standard platform features."
   },
   "fm": {
-    "label": "FACULTY MANAGER · TAPIZ LMS",
+    "label": "Faculty manager · tapiz LMS",
     "sections": {
-      "licenseStatus": "LICENSE STATUS",
-      "facultyOverview": "FACULTY OVERVIEW",
-      "modules": "MODULES",
-      "subjectAnalytics": "SUBJECT ANALYTICS",
-      "about": "ABOUT APP"
+      "licenseStatus": "License status",
+      "facultyOverview": "Faculty overview",
+      "modules": "Modules",
+      "subjectAnalytics": "Subject analytics",
+      "about": "About app"
     },
     "kpi": {
       "assistants": "Assistants",

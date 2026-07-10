@@ -32,7 +32,7 @@ export function ActivityTimelinePanel({ mode = "my" }: ActivityTimelinePanelProp
   };
 
   return (
-    <div className="bg-ink-200 border border-border p-4">
+    <div className="rounded-lg bg-ink-200 border border-border p-4">
       <div className="mb-3 flex items-center gap-2">
         <span className="text-sm font-medium text-txt-1">{t("activity.title")}</span>
         <div className="ml-auto flex gap-1">

@@ -51,7 +51,7 @@ export function AttendanceByTypePanel({
               `}
             >
               <TypeBadge type={d.type} />
-              <span className="ml-auto shrink-0 font-mono text-[10px] text-txt-4">{d.attended}/{d.totalSessions}</span>
+              <span className="ml-auto shrink-0 text-[11px] text-txt-4">{d.attended}/{d.totalSessions}</span>
               {hasWarning
                 ? <Info size={11} className="shrink-0 text-warn" />
                 : <Check size={11} className="shrink-0 text-good" />

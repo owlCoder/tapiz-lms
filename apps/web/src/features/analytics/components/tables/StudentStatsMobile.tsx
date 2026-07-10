@@ -47,7 +47,7 @@ export function StudentStatsMobile({
             <div className="grid grid-cols-3 gap-3 pt-2 text-xs">
               <div>
                 <div className="text-txt-3">{t("table.attendance")}</div>
-                <div className="font-mono text-txt-2">
+                <div className="text-txt-2">
                   {student.count}/{totalSessions}
                 </div>
               </div>
@@ -55,7 +55,7 @@ export function StudentStatsMobile({
               <div>
                 <div className="text-txt-3">{t("table.percentLabel")}</div>
                 <div
-                  className="font-semibold font-mono"
+                  className="font-semibold"
                   style={{ color: ratioColor }}
                 >
                   {student.ratio}%

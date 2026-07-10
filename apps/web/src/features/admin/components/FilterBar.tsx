@@ -25,7 +25,7 @@ export function FilterBar({
   const { t } = useNamespace("admin");
 
   return (
-    <div className="flex flex-wrap items-center gap-3 px-4 py-3 bg-ink-200 border border-border">
+    <div className="rounded-lg flex flex-wrap items-center gap-3 px-4 py-3 bg-ink-200 border border-border">
       <label className={`${adminLabelClass} mb-0`}>{t("shared.filters.label")}</label>
       <select
         value={universityId ?? ""}
@@ -34,7 +34,7 @@ export function FilterBar({
           onFaculty(null);
           onSmer?.("");
         }}
-        className="px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 min-w-[180px]"
+        className="rounded-sm px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 min-w-[180px]"
       >
         <option value="">{t("shared.filters.allUniversities")}</option>
         {universities.map((u) => (
@@ -48,7 +48,7 @@ export function FilterBar({
           onSmer?.("");
         }}
         disabled={!universityId}
-        className="px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 disabled:opacity-40 min-w-[180px]"
+        className="rounded-sm px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 disabled:opacity-40 min-w-[180px]"
       >
         <option value="">{t("shared.filters.allFaculties")}</option>
         {faculties.map((f) => (
@@ -61,7 +61,7 @@ export function FilterBar({
           placeholder={t("shared.filters.majorPlaceholder")}
           value={smer ?? ""}
           onChange={(e) => onSmer(e.target.value)}
-          className="px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 uppercase min-w-[140px]"
+          className="font-semibold rounded-sm px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 min-w-[140px]"
         />
       )}
     </div>

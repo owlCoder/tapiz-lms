@@ -28,7 +28,7 @@ export function AttendanceDotGrid({ sessionsByType }: Props) {
             <div key={type}>
               <div className="flex items-center justify-between mb-1">
                 <span className="kicker text-primary-300">{type}</span>
-                <span className="font-mono text-[10px] text-txt-4">
+                <span className="text-[11px] text-txt-4">
                   {typePresent}/{dots.length} · {typePct}%
                 </span>
               </div>
@@ -36,7 +36,7 @@ export function AttendanceDotGrid({ sessionsByType }: Props) {
                 {dots.map(({ sessionId, sessionNumber, wasPresent }) => (
                   <div key={sessionId}
                     title={t("dotGrid.title", { type, number: sessionNumber, status: wasPresent ? t("dotGrid.present") : t("dotGrid.absent") })}
-                    className={`w-6 h-6 font-mono text-[10px] flex items-center justify-center cursor-default border ${
+                    className={`w-6 h-6 text-[11px] flex items-center justify-center cursor-default border ${
                       wasPresent
                         ? "bg-signal-400/10 text-signal-400 border-signal-400/30"
                         : "bg-warn/10 text-warn border-warn/30"

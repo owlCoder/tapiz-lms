@@ -29,7 +29,7 @@ export function ImportedOptionRow({ option, optionIndex, question, onQuestionCha
           ));
           onQuestionChange({ ...question, options: nextOptions });
         }}
-        className="flex-1 border border-border-hi bg-ink-300 px-2 py-1.5 text-xs text-txt-1 outline-none"
+        className="rounded-sm flex-1 border border-border-hi bg-ink-300 px-2 py-1.5 text-xs text-txt-1 outline-none"
       />
       {question.type !== "truefalse" && question.options.length > 2 && (
         <button

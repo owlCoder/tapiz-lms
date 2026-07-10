@@ -14,7 +14,7 @@ export function QuestionTypeSection({ form, setForm }: FormSectionProps) {
   const { t } = useTranslation("knowledge");
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+      <label className="mb-1.5 block text-xs font-semibold text-txt-3">
         {t("banks.formTypePitanja")}
       </label>
       <div className="flex flex-wrap gap-2">
@@ -42,21 +42,21 @@ export function QuestionBodySection({ form, setForm }: FormSectionProps) {
   return (
     <>
       <div>
-        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+        <label className="mb-1.5 block text-xs font-semibold text-txt-3">
           {t("banks.formTextPitanja")}
         </label>
         <textarea
           rows={3}
           value={form.text}
           onChange={(event) => setForm((currentForm) => ({ ...currentForm, text: event.target.value }))}
-          className="w-full resize-none border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
+          className="rounded-sm w-full resize-none border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
           placeholder={t("banks.questionPlaceholder")}
         />
       </div>
 
       <div className="flex items-center gap-4">
         <div className="w-32">
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+          <label className="mb-1.5 block text-xs font-semibold text-txt-3">
             {t("banks.formBodovi")}
           </label>
           <input
@@ -70,7 +70,7 @@ export function QuestionBodySection({ form, setForm }: FormSectionProps) {
                 points: parseFloat(event.target.value) || 1,
               }))
             }
-            className="w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
+            className="rounded-sm w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
           />
         </div>
       </div>
@@ -82,7 +82,7 @@ export function TrueFalseAnswerSection({ form, setForm }: FormSectionProps) {
   const { t } = useTranslation("knowledge");
   return (
     <div>
-      <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+      <label className="mb-2 block text-xs font-semibold text-txt-3">
         {t("banks.formTacanOdgovor")}
       </label>
       <div className="flex gap-2">
@@ -114,7 +114,7 @@ export function QuestionOptionsSection({ form, setForm, onSetOption }: QuestionO
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <label className="text-xs font-semibold uppercase tracking-wide text-txt-3">
+        <label className="text-xs font-semibold text-txt-3">
           {t("banks.formOpcijeOdgovora")}
         </label>
         <Button
@@ -145,7 +145,7 @@ export function QuestionOptionsSection({ form, setForm, onSetOption }: QuestionO
           <input
             value={option.text}
             onChange={(event) => onSetOption(index, "text", event.target.value)}
-            className="flex-1 border border-border-hi bg-ink-400 px-2 py-1.5 text-sm text-txt-1 outline-none"
+            className="rounded-sm flex-1 border border-border-hi bg-ink-400 px-2 py-1.5 text-sm text-txt-1 outline-none"
             placeholder={`Opcija ${index + 1}`}
           />
           {form.options.length > 2 && (
@@ -172,14 +172,14 @@ export function QuestionExplanationSection({ form, setForm }: FormSectionProps) 
   const { t } = useTranslation("knowledge");
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+      <label className="mb-1.5 block text-xs font-semibold text-txt-3">
         {t("banks.formObjasnjenje")}
       </label>
       <textarea
         rows={2}
         value={form.explanation}
         onChange={(event) => setForm((currentForm) => ({ ...currentForm, explanation: event.target.value }))}
-        className="w-full resize-none border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
+        className="rounded-sm w-full resize-none border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
         placeholder={t("banks.explanationPlaceholder")}
       />
     </div>
@@ -196,7 +196,7 @@ export function QuestionTagsSection({ bankTags, selectedTagIds, onToggleTag }: Q
   const { t } = useTranslation("knowledge");
   return (
     <div className="space-y-2">
-      <label className="block text-xs font-semibold uppercase tracking-wide text-txt-3">
+      <label className="block text-xs font-semibold text-txt-3">
         {t("banks.tags.panelTitle")}
       </label>
       <div className="flex flex-wrap gap-2">

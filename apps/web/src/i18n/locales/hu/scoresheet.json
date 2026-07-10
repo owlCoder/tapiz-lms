@@ -162,7 +162,12 @@
     "colAdded": "{{name}} oszlop hozzáadva",
     "colRemoved": "{{name}} oszlop eltávolítva",
     "rowAdded": "Hozzáadva",
-    "rowRemoved": "Eltávolítva"
+    "rowRemoved": "Eltávolítva",
+    "legendAdded": "Hozzáadva",
+    "legendChanged": "Módosítva",
+    "legendRemoved": "Törölve",
+    "legendUnchanged": "Változatlan",
+    "tableSummary": "Táblázatos diff nézet • {{rows}} sor, {{cols}} oszlop"
   },
   "versionTable": {
     "colName": "Név",
@@ -270,5 +275,17 @@
     "range1": "25–50%",
     "range2": "50–75%",
     "range3": "75–100%"
+  },
+  "formula": {
+    "clickColumnHint": "Kattintson egy oszlopra a képlethez adásához:",
+    "exampleGrades": "jegyek",
+    "exampleSum": "összeadás",
+    "exampleSumFn": "ugyanaz, összeg",
+    "insertColumnTitle": "col{{id}} beszúrása ({{name}})",
+    "label": "Képlet",
+    "operatorsLabel": "Operátorok:",
+    "placeholder": "pl. col7 + col8 vagy IF(col7<>\"\", col7, \"\")",
+    "syntaxExamples": "Szintaxis példák ?",
+    "validFormula": "A képlet érvényes"
   }
 }

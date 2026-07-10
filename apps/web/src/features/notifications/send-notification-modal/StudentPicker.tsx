@@ -23,7 +23,7 @@ export function StudentPicker({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-2 border border-border-hi bg-ink-300 px-3 py-2">
+      <div className="rounded-lg flex items-center gap-2 border border-border-hi bg-ink-300 px-3 py-2">
         <Search size={13} className="shrink-0 text-txt-4" />
         <input
           className="flex-1 bg-transparent text-sm text-txt-1 outline-none"
@@ -67,7 +67,7 @@ export function StudentPicker({
                   {enrolledStudent.student.lastName} {enrolledStudent.student.firstName}
                 </span>
 
-                <span className="shrink-0 font-mono text-[10px] text-txt-4">
+                <span className="shrink-0 text-[11px] text-txt-4">
                   {enrolledStudent.student.smer} {enrolledStudent.student.indexNumber}/{enrolledStudent.student.enrollmentYear}
                 </span>
               </button>

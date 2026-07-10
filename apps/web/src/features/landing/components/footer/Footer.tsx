@@ -42,7 +42,7 @@ export function Footer() {
         <nav aria-label={t("footer.aria.ecosystemLinks")}>
           <strong>{t("footer.columns.ecosystem")}</strong>
           {products.map((product) => (
-            <FooterLink key={product.key} href={product.url} icon={<LogoMarkTile variant={product.logoVariant} size={14} tone="outline" />}>
+            <FooterLink key={product.key} href={product.url} icon={<LogoMarkTile variant={product.logoVariant} size={14} tone="glyph" />}>
               {product.name}
             </FooterLink>
           ))}

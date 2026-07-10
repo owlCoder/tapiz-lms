@@ -25,7 +25,7 @@ function SelectWrap({ children }: { children: React.ReactNode }) {
   );
 }
 
-const sS = "w-full appearance-none border border-border bg-ink-300 px-3 py-2.5 text-sm text-txt-1 font-mono outline-none transition focus:border-primary-300 focus:ring-1 focus:ring-primary-300/30";
+const sS = "w-full appearance-none border border-border bg-ink-300 px-3 py-2.5 text-sm text-txt-1 outline-none transition focus:border-primary-300 focus:ring-1 focus:ring-primary-300/30";
 
 export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
   const { t } = useTranslation("common");
@@ -106,7 +106,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
       }
     >
         <div className="space-y-4">
-          <p className="font-mono text-[11px] text-txt-3 leading-relaxed">
+          <p className="text-[12px] text-txt-3 leading-relaxed">
             {t("institutionSetup.description")}
           </p>
 
@@ -138,7 +138,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
                   ))}
                 </select>
               </SelectWrap>
-              {loadingFac && <p className="mt-1 font-mono text-[10px] text-txt-4">{t("institutionSetup.loadingFaculties")}</p>}
+              {loadingFac && <p className="mt-1 text-[11px] text-txt-4">{t("institutionSetup.loadingFaculties")}</p>}
             </div>
           </div>
 

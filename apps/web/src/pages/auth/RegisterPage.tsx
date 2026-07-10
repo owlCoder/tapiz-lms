@@ -90,9 +90,9 @@ export default function RegisterPage() {
       {/* -- Right form panel ----------------------------------- */}
       <div className="flex flex-1 flex-col lg:border-l lg:border-border">
         {/* Progress bar */}
-        <div className="h-0.5 shrink-0 bg-ink-400">
+        <div className="h-1 shrink-0 rounded-full bg-ink-400 overflow-hidden">
           <div
-            className="h-0.5 bg-primary-300 transition-[width] duration-300 ease-out"
+            className="h-1 rounded-full bg-primary-300 transition-[width] duration-300 ease-out"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -140,7 +140,7 @@ export default function RegisterPage() {
                 {stepTitles[step]}
               </h1>
 
-              <p className="mt-1.5 text-[11px] text-txt-3 font-mono">
+              <p className="mt-1.5 text-[11px] text-txt-3">
                 {stepDescriptions[step]}
               </p>
             </div>
@@ -212,7 +212,7 @@ export default function RegisterPage() {
             </div>
 
             <p
-              className="mt-5 text-center text-[11px] text-txt-3 font-mono lg:hidden"
+              className="mt-5 text-center text-[11px] text-txt-3 lg:hidden"
             >
               {t("register.alreadyHaveAccount")}{" "}
               <Link
@@ -227,7 +227,7 @@ export default function RegisterPage() {
 
         {/* Bottom footer */}
         <div
-          className="flex justify-between border-t border-border px-6 py-3 text-[10px] tracking-[0.12em] text-txt-4 font-mono"
+          className="flex justify-between border-t border-border px-6 py-3 text-[10px] tracking-[0.12em] text-txt-4"
         >
           <span>{t("register.formId")}</span>
           <span>ENCRYPTED · TLS 1.3</span>

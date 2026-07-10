@@ -54,7 +54,7 @@ export const AttendanceTable = memo(function AttendanceTable({
           <span className="font-medium text-txt-1">
             {a.student.lastName} {a.student.firstName}
           </span>
-          <p className="text-xs text-txt-3 mt-0.5 font-mono">
+          <p className="text-xs text-txt-3 mt-0.5">
             <span className="mr-1 rounded border border-border-hi bg-ink-300 px-1 py-0.5 text-xs font-semibold text-primary-300">
               {a.student.smer} {a.student.indexNumber}/{a.student.enrollmentYear}
             </span>
@@ -129,7 +129,7 @@ export const AttendanceTable = memo(function AttendanceTable({
                     <p className="text-sm font-semibold text-txt-1">
                       {a.student.lastName} {a.student.firstName}
                     </p>
-                    <p className="text-xs text-txt-3 font-mono">
+                    <p className="text-xs text-txt-3">
                       {a.student.smer} {a.student.indexNumber}/{a.student.enrollmentYear}
                     </p>
                   </div>

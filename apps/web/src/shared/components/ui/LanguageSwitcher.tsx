@@ -31,7 +31,8 @@ interface LanguageSwitcherProps {
 const dropdownStyle: React.CSSProperties = {
   background: 'color-mix(in srgb, var(--color-ink-200) 92%, transparent)',
   border: '1px solid var(--color-border-hi)',
-  borderTop: '2px solid var(--color-primary-300)',
+  borderRadius: '10px',
+  padding: '4px',
   boxShadow: '0 16px 48px -8px rgba(0,0,0,0.45)',
   backdropFilter: 'blur(18px) saturate(145%)',
   WebkitBackdropFilter: 'blur(18px) saturate(145%)',
@@ -42,13 +43,13 @@ function OptionRow({ opt, language, onSelect }: { opt: Option; language: Languag
   return (
     <button
       onClick={onSelect}
-      className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm text-left transition-colors duration-100"
+      className="w-full flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm text-left transition-colors duration-100 hover:bg-ink-300"
       style={{
         color: active ? 'var(--color-primary-300)' : 'var(--color-txt-2)',
-        background: active ? 'color-mix(in srgb, var(--color-primary-300) 6%, transparent)' : 'transparent',
+        background: active ? 'color-mix(in srgb, var(--color-primary-300) 8%, transparent)' : undefined,
       }}
     >
-      <span className="font-mono text-xs font-bold w-6 shrink-0">{opt.short}</span>
+      <span className="flex h-5 w-7 shrink-0 items-center justify-center rounded-xs border border-border bg-ink-300 text-[10px] font-semibold">{opt.short}</span>
       <span>{opt.label}</span>
       {active && (
         <svg className="ml-auto" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
@@ -162,11 +163,11 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
           ref={buttonRef}
           onClick={() => setOpen(o => !o)}
           title={t('language.label')}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-mono font-semibold transition-colors duration-150"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors duration-150"
           style={{ color: 'var(--color-txt-3)', background: open ? 'var(--color-ink-300)' : 'transparent' }}
         >
           <Globe size={14} />
-          <span className="font-mono text-xs font-bold">{current.short}</span>
+          <span className="text-xs font-bold">{current.short}</span>
           <ChevronIcon open={open} />
         </button>
         {dropdown}
@@ -184,7 +185,7 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
         style={{ color: open ? 'var(--color-txt-1)' : 'var(--color-txt-3)', background: 'transparent', border: 'none', cursor: 'pointer' }}
       >
         <Globe size={14} />
-        <span className="font-mono text-xs font-bold">{current.short}</span>
+        <span className="text-xs font-bold">{current.short}</span>
         <ChevronIcon open={open} />
       </button>
       {dropdown}

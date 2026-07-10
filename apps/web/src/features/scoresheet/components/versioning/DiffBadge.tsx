@@ -18,13 +18,13 @@ export function ValuePill({ value, variant }: { value: string | null; variant: "
   }
   if (variant === "old") {
     return (
-      <span className="inline-block px-1.5 py-0.5 text-[10px] font-mono line-through break-all max-w-full" style={{ background: "rgba(255,122,77,0.12)", color: "var(--color-warn)" }}>
+      <span className="inline-block px-1.5 py-0.5 text-[11px] line-through break-all max-w-full" style={{ background: "rgba(255,122,77,0.12)", color: "var(--color-warn)" }}>
         {value}
       </span>
     );
   }
   return (
-    <span className="inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold break-all max-w-full" style={{ background: "rgba(77,214,163,0.15)", color: "var(--color-good)" }}>
+    <span className="inline-block px-1.5 py-0.5 text-[11px] font-semibold break-all max-w-full" style={{ background: "rgba(77,214,163,0.15)", color: "var(--color-good)" }}>
       {value}
     </span>
   );

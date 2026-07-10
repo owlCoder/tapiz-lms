@@ -46,7 +46,7 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
   const showFull = !isLong || expanded;
 
   return (
-    <div className="flex flex-col border border-border-hi bg-ink-200 [animation:var(--animate-fade-in-up)]">
+    <div className="rounded-lg flex flex-col border border-border-hi bg-ink-200 [animation:var(--animate-fade-in-up)]">
       <div className="h-0.5 bg-primary-300/25" />
       <div className="flex flex-col gap-3 p-4">
         <div className="flex items-start gap-3">
@@ -86,7 +86,7 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
 
         {post.attachments.length > 0 && (
           <div className="flex flex-col gap-1.5 pl-9">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-txt-4">
+            <p className="text-[11px] font-semibold text-txt-4">
               {t("posts.attachments", { count: post.attachments.length })}
             </p>
             <PostAttachmentList attachments={post.attachments} onDownload={handleDownload} />

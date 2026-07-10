@@ -83,7 +83,7 @@
     "close": "Útmutató bezárása"
   },
   "adminGuide": {
-    "badge": "TAPIZ LMS · SZUPER ADMIN",
+    "badge": "Tapiz LMS · szuper admin",
     "title": "Útmutató — Adminisztrátori panel",
     "intro": "Szuper adminisztrátorként teljes hozzáférése van a rendszer összes moduljához. Az alábbiakban a főbb szakaszok rövid áttekintése látható.",
     "note": "Megjegyzés",
@@ -113,7 +113,7 @@
     }
   },
   "fmGuide": {
-    "badge": "TAPIZ LMS · KARI MENEDZSER",
+    "badge": "Tapiz LMS · kari menedzser",
     "title": "Útmutató — Kari menedzser panel",
     "intro": "Kari menedzserként Ön kezeli a karon dolgozó oktatókat és hallgatókat. Az alábbiakban a főbb funkciók áttekintése látható.",
     "note": "Megjegyzés",

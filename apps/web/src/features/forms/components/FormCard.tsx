@@ -51,7 +51,7 @@ export function FormCard({ form, isOwner, canEdit, canToggleActive, onEdit, onRe
               {form.title}
             </p>
             <span
-              className="text-[10px] font-semibold px-2 py-0.5 shrink-0"
+              className="rounded-full text-[10px] font-semibold px-2 py-0.5 shrink-0"
               style={form.isActive
                 ? { background: "color-mix(in srgb, var(--color-good) 10%, transparent)", color: "var(--color-good)", border: "1px solid color-mix(in srgb, var(--color-good) 25%, transparent)" }
                 : { background: "transparent", color: "var(--color-txt-4)", border: "1px solid var(--color-border-hi)" }
@@ -61,7 +61,7 @@ export function FormCard({ form, isOwner, canEdit, canToggleActive, onEdit, onRe
             </span>
             {!isOwner && (
               <span
-                className="rounded-md text-[10px] font-semibold px-2 py-0.5 shrink-0"
+                className="rounded-full text-[10px] font-semibold px-2 py-0.5 shrink-0"
                 style={{ background: "color-mix(in srgb, var(--color-primary-300) 8%, transparent)", color: "var(--color-primary-300)", border: "1px solid color-mix(in srgb, var(--color-primary-300) 20%, transparent)" }}
               >
                 {form.permission === "edit" ? t("share.badgeEdit") : t("share.badgeView")}

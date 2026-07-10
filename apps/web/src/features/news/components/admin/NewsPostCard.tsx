@@ -12,7 +12,7 @@ interface NewsPostCardProps {
 
 export function NewsPostCard({ post, onEdit, onTogglePublish, onDelete, t }: NewsPostCardProps) {
   return (
-    <article className="border border-border bg-ink-200 p-4 space-y-2">
+    <article className="rounded-lg border border-border bg-ink-200 p-4 space-y-2">
       <div className="flex items-center justify-between gap-3">
         <div>
           <div className="text-sm font-semibold text-txt-1">{post.title}</div>

@@ -146,7 +146,7 @@ export default function FMStudentsPage() {
                   <FMStudentSkeletonRows />
                 ) : filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">
+                    <td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm">
                       {tab === "pending" ? t("fm.students.pending.empty") : t("students.empty")}
                     </td>
                   </tr>

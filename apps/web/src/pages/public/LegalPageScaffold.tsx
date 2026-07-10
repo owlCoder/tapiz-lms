@@ -49,7 +49,7 @@ export function LegalPageScaffold({
   return (
     <>
       <SEOHead title={title} description={intro} canonical={canonical} />
-      <div className="min-h-screen overflow-x-clip bg-ink-000 text-txt-1">
+      <div className="lp-page min-h-screen overflow-x-clip bg-ink-000 text-txt-1">
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 -z-10 opacity-80"
@@ -82,9 +82,9 @@ export function LegalPageScaffold({
         </header>
 
         <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-          <div className="mb-6 rounded-2xl border border-border border-t-primary-300 bg-[color-mix(in_srgb,var(--color-ink-200)_84%,transparent)] p-5 shadow-sm sm:p-7">
+          <div className="mb-6 rounded-2xl border border-border bg-[color-mix(in_srgb,var(--color-ink-200)_84%,transparent)] p-5 shadow-sm sm:p-7">
             <div className="max-w-3xl">
-              <div className="text-[11px] font-bold uppercase tracking-wide text-primary-300">Legal</div>
+              <div className="inline-flex rounded-full border border-primary-300/20 bg-tint-lavender px-3 py-1 text-[11px] font-semibold text-primary-300">Legal</div>
               <h1 className="mt-3 text-3xl font-black tracking-[-0.01em] text-txt-1 md:text-5xl">{title}</h1>
               <p className="mt-4 max-w-2xl text-base leading-7 text-txt-2">{intro}</p>
               <p className="mt-4 text-[11px] font-semibold text-txt-3">{lastUpdated}</p>
@@ -93,7 +93,7 @@ export function LegalPageScaffold({
 
           <div className="grid gap-4 pb-12">
             {sections.map((section, index) => (
-              <section key={section.title} className="border border-border bg-[color-mix(in_srgb,var(--color-ink-200)_86%,transparent)] p-5 sm:p-6">
+              <section key={section.title} className="rounded-xl border border-border bg-[color-mix(in_srgb,var(--color-ink-200)_86%,transparent)] p-5 sm:p-6">
                 <div className="mb-3 flex items-center gap-3">
                   <span className="text-[11px] font-bold text-primary-300">
                     {String(index + 1).padStart(2, "0")}
@@ -114,7 +114,7 @@ function NavLink({ to, label }: { to: string; label: string }) {
   return (
     <Link
       to={to}
-      className="px-3 py-2 font-display text-sm font-semibold text-txt-3 no-underline transition hover:bg-[color-mix(in_srgb,var(--color-primary-300)_8%,transparent)] hover:text-txt-1"
+      className="rounded-md px-3 py-2 font-display text-sm font-semibold text-txt-3 no-underline transition hover:bg-[color-mix(in_srgb,var(--color-primary-300)_8%,transparent)] hover:text-txt-1"
     >
       {label}
     </Link>

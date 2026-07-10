@@ -36,9 +36,9 @@ function PlanCard({ plan }: { plan: PlanDef }) {
       <div>
         <div className="text-[11px] font-semibold text-txt-4">{plan.name}</div>
         <div className="font-display text-2xl font-bold text-txt-1 mt-0.5">{plan.price}</div>
-        {plan.period && <div className="font-mono text-[10px] text-txt-4 mt-0.5">{plan.period}</div>}
+        {plan.period && <div className="text-[11px] text-txt-4 mt-0.5">{plan.period}</div>}
       </div>
-      <p className="font-mono text-[11px] text-txt-3 leading-relaxed">{plan.desc}</p>
+      <p className="text-[12px] text-txt-3 leading-relaxed">{plan.desc}</p>
       <ul className="flex flex-col gap-1.5">
         {plan.features.map((f) => (
           <li key={f} className="flex items-start gap-2 text-[12px] text-txt-2">
@@ -95,7 +95,7 @@ export function UpgradePlanDialog({ onClose }: Props) {
         <div className="flex items-center justify-between px-6 py-4 border-b border-border">
           <div>
             <div className="font-display text-base font-semibold text-txt-1">{t("plan.dialog.title")}</div>
-            <div className="font-mono text-[11px] text-txt-4 mt-0.5">{t("plan.dialog.subtitle")}</div>
+            <div className="text-[12px] text-txt-4 mt-0.5">{t("plan.dialog.subtitle")}</div>
           </div>
           <button
             onClick={onClose}
@@ -112,7 +112,7 @@ export function UpgradePlanDialog({ onClose }: Props) {
           ))}
         </div>
 
-        <div className="px-6 pb-4 font-mono text-[10px] text-txt-4 text-center">
+        <div className="px-6 pb-4 text-[11px] text-txt-4 text-center">
           {t("plan.dialog.contact")}{" "}
           <a href="mailto:admin@example.com" className="text-primary-400 hover:text-primary-300 no-underline">admin@example.com</a>
         </div>
