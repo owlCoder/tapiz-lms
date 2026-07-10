@@ -67,8 +67,7 @@
   "sidebar": {
     "logout": "Logout",
     "settings": "Settings",
-    "lightTheme": "Light theme",
-    "darkTheme": "Dark theme",
+    "appearance": "Appearance",
     "guide": "eGuide",
     "expand": "Expand menu",
     "collapse": "Collapse menu",
@@ -78,8 +77,7 @@
     "more": "More",
     "account": "Account",
     "settings": "Settings",
-    "lightTheme": "Light",
-    "darkTheme": "Dark",
+    "appearance": "Appearance",
     "guide": "eGuide",
     "logout": "Logout"
   },

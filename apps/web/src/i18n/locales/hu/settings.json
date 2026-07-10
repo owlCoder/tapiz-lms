@@ -11,6 +11,26 @@
     "account": "Fiók",
     "appInfo": "Alkalmazásinformáció"
   },
+  "appearance": {
+    "title": "Megjelenés",
+    "subtitle": "Téma és színsémák",
+    "themeTitle": "Téma",
+    "themeDesc": "Válassz világos vagy sötét módot.",
+    "light": "Világos",
+    "dark": "Sötét",
+    "skinTitle": "Színsémák",
+    "skinDesc": "A színsémák mindkét módban átszínezik az alkalmazást. A nyitóoldal mindig az alapértelmezett megjelenést tartja meg.",
+    "skins": {
+      "default": "Ink & Ember",
+      "ocean": "Óceán",
+      "forest": "Erdő",
+      "rose": "Rózsa",
+      "graphite": "Grafit",
+      "sand": "Homok",
+      "crimson": "Karmazsin",
+      "aurora": "Auróra"
+    }
+  },
   "roles": {
     "superAdmin": "Szuper Admin",
     "facultyManager": "Kari Vezető",

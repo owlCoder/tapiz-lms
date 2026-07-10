@@ -1,6 +1,7 @@
 // Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
 export { AboutSection } from "./AboutSection";
 export { AccountSection } from "./AccountSection";
+export { AppearanceSection } from "./AppearanceSection";
 export { DeactivationForm } from "./DeactivationForm";
 export { PasswordChangeForm } from "./PasswordChangeForm";
 export { ProfileEditForm } from "./ProfileEditForm";

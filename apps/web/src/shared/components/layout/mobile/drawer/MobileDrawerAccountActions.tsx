@@ -1,16 +1,15 @@
-import { Icons } from "@tapizlabs/ui";
+import { Icons, Palette } from "@tapizlabs/ui";
 import type { ReactNode } from "react";
 import type { UserNavBarInfo } from "../../../../../types/UserNavBarInfo";
 
 interface MobileDrawerAccountActionsProps {
   user: UserNavBarInfo | null;
-  isDarkTheme: boolean;
   settingsLabel: string;
-  themeLabel: string;
+  appearanceLabel: string;
   guideLabel: string;
   logoutLabel: string;
   onSettings: () => void;
-  onToggleTheme: () => void;
+  onAppearance: () => void;
   onGuide?: () => void;
   onLogout: () => void;
 }
@@ -44,13 +43,12 @@ function ActionButton({ label, icon, onClick, warn = false }: ActionButtonProps)
 
 export function MobileDrawerAccountActions({
   user,
-  isDarkTheme,
   settingsLabel,
-  themeLabel,
+  appearanceLabel,
   guideLabel,
   logoutLabel,
   onSettings,
-  onToggleTheme,
+  onAppearance,
   onGuide,
   onLogout,
 }: MobileDrawerAccountActionsProps) {
@@ -68,27 +66,9 @@ export function MobileDrawerAccountActions({
           onClick={onSettings}
         />
         <ActionButton
-          label={themeLabel}
-          onClick={onToggleTheme}
-          icon={
-            isDarkTheme ? (
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="5" />
-                <line x1="12" y1="1" x2="12" y2="3" />
-                <line x1="12" y1="21" x2="12" y2="23" />
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                <line x1="1" y1="12" x2="3" y2="12" />
-                <line x1="21" y1="12" x2="23" y2="12" />
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-              </svg>
-            ) : (
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-            )
-          }
+          label={appearanceLabel}
+          icon={<Palette />}
+          onClick={onAppearance}
         />
         {canShowGuide && onGuide && (
           <ActionButton

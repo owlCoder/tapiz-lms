@@ -67,8 +67,7 @@
   "sidebar": {
     "logout": "Odjava",
     "settings": "Podešavanja",
-    "lightTheme": "Svetla tema",
-    "darkTheme": "Tamna tema",
+    "appearance": "Izgled",
     "guide": "eUputstvo",
     "expand": "Proširi meni",
     "collapse": "Skupi meni",
@@ -78,8 +77,7 @@
     "more": "Više",
     "account": "Nalog",
     "settings": "Podešavanja",
-    "lightTheme": "Svetla",
-    "darkTheme": "Tamna",
+    "appearance": "Izgled",
     "guide": "eUputstvo",
     "logout": "Odjava"
   },

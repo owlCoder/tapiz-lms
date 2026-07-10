@@ -62,8 +62,10 @@ export function LicenseKeyPanel() {
         {snapshot?.isTrial && <span className="rounded-full text-[11px] font-semibold text-signal-400 border border-signal-400/40 px-2 py-1">{t("licenses.labels.trial")}</span>}
       </div>
       <div className="grid min-w-0 gap-4 p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-3">
-        <div className="rounded-lg border border-border bg-ink-300 px-4 py-3">
-          <div>
+        <div className="relative overflow-hidden rounded-lg border border-border bg-ink-300 px-4 py-3">
+          {/* Mini decorative doodle bleeding off the bottom-right corner — low-alpha, clipped to the card, behind the content (Android dashboard-card parity). */}
+          <LicenseIcon size={84} className="pointer-events-none absolute -bottom-4 -right-4 -rotate-12 text-primary-300 opacity-10" />
+          <div className="relative">
             <div className=" text-[11px] font-semibold text-txt-4 mb-2">{t("fm.license.fields.plan")}</div>
             <div className="font-display text-xl font-semibold text-txt-1">{t(`shared.plans.${snapshot?.plan ?? "starter"}`)}</div>
           </div>

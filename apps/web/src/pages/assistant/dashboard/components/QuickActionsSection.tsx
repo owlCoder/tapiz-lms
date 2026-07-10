@@ -1,6 +1,18 @@
+import { cloneElement, isValidElement } from "react";
 import { Link } from "react-router-dom";
 import { Bell } from "@tapizlabs/ui";
 import type { QuickLink } from "../types";
+
+/* Mini decorative doodle bleeding off the tile's bottom-right corner — low-alpha,
+   clipped to the tile, behind the content (Android dashboard quick-action parity). */
+function TileDoodle({ icon }: { icon: QuickLink["icon"] }) {
+  if (!isValidElement<{ size?: number }>(icon)) return null;
+  return (
+    <span aria-hidden className="pointer-events-none absolute -bottom-3 -right-3 -z-10 -rotate-12 text-primary-300/10">
+      {cloneElement(icon, { size: 72 })}
+    </span>
+  );
+}
 
 interface QuickActionsSectionProps {
   quickLinks: QuickLink[];
@@ -20,8 +32,9 @@ export function QuickActionsSection({
       <button
         type="button"
         onClick={onNotificationOpen}
-        className="group relative flex w-full items-center gap-3.5 bg-ink-200 p-[18px_20px] text-left transition-colors hover:bg-ink-300"
+        className="group relative isolate overflow-hidden flex w-full items-center gap-3.5 bg-ink-200 p-[18px_20px] text-left transition-colors hover:bg-ink-300"
       >
+        <TileDoodle icon={<Bell />} />
         <span className="absolute bottom-0 left-0 top-0 w-0.75 bg-primary-300 opacity-0 transition-opacity group-hover:opacity-100" />
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
           <Bell size={18} />
@@ -43,8 +56,9 @@ export function QuickActionsSection({
         <Link
           key={action.to}
           to={action.to}
-          className="group relative flex items-center gap-3.5 bg-ink-200 p-[18px_20px] transition-colors hover:bg-ink-300"
+          className="group relative isolate overflow-hidden flex items-center gap-3.5 bg-ink-200 p-[18px_20px] transition-colors hover:bg-ink-300"
         >
+          <TileDoodle icon={action.icon} />
           <span className="absolute bottom-0 left-0 top-0 w-0.75 bg-signal-400 opacity-0 transition-opacity group-hover:opacity-100" />
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
             {action.icon}

@@ -67,8 +67,7 @@
   "sidebar": {
     "logout": "Déconnexion",
     "settings": "Paramètres",
-    "lightTheme": "Thème clair",
-    "darkTheme": "Thème sombre",
+    "appearance": "Apparence",
     "guide": "eGuide",
     "expand": "Développer le menu",
     "collapse": "Réduire le menu",
@@ -78,8 +77,7 @@
     "more": "Plus",
     "account": "Compte",
     "settings": "Paramètres",
-    "lightTheme": "Clair",
-    "darkTheme": "Sombre",
+    "appearance": "Apparence",
     "guide": "eGuide",
     "logout": "Déconnexion"
   },

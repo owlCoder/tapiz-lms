@@ -1,7 +1,7 @@
 import { useState, useLayoutEffect, ReactNode, useCallback } from "react";
 import { flushSync } from "react-dom";
 import { ThemeContext } from "../shared/hooks/useTheme";
-import { themeSchema, type Theme } from "./ThemeContext.types";
+import { themeSchema, skinSchema, type Skin, type Theme } from "./ThemeContext.types";
 
 // Apply class synchronously — before any paint — to avoid flash
 function applyThemeClass(t: Theme) {
@@ -10,14 +10,22 @@ function applyThemeClass(t: Theme) {
   else root.classList.remove("dark");
 }
 
-type VTDocument = Document & {
-  startViewTransition?: (cb: () => void) => { finished: Promise<void> };
-};
-
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
     return themeSchema.catch("light").parse(localStorage.getItem("ev-theme"));
   });
+
+  // Skin choice is only *stored* here; the `data-skin` attribute is applied by
+  // the app shell (useApplySkin in UILayout), so landing/public pages always
+  // keep the default Ink & Ember brand.
+  const [skin, setSkinState] = useState<Skin>(() => {
+    return skinSchema.catch("default").parse(localStorage.getItem("ev-skin"));
+  });
+
+  const setSkin = useCallback((s: Skin) => {
+    localStorage.setItem("ev-skin", s);
+    setSkinState(s);
+  }, []);
 
   // useLayoutEffect fires synchronously after DOM mutation but before browser paint.
   // This ensures the correct class is on <html> before the first pixel is drawn.
@@ -30,32 +38,26 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if ((t === "dark") === root.classList.contains("dark")) return;
 
     // Disable the design-system's per-element transitions (background-color 180ms,
-    // color 120ms on `html *`) for the duration of the switch. Without this, those
-    // transitions fire after the view-transition crossfade ends, producing the
-    // "half dark, half light" lag.
+    // color 120ms on `html *`) for the duration of the switch, so the theme flips
+    // in one frame instead of a "half dark, half light" per-element lag. The switch
+    // is applied synchronously — no view-transition crossfade, which snapshots the
+    // whole DOM and visibly stutters on heavy pages.
     root.classList.add("theme-switching");
 
-    const apply = () => {
-      flushSync(() => {
-        applyThemeClass(t);
-        localStorage.setItem("ev-theme", t);
-        setThemeState(t);
-      });
-    };
+    flushSync(() => {
+      applyThemeClass(t);
+      localStorage.setItem("ev-theme", t);
+      setThemeState(t);
+    });
 
-    const doc = document as VTDocument;
-    if (doc.startViewTransition) {
-      const vt = doc.startViewTransition(apply);
-      // Re-enable transitions only after the crossfade is fully done
-      vt.finished.then(() => root.classList.remove("theme-switching"));
-    } else {
-      apply();
-      root.classList.remove("theme-switching");
-    }
+    // Re-enable transitions after the swapped colors have painted.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => root.classList.remove("theme-switching"));
+    });
   }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme, skin, setSkin }}>
       {children}
     </ThemeContext.Provider>
   );

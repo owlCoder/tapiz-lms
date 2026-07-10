@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { CreditCard } from "@tapizlabs/ui";
 import { usePlan } from "../hooks/usePlan";
 import { PLAN_ACCENTS } from "../models/planConfig";
 import { usePlanData } from "../models/planData";
@@ -72,7 +73,13 @@ export function PlanStatusCard() {
       {/* Body */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-0">
         {/* Left — plan info */}
-        <div className="px-5 py-4 border-b sm:border-b-0 sm:border-r border-border flex flex-col gap-3">
+        <div className="relative isolate overflow-hidden px-5 py-4 border-b sm:border-b-0 sm:border-r border-border flex flex-col gap-3">
+          {/* Mini decorative doodle bleeding off the bottom-right corner — low-alpha,
+              clipped to the pane, behind the content (Android dashboard-card parity). */}
+          <CreditCard
+            size={96}
+            className="pointer-events-none absolute -bottom-4 -right-4 -z-10 -rotate-12 text-primary-300/10"
+          />
           <div>
             <div className="text-[11px] font-semibold text-txt-4 mb-1">{t("plan.planLabel")}</div>
             <div className="font-display text-[22px] font-bold leading-none text-txt-1">{planName}</div>
