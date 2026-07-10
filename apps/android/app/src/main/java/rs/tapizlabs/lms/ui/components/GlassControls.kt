@@ -70,9 +70,11 @@ fun GlassButton(
 ) {
     val c = AppColors
     // Web btn-primary geometry (theme.css: height 44, radius 4/--radius-sm),
-    // tightened to 40dp on Android per product feedback (less vertical padding) —
-    // never pill-shaped, matches @tapizlabs/ui's radius exactly, not just its colours.
-    val shape = RoundedCornerShape(4.dp)
+    // tightened to 40dp on Android per product feedback (less vertical padding).
+    // Radius bumped to 8dp/--radius-md on Android only (rounder than web's 4dp
+    // per product feedback 2026-07-10) — never pill-shaped, everything else
+    // (flat fill, no offset/glow shadow) still matches @tapizlabs/ui exactly.
+    val shape = RoundedCornerShape(8.dp)
     // Web btn-primary fill is the inverse-surface pair (ink on light, white on
     // dark) — NOT the purple `primary` accent, which is reserved for smaller
     // accents (icons, links, chips). Confirmed against theme.css's
@@ -126,7 +128,7 @@ fun GlassGhostButton(
     icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
 ) {
     // Match GlassButton's geometry for a consistent button language.
-    val shape = RoundedCornerShape(4.dp)
+    val shape = RoundedCornerShape(8.dp)
     val clickable = if (enabled) Modifier.clickableNoRipple(onClick) else Modifier
     // Web btn-secondary: `card` fill (not `cardSubtle`, which reads as a flat grey
     // box against the mostly-white screens this button sits on) + a subtle
@@ -202,7 +204,7 @@ fun GlassDangerButton(
     icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
 ) {
     val c = AppColors
-    val shape = RoundedCornerShape(4.dp)
+    val shape = RoundedCornerShape(8.dp)
     val active = enabled && !loading
     val clickable = if (active) Modifier.clickableNoRipple(onClick) else Modifier
     Box(

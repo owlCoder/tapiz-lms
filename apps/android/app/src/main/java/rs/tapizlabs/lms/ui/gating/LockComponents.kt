@@ -106,7 +106,7 @@ fun LockableNavRow(
     GlassCard(modifier = modifier.fillMaxWidth(), onClick = if (unlocked) onClick else onLocked) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(11.dp)).background(iconBg),
+                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(iconBg),
                 contentAlignment = Alignment.Center,
             ) { Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(20.dp)) }
             Column(Modifier.padding(start = 12.dp).weight(1f)) {

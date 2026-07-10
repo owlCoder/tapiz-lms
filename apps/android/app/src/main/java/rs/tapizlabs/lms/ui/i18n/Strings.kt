@@ -598,6 +598,12 @@ class Strings internal constructor() {
     lateinit var assistantNoBookingsTitle: String
     lateinit var assistantNoBookingsSubtitle: String
     lateinit var assistantBookingStudentFallbackFormat: (Int) -> String
+    lateinit var assistantSlotTabUpcoming: String
+    lateinit var assistantSlotTabPast: String
+    lateinit var assistantNoPastSlotsTitle: String
+    lateinit var assistantNoPastSlotsSubtitle: String
+    lateinit var assistantSlotViewBookingsAction: String
+    lateinit var assistantSlotActionsDescription: String
     // Assistant — subjects list
     lateinit var assistantSubjectsTabActive: String
     lateinit var assistantSubjectsTabArchived: String

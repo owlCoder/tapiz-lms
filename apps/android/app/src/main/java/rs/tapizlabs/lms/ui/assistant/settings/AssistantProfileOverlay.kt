@@ -17,7 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Person
@@ -230,7 +230,7 @@ fun AssistantProfileOverlay(
 
                 Spacer(Modifier.height(22.dp))
                 Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    SettingsNavRow(Icons.Outlined.Edit, strings.profileEditDataTitle, strings.assistantProfileNameSubtitle, onClick = { editing = true })
+                    SettingsNavRow(Icons.Outlined.EditNote, strings.profileEditDataTitle, strings.assistantProfileNameSubtitle, onClick = { editing = true })
                     SettingsNavRow(Icons.Outlined.Password, strings.changePasswordTitle, strings.profileChangePasswordSubtitle, onClick = onChangePassword)
                     SettingsNavRow(Icons.Outlined.Lock, strings.profileSecurityTitle, strings.profileSecuritySubtitle, onClick = onOpenSecurity)
                 }

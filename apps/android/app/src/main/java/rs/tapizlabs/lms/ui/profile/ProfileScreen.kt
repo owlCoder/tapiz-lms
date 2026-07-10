@@ -18,7 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Password
@@ -156,7 +156,7 @@ private fun ProfileIdentity(
 
     Spacer(Modifier.height(22.dp))
     Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SettingsNavRow(icon = Icons.Outlined.Edit, title = strings.profileEditDataTitle, subtitle = strings.profileEditDataSubtitle, onClick = onEdit)
+        SettingsNavRow(icon = Icons.Outlined.EditNote, title = strings.profileEditDataTitle, subtitle = strings.profileEditDataSubtitle, onClick = onEdit)
         SettingsNavRow(icon = Icons.Outlined.Password, title = strings.changePasswordTitle, subtitle = strings.profileChangePasswordSubtitle, onClick = onChangePassword)
         SettingsNavRow(icon = Icons.Outlined.Lock, title = strings.profileSecurityTitle, subtitle = strings.profileSecuritySubtitle, onClick = onOpenSecurity)
     }

@@ -19,9 +19,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.automirrored.outlined.Notes
-import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.Icon
@@ -197,8 +197,8 @@ private fun TodoRow(
                 maxLines = 3,
                 modifier = Modifier.weight(1f).padding(start = 12.dp),
             )
-            CircleIconButton(Icons.Outlined.Edit, onEdit, contentDescription = strings.assistantEditTodoDescription)
-            CircleIconButton(Icons.Outlined.Delete, onDelete, tint = AppColors.coral, contentDescription = strings.assistantDeleteTodoDescription)
+            CircleIconButton(Icons.Outlined.EditNote, onEdit, contentDescription = strings.assistantEditTodoDescription)
+            CircleIconButton(Icons.Outlined.DeleteOutline, onDelete, tint = AppColors.coral, contentDescription = strings.assistantDeleteTodoDescription)
         }
     }
 }

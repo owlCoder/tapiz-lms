@@ -1,5 +1,6 @@
 package rs.tapizlabs.lms.ui.assistant.officehours
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,14 +17,18 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.automirrored.outlined.EventNote
 import androidx.compose.material.icons.automirrored.outlined.Notes
 import androidx.compose.material.icons.outlined.Groups
+import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Room
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -62,6 +67,8 @@ import rs.tapizlabs.lms.ui.components.GlassTextField
 import rs.tapizlabs.lms.ui.components.SkeletonLines
 import rs.tapizlabs.lms.ui.components.LocalToast
 import rs.tapizlabs.lms.ui.components.Refreshable
+import rs.tapizlabs.lms.ui.components.SegmentTab
+import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
@@ -116,10 +123,26 @@ fun AssistantOfficeHoursScreen(
             ) {
                 state.error?.let { item { ErrorBanner(it) } }
 
+                item("tabs") {
+                    SegmentedTabs(
+                        tabs = listOf(
+                            SegmentTab(strings.assistantSlotTabUpcoming, Icons.Outlined.CalendarMonth),
+                            SegmentTab(strings.assistantSlotTabPast, Icons.Outlined.History),
+                        ),
+                        selectedIndex = if (state.showPast) 1 else 0,
+                        onSelect = { vm.selectTab(showPast = it == 1) },
+                        modifier = Modifier.animateItem(),
+                    )
+                }
+
                 when {
                     state.loading -> item { SkeletonList(count = 4) }
                     state.slots.isEmpty() -> item {
-                        EmptyState(strings.assistantNoSlotsTitle, strings.assistantNoSlotsSubtitle, icon = Icons.AutoMirrored.Outlined.EventNote)
+                        if (state.showPast) {
+                            EmptyState(strings.assistantNoPastSlotsTitle, strings.assistantNoPastSlotsSubtitle, icon = Icons.Outlined.History)
+                        } else {
+                            EmptyState(strings.assistantNoSlotsTitle, strings.assistantNoSlotsSubtitle, icon = Icons.AutoMirrored.Outlined.EventNote)
+                        }
                     }
                     else -> items(state.slots, key = { it.id }) { slot ->
                         SlotCard(
@@ -194,8 +217,7 @@ private fun SlotCard(
                         maxLines = 1,
                     )
                 }
-                CircleIconButton(Icons.Outlined.Edit, onEdit, contentDescription = strings.actionEdit)
-                CircleIconButton(Icons.Outlined.Delete, onDelete, tint = AppColors.coral, contentDescription = strings.actionDelete)
+                SlotActionsMenu(onViewBookings = onClick, onEdit = onEdit, onDelete = onDelete)
             }
             Row(modifier = Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.Groups, contentDescription = null, tint = AppColors.primary, modifier = Modifier.padding(end = 6.dp))
@@ -211,6 +233,45 @@ private fun SlotCard(
                     modifier = Modifier.padding(start = 2.dp).size(18.dp),
                 )
             }
+        }
+    }
+}
+
+/**
+ * Single "..." trigger opening a dropdown of slot actions — mirrors web's
+ * `ActionMenu` (view bookings / edit / delete) instead of separate circle
+ * buttons per action.
+ */
+@Composable
+private fun SlotActionsMenu(
+    onViewBookings: () -> Unit,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    val strings = LocalStrings.current
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        CircleIconButton(Icons.Outlined.MoreVert, onClick = { expanded = true }, contentDescription = strings.assistantSlotActionsDescription)
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier.background(AppColors.card),
+        ) {
+            DropdownMenuItem(
+                text = { Text(strings.assistantSlotViewBookingsAction, color = AppColors.textPrimary) },
+                leadingIcon = { Icon(Icons.Outlined.Groups, contentDescription = null, tint = AppColors.textPrimary) },
+                onClick = { expanded = false; onViewBookings() },
+            )
+            DropdownMenuItem(
+                text = { Text(strings.actionEdit, color = AppColors.textPrimary) },
+                leadingIcon = { Icon(Icons.Outlined.EditNote, contentDescription = null, tint = AppColors.textPrimary) },
+                onClick = { expanded = false; onEdit() },
+            )
+            DropdownMenuItem(
+                text = { Text(strings.actionDelete, color = AppColors.coral) },
+                leadingIcon = { Icon(Icons.Outlined.DeleteOutline, contentDescription = null, tint = AppColors.coral) },
+                onClick = { expanded = false; onDelete() },
+            )
         }
     }
 }

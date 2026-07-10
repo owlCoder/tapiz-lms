@@ -326,7 +326,7 @@ private fun AttendanceRow(student: StudentRef, present: Boolean, onToggle: () ->
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).background(AppColors.accentSoft),
+            modifier = Modifier.size(36.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
             contentAlignment = Alignment.Center,
         ) {
             Text(initials, style = MaterialTheme.typography.labelLarge, color = AppColors.primary, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)

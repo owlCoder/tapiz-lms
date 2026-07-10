@@ -136,7 +136,7 @@ private fun StatBox(icon: androidx.compose.ui.graphics.vector.ImageVector, label
     GlassCard(modifier) {
         Column {
             Box(
-                modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(AppColors.accentSoft),
+                modifier = Modifier.size(32.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
             ) { androidx.compose.material3.Icon(icon, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp)) }
             Spacer(Modifier.size(8.dp))

@@ -51,7 +51,7 @@ fun DestructiveConfirmationOverlay(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
-                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.coral.copy(alpha = 0.14f)),
+                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.coral.copy(alpha = 0.14f)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = AppColors.coral, modifier = Modifier.size(22.dp))
@@ -117,7 +117,7 @@ fun ConfirmActionOverlay(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
-                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.accentSoft),
+                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(icon, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp))

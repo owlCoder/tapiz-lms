@@ -204,7 +204,7 @@ private fun SelectableMono(text: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(AppColors.cardSubtle)
             .clickableNoRipple {
                 clipboard.setText(AnnotatedString(text))
