@@ -24,7 +24,7 @@ function PasswordField({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-lg flex items-stretch border border-border-hi bg-ink-100 transition-colors focus-within:border-primary-300 focus-within:shadow-[inset_3px_0_0_var(--color-signal-400)]">
+    <div className="rounded-lg flex items-stretch border border-border-hi bg-ink-100 transition-colors focus-within:border-primary-300">
       <span className="grid w-11 shrink-0 place-items-center text-primary-300">
         <Lock size={15} />
       </span>
@@ -65,11 +65,7 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
   return (
     <div style={{ animation: "var(--animate-fade-in-up)" }}>
       <div className="rounded-lg mb-5 flex items-center gap-3 border border-border bg-ink-200 p-4">
-        <div style={{
-          width: 40, height: 40, display: "grid", placeItems: "center", flexShrink: 0,
-          background: "var(--color-icon-bg)", border: "1px solid var(--color-primary-300)",
-          color: "var(--color-primary-300)",
-        }}>
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-primary-300/15 bg-tint-lavender text-primary-300">
           <Lock size={18} />
         </div>
         <div>
