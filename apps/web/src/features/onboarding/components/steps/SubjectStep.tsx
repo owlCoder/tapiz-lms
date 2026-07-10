@@ -36,11 +36,11 @@ export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: 
   return (
     <div className="space-y-4">
       {existingSubjectId && existingSubjectName && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
-          <CheckCircle size={16} className="text-emerald-600 mt-0.5 shrink-0" />
+        <div className="p-4 rounded-xl bg-good/10 border border-good/25 flex items-start gap-3">
+          <CheckCircle size={16} className="text-good mt-0.5 shrink-0" />
           <div>
-            <p className="text-sm font-semibold text-emerald-800">{t("subject.alreadyExists")}</p>
-            <p className="text-xs text-emerald-700 mt-0.5"><strong>{existingSubjectName}</strong> — {t("subject.alreadyExistsDesc", { name: existingSubjectName })}</p>
+            <p className="text-sm font-semibold text-good">{t("subject.alreadyExists")}</p>
+            <p className="text-xs text-good mt-0.5"><strong>{existingSubjectName}</strong> — {t("subject.alreadyExistsDesc", { name: existingSubjectName })}</p>
           </div>
         </div>
       )}

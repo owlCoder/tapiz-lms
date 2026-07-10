@@ -31,7 +31,7 @@ export function PublicFormQuestionField({
       <label className="block">
         <span className="text-sm font-semibold text-txt-1">
           {index + 1}. {question.label}
-          {question.required && <span className="ml-1 text-red-500">*</span>}
+          {question.required && <span className="ml-1 text-warn">*</span>}
         </span>
       </label>
 
@@ -78,7 +78,7 @@ export function PublicFormQuestionField({
       )}
 
       {error && (
-        <p className="flex items-center gap-1 text-xs text-red-500">
+        <p className="flex items-center gap-1 text-xs text-warn">
           <Info size={11} /> {error}
         </p>
       )}

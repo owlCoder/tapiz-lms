@@ -66,7 +66,7 @@ export default function TotpSetupWizard({
           <div key={s.id} className="flex items-center gap-2 flex-1 last:flex-none">
             <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
               i < stepIndex ? "bg-primary-500 text-white"
-              : i === stepIndex ? "bg-primary-100 text-primary-700 ring-2 ring-primary-400"
+              : i === stepIndex ? "bg-primary-300/15 text-primary-300 ring-2 ring-primary-400"
               : "bg-ink-100 text-txt-3"
             }`}>
               {i < stepIndex ? <Check size={12} /> : i + 1}

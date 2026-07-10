@@ -58,7 +58,7 @@ export function AvailableStudentList({
           <UserCheck className="mt-0.5 mr-1" size={16} />
           {t("enrollment.availableTitle")}
           {!loadingEnrolled && (
-            <span className="ml-2 text-xs font-normal text-primary-700 bg-primary-100 px-2 py-0.5 rounded-full">
+            <span className="ml-2 text-xs font-normal text-primary-300 bg-primary-300/15 px-2 py-0.5 rounded-full">
               {filteredCount}
             </span>
           )}
@@ -67,7 +67,7 @@ export function AvailableStudentList({
           <button
             onClick={onBatchEnroll}
             disabled={batchLoading || loadingEnrolled}
-            className="flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1 rounded-sm transition-colors disabled:opacity-50"
+            className="flex items-center gap-1 text-xs font-medium text-primary-300 hover:bg-primary-300/10 px-2.5 py-1 rounded-sm transition-colors disabled:opacity-50"
           >
             {batchLoading ? <Spinner /> : <UserPlus size={14} />}
             <span>{t("enrollment.enrollVisible")}</span>
@@ -76,7 +76,7 @@ export function AvailableStudentList({
       </div>
 
       {!loadingEnrolled && hasActiveFilter && (
-        <button onClick={onClearFilter} className="text-xs text-primary-700 hover:text-primary-500 mb-2 ml-0.5">
+        <button onClick={onClearFilter} className="text-xs text-primary-300 hover:text-primary-500 mb-2 ml-0.5">
           {t("enrollment.clearFilter")}
         </button>
       )}
@@ -112,13 +112,13 @@ export function AvailableStudentList({
                     <button
                       onClick={() => onEnroll(s.id)}
                       disabled={enrollLoading === s.id || batchLoading}
-                      className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-700 hover:bg-primary-50 px-2.5 py-1 rounded-sm transition-colors disabled:opacity-50"
+                      className="shrink-0 ml-2 flex items-center gap-1 text-xs font-medium text-primary-300 hover:bg-primary-300/10 px-2.5 py-1 rounded-sm transition-colors disabled:opacity-50"
                     >
                       {enrollLoading === s.id ? <Spinner /> : <UserPlus size={14} />}
                       <span>{t("enrollment.enroll")}</span>
                     </button>
                   </div>
-                  <hr className="border-t border-primary-200/30" />
+                  <hr className="border-t border-primary-300/25/30" />
                 </>
               );
             })}

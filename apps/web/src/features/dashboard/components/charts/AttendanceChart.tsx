@@ -83,7 +83,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
       {/* Chart body */}
       <div className="p-4.5 pb-3.5 flex-1 flex flex-col">
         {filtered.length === 0 ? (
-          <EmptyState icon={<Info size={24} className="text-primary-700" />} message={t("attendanceChart.noData")} />
+          <EmptyState icon={<Info size={24} className="text-primary-300" />} message={t("attendanceChart.noData")} />
         ) : (
           <>
             {/* Bars */}

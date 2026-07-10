@@ -128,7 +128,7 @@ export default function FMStudyProgramsPage() {
                     <td className={`px-4 py-3 text-txt-3 text-[12px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.fullName ?? "—"}</td>
                     <td className={`px-4 py-3 text-txt-3 text-[12px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.englishName ?? "—"}</td>
                     <td className={`px-4 py-3 ${!sp.isActive ? "opacity-50" : ""}`}>
-                      <span className={`text-[11px] font-semibold px-2 py-0.5 ${sp.isActive ? "bg-emerald-500/15 text-emerald-400" : "bg-ink-400 text-txt-4"}`}>
+                      <span className={`text-[11px] font-semibold px-2 py-0.5 ${sp.isActive ? "bg-good/15 text-good" : "bg-ink-400 text-txt-4"}`}>
                         {sp.isActive ? t("shared.status.active") : t("shared.status.inactive")}
                       </span>
                     </td>

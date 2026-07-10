@@ -32,7 +32,7 @@ export default function CalendarPage() {
     <Layout wide>
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
-          icon={<Calendar size={18} className="text-primary-600 mt-1" />}
+          icon={<Calendar size={18} className="text-primary-300 mt-1" />}
           title={t("page.title")}
           subtitle={t("page.subtitle")}
         />
@@ -46,7 +46,7 @@ export default function CalendarPage() {
         )}
 
         {!isLoading && sessions.length === 0 && (
-          <EmptyState icon={<Info size={24} className="text-primary-700" />} message={t("page.empty")} />
+          <EmptyState icon={<Info size={24} className="text-primary-300" />} message={t("page.empty")} />
         )}
 
         {!isLoading && sessions.length > 0 && (

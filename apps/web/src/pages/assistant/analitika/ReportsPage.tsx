@@ -15,7 +15,7 @@ export default function ReportsPage() {
       <PlanGate feature="analytics">
       <div className="space-y-5">
         <PageHeader
-          icon={<FileText size={18} className="text-primary-600 mt-1" />}
+          icon={<FileText size={18} className="text-primary-300 mt-1" />}
           title={t("reportsPage.title")}
           subtitle={t("reportsPage.subtitle")}
         />

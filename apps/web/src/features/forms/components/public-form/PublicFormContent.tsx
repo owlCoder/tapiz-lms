@@ -40,17 +40,17 @@ export function PublicFormContent({
     <div className="min-h-screen bg-ink-100 px-4 py-10">
       <div className="mx-auto max-w-xl space-y-4">
         {form.closeAt && (
-          <div className="flex items-center gap-2.5 rounded-xl border border-primary-700 bg-primary-100 px-4 py-3 text-sm text-primary-700">
+          <div className="flex items-center gap-2.5 rounded-xl border border-primary-300 bg-primary-300/15 px-4 py-3 text-sm text-primary-300">
             <Clock size={14} className="shrink-0" />
             <span>{openUntilLabel} <strong>{formatPublicFormDateTime(form.closeAt)}</strong></span>
           </div>
         )}
 
         <div className="overflow-hidden rounded-2xl border border-border bg-ink-100 shadow-sm">
-          <div className="h-2 bg-[linear-gradient(90deg,var(--color-primary-700),var(--color-primary-500))]" />
+          <div className="h-2 bg-[linear-gradient(90deg,var(--color-primary-300),var(--color-primary-500))]" />
           <div className="px-6 py-5">
             <div className="mb-3 flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--color-primary-700),var(--color-primary-500))]">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--color-primary-300),var(--color-primary-500))]">
                 <LogoMark size={32} />
               </div>
               <p className="text-[11px] font-semibold text-txt-3">Tapiz · Forme</p>
@@ -75,7 +75,7 @@ export function PublicFormContent({
         ))}
 
         {submitError && (
-          <div className="flex items-start gap-2.5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="flex items-start gap-2.5 rounded-xl border border-warn/20 bg-warn/10 px-4 py-3 text-sm text-warn">
             <Info size={14} className="mt-0.5 shrink-0" /> {submitError}
           </div>
         )}
@@ -84,7 +84,7 @@ export function PublicFormContent({
           {submitting ? submittingLabel : submitLabel}
         </Button>
 
-        <p className="pb-6 text-center text-xs italic text-primary-700">
+        <p className="pb-6 text-center text-xs italic text-primary-300">
           Tapiz · Tapiz Labs &copy; {new Date().getFullYear()} · Sva prava zadržana.
         </p>
       </div>

@@ -71,7 +71,7 @@ export function useSheetMutations({
   const handleDeleteCol = useCallback((id: number) => {
     setConfirm({
       title: t("confirm.deleteColTitle"), description: t("confirm.deleteColDesc"),
-      icon: <Trash size={18} className="text-red-600" />,
+      icon: <Trash size={18} className="text-warn" />,
       danger: true,
       onConfirm: async () => {
         setConfirm(null);
@@ -88,7 +88,7 @@ export function useSheetMutations({
   const handleDeleteRow = useCallback((id: number) => {
     setConfirm({
       title: t("confirm.deleteRowTitle"), description: t("confirm.deleteRowDesc"),
-      icon: <Trash size={18} className="text-red-600" />, danger: true,
+      icon: <Trash size={18} className="text-warn" />, danger: true,
       onConfirm: async () => {
         setConfirm(null);
         try {

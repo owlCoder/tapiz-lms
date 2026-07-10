@@ -122,7 +122,7 @@ export default function SessionsPage() {
           confirmLabel={t("sessions.page.deleteConfirmLabel")}
           danger
           loading={deleteMutation.isPending}
-          icon={<Trash size={20} className="text-red-500" />}
+          icon={<Trash size={20} className="text-warn" />}
           onConfirm={handleDeleteConfirm}
           onCancel={() => setConfirmDeleteId(null)}
         />
@@ -139,7 +139,7 @@ export default function SessionsPage() {
 
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
-          icon={<Calendar size={18} className="text-primary-600 mt-1" />}
+          icon={<Calendar size={18} className="text-primary-300 mt-1" />}
           title={t("sessions.page.title")}
           subtitle={subtitle}
         />
@@ -152,7 +152,7 @@ export default function SessionsPage() {
             {[1, 2, 3].map(i => <Skeleton key={i} className="h-14 w-40" />)}
           </div>
         ) : subjects.length === 0 ? (
-          <EmptyState icon={<Info size={24} className="text-primary-700" />} message={t("sessions.page.selectSubject")} />
+          <EmptyState icon={<Info size={24} className="text-primary-300" />} message={t("sessions.page.selectSubject")} />
         ) : (
           <AssistantSubjectPicker subjects={subjects} selectedId={resolvedId} onSelect={handleSelectSubject} />
         )}
@@ -160,9 +160,9 @@ export default function SessionsPage() {
         {isLoading ? (
           <SkeletonTable rows={5} cols={4} />
         ) : !resolvedId ? (
-          <EmptyState icon={<Info size={24} className="text-primary-700" />} message={t("sessions.page.selectSubject")} />
+          <EmptyState icon={<Info size={24} className="text-primary-300" />} message={t("sessions.page.selectSubject")} />
         ) : sessions.length === 0 ? (
-          <EmptyState icon={<Info size={24} className="text-primary-700" />} message={t("sessions.page.empty")} />
+          <EmptyState icon={<Info size={24} className="text-primary-300" />} message={t("sessions.page.empty")} />
         ) : (
           <>
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -195,7 +195,7 @@ export default function SessionsPage() {
             </div>
 
             {filteredSessions.length === 0 ? (
-              <EmptyState icon={<Info size={24} className="text-primary-700" />}
+              <EmptyState icon={<Info size={24} className="text-primary-300" />}
                 message={t("sessions.page.emptyType", { type: effectiveFilter })}
               />
             ) : (

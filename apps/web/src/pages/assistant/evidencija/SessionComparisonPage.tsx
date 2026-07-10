@@ -28,10 +28,10 @@ type CompareGroup = "both" | "only-a" | "only-b" | "neither";
 const PAGE_SIZE = 12;
 
 const TAB_CONFIG: { id: CompareGroup; badgeActive: string; labelKey: string; tooltipKey: string }[] = [
-  { id: "both",    badgeActive: "bg-emerald-100 text-emerald-700", labelKey: "session.comparisonPage.tabBoth",    tooltipKey: "session.comparisonPage.tooltipBoth"    },
-  { id: "only-a",  badgeActive: "bg-primary-100 text-primary-700", labelKey: "session.comparisonPage.tabOnlyA",   tooltipKey: "session.comparisonPage.tooltipOnlyA"   },
-  { id: "only-b",  badgeActive: "bg-amber-100 text-amber-700",     labelKey: "session.comparisonPage.tabOnlyB",   tooltipKey: "session.comparisonPage.tooltipOnlyB"   },
-  { id: "neither", badgeActive: "bg-red-100 text-red-600",         labelKey: "session.comparisonPage.tabNeither", tooltipKey: "session.comparisonPage.tooltipNeither" },
+  { id: "both",    badgeActive: "bg-good/15 text-good", labelKey: "session.comparisonPage.tabBoth",    tooltipKey: "session.comparisonPage.tooltipBoth"    },
+  { id: "only-a",  badgeActive: "bg-primary-300/15 text-primary-300", labelKey: "session.comparisonPage.tabOnlyA",   tooltipKey: "session.comparisonPage.tooltipOnlyA"   },
+  { id: "only-b",  badgeActive: "bg-signal-400/15 text-signal-400",     labelKey: "session.comparisonPage.tabOnlyB",   tooltipKey: "session.comparisonPage.tooltipOnlyB"   },
+  { id: "neither", badgeActive: "bg-warn/15 text-warn",         labelKey: "session.comparisonPage.tabNeither", tooltipKey: "session.comparisonPage.tooltipNeither" },
 ];
 
 
@@ -115,7 +115,7 @@ export default function SessionComparisonPage() {
       <PlanGate feature="analytics">
       <div className="space-y-4">
         <PageHeader
-          icon={<Compare size={18} className="text-primary-600 mt-0.5" />}
+          icon={<Compare size={18} className="text-primary-300 mt-0.5" />}
           title={t("session.comparisonPage.title")}
           subtitle={t("session.comparisonPage.subtitle")}
         />
@@ -148,7 +148,7 @@ export default function SessionComparisonPage() {
               value={sessionA}
               onChange={setSessionA}
               excludeId={sessionB}
-              colorClass="text-primary-600"
+              colorClass="text-primary-300"
               className="sm:flex-3 min-w-0"
             />
 
@@ -164,7 +164,7 @@ export default function SessionComparisonPage() {
               value={sessionB}
               onChange={setSessionB}
               excludeId={sessionA}
-              colorClass="text-amber-600"
+              colorClass="text-signal-400"
               className="sm:flex-3 min-w-0"
             />
           </div>
@@ -175,7 +175,7 @@ export default function SessionComparisonPage() {
                 A: #{sessionAMeta.sessionNumber} — {sessionAMeta.sessionType}
               </span>
               <span className="text-xs font-bold text-txt-4">vs</span>
-              <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 text-xs font-medium text-amber-300">
+              <span className="rounded-full border border-signal-400/30 bg-signal-400/10 px-2.5 py-1 text-xs font-medium text-signal-400">
                 B: #{sessionBMeta.sessionNumber} — {sessionBMeta.sessionType}
               </span>
             </div>
@@ -196,10 +196,10 @@ export default function SessionComparisonPage() {
         {bothSelected && !isLoading && matrix && (
           <div className="space-y-4">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <KpiCard label={t("session.comparisonPage.kpiBoth")}    value={counts["both"]}    color="text-emerald-600" delay={0}   />
-              <KpiCard label={t("session.comparisonPage.kpiOnlyA")}   value={counts["only-a"]}  color="text-primary-700" delay={60}  />
-              <KpiCard label={t("session.comparisonPage.kpiOnlyB")}   value={counts["only-b"]}  color="text-amber-600"   delay={120} />
-              <KpiCard label={t("session.comparisonPage.kpiNeither")} value={counts["neither"]} color="text-red-500"     delay={180} />
+              <KpiCard label={t("session.comparisonPage.kpiBoth")}    value={counts["both"]}    color="text-good" delay={0}   />
+              <KpiCard label={t("session.comparisonPage.kpiOnlyA")}   value={counts["only-a"]}  color="text-primary-300" delay={60}  />
+              <KpiCard label={t("session.comparisonPage.kpiOnlyB")}   value={counts["only-b"]}  color="text-signal-400"   delay={120} />
+              <KpiCard label={t("session.comparisonPage.kpiNeither")} value={counts["neither"]} color="text-warn"     delay={180} />
             </div>
 
             {/* Student list card with tabs */}

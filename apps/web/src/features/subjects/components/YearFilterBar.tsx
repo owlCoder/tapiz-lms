@@ -16,8 +16,8 @@ export function YearFilterBar({ years, active, onToggle }: YearProps) {
             onClick={() => onToggle(year)}
             className={`px-2.5 py-0.5 rounded-lg text-xs font-semibold border transition-all ${
               isActive
-                ? "bg-ink-100 text-primary-700 border-primary-700 hover:border-primary-800"
-                : "bg-primary-100 text-primary-700 border-transparent"
+                ? "bg-ink-100 text-primary-300 border-primary-300 hover:border-primary-400"
+                : "bg-primary-300/15 text-primary-300 border-transparent"
             }`}
           >
             {year}

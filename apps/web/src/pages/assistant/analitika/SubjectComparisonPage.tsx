@@ -150,7 +150,7 @@ export default function SubjectComparisonPage() {
       <PlanGate feature="analytics">
       <div className="space-y-5 animate-fade-in-up">
         <PageHeader
-          icon={<Compare size={18} className="text-primary-600 mt-1" />}
+          icon={<Compare size={18} className="text-primary-300 mt-1" />}
           title={t("comparePage.title")}
           subtitle={t("comparePage.subtitle")}
         />
@@ -174,7 +174,7 @@ export default function SubjectComparisonPage() {
               onChange={(_, s) => setSubjectA(s)}
               subjects={subjects}
               exclude={subjectB?.id}
-              colorClass="text-primary-700"
+              colorClass="text-primary-300"
             />
             <div className="flex items-center justify-center pb-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
@@ -187,7 +187,7 @@ export default function SubjectComparisonPage() {
               onChange={(_, s) => setSubjectB(s)}
               subjects={subjects}
               exclude={subjectA?.id}
-              colorClass="text-amber-600"
+              colorClass="text-signal-400"
             />
           </div>
         </div>
@@ -204,14 +204,14 @@ export default function SubjectComparisonPage() {
                   {kpiData.avgA > kpiData.avgB ? (
                     <><span className="font-semibold text-primary-300">{subjectA.name}</span> {t("comparePage.avgBetterA", { name: subjectA.name, a: kpiData.avgA, b: kpiData.avgB })}</>
                   ) : kpiData.avgA < kpiData.avgB ? (
-                    <><span className="font-semibold text-amber-300">{subjectB.name}</span> {t("comparePage.avgBetterB", { name: subjectB.name, b: kpiData.avgB, a: kpiData.avgA })}</>
+                    <><span className="font-semibold text-signal-400">{subjectB.name}</span> {t("comparePage.avgBetterB", { name: subjectB.name, b: kpiData.avgB, a: kpiData.avgA })}</>
                   ) : (
                     t("comparePage.avgEqual")
                   )}{" "}
                   {kpiData.atRiskA < kpiData.atRiskB ? (
                     <><span className="font-semibold text-primary-300">{subjectA.name}</span> {t("comparePage.riskFewerA", { name: subjectA.name, a: kpiData.atRiskA, b: kpiData.atRiskB })}</>
                   ) : kpiData.atRiskA > kpiData.atRiskB ? (
-                    <><span className="font-semibold text-amber-300">{subjectB.name}</span> {t("comparePage.riskFewerB", { name: subjectB.name, b: kpiData.atRiskB, a: kpiData.atRiskA })}</>
+                    <><span className="font-semibold text-signal-400">{subjectB.name}</span> {t("comparePage.riskFewerB", { name: subjectB.name, b: kpiData.atRiskB, a: kpiData.atRiskA })}</>
                   ) : (
                     t("comparePage.riskEqual")
                   )}

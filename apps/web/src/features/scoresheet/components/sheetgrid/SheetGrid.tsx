@@ -155,7 +155,7 @@ export function SheetGrid({  sheet,
             {canScrollLeft && (
               <button
                 onClick={scrollLeft}
-                className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-7 h-12 flex items-center justify-center bg-ink-100/90 hover:bg-primary-50 border border-border rounded-r-lg shadow-md text-txt-2 hover:text-primary-600 transition-all"
+                className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-7 h-12 flex items-center justify-center bg-ink-100/90 hover:bg-primary-300/10 border border-border rounded-r-lg shadow-md text-txt-2 hover:text-primary-300 transition-all"
                 title={t("grid.scrollLeft")}
                 style={{ marginTop: -12 }}
               >
@@ -168,7 +168,7 @@ export function SheetGrid({  sheet,
             {canScrollRight && (
               <button
                 onClick={scrollRight}
-                className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-7 h-12 flex items-center justify-center bg-ink-100/90 hover:bg-primary-50 border border-border rounded-l-lg shadow-md text-txt-2 hover:text-primary-600 transition-all"
+                className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-7 h-12 flex items-center justify-center bg-ink-100/90 hover:bg-primary-300/10 border border-border rounded-l-lg shadow-md text-txt-2 hover:text-primary-300 transition-all"
                 title={t("grid.scrollRight")}
                 style={{ marginTop: -12 }}
               >

@@ -59,14 +59,14 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
             <div className="flex items-center justify-between mb-3">
               {/* Header with icon, title, and subtitle */}
               <div className="flex items-center gap-3 mb-5">
-                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50 text-sm">
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-tint-lavender text-sm">
                   {col.type === "number" ? <>123</> : col.type === "formula" ? <>f<sub>X</sub></> : <>T</>}
                 </div>
                 <div>
                   <h3 className="text-base font-semibold text-txt-1">
                     {col.name}
                   </h3>
-                  <p className="text-xs text-primary-600 mt-0.5">
+                  <p className="text-xs text-primary-300 mt-0.5">
                     {t("stats.maxPoints")}: {col.maxPoints ?? t("stats.noMax")}
                   </p>
                 </div>
@@ -74,7 +74,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
               <div className="text-center p-2 bg-ink-100 rounded-lg">
-                <p className="text-lg font-bold text-primary-700">
+                <p className="text-lg font-bold text-primary-300">
                   {isNaN(avg) ? "0" : formatNumber(avg)}
                 </p>
                 <p className="text-[11px] font-semibold text-txt-3">
@@ -112,7 +112,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                 </div>
                 <div className="w-full bg-ink-100 rounded-full h-2">
                   <div
-                    className={`h-2 rounded-full ${pct >= 70 ? "bg-green-500/70" : pct >= 50 ? "bg-amber-500/70" : "bg-red-500/70"
+                    className={`h-2 rounded-full ${pct >= 70 ? "bg-good/70" : pct >= 50 ? "bg-signal-400/70" : "bg-warn/70"
                       }`}
                     style={{ width: `${Math.min(pct, 100)}%` }}
                   />

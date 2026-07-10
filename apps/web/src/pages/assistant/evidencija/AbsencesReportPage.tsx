@@ -22,7 +22,7 @@ export default function AbsencesReportPage() {
           <PageHeader
             title={t("absences.title")}
             subtitle={t("absences.subtitle")}
-            icon={<UserMinus size={22} className="text-primary-600 mt-0.5" />}
+            icon={<UserMinus size={22} className="text-primary-300 mt-0.5" />}
           />
 
           <InfoBanner text={t("absences.info")} />

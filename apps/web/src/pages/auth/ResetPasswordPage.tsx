@@ -96,7 +96,7 @@ export default function ResetPasswordPage() {
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
                   <p className="pb-1">{t("resetPassword.newPassword")}</p>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none [&>svg]:size-4">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-300 pointer-events-none [&>svg]:size-4">
                       <Lock />
                     </span>
                     <input
@@ -121,7 +121,7 @@ export default function ResetPasswordPage() {
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}>
                   <p className="pb-1">{t("resetPassword.confirmPassword")}</p>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none [&>svg]:size-4">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-300 pointer-events-none [&>svg]:size-4">
                       <Lock />
                     </span>
                     <input

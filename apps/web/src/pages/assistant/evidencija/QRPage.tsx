@@ -92,7 +92,7 @@ export default function QRPage() {
     <Layout wide>
       <div className="mx-auto space-y-5">
         <PageHeader
-          icon={<QrCode size={18} className="text-primary-600 mt-1" />}
+          icon={<QrCode size={18} className="text-primary-300 mt-1" />}
           title={t("qr.page.title")}
           subtitle={t("qr.page.subtitle", { minutes: parseInt(env.qrExpirySeconds ?? "300") / 60 })}
         />

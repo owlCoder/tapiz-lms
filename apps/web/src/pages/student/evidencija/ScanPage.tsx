@@ -77,7 +77,7 @@ export default function ScanPage() {
       <div className="space-y-5">
         <div className="animate-fade-in-up">
           <PageHeader
-            icon={<QrCode size={18} className="text-primary-600 mt-1" />}
+            icon={<QrCode size={18} className="text-primary-300 mt-1" />}
             title={t("scan.page.title")}
             subtitle={t("scan.page.subtitle")}
           />
@@ -95,7 +95,7 @@ export default function ScanPage() {
             <div className="absolute inset-0 flex items-center justify-center">
               {scanState === "success" && (
                 <div className="text-center px-6 animate-bounce-in">
-                  <div className="w-16 h-16 bg-primary-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <div className="w-16 h-16 bg-primary-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <Check size={32} className="text-white" />
                   </div>
                   <p className="font-semibold text-base text-txt-1">{message}</p>
@@ -103,7 +103,7 @@ export default function ScanPage() {
               )}
               {scanState === "error" && (
                 <div className="text-center px-6 animate-shake">
-                  <div className="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <div className="w-16 h-16 bg-warn rounded-full flex items-center justify-center mx-auto mb-3">
                     <X size={32} className="text-white" />
                   </div>
                   <p className="font-semibold text-base text-txt-1">{message}</p>

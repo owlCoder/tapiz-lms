@@ -43,7 +43,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
           <p className="text-xs text-txt-3">{sheet.academicYear}</p>
         </div>
         {row ? (
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-primary-700 bg-primary-50 px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-primary-300 bg-tint-lavender px-3 py-1 rounded-full">
             {t("grades.card.evidented")}
           </span>
         ) : (
@@ -72,8 +72,8 @@ export function SheetCard({ sheetId }: SheetCardProps) {
             const threshold = effectivePassThreshold(col);
             const passed = isNumeric && raw !== "" && threshold != null ? num >= threshold : null;
             const valueColor = !hasValue ? "text-txt-3"
-              : passed === true ? "text-primary-700"
-              : passed === false ? "text-red-600"
+              : passed === true ? "text-primary-300"
+              : passed === false ? "text-warn"
               : "text-txt-1";
 
             const ColIcon = col.type === "number" ? NumberIcon :
@@ -97,7 +97,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
                   {!isNumeric && raw === "" && "—"}
                 </p>
                 {passed !== null && (
-                  <span className={`mt-1 inline-block text-[10px] font-semibold ${passed ? "text-primary-600" : "text-red-500"}`}>
+                  <span className={`mt-1 inline-block text-[10px] font-semibold ${passed ? "text-primary-300" : "text-warn"}`}>
                     {passed ? t("grades.card.passed") : t("grades.card.failed")}
                   </span>
                 )}
@@ -130,7 +130,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
               return (
                 <div key={col.id} className="flex items-center gap-2">
                   <span className="text-xs">{col.name}:</span>
-                  <span className="text-sm font-bold text-primary-700">
+                  <span className="text-sm font-bold text-primary-300">
                     {displayValue}
                     {col.maxPoints && !isNaN(num) && (
                       <span className="text-xs font-normal text-txt-3 ml-0.5">/ {col.maxPoints}</span>

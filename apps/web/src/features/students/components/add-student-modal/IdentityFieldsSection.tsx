@@ -53,7 +53,7 @@ export function IdentityFieldsSection({
             <button
               type="button"
               onClick={onResetEmail}
-              className="text-[10px] text-primary-600 transition-colors hover:text-primary-700 hover:underline"
+              className="text-[10px] text-primary-300 transition-colors hover:text-primary-400 hover:underline"
             >
               {t("students.add.revertEmail")}
             </button>

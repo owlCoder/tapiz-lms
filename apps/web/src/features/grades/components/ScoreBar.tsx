@@ -12,9 +12,9 @@ export function ScoreBar({ value, max, passThreshold }: ScoreBarProps) {
   const passed = passThreshold != null ? value >= passThreshold : null;
   const color =
     passed === true ? "bg-primary-500" :
-    passed === false ? "bg-red-600/80" :
+    passed === false ? "bg-warn/80" :
     pct >= 80 ? "bg-primary-500" :
-    pct >= 40 ? "bg-amber-500/80" : "bg-red-600/80";
+    pct >= 40 ? "bg-signal-400/80" : "bg-warn/80";
   const markerPct =
     passThreshold != null && max > 0 ? Math.min(100, (passThreshold / max) * 100) : null;
   return (

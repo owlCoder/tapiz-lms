@@ -76,8 +76,8 @@ export function RegisterSidePanel({ step, stepsCount, appVersion }: RegisterSide
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-border px-10 py-4 animate-fade-in-up animate-delay-300">
-        <span className="text-[11px] font-semibold text-txt-4">{t("register.copyright")}</span>
+      <div className="auth-aside-footer flex items-center justify-between px-10 py-4 animate-fade-in-up animate-delay-300">
+        <span className="text-[11px] font-semibold">{t("register.copyright")}</span>
 
         <Link to="/login" className="border-b border-primary-300 pb-px text-[11px] font-semibold text-primary-300 no-underline">
           {t("register.signIn")}

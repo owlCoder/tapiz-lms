@@ -8,12 +8,12 @@ export function QrStep({ onFinish }: { onFinish: () => void }) {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-5">
+      <div className="rounded-xl bg-good/10 border border-good/25 p-5">
         <div className="flex items-center gap-2 mb-3">
-          <CheckCircle size={16} className="text-emerald-600" />
-          <p className="text-sm font-semibold text-emerald-800">{t("qr.doneTitle")}</p>
+          <CheckCircle size={16} className="text-good" />
+          <p className="text-sm font-semibold text-good">{t("qr.doneTitle")}</p>
         </div>
-        <p className="text-xs text-emerald-700 leading-relaxed">{t("qr.doneDesc")}</p>
+        <p className="text-xs text-good leading-relaxed">{t("qr.doneDesc")}</p>
       </div>
 
       <div className="rounded-xl border border-border p-4">

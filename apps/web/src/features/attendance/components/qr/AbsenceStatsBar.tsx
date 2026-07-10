@@ -19,7 +19,7 @@ export function AbsenceStatsBar({ totalEnrolled, noShowCount, totalSessions, fil
       label: t("absences.kpiEnrolled"),
       value: totalEnrolled,
       sub: undefined,
-      color: "text-primary-700",
+      color: "text-primary-300",
       icon: <Users size={16} />,
       iconClass: "text-primary-300",
     },

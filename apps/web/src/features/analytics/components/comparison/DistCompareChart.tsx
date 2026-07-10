@@ -6,7 +6,7 @@ import type { AttendanceMatrix } from "../../../../shared/models/AttendanceStats
 import { BarChart as BarChartIcon } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
-const AMBER = "#f59e0b";
+const AMBER = "var(--color-signal-400)";
 
 export interface DistCompareChartProps {
   matrixA: AttendanceMatrix;

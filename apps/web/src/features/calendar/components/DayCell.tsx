@@ -58,9 +58,9 @@ export function DayCell({
         "relative flex flex-col items-center justify-start pt-1.5 pb-1 px-0.5",
         "rounded-xl w-full aspect-square transition-all duration-150",
         !isCurrentMonth ? "opacity-25" : "",
-        isWeekend && isCurrentMonth && !isToday ? "bg-primary-50" : "",
-        hasSessions && !disabled ? "hover:bg-primary-100 cursor-pointer group" : "cursor-default",
-        isToday ? "bg-primary-600 shadow-lg shadow-primary-300/30" : "",
+        isWeekend && isCurrentMonth && !isToday ? "bg-tint-lavender" : "",
+        hasSessions && !disabled ? "hover:bg-primary-300/15 cursor-pointer group" : "cursor-default",
+        isToday ? "bg-primary-500 shadow-lg shadow-primary-300/30" : "",
         className,
       ]
         .filter(Boolean)
@@ -144,7 +144,7 @@ export function DayCell({
         <span
           className={[
             "absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full",
-            hasAnyAttended ? "bg-emerald-400" : "bg-red-400",
+            hasAnyAttended ? "bg-good" : "bg-warn",
             isToday ? "ring-1 ring-white" : "",
           ]
             .filter(Boolean)

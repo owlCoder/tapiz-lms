@@ -13,7 +13,7 @@ export function RollingQRHeader({ sessionNumberLabel, sessionType, fallbackLabel
         <p className="-mt-0.5 font-mono text-xs text-primary-500">{sessionType ?? fallbackLabel}</p>
       </div>
       <div className="px-3 py-1.5 text-right">
-        <p ref={headerTimerRef} className="font-mono text-2xl font-bold text-primary-600" />
+        <p ref={headerTimerRef} className="font-mono text-2xl font-bold text-primary-300" />
       </div>
     </div>
   );

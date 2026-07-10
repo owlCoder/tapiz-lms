@@ -32,8 +32,8 @@ export function SessionStep({ subjectId, subjectName, onNext }: SessionStepProps
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl bg-amber-100 border border-amber-100 p-4">
-        <p className="text-xs text-amber-800 leading-relaxed">
+      <div className="rounded-xl bg-signal-400/10 border border-signal-400/25 p-4">
+        <p className="text-xs text-signal-500 leading-relaxed">
           {t("session.infoText", { name: subjectName })}
         </p>
       </div>

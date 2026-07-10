@@ -75,7 +75,7 @@ export default function ForgotPasswordPage() {
                 <div className="animate-fade-in-up [animation-delay:150ms]">
                   <p className="pb-1">{t("forgotPassword.emailLabel")}</p>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-300 pointer-events-none">
                       <Mail size={16} />
                     </span>
                     <input

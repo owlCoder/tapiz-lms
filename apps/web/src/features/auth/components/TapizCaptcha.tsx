@@ -66,7 +66,7 @@ export function TapizCaptcha({ onVerified }: Props) {
         {t("captcha.title")}
       </p>
       {verified ? (
-        <div className="flex items-center gap-2 py-2 text-green-600">
+        <div className="flex items-center gap-2 py-2 text-good">
           <CheckCircle size={20} />
           <span className="text-sm font-medium">{t("captcha.verified")}</span>
         </div>
@@ -74,7 +74,7 @@ export function TapizCaptcha({ onVerified }: Props) {
         <>
           <p className="text-sm text-txt-1 mb-3">
             {t("captcha.prompt")}{" "}
-            <span className="font-bold text-primary-700">{t(`captcha.icons.${challenge.target.id}`)}</span>
+            <span className="font-bold text-primary-300">{t(`captcha.icons.${challenge.target.id}`)}</span>
           </p>
           <div
             className={`grid grid-cols-4 gap-2 ${wrongAnim ? "shake-captcha" : ""}`}
@@ -90,8 +90,8 @@ export function TapizCaptcha({ onVerified }: Props) {
                   onClick={() => handleSelect(icon.id)}
                   className={`flex flex-col items-center justify-center gap-1 rounded-lg border-2 p-3 transition-all duration-150 cursor-pointer
                     ${isWrong
-                      ? "border-red-400 bg-red-50 text-red-500"
-                      : "border-border bg-ink-100 text-txt-2 hover:border-primary-400 hover:bg-primary-50 hover:text-primary-700"
+                      ? "border-warn/40 bg-warn/10 text-warn"
+                      : "border-border bg-ink-100 text-txt-2 hover:border-primary-400 hover:bg-primary-300/10 hover:text-primary-400"
                     }`}
                 >
                   <div className="text-current">{icon.icon}</div>

@@ -108,7 +108,7 @@ export function SheetVirtualRows({
                 {row.transferredFromYear && (
                   <span
                     title={`Poeni preneti iz ${row.transferredFromYear}`}
-                    className="ml-3 w-2 h-2 rounded-full bg-amber-500 shrink-0"
+                    className="ml-3 w-2 h-2 rounded-full bg-signal-400 shrink-0"
                   />
                 )}
                 <InlineTextCell
@@ -144,7 +144,7 @@ export function SheetVirtualRows({
               <button
                 onClick={() => onDeleteRow(row.id)}
                 disabled={isReadOnly}
-                className="group-hover:opacity-100 w-5 h-5 flex text-center items-center justify-center rounded text-red-600 hover:bg-red-50 hover:text-red-600 transition-all disabled:cursor-not-allowed disabled:opacity-40"
+                className="group-hover:opacity-100 w-5 h-5 flex text-center items-center justify-center rounded text-warn hover:bg-warn/10 transition-all disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <X size={14} />
               </button>
