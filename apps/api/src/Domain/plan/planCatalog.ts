@@ -48,7 +48,9 @@ export const PLAN_LIMITS = {
     ],
   },
   pro: {
-    maxSubjects: Number.POSITIVE_INFINITY,
+    // Capped (not unlimited): hosting costs scale with subjects; only the
+    // institution plan is uncapped.
+    maxSubjects: 10,
     features: [
       "qr_attendance",
       "score_sheets",

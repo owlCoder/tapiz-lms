@@ -29,7 +29,7 @@ export function ProfileCard({
       <div className="kicker mb-3">{t("profileCard.account")}</div>
       <div className="flex items-start gap-4">
         {/* Avatar */}
-        <div className="shrink-0 size-12 flex items-center justify-center rounded-lg bg-primary-500 text-sm font-bold text-white">
+        <div className="shrink-0 size-12 flex items-center justify-center rounded-lg border border-primary-300/25 bg-tint-lavender text-sm font-bold text-primary-300">
           {initials}
         </div>
 

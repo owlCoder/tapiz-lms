@@ -50,7 +50,7 @@ export const FALLBACK_PLAN_CATALOG: PlanCatalog = {
       features: ["qr_attendance", "score_sheets", "pdf_export", "two_fa", "materials", "posts"],
     },
     pro: {
-      maxSubjects: null,
+      maxSubjects: 10,
       features: [
         "qr_attendance",
         "score_sheets",
