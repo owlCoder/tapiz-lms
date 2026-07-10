@@ -2,19 +2,19 @@
   "page": {
     "title": "Tabele poena",
     "subtitle": "Tabelarni vizuelni editor za evidenciju i analizu poena",
-    "info": "Tabelarni editor za unos i praÄenje poena studenata po predmetu. Dodajte kolone, unosite vrednosti u Äelije i pratite istoriju izmena po verzijama.",
+    "info": "Tabelarni editor za unos i praćenje poena studenata po predmetu. Dodajte kolone, unosite vrednosti u ćelije i pratite istoriju izmena po verzijama.",
     "empty": "Nema tabela za ovaj predmet",
     "createFirst": "Kreirajte prvu tabelu",
-    "transferDone": "Prenos zavrÅ¡en"
+    "transferDone": "Prenos završen"
   },
   "history": {
     "title": "Istorija izmena",
-    "subtitle": "SaÄuvane istorije verzija tabele"
+    "subtitle": "Sačuvane istorije verzija tabele"
   },
   "newSheet": "Nova tabela",
   "sheetTab": "Tabela",
   "statsTab": "Statistika",
-  "averagePerformance": "ProseÄan uÄinak",
+  "averagePerformance": "Prosečan učinak",
   "advanced": "Napredno",
   "exportDropdown": "Izvoz",
   "exportExcel": "Izvoz u Excel",
@@ -22,7 +22,7 @@
   "transferPoints": "Prenos poena",
   "transferTooltip": "Prenesi poene iz prethodne verzije tabele u trenutnu",
   "historyTooltip": "Pregledaj sve prethodne verzije i izmene ove tabele",
-  "bulkImportTooltip": "Uvezi poene za viÅ¡e studenata odjednom iz CSV fajla",
+  "bulkImportTooltip": "Uvezi poene za više studenata odjednom iz CSV fajla",
   "changeLog": "Spisak izmena",
   "grid": {
     "scrollLeft": "Skroluj levo",
@@ -35,28 +35,28 @@
     "footerHidden": "({{count}} skriveno)"
   },
   "versionHistory": {
-    "restoring": "VraÄanje verzije...",
-    "restoreTitle": "VraÄanje verzije",
+    "restoring": "Vraćanje verzije...",
+    "restoreTitle": "Vraćanje verzije",
     "restoreLabel": "Vrati",
-    "savedCount": "SaÄuvane verzije: {{count}}/30",
+    "savedCount": "Sačuvane verzije: {{count}}/30",
     "sheetLabel": "Tabela",
     "compareBaseLabel": "Osnova:",
-    "compareHint": "izaberite drugu verziju za poreÄenje",
-    "emptyTitle": "Nema saÄuvanih verzija",
-    "emptyDesc": "Verzija Äe biti kreirana nakon prve izmene"
+    "compareHint": "izaberite drugu verziju za poređenje",
+    "emptyTitle": "Nema sačuvanih verzija",
+    "emptyDesc": "Verzija će biti kreirana nakon prve izmene"
   },
   "pagination": {
     "prev": "Prethodna",
-    "next": "SledeÄa"
+    "next": "Sledeća"
   },
   "toolbar": {
     "filter": "Filter",
-    "searchPlaceholder": "PretraÅ¾ite tabelu...",
+    "searchPlaceholder": "Pretražite tabelu...",
     "shiftEnterHint": "Shift+Enter za prelazak u novi red u tekst koloni",
-    "doubleClickHint": "Dupli klik na Äeliju za izmenu",
+    "doubleClickHint": "Dupli klik na ćeliju za izmenu",
     "transferredPoints": "Preneti poeni",
-    "saving": "Äuvanje...",
-    "unhideAll": "PrikaÅ¾i sve ({{count}})",
+    "saving": "Čuvanje...",
+    "unhideAll": "Prikaži sve ({{count}})",
     "importStudents": "Uvoz",
     "addCol": "Kolona"
   },
@@ -75,24 +75,24 @@
     "rename": "Preimenuj",
     "edit": "Izmeni kolonu",
     "hide": "Sakrij kolonu",
-    "delete": "ObriÅ¡i kolonu"
+    "delete": "Obriši kolonu"
   },
-  "lock": "ZakljuÄaj",
-  "unlock": "OtkljuÄaj",
-  "lockedBanner": "Tabela je zakljuÄana â izmene nisu dozvoljene.",
+  "lock": "Zaključaj",
+  "unlock": "Otključaj",
+  "lockedBanner": "Tabela je zaključana — izmene nisu dozvoljene.",
   "filter": {
     "title": "Filter tabele",
-    "subtitle": "Sastavite numeriÄke uslove i pregledajte odgovarajuÄe redove",
-    "helper": "Prvo dodajte uslov, pa ukljuÄite prikaz samo filtriranih redova.",
-    "empty": "Dodajte prvi uslov da biste izdvojili studente po vrednostima iz numeriÄkih kolona.",
+    "subtitle": "Sastavite numeričke uslove i pregledajte odgovarajuće redove",
+    "helper": "Prvo dodajte uslov, pa uključite prikaz samo filtriranih redova.",
+    "empty": "Dodajte prvi uslov da biste izdvojili studente po vrednostima iz numeričkih kolona.",
     "addCondition": "Dodaj uslov",
     "columnLabel": "Kolona",
     "operatorLabel": "Operator",
     "valueLabel": "Vrednost",
     "operators": {
-      "gt": "veÄe od (>)",
+      "gt": "veće od (>)",
       "lt": "manje od (<)",
-      "gte": "veÄe ili jednako (>=)",
+      "gte": "veće ili jednako (>=)",
       "lte": "manje ili jednako (<=)",
       "eq": "jednako (=)",
       "neq": "nije jednako (!=)"
@@ -103,41 +103,41 @@
     "logicOrHint": "Dovoljan je bilo koji od uslova.",
     "matchCount": "Rezultat: {{count}} studenata",
     "matchCountZero": "Nema studenata koji zadovoljavaju uslov",
-    "showInTable": "PrikaÅ¾i u tabeli",
+    "showInTable": "Prikaži u tabeli",
     "reset": "Resetuj",
     "activeModeBanner": "Filter aktivan â prikazani su samo filtrirani redovi (read-only)"
   },
   "toasts": {
     "columnDeleted": "Kolona obrisana.",
-    "columnUpdated": "Kolona aÅ¾urirana.",
+    "columnUpdated": "Kolona ažurirana.",
     "xlsxCreated": "Excel fajl kreiran.",
     "xlsxError": "Proverite vezu sa Tapiz Excel API servisom.",
     "pdfCreated": "PDF fajl kreiran.",
     "pdfError": "Proverite vezu sa Tapiz PDF API servisom.",
-    "locked": "Tabela zakljuÄana.",
-    "unlocked": "Tabela otkljuÄana.",
-    "lockError": "GreÅ¡ka pri zakljuÄavanju tabele.",
-    "lockedAction": "Tabela je zakljuÄana. OtkljuÄajte je da biste pravili izmene.",
-    "actionFailed": "Akcija nije uspela. PokuÅ¡ajte ponovo."
+    "locked": "Tabela zaključana.",
+    "unlocked": "Tabela otključana.",
+    "lockError": "Greška pri zaključavanju tabele.",
+    "lockedAction": "Tabela je zaključana. Otključajte je da biste pravili izmene.",
+    "actionFailed": "Akcija nije uspela. Pokušajte ponovo."
   },
   "confirm": {
     "deleteColTitle": "Brisanje kolone",
     "deleteColDesc": "Ova akcija je trajna.",
     "deleteRowTitle": "Brisanje reda",
-    "deleteRowDesc": "BiÄe obrisan red i sve vrednosti.",
-    "deleteSheetTitle": "ObriÅ¡i tabelu",
-    "deleteSheetDesc": "BiÄe obrisana cela tabela. Ova akcija je trajna."
+    "deleteRowDesc": "Biće obrisan red i sve vrednosti.",
+    "deleteSheetTitle": "Obriši tabelu",
+    "deleteSheetDesc": "Biće obrisana cela tabela. Ova akcija je trajna."
   },
   "transfer": {
     "title": "Prenos poena",
     "subtitle": "Kopiranje poena iz prethodne akademske godine",
-    "done": "Prenos zavrÅ¡en",
-    "transferredCount": "Preneto <bold>{{count}}</bold> vrednosti Äelija",
+    "done": "Prenos završen",
+    "transferredCount": "Preneto <bold>{{count}}</bold> vrednosti ćelija",
     "doneBtn": "Gotovo",
     "sourceLabel": "Izvorna tabela",
     "selectSource": "â Odaberi â",
     "mappingLabel": "Mapiranje kolona",
-    "noNumericCols": "Nema numeriÄkih kolona.",
+    "noNumericCols": "Nema numeričkih kolona.",
     "skipCol": "â Ne prenosi â",
     "btnLoading": "Prenos...",
     "btnLabel": "Prenos poena",
@@ -146,8 +146,8 @@
     "backBtn": "Nazad",
     "studentsLabel": "Studenti",
     "alreadyHasPoints": "Ima poene",
-    "selectAll": "OznaÄi sve",
-    "deselectAll": "PoniÅ¡ti sve",
+    "selectAll": "Označi sve",
+    "deselectAll": "Poništi sve",
     "noStudents": "Nema studenata koji postoje u obe tabele."
   },
   "modal": {
@@ -161,9 +161,9 @@
   },
   "diff": {
     "title": "Uporedni prikaz izmena",
-    "subtitle": "Promene izmeÄu verzija tabele",
+    "subtitle": "Promene između verzija tabele",
     "noChanges": "Nema razlika",
-    "identicalContent": "Obe verzije imaju identiÄan sadrÅ¾aj",
+    "identicalContent": "Obe verzije imaju identičan sadržaj",
     "badgeCells": "izmena poena",
     "badgeRowAdded": "novih studenata",
     "badgeRowRemoved": "uklonjenih studenata",
@@ -187,16 +187,16 @@
     "colActions": "Akcije",
     "baseLabel": "Osnova",
     "noVersions": "Nema verzija na ovoj stranici",
-    "compareBase": "Postavi kao osnovu za poreÄenje",
-    "cancelCompareBase": "OtkaÅ¾i odabir osnove",
+    "compareBase": "Postavi kao osnovu za poređenje",
+    "cancelCompareBase": "Otkaži odabir osnove",
     "compareWith": "Uporedi sa ovom verzijom",
     "vsCurrentTitle": "Uporedi sa trenutnom tabelom",
     "restoreTitle": "Vrati",
-    "deleteTitle": "ObriÅ¡i"
+    "deleteTitle": "Obriši"
   },
   "autoVersion": {
-    "title": "Automatsko Äuvanje verzija",
-    "desc": "Verzije se automatski kreiraju nakon izmena u tabeli (interval grupiranja: 5 minuta). Äuva se poslednjih 30 verzija."
+    "title": "Automatsko čuvanje verzija",
+    "desc": "Verzije se automatski kreiraju nakon izmena u tabeli (interval grupiranja: 5 minuta). Čuva se poslednjih 30 verzija."
   },
   "colModal": {
     "addTitle": "Dodavanje kolone",
@@ -212,12 +212,12 @@
     "passThresholdPlaceholder": "npr. 11",
     "passThresholdHint": "Ako je prazno, koristi se 51% maks. poena ({{value}}).",
     "confirmBtn": "Potvrdi",
-    "cancelBtn": "OtkaÅ¾i",
+    "cancelBtn": "Otkaži",
     "addBtn": "Dodaj"
   },
   "formula": {
     "label": "Formula",
-    "clickColumnHint": "Klikni kolonu da je dodaÅ¡ u formulu:",
+    "clickColumnHint": "Klikni kolonu da je dodaš u formulu:",
     "insertColumnTitle": "Umetni col{{id}} ({{name}})",
     "operatorsLabel": "Operatori:",
     "placeholder": "npr. col7 + col8 ili IF(col7<>\"\", col7, \"\")",
@@ -229,7 +229,7 @@
   },
   "exportDialog": {
     "title": "Izvoz u PDF",
-    "description": "Odaberite kolone koje Å¾elite da ukljuÄite u PDF.",
+    "description": "Odaberite kolone koje želite da uključite u PDF.",
     "titleLabel": "Naslov",
     "titlePlaceholder": "Naslov dokumenta",
     "selectAll": "Sve kolone",
@@ -239,10 +239,10 @@
     "openButton": "Uvoz poena iz CSV-a",
     "title": "Uvoz poena iz CSV-a",
     "subtitle": "Otpremite CSV, pregledajte proverene redove, pa potvrdite",
-    "formatHint": "CSV mora imati red zaglavlja sa kolonama: indexNumber, value (bilo kojim redosledom, bez razlike u veliÄini slova). Studenti se povezuju po broju indeksa.",
+    "formatHint": "CSV mora imati red zaglavlja sa kolonama: indexNumber, value (bilo kojim redosledom, bez razlike u veličini slova). Studenti se povezuju po broju indeksa.",
     "columnLabel": "Ciljna kolona",
     "targetColumn": "Ciljna kolona: {{name}}",
-    "noColumns": "Ova tabela nema numeriÄke kolone za uvoz.",
+    "noColumns": "Ova tabela nema numeričke kolone za uvoz.",
     "chooseFile": "Odaberite CSV fajl",
     "noFile": "Nije odabran fajl",
     "preview": "Pregled",
@@ -253,46 +253,46 @@
       "column": "Kolona: {{name}}",
       "total": "Ukupno: {{count}}",
       "ok": "Ispravno: {{count}}",
-      "errors": "GreÅ¡ke: {{count}}"
+      "errors": "Greške: {{count}}"
     },
     "table": {
       "row": "Red",
       "indexNumber": "Broj indeksa",
       "value": "Vrednost",
-      "error": "GreÅ¡ka",
+      "error": "Greška",
       "empty": "Nema redova"
     },
     "errorCodes": {
       "MISSING_IDENTIFIER": "Nedostaje identifikator studenta",
       "DUPLICATE_IN_FILE": "Duplikat studenta u fajlu",
-      "STUDENT_NOT_FOUND": "Student nije pronaÄen ili nije upisan",
+      "STUDENT_NOT_FOUND": "Student nije pronađen ili nije upisan",
       "VALUE_REQUIRED": "Vrednost je obavezna",
       "VALUE_NOT_A_NUMBER": "Vrednost mora biti broj",
-      "VALUE_NEGATIVE": "Vrednost ne moÅ¾e biti negativna",
+      "VALUE_NEGATIVE": "Vrednost ne može biti negativna",
       "VALUE_EXCEEDS_MAX": "Vrednost prelazi maksimum ({{max}})",
-      "STUDENT_UNRESOLVED": "Student nije razreÅ¡en",
-      "ROW_NOT_FOUND": "Red nije pronaÄen"
+      "STUDENT_UNRESOLVED": "Student nije razrešen",
+      "ROW_NOT_FOUND": "Red nije pronađen"
     },
     "result": {
       "applied": "Primenjeno: {{count}}",
-      "skipped": "PreskoÄeno: {{count}}"
+      "skipped": "Preskočeno: {{count}}"
     },
     "toasts": {
       "committed": "Uvezeno {{applied}} poena."
     },
     "errors": {
-      "sheetLocked": "Tabela je zakljuÄana. OtkljuÄajte je pre uvoza poena.",
+      "sheetLocked": "Tabela je zaključana. Otključajte je pre uvoza poena.",
       "generic": "Uvoz poena nije uspeo."
     }
   },
   "stats": {
-    "noNumericCols": "Nema numeriÄkih kolona za statistiku.",
+    "noNumericCols": "Nema numeričkih kolona za statistiku.",
     "maxPoints": "Maksimalan broj poena",
-    "noMax": "Bez ograniÄenja",
+    "noMax": "Bez ograničenja",
     "avg": "Prosek",
     "max": "Maks",
     "min": "Min",
-    "passed": "ProÅ¡lo â¥{{threshold}}",
+    "passed": "Prošlo ≥{{threshold}}",
     "distribution": "Distribucija",
     "range0": "0â25%",
     "range1": "25â50%",

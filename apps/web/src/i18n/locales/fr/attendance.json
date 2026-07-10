@@ -188,7 +188,7 @@
   },
   "scanStudents": {
     "page": {
-      "title": "Scanner les étudiants",
+      "title": "Scanner le QR",
       "subtitle": "Scannez les codes QR personnels des étudiants pour enregistrer les présences",
       "info": "Choisissez la matière et la séance, puis scannez le code \"Mon QR\" de chaque étudiant avec la caméra. La présence est enregistrée immédiatement — les étudiants déjà enregistrés sont signalés comme doublons.",
       "sessionLabel": "Séance",

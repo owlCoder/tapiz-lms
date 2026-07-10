@@ -17,6 +17,7 @@
     "empty": "No documents yet."
   },
   "emptySelection": "Select a document to edit.",
+  "emptySelectionHint": "The selected document’s content appears here.",
   "loading": "Loading...",
   "notFound": "Document not found.",
   "titlePlaceholder": "Document title",

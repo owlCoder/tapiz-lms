@@ -42,7 +42,7 @@ export function RegisterSidePanel({ step, stepsCount, appVersion }: RegisterSide
 
         <p className="mb-8 max-w-95 text-[13px] leading-[1.6] text-txt-2">{t("register.subheadline", { steps: stepsCount - 1 })}</p>
 
-        <div className="auth-card flex max-w-100 flex-col">
+        <div className="auth-card flex max-w-100 flex-col gap-1 p-2">
           {Array.from({ length: stepsCount }).map((_, i) => {
             const done = i < step;
             const current = i === step;
@@ -50,23 +50,21 @@ export function RegisterSidePanel({ step, stepsCount, appVersion }: RegisterSide
             return (
               <div
                 key={i}
-                className={`grid grid-cols-[40px_1fr] items-center ${i < stepsCount - 1 ? "border-b border-border" : ""} ${current ? "bg-ink-300" : "bg-transparent"} ${
-                  current
-                    ? "border-l-[3px] border-l-primary-300"
-                    : done
-                      ? "border-l-[3px] border-l-signal-400"
-                      : "border-l-[3px] border-l-transparent"
-                }`}
+                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${current ? "bg-primary-300/10" : "bg-transparent"}`}
               >
                 <div
-                  className={`grid h-10 w-10 place-items-center border-r border-border text-[12px] ${
-                    done ? "text-signal-400" : current ? "text-primary-300" : "text-txt-4"
+                  className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-semibold transition-colors ${
+                    current
+                      ? "bg-primary-300 text-white"
+                      : done
+                        ? "bg-primary-300/15 text-primary-300"
+                        : "border border-border text-txt-4"
                   }`}
                 >
-                  {done ? <Check size={14} /> : pad(i + 1)}
+                  {done ? <Check size={13} /> : pad(i + 1)}
                 </div>
 
-                <div className="px-3.5 py-2.5">
+                <div className="min-w-0">
                   <div className={`text-xs ${current ? "font-semibold text-txt-1" : done ? "font-semibold text-txt-2" : "font-normal text-txt-3"}`}>
                     {stepTitles[i]}
                   </div>

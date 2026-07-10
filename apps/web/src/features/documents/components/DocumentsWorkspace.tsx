@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
+import { Skeleton } from "@tapizlabs/ui";
 import type { Subject } from "../../../shared/models/Subject";
 import { useSharedUnseenCount } from "../hooks/useSharedBadge";
 import { DocumentsTabs } from "./DocumentsTabs";
@@ -97,9 +98,21 @@ export function DocumentsWorkspace({ subjects }: Props) {
         <aside className="w-92 shrink-0 flex flex-col min-h-0 overflow-hidden rounded-lg border border-border bg-ink-300">
           <div className="flex-1 min-h-0 overflow-y-auto px-2 py-3">
             {wm.isLoading && wm.sections.length === 0 ? (
-              <p className="text-xs px-2 py-4" style={{ color: "var(--color-txt-4)" }}>{t("loading")}</p>
+              <div className="flex flex-col gap-2 px-2 py-3">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="flex items-center gap-2 px-2 py-1.5">
+                    <Skeleton className="h-4 w-4 rounded-md" />
+                    <Skeleton className={`h-3 ${i % 3 === 0 ? "w-3/5" : i % 3 === 1 ? "w-4/5" : "w-2/4"}`} />
+                  </div>
+                ))}
+              </div>
             ) : wm.sections.length === 0 ? (
-              <p className="text-xs px-2 py-4" style={{ color: "var(--color-txt-4)" }}>{t("tree.empty")}</p>
+              <div className="flex h-full flex-col items-center justify-center gap-3 px-4 py-10 text-center">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary-300/15 bg-tint-lavender text-primary-300">
+                  <Icon.FileText size={18} />
+                </span>
+                <p className="text-xs text-txt-4">{t("tree.empty")}</p>
+              </div>
             ) : (
               <div className="flex flex-col gap-3">
                 {sectionsByYear.map(({ year, entries }) => (
@@ -212,11 +225,12 @@ export function DocumentsWorkspace({ subjects }: Props) {
           {wm.selectedId ? (
             <DocumentEditor key={wm.selectedId} documentId={wm.selectedId} />
           ) : (
-            <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border-hi text-sm text-txt-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-tint-lavender text-primary-300">
+            <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-border-hi bg-ink-300/40 px-6 text-center">
+              <span className="mb-2.5 flex h-12 w-12 items-center justify-center rounded-xl border border-primary-300/15 bg-tint-lavender text-primary-300">
                 <Icon.FileText size={20} />
               </span>
-              {t("emptySelection")}
+              <p className="text-sm font-medium text-txt-2">{t("emptySelection")}</p>
+              <p className="text-xs text-txt-4">{t("emptySelectionHint")}</p>
             </div>
           )}
         </section>
