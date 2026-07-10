@@ -287,5 +287,16 @@
     "placeholder": "pl. col7 + col8 vagy IF(col7<>\"\", col7, \"\")",
     "syntaxExamples": "Szintaxis példák ?",
     "validFormula": "A képlet érvényes"
+  },
+  "importStudentsPanel": {
+    "title": "Hallgatók importálása",
+    "subtitle": "A táblázat szinkronizálása a felvett hallgatókkal",
+    "intro": "A megerősítéssel a tárgyra jelenleg felvett összes hallgató bekerül a táblázatba:",
+    "bulletAdd": "A táblázatban még nem szereplő hallgatók új sorként kerülnek hozzáadásra.",
+    "bulletUpdate": "A meglévő sorokban frissülnek a hallgatói adatok (név, indexszám).",
+    "bulletKeep": "A már beírt pontok nem változnak, és egyetlen sor sem törlődik.",
+    "note": "A művelet biztonságos — többször is futtatható duplikáció nélkül.",
+    "confirm": "Importálás megerősítése",
+    "cancel": "Mégse"
   }
 }

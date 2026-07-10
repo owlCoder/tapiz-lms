@@ -49,7 +49,7 @@ export function QuestionBankRow({
     return (
       <div className="rounded-lg border border-border-hi bg-ink-300 px-4 py-3 transition-colors">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender">
             <span className="text-xs font-semibold text-primary-300">
               B{String(index).padStart(2, "0")}
             </span>
@@ -81,7 +81,7 @@ export function QuestionBankRow({
   return (
     <div className="rounded-lg group border border-border-hi bg-ink-300 px-4 py-3 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender">
           <span className="text-xs font-semibold text-primary-300">
             B{String(index).padStart(2, "0")}
           </span>
@@ -91,10 +91,13 @@ export function QuestionBankRow({
           <button className="min-w-0 text-left" onClick={() => onOpen(bank.id)}>
             <span className="block truncate text-base font-semibold text-txt-1 group-hover:text-primary-300">{bank.name}</span>
           </button>
-          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-txt-4">
-            <span>{t("banks.questions_other", { count: bank.questionCount })}</span>
-            <span className="text-border-hi">•</span>
-            <span>{bank.questionCount === 0 ? t("banks.noQuestionsEmpty") : t("banks.viewQuestions")}</span>
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+            <span className="rounded-full border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
+              {t("banks.questions_other", { count: bank.questionCount })}
+            </span>
+            <span className="rounded-full border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
+              {bank.questionCount === 0 ? t("banks.noQuestionsEmpty") : t("banks.viewQuestions")}
+            </span>
           </div>
         </div>
 

@@ -363,3 +363,14 @@ html.dark textarea[class*="bg-white"] {
 html {
   scroll-behavior: smooth;
 }
+
+/* Standard form label for side panels/modals (className="label").
+   Matches the dominant hand-written convention: text-xs font-medium text-txt-2 mb-1. */
+.label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--color-txt-2);
+}

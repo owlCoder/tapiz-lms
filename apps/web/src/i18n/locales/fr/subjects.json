@@ -303,7 +303,7 @@
   },
   "detailPanel": {
     "tabStudents": "Étudiants",
-    "tabAssistants": "Assistants",
+    "tabAssistants": "Personnel enseignant",
     "selectSubject": "Sélectionnez une matière pour plus de détails",
     "selectInactive": "Sélectionnez une matière inactive pour plus de détails",
     "inactiveMsgBefore": "La matière",
@@ -340,19 +340,19 @@
     "activateTooltip": "Activer la matière"
   },
   "assistants": {
-    "title": "Assistants de la matière",
+    "title": "Personnel enseignant de la matière",
     "addLabel": "Ajouter un collaborateur (e-mail)",
-    "addHint": "Les assistants ajoutés peuvent gérer les présences et les séances, mais ne peuvent pas ajouter ou supprimer d'autres assistants.",
+    "addHint": "Le personnel ajouté peut gérer les présences et les séances, mais ne peut pas ajouter ou supprimer d'autres membres.",
     "searchPlaceholder": "Rechercher par nom ou e-mail...",
     "selectHint": "Sélectionnez dans la liste ou appuyez sur Entrée pour ajouter.",
     "owner": "Propriétaire",
-    "coAssistant": "Co-assistant",
+    "coAssistant": "Collaborateur",
     "remove": "Retirer",
-    "toastAdded": "Assistant ajouté",
-    "toastNotFound": "Aucun assistant trouvé avec cet e-mail",
+    "toastAdded": "Membre ajouté",
+    "toastNotFound": "Aucun utilisateur trouvé avec cet e-mail",
     "toastAddError": "Erreur lors de l'ajout de l'assistant",
     "toastRemoveError": "Erreur lors du retrait de l'assistant",
-    "toastRemoved": "Assistant retiré"
+    "toastRemoved": "Membre retiré"
   },
   "materialsPage": {
     "title": "Documents",

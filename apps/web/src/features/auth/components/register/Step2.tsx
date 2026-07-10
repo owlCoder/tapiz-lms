@@ -15,9 +15,9 @@ export function Step2({ form, set, showPw, setShowPw, showConfirm, setShowConfir
       <div>
         <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("resetPassword.newPassword")}</label>
         <div className="relative">
-          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-3 pointer-events-none"><Lock /></span>
+          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-3 pointer-events-none [&>svg]:size-4"><Lock /></span>
           <input type={showPw ? "text" : "password"} className="input-field pl-10 pr-10" placeholder={t("resetPassword.minChars", "Min. 8 characters")} value={form.password} onChange={e => set("password", e.target.value)} autoFocus autoComplete="new-password" />
-          <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-3 hover:text-txt-2 transition-colors" tabIndex={-1}>
+          <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-3 hover:text-txt-2 transition-colors [&>svg]:size-4" tabIndex={-1}>
             {showPw ? <EyeOff /> : <Eye />}
           </button>
         </div>
@@ -35,11 +35,11 @@ export function Step2({ form, set, showPw, setShowPw, showConfirm, setShowConfir
       <div>
         <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("resetPassword.confirmPassword")}</label>
         <div className="relative">
-          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-3 pointer-events-none"><Lock /></span>
+          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-3 pointer-events-none [&>svg]:size-4"><Lock /></span>
           <input type={showConfirm ? "text" : "password"}
             className={`input-field pl-10 pr-10 transition-colors ${form.confirmPassword && form.password !== form.confirmPassword ? "border-red-300" : form.confirmPassword && form.password === form.confirmPassword ? "border-emerald-400" : ""}`}
             placeholder={t("register.fields.repeatPassword", "Repeat password")} value={form.confirmPassword} onChange={e => set("confirmPassword", e.target.value)} autoComplete="new-password" />
-          <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-3 hover:text-txt-2 transition-colors" tabIndex={-1}>
+          <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-3 hover:text-txt-2 transition-colors [&>svg]:size-4" tabIndex={-1}>
             {showConfirm ? <EyeOff /> : <Eye />}
           </button>
         </div>

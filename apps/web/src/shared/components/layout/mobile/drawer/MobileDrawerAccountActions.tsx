@@ -26,7 +26,7 @@ function ActionButton({ label, icon, onClick, warn = false }: ActionButtonProps)
   return (
     <button
       onClick={onClick}
-      className={`flex flex-col items-center gap-2 border p-3 transition-all active:scale-95 ${
+      className={`flex flex-col items-center gap-2 rounded-xl border p-3 transition-all active:scale-95 ${
         warn
           ? "border-warn/30 bg-warn/10 text-warn hover:bg-warn/20"
           : "border-border bg-ink-200 text-txt-2 hover:bg-ink-300"

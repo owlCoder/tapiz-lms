@@ -1,10 +1,17 @@
 import { Suspense } from "react";
+import { useTranslation } from "react-i18next";
 import { AppRoutes, MaintenanceGate } from "./app/routing";
 import { DevEnvironmentBadge } from "./app/DevEnvironmentBadge";
-import { ErrorBoundary } from "@tapizlabs/ui";
+import { ErrorBoundary, setConfirmDialogDefaults } from "@tapizlabs/ui";
 import { LanguagePickerModal } from "./shared/components/ui/LanguagePickerModal";
 
 export default function App() {
+  // Keep ConfirmDialog's fallback labels in sync with the active language.
+  const { t } = useTranslation("common");
+  setConfirmDialogDefaults({
+    confirmLabel: t("common.confirm"),
+    cancelLabel: t("common.cancel"),
+  });
   return (
     <ErrorBoundary>
       <Suspense fallback={null}>

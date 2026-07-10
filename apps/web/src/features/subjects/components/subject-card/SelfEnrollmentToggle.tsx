@@ -15,7 +15,7 @@ export function SelfEnrollmentToggle({
     <Tooltip text={subject.allowSelfEnrollment ? t("card.selfEnrollOn") : t("card.selfEnrollOff")}>
       <button
         onClick={() => onToggle(!subject.allowSelfEnrollment)}
-        className={`flex cursor-pointer items-center gap-1.25 px-2 py-1 text-[11px] font-semibold transition-all ${
+        className={`flex cursor-pointer items-center gap-1.25 rounded-full px-2 py-1 text-[11px] font-semibold transition-all ${
           subject.allowSelfEnrollment
             ? "border border-good/35 bg-good/8 text-good"
             : "border border-border-hi bg-transparent text-txt-3"
@@ -29,7 +29,7 @@ export function SelfEnrollmentToggle({
           <line x1="22" y1="11" x2="16" y2="11" />
         </svg>
         <span className="hidden md:inline">{t("card.enroll")}</span>
-        <span className={`hidden size-1.25 shrink-0 md:block ${subject.allowSelfEnrollment ? "bg-good" : "bg-border-hi"}`} />
+        <span className={`hidden size-1.25 shrink-0 rounded-full md:block ${subject.allowSelfEnrollment ? "bg-good" : "bg-border-hi"}`} />
       </button>
     </Tooltip>
   );

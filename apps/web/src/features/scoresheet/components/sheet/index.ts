@@ -6,6 +6,7 @@ export { ColHeader } from "./SheetColumnHeader";
 export { SheetContent } from "./SheetContent";
 export type { SheetContentProps } from "./SheetContent";
 export { SheetFilterPanel } from "./SheetFilterPanel";
+export { ImportStudentsConfirmPanel } from "./ImportStudentsConfirmPanel";
 export { SheetList } from "./SheetList";
 export { SheetLockedBanner } from "./SheetLockedBanner";
 export { SheetModalsRenderer } from "./SheetModalsRenderer";

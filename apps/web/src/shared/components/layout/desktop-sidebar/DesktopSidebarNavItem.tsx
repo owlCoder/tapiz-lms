@@ -10,19 +10,13 @@ interface DesktopSidebarNavItemProps {
 }
 
 const itemClassName = (active: boolean, collapsed: boolean, locked: boolean) =>
-  `flex items-center gap-2.5 py-2.5 text-[13px] no-underline transition-[background,color] duration-100 border-l-2 ${
+  `mx-2 flex items-center gap-2.5 rounded-md py-2 text-[13px] no-underline transition-[background,color] duration-100 ${
     active
-      ? "border-l-primary-300 bg-ink-300 font-semibold text-txt-1"
+      ? "bg-primary-300/12 font-semibold text-txt-1"
       : locked
-        ? "border-l-transparent font-medium text-txt-4 opacity-70 hover:bg-ink-300 hover:text-txt-2"
-        : "border-l-transparent font-medium text-txt-2 hover:bg-ink-300 hover:text-txt-1"
-  } ${
-    collapsed
-      ? "justify-center px-0"
-      : active
-        ? "pl-3 pr-3.5"
-        : "px-3.5"
-  }`;
+        ? "font-medium text-txt-4 opacity-70 hover:bg-ink-300 hover:text-txt-2"
+        : "font-medium text-txt-2 hover:bg-ink-300 hover:text-txt-1"
+  } ${collapsed ? "justify-center px-0" : "px-2.5"}`;
 
 export function DesktopSidebarNavItem({ item, collapsed, active }: DesktopSidebarNavItemProps) {
   const { hasFeature } = usePlan();
@@ -43,7 +37,7 @@ export function DesktopSidebarNavItem({ item, collapsed, active }: DesktopSideba
           <Lock size={12} />
         </span>
       )}
-      {!collapsed && active && !locked && <span className="ml-auto h-1.25 w-1.25 shrink-0 bg-signal-400" />}
+      {!collapsed && active && !locked && <span className="ml-auto h-1.25 w-1.25 shrink-0 rounded-full bg-primary-300" />}
     </>
   );
 

@@ -101,7 +101,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
             <div className="login-fade-step step-1">
               <p className="pb-1">{t("forgotPassword.emailLabel")}</p>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-4 pointer-events-none">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-4 pointer-events-none [&>svg]:size-4">
                   <Mail />
                 </span>
                 <input
@@ -117,7 +117,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
             <div className="login-fade-step step-2">
               <p className="pb-1">{t("login.passwordLabel", "Lozinka")}</p>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-4 pointer-events-none">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-4 pointer-events-none [&>svg]:size-4">
                   <Lock />
                 </span>
                 <input
@@ -130,7 +130,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
                 <button
                   type="button"
                   onClick={() => setShowPw((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2 transition-colors [&>svg]:size-4"
                   tabIndex={-1}
                 >
                   {showPw ? <EyeOff /> : <Eye />}

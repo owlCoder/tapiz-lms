@@ -61,7 +61,7 @@ export function MobileDrawerSheet({
     <div className="fixed inset-0 z-80 border-t border-primary-100 sm:hidden" onClick={onClose}>
       <div className="absolute inset-0 backdrop-blur-lg transition-all" />
       <div
-        className="mobile-drawer-sheet absolute bottom-0 left-0 right-0 flex max-h-[85vh] flex-col border-t border-border bg-ink-100 pb-safe shadow-2xl backdrop-blur-xl animate-[slide-up_0.25s_cubic-bezier(0.2,0.9,0.4,1.1)]"
+        className="mobile-drawer-sheet absolute bottom-0 left-0 right-0 flex max-h-[85vh] flex-col rounded-t-2xl border-t border-border bg-ink-100 pb-safe shadow-2xl backdrop-blur-xl animate-[slide-up_0.25s_cubic-bezier(0.2,0.9,0.4,1.1)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="overflow-y-auto py-2">

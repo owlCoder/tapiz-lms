@@ -2,7 +2,7 @@ import type { AttendanceBarProps } from "./types";
 
 function resolveBarColor(percent: number) {
   if (percent === 0) return "var(--color-warn)";
-  if (percent < 25) return "rgba(255,180,80,0.9)";
+  if (percent < 25) return "var(--color-signal-400)";
   return "var(--color-good)";
 }
 

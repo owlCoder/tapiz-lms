@@ -46,7 +46,7 @@ export function AbsenceStatsBar({ totalEnrolled, noShowCount, totalSessions, fil
       label: t("absences.kpiSessions"),
       value: totalSessions,
       sub: undefined,
-      color: "text-sky-600",
+      color: "text-primary-300",
       icon: <span className="text-sm">#</span>,
       iconClass: "text-primary-300",
     },
@@ -60,7 +60,7 @@ export function AbsenceStatsBar({ totalEnrolled, noShowCount, totalSessions, fil
           className="card card-hover flex items-start gap-4 py-5 [animation:var(--animate-count-up)]"
           style={{ animationDelay: `${index * 80}ms` }}
         >
-          <div className={`grid h-10 w-10 shrink-0 place-items-center border border-border-hi bg-ink-300 ${card.iconClass}`}>
+          <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-md border border-border-hi bg-ink-300 ${card.iconClass}`}>
             {card.icon}
           </div>
           <div className="min-w-0">

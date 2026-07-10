@@ -96,7 +96,7 @@ export default function ResetPasswordPage() {
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "150ms" }}>
                   <p className="pb-1">{t("resetPassword.newPassword")}</p>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none [&>svg]:size-4">
                       <Lock />
                     </span>
                     <input
@@ -109,7 +109,7 @@ export default function ResetPasswordPage() {
                     <button
                       type="button"
                       onClick={() => setShowNew((v) => !v)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2 transition-colors"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2 transition-colors [&>svg]:size-4"
                       tabIndex={-1}
                     >
                       {showNew ? <EyeOff /> : <Eye />}
@@ -121,7 +121,7 @@ export default function ResetPasswordPage() {
                 <div style={{ animation: "var(--animate-fade-in-up)", animationDelay: "220ms" }}>
                   <p className="pb-1">{t("resetPassword.confirmPassword")}</p>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none [&>svg]:size-4">
                       <Lock />
                     </span>
                     <input
@@ -134,7 +134,7 @@ export default function ResetPasswordPage() {
                     <button
                       type="button"
                       onClick={() => setShowConfirm((v) => !v)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2 transition-colors"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2 transition-colors [&>svg]:size-4"
                       tabIndex={-1}
                     >
                       {showConfirm ? <EyeOff /> : <Eye />}

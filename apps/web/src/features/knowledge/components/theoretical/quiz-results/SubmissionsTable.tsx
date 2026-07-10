@@ -84,7 +84,7 @@ export function SubmissionsTable({
                 )}
               </span>
               <span className="truncate font-semibold text-txt-1">{group.studentName}</span>
-              <span className="inline-flex w-fit whitespace-nowrap border border-primary-300/25 bg-primary-300/10 px-1.5 py-0.5 text-[11px] font-bold text-primary-300">
+              <span className="inline-flex w-fit whitespace-nowrap rounded-full border border-primary-300/25 bg-primary-300/10 px-1.5 py-0.5 text-[11px] font-bold text-primary-300">
                 {group.indexLabel}
               </span>
               <span className="text-txt-1">{points}</span>
@@ -112,7 +112,7 @@ export function SubmissionsTable({
                 </span>
                 {reviewButton}
               </div>
-              <span className="inline-flex w-fit whitespace-nowrap border border-primary-300/25 bg-primary-300/10 px-1.5 py-0.5 text-[11px] font-bold text-primary-300">
+              <span className="inline-flex w-fit whitespace-nowrap rounded-full border border-primary-300/25 bg-primary-300/10 px-1.5 py-0.5 text-[11px] font-bold text-primary-300">
                 {group.indexLabel}
               </span>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]">

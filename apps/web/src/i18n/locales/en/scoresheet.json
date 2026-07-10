@@ -60,6 +60,17 @@
     "importStudents": "Import",
     "addCol": "Column"
   },
+  "importStudentsPanel": {
+    "title": "Import students",
+    "subtitle": "Sync the sheet with enrolled students",
+    "intro": "Confirming imports all students currently enrolled in the subject into the sheet:",
+    "bulletAdd": "Students not yet in the sheet will be added as new rows.",
+    "bulletUpdate": "Existing rows will get updated student info (first name, last name, index number).",
+    "bulletKeep": "Points already entered are not changed and no rows are deleted.",
+    "note": "This action is safe — it can be run multiple times without duplicates.",
+    "confirm": "Confirm import",
+    "cancel": "Cancel"
+  },
   "colMenu": {
     "rename": "Rename",
     "edit": "Edit column",
@@ -94,7 +105,7 @@
     "matchCountZero": "No students match the condition",
     "showInTable": "Show in table",
     "reset": "Reset",
-    "activeModeBanner": "Filter active — only filtered rows are shown (read-only)"
+    "activeModeBanner": "Filter active â only filtered rows are shown (read-only)"
   },
   "toasts": {
     "columnDeleted": "Column deleted.",
@@ -124,10 +135,10 @@
     "transferredCount": "Transferred <bold>{{count}}</bold> cell values",
     "doneBtn": "Done",
     "sourceLabel": "Source sheet",
-    "selectSource": "— Select —",
+    "selectSource": "â Select â",
     "mappingLabel": "Column mapping",
     "noNumericCols": "No numeric columns.",
-    "skipCol": "— Skip —",
+    "skipCol": "â Skip â",
     "btnLoading": "Transferring...",
     "btnLabel": "Transfer points",
     "cancelBtn": "Cancel",
@@ -163,7 +174,7 @@
     "colRemoved": "Column {{name}} removed",
     "rowAdded": "Added",
     "rowRemoved": "Removed",
-    "tableSummary": "Tabular diff view • {{rows}} rows, {{cols}} columns",
+    "tableSummary": "Tabular diff view â¢ {{rows}} rows, {{cols}} columns",
     "legendAdded": "Added",
     "legendRemoved": "Removed",
     "legendChanged": "Changed",
@@ -281,11 +292,11 @@
     "avg": "Avg",
     "max": "Max",
     "min": "Min",
-    "passed": "Passed ≥{{threshold}}",
+    "passed": "Passed â¥{{threshold}}",
     "distribution": "Distribution",
-    "range0": "0–25%",
-    "range1": "25–50%",
-    "range2": "50–75%",
-    "range3": "75–100%"
+    "range0": "0â25%",
+    "range1": "25â50%",
+    "range2": "50â75%",
+    "range3": "75â100%"
   }
 }

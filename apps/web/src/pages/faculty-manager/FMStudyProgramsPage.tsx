@@ -66,7 +66,7 @@ export default function FMStudyProgramsPage() {
         <InfoBanner text={t("fm.studyPrograms.info")} />
 
         {showCreate && (
-          <div className="border-2 border-primary-300/40 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
+          <div className="rounded-xl border-2 border-primary-300/40 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
             <SectionHeader num="+" title={t("fm.studyPrograms.newTitle").toUpperCase()} />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field label={t("fm.studyPrograms.fields.name")}>

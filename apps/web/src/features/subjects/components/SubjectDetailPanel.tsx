@@ -160,7 +160,7 @@ export function SubjectDetailPanel({
       ) : (
         <AssistantPanel
           subjectId={selectedSubject.id}
-          subjectName={selectedSubject.name}
+          subjectName={`${selectedSubject.name} · ${selectedSubject.academicYear}`}
           isOwner={true}
           onShowToast={onShowToast}
         />
