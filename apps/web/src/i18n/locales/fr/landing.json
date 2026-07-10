@@ -4,6 +4,7 @@
     "products": "Produits",
     "solutions": "Solutions",
     "features": "Fonctionnalités",
+    "pricing": "Tarifs",
     "faq": "FAQ",
     "login": "Se connecter",
     "dashboard": "Tableau de bord →",
@@ -63,6 +64,7 @@
     "headline": "Une plateforme complète, produit par produit.",
     "description": "Chaque produit Tapiz fonctionne de manière autonome et excelle dans une seule mission — tout en partageant la même identité, le même forfait et le même modèle de sécurité. Commencez par l'outil dont vous avez besoin aujourd'hui et évoluez à votre rythme.",
     "visit": "Visiter",
+    "hubBadge": "Produit phare",
     "products": {
       "lms": {
         "name": "Tapiz LMS",
@@ -91,6 +93,61 @@
       "sentinel": {
         "name": "Tapiz Sentinel",
         "description": "Surveillance des erreurs et alertes pour les applications en production."
+      }
+    }
+  },
+  "pricing": {
+    "badge": "tarifs",
+    "headline": "Des plans qui évoluent avec l’institution.",
+    "description": "Commencez avec un cours, étendez à une équipe, puis introduisez Tapiz comme système central pour toute la faculté sans changer le flux de travail.",
+    "footer": "Tous les forfaits incluent le chiffrement SSL, les sauvegardes automatiques et les mises à jour de sécurité prioritaires.",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "price": "Gratuit",
+        "badge": "Toujours gratuit",
+        "description": "Tout ce qu'il faut pour une matière ou pour essayer le système.",
+        "features": [
+          "Jusqu'à 2 matières",
+          "Suivi des présences par QR",
+          "Feuilles de notes",
+          "Export PDF",
+          "Protection 2FA"
+        ],
+        "cta": "Commencer"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "dès 490 EUR",
+        "period": "par an, par faculté",
+        "badge": "Le plus populaire",
+        "description": "L’espace de travail complet pour tous les assistants et enseignants d’une faculté.",
+        "features": [
+          "Matières illimitées",
+          "Publications et supports pédagogiques",
+          "Gestion des étudiants et des groupes",
+          "Quiz et évaluations des connaissances",
+          "Activités pratiques",
+          "Notifications",
+          "Export PDF",
+          "Messagerie universitaire dans Tapiz (Mail)",
+          "Support prioritaire"
+        ],
+        "cta": "Demander un devis"
+      },
+      "institution": {
+        "name": "Campus",
+        "price": "Sur devis",
+        "description": "Pour les facultés et les universités qui souhaitent une gestion centralisée.",
+        "features": [
+          "Tout du forfait Pro",
+          "Suite analytique complète et rapports avancés",
+          "Comparaison de séances et de matières",
+          "Tapiz Forms à l'échelle des départements et des équipes",
+          "Espace Tapiz Docs pour les documents institutionnels",
+          "Export CSV et rapports d'absence"
+        ],
+        "cta": "Nous contacter"
       }
     }
   },
@@ -172,7 +229,12 @@
   "cta": {
     "eyebrow": "Commencer",
     "title": "Commencez avec Tapiz dès aujourd'hui.",
-    "description": "Créez votre compte une seule fois et débloquez tout l'écosystème — enseignement, planification, collaboration et supervision, prêts en quelques minutes."
+    "description": "Créez votre compte une seule fois et débloquez tout l'écosystème — enseignement, planification, collaboration et supervision, prêts en quelques minutes.",
+    "bullets": [
+      "Offre gratuite pour commencer",
+      "Un seul compte pour tous les produits",
+      "Sans carte bancaire"
+    ]
   },
   "footer": {
     "tagline": "Un écosystème de produits connectés pour enseigner, planifier, construire et surveiller — basé sur une identité partagée.",
@@ -186,6 +248,7 @@
     "links": {
       "features": "Fonctionnalités",
       "ecosystem": "Écosystème",
+      "pricing": "Tarifs",
       "faq": "FAQ",
       "login": "Se connecter",
       "register": "S'inscrire",

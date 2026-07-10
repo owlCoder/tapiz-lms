@@ -12,8 +12,10 @@ export function FAQSection() {
 
   return (
     <section id="faq" className="lp-section lp-faq-section">
-      <div className="lp-container">
-        <SectionHeader eyebrow={t("faq.badge")} title={t("faq.headline")} description={t("faq.description")} align="center" />
+      <div className="lp-container lp-faq-columns">
+        <div className="lp-faq-intro">
+          <SectionHeader eyebrow={t("faq.badge")} title={t("faq.headline")} description={t("faq.description")} />
+        </div>
         <div className="lp-faq-layout">
           {items.map((item, index) => {
             const isOpen = index === openIndex;

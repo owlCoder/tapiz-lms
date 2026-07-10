@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Meta Tags -->
-    <title>Tapiz LMS | Tapiz Labs</title>
-    <meta name="title" content="Tapiz LMS | Tapiz Labs" />
+    <title>Tapiz — Kompletna platforma za obrazovne timove</title>
+    <meta name="title" content="Tapiz — Kompletna platforma za obrazovne timove" />
     <meta name="description" content="Tapiz LMS — sistem za upravljanje evidencijom studenata, predmetima i prisustvom na nastavi." />
-    <meta name="theme-color" content="#06080c" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="robots" content="index, follow" />
 
     <meta name="google-site-verification" content="UIMI2OJNr9VMbco_pVhgWHzdpjt4_4SvpVR4iRKSP5s" />
@@ -16,27 +16,27 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tapizlabs.com/" />
-    <meta property="og:title" content="Tapiz LMS | Tapiz Labs" />
+    <meta property="og:title" content="Tapiz — Kompletna platforma za obrazovne timove" />
     <meta property="og:description" content="Tapiz LMS — sistem za upravljanje evidencijom studenata, predmetima i prisustvom na nastavi." />
     <meta property="og:image" content="/og-image.png" />
     <meta property="og:locale" content="sr_RS" />
-    <meta property="og:site_name" content="Tapiz LMS" />
+    <meta property="og:site_name" content="Tapiz" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Tapiz LMS | Tapiz Labs" />
+    <meta name="twitter:title" content="Tapiz — Kompletna platforma za obrazovne timove" />
     <meta name="twitter:description" content="Tapiz LMS — sistem za upravljanje evidencijom studenata, predmetima i prisustvom na nastavi." />
     <meta name="twitter:image" content="/og-image.png" />
 
     <style>
       html {
-        background: #06080c;
-        color: #f1f4f9;
+        background: #ffffff;
+        color: #171321;
       }
 
-      html:not(.dark) {
-        background: #f5f7fb;
-        color: #0b1019;
+      html.dark {
+        background: #171321;
+        color: #f1f4f9;
       }
 
       body,
@@ -58,13 +58,13 @@
       (function () {
         try {
           var theme = localStorage.getItem("ev-theme");
-          if (theme !== "light") {
+          if (theme === "dark") {
             document.documentElement.classList.add("dark");
           } else {
             document.documentElement.classList.remove("dark");
           }
         } catch (_) {
-          document.documentElement.classList.add("dark");
+          document.documentElement.classList.remove("dark");
         }
       })();
     </script>

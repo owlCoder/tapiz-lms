@@ -16,7 +16,7 @@ type VTDocument = Document & {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
-    return themeSchema.catch("dark").parse(localStorage.getItem("ev-theme"));
+    return themeSchema.catch("light").parse(localStorage.getItem("ev-theme"));
   });
 
   // useLayoutEffect fires synchronously after DOM mutation but before browser paint.

@@ -4,6 +4,7 @@
     "products": "Termékek",
     "solutions": "Megoldások",
     "features": "Funkciók",
+    "pricing": "Árak",
     "faq": "Gyik",
     "login": "Bejelentkezés",
     "dashboard": "Irányítópult →",
@@ -63,6 +64,7 @@
     "headline": "Teljes platform, termékről termékre.",
     "description": "Minden Tapiz termék önállóan működik, és egyetlen feladatban nyújt kiemelkedőt — miközben közös identitást, csomagot és biztonsági modellt használnak. Kezdje azzal az eszközzel, amelyre ma szüksége van, és bővítsen a saját tempójában.",
     "visit": "Megnyitás",
+    "hubBadge": "Zászlóshajó termék",
     "products": {
       "lms": {
         "name": "Tapiz LMS",
@@ -91,6 +93,61 @@
       "sentinel": {
         "name": "Tapiz Sentinel",
         "description": "Hibafigyelés és riasztás éles alkalmazásokhoz."
+      }
+    }
+  },
+  "pricing": {
+    "badge": "árazás",
+    "headline": "Csomagok, amelyek az intézménnyel skálázódnak.",
+    "description": "Induljon egy tantárggyal, bővítse csapatra, majd vezesse be a Tapizt központi rendszerként az egész karon a munkafolyamat megváltoztatása nélkül.",
+    "footer": "Minden csomag tartalmaz SSL titkosítást, automatikus biztonsági mentéseket és prioritásos biztonsági frissítéseket.",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "price": "Ingyenes",
+        "badge": "Mindaig ingyenes",
+        "description": "Minden, ami egy tárgyhoz vagy a rendszer kipróbálásához kell.",
+        "features": [
+          "Legfeljebb 2 tárgy",
+          "QR jelenlétkövetés",
+          "Pontozólapok",
+          "PDF export",
+          "2FA védelem"
+        ],
+        "cta": "Kezdés"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "490 EUR-tól",
+        "period": "évente, karonként",
+        "badge": "Legnépszerűbb",
+        "description": "Teljes munkaterület egy kar minden asszisztense és oktatója számára.",
+        "features": [
+          "Korlátlan tárgy",
+          "Oktatási bejegyzések és anyagok",
+          "Hallgatói és csoportkezelés",
+          "Kvízek és tudásellenőrzések",
+          "Gyakorlati aktivitások",
+          "Értesítések",
+          "PDF export",
+          "Egyetemi e-mail a Tapizban (Mail)",
+          "Prioritásos támogatás"
+        ],
+        "cta": "Kérjen ajánlatot"
+      },
+      "institution": {
+        "name": "Campus",
+        "price": "Egyedi árazás",
+        "description": "Karoknak és egyetemeknek, amelyek központosított kezelést szeretnének.",
+        "features": [
+          "Minden a Pro csomagban",
+          "Teljes analitikai csomag és haladó jelentések",
+          "Alkalom- és tantárgy-összehasonlítás",
+          "Tapiz Forms tanszéki és csapatszintű használatra",
+          "Tapiz Docs munkatér intézményi anyagokhoz",
+          "CSV export és hiányzási jelentések"
+        ],
+        "cta": "Kapcsolatfelvétel"
       }
     }
   },
@@ -172,7 +229,12 @@
   "cta": {
     "eyebrow": "Kezdjük el",
     "title": "Kezdjen a Tapizzal még ma.",
-    "description": "Hozza létre fiókját egyszer, és oldja fel a teljes ökoszisztémát — oktatás, tervezés, együttműködés és monitorozás, percek alatt készen."
+    "description": "Hozza létre fiókját egyszer, és oldja fel a teljes ökoszisztémát — oktatás, tervezés, együttműködés és monitorozás, percek alatt készen.",
+    "bullets": [
+      "Ingyenes szint a kezdéshez",
+      "Egy fiók minden termékhez",
+      "Bankkártya nélkül"
+    ]
   },
   "footer": {
     "tagline": "Egy összekapcsolt termékökoszisztéma oktatáshoz, tervezéshez, építéshez és felügyelethez — egy megosztott identitásra épülve.",
@@ -186,6 +248,7 @@
     "links": {
       "features": "Funkciók",
       "ecosystem": "Ökoszisztéma",
+      "pricing": "Árak",
       "faq": "Gyik",
       "login": "Bejelentkezés",
       "register": "Regisztráció",

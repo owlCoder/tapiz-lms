@@ -43,12 +43,28 @@ Radii: `--lp-radius-sm: 4px` (buttons), `--lp-radius: 20px` (cards), `--lp-radiu
 - **Features**: **sticky stacking cards** (`position: sticky`, `top: 120px + index*20px`),
   white 16px cards with top shadow, left copy (orange icon → h3 → muted body →
   secondary button), right pastel purple→pink gradient visual.
-- **Ecosystem**: industry-style **3-col grid** — logo tile, bold underline-on-hover
-  name link with a chevron that slides right, muted description.
+- **Ecosystem**: **hub & spokes cards** — a featured full-width LMS card (pastel
+  tint-1→tint-2 gradient, purple "flagship" pill badge, 40px logo tile) above a
+  3-col grid (2-col ≤1024px, 1-col ≤640px) of bordered `--lp-surface` spoke
+  cards. Whole card is the link; every card ends with a small secondary-style
+  "Otvori" button (`.lp-eco-open`, 4px radius, bottom-aligned) that inverts to
+  an ink fill and slides its chevron on card hover.
 - **Stats band**: full-bleed `--lp-ink` section with an 18px dot grid; `--lp-ink-2`
   cards that scale 1.05 on hover and flip the big number to orange.
-- **CTA band**: full-bleed pastel gradient (`#eee7fd → #f6f3fe → #ffd4d8`), huge
-  vertical padding, ink display heading, primary + tertiary buttons.
+- **Pricing**: 3 plan cards (Starter/Pro/Campus) sourced from the shared
+  `landing:pricing.plans.*` locale block (also consumed by the in-app
+  `UpgradePlanDialog`/`PlanStatusCard` via `usePlanData` — **do not delete it
+  again**); bordered surface cards, Pro highlighted with a purple ring + soft
+  purple shadow and a floating pill badge, purple check bullets, full-width CTA
+  buttons pinned to the card bottom.
+- **FAQ**: two-column — sticky intro copy left (eyebrow/title/description),
+  right a single rounded `--lp-surface` card of accordion rows separated by
+  `--lp-border` dividers; question turns purple on hover, open state rotates a
+  purple plus-circle 45°. Collapses to one column ≤900px.
+- **CTA card**: a rounded-36px inset card (bookend of the hero) with the pastel
+  gradient (`#eee7fd → #f6f3fe → #ffd4d8`), pill eyebrow, ink display heading,
+  primary + tertiary buttons, purple check bullet row, and soft orange/purple
+  radial glows clipped inside the card corners.
 
 ## 4. Buttons
 
@@ -70,7 +86,7 @@ Radii: `--lp-radius-sm: 4px` (buttons), `--lp-radius: 20px` (cards), `--lp-radiu
 ## 6. Section order
 
 Hero (mesh card + overlapping dark cards) → Trust marquee → Features stacking cards →
-Ecosystem grid → FAQ accordion → CTA gradient band → Footer. (`StatsSection` — the dark
+Ecosystem hub & spokes → Pricing cards → FAQ accordion → CTA gradient band → Footer. (`StatsSection` — the dark
 dotted band — was removed from the page per user request; the component and its styles
 are kept for potential reuse.)
 

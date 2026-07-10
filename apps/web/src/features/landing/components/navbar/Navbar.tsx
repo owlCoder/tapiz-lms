@@ -28,6 +28,7 @@ export function Navbar() {
 
   const flatItems = [
     { label: t("navbar.features"), href: "#features" },
+    { label: t("navbar.pricing"), href: "#pricing" },
     { label: t("navbar.faq"), href: "#faq" },
   ];
 
