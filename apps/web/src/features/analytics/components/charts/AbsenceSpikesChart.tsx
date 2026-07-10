@@ -20,7 +20,7 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
   const chartRef = useRef<Chart | null>(null);
 
   useEffect(() => {
-    const primaryHex = getCssVar("--color-primary-700");
+    const primaryHex = getCssVar("--color-primary-300");
     const totalStudents = resolveTotalStudents(stats.totalStudents);
 
     if (!canvasRef.current || stats.perSession.length === 0 || totalStudents === 0) {

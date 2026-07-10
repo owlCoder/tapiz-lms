@@ -18,22 +18,22 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
   const atRisk = calcAtRiskCount(stats, subject.absenceThreshold);
 
   const isPrimary = colorTheme === "primary";
-  const accentBorderClass = isPrimary ? "border-t-primary-300" : "border-t-amber-400";
+  const accentBorderClass = isPrimary ? "border-t-primary-300" : "border-t-signal-400";
   const badgeColor = isPrimary
     ? "border-primary-300/16 bg-primary-300/8 text-primary-300"
-    : "border-amber-400/30 bg-amber-400/10 text-amber-300";
-  const progressColor = isPrimary ? "bg-primary-300" : "bg-amber-400";
+    : "border-signal-400/30 bg-signal-400/10 text-signal-400";
+  const progressColor = isPrimary ? "bg-primary-300" : "bg-signal-400";
 
   const attendancePct = Math.round(avgAttendance);
   const attendanceColor =
     attendancePct >= 80
-      ? "text-emerald-600"
+      ? "text-good"
       : attendancePct >= 65
-        ? "text-amber-600"
-        : "text-red-500";
+        ? "text-signal-400"
+        : "text-warn";
 
   return (
-    <div className={`overflow-hidden border border-border-hi border-t-2 bg-ink-300 ${accentBorderClass}`}>
+    <div className={`overflow-hidden rounded-lg border border-border-hi border-t-2 bg-ink-300 ${accentBorderClass}`}>
       <div className="p-4">
         <div className="flex items-start justify-between mb-3">
           <div>
@@ -77,10 +77,10 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
 
         <div className="mt-3 flex justify-between items-center">
           <div className="flex items-center gap-1">
-            <Info size={12} className={atRisk > 0 ? "text-red-500" : "text-txt-4"} />
+            <Info size={12} className={atRisk > 0 ? "text-warn" : "text-txt-4"} />
             <p className="mt-0.5 text-[10px] text-txt-4">{t("compare.atRiskStudents")}</p>
           </div>
-          <p className={`text-sm font-bold ${atRisk > 0 ? "text-red-500" : "text-txt-3"}`}>{atRisk}</p>
+          <p className={`text-sm font-bold ${atRisk > 0 ? "text-warn" : "text-txt-3"}`}>{atRisk}</p>
         </div>
       </div>
     </div>

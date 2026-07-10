@@ -1,33 +1,40 @@
 import type { AuditAction } from "../models/auditModels";
 
+// Theme-adaptive token chips: good = create/activate, warn = delete/deactivate,
+// signal = change, primary = auth events.
+const GOOD = "border-good/30 bg-good/10 text-good";
+const WARN = "border-warn/30 bg-warn/10 text-warn";
+const CHANGE = "border-signal-400/30 bg-signal-400/10 text-signal-400";
+const AUTH = "border-primary-300/30 bg-primary-300/10 text-primary-300";
+
 const colorMap: Record<string, string> = {
-  // create/activate — green
-  faculty_created: "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-900/40 dark:text-emerald-300",
-  university_created: "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-900/40 dark:text-emerald-300",
-  manager_created: "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-900/40 dark:text-emerald-300",
-  assistant_created: "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-900/40 dark:text-emerald-300",
-  department_created: "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-900/40 dark:text-emerald-300",
-  chair_created: "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-900/40 dark:text-emerald-300",
-  student_activated: "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-900/40 dark:text-emerald-300",
-  assistant_activated: "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-900/40 dark:text-emerald-300",
-  // delete/deactivate — red
-  faculty_deleted: "border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-900/50 dark:bg-rose-900/40 dark:text-rose-300",
-  university_deleted: "border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-900/50 dark:bg-rose-900/40 dark:text-rose-300",
-  manager_deleted: "border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-900/50 dark:bg-rose-900/40 dark:text-rose-300",
-  student_deactivated: "border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-900/50 dark:bg-rose-900/40 dark:text-rose-300",
-  assistant_deactivated: "border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-900/50 dark:bg-rose-900/40 dark:text-rose-300",
-  department_archived: "border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-900/50 dark:bg-rose-900/40 dark:text-rose-300",
-  chair_archived: "border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-900/50 dark:bg-rose-900/40 dark:text-rose-300",
-  // change — amber
-  student_faculty_changed: "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-900/50 dark:bg-amber-900/40 dark:text-amber-300",
-  assistant_institution_changed: "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-900/50 dark:bg-amber-900/40 dark:text-amber-300",
-  assistant_plan_changed: "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-900/50 dark:bg-amber-900/40 dark:text-amber-300",
-  // auth — blue
-  login: "border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-900/50 dark:bg-sky-900/40 dark:text-sky-300",
-  logout: "border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-900/50 dark:bg-sky-900/40 dark:text-sky-300",
-  password_reset: "border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-900/50 dark:bg-sky-900/40 dark:text-sky-300",
-  two_factor_enabled: "border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-900/50 dark:bg-sky-900/40 dark:text-sky-300",
-  two_factor_disabled: "border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-900/50 dark:bg-sky-900/40 dark:text-sky-300",
+  // create/activate
+  faculty_created: GOOD,
+  university_created: GOOD,
+  manager_created: GOOD,
+  assistant_created: GOOD,
+  department_created: GOOD,
+  chair_created: GOOD,
+  student_activated: GOOD,
+  assistant_activated: GOOD,
+  // delete/deactivate
+  faculty_deleted: WARN,
+  university_deleted: WARN,
+  manager_deleted: WARN,
+  student_deactivated: WARN,
+  assistant_deactivated: WARN,
+  department_archived: WARN,
+  chair_archived: WARN,
+  // change
+  student_faculty_changed: CHANGE,
+  assistant_institution_changed: CHANGE,
+  assistant_plan_changed: CHANGE,
+  // auth
+  login: AUTH,
+  logout: AUTH,
+  password_reset: AUTH,
+  two_factor_enabled: AUTH,
+  two_factor_disabled: AUTH,
 };
 
 interface Props {
@@ -35,12 +42,10 @@ interface Props {
 }
 
 export function AuditActionBadge({ action }: Props) {
-  const cls =
-    colorMap[action] ??
-    "border-gray-300 bg-gray-100 text-gray-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400";
+  const cls = colorMap[action] ?? "border-border-hi bg-ink-400 text-txt-3";
   return (
     <span
-      className={`inline-block rounded border px-2 py-0.5 text-[11px] font-semibold ${cls}`}
+      className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-semibold ${cls}`}
     >
       {action.replace(/_/g, " ")}
     </span>

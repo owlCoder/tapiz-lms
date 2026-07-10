@@ -95,7 +95,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
               </div>
               {pass !== null && (
                 <div className="text-center p-2 bg-ink-100 rounded-lg">
-                  <p className="text-lg font-bold text-sky-600">
+                  <p className="text-lg font-bold text-primary-300">
                     {pass}/{vals.length}
                   </p>
                   <p className="text-[11px] font-semibold text-txt-3">

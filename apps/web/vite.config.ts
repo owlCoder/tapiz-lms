@@ -18,6 +18,7 @@ export default defineConfig(({ mode }) => ({
   },
   define: {
     __APP_VERSION__: JSON.stringify(version),
+    __BUILD_DATE__: JSON.stringify(now.toISOString()),
   },
   plugins: [
     react(),

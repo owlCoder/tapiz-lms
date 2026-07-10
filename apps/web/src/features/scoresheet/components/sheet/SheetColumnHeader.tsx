@@ -47,8 +47,8 @@ export const ColHeader = memo(({
     col.type === "formula" ? FormulaIcon :
       col.type === "text" ? TextIcon : NumberIcon;
   const typeColor =
-    col.type === "formula" ? "text-primary-600" :
-      col.type === "text" ? "text-sky-600" : "text-emerald-600";
+    col.type === "formula" ? "text-primary-300" :
+      col.type === "text" ? "text-signal-400" : "text-good";
   const typeTooltip =
     col.type === "formula" ? "Formula — vrednost se automatski izračunava" :
       col.type === "text" ? "Tekst — slobodan unos teksta" :

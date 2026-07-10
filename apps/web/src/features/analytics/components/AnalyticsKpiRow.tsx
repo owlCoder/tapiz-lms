@@ -40,13 +40,13 @@ export function AnalyticsKpiRow({ stats, matrix, stableEnrolledCount, absenceThr
       <KpiCard
         label={t("kpi.enrolledStudents")}
         value={enrolledValue}
-        color="text-primary-700"
+        color="text-primary-300"
         delay={0}
       />
       <KpiCard
         label={t("kpi.sessionCount")}
         value={stats.totalSessions}
-        color="text-sky-600"
+        color="text-txt-1"
         delay={80}
       />
       <KpiCard
@@ -58,8 +58,8 @@ export function AnalyticsKpiRow({ stats, matrix, stableEnrolledCount, absenceThr
           (stats.totalSessions > 0
             ? Math.round((1 - absenceThreshold / stats.totalSessions) * 100)
             : 70)
-            ? "text-emerald-600"
-            : "text-amber-600"
+            ? "text-good"
+            : "text-signal-400"
         }
         delay={160}
       />
@@ -67,7 +67,7 @@ export function AnalyticsKpiRow({ stats, matrix, stableEnrolledCount, absenceThr
         label={t("kpi.inNorm", { threshold: absenceThreshold })}
         value={passing}
         sub={t("kpi.outOf", { count: stats.perStudent.length })}
-        color={passing === stats.perStudent.length ? "text-emerald-600" : "text-red-500"}
+        color={passing === stats.perStudent.length ? "text-good" : "text-warn"}
         delay={240}
       />
     </div>

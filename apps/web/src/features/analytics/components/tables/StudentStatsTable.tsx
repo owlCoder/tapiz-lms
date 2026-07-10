@@ -100,7 +100,7 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
         header: t("table.index"),
         sortable: true,
         cell: (row) => (
-          <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold">
+          <span className="px-1.5 py-0.5 bg-tint-lavender text-primary-300 rounded text-xs font-semibold">
             {row.smer} {row.indexNumber}/{row.enrollmentYear}
           </span>
         ),
@@ -120,7 +120,7 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
         cell: (row) => {
           const ok = row.status === "Ispunio";
           const warn = row.status === "Rizik";
-          const ratioColor = ok ? "var(--color-primary-700)" : warn ? "#d97706" : "#dc2626";
+          const ratioColor = ok ? "var(--color-primary-300)" : warn ? "var(--color-signal-400)" : "var(--color-warn)";
           return (
             <span className="text-xs font-semibold" style={{ color: ratioColor }}>
               {row.ratio}%
@@ -177,13 +177,13 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
             const idx = pagedRows.indexOf(row);
             const ok = row.status === "Ispunio";
             const warn = row.status === "Rizik";
-            const ratioColor = ok ? "var(--color-primary-700)" : warn ? "#d97706" : "#dc2626";
+            const ratioColor = ok ? "var(--color-primary-300)" : warn ? "var(--color-signal-400)" : "var(--color-warn)";
             const cardBg = idx % 2 === 0 ? "bg-ink-100" : "bg-ink-100";
             return (
               <div className={`${cardBg} border-b border-border p-4 space-y-3 hover:bg-ink-100/70 transition-all`}>
                 <div className="flex items-start justify-between">
                   <div>
-                    <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs -ml-1 font-semibold">
+                    <span className="px-1.5 py-0.5 bg-tint-lavender text-primary-300 rounded text-xs -ml-1 font-semibold">
                       {row.smer} {row.indexNumber}/{row.enrollmentYear}
                     </span>
                     <div className="font-medium text-txt-1 mt-1">

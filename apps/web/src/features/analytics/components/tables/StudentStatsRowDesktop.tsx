@@ -17,10 +17,10 @@ export function StudentStatsRowDesktop({
   const warn = student.status === "Rizik";
 
   const ratioColor = ok
-    ? "var(--color-primary-700)"
+    ? "var(--color-primary-300)"
     : warn
-    ? "#d97706"
-    : "#dc2626";
+    ? "var(--color-signal-400)"
+    : "var(--color-warn)";
 
   const rowBg = index % 2 === 0
     ? "bg-ink-100"
@@ -43,7 +43,7 @@ export function StudentStatsRowDesktop({
       </td>
 
       <td className="px-4 py-3 text-txt-2 text-xs">
-        <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold">
+        <span className="px-1.5 py-0.5 bg-tint-lavender text-primary-300 rounded text-xs font-semibold">
           {student.smer} {student.indexNumber}/{student.enrollmentYear}
         </span>
       </td>

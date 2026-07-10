@@ -32,22 +32,22 @@ export function OverviewTab({
     {
       label: t("reportCard.kpiAvg"),
       value: `${derivedAvgPct}%`,
-      color: derivedAvgPct >= 50 ? "text-emerald-600" : "text-amber-600",
+      color: derivedAvgPct >= 50 ? "text-good" : "text-signal-400",
     },
     {
       label: t("reportCard.kpiEdge"),
       value: nearLimit,
-      color: nearLimit > 0 ? "text-amber-600" : "text-txt-3",
+      color: nearLimit > 0 ? "text-signal-400" : "text-txt-3",
     },
     {
       label: t("reportCard.kpiExceeded"),
       value: thresholdExceeded,
-      color: thresholdExceeded > 0 ? "text-red-500" : "text-txt-3",
+      color: thresholdExceeded > 0 ? "text-warn" : "text-txt-3",
     },
     {
       label: t("reportCard.kpiTotal"),
       value: report.enrolledCount,
-      color: "text-primary-700",
+      color: "text-primary-300",
     },
   ];
 
@@ -65,7 +65,7 @@ export function OverviewTab({
       {filteredSessions.length > 0 ? (
         <div>
           <SectionTitle>{t("reportCard.trendTitle")}</SectionTitle>
-          <p className="mb-4 text-xs text-primary-600">{t("reportCard.trendDesc")}</p>
+          <p className="mb-4 text-xs text-txt-4">{t("reportCard.trendDesc")}</p>
           <TrendChart report={report} trendDatasetLabel={t("reportCard.trendDataset")} />
         </div>
       ) : (
@@ -81,15 +81,15 @@ export function OverviewTab({
             {lowestFiltered.map((session) => (
               <div
                 key={session.sessionNumber + (session.sessionType ?? "")}
-                className="flex items-center gap-2 rounded-xl border border-red-100 bg-red-50 px-3 py-2"
+                className="flex items-center gap-2 rounded-xl border border-warn/20 bg-warn/10 px-3 py-2"
               >
-                <span className="text-xs font-bold text-red-600">
+                <span className="text-xs font-bold text-warn">
                   {t("reportCard.sessionLabel", { number: session.sessionNumber })}
                 </span>
                 {!activeSessionType && session.sessionType && (
-                  <span className="text-xs text-red-300">{session.sessionType}</span>
+                  <span className="text-xs text-warn/80">{session.sessionType}</span>
                 )}
-                <span className="text-xs text-red-400">
+                <span className="text-xs text-warn/80">
                   {t("reportCard.sessionCount", {
                     count: session.count,
                     total: report.enrolledCount,
