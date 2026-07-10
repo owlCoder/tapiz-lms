@@ -186,20 +186,21 @@ private fun SubjectPickerCard(subject: Subject, onClick: () -> Unit) {
             Box(
                 modifier = Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Outlined.QrCode2, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(20.dp)) }
+            ) {
+                Text(
+                    subject.smer.ifBlank { subject.code }.take(2).uppercase().ifBlank { "PR" },
+                    style = MaterialTheme.typography.titleMedium,
+                    color = AppColors.primary,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
             Column(Modifier.padding(start = 12.dp).weight(1f)) {
                 Text(
                     subject.name,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                     color = AppColors.textPrimary,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    listOfNotNull(subject.code.ifBlank { null }, subject.academicYear.ifBlank { null }).joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textMuted,
-                    maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

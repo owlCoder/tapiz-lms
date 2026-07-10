@@ -36,7 +36,7 @@ fun FilterChip(
     Text(
         text = label,
         color = fg,
-        style = MaterialTheme.typography.labelLarge,
+        style = MaterialTheme.typography.labelMedium,
         fontWeight = FontWeight.SemiBold,
         modifier = modifier
             .clip(RoundedCornerShape(50))

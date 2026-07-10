@@ -86,8 +86,8 @@ fun GlassBottomBar(
             .clip(shape)
             .background(c.card.copy(alpha = barAlpha))
             .border(1.dp, c.stroke, shape)
-            .height(68.dp)
-            .padding(horizontal = 6.dp, vertical = 2.dp),
+            .height(44.dp)
+            .padding(horizontal = 5.dp, vertical = 3.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -148,7 +148,7 @@ private fun TabPill(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {
-        Icon(imageVector = tab.icon, contentDescription = tab.label, tint = fg, modifier = Modifier.size(23.dp))
+        Icon(imageVector = tab.icon, contentDescription = tab.label, tint = fg, modifier = Modifier.size(18.dp))
         AnimatedVisibility(visible = selected) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.width(8.dp))

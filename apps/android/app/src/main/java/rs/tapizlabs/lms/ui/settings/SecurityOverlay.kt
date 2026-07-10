@@ -26,7 +26,6 @@ import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -57,6 +56,7 @@ import rs.tapizlabs.lms.ui.components.SegmentTab
 import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
+import rs.tapizlabs.lms.ui.components.tapizSwitchColors
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
@@ -129,7 +129,7 @@ private fun TwoFactorTab(state: SecurityUiState, vm: SecurityViewModel) {
                 checked = state.twoFactorEnabled,
                 onCheckedChange = { if (it) vm.toggleEmail2fa(true) else vm.disable2fa() },
                 enabled = !state.working,
-                colors = SwitchDefaults.colors(checkedTrackColor = AppColors.primary),
+                colors = tapizSwitchColors(),
             )
         }
     }

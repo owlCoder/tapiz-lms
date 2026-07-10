@@ -173,7 +173,7 @@ private fun AssistantSubjectCard(subject: Subject, onClick: () -> Unit) {
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    subject.code.take(2).uppercase().ifBlank { "PR" },
+                    subject.smer.ifBlank { subject.code }.take(2).uppercase().ifBlank { "PR" },
                     style = MaterialTheme.typography.titleMedium,
                     color = AppColors.primary,
                     fontWeight = FontWeight.Bold,
@@ -182,22 +182,11 @@ private fun AssistantSubjectCard(subject: Subject, onClick: () -> Unit) {
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
                 Text(
                     subject.name,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                     color = AppColors.textPrimary,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     fontWeight = FontWeight.SemiBold,
-                )
-                Text(
-                    listOfNotNull(
-                        subject.code.ifBlank { null },
-                        subject.academicYear.ifBlank { null },
-                        subject.smer.ifBlank { null },
-                    ).joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textMuted,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                 )
             }
             Icon(
