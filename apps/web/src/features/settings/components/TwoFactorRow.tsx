@@ -5,7 +5,7 @@ import { authService } from "@tapizlabs/sdk/auth";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { SRow } from "./shared/SRow";
 import { FormError } from "@tapizlabs/ui";
-import { Fingerprint, TwoFAIcon, Gear } from "@tapizlabs/ui";
+import { Fingerprint, TwoFAIcon, Gear, Switch } from "@tapizlabs/ui";
 import TotpSetupWizard from "../../auth/components/TotpSetupWizard";
 import { Button } from "@tapizlabs/ui";
 
@@ -117,11 +117,8 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
     );
   }
 
-  const toggleEl = (
-    <div className={`relative inline-flex items-center h-5 w-9 rounded-full transition-colors duration-200 pointer-events-none ${enabled ? "bg-primary-500" : "bg-border-hi"}`}>
-      <span className={`inline-block w-4 h-4 rounded-full bg-ink-100 shadow transition-transform duration-200 ${enabled ? "translate-x-4.5" : "translate-x-0.5"}`} />
-    </div>
-  );
+  // Row onClick owns the toggle action — Switch is display-only here.
+  const toggleEl = <Switch checked={!!enabled} className="pointer-events-none" />;
 
   const desc = (
     <>

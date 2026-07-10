@@ -22,7 +22,6 @@ object Routes {
     const val ATTENDANCE = "attendance"
     const val PROFILE = "profile"
     const val SETTINGS = "settings"
-    const val ABOUT = "about"
     const val NEWS = "news"
     const val SECURITY = "security"
     const val SCORES = "scores"
@@ -64,9 +63,6 @@ object Routes {
 
     const val A_TODOS = "a/todos"
     const val A_OFFICE_HOURS = "a/office-hours"
-
-    // Shared account screens reachable from the assistant settings tab.
-    const val A_ABOUT = "a/about"
 }
 
 /**

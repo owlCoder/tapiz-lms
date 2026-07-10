@@ -17,7 +17,6 @@ import rs.tapizlabs.lms.ui.home.HomeScreen
 import rs.tapizlabs.lms.ui.news.NewsScreen
 import rs.tapizlabs.lms.ui.quiz.QuizAttemptScreen
 import rs.tapizlabs.lms.ui.scores.ScoresScreen
-import rs.tapizlabs.lms.ui.settings.AboutScreen
 import rs.tapizlabs.lms.ui.settings.SettingsScreen
 import rs.tapizlabs.lms.ui.subjects.SubjectDetailScreen
 import rs.tapizlabs.lms.ui.subjects.SubjectsScreen
@@ -36,6 +35,7 @@ internal fun AuthenticatedNavHost(
     onOpenNotifications: () -> Unit,
     onOpenSearch: () -> Unit,
     onOpenProfile: () -> Unit,
+    onOpenAbout: () -> Unit,
 ) {
     fun openSubject(id: Int, name: String) = navController.navigate(Routes.subjectDetail(id, name))
     NavHost(
@@ -69,18 +69,9 @@ internal fun AuthenticatedNavHost(
         composable(Routes.ATTENDANCE) { AttendanceScreen(onScan = onScan, onMyQr = onMyQr) }
         composable(Routes.SETTINGS) {
             SettingsScreen(
-                onOpenAbout = { navController.navigate(Routes.ABOUT) },
+                onOpenAbout = onOpenAbout,
                 onScanLogin = onScan,
             )
-        }
-        composable(
-            Routes.ABOUT,
-            enterTransition = { detailEnter() },
-            exitTransition = { detailExit() },
-            popEnterTransition = { detailPopEnter() },
-            popExitTransition = { detailPopExit() },
-        ) {
-            AboutScreen(onBack = { navController.popBackStack() })
         }
 
         // Ecosystem news — opens from the Home "Novosti" section.

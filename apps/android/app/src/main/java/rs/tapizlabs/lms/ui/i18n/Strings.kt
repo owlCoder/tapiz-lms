@@ -903,7 +903,6 @@ class Strings internal constructor() {
     lateinit var pagedTableNextDescription: String
 
     // ui/assistant/dashboard/MonthlyAtRiskSection.kt
-    lateinit var dashboardMonthlyOverviewTitle: String
     lateinit var dashboardMonthlyNoData: String
     lateinit var dashboardMonthlyColSessions: String
     lateinit var dashboardMonthlyColAvg: String

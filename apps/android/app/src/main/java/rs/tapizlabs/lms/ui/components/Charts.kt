@@ -260,6 +260,26 @@ fun StackedAttendanceBar(
 }
 
 /**
+ * A simple single-colour filled progress bar for a plain turnout percentage — for
+ * rows that only have one ratio, not an attended/missed split like
+ * [StackedAttendanceBar] needs (e.g. the dashboard's per-subject monthly/attendance
+ * report rows).
+ */
+@Composable
+fun LinearFillBar(ratio: Float, modifier: Modifier = Modifier) {
+    val c = AppColors
+    Box(modifier = modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)).background(c.cardSubtle)) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(ratio.coerceIn(0f, 1f))
+                .height(8.dp)
+                .clip(RoundedCornerShape(50))
+                .background(c.primary),
+        )
+    }
+}
+
+/**
  * Smooth animated area + line "trend" chart over a series of 0..1 values (e.g. each
  * subject's attendance ratio). Draws a Catmull-Rom-smoothed primary stroke with a
  * soft gradient fill underneath, a faint baseline grid, and a dot on each point —

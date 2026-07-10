@@ -282,7 +282,6 @@ internal fun applySr3(s: Strings) {
         pagedTableNextDescription = "Sledeća strana"
 
         // ui/assistant/dashboard/MonthlyAtRiskSection.kt
-        dashboardMonthlyOverviewTitle = "Mesečni pregled"
         dashboardMonthlyNoData = "Nema mesečnih podataka"
         dashboardMonthlyColSessions = "Termini"
         dashboardMonthlyColAvg = "Prosek"
