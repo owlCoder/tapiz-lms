@@ -58,7 +58,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
   const progressColor = isFull
     ? "bg-warn"
     : fillPct >= 75
-      ? "bg-yellow-400"
+      ? "bg-signal-400"
       : "bg-good";
 
   return (

@@ -113,7 +113,7 @@
     "new": "ÚJ",
     "beta": "Stabil",
     "operational": "Működőképes",
-    "version": "v{{version}} · nyilvános",
+    "version": "v{{version}} · A/B",
     "build": "© 2026 Tapiz Labs",
     "copyright": "© {{Year}} tapiz labs · minden jog fenntartva",
     "clearSearch": "Keresés törlése",

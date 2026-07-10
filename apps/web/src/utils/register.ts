@@ -107,9 +107,9 @@ export function validateStep(step: number, form: RegisterForm): string | null {
 
 export function passwordStrength(pw: string): { level: number; label: string; color: string } {
   const len = pw.length;
-  if (len >= 12) return { level: 4, label: "Odlicna",    color: "bg-emerald-500" };
+  if (len >= 12) return { level: 4, label: "Odlicna",    color: "bg-good" };
   if (len >= 10) return { level: 3, label: "Dobra",      color: "bg-primary-500" };
-  if (len >= 8)  return { level: 2, label: "Prihvatljiva", color: "bg-amber-400" };
-  return          { level: 1, label: "Suvise kratka", color: "bg-red-400" };
+  if (len >= 8)  return { level: 2, label: "Prihvatljiva", color: "bg-signal-400" };
+  return          { level: 1, label: "Suvise kratka", color: "bg-warn" };
 }
 

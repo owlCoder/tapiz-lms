@@ -45,7 +45,7 @@ export default function MyQrPage() {
       <div className="space-y-5">
         <div className="animate-fade-in-up">
           <PageHeader
-            icon={<QrCode size={18} className="text-primary-600 mt-1" />}
+            icon={<QrCode size={18} className="text-primary-300 mt-1" />}
             title={t("myQr.page.title")}
             subtitle={t("myQr.page.subtitle")}
           />

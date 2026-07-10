@@ -143,7 +143,7 @@ export default function ScoreSheetsPage() {
 
       <div className="space-y-5">
         <PageHeader
-          icon={<Table size={18} className="text-primary-600 mt-1" />}
+          icon={<Table size={18} className="text-primary-300 mt-1" />}
           title={t("page.title")}
           subtitle={t("page.subtitle")}
           banner={<InfoBanner text={t("page.info")} />}

@@ -128,8 +128,8 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
           </div>
 
           {/* Info about auto-versioning */}
-          <div className="mb-4 px-3 py-2.5 bg-primary-50 rounded-lg border border-primary-100">
-            <p className="text-xs text-primary-700 font-medium">{t("autoVersion.title")}</p>
+          <div className="mb-4 px-3 py-2.5 bg-tint-lavender rounded-lg border border-primary-300/15">
+            <p className="text-xs text-primary-300 font-medium">{t("autoVersion.title")}</p>
             <p className="text-[11px] text-primary-500 mt-0.5">
               {t("autoVersion.desc")}
             </p>

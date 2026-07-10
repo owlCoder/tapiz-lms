@@ -45,8 +45,8 @@ type PublicFormUnavailableProps = {
 
 export function PublicFormUnavailable({ title, message, variant = "error", openAt, status }: PublicFormUnavailableProps) {
   const Icon = variant === "success" ? Check : variant === "warning" ? Clock : Alert;
-  const iconClass = variant === "success" ? "text-emerald-500" : variant === "warning" ? "text-amber-500" : "text-red-800";
-  const boxClass = variant === "warning" ? "bg-amber-100" : "";
+  const iconClass = variant === "success" ? "text-good" : variant === "warning" ? "text-signal-400" : "text-warn";
+  const boxClass = variant === "warning" ? "bg-signal-400/15" : "";
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-ink-100 px-4">

@@ -29,7 +29,7 @@ export default function QrConfirmPage() {
       <div className="w-full max-w-sm bg-ink-100 rounded-2xl shadow-lg border border-border p-8 flex flex-col items-center gap-5 text-center">
         {status === "confirming" && (
           <>
-            <div className="w-12 h-12 rounded-full border-4 border-primary-200 border-t-primary-700 animate-spin" />
+            <div className="w-12 h-12 rounded-full border-4 border-primary-300/25 border-t-primary-300 animate-spin" />
             <p className="text-txt-2 font-medium">{t("login.qr.confirming")}</p>
           </>
         )}
@@ -56,7 +56,7 @@ export default function QrConfirmPage() {
             </div>
             <button
               onClick={() => navigate(-1)}
-              className="text-sm font-medium text-primary-700 hover:text-primary-800 transition-colors"
+              className="text-sm font-medium text-primary-300 hover:text-primary-400 transition-colors"
             >
               {t("register.back")}
             </button>

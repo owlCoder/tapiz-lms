@@ -67,7 +67,7 @@ export function SheetToolbar({
         className="flex items-center gap-1.5 text-[11px] sm:text-xs px-2 py-1 rounded-full  shadow-md w-fit"
         title={t("toolbar.transferredPoints")}
       >
-        <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0"
+        <span className="w-2 h-2 rounded-full bg-signal-400 shrink-0"
         />
         <span className="sm:inline whitespace-nowrap">{t("toolbar.transferredPoints")}</span>
       </div>
@@ -81,7 +81,7 @@ export function SheetToolbar({
         {hiddenCount > 0 && (
           <button
             onClick={onUnhideAll}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg border border-amber-200 transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-signal-500 bg-signal-400/10 hover:bg-signal-400/20 rounded-lg border border-signal-400/25 transition-all"
           >
             <Eye size={12} />{t("toolbar.unhideAll", { count: hiddenCount })}
           </button>
@@ -114,7 +114,7 @@ export function SheetToolbar({
         <button
           onClick={onAddCol}
           disabled={isLocked}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg border border-primary-200 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary-300 bg-tint-lavender hover:bg-primary-300/15 rounded-lg border border-primary-300/25 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <Plus size={14} />{t("toolbar.addCol")}
         </button>

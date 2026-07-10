@@ -24,8 +24,8 @@ export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: 
           <div key={s.id} className="card p-4 space-y-3" style={{ animation: "var(--animate-fade-in-up)" }}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-20 h-6 bg-primary-50 rounded-lg flex items-center justify-center">
-                  <span className="text-xs font-bold text-primary-700">{t("sessionTable.colSession")}&nbsp;{s.sessionNumber}</span>
+                <div className="w-20 h-6 bg-tint-lavender rounded-lg flex items-center justify-center">
+                  <span className="text-xs font-bold text-primary-300">{t("sessionTable.colSession")}&nbsp;{s.sessionNumber}</span>
                 </div>
                 <StatusBadge variant={active ? "active" : "inactive"} label={active ? t("sessionCard.active") : t("sessionCard.inactive")} />
               </div>

@@ -39,7 +39,7 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
               <div className="flex justify-between items-start gap-2">
                 <div className="min-w-0">
                   {session.subjectName && (
-                    <p className="text-[11px] font-bold text-primary-600 truncate mb-0.5">
+                    <p className="text-[11px] font-bold text-primary-300 truncate mb-0.5">
                       {session.subjectName}
                     </p>
                   )}
@@ -53,7 +53,7 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
                 <TypeBadge type={session.sessionType as SessionType} />
               </div>
               {showAttendance && (
-                <span className={`inline-block text-xs font-medium px-2.5 py-0.5 rounded-md ${attended ? "bg-emerald-100 text-emerald-700" : "bg-red-50 text-red-500"}`}>
+                <span className={`inline-block text-xs font-medium px-2.5 py-0.5 rounded-md ${attended ? "bg-good/15 text-good" : "bg-warn/10 text-warn"}`}>
                   {attended ? t("shared.attendanceRecorded") : t("shared.noAttendance")}
                 </span>
               )}

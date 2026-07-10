@@ -113,7 +113,7 @@
     "new": "Nouveau",
     "beta": "Stable",
     "operational": "Opérationnel",
-    "version": "v{{version}} · public",
+    "version": "v{{version}} · A/B",
     "build": "© 2026 Tapiz Labs",
     "copyright": "© {{Year}} tapiz labs · tous droits réservés",
     "clearSearch": "Effacer la recherche",

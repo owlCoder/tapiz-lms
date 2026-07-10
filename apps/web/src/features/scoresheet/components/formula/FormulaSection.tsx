@@ -20,12 +20,12 @@ export function FormulaSection({ numCols, formula, formulaError, onChange }: For
       <FormulaBuilder numCols={numCols} formula={formula} onChange={onChange} />
 
       {formulaError && (
-        <p className="text-[11px] text-red-600 flex items-center gap-1">
+        <p className="text-[11px] text-warn flex items-center gap-1">
           <Info size={10} /> {formulaError}
         </p>
       )}
       {formula && !formulaError && (
-        <p className="text-[11px] text-emerald-600 flex items-center gap-1">
+        <p className="text-[11px] text-good flex items-center gap-1">
           <Check size={10} /> {t("formula.validFormula")}
         </p>
       )}

@@ -39,7 +39,7 @@ export function CalendarHeader({
           {!isCurrentMonthView && (
             <button
               onClick={onGoToday}
-              className="text-xs font-medium text-primary-600 hover:text-primary-700 px-2 py-1 rounded-lg hover:bg-primary-50 transition-colors mr-1"
+              className="text-xs font-medium text-primary-300 hover:text-primary-400 px-2 py-1 rounded-lg hover:bg-primary-300/10 transition-colors mr-1"
             >
               {t("shared.today")}
             </button>
@@ -70,11 +70,11 @@ export function CalendarHeader({
       {showAttendance && (
         <div className="flex items-center gap-4 mt-2">
           <span className="flex items-center gap-1.5 text-xs text-txt-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span className="w-1.5 h-1.5 rounded-full bg-good" />
             {t("shared.present")}
           </span>
           <span className="flex items-center gap-1.5 text-xs text-txt-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
+            <span className="w-1.5 h-1.5 rounded-full bg-warn" />
             {t("shared.absent")}
           </span>
         </div>

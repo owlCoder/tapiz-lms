@@ -138,7 +138,7 @@ export default function ScanStudentsPage() {
     <Layout wide>
       <div className="mx-auto space-y-5">
         <PageHeader
-          icon={<Scan size={18} className="text-primary-600 mt-1" />}
+          icon={<Scan size={18} className="text-primary-300 mt-1" />}
           title={t("scanStudents.page.title")}
           subtitle={t("scanStudents.page.subtitle")}
         />
@@ -254,11 +254,11 @@ export default function ScanStudentsPage() {
                 {feed.map((entry) => (
                   <li key={entry.id} className="flex items-center gap-2 text-sm">
                     {entry.status === "success" ? (
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-600">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-500">
                         <Check size={12} className="text-white" />
                       </span>
                     ) : (
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-500">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-warn">
                         <X size={12} className="text-white" />
                       </span>
                     )}

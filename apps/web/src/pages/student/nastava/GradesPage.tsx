@@ -23,7 +23,7 @@ export default function GradesPage() {
     <Layout wide>
       <div className="space-y-6 animate-fade-in-up">
         <PageHeader
-          icon={<Table size={18} className="text-primary-600 mt-1" />}
+          icon={<Table size={18} className="text-primary-300 mt-1" />}
           title={t("grades.page.title")}
           subtitle={
             isLoading

@@ -68,7 +68,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
             <ArrowLeft size={14} /> {t("login.twoFactor.recovery.backToVerify")}
           </button>
           <div className="mb-3">
-            <Shield size={28} className="text-amber-500" />
+            <Shield size={28} className="text-signal-400" />
           </div>
           <h1 className="text-xl font-bold text-txt-1">{t("login.twoFactor.recovery.title")}</h1>
           <p className="text-txt-3 mt-1 text-sm">{t("login.twoFactor.recovery.description")}</p>
@@ -93,7 +93,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
     <div className="w-full max-w-sm mx-auto" style={{ animation: "fadeInUp 0.35s ease both" }}>
       <div className="mb-8">
         <div className="relative inline-flex mb-2 -ml-1">
-          <Shield size={28} className="text-primary-600" />
+          <Shield size={28} className="text-primary-300" />
         </div>
         <h1 className="text-2xl font-bold text-txt-1 tracking-tight">{t("login.twoFactor.title")}</h1>
         <p className="text-txt-3 mt-1.5 text-sm leading-relaxed">
@@ -125,7 +125,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
                     height: "56px", fontFamily: "'Courier New', monospace", letterSpacing: "0.05em",
                     background: digit ? "hsl(var(--primary-50))" : "#f9fafb",
                     border: digit ? "2px solid hsl(var(--primary-400))" : "2px solid #e5e7eb",
-                    color: digit ? "hsl(var(--primary-700))" : "#9ca3af",
+                    color: digit ? "var(--color-primary-300)" : "var(--color-txt-4)",
                     boxShadow: digit ? "0 0 0 4px hsla(var(--primary-400), 0.1)" : "none",
                     caretColor: "hsl(var(--primary-500))",
                   }}
@@ -134,7 +134,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
             ))}
           </div>
           <div className="mt-3 h-1 w-full rounded-full overflow-hidden bg-primary-500">
-            <div className="h-full rounded-full transition-all duration-300 ease-out bg-primary-800" style={{ width: `${progress}%` }} />
+            <div className="h-full rounded-full transition-all duration-300 ease-out bg-primary-500" style={{ width: `${progress}%` }} />
           </div>
           <p className="text-[11px] text-txt-3 mt-1.5 text-right">{filled}/6 {t("login.twoFactor.digits")}</p>
         </div>
@@ -152,13 +152,13 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
       <div className="mt-6 text-xs text-center text-txt-3 leading-relaxed">
         {method === "totp" ? (
           <p>{t("login.twoFactor.noAppAccess")}{" "}
-            <button onClick={() => { setMode("recovery"); onErrorClear(); }} className="text-primary-600 hover:underline font-medium">
+            <button onClick={() => { setMode("recovery"); onErrorClear(); }} className="text-primary-300 hover:underline font-medium">
               {t("login.twoFactor.useRecovery")}
             </button>
           </p>
         ) : (
           <p>{t("login.twoFactor.codeNotArrived")}{" "}
-            <button onClick={onBack} className="text-primary-600 hover:underline font-medium">{t("login.twoFactor.resend")}</button>{" "}
+            <button onClick={onBack} className="text-primary-300 hover:underline font-medium">{t("login.twoFactor.resend")}</button>{" "}
             {t("login.twoFactor.contactAdmin")}
           </p>
         )}

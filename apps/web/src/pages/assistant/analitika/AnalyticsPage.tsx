@@ -133,7 +133,7 @@ export default function AnalyticsPage() {
       <div className="space-y-5">
 
         <PageHeader
-          icon={<BarChart size={18} className="text-primary-600 mt-1" />}
+          icon={<BarChart size={18} className="text-primary-300 mt-1" />}
           title={t("page.title")}
           subtitle={t("page.subtitle")}
         />

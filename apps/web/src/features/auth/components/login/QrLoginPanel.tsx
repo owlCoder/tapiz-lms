@@ -121,7 +121,7 @@ export default function QrLoginPanel() {
           <img src={qrDataUrl} alt="QR" className="w-48 h-48 rounded-lg" />
         )}
         {status === "scanned" && (
-          <div className="w-48 h-48 flex flex-col items-center justify-center gap-2 text-green-600">
+          <div className="w-48 h-48 flex flex-col items-center justify-center gap-2 text-good">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="12" r="10" /><path d="M8 12l3 3 5-5" />
             </svg>
@@ -146,7 +146,7 @@ export default function QrLoginPanel() {
       {status === "expired" && (
         <button
           onClick={generate}
-          className="text-sm font-medium text-primary-700 hover:text-primary-800 transition-colors"
+          className="text-sm font-medium text-primary-300 hover:text-primary-400 transition-colors"
         >
           {t("login.qr.regenerate")}
         </button>

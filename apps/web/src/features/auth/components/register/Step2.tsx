@@ -37,7 +37,7 @@ export function Step2({ form, set, showPw, setShowPw, showConfirm, setShowConfir
         <div className="relative">
           <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-3 pointer-events-none [&>svg]:size-4"><Lock /></span>
           <input type={showConfirm ? "text" : "password"}
-            className={`input-field pl-10 pr-10 transition-colors ${form.confirmPassword && form.password !== form.confirmPassword ? "border-red-300" : form.confirmPassword && form.password === form.confirmPassword ? "border-emerald-400" : ""}`}
+            className={`input-field pl-10 pr-10 transition-colors ${form.confirmPassword && form.password !== form.confirmPassword ? "border-warn/50" : form.confirmPassword && form.password === form.confirmPassword ? "border-good/60" : ""}`}
             placeholder={t("register.fields.repeatPassword", "Repeat password")} value={form.confirmPassword} onChange={e => set("confirmPassword", e.target.value)} autoComplete="new-password" />
           <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-3 hover:text-txt-2 transition-colors [&>svg]:size-4" tabIndex={-1}>
             {showConfirm ? <EyeOff /> : <Eye />}

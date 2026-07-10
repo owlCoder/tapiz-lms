@@ -61,15 +61,15 @@ export const ColHeader = memo(({
       onDragStart={onDragStart}
       onDragOver={onDragOver}
       onDrop={onDrop}
-      className={`select-none border-b border-r border-border bg-ink-100 px-0 py-0 text-left font-medium text-txt-1 text-xs whitespace-nowrap transition-all ${dragging ? "opacity-40 bg-primary-50" : ""}`}
+      className={`select-none border-b border-r border-border bg-ink-100 px-0 py-0 text-left font-medium text-txt-1 text-xs whitespace-nowrap transition-all ${dragging ? "opacity-40 bg-tint-lavender" : ""}`}
       style={{ minWidth: 120, maxWidth: 200, position: "relative" }}
     >
       <div className="flex items-center gap-1 px-3 py-2">
         {}
         {isSorted
           ? (sortDir === "asc"
-            ? <ChevronUp size={11} className="text-primary-600 shrink-0" />
-            : <ChevronDown size={11} className="text-primary-600 shrink-0" />)
+            ? <ChevronUp size={11} className="text-primary-300 shrink-0" />
+            : <ChevronDown size={11} className="text-primary-300 shrink-0" />)
           : <ChevronUp size={11} className="opacity-30 shrink-0" />
         }
 
@@ -141,7 +141,7 @@ export const ColHeader = memo(({
               </button>
               <hr className="border-border my-1" />
               <button
-                className="w-full text-left px-3 py-2 hover:bg-red-50 flex items-center gap-2 text-red-500 hover:text-red-700 transition-colors rounded-md"
+                className="w-full text-left px-3 py-2 hover:bg-warn/10 flex items-center gap-2 text-warn transition-colors rounded-md"
                 onClick={() => { onDelete(col.id); setMenu(false); }}
               >
                 <Trash size={13} /> {t("colMenu.delete")}

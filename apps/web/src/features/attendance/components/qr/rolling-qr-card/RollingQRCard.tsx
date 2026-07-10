@@ -108,13 +108,13 @@ export const RollingQRCard = memo(function RollingQRCard({
       }
       if (headerTimerRef.current) {
         headerTimerRef.current.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
-        headerTimerRef.current.className = `text-2xl font-bold font-mono ${remaining <= 60 ? "text-amber-500" : "text-emerald-600"}`;
+        headerTimerRef.current.className = `text-2xl font-bold font-mono ${remaining <= 60 ? "text-signal-400" : "text-good"}`;
       }
       if (progressBarRef.current) {
         const total = totalSecondsRef.current;
         const percent = total > 0 ? (remaining / total) * 100 : 0;
         progressBarRef.current.style.width = `${percent}%`;
-        progressBarRef.current.style.backgroundColor = remaining <= 60 ? "#f59e0b" : "var(--color-primary-700)";
+        progressBarRef.current.style.backgroundColor = remaining <= 60 ? "var(--color-signal-400)" : "var(--color-primary-300)";
       }
 
       if (expired) {
@@ -185,7 +185,7 @@ export const RollingQRCard = memo(function RollingQRCard({
     <div className="relative bg-ink-100 rounded-2xl shadow-xl border border-border overflow-hidden transition-all duration-300 hover:shadow-2xl">
       {/* Status ribbon (expired) */}
       {isExpired && (
-        <div className="absolute top-0 left-0 right-0 bg-red-600/80 text-white text-xs font-semibold py-1 text-center z-20">
+        <div className="absolute top-0 left-0 right-0 bg-warn/80 text-white text-xs font-semibold py-1 text-center z-20">
           {t("qrCard.sessionExpired")}
         </div>
       )}

@@ -172,13 +172,13 @@ export default function AttendancesPage() {
           onConfirm={handleDelete}
           onCancel={() => setConfirmDelete(null)}
           danger
-          icon={<Trash size={22} className="text-red-500" />}
+          icon={<Trash size={22} className="text-warn" />}
         />
       )}
 
       <div className="space-y-5 animate-fade-in-up">
         <PageHeader
-          icon={<CheckSquare size={18} className="text-primary-600 mt-1" />}
+          icon={<CheckSquare size={18} className="text-primary-300 mt-1" />}
           title={t("page.title")}
           subtitle={isLoading ? "" : t("page.subtitle", { count: totalItems })}
           banner={<InfoBanner text={t("page.info")} />}

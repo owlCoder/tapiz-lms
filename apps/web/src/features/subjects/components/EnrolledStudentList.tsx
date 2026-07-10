@@ -39,7 +39,7 @@ export function EnrolledStudentList({
           <UserPlus className="mt-0.5 mr-1" size={16} />
           {t("enrollment.enrolledTitle")}
           {!loadingEnrolled && (
-            <span className="ml-2 text-xs font-normal text-primary-700 bg-primary-100 px-2 py-0.5 rounded-full">
+            <span className="ml-2 text-xs font-normal text-primary-300 bg-primary-300/15 px-2 py-0.5 rounded-full">
               {filteredCount}
             </span>
           )}
@@ -57,7 +57,7 @@ export function EnrolledStudentList({
       </div>
 
       {!loadingEnrolled && hasActiveFilter && (
-        <button onClick={onClearFilter} className="text-xs text-primary-700 hover:text-primary-500 mb-2 ml-0.5">
+        <button onClick={onClearFilter} className="text-xs text-primary-300 hover:text-primary-500 mb-2 ml-0.5">
           {t("enrollment.clearFilter")}
         </button>
       )}
@@ -101,7 +101,7 @@ export function EnrolledStudentList({
                       <span>{t("enrollment.unenroll")}</span>
                     </button>
                   </div>
-                  <hr className="border-t border-primary-200/30" />
+                  <hr className="border-t border-primary-300/25/30" />
                 </>
               );
             })}

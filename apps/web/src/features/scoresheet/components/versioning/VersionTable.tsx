@@ -68,7 +68,7 @@ export function VersionTable({
       id: "createdAt",
       header: t("versionTable.colCreated"),
       cell: (v) => (
-        <span className="text-primary-600 text-xs whitespace-nowrap">{formatDate(v.createdAt)}</span>
+        <span className="text-primary-300 text-xs whitespace-nowrap">{formatDate(v.createdAt)}</span>
       ),
     },
   ];
@@ -118,11 +118,11 @@ export function VersionTable({
                   type="button"
                   onClick={(e: React.MouseEvent) => { e.stopPropagation(); onVsCurrent(v); }}
                   disabled={isVsCurrentLoading}
-                  className="p-1.5 rounded-md text-amber-500 hover:bg-amber-50 transition-colors disabled:opacity-40"
+                  className="p-1.5 rounded-md text-signal-400 hover:bg-signal-400/10 transition-colors disabled:opacity-40"
                   title={t("versionTable.vsCurrentTitle")}
                 >
                   {isVsCurrentLoading
-                    ? <Spinner color="border-amber-700" />
+                    ? <Spinner color="border-signal-400" />
                     : <Compare size={12} />}
                 </button>
               )}
@@ -135,7 +135,7 @@ export function VersionTable({
                   title={t("versionTable.deleteTitle")}
                 >
                   {deleting === v.id
-                    ? <Spinner color="border-red-700" />
+                    ? <Spinner color="border-warn" />
                     : <Trash size={13} />}
                 </Button>
               )}

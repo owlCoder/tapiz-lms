@@ -69,12 +69,12 @@ export function FormQuestionCard({ question, index, total, onUpdate, onRemove, o
                   <input className="input-field flex-1 text-sm py-1.5"
                     placeholder={t("question.optionPlaceholder", { index: oIdx + 1 })}
                     value={opt} onChange={(e) => onUpdateOption(oIdx, e.target.value)} />
-                  <button onClick={() => onRemoveOption(oIdx)} className="text-txt-3 hover:text-red-400 transition-colors">
+                  <button onClick={() => onRemoveOption(oIdx)} className="text-txt-3 hover:text-warn transition-colors">
                     <Icon.X size={14} />
                   </button>
                 </div>
               ))}
-              <button onClick={onAddOption} className="flex items-center gap-1.5 text-xs text-primary-600 hover:text-primary-800 transition-colors">
+              <button onClick={onAddOption} className="flex items-center gap-1.5 text-xs text-primary-300 hover:text-primary-400 transition-colors">
                 <Icon.Plus size={12} /> {t("question.addOption")}
               </button>
             </div>
@@ -84,7 +84,7 @@ export function FormQuestionCard({ question, index, total, onUpdate, onRemove, o
             onChange={(e) => onUpdate({ required: e.target.checked })} size="sm" />
         </div>
 
-        <button onClick={onRemove} className="text-txt-3 hover:text-red-400 transition-colors shrink-0 mt-1" title={t("question.remove")}>
+        <button onClick={onRemove} className="text-txt-3 hover:text-warn transition-colors shrink-0 mt-1" title={t("question.remove")}>
           <Icon.Trash size={15} />
         </button>
       </div>

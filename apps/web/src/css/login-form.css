@@ -110,6 +110,13 @@ html.dark .auth-aside {
     );
 }
 
+/* aside footer: ink-based text so it stays readable over the warm mesh
+   (app txt tokens are tuned for app surfaces, not the gradient) */
+.auth-aside-footer {
+  border-top: 1px solid color-mix(in srgb, var(--lp-text) 14%, transparent);
+  color: color-mix(in srgb, var(--lp-text) 82%, transparent);
+}
+
 /* gradient accent text — same clip as the landing headline highlight */
 .auth-accent {
   background: linear-gradient(94deg, var(--lp-orange-deep) 8%, var(--lp-orange) 45%, var(--lp-purple) 96%);

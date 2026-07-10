@@ -58,7 +58,7 @@ export function VersionMobileCards({
                     <span className="inline-block text-[11px] font-bold text-violet-600 bg-violet-100 rounded-full px-1.5 py-0.5 mb-1">{t("versionTable.baseLabel")}</span>
                   )}
                   <p className="font-semibold text-txt-1 text-sm truncate">{v.label}</p>
-                  <p className="text-xs text-primary-600 mt-0.5">{formatDate(v.createdAt)}</p>
+                  <p className="text-xs text-primary-300 mt-0.5">{formatDate(v.createdAt)}</p>
                   {v.createdByName && (
                     <p className="text-xs text-txt-3 mt-0.5">{v.createdByName}</p>
                   )}
@@ -89,11 +89,11 @@ export function VersionMobileCards({
                   <button
                     onClick={(e) => { e.stopPropagation(); onVsCurrent(v); }}
                     disabled={isVsCurrentLoading}
-                    className="p-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-500 transition-colors disabled:opacity-50"
+                    className="p-2 rounded-lg bg-signal-400/10 hover:bg-signal-400/20 text-signal-400 transition-colors disabled:opacity-50"
                     title={t("versionTable.vsCurrentTitle")}
                   >
                     {isVsCurrentLoading
-                      ? <span className="w-3.5 h-3.5 rounded-full border-2 border-amber-500 border-t-transparent animate-spin block" />
+                      ? <span className="w-3.5 h-3.5 rounded-full border-2 border-signal-400 border-t-transparent animate-spin block" />
                       : <Compare size={14} />}
                   </button>
                 )}
@@ -101,11 +101,11 @@ export function VersionMobileCards({
                   <button
                     onClick={() => onDelete(v)}
                     disabled={deleting === v.id}
-                    className="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-500 transition-colors disabled:opacity-50"
+                    className="p-2 rounded-lg bg-warn/10 hover:bg-warn/20 text-warn transition-colors disabled:opacity-50"
                     title={tc("common.delete")}
                   >
                     {deleting === v.id
-                      ? <span className="w-3.5 h-3.5 rounded-full border-2 border-red-600 border-t-transparent animate-spin block" />
+                      ? <span className="w-3.5 h-3.5 rounded-full border-2 border-warn border-t-transparent animate-spin block" />
                       : <Trash size={14} />}
                   </button>
                 )}

@@ -188,13 +188,13 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
     >
       {result ? (
         <div className="text-center py-4">
-          <div className="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3">
-            <Check size={28} className="text-green-600" />
+          <div className="w-14 h-14 bg-good/15 rounded-full flex items-center justify-center mx-auto mb-3">
+            <Check size={28} className="text-good" />
           </div>
           <p className="text-lg font-semibold text-txt-1">{t("transfer.done")}</p>
           <p className="text-sm text-txt-2 mt-1">
             {t("transfer.transferredCount", { count: "" }).split("<bold>")[0]}
-            <span className="font-bold text-emerald-600">{result.transferred}</span>
+            <span className="font-bold text-good">{result.transferred}</span>
             {t("transfer.transferredCount", { count: "" }).split("</bold>")[1]}
           </p>
           <Button variant="primary" className="mt-4" onClick={() => { onDone(); onClose(); }} icon={<Check size={14} />}>
@@ -206,7 +206,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
           <div className="flex items-center justify-between">
             <p className="text-xs font-medium text-txt-2">{t("transfer.studentsLabel")} ({selectedIds.size}/{studentRows.length})</p>
             <div className="flex gap-2">
-              <button onClick={selectAll}   className="text-xs text-primary-600 hover:underline">{t("transfer.selectAll")}</button>
+              <button onClick={selectAll}   className="text-xs text-primary-300 hover:underline">{t("transfer.selectAll")}</button>
               <span className="text-txt-3">·</span>
               <button onClick={deselectAll} className="text-xs text-txt-2 hover:underline">{t("transfer.deselectAll")}</button>
             </div>
@@ -224,7 +224,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
                   type="checkbox"
                   checked={selectedIds.has(r.studentId)}
                   onChange={() => toggleStudent(r.studentId)}
-                  className="accent-primary-600"
+                  className="accent-primary-300"
                 />
                 <span className="flex-1 text-xs text-txt-1 truncate">
                   {r.studentName ?? `ID ${r.studentId}`}

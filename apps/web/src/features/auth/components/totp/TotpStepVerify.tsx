@@ -70,7 +70,7 @@ export function TotpStepVerify({ digits, loading, error, onDigit, onKeyDown, onC
                 fontFamily: "'Courier New', monospace",
                 background: digit ? "hsl(var(--primary-50))" : "#f9fafb",
                 border: digit ? "2px solid hsl(var(--primary-400))" : "2px solid #e5e7eb",
-                color: digit ? "hsl(var(--primary-700))" : "#9ca3af",
+                color: digit ? "var(--color-primary-300)" : "var(--color-txt-4)",
               }}
             />
           </div>

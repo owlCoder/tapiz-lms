@@ -113,7 +113,7 @@
     "new": "Ново",
     "beta": "Стабилно",
     "operational": "Оперативан",
-    "version": "v{{version}} · јавна",
+    "version": "v{{version}} · A/B",
     "build": "© 2026 Tapiz Labs",
     "copyright": "© {{Year}} tapiz labs · сва права задржана",
     "clearSearch": "Обриши претрагу",

@@ -34,7 +34,7 @@ function PasswordField({
 }
 
 const passwordInputClassName =
-  "h-11 w-full border-0 bg-transparent px-3 text-sm text-txt-1 outline-none placeholder:text-txt-4 disabled:opacity-60";
+  "input-bare h-11 w-full border-0 bg-transparent px-3 text-sm text-txt-1 outline-none placeholder:text-txt-4 disabled:opacity-60";
 
 interface PasswordFormProps {
   onBack: () => void;

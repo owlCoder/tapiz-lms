@@ -221,7 +221,7 @@ export function EditStudentModal({ student, isOpen, saving, onSave, onCancel }: 
             type="button"
             onClick={() => set("isActive", !form.isActive)}
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none ${
-              form.isActive ? "bg-primary-600" : "bg-ink-200"
+              form.isActive ? "bg-primary-500" : "bg-ink-200"
             }`}
           >
             <span

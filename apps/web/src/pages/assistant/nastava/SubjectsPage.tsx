@@ -46,7 +46,7 @@ export default function SubjectsPage() {
 
       {controller.confirmDeactivate && (
         <ConfirmDialog
-          icon={<X className="text-red-800" size={20} />}
+          icon={<X className="text-warn" size={20} />}
           title={t("confirm.archiveTitle")}
           danger
           description={t("confirm.archiveDesc", { name: controller.confirmDeactivate.name })}
@@ -59,7 +59,7 @@ export default function SubjectsPage() {
 
       {controller.confirmActivate && (
         <ConfirmDialog
-          icon={<Info className="text-primary-600" size={20} />}
+          icon={<Info className="text-primary-300" size={20} />}
           title={t("confirm.activateTitle")}
           description={t("confirm.activateDesc", { name: controller.confirmActivate.name })}
           confirmLabel={t("confirm.activating")}
@@ -77,7 +77,7 @@ export default function SubjectsPage() {
             <PageHeader
               title={t("page.title")}
               subtitle={t("page.subtitle", { count: controller.subjects.length })}
-              icon={<Book size={18} className="mt-1 shrink-0 text-primary-600" />}
+              icon={<Book size={18} className="mt-1 shrink-0 text-primary-300" />}
             />
 
             <InfoBanner text={t("page.info")} />

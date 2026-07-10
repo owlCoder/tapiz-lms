@@ -40,7 +40,7 @@ export function DetailModalFooter({
           <button
             onClick={onSave}
             disabled={saving}
-            className="flex items-center gap-1.5 bg-primary-600 px-4 py-1.5 text-xs font-medium text-white transition-colors duration-150 disabled:opacity-60"
+            className="flex items-center gap-1.5 bg-primary-500 px-4 py-1.5 text-xs font-medium text-white transition-colors duration-150 disabled:opacity-60"
           >
             {saving ? savingLabel : <><Icon.Check size={13} /> {saveLabel}</>}
           </button>
