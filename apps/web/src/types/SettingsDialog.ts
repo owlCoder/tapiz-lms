@@ -1,5 +1,5 @@
-// Full-screen settings panel with sidebar navigation for appearance, account, updates, and info.
-export type Section = "account" | "update" | "about";
+// Full-screen settings panel with sidebar navigation for account and info.
+export type Section = "account" | "about";
 
 export interface AssistantProfile {
   email: string;

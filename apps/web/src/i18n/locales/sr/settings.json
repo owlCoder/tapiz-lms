@@ -5,12 +5,10 @@
   },
   "nav": {
     "account": "Nalog",
-    "update": "Ažuriranja",
     "about": "Info"
   },
   "sections": {
     "account": "Nalog",
-    "update": "Ažuriranja",
     "appInfo": "Informacije o aplikaciji"
   },
   "roles": {
@@ -70,20 +68,6 @@
       "passwordRequired": "Unesite lozinku za potvrdu",
       "deactivateError": "Greška pri deaktivaciji"
     }
-  },
-  "updates": {
-    "checking": "Provera u toku...",
-    "checkUpdates": "Provera ažuriranja",
-    "upToDate": "Aplikacija je ažurna",
-    "tagChecking": "// Sistem · ažuriranje",
-    "tagUpToDate": "// Sistem · ažuran",
-    "descIdle": "Redovnim ažuriranjem Tapiz sistema obezbeđujete najnovije bezbednosne zakrpe, optimizacije performansi i poboljšanja korisničkog iskustva. Kliknite na dugme da proverite da li je dostupna nova verzija.",
-    "descChecking": "Provera servera za najnoviju verziju u toku...",
-    "descUpToDate": "Vec koristite poslednju dostupnu verziju Tapiz sistema.",
-    "latestRelease": "Verzija",
-    "whatsNew": "Šta je novo",
-    "loadingRelease": "Učitavanje informacija o verziji...",
-    "releaseUnavailable": "Informacije o verziji nisu dostupne."
   },
   "password": {
     "title": "Promena lozinke",
