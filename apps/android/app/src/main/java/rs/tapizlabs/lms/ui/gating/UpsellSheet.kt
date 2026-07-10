@@ -51,7 +51,7 @@ fun UpsellSheet(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Box(
-                modifier = Modifier.size(56.dp).clip(RoundedCornerShape(18.dp)).background(AppColors.accentSoft),
+                modifier = Modifier.size(56.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Outlined.Lock, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(28.dp)) }
 

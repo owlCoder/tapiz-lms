@@ -55,7 +55,6 @@ internal fun AuthenticatedNavHost(
                 displayName = displayName,
                 notificationCount = unreadCount,
                 onOpenSubject = { openSubject(it.id, it.name) },
-                onScan = onScan,
                 onGoSubjects = { onSelectTab(Routes.SUBJECTS) },
                 onGoAttendance = { onSelectTab(Routes.ATTENDANCE) },
                 onNotifications = onOpenNotifications,

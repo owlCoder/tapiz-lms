@@ -220,7 +220,7 @@ private fun CountdownBar(remainingSeconds: Long) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(if (danger) AppColors.coral.copy(alpha = 0.12f) else AppColors.accentSoft)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,

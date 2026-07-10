@@ -23,7 +23,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -36,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.onFocusChanged
@@ -68,25 +66,28 @@ fun GlassButton(
     icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
 ) {
     val c = AppColors
-    // Shared, slimmer button geometry (see GlassGhostButton): height 46, radius 14.
-    val shape = RoundedCornerShape(14.dp)
-    // On the bright dark-theme cyan, black text reads far better than white.
-    val onPrimary = c.onPrimary
+    // Web btn-primary geometry (theme.css: height 44, radius 4/--radius-sm),
+    // tightened to 40dp on Android per product feedback (less vertical padding) —
+    // never pill-shaped, matches @tapizlabs/ui's radius exactly, not just its colours.
+    val shape = RoundedCornerShape(4.dp)
+    // Web btn-primary fill is the inverse-surface pair (ink on light, white on
+    // dark) — NOT the purple `primary` accent, which is reserved for smaller
+    // accents (icons, links, chips). Confirmed against theme.css's
+    // --tapiz-bg-surface-inverse/--tapiz-text-inverse tokens.
+    val onPrimary = c.textInverse
     // Disabled = an actually muted neutral fill (cardSubtle + muted content), not
-    // the vivid primary dimmed via Modifier.alpha — that alpha blend made the
+    // the vivid fill dimmed via Modifier.alpha — that alpha blend made the
     // content's bounding box read as its own darker rectangle sitting on top of
     // the pill instead of a flat inactive button (reported 2026-07-04).
     val active = enabled && !loading
-    val fill = if (active) c.primary else c.cardSubtle
+    val fill = if (active) c.surfaceInverse else c.cardSubtle
     val contentColor = if (active) onPrimary else c.textMuted
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(46.dp)
+            .height(40.dp)
             .pressScale(0.985f)
-            .let {
-                if (active) it.shadow(3.dp, shape, ambientColor = c.primary.copy(alpha = 0.22f), spotColor = c.primary.copy(alpha = 0.22f)) else it
-            }
+            // 2.0 btn-primary is flat — no offset/glow shadow, even active.
             .clip(shape)
             .background(fill)
             .let { if (!active) it.border(1.dp, c.stroke, shape) else it }
@@ -106,13 +107,13 @@ fun GlassButton(
                 if (loading) loadingText else text,
                 color = contentColor,
                 style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Bold,
             )
         }
     }
 }
 
-/** Secondary action — neutral frosted pill with a leading [icon] + label. */
+/** Secondary action — surface fill with a strong border, leading [icon] + label. */
 @Composable
 fun GlassGhostButton(
     text: String,
@@ -121,20 +122,20 @@ fun GlassGhostButton(
     enabled: Boolean = true,
     icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
 ) {
-    // Match GlassButton's slimmer geometry for a consistent button language.
-    val shape = RoundedCornerShape(14.dp)
+    // Match GlassButton's geometry for a consistent button language.
+    val shape = RoundedCornerShape(4.dp)
     val clickable = if (enabled) Modifier.clickableNoRipple(onClick) else Modifier
-    // Solid surface + a slightly stronger border so the button stays distinct on
-    // the light canvas (the subtle fill used to wash out against it).
+    // Web btn-secondary: surface fill + border-hi (strong border), not the
+    // subtle card stroke — that's what keeps it legible against the canvas.
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(46.dp)
+            .height(40.dp)
             .alpha(if (enabled) 1f else 0.55f)
             .pressScale(0.985f)
             .clip(shape)
             .background(AppColors.cardSubtle)
-            .border(1.dp, AppColors.stroke, shape)
+            .border(1.dp, AppColors.strokeStrong, shape)
             .then(clickable),
         contentAlignment = Alignment.Center,
     ) {
@@ -160,16 +161,19 @@ fun GlassDangerButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    loading: Boolean = false,
+    loadingText: String = LocalStrings.current.actionWait,
     icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
 ) {
     val c = AppColors
-    val shape = RoundedCornerShape(14.dp)
-    val clickable = if (enabled) Modifier.clickableNoRipple(onClick) else Modifier
+    val shape = RoundedCornerShape(4.dp)
+    val active = enabled && !loading
+    val clickable = if (active) Modifier.clickableNoRipple(onClick) else Modifier
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(46.dp)
-            .alpha(if (enabled) 1f else 0.55f)
+            .height(40.dp)
+            .alpha(if (active) 1f else 0.55f)
             .pressScale(0.985f)
             .clip(shape)
             .background(c.coral.copy(alpha = 0.14f))
@@ -178,9 +182,13 @@ fun GlassDangerButton(
         contentAlignment = Alignment.Center,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(icon, contentDescription = null, tint = c.coral, modifier = Modifier.size(18.dp))
+            if (loading) {
+                CircularProgressIndicator(color = c.coral, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+            } else {
+                Icon(icon, contentDescription = null, tint = c.coral, modifier = Modifier.size(18.dp))
+            }
             Spacer(Modifier.width(8.dp))
-            Text(text, color = c.coral, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+            Text(if (loading) loadingText else text, color = c.coral, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
         }
     }
 }
@@ -250,14 +258,16 @@ fun GlassTextField(
 ) {
     var visible by remember { mutableStateOf(false) }
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(18.dp)
+    // Web input-field: radius-sm (4dp), border-strong at rest — inputs read
+    // one contrast step higher than cards, which use the subtle border.
+    val shape = RoundedCornerShape(4.dp)
     val focus = LocalFocusManager.current
 
     // Animate the focus affordance: border thickens and warms to primary, so the
     // active field reads clearly without a jarring snap.
     val borderWidth by animateDpAsState(if (focused) 1.8.dp else 1.dp, label = "fieldBorder")
     val borderColor by animateColorAsState(
-        if (focused) AppColors.primary else AppColors.stroke,
+        if (focused) AppColors.primary else AppColors.strokeStrong,
         label = "fieldBorderColor",
     )
 
@@ -267,9 +277,12 @@ fun GlassTextField(
         value = value,
         onValueChange = onValueChange,
         enabled = enabled,
-        placeholder = { Text(label, color = AppColors.textMuted) },
+        placeholder = { Text(label, color = AppColors.textMuted, style = MaterialTheme.typography.bodyMedium) },
         singleLine = singleLine,
-        textStyle = LocalTextStyle.current.copy(color = AppColors.textPrimary),
+        // Slightly smaller than the OutlinedTextField default (bodyLarge) to match
+        // the trimmed 52dp min-height — keeps dense forms/search bars from
+        // looking oversized (spec: "Text inputs" in DESIGN-GUIDELINES.md §2).
+        textStyle = MaterialTheme.typography.bodyMedium.copy(color = AppColors.textPrimary),
         visualTransformation = if (isPassword && !visible) PasswordVisualTransformation() else VisualTransformation.None,
         keyboardOptions = KeyboardOptions(
             keyboardType = if (isPassword) KeyboardType.Password else keyboardType,
@@ -313,7 +326,7 @@ fun GlassTextField(
         ),
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 58.dp)
+            .heightIn(min = 52.dp)
             .border(borderWidth, borderColor, shape)
             .onFocusChanged { focused = it.isFocused },
     )

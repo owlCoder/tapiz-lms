@@ -45,6 +45,7 @@ All URIs are relative to */api*
 
 | Class | Method | HTTP request | Description |
 | ------------ | ------------- | ------------- | ------------- |
+| *ActivityLogApi* | [**activityLogMy**](docs/ActivityLogApi.md#activitylogmy) | **GET** activity-log/my |  |
 | *AdminApi* | [**adminInstitutionCreateChair**](docs/AdminApi.md#admininstitutioncreatechair) | **POST** institutions/admin/chairs |  |
 | *AdminApi* | [**adminInstitutionCreateDepartment**](docs/AdminApi.md#admininstitutioncreatedepartment) | **POST** institutions/admin/departments |  |
 | *AdminApi* | [**adminInstitutionCreateFaculty**](docs/AdminApi.md#admininstitutioncreatefaculty) | **POST** institutions/admin/faculties |  |
@@ -183,6 +184,8 @@ All URIs are relative to */api*
 | *PlanAdminApi* | [**planAdminUpdate**](docs/PlanAdminApi.md#planadminupdate) | **PUT** admin/plans/{id} |  |
 | *PostsApi* | [**postAttachmentDownload**](docs/PostsApi.md#postattachmentdownload) | **GET** posts/attachments/{attachmentId}/download |  |
 | *PostsApi* | [**postListBySubject**](docs/PostsApi.md#postlistbysubject) | **GET** posts/subject/{subjectId} |  |
+| *ReportsApi* | [**reportMonthly**](docs/ReportsApi.md#reportmonthly) | **GET** reports/monthly |  |
+| *ReportsApi* | [**reportWeekly**](docs/ReportsApi.md#reportweekly) | **GET** reports/weekly |  |
 | *ScoresheetApi* | [**scoreSheetGet**](docs/ScoresheetApi.md#scoresheetget) | **GET** score-sheets/{id} |  |
 | *ScoresheetApi* | [**scoreSheetList**](docs/ScoresheetApi.md#scoresheetlist) | **GET** score-sheets |  |
 | *ScoresheetApi* | [**scoreSheetSetCell**](docs/ScoresheetApi.md#scoresheetsetcell) | **PUT** score-sheets/cells |  |
@@ -192,6 +195,7 @@ All URIs are relative to */api*
 | *SessionApi* | [**sessionList**](docs/SessionApi.md#sessionlist) | **GET** sessions |  |
 | *SessionApi* | [**sessionRotate**](docs/SessionApi.md#sessionrotate) | **POST** sessions/rotate/{id} |  |
 | *SessionApi* | [**sessionStudent**](docs/SessionApi.md#sessionstudent) | **GET** sessions/student |  |
+| *StudentsApi* | [**studentList**](docs/StudentsApi.md#studentlist) | **GET** students |  |
 | *SubjectsApi* | [**subjectActivate**](docs/SubjectsApi.md#subjectactivate) | **PATCH** subjects/{id}/activate |  |
 | *SubjectsApi* | [**subjectDeactivate**](docs/SubjectsApi.md#subjectdeactivate) | **DELETE** subjects/{id} |  |
 | *SubjectsApi* | [**subjectEnrollStudent**](docs/SubjectsApi.md#subjectenrollstudent) | **POST** subjects/{id}/enroll |  |
@@ -217,6 +221,8 @@ All URIs are relative to */api*
 <a id="documentation-for-models"></a>
 ## Documentation for Models
 
+ - [rs.tapizlms.sdk.generated.models.ActivityLogMy200Response](docs/ActivityLogMy200Response.md)
+ - [rs.tapizlms.sdk.generated.models.ActivityLogMy200ResponseDataInner](docs/ActivityLogMy200ResponseDataInner.md)
  - [rs.tapizlms.sdk.generated.models.AdminInstitutionCreateChairRequest](docs/AdminInstitutionCreateChairRequest.md)
  - [rs.tapizlms.sdk.generated.models.AdminInstitutionCreateDepartmentRequest](docs/AdminInstitutionCreateDepartmentRequest.md)
  - [rs.tapizlms.sdk.generated.models.AdminInstitutionCreateFacultyRequest](docs/AdminInstitutionCreateFacultyRequest.md)
@@ -351,6 +357,12 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.PostListBySubject200Response](docs/PostListBySubject200Response.md)
  - [rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInner](docs/PostListBySubject200ResponseDataInner.md)
  - [rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInnerAttachmentsInner](docs/PostListBySubject200ResponseDataInnerAttachmentsInner.md)
+ - [rs.tapizlms.sdk.generated.models.ReportMonthly200Response](docs/ReportMonthly200Response.md)
+ - [rs.tapizlms.sdk.generated.models.ReportWeekly200Response](docs/ReportWeekly200Response.md)
+ - [rs.tapizlms.sdk.generated.models.ReportWeekly200ResponseReportsInner](docs/ReportWeekly200ResponseReportsInner.md)
+ - [rs.tapizlms.sdk.generated.models.ReportWeekly200ResponseReportsInnerLowestSessionsInner](docs/ReportWeekly200ResponseReportsInnerLowestSessionsInner.md)
+ - [rs.tapizlms.sdk.generated.models.ReportWeekly200ResponseReportsInnerSessionAttendanceInner](docs/ReportWeekly200ResponseReportsInnerSessionAttendanceInner.md)
+ - [rs.tapizlms.sdk.generated.models.ReportWeekly200ResponseReportsInnerStudentsAtRiskInner](docs/ReportWeekly200ResponseReportsInnerStudentsAtRiskInner.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200Response](docs/ScoreSheetGet200Response.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseRowsInner](docs/ScoreSheetGet200ResponseRowsInner.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseSubject](docs/ScoreSheetGet200ResponseSubject.md)
@@ -366,6 +378,8 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.SessionList200ResponseInner](docs/SessionList200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.SessionRotate200Response](docs/SessionRotate200Response.md)
  - [rs.tapizlms.sdk.generated.models.SessionStudent200ResponseInner](docs/SessionStudent200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.StudentList200Response](docs/StudentList200Response.md)
+ - [rs.tapizlms.sdk.generated.models.StudentList200ResponseDataInner](docs/StudentList200ResponseDataInner.md)
  - [rs.tapizlms.sdk.generated.models.SubjectEnrollStudentRequest](docs/SubjectEnrollStudentRequest.md)
  - [rs.tapizlms.sdk.generated.models.SubjectEnrollStudentRequestStudentId](docs/SubjectEnrollStudentRequestStudentId.md)
  - [rs.tapizlms.sdk.generated.models.SubjectEnrollStudentsBulk200Response](docs/SubjectEnrollStudentsBulk200Response.md)

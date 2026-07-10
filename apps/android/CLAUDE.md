@@ -74,35 +74,51 @@ Rules:
 - Mirror the web student role: see `../web/src/pages/student/`. Do not
   pull in assistant-only features (to-dos, analytics, score editing, etc.).
 
-## Design language — **Soft / iOS** (follow this exactly)
+## Design language — **Ink & Ember** (follow this exactly)
 
-Decided 2026-06-20. **Not** glassmorphism/liquid-glass (that was tried and
-rejected — translucent surfaces drowned into content). Component names keep the
-`Glass*` prefix for history but are solid. Build every new screen in this style:
+Repalette to `@tapizlabs/ui@2.0.0` "Ink & Ember" landed 2026-07-10 — see
+`../../../DESIGN-GUIDELINES.md` and `tapiz-design-system/src/theme.css` for the
+canonical web tokens this maps from. **Not** glassmorphism/liquid-glass (that
+was tried and rejected — translucent surfaces drowned into content). Component
+names keep the `Glass*` prefix for history but are solid. Build every new
+screen in this style:
 
-- **Surfaces:** `GlassCard` — solid rounded surface (`RoundedCornerShape(16.dp)`,
-  Boards recipe), **`card` fill** (never `surfaceSolid` — that reads as a gray
-  slab; Boards doesn't use it for surfaces at all), hairline `stroke` border,
-  elevation dark 4 / light 8, light press-scale when tappable. Overlay panels
-  (sheet/search/notifications/toast) also use `card`; inner chips/inputs/
-  buttons use `cardSubtle`. Never hardcode card colours.
+- **Surfaces:** `GlassCard` — solid rounded surface (`RoundedCornerShape(12.dp)`
+  ≈ web `--radius-lg`), **`card` fill**, hairline `stroke` border, elevation
+  dark 4 / light 8, light press-scale when tappable. Overlay panels (sheet/
+  search/notifications/toast) also use `card`; inner chips/inputs/buttons use
+  `cardSubtle`. Never hardcode card colours.
 - **Colour:** read everything from `AppColors.*` (semantic, theme-aware). Accent
-  is **primary (cyan)**; `mint`/`coral` only for success/danger. Palette is
-  **byte-for-byte the Tapiz Boards one** (see the sync note in
-  `ui/theme/TapizColors.kt`): dark is a **soft navy** (`#0A0E14 → #0D1117`),
-  **not pitch black** (pitch black was tried and dropped 2026-07-01); light is a
-  cool cyan-tinted grey. Don't introduce new hex literals in screens — add a
-  token to `TapizColors` if you truly need one.
-- **Background:** `GradientBackground` = canvas gradient + two cyan radial
-  corner glows with Boards' geometry (radius 700/600), visible in **both**
-  themes (dark 0.09/0.05, light 0.14/0.10). The dark-mode glow is what keeps
-  the canvas from reading as flat black — don't zero it out.
+  is **primary (purple)** — `#7759C2` light / `#A989F5` dark, pulled
+  byte-for-byte from `@tapizlabs/ui`'s `--color-primary-300/500`; `coral` now
+  carries the **ember-orange/signal** role (`#E24329` light / `#FC6D26` dark)
+  for danger, `mint` for success. This **diverges from Tapiz Boards**, which
+  still runs the pre-2.0 cyan palette (`ui/theme/TapizColors.kt` — no longer
+  byte-for-byte synced; Boards migrates separately). Dark canvas is near-black
+  purple ink (`#110E1A → #171321`, not navy, not pitch black); light canvas is
+  white/near-white (`#F7F6F9 → #F2F1F5`). Don't introduce new hex literals in
+  screens — add a token to `TapizColors` if you truly need one.
+- **Background:** `GradientBackground` = canvas gradient + two primary (purple)
+  radial corner glows with Boards' geometry (radius 700/600), visible in
+  **both** themes (dark 0.09/0.05, light 0.14/0.10). The dark-mode glow is what
+  keeps the canvas from reading as flat ink — don't zero it out.
 - **Auth:** `AuthScaffold` is the shared boards-style centered-card layout —
   `GradientBackground` + a vertically-centered logo/title/subtitle above an
   `AuthFormCard`. (This replaced the previous animated hero + drifting
   ambient-glow auth scaffold; don't reintroduce that.)
 - **Buttons/actions:** icon + label always; loading = small spinner + label
-  ("Prijavljivanje…"). Use the lime-ish accents sparingly.
+  ("Prijavljivanje…"). `GlassButton` (primary) is flat — no offset/glow shadow
+  behind the active fill, matching web `btn-primary`'s no-offset-shadow rule;
+  don't reintroduce the old cyan-glow shadow.
+- **Radius:** everything is on the 2.0 scale now — 12dp for cards/buttons/pills/
+  icon chips/banners (`--radius-lg`), 8dp for text fields (`--radius-md`), 16dp
+  for large overlay panels (search/dropdown sheets, `--radius-xl`), 20dp for
+  the biggest surfaces (toast, QR plates, camera preview, `--radius-2xl`).
+  Two deliberate exceptions stay off-scale: the QR scanner reticle border
+  (28dp, a decorative frame, not a themed surface) and `GlassBottomBar`'s
+  outer floating-pill shape (30dp, a fully-rounded pill by design, not a card
+  radius). Don't introduce new off-scale radii — pick from 12/16/20 (or 8 for
+  inputs) based on role.
 - **Icons:** every primary action and stat has a tinted icon chip
   (`accentSoft`/colour-soft rounded square). `EmptyState(icon = ...)` for empty
   screens. Top-bar *actions* (search/add/edit/delete) use `CircleIconButton`;

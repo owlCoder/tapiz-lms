@@ -52,7 +52,7 @@ fun EmptyState(
     ) {
         if (icon != null) {
             Box(
-                modifier = Modifier.size(56.dp).clip(RoundedCornerShape(18.dp)).background(AppColors.accentSoft),
+                modifier = Modifier.size(56.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
             ) { Icon(icon, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(28.dp)) }
             Spacer(Modifier.height(14.dp))
@@ -74,9 +74,9 @@ fun ErrorBanner(message: String, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(AppColors.coral.copy(alpha = 0.12f))
-            .border(1.dp, AppColors.coral.copy(alpha = 0.30f), RoundedCornerShape(16.dp))
+            .border(1.dp, AppColors.coral.copy(alpha = 0.30f), RoundedCornerShape(12.dp))
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -105,9 +105,9 @@ fun NoticeBanner(message: String, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(AppColors.primary.copy(alpha = 0.10f))
-            .border(1.dp, AppColors.primary.copy(alpha = 0.24f), RoundedCornerShape(16.dp))
+            .border(1.dp, AppColors.primary.copy(alpha = 0.24f), RoundedCornerShape(12.dp))
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

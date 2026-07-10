@@ -43,7 +43,8 @@ fun <T> GlassDropdown(
     enabled: Boolean = true,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(18.dp)
+    // Web input-field geometry: radius-sm (4dp) + border-strong at rest.
+    val shape = RoundedCornerShape(4.dp)
 
     Box(modifier = modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.5f)) {
         Row(
@@ -51,7 +52,7 @@ fun <T> GlassDropdown(
                 .fillMaxWidth()
                 .clip(shape)
                 .background(AppColors.cardSubtle)
-                .border(1.dp, if (expanded) AppColors.primary else AppColors.stroke, shape)
+                .border(1.dp, if (expanded) AppColors.primary else AppColors.strokeStrong, shape)
                 .let { if (enabled) it.clickableNoRipple { expanded = true } else it }
                 .padding(horizontal = 16.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically,

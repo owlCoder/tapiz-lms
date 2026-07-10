@@ -32,4 +32,6 @@ interface CacheModule {
     @Binds @IntoSet fun assistantSubjectsRepo(impl: AssistantSubjectsRepository): ClearableCache
     @Binds @IntoSet fun assistantAttendanceRepo(impl: AssistantAttendanceRepository): ClearableCache
     @Binds @IntoSet fun assistantReadRepo(impl: AssistantReadRepository): ClearableCache
+    @Binds @IntoSet fun assistantReportRepo(impl: AssistantReportRepository): ClearableCache
+    @Binds @IntoSet fun activityLogRepo(impl: ActivityLogRepository): ClearableCache
 }

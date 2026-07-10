@@ -11,6 +11,8 @@ data class AssistantProfile(
     val email: String? = null,
     val firstName: String? = null,
     val lastName: String? = null,
+    val universityName: String? = null,
+    val facultyName: String? = null,
 ) {
     val displayName: String
         get() = listOfNotNull(firstName?.ifBlank { null }, lastName?.ifBlank { null })

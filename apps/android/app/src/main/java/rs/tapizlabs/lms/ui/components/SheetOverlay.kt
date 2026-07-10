@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -67,7 +68,10 @@ fun SheetOverlay(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.32f))
+                // Web scrim: ink-000 at 45% (dark) — the blur lives on the
+                // *content behind* the overlay (each caller's own backdropBlur
+                // on its scrollable content), not on this scrim or the panel.
+                .background(Color(0xFF110E1A).copy(alpha = 0.45f))
                 .clickableNoRipple(onDismiss),
         ) {
             AnimatedVisibility(
@@ -82,8 +86,15 @@ fun SheetOverlay(
                         // Fixed fraction, or wrap to content (e.g. the compact QR
                         // scanner sheet) when heightFraction is null.
                         .then(if (heightFraction != null) Modifier.fillMaxHeight(heightFraction) else Modifier)
-                        .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
+                        .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
                         .background(AppColors.card)
+                        // Web modal/side-panel: flat opaque surface, no shadow —
+                        // only a 1px strong border marks its edge.
+                        .border(
+                            width = 1.dp,
+                            color = AppColors.strokeStrong,
+                            shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+                        )
                         .clickableNoRipple { /* consume taps inside the sheet */ },
                 ) {
                     Box(

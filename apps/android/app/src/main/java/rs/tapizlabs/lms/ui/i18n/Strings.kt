@@ -453,6 +453,12 @@ class Strings internal constructor() {
     lateinit var assistantStudentsLabel: String
     lateinit var assistantSessionsLabel: String
     lateinit var assistantAttendancesLabel: String
+    lateinit var assistantNoAcademicYearLabel: String
+    // Assistant — dashboard KPI grid
+    lateinit var assistantKpiRegisteredStudents: String
+    lateinit var assistantKpiActiveSubjects: String
+    lateinit var assistantKpiAvgAttendance: String
+    lateinit var assistantKpiStudentsAtRisk: String
     // Assistant — search overlay
     lateinit var assistantSearchPlaceholder: String
     lateinit var assistantSearchPrompt: String
@@ -889,6 +895,46 @@ class Strings internal constructor() {
     lateinit var planFeaturesStarter: List<String>
     lateinit var planFeaturesPro: List<String>
     lateinit var planFeaturesInstitution: List<String>
+
+    // ui/components/PagedTable.kt
+    lateinit var pagedTableShowingFormat: (Int, Int, Int) -> String
+    lateinit var pagedTablePageOfFormat: (Int, Int) -> String
+    lateinit var pagedTablePreviousDescription: String
+    lateinit var pagedTableNextDescription: String
+
+    // ui/assistant/dashboard/MonthlyAtRiskSection.kt
+    lateinit var dashboardMonthlyOverviewTitle: String
+    lateinit var dashboardMonthlyNoData: String
+    lateinit var dashboardMonthlyColSessions: String
+    lateinit var dashboardMonthlyColAvg: String
+
+    // ui/assistant/dashboard/RecentActivitySection.kt
+    lateinit var assistantActivityEmptyTitle: String
+    lateinit var assistantActivityEmptySubtitle: String
+    lateinit var assistantActivityActionCreated: String
+    lateinit var assistantActivityActionUpdated: String
+    lateinit var assistantActivityActionDeleted: String
+    lateinit var assistantActivityActionPublished: String
+    lateinit var assistantActivityActionUnpublished: String
+    lateinit var assistantActivityActionLocked: String
+    lateinit var assistantActivityActionGraded: String
+    lateinit var assistantActivityActionSubmitted: String
+    lateinit var assistantActivityLabelFormat: (String, String) -> String
+
+    // ui/assistant/dashboard/AttendanceSubjectsSection.kt
+    lateinit var assistantSessionTypeAll: String
+    lateinit var dashboardSubjectsByAttendanceTitle: String
+    lateinit var dashboardRecentSessionsChartTitle: String
+
+    // ui/assistant/dashboard/AssistantDashboardScreen.kt — new section headers
+    lateinit var assistantKpiSectionTitle: String
+    lateinit var assistantAttendanceSubjectsSectionTitle: String
+    lateinit var assistantMonthlySectionTitle: String
+    lateinit var assistantActivitySectionTitle: String
+
+    // ui/assistant/dashboard/AssistantDashboardScreen.kt — InstitutionClockStrip
+    lateinit var assistantInstitutionUnknown: String
+    lateinit var assistantClockLabel: String
 }
 
 /**

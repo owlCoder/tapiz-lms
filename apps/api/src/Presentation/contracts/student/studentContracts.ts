@@ -28,7 +28,7 @@ export const studentListContract = defineContract({
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { query: studentListQuerySchema },
   responses: {
     200: { json: studentPageSchema },

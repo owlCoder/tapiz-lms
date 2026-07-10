@@ -48,6 +48,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.GlassButton
 import rs.tapizlabs.lms.ui.components.GlassCard
+import rs.tapizlabs.lms.ui.components.GlassDangerButton
 import rs.tapizlabs.lms.ui.components.GlassGhostButton
 import rs.tapizlabs.lms.ui.components.GlassTextField
 import rs.tapizlabs.lms.ui.components.LocalToast
@@ -178,12 +179,12 @@ private fun AccountTab(state: SecurityUiState, vm: SecurityViewModel) {
                 GlassTextField(state.deactivatePassword, vm::setDeactivatePassword, strings.securityPasswordLabel, isPassword = true, leadingIcon = Icons.Outlined.Lock)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     GlassGhostButton(strings.actionCancel, onClick = vm::closeDeactivate, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
-                    GlassButton(strings.securityDeactivateAction, onClick = vm::confirmDeactivate, loading = state.working, loadingText = strings.securityDeactivateSendingLabel, icon = Icons.Outlined.PersonRemove, modifier = Modifier.weight(1f))
+                    GlassDangerButton(strings.securityDeactivateAction, onClick = vm::confirmDeactivate, loading = state.working, loadingText = strings.securityDeactivateSendingLabel, icon = Icons.Outlined.PersonRemove, modifier = Modifier.weight(1f))
                 }
             } else {
                 Text(strings.securityDeactivateSectionTitle, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
                 Text(strings.securityDeactivateSectionDescription, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
-                GlassGhostButton(strings.securityDeactivateSectionTitle, onClick = vm::openDeactivate, icon = Icons.Outlined.PersonRemove)
+                GlassDangerButton(strings.securityDeactivateSectionTitle, onClick = vm::openDeactivate, icon = Icons.Outlined.PersonRemove)
             }
         }
     }

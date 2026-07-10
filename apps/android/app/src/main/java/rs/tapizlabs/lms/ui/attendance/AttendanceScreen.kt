@@ -207,7 +207,7 @@ private fun ScanHero(onScan: () -> Unit, onMyQr: () -> Unit) {
             Box(
                 modifier = Modifier
                     .size(88.dp)
-                    .clip(RoundedCornerShape(26.dp))
+                    .clip(RoundedCornerShape(12.dp))
                     .background(Brush.linearGradient(listOf(c.primaryBright, c.primary))),
                 contentAlignment = Alignment.Center,
             ) {
@@ -369,7 +369,7 @@ private fun RiskCallout(count: Int) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
             .background(AppColors.coral.copy(alpha = 0.12f))
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,

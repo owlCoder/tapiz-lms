@@ -42,9 +42,9 @@ fun SegmentedTabs(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(AppColors.card)
-            .border(1.dp, AppColors.stroke, RoundedCornerShape(16.dp))
+            .border(1.dp, AppColors.stroke, RoundedCornerShape(12.dp))
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
