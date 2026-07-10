@@ -74,7 +74,7 @@ fun StudentScoresOverlay(
         Column(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
-                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.accentSoft),
+                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(student.initials(), style = MaterialTheme.typography.titleMedium, color = AppColors.primary, fontWeight = FontWeight.Bold)
@@ -140,7 +140,7 @@ private fun SheetScoreCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(score.sheetName, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f), maxLines = 1)
                 Box(
-                    modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(AppColors.accentSoft).padding(horizontal = 12.dp, vertical = 6.dp),
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft).padding(horizontal = 12.dp, vertical = 6.dp),
                 ) {
                     Text(headline, style = MaterialTheme.typography.titleMedium, color = AppColors.primary, fontWeight = FontWeight.Bold)
                 }

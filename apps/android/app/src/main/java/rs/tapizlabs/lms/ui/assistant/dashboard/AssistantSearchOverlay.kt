@@ -185,7 +185,7 @@ fun AssistantSearchOverlay(
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     Box(
-                                        modifier = Modifier.size(38.dp).clip(RoundedCornerShape(11.dp)).background(AppColors.accentSoft),
+                                        modifier = Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
                                         contentAlignment = Alignment.Center,
                                     ) { Icon(Icons.AutoMirrored.Outlined.MenuBook, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(19.dp)) }
                                     Column(Modifier.padding(start = 12.dp).weight(1f)) {

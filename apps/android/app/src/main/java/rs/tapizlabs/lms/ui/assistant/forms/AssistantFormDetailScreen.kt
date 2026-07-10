@@ -199,7 +199,7 @@ private fun QuestionStatCard(q: FormQuestionStat) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(12.dp))
                             .background(AppColors.cardSubtle)
                             .padding(horizontal = 12.dp, vertical = 8.dp),
                     ) { Text(ans, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary) }

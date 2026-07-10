@@ -112,7 +112,7 @@ internal fun QuickAction(
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
-                    modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(iconBg),
+                    modifier = Modifier.size(32.dp).clip(RoundedCornerShape(12.dp)).background(iconBg),
                     contentAlignment = Alignment.Center,
                 ) { Icon(icon, contentDescription = label, tint = iconTint, modifier = Modifier.size(18.dp)) }
                 Text(

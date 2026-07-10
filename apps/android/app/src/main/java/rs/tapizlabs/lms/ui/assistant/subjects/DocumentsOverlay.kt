@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.DriveFileRenameOutline
 import androidx.compose.material.icons.outlined.ExpandLess
@@ -188,7 +188,7 @@ private fun FolderBranch(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(12.dp))
                 .clickableNoRipple { expanded = !expanded }
                 .padding(start = (depth * 16).dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -282,7 +282,7 @@ private fun NodeActions(
             Box(
                 modifier = Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).clickableNoRipple(onDelete),
                 contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Outlined.Delete, contentDescription = strings.actionDelete, tint = AppColors.coral, modifier = Modifier.size(18.dp)) }
+            ) { Icon(Icons.Outlined.DeleteOutline, contentDescription = strings.actionDelete, tint = AppColors.coral, modifier = Modifier.size(18.dp)) }
         }
     }
 }

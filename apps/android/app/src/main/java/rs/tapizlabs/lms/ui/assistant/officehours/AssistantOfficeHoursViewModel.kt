@@ -21,6 +21,7 @@ import javax.inject.Inject
 data class AssistantOfficeHoursUiState(
     val loading: Boolean = true,
     val refreshing: Boolean = false,
+    val showPast: Boolean = false,
     val slots: List<OfficeHoursSlot> = emptyList(),
     val subjects: List<Subject> = emptyList(),
     val error: String? = null,
@@ -61,10 +62,16 @@ class AssistantOfficeHoursViewModel @Inject constructor(
     }
 
     private suspend fun fetchSlots() {
-        when (val r = repo.mySlots(upcoming = true)) {
+        when (val r = repo.mySlots(upcoming = !_state.value.showPast)) {
             is Outcome.Success -> _state.update { it.copy(loading = false, refreshing = false, slots = r.data) }
             is Outcome.Failure -> _state.update { it.copy(loading = false, refreshing = false, error = r.message) }
         }
+    }
+
+    fun selectTab(showPast: Boolean) {
+        if (_state.value.showPast == showPast) return
+        _state.update { it.copy(showPast = showPast, loading = true, error = null) }
+        viewModelScope.launch { fetchSlots() }
     }
 
     fun consumeMessage() = _state.update { it.copy(message = null) }

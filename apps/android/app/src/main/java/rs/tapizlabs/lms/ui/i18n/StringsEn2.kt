@@ -256,6 +256,12 @@ internal fun applyEn2(s: Strings) {
         assistantNoBookingsTitle = "No bookings"
         assistantNoBookingsSubtitle = "No one has booked this slot yet."
         assistantBookingStudentFallbackFormat = { id -> "Student #$id" }
+        assistantSlotTabUpcoming = "Upcoming"
+        assistantSlotTabPast = "Past"
+        assistantNoPastSlotsTitle = "No past slots"
+        assistantNoPastSlotsSubtitle = "Past office hours slots will appear here."
+        assistantSlotViewBookingsAction = "View bookings"
+        assistantSlotActionsDescription = "Actions"
         assistantSubjectsTabActive = "Active"
         assistantSubjectsTabArchived = "Archived"
         assistantNoArchivedSubjectsTitle = "No archived subjects"

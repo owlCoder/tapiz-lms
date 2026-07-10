@@ -93,7 +93,7 @@ fun SegmentedPickerCard(
                 Modifier
                     .offset(x = pillOffset)
                     .size(optionWidth, rowHeight)
-                    .clip(RoundedCornerShape(11.dp))
+                    .clip(RoundedCornerShape(12.dp))
                     .background(AppColors.accentSoft),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
@@ -108,7 +108,7 @@ fun SegmentedPickerCard(
                         modifier = Modifier
                             .weight(1f)
                             .height(rowHeight)
-                            .clip(RoundedCornerShape(11.dp))
+                            .clip(RoundedCornerShape(12.dp))
                             .clickableNoRipple { onSelect(index) },
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center,
@@ -162,7 +162,7 @@ fun SettingsNavRow(icon: ImageVector, title: String, subtitle: String, onClick: 
     GlassCard(modifier = modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(11.dp)).background(AppColors.accentSoft),
+                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
             ) { Icon(icon, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(20.dp)) }
             Column(Modifier.padding(start = 12.dp).weight(1f)) {

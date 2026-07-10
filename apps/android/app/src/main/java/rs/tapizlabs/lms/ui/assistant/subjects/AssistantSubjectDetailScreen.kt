@@ -20,7 +20,7 @@ import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.PersonAdd
@@ -179,7 +179,7 @@ fun AssistantSubjectDetailScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     GlassGhostButton(
                         text = strings.actionEdit,
-                        icon = Icons.Outlined.Edit,
+                        icon = Icons.Outlined.EditNote,
                         onClick = { editOpen = true },
                         modifier = Modifier.weight(1f),
                     )

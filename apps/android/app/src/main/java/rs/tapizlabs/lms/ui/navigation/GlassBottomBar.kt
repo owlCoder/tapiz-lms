@@ -55,7 +55,7 @@ fun GlassBottomBar(
     val barAlpha = if (c.isDark) 0.74f else 0.80f
     val shape = RoundedCornerShape(30.dp)
     Box(
-        modifier = modifier.fillMaxWidth().height(88.dp),
+        modifier = modifier.fillMaxWidth().height(94.dp),
         contentAlignment = Alignment.BottomCenter,
     ) {
         // Protective frost behind the floating pill. Content is still allowed
@@ -64,7 +64,7 @@ fun GlassBottomBar(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(88.dp)
+                .height(94.dp)
                 .hazeEffect(hazeState) {
                     backgroundColor = c.canvasBottom
                     blurRadius = 24.dp

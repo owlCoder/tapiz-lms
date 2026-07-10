@@ -110,7 +110,7 @@ internal fun OverviewCard(attended: Int, sessions: Int, subjects: Int) {
 internal fun MiniStat(icon: ImageVector, value: String, label: String, tint: Color) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
-            modifier = Modifier.size(34.dp).clip(RoundedCornerShape(11.dp)).background(AppColors.accentSoft),
+            modifier = Modifier.size(34.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
             contentAlignment = Alignment.Center,
         ) { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp)) }
         Column(Modifier.padding(start = 10.dp)) {

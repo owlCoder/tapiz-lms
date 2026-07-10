@@ -256,6 +256,12 @@ internal fun applySr2(s: Strings) {
         assistantNoBookingsTitle = "Nema prijava"
         assistantNoBookingsSubtitle = "Niko se još nije prijavio za ovaj termin."
         assistantBookingStudentFallbackFormat = { id -> "Student #$id" }
+        assistantSlotTabUpcoming = "Predstojeći"
+        assistantSlotTabPast = "Prethodni"
+        assistantNoPastSlotsTitle = "Nema prethodnih termina"
+        assistantNoPastSlotsSubtitle = "Prošli termini konsultacija će se pojaviti ovde."
+        assistantSlotViewBookingsAction = "Pregledaj prijave"
+        assistantSlotActionsDescription = "Radnje"
         assistantSubjectsTabActive = "Aktivni"
         assistantSubjectsTabArchived = "Arhivirani"
         assistantNoArchivedSubjectsTitle = "Nema arhiviranih predmeta"

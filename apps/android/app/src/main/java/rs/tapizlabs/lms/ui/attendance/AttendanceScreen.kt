@@ -276,7 +276,7 @@ private fun ScanHero(onScan: () -> Unit, onMyQr: () -> Unit) {
 private fun ScanTip(icon: ImageVector, title: String, body: String) {
     Row(verticalAlignment = Alignment.Top) {
         Box(
-            modifier = Modifier.size(34.dp).clip(RoundedCornerShape(11.dp)).background(AppColors.accentSoft),
+            modifier = Modifier.size(34.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
             contentAlignment = Alignment.Center,
         ) {
             Icon(icon, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
@@ -324,7 +324,7 @@ private fun ScanStepCell(step: ScanStep, active: Boolean, modifier: Modifier = M
             modifier = Modifier
                 .size(40.dp)
                 .graphicsLayer { scaleX = chipScale; scaleY = chipScale }
-                .clip(RoundedCornerShape(13.dp))
+                .clip(RoundedCornerShape(12.dp))
                 .background(chipColor),
             contentAlignment = Alignment.Center,
         ) {
@@ -375,7 +375,7 @@ private fun RiskCallout(count: Int) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier.size(34.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(11.dp)).background(AppColors.coral.copy(alpha = 0.16f)),
+            modifier = Modifier.size(34.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).background(AppColors.coral.copy(alpha = 0.16f)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = AppColors.coral, modifier = Modifier.size(19.dp))

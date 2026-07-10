@@ -17,7 +17,7 @@ import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.automirrored.outlined.Notes
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material.icons.outlined.Title
 import androidx.compose.material.icons.outlined.Save
@@ -230,7 +230,7 @@ private fun QuestionEditor(draft: QuestionDraft, onRemove: () -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(strings.assistantFormQuestionLabel, style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                CircleIconButton(Icons.Outlined.Delete, onRemove, tint = AppColors.coral, contentDescription = strings.assistantFormRemoveQuestionDescription)
+                CircleIconButton(Icons.Outlined.DeleteOutline, onRemove, tint = AppColors.coral, contentDescription = strings.assistantFormRemoveQuestionDescription)
             }
             GlassTextField(value = draft.label, onValueChange = { draft.label = it }, label = strings.assistantFormQuestionTextLabel, leadingIcon = Icons.Outlined.Quiz)
             GlassDropdown(
@@ -260,7 +260,7 @@ private fun QuestionEditor(draft: QuestionDraft, onRemove: () -> Unit) {
                             modifier = Modifier.weight(1f),
                         )
                         Box(modifier = Modifier.size(8.dp))
-                        CircleIconButton(Icons.Outlined.Delete, { draft.options.removeAt(i) }, tint = AppColors.coral, contentDescription = strings.assistantFormRemoveOptionDescription)
+                        CircleIconButton(Icons.Outlined.DeleteOutline, { draft.options.removeAt(i) }, tint = AppColors.coral, contentDescription = strings.assistantFormRemoveOptionDescription)
                     }
                 }
                 GlassGhostButton(text = strings.assistantFormAddOptionAction, icon = Icons.Outlined.Add, onClick = { draft.options.add("") })

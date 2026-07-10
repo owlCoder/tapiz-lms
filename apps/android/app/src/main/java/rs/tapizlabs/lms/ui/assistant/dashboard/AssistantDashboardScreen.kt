@@ -432,7 +432,7 @@ private fun CompactQuickAction(
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
-                    modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(iconBg),
+                    modifier = Modifier.size(32.dp).clip(RoundedCornerShape(12.dp)).background(iconBg),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(18.dp))
@@ -460,7 +460,7 @@ private fun AnalyticsLockedCard() {
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.cardSubtle),
+                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.cardSubtle),
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Outlined.Lock, contentDescription = null, tint = AppColors.textMuted, modifier = Modifier.size(22.dp)) }
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
@@ -538,7 +538,7 @@ private fun StartSessionCta(onClick: () -> Unit) {
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.accentSoft),
+                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Outlined.QrCode2, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp)) }
             Column(Modifier.padding(start = 14.dp).weight(1f)) {

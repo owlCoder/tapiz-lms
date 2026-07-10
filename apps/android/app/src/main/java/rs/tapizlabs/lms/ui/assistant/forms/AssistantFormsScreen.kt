@@ -16,8 +16,8 @@ import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -198,8 +198,8 @@ private fun FormCard(
                     color = AppColors.textMuted,
                 )
             }
-            CircleIconButton(Icons.Outlined.Edit, onEdit, contentDescription = strings.actionEdit)
-            CircleIconButton(Icons.Outlined.Delete, onDelete, tint = AppColors.coral, contentDescription = strings.actionDelete)
+            CircleIconButton(Icons.Outlined.EditNote, onEdit, contentDescription = strings.actionEdit)
+            CircleIconButton(Icons.Outlined.DeleteOutline, onDelete, tint = AppColors.coral, contentDescription = strings.actionDelete)
             Icon(
                 Icons.AutoMirrored.Outlined.KeyboardArrowRight,
                 contentDescription = null,
