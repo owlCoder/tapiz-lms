@@ -79,7 +79,7 @@ export function DesktopSidebar({
         />
 
         <div className="shrink-0 px-2.5 pb-2 pt-1 text-center text-[11px] font-semibold text-txt-4">
-          {collapsed ? "TZ" : t("common.build", { version: APP_VERSION })}
+          {collapsed ? "TZ" : t("common.build")}
         </div>
       </aside>
     </>

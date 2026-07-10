@@ -188,7 +188,7 @@
   },
   "scanStudents": {
     "page": {
-      "title": "Scan students",
+      "title": "Scan QR",
       "subtitle": "Scan students' personal QR codes to record attendance",
       "info": "Pick the subject and session, then scan each student's \"My QR\" code with the camera. Attendance is recorded instantly — already-recorded students are reported as duplicates.",
       "sessionLabel": "Session",

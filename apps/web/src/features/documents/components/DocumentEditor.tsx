@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LogoMark } from "@tapizlabs/ui";
+import { LogoMark, Skeleton } from "@tapizlabs/ui";
 import type { Editor } from "@tiptap/react";
 import { useDocument } from "../hooks/useDocument";
 import { useDocumentLease } from "../hooks/useDocumentLease";
@@ -149,7 +149,32 @@ export function DocumentEditor({ documentId }: Props) {
     return null;
   })();
 
-  if (isLoading) return <div className="p-6 text-sm" style={{ color: "var(--color-txt-3)" }}>{t("loading")}</div>;
+  if (isLoading) {
+    return (
+      <div className="flex flex-col flex-1 min-h-0 overflow-hidden rounded-lg border border-border bg-ink-300">
+        {/* toolbar strip */}
+        <div className="flex items-center gap-2.5 border-b border-border px-3 py-2">
+          <Skeleton className="h-5 w-5 rounded-md" />
+          <Skeleton className="h-3 w-40" />
+          <Skeleton className="ml-auto h-6 w-24 rounded-md" />
+        </div>
+        {/* document page */}
+        <div className="flex flex-1 justify-center overflow-hidden bg-ink-400/40 p-6">
+          <div className="w-full max-w-190 rounded-md border border-border bg-ink-200 p-10 shadow-sm">
+            <Skeleton className="mb-6 h-6 w-2/3" />
+            <Skeleton className="mb-3 h-3 w-full" />
+            <Skeleton className="mb-3 h-3 w-11/12" />
+            <Skeleton className="mb-3 h-3 w-full" />
+            <Skeleton className="mb-6 h-3 w-4/5" />
+            <Skeleton className="mb-3 h-3 w-full" />
+            <Skeleton className="mb-3 h-3 w-10/12" />
+            <Skeleton className="mb-3 h-3 w-full" />
+            <Skeleton className="h-3 w-1/2" />
+          </div>
+        </div>
+      </div>
+    );
+  }
   if (!doc) return <div className="p-6 text-sm" style={{ color: "var(--color-txt-3)" }}>{t("notFound")}</div>;
 
   return (

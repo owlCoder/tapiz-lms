@@ -17,6 +17,7 @@
     "empty": "Aucun document pour l'instant."
   },
   "emptySelection": "Sélectionnez un document à modifier.",
+  "emptySelectionHint": "Le contenu du document sélectionné s’affiche ici.",
   "loading": "Chargement...",
   "notFound": "Document introuvable.",
   "titlePlaceholder": "Titre du document",

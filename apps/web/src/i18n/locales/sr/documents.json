@@ -17,6 +17,7 @@
     "empty": "Još nema dokumenata."
   },
   "emptySelection": "Izaberite dokument za uređivanje.",
+  "emptySelectionHint": "Sadržaj izabranog dokumenta prikazuje se ovde.",
   "loading": "Učitavanje...",
   "notFound": "Dokument nije pronađen.",
   "titlePlaceholder": "Naslov dokumenta",

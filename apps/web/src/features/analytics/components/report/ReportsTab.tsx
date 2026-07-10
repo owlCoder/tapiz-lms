@@ -5,7 +5,7 @@ import { SubjectReportCard } from "../report/SubjectReportCard";
 import { Skeleton } from "@tapizlabs/ui";
 import { SubjectReport } from "../../../../shared/models/SubjectReport";
 import { reportService } from "@tapizlabs/sdk/reports";
-import { Info, CalendarWeek, CalendarMonth, Repeat, FileText, FormError } from "@tapizlabs/ui";
+import { CalendarWeek, CalendarMonth, Repeat, FileText, FormError, InfoBanner } from "@tapizlabs/ui";
 import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../../../constants/SessionTypes";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import {
@@ -168,15 +168,10 @@ export function ReportsTab() {
       )}
 
       {totalAtRisk > 0 && (
-        <div className="flex items-start gap-3 px-4 py-3.5 bg-primary-100 border border-primary-700 rounded-2xl">
-          <Info size={18} className="shrink-0 mt-0.5 text-primary-600" />
-          <div>
-            <p className="text-sm font-semibold text-primary-800">
-              {t("reports.atRiskAlert", { count: totalAtRisk })}
-            </p>
-            <p className="text-xs text-primary-600 mt-0.5">{t("reports.atRiskSub")}</p>
-          </div>
-        </div>
+        <InfoBanner
+          title={t("reports.atRiskAlert", { count: totalAtRisk })}
+          description={t("reports.atRiskSub")}
+        />
       )}
 
       {error && <FormError message={t("reportsLoadError")} />}
@@ -201,7 +196,7 @@ export function ReportsTab() {
               onClick={() =>
                 setExpandedIds(expandedIds.size === filteredReports.length ? new Set() : new Set(filteredReports.map((r) => r.subjectId)))
               }
-              className="text-xs text-primary-600 hover:text-primary-800 font-medium transition-colors ml-auto"
+              className="text-xs text-primary-300 hover:text-primary-400 font-medium transition-colors ml-auto"
             >
               {expandedIds.size === filteredReports.length ? t("reports.collapseAll") : t("reports.expandAll")}
             </button>

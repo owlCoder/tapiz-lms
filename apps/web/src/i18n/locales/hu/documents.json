@@ -17,6 +17,7 @@
     "empty": "Még nincs dokumentum."
   },
   "emptySelection": "Válasszon dokumentumot a szerkesztéshez.",
+  "emptySelectionHint": "A kiválasztott dokumentum tartalma itt jelenik meg.",
   "loading": "Betöltés...",
   "notFound": "A dokumentum nem található.",
   "titlePlaceholder": "Dokumentum címe",

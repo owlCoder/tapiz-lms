@@ -1,9 +1,10 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { readFileSync } from "fs";
 import { visualizer } from "rollup-plugin-visualizer";
 
-const { version } = JSON.parse(readFileSync("./package.json", "utf-8"));
+// Versioning scheme: fixed major "1" + build date as DDMMYY (e.g. 1.100726).
+const now = new Date();
+const version = `1.${String(now.getDate()).padStart(2, "0")}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getFullYear()).slice(-2)}`;
 
 // `npm run build:analyze` builds with mode "analyze" and emits dist/stats.html.
 export default defineConfig(({ mode }) => ({

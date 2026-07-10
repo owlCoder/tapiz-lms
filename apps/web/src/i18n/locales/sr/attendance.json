@@ -188,7 +188,7 @@
   },
   "scanStudents": {
     "page": {
-      "title": "Skeniraj studente",
+      "title": "Skeniraj QR",
       "subtitle": "Skenirajte lične QR kodove studenata za evidenciju prisustva",
       "info": "Izaberite predmet i termin, a zatim kamerom skenirajte \"Moj QR\" kod svakog studenta. Prisustvo se evidentira odmah — već evidentirani studenti se prijavljuju kao duplikati.",
       "sessionLabel": "Termin",

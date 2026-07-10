@@ -188,7 +188,7 @@
   },
   "scanStudents": {
     "page": {
-      "title": "Hallgatók beolvasása",
+      "title": "QR beolvasása",
       "subtitle": "Olvassa be a hallgatók személyes QR-kódjait a jelenlét rögzítéséhez",
       "info": "Válassza ki a tantárgyat és az alkalmat, majd olvassa be a kamerával minden hallgató \"Saját QR\" kódját. A jelenlét azonnal rögzül — a már rögzített hallgatók duplikátumként jelennek meg.",
       "sessionLabel": "Alkalom",
