@@ -1,7 +1,6 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Icons } from "@tapizlabs/ui";
+import { Icons, Palette } from "@tapizlabs/ui";
 import type { AuthUser } from "../../../../models/auth/AuthUser";
-import { useTheme } from "../../../../shared/hooks/useTheme";
 import { NotificationBell } from "../../ui/feedback/NotificationBell";
 import { LanguageSwitcher } from "../../ui/LanguageSwitcher";
 import {
@@ -15,6 +14,7 @@ interface DesktopSidebarFooterProps {
   collapsed: boolean;
   isStudent: boolean;
   onSettingsOpen: () => void;
+  onAppearanceOpen: () => void;
   onGuideOpen: () => void;
   onToggleCollapse: () => void;
   onLogout: () => void;
@@ -32,12 +32,12 @@ export function DesktopSidebarFooter({
   collapsed,
   isStudent,
   onSettingsOpen,
+  onAppearanceOpen,
   onGuideOpen,
   onToggleCollapse,
   onLogout,
 }: DesktopSidebarFooterProps) {
   const { t } = useNamespace("common");
-  const { theme, setTheme } = useTheme();
   const initials = getUserInitials(user);
   const institutionLabel = getUserInstitutionLabel(user);
   const institutionTooltip = getUserInstitutionTooltip(user);
@@ -117,48 +117,12 @@ export function DesktopSidebarFooter({
         <LanguageSwitcher variant="compact" collapsed />
 
         <button
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-          title={theme === "dark" ? t("sidebar.lightTheme") : t("sidebar.darkTheme")}
+          onClick={onAppearanceOpen}
+          title={t("sidebar.appearance")}
           className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300"
         >
           <span className="inline-flex h-4 w-4 items-center justify-center">
-            {theme === "dark" ? (
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-4 w-4"
-              >
-                <circle cx="12" cy="12" r="5" />
-                <line x1="12" y1="1" x2="12" y2="3" />
-                <line x1="12" y1="21" x2="12" y2="23" />
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                <line x1="1" y1="12" x2="3" y2="12" />
-                <line x1="21" y1="12" x2="23" y2="12" />
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-              </svg>
-            ) : (
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-4 w-4"
-              >
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-            )}
+            <Palette size={14} />
           </span>
         </button>
 

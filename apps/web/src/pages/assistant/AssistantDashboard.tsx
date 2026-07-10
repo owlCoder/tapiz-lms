@@ -1,5 +1,6 @@
 import { useNamespace } from "../../i18n/useNamespace";
 import { useEffect, useMemo, useState } from "react";
+import { Layers, Users } from "@tapizlabs/ui";
 import { useQuery } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { useAuth } from "../../features/auth";
@@ -132,11 +133,14 @@ export default function AssistantDashboard() {
               <section>
                 <SectionHeader num="01" title={t("assistant.sections.institutionContext")} />
                 <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
-                  <div className="flex flex-col p-4 bg-ink-200">
+                  <div className="relative isolate overflow-hidden flex flex-col p-4 bg-ink-200">
+                    {/* Mini decorative corner doodle — Android dashboard-card parity. */}
+                    <Layers size={64} className="pointer-events-none absolute -bottom-3 -right-3 -z-10 -rotate-12 text-primary-300/10" />
                     <span className="text-[11px] font-semibold text-txt-4">{t("assistant.institutionCard.departmentLabel")}</span>
                     <span className="mt-1 font-semibold text-txt-1 text-[14px]">{institutionLabel(departmentName) ?? t("assistant.institutionCard.notAssigned")}</span>
                   </div>
-                  <div className="flex flex-col p-4 bg-ink-200">
+                  <div className="relative isolate overflow-hidden flex flex-col p-4 bg-ink-200">
+                    <Users size={64} className="pointer-events-none absolute -bottom-3 -right-3 -z-10 -rotate-12 text-primary-300/10" />
                     <span className="text-[11px] font-semibold text-txt-4">{t("assistant.institutionCard.chairLabel")}</span>
                     <span className="mt-1 font-semibold text-txt-1 text-[14px]">{institutionLabel(chairName) ?? t("assistant.institutionCard.notAssigned")}</span>
                   </div>

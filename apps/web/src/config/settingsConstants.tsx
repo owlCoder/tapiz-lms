@@ -5,6 +5,5 @@ export const NAV_SECTION_IDS: Section[] = ["account", "about"];
 
 export const NAV_ICONS: Record<Section, React.ReactNode> = {
   account: <User size={13} />,
-  about:   <Info size={13} />,
+  about: <Info size={13} />,
 };
-

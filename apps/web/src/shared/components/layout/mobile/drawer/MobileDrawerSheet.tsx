@@ -19,16 +19,15 @@ interface MobileDrawerSheetProps {
   accountLabel: string;
   languageLabel: string;
   settingsLabel: string;
-  themeLabel: string;
+  appearanceLabel: string;
   guideLabel: string;
   logoutLabel: string;
   languageOptions: LanguageOption[];
   activeLanguage: Language;
   extraEntries: NavEntry[];
-  isDarkTheme: boolean;
   onClose: () => void;
   onSettings: () => void;
-  onToggleTheme: () => void;
+  onAppearance: () => void;
   onGuide?: () => void;
   onLogout: () => void;
   onLanguageChange: (language: Language) => void;
@@ -42,16 +41,15 @@ export function MobileDrawerSheet({
   accountLabel,
   languageLabel,
   settingsLabel,
-  themeLabel,
+  appearanceLabel,
   guideLabel,
   logoutLabel,
   languageOptions,
   activeLanguage,
   extraEntries,
-  isDarkTheme,
   onClose,
   onSettings,
-  onToggleTheme,
+  onAppearance,
   onGuide,
   onLogout,
   onLanguageChange,
@@ -75,13 +73,12 @@ export function MobileDrawerSheet({
             </div>
             <MobileDrawerAccountActions
               user={user}
-              isDarkTheme={isDarkTheme}
               settingsLabel={settingsLabel}
-              themeLabel={themeLabel}
+              appearanceLabel={appearanceLabel}
               guideLabel={guideLabel}
               logoutLabel={logoutLabel}
               onSettings={onSettings}
-              onToggleTheme={onToggleTheme}
+              onAppearance={onAppearance}
               onGuide={onGuide}
               onLogout={onLogout}
             />

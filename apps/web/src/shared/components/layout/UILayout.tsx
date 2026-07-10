@@ -5,6 +5,7 @@ import { CommandPalette } from "../../../features/search";
 import { useCommandPalette } from "../../../features/search";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
+import { useApplySkin } from "../../hooks/useApplySkin";
 import { LogoSection } from "./logo/LogoSection";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
@@ -38,8 +39,10 @@ export default function Layout({
   const location = useLocation();
 
   useCommandPalette();
+  useApplySkin();
 
   const [showSettings, setShowSettings] = useState(false);
+  const [showAppearance, setShowAppearance] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -110,6 +113,7 @@ export default function Layout({
         navItems={navItems}
         location={location}
         onSettingsClick={() => setShowSettings(true)}
+        onAppearanceClick={() => setShowAppearance(true)}
         onGuideClick={!isStudent ? () => setShowOnboarding(true) : undefined}
         onLogout={handleLogout}
       />
@@ -122,6 +126,7 @@ export default function Layout({
           collapsed={sidebarCollapsed}
           isStudent={isStudent}
           showSettings={showSettings}
+          showAppearance={showAppearance}
           showOnboarding={!isSuperAdmin && !isFacultyManager && showOnboarding}
           onToggleCollapse={() => setSidebarCollapsed((v) => {
             localStorage.setItem("sidebar-collapsed", String(!v));
@@ -129,6 +134,8 @@ export default function Layout({
           })}
           onSettingsOpen={() => setShowSettings(true)}
           onSettingsClose={() => setShowSettings(false)}
+          onAppearanceOpen={() => setShowAppearance(true)}
+          onAppearanceClose={() => setShowAppearance(false)}
           onOnboardingClose={() => setShowOnboarding(false)}
           onGuideOpen={() => setShowOnboarding(true)}
           onLogout={handleLogout}

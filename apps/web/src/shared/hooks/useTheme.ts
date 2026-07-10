@@ -2,7 +2,12 @@
 import { createContext, useContext } from "react";
 import type { ThemeContextType } from "../../contexts/ThemeContext.types";
 
-export const ThemeContext = createContext<ThemeContextType>({ theme: "light", setTheme: () => {} });
+export const ThemeContext = createContext<ThemeContextType>({
+  theme: "light",
+  setTheme: () => {},
+  skin: "default",
+  setSkin: () => {},
+});
 
 export function useTheme() {
   return useContext(ThemeContext);

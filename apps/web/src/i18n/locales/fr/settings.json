@@ -11,6 +11,26 @@
     "account": "Compte",
     "appInfo": "Informations sur l'application"
   },
+  "appearance": {
+    "title": "Apparence",
+    "subtitle": "Thème et couleurs",
+    "themeTitle": "Thème",
+    "themeDesc": "Choisissez le mode clair ou sombre.",
+    "light": "Clair",
+    "dark": "Sombre",
+    "skinTitle": "Thèmes de couleurs",
+    "skinDesc": "Les thèmes de couleurs recolorent l'application dans les deux modes. La page d'accueil conserve toujours l'apparence par défaut.",
+    "skins": {
+      "default": "Ink & Ember",
+      "ocean": "Océan",
+      "forest": "Forêt",
+      "rose": "Rose",
+      "graphite": "Graphite",
+      "sand": "Sable",
+      "crimson": "Carmin",
+      "aurora": "Aurore"
+    }
+  },
   "roles": {
     "superAdmin": "Super administrateur",
     "facultyManager": "Gestionnaire de faculté",

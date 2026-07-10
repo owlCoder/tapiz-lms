@@ -11,6 +11,26 @@
     "account": "Nalog",
     "appInfo": "Informacije o aplikaciji"
   },
+  "appearance": {
+    "title": "Izgled",
+    "subtitle": "Tema i šeme boja",
+    "themeTitle": "Tema",
+    "themeDesc": "Izaberi svetli ili tamni režim.",
+    "light": "Svetla",
+    "dark": "Tamna",
+    "skinTitle": "Šeme boja",
+    "skinDesc": "Šeme boja menjaju izgled aplikacije u oba režima. Početna stranica uvek zadržava podrazumevani izgled.",
+    "skins": {
+      "default": "Ink & Ember",
+      "ocean": "Okean",
+      "forest": "Šuma",
+      "rose": "Ruža",
+      "graphite": "Grafit",
+      "sand": "Pesak",
+      "crimson": "Grimiz",
+      "aurora": "Aurora"
+    }
+  },
   "roles": {
     "superAdmin": "Super Admin",
     "facultyManager": "Faculty Manager",

@@ -3,7 +3,6 @@ import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import type { NavEntry } from "../../../../types/NavItem";
 import type { UserNavBarInfo } from "../../../../types/UserNavBarInfo";
-import { useTheme } from "../../../../shared/hooks/useTheme";
 import { useLanguage, type Language } from "../../../../shared/hooks/useLanguage";
 import {
   MobileDrawerBottomBar,
@@ -18,6 +17,7 @@ export const MobileDrawerMenu = ({
   navItems,
   location,
   onSettingsClick,
+  onAppearanceClick,
   onGuideClick,
   onLogout,
 }: {
@@ -27,11 +27,11 @@ export const MobileDrawerMenu = ({
   navItems: NavEntry[];
   location: ReturnType<typeof useLocation>;
   onSettingsClick: () => void;
+  onAppearanceClick: () => void;
   onGuideClick?: () => void;
   onLogout: () => void;
 }) => {
   const [showMoreSheet, setShowMoreSheet] = useState(false);
-  const { theme, setTheme } = useTheme();
   const { language, setLanguage } = useLanguage();
   const { t } = useNamespace("common");
 
@@ -53,6 +53,10 @@ export const MobileDrawerMenu = ({
   const handleSettings = () => {
     closeSheet();
     onSettingsClick();
+  };
+  const handleAppearance = () => {
+    closeSheet();
+    onAppearanceClick();
   };
   const handleGuide = () => {
     closeSheet();
@@ -85,16 +89,15 @@ export const MobileDrawerMenu = ({
           accountLabel={t("mobile.account")}
           languageLabel={t("language.label")}
           settingsLabel={t("mobile.settings")}
-          themeLabel={theme === "dark" ? t("mobile.lightTheme") : t("mobile.darkTheme")}
+          appearanceLabel={t("mobile.appearance")}
           guideLabel={t("mobile.guide")}
           logoutLabel={t("mobile.logout")}
           languageOptions={languageOptions}
           activeLanguage={language}
           extraEntries={extraEntries}
-          isDarkTheme={theme === "dark"}
           onClose={closeSheet}
           onSettings={handleSettings}
-          onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")}
+          onAppearance={handleAppearance}
           onGuide={onGuideClick ? handleGuide : undefined}
           onLogout={handleLogout}
           onLanguageChange={setLanguage}

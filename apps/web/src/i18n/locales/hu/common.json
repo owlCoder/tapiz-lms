@@ -67,8 +67,7 @@
   "sidebar": {
     "logout": "Kijelentkezés",
     "settings": "Beállítások",
-    "lightTheme": "Világos téma",
-    "darkTheme": "Sötét téma",
+    "appearance": "Megjelenés",
     "guide": "eÚtmutató",
     "expand": "Menü kinyitása",
     "collapse": "Menü összecsukása",
@@ -78,8 +77,7 @@
     "more": "Több",
     "account": "Fiók",
     "settings": "Beállítások",
-    "lightTheme": "Világos",
-    "darkTheme": "Sötét",
+    "appearance": "Megjelenés",
     "guide": "eÚtmutató",
     "logout": "Kijelentkezés"
   },

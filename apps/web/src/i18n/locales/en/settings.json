@@ -11,6 +11,26 @@
     "account": "Account",
     "appInfo": "Application information"
   },
+  "appearance": {
+    "title": "Appearance",
+    "subtitle": "Theme and color skins",
+    "themeTitle": "Theme",
+    "themeDesc": "Choose between light and dark mode.",
+    "light": "Light",
+    "dark": "Dark",
+    "skinTitle": "Color skins",
+    "skinDesc": "Skins recolor the app in both light and dark mode. The landing page always keeps the default look.",
+    "skins": {
+      "default": "Ink & Ember",
+      "ocean": "Ocean",
+      "forest": "Forest",
+      "rose": "Rose",
+      "graphite": "Graphite",
+      "sand": "Sand",
+      "crimson": "Crimson",
+      "aurora": "Aurora"
+    }
+  },
   "roles": {
     "superAdmin": "Super Admin",
     "facultyManager": "Faculty Manager",
