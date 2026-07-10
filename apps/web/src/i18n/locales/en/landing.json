@@ -4,6 +4,7 @@
     "products": "Products",
     "solutions": "Solutions",
     "features": "Features",
+    "pricing": "Pricing",
     "faq": "FAQ",
     "login": "Sign in",
     "dashboard": "Dashboard →",
@@ -63,6 +64,7 @@
     "headline": "A complete platform, one product at a time.",
     "description": "Each Tapiz product stands on its own and excels at a single job — yet all of them share the same identity, plan and security model. Start with the tool you need today and grow at your own pace.",
     "visit": "Visit",
+    "hubBadge": "Flagship product",
     "products": {
       "lms": {
         "name": "Tapiz LMS",
@@ -91,6 +93,61 @@
       "sentinel": {
         "name": "Tapiz Sentinel",
         "description": "Error monitoring and alerting for production applications."
+      }
+    }
+  },
+  "pricing": {
+    "badge": "pricing",
+    "headline": "Plans that scale with the institution.",
+    "description": "Start with one course, expand to a team, then introduce Tapiz as a central system for the whole faculty without changing the workflow.",
+    "footer": "All plans include SSL encryption, automatic backups and priority security updates.",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "price": "Free",
+        "badge": "Always free",
+        "description": "Everything you need for one subject or piloting the system.",
+        "features": [
+          "Up to 2 subjects",
+          "QR attendance tracking",
+          "Score sheets",
+          "PDF export",
+          "2FA protection"
+        ],
+        "cta": "Get started"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "from 490 EUR",
+        "period": "per year, per faculty",
+        "badge": "Most popular",
+        "description": "The complete workspace for every assistant and teacher at one faculty.",
+        "features": [
+          "Unlimited subjects",
+          "Teaching posts and materials",
+          "Student and group management",
+          "Quizzes and knowledge checks",
+          "Practical activities",
+          "Notifications",
+          "PDF export",
+          "University email inside Tapiz (Mail)",
+          "Priority support"
+        ],
+        "cta": "Request a quote"
+      },
+      "institution": {
+        "name": "Campus",
+        "price": "Custom pricing",
+        "description": "For faculties and universities that want centralized management.",
+        "features": [
+          "Everything in Pro",
+          "Full analytics suite and advanced reports",
+          "Session comparison and subject comparison",
+          "Tapiz Forms across departments and teams",
+          "Tapiz Docs workspace for institutional materials",
+          "CSV export and absence reports"
+        ],
+        "cta": "Contact us"
       }
     }
   },
@@ -172,7 +229,12 @@
   "cta": {
     "eyebrow": "Get started",
     "title": "Start building with Tapiz today.",
-    "description": "Create your account once and unlock the entire ecosystem — teaching, planning, collaboration and monitoring, ready within minutes."
+    "description": "Create your account once and unlock the entire ecosystem — teaching, planning, collaboration and monitoring, ready within minutes.",
+    "bullets": [
+      "Free tier to get started",
+      "One account for every product",
+      "No credit card required"
+    ]
   },
   "footer": {
     "tagline": "One ecosystem of connected products for teaching, planning, building and monitoring — built on one shared identity.",
@@ -186,6 +248,7 @@
     "links": {
       "features": "Features",
       "ecosystem": "Ecosystem",
+      "pricing": "Pricing",
       "faq": "FAQ",
       "login": "Sign in",
       "register": "Sign up",
