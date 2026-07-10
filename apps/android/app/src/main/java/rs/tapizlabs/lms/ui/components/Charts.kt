@@ -271,6 +271,7 @@ fun AttendanceTrendChart(
     values: List<Float>,
     modifier: Modifier = Modifier,
     height: Dp = 132.dp,
+    compact: Boolean = false,
 ) {
     val c = AppColors
     val pts = values.map { it.coerceIn(0f, 1f) }
@@ -289,7 +290,7 @@ fun AttendanceTrendChart(
         val usableH = h - padTop - padBottom
 
         // Faint horizontal grid lines (0 / 50 / 100%).
-        listOf(0f, 0.5f, 1f).forEach { g ->
+        if (!compact) listOf(0f, 0.5f, 1f).forEach { g ->
             val y = padTop + usableH * (1f - g)
             drawLine(
                 color = c.stroke.copy(alpha = 0.5f),
@@ -344,7 +345,7 @@ fun AttendanceTrendChart(
         )
 
         // Point dots (filled with a ring) — only when there's room (≤ ~8 points).
-        if (n <= 8) {
+        if (!compact && n <= 8) {
             points.forEach { p ->
                 drawCircle(color = c.card, radius = 5f, center = p)
                 drawCircle(color = c.primary, radius = 3f, center = p)

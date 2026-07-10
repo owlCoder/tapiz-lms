@@ -212,7 +212,7 @@ private fun LanguageOptionRow(label: String, selected: Boolean, onClick: () -> U
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(if (selected) AppColors.accentSoft else AppColors.cardSubtle)
             .clickableNoRipple(onClick)
             .padding(horizontal = 18.dp, vertical = 16.dp),
@@ -399,7 +399,7 @@ private fun StepIconChip(
     Box(
         modifier = Modifier
             .size(size)
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(AppColors.accentSoft),
         contentAlignment = Alignment.Center,
     ) {

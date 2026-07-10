@@ -148,7 +148,7 @@ private fun TabPill(
         AnimatedVisibility(visible = selected) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.width(8.dp))
-                Text(tab.label, color = fg, style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false)
+                Text(tab.label, color = fg, style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false)
             }
         }
     }

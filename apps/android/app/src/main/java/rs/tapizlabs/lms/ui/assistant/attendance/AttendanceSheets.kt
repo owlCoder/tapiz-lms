@@ -319,7 +319,7 @@ private fun AttendanceRow(student: StudentRef, present: Boolean, onToggle: () ->
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(if (present) AppColors.mint.copy(alpha = 0.14f) else AppColors.cardSubtle)
             .clickableNoRipple(onToggle)
             .padding(horizontal = 14.dp, vertical = 12.dp),

@@ -17,6 +17,7 @@ import rs.tapizlabs.lms.data.remote.AssistantApi
 import rs.tapizlabs.lms.data.remote.AuthInterceptor
 import rs.tapizlabs.lms.data.remote.SessionAuthenticator
 import rs.tapizlabs.lms.data.remote.TapizApi
+import rs.tapizlms.sdk.generated.apis.ActivityLogApi
 import rs.tapizlms.sdk.generated.apis.AttendanceApi
 import rs.tapizlms.sdk.generated.apis.AuthApi
 import rs.tapizlms.sdk.generated.apis.DocumentsApi
@@ -29,8 +30,10 @@ import rs.tapizlms.sdk.generated.apis.NotificationsApi
 import rs.tapizlms.sdk.generated.apis.OfficeHoursApi
 import rs.tapizlms.sdk.generated.apis.PlanApi
 import rs.tapizlms.sdk.generated.apis.PostsApi
+import rs.tapizlms.sdk.generated.apis.ReportsApi
 import rs.tapizlms.sdk.generated.apis.ScoresheetApi
 import rs.tapizlms.sdk.generated.apis.SessionApi
+import rs.tapizlms.sdk.generated.apis.StudentsApi
 import rs.tapizlms.sdk.generated.apis.SubjectsApi
 import rs.tapizlms.sdk.generated.apis.TodosApi
 import rs.tapizlms.sdk.generated.infrastructure.BigDecimalAdapter
@@ -182,6 +185,27 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideMaterialsApi(retrofit: Retrofit): MaterialsApi = retrofit.create(MaterialsApi::class.java)
+
+    // Generated `:sdk-android` client (report domain, tagged "android" this pass —
+    // weekly/monthly attendance reports for the assistant dashboard) — same Retrofit
+    // instance as the rest of the app, no second HTTP runtime.
+    @Provides
+    @Singleton
+    fun provideReportsApi(retrofit: Retrofit): ReportsApi = retrofit.create(ReportsApi::class.java)
+
+    // Generated `:sdk-android` client (activity-log domain, "my" route only tagged
+    // "android" this pass — the faculty-manager route stays typescript-only since
+    // Android is assistant-only).
+    @Provides
+    @Singleton
+    fun provideActivityLogApi(retrofit: Retrofit): ActivityLogApi = retrofit.create(ActivityLogApi::class.java)
+
+    // Generated `:sdk-android` client (student domain, studentList tagged "android"
+    // this pass — used only to read the total registered-students count for the
+    // dashboard KPI, page/limit=1 mirrors the web's useStudents(1,1).total pattern).
+    @Provides
+    @Singleton
+    fun provideStudentsApi(retrofit: Retrofit): StudentsApi = retrofit.create(StudentsApi::class.java)
 
     // Generated `:sdk-android` client (RouteContract subject domain — student routes
     // subjectGetEnrolled/subjectGetBrowsable/subjectSelfEnroll plus the assistant-management

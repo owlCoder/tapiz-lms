@@ -65,7 +65,7 @@ fun LockedPanel(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Box(
-                modifier = Modifier.size(52.dp).clip(RoundedCornerShape(16.dp)).background(AppColors.cardSubtle),
+                modifier = Modifier.size(52.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.cardSubtle),
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Outlined.Lock, contentDescription = null, tint = AppColors.textMuted, modifier = Modifier.size(26.dp)) }
             Spacer(Modifier.size(12.dp))

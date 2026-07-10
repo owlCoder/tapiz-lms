@@ -177,9 +177,9 @@ private fun SubjectsTabs(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(AppColors.card)
-            .border(1.dp, AppColors.stroke, RoundedCornerShape(16.dp))
+            .border(1.dp, AppColors.stroke, RoundedCornerShape(12.dp))
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -257,7 +257,7 @@ private fun SubjectCard(subject: Subject, onClick: () -> Unit) {
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                modifier = Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
+                modifier = Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(

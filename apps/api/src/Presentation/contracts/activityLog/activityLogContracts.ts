@@ -10,7 +10,7 @@ export const myActivityLogContract = defineContract({
   path: "/my",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { query: activityLogQuerySchema },
   responses: {
     200: { json: activityLogPageSchema },

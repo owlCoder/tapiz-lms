@@ -89,12 +89,12 @@ private fun DayCell(
     }
     Column(
         modifier = Modifier
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(bg)
             .then(
                 // Today keeps a thin outline only when not selected; the selected
                 // day relies on its tinted fill alone (no border).
-                if (isToday && !isSelected) Modifier.border(1.5.dp, c.primary, RoundedCornerShape(18.dp))
+                if (isToday && !isSelected) Modifier.border(1.5.dp, c.primary, RoundedCornerShape(12.dp))
                 else Modifier
             )
             .clickableNoRipple(onClick)

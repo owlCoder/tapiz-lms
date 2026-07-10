@@ -183,7 +183,7 @@ private fun AvailableStudentRow(student: AvailableStudent, selected: Boolean, on
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(if (selected) AppColors.accentSoft else AppColors.cardSubtle)
             .clickableNoRipple(onToggle)
             .padding(horizontal = 14.dp, vertical = 12.dp),

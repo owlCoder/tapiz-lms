@@ -274,5 +274,45 @@ internal fun applyEn3(s: Strings) {
             "Tapiz Docs workspace for institutional materials",
             "CSV export and absence reports",
         )
+
+        // ui/components/PagedTable.kt
+        pagedTableShowingFormat = { from, to, total -> "Showing $from-$to of $total" }
+        pagedTablePageOfFormat = { page, total -> "Page $page of $total" }
+        pagedTablePreviousDescription = "Previous page"
+        pagedTableNextDescription = "Next page"
+
+        // ui/assistant/dashboard/MonthlyAtRiskSection.kt
+        dashboardMonthlyOverviewTitle = "Monthly overview"
+        dashboardMonthlyNoData = "No monthly data"
+        dashboardMonthlyColSessions = "Sessions"
+        dashboardMonthlyColAvg = "Average"
+
+        // ui/assistant/dashboard/RecentActivitySection.kt
+        assistantActivityEmptyTitle = "No recent activity"
+        assistantActivityEmptySubtitle = "Activity on your subjects will appear here."
+        assistantActivityActionCreated = "Created"
+        assistantActivityActionUpdated = "Updated"
+        assistantActivityActionDeleted = "Deleted"
+        assistantActivityActionPublished = "Published"
+        assistantActivityActionUnpublished = "Unpublished"
+        assistantActivityActionLocked = "Locked"
+        assistantActivityActionGraded = "Graded"
+        assistantActivityActionSubmitted = "Submitted"
+        assistantActivityLabelFormat = { action, title -> "$action: $title" }
+
+        // ui/assistant/dashboard/AttendanceSubjectsSection.kt
+        assistantSessionTypeAll = "All"
+        dashboardSubjectsByAttendanceTitle = "Subjects by attendance"
+        dashboardRecentSessionsChartTitle = "Attendance in recent sessions"
+
+        // ui/assistant/dashboard/AssistantDashboardScreen.kt — new section headers
+        assistantKpiSectionTitle = "Key metrics"
+        assistantAttendanceSubjectsSectionTitle = "Attendance and subjects"
+        assistantMonthlySectionTitle = "Monthly overview"
+        assistantActivitySectionTitle = "Recent activity"
+
+        // ui/assistant/dashboard/AssistantDashboardScreen.kt — InstitutionClockStrip
+        assistantInstitutionUnknown = "Institution not set"
+        assistantClockLabel = "Time"
     }
 }

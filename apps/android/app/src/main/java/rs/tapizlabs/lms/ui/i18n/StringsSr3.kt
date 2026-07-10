@@ -274,5 +274,45 @@ internal fun applySr3(s: Strings) {
             "Tapiz Docs radni prostor za institucionalne materijale",
             "CSV izvoz i izveštaji o izostancima",
         )
+
+        // ui/components/PagedTable.kt
+        pagedTableShowingFormat = { from, to, total -> "Prikazano $from-$to od $total" }
+        pagedTablePageOfFormat = { page, total -> "Strana $page od $total" }
+        pagedTablePreviousDescription = "Prethodna strana"
+        pagedTableNextDescription = "Sledeća strana"
+
+        // ui/assistant/dashboard/MonthlyAtRiskSection.kt
+        dashboardMonthlyOverviewTitle = "Mesečni pregled"
+        dashboardMonthlyNoData = "Nema mesečnih podataka"
+        dashboardMonthlyColSessions = "Termini"
+        dashboardMonthlyColAvg = "Prosek"
+
+        // ui/assistant/dashboard/RecentActivitySection.kt
+        assistantActivityEmptyTitle = "Nema nedavne aktivnosti"
+        assistantActivityEmptySubtitle = "Aktivnosti na tvojim predmetima će se pojaviti ovde."
+        assistantActivityActionCreated = "Kreirano"
+        assistantActivityActionUpdated = "Izmenjeno"
+        assistantActivityActionDeleted = "Obrisano"
+        assistantActivityActionPublished = "Objavljeno"
+        assistantActivityActionUnpublished = "Povučeno"
+        assistantActivityActionLocked = "Zaključano"
+        assistantActivityActionGraded = "Ocenjeno"
+        assistantActivityActionSubmitted = "Predato"
+        assistantActivityLabelFormat = { action, title -> "$action: $title" }
+
+        // ui/assistant/dashboard/AttendanceSubjectsSection.kt
+        assistantSessionTypeAll = "Sve"
+        dashboardSubjectsByAttendanceTitle = "Predmeti po prisustvu"
+        dashboardRecentSessionsChartTitle = "Prisustvo po poslednjim terminima"
+
+        // ui/assistant/dashboard/AssistantDashboardScreen.kt — new section headers
+        assistantKpiSectionTitle = "Ključni pokazatelji"
+        assistantAttendanceSubjectsSectionTitle = "Prisustvo i predmeti"
+        assistantMonthlySectionTitle = "Mesečni pregled"
+        assistantActivitySectionTitle = "Nedavna aktivnost"
+
+        // ui/assistant/dashboard/AssistantDashboardScreen.kt — InstitutionClockStrip
+        assistantInstitutionUnknown = "Ustanova nije podešena"
+        assistantClockLabel = "Vreme"
     }
 }

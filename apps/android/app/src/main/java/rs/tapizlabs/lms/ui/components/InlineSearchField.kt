@@ -38,16 +38,17 @@ fun InlineSearchField(
     placeholder: String,
     modifier: Modifier = Modifier,
 ) {
-    val shape = RoundedCornerShape(14.dp)
+    // Web input-field geometry: radius-sm (4dp) + border-strong, so the field
+    // reads as a distinct input instead of melting into the canvas — the
+    // subtle `stroke` border used here previously was too faint to read.
+    val shape = RoundedCornerShape(4.dp)
     Row(
         modifier = modifier
             .fillMaxWidth()
             .height(48.dp)
             .clip(shape)
-            // Solid surface (white on light) so the field reads as a distinct
-            // input instead of melting into the canvas like the subtle fill did.
-            .background(AppColors.cardSubtle)
-            .border(1.dp, AppColors.stroke, shape)
+            .background(AppColors.card)
+            .border(1.dp, AppColors.strokeStrong, shape)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

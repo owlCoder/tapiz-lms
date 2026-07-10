@@ -63,14 +63,17 @@ fun StatusChip(text: String, tone: ChipTone = ChipTone.Neutral, modifier: Modifi
         ChipTone.Muted -> c.cardSubtle to c.textMuted
         ChipTone.Neutral -> c.cardSubtle to c.textMuted
     }
+    // Explicit lineHeight == fontSize: default text line-height leaves visible
+    // extra vertical space inside a small badge otherwise (DESIGN-GUIDELINES §2).
+    val labelStyle = MaterialTheme.typography.labelSmall
     Text(
         text = text,
         color = fg,
-        style = MaterialTheme.typography.labelSmall,
+        style = labelStyle.copy(lineHeight = labelStyle.fontSize),
         fontWeight = FontWeight.SemiBold,
         modifier = modifier
             .clip(RoundedCornerShape(50))
             .background(bg)
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+            .padding(horizontal = 6.dp, vertical = 2.dp),
     )
 }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -18,6 +19,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -269,13 +271,14 @@ fun AnimatedLetterBackground(
 }
 
 /**
- * Content card in the Soft / iOS style: a solid rounded surface with a hairline
- * border and a soft, low elevation. Tappable cards get a light press-scale.
+ * Content card in the Ink & Ember style: a solid rounded surface with a hairline
+ * border and soft elevation (no offset/brutal shadow). Tappable cards get a
+ * light press-scale.
  */
 @Composable
 fun GlassCard(
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(16.dp),
+    shape: Shape = RoundedCornerShape(12.dp),
     strong: Boolean = false,
     onClick: (() -> Unit)? = null,
     contentPadding: PaddingValues = PaddingValues(20.dp),
@@ -285,12 +288,12 @@ fun GlassCard(
     val press = if (onClick != null) Modifier.pressScale(0.98f) else Modifier
     val click = if (onClick != null) Modifier.clickableNoRipple(onClick) else Modifier
 
-    // Boards card recipe: `card` fill (darker than the old surfaceSolid — reads
-    // as a soft frost over the canvas, not a gray slab), 16dp radius, dark 4 /
-    // light 8 elevation.
+    // Ink & Ember card recipe: `card` fill, 12dp radius (--radius-lg). Web's
+    // --tapiz-shadow-sm/md are near-flat (0 1px 2px / 0 16px 44px at low alpha)
+    // — keep elevation minimal so cards read as flat surfaces, not lifted tiles.
     val elevation = when {
-        strong -> if (c.isDark) 6.dp else 10.dp
-        else -> if (c.isDark) 4.dp else 8.dp
+        strong -> if (c.isDark) 3.dp else 4.dp
+        else -> if (c.isDark) 1.dp else 2.dp
     }
     Box(
         modifier = modifier
@@ -310,7 +313,7 @@ fun GlassCard(
 @Composable
 fun GlassSurface(
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(16.dp),
+    shape: Shape = RoundedCornerShape(12.dp),
     content: @Composable () -> Unit,
 ) {
     val c = AppColors
@@ -321,4 +324,75 @@ fun GlassSurface(
             .border(1.dp, c.stroke, shape),
         content = { content() },
     )
+}
+
+/** One cell of a [BentoStrip]. */
+data class BentoCell(
+    val label: String,
+    val value: String,
+    val onClick: (() -> Unit)? = null,
+)
+
+/**
+ * Web-style stat strip/bento: one bordered surface split into 2-3 equal cells
+ * by hairline dividers, cells alternating a faint tint so the strip reads as a
+ * single instrument rather than separate cards (`DashboardBento`/hero
+ * stat-strip on the web dashboard — see `tapiz-design-system` `theme.css`
+ * `--tapiz-bg-surface-muted` tint pattern). Replaces the previous approach of
+ * several independent [GlassCard]s in a `Row` for KPI/mini-stat groups.
+ */
+@Composable
+fun BentoStrip(cells: List<BentoCell>, modifier: Modifier = Modifier) {
+    val c = AppColors
+    val shape = RoundedCornerShape(12.dp)
+    androidx.compose.foundation.layout.Row(
+        modifier = modifier
+            .fillMaxSize()
+            .clip(shape)
+            .background(c.card)
+            .border(1.dp, c.strokeStrong, shape),
+    ) {
+        cells.forEachIndexed { index, cell ->
+            val tinted = index % 2 == 1
+            val dividerColor = c.stroke
+            val cellModifier = Modifier
+                .weight(1f)
+                .then(if (tinted) Modifier.background(c.surfaceSolid.copy(alpha = 0.45f)) else Modifier)
+                // Divider on the trailing edge only — a full BorderStroke would
+                // draw all four sides per cell, showing up as a stray box.
+                .then(
+                    if (index < cells.lastIndex) {
+                        Modifier.drawBehind {
+                            drawLine(
+                                color = dividerColor,
+                                start = androidx.compose.ui.geometry.Offset(size.width, 0f),
+                                end = androidx.compose.ui.geometry.Offset(size.width, size.height),
+                                strokeWidth = 1.dp.toPx(),
+                            )
+                        }
+                    } else {
+                        Modifier
+                    },
+                )
+                .then(if (cell.onClick != null) Modifier.clickableNoRipple(cell.onClick) else Modifier)
+                .padding(horizontal = 14.dp, vertical = 14.dp)
+            androidx.compose.foundation.layout.Column(cellModifier) {
+                androidx.compose.material3.Text(
+                    cell.label.uppercase(),
+                    style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+                    color = c.textMuted,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                    maxLines = 1,
+                )
+                androidx.compose.foundation.layout.Spacer(Modifier.height(6.dp))
+                androidx.compose.material3.Text(
+                    cell.value,
+                    style = androidx.compose.material3.MaterialTheme.typography.headlineSmall,
+                    color = c.primary,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                    maxLines = 1,
+                )
+            }
+        }
+    }
 }

@@ -81,7 +81,6 @@ fun HomeScreen(
     displayName: String,
     notificationCount: Int,
     onOpenSubject: (Subject) -> Unit,
-    onScan: () -> Unit,
     onGoSubjects: () -> Unit,
     onGoAttendance: () -> Unit,
     onNotifications: () -> Unit,
@@ -175,16 +174,17 @@ fun HomeScreen(
             item { AttendanceBars(withData) { onOpenSubject(it) } }
         }
 
-        // Quick shortcuts — Skener / Moji poeni / Predmeti / Prisustvo (2×2).
+        // Quick shortcuts — Moji poeni / Predmeti / Prisustvo. "Skener" was dropped
+        // (2026-07-10 design audit): it duplicated the Prisustvo tab's own Skener
+        // sub-tab, the same scan flow one tap away via the bottom nav.
         item { SectionHeader(strings.homeSectionQuickActions, Icons.Outlined.QrCodeScanner) }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickAction(strings.homeQuickActionScan, Icons.Outlined.QrCodeScanner, Modifier.weight(1f), onClick = onScan)
                     QuickAction(strings.homeQuickActionMyScores, Icons.Outlined.EmojiEvents, Modifier.weight(1f), onClick = onGoScores)
+                    QuickAction(strings.homeQuickActionSubjects, Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onClick = onGoSubjects)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickAction(strings.homeQuickActionSubjects, Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onClick = onGoSubjects)
                     QuickAction(strings.homeQuickActionAttendance, Icons.Outlined.CheckCircle, Modifier.weight(1f), onClick = onGoAttendance)
                 }
             }

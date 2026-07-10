@@ -103,7 +103,7 @@ fun AssistantScanSheetContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(248.dp)
-                    .clip(RoundedCornerShape(24.dp))
+                    .clip(RoundedCornerShape(20.dp))
                     .background(Color.Black),
             ) {
                 CameraPreview(onQr = { vm.onQrDetected(sessionId, it) }, modifier = Modifier.fillMaxSize())

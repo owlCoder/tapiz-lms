@@ -39,7 +39,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.data.model.Subject
-import rs.tapizlabs.lms.ui.components.ChipTone
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.GlassCard
@@ -48,7 +47,6 @@ import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SegmentTab
 import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.SkeletonList
-import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.navigation.LocalTabPageHeaderHeight
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
@@ -146,9 +144,11 @@ fun AssistantSubjectsScreen(
 @Composable
 private fun AssistantSubjectCard(subject: Subject, onClick: () -> Unit) {
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
+        // No status chip here — which tab (Aktivni/Arhivirani) the card is in
+        // already tells the user its status, so repeating it per-card was noise.
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                modifier = Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
+                modifier = Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -179,15 +179,11 @@ private fun AssistantSubjectCard(subject: Subject, onClick: () -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            Spacer(Modifier.size(8.dp))
-            val strings = LocalStrings.current
-            if (subject.isActive) StatusChip(strings.subjectStatusActive, ChipTone.Success)
-            else StatusChip(strings.assistantSubjectStatusArchived, ChipTone.Muted)
             Icon(
                 Icons.AutoMirrored.Outlined.KeyboardArrowRight,
                 contentDescription = null,
                 tint = AppColors.textMuted,
-                modifier = Modifier.padding(start = 6.dp).size(20.dp),
+                modifier = Modifier.padding(start = 8.dp).size(20.dp),
             )
         }
     }

@@ -118,9 +118,9 @@ fun SearchOverlay(
                         .statusBarsPadding()
                         .padding(horizontal = 14.dp, vertical = 14.dp)
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(24.dp))
+                        .clip(RoundedCornerShape(16.dp))
                         .background(AppColors.card)
-                        .border(1.dp, AppColors.stroke, RoundedCornerShape(24.dp))
+                        .border(1.dp, AppColors.stroke, RoundedCornerShape(16.dp))
                         .clickableNoRipple { /* consume */ },
                 ) {
                     // Input row.

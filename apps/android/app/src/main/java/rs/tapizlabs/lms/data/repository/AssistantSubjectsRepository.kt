@@ -45,10 +45,12 @@ import javax.inject.Singleton
 class AssistantSubjectsRepository @Inject constructor(
     private val api: AssistantApi,
     private val subjectsApi: SubjectsApi,
+    private val studentsApi: rs.tapizlms.sdk.generated.apis.StudentsApi,
     private val offlineCache: OfflineCache,
 ) : ClearableCache {
     private val subjectsCache = TtlCache<Boolean, List<Subject>>(ttlMillis = 120_000)
     private val rosterCache = TtlCache<Int, List<EnrolledStudent>>(ttlMillis = 120_000)
+    private val studentsCountCache = TtlCache<Unit, Int>(ttlMillis = 300_000)
 
     /** [archived] = false → active subjects, true → archived. */
     suspend fun subjects(archived: Boolean): Outcome<List<Subject>> =
@@ -141,6 +143,19 @@ class AssistantSubjectsRepository @Inject constructor(
             if (!response.isSuccessful) throw HttpException(response)
         }.toUnit().also { if (it is Outcome.Success) invalidateRoster(subjectId) }
 
+    /**
+     * Total registered students, for the dashboard KPI card — mirrors web's
+     * `useStudents(1,1).total` (a page-size-1 request purely to read the total).
+     */
+    suspend fun registeredStudentsCount(): Outcome<Int> =
+        studentsCountCache.getOrLoad(Unit) {
+            apiCall {
+                val response = studentsApi.studentList(page = 1, limit = 1)
+                if (!response.isSuccessful) throw HttpException(response)
+                requireNotNull(response.body()) { "studentList: successful response with null body" }.total
+            }
+        }
+
     private suspend fun invalidateSubjects() {
         subjectsCache.clear()
         offlineCache.invalidate("assistant:subjects")
@@ -154,6 +169,7 @@ class AssistantSubjectsRepository @Inject constructor(
     override suspend fun clearCache() {
         subjectsCache.clear()
         rosterCache.clear()
+        studentsCountCache.clear()
     }
 }
 

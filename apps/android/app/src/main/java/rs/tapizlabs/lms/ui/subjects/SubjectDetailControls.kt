@@ -115,9 +115,9 @@ internal fun SubjectTabBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(AppColors.card)
-            .border(1.dp, AppColors.stroke, RoundedCornerShape(16.dp))
+            .border(1.dp, AppColors.stroke, RoundedCornerShape(12.dp))
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -272,9 +272,9 @@ internal fun SearchField(value: String, onValueChange: (String) -> Unit, placeho
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(AppColors.cardSubtle)
-            .border(1.dp, AppColors.stroke, RoundedCornerShape(14.dp))
+            .border(1.dp, AppColors.stroke, RoundedCornerShape(12.dp))
             .padding(horizontal = 12.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

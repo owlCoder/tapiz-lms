@@ -151,7 +151,7 @@ internal fun LatestActivityCard(item: AgendaItem, onClick: () -> Unit) {
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick, strong = true) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                modifier = Modifier.size(46.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
+                modifier = Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Outlined.Schedule, contentDescription = null, tint = AppColors.primary) }
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
