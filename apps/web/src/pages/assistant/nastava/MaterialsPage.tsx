@@ -1,7 +1,6 @@
 import { useState, useMemo } from "react";
 import { InfoBanner } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
-import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { AssistantMaterialList } from "../../../features/materials/components";
@@ -26,7 +25,6 @@ export default function MaterialsPage() {
   const selected = subjects.find(s => s.id === resolvedId) ?? null;
 
   return (
-    <Layout wide>
       <PlanGate feature="materials">
       <div className="flex flex-col gap-6 px-2 py-6 w-full">
         {isLoading ? (
@@ -58,7 +56,6 @@ export default function MaterialsPage() {
         {isLoading ? <SkeletonMaterialList /> : selected && <AssistantMaterialList subjectId={selected.id} />}
       </div>
       </PlanGate>
-    </Layout>
   );
 }
 

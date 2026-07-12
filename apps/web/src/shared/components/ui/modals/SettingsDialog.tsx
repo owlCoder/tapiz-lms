@@ -3,25 +3,40 @@ import { useState } from "react";
 import { Gear, SidePanel } from "@tapizlabs/ui";
 import { Section } from "../../../../types/SettingsDialog";
 import { NAV_SECTION_IDS, NAV_ICONS } from "../../../../config/settingsConstants";
-import { SegmentedTabs } from "../segmentedTabs";
+import { SettingsSidebarNav } from "./SettingsSidebarNav";
+import { useAuth } from "../../../../features/auth";
 import { AboutSection } from "../../../../features/settings";
 import { AccountSection } from "../../../../features/settings";
+import { AppearanceSection } from "../../../../features/settings";
+import { LanguageSection } from "../../../../features/settings";
+import { GuideSection } from "../../../../features/settings";
 
 interface SettingsDialogProps {
   onClose: () => void;
+  onGuideOpen: () => void;
 }
 
-export function SettingsDialog({ onClose }: SettingsDialogProps) {
+export function SettingsDialog({ onClose, onGuideOpen }: SettingsDialogProps) {
   const { t } = useNamespace('settings');
+  const { user } = useAuth();
   const [section, setSection] = useState<Section>("account");
 
-  const navItems = NAV_SECTION_IDS.map((id) => ({
+  const visibleSectionIds = user?.role === "student"
+    ? NAV_SECTION_IDS.filter((id) => id !== "guide")
+    : NAV_SECTION_IDS;
+
+  const navItems = visibleSectionIds.map((id) => ({
     id,
     label: t(`nav.${id}`),
     icon: NAV_ICONS[id],
   }));
 
   const sectionTitle = t(`sections.${section === "about" ? "appInfo" : section}`);
+
+  const handleStartWizard = () => {
+    onClose();
+    onGuideOpen();
+  };
 
   return (
     <SidePanel
@@ -31,17 +46,25 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
       subtitle={sectionTitle}
       icon={<Gear size={18} className="text-primary-300" />}
       closeLabel={t("close")}
+      width="lg"
     >
-      {/* Section nav — segmented tabs (single-column panel) */}
-      <SegmentedTabs
-        className="mb-5"
-        activeId={section}
-        onChange={setSection}
-        items={navItems.map((item) => ({ id: item.id, label: item.label, icon: item.icon }))}
-      />
+      <div className="flex min-h-full flex-col gap-4 sm:flex-row sm:items-stretch sm:gap-4">
+        <SettingsSidebarNav
+          items={navItems}
+          activeId={section}
+          onChange={setSection}
+        />
 
-      {section === "account" && <AccountSection />}
-      {section === "about" && <AboutSection />}
+        <div className="hidden self-stretch border-r border-border sm:block" />
+
+        <div className="min-w-0 flex-1">
+          {section === "account" && <AccountSection />}
+          {section === "appearance" && <AppearanceSection />}
+          {section === "language" && <LanguageSection />}
+          {section === "guide" && <GuideSection onStartWizard={handleStartWizard} />}
+          {section === "about" && <AboutSection />}
+        </div>
+      </div>
     </SidePanel>
   );
 }

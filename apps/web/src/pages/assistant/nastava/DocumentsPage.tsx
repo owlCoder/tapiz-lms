@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { InfoBanner, PageHeader, SkeletonPageHeader } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
-import Layout from "../../../shared/components/layout/UILayout";
 import { useMySubjects } from "../../../features/subjects";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { DocumentsWorkspace } from "../../../features/documents";
@@ -26,7 +25,6 @@ export default function DocumentsPage() {
   }, []);
 
   return (
-    <Layout wide>
       <PlanGate feature="documents">
         <div className="flex flex-col gap-6 px-2 py-6 w-full h-full min-h-0">
           {isLoading ? (
@@ -77,6 +75,5 @@ export default function DocumentsPage() {
           )}
         </div>
       </PlanGate>
-    </Layout>
   );
 }

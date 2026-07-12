@@ -1,5 +1,5 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Icons, Palette } from "@tapizlabs/ui";
+import { Icons, Megaphone } from "@tapizlabs/ui";
 import type { AuthUser } from "../../../../models/auth/AuthUser";
 import { NotificationBell } from "../../ui/feedback/NotificationBell";
 import { LanguageSwitcher } from "../../ui/LanguageSwitcher";
@@ -14,8 +14,7 @@ interface DesktopSidebarFooterProps {
   collapsed: boolean;
   isStudent: boolean;
   onSettingsOpen: () => void;
-  onAppearanceOpen: () => void;
-  onGuideOpen: () => void;
+  onWhatsNewOpen: () => void;
   onToggleCollapse: () => void;
   onLogout: () => void;
 }
@@ -32,8 +31,7 @@ export function DesktopSidebarFooter({
   collapsed,
   isStudent,
   onSettingsOpen,
-  onAppearanceOpen,
-  onGuideOpen,
+  onWhatsNewOpen,
   onToggleCollapse,
   onLogout,
 }: DesktopSidebarFooterProps) {
@@ -114,27 +112,17 @@ export function DesktopSidebarFooter({
           <span className="inline-flex h-4 w-4 items-center justify-center">{Icons.gear}</span>
         </button>
 
-        <LanguageSwitcher variant="compact" collapsed />
+        <LanguageSwitcher variant="compact" collapsed={collapsed} />
 
         <button
-          onClick={onAppearanceOpen}
-          title={t("sidebar.appearance")}
+          onClick={onWhatsNewOpen}
+          title={t("sidebar.whatsNew")}
           className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300"
         >
           <span className="inline-flex h-4 w-4 items-center justify-center">
-            <Palette size={14} />
+            <Megaphone size={14} />
           </span>
         </button>
-
-        {!isStudent && (
-          <button
-            onClick={onGuideOpen}
-            title={t("sidebar.guide")}
-            className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300"
-          >
-            <span className="inline-flex h-4 w-4 items-center justify-center">{Icons.info}</span>
-          </button>
-        )}
 
         <button
           onClick={onToggleCollapse}

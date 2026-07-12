@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, SidePanel, PageHeader, FormError, Edit, Grid, Check, X } from "@tapizlabs/ui";
-import Layout from "../../shared/components/layout/UILayout";
 import { SectionHeader } from "../../features/dashboard";
 import { InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
@@ -89,7 +88,6 @@ export default function AdminPlansPage() {
   }
 
   return (
-    <Layout wide>
       <div className="min-w-0 space-y-5">
         <PageHeader
           icon={<Grid size={18} />}
@@ -239,6 +237,5 @@ export default function AdminPlansPage() {
           </SidePanel>
         )}
       </div>
-    </Layout>
   );
 }

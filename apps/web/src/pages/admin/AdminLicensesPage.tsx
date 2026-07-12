@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActionMenu, Ban, Button, CalendarMonth, CheckCircle, Copy, Eye, Gear, Mail, PageHeader, Plus, SidePanel, X } from "@tapizlabs/ui";
 import type { LicenseDto } from "../../features/license";
-import Layout from "../../shared/components/layout/UILayout";
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
 import { useLicenses, type IssueLicensePayload } from "../../features/license";
@@ -39,7 +38,7 @@ export default function AdminLicensesPage() {
   const setPlan = (plan: PlanType) => setForm((f) => ({ ...f, plan }));
 
   return (
-    <Layout wide>
+    <>
       <div className="min-w-0 space-y-5">
         <PageHeader
           icon={<LicenseIcon size={18} />}
@@ -259,6 +258,6 @@ export default function AdminLicensesPage() {
           </dl>
         )}
       </SidePanel>
-    </Layout>
+    </>
   );
 }

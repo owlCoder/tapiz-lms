@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader, InfoBanner } from "@tapizlabs/ui";
 import { CheckSquare } from "@tapizlabs/ui";
 import { useTodos, useTodoMutations, TodoList, TodoAddForm } from "../../features/todos";
@@ -49,7 +48,6 @@ export default function TodosPage() {
   const doneCount = todos.filter((t) => t.is_done).length;
 
   return (
-    <Layout wide>
       <div className="space-y-5">
         <PageHeader
           icon={<CheckSquare size={18} className="text-primary-300 mt-1" />}
@@ -82,7 +80,6 @@ export default function TodosPage() {
           />
         )}
       </div>
-    </Layout>
   );
 }
 

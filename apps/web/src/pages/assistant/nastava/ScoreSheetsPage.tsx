@@ -2,7 +2,6 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Table, Plus, History } from "@tapizlabs/ui";
-import Layout from "../../../shared/components/layout/UILayout";
 import { SheetActionBar } from "../../../features/scoresheet";
 import { BulkGradeImportDialog } from "../../../features/grades";
 import { SheetContent } from "../../../features/scoresheet";
@@ -108,7 +107,7 @@ export default function ScoreSheetsPage() {
   }
 
   return (
-    <Layout wide>
+    <>
 
       <SheetModalsRenderer
         showNewSheet={actions.showNewSheet}
@@ -280,7 +279,7 @@ export default function ScoreSheetsPage() {
           />
         </SidePanel>
       )}
-    </Layout>
+    </>
   );
 }
 

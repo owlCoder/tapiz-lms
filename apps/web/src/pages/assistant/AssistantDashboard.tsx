@@ -2,7 +2,6 @@ import { useNamespace } from "../../i18n/useNamespace";
 import { useEffect, useMemo, useState } from "react";
 import { Layers, Users } from "@tapizlabs/ui";
 import { useQuery } from "@tanstack/react-query";
-import Layout from "../../shared/components/layout/UILayout";
 import { useAuth } from "../../features/auth";
 import { AppInfoCard, AtRiskCard, AttendanceChart, DashboardHero, DashboardKpiCard, SectionHeader, StatusBar } from "../../features/dashboard";
 import { ActivityTimelinePanel } from "../../features/activityLog";
@@ -108,7 +107,6 @@ export default function AssistantDashboard() {
   }
   return (
     <>
-      <Layout wide>
         <div className="flex flex-col gap-0">
           <DashboardHero
             now={now}
@@ -242,7 +240,6 @@ export default function AssistantDashboard() {
             </section>
           </div>
         </div>
-      </Layout>
       <DeferredPanel value={notifOpen || null}>
         {(_value, open) => (
           <SendNotificationModal isOpen={open} onClose={() => setNotifOpen(false)} />

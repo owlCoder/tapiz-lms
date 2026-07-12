@@ -5,10 +5,16 @@
   },
   "nav": {
     "account": "Compte",
+    "appearance": "Apparence",
+    "language": "Langue",
+    "guide": "Guide",
     "about": "À propos"
   },
   "sections": {
     "account": "Compte",
+    "appearance": "Apparence",
+    "language": "Langue",
+    "guide": "Guide",
     "appInfo": "Informations sur l'application"
   },
   "appearance": {

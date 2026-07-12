@@ -1,5 +1,48 @@
 [
   {
+    "version": "1.110726",
+    "date": "2026-07-11",
+    "tag": "release",
+    "expiryDays": 30,
+    "changes": [
+      {
+        "key": "v1_110726_whats_new_modal",
+        "type": "new"
+      },
+      {
+        "key": "v1_110726_changelog_card_radius_fix",
+        "type": "fix"
+      }
+    ],
+    "highlights": [
+      {
+        "image": "/changelog/intro.svg",
+        "titleKey": "whats_new_intro_title",
+        "descriptionKey": "whats_new_intro_description"
+      },
+      {
+        "image": "/changelog/1.110726-new-design.svg",
+        "titleKey": "v1_110726_highlight_design_title",
+        "descriptionKey": "v1_110726_highlight_design_description"
+      },
+      {
+        "image": "/changelog/1.110726-themes.svg",
+        "titleKey": "v1_110726_highlight_themes_title",
+        "descriptionKey": "v1_110726_highlight_themes_description"
+      },
+      {
+        "image": "/changelog/1.110726-bugfixes.svg",
+        "titleKey": "v1_110726_highlight_bugfixes_title",
+        "descriptionKey": "v1_110726_highlight_bugfixes_description"
+      },
+      {
+        "image": "/changelog/1.110726-mail.svg",
+        "titleKey": "v1_110726_highlight_mail_title",
+        "descriptionKey": "v1_110726_highlight_mail_description"
+      }
+    ]
+  },
+  {
     "version": "26.7.8",
     "date": "2026-07-08",
     "tag": "release",

@@ -142,6 +142,13 @@
     "empty": "Changelog unavailable.",
     "back": "Back"
   },
+  "whatsNew": {
+    "title": "What's new",
+    "viewChangelogLink": "View full changelog",
+    "dismissButton": "Got it",
+    "back": "Back",
+    "next": "Next"
+  },
   "maintenance": {
     "title": "Tapiz system upgrade",
     "description": "Tapiz regularly receives security and functional upgrades. Occasionally the scope is significant and microservices need to restart.",

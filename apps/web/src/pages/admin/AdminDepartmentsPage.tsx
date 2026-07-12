@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader, SidePanel, Button, Skeleton, ConfirmDialog, Grid, Plus, Ban, RefreshCw, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { adminService, InfoBanner, Field, adminInputClass as iS, DepartmentCard, ChairCard, type Department, type Chair } from "../../features/admin";
@@ -104,7 +103,7 @@ export default function AdminDepartmentsPage() {
 
   const archiveLabel = archiveTarget?.item.isActive ? t("shared.actions.deactivate") : t("shared.actions.activate");
   return (
-    <Layout wide>
+    <>
       <div className="space-y-5">
         <PageHeader
           icon={<Grid size={18} />}
@@ -252,6 +251,6 @@ export default function AdminDepartmentsPage() {
           onCancel={() => setArchiveTarget(null)}
         />
       )}
-    </Layout>
+    </>
   );
 }

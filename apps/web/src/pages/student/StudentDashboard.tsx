@@ -2,7 +2,6 @@ import { useNamespace } from "../../i18n/useNamespace";
 import { useMemo, useState, useCallback } from "react";
 import { useAuth } from "../../features/auth";
 import "../../lib/chartSetup";
-import Layout from "../../shared/components/layout/UILayout";
 import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
 import { getPrimaryColor, buildChartData, computeStats } from "../../utils/attendance";
 import type { Subject } from "../../shared/models/Subject";
@@ -206,7 +205,6 @@ export default function StudentDashboard() {
   }));
 
   return (
-    <Layout wide>
       <div className="flex flex-col gap-0">
         <StudentDashboardHero
           dayName={dayName}
@@ -272,6 +270,5 @@ export default function StudentDashboard() {
           </section>
         </div>
       </div>
-    </Layout>
   );
 }

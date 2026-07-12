@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "../../shared/hooks/useToast";
-import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Button } from "@tapizlabs/ui";
@@ -106,7 +105,7 @@ export default function FMAssistantsPage() {
     : assistants;
 
   return (
-    <Layout wide>
+    <>
       <div className="space-y-5">
         <PageHeader
           icon={<Users size={18} />}
@@ -187,7 +186,7 @@ export default function FMAssistantsPage() {
           onCancel={() => setConfirmToggle(null)}
         />
       )}
-    </Layout>
+    </>
   );
 }
 

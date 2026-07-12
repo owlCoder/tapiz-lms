@@ -1,11 +1,9 @@
-import Layout from "../../layout/UILayout";
 import { Skeleton } from "./Skeleton";
 import { SkeletonKpiCard } from "./CardSkeletons";
 import { SkeletonChart } from "./page-skeletons";
 
 export function DashboardSkeleton() {
   return (
-    <Layout wide>
       <div className="animate-pulse" style={{ display: "flex", flexDirection: "column", gap: 0 }}>
         {/* Banner row */}
         <div style={{ borderBottom: "1px solid var(--color-border)", padding: "20px 24px", background: "var(--color-ink-200)", display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap" }}>
@@ -137,6 +135,5 @@ export function DashboardSkeleton() {
           </section>
         </div>
       </div>
-    </Layout>
   );
 }

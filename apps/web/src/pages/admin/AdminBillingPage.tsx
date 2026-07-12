@@ -6,7 +6,6 @@ import {
   Accordion, ActionMenu, Ban, BaseModal, Button, CheckCircle, Download, Edit, FormError, Gear,
   Input, PageHeader, Plus, Receipt, SidePanel, Textarea, Trash, useToast,
 } from "@tapizlabs/ui";
-import Layout from "../../shared/components/layout/UILayout";
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
 import { useInvoices, formatMinor, type CreateInvoiceLinePayload } from "../../features/billing";
@@ -191,7 +190,7 @@ export default function AdminBillingPage() {
   const previewTotal = previewSubtotal + previewVat;
 
   return (
-    <Layout wide>
+    <>
       <div className="min-w-0 space-y-5">
         <PageHeader
           icon={<Receipt size={18} />}
@@ -525,7 +524,7 @@ export default function AdminBillingPage() {
           </div>
         </div>
       </BaseModal>
-    </Layout>
+    </>
   );
 }
 

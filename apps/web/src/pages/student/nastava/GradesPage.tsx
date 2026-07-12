@@ -1,7 +1,6 @@
 // Student page listing score sheets grouped by subject with per-column scores.
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { EmptyState } from "@tapizlabs/ui";
 import { Skeleton } from "@tapizlabs/ui";
@@ -20,7 +19,6 @@ export default function GradesPage() {
   );
 
   return (
-    <Layout wide>
       <div className="space-y-6 animate-fade-in-up">
         <PageHeader
           icon={<Table size={18} className="text-primary-300 mt-1" />}
@@ -75,7 +73,6 @@ export default function GradesPage() {
           </div>
         )}
       </div>
-    </Layout>
   );
 }
 

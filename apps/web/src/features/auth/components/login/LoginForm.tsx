@@ -90,7 +90,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
       {tab === "password" && (
         <div key="password" className="login-tabpanel" role="tabpanel" id="login-password-panel" aria-labelledby="login-password-tab">
           {env.devEnv === "true" && (
-            <div className="login-dev-banner mb-4 flex items-start gap-2.5 px-4 py-3 text-sm">
+            <div className="login-dev-banner mb-4 flex items-start gap-2.5 rounded-md border border-primary-300/20 bg-tint-lavender px-4 py-3 text-sm text-primary-300">
               <div className="pt-0.5 shrink-0"><Info size={15} /></div>
               <div>
                 <p className="font-semibold">{t("login.devEnv", "Test environment")}</p>

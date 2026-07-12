@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
-import Layout from "../../../shared/components/layout/UILayout";
 import { InfoBanner } from "@tapizlabs/ui";
 import { PageHeader } from "@tapizlabs/ui";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
@@ -60,7 +59,7 @@ export default function StudentsPage() {
   };
 
   return (
-    <Layout wide>
+    <>
       <AddStudentModal
         isOpen={actions.addStudentOpen}
         saving={actions.createStudent.isPending}
@@ -171,7 +170,7 @@ export default function StudentsPage() {
           </>
         )}
       </div>
-    </Layout>
+    </>
   );
 }
 

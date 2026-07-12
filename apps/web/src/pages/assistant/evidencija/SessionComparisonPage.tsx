@@ -1,7 +1,6 @@
 import { useState, useMemo } from "react";
 import { InfoBanner } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
-import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { EmptyState } from "@tapizlabs/ui";
 import { KpiCard } from "../../../features/analytics";
@@ -111,7 +110,6 @@ export default function SessionComparisonPage() {
   };
 
   return (
-    <Layout wide>
       <PlanGate feature="analytics">
       <div className="space-y-4">
         <PageHeader
@@ -264,7 +262,6 @@ export default function SessionComparisonPage() {
         )}
       </div>
       </PlanGate>
-    </Layout>
   );
 }
 

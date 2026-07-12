@@ -5,10 +5,16 @@
   },
   "nav": {
     "account": "Fiók",
+    "appearance": "Megjelenés",
+    "language": "Nyelv",
+    "guide": "Útmutató",
     "about": "Infó"
   },
   "sections": {
     "account": "Fiók",
+    "appearance": "Megjelenés",
+    "language": "Nyelv",
+    "guide": "Útmutató",
     "appInfo": "Alkalmazásinformáció"
   },
   "appearance": {

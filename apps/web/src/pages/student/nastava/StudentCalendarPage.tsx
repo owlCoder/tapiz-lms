@@ -1,7 +1,6 @@
 // pages/student/StudentCalendarPage.tsx
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { EmptyState } from "@tapizlabs/ui";
@@ -28,7 +27,6 @@ export default function StudentCalendarPage() {
   }));
 
   return (
-    <Layout wide>
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
           icon={<Calendar size={18} className="text-primary-300 mt-1" />}
@@ -67,7 +65,6 @@ export default function StudentCalendarPage() {
           </>
         )}
       </div>
-    </Layout>
   );
 }
 

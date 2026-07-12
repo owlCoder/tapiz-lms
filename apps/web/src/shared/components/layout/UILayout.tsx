@@ -25,6 +25,12 @@ const FMGuide = lazy(() =>
 const InstitutionSetupDialog = lazy(() =>
   import("../../../features/auth/components/InstitutionSetupDialog").then((m) => ({ default: m.InstitutionSetupDialog }))
 );
+const WhatsNewModal = lazy(() =>
+  import("../../../features/whats-new").then((m) => ({ default: m.WhatsNewModal }))
+);
+const AppearanceDialog = lazy(() =>
+  import("../ui/modals/AppearanceDialog").then((m) => ({ default: m.AppearanceDialog }))
+);
 
 export default function Layout({
   children,
@@ -44,6 +50,8 @@ export default function Layout({
   const [showSettings, setShowSettings] = useState(false);
   const [showAppearance, setShowAppearance] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
+  const [showWhatsNew, setShowWhatsNew] = useState(false);
+  const [whatsNewOpenCount, setWhatsNewOpenCount] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
@@ -118,6 +126,10 @@ export default function Layout({
         onLogout={handleLogout}
       />
 
+      <Suspense fallback={null}>
+        {showAppearance && <AppearanceDialog onClose={() => setShowAppearance(false)} />}
+      </Suspense>
+
       {/* Desktop layout: sidebar + content */}
       <div className="hidden sm:flex flex-1 min-h-0">
         <DesktopSidebar
@@ -126,7 +138,6 @@ export default function Layout({
           collapsed={sidebarCollapsed}
           isStudent={isStudent}
           showSettings={showSettings}
-          showAppearance={showAppearance}
           showOnboarding={!isSuperAdmin && !isFacultyManager && showOnboarding}
           onToggleCollapse={() => setSidebarCollapsed((v) => {
             localStorage.setItem("sidebar-collapsed", String(!v));
@@ -134,10 +145,12 @@ export default function Layout({
           })}
           onSettingsOpen={() => setShowSettings(true)}
           onSettingsClose={() => setShowSettings(false)}
-          onAppearanceOpen={() => setShowAppearance(true)}
-          onAppearanceClose={() => setShowAppearance(false)}
           onOnboardingClose={() => setShowOnboarding(false)}
           onGuideOpen={() => setShowOnboarding(true)}
+          onWhatsNewOpen={() => {
+            setWhatsNewOpenCount((c) => c + 1);
+            setShowWhatsNew(true);
+          }}
           onLogout={handleLogout}
         />
         <Suspense fallback={null}>
@@ -171,6 +184,10 @@ export default function Layout({
         {needsInstitutionSetup && (
           <InstitutionSetupDialog isAssistant={isAssistant} onDone={() => {}} />
         )}
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <WhatsNewModal key={whatsNewOpenCount} forceOpen={showWhatsNew} onForceOpenHandled={() => setShowWhatsNew(false)} />
       </Suspense>
 
       <CommandPalette navItems={navItems} />

@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import Layout from "../../shared/components/layout/UILayout";
 import { useAuth } from "../../features/auth";
 import { SectionHeader } from "../../features/dashboard";
 import { Skeleton } from "@tapizlabs/ui";
@@ -65,7 +64,6 @@ export default function AdminDashboardPage() {
   const activeUnivs = universities.filter((u) => u.isActive !== false).length;
 
   return (
-    <Layout wide>
       <div className="flex flex-col gap-0">
 
         {/* Hero */}
@@ -169,7 +167,6 @@ export default function AdminDashboardPage() {
 
         </div>
       </div>
-    </Layout>
   );
 }
 

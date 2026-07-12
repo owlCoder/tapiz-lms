@@ -173,6 +173,18 @@ html.dark .auth-aside {
   color: color-mix(in srgb, var(--lp-text) 82%, transparent);
 }
 
+/* kicker + subtitle over the mesh: same reasoning as the footer above — the
+   app's text-txt-2/text-txt-3 tokens are mid-gray for readability on dark
+   app surfaces, which reads as very low-contrast against the light mesh
+   background in light mode. Use ink-based text here too. */
+.auth-kicker {
+  color: color-mix(in srgb, var(--lp-text) 65%, transparent);
+}
+
+.auth-subtitle {
+  color: color-mix(in srgb, var(--lp-text) 78%, transparent);
+}
+
 /* gradient accent text — same clip as the landing headline highlight */
 .auth-accent {
   background: linear-gradient(94deg, var(--lp-orange-deep) 8%, var(--lp-orange) 45%, var(--lp-purple) 96%);
@@ -229,20 +241,6 @@ html.dark .auth-chip {
   background: var(--lp-ink-2);
   border-color: rgba(255, 255, 255, 0.14);
   color: var(--lp-on-dark-muted);
-}
-
-/* dev environment banner — pastel purple tint in the landing language */
-.auth-page .login-dev-banner {
-  border-radius: 4px;
-  border: 1px solid color-mix(in srgb, var(--lp-purple) 35%, transparent);
-  background: var(--lp-tint-1);
-  color: var(--lp-purple);
-}
-
-html.dark .auth-page .login-dev-banner {
-  background: var(--lp-ink-2);
-  border-color: color-mix(in srgb, var(--lp-purple-soft) 40%, transparent);
-  color: var(--lp-purple-soft);
 }
 
 /* --------------------------------------------------------------------------

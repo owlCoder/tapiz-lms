@@ -1,7 +1,6 @@
 // Istorijski trend po studentu — prisustvo po sedmicama i napredak ocena.
 import { useState, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { useStudentFilterOptions, useStudents } from "../../../features/students";
 import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
@@ -95,7 +94,6 @@ export default function StudentTrendPage() {
   const displayPages = enrolledIds ? 1 : totalPages;
 
   return (
-    <Layout wide>
       <PlanGate feature="analytics">
         {loadingStudents ? <SkeletonStudentsTrendPage /> : (
           <div className="space-y-5 animate-fade-in-up">
@@ -263,7 +261,6 @@ export default function StudentTrendPage() {
           </div>
         )}
       </PlanGate>
-    </Layout>
   );
 }
 

@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import Layout from "../../shared/components/layout/UILayout";
 import { useAuth } from "../../features/auth";
 import { SectionHeader } from "../../features/dashboard";
 import { Book, Grid, Skeleton, UserCheck, Users } from "@tapizlabs/ui";
@@ -56,7 +55,6 @@ export default function FMDashboardPage() {
   const facultyLabel = [user?.facultyShortName, user?.universityShortName].filter(Boolean).join(" · ");
 
   return (
-    <Layout wide>
       <div className="flex flex-col gap-0">
 
         {/* Hero */}
@@ -187,7 +185,6 @@ export default function FMDashboardPage() {
 
         </div>
       </div>
-    </Layout>
   );
 }
 

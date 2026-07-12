@@ -2,6 +2,8 @@
 export { AboutSection } from "./AboutSection";
 export { AccountSection } from "./AccountSection";
 export { AppearanceSection } from "./AppearanceSection";
+export { LanguageSection } from "./LanguageSection";
+export { GuideSection } from "./GuideSection";
 export { DeactivationForm } from "./DeactivationForm";
 export { PasswordChangeForm } from "./PasswordChangeForm";
 export { ProfileEditForm } from "./ProfileEditForm";

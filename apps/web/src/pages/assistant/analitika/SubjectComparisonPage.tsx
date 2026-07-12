@@ -1,6 +1,5 @@
 // Komparacija između dva predmeta — prisustvo, at-risk studenti, trendovi.
 import { useState, useMemo } from "react";
-import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { EmptyState } from "@tapizlabs/ui";
 import { useAttendanceStats, useAttendanceMatrix } from "../../../features/attendance";
@@ -146,7 +145,6 @@ export default function SubjectComparisonPage() {
   };
 
   return (
-    <Layout wide>
       <PlanGate feature="analytics">
       <div className="space-y-5 animate-fade-in-up">
         <PageHeader
@@ -233,7 +231,6 @@ export default function SubjectComparisonPage() {
         {renderComparison()}
       </div>
       </PlanGate>
-    </Layout>
   );
 }
 

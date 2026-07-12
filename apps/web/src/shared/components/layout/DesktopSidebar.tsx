@@ -1,7 +1,6 @@
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useLocation } from "react-router-dom";
 import { SettingsDialog } from "../ui/modals/SettingsDialog";
-import { AppearanceDialog } from "../ui/modals/AppearanceDialog";
 import { OnboardingWizard } from "../../../features/onboarding";
 import type { NavEntry } from "../../../types/NavItem";
 import type { AuthUser } from "../../../models/auth/AuthUser";
@@ -19,15 +18,13 @@ interface DesktopSidebarProps {
   collapsed: boolean;
   isStudent: boolean;
   showSettings: boolean;
-  showAppearance: boolean;
   showOnboarding: boolean;
   onToggleCollapse: () => void;
   onSettingsOpen: () => void;
   onSettingsClose: () => void;
-  onAppearanceOpen: () => void;
-  onAppearanceClose: () => void;
   onOnboardingClose: () => void;
   onGuideOpen: () => void;
+  onWhatsNewOpen: () => void;
   onLogout: () => void;
 }
 
@@ -37,15 +34,13 @@ export function DesktopSidebar({
   collapsed,
   isStudent,
   showSettings,
-  showAppearance,
   showOnboarding,
   onToggleCollapse,
   onSettingsOpen,
   onSettingsClose,
-  onAppearanceOpen,
-  onAppearanceClose,
   onOnboardingClose,
   onGuideOpen,
+  onWhatsNewOpen,
   onLogout,
 }: DesktopSidebarProps) {
   const location = useLocation();
@@ -54,8 +49,7 @@ export function DesktopSidebar({
 
   return (
     <>
-      {showSettings && <SettingsDialog onClose={onSettingsClose} />}
-      {showAppearance && <AppearanceDialog onClose={onAppearanceClose} />}
+      {showSettings && <SettingsDialog onClose={onSettingsClose} onGuideOpen={onGuideOpen} />}
       {showOnboarding && <OnboardingWizard open={showOnboarding} onClose={onOnboardingClose} />}
 
       <aside
@@ -81,8 +75,7 @@ export function DesktopSidebar({
           collapsed={collapsed}
           isStudent={isStudent}
           onSettingsOpen={onSettingsOpen}
-          onAppearanceOpen={onAppearanceOpen}
-          onGuideOpen={onGuideOpen}
+          onWhatsNewOpen={onWhatsNewOpen}
           onToggleCollapse={onToggleCollapse}
           onLogout={onLogout}
         />

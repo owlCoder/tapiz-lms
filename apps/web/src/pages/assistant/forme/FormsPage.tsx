@@ -6,7 +6,6 @@ import { PlanGate } from "../../../features/plan/PlanGate";
 import { useForms } from "../../../features/forms";
 import { qk } from "../../../shared/queryKeys";
 import { useAuth } from "../../../features/auth";
-import Layout from "../../../shared/components/layout/UILayout";
 import { FormBuilder } from "../../../features/forms";
 import { FormResponsesView } from "../../../features/forms";
 import { formService } from "../../../features/forms";
@@ -47,7 +46,6 @@ export default function FormsPage() {
   const closeResponses = () => setResponsesOpen(false);
 
   return (
-    <Layout wide>
       <PlanGate feature="forms">
         <div className="space-y-4">
           {loading ? (
@@ -138,6 +136,5 @@ export default function FormsPage() {
           )}
         </div>
       </PlanGate>
-    </Layout>
   );
 }
