@@ -1,5 +1,4 @@
-import { LogoMark } from "@tapizlabs/ui";
-import type { LogoMarkVariant } from "../../models/ecosystemProducts";
+import { EcosystemLogoMark, type LogoMarkVariant } from "../../../../shared/components/ui/EcosystemLogoMark";
 
 export function LogoMarkTile({
   variant,
@@ -8,11 +7,11 @@ export function LogoMarkTile({
 }: {
   variant: LogoMarkVariant;
   size?: number;
-  tone?: "solid" | "outline" | "glyph";
+  tone?: "solid" | "glyph" | "mono";
 }) {
   return (
     <span className="lp-logo-tile" aria-hidden="true">
-      <LogoMark variant={variant} size={size} tone={tone} />
+      <EcosystemLogoMark variant={variant} size={size} tone={tone} />
     </span>
   );
 }

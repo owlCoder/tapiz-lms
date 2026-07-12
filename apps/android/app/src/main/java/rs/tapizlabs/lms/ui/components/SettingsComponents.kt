@@ -3,6 +3,7 @@ package rs.tapizlabs.lms.ui.components
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -15,10 +16,12 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Brightness6
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.LightMode
@@ -39,6 +42,8 @@ import rs.tapizlabs.lms.ui.i18n.AppLanguage
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
+import rs.tapizlabs.lms.ui.theme.TapizSkin
+import rs.tapizlabs.lms.ui.theme.swatchFor
 
 /**
  * Shared settings primitives so the student and assistant settings screens render
@@ -78,6 +83,7 @@ fun SegmentedPickerCard(
     val rowHeight = 40.dp
     GlassCard(
         modifier = modifier.fillMaxWidth(),
+        withBorder = true,
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
     ) {
         BoxWithConstraints(Modifier.fillMaxWidth().height(rowHeight)) {
@@ -156,10 +162,106 @@ fun LanguagePickerCard(selected: AppLanguage, onSelect: (AppLanguage) -> Unit, m
     )
 }
 
+/** "Default" is localized, the rest are brand nouns (same as web ids). */
+val TapizSkin.label: String
+    get() = when (this) {
+        TapizSkin.DEFAULT -> "Ink"
+        TapizSkin.OCEAN -> "Ocean"
+        TapizSkin.FOREST -> "Forest"
+        TapizSkin.ROSE -> "Rose"
+        TapizSkin.GRAPHITE -> "Graphite"
+        TapizSkin.SAND -> "Sand"
+        TapizSkin.CRIMSON -> "Crimson"
+        TapizSkin.AURORA -> "Aurora"
+    }
+
+/**
+ * One labeled skin row — a surface square holding two *vertical* accent/signal
+ * pills, the skin name, and a check when active. Ported 1:1 from
+ * tapiz-cloud-status/android's `SkinTile` (same design source: web
+ * AppearanceSection skin chooser in `@tapizlabs/ui`).
+ */
+@Composable
+private fun SkinTile(skin: TapizSkin, selected: Boolean, onSelect: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = AppColors
+    val swatch = swatchFor(skin, colors.isDark)
+    val ring by animateColorAsState(
+        if (selected) colors.primary else colors.stroke,
+        Motion.enterTween(Motion.Normal),
+        label = "skin_ring",
+    )
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .border(width = if (selected) 2.dp else 1.dp, color = ring, shape = RoundedCornerShape(12.dp))
+            .background(if (selected) colors.accentSoft else colors.cardSubtle)
+            .clickableNoRipple(onSelect)
+            .padding(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        // Surface square with two vertical color pills (accent + signal).
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(RoundedCornerShape(9.dp))
+                .border(1.dp, colors.stroke, RoundedCornerShape(9.dp))
+                .background(swatch.surface),
+            contentAlignment = Alignment.Center,
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                Box(Modifier.size(width = 6.dp, height = 12.dp).clip(RoundedCornerShape(50)).background(swatch.accent))
+                Box(Modifier.size(width = 6.dp, height = 12.dp).clip(RoundedCornerShape(50)).background(swatch.signal))
+            }
+        }
+        Spacer(Modifier.width(10.dp))
+        Text(
+            skin.label,
+            style = MaterialTheme.typography.titleSmall,
+            color = if (selected) colors.primary else colors.textPrimary,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            modifier = Modifier.weight(1f),
+        )
+        if (selected) {
+            Spacer(Modifier.width(6.dp))
+            Icon(Icons.Outlined.Check, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
+        }
+    }
+}
+
+/**
+ * Skin picker — a 2-column grid of labeled [SkinTile]s, one per [TapizSkin],
+ * each previewing the skin's surface + accent/signal in the *current*
+ * light/dark mode. Mirrors tapiz-cloud-status/android's `SkinPickerCard`.
+ */
+@Composable
+fun SkinPickerCard(selected: TapizSkin, onSelect: (TapizSkin) -> Unit, modifier: Modifier = Modifier) {
+    GlassCard(modifier = modifier.fillMaxWidth(), withBorder = true, contentPadding = PaddingValues(12.dp)) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            TapizSkin.entries.chunked(2).forEach { pair ->
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    pair.forEach { skin ->
+                        SkinTile(
+                            skin = skin,
+                            selected = skin == selected,
+                            onSelect = { onSelect(skin) },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}
+
 /** A tappable settings row: tinted icon chip + title/subtitle + chevron. */
 @Composable
 fun SettingsNavRow(icon: ImageVector, title: String, subtitle: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    GlassCard(modifier = modifier.fillMaxWidth(), onClick = onClick) {
+    GlassCard(modifier = modifier.fillMaxWidth(), withBorder = true, onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),

@@ -1,7 +1,7 @@
 import React from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Link } from "react-router-dom";
-import { LogoMark } from "@tapizlabs/ui";
+import { EcosystemLogoMark } from "../../../shared/components/ui/EcosystemLogoMark";
 import { dateLocale } from "../../../utils/date";
 
 declare const __APP_VERSION__: string;
@@ -40,8 +40,8 @@ export function AboutSection() {
 
       {/* App identity */}
       <div className="flex flex-col items-center text-center mb-8 pt-2">
-        <div className="mb-4">
-          <LogoMark size={56} bgFill="var(--color-primary-500)" />
+        <div className="mb-4 text-txt-1">
+          <EcosystemLogoMark variant="lms" size={56} tone="mono" />
         </div>
         <h2 className="text-xl font-bold text-txt-1 mb-1">Tapiz LMS</h2>
         <p className="text-sm text-txt-2 max-w-xs leading-relaxed">

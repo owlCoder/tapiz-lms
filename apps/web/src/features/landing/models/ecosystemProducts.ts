@@ -1,8 +1,9 @@
+import type { LogoMarkVariant } from "../../../shared/components/ui/EcosystemLogoMark";
+
 export type EcosystemProductKey =
   | "lms" | "boards" | "whiteboard" | "playground" | "cloud" | "specsgen" | "sentinel";
 
-export type LogoMarkVariant =
-  | "lms" | "boards" | "playground" | "whiteboard" | "cloud" | "specs" | "sentinel";
+export type { LogoMarkVariant };
 
 export interface TapizProduct {
   key: EcosystemProductKey;

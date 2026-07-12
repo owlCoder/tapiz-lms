@@ -64,7 +64,7 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
             state.isLoading -> Column(modifier = Modifier.fillMaxWidth()) {
                 SkeletonBox(modifier = Modifier.fillMaxWidth().height(96.dp), cornerRadius = 20.dp)
                 Spacer(Modifier.height(Spacing.xl))
-                SkeletonBox(modifier = Modifier.fillMaxWidth().height(54.dp), cornerRadius = 14.dp)
+                SkeletonBox(modifier = Modifier.fillMaxWidth().height(54.dp), cornerRadius = 16.dp)
             }
             else -> {
                 val active = state.isActive
@@ -80,7 +80,7 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
                         Box(
                             modifier = Modifier
                                 .size(44.dp)
-                                .clip(RoundedCornerShape(14.dp))
+                                .clip(RoundedCornerShape(16.dp))
                                 .background(if (active) AppColors.danger.copy(alpha = 0.2f) else AppColors.hero),
                             contentAlignment = Alignment.Center,
                         ) {
@@ -126,7 +126,7 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
                 Spacer(Modifier.height(Spacing.xl))
                 Button(
                     onClick = vm::load,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.fillMaxWidth().height(54.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.cardAlt, contentColor = AppColors.textPrimary),
                 ) {

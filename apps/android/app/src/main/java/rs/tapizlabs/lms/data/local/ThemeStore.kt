@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
+import rs.tapizlabs.lms.ui.theme.TapizSkin
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -22,9 +23,14 @@ class ThemeStore @Inject constructor(
     @ApplicationContext private val context: Context,
 ) {
     private val key = stringPreferencesKey("theme_mode")
+    private val skinKey = stringPreferencesKey("theme_skin")
 
     val theme: Flow<ThemePref> = context.themeDataStore.data.map { prefs ->
         prefs[key].toPref()
+    }
+
+    val skin: Flow<TapizSkin> = context.themeDataStore.data.map { prefs ->
+        prefs[skinKey].toSkin()
     }
 
     /**
@@ -38,13 +44,25 @@ class ThemeStore @Inject constructor(
         context.themeDataStore.data.first()[key].toPref()
     }
 
+    /** Mirrors [themeBlocking]: reads the saved skin synchronously to seed startup. */
+    fun skinBlocking(): TapizSkin = runBlocking {
+        context.themeDataStore.data.first()[skinKey].toSkin()
+    }
+
     private fun String?.toPref() = when (this) {
         "light" -> ThemePref.Light
         "dark" -> ThemePref.Dark
         else -> ThemePref.System
     }
 
+    private fun String?.toSkin(): TapizSkin =
+        this?.let { saved -> TapizSkin.entries.find { it.name == saved } } ?: TapizSkin.OCEAN
+
     suspend fun set(pref: ThemePref) {
         context.themeDataStore.edit { it[key] = pref.name.lowercase() }
+    }
+
+    suspend fun setSkin(skin: TapizSkin) {
+        context.themeDataStore.edit { it[skinKey] = skin.name }
     }
 }

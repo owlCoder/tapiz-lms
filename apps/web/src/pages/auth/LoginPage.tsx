@@ -6,7 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { authService } from "@tapizlabs/sdk/auth";
 import { useAuth } from "../../features/auth";
-import { LogoMark } from "@tapizlabs/ui";
+import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
 import { LoginForm, LoginLeftPanel, TwoFactorForm, TotpSetupWizard } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";
 import { consumePostLoginRedirect } from "../../features/auth/postLoginRedirect";
@@ -171,7 +171,7 @@ export default function LoginPage() {
         {view === "login" && (
           <div className="lg:hidden mb-8 text-center animate-fade-in-down">
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3">
-              <LogoMark size={50} />
+              <EcosystemLogoMark variant="lms" size={50} />
             </div>
             <p className="text-sm font-semibold text-txt-1">Tapiz LMS</p>
           </div>

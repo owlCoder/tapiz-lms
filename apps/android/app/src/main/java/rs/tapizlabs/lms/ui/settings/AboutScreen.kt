@@ -65,13 +65,13 @@ fun AboutOverlay(visible: Boolean, onDismiss: () -> Unit) {
 @Composable
 private fun IdentityCard() {
     val strings = LocalStrings.current
-    GlassCard(modifier = Modifier.fillMaxWidth()) {
+    GlassCard(modifier = Modifier.fillMaxWidth(), withBorder = true) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(4.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            TapizLogo(size = 48.dp, tile = false)
+            TapizLogo(size = 48.dp, tile = false, mono = true, glyphColor = AppColors.textPrimary)
             Text(
                 text = strings.aboutAppName,
                 style = MaterialTheme.typography.titleLarge,
@@ -101,7 +101,7 @@ private fun IdentityCard() {
 @Composable
 private fun BuildInfoCard() {
     val strings = LocalStrings.current
-    GlassCard(modifier = Modifier.fillMaxWidth()) {
+    GlassCard(modifier = Modifier.fillMaxWidth(), withBorder = true) {
         Column {
             // Environment derived from the actual build config (no API host shown —
             // we don't advertise endpoints), so an internal-test build pointed at

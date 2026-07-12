@@ -81,7 +81,11 @@ private fun DayCell(
     val c = AppColors
     // Selected day = soft tinted surface (not a loud full-cyan fill) with a
     // primary outline, so it reads clearly without the harsh bright block.
-    val bg = if (isSelected) c.accentSoft else c.card
+    // Unselected cells use `cardSubtle` (not `card`) — this strip has no
+    // shadow/border of its own, and on light theme `card` now equals
+    // `canvasBottom`, which made every non-selected/non-today cell blend
+    // invisibly into the canvas.
+    val bg = if (isSelected) c.accentSoft else c.cardSubtle
     val numberColor = when {
         isSelected -> c.primary
         isToday -> c.primary

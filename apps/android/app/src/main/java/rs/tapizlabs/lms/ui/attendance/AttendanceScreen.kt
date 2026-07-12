@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -68,7 +69,7 @@ import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.StackedAttendanceBar
 import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SkeletonList
-import rs.tapizlabs.lms.ui.navigation.LocalTabPageHeaderHeight
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeader
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 
 @Composable
@@ -80,7 +81,6 @@ fun AttendanceScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
     var handledInitialResume by rememberSaveable { mutableStateOf(false) }
-    val headerContentTopPadding = LocalTabPageHeaderHeight.current
 
     // Refresh on resume so a check-in done via the scanner is reflected here.
     LifecycleResumeEffect(Unit) {
@@ -96,15 +96,23 @@ fun AttendanceScreen(
 
     var tab by rememberSaveable { mutableStateOf(AttendanceTab.Skener) }
 
-    Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
+    Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh, modifier = Modifier.systemBarsPadding()) {
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = headerContentTopPadding + 12.dp, bottom = 120.dp,
+            start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+        item("header") {
+            StatusStylePageHeader(
+                title = strings.navAttendanceTitle,
+                subtitle = strings.navAttendanceSubtitle,
+                modifier = Modifier.padding(bottom = 8.dp),
+            )
+        }
+
         state.error?.let { message -> item { ErrorBanner(message) } }
 
         item {

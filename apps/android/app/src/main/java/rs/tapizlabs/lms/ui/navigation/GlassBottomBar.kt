@@ -55,7 +55,7 @@ fun GlassBottomBar(
     val barAlpha = if (c.isDark) 0.74f else 0.80f
     val shape = RoundedCornerShape(30.dp)
     Box(
-        modifier = modifier.fillMaxWidth().height(94.dp),
+        modifier = modifier.fillMaxWidth().height(106.dp),
         contentAlignment = Alignment.BottomCenter,
     ) {
         // Protective frost behind the floating pill. Content is still allowed
@@ -64,7 +64,7 @@ fun GlassBottomBar(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(94.dp)
+                .height(106.dp)
                 .hazeEffect(hazeState) {
                     backgroundColor = c.canvasBottom
                     blurRadius = 24.dp
@@ -86,7 +86,7 @@ fun GlassBottomBar(
             .clip(shape)
             .background(c.card.copy(alpha = barAlpha))
             .border(1.dp, c.stroke, shape)
-            .height(44.dp)
+            .height(56.dp)
             .padding(horizontal = 5.dp, vertical = 3.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -148,7 +148,7 @@ private fun TabPill(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {
-        Icon(imageVector = tab.icon, contentDescription = tab.label, tint = fg, modifier = Modifier.size(18.dp))
+        Icon(imageVector = tab.icon, contentDescription = tab.label, tint = fg, modifier = Modifier.size(22.dp))
         AnimatedVisibility(visible = selected) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.width(8.dp))

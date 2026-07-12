@@ -122,7 +122,7 @@ fun PlanFormDialog(
                             Text(stringResource(R.string.plans_name_validation_error), color = AppColors.danger)
                         }
                     },
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(16.dp),
                     colors = dialogTextFieldColors(),
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -133,7 +133,7 @@ fun PlanFormDialog(
                 onValueChange = { label = it },
                 label = { Text(stringResource(R.string.plans_display_name_label)) },
                 leadingIcon = { Icon(Icons.Filled.Label, contentDescription = null, tint = AppColors.textSecondary) },
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = dialogTextFieldColors(),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -144,7 +144,7 @@ fun PlanFormDialog(
                 label = { Text(stringResource(R.string.plans_max_subjects_label)) },
                 leadingIcon = { Icon(Icons.Filled.Numbers, contentDescription = null, tint = AppColors.textSecondary) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = dialogTextFieldColors(),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -155,7 +155,7 @@ fun PlanFormDialog(
                 label = { Text(stringResource(R.string.plans_sort_order_label)) },
                 leadingIcon = { Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = null, tint = AppColors.textSecondary) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = dialogTextFieldColors(),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -184,7 +184,7 @@ fun PlanFormDialog(
             Spacer(Modifier.height(Spacing.md))
             Button(
                 enabled = !inProgress && label.isNotBlank() && nameValid,
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = AppColors.hero,
@@ -228,7 +228,7 @@ fun PlanFormDialog(
     }
 }
 
-/** Custom lime-check feature toggle row (avoids Material's default checkbox colours). */
+/** Custom feature toggle row (avoids Material's default checkbox colours). */
 @Composable
 private fun FeatureCheckRow(label: String, checked: Boolean, onToggle: () -> Unit) {
     Row(
@@ -243,11 +243,11 @@ private fun FeatureCheckRow(label: String, checked: Boolean, onToggle: () -> Uni
         androidx.compose.foundation.layout.Box(
             modifier = Modifier
                 .size(22.dp)
-                .clip(RoundedCornerShape(7.dp))
+                .clip(RoundedCornerShape(8.dp))
                 .background(if (checked) AppColors.hero else Color.Transparent)
                 .then(
                     if (checked) Modifier
-                    else Modifier.border(1.dp, AppColors.border, RoundedCornerShape(7.dp)),
+                    else Modifier.border(1.dp, AppColors.border, RoundedCornerShape(8.dp)),
                 ),
             contentAlignment = Alignment.Center,
         ) {

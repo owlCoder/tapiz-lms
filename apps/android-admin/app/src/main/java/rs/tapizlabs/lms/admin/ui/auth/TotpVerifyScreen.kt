@@ -10,11 +10,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -25,6 +23,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.admin.R
+import rs.tapizlabs.lms.admin.ui.components.AdminTextField
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
 
@@ -38,25 +37,26 @@ internal fun TotpVerifyScreen(vm: LoginViewModel) {
             stringResource(R.string.auth_totp_verify_title),
             style = MaterialTheme.typography.displayMedium,
             color = AppColors.textPrimary,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(Spacing.sm))
         Text(
             stringResource(R.string.auth_totp_verify_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             color = AppColors.textSecondary,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
         )
 
         Spacer(Modifier.height(Spacing.xl))
 
-        OutlinedTextField(
+        AdminTextField(
             value = state.verifyCode,
             onValueChange = { if (it.length <= 6 && it.all(Char::isDigit)) vm.onVerifyCodeChange(it) },
-            label = { Text(stringResource(R.string.auth_totp_code_label)) },
-            singleLine = true,
-            shape = AuthFieldShape,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+            label = stringResource(R.string.auth_totp_code_label),
+            keyboardType = KeyboardType.NumberPassword,
             modifier = Modifier.fillMaxWidth(),
-            colors = authTextFieldColors(),
         )
 
         if (state.verifyError != null) {

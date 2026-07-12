@@ -401,7 +401,7 @@ private fun MarkPaidDialog(visible: Boolean, onDismiss: () -> Unit, onConfirm: (
                 label = { Text(stringResource(R.string.billing_payment_ref_label)) },
                 leadingIcon = { Icon(Icons.Filled.Receipt, contentDescription = null, tint = AppColors.textSecondary) },
                 singleLine = true,
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = dialogTextFieldColors(),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -414,7 +414,7 @@ private fun MarkPaidDialog(visible: Boolean, onDismiss: () -> Unit, onConfirm: (
                 ) { Text(stringResource(R.string.common_cancel)) }
                 Button(
                     onClick = { if (paymentRef.isNotBlank()) onConfirm(paymentRef) },
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.weight(2f),
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
                 ) {
@@ -440,7 +440,7 @@ private fun VoidDialog(visible: Boolean, onDismiss: () -> Unit, onConfirm: (Stri
                 label = { Text(stringResource(R.string.billing_void_reason_label)) },
                 leadingIcon = { Icon(Icons.AutoMirrored.Filled.Notes, contentDescription = null, tint = AppColors.textSecondary) },
                 singleLine = true,
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = dialogTextFieldColors(),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -453,7 +453,7 @@ private fun VoidDialog(visible: Boolean, onDismiss: () -> Unit, onConfirm: (Stri
                 ) { Text(stringResource(R.string.common_cancel)) }
                 Button(
                     onClick = { if (reason.isNotBlank()) onConfirm(reason) },
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.weight(2f),
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.danger.copy(alpha = 0.16f), contentColor = AppColors.danger),
                 ) {

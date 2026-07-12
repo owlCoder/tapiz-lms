@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Soft navy dark canvas (matches DarkColors.canvasTop / Boards palette). -->
-    <color name="window_background">#0A0E14</color>
+    <color name="window_background">#110E1A</color>
 
-    <!-- Dark splash: navy brand canvas + cyan glyph. -->
-    <color name="splash_background">#0A0E14</color>
-    <color name="splash_glyph">#22D3EE</color>
+    <!-- Dark splash: ink brand canvas + light blue glyph. -->
+    <color name="splash_background">#110E1A</color>
+    <color name="splash_glyph">#5B74E8</color>
+    <color name="splash_ink">#F6F4FA</color>
 </resources>

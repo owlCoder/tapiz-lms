@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -23,23 +24,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
 import rs.tapizlabs.lms.data.model.AttendanceStats
 import rs.tapizlabs.lms.data.model.SessionAttendanceCount
-import rs.tapizlabs.lms.ui.components.AppTopBar
-import rs.tapizlabs.lms.ui.components.FrostedTopBar
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeaderRow
 import rs.tapizlabs.lms.ui.components.AttendanceDonut
 import rs.tapizlabs.lms.ui.components.ChartLegendRow
 import rs.tapizlabs.lms.ui.components.EmptyState
@@ -58,26 +54,26 @@ fun AssistantAnalyticsScreen(
     onBack: () -> Unit,
     vm: AssistantAnalyticsViewModel = hiltViewModel(),
 ) {
-    val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
 
     LaunchedEffect(subjectId) { vm.bind(subjectId) }
 
-    androidx.compose.material3.Scaffold(
-        containerColor = Color.Transparent,
-        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-        topBar = {
-            FrostedTopBar(headerHazeState) {
-                AppTopBar(onBack = onBack, title = subjectName, subtitle = strings.assistantAnalyticsSubtitle, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
-            }
-        },
-    ) { innerPadding ->
+    Box(Modifier.fillMaxSize().systemBarsPadding()) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 12.dp, bottom = 120.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            item("header") {
+                StatusStylePageHeaderRow(
+                    title = subjectName,
+                    subtitle = strings.assistantAnalyticsSubtitle,
+                    onBack = onBack,
+                    modifier = Modifier.padding(bottom = 8.dp),
+                )
+            }
+
             state.error?.let { item { ErrorBanner(it) } }
 
             when {

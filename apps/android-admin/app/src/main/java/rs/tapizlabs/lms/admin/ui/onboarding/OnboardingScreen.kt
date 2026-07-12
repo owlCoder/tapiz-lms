@@ -71,6 +71,8 @@ import kotlinx.coroutines.launch
 import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.core.findActivity
 import rs.tapizlabs.lms.admin.data.local.AppLanguage
+import rs.tapizlabs.lms.admin.ui.components.AdminButton
+import rs.tapizlabs.lms.admin.ui.components.AdminGhostButton
 import rs.tapizlabs.lms.admin.ui.theme.AdminGlowBackground
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
@@ -181,7 +183,8 @@ private fun LanguageStep(
             Spacer(Modifier.height(Spacing.xl))
             Text(
                 stringResource(R.string.onboarding_language_title),
-                style = MaterialTheme.typography.displayMedium,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
                 color = AppColors.textPrimary,
                 textAlign = TextAlign.Center,
             )
@@ -193,31 +196,34 @@ private fun LanguageStep(
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(Spacing.xl))
+            // language starts as System (no explicit choice yet) — resolve it to
+            // the device locale so one row still reads as selected instead of
+            // showing neither option highlighted.
+            val effectiveLanguage = if (language == AppLanguage.System) {
+                if (java.util.Locale.getDefault().language == "sr") AppLanguage.Serbian else AppLanguage.English
+            } else {
+                language
+            }
             LanguageOptionRow(
                 label = stringResource(R.string.onboarding_lang_sr),
-                selected = language == AppLanguage.Serbian,
+                selected = effectiveLanguage == AppLanguage.Serbian,
                 onClick = { onSelect(AppLanguage.Serbian) },
             )
             Spacer(Modifier.height(Spacing.sm))
             LanguageOptionRow(
                 label = stringResource(R.string.onboarding_lang_en),
-                selected = language == AppLanguage.English,
+                selected = effectiveLanguage == AppLanguage.English,
                 onClick = { onSelect(AppLanguage.English) },
             )
         }
-        Button(
+        AdminButton(
+            text = stringResource(R.string.onboarding_language_continue),
+            icon = Icons.AutoMirrored.Filled.ArrowForward,
             onClick = onNext,
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier.widthIn(max = 460.dp).fillMaxWidth().height(54.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = AppColors.hero,
-                contentColor = AppColors.onHero,
-            ),
-        ) {
-            Text(stringResource(R.string.onboarding_language_continue), fontWeight = FontWeight.Bold)
-            Spacer(Modifier.width(Spacing.sm))
-            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
-        }
+            containerColor = AppColors.surfaceInverse,
+            contentColor = AppColors.textInverse,
+            modifier = Modifier.widthIn(max = 460.dp).fillMaxWidth(),
+        )
     }
 }
 
@@ -256,9 +262,9 @@ private fun StepIconChip(icon: androidx.compose.ui.graphics.vector.ImageVector) 
     Box(
         modifier = Modifier
             .size(72.dp)
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(20.dp))
             .background(AppColors.hero.copy(alpha = 0.14f))
-            .border(1.dp, AppColors.hero.copy(alpha = 0.3f), RoundedCornerShape(22.dp)),
+            .border(1.dp, AppColors.hero.copy(alpha = 0.3f), RoundedCornerShape(20.dp)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = null, tint = AppColors.hero, modifier = Modifier.size(32.dp))
@@ -346,30 +352,21 @@ private fun TermsStep(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
-            OutlinedButton(
+            AdminGhostButton(
+                text = stringResource(R.string.onboarding_terms_back),
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
                 onClick = onBack,
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.weight(1f).height(54.dp),
-                border = androidx.compose.foundation.BorderStroke(1.dp, AppColors.border),
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.textPrimary),
-            ) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(Spacing.sm))
-                Text(stringResource(R.string.onboarding_terms_back), fontWeight = FontWeight.Bold)
-            }
-            Button(
+                contentColor = AppColors.textPrimary,
+                modifier = Modifier.weight(1f),
+            )
+            AdminButton(
+                text = stringResource(R.string.onboarding_terms_accept),
+                icon = Icons.Filled.Check,
                 onClick = onAccept,
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.weight(1f).height(54.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = AppColors.hero,
-                    contentColor = AppColors.onHero,
-                ),
-            ) {
-                Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(Spacing.sm))
-                Text(stringResource(R.string.onboarding_terms_accept), fontWeight = FontWeight.Bold)
-            }
+                containerColor = AppColors.surfaceInverse,
+                contentColor = AppColors.textInverse,
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }
@@ -416,7 +413,9 @@ private fun PagesStep(onFinished: () -> Unit) {
 
         PageDots(count = pages.size, current = pagerState.currentPage)
 
-        Button(
+        AdminButton(
+            text = stringResource(if (isLastPage) R.string.onboarding_start else R.string.onboarding_next),
+            icon = if (isLastPage) Icons.Filled.Check else Icons.AutoMirrored.Filled.ArrowForward,
             onClick = {
                 if (isLastPage) {
                     onFinished()
@@ -424,24 +423,10 @@ private fun PagesStep(onFinished: () -> Unit) {
                     scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
                 }
             },
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier.widthIn(max = 460.dp).fillMaxWidth().height(54.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = AppColors.hero,
-                contentColor = AppColors.onHero,
-            ),
-        ) {
-            Icon(
-                if (isLastPage) Icons.Filled.Check else Icons.AutoMirrored.Filled.ArrowForward,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.width(Spacing.sm))
-            Text(
-                stringResource(if (isLastPage) R.string.onboarding_start else R.string.onboarding_next),
-                fontWeight = FontWeight.Bold,
-            )
-        }
+            containerColor = AppColors.surfaceInverse,
+            contentColor = AppColors.textInverse,
+            modifier = Modifier.widthIn(max = 460.dp).fillMaxWidth(),
+        )
     }
 }
 
@@ -496,7 +481,7 @@ private fun IllustrationSurface(
         modifier = Modifier
             .fillMaxWidth()
             .height(220.dp)
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(20.dp))
             .background(AppColors.cardAlt)
             .background(Brush.linearGradient(listOf(sweep, Color.Transparent)))
             .padding(Spacing.xl),
@@ -507,7 +492,7 @@ private fun IllustrationSurface(
 
 /**
  * Page 1 — Analytics & revenue. A bar chart with a rising trend line drawn over
- * it, an upward arrow head, and a baseline. Lime hero accent.
+ * it, an upward arrow head, and a baseline. Hero accent.
  */
 @Composable
 private fun AnalyticsIllustration() {
@@ -582,7 +567,7 @@ private fun AnalyticsIllustration() {
 
 /**
  * Page 2 — Licenses & invoices. A certificate/invoice sheet with text lines, a
- * seal/badge with a checkmark, and a torn/stamped bottom edge. Magenta accent.
+ * seal/badge with a checkmark, and a torn/stamped bottom edge. Ember accent.
  */
 @Composable
 private fun LicenseIllustration() {
@@ -630,7 +615,7 @@ private fun LicenseIllustration() {
                 )
             }
 
-            // Seal / badge (magenta disc) overlapping the sheet's lower-right.
+            // Seal / badge (ember disc) overlapping the sheet's lower-right.
             val sealC = Offset(docLeft + docW * 0.86f, docTop + docH * 0.82f)
             val sealR = 30.dp.toPx()
             drawCircle(color = accent, radius = sealR, center = sealC)
@@ -663,7 +648,7 @@ private fun LicenseIllustration() {
 
 /**
  * Page 3 — Platform management / control. A dashboard grid of tiles with toggle
- * switches and a connected network of nodes. Yellow variant accent.
+ * switches and a connected network of nodes. Variant accent.
  */
 @Composable
 private fun ControlIllustration() {

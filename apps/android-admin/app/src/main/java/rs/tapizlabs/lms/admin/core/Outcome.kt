@@ -75,13 +75,22 @@ private fun extractApiError(e: HttpException, status: Int): String? = try {
  * Same `code`-first extraction as [extractApiError], but for callers holding a raw
  * Retrofit [retrofit2.Response] error body string instead of a thrown [HttpException]
  * (e.g. `LoginViewModel`, which doesn't route its auth calls through [apiCall]).
+ *
+ * Falls back to a legacy Serbian `error`/`message` body the same way
+ * [extractApiError] does — a request that fails Zod validation before it ever
+ * reaches the service layer (e.g. a malformed TOTP verify body) comes back as
+ * `{ message: "..." }` with no `code`, so without this fallback the caller
+ * dropped to a generic "request failed (400)" instead of the real reason.
  */
-fun friendlyForErrorBody(rawErrorBody: String?): String? = try {
+fun friendlyForErrorBody(rawErrorBody: String?, status: Int? = null): String? = try {
     if (rawErrorBody.isNullOrBlank()) null
     else {
         val obj = errorJson.parseToJsonElement(rawErrorBody) as? JsonObject
         val code = obj?.get("code")?.jsonPrimitive?.content
-        friendlyForCode(code)
+        friendlyForCode(code) ?: run {
+            if (code != null || status == 401) null
+            else (obj?.get("error") ?: obj?.get("message"))?.jsonPrimitive?.content
+        }
     }
 } catch (_: Exception) {
     null

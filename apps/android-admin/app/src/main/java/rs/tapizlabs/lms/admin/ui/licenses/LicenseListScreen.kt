@@ -58,7 +58,7 @@ import rs.tapizlabs.lms.admin.ui.theme.Spacing
 import rs.tapizlms.sdk.generated.apis.LicenseAdminApi
 import rs.tapizlms.sdk.generated.models.LicenseAdminList200ResponseInner
 
-/** Dark-fintech text-field palette, mirroring the auth flow's `authTextFieldColors`. */
+/** Admin text-field palette, mirroring the auth flow's `authTextFieldColors`. */
 @Composable
 private fun adminTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
     focusedBorderColor = AppColors.hero,
@@ -76,7 +76,7 @@ private fun adminTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.
     cursorColor = AppColors.hero,
 )
 
-/** Local status pill styled per the invoice/status colour language. */
+/** Local status pill styled per the status colour language. */
 @Composable
 private fun StatusPill(text: String, color: Color) {
     Box(
@@ -147,12 +147,13 @@ fun LicenseListScreen(
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.xxl)) {
+                // TODO thin
                 OutlinedTextField(
                     value = state.search,
                     onValueChange = vm::onSearchChange,
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(12.dp),
                     placeholder = { Text(stringResource(R.string.licenses_search_placeholder)) },
                     leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                     colors = adminTextFieldColors(),

@@ -46,7 +46,7 @@ import rs.tapizlabs.lms.admin.ui.theme.ScreenHeader
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
 
 /**
- * Entry point combining Licence + Planovi behind a dark-fintech segmented switch.
+ * Entry point combining Licence + Planovi behind a segmented switch.
  * Hosts one shared top-bar "+" action (in [ScreenHeader]'s trailing slot) that opens
  * the "create" bottom sheet for whichever segment is currently active, since both
  * child screens dropped their own floating action buttons in favour of this single

@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
-import { LogoMark } from "@tapizlabs/ui";
+import { EcosystemLogoMark } from "../../ui/EcosystemLogoMark";
 
 declare const __APP_VERSION__: string;
 
 export const LogoSection = () => {
   return (
-    <Link to="/login" className="flex items-center gap-2.5 no-underline">
-      <LogoMark size={34} bgFill="var(--color-primary-500)" />
+    <Link to="/login" className="flex items-center gap-2.5 text-txt-1 no-underline">
+      <EcosystemLogoMark variant="lms" size={34} tone="mono" />
       <span className="flex min-w-0 flex-col">
         <span className="font-display text-[15px] font-bold leading-tight tracking-tight text-txt-1">
           Tapiz LMS

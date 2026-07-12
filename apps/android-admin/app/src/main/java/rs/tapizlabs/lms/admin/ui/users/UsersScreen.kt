@@ -215,7 +215,7 @@ private fun SearchField(value: String, onValueChange: (String) -> Unit, onSearch
         onValueChange = onValueChange,
         placeholder = { Text(stringResource(R.string.users_search_placeholder)) },
         singleLine = true,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = adminTextFieldColors(),
         modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.sm),
         keyboardActions = KeyboardActions(onSearch = { onSearch() }),
@@ -322,7 +322,7 @@ private fun ManagersTab(state: UsersUiState, vm: UsersViewModel, onAddManager: (
 
     Button(
         onClick = onAddManager,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -396,7 +396,7 @@ private fun ManagersTab(state: UsersUiState, vm: UsersViewModel, onAddManager: (
                 ) { Text(stringResource(R.string.common_cancel)) }
                 Button(
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.danger.copy(alpha = 0.16f), contentColor = AppColors.danger),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.weight(2f),
                     onClick = { val manager = pendingDelete ?: return@Button; vm.deleteManager(manager.id) { pendingDelete = null } },
                 ) {
@@ -497,7 +497,7 @@ private fun InstitutionReassignDialog(
                 onValueChange = { facultyIdText = it.filter(Char::isDigit) },
                 label = { Text(stringResource(R.string.users_faculty_id_optional_label)) },
                 leadingIcon = { Icon(Icons.Filled.Badge, contentDescription = null, tint = AppColors.textSecondary) },
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = adminTextFieldColors(),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -508,7 +508,7 @@ private fun InstitutionReassignDialog(
             Spacer(Modifier.height(Spacing.md))
             Button(
                 enabled = !inProgress,
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero, disabledContainerColor = AppColors.cardAlt, disabledContentColor = AppColors.textSecondary),
                 onClick = { onSave(universityId, facultyIdText.toIntOrNull()) },
@@ -555,17 +555,17 @@ private fun ManagerFormDialog(
             )
             Spacer(Modifier.height(16.dp))
             if (initial == null) {
-                OutlinedTextField(value = facultyId, onValueChange = { facultyId = it.filter(Char::isDigit) }, label = { Text(stringResource(R.string.users_faculty_id_label)) }, leadingIcon = { Icon(Icons.Filled.Badge, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = facultyId, onValueChange = { facultyId = it.filter(Char::isDigit) }, label = { Text(stringResource(R.string.users_faculty_id_label)) }, leadingIcon = { Icon(Icons.Filled.Badge, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(16.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(Spacing.sm))
             }
-            OutlinedTextField(value = email, onValueChange = { email = it }, label = { Text(stringResource(R.string.common_email_label)) }, leadingIcon = { Icon(Icons.Filled.Email, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = email, onValueChange = { email = it }, label = { Text(stringResource(R.string.common_email_label)) }, leadingIcon = { Icon(Icons.Filled.Email, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(16.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
-            OutlinedTextField(value = firstName, onValueChange = { firstName = it }, label = { Text(stringResource(R.string.users_first_name_label)) }, leadingIcon = { Icon(Icons.Filled.Person, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = firstName, onValueChange = { firstName = it }, label = { Text(stringResource(R.string.users_first_name_label)) }, leadingIcon = { Icon(Icons.Filled.Person, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(16.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
-            OutlinedTextField(value = lastName, onValueChange = { lastName = it }, label = { Text(stringResource(R.string.users_last_name_label)) }, leadingIcon = { Icon(Icons.Filled.Person, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = lastName, onValueChange = { lastName = it }, label = { Text(stringResource(R.string.users_last_name_label)) }, leadingIcon = { Icon(Icons.Filled.Person, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(16.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             if (initial == null) {
                 Spacer(Modifier.height(Spacing.sm))
-                OutlinedTextField(value = password, onValueChange = { password = it }, label = { Text(stringResource(R.string.users_password_optional_label)) }, leadingIcon = { Icon(Icons.Filled.Lock, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = password, onValueChange = { password = it }, label = { Text(stringResource(R.string.users_password_optional_label)) }, leadingIcon = { Icon(Icons.Filled.Lock, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(16.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             }
             if (error != null) {
                 Spacer(Modifier.height(Spacing.sm))
@@ -574,7 +574,7 @@ private fun ManagerFormDialog(
             Spacer(Modifier.height(Spacing.md))
             Button(
                 enabled = !inProgress && email.isNotBlank() && firstName.isNotBlank() && lastName.isNotBlank() && (initial != null || facultyId.isNotBlank()),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero, disabledContainerColor = AppColors.cardAlt, disabledContentColor = AppColors.textSecondary),
                 onClick = { onSave(facultyId.toIntOrNull() ?: 0, email, firstName, lastName, password) },
@@ -608,7 +608,7 @@ private fun TemporaryPasswordDialog(visible: Boolean, password: String, onDismis
             Button(
                 onClick = onDismiss,
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
             ) { Text(stringResource(R.string.users_ok_button), fontWeight = FontWeight.Bold) }
         }

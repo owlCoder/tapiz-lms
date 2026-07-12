@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Activity, ExternalLink, LogoMark, PageHeader } from "@tapizlabs/ui";
+import { Activity, ExternalLink, PageHeader } from "@tapizlabs/ui";
+import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
 import { useNamespace } from "../../i18n/useNamespace";
 import { useLanguage } from "../../shared/hooks/useLanguage";
 import { useHealthReadyQuery } from "../../features/dashboard";
@@ -68,7 +69,7 @@ export default function StatusPage() {
       >
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5 min-w-0">
-            <LogoMark size={24} className="shrink-0" />
+            <EcosystemLogoMark variant="lms" size={24} className="shrink-0" />
             <span className="font-display font-bold text-sm truncate text-txt-1">Tapiz LMS</span>
             <span className="text-[11px] shrink-0 ml-0.5 text-txt-4">{t("status.path")}</span>
           </Link>

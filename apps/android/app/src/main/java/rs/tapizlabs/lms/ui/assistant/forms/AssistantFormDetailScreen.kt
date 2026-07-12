@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -25,13 +26,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
@@ -41,8 +40,6 @@ import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Inbox
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
@@ -50,8 +47,7 @@ import rs.tapizlabs.lms.core.DateFormat
 import rs.tapizlabs.lms.data.model.FormQuestion
 import rs.tapizlabs.lms.data.model.FormQuestionStat
 import rs.tapizlabs.lms.data.model.FormResponse
-import rs.tapizlabs.lms.ui.components.AppTopBar
-import rs.tapizlabs.lms.ui.components.FrostedTopBar
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeaderRow
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.GlassCard
@@ -68,7 +64,6 @@ fun AssistantFormDetailScreen(
     onBack: () -> Unit,
     vm: AssistantFormDetailViewModel = hiltViewModel(),
 ) {
-    val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
     // 0 = Odgovori (raw responses, default), 1 = Statistika (aggregates).
@@ -76,26 +71,21 @@ fun AssistantFormDetailScreen(
 
     LaunchedEffect(formId) { vm.bind(formId) }
 
-    androidx.compose.material3.Scaffold(
-        containerColor = Color.Transparent,
-        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-        topBar = {
-            FrostedTopBar(headerHazeState) {
-                AppTopBar(
-                    onBack = onBack,
-                    title = state.form?.title ?: formTitle,
-                    subtitle = if (tab == 0) strings.assistantFormTabResponses else strings.assistantFormTabStats,
-                    insetTop = true,
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                )
-            }
-        },
-    ) { innerPadding ->
+    Box(Modifier.fillMaxSize().systemBarsPadding()) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 12.dp, bottom = 120.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            item("header") {
+                StatusStylePageHeaderRow(
+                    title = state.form?.title ?: formTitle,
+                    subtitle = if (tab == 0) strings.assistantFormTabResponses else strings.assistantFormTabStats,
+                    onBack = onBack,
+                    modifier = Modifier.padding(bottom = 8.dp),
+                )
+            }
+
             state.error?.let { item { ErrorBanner(it) } }
 
             state.form?.description?.takeIf { it.isNotBlank() }?.let { desc ->

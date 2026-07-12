@@ -21,7 +21,14 @@ class ThemeViewModel @Inject constructor(
     val theme: StateFlow<ThemePref> =
         store.theme.stateIn(viewModelScope, SharingStarted.Eagerly, store.themeBlocking())
 
+    val skin: StateFlow<TapizSkin> =
+        store.skin.stateIn(viewModelScope, SharingStarted.Eagerly, store.skinBlocking())
+
     fun setTheme(pref: ThemePref) {
         viewModelScope.launch { store.set(pref) }
+    }
+
+    fun setSkin(skin: TapizSkin) {
+        viewModelScope.launch { store.setSkin(skin) }
     }
 }

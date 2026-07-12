@@ -139,7 +139,7 @@ fun DashboardScreen(
                     Spacer(Modifier.height(Spacing.lg))
                     Button(
                         onClick = vm::load,
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = AppColors.hero,
                             contentColor = AppColors.onHero,
@@ -174,7 +174,7 @@ private fun DashboardSkeleton() {
         verticalArrangement = Arrangement.spacedBy(Spacing.xl),
     ) {
         ScreenHeader(stringResource(R.string.dashboard_title))
-        SkeletonBox(modifier = Modifier.fillMaxWidth().height(140.dp), cornerRadius = 24.dp)
+        SkeletonBox(modifier = Modifier.fillMaxWidth().height(140.dp), cornerRadius = 20.dp)
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
             SkeletonBox(modifier = Modifier.weight(1f).height(112.dp), cornerRadius = 20.dp)
             SkeletonBox(modifier = Modifier.weight(1f).height(112.dp), cornerRadius = 20.dp)
@@ -362,21 +362,21 @@ private fun DashboardContent(
     }
 }
 
-/** Featured neon-lime hero card — this month's inflow with a MoM growth chip. */
+/** Featured hero card — this month's inflow with a MoM growth chip. */
 @Composable
 private fun HeroBalanceCard(currentMonthPaidMinor: Int, momGrowthBps: Int?, currency: String) {
     val hero = AppColors.hero
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(20.dp))
             .background(hero)
             .background(
                 Brush.linearGradient(
                     listOf(Color.Transparent, AppColors.onHero.copy(alpha = 0.08f)),
                 ),
             )
-            .border(1.dp, AppColors.onHero.copy(alpha = 0.10f), RoundedCornerShape(24.dp)),
+            .border(1.dp, AppColors.onHero.copy(alpha = 0.10f), RoundedCornerShape(20.dp)),
     ) {
         // Oversized decorative doodles bleeding off the top/bottom-right corners —
         // low-alpha, well behind the text, purely for a "premium" textured feel
@@ -490,7 +490,7 @@ private fun SectionTitle(title: String, icon: ImageVector) {
 }
 
 /**
- * Dashboard KPI card (Boards-style): a circular cyan icon chip above a bold
+ * Dashboard KPI card (Boards-style): a circular accent icon chip above a bold
  * value + muted label. Replaces the generic [rs.tapizlabs.lms.admin.ui.components.StatTile]
  * on this screen for a clearer visual hierarchy in the 2×2 grid.
  */

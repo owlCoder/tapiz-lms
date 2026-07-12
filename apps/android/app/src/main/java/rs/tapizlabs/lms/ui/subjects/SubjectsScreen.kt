@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -50,7 +51,7 @@ import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SkeletonList
-import rs.tapizlabs.lms.ui.navigation.LocalTabPageHeaderHeight
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeader
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.components.ConfirmActionOverlay
@@ -69,19 +70,26 @@ fun SubjectsScreen(
     val available = state.browsable.filter { it.allowSelfEnrollment }
     var tab by rememberSaveable { mutableStateOf(SubjectsTab.Enrolled) }
     val strings = LocalStrings.current
-    val headerContentTopPadding = LocalTabPageHeaderHeight.current
     // Self-enroll asks for confirmation first (the subject the student tapped).
     var pendingEnroll by remember { mutableStateOf<Subject?>(null) }
 
-    Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
+    Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh, modifier = Modifier.systemBarsPadding()) {
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = headerContentTopPadding + 12.dp, bottom = 120.dp,
+            start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+        item("header") {
+            StatusStylePageHeader(
+                title = strings.navSubjectsTitle,
+                subtitle = strings.navSubjectsSubtitle,
+                modifier = Modifier.padding(bottom = 8.dp),
+            )
+        }
+
         state.error?.let { item { ErrorBanner(it) } }
 
         // Two tabs with live counts; switching swaps the list below.

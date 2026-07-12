@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -46,23 +47,20 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.data.model.AttemptQuestion
-import rs.tapizlabs.lms.ui.components.AppTopBar
 import rs.tapizlabs.lms.ui.components.DestructiveConfirmationOverlay
 import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.GlassButton
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.GlassGhostButton
-import rs.tapizlabs.lms.ui.components.FrostedTopBar
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.ChipTone
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeaderRow
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
 
 @Composable
 fun QuizAttemptScreen(
@@ -71,31 +69,27 @@ fun QuizAttemptScreen(
     vm: QuizAttemptViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
-    val headerHazeState = remember { HazeState() }
     val strings = LocalStrings.current
     LaunchedEffect(quizId) { vm.start(quizId) }
 
     when {
-        state.loading -> androidx.compose.material3.Scaffold(
-            containerColor = androidx.compose.ui.graphics.Color.Transparent,
-            contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-            topBar = {
-                FrostedTopBar(headerHazeState) {
-                    AppTopBar(onBack = onBack, title = strings.quizDefaultTitle, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
-                }
-            },
-        ) { innerPadding ->
-            Box(Modifier.fillMaxSize().hazeSource(headerHazeState)) {
-                SkeletonList(count = 4, modifier = Modifier.padding(top = innerPadding.calculateTopPadding() + 12.dp, start = 20.dp, end = 20.dp))
+        state.loading -> Box(Modifier.fillMaxSize().systemBarsPadding()) {
+            Column(Modifier.fillMaxSize()) {
+                StatusStylePageHeaderRow(
+                    title = strings.quizDefaultTitle,
+                    onBack = onBack,
+                    modifier = Modifier.padding(horizontal = 20.dp).padding(bottom = 8.dp),
+                )
+                SkeletonList(count = 4, modifier = Modifier.padding(top = 12.dp, start = 20.dp, end = 20.dp))
             }
         }
-        state.result != null -> QuizResultView(result = state.result!!, title = state.title, onBack = onBack, headerHazeState = headerHazeState)
-        else -> QuizQuestions(state = state, vm = vm, onBack = onBack, headerHazeState = headerHazeState)
+        state.result != null -> QuizResultView(result = state.result!!, title = state.title, onBack = onBack)
+        else -> QuizQuestions(state = state, vm = vm, onBack = onBack)
     }
 }
 
 @Composable
-private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, onBack: () -> Unit, headerHazeState: HazeState) {
+private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, onBack: () -> Unit) {
     var showConfirm by remember { mutableStateOf(false) }
     var showLeaveConfirm by remember { mutableStateOf(false) }
     val strings = LocalStrings.current
@@ -114,27 +108,21 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
     )
 
     Box(Modifier.fillMaxSize()) {
-      Box(Modifier.fillMaxSize().blur(backdropBlur)) {
-      androidx.compose.material3.Scaffold(
-        containerColor = androidx.compose.ui.graphics.Color.Transparent,
-        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-        topBar = {
-            FrostedTopBar(headerHazeState) {
-                AppTopBar(
-                    onBack = onBack,
-                    title = state.title.ifBlank { strings.quizDefaultTitle },
-                    insetTop = true,
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                )
-            }
-        },
-      ) { innerPadding ->
+      Box(Modifier.fillMaxSize().blur(backdropBlur).systemBarsPadding()) {
         Box(Modifier.fillMaxSize()) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 12.dp, bottom = 120.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            item("header") {
+                StatusStylePageHeaderRow(
+                    title = state.title.ifBlank { strings.quizDefaultTitle },
+                    onBack = onBack,
+                    modifier = Modifier.padding(bottom = 8.dp),
+                )
+            }
+
             state.error?.let { item { ErrorBanner(it) } }
 
             state.remainingSeconds?.let { remaining ->
@@ -172,7 +160,6 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
                 .navigationBarsPadding(),
         )
         }
-      }
       }
 
         // Confirmation sheet (canonical overlay chrome).
@@ -352,28 +339,22 @@ private fun QuizResultView(
     result: rs.tapizlabs.lms.data.model.AttemptResult,
     title: String,
     onBack: () -> Unit,
-    headerHazeState: HazeState,
 ) {
     val strings = LocalStrings.current
-    androidx.compose.material3.Scaffold(
-        containerColor = androidx.compose.ui.graphics.Color.Transparent,
-        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-        topBar = {
-            FrostedTopBar(headerHazeState) {
-                AppTopBar(
-                    onBack = onBack,
-                    title = title.ifBlank { strings.quizResultDefaultTitle },
-                    insetTop = true,
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                )
-            }
-        },
-    ) { innerPadding ->
+    Box(Modifier.fillMaxSize().systemBarsPadding()) {
     LazyColumn(
-        modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 12.dp, bottom = 40.dp),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 40.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+        item("header") {
+            StatusStylePageHeaderRow(
+                title = title.ifBlank { strings.quizResultDefaultTitle },
+                onBack = onBack,
+                modifier = Modifier.padding(bottom = 8.dp),
+            )
+        }
+
         item {
             GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {

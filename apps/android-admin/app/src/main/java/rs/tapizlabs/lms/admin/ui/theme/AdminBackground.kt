@@ -15,13 +15,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.unit.dp
@@ -29,10 +29,11 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * Signature full-bleed background for the admin app: the theme canvas with an
- * olive-lime glow rising from the bottom (the reference design's trademark
- * gradient). Every full-screen route (auth, onboarding, dashboard) should sit
- * on this instead of a flat canvas fill.
+ * Signature full-bleed background for the admin app: the theme canvas with a
+ * soft primary-tinted glow rising from the bottom. The glow colour comes from
+ * [AppColors.glow] (skin-driven), so every skin gets its own ambience in both
+ * light and dark. Every full-screen route (auth, onboarding, dashboard) should
+ * sit on this instead of a flat canvas fill.
  */
 @Composable
 fun AdminGlowBackground(
@@ -57,10 +58,10 @@ fun AdminGlowBackground(
 
 /**
  * Animated variant of the signature background used by the auth flow: the same
- * near-black canvas base, but with slow-drifting, heavily blurred colour orbs
- * (lime hero, magenta accent, yellow variant) softly pulsing behind the
- * content — a lively "aurora/mesh" feel for the fintech identity. The orbs live
- * in their own [blur]-ed layer so the form content stays perfectly crisp. Same
+ * canvas base, but with slow-drifting, heavily blurred colour orbs (primary
+ * hero, ember accent, primary variant — all skin-driven from [AppColors]) softly
+ * pulsing behind the content — a lively "aurora/mesh" feel. The orbs live in
+ * their own [blur]-ed layer so the form content stays perfectly crisp. Same
  * signature as [AdminGlowBackground]; other screens keep using the static one.
  */
 @Composable
@@ -120,7 +121,7 @@ fun AdminAnimatedBackground(
             val w = size.width
             val h = size.height
 
-            // Lime hero orb — drifts across the upper area.
+            // Primary hero orb — drifts across the upper area.
             val heroCenter = Offset(
                 x = w * (0.28f + 0.20f * drift1),
                 y = h * (0.24f + 0.10f * drift2),
@@ -136,7 +137,7 @@ fun AdminAnimatedBackground(
                 center = heroCenter,
             )
 
-            // Magenta accent orb — drifts across the lower-right.
+            // Ember accent orb — drifts across the lower-right.
             val accentCenter = Offset(
                 x = w * (0.78f - 0.18f * drift2),
                 y = h * (0.72f + 0.12f * drift1),
@@ -152,7 +153,7 @@ fun AdminAnimatedBackground(
                 center = accentCenter,
             )
 
-            // Yellow variant orb — gentle counter-drift on the left.
+            // Primary variant orb — gentle counter-drift on the left.
             val variantCenter = Offset(
                 x = w * (0.16f + 0.14f * drift2),
                 y = h * (0.62f - 0.14f * drift1),
@@ -169,8 +170,8 @@ fun AdminAnimatedBackground(
             )
         }
 
-        // Keep the trademark olive-lime glow rising from the bottom on top of
-        // the orbs so the identity + content legibility are preserved.
+        // Keep the trademark glow rising from the bottom on top of the orbs so
+        // the identity + content legibility are preserved.
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -188,11 +189,11 @@ fun AdminAnimatedBackground(
 
 /**
  * Full-screen animated canvas for the brand loading screen: the theme canvas
- * plus the Admin hexagon + node mark (same geometry as the launcher glyph)
- * drawn large and low-alpha, continuously skewed/turned and gently drifting —
- * an ambient "tilting glyph" rather than a static or purely alpha-pulsing
- * gradient. Mirrors Tapiz Boards'/LMS's AnimatedMarkBackground so the loading
- * screens across the Tapiz Android apps read as one family.
+ * plus the Admin "Niti" mark (bar + "A" accent thread, same geometry as the
+ * launcher glyph) drawn large and low-alpha, continuously skewed/turned and
+ * gently drifting — an ambient "tilting glyph" rather than a static or purely
+ * alpha-pulsing gradient. Mirrors Tapiz Boards'/LMS's AnimatedMarkBackground
+ * so the loading screens across the Tapiz Android apps read as one family.
  */
 @Composable
 fun AdminAnimatedMarkBackground(
@@ -231,40 +232,24 @@ fun AdminAnimatedMarkBackground(
             val cx = w * 0.5f + cos(driftAngle) * w * 0.10f
             val cy = h * 0.42f + sin(driftAngle) * h * 0.08f
 
-            // Hexagon + node mark on a 64-unit grid (mirrors the launcher glyph):
-            // hexagon boundary, a short stem bar, and a diamond node at the centre.
-            // Built centred on the origin so the shear transform pivots around the
+            // Niti mark on a 48-unit grid (mirrors the launcher glyph): a
+            // horizontal ink bar crossed by the "A" accent thread. Built
+            // centred on the origin so the shear transform pivots around the
             // mark's own centre, then translated out to (cx, cy).
             val markSize = size.minDimension * 1.15f
-            val u = markSize / 64f
-            val half = 32f * u
+            val u = markSize / 48f
+            val half = 24f * u
 
             fun grid(v: Float) = v * u - half
 
-            val hexagon = Path().apply {
-                moveTo(grid(32f), grid(10f))
-                lineTo(grid(49.05f), grid(20f))
-                lineTo(grid(49.05f), grid(40f))
-                lineTo(grid(32f), grid(50f))
-                lineTo(grid(14.95f), grid(40f))
-                lineTo(grid(14.95f), grid(20f))
-                close()
+            val bar = Path().apply {
+                moveTo(grid(8f), grid(24f))
+                lineTo(grid(40f), grid(24f))
             }
-            val stem = Path().apply {
-                addRoundRect(
-                    RoundRect(
-                        left = grid(29f), top = grid(14f),
-                        right = grid(35f), bottom = grid(20f),
-                        cornerRadius = CornerRadius(3f * u, 3f * u),
-                    ),
-                )
-            }
-            val node = Path().apply {
-                moveTo(grid(32f), grid(24f))
-                lineTo(grid(40f), grid(32f))
-                lineTo(grid(32f), grid(40f))
-                lineTo(grid(24f), grid(32f))
-                close()
+            val accent = Path().apply {
+                moveTo(grid(14f), grid(38f))
+                lineTo(grid(24f), grid(10f))
+                lineTo(grid(34f), grid(38f))
             }
 
             val brush = Brush.linearGradient(
@@ -286,9 +271,8 @@ fun AdminAnimatedMarkBackground(
                     },
                 )
             }) {
-                drawPath(hexagon, color = colors.hero.copy(alpha = glyphAlpha), style = Stroke(width = 5f * u))
-                drawPath(stem, brush = brush)
-                drawPath(node, brush = brush)
+                drawPath(bar, color = colors.hero.copy(alpha = glyphAlpha), style = Stroke(width = 9f * u, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                drawPath(accent, brush = brush, style = Stroke(width = 9f * u, cap = StrokeCap.Round, join = StrokeJoin.Round))
             }
         }
         content()

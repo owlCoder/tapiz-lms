@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -44,14 +44,12 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
 import rs.tapizlabs.lms.data.model.Todo
-import rs.tapizlabs.lms.ui.components.AppTopBar
 import rs.tapizlabs.lms.ui.components.CircleIconButton
+import rs.tapizlabs.lms.ui.components.RowAction
+import rs.tapizlabs.lms.ui.components.RowActionsMenu
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
-import rs.tapizlabs.lms.ui.components.FrostedTopBar
 import rs.tapizlabs.lms.ui.components.GlassButton
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.GlassTextField
@@ -61,6 +59,7 @@ import rs.tapizlabs.lms.ui.components.SegmentTab
 import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeaderRow
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
@@ -71,7 +70,6 @@ fun AssistantTodosScreen(
     onBack: () -> Unit,
     vm: AssistantTodosViewModel = hiltViewModel(),
 ) {
-    val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
     val strings = LocalStrings.current
@@ -90,28 +88,25 @@ fun AssistantTodosScreen(
         label = "todosBackdropBlur",
     )
 
-    Box(Modifier.fillMaxSize().blur(backdropBlur)) {
-        androidx.compose.material3.Scaffold(
-            containerColor = Color.Transparent,
-            contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-            topBar = {
-                FrostedTopBar(headerHazeState) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 20.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    AppTopBar(onBack = onBack, title = strings.assistantTodosTitle, subtitle = strings.assistantTodosSubtitle, modifier = Modifier.weight(1f))
-                    CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = strings.assistantNewTodoDescription)
-                }
-                }
-            },
-        ) { innerPadding ->
+    Box(Modifier.fillMaxSize().blur(backdropBlur).systemBarsPadding()) {
         Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
             LazyColumn(
-                modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 12.dp, bottom = 120.dp),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                item("header") {
+                    StatusStylePageHeaderRow(
+                        title = strings.assistantTodosTitle,
+                        subtitle = strings.assistantTodosSubtitle,
+                        onBack = onBack,
+                        modifier = Modifier.padding(bottom = 8.dp),
+                        trailing = {
+                            CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = strings.assistantNewTodoDescription)
+                        },
+                    )
+                }
+
                 state.error?.let { item { ErrorBanner(it) } }
 
                 if (!state.loading) {
@@ -149,7 +144,6 @@ fun AssistantTodosScreen(
                 }
             }
         }
-        }
     }
 
     TodoSheet(
@@ -180,8 +174,7 @@ private fun TodoRow(
                     .background(if (todo.isDone) AppColors.primary else AppColors.cardSubtle)
                     .then(
                         if (!todo.isDone) Modifier.border(1.dp, AppColors.stroke, RoundedCornerShape(8.dp)) else Modifier,
-                    )
-                    .clickableNoRipple(onToggle),
+                    ),
                 contentAlignment = Alignment.Center,
             ) {
                 if (todo.isDone) {
@@ -197,8 +190,18 @@ private fun TodoRow(
                 maxLines = 3,
                 modifier = Modifier.weight(1f).padding(start = 12.dp),
             )
-            CircleIconButton(Icons.Outlined.EditNote, onEdit, contentDescription = strings.assistantEditTodoDescription)
-            CircleIconButton(Icons.Outlined.DeleteOutline, onDelete, tint = AppColors.coral, contentDescription = strings.assistantDeleteTodoDescription)
+            RowActionsMenu(
+                actions = listOf(
+                    if (todo.isDone) {
+                        RowAction(strings.assistantTodoMarkActiveAction, Icons.Outlined.RadioButtonUnchecked, onToggle)
+                    } else {
+                        RowAction(strings.assistantTodoMarkDoneAction, Icons.Outlined.CheckCircle, onToggle)
+                    },
+                    RowAction(strings.actionEdit, Icons.Outlined.EditNote, onEdit),
+                    RowAction(strings.actionDelete, Icons.Outlined.DeleteOutline, onDelete, tint = AppColors.coral),
+                ),
+                contentDescription = strings.assistantTodoActionsDescription,
+            )
         }
     }
 }

@@ -32,6 +32,7 @@ class Strings internal constructor() {
     lateinit var themeAuto: String
     lateinit var themeLight: String
     lateinit var themeDark: String
+    lateinit var sectionSkin: String
     // Settings — language
     lateinit var sectionLanguage: String
     lateinit var languageSerbian: String
@@ -526,8 +527,9 @@ class Strings internal constructor() {
     lateinit var assistantNoDoneTodosTitle: String
     lateinit var assistantNoDoneTodosSubtitle: String
     lateinit var assistantTodoDoneDescription: String
-    lateinit var assistantEditTodoDescription: String
-    lateinit var assistantDeleteTodoDescription: String
+    lateinit var assistantTodoActionsDescription: String
+    lateinit var assistantTodoMarkDoneAction: String
+    lateinit var assistantTodoMarkActiveAction: String
     lateinit var assistantEditTodoTitle: String
     lateinit var assistantNewTodoTitle: String
     lateinit var assistantTodoContentLabel: String
@@ -542,6 +544,7 @@ class Strings internal constructor() {
     lateinit var assistantDeleteFormConfirmTitle: String
     lateinit var assistantDeleteFormConfirmMessage: String
     lateinit var assistantFormResponsesCountFormat: (Int) -> String
+    lateinit var assistantFormActionsDescription: String
     // Assistant — form detail
     lateinit var assistantFormsLockedTitle: String
     lateinit var assistantFormsLockedSubtitle: String

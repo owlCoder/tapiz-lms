@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -47,7 +48,7 @@ import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SegmentTab
 import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.SkeletonList
-import rs.tapizlabs.lms.ui.navigation.LocalTabPageHeaderHeight
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeader
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
@@ -58,7 +59,6 @@ fun AssistantSubjectsScreen(
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
-    val headerContentTopPadding = LocalTabPageHeaderHeight.current
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var handledInitialResume by rememberSaveable { mutableStateOf(false) }
 
@@ -90,13 +90,21 @@ fun AssistantSubjectsScreen(
             .map { (year, subjects) -> year to subjects.sortedBy { it.name } }
     }
 
-    Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
+    Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh, modifier = Modifier.systemBarsPadding()) {
       Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = headerContentTopPadding + 12.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            item("header") {
+                StatusStylePageHeader(
+                    title = strings.navSubjectsTitle,
+                    subtitle = strings.navSubjectsSubtitleAssistant,
+                    modifier = Modifier.padding(bottom = 8.dp),
+                )
+            }
+
             state.error?.let { item { ErrorBanner(it) } }
 
             item {

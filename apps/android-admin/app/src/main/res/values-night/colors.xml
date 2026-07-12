@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Dark canvas (matches AdminColors.canvasDark). -->
-    <color name="window_background">#0A0A0F</color>
+    <!-- Dark canvas (default Ink & Ember skin, ink-100 dark). -->
+    <color name="window_background">#110E1A</color>
 
-    <!-- Dark splash: near-black canvas + cyan glyph (matches AdminDarkColors.hero). -->
-    <color name="splash_background">#0A0A0F</color>
-    <color name="splash_glyph">#22D3EE</color>
+    <!-- Dark splash: near-black purple ink canvas + Admin's forest-green glyph
+         (lightened for contrast against the dark canvas). -->
+    <color name="splash_background">#110E1A</color>
+    <color name="splash_glyph">#8FBF52</color>
+    <color name="splash_ink">#F7F6F9</color>
 </resources>

@@ -65,15 +65,17 @@ class MainActivity : ComponentActivity() {
         // Seed synchronously so the very first frame already renders the
         // saved preference instead of always following the system theme.
         val initialThemePref = themeStore.themeBlocking()
+        val initialSkin = themeStore.skinBlocking()
         setContent {
             val themePref by themeStore.theme.collectAsState(initial = initialThemePref)
+            val skin by themeStore.skin.collectAsState(initial = initialSkin)
             val uiMode = uiModeState.intValue
             val darkTheme = when (themePref) {
                 ThemePref.Light -> false
                 ThemePref.Dark -> true
                 ThemePref.System -> uiMode == Configuration.UI_MODE_NIGHT_YES
             }
-            AdminTheme(darkTheme = darkTheme) {
+            AdminTheme(darkTheme = darkTheme, skin = skin) {
                 RootNavigation()
             }
         }

@@ -10,18 +10,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -33,12 +28,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.admin.R
+import rs.tapizlabs.lms.admin.ui.components.AdminButton
+import rs.tapizlabs.lms.admin.ui.components.AdminTextField
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
 
@@ -88,16 +84,12 @@ internal fun TotpSetupWizard(vm: LoginViewModel) {
                             textAlign = TextAlign.Center,
                         )
                         Spacer(Modifier.height(Spacing.lg))
-                        Button(
+                        AdminButton(
+                            text = stringResource(R.string.auth_totp_setup_retry),
                             onClick = vm::retryTotpSetup,
-                            shape = AuthFieldShape,
-                            modifier = Modifier.fillMaxWidth().height(50.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
-                        ) {
-                            Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(Spacing.sm))
-                            Text(stringResource(R.string.auth_totp_setup_retry), fontWeight = FontWeight.Bold)
-                        }
+                            icon = Icons.Filled.Refresh,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
                         Spacer(Modifier.height(Spacing.sm))
                         TextButton(
                             onClick = vm::cancelTotpSetup,
@@ -162,15 +154,12 @@ internal fun TotpSetupWizard(vm: LoginViewModel) {
 
         Spacer(Modifier.height(Spacing.xl))
 
-        OutlinedTextField(
+        AdminTextField(
             value = state.setupCode,
             onValueChange = { if (it.length <= 6 && it.all(Char::isDigit)) vm.onSetupCodeChange(it) },
-            label = { Text(stringResource(R.string.auth_totp_setup_code_label)) },
-            singleLine = true,
-            shape = AuthFieldShape,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+            label = stringResource(R.string.auth_totp_setup_code_label),
+            keyboardType = KeyboardType.NumberPassword,
             modifier = Modifier.fillMaxWidth(),
-            colors = authTextFieldColors(),
         )
 
         if (state.setupError != null) {

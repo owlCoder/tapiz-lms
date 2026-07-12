@@ -51,7 +51,7 @@ fun LicenseSummaryCard(entitlements: Entitlements, onClick: () -> Unit, modifier
     val snapshot = entitlements.snapshot
     val status = effectiveStatus(entitlements)
     val strings = LocalStrings.current
-    GlassCard(modifier = modifier.fillMaxWidth(), onClick = onClick) {
+    GlassCard(modifier = modifier.fillMaxWidth(), withBorder = true, onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),

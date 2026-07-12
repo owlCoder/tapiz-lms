@@ -25,11 +25,9 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.ShortText
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -56,6 +54,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.core.DateFormat
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
+import rs.tapizlabs.lms.admin.ui.components.AdminButton
 import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
 import rs.tapizlabs.lms.admin.ui.components.Refreshable
@@ -94,16 +93,12 @@ fun NewsScreen(vm: NewsViewModel = hiltViewModel(), onBack: () -> Unit = {}, onO
         ) {
             SheetHeader(icon = Icons.AutoMirrored.Filled.Article, title = stringResource(R.string.news_title))
             Spacer(Modifier.height(Spacing.md))
-            Button(
+            AdminButton(
+                text = stringResource(R.string.news_new_button),
+                icon = Icons.Filled.Add,
                 onClick = vm::startCreate,
-                shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.size(6.dp))
-                Text(stringResource(R.string.news_new_button), fontWeight = FontWeight.Bold)
-            }
+            )
             Spacer(Modifier.height(Spacing.lg))
             when {
                 state.isLoading -> SkeletonList(modifier = Modifier.padding(top = Spacing.sm))
@@ -153,16 +148,13 @@ fun NewsScreen(vm: NewsViewModel = hiltViewModel(), onBack: () -> Unit = {}, onO
                     colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
                     modifier = Modifier.weight(1f),
                 ) { Text(stringResource(R.string.common_cancel)) }
-                Button(
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.danger.copy(alpha = 0.16f), contentColor = AppColors.danger),
-                    shape = RoundedCornerShape(14.dp),
+                AdminButton(
+                    text = stringResource(R.string.common_delete),
+                    icon = Icons.Filled.Delete,
+                    containerColor = AppColors.danger,
                     modifier = Modifier.weight(2f),
-                    onClick = { val news = state.pendingDelete ?: return@Button; vm.delete(news.id) },
-                ) {
-                    Icon(Icons.Filled.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.size(6.dp))
-                    Text(stringResource(R.string.common_delete), fontWeight = FontWeight.Bold)
-                }
+                    onClick = { val news = state.pendingDelete ?: return@AdminButton; vm.delete(news.id) },
+                )
             }
         }
     }
@@ -242,11 +234,13 @@ private fun NewsFormDialog(
 
             )
             Spacer(Modifier.height(16.dp))
-            OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text(stringResource(R.string.news_title_label)) }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.Article, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            // TODO thin
+            OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text(stringResource(R.string.news_title_label)) }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.Article, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(12.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
-            OutlinedTextField(value = summary, onValueChange = { summary = it }, label = { Text(stringResource(R.string.news_summary_label)) }, leadingIcon = { Icon(Icons.Filled.ShortText, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            // TODO thin
+            OutlinedTextField(value = summary, onValueChange = { summary = it }, label = { Text(stringResource(R.string.news_summary_label)) }, leadingIcon = { Icon(Icons.Filled.ShortText, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(12.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
-            OutlinedTextField(value = body, onValueChange = { body = it }, label = { Text(stringResource(R.string.news_content_label)) }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.Notes, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth().heightIn(min = 100.dp))
+            OutlinedTextField(value = body, onValueChange = { body = it }, label = { Text(stringResource(R.string.news_content_label)) }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.Notes, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(12.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth().heightIn(min = 100.dp))
             Spacer(Modifier.height(Spacing.sm))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(
@@ -261,23 +255,16 @@ private fun NewsFormDialog(
                 Text(error, color = AppColors.danger, style = MaterialTheme.typography.bodyMedium)
             }
             Spacer(Modifier.height(Spacing.md))
-            Button(
+            AdminButton(
+                text = stringResource(R.string.common_save),
+                icon = Icons.Filled.Save,
+                loading = inProgress,
                 enabled = !inProgress && title.isNotBlank() && summary.isNotBlank() && body.isNotBlank(),
-                shape = RoundedCornerShape(14.dp),
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero, disabledContainerColor = AppColors.cardAlt, disabledContentColor = AppColors.textSecondary),
                 onClick = {
                     if (existing == null) onCreate(title, summary, body, published) else onUpdate(existing.id, title, summary, body, published)
                 },
-            ) {
-                if (inProgress) {
-                    CircularProgressIndicator(color = AppColors.onHero, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
-                } else {
-                    Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.size(6.dp))
-                    Text(stringResource(R.string.common_save), fontWeight = FontWeight.Bold)
-                }
-            }
+            )
         }
     }
 }

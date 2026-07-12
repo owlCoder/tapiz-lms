@@ -139,7 +139,7 @@ fun MainScaffold(onLoggedOut: () -> Unit = {}) {
  * which read as a solid black bar instead of glass over the shared app
  * background) with a hairline edge and a soft drop shadow, floating above the
  * content instead of docking in a Scaffold's bottom slot. The active tab is a
- * lime-tinted pill that expands to reveal its label; inactive tabs are muted
+ * hero-tinted pill that expands to reveal its label; inactive tabs are muted
  * icon-only.
  */
 @Composable
@@ -154,7 +154,7 @@ private fun GlassBottomBar(
     // Near-opaque, not a light frosted tint — a bar you can see text scrolling
     // faintly through reads as "broken transparency" rather than deliberate glass.
     val barAlpha = if (AppColors.isDark) 0.94f else 0.96f
-    val shape = RoundedCornerShape(30.dp)
+    val shape = RoundedCornerShape(20.dp)
 
     Box(
         modifier = modifier.fillMaxWidth().height(88.dp),

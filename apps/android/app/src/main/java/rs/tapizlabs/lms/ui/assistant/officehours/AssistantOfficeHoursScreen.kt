@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -42,23 +42,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
 import rs.tapizlabs.lms.data.model.OfficeHoursBooking
 import rs.tapizlabs.lms.data.model.OfficeHoursSlot
 import rs.tapizlabs.lms.data.model.SlotFormInput
 import rs.tapizlabs.lms.data.model.Subject
-import rs.tapizlabs.lms.ui.components.AppTopBar
 import rs.tapizlabs.lms.ui.components.CircleIconButton
 import rs.tapizlabs.lms.ui.components.DateTimePickerDialog
 import rs.tapizlabs.lms.ui.components.DestructiveConfirmationOverlay
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
-import rs.tapizlabs.lms.ui.components.FrostedTopBar
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeaderRow
 import rs.tapizlabs.lms.ui.components.GlassButton
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.GlassDropdown
@@ -67,6 +63,8 @@ import rs.tapizlabs.lms.ui.components.GlassTextField
 import rs.tapizlabs.lms.ui.components.SkeletonLines
 import rs.tapizlabs.lms.ui.components.LocalToast
 import rs.tapizlabs.lms.ui.components.Refreshable
+import rs.tapizlabs.lms.ui.components.RowAction
+import rs.tapizlabs.lms.ui.components.RowActionsMenu
 import rs.tapizlabs.lms.ui.components.SegmentTab
 import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.SheetOverlay
@@ -82,7 +80,6 @@ fun AssistantOfficeHoursScreen(
     onBack: () -> Unit,
     vm: AssistantOfficeHoursViewModel = hiltViewModel(),
 ) {
-    val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
     val strings = LocalStrings.current
@@ -99,28 +96,25 @@ fun AssistantOfficeHoursScreen(
         label = "officeHoursBackdropBlur",
     )
 
-    Box(Modifier.fillMaxSize().blur(backdropBlur)) {
-        androidx.compose.material3.Scaffold(
-            containerColor = Color.Transparent,
-            contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-            topBar = {
-                FrostedTopBar(headerHazeState) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 20.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        AppTopBar(onBack = onBack, title = strings.assistantOfficeHoursTitle, subtitle = strings.assistantOfficeHoursSubtitle, modifier = Modifier.weight(1f))
-                        CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = strings.assistantNewSlotTitle)
-                    }
-                }
-            },
-        ) { innerPadding ->
+    Box(Modifier.fillMaxSize().blur(backdropBlur).systemBarsPadding()) {
         Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
             LazyColumn(
-                modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 12.dp, bottom = 120.dp),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                item("header") {
+                    StatusStylePageHeaderRow(
+                        title = strings.assistantOfficeHoursTitle,
+                        subtitle = strings.assistantOfficeHoursSubtitle,
+                        onBack = onBack,
+                        modifier = Modifier.padding(bottom = 8.dp),
+                        trailing = {
+                            CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = strings.assistantNewSlotTitle)
+                        },
+                    )
+                }
+
                 state.error?.let { item { ErrorBanner(it) } }
 
                 item("tabs") {
@@ -156,7 +150,6 @@ fun AssistantOfficeHoursScreen(
                     }
                 }
             }
-        }
         }
     }
 
@@ -217,7 +210,14 @@ private fun SlotCard(
                         maxLines = 1,
                     )
                 }
-                SlotActionsMenu(onViewBookings = onClick, onEdit = onEdit, onDelete = onDelete)
+                RowActionsMenu(
+                    actions = listOf(
+                        RowAction(strings.assistantSlotViewBookingsAction, Icons.Outlined.Groups, onClick),
+                        RowAction(strings.actionEdit, Icons.Outlined.EditNote, onEdit),
+                        RowAction(strings.actionDelete, Icons.Outlined.DeleteOutline, onDelete, tint = AppColors.coral),
+                    ),
+                    contentDescription = strings.assistantSlotActionsDescription,
+                )
             }
             Row(modifier = Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.Groups, contentDescription = null, tint = AppColors.primary, modifier = Modifier.padding(end = 6.dp))
@@ -233,45 +233,6 @@ private fun SlotCard(
                     modifier = Modifier.padding(start = 2.dp).size(18.dp),
                 )
             }
-        }
-    }
-}
-
-/**
- * Single "..." trigger opening a dropdown of slot actions — mirrors web's
- * `ActionMenu` (view bookings / edit / delete) instead of separate circle
- * buttons per action.
- */
-@Composable
-private fun SlotActionsMenu(
-    onViewBookings: () -> Unit,
-    onEdit: () -> Unit,
-    onDelete: () -> Unit,
-) {
-    val strings = LocalStrings.current
-    var expanded by remember { mutableStateOf(false) }
-    Box {
-        CircleIconButton(Icons.Outlined.MoreVert, onClick = { expanded = true }, contentDescription = strings.assistantSlotActionsDescription)
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-            modifier = Modifier.background(AppColors.card),
-        ) {
-            DropdownMenuItem(
-                text = { Text(strings.assistantSlotViewBookingsAction, color = AppColors.textPrimary) },
-                leadingIcon = { Icon(Icons.Outlined.Groups, contentDescription = null, tint = AppColors.textPrimary) },
-                onClick = { expanded = false; onViewBookings() },
-            )
-            DropdownMenuItem(
-                text = { Text(strings.actionEdit, color = AppColors.textPrimary) },
-                leadingIcon = { Icon(Icons.Outlined.EditNote, contentDescription = null, tint = AppColors.textPrimary) },
-                onClick = { expanded = false; onEdit() },
-            )
-            DropdownMenuItem(
-                text = { Text(strings.actionDelete, color = AppColors.coral) },
-                leadingIcon = { Icon(Icons.Outlined.DeleteOutline, contentDescription = null, tint = AppColors.coral) },
-                onClick = { expanded = false; onDelete() },
-            )
         }
     }
 }
