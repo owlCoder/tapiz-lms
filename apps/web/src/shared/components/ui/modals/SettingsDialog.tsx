@@ -48,7 +48,7 @@ export function SettingsDialog({ onClose, onGuideOpen }: SettingsDialogProps) {
       closeLabel={t("close")}
       width="lg"
     >
-      <div className="flex min-h-full flex-col gap-4 sm:flex-row sm:items-stretch sm:gap-4">
+      <div className="settings-dialog-content flex min-h-full flex-col gap-4 sm:flex-row sm:items-stretch sm:gap-4">
         <SettingsSidebarNav
           items={navItems}
           activeId={section}

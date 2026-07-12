@@ -85,34 +85,21 @@ export function NotificationBell({ className = "" }: { className?: string }) {
       {open && btnRect && createPortal(
         <div
           ref={panelRef}
-          className="fixed z-300 flex flex-col overflow-hidden"
+          className="fixed z-300 flex flex-col overflow-hidden rounded-lg border border-border-hi bg-ink-200 shadow-[0_16px_48px_-8px_rgba(0,0,0,0.45)]"
           style={{
             ...panelStyle,
-            background: "var(--color-ink-200)",
-            border: "1px solid var(--color-border-hi)",
-            borderTop: "2px solid var(--color-primary-300)",
             maxHeight: "min(400px, 60vh)",
             animation: "var(--animate-scale-in)",
           }}
         >
           {/* Header */}
-          <div
-            className="flex items-center justify-between px-4 py-3 shrink-0"
-            style={{ borderBottom: "1px solid var(--color-border)" }}
-          >
+          <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
+              <span className="text-sm font-semibold text-txt-1">
                 {t("bell.title")}
               </span>
               {unreadCount > 0 && (
-                <span
-                  className="text-[11px] font-bold px-1.5 py-0.5"
-                  style={{
-                    background: "rgba(255,165,0,0.12)",
-                    border: "1px solid rgba(255,165,0,0.3)",
-                    color: "var(--color-warn)",
-                  }}
-                >
+                <span className="rounded-full bg-warn/12 border border-warn/30 px-1.5 py-0.5 text-[11px] font-bold text-warn">
                   {unreadCount} {t("bell.new")}
                 </span>
               )}
@@ -121,16 +108,14 @@ export function NotificationBell({ className = "" }: { className?: string }) {
               {unreadCount > 0 && (
                 <button
                   onClick={() => markAllRead()}
-                  className="text-[11px] font-medium transition-colors"
-                  style={{ color: "var(--color-primary-300)" }}
+                  className="text-[11px] font-medium text-primary-300 transition-colors"
                 >
                   {t("bell.markAll")}
                 </button>
               )}
               <button
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-center w-6 h-6 transition-colors"
-                style={{ color: "var(--color-txt-4)" }}
+                className="flex h-6 w-6 items-center justify-center text-txt-4 transition-colors"
               >
                 <X size={13} />
               </button>
@@ -140,9 +125,9 @@ export function NotificationBell({ className = "" }: { className?: string }) {
           {/* List */}
           <div className="flex-1 overflow-y-auto">
             {notifications.length === 0 ? (
-              <div className="py-10 flex flex-col items-center gap-2">
-                <CheckCircle size={28} style={{ color: "var(--color-txt-4)", opacity: 0.4 }} />
-                <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>
+              <div className="flex flex-col items-center gap-2 py-10">
+                <CheckCircle size={28} className="text-txt-4 opacity-40" />
+                <p className="text-xs text-txt-4">
                   {t("bell.empty")}
                 </p>
               </div>
@@ -151,33 +136,24 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                 <div
                   key={n.id}
                   onClick={() => !n.isRead && markOneRead(n.id)}
-                  className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors"
-                  style={{
-                    background: !n.isRead ? "color-mix(in srgb, var(--color-primary-300) 3%, transparent)" : "transparent",
-                    borderBottom: "1px solid var(--color-border)",
-                  }}
+                  className={`flex cursor-pointer items-start gap-3 border-b border-border px-4 py-3 transition-colors ${
+                    !n.isRead ? "bg-primary-300/3" : ""
+                  }`}
                 >
                   <span
-                    className="mt-1.5 shrink-0 rounded-full"
-                    style={{
-                      width: 6,
-                      height: 6,
-                      background: dotColor(n.type, n.isRead),
-                    }}
+                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                    style={{ background: dotColor(n.type, n.isRead) }}
                   />
-                  <div className="flex-1 min-w-0">
-                    <p
-                      className="text-xs leading-snug"
-                      style={{ color: n.isRead ? "var(--color-txt-4)" : "var(--color-txt-1)" }}
-                    >
+                  <div className="min-w-0 flex-1">
+                    <p className={`text-xs leading-snug ${n.isRead ? "text-txt-4" : "text-txt-1"}`}>
                       {n.message}
                     </p>
                     {n.subject && (
-                      <p className="text-[11px] mt-0.5" style={{ color: "var(--color-txt-4)" }}>
+                      <p className="mt-0.5 text-[11px] text-txt-4">
                         {n.subject.name}
                       </p>
                     )}
-                    <p className="text-[10px] mt-1" style={{ color: "var(--color-txt-4)" }}>
+                    <p className="mt-1 text-[10px] text-txt-4">
                       {timeAgo(n.createdAt)}
                     </p>
                   </div>
