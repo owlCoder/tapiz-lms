@@ -196,6 +196,18 @@ html:not(.dark) .faculty-logo {
   height: 0;
 }
 
+/* Settings dialog (SidePanel from @tapizlabs/ui): hide only its own scroll
+   container's scrollbar, scoped via :has() so other SidePanel instances
+   (create/edit forms) keep their default scrollbar. */
+.overflow-y-auto:has(> .settings-dialog-content) {
+  scrollbar-width: none; /* Firefox */
+}
+
+.overflow-y-auto:has(> .settings-dialog-content)::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
 /* Sidebar brand title should stay readable on light theme. */
 html:not(.dark) aside .font-display,
 html:not(.dark) aside [class*="DesktopSidebarBrand"] {
