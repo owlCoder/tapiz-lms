@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -37,7 +38,6 @@ import rs.tapizlabs.lms.data.model.ScoreColumn
 import rs.tapizlabs.lms.data.model.ScoreSheetRef
 import rs.tapizlabs.lms.data.model.StudentScoreSubject
 import rs.tapizlabs.lms.data.model.StudentSheetView
-import rs.tapizlabs.lms.ui.components.AppTopBar
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.GlassCard
@@ -45,11 +45,9 @@ import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
-import rs.tapizlabs.lms.ui.components.FrostedTopBar
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeaderRow
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
 
 @Composable
 fun ScoresScreen(
@@ -57,32 +55,25 @@ fun ScoresScreen(
     vm: ScoresViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
-    val headerHazeState = remember { HazeState() }
     val strings = LocalStrings.current
 
-    Refreshable(refreshing = state.refreshing, onRefresh = vm::pullRefresh) {
-      androidx.compose.material3.Scaffold(
-        containerColor = androidx.compose.ui.graphics.Color.Transparent,
-        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-        topBar = {
-            FrostedTopBar(headerHazeState) {
-                AppTopBar(
-                    onBack = onBack,
-                    title = strings.scoresTitle,
-                    subtitle = strings.scoresSubtitle,
-                    insetTop = true,
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                )
-            }
-        },
-      ) { innerPadding ->
+    Refreshable(refreshing = state.refreshing, onRefresh = vm::pullRefresh, modifier = Modifier.systemBarsPadding()) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
+            modifier = Modifier.fillMaxSize(),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 12.dp, bottom = 40.dp,
+                start = 20.dp, end = 20.dp, top = 4.dp, bottom = 40.dp,
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            item("header") {
+                StatusStylePageHeaderRow(
+                    title = strings.scoresTitle,
+                    subtitle = strings.scoresSubtitle,
+                    onBack = onBack,
+                    modifier = Modifier.padding(bottom = 8.dp),
+                )
+            }
+
             state.error?.let { item { ErrorBanner(it) } }
 
             when {
@@ -106,7 +97,6 @@ fun ScoresScreen(
                 }
             }
         }
-      }
     }
 }
 

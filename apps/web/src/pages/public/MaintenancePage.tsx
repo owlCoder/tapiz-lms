@@ -2,7 +2,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useMaintenance } from "../../features/dashboard/hooks/useMaintenance";
-import { LogoMark } from "@tapizlabs/ui";
+import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
@@ -76,7 +76,7 @@ export default function MaintenancePage() {
             <div className="pulse-line" />
             <div className="sliding-logo">
               <div className="w-16 h-16 rounded-2xl flex items-center justify-center border border-border bg-ink-200/70 backdrop-blur-sm">
-                <LogoMark size={40} />
+                <EcosystemLogoMark variant="lms" size={40} />
               </div>
             </div>
           </div>

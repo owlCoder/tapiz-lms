@@ -228,7 +228,7 @@ private fun SimpleInputDialog(
                 onValueChange = { value = it },
                 label = { Text(label) },
                 leadingIcon = icon?.let { { Icon(it, contentDescription = null, tint = AppColors.textSecondary) } },
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = dialogTextFieldColors(),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -239,7 +239,7 @@ private fun SimpleInputDialog(
                 }
                 Button(
                     onClick = { onConfirm(value) },
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.weight(2f),
                     colors = if (destructive) {
                         ButtonDefaults.buttonColors(containerColor = AppColors.danger.copy(alpha = 0.16f), contentColor = AppColors.danger)
@@ -266,7 +266,7 @@ private fun ConfirmDialog(title: String, message: String, confirmLabel: String, 
                 }
                 Button(
                     onClick = onConfirm,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.weight(2f),
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
                 ) { Text(confirmLabel, fontWeight = FontWeight.Bold) }
@@ -288,7 +288,7 @@ private fun ExtendDialog(onDismiss: () -> Unit, onConfirm: (Int?) -> Unit) {
                 label = { Text(stringResource(R.string.licenses_extend_days_label)) },
                 leadingIcon = { Icon(Icons.Filled.Schedule, contentDescription = null, tint = AppColors.textSecondary) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = dialogTextFieldColors(),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -299,7 +299,7 @@ private fun ExtendDialog(onDismiss: () -> Unit, onConfirm: (Int?) -> Unit) {
                 }
                 Button(
                     onClick = { onConfirm(days.toIntOrNull()) },
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.weight(2f),
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
                 ) { Text(stringResource(R.string.licenses_action_extend), fontWeight = FontWeight.Bold) }
@@ -365,7 +365,7 @@ private fun LicenseIssueFormFields(
             label = { Text(stringResource(R.string.licenses_duration_days_label)) },
             leadingIcon = { Icon(Icons.Filled.Schedule, contentDescription = null, tint = AppColors.textSecondary) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = dialogTextFieldColors(),
             modifier = Modifier.fillMaxWidth(),
         )
@@ -376,7 +376,7 @@ private fun LicenseIssueFormFields(
             label = { Text(stringResource(R.string.licenses_max_subjects_label)) },
             leadingIcon = { Icon(Icons.Filled.Numbers, contentDescription = null, tint = AppColors.textSecondary) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = dialogTextFieldColors(),
             modifier = Modifier.fillMaxWidth(),
         )
@@ -386,7 +386,7 @@ private fun LicenseIssueFormFields(
             onValueChange = onIssuedToEmailChange,
             label = { Text(stringResource(R.string.licenses_recipient_email_label)) },
             leadingIcon = { Icon(Icons.Filled.Email, contentDescription = null, tint = AppColors.textSecondary) },
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = dialogTextFieldColors(),
             modifier = Modifier.fillMaxWidth(),
         )
@@ -396,7 +396,7 @@ private fun LicenseIssueFormFields(
             onValueChange = onNotesChange,
             label = { Text(stringResource(R.string.licenses_notes_label)) },
             leadingIcon = { Icon(Icons.AutoMirrored.Filled.Notes, contentDescription = null, tint = AppColors.textSecondary) },
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = dialogTextFieldColors(),
             modifier = Modifier.fillMaxWidth(),
         )
@@ -416,7 +416,7 @@ private fun LicenseIssueFormFields(
                 label = { Text(stringResource(R.string.licenses_trial_days_label)) },
                 leadingIcon = { Icon(Icons.Filled.Schedule, contentDescription = null, tint = AppColors.textSecondary) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = dialogTextFieldColors(),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -531,7 +531,7 @@ fun LicenseIssueDialog(
                 enabled = !inProgress,
                 onClick = { onConfirm(form.toRequest()) },
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
             ) {
                 if (inProgress) {
@@ -594,7 +594,7 @@ fun LicenseIssueSheet(
                 enabled = !inProgress,
                 onClick = { onConfirm(form.toRequest()) },
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
             ) {
                 if (inProgress) {

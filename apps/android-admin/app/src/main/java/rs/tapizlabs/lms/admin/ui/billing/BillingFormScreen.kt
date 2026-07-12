@@ -157,7 +157,7 @@ fun BillingFormContent(state: BillingFormUiState, vm: BillingFormViewModel, modi
                 onClick = vm::save,
                 enabled = !state.isSaving,
                 modifier = Modifier.fillMaxWidth().height(54.dp),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = AppColors.hero,
                     contentColor = AppColors.onHero,
@@ -219,7 +219,7 @@ fun BillingFormSheetContent(
             onClick = vm::save,
             enabled = !state.isSaving,
             modifier = Modifier.fillMaxWidth().height(54.dp),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = AppColors.hero,
                 contentColor = AppColors.onHero,
@@ -263,7 +263,7 @@ private fun FormField(label: String, value: String, onValueChange: (String) -> U
         label = { Text(label) },
         leadingIcon = icon?.let { { Icon(it, contentDescription = null, tint = AppColors.textSecondary) } },
         singleLine = true,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(16.dp),
         modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
         colors = formTextFieldColors(),
     )
@@ -282,7 +282,7 @@ private fun BoundSection(state: BillingFormUiState, vm: BillingFormViewModel) {
                 readOnly = true,
                 label = { Text(stringResource(R.string.billing_bound_type_label)) },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = boundTypeExpanded) },
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = formTextFieldColors(),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -305,7 +305,7 @@ private fun BoundSection(state: BillingFormUiState, vm: BillingFormViewModel) {
                 readOnly = true,
                 label = { Text(stringResource(R.string.common_plan_label)) },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = planExpanded) },
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = formTextFieldColors(),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -353,7 +353,7 @@ private fun LinesSection(state: BillingFormUiState, vm: BillingFormViewModel) {
                             label = { Text(stringResource(R.string.billing_line_quantity_label)) },
                             leadingIcon = { Icon(Icons.Filled.Numbers, contentDescription = null, tint = AppColors.textSecondary) },
                             singleLine = true,
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(16.dp),
                             colors = formTextFieldColors(),
                             modifier = Modifier.weight(1f).padding(top = Spacing.sm),
                         )
@@ -363,7 +363,7 @@ private fun LinesSection(state: BillingFormUiState, vm: BillingFormViewModel) {
                             label = { Text(stringResource(R.string.billing_line_price_label)) },
                             leadingIcon = { Icon(Icons.Filled.AttachMoney, contentDescription = null, tint = AppColors.textSecondary) },
                             singleLine = true,
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(16.dp),
                             colors = formTextFieldColors(),
                             modifier = Modifier.weight(1f).padding(top = Spacing.sm),
                         )
@@ -380,7 +380,7 @@ private fun LinesSection(state: BillingFormUiState, vm: BillingFormViewModel) {
         OutlinedButton(
             onClick = vm::addLine,
             modifier = Modifier.fillMaxWidth().padding(top = Spacing.md),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             border = BorderStroke(1.dp, AppColors.border),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.textPrimary),
         ) {

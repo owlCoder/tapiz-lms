@@ -71,12 +71,13 @@ class MainActivity : ComponentActivity() {
             val appNavController = rememberNavController()
             val themeVm: ThemeViewModel = hiltViewModel()
             val pref by themeVm.theme.collectAsStateWithLifecycle()
+            val skin by themeVm.skin.collectAsStateWithLifecycle()
             val languageVm: LanguageViewModel = hiltViewModel()
             val language by languageVm.language.collectAsStateWithLifecycle()
             // Keep the non-composable snapshot (ViewModel/repository/core error
             // messages) in sync with the active language.
             CurrentStrings.value = stringsFor(language)
-            TapizStudentTheme(pref = pref) {
+            TapizStudentTheme(pref = pref, skin = skin) {
                 CompositionLocalProvider(LocalStrings provides stringsFor(language)) {
                     RootNavigation(appNavController = appNavController)
                 }

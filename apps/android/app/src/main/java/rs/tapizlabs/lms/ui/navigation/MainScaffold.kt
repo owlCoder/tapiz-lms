@@ -103,8 +103,6 @@ private fun StudentScaffold(
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
     val showBar = currentRoute in studentTabs.map { it.route }
-    val pageHeader = studentTabPageHeader(currentRoute, strings)
-    var pageHeaderHeight by remember { mutableStateOf(0.dp) }
     val unreadCount by badgeVm.unread.collectAsStateWithLifecycle()
     val chromeHazeState = remember { HazeState() }
 
@@ -171,14 +169,13 @@ private fun StudentScaffold(
 
     CompositionLocalProvider(
         LocalChromeHazeState provides chromeHazeState,
-        LocalTabPageHeaderHeight provides pageHeaderHeight,
     ) {
       Box(modifier = Modifier.fillMaxSize()) {
-        // Everything *behind* an overlay — content, sticky header and the floating
-        // nav bar — is wrapped in ONE blurred layer so the backdrop blurs together
-        // as a single, smooth pass (instead of three independent `blur` modifiers,
-        // which is what made opening an overlay stutter). Overlays render after
-        // this box, outside the blur, so they stay crisp on a frosted backdrop.
+        // Everything *behind* an overlay — content and the floating nav bar — is
+        // wrapped in ONE blurred layer so the backdrop blurs together as a single,
+        // smooth pass (instead of independent `blur` modifiers, which is what made
+        // opening an overlay stutter). Overlays render after this box, outside the
+        // blur, so they stay crisp on a frosted backdrop.
         Box(modifier = Modifier.fillMaxSize().blur(backdropBlur)) {
             AuthenticatedNavHost(
                 navController = navController,
@@ -197,15 +194,6 @@ private fun StudentScaffold(
                 onOpenProfile = { profileOpen = true },
                 onOpenAbout = { aboutOpen = true },
             )
-
-            pageHeader?.let {
-                ScaffoldTabPageHeader(
-                    spec = it,
-                    hazeState = chromeHazeState,
-                    modifier = Modifier.align(Alignment.TopCenter),
-                    onHeightMeasured = { pageHeaderHeight = it },
-                )
-            }
 
             if (showBar) {
                 // Floating pill nav bar above the system gesture area.

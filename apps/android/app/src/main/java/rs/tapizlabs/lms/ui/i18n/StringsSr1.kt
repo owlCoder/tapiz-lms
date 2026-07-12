@@ -10,6 +10,7 @@ internal fun applySr1(s: Strings) {
         themeAuto = "Auto"
         themeLight = "Svetla"
         themeDark = "Tamna"
+        sectionSkin = "Tema boja"
         sectionLanguage = "Jezik"
         languageSerbian = "Srpski"
         languageEnglish = "Engleski"

@@ -7,7 +7,8 @@ import { DetailModal } from "../../features/forms";
 import { ResponsesTable } from "../../features/forms";
 import { ResponsesStats } from "../../features/forms";
 import { PublicFormLoading, PublicFormUnavailable } from "../../features/forms";
-import { LogoMark, Table, BarChart } from "@tapizlabs/ui";
+import { Table, BarChart } from "@tapizlabs/ui";
+import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
 import {
   segmentedTabButtonClass,
   segmentedTabContainerClass,
@@ -113,7 +114,7 @@ export default function PublicFormResultsPage() {
             className="flex items-center gap-1.5 px-2.5 py-1 rounded"
             style={{ background: "var(--color-primary-900, #0a4f60)" }}
           >
-            <LogoMark size={14} />
+            <EcosystemLogoMark variant="lms" size={14} />
             <span className="text-xs font-bold tracking-tight text-white">Tapiz LMS</span>
           </div>
         </div>

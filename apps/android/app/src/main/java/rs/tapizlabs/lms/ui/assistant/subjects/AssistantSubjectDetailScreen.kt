@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -41,19 +42,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.blur
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
 import rs.tapizlabs.lms.data.model.AttendanceStats
 import rs.tapizlabs.lms.data.model.EnrolledStudent
-import rs.tapizlabs.lms.ui.components.AppTopBar
-import rs.tapizlabs.lms.ui.components.FrostedTopBar
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeaderRow
 import rs.tapizlabs.lms.ui.components.AttendanceDonut
 import rs.tapizlabs.lms.ui.components.ChartLegendRow
 import rs.tapizlabs.lms.ui.components.ChipTone
@@ -84,7 +81,6 @@ fun AssistantSubjectDetailScreen(
     onDocumentsLocked: () -> Unit,
     vm: AssistantSubjectDetailViewModel = hiltViewModel(),
 ) {
-    val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
     val toast = LocalToast.current
@@ -115,29 +111,23 @@ fun AssistantSubjectDetailScreen(
         label = "subjectEditBackdropBlur",
     )
 
-    Box(Modifier.fillMaxSize().blur(backdropBlur)) {
-        androidx.compose.material3.Scaffold(
-            containerColor = Color.Transparent,
-            contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-            topBar = {
-                FrostedTopBar(headerHazeState) {
-                AppTopBar(
-                    onBack = onBack,
+    Box(Modifier.fillMaxSize().blur(backdropBlur).systemBarsPadding()) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            // Extra top gap so content sits clearly below the header.
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            item("header") {
+                StatusStylePageHeaderRow(
                     title = subject?.name.orEmpty().ifBlank { subjectName },
                     // Subtitle shows the academic year (more useful than a static label).
                     subtitle = subject?.academicYear?.ifBlank { null } ?: strings.subjectFallbackLabel,
-                    insetTop = true,
-                    modifier = Modifier.padding(horizontal = 20.dp),
+                    onBack = onBack,
+                    modifier = Modifier.padding(bottom = 8.dp),
                 )
-                }
-            },
-        ) { innerPadding ->
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-            // Extra top gap so content sits clearly below the floating header.
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 12.dp, bottom = 120.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
+            }
+
             state.error?.let { item { ErrorBanner(it) } }
 
             // While the subject loads, show a skeleton rather than a card full of
@@ -238,7 +228,6 @@ fun AssistantSubjectDetailScreen(
                     count = state.unseenDocuments.takeIf { it > 0 },
                 )
             }
-        }
         }
     }
 

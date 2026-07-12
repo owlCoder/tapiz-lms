@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -45,20 +46,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
 
 
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.data.model.AvailableStudent
 import rs.tapizlabs.lms.data.model.StudentRef
-import rs.tapizlabs.lms.ui.components.AppTopBar
-import rs.tapizlabs.lms.ui.components.FrostedTopBar
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeaderRow
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.DestructiveConfirmationOverlay
 import rs.tapizlabs.lms.ui.components.ErrorBanner
@@ -95,8 +92,6 @@ fun AssistantStudentsScreen(
     var tab by remember { mutableIntStateOf(0) }
     var detail by remember { mutableStateOf<StudentRef?>(null) }
     var pendingUnenroll by remember { mutableStateOf<StudentRef?>(null) }
-    val headerHazeState = remember { HazeState() }
-
 
     LaunchedEffect(subjectId) { vm.bind(subjectId) }
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
@@ -114,21 +109,21 @@ fun AssistantStudentsScreen(
     )
 
     Box(Modifier.fillMaxSize()) {
-      Box(Modifier.fillMaxSize().blur(backdropBlur)) {
-        androidx.compose.material3.Scaffold(
-            containerColor = Color.Transparent,
-            contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-            topBar = {
-                FrostedTopBar(headerHazeState) {
-                AppTopBar(onBack = onBack, title = subjectName, subtitle = academicYear.ifBlank { strings.assistantStudentsLabel }, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
-                }
-            },
-        ) { innerPadding ->
+      Box(Modifier.fillMaxSize().blur(backdropBlur).systemBarsPadding()) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 12.dp, bottom = 120.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            item("header") {
+                StatusStylePageHeaderRow(
+                    title = subjectName,
+                    subtitle = academicYear.ifBlank { strings.assistantStudentsLabel },
+                    onBack = onBack,
+                    modifier = Modifier.padding(bottom = 8.dp),
+                )
+            }
+
             state.error?.let { item { ErrorBanner(it) } }
 
             item {
@@ -219,7 +214,6 @@ fun AssistantStudentsScreen(
                     }
                 }
             }
-        }
         }
       }
 

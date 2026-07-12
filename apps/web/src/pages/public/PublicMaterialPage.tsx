@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { materialService } from "../../features/materials";
 import { env } from "../../lib/env";
-import { LogoMark } from "@tapizlabs/ui";
+import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
 import { useNamespace } from "../../i18n/useNamespace";
 import styles from "./PublicMaterialPage.module.css";
 
@@ -51,7 +51,7 @@ export default function PublicMaterialPage() {
     <div className={styles.page}>
       <header className={styles.header}>
         <Link to="/" className={styles.logo}>
-          <LogoMark size={22} />
+          <EcosystemLogoMark variant="lms" size={22} />
           <span className={styles.logoText}>Tapiz LMS</span>
         </Link>
       </header>

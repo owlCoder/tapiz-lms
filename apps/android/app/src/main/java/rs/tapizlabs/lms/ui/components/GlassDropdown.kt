@@ -54,12 +54,12 @@ fun <T> GlassDropdown(
                 .background(AppColors.cardSubtle)
                 .border(1.dp, if (expanded) AppColors.primary else AppColors.strokeStrong, shape)
                 .let { if (enabled) it.clickableNoRipple { expanded = true } else it }
-                .padding(horizontal = 16.dp, vertical = 16.dp),
+                .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = selected?.let(label) ?: placeholder,
-                style = MaterialTheme.typography.bodyLarge,
+                style = MaterialTheme.typography.bodyMedium,
                 color = if (selected != null) AppColors.textPrimary else AppColors.textMuted,
                 maxLines = 1,
                 modifier = Modifier.weight(1f),

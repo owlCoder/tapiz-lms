@@ -78,8 +78,10 @@ fun SkeletonHost(content: @Composable () -> Unit) {
 @Composable
 fun Modifier.shimmer(shape: Shape = RoundedCornerShape(8.dp)): Modifier {
     val c = AppColors
-    val base = if (c.isDark) androidx.compose.ui.graphics.Color(0xFF20242A) else androidx.compose.ui.graphics.Color(0xFFE7EBE9)
-    val highlight = if (c.isDark) androidx.compose.ui.graphics.Color(0xFF2C3138) else androidx.compose.ui.graphics.Color(0xFFF3F6F4)
+    // Two adjacent surface shades, already theme/skin-reactive via AppColors —
+    // closest match to the previous hardcoded Ink & Ember shimmer tones.
+    val base = c.cardSubtle
+    val highlight = c.stroke
 
     val x = rememberSharedShimmerPhase()
     val brush = Brush.linearGradient(

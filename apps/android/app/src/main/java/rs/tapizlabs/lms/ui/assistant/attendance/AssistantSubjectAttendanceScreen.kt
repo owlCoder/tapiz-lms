@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -35,18 +35,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
 import rs.tapizlabs.lms.data.model.ManagedSession
-import rs.tapizlabs.lms.ui.components.AppTopBar
-import rs.tapizlabs.lms.ui.components.FrostedTopBar
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeaderRow
 import rs.tapizlabs.lms.ui.components.ChipTone
 import rs.tapizlabs.lms.ui.components.CircleIconButton
 import rs.tapizlabs.lms.ui.components.EmptyState
@@ -74,7 +70,6 @@ fun AssistantSubjectAttendanceScreen(
     onBack: () -> Unit,
     vm: AssistantAttendanceViewModel = hiltViewModel(),
 ) {
-    val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
     val strings = LocalStrings.current
@@ -124,28 +119,25 @@ fun AssistantSubjectAttendanceScreen(
             }
     }
 
-    Box(Modifier.fillMaxSize().blur(backdropBlur)) {
-        androidx.compose.material3.Scaffold(
-            containerColor = Color.Transparent,
-            contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-            topBar = {
-                FrostedTopBar(headerHazeState) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 20.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        AppTopBar(onBack = onBack, title = subjectName, subtitle = academicYear.ifBlank { strings.navAttendanceTitle }, modifier = Modifier.weight(1f))
-                        CircleIconButton(Icons.Outlined.Add, onClick = { generateOpen = true }, contentDescription = strings.assistantGenerateQrDescription)
-                    }
-                }
-            },
-        ) { innerPadding ->
+    Box(Modifier.fillMaxSize().blur(backdropBlur).systemBarsPadding()) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-            // Extra top gap so content "breathes" below the floating header.
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 12.dp, bottom = 120.dp),
+            modifier = Modifier.fillMaxSize(),
+            // Extra top gap so content "breathes" below the header.
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            item("header") {
+                StatusStylePageHeaderRow(
+                    title = subjectName,
+                    subtitle = academicYear.ifBlank { strings.navAttendanceTitle },
+                    onBack = onBack,
+                    modifier = Modifier.padding(bottom = 8.dp),
+                    trailing = {
+                        CircleIconButton(Icons.Outlined.Add, onClick = { generateOpen = true }, contentDescription = strings.assistantGenerateQrDescription)
+                    },
+                )
+            }
+
             state.error?.let { item { ErrorBanner(it) } }
 
             if (state.loading) {
@@ -201,7 +193,6 @@ fun AssistantSubjectAttendanceScreen(
                     }
                 }
             }
-        }
         }
     }
 

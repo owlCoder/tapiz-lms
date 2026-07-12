@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -53,15 +54,12 @@ import androidx.compose.ui.unit.dp
 
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
 import rs.tapizlabs.lms.data.model.FeatureKeys
 import rs.tapizlabs.lms.data.model.QuizSummary
 import rs.tapizlabs.lms.data.model.StudentFormSummary
 import rs.tapizlabs.lms.ui.gating.LocalEntitlements
 import rs.tapizlabs.lms.ui.gating.LockedPanel
 import rs.tapizlabs.lms.ui.gating.UpsellSheet
-import rs.tapizlabs.lms.ui.components.AppTopBar
 import rs.tapizlabs.lms.ui.components.AttendanceDonut
 import rs.tapizlabs.lms.ui.components.ChartLegendRow
 import rs.tapizlabs.lms.ui.components.EmptyState
@@ -70,7 +68,7 @@ import rs.tapizlabs.lms.ui.components.GlassButton
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.GlassGhostButton
 import rs.tapizlabs.lms.ui.components.LocalToast
-import rs.tapizlabs.lms.ui.components.FrostedTopBar
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeaderRow
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
@@ -86,7 +84,6 @@ fun SubjectDetailScreen(
     onOpenQuiz: (Int) -> Unit,
     vm: SubjectDetailViewModel = hiltViewModel(),
 ) {
-    val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
     LaunchedEffect(subjectId) { vm.load(subjectId) }
@@ -117,31 +114,23 @@ fun SubjectDetailScreen(
     )
 
     Box(modifier = Modifier.fillMaxSize()) {
-      Box(modifier = Modifier.fillMaxSize().blur(backdropBlur)) {
-      androidx.compose.material3.Scaffold(
-        containerColor = androidx.compose.ui.graphics.Color.Transparent,
-        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-        topBar = {
-            FrostedTopBar(headerHazeState) {
-                AppTopBar(
-                    onBack = onBack,
-                    title = subjectName,
-                    subtitle = state.subtitle.ifBlank { null },
-                    insetTop = true,
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                )
-            }
-        },
-      ) { innerPadding ->
+      Box(modifier = Modifier.fillMaxSize().blur(backdropBlur).systemBarsPadding()) {
         LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .hazeSource(headerHazeState),
-            // Match the spacing under the sticky header used by the tab pages, so
-            // the gap between header and content is consistent across screens.
-            contentPadding = PaddingValues(top = innerPadding.calculateTopPadding() + 12.dp, bottom = 40.dp),
+            modifier = Modifier.fillMaxSize(),
+            // Match the spacing under the header used by the tab pages, so the gap
+            // between header and content is consistent across screens.
+            contentPadding = PaddingValues(top = 4.dp, bottom = 40.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            item(key = "header") {
+                StatusStylePageHeaderRow(
+                    title = subjectName,
+                    subtitle = state.subtitle.ifBlank { null },
+                    onBack = onBack,
+                    modifier = Modifier.padding(horizontal = 20.dp).padding(bottom = 8.dp),
+                )
+            }
+
             if (!state.loading) {
                 item(key = "subject-tabs") {
                     SubjectTabBar(
@@ -268,7 +257,6 @@ fun SubjectDetailScreen(
                 }
             }
         }
-      }
       }
 
         // ── Quiz start confirmation sheet (canonical overlay chrome) ──

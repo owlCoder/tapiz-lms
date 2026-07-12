@@ -157,7 +157,7 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
             Spacer(Modifier.height(Spacing.md))
             Button(
                 onClick = { showCreateDialog = true },
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -226,7 +226,7 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
                 ) { Text(stringResource(R.string.common_cancel)) }
                 Button(
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.danger.copy(alpha = 0.16f), contentColor = AppColors.danger),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(16.dp),
                     enabled = !deleteInProgress,
                     modifier = Modifier.weight(2f),
                     onClick = {
@@ -492,11 +492,11 @@ private fun NameShortNameCityDialog(visible: Boolean, title: String, onDismiss: 
 
             )
             Spacer(Modifier.height(16.dp))
-            OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text(stringResource(R.string.common_name_label)) }, leadingIcon = { Icon(Icons.Filled.AccountBalance, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text(stringResource(R.string.common_name_label)) }, leadingIcon = { Icon(Icons.Filled.AccountBalance, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(16.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
-            OutlinedTextField(value = shortName, onValueChange = { shortName = it }, label = { Text(stringResource(R.string.institutions_short_name_label)) }, leadingIcon = { Icon(Icons.Filled.ShortText, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = shortName, onValueChange = { shortName = it }, label = { Text(stringResource(R.string.institutions_short_name_label)) }, leadingIcon = { Icon(Icons.Filled.ShortText, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(16.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
-            OutlinedTextField(value = city, onValueChange = { city = it }, label = { Text(stringResource(R.string.institutions_city_label)) }, leadingIcon = { Icon(Icons.Filled.LocationCity, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = city, onValueChange = { city = it }, label = { Text(stringResource(R.string.institutions_city_label)) }, leadingIcon = { Icon(Icons.Filled.LocationCity, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(16.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             if (error != null) {
                 Spacer(Modifier.height(Spacing.sm))
                 Text(error, color = AppColors.danger, style = MaterialTheme.typography.bodyMedium)
@@ -504,7 +504,7 @@ private fun NameShortNameCityDialog(visible: Boolean, title: String, onDismiss: 
             Spacer(Modifier.height(Spacing.md))
             Button(
                 enabled = !inProgress && name.isNotBlank() && shortName.isNotBlank(),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero, disabledContainerColor = AppColors.cardAlt, disabledContentColor = AppColors.textSecondary),
                 onClick = { onSave(name, shortName, city.ifBlank { null }) },
@@ -538,9 +538,9 @@ private fun NameFormDialog(visible: Boolean, title: String, onDismiss: () -> Uni
 
             )
             Spacer(Modifier.height(16.dp))
-            OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text(stringResource(R.string.common_name_label)) }, leadingIcon = { Icon(Icons.Filled.AccountBalance, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text(stringResource(R.string.common_name_label)) }, leadingIcon = { Icon(Icons.Filled.AccountBalance, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(16.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
-            OutlinedTextField(value = shortName, onValueChange = { shortName = it }, label = { Text(stringResource(R.string.institutions_short_name_optional_label)) }, leadingIcon = { Icon(Icons.Filled.ShortText, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = shortName, onValueChange = { shortName = it }, label = { Text(stringResource(R.string.institutions_short_name_optional_label)) }, leadingIcon = { Icon(Icons.Filled.ShortText, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(16.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             if (error != null) {
                 Spacer(Modifier.height(Spacing.sm))
                 Text(error, color = AppColors.danger, style = MaterialTheme.typography.bodyMedium)
@@ -548,7 +548,7 @@ private fun NameFormDialog(visible: Boolean, title: String, onDismiss: () -> Uni
             Spacer(Modifier.height(Spacing.md))
             Button(
                 enabled = !inProgress && name.isNotBlank(),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero, disabledContainerColor = AppColors.cardAlt, disabledContentColor = AppColors.textSecondary),
                 onClick = { onSave(name, shortName.ifBlank { null }) },

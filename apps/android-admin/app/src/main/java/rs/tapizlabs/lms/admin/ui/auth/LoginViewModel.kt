@@ -333,7 +333,7 @@ class LoginViewModel @Inject constructor(
      */
     private fun friendlyAuthError(response: Response<*>): String {
         val rawBody = runCatching { response.errorBody()?.string() }.getOrNull()
-        return friendlyForErrorBody(rawBody) ?: friendlyAuthError(response.code())
+        return friendlyForErrorBody(rawBody, response.code()) ?: friendlyAuthError(response.code())
     }
 
     private fun friendlyAuthError(code: Int): String = when (code) {

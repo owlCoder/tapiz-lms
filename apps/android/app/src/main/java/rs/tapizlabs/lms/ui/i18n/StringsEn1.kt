@@ -10,6 +10,7 @@ internal fun applyEn1(s: Strings) {
         themeAuto = "Auto"
         themeLight = "Light"
         themeDark = "Dark"
+        sectionSkin = "Color theme"
         sectionLanguage = "Language"
         languageSerbian = "Serbian"
         languageEnglish = "English"

@@ -66,6 +66,7 @@ private fun rememberAnimatedColors(target: TapizColors): TapizColors {
 @Composable
 fun TapizStudentTheme(
     pref: ThemePref = ThemePref.System,
+    skin: TapizSkin = TapizSkin.OCEAN,
     content: @Composable () -> Unit,
 ) {
     val systemDark = isSystemInDarkTheme()
@@ -74,7 +75,7 @@ fun TapizStudentTheme(
         ThemePref.Light -> false
         ThemePref.Dark -> true
     }
-    val colors = if (dark) DarkColors else LightColors
+    val colors = SkinPalettes.get(skin, dark)
 
     // Animate semantic tokens first, then feed those same in-flight colours to
     // Material. This keeps Material surfaces in lockstep with custom surfaces.

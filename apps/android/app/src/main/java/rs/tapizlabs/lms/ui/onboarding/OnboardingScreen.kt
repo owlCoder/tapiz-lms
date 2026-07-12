@@ -7,6 +7,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -213,6 +214,11 @@ private fun LanguageOptionRow(label: String, selected: Boolean, onClick: () -> U
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
+            .border(
+                width = if (selected) 2.dp else 1.dp,
+                color = if (selected) AppColors.primary else AppColors.stroke,
+                shape = RoundedCornerShape(12.dp),
+            )
             .background(if (selected) AppColors.accentSoft else AppColors.cardSubtle)
             .clickableNoRipple(onClick)
             .padding(horizontal = 18.dp, vertical = 16.dp),

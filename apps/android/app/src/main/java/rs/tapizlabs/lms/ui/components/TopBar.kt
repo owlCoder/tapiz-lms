@@ -78,9 +78,10 @@ fun FrostedTopBar(
 
 
 /**
- * Plain back arrow without a chip background — the Boards-style top-bar back
- * button, shared by [AppTopBar] and the overlay headers so navigation reads the
- * same across the ecosystem's Android apps.
+ * Top-bar back button — same chip recipe as [CircleIconButton] (cardSubtle
+ * fill, hairline border, soft shadow) so it reads as one button family with
+ * the search/notifications/avatar buttons it shares a row with, instead of a
+ * bare unstyled arrow next to fully-chipped icons.
  */
 @Composable
 fun BackArrowButton(
@@ -92,7 +93,10 @@ fun BackArrowButton(
         modifier = modifier
             .size(42.dp)
             .pressScale()
+            .shadow(elevation = 2.dp, shape = CircleShape, spotColor = AppColors.shadow, ambientColor = AppColors.shadow)
             .clip(CircleShape)
+            .background(AppColors.cardSubtle)
+            .border(1.dp, AppColors.stroke, CircleShape)
             .clickableNoRipple(onClick),
         contentAlignment = Alignment.Center,
     ) {

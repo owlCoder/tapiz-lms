@@ -28,12 +28,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import rs.tapizlabs.lms.ui.theme.AppColors
+import rs.tapizlabs.lms.ui.theme.DarkColors
 import rs.tapizlabs.lms.ui.theme.Motion
 
 /**
@@ -68,10 +68,15 @@ fun SheetOverlay(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                // Web scrim: ink-000 at 45% (dark) — the blur lives on the
-                // *content behind* the overlay (each caller's own backdropBlur
-                // on its scrollable content), not on this scrim or the panel.
-                .background(Color(0xFF110E1A).copy(alpha = 0.45f))
+                // Web scrim: ink-000 at 45% (dark) — always the dark-mode ink
+                // canvas colour regardless of the active theme, so a scrim stays
+                // dark in both light and dark mode. Read from DarkColors (not
+                // AppColors.surfaceInverse, which flips to white in dark mode)
+                // so it re-skins with the palette instead of freezing this hex.
+                // The blur lives on the *content behind* the overlay (each
+                // caller's own backdropBlur on its scrollable content), not on
+                // this scrim or the panel.
+                .background(DarkColors.canvasTop.copy(alpha = 0.45f))
                 .clickableNoRipple(onDismiss),
         ) {
             AnimatedVisibility(

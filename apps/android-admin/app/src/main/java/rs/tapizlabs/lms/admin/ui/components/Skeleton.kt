@@ -60,7 +60,7 @@ fun SkeletonRow(modifier: Modifier = Modifier) {
             .background(AppColors.card)
             .padding(Spacing.lg),
     ) {
-        SkeletonBox(modifier = Modifier.width(44.dp).height(44.dp), cornerRadius = 14.dp)
+        SkeletonBox(modifier = Modifier.width(44.dp).height(44.dp), cornerRadius = 16.dp)
         Column(modifier = Modifier.padding(start = Spacing.lg).fillMaxWidth()) {
             SkeletonBox(modifier = Modifier.fillMaxWidth(0.55f).height(16.dp))
             Spacer(Modifier.height(Spacing.sm))

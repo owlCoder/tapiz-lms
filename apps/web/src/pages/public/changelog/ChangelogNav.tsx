@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { LogoMark } from "@tapizlabs/ui";
+import { EcosystemLogoMark } from "../../../shared/components/ui/EcosystemLogoMark";
 
 export function ChangelogNav() {
   const { t } = useTranslation("misc");
@@ -9,7 +9,7 @@ export function ChangelogNav() {
     <header className="border-b border-border bg-ink-200">
       <div className="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5">
-          <LogoMark size={24} />
+          <EcosystemLogoMark variant="lms" size={24} />
           <span className="font-display font-bold text-sm text-txt-1">Tapiz LMS</span>
           <span className="text-[11px] text-txt-4">{t("changelog.path")}</span>
         </Link>

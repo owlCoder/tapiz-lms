@@ -304,10 +304,21 @@
     </string-array>
 
     <!-- Profile -->
+    <string name="profile_tab_appearance">Izgled</string>
+    <string name="profile_tab_info">Info</string>
     <string name="profile_appearance_title">Izgled</string>
     <string name="profile_theme_system">Sistem</string>
     <string name="profile_theme_light">Svetlo</string>
     <string name="profile_theme_dark">Tamno</string>
+    <string name="profile_appearance_skin_title">Tema boja</string>
+    <string name="skin_default">Ink</string>
+    <string name="skin_ocean">Okean</string>
+    <string name="skin_forest">Šuma</string>
+    <string name="skin_rose">Ruža</string>
+    <string name="skin_graphite">Grafit</string>
+    <string name="skin_sand">Pesak</string>
+    <string name="skin_crimson">Grimiz</string>
+    <string name="skin_aurora">Aurora</string>
     <string name="profile_copyright">© %1$d Tapiz Labs. Sva prava zadržana.</string>
     <string name="profile_logout_button">Odjava</string>
     <string name="profile_super_admin_fallback">Super Admin</string>

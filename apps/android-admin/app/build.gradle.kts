@@ -27,8 +27,8 @@ android {
         applicationId = "rs.tapizlabs.lms.admin"
         minSdk = 26
         targetSdk = 35
-        versionCode = 6
-        versionName = "0.3.0"
+        versionCode = 8
+        versionName = "1.120726.1-a"
 
         // Dev API — the backend contracts this app talks to are still being
         // migrated in parallel. Switch to the production URL only when

@@ -264,7 +264,7 @@ private fun PasswordStep(
 }
 
 /**
- * Shared dark-fintech shell used by every step of the auth flow: the
+ * Shared shell used by every step of the auth flow: the
  * full-bleed [AdminAnimatedBackground] canvas with a centred brand mark above
  * a glass card that holds the step's title/subtitle/form — matching the
  * reference login layout shared across the Tapiz ecosystem apps (logo, app
@@ -301,13 +301,13 @@ internal fun AuthScaffold(content: @Composable ColumnScope.() -> Unit) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(24.dp))
+                            .clip(RoundedCornerShape(20.dp))
                             .background(AppColors.card)
-                            .border(1.dp, AppColors.border, RoundedCornerShape(24.dp))
+                            .border(1.dp, AppColors.border, RoundedCornerShape(20.dp))
                             .padding(Spacing.xl),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        TapizLogo(size = 56.dp, tile = false)
+                        TapizLogo(size = 56.dp, tile = false, glyphColor = AppColors.textPrimary)
                         Spacer(Modifier.height(Spacing.md))
                         content()
                     }
@@ -319,7 +319,7 @@ internal fun AuthScaffold(content: @Composable ColumnScope.() -> Unit) {
     }
 }
 
-/** Shared dark-filled text-field palette for every auth step. */
+/** Shared filled text-field palette for every auth step. */
 @Composable
 internal fun authTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
     focusedBorderColor = AppColors.hero,
@@ -337,7 +337,7 @@ internal fun authTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.
 internal val AuthFieldShape = RoundedCornerShape(12.dp)
 
 /**
- * Full-width neon-lime primary CTA shared by every auth step. When [icon] is
+ * Full-width hero primary CTA shared by every auth step. When [icon] is
  * set it renders before the label (hidden while [loading]).
  */
 @Composable
@@ -354,20 +354,22 @@ internal fun AuthPrimaryButton(
         onClick = { if (!loading) onClick() },
         enabled = enabled,
         shape = AuthFieldShape,
+        // 44dp thin control height (shared Soft/iOS look) — not the Material3 ~54dp default.
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 8.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .height(54.dp),
+            .height(44.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = AppColors.hero,
-            contentColor = AppColors.onHero,
+            containerColor = AppColors.surfaceInverse,
+            contentColor = AppColors.textInverse,
             disabledContainerColor = AppColors.cardAlt,
             disabledContentColor = AppColors.textSecondary,
         ),
     ) {
         if (loading) {
             CircularProgressIndicator(
-                color = AppColors.onHero,
-                modifier = Modifier.size(20.dp),
+                color = AppColors.textInverse,
+                modifier = Modifier.size(18.dp),
                 strokeWidth = 2.dp,
             )
         } else {
@@ -375,7 +377,7 @@ internal fun AuthPrimaryButton(
                 Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(Spacing.sm))
             }
-            Text(label, fontWeight = FontWeight.Bold)
+            Text(label, fontWeight = FontWeight.SemiBold)
         }
     }
 }

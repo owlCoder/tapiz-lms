@@ -75,8 +75,6 @@ internal fun AssistantScaffold(
     val tabs = tabsFor(UserRole.Assistant)
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
-    val pageHeader = assistantTabPageHeader(currentRoute, strings)
-    var pageHeaderHeight by remember { mutableStateOf(0.dp) }
     var dashboardOverlayOpen by remember { mutableStateOf(false) }
     val showBar = currentRoute in tabs.map { it.route } && !dashboardOverlayOpen
     val chromeHazeState = remember { HazeState() }
@@ -121,7 +119,6 @@ internal fun AssistantScaffold(
 
     CompositionLocalProvider(
         LocalChromeHazeState provides chromeHazeState,
-        LocalTabPageHeaderHeight provides pageHeaderHeight,
     ) {
       Box(modifier = Modifier.fillMaxSize()) {
        // One blurred layer for the whole backdrop (content + header + nav bar) so
@@ -258,15 +255,6 @@ internal fun AssistantScaffold(
             }
 
             // (Security and About are now bottom-sheet overlays opened from Profile/Settings.)
-        }
-
-        pageHeader?.let {
-            ScaffoldTabPageHeader(
-                spec = it,
-                hazeState = chromeHazeState,
-                modifier = Modifier.align(Alignment.TopCenter),
-                onHeightMeasured = { pageHeaderHeight = it },
-            )
         }
 
         if (showBar) {

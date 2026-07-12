@@ -1,5 +1,6 @@
-import { Info, Check, Clock, LogoMark } from "@tapizlabs/ui";
+import { Info, Check, Clock } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
+import { EcosystemLogoMark } from "../../../../shared/components/ui/EcosystemLogoMark";
 import type { Form } from "../../models";
 import { PublicFormQuestionField } from "./PublicFormQuestionField";
 import type { PublicFormAnswers, PublicFormErrors } from "./types";
@@ -50,8 +51,8 @@ export function PublicFormContent({
           <div className="h-2 bg-[linear-gradient(90deg,var(--color-primary-300),var(--color-primary-500))]" />
           <div className="px-6 py-5">
             <div className="mb-3 flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--color-primary-300),var(--color-primary-500))]">
-                <LogoMark size={32} />
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--color-primary-300),var(--color-primary-500))] text-white">
+                <EcosystemLogoMark variant="lms" size={32} tone="mono" />
               </div>
               <p className="text-[11px] font-semibold text-txt-3">Tapiz · Forme</p>
             </div>

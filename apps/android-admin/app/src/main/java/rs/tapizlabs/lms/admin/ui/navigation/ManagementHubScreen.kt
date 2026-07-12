@@ -71,7 +71,7 @@ private data class HubItem(
     val route: String,
 )
 
-// All chips share the same lime tint — a per-item accent colour read as
+// All chips share the same hero tint — a per-item accent colour read as
 // arbitrary rather than meaningful, so every entry now uses one consistent
 // treatment (icon shape is what differentiates the domains).
 private val hubItems = listOf(
@@ -170,7 +170,7 @@ private fun HubCard(item: HubItem, onClick: () -> Unit) {
         Box(
             modifier = Modifier
                 .size(44.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .background(AppColors.hero),
             contentAlignment = Alignment.Center,
         ) {

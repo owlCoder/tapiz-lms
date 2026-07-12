@@ -7,11 +7,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -189,9 +189,10 @@ fun LoadMoreButton(loading: Boolean, onClick: () -> Unit, modifier: Modifier = M
 }
 
 /**
- * Destructive action — soft coral pill with a leading [icon] + label. Same slim
- * geometry as the other buttons; tinted coral (the danger token) so actions like
- * "Odjavi se" read clearly as a step away from the happy path without shouting.
+ * Destructive action — outline pill (transparent fill, coral border) with a
+ * leading [icon] + label. Mirrors tapiz-cloud-status/android's `GlassGhostButton`
+ * outline geometry so actions like "Odjavi se" read as a bordered secondary
+ * action rather than a filled pill.
  */
 @Composable
 fun GlassDangerButton(
@@ -214,8 +215,7 @@ fun GlassDangerButton(
             .alpha(if (active) 1f else 0.55f)
             .pressScale(0.985f)
             .clip(shape)
-            .background(c.coral.copy(alpha = 0.14f))
-            .border(1.dp, c.coral.copy(alpha = 0.30f), shape)
+            .border(1.dp, c.coral, shape)
             .then(clickable),
         contentAlignment = Alignment.Center,
     ) {
@@ -299,10 +299,14 @@ fun PasswordStrengthMeter(strength: Int, modifier: Modifier = Modifier) {
 /**
  * Frosted input field on the light canvas.
  *
- * Interactivity: a roomier min height, a focus border that animates thicker +
- * to primary, and IME-action wiring ([imeAction] + [onImeAction]) so callers
- * can chain fields with "Next" and submit with "Done" for a fluid keyboard flow.
+ * Thin geometry: `BasicTextField` + `DecorationBox` with a compact
+ * `contentPadding`, mirroring tapiz-cloud-status/android's `GlassTextField` —
+ * a plain `OutlinedTextField` enforces a ~56dp min height, which read as too
+ * tall next to the rest of the Ink & Ember control set. A focus border still
+ * animates thicker + to primary, and IME-action wiring ([imeAction] +
+ * [onImeAction]) lets callers chain fields with "Next" and submit with "Done".
  */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun GlassTextField(
     value: String,
@@ -323,6 +327,7 @@ fun GlassTextField(
     // one contrast step higher than cards, which use the subtle border.
     val shape = RoundedCornerShape(4.dp)
     val focus = LocalFocusManager.current
+    val interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
 
     // Animate the focus affordance: border thickens and warms to primary, so the
     // active field reads clearly without a jarring snap.
@@ -331,64 +336,80 @@ fun GlassTextField(
         if (focused) AppColors.primary else AppColors.strokeStrong,
         label = "fieldBorderColor",
     )
+    val textFieldColors = OutlinedTextFieldDefaults.colors(
+        focusedContainerColor = AppColors.cardSubtle,
+        unfocusedContainerColor = AppColors.cardSubtle,
+        disabledContainerColor = AppColors.cardSubtle,
+        // Border is drawn by our animated overlay; keep the field's own
+        // border transparent so the two don't double up.
+        focusedBorderColor = Color.Transparent,
+        unfocusedBorderColor = Color.Transparent,
+        disabledBorderColor = Color.Transparent,
+        cursorColor = AppColors.primary,
+    )
 
-    // Use a placeholder instead of a floating label so there's no white "notch"
-    // cut into the border on focus — just the text on the field's surface.
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        enabled = enabled,
-        placeholder = { Text(label, color = AppColors.textMuted, style = MaterialTheme.typography.bodyMedium) },
-        singleLine = singleLine,
-        // Slightly smaller than the OutlinedTextField default (bodyLarge) to match
-        // the trimmed 52dp min-height — keeps dense forms/search bars from
-        // looking oversized (spec: "Text inputs" in DESIGN-GUIDELINES.md §2).
-        textStyle = MaterialTheme.typography.bodyMedium.copy(color = AppColors.textPrimary),
-        visualTransformation = if (isPassword && !visible) PasswordVisualTransformation() else VisualTransformation.None,
-        keyboardOptions = KeyboardOptions(
-            keyboardType = if (isPassword) KeyboardType.Password else keyboardType,
-            imeAction = imeAction,
-        ),
-        keyboardActions = KeyboardActions(
-            onNext = { focus.moveFocus(FocusDirection.Down) },
-            onDone = { focus.clearFocus(); onImeAction?.invoke() },
-            onGo = { onImeAction?.invoke() },
-            onSend = { onImeAction?.invoke() },
-        ),
-        leadingIcon = leadingIcon?.let {
-            {
-                Icon(imageVector = it, contentDescription = null, tint = AppColors.textMuted)
-            }
-        },
-        trailingIcon = if (isPassword) {
-            {
-                IconButton(onClick = { visible = !visible }) {
-                    Icon(
-                        imageVector = if (visible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                        contentDescription = null,
-                        tint = AppColors.textMuted,
-                    )
-                }
-            }
-        } else null,
-        shape = shape,
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = AppColors.cardSubtle,
-            unfocusedContainerColor = AppColors.cardSubtle,
-            // Border is drawn by our animated overlay; keep the field's own
-            // border transparent so the two don't double up.
-            focusedBorderColor = Color.Transparent,
-            unfocusedBorderColor = Color.Transparent,
-            cursorColor = AppColors.primary,
-            focusedTextColor = AppColors.textPrimary,
-            unfocusedTextColor = AppColors.textPrimary,
-            focusedPlaceholderColor = AppColors.textMuted,
-            unfocusedPlaceholderColor = AppColors.textMuted,
-        ),
+    Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 52.dp)
             .border(borderWidth, borderColor, shape)
             .onFocusChanged { focused = it.isFocused },
-    )
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        androidx.compose.foundation.text.BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            enabled = enabled,
+            singleLine = singleLine,
+            textStyle = MaterialTheme.typography.bodyMedium.copy(color = AppColors.textPrimary),
+            cursorBrush = androidx.compose.ui.graphics.SolidColor(AppColors.primary),
+            visualTransformation = if (isPassword && !visible) PasswordVisualTransformation() else VisualTransformation.None,
+            keyboardOptions = KeyboardOptions(
+                keyboardType = if (isPassword) KeyboardType.Password else keyboardType,
+                imeAction = imeAction,
+            ),
+            keyboardActions = KeyboardActions(
+                onNext = { focus.moveFocus(FocusDirection.Down) },
+                onDone = { focus.clearFocus(); onImeAction?.invoke() },
+                onGo = { onImeAction?.invoke() },
+                onSend = { onImeAction?.invoke() },
+            ),
+            interactionSource = interactionSource,
+            modifier = Modifier.weight(1f),
+        ) { innerTextField ->
+            OutlinedTextFieldDefaults.DecorationBox(
+                value = value,
+                innerTextField = innerTextField,
+                enabled = enabled,
+                singleLine = singleLine,
+                visualTransformation = if (isPassword && !visible) PasswordVisualTransformation() else VisualTransformation.None,
+                interactionSource = interactionSource,
+                placeholder = { Text(label, color = AppColors.textMuted, style = MaterialTheme.typography.bodyMedium) },
+                leadingIcon = leadingIcon?.let {
+                    { Icon(imageVector = it, contentDescription = null, tint = AppColors.textMuted) }
+                },
+                trailingIcon = if (isPassword) {
+                    {
+                        IconButton(onClick = { visible = !visible }) {
+                            Icon(
+                                imageVector = if (visible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                                contentDescription = null,
+                                tint = AppColors.textMuted,
+                            )
+                        }
+                    }
+                } else null,
+                colors = textFieldColors,
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                container = {
+                    OutlinedTextFieldDefaults.Container(
+                        enabled = enabled,
+                        isError = false,
+                        interactionSource = interactionSource,
+                        colors = textFieldColors,
+                        shape = shape,
+                    )
+                },
+            )
+        }
+    }
 }

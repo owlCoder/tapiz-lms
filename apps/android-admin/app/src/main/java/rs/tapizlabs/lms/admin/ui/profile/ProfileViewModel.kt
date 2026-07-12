@@ -15,6 +15,7 @@ import rs.tapizlabs.lms.admin.data.local.ThemePref
 import rs.tapizlabs.lms.admin.data.local.ThemeStore
 import rs.tapizlabs.lms.admin.data.local.TokenStore
 import rs.tapizlabs.lms.admin.data.repository.ProfileRepository
+import rs.tapizlabs.lms.admin.ui.theme.AdminSkin
 import javax.inject.Inject
 
 data class ProfileUiState(
@@ -39,6 +40,9 @@ class ProfileViewModel @Inject constructor(
     val theme: StateFlow<ThemePref> = themeStore.theme
         .stateIn(viewModelScope, SharingStarted.Eagerly, themeStore.themeBlocking())
 
+    val skin: StateFlow<AdminSkin> = themeStore.skin
+        .stateIn(viewModelScope, SharingStarted.Eagerly, themeStore.skinBlocking())
+
     init {
         viewModelScope.launch {
             when (val result = repo.getProfile()) {
@@ -52,6 +56,10 @@ class ProfileViewModel @Inject constructor(
 
     fun setTheme(pref: ThemePref) {
         viewModelScope.launch { themeStore.set(pref) }
+    }
+
+    fun setSkin(skin: AdminSkin) {
+        viewModelScope.launch { themeStore.setSkin(skin) }
     }
 
     fun logout() {

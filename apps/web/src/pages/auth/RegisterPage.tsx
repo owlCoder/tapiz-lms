@@ -6,7 +6,8 @@ import { Link } from "react-router-dom";
 import { authService } from "@tapizlabs/sdk/auth";
 import { STEPS, defaultForm, validateStep, generateEmail, type RegisterForm } from "../../utils/register";
 import { Step1Institution, Step0StudyDetails, Step1, Step2 } from "../../features/auth";
-import { Check, ArrowLeft, ArrowRight, LogoMark } from "@tapizlabs/ui";
+import { Check, ArrowLeft, ArrowRight } from "@tapizlabs/ui";
+import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { PendingApprovalView, RegisterSidePanel } from "../../features/auth";
@@ -105,7 +106,7 @@ export default function RegisterPage() {
             className="mb-7 text-center lg:hidden animate-fade-in-down"
           >
             <div className="mx-auto mb-3 grid h-12 w-12 place-items-center font-display">
-              <LogoMark size={52} />
+              <EcosystemLogoMark variant="lms" size={52} />
             </div>
 
             <div className="text-base font-display font-bold text-txt-1">

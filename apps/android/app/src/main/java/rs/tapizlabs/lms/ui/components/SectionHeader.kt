@@ -47,7 +47,13 @@ fun SectionHeader(
             Icon(icon, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
         }
         Spacer(Modifier.width(10.dp))
-        Text(title, style = MaterialTheme.typography.titleLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
+        Text(
+            title.uppercase(),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 0.8.sp,
+            color = AppColors.primary,
+        )
         if (trailing != null) {
             Spacer(Modifier.width(10.dp))
             trailing()
@@ -94,7 +100,7 @@ fun PageHeader(
             Text(
                 subtitle,
                 style = MaterialTheme.typography.bodyMedium,
-                color = AppColors.textMuted,
+                color = AppColors.textSecondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

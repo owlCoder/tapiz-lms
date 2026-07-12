@@ -161,7 +161,7 @@ fun AdminBottomSheet(
             PopupVisibleArea { bottomCut ->
             BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
                 val maxSheetHeight = (maxHeight - bottomCut) * 0.8f
-                val sheetShape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
+                val sheetShape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
 
                 AnimatedVisibility(
                     visibleState = transitionState,

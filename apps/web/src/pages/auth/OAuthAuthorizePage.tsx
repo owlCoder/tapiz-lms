@@ -4,7 +4,8 @@ import { z } from "zod";
 import { AxiosError } from "axios";
 import { useTranslation } from "react-i18next";
 import { oauthService } from "@tapizlabs/sdk/oauth";
-import { Button, Check, FormError, LogoMark, Mail, Moon, Hash, Shield, Sun, User, X } from "@tapizlabs/ui";
+import { Button, Check, FormError, Mail, Moon, Hash, Shield, Sun, User, X } from "@tapizlabs/ui";
+import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
 import { useTheme } from "../../shared/hooks/useTheme";
 import { useApplySkin } from "../../shared/hooks/useApplySkin";
 import { useNamespace } from "../../i18n/useNamespace";
@@ -108,7 +109,7 @@ export default function OAuthAuthorizePage() {
         <div className="w-full max-w-md animate-fade-in-up">
           <div className="text-center mb-8">
             <div className="inline-flex items-center justify-center mb-4">
-              <LogoMark size={48} />
+              <EcosystemLogoMark variant="lms" size={48} />
             </div>
             <h1 className="font-display text-2xl font-semibold text-txt-1">
               {t("oauth.title", { client: clientName })}

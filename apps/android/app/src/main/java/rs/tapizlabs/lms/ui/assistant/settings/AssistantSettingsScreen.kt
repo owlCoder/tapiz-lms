@@ -3,6 +3,7 @@ package rs.tapizlabs.lms.ui.assistant.settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountCircle
@@ -18,11 +19,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.ui.components.GradientBackground
 import rs.tapizlabs.lms.ui.components.LanguagePickerCard
 import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SettingsNavRow
+import rs.tapizlabs.lms.ui.components.SkinPickerCard
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeader
 import rs.tapizlabs.lms.ui.components.ThemePickerCard
-import rs.tapizlabs.lms.ui.navigation.LocalTabPageHeaderHeight
 import rs.tapizlabs.lms.ui.gating.LocalEntitlements
 import rs.tapizlabs.lms.ui.i18n.LANGUAGE_SELECTION_ENABLED
 import rs.tapizlabs.lms.ui.i18n.LanguageViewModel
@@ -44,20 +47,25 @@ fun AssistantSettingsScreen(
     languageVm: LanguageViewModel = hiltViewModel(),
 ) {
     val theme by themeVm.theme.collectAsStateWithLifecycle()
+    val skin by themeVm.skin.collectAsStateWithLifecycle()
     val language by languageVm.language.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
-    val headerContentTopPadding = LocalTabPageHeaderHeight.current
     val entitlements = LocalEntitlements.current
 
     Box(Modifier.fillMaxSize()) {
+    GradientBackground {
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = headerContentTopPadding + 12.dp, bottom = 120.dp),
+        modifier = Modifier.fillMaxSize().statusBarsPadding(),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 120.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+        item { StatusStylePageHeader(strings.navSettingsTitle, strings.navSettingsSubtitleAssistant) }
+
         // Appearance — shared theme picker (icon + label), identical to the student.
         item { SectionHeader(strings.sectionAppearance, Icons.Outlined.Palette) }
         item { ThemePickerCard(selected = theme, onSelect = themeVm::setTheme) }
+        item { SectionHeader(strings.sectionSkin, Icons.Outlined.Palette) }
+        item { SkinPickerCard(selected = skin, onSelect = themeVm::setSkin) }
 
         // Language — wired end-to-end but hidden until the English dictionary is
         // complete (LANGUAGE_SELECTION_ENABLED).
@@ -85,6 +93,7 @@ fun AssistantSettingsScreen(
         // More.
         item { SectionHeader(strings.sectionMore, Icons.Outlined.Info) }
         item { SettingsNavRow(Icons.Outlined.Info, strings.aboutAppTitle, strings.aboutAppSubtitle, onOpenAbout) }
+    }
     }
     }
 }

@@ -1,16 +1,28 @@
 [
   {
-    "version": "1.110726",
+    "version": "1.120726-w",
+    "date": "2026-07-12",
+    "tag": "release",
+    "expiryDays": 30,
+    "changes": [
+      {
+        "key": "v1_120726_versioning_scheme_update",
+        "type": "improved"
+      }
+    ]
+  },
+  {
+    "version": "1.110726-w",
     "date": "2026-07-11",
     "tag": "release",
     "expiryDays": 30,
     "changes": [
       {
-        "key": "v1_110726_whats_new_modal",
+        "key": "v1_110726w_whats_new_modal",
         "type": "new"
       },
       {
-        "key": "v1_110726_changelog_card_radius_fix",
+        "key": "v1_110726w_changelog_card_radius_fix",
         "type": "fix"
       }
     ],
@@ -22,23 +34,23 @@
       },
       {
         "image": "/changelog/1.110726-new-design.svg",
-        "titleKey": "v1_110726_highlight_design_title",
-        "descriptionKey": "v1_110726_highlight_design_description"
+        "titleKey": "v1_110726w_highlight_design_title",
+        "descriptionKey": "v1_110726w_highlight_design_description"
       },
       {
         "image": "/changelog/1.110726-themes.svg",
-        "titleKey": "v1_110726_highlight_themes_title",
-        "descriptionKey": "v1_110726_highlight_themes_description"
+        "titleKey": "v1_110726w_highlight_themes_title",
+        "descriptionKey": "v1_110726w_highlight_themes_description"
       },
       {
         "image": "/changelog/1.110726-bugfixes.svg",
-        "titleKey": "v1_110726_highlight_bugfixes_title",
-        "descriptionKey": "v1_110726_highlight_bugfixes_description"
+        "titleKey": "v1_110726w_highlight_bugfixes_title",
+        "descriptionKey": "v1_110726w_highlight_bugfixes_description"
       },
       {
         "image": "/changelog/1.110726-mail.svg",
-        "titleKey": "v1_110726_highlight_mail_title",
-        "descriptionKey": "v1_110726_highlight_mail_description"
+        "titleKey": "v1_110726w_highlight_mail_title",
+        "descriptionKey": "v1_110726w_highlight_mail_description"
       }
     ]
   },

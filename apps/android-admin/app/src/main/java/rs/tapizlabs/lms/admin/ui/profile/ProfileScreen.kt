@@ -1,6 +1,13 @@
 package rs.tapizlabs.lms.admin.ui.profile
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -12,7 +19,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -24,8 +30,9 @@ import androidx.compose.material.icons.filled.Brightness6
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -41,9 +48,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -56,10 +60,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.data.local.ThemePref
 import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
+import rs.tapizlabs.lms.admin.ui.components.AdminSegmentedOption
+import rs.tapizlabs.lms.admin.ui.components.AdminSegmentedPicker
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
 import rs.tapizlabs.lms.admin.ui.components.SkeletonBox
+import rs.tapizlabs.lms.admin.ui.theme.AdminSkin
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
+import rs.tapizlabs.lms.admin.ui.theme.swatchFor
 
 /**
  * Profile + settings, hosted as [AdminBottomSheet] content from the top-right avatar
@@ -67,6 +75,8 @@ import rs.tapizlabs.lms.admin.ui.theme.Spacing
  * tab/full screen). No 2FA toggle here or anywhere else in this app — 2FA is always-on
  * and non-optional for super_admin (enforced server-side at login), not a user preference.
  */
+private enum class ProfileTab { APPEARANCE, INFO }
+
 @Composable
 fun ProfileScreen(
     vm: ProfileViewModel = hiltViewModel(),
@@ -74,7 +84,9 @@ fun ProfileScreen(
 ) {
     val state by vm.uiState.collectAsStateWithLifecycle()
     val theme by vm.theme.collectAsStateWithLifecycle()
+    val skin by vm.skin.collectAsStateWithLifecycle()
     var confirmLogoutVisible by remember { mutableStateOf(false) }
+    var tab by remember { mutableStateOf(ProfileTab.APPEARANCE) }
 
     LaunchedEffect(state.loggedOut) {
         if (state.loggedOut) onLoggedOut()
@@ -83,41 +95,76 @@ fun ProfileScreen(
     BlurredBackdrop(blurred = confirmLogoutVisible) {
         Column(modifier = Modifier.fillMaxWidth()) {
             if (state.isLoading) {
-                SkeletonBox(modifier = Modifier.fillMaxWidth().height(176.dp), cornerRadius = 24.dp)
+                SkeletonBox(modifier = Modifier.fillMaxWidth().height(72.dp), cornerRadius = 20.dp)
             } else {
-                IdentityHeroCard(
+                CompactIdentityRow(
                     firstName = state.firstName,
                     lastName = state.lastName,
                     email = state.email,
                     onLogoutClick = { confirmLogoutVisible = true },
                 )
                 if (state.error != null) {
-                    Spacer(Modifier.height(Spacing.md))
+                    Spacer(Modifier.height(Spacing.sm))
                     Text(state.error.orEmpty(), color = AppColors.danger, style = MaterialTheme.typography.bodyMedium)
                 }
             }
 
-            Spacer(Modifier.height(Spacing.xxl))
-            SectionCard(title = stringResource(R.string.profile_appearance_title), icon = Icons.Filled.Palette) {
-                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
-                    ThemeChoiceChip(stringResource(R.string.profile_theme_system), Icons.Filled.Brightness6, ThemePref.System, theme, vm::setTheme, Modifier.weight(1f))
-                    ThemeChoiceChip(stringResource(R.string.profile_theme_light), Icons.Filled.LightMode, ThemePref.Light, theme, vm::setTheme, Modifier.weight(1f))
-                    ThemeChoiceChip(stringResource(R.string.profile_theme_dark), Icons.Filled.DarkMode, ThemePref.Dark, theme, vm::setTheme, Modifier.weight(1f))
+            Spacer(Modifier.height(Spacing.lg))
+            AdminSegmentedPicker(
+                options = listOf(
+                    AdminSegmentedOption(ProfileTab.APPEARANCE, stringResource(R.string.profile_tab_appearance), Icons.Filled.Palette),
+                    AdminSegmentedOption(ProfileTab.INFO, stringResource(R.string.profile_tab_info), Icons.Outlined.Info),
+                ),
+                selected = tab,
+                onSelect = { tab = it },
+            )
+            Spacer(Modifier.height(Spacing.lg))
+
+            AnimatedContent(
+                targetState = tab,
+                transitionSpec = {
+                    val direction = if (targetState.ordinal > initialState.ordinal) 1 else -1
+                    (fadeIn(tween(220)) + slideInHorizontally(tween(220)) { direction * it / 6 })
+                        .togetherWith(fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { -direction * it / 6 })
+                },
+                label = "profileTab",
+            ) { targetTab ->
+                Column {
+                    when (targetTab) {
+                        ProfileTab.APPEARANCE -> {
+                            SectionCard(title = stringResource(R.string.profile_appearance_title), icon = Icons.Filled.Palette) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
+                                    ThemeChoiceChip(stringResource(R.string.profile_theme_system), Icons.Filled.Brightness6, ThemePref.System, theme, vm::setTheme, Modifier.weight(1f))
+                                    ThemeChoiceChip(stringResource(R.string.profile_theme_light), Icons.Filled.LightMode, ThemePref.Light, theme, vm::setTheme, Modifier.weight(1f))
+                                    ThemeChoiceChip(stringResource(R.string.profile_theme_dark), Icons.Filled.DarkMode, ThemePref.Dark, theme, vm::setTheme, Modifier.weight(1f))
+                                }
+                                Spacer(Modifier.height(Spacing.lg))
+                                Text(
+                                    stringResource(R.string.profile_appearance_skin_title),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = AppColors.textSecondary,
+                                )
+                                Spacer(Modifier.height(Spacing.sm))
+                                SkinPickerGrid(selected = skin, onSelect = vm::setSkin)
+                            }
+                        }
+                        ProfileTab.INFO -> {
+                            IdentityCard()
+                            Spacer(Modifier.height(Spacing.md))
+                            BuildInfoCard()
+                            Spacer(Modifier.height(Spacing.sm))
+                            Text(
+                                stringResource(R.string.profile_copyright, java.time.Year.now().value),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = AppColors.textSecondary,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
                 }
             }
-
-            Spacer(Modifier.height(Spacing.lg))
-            IdentityCard()
-            Spacer(Modifier.height(Spacing.md))
-            BuildInfoCard()
-            Spacer(Modifier.height(Spacing.sm))
-            Text(
-                stringResource(R.string.profile_copyright, java.time.Year.now().value),
-                style = MaterialTheme.typography.labelSmall,
-                color = AppColors.textSecondary,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
             Spacer(Modifier.height(Spacing.lg))
         }
     }
@@ -156,119 +203,64 @@ fun ProfileAvatarButton(firstName: String?, lastName: String?, onClick: () -> Un
 }
 
 /**
- * Editorial identity card — a diagonal-gradient hero band (soft glow circles,
- * [AppColors.hero]/[AppColors.accentOnSurface] family) with a circular avatar
- * offset up over its edge, name/email centered below, and a role pill.
- * Adapted from `tapiz-boards`' `SettingsScreen.kt` `ProfileCard`/`AvatarCircle`
- * pattern (same "cutout ring" hero treatment), rebuilt on this app's own
- * [AppColors]/[Spacing] tokens rather than Boards' literal colors — this app
- * has no editable profile fields today, so no "Uredi profil" action.
+ * Compact identity row — avatar, name/email + role pill inline, and a small
+ * icon-only logout button. Replaces the previous full-width gradient hero
+ * banner (offset avatar over a diagonal glow band) with a single dense row so
+ * the sheet gets to its tabs/content without a tall, mostly-decorative header.
  */
 @Composable
-private fun IdentityHeroCard(firstName: String?, lastName: String?, email: String?, onLogoutClick: () -> Unit) {
-    Column(
+private fun CompactIdentityRow(firstName: String?, lastName: String?, email: String?, onLogoutClick: () -> Unit) {
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(AppColors.card)
-            .border(1.dp, AppColors.border, RoundedCornerShape(24.dp)),
+            .border(1.dp, AppColors.border, RoundedCornerShape(18.dp))
+            .padding(Spacing.md),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        val initials = listOfNotNull(firstName?.firstOrNull(), lastName?.firstOrNull())
+            .joinToString("").ifEmpty { "SA" }.uppercase()
         Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(84.dp)
-                .background(
-                    Brush.linearGradient(
-                        listOf(
-                            AppColors.hero.copy(alpha = 0.32f),
-                            AppColors.accentOnSurface.copy(alpha = 0.22f),
-                            AppColors.hero.copy(alpha = 0.14f),
-                        ),
-                    ),
-                )
-                .drawBehind {
-                    drawCircle(
-                        color = Color.White.copy(alpha = 0.10f),
-                        radius = size.height * 0.9f,
-                        center = Offset(size.width * 0.85f, -size.height * 0.3f),
-                    )
-                    drawCircle(
-                        color = Color.White.copy(alpha = 0.06f),
-                        radius = size.height * 0.6f,
-                        center = Offset(size.width * 0.12f, size.height * 0.8f),
-                    )
-                },
-        )
-
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = Spacing.xl)
-                .offset(y = (-36).dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+                .size(44.dp)
+                .clip(CircleShape)
+                .background(AppColors.hero.copy(alpha = 0.18f)),
+            contentAlignment = Alignment.Center,
         ) {
-            val initials = listOfNotNull(firstName?.firstOrNull(), lastName?.firstOrNull())
-                .joinToString("").ifEmpty { "SA" }.uppercase()
-            Box(
-                modifier = Modifier
-                    .size(72.dp)
-                    .clip(CircleShape)
-                    .background(AppColors.card)
-                    .border(width = 3.dp, color = AppColors.card, shape = CircleShape)
-                    .background(color = AppColors.hero.copy(alpha = 0.18f), shape = CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(initials, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = AppColors.accentOnSurface)
-            }
+            Text(initials, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = AppColors.accentOnSurface)
+        }
 
-            Spacer(Modifier.height(Spacing.sm))
+        Spacer(Modifier.width(Spacing.sm))
 
+        Column(modifier = Modifier.weight(1f)) {
             Text(
                 listOfNotNull(firstName, lastName).joinToString(" ").ifEmpty { stringResource(R.string.profile_super_admin_fallback) },
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = AppColors.textPrimary,
-                textAlign = TextAlign.Center,
+                maxLines = 1,
             )
-            if (!email.isNullOrBlank()) {
-                Text(email, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, textAlign = TextAlign.Center)
-            }
-            Spacer(Modifier.height(Spacing.sm))
-            RolePill()
-            Spacer(Modifier.height(Spacing.lg))
-            OutlinedButton(
-                onClick = onLogoutClick,
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth().height(48.dp),
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.danger),
-                border = androidx.compose.foundation.BorderStroke(1.dp, AppColors.danger.copy(alpha = 0.4f)),
-            ) {
-                Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.size(Spacing.sm))
-                Text(stringResource(R.string.profile_logout_button), fontWeight = FontWeight.Bold)
-            }
+            Text(
+                email?.takeIf { it.isNotBlank() } ?: stringResource(R.string.profile_super_admin_fallback),
+                style = MaterialTheme.typography.bodySmall,
+                color = AppColors.textSecondary,
+                maxLines = 1,
+            )
         }
-    }
-}
 
-/** Role pill — "Super Admin" is hard-coded (no other role reaches this screen today); not wired to a real role source. */
-@Composable
-private fun RolePill() {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .clip(RoundedCornerShape(999.dp))
-            .background(AppColors.hero.copy(alpha = 0.12f))
-            .padding(horizontal = Spacing.md, vertical = Spacing.xs),
-    ) {
-        Icon(Icons.Filled.Shield, contentDescription = null, tint = AppColors.accentOnSurface, modifier = Modifier.size(14.dp))
-        Text(
-            stringResource(R.string.profile_super_admin_fallback),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            color = AppColors.accentOnSurface,
-            modifier = Modifier.padding(start = Spacing.xs),
-        )
+        Spacer(Modifier.width(Spacing.sm))
+
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(AppColors.danger.copy(alpha = 0.12f))
+                .clickable(onClick = onLogoutClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = stringResource(R.string.profile_logout_button), tint = AppColors.danger, modifier = Modifier.size(18.dp))
+        }
     }
 }
 
@@ -383,6 +375,93 @@ private fun ThemeChoiceChip(
     }
 }
 
+/**
+ * Skin picker — a 2-column grid of labeled [SkinTile]s, one per [AdminSkin],
+ * each previewing the skin's surface + accent/signal in the current light/dark
+ * mode. Ported 1:1 from `tapiz-cloud-status` `SkinPickerCard` (the ecosystem's
+ * validated pattern), which mirrors the web `@tapizlabs/ui` AppearanceSection
+ * skin chooser. The active skin gets an accent ring + accent name + check.
+ */
+@Composable
+private fun SkinPickerGrid(selected: AdminSkin, onSelect: (AdminSkin) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        AdminSkin.entries.chunked(2).forEach { pair ->
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                pair.forEach { skin ->
+                    SkinTile(
+                        skin = skin,
+                        selected = skin == selected,
+                        onSelect = { onSelect(skin) },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+/**
+ * One labeled skin row — a surface square holding two *vertical* accent/signal
+ * pills, the skin name, and a check when active. Ported 1:1 from the web
+ * AppearanceSection `SkinTile` (pills are `h-3 w-1.5 rounded-full`), via
+ * `tapiz-cloud-status`.
+ */
+@Composable
+private fun SkinTile(skin: AdminSkin, selected: Boolean, onSelect: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = AppColors
+    val swatch = swatchFor(skin, colors.isDark)
+    val ring by animateColorAsState(if (selected) colors.hero else colors.border, label = "skinRing")
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .border(if (selected) 2.dp else 1.dp, ring, RoundedCornerShape(12.dp))
+            .background(if (selected) colors.hero.copy(alpha = if (colors.isDark) 0.12f else 0.10f) else colors.cardAlt)
+            .clickable(onClick = onSelect)
+            .padding(Spacing.md),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        // Surface square with two vertical color pills (accent + signal).
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .border(1.dp, colors.border, RoundedCornerShape(8.dp))
+                .background(swatch.surface),
+            contentAlignment = Alignment.Center,
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                Box(Modifier.size(width = 6.dp, height = 12.dp).clip(RoundedCornerShape(50)).background(swatch.accent))
+                Box(Modifier.size(width = 6.dp, height = 12.dp).clip(RoundedCornerShape(50)).background(swatch.signal))
+            }
+        }
+        Spacer(Modifier.width(Spacing.sm))
+        Text(
+            stringResource(skinLabelRes(skin)),
+            style = MaterialTheme.typography.labelLarge,
+            color = if (selected) colors.accentOnSurface else colors.textPrimary,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            modifier = Modifier.weight(1f),
+        )
+        if (selected) {
+            Spacer(Modifier.width(Spacing.xs))
+            Icon(Icons.Filled.Check, contentDescription = null, tint = colors.accentOnSurface, modifier = Modifier.size(16.dp))
+        }
+    }
+}
+
+private fun skinLabelRes(skin: AdminSkin): Int = when (skin) {
+    AdminSkin.Default -> R.string.skin_default
+    AdminSkin.Ocean -> R.string.skin_ocean
+    AdminSkin.Forest -> R.string.skin_forest
+    AdminSkin.Rose -> R.string.skin_rose
+    AdminSkin.Graphite -> R.string.skin_graphite
+    AdminSkin.Sand -> R.string.skin_sand
+    AdminSkin.Crimson -> R.string.skin_crimson
+    AdminSkin.Aurora -> R.string.skin_aurora
+}
+
 /** App identity card — mirrors Boards' `AboutScreen.IdentityCard` (own bordered card, no duplicated version pill since [BuildInfoCard] already states the version). */
 @Composable
 private fun IdentityCard() {
@@ -396,13 +475,23 @@ private fun IdentityCard() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
-        rs.tapizlabs.lms.admin.ui.theme.TapizLogo(size = 48.dp, tile = false)
+        rs.tapizlabs.lms.admin.ui.theme.TapizLogo(size = 48.dp, tile = false, glyphColor = AppColors.textPrimary)
         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
         Text(
             stringResource(R.string.profile_app_description),
             style = MaterialTheme.typography.bodyMedium,
             color = AppColors.textSecondary,
             textAlign = TextAlign.Center,
+        )
+        Text(
+            "v${rs.tapizlabs.lms.admin.BuildConfig.VERSION_NAME}",
+            style = MaterialTheme.typography.labelMedium,
+            color = AppColors.hero,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier
+                .clip(RoundedCornerShape(4.dp))
+                .background(AppColors.hero.copy(alpha = 0.14f))
+                .padding(horizontal = 12.dp, vertical = 6.dp),
         )
     }
 }

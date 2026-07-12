@@ -8,18 +8,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 
 /**
- * Root theme for the Tapiz Admin app. Provides [LocalAdminColors] (the
- * fintech-palette semantic tokens screens should read via [AppColors]) and a
- * Material3 [MaterialTheme] whose ColorScheme is derived from the same tokens,
- * so components that fall back to Material3 defaults (e.g. from
- * material-icons-extended) still land on-brand.
+ * Root theme for the Tapiz Admin app. Provides [LocalAdminColors] (the Brand 2.0
+ * semantic tokens screens should read via [AppColors]) and a Material3
+ * [MaterialTheme] whose ColorScheme is derived from the same tokens, so
+ * components that fall back to Material3 defaults (e.g. from
+ * material-icons-extended) still land on-brand. The active [skin] + [darkTheme]
+ * fully determine the palette, so the whole UI restyles when either changes.
  */
 @Composable
 fun AdminTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    skin: AdminSkin = AdminSkin.Forest,
     content: @Composable () -> Unit,
 ) {
-    val tokens = if (darkTheme) AdminDarkColors else AdminLightColors
+    val tokens = adminColors(skin, darkTheme)
 
     val colorScheme = if (darkTheme) {
         darkColorScheme(

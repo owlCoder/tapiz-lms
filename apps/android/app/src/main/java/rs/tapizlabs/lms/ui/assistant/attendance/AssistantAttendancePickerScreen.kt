@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,7 +46,7 @@ import rs.tapizlabs.lms.ui.components.InlineSearchField
 import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
-import rs.tapizlabs.lms.ui.navigation.LocalTabPageHeaderHeight
+import rs.tapizlabs.lms.ui.components.StatusStylePageHeader
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
@@ -63,7 +64,6 @@ fun AssistantAttendancePickerScreen(
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
-    val headerContentTopPadding = LocalTabPageHeaderHeight.current
     var query by remember { mutableStateOf("") }
     val filtered = remember(state.active, query) {
         if (query.isBlank()) state.active
@@ -92,13 +92,21 @@ fun AssistantAttendancePickerScreen(
         label = "attendancePickerBackdropBlur",
     )
 
-    Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh, modifier = Modifier.blur(backdropBlur)) {
+    Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh, modifier = Modifier.blur(backdropBlur).systemBarsPadding()) {
       Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = headerContentTopPadding + 12.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            item("header") {
+                StatusStylePageHeader(
+                    title = strings.navAttendanceTitle,
+                    subtitle = strings.navAttendanceSubtitleAssistant,
+                    modifier = Modifier.padding(bottom = 8.dp),
+                )
+            }
+
             state.error?.let { item { ErrorBanner(it) } }
 
             // The "start a session" CTA already lives on the dashboard — repeating it

@@ -222,13 +222,15 @@ fun AnimatedLetterBackground(
             val cx = w * 0.5f + cos(driftAngle) * w * 0.10f
             val cy = h * 0.42f + sin(driftAngle) * h * 0.08f
 
-            // "T" glyph on a 64-unit grid (mirrors TapizLogo): top bar
-            // (14,14,36×10 r3) + stem (27,14,10×36 r3), built centred on the
-            // origin so the shear transform below pivots around the glyph's
-            // own centre, then translated out to (cx, cy).
+            // "T" glyph on a 48-unit grid (mirrors TapizLogo/newicons brand
+            // icon): bar (10,11.5,28×9 r4.5) + stem (19.5,6,9×36 r4.5), built
+            // centred on the origin so the shear transform below pivots
+            // around the glyph's own centre, then translated out to (cx, cy).
+            // This low-alpha watermark keeps the bar as one solid rect (no
+            // gap cut) since the overlap is imperceptible at this opacity.
             val glyphSize = size.minDimension * 1.15f
-            val u = glyphSize / 64f
-            val half = 32f * u
+            val u = glyphSize / 48f
+            val half = 24f * u
 
             fun rect(x: Float, y: Float, w0: Float, h0: Float, r: Float) = Path().apply {
                 addRoundRect(
@@ -240,8 +242,8 @@ fun AnimatedLetterBackground(
                 )
             }
 
-            val topBar = rect(14f * u, 14f * u, 36f * u, 10f * u, 3f * u)
-            val stem = rect(27f * u, 14f * u, 10f * u, 36f * u, 3f * u)
+            val topBar = rect(10f * u, 11.5f * u, 28f * u, 9f * u, 4.5f * u)
+            val stem = rect(19.5f * u, 6f * u, 9f * u, 36f * u, 4.5f * u)
 
             val brush = Brush.linearGradient(
                 colors = listOf(
@@ -280,6 +282,7 @@ fun GlassCard(
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(12.dp),
     strong: Boolean = false,
+    withBorder: Boolean = true,
     onClick: (() -> Unit)? = null,
     contentPadding: PaddingValues = PaddingValues(20.dp),
     content: @Composable () -> Unit,
@@ -287,6 +290,7 @@ fun GlassCard(
     val c = AppColors
     val press = if (onClick != null) Modifier.pressScale(0.98f) else Modifier
     val click = if (onClick != null) Modifier.clickableNoRipple(onClick) else Modifier
+    val border = if (withBorder) Modifier.border(1.dp, c.stroke, shape) else Modifier
 
     // Ink & Ember card recipe: `card` fill, 12dp radius (--radius-lg). Web's
     // --tapiz-shadow-sm/md are near-flat (0 1px 2px / 0 16px 44px at low alpha)
@@ -301,6 +305,7 @@ fun GlassCard(
             .shadow(elevation = elevation, shape = shape, spotColor = c.shadow, ambientColor = c.shadow)
             .clip(shape)
             .background(c.card)
+            .then(border)
             .then(click)
             .padding(contentPadding),
     ) {
