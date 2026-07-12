@@ -76,8 +76,10 @@ internal fun AuthScaffold(
                         .padding(horizontal = 24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    // Boards renders its bare cyan mark here (no tile) — mirror that.
-                    TapizLogo(size = 44.dp, tile = false)
+                    // Theme-aware mono mark (matches web EcosystemLogoMark's tone="mono"
+                    // convention) — both strokes in textPrimary so it inverts with the theme
+                    // instead of staying accent-colored.
+                    TapizLogo(size = 44.dp, tile = false, mono = true, glyphColor = AppColors.textPrimary)
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(
                         title,
