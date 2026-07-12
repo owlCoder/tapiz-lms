@@ -51,6 +51,17 @@ Import all UI primitives from `@tapizlabs/ui`. Do not reimplement existing compo
 - If adding barrel exports, update consumers to canonical imports immediately.
 - Avoid cyclic imports; fix dependency direction or move shared types/helpers to neutral files.
 
+## Versioning & Changelog
+
+App version scheme is `vM.DDMMYY` (major.dayMonthYear, e.g. `1.110726` = major 1, 11 July 2026) — **not semver**. Source of truth: `apps/web/package.json`'s `version` field; keep `public/changelog.json`'s latest entry's `version` in sync with it whenever bumping.
+
+When shipping a release worth surfacing to users:
+- Bump `package.json` `version` to the new `vM.DDMMYY`.
+- Add a new entry at the **top** (newest-first) of `public/changelog.json` with `version`, `date` (ISO), `tag`, and `changes[]` (each `{ type: "new"|"improved"|"fix", key }`, `key` is an i18n key resolved in the `changelog` namespace).
+- Add matching `key` → text entries in `src/i18n/locales/*/changelog.json` for all 5 locales (`en`, `sr`, `sr-Cyrl`, `fr`, `hu`). Keep the `v` prefix in key names lowercase-latin regardless of locale/script (it's a technical id, not translated text).
+- Optionally add a `highlights` array (image/SVG path + `titleKey`/`descriptionKey`) to feature the release in the one-time "What's New" carousel (`features/whats-new/`, mounted in `UILayout.tsx`) shown once per browser after login — see `pages/public/changelog/schema.ts`/`types.ts` for the shape. Releases without `highlights` fall back to a plain change-list in that modal.
+- Run `npm run audit:locales` after editing locale files.
+
 ## Checks
 
 ```bash

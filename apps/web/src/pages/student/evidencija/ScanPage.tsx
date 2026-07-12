@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { attendanceService } from "../../../features/attendance";
-import Layout from "../../../shared/components/layout/UILayout";
 import { Button } from "@tapizlabs/ui";
 import { Check, X, Scan, ArrowLeft, QrCode } from "@tapizlabs/ui";
 import { PageHeader } from "@tapizlabs/ui";
@@ -73,7 +72,7 @@ export default function ScanPage() {
   useEffect(() => () => stopCamera(), []);
 
   return (
-    <Layout wide>
+    <>
       <div className="space-y-5">
         <div className="animate-fade-in-up">
           <PageHeader
@@ -163,7 +162,7 @@ export default function ScanPage() {
       </div>
 
       <style>{`@keyframes scan-line { 0% { top: 4px; opacity: 1; } 50% { top: calc(100% - 4px); opacity: 1; } 100% { top: 4px; opacity: 1; } }`}</style>
-    </Layout>
+    </>
   );
 }
 

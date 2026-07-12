@@ -1,7 +1,6 @@
 // Assistant page listing all sessions for a subject with filter, search, and attendance modal.
 import { useMemo, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
-import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { EmptyState } from "@tapizlabs/ui";
 import { Session } from "../../../shared/models/Session";
@@ -114,7 +113,7 @@ export default function SessionsPage() {
   };
 
   return (
-    <Layout wide>
+    <>
       {confirmDeleteId && (
         <ConfirmDialog
           title={t("sessions.confirm.deleteTitle")}
@@ -224,6 +223,6 @@ export default function SessionsPage() {
           </>
         )}
       </div>
-    </Layout>
+    </>
   );
 }

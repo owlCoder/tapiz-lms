@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader, SidePanel, Button, ConfirmDialog, InfoBanner as DSInfoBanner, Book, UserCheck, UserMinus, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Pagination } from "../../shared/components/shared/Pagination";
@@ -67,7 +66,7 @@ export default function AdminStudentsPage() {
   const students = data?.data ?? [];
 
   return (
-    <Layout wide>
+    <>
       <div className="space-y-5">
         <PageHeader
           icon={<UserCheck size={18} />}
@@ -171,7 +170,7 @@ export default function AdminStudentsPage() {
           onCancel={() => setConfirmToggle(null)}
         />
       )}
-    </Layout>
+    </>
   );
 }
 

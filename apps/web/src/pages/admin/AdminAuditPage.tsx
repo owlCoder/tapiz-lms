@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { Pagination } from "../../shared/components/shared/Pagination";
 import { History } from "@tapizlabs/ui";
@@ -50,7 +49,6 @@ export default function AdminAuditPage() {
   const selectClass = "h-8 px-2 text-xs bg-ink-200 border border-border text-txt-2 rounded focus:outline-none";
 
   return (
-    <Layout wide>
       <div className="space-y-5">
         <PageHeader
           icon={<History size={18} />}
@@ -95,7 +93,6 @@ export default function AdminAuditPage() {
           onChange={setPage}
         />
       </div>
-    </Layout>
   );
 }
 

@@ -142,6 +142,13 @@
     "empty": "Istorija izmena nije dostupna.",
     "back": "Nazad"
   },
+  "whatsNew": {
+    "title": "Šta je novo",
+    "viewChangelogLink": "Pogledaj celu istoriju izmena",
+    "dismissButton": "Razumem",
+    "back": "Nazad",
+    "next": "Dalje"
+  },
   "maintenance": {
     "title": "Nadogradnja Tapiz sistema",
     "description": "Tapiz redovno dobija bezbednosne i funkcionalne nadogradnje. Povremeno je obim značajan pa je potrebno ponovo pokrenuti mikroservise.",

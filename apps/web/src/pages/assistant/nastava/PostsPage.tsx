@@ -1,7 +1,6 @@
 import { useState, useMemo } from "react";
 import { InfoBanner } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
-import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { AssistantPostList } from "../../../features/posts/components";
@@ -26,7 +25,6 @@ export default function PostsPage() {
   const selected = subjects.find(s => s.id === resolvedId) ?? null;
 
   return (
-    <Layout wide>
       <PlanGate feature="posts">
       <div className="flex flex-col gap-6 px-2 py-6 w-full">
         {isLoading ? (
@@ -58,7 +56,6 @@ export default function PostsPage() {
         {isLoading ? <SkeletonPostList /> : selected && <AssistantPostList subjectId={selected.id} />}
       </div>
       </PlanGate>
-    </Layout>
   );
 }
 

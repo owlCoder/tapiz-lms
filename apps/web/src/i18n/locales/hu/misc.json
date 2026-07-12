@@ -170,6 +170,13 @@
     "empty": "A változásnapló nem elérhető.",
     "back": "Vissza"
   },
+  "whatsNew": {
+    "title": "Újdonságok",
+    "viewChangelogLink": "Teljes változásnapló megtekintése",
+    "dismissButton": "Értem",
+    "back": "Vissza",
+    "next": "Következő"
+  },
   "maintenance": {
     "title": "Tapiz rendszerfrissítés",
     "description": "A Tapiz rendszeresen kap biztonsági és funkcionális frissítéseket. Időnként a frissítés terjedelme jelentős, és a mikroszolgáltatásokat újra kell indítani.",

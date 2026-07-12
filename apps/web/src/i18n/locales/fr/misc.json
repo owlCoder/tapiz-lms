@@ -170,6 +170,13 @@
     "empty": "Journal des modifications indisponible.",
     "back": "Retour"
   },
+  "whatsNew": {
+    "title": "Nouveautés",
+    "viewChangelogLink": "Voir le journal complet",
+    "dismissButton": "Compris",
+    "back": "Retour",
+    "next": "Suivant"
+  },
   "maintenance": {
     "title": "Mise à jour du système Tapiz",
     "description": "Tapiz reçoit régulièrement des mises à jour de sécurité et fonctionnelles. Parfois la portée est importante et les microservices doivent redémarrer.",

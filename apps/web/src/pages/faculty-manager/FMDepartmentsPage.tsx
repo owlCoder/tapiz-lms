@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Button } from "@tapizlabs/ui";
@@ -48,7 +47,7 @@ export default function FMDepartmentsPage() {
   const selectedChairObj = chairs.find((chair) => chair.id === actions.selectedChair);
 
   return (
-    <Layout wide>
+    <>
       <div className="space-y-5">
         <PageHeader
           icon={<Grid size={18} />}
@@ -203,7 +202,7 @@ export default function FMDepartmentsPage() {
         onConfirm={actions.handleDelete}
         onCancel={() => actions.setDeleteTarget(null)}
       />
-    </Layout>
+    </>
   );
 }
 

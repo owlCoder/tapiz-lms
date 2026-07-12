@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader, SidePanel, FormError, Button, ConfirmDialog, Faculty as FacultyIcon, Plus, Trash, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { adminService, InfoBanner, Field, adminInputClass as iS } from "../../features/admin";
@@ -93,7 +92,7 @@ export default function AdminFacultiesPage() {
   const saveError = createMutation.isError || editMutation.isError || licenseMutation.isError;
 
   return (
-    <Layout wide>
+    <>
       <div className="space-y-5">
         <PageHeader
           icon={<FacultyIcon size={18} />}
@@ -218,6 +217,6 @@ export default function AdminFacultiesPage() {
           onCancel={() => setDeleteTarget(null)}
         />
       )}
-    </Layout>
+    </>
   );
 }

@@ -5,10 +5,16 @@
   },
   "nav": {
     "account": "Nalog",
+    "appearance": "Izgled",
+    "language": "Jezik",
+    "guide": "Vodič",
     "about": "Info"
   },
   "sections": {
     "account": "Nalog",
+    "appearance": "Izgled",
+    "language": "Jezik",
+    "guide": "Vodič",
     "appInfo": "Informacije o aplikaciji"
   },
   "appearance": {

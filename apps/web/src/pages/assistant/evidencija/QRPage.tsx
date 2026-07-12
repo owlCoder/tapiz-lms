@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { useActiveSessions } from "../../../features/attendance";
 import { qk } from "../../../shared/queryKeys";
-import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { sessionService } from "../../../features/attendance";
@@ -89,7 +88,6 @@ export default function QRPage() {
   );
 
   return (
-    <Layout wide>
       <div className="mx-auto space-y-5">
         <PageHeader
           icon={<QrCode size={18} className="text-primary-300 mt-1" />}
@@ -195,7 +193,6 @@ export default function QRPage() {
           </div>
         )}
       </div>
-    </Layout>
   );
 }
 

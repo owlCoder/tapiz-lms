@@ -5,10 +5,16 @@
   },
   "nav": {
     "account": "Налог",
+    "appearance": "Изглед",
+    "language": "Језик",
+    "guide": "Водич",
     "about": "Инфо"
   },
   "sections": {
     "account": "Налог",
+    "appearance": "Изглед",
+    "language": "Језик",
+    "guide": "Водич",
     "appInfo": "Информације о апликацији"
   },
   "appearance": {

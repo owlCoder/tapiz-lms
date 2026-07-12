@@ -14,7 +14,7 @@ export function ReleaseCard({ release, index }: ReleaseCardProps) {
           index === 0 ? "bg-primary-300" : "bg-ink-400"
         }`}
       />
-      <div className="rounded-lg border border-border bg-ink-200">
+      <div className="rounded-lg border border-border bg-ink-200 overflow-hidden">
         <div className={`flex items-center justify-between px-5 py-4 gap-4 flex-wrap border-b border-border ${
           index === 0 ? "bg-primary-300/4" : "bg-ink-300"
         }`}

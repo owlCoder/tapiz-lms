@@ -1,4 +1,3 @@
-import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader, SidePanel, Button, FileText, Plus, Check, X } from "@tapizlabs/ui";
 import { InfoBanner } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
@@ -15,7 +14,7 @@ export default function AdminNewsPage() {
   const manager = useAdminNewsManager({ t, showToast });
 
   return (
-    <Layout wide>
+    <>
       <div className="space-y-5">
         <PageHeader
           title={t("news.pageTitle")}
@@ -83,7 +82,7 @@ export default function AdminNewsPage() {
           t={t}
         />
       </SidePanel>
-    </Layout>
+    </>
   );
 }
 

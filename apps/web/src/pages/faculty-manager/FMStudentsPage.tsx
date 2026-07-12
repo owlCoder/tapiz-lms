@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { ConfirmDialog } from "@tapizlabs/ui";
@@ -86,7 +85,7 @@ export default function FMStudentsPage() {
   ];
 
   return (
-    <Layout wide>
+    <>
       <div className="space-y-5">
         <PageHeader
           icon={<UserCheck size={18} />}
@@ -237,7 +236,7 @@ export default function FMStudentsPage() {
           onCancel={() => setConfirmDelete(null)}
         />
       )}
-    </Layout>
+    </>
   );
 }
 

@@ -1,7 +1,6 @@
 // pages/assistant/CalendarPage.tsx
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { SessionCalendar } from "../../../features/calendar";
 import { EmptyState } from "@tapizlabs/ui";
@@ -29,7 +28,6 @@ export default function CalendarPage() {
   });
 
   return (
-    <Layout wide>
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
           icon={<Calendar size={18} className="text-primary-300 mt-1" />}
@@ -53,7 +51,6 @@ export default function CalendarPage() {
           <SessionCalendar sessions={sessions} showAttendance={false} />
         )}
       </div>
-    </Layout>
   );
 }
 

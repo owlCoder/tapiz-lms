@@ -3,11 +3,19 @@ export interface ChangeEntry {
   key: string;
 }
 
+export interface ReleaseHighlight {
+  image: string;
+  titleKey: string;
+  descriptionKey: string;
+}
+
 export interface Release {
   version: string;
   date: string;
   tag: string;
   changes: ChangeEntry[];
+  highlights?: ReleaseHighlight[];
+  expiryDays?: number;
 }
 
 export interface BadgePaletteItem {

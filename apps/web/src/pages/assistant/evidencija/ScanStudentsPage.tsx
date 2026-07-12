@@ -6,7 +6,6 @@ import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { attendanceService, useSessions } from "../../../features/attendance";
 import { useMySubjects } from "../../../features/subjects";
-import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader, InfoBanner, Button, Skeleton, Check, X, Scan } from "@tapizlabs/ui";
 import { qk } from "../../../shared/queryKeys";
 import { useApiError } from "../../../shared/hooks/useApiError";
@@ -135,7 +134,6 @@ export default function ScanStudentsPage() {
   };
 
   return (
-    <Layout wide>
       <div className="mx-auto space-y-5">
         <PageHeader
           icon={<Scan size={18} className="text-primary-300 mt-1" />}
@@ -270,6 +268,5 @@ export default function ScanStudentsPage() {
           </div>
         </div>
       </div>
-    </Layout>
   );
 }

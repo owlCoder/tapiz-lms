@@ -1,7 +1,6 @@
 import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader, SidePanel, FormError, Button, Plus, UserCog, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import {
@@ -125,7 +124,7 @@ export default function AdminFacultyManagersPage() {
   });
 
   return (
-    <Layout wide>
+    <>
       <div className="space-y-5">
         <PageHeader
           icon={<UserCog size={18} />}
@@ -277,7 +276,7 @@ export default function AdminFacultyManagersPage() {
         onCopyPassword={handleCopyPassword}
         onCloseResetResult={() => setResetResult(null)}
       />
-    </Layout>
+    </>
   );
 }
 

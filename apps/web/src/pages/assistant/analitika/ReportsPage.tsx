@@ -1,5 +1,4 @@
 // Assistant page for periodic attendance reports across all subjects.
-import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { ReportsTab } from "../../../features/analytics";
 import { FileText } from "@tapizlabs/ui";
@@ -11,7 +10,6 @@ export default function ReportsPage() {
   const { t } = useNamespace('analytics');
 
   return (
-    <Layout wide>
       <PlanGate feature="analytics">
       <div className="space-y-5">
         <PageHeader
@@ -25,7 +23,6 @@ export default function ReportsPage() {
         <ReportsTab />
       </div>
       </PlanGate>
-    </Layout>
   );
 }
 

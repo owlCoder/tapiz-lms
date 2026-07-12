@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Book, Info, X, Plus } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
-import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader, Button } from "@tapizlabs/ui";
 import { SkeletonSubjectCard } from "../../../shared/components/ui/skeleton/CardSkeletons";
 import { SkeletonPageHeader } from "@tapizlabs/ui";
@@ -41,7 +40,7 @@ export default function SubjectsPage() {
   const atSubjectLimit = isStarter && controller.subjects.length >= FREE_PLAN_SUBJECT_LIMIT;
 
   return (
-    <Layout wide>
+    <>
       {showUpgradeDialog && <UpgradePlanDialog onClose={() => setShowUpgradeDialog(false)} />}
 
       {controller.confirmDeactivate && (
@@ -194,6 +193,6 @@ export default function SubjectsPage() {
           </>
         )}
       </div>
-    </Layout>
+    </>
   );
 }

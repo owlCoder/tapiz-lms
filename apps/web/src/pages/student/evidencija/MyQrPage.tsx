@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { attendanceService } from "../../../features/attendance";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
-import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader, InfoBanner, FormError, Skeleton, QrCode } from "@tapizlabs/ui";
 import { qk } from "../../../shared/queryKeys";
 import { buildQrDataUrl } from "../../../utils/qrDataUrl";
@@ -41,7 +40,6 @@ export default function MyQrPage() {
   const secondsLeft = expiresAt ? Math.max(0, Math.ceil((expiresAt - now) / 1000)) : null;
 
   return (
-    <Layout wide>
       <div className="space-y-5">
         <div className="animate-fade-in-up">
           <PageHeader
@@ -85,6 +83,5 @@ export default function MyQrPage() {
           {t("myQr.page.hint")}
         </p>
       </div>
-    </Layout>
   );
 }

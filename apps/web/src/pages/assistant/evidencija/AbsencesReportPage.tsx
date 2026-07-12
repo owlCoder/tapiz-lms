@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { InfoBanner } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
-import Layout from "../../../shared/components/layout/UILayout";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { PageHeader } from "@tapizlabs/ui";
 import { EmptyState } from "@tapizlabs/ui";
@@ -16,7 +15,6 @@ export default function AbsencesReportPage() {
   const [subject, setSubject]     = useState<Subject | null>(null);
 
   return (
-    <Layout wide>
       <PlanGate feature="absence_reports">
         <div className="space-y-6">
           <PageHeader
@@ -45,7 +43,6 @@ export default function AbsencesReportPage() {
           )}
         </div>
       </PlanGate>
-    </Layout>
   );
 }
 

@@ -140,10 +140,15 @@ html.dark .lp-page {
   z-index: 1;
 }
 
-/* ---------- buttons (flat, 4px radius; primary inverts on hover — GitLab slippers) ---------- */
+/* ---------- buttons (flat, 4px radius; primary inverts on hover — GitLab slippers) ----------
+   Scoped to the marketing landing page only (`.lp-page:not(.auth-page &)` isn't valid CSS, so
+   we scope positively via `body:not(.auth-page) .lp-page` instead) — the landing brand is
+   deliberately fixed regardless of skin (see CLAUDE.md), but auth pages (login/register/...)
+   must keep the skin-aware `btn-primary`/`btn-secondary` from the design system, same as the
+   rest of the app. Do not widen this selector back to plain `.lp-page`. */
 
-.lp-page .btn-primary,
-.lp-page .btn-secondary {
+.lp-page:not(.auth-page) .btn-primary,
+.lp-page:not(.auth-page) .btn-secondary {
   border-radius: var(--lp-radius-sm);
   font-family: var(--lp-font);
   font-weight: 700;
@@ -153,7 +158,7 @@ html.dark .lp-page {
   transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out !important;
 }
 
-.lp-page .btn-primary {
+.lp-page:not(.auth-page) .btn-primary {
   background: var(--lp-ink) !important;
   color: #ffffff !important;
   border: 1px solid var(--lp-ink) !important;
@@ -161,38 +166,38 @@ html.dark .lp-page {
 
 /* hover: lighten the ink instead of inverting to white — the full inversion
    read as a "flash" (white-on-white blink mid-transition) */
-.lp-page .btn-primary:hover {
+.lp-page:not(.auth-page) .btn-primary:hover {
   background: var(--lp-ink-3) !important;
   color: #ffffff !important;
   border-color: var(--lp-ink-3) !important;
 }
 
 /* dark theme: an ink button disappears on dark surfaces — invert to white */
-html.dark .lp-page .btn-primary {
+html.dark .lp-page:not(.auth-page) .btn-primary {
   background: #ffffff !important;
   color: var(--lp-ink) !important;
   border-color: #ffffff !important;
 }
 
-html.dark .lp-page .btn-primary:hover {
+html.dark .lp-page:not(.auth-page) .btn-primary:hover {
   background: #d1d0d3 !important;
   color: var(--lp-ink) !important;
   border-color: #d1d0d3 !important;
 }
 
-.lp-page .btn-secondary {
+.lp-page:not(.auth-page) .btn-secondary {
   background: var(--lp-surface) !important;
   color: var(--lp-text) !important;
   border: 1px solid var(--lp-border-hi) !important;
 }
 
-.lp-page .btn-secondary:hover {
+.lp-page:not(.auth-page) .btn-secondary:hover {
   background: var(--lp-surface-hi) !important;
   border-color: var(--lp-border-hi) !important;
 }
 
-.lp-page .btn-primary:active,
-.lp-page .btn-secondary:active {
+.lp-page:not(.auth-page) .btn-primary:active,
+.lp-page:not(.auth-page) .btn-secondary:active {
   opacity: 0.85;
 }
 

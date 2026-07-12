@@ -13,7 +13,6 @@ import {
 } from "../../../features/attendance";
 import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
 import { usePlan } from "../../../features/plan";
-import Layout from "../../../shared/components/layout/UILayout";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { PageHeader } from "@tapizlabs/ui";
 import { EmptyState, Skeleton } from "@tapizlabs/ui";
@@ -152,7 +151,7 @@ export default function AttendancesPage() {
   const clearFilters = () => { setSearch(""); setFilterDate(""); setFilterSessionNumber(null); setFilterSessionType(null); };
 
   return (
-    <Layout wide>
+    <>
       {showExportDialog && resolvedSubject && (
         <ExportAttendancePdfDialog
           sessions={sessions}
@@ -265,6 +264,6 @@ export default function AttendancesPage() {
           </>
         )}
       </div>
-    </Layout>
+    </>
   );
 }

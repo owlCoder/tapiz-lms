@@ -2,7 +2,6 @@
 import { useState, useMemo, useEffect } from "react";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { resolveTotalStudents } from "../../../utils/math";
-import Layout from "../../../shared/components/layout/UILayout";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { PageHeader } from "@tapizlabs/ui";
 import { usePdfActions, AnalyticsKpiRow, AnalyticsOverviewTab, PerformerTable, StudentStatsTable, type AnalyticsTab } from "../../../features/analytics";
@@ -128,7 +127,6 @@ export default function AnalyticsPage() {
   const absenceThreshold = selectedSubject?.absenceThreshold ?? 5;
 
   return (
-    <Layout wide>
       <PlanGate feature="analytics">
       <div className="space-y-5">
 
@@ -222,7 +220,6 @@ export default function AnalyticsPage() {
         {subjectId && loading && <SkeletonTable rows={8} cols={5} />}
       </div>
       </PlanGate>
-    </Layout>
   );
 }
 

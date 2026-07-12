@@ -1,7 +1,6 @@
 import { useState, useMemo } from "react";
 import { InfoBanner } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
-import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/page-skeletons";
@@ -38,7 +37,6 @@ export default function KnowledgePage() {
   const activeTabIndex = TABS.findIndex((tab) => tab.id === activeTab);
 
   return (
-    <Layout wide>
       <PlanGate feature="quizzes">
       <div className="flex flex-col gap-6 px-2 py-6 w-full">
         {isLoading ? (
@@ -93,7 +91,6 @@ export default function KnowledgePage() {
         )}
       </div>
       </PlanGate>
-    </Layout>
   );
 }
 
