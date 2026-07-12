@@ -1,6 +1,6 @@
 [
   {
-    "version": "1.120726-w",
+    "version": "1.120726.1-w",
     "date": "2026-07-12",
     "tag": "release",
     "expiryDays": 30,
@@ -8,6 +8,33 @@
       {
         "key": "v1_120726_versioning_scheme_update",
         "type": "improved"
+      }
+    ],
+    "highlights": [
+      {
+        "image": "/changelog/intro.svg",
+        "titleKey": "whats_new_intro_title",
+        "descriptionKey": "whats_new_intro_description"
+      },
+      {
+        "image": "/changelog/1.110726-new-design.svg",
+        "titleKey": "v1_110726w_highlight_design_title",
+        "descriptionKey": "v1_110726w_highlight_design_description"
+      },
+      {
+        "image": "/changelog/1.110726-themes.svg",
+        "titleKey": "v1_110726w_highlight_themes_title",
+        "descriptionKey": "v1_110726w_highlight_themes_description"
+      },
+      {
+        "image": "/changelog/1.110726-bugfixes.svg",
+        "titleKey": "v1_110726w_highlight_bugfixes_title",
+        "descriptionKey": "v1_110726w_highlight_bugfixes_description"
+      },
+      {
+        "image": "/changelog/1.110726-mail.svg",
+        "titleKey": "v1_110726w_highlight_mail_title",
+        "descriptionKey": "v1_110726w_highlight_mail_description"
       }
     ]
   },
