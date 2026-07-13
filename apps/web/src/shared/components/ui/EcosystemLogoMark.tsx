@@ -97,7 +97,7 @@ export function EcosystemLogoMark({
   const glyph = GLYPHS[variant];
   const ink = tone === "mono" ? "currentColor" : INK;
   const accent = tone === "mono" ? "currentColor" : glyph.accent;
-  const halo = tone === "solid" ? TILE_BG : `var(${haloVar})`;
+  const halo = tone === "solid" ? TILE_BG : tone === "mono" ? "none" : `var(${haloVar})`;
 
   return (
     <svg
@@ -115,7 +115,9 @@ export function EcosystemLogoMark({
         </>
       )}
       <path d={glyph.barPath} stroke={ink} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      <path d={glyph.accentPath} stroke={halo} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      {tone !== "mono" && (
+        <path d={glyph.accentPath} stroke={halo} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      )}
       <path d={glyph.accentPath} stroke={accent} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" fill="none" />
     </svg>
   );

@@ -46,11 +46,10 @@ export function WhatsNewModal({ forceOpen = false, onForceOpenHandled }: WhatsNe
   return (
     <BaseModal
       isOpen={isOpen}
-      onClose={handleDismiss}
+      onClose={!highlight || isLastSlide ? handleDismiss : () => {}}
       title={t("misc:whatsNew.title")}
       icon={<Megaphone size={18} />}
       size="lg"
-      xShown
     >
       {highlight ? (
         <div className="flex flex-col gap-4">

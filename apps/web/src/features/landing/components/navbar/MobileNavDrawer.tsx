@@ -1,7 +1,6 @@
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Link } from "react-router-dom";
-import { ArrowRight, ChevronDown, Menu, X } from "@tapizlabs/ui";
+import { ChevronDown, Menu, X } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useEcosystemProducts } from "../../hooks/useEcosystemProducts";
 import { LandingButton } from "../primitives/LandingButton";
@@ -153,9 +152,9 @@ export function MobileNavDrawer({ items }: { items: FlatItem[] }) {
 
             <div className="lp-mobile-drawer-actions">
               {!isAuthenticated && (
-                <Link to="/login" onClick={close} className="lp-login-link gap-2">
-                  {t("navbar.login")}<ArrowRight size={15} />
-                </Link>
+                <LandingButton href="/login" variant="secondary" className="lp-full-button" onClick={close}>
+                  {t("navbar.login")}
+                </LandingButton>
               )}
               <LandingButton href={authTarget.primaryHref} className="lp-full-button">{authTarget.primaryLabel}</LandingButton>
             </div>
