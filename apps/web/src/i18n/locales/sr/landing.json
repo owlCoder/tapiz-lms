@@ -101,6 +101,8 @@
     "headline": "Planovi koji skaliraju sa institucijom.",
     "description": "Počnite sa jednim predmetom, proširite na tim, pa uvedite Tapiz kao centralni sistem za ceo fakultet bez promene radnog toka.",
     "footer": "Svi planovi uključuju SSL enkripciju, automatske backup-ove i prioritetne sigurnosne nadogradnje.",
+    "storageFeature": "{{amount}} prostora za fajlove po fakultetu",
+    "storageFeatureUnlimited": "Prilagođena kvota prostora za fajlove, po dogovoru",
     "plans": {
       "starter": {
         "name": "Starter",

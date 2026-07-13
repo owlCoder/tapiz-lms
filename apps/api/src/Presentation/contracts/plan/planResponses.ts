@@ -8,6 +8,7 @@ export const planCatalogResultSchema = z.object({
     z.string(),
     z.object({
       maxSubjects: z.number().int().nullable(),
+      maxStorageBytes: z.number().int().nullable(),
       features: z.array(z.string()),
     }),
   ),

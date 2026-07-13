@@ -32,6 +32,7 @@ import kotlinx.serialization.Contextual
  * 
  *
  * @param maxSubjects 
+ * @param maxStorageBytes 
  * @param features 
  */
 @Serializable
@@ -40,6 +41,9 @@ data class PlanCatalog200ResponseLimitsValue (
 
     @SerialName(value = "maxSubjects")
     val maxSubjects: kotlin.Int?,
+
+    @SerialName(value = "maxStorageBytes")
+    val maxStorageBytes: kotlin.Int?,
 
     @SerialName(value = "features")
     val features: kotlin.collections.List<kotlin.String>

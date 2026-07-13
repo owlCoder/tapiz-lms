@@ -42,6 +42,8 @@ import type { SubjectGetAssistants200ResponseInner } from '../model';
 // @ts-ignore
 import type { SubjectGetAvailableStudents200Response } from '../model';
 // @ts-ignore
+import type { SubjectGetStorageUsage200Response } from '../model';
+// @ts-ignore
 import type { SubjectGetStudents200ResponseInner } from '../model';
 // @ts-ignore
 import type { SubjectGetStudentsPaged200Response } from '../model';
@@ -530,6 +532,43 @@ export const SubjectsApiAxiosParamCreator = function (configuration?: Configurat
          */
         subjectGetMyInactive: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/subjects/my/inactive`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        subjectGetStorageUsage: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('subjectGetStorageUsage', 'id', id)
+            const localVarPath = `/subjects/{id}/storage-usage`
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1065,6 +1104,18 @@ export const SubjectsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        async subjectGetStorageUsage(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SubjectGetStorageUsage200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.subjectGetStorageUsage(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SubjectsApi.subjectGetStorageUsage']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         async subjectGetStudents(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<SubjectGetStudents200ResponseInner>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.subjectGetStudents(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
@@ -1298,6 +1349,15 @@ export const SubjectsApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        subjectGetStorageUsage(id: number, options?: RawAxiosRequestConfig): AxiosPromise<SubjectGetStorageUsage200Response> {
+            return localVarFp.subjectGetStorageUsage(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         subjectGetStudents(id: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<SubjectGetStudents200ResponseInner>> {
             return localVarFp.subjectGetStudents(id, options).then((request) => request(axios, basePath));
         },
@@ -1485,6 +1545,14 @@ export interface SubjectsApiInterface {
      * @throws {RequiredError}
      */
     subjectGetMyInactive(options?: RawAxiosRequestConfig): AxiosPromise<Array<SubjectGetAll200ResponseInner>>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    subjectGetStorageUsage(id: number, options?: RawAxiosRequestConfig): AxiosPromise<SubjectGetStorageUsage200Response>;
 
     /**
      * 
@@ -1695,6 +1763,16 @@ export class SubjectsApi extends BaseAPI implements SubjectsApiInterface {
      */
     public subjectGetMyInactive(options?: RawAxiosRequestConfig) {
         return SubjectsApiFp(this.configuration).subjectGetMyInactive(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public subjectGetStorageUsage(id: number, options?: RawAxiosRequestConfig) {
+        return SubjectsApiFp(this.configuration).subjectGetStorageUsage(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

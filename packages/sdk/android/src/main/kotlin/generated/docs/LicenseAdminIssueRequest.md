@@ -8,6 +8,7 @@
 | **durationDays** | **kotlin.Int** |  |  [optional] |
 | **expiresAt** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) |  |  [optional] |
 | **maxSubjects** | **kotlin.Int** |  |  [optional] |
+| **maxStorageBytes** | **kotlin.Int** |  |  [optional] |
 | **issuedToEmail** | **kotlin.String** |  |  [optional] |
 | **notes** | **kotlin.String** |  |  [optional] |
 | **discountNote** | **kotlin.String** |  |  [optional] |

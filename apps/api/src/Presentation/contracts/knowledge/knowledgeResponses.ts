@@ -269,6 +269,7 @@ export const practicalActivitySummarySchema = z.object({
 export const practicalActivitySummaryListSchema = z.array(practicalActivitySummarySchema);
 
 export const practicalActivityDetailSchema = practicalActivitySummarySchema.extend({
+  subject_id: z.int(),
   description: z.string(),
   allowedMimeTypes: z.array(z.string()),
   scoreColumnId: z.int().nullable(),

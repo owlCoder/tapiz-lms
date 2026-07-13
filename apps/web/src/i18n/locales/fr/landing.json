@@ -101,6 +101,8 @@
     "headline": "Des plans qui évoluent avec l’institution.",
     "description": "Commencez avec un cours, étendez à une équipe, puis introduisez Tapiz comme système central pour toute la faculté sans changer le flux de travail.",
     "footer": "Tous les forfaits incluent le chiffrement SSL, les sauvegardes automatiques et les mises à jour de sécurité prioritaires.",
+    "storageFeature": "{{amount}} de stockage de fichiers par faculté",
+    "storageFeatureUnlimited": "Quota de stockage personnalisé, sur devis",
     "plans": {
       "starter": {
         "name": "Starter",

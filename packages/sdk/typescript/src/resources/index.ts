@@ -23,6 +23,7 @@ import { postService } from "./posts";
 import { reportService } from "./reports";
 import { excelService, scoreSheetService, sheetVersionService } from "./score-sheets";
 import { settingsService } from "./settings";
+import { storageService } from "./storage";
 import { studentService } from "./students";
 import { subjectService } from "./subjects";
 import { todoService } from "./todos";
@@ -51,6 +52,7 @@ export * from "./plan";
 export * from "./posts";
 export * from "./reports";
 export * from "./score-sheets";
+export * from "./storage";
 export * from "./students";
 export * from "./subjects";
 export * from "./todos";
@@ -87,6 +89,7 @@ export const resources = {
   scoreSheets: scoreSheetService,
   scoreSheetVersions: sheetVersionService,
   settings: settingsService,
+  storage: storageService,
   students: studentService,
   subjects: subjectService,
   todos: todoService,

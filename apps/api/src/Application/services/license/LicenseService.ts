@@ -1,13 +1,16 @@
 import type { ILicenseRepository } from "../../../Domain/repositories/license/ILicenseRepository";
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
+import type { IPlanDefinitionRepository } from "../../../Domain/repositories/plan/IPlanDefinitionRepository";
 import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
 import type { ILicenseService } from "../../../Domain/services/license/ILicenseService";
 import type { License, LicenseBoundType, EffectiveLicenseSnapshot } from "../../../Domain/models/License";
 import type { IssueLicenseDto, ActivateLicenseDto, AdminActivateLicenseDto, ExtendLicenseDto, RevokeLicenseDto, LicenseListQueryDto, LicenseActionResultDto, SendLicenseDto } from "../../../Domain/dto/license/licenseDtos";
+import type { ILogger } from "../../../Domain/ports/ILogger";
 import { Ok, ErrCode, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { LicenseMailClient } from "./LicenseMailClient";
+import type { HttpStorageAdminClient } from "../../../Infrastructure/storage/HttpStorageAdminClient";
 import { LicenseAuditLogger } from "./LicenseAuditLogger";
 import { LicenseIssuanceService } from "./LicenseIssuanceService";
 import { LicenseLifecycleService } from "./LicenseLifecycleService";
@@ -23,11 +26,14 @@ export class LicenseService implements ILicenseService {
     private readonly licenseRepo: ILicenseRepository,
     facultyRepo: IFacultyRepository,
     universityRepo: IUniversityRepository,
+    planDefinitionRepo: IPlanDefinitionRepository,
+    storageAdminClient: HttpStorageAdminClient,
+    logger: ILogger,
     mailClient?: LicenseMailClient,
     auditService?: IAuditService,
   ) {
     this.auditLogger = new LicenseAuditLogger(auditService);
-    this.snapshotService = new LicenseSnapshotService(licenseRepo, facultyRepo, universityRepo);
+    this.snapshotService = new LicenseSnapshotService(licenseRepo, facultyRepo, universityRepo, planDefinitionRepo, storageAdminClient, logger);
     this.issuanceService = new LicenseIssuanceService(licenseRepo, this.auditLogger, mailClient);
     this.lifecycleService = new LicenseLifecycleService(
       licenseRepo,

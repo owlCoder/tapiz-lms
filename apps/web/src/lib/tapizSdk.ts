@@ -6,6 +6,7 @@ export const tapiz = createTapizSdk({
     restApi: env.restApiUrl,
     excelApi: env.excelApiUrl,
     pdfApi: env.pdfApiUrl,
+    storageApi: env.storageApiUrl,
     prodUrl: env.prodUrl,
   },
   runtime: {

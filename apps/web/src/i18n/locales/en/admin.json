@@ -349,6 +349,9 @@
       "emailPlaceholder": "recipient@institution.edu",
       "discountNote": "Discount / note",
       "discountPlaceholder": "e.g. partner-50, demo, upgrade",
+      "maxSubjects": "Max subjects",
+      "maxStorage": "Max storage (MB)",
+      "unlimited": "Unlimited",
       "isTrial": "Trial license",
       "sendEmail": "Send by email"
     },
@@ -610,6 +613,7 @@
       "label": "Display label",
       "features": "Features",
       "maxSubjects": "Max subjects",
+      "maxStorage": "Max storage",
       "actions": "Actions"
     },
     "unlimited": "Unlimited",
@@ -617,6 +621,7 @@
     "featureSection": "Included Features",
     "labelField": "Plan label (display)",
     "maxSubjectsField": "Max subjects (empty = unlimited)",
+    "maxStorageField": "Max storage in MB (empty = unlimited)",
     "save": "Save",
     "cancel": "Cancel",
     "loading": "Loading...",

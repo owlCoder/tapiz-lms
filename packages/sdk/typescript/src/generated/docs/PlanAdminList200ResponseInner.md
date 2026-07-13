@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **label** | **string** |  | [default to undefined]
 **features** | **Array&lt;string&gt;** |  | [default to undefined]
 **maxSubjects** | **number** |  | [default to undefined]
+**maxStorageBytes** | **number** |  | [default to undefined]
 **sortOrder** | **number** |  | [default to undefined]
 
 ## Example
@@ -23,6 +24,7 @@ const instance: PlanAdminList200ResponseInner = {
     label,
     features,
     maxSubjects,
+    maxStorageBytes,
     sortOrder,
 };
 ```

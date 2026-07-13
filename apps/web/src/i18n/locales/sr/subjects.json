@@ -354,6 +354,11 @@
     "toastRemoveError": "Greška pri uklanjanju",
     "toastRemoved": "Saradnik uklonjen"
   },
+  "storageUsage": {
+    "usedUnlimited": "{{used}} iskorišćeno",
+    "usedOfLimit": "{{used}} / {{limit}} · {{pct}}%",
+    "retentionNotice": "Fajlovi se čuvaju najduže 12 meseci (ciklus akademske godine) i nakon toga se trajno brišu. Brisanje fajla je odmah trajno — ne postoji korpa za otpad niti mogućnost povraćaja."
+  },
   "materialsPage": {
     "title": "Materijali",
     "subtitle": "Nastavni materijali i fajlovi organizovani po predmetima",

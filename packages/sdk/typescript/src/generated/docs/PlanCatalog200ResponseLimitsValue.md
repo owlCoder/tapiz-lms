@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **maxSubjects** | **number** |  | [default to undefined]
+**maxStorageBytes** | **number** |  | [default to undefined]
 **features** | **Array&lt;string&gt;** |  | [default to undefined]
 
 ## Example
@@ -15,6 +16,7 @@ import { PlanCatalog200ResponseLimitsValue } from '@tapizlabs/sdk-generated-ts';
 
 const instance: PlanCatalog200ResponseLimitsValue = {
     maxSubjects,
+    maxStorageBytes,
     features,
 };
 ```

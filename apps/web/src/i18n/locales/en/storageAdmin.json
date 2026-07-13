@@ -1,0 +1,156 @@
+{
+  "shared": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "remove": "Remove"
+  },
+  "quotas": {
+    "title": "Storage Quotas",
+    "subtitle": "{{count}} quota overrides",
+    "info": "Set a hard storage limit per scope (faculty, subject, or user). A scope without an explicit limit inherits its parent's quota.",
+    "listSection": "Quota overrides",
+    "scopeFilterPlaceholder": "Filter by scope prefix…",
+    "empty": "No quota overrides set.",
+    "actions": {
+      "add": "Set quota"
+    },
+    "columns": {
+      "scope": "Scope",
+      "usage": "Usage",
+      "softThreshold": "Warning at",
+      "setBy": "Set by"
+    },
+    "editTitle": "Set quota",
+    "form": {
+      "limitGb": "Limit (GB)",
+      "limitGbPlaceholder": "e.g. 20",
+      "softThreshold": "Warning threshold (%)"
+    },
+    "confirm": {
+      "removeTitle": "Remove quota for \"{{scope}}\"?",
+      "removeDesc": "This scope will inherit its parent's quota instead."
+    },
+    "toastSaved": "Quota saved.",
+    "toastSaveError": "Failed to save quota.",
+    "toastRemoved": "Quota removed.",
+    "toastRemoveError": "Failed to remove quota."
+  },
+  "fileTypes": {
+    "title": "File Type Policies",
+    "subtitle": "{{count}} policies",
+    "info": "The global allowlist applies everywhere unless a scope defines its own override (e.g. a technical faculty allowing .zip and .py).",
+    "listSection": "Policies",
+    "globalLabel": "Global default",
+    "empty": "No file type policies found.",
+    "actions": {
+      "addOverride": "Add override"
+    },
+    "columns": {
+      "scope": "Scope",
+      "extensions": "Allowed extensions",
+      "setBy": "Set by"
+    },
+    "editGlobalTitle": "Edit global policy",
+    "editOverrideTitle": "Edit scope override",
+    "form": {
+      "scope": "Scope prefix",
+      "scopePlaceholder": "e.g. lms/faculty:42",
+      "extensions": "Allowed extensions",
+      "extensionsPlaceholder": "pdf, docx, pptx, xlsx, zip",
+      "mimeTypes": "Allowed MIME types",
+      "mimeTypesPlaceholder": "application/pdf, image/png"
+    },
+    "confirm": {
+      "removeTitle": "Remove override for \"{{scope}}\"?",
+      "removeDesc": "This scope will fall back to the global policy."
+    },
+    "toastSaved": "Policy saved.",
+    "toastSaveError": "Failed to save policy.",
+    "toastRemoved": "Override removed.",
+    "toastRemoveError": "Failed to remove override."
+  },
+  "statistics": {
+    "title": "Storage Statistics",
+    "subtitle": "Usage overview across the storage service",
+    "purgeNote": "Deleted files are permanently purged 12 months after soft-delete.",
+    "overviewSection": "Overview",
+    "topScopesSection": "Top scopes by usage",
+    "trendSection": "Daily trend",
+    "empty": "No data available.",
+    "kpi": {
+      "totalFiles": "Total files",
+      "totalBytes": "Total storage used",
+      "totalObjects": "Physical objects",
+      "totalObjectsSub": "After deduplication",
+      "dedupRatio": "Dedup ratio",
+      "dedupRatioSub": "Files per physical object"
+    },
+    "columns": {
+      "scope": "Scope",
+      "usedBytes": "Used",
+      "fileCount": "Files",
+      "date": "Date",
+      "bytesAdded": "Bytes added",
+      "filesAdded": "Files added"
+    }
+  },
+  "audit": {
+    "title": "Storage Audit Log",
+    "subtitle": "Every quota, policy, and file mutation is recorded here.",
+    "retentionNote": "Audit history is kept for 30 days, after which entries are deleted.",
+    "empty": "No audit records found.",
+    "columns": {
+      "time": "Time",
+      "action": "Action",
+      "actor": "Actor",
+      "scope": "Scope",
+      "fileId": "File"
+    },
+    "filter": {
+      "scopePlaceholder": "Scope…",
+      "actorPlaceholder": "Actor…",
+      "actionPlaceholder": "Action…"
+    },
+    "pagination": {
+      "prev": "Previous",
+      "next": "Next"
+    }
+  },
+  "provider": {
+    "title": "Provider Usage",
+    "subtitle": "Global account caps for the current storage provider ({{period}})",
+    "overviewSection": "Overview",
+    "breakdownSection": "Usage by faculty",
+    "breakdownEmpty": "No usage recorded yet.",
+    "noLimit": "no limit",
+    "thresholdNote": "New uploads/downloads are blocked once any metric reaches {{pct}}% of its limit.",
+    "actions": {
+      "editLimits": "Edit limits"
+    },
+    "metrics": {
+      "storage": "Storage",
+      "classAOps": "Class A operations (writes)",
+      "classBOps": "Class B operations (reads)"
+    },
+    "columns": {
+      "scope": "Scope",
+      "usedBytes": "Used",
+      "fileCount": "Files",
+      "pctOfTotal": "% of total"
+    },
+    "editTitle": "Edit provider limits",
+    "form": {
+      "storageGb": "Storage limit (GB)",
+      "storageGbPlaceholder": "e.g. 10",
+      "classAOpsLimit": "Class A ops limit (writes/mo)",
+      "classAOpsLimitPlaceholder": "e.g. 1000000",
+      "classBOpsLimit": "Class B ops limit (reads/mo)",
+      "classBOpsLimitPlaceholder": "e.g. 10000000",
+      "softThreshold": "Block threshold (%)",
+      "softThresholdHint": "Default 90% — new operations return 503 once usage reaches this share of any limit."
+    },
+    "toastSaved": "Provider limits saved.",
+    "toastSaveError": "Failed to save provider limits."
+  }
+}

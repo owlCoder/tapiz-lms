@@ -10,7 +10,8 @@ import type { CreateSubjectDto } from "../../../Domain/dto/subject/CreateSubject
 import type { StudentAvailabilityFiltersDto } from "../../../Domain/dto/subject/StudentAvailabilityFiltersDto";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Student } from "../../../Domain/models/Student";
-import type { PlanType } from "../../../Domain/types";
+import type { PlanType, UserRole } from "../../../Domain/types";
+import type { SubjectStorageUsageDto } from "../../../Domain/dto/subject/SubjectStorageUsageDto";
 
 export class SubjectService implements ISubjectService {
   constructor(
@@ -33,6 +34,7 @@ export class SubjectService implements ISubjectService {
   getSubjectAssistants(assistantId: number, subjectId: number): Promise<Result<SubjectAssistantDto[]>> { return this.assistantSvc.getSubjectAssistants(assistantId, subjectId); }
   addAssistant(ownerId: number, subjectId: number, assistantId: number): Promise<Result<void>> { return this.assistantSvc.addAssistant(ownerId, subjectId, assistantId); }
   removeAssistant(ownerId: number, subjectId: number, targetAssistantId: number): Promise<Result<void>> { return this.assistantSvc.removeAssistant(ownerId, subjectId, targetAssistantId); }
+  getStorageUsage(requesterId: number, requesterRole: UserRole, subjectId: number): Promise<Result<SubjectStorageUsageDto>> { return this.assistantSvc.getStorageUsage(requesterId, requesterRole, subjectId); }
 
   getStudentSubjects(studentId: number): Promise<Result<Subject[]>> { return this.enrollmentSvc.getStudentSubjects(studentId); }
   getSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>> { return this.enrollmentSvc.getSubjectStudents(subjectId); }

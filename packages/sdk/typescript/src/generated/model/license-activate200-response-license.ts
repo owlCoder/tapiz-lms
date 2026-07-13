@@ -20,6 +20,7 @@ export interface LicenseActivate200ResponseLicense {
     'plan': LicenseActivate200ResponseLicensePlanEnum;
     'status': LicenseActivate200ResponseLicenseStatusEnum;
     'maxSubjects': number | null;
+    'maxStorageBytes': number | null;
     'boundType': LicenseActivate200ResponseLicenseBoundTypeEnum | null;
     'boundId': number | null;
     'boundName': string | null;

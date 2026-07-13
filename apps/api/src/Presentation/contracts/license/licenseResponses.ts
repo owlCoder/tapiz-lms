@@ -36,6 +36,7 @@ const licenseSchema = z.object({
   plan: planTypeSchema,
   status: licenseStatusSchema,
   maxSubjects: z.int().nullable(),
+  maxStorageBytes: z.int().nullable(),
   boundType: z.enum(["faculty", "university"]).nullable(),
   boundId: z.int().nullable(),
   boundName: z.string().nullable(),

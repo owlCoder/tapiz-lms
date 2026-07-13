@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **label** | **string** |  | [default to undefined]
 **features** | **Array&lt;string&gt;** |  | [default to undefined]
 **maxSubjects** | **number** |  | [optional] [default to undefined]
+**maxStorageBytes** | **number** |  | [optional] [default to undefined]
 **sortOrder** | **number** |  | [optional] [default to undefined]
 
 ## Example
@@ -21,6 +22,7 @@ const instance: PlanAdminCreateRequest = {
     label,
     features,
     maxSubjects,
+    maxStorageBytes,
     sortOrder,
 };
 ```

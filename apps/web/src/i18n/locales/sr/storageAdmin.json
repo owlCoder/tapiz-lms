@@ -1,0 +1,156 @@
+{
+  "shared": {
+    "save": "Sačuvaj",
+    "cancel": "Otkaži",
+    "edit": "Izmeni",
+    "remove": "Ukloni"
+  },
+  "quotas": {
+    "title": "Kvote skladišta",
+    "subtitle": "{{count}} override kvota",
+    "info": "Postavite tvrdi limit skladišta po scope-u (fakultet, predmet ili korisnik). Scope bez eksplicitnog limita nasleđuje kvotu roditelja.",
+    "listSection": "Override kvote",
+    "scopeFilterPlaceholder": "Filtriraj po scope prefiksu…",
+    "empty": "Nema postavljenih override kvota.",
+    "actions": {
+      "add": "Postavi kvotu"
+    },
+    "columns": {
+      "scope": "Scope",
+      "usage": "Potrošnja",
+      "softThreshold": "Upozorenje na",
+      "setBy": "Postavio"
+    },
+    "editTitle": "Postavi kvotu",
+    "form": {
+      "limitGb": "Limit (GB)",
+      "limitGbPlaceholder": "npr. 20",
+      "softThreshold": "Prag upozorenja (%)"
+    },
+    "confirm": {
+      "removeTitle": "Ukloniti kvotu za \"{{scope}}\"?",
+      "removeDesc": "Ovaj scope će umesto toga nasleđivati kvotu roditelja."
+    },
+    "toastSaved": "Kvota sačuvana.",
+    "toastSaveError": "Čuvanje kvote nije uspelo.",
+    "toastRemoved": "Kvota uklonjena.",
+    "toastRemoveError": "Uklanjanje kvote nije uspelo."
+  },
+  "fileTypes": {
+    "title": "Polise tipova fajlova",
+    "subtitle": "{{count}} polisa",
+    "info": "Globalna allowlist važi svuda osim ako scope definiše sopstveni override (npr. tehnički fakultet dozvoljava .zip i .py).",
+    "listSection": "Polise",
+    "globalLabel": "Globalni default",
+    "empty": "Nema definisanih polisa tipova fajlova.",
+    "actions": {
+      "addOverride": "Dodaj override"
+    },
+    "columns": {
+      "scope": "Scope",
+      "extensions": "Dozvoljene ekstenzije",
+      "setBy": "Postavio"
+    },
+    "editGlobalTitle": "Izmeni globalnu polisu",
+    "editOverrideTitle": "Izmeni override za scope",
+    "form": {
+      "scope": "Scope prefiks",
+      "scopePlaceholder": "npr. lms/faculty:42",
+      "extensions": "Dozvoljene ekstenzije",
+      "extensionsPlaceholder": "pdf, docx, pptx, xlsx, zip",
+      "mimeTypes": "Dozvoljeni MIME tipovi",
+      "mimeTypesPlaceholder": "application/pdf, image/png"
+    },
+    "confirm": {
+      "removeTitle": "Ukloniti override za \"{{scope}}\"?",
+      "removeDesc": "Ovaj scope će se vratiti na globalnu polisu."
+    },
+    "toastSaved": "Polisa sačuvana.",
+    "toastSaveError": "Čuvanje polise nije uspelo.",
+    "toastRemoved": "Override uklonjen.",
+    "toastRemoveError": "Uklanjanje override-a nije uspelo."
+  },
+  "statistics": {
+    "title": "Statistika skladišta",
+    "subtitle": "Pregled potrošnje na nivou storage servisa",
+    "purgeNote": "Obrisani fajlovi se trajno brišu 12 meseci nakon soft-delete-a.",
+    "overviewSection": "Pregled",
+    "topScopesSection": "Najveći scope-ovi po potrošnji",
+    "trendSection": "Dnevni trend",
+    "empty": "Nema dostupnih podataka.",
+    "kpi": {
+      "totalFiles": "Ukupno fajlova",
+      "totalBytes": "Ukupno zauzeto",
+      "totalObjects": "Fizičkih objekata",
+      "totalObjectsSub": "Nakon dedup-a",
+      "dedupRatio": "Dedup odnos",
+      "dedupRatioSub": "Fajlova po fizičkom objektu"
+    },
+    "columns": {
+      "scope": "Scope",
+      "usedBytes": "Zauzeto",
+      "fileCount": "Fajlova",
+      "date": "Datum",
+      "bytesAdded": "Dodato bajtova",
+      "filesAdded": "Dodato fajlova"
+    }
+  },
+  "audit": {
+    "title": "Audit log skladišta",
+    "subtitle": "Svaka izmena kvote, polise i fajla se ovde beleži.",
+    "retentionNote": "Istorijat audita se čuva 30 dana, nakon čega se zapisi brišu.",
+    "empty": "Nema audit zapisa.",
+    "columns": {
+      "time": "Vreme",
+      "action": "Akcija",
+      "actor": "Izvršilac",
+      "scope": "Scope",
+      "fileId": "Fajl"
+    },
+    "filter": {
+      "scopePlaceholder": "Scope…",
+      "actorPlaceholder": "Izvršilac…",
+      "actionPlaceholder": "Akcija…"
+    },
+    "pagination": {
+      "prev": "Prethodna",
+      "next": "Sledeća"
+    }
+  },
+  "provider": {
+    "title": "Iskorišćenost provajdera",
+    "subtitle": "Globalni limiti naloga za trenutni storage provajder ({{period}})",
+    "overviewSection": "Pregled",
+    "breakdownSection": "Potrošnja po fakultetu",
+    "breakdownEmpty": "Još uvek nema zabeležene potrošnje.",
+    "noLimit": "bez limita",
+    "thresholdNote": "Novi upload/download se blokira čim bilo koja metrika dostigne {{pct}}% svog limita.",
+    "actions": {
+      "editLimits": "Izmeni limite"
+    },
+    "metrics": {
+      "storage": "Skladište",
+      "classAOps": "Class A operacije (upisi)",
+      "classBOps": "Class B operacije (čitanja)"
+    },
+    "columns": {
+      "scope": "Scope",
+      "usedBytes": "Zauzeto",
+      "fileCount": "Fajlova",
+      "pctOfTotal": "% od ukupnog"
+    },
+    "editTitle": "Izmeni limite provajdera",
+    "form": {
+      "storageGb": "Limit skladišta (GB)",
+      "storageGbPlaceholder": "npr. 10",
+      "classAOpsLimit": "Limit Class A op. (upisi/mes)",
+      "classAOpsLimitPlaceholder": "npr. 1000000",
+      "classBOpsLimit": "Limit Class B op. (čitanja/mes)",
+      "classBOpsLimitPlaceholder": "npr. 10000000",
+      "softThreshold": "Prag blokade (%)",
+      "softThresholdHint": "Default 90% — nove operacije vraćaju 503 čim potrošnja dostigne ovaj procenat bilo kog limita."
+    },
+    "toastSaved": "Limiti provajdera sačuvani.",
+    "toastSaveError": "Čuvanje limita provajdera nije uspelo."
+  }
+}

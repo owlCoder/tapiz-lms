@@ -4505,6 +4505,12 @@
                             "minimum": -9007199254740991,
                             "maximum": 9007199254740991
                           },
+                          "maxStorageBytes": {
+                            "nullable": true,
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
                           "features": {
                             "type": "array",
                             "items": {
@@ -4514,6 +4520,7 @@
                         },
                         "required": [
                           "maxSubjects",
+                          "maxStorageBytes",
                           "features"
                         ],
                         "additionalProperties": false
@@ -37740,6 +37747,12 @@
                         "minimum": -9007199254740991,
                         "maximum": 9007199254740991
                       },
+                      "maxStorageBytes": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
                       "boundType": {
                         "nullable": true,
                         "type": "string",
@@ -37823,6 +37836,7 @@
                       "plan",
                       "status",
                       "maxSubjects",
+                      "maxStorageBytes",
                       "boundType",
                       "boundId",
                       "boundName",
@@ -38041,6 +38055,13 @@
                     "exclusiveMinimum": true,
                     "maximum": 9007199254740991
                   },
+                  "maxStorageBytes": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 9007199254740991
+                  },
                   "issuedToEmail": {
                     "nullable": true,
                     "type": "string",
@@ -38129,6 +38150,12 @@
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
                         },
+                        "maxStorageBytes": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
                         "boundType": {
                           "nullable": true,
                           "type": "string",
@@ -38212,6 +38239,7 @@
                         "plan",
                         "status",
                         "maxSubjects",
+                        "maxStorageBytes",
                         "boundType",
                         "boundId",
                         "boundName",
@@ -38485,6 +38513,12 @@
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
                         },
+                        "maxStorageBytes": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
                         "boundType": {
                           "nullable": true,
                           "type": "string",
@@ -38568,6 +38602,7 @@
                         "plan",
                         "status",
                         "maxSubjects",
+                        "maxStorageBytes",
                         "boundType",
                         "boundId",
                         "boundName",
@@ -38850,6 +38885,12 @@
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991
                     },
+                    "maxStorageBytes": {
+                      "nullable": true,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "boundType": {
                       "nullable": true,
                       "type": "string",
@@ -38933,6 +38974,7 @@
                     "plan",
                     "status",
                     "maxSubjects",
+                    "maxStorageBytes",
                     "boundType",
                     "boundId",
                     "boundName",
@@ -39227,6 +39269,12 @@
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
                         },
+                        "maxStorageBytes": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
                         "boundType": {
                           "nullable": true,
                           "type": "string",
@@ -39310,6 +39358,7 @@
                         "plan",
                         "status",
                         "maxSubjects",
+                        "maxStorageBytes",
                         "boundType",
                         "boundId",
                         "boundName",
@@ -39613,6 +39662,12 @@
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
                         },
+                        "maxStorageBytes": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
                         "boundType": {
                           "nullable": true,
                           "type": "string",
@@ -39696,6 +39751,7 @@
                         "plan",
                         "status",
                         "maxSubjects",
+                        "maxStorageBytes",
                         "boundType",
                         "boundId",
                         "boundName",
@@ -39981,6 +40037,12 @@
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
                         },
+                        "maxStorageBytes": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
                         "boundType": {
                           "nullable": true,
                           "type": "string",
@@ -40064,6 +40126,7 @@
                         "plan",
                         "status",
                         "maxSubjects",
+                        "maxStorageBytes",
                         "boundType",
                         "boundId",
                         "boundName",
@@ -40349,6 +40412,12 @@
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
                         },
+                        "maxStorageBytes": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
                         "boundType": {
                           "nullable": true,
                           "type": "string",
@@ -40432,6 +40501,7 @@
                         "plan",
                         "status",
                         "maxSubjects",
+                        "maxStorageBytes",
                         "boundType",
                         "boundId",
                         "boundName",
@@ -40743,6 +40813,12 @@
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
                         },
+                        "maxStorageBytes": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
                         "boundType": {
                           "nullable": true,
                           "type": "string",
@@ -40826,6 +40902,7 @@
                         "plan",
                         "status",
                         "maxSubjects",
+                        "maxStorageBytes",
                         "boundType",
                         "boundId",
                         "boundName",
@@ -41103,6 +41180,13 @@
                     "exclusiveMinimum": true,
                     "maximum": 9007199254740991
                   },
+                  "maxStorageBytes": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 9007199254740991
+                  },
                   "issuedToEmail": {
                     "nullable": true,
                     "type": "string",
@@ -41191,6 +41275,12 @@
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
                         },
+                        "maxStorageBytes": {
+                          "nullable": true,
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
                         "boundType": {
                           "nullable": true,
                           "type": "string",
@@ -41274,6 +41364,7 @@
                         "plan",
                         "status",
                         "maxSubjects",
+                        "maxStorageBytes",
                         "boundType",
                         "boundId",
                         "boundName",
@@ -41536,6 +41627,12 @@
                         "minimum": -9007199254740991,
                         "maximum": 9007199254740991
                       },
+                      "maxStorageBytes": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
                       "sortOrder": {
                         "type": "integer",
                         "minimum": -9007199254740991,
@@ -41548,6 +41645,7 @@
                       "label",
                       "features",
                       "maxSubjects",
+                      "maxStorageBytes",
                       "sortOrder"
                     ],
                     "additionalProperties": false
@@ -41711,6 +41809,13 @@
                     "exclusiveMinimum": true,
                     "maximum": 9007199254740991
                   },
+                  "maxStorageBytes": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 9007199254740991
+                  },
                   "sortOrder": {
                     "type": "integer",
                     "minimum": 0,
@@ -41758,6 +41863,12 @@
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991
                     },
+                    "maxStorageBytes": {
+                      "nullable": true,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "sortOrder": {
                       "type": "integer",
                       "minimum": -9007199254740991,
@@ -41770,6 +41881,7 @@
                     "label",
                     "features",
                     "maxSubjects",
+                    "maxStorageBytes",
                     "sortOrder"
                   ],
                   "additionalProperties": false
@@ -41982,6 +42094,12 @@
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991
                     },
+                    "maxStorageBytes": {
+                      "nullable": true,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "sortOrder": {
                       "type": "integer",
                       "minimum": -9007199254740991,
@@ -41994,6 +42112,7 @@
                     "label",
                     "features",
                     "maxSubjects",
+                    "maxStorageBytes",
                     "sortOrder"
                   ],
                   "additionalProperties": false
@@ -42217,6 +42336,13 @@
                     "exclusiveMinimum": true,
                     "maximum": 9007199254740991
                   },
+                  "maxStorageBytes": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 9007199254740991
+                  },
                   "sortOrder": {
                     "type": "integer",
                     "minimum": 0,
@@ -42259,6 +42385,12 @@
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991
                     },
+                    "maxStorageBytes": {
+                      "nullable": true,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "sortOrder": {
                       "type": "integer",
                       "minimum": -9007199254740991,
@@ -42271,6 +42403,7 @@
                     "label",
                     "features",
                     "maxSubjects",
+                    "maxStorageBytes",
                     "sortOrder"
                   ],
                   "additionalProperties": false

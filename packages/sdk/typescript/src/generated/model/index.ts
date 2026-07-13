@@ -361,6 +361,7 @@ export * from './subject-get-all200-response-inner-assistant';
 export * from './subject-get-assistants200-response-inner';
 export * from './subject-get-available-students200-response';
 export * from './subject-get-available-students200-response-data-inner';
+export * from './subject-get-storage-usage200-response';
 export * from './subject-get-students200-response-inner';
 export * from './subject-get-students200-response-inner-student';
 export * from './subject-get-students-paged200-response';

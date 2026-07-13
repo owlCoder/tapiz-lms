@@ -19,6 +19,7 @@ export interface PlanAdminCreateRequest {
     'label': string;
     'features': Array<string>;
     'maxSubjects'?: number | null;
+    'maxStorageBytes'?: number | null;
     'sortOrder'?: number;
 }
 

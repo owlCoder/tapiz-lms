@@ -8,6 +8,7 @@ export interface CreateLicenseData {
   plan: PlanType;
   status: LicenseStatus;
   maxSubjects?: number | null;
+  maxStorageBytes?: number | null;
   issuedToEmail?: string | null;
   notes?: string | null;
   discountNote?: string | null;

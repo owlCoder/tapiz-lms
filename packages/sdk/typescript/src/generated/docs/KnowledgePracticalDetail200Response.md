@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **attachmentCount** | **number** |  | [default to undefined]
 **submissionCount** | **number** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
+**subjectId** | **number** |  | [default to undefined]
 **description** | **string** |  | [default to undefined]
 **allowedMimeTypes** | **Array&lt;string&gt;** |  | [default to undefined]
 **scoreColumnId** | **number** |  | [default to undefined]
@@ -36,6 +37,7 @@ const instance: KnowledgePracticalDetail200Response = {
     attachmentCount,
     submissionCount,
     createdAt,
+    subjectId,
     description,
     allowedMimeTypes,
     scoreColumnId,

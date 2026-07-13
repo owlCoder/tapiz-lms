@@ -72,6 +72,7 @@ export async function loadPracticalActivityDetail(
 
   return {
     id: activity.id,
+    subject_id: activity.subject_id,
     title: activity.title,
     activityType: activity.activityType,
     description: activity.description,

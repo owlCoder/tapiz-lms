@@ -20,6 +20,7 @@ export interface PlanAdminList200ResponseInner {
     'label': string;
     'features': Array<string>;
     'maxSubjects': number | null;
+    'maxStorageBytes': number | null;
     'sortOrder': number;
 }
 

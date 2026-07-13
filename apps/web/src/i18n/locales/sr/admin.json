@@ -349,6 +349,9 @@
       "emailPlaceholder": "primalac@institucija.edu",
       "discountNote": "Popust / napomena",
       "discountPlaceholder": "npr. partner-50, demo, upgrade",
+      "maxSubjects": "Maks predmeta",
+      "maxStorage": "Maks prostor (MB)",
+      "unlimited": "Neograničeno",
       "isTrial": "Trial licenca",
       "sendEmail": "Pošalji mejlom"
     },
@@ -610,6 +613,7 @@
       "label": "Naziv (prikaz)",
       "features": "Funkcionalnosti",
       "maxSubjects": "Maks predmeta",
+      "maxStorage": "Maks prostor",
       "actions": "Akcije"
     },
     "unlimited": "Neograničeno",
@@ -617,6 +621,7 @@
     "featureSection": "Uključene funkcionalnosti",
     "labelField": "Naziv plana (prikaz)",
     "maxSubjectsField": "Maks predmeta (prazno = neograničeno)",
+    "maxStorageField": "Maks prostor u MB (prazno = neograničeno)",
     "save": "Sačuvaj",
     "cancel": "Odustani",
     "loading": "Učitavanje...",

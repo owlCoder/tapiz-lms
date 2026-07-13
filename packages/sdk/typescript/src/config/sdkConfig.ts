@@ -9,6 +9,7 @@ export interface TapizSdkConfig {
     restApi: string;
     excelApi: string;
     pdfApi: string;
+    storageApi?: string;
     prodUrl?: string;
   };
   runtime?: {
@@ -48,6 +49,7 @@ export type ResolvedTapizSdkConfig = {
     restApi: string;
     excelApi: string;
     pdfApi: string;
+    storageApi?: string;
     prodUrl?: string;
   };
   runtime: {
@@ -146,6 +148,7 @@ export function getTapizSdkConfig(): ResolvedTapizSdkConfig {
       restApi: assertBaseUrl("restApi", baseUrls?.restApi),
       excelApi: assertBaseUrl("excelApi", baseUrls?.excelApi),
       pdfApi: assertBaseUrl("pdfApi", baseUrls?.pdfApi),
+      storageApi: baseUrls?.storageApi,
       prodUrl: baseUrls?.prodUrl,
     },
     runtime: {

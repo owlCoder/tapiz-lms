@@ -36,6 +36,7 @@ import kotlinx.serialization.Contextual
  * @param plan 
  * @param status 
  * @param maxSubjects 
+ * @param maxStorageBytes 
  * @param boundType 
  * @param boundId 
  * @param boundName 
@@ -72,6 +73,9 @@ data class LicenseAdminList200ResponseInner (
 
     @SerialName(value = "maxSubjects")
     val maxSubjects: kotlin.Int?,
+
+    @SerialName(value = "maxStorageBytes")
+    val maxStorageBytes: kotlin.Int?,
 
     @SerialName(value = "boundType")
     val boundType: LicenseAdminList200ResponseInner.BoundType?,

@@ -101,6 +101,8 @@
     "headline": "Csomagok, amelyek az intézménnyel skálázódnak.",
     "description": "Induljon egy tantárggyal, bővítse csapatra, majd vezesse be a Tapizt központi rendszerként az egész karon a munkafolyamat megváltoztatása nélkül.",
     "footer": "Minden csomag tartalmaz SSL titkosítást, automatikus biztonsági mentéseket és prioritásos biztonsági frissítéseket.",
+    "storageFeature": "{{amount}} fájltárhely karonként",
+    "storageFeatureUnlimited": "Egyedi fájltárhely-kvóta, megállapodás szerint",
     "plans": {
       "starter": {
         "name": "Starter",

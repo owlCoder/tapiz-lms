@@ -6,6 +6,7 @@ export interface IssueLicenseDto {
   durationDays?: number | null;
   expiresAt?: string | null;
   maxSubjects?: number | null;
+  maxStorageBytes?: number | null;
   issuedToEmail?: string | null;
   notes?: string | null;
   discountNote?: string | null;

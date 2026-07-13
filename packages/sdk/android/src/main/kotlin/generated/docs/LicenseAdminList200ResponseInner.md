@@ -9,6 +9,7 @@
 | **plan** | [**inline**](#Plan) |  |  |
 | **status** | [**inline**](#Status) |  |  |
 | **maxSubjects** | **kotlin.Int** |  |  |
+| **maxStorageBytes** | **kotlin.Int** |  |  |
 | **boundType** | [**inline**](#BoundType) |  |  |
 | **boundId** | **kotlin.Int** |  |  |
 | **boundName** | **kotlin.String** |  |  |

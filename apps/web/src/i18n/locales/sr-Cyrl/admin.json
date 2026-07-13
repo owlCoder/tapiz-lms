@@ -349,6 +349,9 @@
       "emailPlaceholder": "прималац@институција.edu",
       "discountNote": "Попуст / напомена",
       "discountPlaceholder": "нпр. partner-50, demo, upgrade",
+      "maxSubjects": "Макс предмета",
+      "maxStorage": "Макс простор (MB)",
+      "unlimited": "Неограничено",
       "isTrial": "Trial лиценца",
       "sendEmail": "Пошаљи мејлом"
     },
@@ -610,6 +613,7 @@
       "label": "Назив (приказ)",
       "features": "Функционалности",
       "maxSubjects": "Макс предмета",
+      "maxStorage": "Макс простор",
       "actions": "Акције"
     },
     "unlimited": "Неограничено",
@@ -617,6 +621,7 @@
     "featureSection": "Укључене функционалности",
     "labelField": "Назив плана (приказ)",
     "maxSubjectsField": "Макс предмета (празно = неограничено)",
+    "maxStorageField": "Макс простор у MB (празно = неограничено)",
     "save": "Сачувај",
     "cancel": "Одустани",
     "loading": "Учитавање...",

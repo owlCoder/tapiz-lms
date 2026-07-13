@@ -6,6 +6,7 @@ import type { IMaterialPublicTokenRepository } from "../../../Domain/repositorie
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
 import type { IMaterialPublicTokenService, PublicTokenDto, PublicMaterialDto } from "../../../Domain/services/material/IMaterialPublicTokenService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
 
 export class MaterialPublicTokenService implements IMaterialPublicTokenService {
   constructor(
@@ -14,6 +15,7 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
     private readonly tokenRepo: IMaterialPublicTokenRepository,
     private readonly storage: IFileStorageProvider,
     private readonly logger: ILogger,
+    private readonly scopeResolver: SubjectScopeResolver,
   ) {}
 
   async createToken(assistantId: number, materialId: number, expiresAt: Date | null): Promise<Result<PublicTokenDto>> {
@@ -76,8 +78,10 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
     const attachment = materialCtx.value.attachments.find((item) => item.id === attachmentId);
     if (!attachment) return ErrCode(MessageCode.FILE_NOT_FOUND);
 
+    const scope = await this.scopeResolver.resolveSubjectScope(materialCtx.value.material.subject_id);
+
     try {
-      return Ok(await this.storage.download(attachment.fileId));
+      return Ok(await this.storage.download(attachment.fileId, scope));
     } catch (e) {
       this.logger.error("[MaterialPublicTokenService.downloadPublicAttachment] storage error", {
         attachmentId,

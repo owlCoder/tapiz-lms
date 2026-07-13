@@ -10,6 +10,7 @@ import {
 import {
   subjectListSchema, subjectSchema, subjectStudentEnrollmentListSchema,
   availableStudentsPageSchema, enrolledStudentsPageSchema, subjectAssistantDtoListSchema, subjectMessageSchema,
+  subjectStorageUsageSchema,
 } from "./subjectResponses";
 
 export const subjectGetAllContract = defineContract({
@@ -401,6 +402,26 @@ export const subjectRemoveAssistantContract = defineContract({
   },
 });
 
+export const subjectGetStorageUsageContract = defineContract({
+  operationId: "subjectGetStorageUsage",
+  tags: ["subjects"],
+  method: "get",
+  path: "/:id/storage-usage",
+  // Assistant needs it to be co-owner of the subject (enforced in the service, same as other
+  // subject-scoped assistant routes) — super_admin can inspect any subject's usage.
+  security: { type: "bearer", roles: ["assistant", "super_admin"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema },
+  responses: {
+    200: { json: subjectStorageUsageSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const subjectContractManifest = defineContractRouter({
   prefix: "/subjects",
   routes: [
@@ -425,5 +446,6 @@ export const subjectContractManifest = defineContractRouter({
     subjectGetAssistantsContract,
     subjectAddAssistantContract,
     subjectRemoveAssistantContract,
+    subjectGetStorageUsageContract,
   ],
 });

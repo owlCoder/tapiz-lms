@@ -13,9 +13,9 @@ export function createPlanRouter(planDefinitionService: IPlanDefinitionService):
       const result = await planDefinitionService.listPlans();
       if (!result.ok) return c.json({ message: result.error }, 500);
       const plans = result.value;
-      const limits: Record<string, { maxSubjects: number | null; features: string[] }> = {};
+      const limits: Record<string, { maxSubjects: number | null; maxStorageBytes: number | null; features: string[] }> = {};
       for (const p of plans) {
-        limits[p.name] = { maxSubjects: p.maxSubjects, features: p.features };
+        limits[p.name] = { maxSubjects: p.maxSubjects, maxStorageBytes: p.maxStorageBytes, features: p.features };
       }
       // Public, rarely-changing catalog: let Vercel's edge serve it without invoking the function.
       c.header("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");

@@ -1,0 +1,156 @@
+{
+  "shared": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "edit": "Modifier",
+    "remove": "Supprimer"
+  },
+  "quotas": {
+    "title": "Quotas de stockage",
+    "subtitle": "{{count}} quotas personnalisés",
+    "info": "Définissez une limite de stockage stricte par scope (faculté, matière ou utilisateur). Un scope sans limite explicite hérite du quota de son parent.",
+    "listSection": "Quotas personnalisés",
+    "scopeFilterPlaceholder": "Filtrer par préfixe de scope…",
+    "empty": "Aucun quota personnalisé défini.",
+    "actions": {
+      "add": "Définir un quota"
+    },
+    "columns": {
+      "scope": "Scope",
+      "usage": "Utilisation",
+      "softThreshold": "Alerte à",
+      "setBy": "Défini par"
+    },
+    "editTitle": "Définir un quota",
+    "form": {
+      "limitGb": "Limite (Go)",
+      "limitGbPlaceholder": "ex. 20",
+      "softThreshold": "Seuil d'alerte (%)"
+    },
+    "confirm": {
+      "removeTitle": "Supprimer le quota pour « {{scope}} » ?",
+      "removeDesc": "Ce scope héritera à nouveau du quota de son parent."
+    },
+    "toastSaved": "Quota enregistré.",
+    "toastSaveError": "Échec de l'enregistrement du quota.",
+    "toastRemoved": "Quota supprimé.",
+    "toastRemoveError": "Échec de la suppression du quota."
+  },
+  "fileTypes": {
+    "title": "Politiques de types de fichiers",
+    "subtitle": "{{count}} politiques",
+    "info": "La liste blanche globale s'applique partout, sauf si un scope définit sa propre exception (ex. une faculté technique autorisant .zip et .py).",
+    "listSection": "Politiques",
+    "globalLabel": "Défaut global",
+    "empty": "Aucune politique de type de fichier trouvée.",
+    "actions": {
+      "addOverride": "Ajouter une exception"
+    },
+    "columns": {
+      "scope": "Scope",
+      "extensions": "Extensions autorisées",
+      "setBy": "Défini par"
+    },
+    "editGlobalTitle": "Modifier la politique globale",
+    "editOverrideTitle": "Modifier l'exception du scope",
+    "form": {
+      "scope": "Préfixe de scope",
+      "scopePlaceholder": "ex. lms/faculty:42",
+      "extensions": "Extensions autorisées",
+      "extensionsPlaceholder": "pdf, docx, pptx, xlsx, zip",
+      "mimeTypes": "Types MIME autorisés",
+      "mimeTypesPlaceholder": "application/pdf, image/png"
+    },
+    "confirm": {
+      "removeTitle": "Supprimer l'exception pour « {{scope}} » ?",
+      "removeDesc": "Ce scope reviendra à la politique globale."
+    },
+    "toastSaved": "Politique enregistrée.",
+    "toastSaveError": "Échec de l'enregistrement de la politique.",
+    "toastRemoved": "Exception supprimée.",
+    "toastRemoveError": "Échec de la suppression de l'exception."
+  },
+  "statistics": {
+    "title": "Statistiques de stockage",
+    "subtitle": "Aperçu de l'utilisation du service de stockage",
+    "purgeNote": "Les fichiers supprimés sont définitivement purgés 12 mois après la suppression logique.",
+    "overviewSection": "Aperçu",
+    "topScopesSection": "Scopes les plus utilisés",
+    "trendSection": "Tendance quotidienne",
+    "empty": "Aucune donnée disponible.",
+    "kpi": {
+      "totalFiles": "Fichiers au total",
+      "totalBytes": "Stockage utilisé",
+      "totalObjects": "Objets physiques",
+      "totalObjectsSub": "Après déduplication",
+      "dedupRatio": "Ratio de déduplication",
+      "dedupRatioSub": "Fichiers par objet physique"
+    },
+    "columns": {
+      "scope": "Scope",
+      "usedBytes": "Utilisé",
+      "fileCount": "Fichiers",
+      "date": "Date",
+      "bytesAdded": "Octets ajoutés",
+      "filesAdded": "Fichiers ajoutés"
+    }
+  },
+  "audit": {
+    "title": "Journal d'audit du stockage",
+    "subtitle": "Chaque modification de quota, politique et fichier est enregistrée ici.",
+    "retentionNote": "L'historique d'audit est conservé pendant 30 jours, après quoi les entrées sont supprimées.",
+    "empty": "Aucun enregistrement d'audit trouvé.",
+    "columns": {
+      "time": "Heure",
+      "action": "Action",
+      "actor": "Acteur",
+      "scope": "Scope",
+      "fileId": "Fichier"
+    },
+    "filter": {
+      "scopePlaceholder": "Scope…",
+      "actorPlaceholder": "Acteur…",
+      "actionPlaceholder": "Action…"
+    },
+    "pagination": {
+      "prev": "Précédent",
+      "next": "Suivant"
+    }
+  },
+  "provider": {
+    "title": "Utilisation du fournisseur",
+    "subtitle": "Limites globales du compte pour le fournisseur de stockage actuel ({{period}})",
+    "overviewSection": "Aperçu",
+    "breakdownSection": "Utilisation par faculté",
+    "breakdownEmpty": "Aucune utilisation enregistrée pour le moment.",
+    "noLimit": "sans limite",
+    "thresholdNote": "Les nouveaux envois/téléchargements sont bloqués dès qu'une métrique atteint {{pct}}% de sa limite.",
+    "actions": {
+      "editLimits": "Modifier les limites"
+    },
+    "metrics": {
+      "storage": "Stockage",
+      "classAOps": "Opérations Classe A (écritures)",
+      "classBOps": "Opérations Classe B (lectures)"
+    },
+    "columns": {
+      "scope": "Scope",
+      "usedBytes": "Utilisé",
+      "fileCount": "Fichiers",
+      "pctOfTotal": "% du total"
+    },
+    "editTitle": "Modifier les limites du fournisseur",
+    "form": {
+      "storageGb": "Limite de stockage (Go)",
+      "storageGbPlaceholder": "ex. 10",
+      "classAOpsLimit": "Limite Classe A (écritures/mois)",
+      "classAOpsLimitPlaceholder": "ex. 1000000",
+      "classBOpsLimit": "Limite Classe B (lectures/mois)",
+      "classBOpsLimitPlaceholder": "ex. 10000000",
+      "softThreshold": "Seuil de blocage (%)",
+      "softThresholdHint": "90% par défaut — les nouvelles opérations renvoient 503 dès que l'utilisation atteint cette part de l'une des limites."
+    },
+    "toastSaved": "Limites du fournisseur enregistrées.",
+    "toastSaveError": "Échec de l'enregistrement des limites du fournisseur."
+  }
+}

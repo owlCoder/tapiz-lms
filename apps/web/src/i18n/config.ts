@@ -23,6 +23,7 @@ export type Namespace =
   | 'audit'
   | 'documents'
   | 'mail'
+  | 'storageAdmin'
 
 type NsLoaders = Record<Namespace, () => Promise<unknown>>
 
@@ -48,6 +49,7 @@ const loaders: Record<Lang, NsLoaders> = {
     audit:         () => import('./locales/sr/audit.json'),
     documents:     () => import('./locales/sr/documents.json'),
     mail:          () => import('./locales/sr/mail.json'),
+    storageAdmin:  () => import('./locales/sr/storageAdmin.json'),
   },
   'sr-Cyrl': {
     common:        () => import('./locales/sr-Cyrl/common.json'),
@@ -70,6 +72,7 @@ const loaders: Record<Lang, NsLoaders> = {
     audit:         () => import('./locales/sr-Cyrl/audit.json'),
     documents:     () => import('./locales/sr-Cyrl/documents.json'),
     mail:          () => import('./locales/sr-Cyrl/mail.json'),
+    storageAdmin:  () => import('./locales/sr-Cyrl/storageAdmin.json'),
   },
   en: {
     common:        () => import('./locales/en/common.json'),
@@ -92,6 +95,7 @@ const loaders: Record<Lang, NsLoaders> = {
     audit:         () => import('./locales/en/audit.json'),
     documents:     () => import('./locales/en/documents.json'),
     mail:          () => import('./locales/en/mail.json'),
+    storageAdmin:  () => import('./locales/en/storageAdmin.json'),
   },
   hu: {
   common:        () => import('./locales/hu/common.json'),
@@ -114,6 +118,7 @@ const loaders: Record<Lang, NsLoaders> = {
   audit:         () => import('./locales/hu/audit.json'),
   documents:     () => import('./locales/hu/documents.json'),
   mail:          () => import('./locales/hu/mail.json'),
+  storageAdmin:  () => import('./locales/hu/storageAdmin.json'),
 },
 fr: {
   common:        () => import('./locales/fr/common.json'),
@@ -136,6 +141,7 @@ fr: {
   audit:         () => import('./locales/fr/audit.json'),
   documents:     () => import('./locales/fr/documents.json'),
   mail:          () => import('./locales/fr/mail.json'),
+  storageAdmin:  () => import('./locales/fr/storageAdmin.json'),
 },
 }
 
@@ -182,6 +188,7 @@ const ALL_NAMESPACES: Namespace[] = [
   'common', 'landing', 'auth', 'dashboard', 'analytics', 'attendance',
   'scoresheet', 'subjects', 'knowledge', 'forms', 'admin', 'settings',
   'onboarding', 'notifications', 'calendar', 'misc', 'changelog', 'audit', 'documents', 'mail',
+  'storageAdmin',
 ]
 
 export async function loadAndSwitch(lang: Lang, namespaces: Namespace[] = ALL_NAMESPACES) {

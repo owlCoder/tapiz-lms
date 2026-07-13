@@ -52,7 +52,13 @@
     },
     "documents": "Dokumentumok",
     "plans": "Csomagok",
-    "billing": "Számlák"
+    "billing": "Számlák",
+    "storage": "Tárhely",
+    "storageQuotas": "Kvóták",
+    "storageFileTypes": "Fájltípusok",
+    "storageStatistics": "Statisztika",
+    "storageAudit": "Előzmények",
+    "storageProvider": "Kihasználtság"
   },
   "roles": {
     "student": "Hallgató",

@@ -326,6 +326,11 @@
     "toastRemoveError": "Hiba az oktató eltávolításakor",
     "toastRemoved": "Oktató eltávolítva"
   },
+  "storageUsage": {
+    "usedUnlimited": "{{used}} felhasználva",
+    "usedOfLimit": "{{used}} / {{limit}} · {{pct}}%",
+    "retentionNotice": "A fájlokat legfeljebb 12 hónapig őrizzük meg (tanévciklus), utána véglegesen törlődnek. A fájl törlése azonnali és végleges — nincs lomtár vagy visszaállítási lehetőség."
+  },
   "materialsPage": {
     "title": "Anyagok",
     "subtitle": "Tananyagok és fájlok tantárgyanként rendezve",

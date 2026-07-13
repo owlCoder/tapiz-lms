@@ -38,6 +38,7 @@ export class LicenseIssuanceService {
         plan: input.plan,
         status: "unused",
         maxSubjects: input.maxSubjects ?? null,
+        maxStorageBytes: input.maxStorageBytes ?? null,
         issuedToEmail: input.issuedToEmail ?? null,
         notes: input.notes ?? null,
         discountNote: input.discountNote ?? null,

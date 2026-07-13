@@ -52,7 +52,13 @@
     },
     "documents": "Dokumenti",
     "plans": "Planovi",
-    "billing": "Fakture"
+    "billing": "Fakture",
+    "storage": "Skladište",
+    "storageQuotas": "Kvote",
+    "storageFileTypes": "Tipovi fajlova",
+    "storageStatistics": "Statistika",
+    "storageAudit": "Istorijat",
+    "storageProvider": "Iskorišćenost"
   },
   "roles": {
     "student": "Student",

@@ -65,6 +65,11 @@ export const AdminAuditPage = lazyWithNs(() => import("../../pages/admin/AdminAu
 export const AdminLicensesPage = lazyWithNs(() => import("../../pages/admin/AdminLicensesPage"), ["admin", "common"]);
 export const AdminPlansPage = lazyWithNs(() => import("../../pages/admin/AdminPlansPage"), ["admin", "common"]);
 export const AdminBillingPage = lazyWithNs(() => import("../../pages/admin/AdminBillingPage"), ["admin", "common"]);
+export const AdminStorageQuotasPage = lazyWithNs(() => import("../../pages/admin/storage/AdminStorageQuotasPage"), ["storageAdmin", "admin", "common"]);
+export const AdminStorageFileTypesPage = lazyWithNs(() => import("../../pages/admin/storage/AdminStorageFileTypesPage"), ["storageAdmin", "admin", "common"]);
+export const AdminStorageStatisticsPage = lazyWithNs(() => import("../../pages/admin/storage/AdminStorageStatisticsPage"), ["storageAdmin", "admin", "common"]);
+export const AdminStorageAuditPage = lazyWithNs(() => import("../../pages/admin/storage/AdminStorageAuditPage"), ["storageAdmin", "admin", "common"]);
+export const AdminStorageProviderPage = lazyWithNs(() => import("../../pages/admin/storage/AdminStorageProviderPage"), ["storageAdmin", "admin", "common"]);
 
 export const FMDashboardPage = lazyWithNs(() => import("../../pages/faculty-manager/FMDashboardPage"), ["dashboard"]);
 export const FMAssistantsPage = lazyWithNs(() => import("../../pages/faculty-manager/FMAssistantsPage"), ["admin"]);

@@ -15,6 +15,14 @@ function formatDate(value?: string | null) {
   return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString();
 }
 
+const BYTES_PER_MB = 1024 * 1024;
+
+function formatStorageBytes(bytes: number | null | undefined, unlimitedLabel: string): string {
+  if (bytes == null) return unlimitedLabel;
+  if (bytes >= 1024 * BYTES_PER_MB) return `${(bytes / (1024 * BYTES_PER_MB)).toFixed(1).replace(/\.0$/, "")} GB`;
+  return `${Math.round(bytes / BYTES_PER_MB)} MB`;
+}
+
 
 export default function AdminLicensesPage() {
   const { t } = useTranslation("admin");
@@ -24,6 +32,8 @@ export default function AdminLicensesPage() {
   const [panelOpen, setPanelOpen] = useState(false);
   const [details, setDetails] = useState<LicenseDto | null>(null);
   const [form, setForm] = useState<IssueLicensePayload>({ plan: "pro", durationDays: 365, isTrial: false, sendEmail: false });
+  const [maxSubjectsInput, setMaxSubjectsInput] = useState("");
+  const [maxStorageMbInput, setMaxStorageMbInput] = useState("");
   const rows = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return licenses.data ?? [];
@@ -32,9 +42,19 @@ export default function AdminLicensesPage() {
 
   const openIssue = () => {
     setForm({ plan: "pro", durationDays: 365, isTrial: false, sendEmail: false });
+    setMaxSubjectsInput("");
+    setMaxStorageMbInput("");
     setPanelOpen(true);
   };
-  const issue = () => licenses.issue.mutate(form, { onSuccess: () => setPanelOpen(false) });
+  const issue = () => {
+    const storageMb = maxStorageMbInput.trim() === "" ? null : parseInt(maxStorageMbInput, 10) || null;
+    const payload: IssueLicensePayload = {
+      ...form,
+      maxSubjects: maxSubjectsInput.trim() === "" ? null : parseInt(maxSubjectsInput, 10) || null,
+      maxStorageBytes: storageMb != null ? storageMb * BYTES_PER_MB : null,
+    };
+    licenses.issue.mutate(payload, { onSuccess: () => setPanelOpen(false) });
+  };
   const setPlan = (plan: PlanType) => setForm((f) => ({ ...f, plan }));
 
   return (
@@ -207,6 +227,26 @@ export default function AdminLicensesPage() {
               className={inputClass}
             />
           </Field>
+          <Field label={t("licenses.form.maxSubjects")}>
+            <input
+              type="number"
+              min={1}
+              value={maxSubjectsInput}
+              onChange={(e) => setMaxSubjectsInput(e.target.value)}
+              placeholder={t("licenses.form.unlimited")}
+              className={inputClass}
+            />
+          </Field>
+          <Field label={t("licenses.form.maxStorage")}>
+            <input
+              type="number"
+              min={1}
+              value={maxStorageMbInput}
+              onChange={(e) => setMaxStorageMbInput(e.target.value)}
+              placeholder={t("licenses.form.unlimited")}
+              className={inputClass}
+            />
+          </Field>
           <div className="flex flex-wrap gap-4 pt-1">
             <label className="text-[11px] text-txt-3 flex items-center gap-2">
               <input type="checkbox" checked={!!form.isTrial} onChange={(e) => setForm((f) => ({ ...f, isTrial: e.target.checked, trialDays: e.target.checked ? 7 : f.trialDays }))} />
@@ -245,6 +285,8 @@ export default function AdminLicensesPage() {
               [t("licenses.detailLabels.activatedAt"), formatDate(details.activatedAt)],
               [t("licenses.columns.expires"), formatDate(details.expiresAt)],
               [t("licenses.detailLabels.discountNote"), details.discountNote ?? "—"],
+              [t("licenses.form.maxSubjects"), details.maxSubjects != null ? String(details.maxSubjects) : t("licenses.form.unlimited")],
+              [t("licenses.form.maxStorage"), formatStorageBytes(details.maxStorageBytes, t("licenses.form.unlimited"))],
             ] as const).map(([label, value]) => (
               <div key={label} className="flex flex-col gap-0.5 border-b border-border pb-2 last:border-b-0">
                 <dt className="text-[11px] font-semibold text-txt-4">{label}</dt>

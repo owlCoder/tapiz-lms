@@ -35,6 +35,7 @@ import kotlinx.serialization.Contextual
  * @param durationDays 
  * @param expiresAt 
  * @param maxSubjects 
+ * @param maxStorageBytes 
  * @param issuedToEmail 
  * @param notes 
  * @param discountNote 
@@ -58,6 +59,9 @@ data class LicenseAdminIssueRequest (
 
     @SerialName(value = "maxSubjects")
     val maxSubjects: kotlin.Int? = null,
+
+    @SerialName(value = "maxStorageBytes")
+    val maxStorageBytes: kotlin.Int? = null,
 
     @SerialName(value = "issuedToEmail")
     val issuedToEmail: kotlin.String? = null,

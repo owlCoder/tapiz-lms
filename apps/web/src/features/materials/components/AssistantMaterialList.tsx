@@ -3,6 +3,7 @@ import { ConfirmDialog } from "@tapizlabs/ui";
 import { SkeletonMaterialList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import * as Icon from "@tapizlabs/ui";
 import { DeferredPanel } from "../../../shared/components/overlays/DeferredPanel";
+import { SubjectStorageUsageBar } from "../../subjects";
 import { MaterialForm } from "./material-form";
 import {
   FolderGroup,
@@ -26,6 +27,8 @@ export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps)
           manager.setEditingId(null);
         }}
       />
+
+      <SubjectStorageUsageBar subjectId={subjectId} />
 
       <DeferredPanel value={manager.showNew || null}>
         {(_value, open) => (

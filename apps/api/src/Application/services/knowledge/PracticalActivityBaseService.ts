@@ -13,12 +13,14 @@ import type {
 } from "../../../Domain/dto/knowledge/PracticalActivityDto";
 import type { IPracticalActivityService } from "../../../Domain/services/knowledge/IPracticalActivityService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
 
 export class PracticalActivityBaseService implements IPracticalActivityService {
   constructor(
     private readonly repo: IPracticalActivityRepository,
     private readonly storage: IFileStorageProvider,
     private readonly logger: ILogger,
+    private readonly scopeResolver: SubjectScopeResolver,
   ) {}
 
   getActivities(subjectId: number, visibleOnly: boolean): Promise<Result<PracticalActivitySummaryDto[]>> {
@@ -46,8 +48,12 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
   async deleteActivity(assistantId: number, activityId: number): Promise<Result<void>> {
     // Cleanup attachments from storage
     const attachResult = await this.repo.findAttachmentsByActivity(activityId);
-    if (attachResult.ok) {
-      await Promise.allSettled(attachResult.value.map(a => this.storage.delete(a.fileId)));
+    if (attachResult.ok && attachResult.value.length > 0) {
+      const activityResult = await this.repo.findById(activityId);
+      if (activityResult.ok && activityResult.value) {
+        const scope = await this.scopeResolver.resolveSubjectScope(activityResult.value.subject_id);
+        await Promise.allSettled(attachResult.value.map(a => this.storage.delete(a.fileId, scope)));
+      }
     }
 
     const result = await this.repo.delete(activityId, assistantId);
@@ -68,9 +74,14 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND_OR_FORBIDDEN);
 
+    const activityResult = await this.repo.findById(activityId);
+    if (!activityResult.ok) return activityResult;
+    if (!activityResult.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND_OR_FORBIDDEN);
+    const scope = await this.scopeResolver.resolveSubjectScope(activityResult.value.subject_id);
+
     let uploaded;
     try {
-      uploaded = await this.storage.upload(fileName, mimeType, buffer, `practical-activities/${activityId}`, true);
+      uploaded = await this.storage.upload(fileName, mimeType, buffer, scope, `assistant:${assistantId}`, `practical-activities/${activityId}`, true);
     } catch (e) {
       this.logger.error("[PracticalActivityBaseService.uploadAttachment] storage error", { activityId, fileName, error: e });
       return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);
@@ -89,7 +100,12 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
     if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
     if (attachResult.value.activity_id !== activityId) return ErrCode(MessageCode.FILE_WRONG_ACTIVITY);
 
-    try { await this.storage.delete(attachResult.value.fileId); } catch (e) {
+    const activityResult = await this.repo.findById(activityId);
+    if (!activityResult.ok) return activityResult;
+    if (!activityResult.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND_OR_FORBIDDEN);
+    const scope = await this.scopeResolver.resolveSubjectScope(activityResult.value.subject_id);
+
+    try { await this.storage.delete(attachResult.value.fileId, scope); } catch (e) {
       this.logger.warn("[PracticalActivityBaseService.deleteAttachment] storage delete failed (best-effort)", { attachmentId, error: e });
     }
 
@@ -101,8 +117,13 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
     if (!attachResult.ok) return attachResult;
     if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
 
+    const activityResult = await this.repo.findById(attachResult.value.activity_id);
+    if (!activityResult.ok) return activityResult;
+    if (!activityResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
+    const scope = await this.scopeResolver.resolveSubjectScope(activityResult.value.subject_id);
+
     try {
-      const url = await this.storage.getDownloadUrl(attachResult.value.fileId);
+      const url = await this.storage.getDownloadUrl(attachResult.value.fileId, scope);
       return Ok(url);
     } catch (e) {
       this.logger.error("[PracticalActivityBaseService.getAttachmentDownloadUrl] storage error", { attachmentId, error: e });

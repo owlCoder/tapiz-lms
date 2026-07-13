@@ -10,12 +10,14 @@ import type {
 } from "../../../Domain/dto/knowledge/PracticalActivityDto";
 import type { ISubmissionGradingService } from "../../../Domain/services/knowledge/ISubmissionGradingService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
 
 export class SubmissionGradingService implements ISubmissionGradingService {
   constructor(
     private readonly repo: IPracticalActivityRepository,
     private readonly storage: IFileStorageProvider,
     private readonly logger: ILogger,
+    private readonly scopeResolver: SubjectScopeResolver,
   ) {}
 
   async uploadSubmissionFile(
@@ -44,9 +46,14 @@ export class SubmissionGradingService implements ISubmissionGradingService {
     const submissionResult = await this.repo.findOrCreateSubmission(activityId, studentId);
     if (!submissionResult.ok) return submissionResult;
 
+    const scope = await this.scopeResolver.resolveSubjectScope(activity.subject_id);
+
     let uploaded;
     try {
-      uploaded = await this.storage.upload(fileName, mimeType, buffer, `submissions/${activityId}/${studentId}`, true);
+      // Submission files are student work — private (only presigned URL, not
+      // public), unlike post/material/activity attachments (assistant-authored,
+      // intentionally public within the subject).
+      uploaded = await this.storage.upload(fileName, mimeType, buffer, scope, `student:${studentId}`, `submissions/${activityId}/${studentId}`, false);
     } catch (e) {
       this.logger.error("[SubmissionGradingService.uploadSubmissionFile] storage error", { activityId, studentId, fileName, error: e });
       return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);
@@ -75,7 +82,9 @@ export class SubmissionGradingService implements ISubmissionGradingService {
     if (fileResult.value.submission_id !== submissionResult.value.id)
       return ErrCode(MessageCode.FILE_WRONG_SUBMISSION);
 
-    try { await this.storage.delete(fileResult.value.fileId); } catch (e) {
+    const scope = await this.scopeResolver.resolveSubjectScope(activity.subject_id);
+
+    try { await this.storage.delete(fileResult.value.fileId, scope); } catch (e) {
       this.logger.warn("[SubmissionGradingService.deleteSubmissionFile] storage delete failed (best-effort)", { fileId, error: e });
     }
 
@@ -102,8 +111,13 @@ export class SubmissionGradingService implements ISubmissionGradingService {
       if (!ownerResult.value) return ErrCode(MessageCode.ACCESS_DENIED);
     }
 
+    const activityResult = await this.repo.findById(submResult.value.activity_id);
+    if (!activityResult.ok) return activityResult;
+    if (!activityResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
+    const scope = await this.scopeResolver.resolveSubjectScope(activityResult.value.subject_id);
+
     try {
-      const url = await this.storage.getDownloadUrl(fileResult.value.fileId);
+      const url = await this.storage.getDownloadUrl(fileResult.value.fileId, scope);
       return Ok(url);
     } catch (e) {
       this.logger.error("[SubmissionGradingService.getSubmissionFileDownloadUrl] storage error", { fileId, error: e });

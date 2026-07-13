@@ -5,6 +5,7 @@ import { DeferredPanel } from "../../../shared/components/overlays/DeferredPanel
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { SkeletonPostList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import * as Icon from "@tapizlabs/ui";
+import { SubjectStorageUsageBar } from "../../subjects";
 import {
   AssistantPostRow,
   PAGE_SIZE,
@@ -28,6 +29,8 @@ export function AssistantPostList({ subjectId }: AssistantPostListProps) {
           manager.setEditingId(null);
         }}
       />
+
+      <SubjectStorageUsageBar subjectId={subjectId} />
 
       <DeferredPanel value={manager.showNew || null}>
         {(_value, open) => (

@@ -2,14 +2,22 @@ import { ISubjectAssistantService } from "../../../Domain/services/subject/ISubj
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import { Subject } from "../../../Domain/models/Subject";
 import { SubjectAssistantDto } from "../../../Domain/dto/subject/SubjectAssistantDto";
-import { MessageCode } from "../../../shared/errorCode";
-import { Result, Ok, ErrCode } from "../../../shared/result";
+import type { SubjectStorageUsageDto } from "../../../Domain/dto/subject/SubjectStorageUsageDto";
+import type { UserRole } from "../../../Domain/types";
+import { MessageCode, ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
+import type { HttpStorageUsageClient } from "../../../Infrastructure/storage/HttpStorageUsageClient";
+import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
+import type { ILogger } from "../../../Domain/ports/ILogger";
 
 export class SubjectAssistantService implements ISubjectAssistantService {
   constructor(
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
     private readonly subjectRepo: ISubjectBaseRepository,
+    private readonly storageUsageClient: HttpStorageUsageClient,
+    private readonly scopeResolver: SubjectScopeResolver,
+    private readonly logger: ILogger,
   ) {}
 
   async getMySubjects(assistantId: number): Promise<Result<Subject[]>> {
@@ -37,5 +45,25 @@ export class SubjectAssistantService implements ISubjectAssistantService {
     if (subjectResult.value.assistant.id !== ownerId) return ErrCode(MessageCode.ONLY_OWNER_CAN_REMOVE_ASSISTANTS);
     if (targetAssistantId === ownerId) return ErrCode(MessageCode.CANNOT_REMOVE_SELF_AS_OWNER);
     return this.subjectAssistantRepo.unassign(subjectId, targetAssistantId);
+  }
+
+  async getStorageUsage(requesterId: number, requesterRole: UserRole, subjectId: number): Promise<Result<SubjectStorageUsageDto>> {
+    if (requesterRole !== "super_admin") {
+      const accessResult = await this.subjectAssistantRepo.hasAccess(requesterId, subjectId);
+      if (!accessResult.ok || !accessResult.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
+    }
+
+    const subjectResult = await this.subjectRepo.findById(subjectId);
+    if (!subjectResult.ok) return subjectResult;
+    if (!subjectResult.value) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
+
+    const scope = await this.scopeResolver.resolveSubjectScope(subjectId);
+    try {
+      const usage = await this.storageUsageClient.getUsage(scope);
+      return Ok(usage);
+    } catch (e) {
+      this.logger.error("[SubjectAssistantService.getStorageUsage] storage error", { subjectId, error: e });
+      return Err("Greška pri dobijanju iskorišćenosti prostora", StatusByCode[ErrorCode.INTERNAL]);
+    }
   }
 }

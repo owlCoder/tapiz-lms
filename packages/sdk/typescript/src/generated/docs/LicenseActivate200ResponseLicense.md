@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **plan** | **string** |  | [default to undefined]
 **status** | **string** |  | [default to undefined]
 **maxSubjects** | **number** |  | [default to undefined]
+**maxStorageBytes** | **number** |  | [default to undefined]
 **boundType** | **string** |  | [default to undefined]
 **boundId** | **number** |  | [default to undefined]
 **boundName** | **string** |  | [default to undefined]
@@ -39,6 +40,7 @@ const instance: LicenseActivate200ResponseLicense = {
     plan,
     status,
     maxSubjects,
+    maxStorageBytes,
     boundType,
     boundId,
     boundName,

@@ -7,6 +7,7 @@ import { QuestionTagService } from "../../../Application/services/knowledge/Ques
 import { PracticalActivityBaseService } from "../../../Application/services/knowledge/PracticalActivityBaseService";
 import { SubmissionGradingService } from "../../../Application/services/knowledge/SubmissionGradingService";
 import { HttpFileStorageService } from "../../storage/HttpFileStorageService";
+import type { SubjectScopeResolver } from "../../storage/SubjectScopeResolver";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { AppRepositories } from "../repositories";
 import type { AppServices } from "../services";
@@ -16,6 +17,7 @@ export function buildKnowledgeServices(
   logger: ILogger,
   storageService: HttpFileStorageService,
   activityLogService: AppServices["activityLogService"],
+  scopeResolver: SubjectScopeResolver,
 ): Pick<
   AppServices,
   "quizService" | "bankService" | "practicalService" | "submissionService" | "questionTagService"
@@ -25,8 +27,8 @@ export function buildKnowledgeServices(
   const quizAttemptService = new QuizAttemptService(r.quizReadRepo, r.quizAttemptRepo, r.columnRepo, r.rowRepo, r.cellRepo);
   const quizAnalyticsSvc = new QuizAnalyticsService(r.quizReadRepo, r.quizAttemptRepo);
   const quizService = new QuizService(quizCrudService, quizAttemptService, quizAnalyticsSvc, activityLogService);
-  const practicalService = new PracticalActivityBaseService(r.practicalRepo, storageService, logger);
-  const submissionService = new SubmissionGradingService(r.practicalRepo, storageService, logger);
+  const practicalService = new PracticalActivityBaseService(r.practicalRepo, storageService, logger, scopeResolver);
+  const submissionService = new SubmissionGradingService(r.practicalRepo, storageService, logger, scopeResolver);
   const questionTagService = new QuestionTagService(r.questionBankRepo, r.questionTagRepo, r.questionRepo);
 
   return { quizService, bankService, practicalService, submissionService, questionTagService };

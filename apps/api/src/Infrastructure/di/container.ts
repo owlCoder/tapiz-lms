@@ -94,7 +94,7 @@ export function buildContainer(db: Db): AppContainer {
   setValkeyLogger(logger);
 
   const repos    = buildRepositories(db, logger);
-  const services = buildServices(repos, logger);
+  const services = buildServices(repos, logger, db);
   configureAttendanceBuffer({ db, logger: services.logger });
   configureQuizSubmitBuffer({
     db,

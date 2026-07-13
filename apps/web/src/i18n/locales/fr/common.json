@@ -52,7 +52,13 @@
     },
     "documents": "Documents",
     "plans": "Plans",
-    "billing": "Factures"
+    "billing": "Factures",
+    "storage": "Stockage",
+    "storageQuotas": "Quotas",
+    "storageFileTypes": "Types de fichiers",
+    "storageStatistics": "Statistiques",
+    "storageAudit": "Historique",
+    "storageProvider": "Utilisation"
   },
   "roles": {
     "student": "Étudiant",

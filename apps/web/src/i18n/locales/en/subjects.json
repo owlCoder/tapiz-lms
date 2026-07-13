@@ -354,6 +354,11 @@
     "toastRemoveError": "Error removing assistant",
     "toastRemoved": "Staff member removed"
   },
+  "storageUsage": {
+    "usedUnlimited": "{{used}} used",
+    "usedOfLimit": "{{used}} / {{limit}} · {{pct}}%",
+    "retentionNotice": "Files are kept for a maximum of 12 months (academic year cycle) and are then permanently deleted. Deleting a file is immediate and permanent — there is no trash bin or recovery option."
+  },
   "materialsPage": {
     "title": "Materials",
     "subtitle": "Teaching materials and files organized by subject",

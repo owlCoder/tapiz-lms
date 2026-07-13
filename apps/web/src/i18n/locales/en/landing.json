@@ -101,6 +101,8 @@
     "headline": "Plans that scale with the institution.",
     "description": "Start with one course, expand to a team, then introduce Tapiz as a central system for the whole faculty without changing the workflow.",
     "footer": "All plans include SSL encryption, automatic backups and priority security updates.",
+    "storageFeature": "{{amount}} file storage per faculty",
+    "storageFeatureUnlimited": "Custom file storage quota, per agreement",
     "plans": {
       "starter": {
         "name": "Starter",

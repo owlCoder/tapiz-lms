@@ -1,5 +1,11 @@
 import { useTranslation } from "react-i18next";
-import { PLAN_ACCENTS, PLAN_LABELS, type PlanType } from "./planConfig";
+import { PLAN_ACCENTS, PLAN_LABELS, FALLBACK_PLAN_CATALOG, type PlanType } from "./planConfig";
+import { usePlanCatalog } from "../hooks/usePlanCatalog";
+
+function formatStorageBytes(bytes: number): string {
+  if (bytes >= 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024 * 1024)).toFixed(1).replace(/\.0$/, "")} GB`;
+  return `${Math.round(bytes / (1024 * 1024))} MB`;
+}
 
 export interface PlanDef {
   type: PlanType;
@@ -36,6 +42,8 @@ const PLAN_META: Record<PlanType, PlanMeta> = Object.fromEntries(
 
 export function usePlanData(): PlanDef[] {
   const { t } = useTranslation("landing");
+  const { data: catalog } = usePlanCatalog();
+  const limits = catalog?.limits ?? FALLBACK_PLAN_CATALOG.limits;
 
   return (["starter", "pro", "institution"] as PlanType[]).map((type) => {
     const pricing = t(`pricing.plans.${type}`, { returnObjects: true }) as {
@@ -48,6 +56,11 @@ export function usePlanData(): PlanDef[] {
       cta?: string;
     };
 
+    const storageBytes = limits[type]?.maxStorageBytes ?? null;
+    const storageFeature = storageBytes != null
+      ? t("pricing.storageFeature", { amount: formatStorageBytes(storageBytes) })
+      : t("pricing.storageFeatureUnlimited");
+
     return {
       type,
       name: pricing.name ?? PLAN_LABELS[type],
@@ -57,7 +70,7 @@ export function usePlanData(): PlanDef[] {
       badgeColor: PLAN_META[type].badgeColor,
       accent: PLAN_ACCENTS[type],
       desc: pricing.description ?? "",
-      features: pricing.features ?? [],
+      features: [...(pricing.features ?? []), storageFeature],
       cta: pricing.cta ?? "",
       ctaLink: PLAN_META[type].ctaLink,
       highlighted: PLAN_META[type].highlighted,
