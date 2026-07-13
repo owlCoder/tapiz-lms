@@ -170,8 +170,8 @@ export default function LoginPage() {
       <div className="auth-page-content flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border">
         {view === "login" && (
           <div className="lg:hidden mb-8 text-center animate-fade-in-down">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3">
-              <EcosystemLogoMark variant="lms" size={50} />
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3 text-txt-1">
+              <EcosystemLogoMark variant="lms" size={50} tone="mono" />
             </div>
             <p className="text-sm font-semibold text-txt-1">Tapiz LMS</p>
           </div>

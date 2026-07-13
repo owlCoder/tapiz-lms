@@ -105,8 +105,8 @@ export default function RegisterPage() {
           <div
             className="mb-7 text-center lg:hidden animate-fade-in-down"
           >
-            <div className="mx-auto mb-3 grid h-12 w-12 place-items-center font-display">
-              <EcosystemLogoMark variant="lms" size={52} />
+            <div className="mx-auto mb-3 grid h-12 w-12 place-items-center font-display text-txt-1">
+              <EcosystemLogoMark variant="lms" size={52} tone="mono" />
             </div>
 
             <div className="text-base font-display font-bold text-txt-1">
