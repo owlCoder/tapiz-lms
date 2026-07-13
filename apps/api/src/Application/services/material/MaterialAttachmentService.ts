@@ -8,6 +8,7 @@ import type { IFileStorageProvider } from "../../../Domain/ports/IFileStoragePro
 import type { IMaterialAttachmentService } from "../../../Domain/services/material/IMaterialAttachmentService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
+import { StorageFileNotFoundError } from "../../../Infrastructure/storage/HttpFileStorageService";
 
 export class MaterialAttachmentService implements IMaterialAttachmentService {
   constructor(
@@ -103,6 +104,14 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId, scope);
       return Ok(url);
     } catch (e) {
+      if (e instanceof StorageFileNotFoundError) {
+        // File was permanently deleted on the storage side (user delete, which
+        // is immediate/irreversible, or the 365-day retention purge) but this
+        // row was never told — clean it up so it stops showing as a permanently
+        // broken download to students/assistants.
+        await this.attachmentRepo.delete(attachmentId, attachResult.value.material_id);
+        return ErrCode(MessageCode.FILE_NOT_FOUND);
+      }
       this.logger.error("[MaterialAttachmentService.getDownloadUrl] storage error", { attachmentId, error: e });
       return Err("Greška pri dobijanju download linka",  StatusByCode[ErrorCode.INTERNAL]);
     }

@@ -5,6 +5,21 @@ export interface FileStorageConfig {
   secret: string;
 }
 
+/**
+ * Thrown when Tapiz Storage v2 returns 404 for a file LMS still has an
+ * attachment row for — the file was permanently deleted there (user delete,
+ * which is immediate and irreversible, or the 365-day retention purge) but
+ * LMS's own row was never told. Callers catch this specifically to return
+ * `MessageCode.FILE_NOT_FOUND` (not a generic 500) and clean up the orphan
+ * row, instead of leaving a permanently-broken attachment visible forever.
+ */
+export class StorageFileNotFoundError extends Error {
+  constructor(fileId: string) {
+    super(`Storage file not found: ${fileId}`);
+    this.name = "StorageFileNotFoundError";
+  }
+}
+
 interface V2UploadResponse {
   fileId: string;
   name: string;
@@ -76,6 +91,7 @@ export class HttpFileStorageService implements IFileStorageProvider {
       { headers: this.headers },
     );
 
+    if (res.status === 404) throw new StorageFileNotFoundError(fileId);
     if (!res.ok) {
       const body = await res.text();
       throw new Error(`Storage getDownloadUrl failed (${res.status}): ${body}`);
@@ -91,6 +107,7 @@ export class HttpFileStorageService implements IFileStorageProvider {
       { headers: this.headers },
     );
 
+    if (res.status === 404) throw new StorageFileNotFoundError(fileId);
     if (!res.ok) {
       const body = await res.text();
       throw new Error(`Storage download failed (${res.status}): ${body}`);

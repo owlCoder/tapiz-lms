@@ -7,6 +7,7 @@ import * as Icon from "@tapizlabs/ui";
 import { qk } from "../../../shared/queryKeys";
 import { postService } from "@tapizlabs/sdk/posts";
 import { useToast } from "../../../shared/hooks/useToast";
+import { useApiError } from "../../../shared/hooks/useApiError";
 import { dateLocale } from "../../../utils/date";
 
 interface PostDetailModalProps {
@@ -24,13 +25,14 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
     staleTime: 5 * 60 * 1000,
   });
   const { showToast } = useToast();
+  const { resolveApiError } = useApiError();
 
   const handleDownload = async (attachmentId: number) => {
     try {
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
-    } catch {
-      showToast(t("posts.downloadError"), false);
+    } catch (e) {
+      showToast(resolveApiError(e, t("posts.downloadError")), false);
     }
   };
 

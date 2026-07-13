@@ -7,6 +7,7 @@ import type { IFileStorageProvider } from "../../../Domain/ports/IFileStoragePro
 import type { IMaterialPublicTokenService, PublicTokenDto, PublicMaterialDto } from "../../../Domain/services/material/IMaterialPublicTokenService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
+import { StorageFileNotFoundError } from "../../../Infrastructure/storage/HttpFileStorageService";
 
 export class MaterialPublicTokenService implements IMaterialPublicTokenService {
   constructor(
@@ -83,6 +84,10 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
     try {
       return Ok(await this.storage.download(attachment.fileId, scope));
     } catch (e) {
+      if (e instanceof StorageFileNotFoundError) {
+        await this.attachmentRepo.delete(attachmentId, materialCtx.value.material.id);
+        return ErrCode(MessageCode.FILE_NOT_FOUND);
+      }
       this.logger.error("[MaterialPublicTokenService.downloadPublicAttachment] storage error", {
         attachmentId,
         fileId: attachment.fileId,

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useToast } from "../../../../shared/hooks/useToast";
+import { useApiError } from "../../../../shared/hooks/useApiError";
 import { postService } from "@tapizlabs/sdk/posts";
 import { PostCardContent } from "./PostCardContent";
 import { PostCardFooter } from "./PostCardFooter";
@@ -9,13 +10,14 @@ import type { PostCardProps } from "./types";
 export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onTogglePublish }: PostCardProps) {
   const { t } = useTranslation("subjects");
   const { showToast } = useToast();
+  const { resolveApiError } = useApiError();
 
   const handleDownload = async (attachmentId: number) => {
     try {
       const response = await postService.getDownloadUrl(attachmentId);
       if (response.data?.url) window.open(response.data.url, "_blank", "noopener");
-    } catch {
-      showToast(t("posts.downloadError"), false);
+    } catch (e) {
+      showToast(resolveApiError(e, t("posts.downloadError")), false);
     }
   };
 

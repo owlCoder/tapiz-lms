@@ -249,6 +249,7 @@
     "liveMinutesAgo": "il y a {{count}} min"
   },
   "practical": {
+    "downloadError": "Erreur lors du téléchargement du fichier",
     "allActivities": "Toutes les activités",
     "title": "Activités ({{count}})",
     "new": "Nouvelle activité",
