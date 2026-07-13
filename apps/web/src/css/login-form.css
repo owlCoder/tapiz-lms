@@ -54,9 +54,17 @@
 
   /* The landing ink/tint scale is a fixed indigo-black; on auth it must follow
      the skin too, otherwise the tab pills (var(--lp-ink)) and the dev banner
-     (var(--lp-tint-1)) stay landing-indigo while the mesh/accents recolor. Map
-     them onto the skin-aware ink ramp + a primary-tinted surface. */
-  --lp-ink: var(--color-ink-500);
+     (var(--lp-tint-1)) stay landing-indigo while the mesh/accents recolor.
+     --lp-ink is used as a TEXT/high-contrast-fill color here (tab pill fill,
+     input focus ring) so it must map to --color-txt-1, not --color-ink-500 —
+     the ink-N surface ramp inverts direction per theme (light mode's ink-500
+     is a pale gray meant for borders/surfaces, not text), which produced
+     near-invisible "ink" text/pills in light mode. txt-1 is always the
+     high-contrast foreground color regardless of theme.
+     --lp-ink-2/-3 stay on the ink SURFACE ramp (only ever used as dark-mode
+     card/input/mesh backgrounds below) — they're a different axis from
+     --lp-ink and must not follow the text remap. */
+  --lp-ink: var(--color-txt-1);
   --lp-ink-2: var(--color-ink-300);
   --lp-ink-3: var(--color-ink-200);
   --lp-tint-1: color-mix(in srgb, var(--color-primary-500) 8%, var(--color-ink-100));
@@ -270,11 +278,7 @@ html.dark .login-tablist {
 
 .login-tab-btn.is-active {
   background: var(--lp-ink);
-  color: #ffffff;
-}
-
-html.dark .login-tab-btn.is-active {
-  background: var(--lp-ink-3);
+  color: var(--lp-bg);
 }
 
 /* --------------------------------------------------------------------------

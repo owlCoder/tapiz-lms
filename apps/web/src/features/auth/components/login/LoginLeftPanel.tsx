@@ -13,7 +13,7 @@ export default function LoginLeftPanel() {
     <div className="auth-aside hidden lg:flex lg:w-[46%] flex-col justify-between">
       {/* Brand */}
       <div className="relative z-10 flex items-center gap-3 p-10 animate-fade-in-down">
-        <EcosystemLogoMark variant="lms" size={46} />
+        <EcosystemLogoMark variant="lms" size={46} tone="mono" className="text-txt-1" />
         <div>
           <div className="font-display text-[22px] font-bold tracking-tight text-txt-1">
             Tapiz LMS

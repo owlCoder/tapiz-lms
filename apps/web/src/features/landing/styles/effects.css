@@ -547,11 +547,9 @@ html.dark .lp-page:not(.auth-page) .btn-primary:hover {
 
 .lp-mobile-drawer-panel {
   position: absolute;
-  inset: 0 0 0 auto;
-  width: min(88%, 380px);
+  inset: 0;
+  width: 100%;
   background: var(--lp-bg);
-  border-left: 1px solid var(--lp-border);
-  box-shadow: -20px 0 40px -20px rgba(0, 0, 0, 0.3);
   padding: 1.25rem;
   overflow-y: auto;
   transform: translateX(100%);
@@ -651,6 +649,7 @@ html.dark .lp-page:not(.auth-page) .btn-primary:hover {
 
 .lp-mobile-drawer-actions {
   display: grid;
+  justify-items: center;
   gap: 0.75rem;
   padding-top: 0.5rem;
   border-top: 1px solid var(--lp-border);

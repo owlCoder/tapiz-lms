@@ -18,7 +18,7 @@ export function CTASection() {
           <p>{t("cta.description")}</p>
           <div className="lp-cta-actions">
             <LandingButton href={authTarget.primaryHref}>{authTarget.primaryLabel}</LandingButton>
-            <LandingButton href={authTarget.secondaryHref} variant="ghost">{authTarget.secondaryLabel}</LandingButton>
+            <LandingButton href={authTarget.secondaryHref} variant="secondary">{authTarget.secondaryLabel}</LandingButton>
           </div>
           <ul className="lp-cta-bullets">
             {bullets.map((bullet) => (
