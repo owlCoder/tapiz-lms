@@ -25,16 +25,17 @@
  * silently ship enabled.
  */
 import type { Context } from "hono";
-import { jwtVerify } from "jose";
+import jwt from "jsonwebtoken";
 
-let secretKey: Uint8Array | null = null;
-
-function getSecretKey(): Uint8Array {
-  if (secretKey) return secretKey;
+// jsonwebtoken (CommonJS) instead of jose (ESM-only) — Vercel's @vercel/node
+// builder does not interop ESM-only deps under a CommonJS build, which made
+// `jose` throw ERR_REQUIRE_ESM at runtime in production. jsonwebtoken is
+// already the JWT library tapiz-lms/apps/api uses for signing these same
+// tokens, so this also removes a second JWT library from the dependency tree.
+function getSecret(): string {
   const secret = process.env.STORAGE_LMS_JWT_SECRET;
   if (!secret) throw new Error("Missing required env variable: STORAGE_LMS_JWT_SECRET");
-  secretKey = new TextEncoder().encode(secret);
-  return secretKey;
+  return secret;
 }
 
 export interface AdminPrincipal {
@@ -74,7 +75,8 @@ export async function requireAdmin(c: Context): Promise<Response | null> {
   const token = authHeader.slice("Bearer ".length);
 
   try {
-    const { payload } = await jwtVerify(token, getSecretKey(), { algorithms: ["HS256"] });
+    const payload = jwt.verify(token, getSecret(), { algorithms: ["HS256"] });
+    if (typeof payload === "string") return c.json({ error: "Unauthorized" }, 401);
     const role = typeof payload.role === "string" ? payload.role : undefined;
     if (role !== "super_admin") {
       return c.json({ error: "Forbidden" }, 403);
