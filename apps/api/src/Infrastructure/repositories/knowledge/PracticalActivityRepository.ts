@@ -155,6 +155,10 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
     return this.submissionRepo.findAllSubmissions(activityId);
   }
 
+  findAllSubmissionFilesByActivity(activityId: number): Promise<Result<SubmissionFile[]>> {
+    return this.submissionRepo.findAllSubmissionFilesByActivity(activityId);
+  }
+
   findMySubmission(activityId: number, studentId: number): Promise<Result<MySubmissionDto | null>> {
     return this.submissionRepo.findMySubmission(activityId, studentId);
   }

@@ -141,6 +141,20 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
     }
   }
 
+  async findAllSubmissionFilesByActivity(activityId: number): Promise<Result<SubmissionFile[]>> {
+    try {
+      const submIds = await this.db.select({ id: activitySubmissions.id }).from(activitySubmissions)
+        .where(eq(activitySubmissions.activity_id, activityId));
+      if (submIds.length === 0) return Ok([]);
+      const rows = await this.db.select().from(submissionFiles)
+        .where(inArray(submissionFiles.submission_id, submIds.map(s => s.id)));
+      return Ok(rows.map(rowToFile));
+    } catch (err) {
+      this.logger.error("[ActivitySubmissionRepository.findAllSubmissionFilesByActivity]", err);
+      return Err("Greška pri učitavanju fajlova predaja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async findMySubmission(activityId: number, studentId: number): Promise<Result<MySubmissionDto | null>> {
     try {
       const rows = await this.db

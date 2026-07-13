@@ -47,13 +47,24 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
   }
 
   async deleteActivity(assistantId: number, activityId: number): Promise<Result<void>> {
-    // Cleanup attachments from storage
+    // Cleanup attachments + every student's submission files from storage —
+    // the DB cascade (activity_submissions → practical_activities, then
+    // submission_files → activity_submissions) removes all of these rows the
+    // moment the activity row is deleted, so storage must be cleaned up first
+    // or those files become permanent orphans on R2/MinIO.
     const attachResult = await this.repo.findAttachmentsByActivity(activityId);
-    if (attachResult.ok && attachResult.value.length > 0) {
+    const submissionFilesResult = await this.repo.findAllSubmissionFilesByActivity(activityId);
+    const hasAttachments = attachResult.ok && attachResult.value.length > 0;
+    const hasSubmissionFiles = submissionFilesResult.ok && submissionFilesResult.value.length > 0;
+    if (hasAttachments || hasSubmissionFiles) {
       const activityResult = await this.repo.findById(activityId);
       if (activityResult.ok && activityResult.value) {
         const scope = await this.scopeResolver.resolveSubjectScope(activityResult.value.subject_id);
-        await Promise.allSettled(attachResult.value.map(a => this.storage.delete(a.fileId, scope)));
+        const fileIds = [
+          ...(hasAttachments ? attachResult.value.map(a => a.fileId) : []),
+          ...(hasSubmissionFiles ? submissionFilesResult.value.map(f => f.fileId) : []),
+        ];
+        await Promise.allSettled(fileIds.map(fileId => this.storage.delete(fileId, scope)));
       }
     }
 
