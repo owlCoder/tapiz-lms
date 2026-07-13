@@ -73,7 +73,7 @@
   "statistics": {
     "title": "Statistika skladišta",
     "subtitle": "Pregled potrošnje na nivou storage servisa",
-    "purgeNote": "Obrisani fajlovi se trajno brišu 12 meseci nakon soft-delete-a.",
+    "purgeNote": "Svi fajlovi se automatski i trajno brišu najkasnije 12 meseci nakon otpremanja.",
     "overviewSection": "Pregled",
     "topScopesSection": "Najveći scope-ovi po potrošnji",
     "trendSection": "Dnevni trend",

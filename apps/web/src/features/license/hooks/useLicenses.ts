@@ -15,6 +15,7 @@ export function useLicenses() {
     reactivate: useMutation({ mutationFn: (id: number) => licenseService.reactivate(id), onSuccess: invalidate }),
     extend: useMutation({ mutationFn: ({ id, addDays }: { id: number; addDays: number }) => licenseService.extend(id, { addDays }), onSuccess: invalidate }),
     upgrade: useMutation({ mutationFn: ({ id, payload }: { id: number; payload: IssueLicensePayload }) => licenseService.upgrade(id, payload), onSuccess: invalidate }),
+    remove: useMutation({ mutationFn: (id: number) => licenseService.delete(id), onSuccess: invalidate }),
   };
 }
 

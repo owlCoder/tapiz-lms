@@ -135,6 +135,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     r.planDefinitionRepo,
     storageAdminClient,
     logger,
+    r.invoiceRepo,
     licenseMailClient,
     content.auditService,
   );

@@ -255,6 +255,8 @@
     "filesCount": "Fájlok ({{count}})",
     "download": "Letöltés",
     "unavailable": "Nem elérhető",
-    "noAttachments": "Ehhez az anyaghoz nincs csatolt fájl."
+    "noAttachments": "Ehhez az anyaghoz nincs csatolt fájl.",
+    "fileMissing": "Ezt a fájlt eltávolították, és már nem érhető el.",
+    "downloadError": "A letöltés sikertelen. Kérjük, próbálja újra."
   }
 }

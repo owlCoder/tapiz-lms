@@ -54,6 +54,25 @@ interface LicenseAdminApi {
     suspend fun licenseAdminDeactivate(@Path("id") id: kotlin.Int): Response<LicenseAdminIssue201Response>
 
     /**
+     * DELETE admin/licenses/{id}
+     * 
+     * 
+     * Responses:
+     *  - 204: No content
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *  - 404: Error
+     *  - 409: Error
+     *  - 500: Error
+     *
+     * @param id 
+     * @return [Unit]
+     */
+    @DELETE("admin/licenses/{id}")
+    suspend fun licenseAdminDelete(@Path("id") id: kotlin.Int): Response<Unit>
+
+    /**
      * POST admin/licenses/{id}/extend
      * 
      * 

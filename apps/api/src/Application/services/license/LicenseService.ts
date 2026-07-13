@@ -2,6 +2,7 @@ import type { ILicenseRepository } from "../../../Domain/repositories/license/IL
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
 import type { IPlanDefinitionRepository } from "../../../Domain/repositories/plan/IPlanDefinitionRepository";
+import type { IInvoiceRepository } from "../../../Domain/repositories/billing/IInvoiceRepository";
 import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
 import type { ILicenseService } from "../../../Domain/services/license/ILicenseService";
 import type { License, LicenseBoundType, EffectiveLicenseSnapshot } from "../../../Domain/models/License";
@@ -29,6 +30,7 @@ export class LicenseService implements ILicenseService {
     planDefinitionRepo: IPlanDefinitionRepository,
     storageAdminClient: HttpStorageAdminClient,
     logger: ILogger,
+    invoiceRepo: IInvoiceRepository,
     mailClient?: LicenseMailClient,
     auditService?: IAuditService,
   ) {
@@ -40,6 +42,7 @@ export class LicenseService implements ILicenseService {
       this.snapshotService,
       this.issuanceService,
       this.auditLogger,
+      invoiceRepo,
     );
   }
 
@@ -100,6 +103,12 @@ export class LicenseService implements ILicenseService {
     const existing = await this.getLicense(id);
     if (!existing.ok) return existing;
     return this.issuanceService.sendLicense(existing.value, input);
+  }
+
+  async deleteLicense(id: number, actorId: number): Promise<Result<void>> {
+    const existing = await this.getLicense(id);
+    if (!existing.ok) return existing;
+    return this.lifecycleService.deleteLicense(existing.value, actorId);
   }
 
   async getCurrentForBinding(boundType: LicenseBoundType, boundId: number): Promise<Result<EffectiveLicenseSnapshot>> {

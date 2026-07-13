@@ -1,5 +1,6 @@
 import type { EffectiveLicenseSnapshot, License, LicenseBoundType } from "../../../Domain/models/License";
 import type { ILicenseRepository } from "../../../Domain/repositories/license/ILicenseRepository";
+import type { IInvoiceRepository } from "../../../Domain/repositories/billing/IInvoiceRepository";
 import type { ActivateLicenseDto, ExtendLicenseDto, IssueLicenseDto, LicenseActionResultDto, RevokeLicenseDto } from "../../../Domain/dto/license/licenseDtos";
 import { Ok, ErrCode, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
@@ -15,6 +16,7 @@ export class LicenseLifecycleService {
     private readonly snapshotService: LicenseSnapshotService,
     private readonly issuanceService: LicenseIssuanceService,
     private readonly auditLogger: LicenseAuditLogger,
+    private readonly invoiceRepo: IInvoiceRepository,
   ) {}
 
   async activateLicense(input: ActivateLicenseDto, actorId?: number | null): Promise<Result<LicenseActionResultDto>> {
@@ -113,6 +115,20 @@ export class LicenseLifecycleService {
       await this.snapshotService.syncBindingSnapshot(type as LicenseBoundType, Number(id));
     }
     return expired;
+  }
+
+  async deleteLicense(existing: License, actorId: number): Promise<Result<void>> {
+    if (existing.status !== "revoked" && existing.status !== "expired") {
+      return ErrCode(MessageCode.ONLY_REVOKED_OR_EXPIRED_LICENSE_CAN_BE_DELETED);
+    }
+    const invoices = await this.invoiceRepo.list({ licenseId: existing.id });
+    if (!invoices.ok) return invoices;
+    if (invoices.value.length > 0) return ErrCode(MessageCode.LICENSE_HAS_INVOICES);
+
+    const deleted = await this.licenseRepo.delete(existing.id);
+    if (!deleted.ok) return deleted;
+    await this.auditLogger.log(actorId, "license_deleted", existing);
+    return Ok(undefined);
   }
 
   getCurrentForBinding(boundType: LicenseBoundType, boundId: number): Promise<Result<EffectiveLicenseSnapshot>> {

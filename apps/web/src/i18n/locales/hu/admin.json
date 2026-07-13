@@ -364,8 +364,11 @@
       "revoke": "Visszavonás",
       "extend30": "+30n",
       "upgrade": "Frissítés",
-      "details": "Részletek"
+      "details": "Részletek",
+      "delete": "Törlés"
     },
+    "deleteTitle": "Licenc törlése",
+    "deleteDesc": "Biztosan véglegesen törli a(z) {{key}} licencet? Ez a művelet nem vonható vissza.",
     "labels": {
       "trial": "próba"
     },

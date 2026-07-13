@@ -156,4 +156,15 @@ export class LicenseRepository implements ILicenseRepository {
       return Err("Greška pri isteku licenci", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
+
+  async delete(id: number): Promise<Result<void>> {
+    try {
+      const rows = await this.db.delete(licenses).where(eq(licenses.id, id)).returning({ id: licenses.id });
+      if (!rows[0]) return ErrCode(MessageCode.LICENSE_NOT_FOUND);
+      return Ok(undefined);
+    } catch (err) {
+      this.logger.error("Greška pri brisanju licence", err);
+      return Err("Greška pri brisanju licence", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
 }

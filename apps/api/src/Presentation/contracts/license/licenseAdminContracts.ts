@@ -202,6 +202,26 @@ export const licenseAdminUpgradeContract = defineContract({
   },
 });
 
+export const licenseAdminDeleteContract = defineContract({
+  operationId: "licenseAdminDelete",
+  tags: ["license-admin"],
+  method: "delete",
+  path: "/:id",
+  security: licenseAdminSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { params: licenseIdParamSchema },
+  responses: {
+    204: { empty: true },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    409: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 /**
  * `POST /expire-due` (CRON_SECRET-bearer, `timingSafeEqual`-checked) stays directly registered
  * in `adminLicenseRoutes.ts` outside this manifest — `ContractSecurity` has no "cron secret bearer"
@@ -220,5 +240,6 @@ export const licenseAdminContractManifest = defineContractRouter({
     licenseAdminReactivateContract,
     licenseAdminExtendContract,
     licenseAdminUpgradeContract,
+    licenseAdminDeleteContract,
   ],
 });

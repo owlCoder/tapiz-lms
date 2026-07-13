@@ -255,6 +255,8 @@
     "filesCount": "Fichiers ({{count}})",
     "download": "Télécharger",
     "unavailable": "Indisponible",
-    "noAttachments": "Ce matériel ne contient aucun fichier joint."
+    "noAttachments": "Ce matériel ne contient aucun fichier joint.",
+    "fileMissing": "Ce fichier a été supprimé et n'est plus disponible.",
+    "downloadError": "Échec du téléchargement. Veuillez réessayer."
   }
 }

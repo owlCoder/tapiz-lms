@@ -205,6 +205,8 @@ export const MessageCode = {
   ONLY_DEACTIVATED_LICENSE_CAN_REACTIVATE: "ONLY_DEACTIVATED_LICENSE_CAN_REACTIVATE",
   ONLY_ACTIVE_LICENSE_CAN_DEACTIVATE: "ONLY_ACTIVE_LICENSE_CAN_DEACTIVATE",
   INVALID_LICENSE_KEY: "INVALID_LICENSE_KEY",
+  ONLY_REVOKED_OR_EXPIRED_LICENSE_CAN_BE_DELETED: "ONLY_REVOKED_OR_EXPIRED_LICENSE_CAN_BE_DELETED",
+  LICENSE_HAS_INVOICES: "LICENSE_HAS_INVOICES",
 
   // — Billing / invoices ————————————————————————————————————————————————
   INVOICE_NOT_FOUND: "INVOICE_NOT_FOUND",
@@ -418,6 +420,8 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   ONLY_DEACTIVATED_LICENSE_CAN_REACTIVATE: 400,
   ONLY_ACTIVE_LICENSE_CAN_DEACTIVATE: 400,
   INVALID_LICENSE_KEY: 400,
+  ONLY_REVOKED_OR_EXPIRED_LICENSE_CAN_BE_DELETED: 400,
+  LICENSE_HAS_INVOICES: 409,
   // Billing / invoices
   INVOICE_NOT_FOUND: 404,
   INVOICE_NOT_DRAFT: 409,
@@ -625,6 +629,8 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   ONLY_DEACTIVATED_LICENSE_CAN_REACTIVATE: "Only a deactivated license can be reactivated",
   ONLY_ACTIVE_LICENSE_CAN_DEACTIVATE: "Only an active license can be deactivated",
   INVALID_LICENSE_KEY: "Invalid license key format",
+  ONLY_REVOKED_OR_EXPIRED_LICENSE_CAN_BE_DELETED: "Only a revoked or expired license can be deleted",
+  LICENSE_HAS_INVOICES: "License has related invoices and cannot be deleted",
   // Billing / invoices
   INVOICE_NOT_FOUND: "Invoice not found",
   INVOICE_NOT_DRAFT: "Only a draft invoice can be edited or issued",

@@ -27,4 +27,5 @@ export interface ILicenseRepository {
   create(data: CreateLicenseData): Promise<Result<License>>;
   update(id: number, data: Partial<License>): Promise<Result<License>>;
   markExpired(cutoff: Date): Promise<Result<License[]>>;
+  delete(id: number): Promise<Result<void>>;
 }

@@ -364,8 +364,11 @@
       "revoke": "Poništi",
       "extend30": "+30d",
       "upgrade": "Upgrade",
-      "details": "Detalji"
+      "details": "Detalji",
+      "delete": "Obriši"
     },
+    "deleteTitle": "Brisanje licence",
+    "deleteDesc": "Da li ste sigurni da želite trajno da obrišete licencu {{key}}? Ova akcija je nepovratna.",
     "labels": {
       "trial": "trial"
     },

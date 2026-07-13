@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActionMenu, Ban, Button, CalendarMonth, CheckCircle, Copy, Eye, Gear, Mail, PageHeader, Plus, SidePanel, X } from "@tapizlabs/ui";
+import { ActionMenu, Ban, Button, CalendarMonth, CheckCircle, ConfirmDialog, Copy, Eye, Gear, Mail, PageHeader, Plus, SidePanel, Trash, X } from "@tapizlabs/ui";
 import type { LicenseDto } from "../../features/license";
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
@@ -31,6 +31,7 @@ export default function AdminLicensesPage() {
   const [search, setSearch] = useState("");
   const [panelOpen, setPanelOpen] = useState(false);
   const [details, setDetails] = useState<LicenseDto | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<LicenseDto | null>(null);
   const [form, setForm] = useState<IssueLicensePayload>({ plan: "pro", durationDays: 365, isTrial: false, sendEmail: false });
   const [maxSubjectsInput, setMaxSubjectsInput] = useState("");
   const [maxStorageMbInput, setMaxStorageMbInput] = useState("");
@@ -160,6 +161,13 @@ export default function AdminLicensesPage() {
                         },
                         // Ručna promena plana je uklonjena: plan je posledica naplate.
                         // Drugi plan → nova faktura sa tim planom → uplata aktivira.
+                        ...(l.status === "revoked" || l.status === "expired" ? [{
+                          key: "delete",
+                          label: t("licenses.actions.delete"),
+                          icon: <Trash size={14} />,
+                          danger: true,
+                          onSelect: () => setDeleteTarget(l),
+                        }] : []),
                       ]}
                     />
                   </td>
@@ -300,6 +308,19 @@ export default function AdminLicensesPage() {
           </dl>
         )}
       </SidePanel>
+
+      {deleteTarget && (
+        <ConfirmDialog
+          title={t("licenses.deleteTitle")}
+          description={t("licenses.deleteDesc", { key: deleteTarget.key })}
+          confirmLabel={t("licenses.actions.delete")}
+          loading={licenses.remove.isPending}
+          onConfirm={() => licenses.remove.mutate(deleteTarget.id, { onSuccess: () => setDeleteTarget(null) })}
+          onCancel={() => setDeleteTarget(null)}
+          icon={<Trash size={16} />}
+          danger
+        />
+      )}
     </>
   );
 }

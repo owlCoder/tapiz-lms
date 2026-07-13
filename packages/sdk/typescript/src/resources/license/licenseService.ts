@@ -30,6 +30,7 @@ export const licenseService = {
       .then((r) => r.data as unknown as LicenseActionResult),
   activateAsAdmin: (payload: { key: string; boundType: "faculty" | "university"; boundId: number }) =>
     licenseAdminApi.licenseAdminActivate(payload).then((r) => r.data as unknown as LicenseActionResult),
+  delete: (id: number) => licenseAdminApi.licenseAdminDelete(id).then(() => undefined),
   current: () => licenseApi.licenseCurrent().then((r) => r.data as EffectiveLicenseSnapshot),
   activateForFaculty: (key: string) => licenseApi.licenseActivate({ key }).then((r) => r.data as LicenseActionResult),
 };

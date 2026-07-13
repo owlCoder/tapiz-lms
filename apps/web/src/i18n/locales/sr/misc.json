@@ -255,6 +255,8 @@
     "filesCount": "Fajlovi ({{count}})",
     "download": "Preuzmi",
     "unavailable": "Nedostupno",
-    "noAttachments": "Ovaj materijal nema priloženih fajlova."
+    "noAttachments": "Ovaj materijal nema priloženih fajlova.",
+    "fileMissing": "Ovaj fajl je uklonjen i više nije dostupan.",
+    "downloadError": "Preuzimanje nije uspelo. Pokušajte ponovo."
   }
 }

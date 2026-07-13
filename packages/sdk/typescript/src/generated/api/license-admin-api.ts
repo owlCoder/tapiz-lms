@@ -120,6 +120,43 @@ export const LicenseAdminApiAxiosParamCreator = function (configuration?: Config
         /**
          * 
          * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        licenseAdminDelete: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('licenseAdminDelete', 'id', id)
+            const localVarPath = `/admin/licenses/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
          * @param {LicenseAdminExtendRequest} licenseAdminExtendRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -486,6 +523,18 @@ export const LicenseAdminApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async licenseAdminDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.licenseAdminDelete(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LicenseAdminApi.licenseAdminDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
          * @param {LicenseAdminExtendRequest} licenseAdminExtendRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -616,6 +665,15 @@ export const LicenseAdminApiFactory = function (configuration?: Configuration, b
         /**
          * 
          * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        licenseAdminDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.licenseAdminDelete(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
          * @param {LicenseAdminExtendRequest} licenseAdminExtendRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -718,6 +776,14 @@ export interface LicenseAdminApiInterface {
     /**
      * 
      * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    licenseAdminDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<void>;
+
+    /**
+     * 
+     * @param {number} id 
      * @param {LicenseAdminExtendRequest} licenseAdminExtendRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -810,6 +876,16 @@ export class LicenseAdminApi extends BaseAPI implements LicenseAdminApiInterface
      */
     public licenseAdminDeactivate(id: number, options?: RawAxiosRequestConfig) {
         return LicenseAdminApiFp(this.configuration).licenseAdminDeactivate(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public licenseAdminDelete(id: number, options?: RawAxiosRequestConfig) {
+        return LicenseAdminApiFp(this.configuration).licenseAdminDelete(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

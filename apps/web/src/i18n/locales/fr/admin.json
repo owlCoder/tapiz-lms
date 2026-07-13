@@ -364,8 +364,11 @@
       "revoke": "Révoquer",
       "extend30": "+30j",
       "upgrade": "Mettre à niveau",
-      "details": "Détails"
+      "details": "Détails",
+      "delete": "Supprimer"
     },
+    "deleteTitle": "Supprimer la licence",
+    "deleteDesc": "Voulez-vous vraiment supprimer définitivement la licence {{key}} ? Cette action est irréversible.",
     "labels": {
       "trial": "essai"
     },

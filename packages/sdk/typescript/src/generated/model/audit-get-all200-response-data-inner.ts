@@ -54,6 +54,7 @@ export const AuditGetAll200ResponseDataInnerActionEnum = {
     license_upgraded: 'license_upgraded',
     license_expired: 'license_expired',
     license_sent: 'license_sent',
+    license_deleted: 'license_deleted',
     sheet_created: 'sheet_created',
     sheet_deleted: 'sheet_deleted',
     sheet_locked: 'sheet_locked',

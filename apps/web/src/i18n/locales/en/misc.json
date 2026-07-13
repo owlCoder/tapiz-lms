@@ -255,6 +255,8 @@
     "filesCount": "Files ({{count}})",
     "download": "Download",
     "unavailable": "Unavailable",
-    "noAttachments": "This material has no attached files."
+    "noAttachments": "This material has no attached files.",
+    "fileMissing": "This file was removed and is no longer available.",
+    "downloadError": "Download failed. Please try again."
   }
 }
