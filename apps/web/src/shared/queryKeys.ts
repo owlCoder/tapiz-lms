@@ -13,6 +13,7 @@ export const qk = {
   subjectsBrowsable: ()               => ["subjects", "browsable"]            as const,
   subjectStudents:   (id: number)     => ["subjects", id, "students"]         as const,
   subjectAssistants: (id: number)     => ["subjects", id, "assistants"]       as const,
+  subjectStorageUsage: (id: number)   => ["subjects", id, "storage-usage"]    as const,
   sessions:          (sid: number)    => ["sessions", sid]                    as const,
   sessionsActive:    (sid: number)    => ["sessions", sid, "active"]          as const,
   attendances:       (sid: number, page = 1, limit = 50) => ["attendances", sid, page, limit] as const,

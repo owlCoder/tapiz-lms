@@ -7,6 +7,7 @@ import type { IMaterialAttachmentRepository } from "../../../Domain/repositories
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
 import type { IMaterialAttachmentService } from "../../../Domain/services/material/IMaterialAttachmentService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
 
 export class MaterialAttachmentService implements IMaterialAttachmentService {
   constructor(
@@ -14,6 +15,7 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
     private readonly attachmentRepo: IMaterialAttachmentRepository,
     private readonly storage: IFileStorageProvider,
     private readonly logger: ILogger,
+    private readonly scopeResolver: SubjectScopeResolver,
   ) {}
 
   async upload(
@@ -35,9 +37,15 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
 
+    const materialResult = await this.materialRepo.findById(materialId);
+    if (!materialResult.ok) return materialResult;
+    if (!materialResult.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
+
+    const scope = await this.scopeResolver.resolveSubjectScope(materialResult.value.subject_id);
+
     let uploaded;
     try {
-      uploaded = await this.storage.upload(fileName, mimeType, buffer, `materials/${materialId}`, true);
+      uploaded = await this.storage.upload(fileName, mimeType, buffer, scope, `assistant:${assistantId}`, `materials/${materialId}`, true);
     } catch (e) {
       this.logger.error("[MaterialAttachmentService.upload] storage error", { materialId, fileName, error: e });
       return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);
@@ -49,7 +57,10 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
   async deleteAllForMaterial(materialId: number): Promise<void> {
     const result = await this.attachmentRepo.findByMaterial(materialId);
     if (!result.ok) return;
-    await Promise.allSettled(result.value.map((a) => this.storage.delete(a.fileId)));
+    const materialResult = await this.materialRepo.findById(materialId);
+    if (!materialResult.ok || !materialResult.value) return;
+    const scope = await this.scopeResolver.resolveSubjectScope(materialResult.value.subject_id);
+    await Promise.allSettled(result.value.map((a) => this.storage.delete(a.fileId, scope)));
   }
 
   async delete(assistantId: number, materialId: number, attachmentId: number): Promise<Result<void>> {
@@ -62,8 +73,13 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
     if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
     if (attachResult.value.material_id !== materialId) return ErrCode(MessageCode.FILE_WRONG_MATERIAL);
 
+    const materialResult = await this.materialRepo.findById(materialId);
+    if (!materialResult.ok) return materialResult;
+    if (!materialResult.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
+    const scope = await this.scopeResolver.resolveSubjectScope(materialResult.value.subject_id);
+
     try {
-      await this.storage.delete(attachResult.value.fileId);
+      await this.storage.delete(attachResult.value.fileId, scope);
     } catch (e) {
       this.logger.warn("[MaterialAttachmentService.delete] storage delete failed (best-effort)", { attachmentId, fileId: attachResult.value.fileId, error: e });
     }
@@ -78,8 +94,13 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
     if (!attachResult.ok) return attachResult;
     if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
 
+    const materialResult = await this.materialRepo.findById(attachResult.value.material_id);
+    if (!materialResult.ok) return materialResult;
+    if (!materialResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
+    const scope = await this.scopeResolver.resolveSubjectScope(materialResult.value.subject_id);
+
     try {
-      const url = await this.storage.getDownloadUrl(attachResult.value.fileId);
+      const url = await this.storage.getDownloadUrl(attachResult.value.fileId, scope);
       return Ok(url);
     } catch (e) {
       this.logger.error("[MaterialAttachmentService.getDownloadUrl] storage error", { attachmentId, error: e });

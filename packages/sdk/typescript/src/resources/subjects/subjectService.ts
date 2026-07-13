@@ -21,6 +21,16 @@ export interface AssistantSearchResult {
   email: string;
 }
 
+export interface SubjectStorageUsage {
+  scope: string;
+  limitBytes: number | null;
+  usedBytes: number;
+  freeBytes: number | null;
+  usedPct: number | null;
+  softThresholdPct: number;
+  state: "ok" | "warning" | "exceeded";
+}
+
 export const subjectService = {
   getAll: () => apiClient.get<Subject[]>("/subjects"),
   getMy: () => apiClient.get<Subject[]>("/subjects/my"),
@@ -85,6 +95,9 @@ export const subjectService = {
   getBrowsable: () => apiClient.get<Subject[]>("/subjects/browsable"),
   selfEnroll: (subjectId: number) => apiClient.post(`/subjects/${subjectId}/self-enroll`, {}),
   selfUnenroll: (subjectId: number) => apiClient.delete(`/subjects/${subjectId}/self-enroll`),
+
+  getStorageUsage: (subjectId: number) =>
+    apiClient.get<SubjectStorageUsage>(`/subjects/${subjectId}/storage-usage`).then((r) => r.data),
 
   getAllAssistants: () => assistantsApi.assistantGetAll(),
 

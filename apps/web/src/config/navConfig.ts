@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
-import { Icons, Mail, SectionIcons } from "@tapizlabs/ui";
+import { Icons, Mail, HardDrive, Server, SectionIcons } from "@tapizlabs/ui";
 import { LicenseIcon } from "../features/license/components/LicenseIcon";
 
 export function getStudentNav(t: TFunction): NavEntry[] {
@@ -64,6 +64,19 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
           { label: t("nav.licenses"), to: "/super-admin/licenses", icon: LicenseIcon({ size: 16 }) },
           { label: t("nav.plans"),    to: "/super-admin/plans",    icon: Icons.grid },
           { label: t("nav.billing"),  to: "/super-admin/billing",  icon: Icons.receipt },
+        ],
+      },
+    },
+    {
+      kind: "group",
+      group: {
+        key: "storage", label: t("nav.storage"), icon: createElement(HardDrive, { size: 13 }),
+        items: [
+          { label: t("nav.storageQuotas"),    to: "/super-admin/storage/quotas",     icon: createElement(HardDrive, { size: 16 }) },
+          { label: t("nav.storageFileTypes"), to: "/super-admin/storage/file-types", icon: Icons.fileText },
+          { label: t("nav.storageStatistics"), to: "/super-admin/storage/statistics", icon: Icons.barChart },
+          { label: t("nav.storageAudit"),     to: "/super-admin/storage/audit",      icon: Icons.history },
+          { label: t("nav.storageProvider"),  to: "/super-admin/storage/provider",   icon: createElement(Server, { size: 16 }) },
         ],
       },
     },

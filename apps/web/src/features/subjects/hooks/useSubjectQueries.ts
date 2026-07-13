@@ -70,6 +70,15 @@ export function useSubjectAssistants(subjectId: number | null) {
   });
 }
 
+export function useSubjectStorageUsage(subjectId: number | null) {
+  return useQuery({
+    queryKey: qk.subjectStorageUsage(subjectId!),
+    queryFn: () => subjectService.getStorageUsage(subjectId!),
+    enabled: subjectId !== null,
+    staleTime: 2 * 60 * 1000,
+  });
+}
+
 export function useAddAssistant(subjectId: number) {
   const qc = useQueryClient();
   return useMutation({

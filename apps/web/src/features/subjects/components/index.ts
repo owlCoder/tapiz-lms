@@ -9,4 +9,5 @@ export { SubjectCard } from "./SubjectCard";
 export { SubjectDetailPanel } from "./SubjectDetailPanel";
 export { SubjectForm } from "./SubjectForm";
 export { SubjectListPanel } from "./SubjectListPanel";
+export { SubjectStorageUsageBar } from "./SubjectStorageUsageBar";
 export { YearFilterBar } from "./YearFilterBar";

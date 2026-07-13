@@ -52,7 +52,13 @@
     },
     "documents": "Документи",
     "plans": "Планови",
-    "billing": "Фактуре"
+    "billing": "Фактуре",
+    "storage": "Складиште",
+    "storageQuotas": "Квоте",
+    "storageFileTypes": "Типови фајлова",
+    "storageStatistics": "Статистика",
+    "storageAudit": "Историјат",
+    "storageProvider": "Искоришћеност"
   },
   "roles": {
     "student": "Студент",

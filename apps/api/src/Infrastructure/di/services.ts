@@ -1,6 +1,9 @@
 import type { AppRepositories } from "./repositories";
+import type { Db } from "../db/index";
 import { HttpEmailService }              from "../email/HttpEmailService";
 import { HttpFileStorageService }        from "../storage/HttpFileStorageService";
+import { HttpStorageAdminClient }        from "../storage/HttpStorageAdminClient";
+import { SubjectScopeResolver }          from "../storage/SubjectScopeResolver";
 import { getAppLogger }                  from "../logging/appLogger";
 import type { ILogger }                  from "../../Domain/ports/ILogger";
 import type { IAdminService }            from "../../Domain/services/admin/IAdminService";
@@ -98,7 +101,7 @@ export interface AppServices {
   mailboxClient:           IMailboxServiceClient;
 }
 
-export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger()): AppServices {
+export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger(), db: Db): AppServices {
   const emailService = new HttpEmailService({
     baseUrl: process.env.MAIL_SERVICE_URL    ?? "",
     secret:  process.env.MAIL_SERVICE_SECRET ?? "",
@@ -113,17 +116,28 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   });
   const planDefinitionService = new PlanDefinitionService(r.planDefinitionRepo);
   const auth = buildAuthServices(r, logger, emailService);
-  const subject = buildSubjectServices(r, planDefinitionService);
+  const scopeResolver = new SubjectScopeResolver(db);
+  const subject = buildSubjectServices(r, planDefinitionService, scopeResolver, logger);
   const academic = buildAcademicServices(r, logger, emailService);
-  const content = buildContentServices(r, logger, storageService);
-  const knowledge = buildKnowledgeServices(r, logger, storageService, content.activityLogService);
+  const content = buildContentServices(r, logger, storageService, scopeResolver);
+  const knowledge = buildKnowledgeServices(r, logger, storageService, content.activityLogService, scopeResolver);
   const admin = buildAdminServices(r, logger);
   const documents = buildDocumentServices(r);
   const licenseMailClient = new LicenseMailClient({
     baseUrl: process.env.MAIL_SERVICE_URL ?? "",
     secret: process.env.MAIL_SERVICE_SECRET ?? "",
   });
-  const licenseService = new LicenseService(r.licenseRepo, r.facultyRepo, r.universityRepo, licenseMailClient, content.auditService);
+  const storageAdminClient = new HttpStorageAdminClient({ baseUrl: process.env.STORAGE_SERVICE_URL ?? "" });
+  const licenseService = new LicenseService(
+    r.licenseRepo,
+    r.facultyRepo,
+    r.universityRepo,
+    r.planDefinitionRepo,
+    storageAdminClient,
+    logger,
+    licenseMailClient,
+    content.auditService,
+  );
   const billing = buildBillingServices(r, logger, licenseService, content.auditService);
 
   return {

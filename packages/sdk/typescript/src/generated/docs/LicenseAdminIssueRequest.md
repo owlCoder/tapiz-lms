@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **durationDays** | **number** |  | [optional] [default to undefined]
 **expiresAt** | **string** |  | [optional] [default to undefined]
 **maxSubjects** | **number** |  | [optional] [default to undefined]
+**maxStorageBytes** | **number** |  | [optional] [default to undefined]
 **issuedToEmail** | **string** |  | [optional] [default to undefined]
 **notes** | **string** |  | [optional] [default to undefined]
 **discountNote** | **string** |  | [optional] [default to undefined]
@@ -27,6 +28,7 @@ const instance: LicenseAdminIssueRequest = {
     durationDays,
     expiresAt,
     maxSubjects,
+    maxStorageBytes,
     issuedToEmail,
     notes,
     discountNote,

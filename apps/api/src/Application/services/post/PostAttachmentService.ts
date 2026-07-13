@@ -7,6 +7,7 @@ import type { IPostAttachmentRepository } from "../../../Domain/repositories/pos
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
 import type { IPostAttachmentService } from "../../../Domain/services/post/IPostAttachmentService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
 
 export class PostAttachmentService implements IPostAttachmentService {
   constructor(
@@ -14,6 +15,7 @@ export class PostAttachmentService implements IPostAttachmentService {
     private readonly attachmentRepo: IPostAttachmentRepository,
     private readonly storage: IFileStorageProvider,
     private readonly logger: ILogger,
+    private readonly scopeResolver: SubjectScopeResolver,
   ) {}
 
   async upload(
@@ -35,9 +37,15 @@ export class PostAttachmentService implements IPostAttachmentService {
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
 
+    const postResult = await this.postRepo.findById(postId);
+    if (!postResult.ok) return postResult;
+    if (!postResult.value) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
+
+    const scope = await this.scopeResolver.resolveSubjectScope(postResult.value.subject_id);
+
     let uploaded;
     try {
-      uploaded = await this.storage.upload(fileName, mimeType, buffer, `posts/${postId}`, true);
+      uploaded = await this.storage.upload(fileName, mimeType, buffer, scope, `assistant:${assistantId}`, `posts/${postId}`, true);
     } catch (e) {
       this.logger.error("[PostAttachmentService.upload] storage error", { postId, fileName, error: e });
       return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);
@@ -49,7 +57,10 @@ export class PostAttachmentService implements IPostAttachmentService {
   async deleteAllForPost(postId: number): Promise<void> {
     const result = await this.attachmentRepo.findByPost(postId);
     if (!result.ok) return;
-    await Promise.allSettled(result.value.map((a) => this.storage.delete(a.fileId)));
+    const postResult = await this.postRepo.findById(postId);
+    if (!postResult.ok || !postResult.value) return;
+    const scope = await this.scopeResolver.resolveSubjectScope(postResult.value.subject_id);
+    await Promise.allSettled(result.value.map((a) => this.storage.delete(a.fileId, scope)));
   }
 
   async delete(assistantId: number, postId: number, attachmentId: number): Promise<Result<void>> {
@@ -62,8 +73,13 @@ export class PostAttachmentService implements IPostAttachmentService {
     if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
     if (attachResult.value.post_id !== postId) return ErrCode(MessageCode.FILE_WRONG_POST);
 
+    const postResult = await this.postRepo.findById(postId);
+    if (!postResult.ok) return postResult;
+    if (!postResult.value) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
+    const scope = await this.scopeResolver.resolveSubjectScope(postResult.value.subject_id);
+
     try {
-      await this.storage.delete(attachResult.value.fileId);
+      await this.storage.delete(attachResult.value.fileId, scope);
     } catch (e) {
       this.logger.warn("[PostAttachmentService.delete] storage delete failed (best-effort)", { attachmentId, fileId: attachResult.value.fileId, error: e });
     }
@@ -78,8 +94,13 @@ export class PostAttachmentService implements IPostAttachmentService {
     if (!attachResult.ok) return attachResult;
     if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
 
+    const postResult = await this.postRepo.findById(attachResult.value.post_id);
+    if (!postResult.ok) return postResult;
+    if (!postResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
+    const scope = await this.scopeResolver.resolveSubjectScope(postResult.value.subject_id);
+
     try {
-      const url = await this.storage.getDownloadUrl(attachResult.value.fileId);
+      const url = await this.storage.getDownloadUrl(attachResult.value.fileId, scope);
       return Ok(url);
     } catch (e) {
       this.logger.error("[PostAttachmentService.getDownloadUrl] storage error", { attachmentId, error: e });

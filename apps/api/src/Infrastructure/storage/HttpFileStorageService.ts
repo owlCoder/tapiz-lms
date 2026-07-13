@@ -5,6 +5,20 @@ export interface FileStorageConfig {
   secret: string;
 }
 
+interface V2UploadResponse {
+  fileId: string;
+  name: string;
+  size: number;
+}
+
+/**
+ * Tapiz Storage v2 client (`/api/v2/*`, data plane, `x-api-secret`). Replaces
+ * the retired `/api/storage/*` legacy adapter — every method now requires a
+ * `scope` (v2's opaque hierarchical tenant path, e.g.
+ * `lms/faculty:42/subject:301`) since v2 enforces that the caller's claimed
+ * scope matches the file's own scope before allowing access (see
+ * `IFileStorageProvider`'s doc comment).
+ */
 export class HttpFileStorageService implements IFileStorageProvider {
   constructor(private readonly config: FileStorageConfig) {}
 
@@ -12,14 +26,24 @@ export class HttpFileStorageService implements IFileStorageProvider {
     return { "x-api-secret": this.config.secret };
   }
 
-  async upload(fileName: string, mimeType: string, buffer: Buffer, folderPath = "posts", isPublic = false): Promise<UploadResult> {
+  async upload(
+    fileName: string,
+    mimeType: string,
+    buffer: Buffer,
+    scope: string,
+    actor: string,
+    folderPath?: string,
+    isPublic = false,
+  ): Promise<UploadResult> {
     const form = new FormData();
     const arrayBuffer = buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) as ArrayBuffer;
     form.append("file", new Blob([arrayBuffer], { type: mimeType }), fileName);
-    form.append("folder", folderPath);
-    form.append("isPublic", isPublic ? "true" : "false");
+    form.append("scope", scope);
+    form.append("actor", actor);
+    if (folderPath) form.append("folder", folderPath);
+    form.append("visibility", isPublic ? "public" : "private");
 
-    const res = await fetch(`${this.config.baseUrl}/api/storage/upload`, {
+    const res = await fetch(`${this.config.baseUrl}/api/v2/files`, {
       method:  "POST",
       headers: this.headers,
       body:    form,
@@ -30,14 +54,15 @@ export class HttpFileStorageService implements IFileStorageProvider {
       throw new Error(`Storage upload failed (${res.status}): ${body}`);
     }
 
-    return res.json() as Promise<UploadResult>;
+    const data = await res.json() as V2UploadResponse;
+    return { fileId: data.fileId, fileName: data.name, mimeType, size: data.size };
   }
 
-  async delete(fileId: string): Promise<void> {
-    const res = await fetch(`${this.config.baseUrl}/api/storage/files/${encodeURIComponent(fileId)}`, {
-      method:  "DELETE",
-      headers: this.headers,
-    });
+  async delete(fileId: string, scope: string): Promise<void> {
+    const res = await fetch(
+      `${this.config.baseUrl}/api/v2/files/${encodeURIComponent(fileId)}?scope=${encodeURIComponent(scope)}`,
+      { method: "DELETE", headers: this.headers },
+    );
 
     if (!res.ok && res.status !== 404) {
       const body = await res.text();
@@ -45,10 +70,11 @@ export class HttpFileStorageService implements IFileStorageProvider {
     }
   }
 
-  async getDownloadUrl(fileId: string): Promise<string> {
-    const res = await fetch(`${this.config.baseUrl}/api/storage/download-url/${encodeURIComponent(fileId)}`, {
-      headers: this.headers,
-    });
+  async getDownloadUrl(fileId: string, scope: string): Promise<string> {
+    const res = await fetch(
+      `${this.config.baseUrl}/api/v2/files/${encodeURIComponent(fileId)}/download-url?scope=${encodeURIComponent(scope)}`,
+      { headers: this.headers },
+    );
 
     if (!res.ok) {
       const body = await res.text();
@@ -59,10 +85,11 @@ export class HttpFileStorageService implements IFileStorageProvider {
     return data.url;
   }
 
-  async download(fileId: string): Promise<DownloadResult> {
-    const res = await fetch(`${this.config.baseUrl}/api/storage/download/content/${encodeURIComponent(fileId)}`, {
-      headers: this.headers,
-    });
+  async download(fileId: string, scope: string): Promise<DownloadResult> {
+    const res = await fetch(
+      `${this.config.baseUrl}/api/v2/files/${encodeURIComponent(fileId)}/content?scope=${encodeURIComponent(scope)}`,
+      { headers: this.headers },
+    );
 
     if (!res.ok) {
       const body = await res.text();

@@ -394,6 +394,7 @@ Class | Method | HTTP request | Description
 *SubjectsApi* | [**subjectGetEnrolled**](docs/SubjectsApi.md#subjectgetenrolled) | **GET** /subjects/enrolled | 
 *SubjectsApi* | [**subjectGetMy**](docs/SubjectsApi.md#subjectgetmy) | **GET** /subjects/my | 
 *SubjectsApi* | [**subjectGetMyInactive**](docs/SubjectsApi.md#subjectgetmyinactive) | **GET** /subjects/my/inactive | 
+*SubjectsApi* | [**subjectGetStorageUsage**](docs/SubjectsApi.md#subjectgetstorageusage) | **GET** /subjects/{id}/storage-usage | 
 *SubjectsApi* | [**subjectGetStudents**](docs/SubjectsApi.md#subjectgetstudents) | **GET** /subjects/{id}/students | 
 *SubjectsApi* | [**subjectGetStudentsPaged**](docs/SubjectsApi.md#subjectgetstudentspaged) | **GET** /subjects/{id}/students/paged | 
 *SubjectsApi* | [**subjectRemoveAssistant**](docs/SubjectsApi.md#subjectremoveassistant) | **DELETE** /subjects/{id}/assistants/{assistantId} | 
@@ -778,6 +779,7 @@ Class | Method | HTTP request | Description
  - [SubjectGetAssistants200ResponseInner](docs/SubjectGetAssistants200ResponseInner.md)
  - [SubjectGetAvailableStudents200Response](docs/SubjectGetAvailableStudents200Response.md)
  - [SubjectGetAvailableStudents200ResponseDataInner](docs/SubjectGetAvailableStudents200ResponseDataInner.md)
+ - [SubjectGetStorageUsage200Response](docs/SubjectGetStorageUsage200Response.md)
  - [SubjectGetStudents200ResponseInner](docs/SubjectGetStudents200ResponseInner.md)
  - [SubjectGetStudents200ResponseInnerStudent](docs/SubjectGetStudents200ResponseInnerStudent.md)
  - [SubjectGetStudentsPaged200Response](docs/SubjectGetStudentsPaged200Response.md)

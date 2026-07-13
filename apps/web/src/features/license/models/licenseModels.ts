@@ -9,6 +9,7 @@ export interface LicenseDto {
   plan: PlanType;
   status: LicenseStatus;
   maxSubjects: number | null;
+  maxStorageBytes: number | null;
   boundType: LicenseBoundType | null;
   boundId: number | null;
   boundName: string | null;
@@ -45,6 +46,7 @@ export interface IssueLicensePayload {
   durationDays?: number | null;
   expiresAt?: string | null;
   maxSubjects?: number | null;
+  maxStorageBytes?: number | null;
   issuedToEmail?: string | null;
   notes?: string | null;
   discountNote?: string | null;

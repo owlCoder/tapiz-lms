@@ -13,6 +13,7 @@ function rowToPlanDefinition(row: typeof planDefinitions.$inferSelect): PlanDefi
     label: row.label,
     features: (row.features as string[]) ?? [],
     maxSubjects: row.maxSubjects ?? null,
+    maxStorageBytes: row.maxStorageBytes ?? null,
     sortOrder: row.sortOrder,
   };
 }
@@ -57,6 +58,7 @@ export class PlanDefinitionRepository implements IPlanDefinitionRepository {
         label: data.label,
         features: data.features,
         maxSubjects: data.maxSubjects ?? null,
+        maxStorageBytes: data.maxStorageBytes ?? null,
         sortOrder: data.sortOrder ?? 0,
       }).returning();
       return Ok(rowToPlanDefinition(row));
@@ -72,6 +74,7 @@ export class PlanDefinitionRepository implements IPlanDefinitionRepository {
       if (data.label !== undefined) values["label"] = data.label;
       if (data.features !== undefined) values["features"] = data.features;
       if ("maxSubjects" in data) values["maxSubjects"] = data.maxSubjects ?? null;
+      if ("maxStorageBytes" in data) values["maxStorageBytes"] = data.maxStorageBytes ?? null;
       if (data.sortOrder !== undefined) values["sortOrder"] = data.sortOrder;
 
       const [row] = await this.db.update(planDefinitions).set(values).where(eq(planDefinitions.id, id)).returning();

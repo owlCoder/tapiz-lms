@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **label** | **string** |  | [optional] [default to undefined]
 **features** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **maxSubjects** | **number** |  | [optional] [default to undefined]
+**maxStorageBytes** | **number** |  | [optional] [default to undefined]
 **sortOrder** | **number** |  | [optional] [default to undefined]
 
 ## Example
@@ -19,6 +20,7 @@ const instance: PlanAdminUpdateRequest = {
     label,
     features,
     maxSubjects,
+    maxStorageBytes,
     sortOrder,
 };
 ```

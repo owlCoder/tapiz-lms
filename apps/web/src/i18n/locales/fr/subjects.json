@@ -354,6 +354,11 @@
     "toastRemoveError": "Erreur lors du retrait de l'assistant",
     "toastRemoved": "Membre retiré"
   },
+  "storageUsage": {
+    "usedUnlimited": "{{used}} utilisé",
+    "usedOfLimit": "{{used}} / {{limit}} · {{pct}}%",
+    "retentionNotice": "Les fichiers sont conservés au maximum 12 mois (cycle de l'année académique), puis supprimés définitivement. La suppression d'un fichier est immédiate et définitive — il n'y a ni corbeille ni possibilité de récupération."
+  },
   "materialsPage": {
     "title": "Documents",
     "subtitle": "Documents pédagogiques et fichiers organisés par matière",

@@ -14,6 +14,7 @@ import { DraftService } from "../../../Application/services/draft/DraftService";
 import { OfficeHoursService } from "../../../Application/services/officeHours/OfficeHoursService";
 import { FacultyAnalyticsService } from "../../../Application/services/analytics/FacultyAnalyticsService";
 import { HttpFileStorageService } from "../../storage/HttpFileStorageService";
+import type { SubjectScopeResolver } from "../../storage/SubjectScopeResolver";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { AppRepositories } from "../repositories";
 import type { AppServices } from "../services";
@@ -22,6 +23,7 @@ export function buildContentServices(
   r: AppRepositories,
   logger: ILogger,
   storageService: HttpFileStorageService,
+  scopeResolver: SubjectScopeResolver,
 ): Pick<
   AppServices,
   | "notificationService"
@@ -40,13 +42,13 @@ export function buildContentServices(
   const activityLogService = new ActivityLogService(r.activityLogRepo);
   const postService = new PostService(
     new PostBaseService(r.postRepo),
-    new PostAttachmentService(r.postRepo, r.postAttachmentRepo, storageService, logger),
+    new PostAttachmentService(r.postRepo, r.postAttachmentRepo, storageService, logger, scopeResolver),
     notificationService,
     activityLogService,
   );
   const materialService = new MaterialService(
     new MaterialBaseService(r.materialRepo),
-    new MaterialAttachmentService(r.materialRepo, r.materialAttachmentRepo, storageService, logger),
+    new MaterialAttachmentService(r.materialRepo, r.materialAttachmentRepo, storageService, logger, scopeResolver),
     notificationService,
     activityLogService,
   );
@@ -56,6 +58,7 @@ export function buildContentServices(
     r.materialPublicTokenRepo,
     storageService,
     logger,
+    scopeResolver,
   );
   const todoService = new TodoService(r.todoRepo);
   const newsService = new NewsService(r.newsRepo);

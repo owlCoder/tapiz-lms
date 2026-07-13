@@ -26,6 +26,7 @@ import {
   subjectGetAssistantsContract,
   subjectAddAssistantContract,
   subjectRemoveAssistantContract,
+  subjectGetStorageUsageContract,
 } from "../../contracts/subject/subjectContracts";
 
 export function createSubjectRouter(subjectService: ISubjectService): Hono {
@@ -172,6 +173,13 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
       const result = await svc.removeAssistant(c.get("user").sub, params.id, params.assistantId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, subjectRemoveAssistantContract, 200, { message: "Asistent uklonjen sa predmeta" });
+    },
+
+    subjectGetStorageUsage: async (c, { params }) => {
+      const user = c.get("user");
+      const result = await svc.getStorageUsage(user.sub, user.role, params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectGetStorageUsageContract, 200, result.value);
     },
   });
 

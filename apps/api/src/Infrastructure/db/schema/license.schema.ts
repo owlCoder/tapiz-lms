@@ -1,4 +1,4 @@
-import { pgTable, serial, integer, boolean, text, timestamp, varchar, index, uniqueIndex, type AnyPgColumn } from "drizzle-orm/pg-core";
+import { pgTable, serial, integer, bigint, boolean, text, timestamp, varchar, index, uniqueIndex, type AnyPgColumn } from "drizzle-orm/pg-core";
 import { superAdmins } from "./auth.schema";
 
 export const licenses = pgTable("licenses", {
@@ -7,6 +7,7 @@ export const licenses = pgTable("licenses", {
   plan:                varchar("plan", { length: 32 }).notNull(),
   status:              varchar("status", { length: 24 }).notNull().default("unused"),
   maxSubjects:         integer("max_subjects"),
+  maxStorageBytes:     bigint("max_storage_bytes", { mode: "number" }),
   boundType:           varchar("bound_type", { length: 24 }),
   boundId:             integer("bound_id"),
   issuedToEmail:       text("issued_to_email"),

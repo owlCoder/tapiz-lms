@@ -11,6 +11,7 @@ export const licenseSchema = z.object({
   plan: z.enum(PLAN_TYPES),
   status: z.enum(LICENSE_STATUSES),
   maxSubjects: z.int().nullable(),
+  maxStorageBytes: z.int().nullable(),
   boundType: licenseBoundTypeSchema.nullable(),
   boundId: z.int().nullable(),
   boundName: z.string().nullable(),

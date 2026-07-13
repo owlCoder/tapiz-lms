@@ -15,6 +15,15 @@ interface EditState {
   label: string;
   features: string[];
   maxSubjects: string;
+  maxStorageMb: string;
+}
+
+const BYTES_PER_MB = 1024 * 1024;
+
+function formatStorageBytes(bytes: number | null, unlimitedLabel: string): string {
+  if (bytes == null) return unlimitedLabel;
+  if (bytes >= 1024 * BYTES_PER_MB) return `${(bytes / (1024 * BYTES_PER_MB)).toFixed(1).replace(/\.0$/, "")} GB`;
+  return `${Math.round(bytes / BYTES_PER_MB)} MB`;
 }
 
 const FEATURE_WIDTHS = ["w-12", "w-18", "w-14", "w-16", "w-12"] as const;
@@ -57,6 +66,7 @@ export default function AdminPlansPage() {
       label: plan.label,
       features: plan.features,
       maxSubjects: plan.maxSubjects != null ? String(plan.maxSubjects) : "",
+      maxStorageMb: plan.maxStorageBytes != null ? String(Math.round(plan.maxStorageBytes / BYTES_PER_MB)) : "",
     });
   }
 
@@ -77,10 +87,12 @@ export default function AdminPlansPage() {
 
   function handleSave() {
     if (!editing) return;
+    const storageMb = editing.maxStorageMb.trim() === "" ? null : parseInt(editing.maxStorageMb, 10) || null;
     const payload: UpdatePlanDefinitionPayload = {
       label: editing.label.trim() || undefined,
       features: editing.features,
       maxSubjects: editing.maxSubjects.trim() === "" ? null : parseInt(editing.maxSubjects, 10) || null,
+      maxStorageBytes: storageMb != null ? storageMb * BYTES_PER_MB : null,
     };
     update.mutate({ id: editing.plan.id, payload }, {
       onSuccess: () => setEditing(null),
@@ -112,6 +124,7 @@ export default function AdminPlansPage() {
                       t("plans.columns.label"),
                       t("plans.columns.features"),
                       t("plans.columns.maxSubjects"),
+                      t("plans.columns.maxStorage"),
                       t("plans.columns.actions"),
                     ].map((h) => (
                       <th key={h} className="px-3 py-2 text-[11px] font-semibold text-txt-4">{h}</th>
@@ -140,6 +153,9 @@ export default function AdminPlansPage() {
                       <td className="px-3 py-3 text-xs text-txt-3 whitespace-nowrap">
                         {plan.maxSubjects != null ? plan.maxSubjects : t("plans.unlimited")}
                       </td>
+                      <td className="px-3 py-3 text-xs text-txt-3 whitespace-nowrap">
+                        {formatStorageBytes(plan.maxStorageBytes, t("plans.unlimited"))}
+                      </td>
                       <td className="px-3 py-3 whitespace-nowrap">
                         <Button variant="secondary" size="sm" onClick={() => openEdit(plan)} icon={<Edit size={13} />}>
                           {t("shared.actions.edit")}
@@ -148,7 +164,7 @@ export default function AdminPlansPage() {
                     </tr>
                   ))}
                   {(plans.data ?? []).length === 0 && (
-                    <tr><td colSpan={5} className="px-3 py-8 text-center text-xs text-txt-4">{t("plans.empty")}</td></tr>
+                    <tr><td colSpan={6} className="px-3 py-8 text-center text-xs text-txt-4">{t("plans.empty")}</td></tr>
                   )}
                 </tbody>
               </table>
@@ -198,6 +214,20 @@ export default function AdminPlansPage() {
                   value={editing.maxSubjects}
                   placeholder={t("plans.unlimited")}
                   onChange={(e) => setEditing((s) => s && { ...s, maxSubjects: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold text-txt-4 mb-1.5">
+                  {t("plans.maxStorageField")}
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  className={inputClass}
+                  value={editing.maxStorageMb}
+                  placeholder={t("plans.unlimited")}
+                  onChange={(e) => setEditing((s) => s && { ...s, maxStorageMb: e.target.value })}
                 />
               </div>
 

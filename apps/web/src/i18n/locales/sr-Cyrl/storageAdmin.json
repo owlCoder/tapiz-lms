@@ -1,0 +1,156 @@
+{
+  "shared": {
+    "save": "Сачувај",
+    "cancel": "Откажи",
+    "edit": "Измени",
+    "remove": "Уклони"
+  },
+  "quotas": {
+    "title": "Квоте складишта",
+    "subtitle": "{{count}} override квота",
+    "info": "Поставите тврди лимит складишта по scope-у (факултет, предмет или корисник). Scope без експлицитног лимита наслеђује квоту родитеља.",
+    "listSection": "Override квоте",
+    "scopeFilterPlaceholder": "Филтрирај по scope префиксу…",
+    "empty": "Нема постављених override квота.",
+    "actions": {
+      "add": "Постави квоту"
+    },
+    "columns": {
+      "scope": "Scope",
+      "usage": "Потрошња",
+      "softThreshold": "Упозорење на",
+      "setBy": "Поставио"
+    },
+    "editTitle": "Постави квоту",
+    "form": {
+      "limitGb": "Лимит (GB)",
+      "limitGbPlaceholder": "нпр. 20",
+      "softThreshold": "Праг упозорења (%)"
+    },
+    "confirm": {
+      "removeTitle": "Уклонити квоту за \"{{scope}}\"?",
+      "removeDesc": "Овај scope ће уместо тога наслеђивати квоту родитеља."
+    },
+    "toastSaved": "Квота сачувана.",
+    "toastSaveError": "Чување квоте није успело.",
+    "toastRemoved": "Квота уклоњена.",
+    "toastRemoveError": "Уклањање квоте није успело."
+  },
+  "fileTypes": {
+    "title": "Полисе типова фајлова",
+    "subtitle": "{{count}} полиса",
+    "info": "Глобална allowlist важи свуда осим ако scope дефинише сопствени override (нпр. технички факултет дозвољава .zip и .py).",
+    "listSection": "Полисе",
+    "globalLabel": "Глобални default",
+    "empty": "Нема дефинисаних полиса типова фајлова.",
+    "actions": {
+      "addOverride": "Додај override"
+    },
+    "columns": {
+      "scope": "Scope",
+      "extensions": "Дозвољене ексtензије",
+      "setBy": "Поставио"
+    },
+    "editGlobalTitle": "Измени глобалну полису",
+    "editOverrideTitle": "Измени override за scope",
+    "form": {
+      "scope": "Scope префикс",
+      "scopePlaceholder": "нпр. lms/faculty:42",
+      "extensions": "Дозвољене екстензије",
+      "extensionsPlaceholder": "pdf, docx, pptx, xlsx, zip",
+      "mimeTypes": "Дозвољени MIME типови",
+      "mimeTypesPlaceholder": "application/pdf, image/png"
+    },
+    "confirm": {
+      "removeTitle": "Уклонити override за \"{{scope}}\"?",
+      "removeDesc": "Овај scope ће се вратити на глобалну полису."
+    },
+    "toastSaved": "Полиса сачувана.",
+    "toastSaveError": "Чување полисе није успело.",
+    "toastRemoved": "Override уклоњен.",
+    "toastRemoveError": "Уклањање override-а није успело."
+  },
+  "statistics": {
+    "title": "Статистика складишта",
+    "subtitle": "Преглед потрошње на нивоу storage сервиса",
+    "purgeNote": "Обрисани фајлови се трајно бришу 12 месеци након soft-delete-а.",
+    "overviewSection": "Преглед",
+    "topScopesSection": "Највећи scope-ови по потрошњи",
+    "trendSection": "Дневни тренд",
+    "empty": "Нема доступних података.",
+    "kpi": {
+      "totalFiles": "Укупно фајлова",
+      "totalBytes": "Укупно заузето",
+      "totalObjects": "Физичких објеката",
+      "totalObjectsSub": "Након dedup-а",
+      "dedupRatio": "Dedup однос",
+      "dedupRatioSub": "Фајлова по физичком објекту"
+    },
+    "columns": {
+      "scope": "Scope",
+      "usedBytes": "Заузето",
+      "fileCount": "Фајлова",
+      "date": "Датум",
+      "bytesAdded": "Додато бајтова",
+      "filesAdded": "Додато фајлова"
+    }
+  },
+  "audit": {
+    "title": "Аудит лог складишта",
+    "subtitle": "Свака измена квоте, полисе и фајла се овде бележи.",
+    "retentionNote": "Историјат аудита се чува 30 дана, након чега се записи бришу.",
+    "empty": "Нема аудит записа.",
+    "columns": {
+      "time": "Време",
+      "action": "Акција",
+      "actor": "Извршилац",
+      "scope": "Scope",
+      "fileId": "Фајл"
+    },
+    "filter": {
+      "scopePlaceholder": "Scope…",
+      "actorPlaceholder": "Извршилац…",
+      "actionPlaceholder": "Акција…"
+    },
+    "pagination": {
+      "prev": "Претходна",
+      "next": "Следећа"
+    }
+  },
+  "provider": {
+    "title": "Искоришћеност провајдера",
+    "subtitle": "Глобални лимити налога за тренутни storage провајдер ({{period}})",
+    "overviewSection": "Преглед",
+    "breakdownSection": "Потрошња по факултету",
+    "breakdownEmpty": "Још увек нема забележене потрошње.",
+    "noLimit": "без лимита",
+    "thresholdNote": "Нови upload/download се блокира чим било која метрика достигне {{pct}}% свог лимита.",
+    "actions": {
+      "editLimits": "Измени лимите"
+    },
+    "metrics": {
+      "storage": "Складиште",
+      "classAOps": "Class A операције (уписи)",
+      "classBOps": "Class B операције (читања)"
+    },
+    "columns": {
+      "scope": "Scope",
+      "usedBytes": "Заузето",
+      "fileCount": "Фајлова",
+      "pctOfTotal": "% од укупног"
+    },
+    "editTitle": "Измени лимите провајдера",
+    "form": {
+      "storageGb": "Лимит складишта (GB)",
+      "storageGbPlaceholder": "нпр. 10",
+      "classAOpsLimit": "Лимит Class A оп. (уписи/мес)",
+      "classAOpsLimitPlaceholder": "нпр. 1000000",
+      "classBOpsLimit": "Лимит Class B оп. (читања/мес)",
+      "classBOpsLimitPlaceholder": "нпр. 10000000",
+      "softThreshold": "Праг блокаде (%)",
+      "softThresholdHint": "Default 90% — нове операције враћају 503 чим потрошња достигне овај проценат било ког лимита."
+    },
+    "toastSaved": "Лимити провајдера сачувани.",
+    "toastSaveError": "Чување лимита провајдера није успело."
+  }
+}

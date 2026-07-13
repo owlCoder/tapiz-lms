@@ -6,6 +6,7 @@ export interface PlanDefinition {
   label: string;
   features: string[];
   maxSubjects: number | null;
+  maxStorageBytes: number | null;
   sortOrder: number;
 }
 
@@ -13,6 +14,7 @@ export interface UpdatePlanDefinitionData {
   label?: string;
   features?: string[];
   maxSubjects?: number | null;
+  maxStorageBytes?: number | null;
   sortOrder?: number;
 }
 
@@ -21,6 +23,7 @@ export interface CreatePlanDefinitionData {
   label: string;
   features: string[];
   maxSubjects?: number | null;
+  maxStorageBytes?: number | null;
   sortOrder?: number;
 }
 

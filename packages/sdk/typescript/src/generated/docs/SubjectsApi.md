@@ -17,6 +17,7 @@ All URIs are relative to */api*
 |[**subjectGetEnrolled**](#subjectgetenrolled) | **GET** /subjects/enrolled | |
 |[**subjectGetMy**](#subjectgetmy) | **GET** /subjects/my | |
 |[**subjectGetMyInactive**](#subjectgetmyinactive) | **GET** /subjects/my/inactive | |
+|[**subjectGetStorageUsage**](#subjectgetstorageusage) | **GET** /subjects/{id}/storage-usage | |
 |[**subjectGetStudents**](#subjectgetstudents) | **GET** /subjects/{id}/students | |
 |[**subjectGetStudentsPaged**](#subjectgetstudentspaged) | **GET** /subjects/{id}/students/paged | |
 |[**subjectRemoveAssistant**](#subjectremoveassistant) | **DELETE** /subjects/{id}/assistants/{assistantId} | |
@@ -722,6 +723,60 @@ This endpoint does not have any parameters.
 |**200** | Success |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **subjectGetStorageUsage**
+> SubjectGetStorageUsage200Response subjectGetStorageUsage()
+
+
+### Example
+
+```typescript
+import {
+    SubjectsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new SubjectsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.subjectGetStorageUsage(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**SubjectGetStorageUsage200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

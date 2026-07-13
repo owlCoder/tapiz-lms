@@ -12,6 +12,7 @@ export type PlanFeature = FeatureKey | "*";
 
 export interface PlanLimits {
   maxSubjects: number | null;
+  maxStorageBytes: number | null;
   features: PlanFeature[];
 }
 
@@ -45,10 +46,12 @@ export const FALLBACK_PLAN_CATALOG: PlanCatalog = {
   limits: {
     starter: {
       maxSubjects: 2,
+      maxStorageBytes: 500 * 1024 * 1024,
       features: ["qr_attendance", "score_sheets", "pdf_export", "two_fa", "materials", "posts"],
     },
     pro: {
       maxSubjects: null,
+      maxStorageBytes: 2 * 1024 * 1024 * 1024,
       features: [
         "qr_attendance",
         "score_sheets",
@@ -63,6 +66,7 @@ export const FALLBACK_PLAN_CATALOG: PlanCatalog = {
     },
     institution: {
       maxSubjects: null,
+      maxStorageBytes: null,
       features: ["*"],
     },
   },
@@ -82,6 +86,7 @@ export interface PlanDefinitionDto {
   label: string;
   features: string[];
   maxSubjects: number | null;
+  maxStorageBytes: number | null;
   sortOrder: number;
 }
 
@@ -89,6 +94,7 @@ export interface UpdatePlanDefinitionPayload {
   label?: string;
   features?: string[];
   maxSubjects?: number | null;
+  maxStorageBytes?: number | null;
   sortOrder?: number;
 }
 
@@ -97,5 +103,6 @@ export interface CreatePlanDefinitionPayload {
   label: string;
   features: string[];
   maxSubjects?: number | null;
+  maxStorageBytes?: number | null;
   sortOrder?: number;
 }

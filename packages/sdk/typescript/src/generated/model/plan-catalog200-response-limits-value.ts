@@ -16,6 +16,7 @@
 
 export interface PlanCatalog200ResponseLimitsValue {
     'maxSubjects': number | null;
+    'maxStorageBytes': number | null;
     'features': Array<string>;
 }
 

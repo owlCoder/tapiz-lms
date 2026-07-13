@@ -349,6 +349,9 @@
       "emailPlaceholder": "cimzett@intezmeny.edu",
       "discountNote": "Kedvezmény / megjegyzés",
       "discountPlaceholder": "pl. partner-50, demo, upgrade",
+      "maxSubjects": "Max tárgy",
+      "maxStorage": "Max tárhely (MB)",
+      "unlimited": "Korlátlan",
       "isTrial": "Próbalicenc",
       "sendEmail": "Küldés e-mailben"
     },
@@ -610,6 +613,7 @@
       "label": "Megjelenítés",
       "features": "Funkciók",
       "maxSubjects": "Max tárgy",
+      "maxStorage": "Max tárhely",
       "actions": "Műveletek"
     },
     "unlimited": "Korlátlan",
@@ -617,6 +621,7 @@
     "featureSection": "Tartalmazott funkciók",
     "labelField": "Csomag neve (megjelenítés)",
     "maxSubjectsField": "Max tantárgy (üres = korlátlan)",
+    "maxStorageField": "Max tárhely MB-ban (üres = korlátlan)",
     "save": "Mentés",
     "cancel": "Mégse",
     "loading": "Betöltés...",

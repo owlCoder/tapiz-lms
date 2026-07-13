@@ -16,6 +16,11 @@ import {
   AdminPlansPage,
   AdminBillingPage,
   AdminAuditPage,
+  AdminStorageQuotasPage,
+  AdminStorageFileTypesPage,
+  AdminStorageStatisticsPage,
+  AdminStorageAuditPage,
+  AdminStorageProviderPage,
   AdminStudentsPage,
   AdminUniversitiesPage,
   AnalyticsPage,
@@ -177,6 +182,11 @@ export function AppRoutes() {
         <Route path="licenses" element={<AdminLicensesPage />} />
         <Route path="plans" element={<AdminPlansPage />} />
         <Route path="billing" element={<AdminBillingPage />} />
+        <Route path="storage/quotas" element={<AdminStorageQuotasPage />} />
+        <Route path="storage/file-types" element={<AdminStorageFileTypesPage />} />
+        <Route path="storage/statistics" element={<AdminStorageStatisticsPage />} />
+        <Route path="storage/audit" element={<AdminStorageAuditPage />} />
+        <Route path="storage/provider" element={<AdminStorageProviderPage />} />
       </Route>
 
       <Route path="/faculty-manager" element={<ProtectedLayoutRoute requiredRole="faculty_manager" />}>

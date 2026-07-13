@@ -10,6 +10,7 @@ export interface License {
   plan: PlanType;
   status: LicenseStatus;
   maxSubjects: number | null;
+  maxStorageBytes: number | null;
   boundType: LicenseBoundType | null;
   boundId: number | null;
   /**

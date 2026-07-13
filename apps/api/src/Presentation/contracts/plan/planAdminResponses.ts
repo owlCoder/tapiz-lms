@@ -7,6 +7,7 @@ export const planDefinitionSchema = z.object({
   label: z.string(),
   features: z.array(z.string()),
   maxSubjects: z.int().nullable(),
+  maxStorageBytes: z.int().nullable(),
   sortOrder: z.int(),
 });
 

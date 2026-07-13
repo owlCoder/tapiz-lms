@@ -349,6 +349,9 @@
       "emailPlaceholder": "destinataire@institution.edu",
       "discountNote": "Remise / note",
       "discountPlaceholder": "ex. partner-50, demo, upgrade",
+      "maxSubjects": "Max cours",
+      "maxStorage": "Espace max (MB)",
+      "unlimited": "Illimité",
       "isTrial": "Licence d'essai",
       "sendEmail": "Envoyer par e-mail"
     },
@@ -610,6 +613,7 @@
       "label": "Libellé",
       "features": "Fonctionnalités",
       "maxSubjects": "Max cours",
+      "maxStorage": "Espace max",
       "actions": "Actions"
     },
     "unlimited": "Illimité",
@@ -617,6 +621,7 @@
     "featureSection": "Fonctionnalités incluses",
     "labelField": "Libellé du plan",
     "maxSubjectsField": "Max cours (vide = illimité)",
+    "maxStorageField": "Espace max en MB (vide = illimité)",
     "save": "Enregistrer",
     "cancel": "Annuler",
     "loading": "Chargement...",

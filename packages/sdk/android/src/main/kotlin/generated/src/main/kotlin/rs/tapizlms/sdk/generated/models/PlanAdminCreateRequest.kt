@@ -35,6 +35,7 @@ import kotlinx.serialization.Contextual
  * @param label 
  * @param features 
  * @param maxSubjects 
+ * @param maxStorageBytes 
  * @param sortOrder 
  */
 @Serializable
@@ -52,6 +53,9 @@ data class PlanAdminCreateRequest (
 
     @SerialName(value = "maxSubjects")
     val maxSubjects: kotlin.Int? = null,
+
+    @SerialName(value = "maxStorageBytes")
+    val maxStorageBytes: kotlin.Int? = null,
 
     @SerialName(value = "sortOrder")
     val sortOrder: kotlin.Int? = null

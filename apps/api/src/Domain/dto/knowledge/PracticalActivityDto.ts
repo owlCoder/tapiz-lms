@@ -49,6 +49,7 @@ export interface PracticalActivitySummaryDto {
 }
 
 export interface PracticalActivityDetailDto extends PracticalActivitySummaryDto {
+  subject_id: number;
   description: string;
   allowedMimeTypes: string[];
   scoreColumnId: number | null;

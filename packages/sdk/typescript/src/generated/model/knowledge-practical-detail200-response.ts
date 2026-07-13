@@ -28,6 +28,7 @@ export interface KnowledgePracticalDetail200Response {
     'attachmentCount': number;
     'submissionCount': number;
     'createdAt': string;
+    'subject_id': number;
     'description': string;
     'allowedMimeTypes': Array<string>;
     'scoreColumnId': number | null;

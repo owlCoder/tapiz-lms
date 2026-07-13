@@ -429,6 +429,7 @@ docs/SubjectGetAll200ResponseInnerAssistant.md
 docs/SubjectGetAssistants200ResponseInner.md
 docs/SubjectGetAvailableStudents200Response.md
 docs/SubjectGetAvailableStudents200ResponseDataInner.md
+docs/SubjectGetStorageUsage200Response.md
 docs/SubjectGetStudents200ResponseInner.md
 docs/SubjectGetStudents200ResponseInnerStudent.md
 docs/SubjectGetStudentsPaged200Response.md
@@ -806,6 +807,7 @@ model/subject-get-all200-response-inner.ts
 model/subject-get-assistants200-response-inner.ts
 model/subject-get-available-students200-response-data-inner.ts
 model/subject-get-available-students200-response.ts
+model/subject-get-storage-usage200-response.ts
 model/subject-get-students-paged200-response.ts
 model/subject-get-students200-response-inner-student.ts
 model/subject-get-students200-response-inner.ts

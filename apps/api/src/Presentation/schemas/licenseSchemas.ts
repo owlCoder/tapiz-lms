@@ -16,6 +16,7 @@ export const issueLicenseSchema = z.object({
   durationDays: z.number().int().positive().nullable().optional(),
   expiresAt: z.string().datetime().nullable().optional(),
   maxSubjects: z.number().int().positive().nullable().optional(),
+  maxStorageBytes: z.number().int().positive().nullable().optional(),
   issuedToEmail: z.string().email().nullable().optional(),
   notes: z.string().max(2000).nullable().optional(),
   discountNote: z.string().max(500).nullable().optional(),

@@ -97,3 +97,14 @@ export const subjectAssistantDtoListSchema = z.array(subjectAssistantDtoSchema);
 export const subjectMessageSchema = z.object({
   message: z.string(),
 });
+
+/** Mirrors Tapiz Storage v2's `GET /api/v2/usage` response shape (`UsageState`, `quotaService.ts`). */
+export const subjectStorageUsageSchema = z.object({
+  scope: z.string(),
+  limitBytes: z.number().nullable(),
+  usedBytes: z.number(),
+  freeBytes: z.number().nullable(),
+  usedPct: z.number().nullable(),
+  softThresholdPct: z.number(),
+  state: z.enum(["ok", "warning", "exceeded"]),
+});

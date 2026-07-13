@@ -15,6 +15,7 @@ const updatePlanBodySchema = z.object({
   label: z.string().min(1).max(64).optional(),
   features: featuresSchema.optional(),
   maxSubjects: z.number().int().positive().nullable().optional(),
+  maxStorageBytes: z.number().int().positive().nullable().optional(),
   sortOrder: z.number().int().min(0).optional(),
 });
 
@@ -23,6 +24,7 @@ const createPlanBodySchema = z.object({
   label: z.string().min(1).max(64),
   features: featuresSchema,
   maxSubjects: z.number().int().positive().nullable().optional(),
+  maxStorageBytes: z.number().int().positive().nullable().optional(),
   sortOrder: z.number().int().min(0).optional(),
 });
 
