@@ -1,7 +1,7 @@
 /**
  * Files service — metadata CRUD, listing/search, download URLs, content
- * proxy, soft-delete/restore, versions. Backs the `/api/v2/files/*` REST
- * surface (planstorage.md section 8).
+ * proxy, hard delete (no trash bin), versions. Backs the `/api/v2/files/*`
+ * REST surface (planstorage.md section 8).
  */
 import { and, desc, eq, ilike, inArray, isNull, isNotNull, like, lt } from "drizzle-orm";
 import { db } from "../db/client";
