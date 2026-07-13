@@ -270,6 +270,7 @@ Class | Method | HTTP request | Description
 *LicenseApi* | [**licenseCurrent**](docs/LicenseApi.md#licensecurrent) | **GET** /licenses/current | 
 *LicenseAdminApi* | [**licenseAdminActivate**](docs/LicenseAdminApi.md#licenseadminactivate) | **POST** /admin/licenses/activate | 
 *LicenseAdminApi* | [**licenseAdminDeactivate**](docs/LicenseAdminApi.md#licenseadmindeactivate) | **POST** /admin/licenses/{id}/deactivate | 
+*LicenseAdminApi* | [**licenseAdminDelete**](docs/LicenseAdminApi.md#licenseadmindelete) | **DELETE** /admin/licenses/{id} | 
 *LicenseAdminApi* | [**licenseAdminExtend**](docs/LicenseAdminApi.md#licenseadminextend) | **POST** /admin/licenses/{id}/extend | 
 *LicenseAdminApi* | [**licenseAdminGet**](docs/LicenseAdminApi.md#licenseadminget) | **GET** /admin/licenses/{id} | 
 *LicenseAdminApi* | [**licenseAdminIssue**](docs/LicenseAdminApi.md#licenseadminissue) | **POST** /admin/licenses | 

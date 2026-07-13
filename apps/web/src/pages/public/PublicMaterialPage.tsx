@@ -1,26 +1,8 @@
-import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
-import { materialService } from "../../features/materials";
-import { env } from "../../lib/env";
+import { Link, useParams } from "react-router-dom";
 import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
 import { useNamespace } from "../../i18n/useNamespace";
+import { usePublicMaterialViewManager } from "../../features/materials";
 import styles from "./PublicMaterialPage.module.css";
-
-interface Attachment {
-  id: number;
-  fileName: string;
-  mimeType: string;
-  size: number;
-  downloadUrl: string | null;
-}
-
-interface PublicMaterial {
-  id: number;
-  title: string;
-  description: string;
-  folder: string;
-  attachments: Attachment[];
-}
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -31,27 +13,14 @@ function formatBytes(bytes: number): string {
 export default function PublicMaterialPage() {
   const { t } = useNamespace("misc");
   const { token } = useParams<{ token: string }>();
-  const [material, setMaterial] = useState<PublicMaterial | null>(null);
-  const [status, setStatus] = useState<"loading" | "ok" | "expired" | "notfound">("loading");
-
-  useEffect(() => {
-    if (!token) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setStatus("notfound");
-      return;
-    }
-    materialService.getPublicMaterial(token)
-      .then(r => { setMaterial(r.data); setStatus("ok"); })
-      .catch(err => {
-        setStatus(err?.response?.status === 410 ? "expired" : "notfound");
-      });
-  }, [token]);
+  const { material, status, downloadState, downloadAttachment } = usePublicMaterialViewManager({ token });
 
   return (
     <div className={styles.page}>
+      <div aria-hidden="true" className={styles.glow} />
       <header className={styles.header}>
         <Link to="/" className={styles.logo}>
-          <EcosystemLogoMark variant="lms" size={22} />
+          <EcosystemLogoMark variant="lms" size={22} tone="mono" />
           <span className={styles.logoText}>Tapiz LMS</span>
         </Link>
       </header>
@@ -62,14 +31,14 @@ export default function PublicMaterialPage() {
         )}
 
         {status === "expired" && (
-          <div className={styles.error}>
+          <div className={styles.errorCard}>
             <h2 className={styles.errorTitle}>{t("publicMaterial.linkExpiredTitle")}</h2>
             <p className={styles.errorMsg}>{t("publicMaterial.linkExpiredMsg")}</p>
           </div>
         )}
 
         {status === "notfound" && (
-          <div className={styles.error}>
+          <div className={styles.errorCard}>
             <h2 className={styles.errorTitle}>{t("publicMaterial.linkNotFoundTitle")}</h2>
             <p className={styles.errorMsg}>{t("publicMaterial.linkNotFoundMsg")}</p>
           </div>
@@ -89,24 +58,35 @@ export default function PublicMaterialPage() {
               <div className={styles.attachments}>
                 <h2 className={styles.attachmentsTitle}>{t("publicMaterial.filesCount", { count: material.attachments.length })}</h2>
                 <div className={styles.attachmentList}>
-                  {material.attachments.map(att => (
-                    <div key={att.id} className={styles.attachment}>
-                      <div className={styles.attachmentInfo}>
-                        <span className={styles.fileName}>{att.fileName}</span>
-                        <span className={styles.fileSize}>{formatBytes(att.size)}</span>
+                  {material.attachments.map(att => {
+                    const state = downloadState[att.id] ?? "idle";
+                    return (
+                      <div key={att.id} className={styles.attachment}>
+                        <div className={styles.attachmentInfo}>
+                          <span className={styles.fileName}>{att.fileName}</span>
+                          {state === "missing" ? (
+                            <span className={styles.fileMissing}>{t("publicMaterial.fileMissing")}</span>
+                          ) : state === "error" ? (
+                            <span className={styles.fileMissing}>{t("publicMaterial.downloadError")}</span>
+                          ) : (
+                            <span className={styles.fileSize}>{formatBytes(att.size)}</span>
+                          )}
+                        </div>
+                        {att.downloadUrl && state !== "missing" ? (
+                          <button
+                            type="button"
+                            className={styles.downloadBtn}
+                            disabled={state === "downloading"}
+                            onClick={() => downloadAttachment(att.id, att.fileName)}
+                          >
+                            {t("publicMaterial.download")}
+                          </button>
+                        ) : (
+                          <span className={styles.noUrl}>{t("publicMaterial.unavailable")}</span>
+                        )}
                       </div>
-                      {att.downloadUrl ? (
-                        <a
-                          href={`${env.restApiUrl}/public/materials/${token}/attachments/${att.id}/download`}
-                          className={styles.downloadBtn}
-                        >
-                          {t("publicMaterial.download")}
-                        </a>
-                      ) : (
-                        <span className={styles.noUrl}>{t("publicMaterial.unavailable")}</span>
-                      )}
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             ) : (
@@ -118,4 +98,3 @@ export default function PublicMaterialPage() {
     </div>
   );
 }
-

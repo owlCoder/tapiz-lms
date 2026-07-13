@@ -73,7 +73,7 @@
   "statistics": {
     "title": "Storage Statistics",
     "subtitle": "Usage overview across the storage service",
-    "purgeNote": "Deleted files are permanently purged 12 months after soft-delete.",
+    "purgeNote": "All files are automatically and permanently purged no later than 12 months after upload.",
     "overviewSection": "Overview",
     "topScopesSection": "Top scopes by usage",
     "trendSection": "Daily trend",

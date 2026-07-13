@@ -14,6 +14,7 @@ export interface ILicenseService {
   extendLicense(id: number, input: ExtendLicenseDto, actorId: number): Promise<Result<LicenseActionResultDto>>;
   upgradeLicense(id: number, input: IssueLicenseDto, actorId: number): Promise<Result<LicenseActionResultDto>>;
   sendLicense(id: number, input: SendLicenseDto): Promise<Result<LicenseActionResultDto>>;
+  deleteLicense(id: number, actorId: number): Promise<Result<void>>;
   getCurrentForBinding(boundType: LicenseBoundType, boundId: number): Promise<Result<EffectiveLicenseSnapshot>>;
   expireDueLicenses(now?: Date): Promise<Result<License[]>>;
 }

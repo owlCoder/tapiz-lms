@@ -37,6 +37,7 @@ export const auditActions = [
   "license_upgraded",
   "license_expired",
   "license_sent",
+  "license_deleted",
   // Score sheets
   "sheet_created",
   "sheet_deleted",

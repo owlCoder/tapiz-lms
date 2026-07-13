@@ -6,6 +6,7 @@ All URIs are relative to */api*
 |------------- | ------------- | -------------|
 |[**licenseAdminActivate**](#licenseadminactivate) | **POST** /admin/licenses/activate | |
 |[**licenseAdminDeactivate**](#licenseadmindeactivate) | **POST** /admin/licenses/{id}/deactivate | |
+|[**licenseAdminDelete**](#licenseadmindelete) | **DELETE** /admin/licenses/{id} | |
 |[**licenseAdminExtend**](#licenseadminextend) | **POST** /admin/licenses/{id}/extend | |
 |[**licenseAdminGet**](#licenseadminget) | **GET** /admin/licenses/{id} | |
 |[**licenseAdminIssue**](#licenseadminissue) | **POST** /admin/licenses | |
@@ -122,6 +123,62 @@ const { status, data } = await apiInstance.licenseAdminDeactivate(
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **licenseAdminDelete**
+> licenseAdminDelete()
+
+
+### Example
+
+```typescript
+import {
+    LicenseAdminApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new LicenseAdminApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.licenseAdminDelete(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | No content |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**409** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

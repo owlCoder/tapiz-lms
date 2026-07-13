@@ -6,6 +6,7 @@ All URIs are relative to */api*
 | ------------- | ------------- | ------------- |
 | [**licenseAdminActivate**](LicenseAdminApi.md#licenseAdminActivate) | **POST** admin/licenses/activate |  |
 | [**licenseAdminDeactivate**](LicenseAdminApi.md#licenseAdminDeactivate) | **POST** admin/licenses/{id}/deactivate |  |
+| [**licenseAdminDelete**](LicenseAdminApi.md#licenseAdminDelete) | **DELETE** admin/licenses/{id} |  |
 | [**licenseAdminExtend**](LicenseAdminApi.md#licenseAdminExtend) | **POST** admin/licenses/{id}/extend |  |
 | [**licenseAdminGet**](LicenseAdminApi.md#licenseAdminGet) | **GET** admin/licenses/{id} |  |
 | [**licenseAdminIssue**](LicenseAdminApi.md#licenseAdminIssue) | **POST** admin/licenses |  |
@@ -84,6 +85,46 @@ launch(Dispatchers.IO) {
 ### Return type
 
 [**LicenseAdminIssue201Response**](LicenseAdminIssue201Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(LicenseAdminApi::class.java)
+val id : kotlin.Int = 56 // kotlin.Int | 
+
+launch(Dispatchers.IO) {
+    webService.licenseAdminDelete(id)
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.Int**|  | |
+
+### Return type
+
+null (empty response body)
 
 ### Authorization
 

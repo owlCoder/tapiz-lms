@@ -5,7 +5,7 @@ export type AuditAction =
   | "student_activated" | "student_deactivated" | "student_approved" | "student_faculty_changed"
   | "assistant_activated" | "assistant_deactivated" | "assistant_institution_changed" | "assistant_plan_changed"
   | "license_issued" | "license_activated" | "license_revoked" | "license_deactivated" | "license_reactivated"
-  | "license_extended" | "license_upgraded" | "license_expired" | "license_sent"
+  | "license_extended" | "license_upgraded" | "license_expired" | "license_sent" | "license_deleted"
   | "sheet_created" | "sheet_deleted" | "sheet_locked" | "sheet_unlocked"
   | "form_created" | "form_deleted"
   | "quiz_created" | "quiz_deleted" | "quiz_published"

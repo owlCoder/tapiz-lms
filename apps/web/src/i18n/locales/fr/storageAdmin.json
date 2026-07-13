@@ -73,7 +73,7 @@
   "statistics": {
     "title": "Statistiques de stockage",
     "subtitle": "Aperçu de l'utilisation du service de stockage",
-    "purgeNote": "Les fichiers supprimés sont définitivement purgés 12 mois après la suppression logique.",
+    "purgeNote": "Tous les fichiers sont automatiquement et définitivement purgés au plus tard 12 mois après leur envoi.",
     "overviewSection": "Aperçu",
     "topScopesSection": "Scopes les plus utilisés",
     "trendSection": "Tendance quotidienne",

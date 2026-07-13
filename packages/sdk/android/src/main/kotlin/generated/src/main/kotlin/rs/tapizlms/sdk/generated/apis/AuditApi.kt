@@ -44,6 +44,7 @@ interface AuditApi {
         @SerialName(value = "license_upgraded") license_upgraded("license_upgraded"),
         @SerialName(value = "license_expired") license_expired("license_expired"),
         @SerialName(value = "license_sent") license_sent("license_sent"),
+        @SerialName(value = "license_deleted") license_deleted("license_deleted"),
         @SerialName(value = "sheet_created") sheet_created("sheet_created"),
         @SerialName(value = "sheet_deleted") sheet_deleted("sheet_deleted"),
         @SerialName(value = "sheet_locked") sheet_locked("sheet_locked"),

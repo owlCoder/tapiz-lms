@@ -73,7 +73,7 @@
   "statistics": {
     "title": "Tárhely statisztika",
     "subtitle": "A storage szolgáltatás kihasználtságának áttekintése",
-    "purgeNote": "A törölt fájlok a soft-delete után 12 hónappal véglegesen törlődnek.",
+    "purgeNote": "Minden fájl automatikusan és véglegesen törlődik legkésőbb a feltöltéstől számított 12 hónapon belül.",
     "overviewSection": "Áttekintés",
     "topScopesSection": "Legnagyobb kihasználtságú scope-ok",
     "trendSection": "Napi trend",

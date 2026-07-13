@@ -9,3 +9,5 @@ export { ALLOWED_MIME_TYPES, ALLOWED_ACCEPT, MATERIAL_INPUT_CLASSNAME, MATERIAL_
 export type { MaterialFormProps, MaterialFormManager } from "./material-form";
 export { FolderSection, MaterialCard, StudentMaterialsEmptyState, useStudentMaterialViewManager } from "./student-material-view";
 export type { StudentMaterialViewProps, FolderSectionProps } from "./student-material-view";
+export { usePublicMaterialViewManager } from "./public-material-view";
+export type { PublicMaterialAttachment, PublicMaterialDetail, PublicMaterialStatus, AttachmentDownloadState } from "./public-material-view";

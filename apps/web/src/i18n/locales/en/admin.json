@@ -364,8 +364,11 @@
       "revoke": "Revoke",
       "extend30": "+30d",
       "upgrade": "Upgrade",
-      "details": "Details"
+      "details": "Details",
+      "delete": "Delete"
     },
+    "deleteTitle": "Delete license",
+    "deleteDesc": "Are you sure you want to permanently delete license {{key}}? This action cannot be undone.",
     "labels": {
       "trial": "trial"
     },

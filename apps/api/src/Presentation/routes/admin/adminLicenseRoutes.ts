@@ -5,8 +5,9 @@ import type { ILicenseService } from "../../../Domain/services/license/ILicenseS
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import {
   licenseAdminActivateContract, licenseAdminContractManifest, licenseAdminDeactivateContract,
-  licenseAdminExtendContract, licenseAdminGetContract, licenseAdminIssueContract, licenseAdminListContract,
-  licenseAdminReactivateContract, licenseAdminRevokeContract, licenseAdminSendContract, licenseAdminUpgradeContract,
+  licenseAdminDeleteContract, licenseAdminExtendContract, licenseAdminGetContract, licenseAdminIssueContract,
+  licenseAdminListContract, licenseAdminReactivateContract, licenseAdminRevokeContract, licenseAdminSendContract,
+  licenseAdminUpgradeContract,
 } from "../../contracts/license/licenseAdminContracts";
 import { respond } from "../../contracts/respond";
 
@@ -88,6 +89,12 @@ export function createAdminLicenseRouter(licenseService: ILicenseService): Hono 
       const result = await licenseService.upgradeLicense(params.id, body, c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, licenseAdminUpgradeContract, 201, result.value);
+    },
+
+    licenseAdminDelete: async (c, { params }) => {
+      const result = await licenseService.deleteLicense(params.id, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, licenseAdminDeleteContract, 204, undefined);
     },
   });
 
