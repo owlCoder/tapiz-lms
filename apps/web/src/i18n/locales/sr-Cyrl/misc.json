@@ -144,7 +144,7 @@
   },
   "whatsNew": {
     "title": "Шта је ново",
-    "viewChangelogLink": "Погледај целу историју измена",
+    "viewChangelogLink": "Историја измена",
     "dismissButton": "Разумем",
     "back": "Назад",
     "next": "Даље"
