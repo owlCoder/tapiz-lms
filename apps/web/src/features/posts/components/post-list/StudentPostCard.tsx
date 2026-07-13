@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import * as Icon from "@tapizlabs/ui";
 import { qk } from "../../../../shared/queryKeys";
 import { useToast } from "../../../../shared/hooks/useToast";
+import { useApiError } from "../../../../shared/hooks/useApiError";
 import { SkeletonPostList } from "../../../../shared/components/ui/skeleton/page-skeletons";
 import { postService } from "@tapizlabs/sdk/posts";
 import { PostAttachmentList } from "../PostAttachmentList";
@@ -21,6 +22,7 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
   const locale = dateLocale();
   const [expanded, setExpanded] = useState(false);
   const { showToast } = useToast();
+  const { resolveApiError } = useApiError();
 
   const { data: post, isLoading } = useQuery({
     queryKey: qk.post(postId),
@@ -32,8 +34,8 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
     try {
       const response = await postService.getDownloadUrl(attachmentId);
       if (response.data?.url) window.open(response.data.url, "_blank", "noopener");
-    } catch {
-      showToast(t("posts.downloadError"), false);
+    } catch (e) {
+      showToast(resolveApiError(e, t("posts.downloadError")), false);
     }
   };
 

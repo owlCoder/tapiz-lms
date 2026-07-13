@@ -3,6 +3,7 @@ import { MaterialAttachmentList } from "../MaterialAttachmentList";
 import * as Icon from "@tapizlabs/ui";
 import { materialService } from "@tapizlabs/sdk/materials";
 import { useToast } from "../../../../shared/hooks/useToast";
+import { useApiError } from "../../../../shared/hooks/useApiError";
 import type { MaterialSummaryDto } from "../../models/MaterialSummaryDto";
 import { timeAgo } from "./utils";
 
@@ -13,13 +14,14 @@ interface MaterialCardProps {
 export function MaterialCard({ material }: MaterialCardProps) {
   const { t } = useTranslation("subjects");
   const { showToast } = useToast();
+  const { resolveApiError } = useApiError();
 
   const handleDownload = async (attachmentId: number) => {
     try {
       const response = await materialService.getDownloadUrl(attachmentId);
       if (response.data?.url) window.open(response.data.url, "_blank", "noopener");
-    } catch {
-      showToast(t("materials.downloadError"), false);
+    } catch (e) {
+      showToast(resolveApiError(e, t("materials.downloadError")), false);
     }
   };
 

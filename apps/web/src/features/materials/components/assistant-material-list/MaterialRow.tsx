@@ -8,6 +8,7 @@ import { ActionMenu } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { materialService } from "@tapizlabs/sdk/materials";
 import { useToast } from "../../../../shared/hooks/useToast";
+import { useApiError } from "../../../../shared/hooks/useApiError";
 import type { MaterialDetailDto } from "../../models/MaterialDetailDto";
 import type { MaterialRowProps } from "./types";
 import { timeAgo } from "./utils";
@@ -32,14 +33,15 @@ export function MaterialRow({
   const [loadingEdit, setLoadingEdit] = useState(false);
   const [showPublicLink, setShowPublicLink] = useState(false);
   const { showToast } = useToast();
+  const { resolveApiError } = useApiError();
   const locale = dateLocale();
 
   const handleDownload = async (attachmentId: number) => {
     try {
       const response = await materialService.getDownloadUrl(attachmentId);
       if (response.data?.url) window.open(response.data.url, "_blank", "noopener");
-    } catch {
-      showToast(t("materials.uploadError"), false);
+    } catch (e) {
+      showToast(resolveApiError(e, t("materials.uploadError")), false);
     }
   };
 

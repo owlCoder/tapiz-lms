@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
 import { practicalService } from "@tapizlabs/sdk/knowledge";
+import { useToast } from "../../../../shared/hooks/useToast";
+import { useApiError } from "../../../../shared/hooks/useApiError";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
@@ -19,6 +21,8 @@ interface PracticalActivityDetailProps {
 export function PracticalActivityDetail({ activityId, subjectId }: PracticalActivityDetailProps) {
   const { t } = useTranslation("knowledge");
   const queryClient = useQueryClient();
+  const { showToast } = useToast();
+  const { resolveApiError } = useApiError();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmDeleteAttId, setConfirmDeleteAttId] = useState<number | null>(null);
   const [gradingId, setGradingId] = useState<number | null>(null);
@@ -55,11 +59,13 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
     mutationFn: (attachmentId: number) =>
       practicalService.getAttachmentDownloadUrl(attachmentId).then((response) => response.data.url),
     onSuccess: (url) => window.open(url, "_blank"),
+    onError: (e) => showToast(resolveApiError(e, t("practical.downloadError")), false),
   });
 
   const downloadSubmissionFileMutation = useMutation({
     mutationFn: (fileId: number) => practicalService.getFileDownloadUrl(fileId).then((response) => response.data.url),
     onSuccess: (url) => window.open(url, "_blank"),
+    onError: (e) => showToast(resolveApiError(e, t("practical.downloadError")), false),
   });
 
   if (isLoading) return <PracticalActivityDetailSkeleton />;

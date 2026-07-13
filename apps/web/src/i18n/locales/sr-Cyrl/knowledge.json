@@ -249,6 +249,7 @@
     "liveMinutesAgo": "пре {{count}} мин"
   },
   "practical": {
+    "downloadError": "Грешка при преузимању фајла",
     "allActivities": "Све активности",
     "title": "Активности ({{count}})",
     "new": "Нова активност",

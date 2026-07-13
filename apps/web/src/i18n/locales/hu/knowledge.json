@@ -249,6 +249,7 @@
     "liveMinutesAgo": "{{count}} perccel ezelőtt"
   },
   "practical": {
+    "downloadError": "Hiba a fájl letöltésekor",
     "allActivities": "Összes tevékenység",
     "title": "Tevékenységek ({{count}})",
     "new": "Új tevékenység",

@@ -14,6 +14,7 @@ import type {
 import type { IPracticalActivityService } from "../../../Domain/services/knowledge/IPracticalActivityService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
+import { StorageFileNotFoundError } from "../../../Infrastructure/storage/HttpFileStorageService";
 
 export class PracticalActivityBaseService implements IPracticalActivityService {
   constructor(
@@ -126,6 +127,10 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId, scope);
       return Ok(url);
     } catch (e) {
+      if (e instanceof StorageFileNotFoundError) {
+        await this.repo.deleteAttachment(attachmentId);
+        return ErrCode(MessageCode.FILE_NOT_FOUND);
+      }
       this.logger.error("[PracticalActivityBaseService.getAttachmentDownloadUrl] storage error", { attachmentId, error: e });
       return Err("Greška pri dobijanju download linka",  StatusByCode[ErrorCode.INTERNAL]);
     }

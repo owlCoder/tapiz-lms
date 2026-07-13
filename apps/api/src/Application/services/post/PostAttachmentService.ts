@@ -8,6 +8,7 @@ import type { IFileStorageProvider } from "../../../Domain/ports/IFileStoragePro
 import type { IPostAttachmentService } from "../../../Domain/services/post/IPostAttachmentService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
+import { StorageFileNotFoundError } from "../../../Infrastructure/storage/HttpFileStorageService";
 
 export class PostAttachmentService implements IPostAttachmentService {
   constructor(
@@ -103,6 +104,10 @@ export class PostAttachmentService implements IPostAttachmentService {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId, scope);
       return Ok(url);
     } catch (e) {
+      if (e instanceof StorageFileNotFoundError) {
+        await this.attachmentRepo.delete(attachmentId, attachResult.value.post_id);
+        return ErrCode(MessageCode.FILE_NOT_FOUND);
+      }
       this.logger.error("[PostAttachmentService.getDownloadUrl] storage error", { attachmentId, error: e });
       return Err("Greška pri dobijanju download linka",  StatusByCode[ErrorCode.INTERNAL]);
     }

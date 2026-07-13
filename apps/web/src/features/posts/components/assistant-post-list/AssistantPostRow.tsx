@@ -7,6 +7,7 @@ import { ActionMenu } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { postService } from "@tapizlabs/sdk/posts";
 import { useToast } from "../../../../shared/hooks/useToast";
+import { useApiError } from "../../../../shared/hooks/useApiError";
 import type { PostDetailDto } from "../../models/PostDetailDto";
 import type { AssistantPostRowProps } from "./types";
 import { timeAgo } from "./utils";
@@ -26,14 +27,15 @@ export function AssistantPostRow({
   const [editPost, setEditPost] = useState<PostDetailDto | null>(null);
   const [loadingEdit, setLoadingEdit] = useState(false);
   const { showToast } = useToast();
+  const { resolveApiError } = useApiError();
   const locale = dateLocale();
 
   const handleDownload = async (attachmentId: number) => {
     try {
       const response = await postService.getDownloadUrl(attachmentId);
       if (response.data?.url) window.open(response.data.url, "_blank", "noopener");
-    } catch {
-      showToast(t("posts.downloadError"), false);
+    } catch (e) {
+      showToast(resolveApiError(e, t("posts.downloadError")), false);
     }
   };
 
