@@ -18,4 +18,6 @@ export interface IActivitySubmissionRepository {
   gradeSubmission(submissionId: number, dto: GradeSubmissionDto): Promise<Result<void>>;
   findAllSubmissions(activityId: number): Promise<Result<SubmissionDto[]>>;
   findMySubmission(activityId: number, studentId: number): Promise<Result<MySubmissionDto | null>>;
+  /** All submission files (with storage fileId) across every submission for an activity — used to clean up storage before deleting the activity. */
+  findAllSubmissionFilesByActivity(activityId: number): Promise<Result<SubmissionFile[]>>;
 }
