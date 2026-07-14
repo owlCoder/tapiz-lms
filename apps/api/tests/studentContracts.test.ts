@@ -608,11 +608,12 @@ test("studentDelete: a service error (STUDENT_NOT_FOUND) surfaces with its mappe
 
 // ── manifest ──────────────────────────────────────────────────────────────────
 
-test("studentContractManifest: all 6 routes are typescript-only (no android target)", async () => {
+test("studentContractManifest: only studentList is Android-targeted, the other 5 routes are typescript-only", async () => {
   const { studentContractManifest } = await import("../src/Presentation/contracts/student/studentContracts");
 
   assert.equal(studentContractManifest.routes.length, 6);
   for (const route of studentContractManifest.routes) {
-    assert.deepEqual(route.clientTargets, ["typescript"]);
+    const expected = route.operationId === "studentList" ? ["typescript", "android"] : ["typescript"];
+    assert.deepEqual(route.clientTargets, expected);
   }
 });

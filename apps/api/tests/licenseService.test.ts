@@ -101,6 +101,9 @@ test("issueLicense preserves behavior and sends email when requested", async () 
   };
   const facultyRepo = { findById: async () => Ok({ id: 1 }), update: async () => Ok({ id: 1 }) };
   const universityRepo = { findById: async () => Ok({ id: 1 }), update: async () => Ok({ id: 1 }) };
+  const planDefinitionRepo = { findByName: async () => Ok(null) };
+  const storageAdminClient = { setQuota: async () => {}, deleteQuota: async () => {} };
+  const invoiceRepo = {};
   const mailClient = {
     isEnabled: () => true,
     sendLicenseKey: async (to: string, license: License) => { sent.push({ to, key: license.key }); },
@@ -115,6 +118,10 @@ test("issueLicense preserves behavior and sends email when requested", async () 
     licenseRepo as never,
     facultyRepo as never,
     universityRepo as never,
+    planDefinitionRepo as never,
+    storageAdminClient as never,
+    silentLogger as never,
+    invoiceRepo as never,
     mailClient as never,
     auditService as never,
   );
@@ -193,6 +200,9 @@ test("activateLicense still revokes superseded key and syncs faculty snapshot", 
     },
   };
   const universityRepo = { findById: async () => Ok({ id: 1 }), update: async () => Ok({ id: 1 }) };
+  const planDefinitionRepo = { findByName: async () => Ok(null) };
+  const storageAdminClient = { setQuota: async () => {}, deleteQuota: async () => {} };
+  const invoiceRepo = {};
   const auditService = {
     log: async () => {},
     getAll: async () => { throw new Error("unused"); },
@@ -203,6 +213,10 @@ test("activateLicense still revokes superseded key and syncs faculty snapshot", 
     licenseRepo as never,
     facultyRepo as never,
     universityRepo as never,
+    planDefinitionRepo as never,
+    storageAdminClient as never,
+    silentLogger as never,
+    invoiceRepo as never,
     undefined,
     auditService as never,
   );

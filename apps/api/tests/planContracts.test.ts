@@ -16,8 +16,8 @@ async function buildApp(planDefinitionService: Partial<IPlanDefinitionService>) 
 }
 
 const samplePlans: PlanDefinition[] = [
-  { id: 1, name: "starter", label: "Starter", features: ["materials", "posts"], maxSubjects: 2, sortOrder: 0 },
-  { id: 2, name: "pro", label: "Pro", features: ["materials", "posts", "notifications"], maxSubjects: null, sortOrder: 1 },
+  { id: 1, name: "starter", label: "Starter", features: ["materials", "posts"], maxSubjects: 2, maxStorageBytes: 500 * 1024 * 1024, sortOrder: 0 },
+  { id: 2, name: "pro", label: "Pro", features: ["materials", "posts", "notifications"], maxSubjects: null, maxStorageBytes: null, sortOrder: 1 },
 ];
 
 test("planCatalog: is reachable at the canonical /plans/catalog path with no auth required", async () => {
@@ -33,8 +33,8 @@ test("planCatalog: returns a schema-valid catalog as 200", async () => {
   const body = await res.json();
   assert.deepEqual(body.plans, ["starter", "pro"]);
   assert.ok(Array.isArray(body.features));
-  assert.deepEqual(body.limits.starter, { maxSubjects: 2, features: ["materials", "posts"] });
-  assert.deepEqual(body.limits.pro, { maxSubjects: null, features: ["materials", "posts", "notifications"] });
+  assert.deepEqual(body.limits.starter, { maxSubjects: 2, maxStorageBytes: 500 * 1024 * 1024, features: ["materials", "posts"] });
+  assert.deepEqual(body.limits.pro, { maxSubjects: null, maxStorageBytes: null, features: ["materials", "posts", "notifications"] });
 });
 
 test("planCatalog: a service error surfaces as a 500 with the error message", async () => {

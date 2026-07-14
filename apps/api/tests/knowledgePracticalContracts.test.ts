@@ -71,6 +71,7 @@ const studentToken = () => signToken({ sub: 9, email: "student@example.com", rol
 
 const sampleActivityDetail = {
   id: 1,
+  subject_id: 3,
   title: "Lab 1",
   activityType: "lab",
   visibleFrom: null,

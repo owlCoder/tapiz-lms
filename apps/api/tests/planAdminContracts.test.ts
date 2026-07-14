@@ -29,6 +29,7 @@ const samplePlan: PlanDefinition = {
   label: "Pro",
   features: ["*"],
   maxSubjects: null,
+  maxStorageBytes: null,
   sortOrder: 1,
 };
 
