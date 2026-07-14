@@ -28,8 +28,17 @@ export function createPublicMaterialRouter(tokenService: IMaterialPublicTokenSer
     },
 
     publicMaterialDownload: async (c, { params }) => {
-      const result = await tokenService.downloadPublicAttachment(params.token, params.attachmentId);
+      const ifNoneMatch = c.req.header("if-none-match");
+      const result = await tokenService.downloadPublicAttachment(params.token, params.attachmentId, ifNoneMatch);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
+
+      // Conditional hit: storage confirmed the browser's cached copy is current
+      // without transferring (or paying for) a single byte from R2.
+      if (result.value.notModified) {
+        if (result.value.etag) c.header("ETag", result.value.etag);
+        c.header("Cache-Control", "private, max-age=3600");
+        return respond(c, publicMaterialDownloadContract, 304, undefined);
+      }
 
       const body = result.value.body.buffer.slice(
         result.value.body.byteOffset,
@@ -41,7 +50,8 @@ export function createPublicMaterialRouter(tokenService: IMaterialPublicTokenSer
         contentType: result.value.contentType ?? undefined,
         contentDisposition: result.value.contentDisposition ?? undefined,
         contentLength: result.value.contentLength ?? undefined,
-        cacheControl: "private, max-age=300",
+        cacheControl: "private, max-age=3600",
+        etag: result.value.etag ?? undefined,
       });
     },
   });

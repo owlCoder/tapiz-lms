@@ -353,6 +353,7 @@ export class InvoiceService implements IInvoiceService {
       contentType: "application/pdf",
       contentDisposition: null,
       contentLength: String(pdfBytes.byteLength),
+      etag: null,
     });
   }
 

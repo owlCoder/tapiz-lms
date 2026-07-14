@@ -117,7 +117,7 @@ export function buildContainer(db: Db): AppContainer {
     scoreSheet:     createScoreSheetRouter(services.scoreSheetService, services.bulkGradeImportService),
     session:        createSessionRouter(services.sessionService),
     student:        createStudentRouter(services.studentService),
-    subject:        createSubjectRouter(services.subjectService),
+    subject:        createSubjectRouter(services.subjectService, services.subjectTemplateService),
     versionHistory: createSheetVersionRouter(services.sheetVersionService),
     health:         createHealthRouter(services.logger),
     maintenance:    createMaintenanceRouter(services.maintenanceService),

@@ -342,6 +342,7 @@ export const publicMaterialDownloadContract = defineContract({
   request: { params: materialPublicTokenParamSchema.merge(attachmentIdParamSchema) },
   responses: {
     200: { binary: true },
+    304: { empty: true },
     400: { json: errorEnvelopeSchema },
     404: { json: errorEnvelopeSchema },
     500: { json: errorEnvelopeSchema },

@@ -72,7 +72,7 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
     });
   }
 
-  async downloadPublicAttachment(token: string, attachmentId: number) {
+  async downloadPublicAttachment(token: string, attachmentId: number, ifNoneMatch?: string) {
     const materialCtx = await this.resolvePublicMaterialContext(token);
     if (!materialCtx.ok) return materialCtx;
 
@@ -82,7 +82,7 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
     const scope = await this.scopeResolver.resolveSubjectScope(materialCtx.value.material.subject_id);
 
     try {
-      return Ok(await this.storage.download(attachment.fileId, scope));
+      return Ok(await this.storage.download(attachment.fileId, scope, ifNoneMatch));
     } catch (e) {
       if (e instanceof StorageFileNotFoundError) {
         await this.attachmentRepo.delete(attachmentId, materialCtx.value.material.id);

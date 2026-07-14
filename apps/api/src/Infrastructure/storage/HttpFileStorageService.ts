@@ -1,4 +1,4 @@
-import type { DownloadResult, IFileStorageProvider, UploadResult } from "../../Domain/ports/IFileStorageProvider";
+import type { ConditionalDownloadResult, IFileStorageProvider, UploadResult } from "../../Domain/ports/IFileStorageProvider";
 
 export interface FileStorageConfig {
   baseUrl: string;
@@ -101,12 +101,16 @@ export class HttpFileStorageService implements IFileStorageProvider {
     return data.url;
   }
 
-  async download(fileId: string, scope: string): Promise<DownloadResult> {
+  async download(fileId: string, scope: string, ifNoneMatch?: string): Promise<ConditionalDownloadResult> {
+    const headers: Record<string, string> = { ...this.headers };
+    if (ifNoneMatch) headers["If-None-Match"] = ifNoneMatch;
+
     const res = await fetch(
       `${this.config.baseUrl}/api/v2/files/${encodeURIComponent(fileId)}/content?scope=${encodeURIComponent(scope)}`,
-      { headers: this.headers },
+      { headers },
     );
 
+    if (res.status === 304) return { notModified: true, etag: res.headers.get("etag") };
     if (res.status === 404) throw new StorageFileNotFoundError(fileId);
     if (!res.ok) {
       const body = await res.text();
@@ -118,6 +122,7 @@ export class HttpFileStorageService implements IFileStorageProvider {
       contentType: res.headers.get("content-type"),
       contentDisposition: res.headers.get("content-disposition"),
       contentLength: res.headers.get("content-length"),
+      etag: res.headers.get("etag"),
     };
   }
 }

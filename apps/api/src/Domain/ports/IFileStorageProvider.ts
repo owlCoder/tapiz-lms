@@ -6,11 +6,20 @@ export interface UploadResult {
 }
 
 export interface DownloadResult {
+  notModified?: false;
   body: Uint8Array;
   contentType: string | null;
   contentDisposition: string | null;
   contentLength: string | null;
+  etag: string | null;
 }
+
+/**
+ * Conditional download outcome: when the caller supplies an `If-None-Match`
+ * value that still matches the file's ETag, storage answers 304 and no bytes
+ * are transferred (or billed as an R2 read) — propagate it to the client.
+ */
+export type ConditionalDownloadResult = DownloadResult | { notModified: true; etag: string | null };
 
 /**
  * `scope` is Tapiz Storage v2's opaque hierarchical tenant path (e.g.
@@ -25,5 +34,5 @@ export interface IFileStorageProvider {
   upload(fileName: string, mimeType: string, buffer: Buffer, scope: string, actor: string, folderPath?: string, isPublic?: boolean): Promise<UploadResult>;
   delete(fileId: string, scope: string): Promise<void>;
   getDownloadUrl(fileId: string, scope: string): Promise<string>;
-  download(fileId: string, scope: string): Promise<DownloadResult>;
+  download(fileId: string, scope: string, ifNoneMatch?: string): Promise<ConditionalDownloadResult>;
 }
