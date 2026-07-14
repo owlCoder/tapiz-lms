@@ -377,6 +377,9 @@ Class | Method | HTTP request | Description
 *SessionApi* | [**sessionList**](docs/SessionApi.md#sessionlist) | **GET** /sessions | 
 *SessionApi* | [**sessionRotate**](docs/SessionApi.md#sessionrotate) | **POST** /sessions/rotate/{id} | 
 *SessionApi* | [**sessionStudent**](docs/SessionApi.md#sessionstudent) | **GET** /sessions/student | 
+*StorageSettingsApi* | [**storageSettingsCurrent**](docs/StorageSettingsApi.md#storagesettingscurrent) | **GET** /storage-settings/current | 
+*StorageSettingsApi* | [**storageSettingsDisableByos**](docs/StorageSettingsApi.md#storagesettingsdisablebyos) | **DELETE** /storage-settings/byos | 
+*StorageSettingsApi* | [**storageSettingsEnableByos**](docs/StorageSettingsApi.md#storagesettingsenablebyos) | **PUT** /storage-settings/byos | 
 *StudentsApi* | [**studentDelete**](docs/StudentsApi.md#studentdelete) | **DELETE** /students/{id} | 
 *StudentsApi* | [**studentFilterOptions**](docs/StudentsApi.md#studentfilteroptions) | **GET** /students/filter-options | 
 *StudentsApi* | [**studentList**](docs/StudentsApi.md#studentlist) | **GET** /students | 
@@ -767,6 +770,8 @@ Class | Method | HTTP request | Description
  - [SessionList200ResponseInner](docs/SessionList200ResponseInner.md)
  - [SessionRotate200Response](docs/SessionRotate200Response.md)
  - [SessionStudent200ResponseInner](docs/SessionStudent200ResponseInner.md)
+ - [StorageSettingsCurrent200Response](docs/StorageSettingsCurrent200Response.md)
+ - [StorageSettingsEnableByosRequest](docs/StorageSettingsEnableByosRequest.md)
  - [StudentFilterOptions200Response](docs/StudentFilterOptions200Response.md)
  - [StudentList200Response](docs/StudentList200Response.md)
  - [StudentList200ResponseDataInner](docs/StudentList200ResponseDataInner.md)

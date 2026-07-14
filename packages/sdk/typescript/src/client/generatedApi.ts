@@ -18,6 +18,7 @@ import { PlanApi } from "../generated/api/plan-api";
 import { ReportsApi } from "../generated/api/reports-api";
 import { SessionApi } from "../generated/api/session-api";
 import { StudentsApi } from "../generated/api/students-api";
+import { StorageSettingsApi } from "../generated/api/storage-settings-api";
 import { SystemApi } from "../generated/api/system-api";
 import { TodosApi } from "../generated/api/todos-api";
 import apiClient from "./apiClient";
@@ -54,3 +55,4 @@ export const licenseAdminApi = /* @__PURE__ */ new LicenseAdminApi(undefined, ""
 export const adminUserApi = /* @__PURE__ */ new AdminUserApi(undefined, "", apiClient);
 export const systemApi = /* @__PURE__ */ new SystemApi(undefined, "", apiClient);
 export const mailboxApi = /* @__PURE__ */ new MailboxApi(undefined, "", apiClient);
+export const storageSettingsApi = /* @__PURE__ */ new StorageSettingsApi(undefined, "", apiClient);

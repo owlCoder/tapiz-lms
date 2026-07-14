@@ -347,6 +347,8 @@ export * from './session-invalidate-request';
 export * from './session-list200-response-inner';
 export * from './session-rotate200-response';
 export * from './session-student200-response-inner';
+export * from './storage-settings-current200-response';
+export * from './storage-settings-enable-byos-request';
 export * from './student-filter-options200-response';
 export * from './student-list200-response';
 export * from './student-list200-response-data-inner';

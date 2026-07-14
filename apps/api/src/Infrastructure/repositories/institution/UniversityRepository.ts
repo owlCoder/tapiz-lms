@@ -22,6 +22,8 @@ function rowToUniversity(row: typeof universities.$inferSelect): University {
     licenseUpdatedAt: row.licenseUpdatedAt,
     isActive: row.isActive,
     createdAt: row.createdAt,
+    byosStorageEnabled: row.byosStorageEnabled ?? false,
+    byosStorageProviderId: row.byosStorageProviderId ?? null,
   };
 }
 

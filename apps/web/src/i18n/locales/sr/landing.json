@@ -13,10 +13,10 @@
   },
   "hero": {
     "badge": "Jedan ekosistem, osam proizvoda",
-    "headlinePrefix": "Sve što je vašem timu potrebno.",
+    "headlinePrefix": "Prestanite da krpite pet različitih alata.",
     "headlineHighlight": "Jedna platforma.",
-    "headlineSuffix": "Jedan nalog.",
-    "description": "Tapiz objedinjuje nastavu, planiranje, saradnju i monitoring u jedan povezan ekosistem. Prijavite se jednom i svaki proizvod je spreman kada ste i vi — bez posebnog podešavanja i razbacanih naloga.",
+    "headlineSuffix": "Bez potrebe za IT sektorom.",
+    "description": "Tapiz objedinjuje nastavu, planiranje, saradnju i monitoring u jedan povezan ekosistem — kao servis koji mi održavamo, ne kao još jedan server koji vaš fakultet mora da zakrpi i održava. Prijavite se jednom i svaki proizvod je spreman kada ste i vi — bez posebnog podešavanja i razbacanih naloga.",
     "goToDashboard": "Idi na dashboard",
     "createAccount": "Kreirajte nalog",
     "haveAccount": "Imam nalog",
@@ -53,6 +53,10 @@
       {
         "value": "2FA",
         "label": "Zaštita uključena na svakom proizvodu"
+      },
+      {
+        "value": "0",
+        "label": "Servera, zakrpa ili backup-ova za koje vaš IT tim mora da brine"
       }
     ]
   },
@@ -171,8 +175,8 @@
       "body": "2FA, audit log i šifrovane sesije štite svaki proizvod koji koristite."
     },
     "sync": {
-      "title": "Uvek usklađeno",
-      "body": "Proizvod zavisi od Tapiz-a samo prilikom prijave — brzo, otporno, nikad ne blokira."
+      "title": "Nikad jedna tačka otkaza",
+      "body": "Svaki proizvod proverava Tapiz samo prilikom prijave, keširano na nekoliko minuta — nikad na svaki zahtev. Ako Tapiz LMS padne, Boards, Whiteboard i svi ostali proizvodi nastavljaju da rade. To ne važi za većinu all-in-one platformi."
     }
   },
   "megaMenu": {
@@ -202,6 +206,10 @@
     "headline": "Često postavljana pitanja",
     "description": "Sve što treba da znate o Tapiz ekosistemu.",
     "items": [
+      {
+        "question": "Zašto da ne koristimo Moodle ili Excel i email?",
+        "answer": "Moodle je besplatan za preuzimanje, ali neko i dalje mora da ga održava: serveri, ažuriranja, sigurnosne zakrpe i posvećen administrator. Tapiz je servis koji mi održavamo — bez infrastrukture koju treba održavati, sa native Android aplikacijama koje vaši studenti već znaju da koriste, i modernim interfejsom od prvog dana. Plaćate uštedu vremena, ne softver koji tehnički možete dobiti besplatno."
+      },
       {
         "question": "Da li mi treba poseban nalog za svaki proizvod?",
         "answer": "Ne. Jedan Tapiz nalog radi na svim proizvodima u ekosistemu — prijavite se jednom i pristupite svemu na šta imate pravo."

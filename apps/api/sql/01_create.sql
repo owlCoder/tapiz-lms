@@ -5,39 +5,46 @@
 
 -- ── universities ─────────────────────────────────────────────
 CREATE TABLE universities (
-  id                  SERIAL        PRIMARY KEY,
-  name                TEXT          NOT NULL,
-  short_name          TEXT          NOT NULL,
-  city                TEXT,
-  country             TEXT                     DEFAULT 'Serbia',
-  contact_email       TEXT,
-  website             TEXT,
-  plan                TEXT          NOT NULL    DEFAULT 'starter',
-  license_active      BOOLEAN                  DEFAULT FALSE,
-  license_expires_at  TIMESTAMPTZ,
-  license_updated_at  TIMESTAMPTZ,
-  license_id          INTEGER,
-  is_active           BOOLEAN                  DEFAULT TRUE,
-  created_at          TIMESTAMPTZ              DEFAULT NOW()
+  id                       SERIAL        PRIMARY KEY,
+  name                     TEXT          NOT NULL,
+  short_name               TEXT          NOT NULL,
+  city                     TEXT,
+  country                  TEXT                     DEFAULT 'Serbia',
+  contact_email            TEXT,
+  website                  TEXT,
+  plan                     TEXT          NOT NULL    DEFAULT 'starter',
+  license_active           BOOLEAN                  DEFAULT FALSE,
+  license_expires_at       TIMESTAMPTZ,
+  license_updated_at       TIMESTAMPTZ,
+  license_id               INTEGER,
+  is_active                BOOLEAN                  DEFAULT TRUE,
+  created_at               TIMESTAMPTZ              DEFAULT NOW(),
+  -- Opt-in BYOS (Bring Your Own Storage, institution plan only) — see 05_byos_storage.sql
+  -- for the ALTER TABLE form applied to pre-existing databases; included directly here
+  -- so a from-scratch setup doesn't need to run 05 separately.
+  byos_storage_enabled     BOOLEAN                  DEFAULT FALSE,
+  byos_storage_provider_id TEXT
 );
 
 -- ── faculties ────────────────────────────────────────────────
 CREATE TABLE faculties (
-  id                  SERIAL        PRIMARY KEY,
-  university_id       INTEGER       NOT NULL REFERENCES universities(id),
-  name                TEXT          NOT NULL,
-  short_name          TEXT          NOT NULL,
-  city                TEXT,
-  contact_email       TEXT,
-  website             TEXT,
-  plan                TEXT          NOT NULL    DEFAULT 'starter',
-  license_active      BOOLEAN                  DEFAULT FALSE,
-  license_expires_at  TIMESTAMPTZ,
-  license_updated_at  TIMESTAMPTZ,
-  license_id          INTEGER,
-  is_active           BOOLEAN                  DEFAULT TRUE,
-  logo_url            TEXT,
-  created_at          TIMESTAMPTZ              DEFAULT NOW()
+  id                       SERIAL        PRIMARY KEY,
+  university_id            INTEGER       NOT NULL REFERENCES universities(id),
+  name                     TEXT          NOT NULL,
+  short_name               TEXT          NOT NULL,
+  city                     TEXT,
+  contact_email            TEXT,
+  website                  TEXT,
+  plan                     TEXT          NOT NULL    DEFAULT 'starter',
+  license_active           BOOLEAN                  DEFAULT FALSE,
+  license_expires_at       TIMESTAMPTZ,
+  license_updated_at       TIMESTAMPTZ,
+  license_id               INTEGER,
+  is_active                BOOLEAN                  DEFAULT TRUE,
+  logo_url                 TEXT,
+  created_at               TIMESTAMPTZ              DEFAULT NOW(),
+  byos_storage_enabled     BOOLEAN                  DEFAULT FALSE,
+  byos_storage_provider_id TEXT
 );
 
 -- ── departments ──────────────────────────────────────────────

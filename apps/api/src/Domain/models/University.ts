@@ -15,4 +15,6 @@ export interface University {
   licenseUpdatedAt: Date | null;
   isActive: boolean | null;
   createdAt: Date | null;
+  byosStorageEnabled?: boolean | null;
+  byosStorageProviderId?: string | null;
 }

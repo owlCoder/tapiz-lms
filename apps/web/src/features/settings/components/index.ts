@@ -10,4 +10,5 @@ export { ProfileEditForm } from "./ProfileEditForm";
 export { QrScannerModal } from "./QrScannerModal";
 export { ProfileCard } from "./SettingsProfileCard";
 export { TwoFactorRow } from "./TwoFactorRow";
+export { StorageSettingsSection } from "./StorageSettingsSection";
 export { SettingsCard, SInput, SRow } from "./shared";

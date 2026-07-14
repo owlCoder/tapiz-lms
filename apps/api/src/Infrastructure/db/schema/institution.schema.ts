@@ -18,6 +18,14 @@ export const universities = pgTable("universities", {
   licenseUpdatedAt: timestamp("license_updated_at", { withTimezone: true }),
   isActive:         boolean("is_active").default(true),
   createdAt:        timestamp("created_at", { withTimezone: true }).defaultNow(),
+  // Opt-in BYOS (Bring Your Own Storage, institution plan only). Purely a status
+  // mirror of the storage service's `provider_scope_bindings` row for this
+  // institution's scope — the storage service is the source of truth for which
+  // provider new uploads actually go to; these columns exist so the LMS admin
+  // UI can show current status without an extra cross-service round trip on
+  // every page load.
+  byosStorageEnabled:  boolean("byos_storage_enabled").default(false),
+  byosStorageProviderId: text("byos_storage_provider_id"),
 });
 
 export const faculties = pgTable("faculties", {
@@ -36,6 +44,8 @@ export const faculties = pgTable("faculties", {
   isActive:         boolean("is_active").default(true),
   logoUrl:          text("logo_url"),
   createdAt:        timestamp("created_at", { withTimezone: true }).defaultNow(),
+  byosStorageEnabled:  boolean("byos_storage_enabled").default(false),
+  byosStorageProviderId: text("byos_storage_provider_id"),
 });
 
 export const departments = pgTable("departments", {
