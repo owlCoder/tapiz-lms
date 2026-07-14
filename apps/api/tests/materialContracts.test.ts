@@ -574,7 +574,7 @@ test("publicMaterialGet: an invalid/expired token surfaces 404 via the structure
   assert.equal(body.code, "MATERIAL_NOT_FOUND");
 });
 
-test("publicMaterialGet (legacy, not contract-migrated download): attachment download streams bytes with caller-set headers", async () => {
+test("publicMaterialDownload: attachment download streams bytes with caller-set headers via respond()'s binary descriptor", async () => {
   const bytes = new Uint8Array([0x25, 0x50, 0x44, 0x46]);
   const app = await buildPublicApp({
     downloadPublicAttachment: async () => ({
@@ -614,9 +614,11 @@ test("materialContractManifest: 13 routes, assistant-only writes use [assistant]
   }
 });
 
-test("publicMaterialContractManifest: 1 route, unauthenticated", async () => {
+test("publicMaterialContractManifest: 2 routes, unauthenticated", async () => {
   const { publicMaterialContractManifest } = await import("../src/Presentation/contracts/material/materialContracts");
 
-  assert.equal(publicMaterialContractManifest.routes.length, 1);
-  assert.deepEqual(publicMaterialContractManifest.routes[0]?.security, { type: "none" });
+  assert.equal(publicMaterialContractManifest.routes.length, 2);
+  for (const route of publicMaterialContractManifest.routes) {
+    assert.deepEqual(route.security, { type: "none" });
+  }
 });

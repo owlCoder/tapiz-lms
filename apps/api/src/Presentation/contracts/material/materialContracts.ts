@@ -307,9 +307,7 @@ export const materialContractManifest = defineContractRouter({
 
 /**
  * Public (unauthenticated) read of a shared material via opaque token. `getPublicMaterial`
- * is plain JSON; the attachment download is left on the legacy router (see
- * `materialPublicRoutes.ts`) because it streams raw bytes with caller-controlled
- * `Content-Disposition`/`Content-Length` — no clean 1:1 binary-descriptor fit, see report.
+ * is plain JSON.
  */
 export const publicMaterialGetContract = defineContract({
   operationId: "publicMaterialGet",
@@ -328,7 +326,29 @@ export const publicMaterialGetContract = defineContract({
   },
 });
 
+/**
+ * Streams raw attachment bytes with caller-controlled `Content-Disposition`/`Content-Length`
+ * (computed per-request from the storage provider's `DownloadResult`) — carried via `respond()`'s
+ * `BinaryResponsePayload` descriptor rather than the contract, since these vary per file.
+ */
+export const publicMaterialDownloadContract = defineContract({
+  operationId: "publicMaterialDownload",
+  tags: ["materials"],
+  method: "get",
+  path: "/:token/attachments/:attachmentId/download",
+  security: { type: "none" },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: materialPublicTokenParamSchema.merge(attachmentIdParamSchema) },
+  responses: {
+    200: { binary: true },
+    400: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const publicMaterialContractManifest = defineContractRouter({
   prefix: "/public/materials",
-  routes: [publicMaterialGetContract],
+  routes: [publicMaterialGetContract, publicMaterialDownloadContract],
 });

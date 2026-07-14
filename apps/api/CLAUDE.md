@@ -22,7 +22,7 @@ A domain's routing + OpenAPI doc come from **one** declarative source: a contrac
 
 ## Legacy route pattern (remaining exceptions only)
 
-No legacy route surface remains except `auth`'s `authTotpRoutes.ts` (TOTP/QR sub-router) and a handful of deliberate non-contract registrations documented in `MAP.md`: CRON-secret-authenticated routes (`attendance`/`knowledge` `/flush`), the shadowed `system` `healthFull` route, and binary/multipart routes that don't fit `respond()`'s descriptor (material's public attachment download, multipart upload routes). If you touch one of these:
+No legacy route surface remains except `auth`'s `authTotpRoutes.ts` (TOTP/QR sub-router) and a handful of deliberate non-contract registrations documented in `MAP.md`: CRON-secret-authenticated routes (`attendance`/`knowledge` `/flush`), the shadowed `system` `healthFull` route, and multipart upload routes (request-side `formData()` doesn't fit the contract's Zod `body` shape). `respond()`'s binary descriptor now accepts a per-request `{ body, contentType?, contentDisposition?, contentLength?, cacheControl? }` payload (see `respond.ts`'s `BinaryResponsePayload`), so binary/file *downloads* (e.g. material's public attachment download, `billingPdf`) are contract-first like everything else. If you touch one of these:
 
 - Route validates `params`, `query`, and `body` with Zod, then calls service.
 - Route must not contain business logic, SQL/ORM details, or complex branching.

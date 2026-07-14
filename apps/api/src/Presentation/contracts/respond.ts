@@ -6,6 +6,20 @@ type HonoBodyData = string | ArrayBuffer | ReadableStream | Uint8Array<ArrayBuff
 import { getAppLogger } from "../../Infrastructure/logging/appLogger";
 import type { ContractResponseDescriptor, RouteContract } from "./defineContract";
 
+/**
+ * Payload shape for `{ binary: true }` / `{ stream: true }` responses whose headers are only
+ * known per-request (e.g. a filename or byte length computed from the downloaded file), not a
+ * fixed value the contract can declare statically. Plain `BodyInit` still works unchanged for
+ * responses where the contract's static `contentType` is the only header that varies.
+ */
+export interface BinaryResponsePayload {
+  body: BodyInit;
+  contentType?: string;
+  contentDisposition?: string;
+  contentLength?: string;
+  cacheControl?: string;
+}
+
 const isDevOrTest = process.env.NODE_ENV !== "production";
 
 /**
@@ -37,7 +51,7 @@ type PayloadOf<D extends ContractResponseDescriptor> = D extends { json: infer S
         : D extends { html: true }
           ? string
           : D extends { binary: true } | { stream: true }
-            ? BodyInit
+            ? BodyInit | BinaryResponsePayload
             : never;
 
 /**
@@ -103,12 +117,23 @@ export function respond<C extends RouteContract, Status extends keyof C["respons
   }
 
   if ("binary" in descriptor || "stream" in descriptor) {
-    const contentType =
-      ("binary" in descriptor ? descriptor.contentType : undefined) ??
-      ("stream" in descriptor ? descriptor.contentType : undefined) ??
-      "application/octet-stream";
-    c.header("Content-Type", contentType);
-    return c.body(payload as HonoBodyData, status as ContentfulStatusCode);
+    const isDescriptorPayload =
+      payload !== null && typeof payload === "object" && "body" in (payload as object);
+    const { body, contentType, contentDisposition, contentLength, cacheControl } = isDescriptorPayload
+      ? (payload as unknown as BinaryResponsePayload)
+      : ({ body: payload as BodyInit } as BinaryResponsePayload);
+
+    c.header(
+      "Content-Type",
+      contentType ??
+        ("binary" in descriptor ? descriptor.contentType : undefined) ??
+        ("stream" in descriptor ? descriptor.contentType : undefined) ??
+        "application/octet-stream",
+    );
+    if (contentDisposition) c.header("Content-Disposition", contentDisposition);
+    if (contentLength) c.header("Content-Length", contentLength);
+    if (cacheControl) c.header("Cache-Control", cacheControl);
+    return c.body(body as HonoBodyData, status as ContentfulStatusCode);
   }
 
   if ("headers" in descriptor) {
