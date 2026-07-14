@@ -16,4 +16,6 @@ export interface Faculty {
   isActive: boolean | null;
   logoUrl: string | null;
   createdAt: Date | null;
+  byosStorageEnabled?: boolean | null;
+  byosStorageProviderId?: string | null;
 }

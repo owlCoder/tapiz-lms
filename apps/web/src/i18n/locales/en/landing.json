@@ -13,10 +13,10 @@
   },
   "hero": {
     "badge": "One ecosystem, eight products",
-    "headlinePrefix": "Everything your team needs.",
+    "headlinePrefix": "Stop stitching five tools together.",
     "headlineHighlight": "One platform.",
-    "headlineSuffix": "One account.",
-    "description": "Tapiz brings teaching, planning, collaboration and monitoring together in one connected ecosystem. Sign in once and every product is ready when you are — no separate setup, no scattered accounts.",
+    "headlineSuffix": "Zero IT department required.",
+    "description": "Tapiz brings teaching, planning, collaboration and monitoring together in one connected ecosystem — a managed service, not another server for your faculty to patch and maintain. Sign in once and every product is ready when you are — no separate setup, no scattered accounts.",
     "goToDashboard": "Go to dashboard",
     "createAccount": "Create account",
     "haveAccount": "Sign in",
@@ -53,6 +53,10 @@
       {
         "value": "2FA",
         "label": "Protection enabled across every product"
+      },
+      {
+        "value": "0",
+        "label": "Servers, patches or backups for your IT team to manage"
       }
     ]
   },
@@ -171,8 +175,8 @@
       "body": "2FA, audit logs and encrypted sessions protect every product you use."
     },
     "sync": {
-      "title": "Always in Sync",
-      "body": "A spoke depends on Tapiz only at login — fast, resilient, never blocking."
+      "title": "Never a Single Point of Failure",
+      "body": "Every product only checks Tapiz at login, cached for minutes — never on every request. If Tapiz LMS goes down, Boards, Whiteboard and every other product keep working. That's not true of most all-in-one platforms."
     }
   },
   "megaMenu": {
@@ -202,6 +206,10 @@
     "headline": "Frequently asked questions",
     "description": "Everything you need to know about the Tapiz ecosystem.",
     "items": [
+      {
+        "question": "Why not just use Moodle or spreadsheets and email?",
+        "answer": "Moodle is free to download, but someone still has to run it: servers, updates, security patches and a dedicated administrator. Tapiz is a managed service — no infrastructure to maintain, native Android apps your students already know how to use, and a modern interface from day one. You're paying for time saved, not for software you could technically get for free."
+      },
       {
         "question": "Do I need a separate account for each product?",
         "answer": "No. One Tapiz account works across every product in the ecosystem — sign in once and access whatever you're entitled to."

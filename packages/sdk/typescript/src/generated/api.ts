@@ -42,6 +42,7 @@ export * from './api/posts-api';
 export * from './api/reports-api';
 export * from './api/scoresheet-api';
 export * from './api/session-api';
+export * from './api/storage-settings-api';
 export * from './api/students-api';
 export * from './api/subjects-api';
 export * from './api/system-api';

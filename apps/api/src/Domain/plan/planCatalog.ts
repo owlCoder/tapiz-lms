@@ -21,6 +21,7 @@ export const FEATURE_KEYS = [
   "sla",
   "mail",
   "boards_unlimited",
+  "byos_storage",
 ] as const;
 
 export type FeatureKey = (typeof FEATURE_KEYS)[number];

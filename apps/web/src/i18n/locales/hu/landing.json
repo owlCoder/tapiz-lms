@@ -13,10 +13,10 @@
   },
   "hero": {
     "badge": "Egy ökoszisztéma, nyolc termék",
-    "headlinePrefix": "Minden, amire a csapatának szüksége van.",
+    "headlinePrefix": "Ne foltozzon össze öt különböző eszközt.",
     "headlineHighlight": "Egyetlen platform.",
-    "headlineSuffix": "Egyetlen fiók.",
-    "description": "A Tapiz egyetlen összekapcsolt ökoszisztémában egyesíti az oktatást, a tervezést, az együttműködést és a monitorozást. Jelentkezzen be egyszer, és minden termék készen áll, amikor Ön is — külön beállítás és szétszórt fiókok nélkül.",
+    "headlineSuffix": "IT-részleg nélkül.",
+    "description": "A Tapiz egyetlen összekapcsolt ökoszisztémában egyesíti az oktatást, a tervezést, az együttműködést és a monitorozást — ez egy általunk üzemeltetett szolgáltatás, nem egy újabb szerver, amit a karának kell patchelnie és karbantartania. Jelentkezzen be egyszer, és minden termék készen áll, amikor Ön is — külön beállítás és szétszórt fiókok nélkül.",
     "goToDashboard": "Ugrás az irányítópultra",
     "createAccount": "Fiók létrehozása",
     "haveAccount": "Bejelentkezés",
@@ -53,6 +53,10 @@
       {
         "value": "2FA",
         "label": "Védelem minden terméken bekapcsolva"
+      },
+      {
+        "value": "0",
+        "label": "Szerver, patch vagy mentés, amit az Ön IT csapatának kezelnie kell"
       }
     ]
   },
@@ -171,8 +175,8 @@
       "body": "2FA, auditnaplók és titkosított munkamenetek védik minden használt terméket."
     },
     "sync": {
-      "title": "Mindig szinkronban",
-      "body": "Egy termék csak bejelentkezéskor függ a Tapiztól — gyors, ellenálló, soha nem blokkoló."
+      "title": "Soha nem egyetlen hibapont",
+      "body": "Minden termék csak bejelentkezéskor ellenőrzi a Tapizt, néhány percre gyorsítótárazva — soha nem minden egyes kérésnél. Ha a Tapiz LMS leáll, a Boards, a Whiteboard és minden más termék tovább működik. Ez a legtöbb all-in-one platformra nem igaz."
     }
   },
   "megaMenu": {
@@ -202,6 +206,10 @@
     "headline": "Gyakran ismételt kérdések",
     "description": "Minden, amit a Tapiz ökoszisztémáról tudnia kell.",
     "items": [
+      {
+        "question": "Miért ne használjunk inkább Moodle-t vagy táblázatokat és emailt?",
+        "answer": "A Moodle ingyenesen letölthető, de valakinek üzemeltetnie kell: szerverek, frissítések, biztonsági javítások és egy dedikált adminisztrátor. A Tapiz egy általunk üzemeltetett szolgáltatás — nincs karbantartandó infrastruktúra, natív Android alkalmazások, amelyeket a hallgatói már ismernek, és modern felület az első naptól. Időmegtakarításért fizet, nem olyan szoftverért, amit technikailag ingyen is megszerezhetne."
+      },
       {
         "question": "Minden termékhez külön fiók kell?",
         "answer": "Nem. Egy Tapiz fiók minden termékkel működik az ökoszisztémában — jelentkezzen be egyszer, és érje el, amire jogosult."

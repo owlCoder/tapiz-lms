@@ -16,6 +16,7 @@ import { DeactivationForm } from "./DeactivationForm";
 import { SessionsSubSection } from "../../../shared/components/shared/SessionsSubSection";
 import { ProfileEditForm } from "./ProfileEditForm";
 import { QrScannerModal } from "./QrScannerModal";
+import { StorageSettingsSection } from "./StorageSettingsSection";
 
 
 export function AccountSection() {
@@ -158,6 +159,8 @@ export function AccountSection() {
       </SettingsCard>
 
       {showQrScanner && <QrScannerModal onClose={() => setShowQrScanner(false)} />}
+
+      {(isSuperAdmin || isFacultyManager) && <StorageSettingsSection />}
 
       {!isSuperAdmin && !isFacultyManager && (
         <SettingsCard>

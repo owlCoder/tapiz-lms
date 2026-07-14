@@ -13,10 +13,10 @@
   },
   "hero": {
     "badge": "Un écosystème, huit produits",
-    "headlinePrefix": "Tout ce dont votre équipe a besoin.",
+    "headlinePrefix": "Arrêtez de jongler avec cinq outils différents.",
     "headlineHighlight": "Une seule plateforme.",
-    "headlineSuffix": "Un seul compte.",
-    "description": "Tapiz réunit l'enseignement, la planification, la collaboration et la supervision dans un écosystème connecté. Connectez-vous une fois et chaque produit est prêt quand vous l'êtes — sans configuration séparée ni comptes dispersés.",
+    "headlineSuffix": "Aucun service informatique requis.",
+    "description": "Tapiz réunit l'enseignement, la planification, la collaboration et la supervision dans un écosystème connecté — un service géré, pas un serveur de plus que votre faculté doit patcher et maintenir. Connectez-vous une fois et chaque produit est prêt quand vous l'êtes — sans configuration séparée ni comptes dispersés.",
     "goToDashboard": "Aller au tableau de bord",
     "createAccount": "Créer un compte",
     "haveAccount": "Se connecter",
@@ -53,6 +53,10 @@
       {
         "value": "2FA",
         "label": "Protection activée sur chaque produit"
+      },
+      {
+        "value": "0",
+        "label": "Serveur, correctif ou sauvegarde à gérer par votre service informatique"
       }
     ]
   },
@@ -171,8 +175,8 @@
       "body": "2FA, journaux d'audit et sessions chiffrées protègent chaque produit que vous utilisez."
     },
     "sync": {
-      "title": "Toujours synchronisé",
-      "body": "Un produit dépend de Tapiz uniquement à la connexion — rapide, résilient, jamais bloquant."
+      "title": "Jamais un point unique de défaillance",
+      "body": "Chaque produit ne vérifie Tapiz qu'à la connexion, mis en cache quelques minutes — jamais à chaque requête. Si Tapiz LMS tombe en panne, Boards, Whiteboard et tous les autres produits continuent de fonctionner. Ce n'est pas le cas de la plupart des plateformes tout-en-un."
     }
   },
   "megaMenu": {
@@ -202,6 +206,10 @@
     "headline": "Questions fréquentes",
     "description": "Tout ce que vous devez savoir sur l'écosystème Tapiz.",
     "items": [
+      {
+        "question": "Pourquoi ne pas simplement utiliser Moodle ou des tableurs et emails ?",
+        "answer": "Moodle est gratuit à télécharger, mais quelqu'un doit tout de même l'exploiter : serveurs, mises à jour, correctifs de sécurité et administrateur dédié. Tapiz est un service géré — aucune infrastructure à maintenir, des applications Android natives que vos étudiants savent déjà utiliser, et une interface moderne dès le premier jour. Vous payez du temps gagné, pas un logiciel que vous pourriez techniquement obtenir gratuitement."
+      },
       {
         "question": "Ai-je besoin d'un compte séparé pour chaque produit ?",
         "answer": "Non. Un seul compte Tapiz fonctionne sur tous les produits de l'écosystème — connectez-vous une fois et accédez à ce à quoi vous avez droit."

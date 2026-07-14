@@ -38,6 +38,8 @@ import type { ISessionBaseService }      from "../../Domain/services/session/ISe
 import type { IStudentBaseService }      from "../../Domain/services/student/IStudentBaseService";
 import type { ISubjectService }          from "../../Domain/services/subject/ISubjectService";
 import type { ITodoService }             from "../../Domain/services/todo/ITodoService";
+import type { IStorageSettingsService }  from "../../Domain/services/storageSettings/IStorageSettingsService";
+import { StorageSettingsService }        from "../../Application/services/storageSettings/StorageSettingsService";
 import type { IOfficeHoursService }      from "../../Domain/services/officeHours/IOfficeHoursService";
 import { buildAuthServices } from "./services/buildAuthServices";
 import { buildSubjectServices } from "./services/buildSubjectServices";
@@ -99,6 +101,7 @@ export interface AppServices {
   planDefinitionService:   IPlanDefinitionService;
   invoiceService:          IInvoiceService;
   mailboxClient:           IMailboxServiceClient;
+  storageSettingsService:  IStorageSettingsService;
 }
 
 export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger(), db: Db): AppServices {
@@ -140,6 +143,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     content.auditService,
   );
   const billing = buildBillingServices(r, logger, licenseService, content.auditService);
+  const storageSettingsService = new StorageSettingsService(r.facultyRepo, r.universityRepo, storageAdminClient, logger);
 
   return {
     logger,
@@ -154,5 +158,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     planDefinitionService,
     ...billing,
     mailboxClient,
+    storageSettingsService,
   };
 }

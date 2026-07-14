@@ -135,6 +135,10 @@
       "types": "./dist/resources/storage/index.d.ts",
       "import": "./dist/resources/storage/index.js"
     },
+    "./storage-settings": {
+      "types": "./dist/resources/storageSettings/index.d.ts",
+      "import": "./dist/resources/storageSettings/index.js"
+    },
     "./students": {
       "types": "./dist/resources/students/index.d.ts",
       "import": "./dist/resources/students/index.js"

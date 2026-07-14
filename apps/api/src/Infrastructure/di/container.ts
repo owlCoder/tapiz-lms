@@ -42,6 +42,7 @@ import { createAdminPlanRouter }     from "../../Presentation/routes/admin/admin
 import { createLicenseRouter }       from "../../Presentation/routes/license/licenseRoutes";
 import { createBillingRouter }        from "../../Presentation/routes/billing/billingRoutes";
 import { createMailboxRouter }        from "../../Presentation/routes/mailbox/mailboxRoutes";
+import { createStorageSettingsRouter } from "../../Presentation/routes/storageSettings/storageSettingsRoutes";
 
 import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
 
@@ -86,6 +87,7 @@ export interface AppRouters {
   licenses:        Hono;
   billing:         Hono;
   mailbox:         Hono;
+  storageSettings: Hono;
 }
 
 export function buildContainer(db: Db): AppContainer {
@@ -138,6 +140,7 @@ export function buildContainer(db: Db): AppContainer {
     licenses:        createLicenseRouter(services.licenseService),
     billing:         createBillingRouter(services.invoiceService),
     mailbox:         createMailboxRouter(services.mailboxClient),
+    storageSettings: createStorageSettingsRouter(services.storageSettingsService),
   };
   return { routers, planDefinitionService: services.planDefinitionService };
 }

@@ -30,6 +30,7 @@ api/posts-api.ts
 api/reports-api.ts
 api/scoresheet-api.ts
 api/session-api.ts
+api/storage-settings-api.ts
 api/students-api.ts
 api/subjects-api.ts
 api/system-api.ts
@@ -414,6 +415,9 @@ docs/SessionInvalidateRequest.md
 docs/SessionList200ResponseInner.md
 docs/SessionRotate200Response.md
 docs/SessionStudent200ResponseInner.md
+docs/StorageSettingsApi.md
+docs/StorageSettingsCurrent200Response.md
+docs/StorageSettingsEnableByosRequest.md
 docs/StudentFilterOptions200Response.md
 docs/StudentList200Response.md
 docs/StudentList200ResponseDataInner.md
@@ -793,6 +797,8 @@ model/session-invalidate-request.ts
 model/session-list200-response-inner.ts
 model/session-rotate200-response.ts
 model/session-student200-response-inner.ts
+model/storage-settings-current200-response.ts
+model/storage-settings-enable-byos-request.ts
 model/student-filter-options200-response.ts
 model/student-list200-response-data-inner.ts
 model/student-list200-response.ts

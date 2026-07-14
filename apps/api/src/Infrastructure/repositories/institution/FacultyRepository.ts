@@ -24,6 +24,8 @@ function rowToFaculty(row: typeof faculties.$inferSelect): Faculty {
     isActive: row.isActive,
     logoUrl: row.logoUrl ?? null,
     createdAt: row.createdAt,
+    byosStorageEnabled: row.byosStorageEnabled ?? false,
+    byosStorageProviderId: row.byosStorageProviderId ?? null,
   };
 }
 
@@ -73,6 +75,8 @@ export class FacultyRepository implements IFacultyRepository {
         licenseActive: data.licenseActive ?? false,
         licenseExpiresAt: data.licenseExpiresAt,
         isActive: data.isActive ?? true,
+        byosStorageEnabled: data.byosStorageEnabled ?? false,
+        byosStorageProviderId: data.byosStorageProviderId ?? null,
       }).returning();
       return Ok(rowToFaculty(row));
     } catch {
