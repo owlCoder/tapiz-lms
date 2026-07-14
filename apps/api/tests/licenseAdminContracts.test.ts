@@ -30,6 +30,7 @@ const sampleLicense: License = {
   plan: "pro",
   status: "active",
   maxSubjects: null,
+  maxStorageBytes: null,
   boundType: "faculty",
   boundId: 3,
   boundName: "Fakultet",
@@ -170,10 +171,10 @@ test("expire-due: with the correct CRON_SECRET bearer succeeds even without a us
   assert.equal(body.expired, 1);
 });
 
-test("licenseAdminContractManifest: all 10 routes are super_admin-only and Android-targeted", async () => {
+test("licenseAdminContractManifest: all 11 routes are super_admin-only and Android-targeted", async () => {
   const { licenseAdminContractManifest } = await import("../src/Presentation/contracts/license/licenseAdminContracts");
 
-  assert.equal(licenseAdminContractManifest.routes.length, 10);
+  assert.equal(licenseAdminContractManifest.routes.length, 11);
   for (const route of licenseAdminContractManifest.routes) {
     assert.deepEqual(route.security, { type: "bearer", roles: ["super_admin"] });
     assert.deepEqual(route.clientTargets, ["typescript", "android"]);

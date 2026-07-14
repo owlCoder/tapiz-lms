@@ -650,6 +650,7 @@
       "sso": "SSO",
       "sla": "SLA",
       "mail": "Пошта",
+      "boards_unlimited": "Boards неограничено",
       "all": "Све (неограничено)"
     }
   }

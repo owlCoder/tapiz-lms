@@ -40,6 +40,7 @@ const sampleLicense = {
   plan: "pro" as const,
   status: "active" as const,
   maxSubjects: null,
+  maxStorageBytes: null,
   boundType: "faculty" as const,
   boundId: 3,
   boundName: null,

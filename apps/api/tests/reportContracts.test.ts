@@ -186,12 +186,12 @@ test("reportMonthly: a structured service error (ErrCode) surfaces with its mapp
   assert.equal(body.code, "ACCESS_DENIED");
 });
 
-test("reportContractManifest: both routes are typescript-only (no android target)", async () => {
+test("reportContractManifest: both routes are Android-targeted", async () => {
   const { reportContractManifest } = await import("../src/Presentation/contracts/report/reportContracts");
 
   assert.equal(reportContractManifest.routes.length, 2);
   for (const route of reportContractManifest.routes) {
-    assert.deepEqual(route.clientTargets, ["typescript"]);
+    assert.deepEqual(route.clientTargets, ["typescript", "android"]);
     assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });
   }
 });
