@@ -5,6 +5,7 @@ import { SubjectReportCard } from "../report/SubjectReportCard";
 import { Skeleton } from "@tapizlabs/ui";
 import { SubjectReport } from "../../../../shared/models/SubjectReport";
 import { reportService } from "@tapizlabs/sdk/reports";
+import { startSpan } from "@tapizlabs/telemetry";
 import { CalendarWeek, CalendarMonth, Repeat, FileText, FormError, InfoBanner } from "@tapizlabs/ui";
 import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../../../constants/SessionTypes";
 import { useNamespace } from "../../../../i18n/useNamespace";
@@ -34,7 +35,9 @@ export function ReportsTab() {
     setExpandedIds(new Set());
     setSessionTypeFilter(null);
     try {
-      const res = p === "weekly" ? await reportService.getWeekly() : await reportService.getMonthly();
+      const res = await startSpan(`analytics-report:${p}`, () =>
+        p === "weekly" ? reportService.getWeekly() : reportService.getMonthly()
+      );
       setReports(res.data.reports);
       const riskIds = new Set(res.data.reports.filter((r) => r.studentsAtRisk.length > 0).map((r) => r.subjectId));
       setExpandedIds(riskIds.size > 0 ? riskIds : new Set(res.data.reports.slice(0, 1).map((r) => r.subjectId)));
