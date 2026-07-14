@@ -21,6 +21,14 @@ export interface AssistantSearchResult {
   email: string;
 }
 
+export interface SubjectFromTemplateResult {
+  subject: Subject;
+  sheetCloned: boolean;
+  clonedColumnCount: number;
+  columnCloneIncomplete: boolean;
+  copiedAssistantCount: number;
+}
+
 export interface SubjectStorageUsage {
   scope: string;
   limitBytes: number | null;
@@ -59,6 +67,20 @@ export const subjectService = {
 
   create: (name: string, code: string, academicYear: string, absenceThreshold: number, smer?: string, sessionTypeLimits?: Record<string, number>) =>
     apiClient.post<Subject>("/subjects", { name, code, academicYear, absenceThreshold, smer, sessionTypeLimits }),
+
+  createFromTemplate: (
+    templateSubjectId: number,
+    name: string,
+    code: string,
+    academicYear: string,
+    absenceThreshold: number,
+    copyAssistantIds: number[],
+    smer?: string,
+    sessionTypeLimits?: Record<string, number>,
+  ) =>
+    apiClient.post<SubjectFromTemplateResult>("/subjects/from-template", {
+      templateSubjectId, name, code, academicYear, absenceThreshold, smer, sessionTypeLimits, copyAssistantIds,
+    }),
 
   update: (
     id: number,

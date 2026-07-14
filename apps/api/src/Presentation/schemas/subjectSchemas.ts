@@ -14,6 +14,11 @@ export const createSubjectSchema = z.object({
   allowSelfEnrollment: z.boolean().optional(),
 });
 
+export const createSubjectFromTemplateSchema = createSubjectSchema.extend({
+  templateSubjectId: id,
+  copyAssistantIds: z.array(id).optional().default([]),
+});
+
 export const updateSubjectSchema = z.object({
   name: z.string().min(1).max(100).optional(),
   code: z.string().min(1).max(20).optional(),

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, ConfirmDialog } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
@@ -19,6 +19,10 @@ import { AddAccountForm } from "./AddAccountForm";
 import { ComposeModal, type ComposeState } from "./ComposeModal";
 
 const PAGE_SIZE = 10;
+// Mailbox messages are served from the mailbox service's DB cache (see useMailMessages),
+// which only refreshes when a Sync runs — so the inbox needs its own auto-sync heartbeat
+// instead of relying on the user to click "Sync" every time.
+const AUTO_SYNC_INTERVAL_MS = 60_000;
 
 export function MailWorkspace() {
   const { t } = useTranslation("mail");
@@ -46,6 +50,19 @@ export function MailWorkspace() {
   } = useMailMessages(selectedAccountId, selectedFolderId, page, PAGE_SIZE);
   const { mutate: syncFolder, isPending: isSyncing } = useSyncMailFolder();
   const { mutate: deleteMessages, isPending: isBulkDeleting } = useDeleteMailMessages();
+
+  // Auto-sync on open and periodically thereafter — the message list is served from a DB
+  // cache that a Sync call refreshes, so without this the inbox looks stale until the user
+  // manually clicks "Sync".
+  useEffect(() => {
+    if (selectedAccountId === null || selectedFolderId === null) return;
+    syncFolder({ accountId: selectedAccountId, folderId: selectedFolderId });
+    const interval = setInterval(() => {
+      syncFolder({ accountId: selectedAccountId, folderId: selectedFolderId });
+    }, AUTO_SYNC_INTERVAL_MS);
+    return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedAccountId, selectedFolderId]);
 
   const messages = messagesResult?.messages ?? [];
   const total = messagesResult?.total ?? 0;

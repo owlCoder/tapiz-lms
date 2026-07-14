@@ -37,6 +37,8 @@ import type { IScoresheetVersionService } from "../../Domain/services/scoresheet
 import type { ISessionBaseService }      from "../../Domain/services/session/ISessionBaseService";
 import type { IStudentBaseService }      from "../../Domain/services/student/IStudentBaseService";
 import type { ISubjectService }          from "../../Domain/services/subject/ISubjectService";
+import type { ISubjectTemplateService }  from "../../Domain/services/subject/ISubjectTemplateService";
+import { buildSubjectTemplateServices } from "./services/buildSubjectTemplateServices";
 import type { ITodoService }             from "../../Domain/services/todo/ITodoService";
 import type { IStorageSettingsService }  from "../../Domain/services/storageSettings/IStorageSettingsService";
 import { StorageSettingsService }        from "../../Application/services/storageSettings/StorageSettingsService";
@@ -68,6 +70,7 @@ export interface AppServices {
   assistantService:        IAssistantService;
   studentService:          IStudentBaseService;
   subjectService:          ISubjectService;
+  subjectTemplateService:  ISubjectTemplateService;
   attendanceService:       IAttendanceService;
   sessionService:          ISessionBaseService;
   formService:             IFormService;
@@ -122,6 +125,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const scopeResolver = new SubjectScopeResolver(db);
   const subject = buildSubjectServices(r, planDefinitionService, scopeResolver, logger);
   const academic = buildAcademicServices(r, logger, emailService);
+  const { subjectTemplateService } = buildSubjectTemplateServices(subject.subjectService, academic.scoreSheetService);
   const content = buildContentServices(r, logger, storageService, scopeResolver);
   const knowledge = buildKnowledgeServices(r, logger, storageService, content.activityLogService, scopeResolver);
   const admin = buildAdminServices(r, logger);
@@ -149,6 +153,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     logger,
     ...auth,
     ...subject,
+    subjectTemplateService,
     ...academic,
     ...content,
     ...knowledge,

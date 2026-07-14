@@ -52,7 +52,12 @@
     "editTitle": "Modifier la matière",
     "subtitle": "Saisissez les informations de la matière",
     "majorReadonly": "impossible de modifier",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "templateLabel": "Copier depuis une matière existante (optionnel)",
+    "templatePlaceholder": "Aucun modèle — partir de zéro",
+    "templateHint": "Préremplit les champs ci-dessous et permet de cloner les colonnes du tableau de notes et les co-assistants de la matière choisie.",
+    "templateAssistantsLabel": "Co-assistants à ajouter à la nouvelle matière",
+    "templateCloneIncomplete": "Matière créée, mais seulement {{count}} colonne(s) du tableau de notes ont pu être copiées du modèle — vérifiez le nouveau tableau."
   },
   "students": {
     "page": {

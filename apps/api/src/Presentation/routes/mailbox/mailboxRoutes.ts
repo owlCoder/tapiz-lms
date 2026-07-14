@@ -5,6 +5,8 @@ import { MailboxServiceError } from "../../../Domain/ports/IMailboxServiceClient
 import { sendError } from "../../middleware/errorHandler";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
+import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
+import { cacheKey } from "../../../shared/cacheKey";
 import {
   mailboxContractManifest,
   mailboxCreateAccountContract,
@@ -36,6 +38,27 @@ function sendMailboxError(c: Context, err: unknown) {
   return sendError(c, "CONNECTION_FAILED", 502);
 }
 
+const OWNERSHIP_CACHE_TTL_SECONDS = 30;
+
+function ownedAccountIdsCacheKey(lmsUserId: string): string {
+  return cacheKey("mailbox", "owned-account-ids", lmsUserId);
+}
+
+/** Every mailbox route calls `checkAccountOwnership` at least once, and the inbox now
+ *  auto-syncs on open + every 60s (see `MailWorkspace`'s auto-sync), so without caching this
+ *  every one of those ticks — plus every folders/messages/body/attachment/flags/delete/send
+ *  call — pays a full extra round trip to `tapiz-services/mailbox` just to re-fetch the same
+ *  account list. Cached per `lmsUserId` for a short TTL via the shared Valkey-backed `getOrSet`
+ *  (same abstraction `SubjectBaseService` uses) rather than a bespoke module-level Map — Valkey
+ *  is shared across warm serverless instances, so invalidation on create/delete is consistent
+ *  everywhere instead of only on the instance that handled the mutation. */
+function getOwnedAccountIds(client: IMailboxServiceClient, lmsUserId: string): Promise<number[]> {
+  return getOrSet(ownedAccountIdsCacheKey(lmsUserId), OWNERSHIP_CACHE_TTL_SECONDS, async () => {
+    const accounts = await client.listAccounts(lmsUserId);
+    return accounts.map((a) => a.id);
+  });
+}
+
 /**
  * Critical security check (see task spec / root CLAUDE.md): every account-scoped operation
  * (folders/sync/messages/body/attachments/flags/delete/send) must verify the given `accountId`
@@ -44,8 +67,9 @@ function sendMailboxError(c: Context, err: unknown) {
  * this relay. Implemented by calling the mailbox service's own `GET /accounts?lmsUserId=` (the
  * same list the account-list screen uses) and checking membership; this is a relay, so there is
  * no local DB to query directly — the mailbox service is the only source of truth for ownership.
- * Returns `null` when the account belongs to the caller (proceed); otherwise returns the 404
- * `Response` to return immediately.
+ * The membership check itself is short-TTL cached (`getOwnedAccountIds`) to avoid re-fetching
+ * the account list on every single mailbox call. Returns `null` when the account belongs to the
+ * caller (proceed); otherwise returns the 404 `Response` to return immediately.
  */
 async function checkAccountOwnership(
   c: Context,
@@ -53,8 +77,8 @@ async function checkAccountOwnership(
   lmsUserId: string,
   accountId: number,
 ): Promise<Response | null> {
-  const accounts = await client.listAccounts(lmsUserId);
-  if (accounts.some((a) => a.id === accountId)) return null;
+  const ids = await getOwnedAccountIds(client, lmsUserId);
+  if (ids.includes(accountId)) return null;
   return sendError(c, "NOT_FOUND", 404);
 }
 
@@ -75,6 +99,7 @@ export function createMailboxRouter(client: IMailboxServiceClient): Hono {
       const lmsUserId = String(c.get("user").sub);
       try {
         const account = await client.createAccount({ ...body, lmsUserId });
+        await invalidate(ownedAccountIdsCacheKey(lmsUserId));
         return respond(c, mailboxCreateAccountContract, 201, { account });
       } catch (err) {
         return sendMailboxError(c, err);
@@ -97,6 +122,7 @@ export function createMailboxRouter(client: IMailboxServiceClient): Hono {
         const denied = await checkAccountOwnership(c, client, lmsUserId, params.id);
         if (denied) return denied;
         await client.deleteAccount(params.id);
+        await invalidate(ownedAccountIdsCacheKey(lmsUserId));
         return respond(c, mailboxDeleteAccountContract, 204, undefined);
       } catch (err) {
         return sendMailboxError(c, err);

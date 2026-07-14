@@ -97,6 +97,11 @@ export default function SubjectsPage() {
                   onThresholdChange={form.setFormThreshold}
                   onLimitsChange={form.setFormSessionTypeLimits}
                   onSmerChange={form.setFormSmer}
+                  templateSubjects={controller.subjects}
+                  templateSubjectId={form.templateSubjectId}
+                  selectedTemplateAssistantIds={form.selectedTemplateAssistantIds}
+                  onApplyTemplate={form.applyTemplate}
+                  onToggleTemplateAssistant={form.toggleTemplateAssistant}
                   onSubmit={form.editingSubject
                     ? () => form.handleUpdate(
                       controller.selectedSubject?.id,
@@ -105,6 +110,7 @@ export default function SubjectsPage() {
                     )
                     : () => form.handleCreate(
                       controller.handleSubjectCreated,
+                      (message) => controller.showToast(message, false),
                       (message) => controller.showToast(message, false),
                     )}
                   onCancel={form.cancelForm}

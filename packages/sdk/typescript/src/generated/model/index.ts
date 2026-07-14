@@ -355,6 +355,8 @@ export * from './student-list200-response-data-inner';
 export * from './student-update200-response';
 export * from './student-update-request';
 export * from './subject-add-assistant-request';
+export * from './subject-create-from-template201-response';
+export * from './subject-create-from-template-request';
 export * from './subject-create-request';
 export * from './subject-enroll-students-bulk200-response';
 export * from './subject-enroll-students-bulk-request';

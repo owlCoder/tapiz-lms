@@ -52,7 +52,12 @@
     "editTitle": "Edit subject",
     "subtitle": "Enter the subject details",
     "majorReadonly": "cannot be changed",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "templateLabel": "Copy from existing subject (optional)",
+    "templatePlaceholder": "No template — start blank",
+    "templateHint": "Prefills the fields below and lets you clone the scoresheet columns and co-assistants from the picked subject.",
+    "templateAssistantsLabel": "Co-assistants to add to the new subject",
+    "templateCloneIncomplete": "Subject created, but only {{count}} scoresheet column(s) could be copied from the template — check the new scoresheet."
   },
   "students": {
     "page": {

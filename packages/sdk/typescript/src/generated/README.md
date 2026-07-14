@@ -389,6 +389,7 @@ Class | Method | HTTP request | Description
 *SubjectsApi* | [**subjectActivate**](docs/SubjectsApi.md#subjectactivate) | **PATCH** /subjects/{id}/activate | 
 *SubjectsApi* | [**subjectAddAssistant**](docs/SubjectsApi.md#subjectaddassistant) | **POST** /subjects/{id}/assistants | 
 *SubjectsApi* | [**subjectCreate**](docs/SubjectsApi.md#subjectcreate) | **POST** /subjects | 
+*SubjectsApi* | [**subjectCreateFromTemplate**](docs/SubjectsApi.md#subjectcreatefromtemplate) | **POST** /subjects/from-template | 
 *SubjectsApi* | [**subjectDeactivate**](docs/SubjectsApi.md#subjectdeactivate) | **DELETE** /subjects/{id} | 
 *SubjectsApi* | [**subjectEnrollStudent**](docs/SubjectsApi.md#subjectenrollstudent) | **POST** /subjects/{id}/enroll | 
 *SubjectsApi* | [**subjectEnrollStudentsBulk**](docs/SubjectsApi.md#subjectenrollstudentsbulk) | **POST** /subjects/{id}/enroll-bulk | 
@@ -778,6 +779,8 @@ Class | Method | HTTP request | Description
  - [StudentUpdate200Response](docs/StudentUpdate200Response.md)
  - [StudentUpdateRequest](docs/StudentUpdateRequest.md)
  - [SubjectAddAssistantRequest](docs/SubjectAddAssistantRequest.md)
+ - [SubjectCreateFromTemplate201Response](docs/SubjectCreateFromTemplate201Response.md)
+ - [SubjectCreateFromTemplateRequest](docs/SubjectCreateFromTemplateRequest.md)
  - [SubjectCreateRequest](docs/SubjectCreateRequest.md)
  - [SubjectEnrollStudentsBulk200Response](docs/SubjectEnrollStudentsBulk200Response.md)
  - [SubjectEnrollStudentsBulkRequest](docs/SubjectEnrollStudentsBulkRequest.md)
