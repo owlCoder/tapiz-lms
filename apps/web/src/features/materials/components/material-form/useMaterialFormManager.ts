@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { materialService } from "@tapizlabs/sdk/materials";
 import { draftService } from "@tapizlabs/sdk/drafts";
+import { startSpan } from "@tapizlabs/telemetry";
 import { useDraftAutosave } from "../../../drafts/useDraftAutosave";
 import { ALLOWED_MIME_TYPES } from "./constants";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../../utils/date";
@@ -45,7 +46,7 @@ export function useMaterialFormManager({
   });
 
   const saveMutation = useMutation({
-    mutationFn: async () => {
+    mutationFn: async () => startSpan("material-save", async () => {
       if (!title.trim()) throw new Error("Naslov je obavezan");
       if (publishAt && expiresAt && new Date(expiresAt) <= new Date(publishAt)) {
         throw new Error("Datum isteka mora biti posle datuma objave");
@@ -73,7 +74,7 @@ export function useMaterialFormManager({
         await materialService.uploadAttachment(newId, file);
       }
       draftService.delete("material", null).catch(() => undefined);
-    },
+    }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: invalidateKey });
       onDone();

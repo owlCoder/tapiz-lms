@@ -5,22 +5,25 @@ import { AttendanceStats, AttendanceMatrix } from "../../../shared/models/Attend
 import { Subject } from "../../../shared/models/Subject";
 import { SessionExportRow } from "../../../shared/models/SessionExportRow";
 import { env } from "../../../lib/env";
+import { startSpan } from "@tapizlabs/telemetry";
 
 const PDF_API = env.pdfApiUrl;
 
 async function callPdfApiBlob(endpoint: string, payload: unknown): Promise<Blob> {
-  const response = await fetch(`${PDF_API}/api/pdf/${endpoint}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+  return startSpan(`pdf-export:${endpoint}`, async () => {
+    const response = await fetch(`${PDF_API}/api/pdf/${endpoint}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      throw new Error((err as { error?: string }).error ?? `HTTP ${response.status}`);
+    }
+
+    return await response.blob();
   });
-
-  if (!response.ok) {
-    const err = await response.json().catch(() => ({}));
-    throw new Error((err as { error?: string }).error ?? `HTTP ${response.status}`);
-  }
-
-  return await response.blob();
 }
 
 async function callPdfApi(endpoint: string, payload: unknown, filename: string) {
