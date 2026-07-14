@@ -103,8 +103,8 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
                 <br />
                 <h3 className="font-medium">{t("login.testAccounts", "Test accounts")}</h3>
                 <p className="text-xs mt-1"><span className="font-semibold">{t("roles.assistant")}:</span><br /><span className="font-mono">assistant@example.com</span> · <span className="font-mono">123456</span></p>
-                <p className="text-xs mt-1"><span className="font-semibold">{t("roles.faculty_manager")}:</span><br /><span className="font-mono">manager@example.com</span> · <span className="font-mono">123456</span></p>
-                <p className="text-xs mt-1"><span className="font-semibold">{t("roles.super_admin")}:</span><br /><span className="font-mono">superadmin@example.com</span> · <span className="font-mono">123456</span></p>
+                <p className="text-xs mt-1"><span className="font-semibold">{t("roles.faculty_manager")}:</span><br /><span className="font-mono">manager@example.com</span> · <span className="font-mono">123456</span> · {t("login.devEnv2faContact", "za 2FA kod obratite se administratoru")}</p>
+                <p className="text-xs mt-1"><span className="font-semibold">{t("roles.super_admin")}:</span><br /><span className="font-mono">admin@example.com</span> · <span className="font-mono">123456</span> · {t("login.devEnv2faContact", "za 2FA kod obratite se administratoru")}</p>
               </div>
             </div>
           )}
