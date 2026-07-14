@@ -811,6 +811,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Binary content |  -  |
+|**304** | No content |  -  |
 |**400** | Error |  -  |
 |**404** | Error |  -  |
 |**500** | Error |  -  |

@@ -18,6 +18,7 @@ export interface BinaryResponsePayload {
   contentDisposition?: string;
   contentLength?: string;
   cacheControl?: string;
+  etag?: string;
 }
 
 const isDevOrTest = process.env.NODE_ENV !== "production";
@@ -103,7 +104,10 @@ export function respond<C extends RouteContract, Status extends keyof C["respons
   const descriptor = contract.responses[status] as ContractResponseDescriptor;
 
   if ("empty" in descriptor && descriptor.empty) {
-    return new Response(null, { status });
+    // Respect headers the handler set via c.header() (e.g. ETag on a 304) —
+    // a bare `new Response` would drop them.
+    c.status(status as never);
+    return c.body(null);
   }
 
   if ("redirect" in descriptor && descriptor.redirect) {
@@ -119,7 +123,7 @@ export function respond<C extends RouteContract, Status extends keyof C["respons
   if ("binary" in descriptor || "stream" in descriptor) {
     const isDescriptorPayload =
       payload !== null && typeof payload === "object" && "body" in (payload as object);
-    const { body, contentType, contentDisposition, contentLength, cacheControl } = isDescriptorPayload
+    const { body, contentType, contentDisposition, contentLength, cacheControl, etag } = isDescriptorPayload
       ? (payload as unknown as BinaryResponsePayload)
       : ({ body: payload as BodyInit } as BinaryResponsePayload);
 
@@ -133,6 +137,7 @@ export function respond<C extends RouteContract, Status extends keyof C["respons
     if (contentDisposition) c.header("Content-Disposition", contentDisposition);
     if (contentLength) c.header("Content-Length", contentLength);
     if (cacheControl) c.header("Cache-Control", cacheControl);
+    if (etag) c.header("ETag", etag);
     return c.body(body as HonoBodyData, status as ContentfulStatusCode);
   }
 
