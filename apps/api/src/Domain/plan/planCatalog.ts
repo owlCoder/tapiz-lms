@@ -20,6 +20,7 @@ export const FEATURE_KEYS = [
   "sso",
   "sla",
   "mail",
+  "boards_unlimited",
 ] as const;
 
 export type FeatureKey = (typeof FEATURE_KEYS)[number];
@@ -62,6 +63,7 @@ export const PLAN_LIMITS = {
       "quizzes",
       "practical_activities",
       "mail",
+      "boards_unlimited",
     ],
   },
   institution: {
