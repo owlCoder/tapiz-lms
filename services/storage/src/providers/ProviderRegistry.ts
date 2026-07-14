@@ -9,21 +9,29 @@
  * needing Redis for it (providers aren't one of the four cached things per
  * spec section 10, so this is a local-process cache only, not shared).
  */
-import { eq } from "drizzle-orm";
+import { desc, eq, sql } from "drizzle-orm";
 import { db } from "../db/client";
-import { storageProviders } from "../db/schema";
+import { providerScopeBindings, storageProviders } from "../db/schema";
 import { S3CompatibleProvider } from "./S3CompatibleProvider";
 import type { StorageProvider } from "./StorageProvider";
+import { decryptCredentials, type ProviderCredentials } from "./credentialCrypto";
 
 const instances = new Map<string, StorageProvider>();
 
-function credentialsFor(ref: string): { accessKeyId: string; secretAccessKey: string } {
+function credentialsFromRef(ref: string): ProviderCredentials {
   const accessKeyId = process.env[`${ref}_ACCESS_KEY_ID`];
   const secretAccessKey = process.env[`${ref}_SECRET_ACCESS_KEY`];
   if (!accessKeyId || !secretAccessKey) {
     throw new Error(`Missing credentials for provider credentials_ref="${ref}"`);
   }
   return { accessKeyId, secretAccessKey };
+}
+
+/** Resolves either the Tapiz-owned env-var-ref model or the BYOS encrypted-at-rest model — exactly one is set per row. */
+function credentialsForRow(row: { credentialsRef: string | null; credentialsCiphertext: string | null }): ProviderCredentials {
+  if (row.credentialsCiphertext) return decryptCredentials(row.credentialsCiphertext);
+  if (row.credentialsRef) return credentialsFromRef(row.credentialsRef);
+  throw new Error("Storage provider has neither credentials_ref nor credentials_ciphertext set");
 }
 
 export async function getProvider(providerId: string): Promise<StorageProvider> {
@@ -35,7 +43,7 @@ export async function getProvider(providerId: string): Promise<StorageProvider> 
   if (!row) throw new Error(`Unknown storage provider: ${providerId}`);
   if (!row.bucket) throw new Error(`Storage provider ${providerId} has no bucket configured`);
 
-  const creds = credentialsFor(row.credentialsRef);
+  const creds = credentialsForRow(row);
   const provider = new S3CompatibleProvider({
     id: row.id,
     endpoint: row.endpoint,
@@ -58,6 +66,26 @@ export async function getDefaultProviderId(): Promise<string> {
 export async function getDefaultProvider(): Promise<StorageProvider> {
   const id = await getDefaultProviderId();
   return getProvider(id);
+}
+
+/**
+ * Opt-in BYOS lookup: an institution can bind a scope prefix (e.g.
+ * "lms/faculty:42") to their own provider via the admin plane. Matches the
+ * LONGEST configured prefix that is itself a prefix of `scope`, so a binding
+ * on "lms/faculty:42" also covers "lms/faculty:42/subject:301". No matching
+ * row (the default, for every Starter/Pro tenant and any Institution tenant
+ * that hasn't configured a bucket) falls back to `getDefaultProviderId()` —
+ * behavior is unchanged unless a binding was explicitly created.
+ */
+export async function getProviderIdForScope(scope: string): Promise<string> {
+  const rows = await db
+    .select({ scopePrefix: providerScopeBindings.scopePrefix, providerId: providerScopeBindings.providerId })
+    .from(providerScopeBindings)
+    .where(sql`${scope} LIKE ${providerScopeBindings.scopePrefix} || '%'`)
+    .orderBy(desc(sql`length(${providerScopeBindings.scopePrefix})`))
+    .limit(1);
+
+  return rows[0]?.providerId ?? (await getDefaultProviderId());
 }
 
 /** Test-only / job-runner helper to drop cached clients after credential rotation. */

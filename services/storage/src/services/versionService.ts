@@ -16,7 +16,7 @@ import { randomUUID, createHash } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { db } from "../db/client";
 import { files, fileVersions, objects } from "../db/schema";
-import { getDefaultProviderId, getProvider } from "../providers/ProviderRegistry";
+import { getProviderIdForScope, getProvider } from "../providers/ProviderRegistry";
 import { checkDeclaredType, contentMatchesDeclaredExt, extensionOf } from "./fileTypePolicyService";
 import { checkQuotaRollup, applyUsageDelta } from "./quotaService";
 import { objectKeyForSha256 } from "./keyBuilder";
@@ -74,7 +74,7 @@ export async function createNewVersion(
   }
 
   const sha256 = createHash("sha256").update(buffer).digest("hex");
-  const providerId = await getDefaultProviderId();
+  const providerId = await getProviderIdForScope(file.scope);
   const provider = await getProvider(providerId);
 
   let dedup = false;

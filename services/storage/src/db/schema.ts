@@ -31,9 +31,32 @@ export const storageProviders = pgTable("storage_providers", {
   endpoint: text("endpoint"),
   region: text("region"),
   bucket: text("bucket"),
-  credentialsRef: text("credentials_ref").notNull(), // env var name, NEVER the value
+  // Exactly one of these two is set. `credentialsRef` = env var NAME (Tapiz-owned
+  // providers, resolved from process.env at deploy time). `credentialsCiphertext`
+  // = AES-256-GCM envelope-encrypted blob (BYOS providers — an institution's own
+  // access key/secret, see providers/credentialCrypto.ts). Never both, never plaintext.
+  credentialsRef: text("credentials_ref"),
+  credentialsCiphertext: text("credentials_ciphertext"),
   isDefault: boolean("is_default").notNull().default(false),
+  // Marks a provider as institution-supplied (BYOS) vs. a Tapiz-owned shared
+  // provider. Purely informational for the admin UI — selection logic is
+  // driven entirely by provider_scope_bindings, not this flag.
+  isByos: boolean("is_byos").notNull().default(false),
   createdAt: timestamptz("created_at").notNull().default(sql`now()`),
+});
+
+// ── provider_scope_bindings (opt-in BYOS: scope prefix -> provider) ────────
+// Absence of a row for a scope means "use the default provider" (unchanged
+// behavior for Starter/Pro and any Institution tenant that hasn't configured
+// their own bucket). Only institutions that explicitly opt in get a row here.
+export const providerScopeBindings = pgTable("provider_scope_bindings", {
+  scopePrefix: text("scope_prefix").primaryKey(), // e.g. 'lms/faculty:42'
+  providerId: text("provider_id")
+    .notNull()
+    .references(() => storageProviders.id),
+  setBy: text("set_by").notNull(),
+  createdAt: timestamptz("created_at").notNull().default(sql`now()`),
+  updatedAt: timestamptz("updated_at").notNull().default(sql`now()`),
 });
 
 // ── provider_limits (free-tier / plan caps per provider) ───────────────────

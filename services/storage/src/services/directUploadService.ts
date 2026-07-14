@@ -8,7 +8,7 @@ import { randomUUID, createHash } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { db } from "../db/client";
 import { files, fileVersions, objects, jobs } from "../db/schema";
-import { getDefaultProviderId, getProvider } from "../providers/ProviderRegistry";
+import { getProviderIdForScope, getProvider } from "../providers/ProviderRegistry";
 import { checkDeclaredType, contentMatchesDeclaredExt, extensionOf } from "./fileTypePolicyService";
 import { checkQuotaRollup, applyUsageDelta } from "./quotaService";
 import { checkProviderQuota, recordProviderOp, applyProviderStorageDelta } from "./providerUsageService";
@@ -41,7 +41,7 @@ export async function directUpload(input: DirectUploadInput): Promise<CompleteUp
   }
 
   const sha256 = createHash("sha256").update(input.buffer).digest("hex");
-  const providerId = await getDefaultProviderId();
+  const providerId = await getProviderIdForScope(input.scope);
 
   let dedup = false;
   let objectId: string;

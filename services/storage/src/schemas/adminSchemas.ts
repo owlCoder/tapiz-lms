@@ -38,6 +38,46 @@ export const createMigrationSchema = z.object({
 });
 export type CreateMigrationInput = z.infer<typeof createMigrationSchema>;
 
+const byosCredentialsSchema = z.object({
+  accessKeyId: z.string().min(1),
+  secretAccessKey: z.string().min(1),
+});
+
+// Exactly one credential source: `credentialsRef` (Tapiz-owned, env-var name)
+// XOR `credentials` (BYOS, plaintext-in-transit-over-TLS, encrypted at rest
+// before storage — see credentialCrypto.ts, decrypted only in ProviderRegistry).
+export const createProviderSchema = z
+  .object({
+    id: z.string().min(1).max(100),
+    kind: z.literal("s3"),
+    endpoint: z.string().min(1),
+    region: z.string().min(1),
+    bucket: z.string().min(1),
+    credentialsRef: z.string().min(1).optional(),
+    credentials: byosCredentialsSchema.optional(),
+    isDefault: z.boolean().optional().default(false),
+    isByos: z.boolean().optional().default(false),
+  })
+  .refine((v) => Boolean(v.credentialsRef) !== Boolean(v.credentials), {
+    message: "Provide exactly one of credentialsRef or credentials",
+  });
+export type CreateProviderInput = z.infer<typeof createProviderSchema>;
+
+export const updateProviderSchema = z.object({
+  endpoint: z.string().min(1).optional(),
+  region: z.string().min(1).optional(),
+  bucket: z.string().min(1).optional(),
+  credentialsRef: z.string().min(1).optional(),
+  credentials: byosCredentialsSchema.optional(),
+  isDefault: z.boolean().optional(),
+});
+export type UpdateProviderInput = z.infer<typeof updateProviderSchema>;
+
+export const setProviderScopeBindingSchema = z.object({
+  providerId: z.string().min(1),
+});
+export type SetProviderScopeBindingInput = z.infer<typeof setProviderScopeBindingSchema>;
+
 export const setProviderLimitSchema = z.object({
   storageBytesLimit: z.number().int().positive().nullable().optional(),
   classAOpsLimit: z.number().int().positive().nullable().optional(),

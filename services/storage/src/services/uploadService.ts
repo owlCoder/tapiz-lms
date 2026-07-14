@@ -13,7 +13,7 @@ import { randomUUID, createHash } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { db } from "../db/client";
 import { uploadSessions, files, objects, fileVersions, jobs } from "../db/schema";
-import { getDefaultProviderId, getProvider } from "../providers/ProviderRegistry";
+import { getProviderIdForScope, getProvider } from "../providers/ProviderRegistry";
 import { checkDeclaredType, extensionOf, contentMatchesDeclaredExt, resolveFileTypePolicy } from "./fileTypePolicyService";
 import { checkQuotaRollup, applyUsageDelta } from "./quotaService";
 import { checkProviderQuota, recordProviderOp, applyProviderStorageDelta, ProviderQuotaReachedError } from "./providerUsageService";
@@ -75,7 +75,7 @@ export async function initUpload(input: InitUploadInput): Promise<InitUploadResu
     );
   }
 
-  const providerId = await getDefaultProviderId();
+  const providerId = await getProviderIdForScope(input.scope);
   await checkProviderQuota(providerId, "A", input.size);
 
   const provider = await getProvider(providerId);

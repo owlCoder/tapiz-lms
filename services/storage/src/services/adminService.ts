@@ -11,14 +11,26 @@ import {
   lifecyclePolicies,
   retentionPolicies,
   storageProviders,
+  providerScopeBindings,
   files,
   objects,
   jobs,
   storageUsage,
 } from "../db/schema";
 import { invalidate } from "../cache/cache";
-import type { SetQuotaInput, SetFileTypePolicyInput, SetLifecyclePolicyInput, SetRetentionPolicyInput, CreateMigrationInput } from "../schemas/adminSchemas";
+import type {
+  SetQuotaInput,
+  SetFileTypePolicyInput,
+  SetLifecyclePolicyInput,
+  SetRetentionPolicyInput,
+  CreateMigrationInput,
+  CreateProviderInput,
+  UpdateProviderInput,
+  SetProviderScopeBindingInput,
+} from "../schemas/adminSchemas";
 import { writeAudit } from "./auditService";
+import { clearProviderCache } from "../providers/ProviderRegistry";
+import { encryptCredentials } from "../providers/credentialCrypto";
 
 // ── Quotas ───────────────────────────────────────────────────────────────────
 
@@ -235,6 +247,83 @@ export async function listProviders() {
   // Never expose credentials_ref value resolution — it's already just an env var NAME, but keep the
   // response shape explicit in case the column set grows later.
   return rows;
+}
+
+export async function createProvider(input: CreateProviderInput, actor: string) {
+  const [row] = await db
+    .insert(storageProviders)
+    .values({
+      id: input.id,
+      kind: input.kind,
+      endpoint: input.endpoint,
+      region: input.region,
+      bucket: input.bucket,
+      credentialsRef: input.credentialsRef ?? null,
+      credentialsCiphertext: input.credentials ? encryptCredentials(input.credentials) : null,
+      isDefault: input.isDefault,
+      isByos: input.isByos,
+    })
+    .returning();
+  await writeAudit({ actor, action: "provider.create", detail: { id: input.id, isDefault: input.isDefault, isByos: input.isByos } });
+  return row;
+}
+
+export async function updateProvider(id: string, input: UpdateProviderInput, actor: string) {
+  const { credentials, ...rest } = input;
+  const [row] = await db
+    .update(storageProviders)
+    .set({
+      ...rest,
+      ...(credentials ? { credentialsCiphertext: encryptCredentials(credentials), credentialsRef: null } : {}),
+    })
+    .where(eq(storageProviders.id, id))
+    .returning();
+  if (!row) return null;
+  clearProviderCache(); // credentials/endpoint may have changed — drop cached client for this id
+  await writeAudit({
+    actor,
+    action: "provider.update",
+    detail: { id, ...rest, credentialsRef: rest.credentialsRef ? "[redacted]" : undefined, credentials: credentials ? "[redacted]" : undefined },
+  });
+  return row;
+}
+
+export async function deleteProvider(id: string, actor: string) {
+  const inUse = await db.select({ id: providerScopeBindings.scopePrefix }).from(providerScopeBindings).where(eq(providerScopeBindings.providerId, id)).limit(1);
+  if (inUse.length > 0) throw new ProviderInUseError(id);
+  await db.delete(storageProviders).where(eq(storageProviders.id, id));
+  clearProviderCache();
+  await writeAudit({ actor, action: "provider.delete", detail: { id } });
+}
+
+export class ProviderInUseError extends Error {
+  constructor(public readonly providerId: string) {
+    super(`Provider ${providerId} still has active scope bindings`);
+  }
+}
+
+// ── Provider scope bindings (opt-in BYOS) ───────────────────────────────────
+
+export async function listProviderScopeBindings() {
+  return db.select().from(providerScopeBindings);
+}
+
+export async function setProviderScopeBinding(scopePrefix: string, input: SetProviderScopeBindingInput, actor: string) {
+  const [row] = await db
+    .insert(providerScopeBindings)
+    .values({ scopePrefix, providerId: input.providerId, setBy: actor })
+    .onConflictDoUpdate({
+      target: providerScopeBindings.scopePrefix,
+      set: { providerId: input.providerId, setBy: actor, updatedAt: new Date() },
+    })
+    .returning();
+  await writeAudit({ actor, action: "provider.binding.set", scope: scopePrefix, detail: { providerId: input.providerId } });
+  return row;
+}
+
+export async function deleteProviderScopeBinding(scopePrefix: string, actor: string) {
+  await db.delete(providerScopeBindings).where(eq(providerScopeBindings.scopePrefix, scopePrefix));
+  await writeAudit({ actor, action: "provider.binding.delete", scope: scopePrefix });
 }
 
 export async function createMigration(input: CreateMigrationInput, actor: string) {

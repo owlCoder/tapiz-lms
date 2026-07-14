@@ -18,6 +18,7 @@ import { hardDeleteFile, decrementObjectRef } from "./filesService";
 import { applyUsageDelta } from "./quotaService";
 import { setProviderStorageBytes } from "./providerUsageService";
 import { writeAudit } from "./auditService";
+import { runProviderMigrationBatch, MigrationIncompleteError, type ProviderMigrateJobPayload } from "./providerMigrationService";
 
 export interface TickResult {
   processed: number;
@@ -55,10 +56,17 @@ export async function tickJobs(): Promise<TickResult> {
   for (const job of queued) {
     result.byKind[job.kind] = (result.byKind[job.kind] ?? 0) + 1;
     try {
-      await dispatchJob(job.kind, job.payload as Record<string, unknown>);
+      await dispatchJob(job.id, job.kind, job.payload as Record<string, unknown>);
       await db.update(jobs).set({ state: "done" }).where(eq(jobs.id, job.id));
       result.processed++;
     } catch (err) {
+      if (err instanceof MigrationIncompleteError) {
+        // Not a failure — one batch of a multi-tick migration finished. Re-queue for the
+        // next tick immediately, without touching `attempts`/backoff (that's for real errors).
+        await db.update(jobs).set({ runAfter: new Date(), lastError: null }).where(eq(jobs.id, job.id));
+        result.processed++;
+        continue;
+      }
       const attempts = job.attempts + 1;
       const nextState = attempts >= MAX_ATTEMPTS ? "failed" : "queued";
       const nextRunAfter = new Date(Date.now() + Math.min(2 ** attempts, 60) * 1000);
@@ -78,7 +86,7 @@ export async function tickJobs(): Promise<TickResult> {
   return result;
 }
 
-async function dispatchJob(kind: string, payload: Record<string, unknown>): Promise<void> {
+async function dispatchJob(jobId: number, kind: string, payload: Record<string, unknown>): Promise<void> {
   switch (kind) {
     case "av_scan":
       // Stub: no scanner wired yet (spec section 7 — hook-ready, scanner enabled later).
@@ -94,10 +102,7 @@ async function dispatchJob(kind: string, payload: Record<string, unknown>): Prom
       console.log("[Storage] replicate job (stub, no replica target configured):", payload);
       return;
     case "provider_migrate":
-      // Stub: full copy-verify-repoint executor not implemented (documented partial
-      // implementation — see report). Marks itself processed so it doesn't loop forever.
-      console.log("[Storage] provider_migrate job (stub):", payload);
-      return;
+      return runProviderMigrationBatch(jobId, payload as unknown as ProviderMigrateJobPayload);
     case "session_gc":
       await gcExpiredSessions();
       return;
