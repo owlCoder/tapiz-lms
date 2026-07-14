@@ -9,6 +9,7 @@ import { sendResetPasswordRouter } from "./routes/sendResetPasswordRoute";
 import { sendSessionSummaryRouter } from "./routes/sendSessionSummaryRoute";
 import { sendLicenseRouter } from "./routes/sendLicenseRoute";
 import { sendInvoiceRouter } from "./routes/sendInvoiceRoute";
+import { sendAlertRouter } from "./routes/sendAlertRoute";
 import { docsHtml } from "./core/docs";
 import { apiKeyAuth } from "./middleware/authMiddleware";
 
@@ -34,6 +35,7 @@ app.route("/api/mail/send-reset-password", sendResetPasswordRouter);
 app.route("/api/mail/send-session-summary", sendSessionSummaryRouter);
 app.route("/api/mail/send-license", sendLicenseRouter);
 app.route("/api/mail/send-invoice", sendInvoiceRouter);
+app.route("/api/mail/send-alert", sendAlertRouter);
 
 // ── Health check ──────────────────────────────────────────────────
 app.get("/api/mail/health", (c) =>

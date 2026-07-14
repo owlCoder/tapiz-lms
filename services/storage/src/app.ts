@@ -18,6 +18,7 @@ import { adminRouter } from "./routes/admin/adminRoute";
 
 // internal plane
 import { internalRouter } from "./routes/internal/internalRoute";
+import { sourcemapsRouter } from "./routes/internal/sourcemapsRoute";
 
 // public
 import { publicRouter } from "./routes/publicRoute";
@@ -59,6 +60,9 @@ app.route("/api/admin", adminRouter);
 
 // ── Internal plane ───────────────────────────────────────────────────────────
 app.route("/internal", internalRouter);
+// Body limit for sourcemaps: individual .map files can be a few MB (embed sourcesContent).
+app.use("/internal/sourcemaps/*", bodyLimit({ maxSize: 20 * 1024 * 1024 }));
+app.route("/internal/sourcemaps", sourcemapsRouter);
 
 // ── Public ───────────────────────────────────────────────────────────────────
 app.route("/public", publicRouter);
