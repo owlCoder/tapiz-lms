@@ -37,7 +37,7 @@ Import all UI primitives from `@tapizlabs/ui`. Do not reimplement existing compo
 - Info/warning banners → `<InfoBanner>`
 - Modals → `<BaseModal>` or `<ConfirmDialog>`
 - Buttons, inputs, badges, tables, etc. → from `@tapizlabs/ui`
-- Theming/skins: `contexts/ThemeContext.tsx` + `shared/hooks/useApplySkin.ts` apply light/dark + the 8 `data-skin` color skins from `@tapizlabs/ui@^2.2.1`; picker UI in `features/settings/components/AppearanceSection.tsx`. Marketing/landing pages ignore `data-skin` by design.
+- Theming/skins: `contexts/ThemeContext.tsx` + `shared/hooks/useApplySkin.ts` apply light/dark + the 8 `data-skin` color skins from `@tapizlabs/ui@^2.3.1`; picker UI in `features/settings/components/AppearanceSection.tsx`. Marketing/landing pages ignore `data-skin` by design.
 
 ## Rules
 
