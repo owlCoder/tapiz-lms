@@ -77,7 +77,7 @@ Rules:
 ## Design language — **Ink & Ember** (follow this exactly)
 
 Repalette to `@tapizlabs/ui@2.0.0` "Ink & Ember" landed 2026-07-10 — see
-`../../../DESIGN-GUIDELINES.md` and `tapiz-design-system/src/theme.css` for the
+`../../../_local/reference/design-guidelines.md` and `tapiz-design-system/src/theme.css` for the
 canonical web tokens this maps from. **Not** glassmorphism/liquid-glass (that
 was tried and rejected — translucent surfaces drowned into content). Component
 names keep the `Glass*` prefix for history but are solid. Build every new
