@@ -6,6 +6,9 @@ import { SidePanel } from "@tapizlabs/ui";
 import { getAcademicYearOptions, getCurrentAcademicYear } from "../../../utils/academicYear";
 import { smerStyle } from "../../../config/smerConfig";
 import { ALL_SESSION_TYPES } from "../../../constants/SessionTypes";
+import type { Subject } from "../../../shared/models/Subject";
+import { TemplateSubjectPicker } from "./TemplateSubjectPicker";
+import { TemplateAssistantChecklist } from "./TemplateAssistantChecklist";
 
 const YEAR_OPTIONS = getAcademicYearOptions(2, 2);
 
@@ -31,12 +34,19 @@ interface Props {
   onSmerChange?: (v: string) => void;
   onSubmit: () => void;
   onCancel: () => void;
+  templateSubjects?: Subject[];
+  templateSubjectId?: number | null;
+  selectedTemplateAssistantIds?: Set<number>;
+  onApplyTemplate?: (subject: Subject | null) => void;
+  onToggleTemplateAssistant?: (assistantId: number) => void;
 }
 
 export function SubjectForm({
   isOpen, mode, name, code, academicYear, absenceThreshold, sessionTypeLimits, smer = "PR", loading,
   onNameChange, onCodeChange, onAcademicYearChange, onThresholdChange, onLimitsChange, onSmerChange,
   onSubmit, onCancel,
+  templateSubjects = [], templateSubjectId = null, selectedTemplateAssistantIds = new Set(),
+  onApplyTemplate, onToggleTemplateAssistant,
 }: Props) {
   const { t } = useTranslation("subjects");
   const currentYear = getCurrentAcademicYear();
@@ -60,6 +70,22 @@ export function SubjectForm({
       }
     >
       <div className="space-y-3">
+        {mode === "create" && onApplyTemplate ? (
+          <>
+            <TemplateSubjectPicker
+              subjects={templateSubjects}
+              templateSubjectId={templateSubjectId}
+              onPick={onApplyTemplate}
+            />
+            {templateSubjectId !== null && onToggleTemplateAssistant ? (
+              <TemplateAssistantChecklist
+                templateSubjectId={templateSubjectId}
+                selectedAssistantIds={selectedTemplateAssistantIds}
+                onToggle={onToggleTemplateAssistant}
+              />
+            ) : null}
+          </>
+        ) : null}
         {/* Naziv — pun red */}
         <div>
           <label className="label">{t("form.nameLabel")}</label>

@@ -425,6 +425,8 @@ docs/StudentUpdate200Response.md
 docs/StudentUpdateRequest.md
 docs/StudentsApi.md
 docs/SubjectAddAssistantRequest.md
+docs/SubjectCreateFromTemplate201Response.md
+docs/SubjectCreateFromTemplateRequest.md
 docs/SubjectCreateRequest.md
 docs/SubjectEnrollStudentsBulk200Response.md
 docs/SubjectEnrollStudentsBulkRequest.md
@@ -805,6 +807,8 @@ model/student-list200-response.ts
 model/student-update-request.ts
 model/student-update200-response.ts
 model/subject-add-assistant-request.ts
+model/subject-create-from-template-request.ts
+model/subject-create-from-template201-response.ts
 model/subject-create-request.ts
 model/subject-enroll-students-bulk-request.ts
 model/subject-enroll-students-bulk200-response.ts

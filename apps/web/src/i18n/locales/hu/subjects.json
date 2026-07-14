@@ -52,7 +52,12 @@
     "editTitle": "Tantárgy szerkesztése",
     "subtitle": "Adja meg a tantárgy adatait",
     "majorReadonly": "nem módosítható",
-    "cancel": "Mégse"
+    "cancel": "Mégse",
+    "templateLabel": "Másolás meglévő tantárgyból (opcionális)",
+    "templatePlaceholder": "Nincs sablon — kezdés üresen",
+    "templateHint": "Előre kitölti az alábbi mezőket, és lehetővé teszi az osztályzattáblázat oszlopainak és a társoktatóknak a másolását a kiválasztott tantárgyból.",
+    "templateAssistantsLabel": "Az új tantárgyhoz hozzáadandó társoktatók",
+    "templateCloneIncomplete": "A tantárgy létrejött, de a sablonból csak {{count}} oszlop másolódott át az osztályzattáblázatba — ellenőrizze az új táblázatot."
   },
   "students": {
     "page": {

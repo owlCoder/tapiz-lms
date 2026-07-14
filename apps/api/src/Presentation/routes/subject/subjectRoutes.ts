@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { sendError, sendSuccess } from "../../middleware/errorHandler";
 import { SuccessCode } from "../../../shared/successCode";
 import { ISubjectService } from "../../../Domain/services/subject/ISubjectService";
+import { ISubjectTemplateService } from "../../../Domain/services/subject/ISubjectTemplateService";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
 import {
@@ -15,6 +16,7 @@ import {
   subjectSelfEnrollContract,
   subjectSelfUnenrollContract,
   subjectCreateContract,
+  subjectCreateFromTemplateContract,
   subjectReorderContract,
   subjectActivateContract,
   subjectUpdateContract,
@@ -29,7 +31,7 @@ import {
   subjectGetStorageUsageContract,
 } from "../../contracts/subject/subjectContracts";
 
-export function createSubjectRouter(subjectService: ISubjectService): Hono {
+export function createSubjectRouter(subjectService: ISubjectService, subjectTemplateService: ISubjectTemplateService): Hono {
   const r = new Hono();
   const svc = subjectService;
 
@@ -91,6 +93,13 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
       const result = await svc.create(user.sub, body, user.plan);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, subjectCreateContract, 201, result.value);
+    },
+
+    subjectCreateFromTemplate: async (c, { body }) => {
+      const user = c.get("user");
+      const result = await subjectTemplateService.createFromTemplate(user.sub, body, user.plan);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectCreateFromTemplateContract, 201, result.value);
     },
 
     subjectReorder: async (c, { body }) => {

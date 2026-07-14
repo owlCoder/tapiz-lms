@@ -2,7 +2,7 @@ import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
 import { errorEnvelopeSchema, successEnvelopeSchema } from "../envelopes";
 import {
-  createSubjectSchema, updateSubjectSchema, reorderSchema,
+  createSubjectSchema, createSubjectFromTemplateSchema, updateSubjectSchema, reorderSchema,
   enrollStudentSchema, enrollStudentsBulkSchema, addAssistantSchema,
   subjectIdParamSchema, idParamSchema, subjectStudentParamSchema,
   subjectAssistantParamSchema, availableStudentsQuerySchema, enrolledStudentsQuerySchema,
@@ -10,7 +10,7 @@ import {
 import {
   subjectListSchema, subjectSchema, subjectStudentEnrollmentListSchema,
   availableStudentsPageSchema, enrolledStudentsPageSchema, subjectAssistantDtoListSchema, subjectMessageSchema,
-  subjectStorageUsageSchema,
+  subjectStorageUsageSchema, subjectFromTemplateResultSchema,
 } from "./subjectResponses";
 
 export const subjectGetAllContract = defineContract({
@@ -168,6 +168,26 @@ export const subjectCreateContract = defineContract({
   request: { body: createSubjectSchema, contentType: "application/json" },
   responses: {
     201: { json: subjectSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    409: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const subjectCreateFromTemplateContract = defineContract({
+  operationId: "subjectCreateFromTemplate",
+  tags: ["subjects"],
+  method: "post",
+  path: "/from-template",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: createSubjectFromTemplateSchema, contentType: "application/json" },
+  responses: {
+    201: { json: subjectFromTemplateResultSchema },
     400: { json: errorEnvelopeSchema },
     401: { json: errorEnvelopeSchema },
     403: { json: errorEnvelopeSchema },
@@ -434,6 +454,7 @@ export const subjectContractManifest = defineContractRouter({
     subjectSelfEnrollContract,
     subjectSelfUnenrollContract,
     subjectCreateContract,
+    subjectCreateFromTemplateContract,
     subjectReorderContract,
     subjectActivateContract,
     subjectUpdateContract,

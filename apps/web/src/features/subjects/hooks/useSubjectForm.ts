@@ -17,10 +17,18 @@ interface UseSubjectFormReturn {
   formLoading: boolean;
   showCreateForm: boolean; setShowCreateForm: (v: boolean) => void;
   editingSubject: Subject | null;
+  templateSubjectId: number | null;
+  selectedTemplateAssistantIds: Set<number>;
+  applyTemplate: (subject: Subject | null) => void;
+  toggleTemplateAssistant: (assistantId: number) => void;
   startCreate: () => void;
   startEdit: (s: Subject) => void;
   cancelForm: () => void;
-  handleCreate: (onDone: (s: Subject) => void, onError: (msg: string) => void) => Promise<void>;
+  handleCreate: (
+    onDone: (s: Subject) => void,
+    onError: (msg: string) => void,
+    onWarning?: (msg: string) => void,
+  ) => Promise<void>;
   handleUpdate: (
     selectedSubjectId: number | undefined,
     onDone: (updated: Subject, wasSelected: boolean) => void,
@@ -30,6 +38,7 @@ interface UseSubjectFormReturn {
 
 export function useSubjectForm(): UseSubjectFormReturn {
   const { t } = useTranslation("common");
+  const { t: tSubjects } = useTranslation("subjects");
   const { resolveApiError } = useApiError();
   const [formName, setFormName]               = useState("");
   const [formCode, setFormCode]               = useState("");
@@ -40,17 +49,26 @@ export function useSubjectForm(): UseSubjectFormReturn {
   const [formLoading, setFormLoading]         = useState(false);
   const [showCreateForm, setShowCreateForm]   = useState(false);
   const [editingSubject, setEditingSubject]   = useState<Subject | null>(null);
+  const [templateSubjectId, setTemplateSubjectId] = useState<number | null>(null);
+  const [selectedTemplateAssistantIds, setSelectedTemplateAssistantIds] = useState<Set<number>>(new Set());
+
+  const resetTemplate = () => {
+    setTemplateSubjectId(null);
+    setSelectedTemplateAssistantIds(new Set());
+  };
 
   const cancelForm = () => {
     setShowCreateForm(false); setEditingSubject(null);
     setFormName(""); setFormCode(""); setFormAcademicYear(DEFAULT_YEAR);
     setFormThreshold(30); setFormSmer("PR"); setFormSessionTypeLimits({});
+    resetTemplate();
   };
 
   const startCreate = () => {
     setEditingSubject(null); setFormName(""); setFormCode("");
     setFormAcademicYear(DEFAULT_YEAR); setFormThreshold(30); setFormSmer("PR");
     setFormSessionTypeLimits({}); setShowCreateForm(true);
+    resetTemplate();
   };
 
   const startEdit = (s: Subject) => {
@@ -59,14 +77,49 @@ export function useSubjectForm(): UseSubjectFormReturn {
     setFormThreshold(s.absenceThreshold);
     setFormSessionTypeLimits(s.sessionTypeLimits ?? {});
     setShowCreateForm(false);
+    resetTemplate();
   };
 
-  const handleCreate = async (onDone: (s: Subject) => void, onError: (msg: string) => void) => {
+  // Prefills code/threshold/smer/limits from the picked subject — name is intentionally left
+  // blank (copying it verbatim would look like a duplicate) and academic year stays at the
+  // current default rather than the template's (old) year.
+  const applyTemplate = (subject: Subject | null) => {
+    if (!subject) { resetTemplate(); return; }
+    setTemplateSubjectId(subject.id);
+    setSelectedTemplateAssistantIds(new Set());
+    setFormCode(subject.code);
+    setFormThreshold(subject.absenceThreshold);
+    setFormSmer(subject.smer ?? "PR");
+    setFormSessionTypeLimits(subject.sessionTypeLimits ?? {});
+  };
+
+  const toggleTemplateAssistant = (assistantId: number) => {
+    setSelectedTemplateAssistantIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(assistantId)) next.delete(assistantId); else next.add(assistantId);
+      return next;
+    });
+  };
+
+  const handleCreate = async (
+    onDone: (s: Subject) => void,
+    onError: (msg: string) => void,
+    onWarning?: (msg: string) => void,
+  ) => {
     if (!formName.trim() || !formCode.trim() || !formAcademicYear) return;
     setFormLoading(true);
     try {
-      const res = await subjectService.create(formName, formCode, formAcademicYear, formThreshold, formSmer, formSessionTypeLimits);
-      cancelForm(); onDone(res.data);
+      if (templateSubjectId !== null) {
+        const res = await subjectService.createFromTemplate(
+          templateSubjectId, formName, formCode, formAcademicYear, formThreshold,
+          Array.from(selectedTemplateAssistantIds), formSmer, formSessionTypeLimits,
+        );
+        cancelForm(); onDone(res.data.subject);
+        if (res.data.columnCloneIncomplete) onWarning?.(tSubjects("form.templateCloneIncomplete", { count: res.data.clonedColumnCount }));
+      } else {
+        const res = await subjectService.create(formName, formCode, formAcademicYear, formThreshold, formSmer, formSessionTypeLimits);
+        cancelForm(); onDone(res.data);
+      }
     } catch (e) {
       onError(resolveApiError(e, t("common.error")));
     } finally { setFormLoading(false); }
@@ -97,6 +150,8 @@ export function useSubjectForm(): UseSubjectFormReturn {
     formSmer, setFormSmer,
     formSessionTypeLimits, setFormSessionTypeLimits,
     formLoading, showCreateForm, setShowCreateForm,
-    editingSubject, startCreate, startEdit, cancelForm, handleCreate, handleUpdate,
+    editingSubject, templateSubjectId, selectedTemplateAssistantIds,
+    applyTemplate, toggleTemplateAssistant,
+    startCreate, startEdit, cancelForm, handleCreate, handleUpdate,
   };
 }

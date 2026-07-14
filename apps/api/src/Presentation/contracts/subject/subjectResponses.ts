@@ -34,6 +34,15 @@ export const subjectSchema = z.object({
 
 export const subjectListSchema = z.array(subjectSchema);
 
+/** Response for `subjectCreateFromTemplate` — reports what actually got cloned alongside the new subject. */
+export const subjectFromTemplateResultSchema = z.object({
+  subject: subjectSchema,
+  sheetCloned: z.boolean(),
+  clonedColumnCount: z.int(),
+  columnCloneIncomplete: z.boolean(),
+  copiedAssistantCount: z.int(),
+});
+
 /** Mirrors `Student` projection assembled by `SubjectEnrollmentRepository.findSubjectStudents`. */
 const subjectStudentSummarySchema = z.object({
   id: z.int(),

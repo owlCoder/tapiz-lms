@@ -30,6 +30,10 @@ import type { DraftDelete200Response } from '../model';
 // @ts-ignore
 import type { SubjectAddAssistantRequest } from '../model';
 // @ts-ignore
+import type { SubjectCreateFromTemplate201Response } from '../model';
+// @ts-ignore
+import type { SubjectCreateFromTemplateRequest } from '../model';
+// @ts-ignore
 import type { SubjectCreateRequest } from '../model';
 // @ts-ignore
 import type { SubjectEnrollStudentsBulk200Response } from '../model';
@@ -167,6 +171,44 @@ export const SubjectsApiAxiosParamCreator = function (configuration?: Configurat
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(subjectCreateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {SubjectCreateFromTemplateRequest} subjectCreateFromTemplateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        subjectCreateFromTemplate: async (subjectCreateFromTemplateRequest: SubjectCreateFromTemplateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'subjectCreateFromTemplateRequest' is not null or undefined
+            assertParamExists('subjectCreateFromTemplate', 'subjectCreateFromTemplateRequest', subjectCreateFromTemplateRequest)
+            const localVarPath = `/subjects/from-template`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(subjectCreateFromTemplateRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -978,6 +1020,18 @@ export const SubjectsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {SubjectCreateFromTemplateRequest} subjectCreateFromTemplateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async subjectCreateFromTemplate(subjectCreateFromTemplateRequest: SubjectCreateFromTemplateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SubjectCreateFromTemplate201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.subjectCreateFromTemplate(subjectCreateFromTemplateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SubjectsApi.subjectCreateFromTemplate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1253,6 +1307,15 @@ export const SubjectsApiFactory = function (configuration?: Configuration, baseP
         },
         /**
          * 
+         * @param {SubjectCreateFromTemplateRequest} subjectCreateFromTemplateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        subjectCreateFromTemplate(subjectCreateFromTemplateRequest: SubjectCreateFromTemplateRequest, options?: RawAxiosRequestConfig): AxiosPromise<SubjectCreateFromTemplate201Response> {
+            return localVarFp.subjectCreateFromTemplate(subjectCreateFromTemplateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1466,6 +1529,14 @@ export interface SubjectsApiInterface {
 
     /**
      * 
+     * @param {SubjectCreateFromTemplateRequest} subjectCreateFromTemplateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    subjectCreateFromTemplate(subjectCreateFromTemplateRequest: SubjectCreateFromTemplateRequest, options?: RawAxiosRequestConfig): AxiosPromise<SubjectCreateFromTemplate201Response>;
+
+    /**
+     * 
      * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1661,6 +1732,16 @@ export class SubjectsApi extends BaseAPI implements SubjectsApiInterface {
      */
     public subjectCreate(subjectCreateRequest: SubjectCreateRequest, options?: RawAxiosRequestConfig) {
         return SubjectsApiFp(this.configuration).subjectCreate(subjectCreateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {SubjectCreateFromTemplateRequest} subjectCreateFromTemplateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public subjectCreateFromTemplate(subjectCreateFromTemplateRequest: SubjectCreateFromTemplateRequest, options?: RawAxiosRequestConfig) {
+        return SubjectsApiFp(this.configuration).subjectCreateFromTemplate(subjectCreateFromTemplateRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

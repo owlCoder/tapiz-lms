@@ -52,7 +52,12 @@
     "editTitle": "Izmena predmeta",
     "subtitle": "Potrebno je uneti podatke za predmet",
     "majorReadonly": "nije moguće menjati",
-    "cancel": "Odustani"
+    "cancel": "Odustani",
+    "templateLabel": "Kopiraj iz postojećeg predmeta (opciono)",
+    "templatePlaceholder": "Bez šablona — kreni prazno",
+    "templateHint": "Automatski popunjava polja ispod i omogućava kopiranje kolona tabele i koasistenata sa izabranog predmeta.",
+    "templateAssistantsLabel": "Koasistenti koji se dodaju na novi predmet",
+    "templateCloneIncomplete": "Predmet je kreiran, ali je kopirano samo {{count}} kolona tabele iz šablona — proverite novu tabelu."
   },
   "students": {
     "page": {

@@ -9,6 +9,7 @@ import {
   useMailMessageBody,
   useSetMailFlags,
 } from "../hooks/useMailbox";
+import { linkifyPlainText, sanitizeMailHtml } from "../utils/renderMailBody";
 
 interface MessageDetailProps {
   accountId: number;
@@ -26,6 +27,7 @@ function senderInitial(message: MailboxMessageDto): string {
 export function MessageDetail({ accountId, folderId, message, onDeleted, onReply }: MessageDetailProps) {
   const { t } = useTranslation("mail");
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [downloadingIndex, setDownloadingIndex] = useState<number | null>(null);
   const uid = message?.uid ?? null;
 
   const { data: body, isLoading } = useMailMessageBody(accountId, folderId, uid);
@@ -43,6 +45,16 @@ export function MessageDetail({ accountId, folderId, message, onDeleted, onReply
   if (!message) {
     return <EmptyState title={t("detail.emptyTitle")} description={t("detail.emptyDescription")} icon={<Icon.Mail size={24} />} />;
   }
+
+  const handleDownloadAttachment = async (attachmentIndex: number, filename: string) => {
+    if (!message) return;
+    setDownloadingIndex(attachmentIndex);
+    try {
+      await mailboxService.downloadAttachment(accountId, folderId, message.uid, attachmentIndex, filename);
+    } finally {
+      setDownloadingIndex(null);
+    }
+  };
 
   const handleConfirmDelete = () => {
     // Always permanent: many IMAP providers (e.g. this account's UNS server) expose no
@@ -98,30 +110,42 @@ export function MessageDetail({ accountId, folderId, message, onDeleted, onReply
           <Skeleton className="h-4 w-2/3" />
         </div>
       ) : body?.html ? (
-        <div className="mail-body-preview max-w-none text-sm text-txt-2" dangerouslySetInnerHTML={{ __html: body.html }} />
+        <div
+          className="mail-body-preview max-w-none text-sm text-txt-2"
+          dangerouslySetInnerHTML={{ __html: sanitizeMailHtml(body.html) }}
+        />
       ) : (
-        <p className="whitespace-pre-wrap text-sm text-txt-2">{body?.text}</p>
+        <p
+          className="mail-body-preview whitespace-pre-wrap text-sm text-txt-2"
+          dangerouslySetInnerHTML={{ __html: linkifyPlainText(body?.text ?? "") }}
+        />
       )}
 
       {body?.attachments && body.attachments.length > 0 ? (
         <div className="border-t border-border pt-3">
           <h3 className="mb-2 text-xs font-semibold text-txt-3">{t("detail.attachments")}</h3>
           <ul className="flex flex-wrap gap-2">
-            {body.attachments.map((attachment) => (
-              <li key={attachment.index}>
-                <button
-                  type="button"
-                  className="flex items-center gap-2 rounded-md border border-border bg-ink-400 px-3 py-2 text-sm text-txt-2 transition-colors hover:border-primary-300 hover:text-txt-1"
-                  onClick={() =>
-                    mailboxService.downloadAttachment(accountId, folderId, message.uid, attachment.index, attachment.filename)
-                  }
-                >
-                  <Icon.FileText size={14} className="text-primary-300" />
-                  <span className="max-w-[200px] truncate">{attachment.filename}</span>
-                  <span className="text-xs text-txt-4">({Math.ceil(attachment.size / 1024)} KB)</span>
-                </button>
-              </li>
-            ))}
+            {body.attachments.map((attachment) => {
+              const isDownloading = downloadingIndex === attachment.index;
+              return (
+                <li key={attachment.index}>
+                  <button
+                    type="button"
+                    disabled={isDownloading}
+                    className="flex items-center gap-2 rounded-md border border-border bg-ink-400 px-3 py-2 text-sm text-txt-2 transition-colors hover:border-primary-300 hover:text-txt-1 disabled:cursor-wait disabled:opacity-70"
+                    onClick={() => handleDownloadAttachment(attachment.index, attachment.filename)}
+                  >
+                    {isDownloading ? (
+                      <Icon.RefreshCw size={14} className="animate-spin text-primary-300" />
+                    ) : (
+                      <Icon.FileText size={14} className="text-primary-300" />
+                    )}
+                    <span className="max-w-50 truncate">{attachment.filename}</span>
+                    <span className="text-xs text-txt-4">({Math.ceil(attachment.size / 1024)} KB)</span>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </div>
       ) : null}

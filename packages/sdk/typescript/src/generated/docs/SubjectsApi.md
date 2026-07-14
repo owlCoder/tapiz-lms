@@ -7,6 +7,7 @@ All URIs are relative to */api*
 |[**subjectActivate**](#subjectactivate) | **PATCH** /subjects/{id}/activate | |
 |[**subjectAddAssistant**](#subjectaddassistant) | **POST** /subjects/{id}/assistants | |
 |[**subjectCreate**](#subjectcreate) | **POST** /subjects | |
+|[**subjectCreateFromTemplate**](#subjectcreatefromtemplate) | **POST** /subjects/from-template | |
 |[**subjectDeactivate**](#subjectdeactivate) | **DELETE** /subjects/{id} | |
 |[**subjectEnrollStudent**](#subjectenrollstudent) | **POST** /subjects/{id}/enroll | |
 |[**subjectEnrollStudentsBulk**](#subjectenrollstudentsbulk) | **POST** /subjects/{id}/enroll-bulk | |
@@ -176,6 +177,63 @@ const { status, data } = await apiInstance.subjectCreate(
 ### Return type
 
 **SubjectGetAll200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**409** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **subjectCreateFromTemplate**
+> SubjectCreateFromTemplate201Response subjectCreateFromTemplate(subjectCreateFromTemplateRequest)
+
+
+### Example
+
+```typescript
+import {
+    SubjectsApi,
+    Configuration,
+    SubjectCreateFromTemplateRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new SubjectsApi(configuration);
+
+let subjectCreateFromTemplateRequest: SubjectCreateFromTemplateRequest; //
+
+const { status, data } = await apiInstance.subjectCreateFromTemplate(
+    subjectCreateFromTemplateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **subjectCreateFromTemplateRequest** | **SubjectCreateFromTemplateRequest**|  | |
+
+
+### Return type
+
+**SubjectCreateFromTemplate201Response**
 
 ### Authorization
 
