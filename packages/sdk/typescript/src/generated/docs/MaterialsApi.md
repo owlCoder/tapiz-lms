@@ -17,6 +17,7 @@ All URIs are relative to */api*
 |[**materialRevokePublicToken**](#materialrevokepublictoken) | **DELETE** /materials/{id}/public-token | |
 |[**materialSchedule**](#materialschedule) | **PATCH** /materials/{id}/schedule | |
 |[**materialUpdate**](#materialupdate) | **PATCH** /materials/{id} | |
+|[**publicMaterialDownload**](#publicmaterialdownload) | **GET** /public/materials/{token}/attachments/{attachmentId}/download | |
 |[**publicMaterialGet**](#publicmaterialget) | **GET** /public/materials/{token} | |
 
 # **materialCreate**
@@ -755,6 +756,62 @@ const { status, data } = await apiInstance.materialUpdate(
 |**400** | Error |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **publicMaterialDownload**
+> File publicMaterialDownload()
+
+
+### Example
+
+```typescript
+import {
+    MaterialsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new MaterialsApi(configuration);
+
+let token: string; // (default to undefined)
+let attachmentId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.publicMaterialDownload(
+    token,
+    attachmentId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **token** | [**string**] |  | defaults to undefined|
+| **attachmentId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**File**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/octet-stream, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Binary content |  -  |
+|**400** | Error |  -  |
 |**404** | Error |  -  |
 |**500** | Error |  -  |
 

@@ -305,6 +305,7 @@ Class | Method | HTTP request | Description
 *MaterialsApi* | [**materialRevokePublicToken**](docs/MaterialsApi.md#materialrevokepublictoken) | **DELETE** /materials/{id}/public-token | 
 *MaterialsApi* | [**materialSchedule**](docs/MaterialsApi.md#materialschedule) | **PATCH** /materials/{id}/schedule | 
 *MaterialsApi* | [**materialUpdate**](docs/MaterialsApi.md#materialupdate) | **PATCH** /materials/{id} | 
+*MaterialsApi* | [**publicMaterialDownload**](docs/MaterialsApi.md#publicmaterialdownload) | **GET** /public/materials/{token}/attachments/{attachmentId}/download | 
 *MaterialsApi* | [**publicMaterialGet**](docs/MaterialsApi.md#publicmaterialget) | **GET** /public/materials/{token} | 
 *NewsApi* | [**newsCreate**](docs/NewsApi.md#newscreate) | **POST** /news | 
 *NewsApi* | [**newsDelete**](docs/NewsApi.md#newsdelete) | **DELETE** /news/{id} | 
