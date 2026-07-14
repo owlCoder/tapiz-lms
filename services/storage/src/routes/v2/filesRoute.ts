@@ -146,13 +146,17 @@ filesRouter.get("/:id/content", async (c) => {
   const scope = c.req.query("scope");
   if (!scope) return c.json({ error: "Query parametar 'scope' je obavezan" }, 400);
   try {
-    const { stream, file } = await getFileContentStream(c.req.param("id"), scope);
+    const result = await getFileContentStream(c.req.param("id"), scope, c.req.header("if-none-match"));
     const headers = new Headers();
-    headers.set("Content-Type", stream.contentType ?? file.mimeType ?? "application/octet-stream");
-    headers.set("Content-Disposition", `attachment; filename="${file.name.replace(/"/g, "")}"`);
-    if (stream.contentLength) headers.set("Content-Length", String(stream.contentLength));
-    headers.set("Cache-Control", "private, max-age=300");
-    return new Response(stream.body, { status: 200, headers });
+    headers.set("ETag", `"${result.etag}"`);
+    headers.set("Cache-Control", "private, max-age=3600");
+    if (result.notModified) {
+      return new Response(null, { status: 304, headers });
+    }
+    headers.set("Content-Type", result.contentType ?? result.file.mimeType ?? "application/octet-stream");
+    headers.set("Content-Disposition", `attachment; filename="${result.file.name.replace(/"/g, "")}"`);
+    if (result.contentLength) headers.set("Content-Length", String(result.contentLength));
+    return new Response(result.body as BodyInit, { status: 200, headers });
   } catch (err) {
     if (err instanceof FileNotFoundError) return c.json({ error: "Fajl nije pronađen" }, 404);
     if (err instanceof ProviderQuotaReachedError) return c.json(providerQuotaReachedBody(err), 503);

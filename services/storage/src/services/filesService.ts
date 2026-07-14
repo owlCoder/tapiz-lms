@@ -7,6 +7,7 @@ import { and, desc, eq, ilike, inArray, isNull, isNotNull, like, lt } from "driz
 import { db } from "../db/client";
 import { files, fileVersions, fileTags, objects, retentionPolicies } from "../db/schema";
 import { getProvider } from "../providers/ProviderRegistry";
+import { cache } from "../cache/cache";
 import { applyUsageDelta } from "./quotaService";
 import { checkProviderQuota, recordProviderOp } from "./providerUsageService";
 import { writeAudit } from "./auditService";
@@ -76,19 +77,66 @@ export async function getDownloadUrl(fileId: string, expectedScope?: string): Pr
   const object = objectRows[0];
   if (!object) throw new FileNotFoundError();
 
+  const ttl = file.visibility === "public" ? PUBLIC_PRESIGN_TTL_SEC : PRESIGN_DOWNLOAD_TTL_SEC;
+
+  // Reuse the previously issued URL while it's still comfortably valid: a stable
+  // URL lets browser caches hit (a re-signed URL never would), and N users
+  // requesting the same file in a short window share one issuance. Cache TTL is
+  // well under the presign TTL so a cached URL always has usable life left.
+  const presignCacheKey = `presign:${fileId}:${file.currentVersionId}`;
+  const cachedPresign = await cache.get(presignCacheKey);
+  if (cachedPresign) {
+    try {
+      return JSON.parse(cachedPresign) as { url: string; expiresAt: string };
+    } catch {
+      // fall through to fresh issuance on parse failure
+    }
+  }
+
   await checkProviderQuota(object.providerId, "B");
   const provider = await getProvider(object.providerId);
-  const ttl = file.visibility === "public" ? PUBLIC_PRESIGN_TTL_SEC : PRESIGN_DOWNLOAD_TTL_SEC;
   const url = await provider.createPresignedDownload(object.storageKey, {
     expiresInSec: ttl,
     fileName: file.name,
     disposition: "attachment",
+    // Tells R2 to answer the presigned GET with Cache-Control, so the browser
+    // caches the bytes and repeat opens by the same user cost zero R2 ops.
+    cacheControl: `private, max-age=${ttl}`,
   });
   await recordProviderOp(object.providerId, "B");
-  return { url, expiresAt: new Date(Date.now() + ttl * 1000).toISOString() };
+  const result = { url, expiresAt: new Date(Date.now() + ttl * 1000).toISOString() };
+  await cache.set(presignCacheKey, JSON.stringify(result), Math.min(Math.floor(ttl / 2), ttl - 60));
+  return result;
 }
 
-export async function getFileContentStream(fileId: string, expectedScope?: string) {
+/** Files at or under this size get their bytes cached in Redis on content-proxy reads. */
+const SMALL_FILE_CACHE_MAX_BYTES = 2 * 1024 * 1024;
+const SMALL_FILE_CACHE_TTL_SEC = 3600;
+
+/** ETag values arrive quoted and possibly weak (`W/"..."`) — compare on the bare sha256. */
+function etagMatches(ifNoneMatch: string, sha256: string): boolean {
+  return ifNoneMatch
+    .split(",")
+    .map((t) => t.trim().replace(/^W\//i, "").replace(/^"|"$/g, ""))
+    .some((t) => t === sha256 || t === "*");
+}
+
+export type FileContentResult =
+  | { notModified: true; etag: string; file: Awaited<ReturnType<typeof getFileOrThrow>> }
+  | {
+      notModified: false;
+      etag: string;
+      file: Awaited<ReturnType<typeof getFileOrThrow>>;
+      body: ReadableStream | Buffer;
+      contentType: string | null;
+      contentLength: number | null;
+    };
+
+export async function getFileContentStream(
+  fileId: string,
+  expectedScope?: string,
+  ifNoneMatch?: string,
+): Promise<FileContentResult> {
   const file = await getFileOrThrow(fileId, expectedScope);
   if (!file.currentVersionId) throw new FileNotFoundError();
   const versionRows = await db.select().from(fileVersions).where(eq(fileVersions.id, file.currentVersionId)).limit(1);
@@ -98,11 +146,37 @@ export async function getFileContentStream(fileId: string, expectedScope?: strin
   const object = objectRows[0];
   if (!object) throw new FileNotFoundError();
 
+  // Content is content-addressed (sha256 in the DB), so the version hash is a
+  // perfect strong ETag — a conditional match answers 304 with zero R2 ops.
+  const etag = version.sha256;
+  if (ifNoneMatch && etagMatches(ifNoneMatch, etag)) {
+    return { notModified: true, etag, file };
+  }
+
+  // Small hot files: serve bytes from Redis so repeated downloads (across
+  // different users, who share no browser cache) hit R2 at most once per TTL.
+  const cacheable = file.sizeBytes <= SMALL_FILE_CACHE_MAX_BYTES;
+  const bytesCacheKey = `filebytes:${etag}`;
+  if (cacheable) {
+    const cached = await cache.get(bytesCacheKey);
+    if (cached !== null) {
+      const buf = Buffer.from(cached, "base64");
+      return { notModified: false, etag, file, body: buf, contentType: file.mimeType, contentLength: buf.byteLength };
+    }
+  }
+
   await checkProviderQuota(object.providerId, "B");
   const provider = await getProvider(object.providerId);
   const stream = await provider.get(object.storageKey);
   await recordProviderOp(object.providerId, "B");
-  return { stream, file };
+
+  if (cacheable) {
+    const buf = Buffer.from(await new Response(stream.body).arrayBuffer());
+    await cache.set(bytesCacheKey, buf.toString("base64"), SMALL_FILE_CACHE_TTL_SEC);
+    return { notModified: false, etag, file, body: buf, contentType: stream.contentType, contentLength: buf.byteLength };
+  }
+
+  return { notModified: false, etag, file, body: stream.body, contentType: stream.contentType, contentLength: stream.contentLength };
 }
 
 export async function listFiles(query: ListFilesQuery) {

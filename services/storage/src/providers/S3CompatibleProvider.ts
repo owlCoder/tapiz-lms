@@ -67,10 +67,13 @@ export class S3CompatibleProvider implements StorageProvider {
         ContentLength: opts.contentLength,
       }),
     );
-    const head = await this.head(key);
+    // No post-put HeadObject: a successful PutObject guarantees the bytes landed,
+    // and every caller knows the size up front (contentLength or a Buffer body) —
+    // saves one Class B op per upload.
+    const size = opts.contentLength ?? (Buffer.isBuffer(body) ? body.byteLength : 0);
     return {
       etag: res.ETag ?? "",
-      size: head?.size ?? opts.contentLength ?? 0,
+      size,
       checksumSha256: opts.checksumSha256 ?? "",
     };
   }
@@ -121,7 +124,7 @@ export class S3CompatibleProvider implements StorageProvider {
 
   async createPresignedDownload(
     key: string,
-    opts: { expiresInSec: number; fileName?: string; disposition?: "inline" | "attachment" },
+    opts: { expiresInSec: number; fileName?: string; disposition?: "inline" | "attachment"; cacheControl?: string },
   ): Promise<string> {
     const disposition = opts.fileName
       ? `${opts.disposition ?? "attachment"}; filename="${opts.fileName.replace(/"/g, "")}"`
@@ -130,6 +133,7 @@ export class S3CompatibleProvider implements StorageProvider {
       Bucket: this.bucket,
       Key: key,
       ResponseContentDisposition: disposition,
+      ResponseCacheControl: opts.cacheControl,
     });
     return getSignedUrl(this.client, cmd, { expiresIn: opts.expiresInSec });
   }
@@ -169,8 +173,9 @@ export class S3CompatibleProvider implements StorageProvider {
         },
       }),
     );
-    const head = await this.head(key);
-    return { etag: res.ETag ?? "", size: head?.size ?? 0, checksumSha256: "" };
+    // No post-complete HeadObject — the only caller (completeUpload) re-derives the
+    // authoritative size from its own full-object fetch and ignores this result.
+    return { etag: res.ETag ?? "", size: 0, checksumSha256: "" };
   }
 
   async abortMultipartUpload(key: string, uploadId: string): Promise<void> {

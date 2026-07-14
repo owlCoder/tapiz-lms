@@ -39,7 +39,7 @@ export interface StorageProvider {
 
   createPresignedDownload(
     key: string,
-    opts: { expiresInSec: number; fileName?: string; disposition?: "inline" | "attachment" },
+    opts: { expiresInSec: number; fileName?: string; disposition?: "inline" | "attachment"; cacheControl?: string },
   ): Promise<string>;
 
   // Multipart for large files:

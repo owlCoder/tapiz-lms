@@ -168,19 +168,27 @@ export async function completeUpload(
     await recordProviderOp(session.providerId, "A");
   }
 
-  const head = await provider.head(session.storageKey);
-  await recordProviderOp(session.providerId, "B");
-  if (!head) throw new Error("UPLOAD_NOT_FOUND_ON_PROVIDER");
-
-  // Single full-object fetch serves both checks below (magic-bytes sniff on the
-  // leading bytes, sha256 over the whole buffer) — avoids two round trips to the
-  // provider. sha256 verification note: since S3 ETag isn't a plain MD5 for
-  // multipart uploads, we can't verify checksum from ETag alone; streaming the
-  // full object back and hashing it locally is a v1 simplification, acceptable
-  // for this service's realistic file-size range (documented limitation).
-  const fullStream = await provider.get(session.storageKey);
+  // Single full-object fetch serves existence check, authoritative size, and
+  // both content checks below (magic-bytes sniff on the leading bytes, sha256
+  // over the whole buffer) — no separate HeadObject, one Class B op total.
+  // sha256 verification note: since S3 ETag isn't a plain MD5 for multipart
+  // uploads, we can't verify checksum from ETag alone; streaming the full
+  // object back and hashing it locally is a v1 simplification, acceptable for
+  // this service's realistic file-size range (documented limitation).
+  let fullStream;
+  try {
+    fullStream = await provider.get(session.storageKey);
+  } catch (err: unknown) {
+    const code = (err as { name?: string })?.name;
+    const status = (err as { $metadata?: { httpStatusCode?: number } })?.$metadata?.httpStatusCode;
+    if (code === "NoSuchKey" || code === "NotFound" || status === 404) {
+      throw new Error("UPLOAD_NOT_FOUND_ON_PROVIDER");
+    }
+    throw err;
+  }
   await recordProviderOp(session.providerId, "B");
   const fullBuf = Buffer.from(await new Response(fullStream.body).arrayBuffer());
+  const actualSize = fullBuf.byteLength;
 
   const declaredExt = extensionOf(session.fileName);
   if (!contentMatchesDeclaredExt(declaredExt, fullBuf.subarray(0, 4096))) {
@@ -202,12 +210,12 @@ export async function completeUpload(
 
   // Re-check quota with the ACTUAL size (declared size at init was a pre-check;
   // this is the authoritative check before booking usage).
-  const quotaCheck = await checkQuotaRollup(session.scope, head.size);
+  const quotaCheck = await checkQuotaRollup(session.scope, actualSize);
   if (!quotaCheck.ok) {
     await provider.delete(session.storageKey);
     await recordProviderOp(session.providerId, "A");
     await db.update(uploadSessions).set({ state: "aborted" }).where(eq(uploadSessions.id, sessionId));
-    throw new QuotaExceededError(quotaCheck.violatedScope!, quotaCheck.limitBytes!, quotaCheck.usedBytes!, head.size);
+    throw new QuotaExceededError(quotaCheck.violatedScope!, quotaCheck.limitBytes!, quotaCheck.usedBytes!, actualSize);
   }
 
   // Dedup: content-addressable objects keyed by (provider_id, sha256).
@@ -250,7 +258,7 @@ export async function completeUpload(
         providerId: session.providerId,
         storageKey: session.storageKey,
         sha256: actualSha256,
-        sizeBytes: head.size,
+        sizeBytes: actualSize,
         refCount: 1,
       })
       .returning();
@@ -266,7 +274,7 @@ export async function completeUpload(
     folderPath: folder ?? "",
     name: session.fileName,
     mimeType: session.mimeType,
-    sizeBytes: head.size,
+    sizeBytes: actualSize,
     visibility: visibility ?? "private",
     scanStatus: "pending",
     metadata: {},
@@ -281,7 +289,7 @@ export async function completeUpload(
       fileId,
       objectId,
       versionNo: 1,
-      sizeBytes: head.size,
+      sizeBytes: actualSize,
       sha256: actualSha256,
       createdBy: session.actor,
     })
@@ -290,9 +298,9 @@ export async function completeUpload(
   await db.update(files).set({ currentVersionId: version.id }).where(eq(files.id, fileId));
 
   // Quota is booked at full logical size regardless of dedup (spec explicit).
-  await applyUsageDelta(session.scope, head.size, 1);
+  await applyUsageDelta(session.scope, actualSize, 1);
   // Provider-level physical storage only grows on a real new blob, not a dedup hit.
-  if (!existingObject) await applyProviderStorageDelta(session.providerId, head.size);
+  if (!existingObject) await applyProviderStorageDelta(session.providerId, actualSize);
 
   await db.update(uploadSessions).set({ state: "completed" }).where(eq(uploadSessions.id, sessionId));
 
@@ -307,13 +315,13 @@ export async function completeUpload(
     action: "file.upload",
     scope: session.scope,
     fileId,
-    detail: { name: session.fileName, size: head.size, dedup },
+    detail: { name: session.fileName, size: actualSize, dedup },
   });
 
   return {
     fileId,
     name: session.fileName,
-    size: head.size,
+    size: actualSize,
     version: 1,
     scanStatus: "pending",
     dedup,
