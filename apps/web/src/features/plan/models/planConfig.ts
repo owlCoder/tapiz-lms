@@ -7,7 +7,7 @@ export type FeatureKey =
   | "materials" | "posts" | "notifications" | "analytics" | "quizzes"
   | "practical_activities" | "forms" | "csv_export" | "documents"
   | "absence_reports" | "admin_panel" | "sso" | "sla" | "specs" | "mail"
-  | "byos_storage";
+  | "byos_storage" | "boards_unlimited";
 
 export type PlanFeature = FeatureKey | "*";
 
@@ -46,6 +46,7 @@ export const FALLBACK_PLAN_CATALOG: PlanCatalog = {
     "specs",
     "mail",
     "byos_storage",
+    "boards_unlimited",
   ],
   limits: {
     starter: {
