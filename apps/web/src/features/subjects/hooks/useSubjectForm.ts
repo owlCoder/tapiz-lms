@@ -80,13 +80,13 @@ export function useSubjectForm(): UseSubjectFormReturn {
     resetTemplate();
   };
 
-  // Prefills code/threshold/smer/limits from the picked subject — name is intentionally left
-  // blank (copying it verbatim would look like a duplicate) and academic year stays at the
-  // current default rather than the template's (old) year.
+  // Prefills name/code/threshold/smer/limits from the picked subject; academic year stays at the
+  // current default rather than the template's (old) year, so a copied subject lands in the new year.
   const applyTemplate = (subject: Subject | null) => {
     if (!subject) { resetTemplate(); return; }
     setTemplateSubjectId(subject.id);
     setSelectedTemplateAssistantIds(new Set());
+    setFormName(subject.name);
     setFormCode(subject.code);
     setFormThreshold(subject.absenceThreshold);
     setFormSmer(subject.smer ?? "PR");

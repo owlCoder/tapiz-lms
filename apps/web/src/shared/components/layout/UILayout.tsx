@@ -5,6 +5,7 @@ import { CommandPalette } from "../../../features/search";
 import { useCommandPalette } from "../../../features/search";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
+import { IdleLockGuard } from "../../../features/auth";
 import { useApplySkin } from "../../hooks/useApplySkin";
 import { LogoSection } from "./logo/LogoSection";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
@@ -191,6 +192,8 @@ export default function Layout({
       </Suspense>
 
       <CommandPalette navItems={navItems} />
+
+      <IdleLockGuard />
 
       {showScrollTop && (
         <button

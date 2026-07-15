@@ -8,6 +8,9 @@ interface DetailModalFooterProps {
   saveLabel: string;
   savingLabel: string;
   cancelLabel: string;
+  prevLabel: string;
+  nextLabel: string;
+  keyboardHintLabel: string;
   onCancelEdit: () => void;
   onSave: () => void;
   onPrev: (() => void) | null;
@@ -22,6 +25,9 @@ export function DetailModalFooter({
   saveLabel,
   savingLabel,
   cancelLabel,
+  prevLabel,
+  nextLabel,
+  keyboardHintLabel,
   onCancelEdit,
   onSave,
   onPrev,
@@ -50,17 +56,17 @@ export function DetailModalFooter({
           <button
             onClick={onPrev ?? undefined}
             disabled={!hasPrev}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-txt-3 transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-30"
+            className="flex items-center gap-1.5 px-3 py-2.5 text-sm font-medium text-txt-3 transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-30 sm:py-1.5 sm:text-xs"
           >
-            <Icon.ChevronLeft size={14} /> Prethodni
+            <Icon.ChevronLeft size={14} /> {prevLabel}
           </button>
-          <span className="text-xs text-txt-4">← → navigacija</span>
+          <span className="hidden text-xs text-txt-4 sm:inline">{keyboardHintLabel}</span>
           <button
             onClick={onNext ?? undefined}
             disabled={!hasNext}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-txt-3 transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-30"
+            className="flex items-center gap-1.5 px-3 py-2.5 text-sm font-medium text-txt-3 transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-30 sm:py-1.5 sm:text-xs"
           >
-            Sledeći <Icon.ChevronRight size={14} />
+            {nextLabel} <Icon.ChevronRight size={14} />
           </button>
         </>
       )}

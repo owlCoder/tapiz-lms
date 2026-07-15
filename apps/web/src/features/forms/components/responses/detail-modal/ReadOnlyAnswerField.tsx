@@ -5,16 +5,17 @@ import { isUrl } from "./utils";
 interface ReadOnlyAnswerFieldProps {
   question: Question;
   answer: string | string[] | undefined;
+  noAnswerLabel: string;
 }
 
-export function ReadOnlyAnswerField({ question, answer }: ReadOnlyAnswerFieldProps) {
+export function ReadOnlyAnswerField({ question, answer, noAnswerLabel }: ReadOnlyAnswerFieldProps) {
   const display = Array.isArray(answer) ? answer.filter(Boolean) : answer ? [answer] : [];
 
   return (
     <div>
       <p className="mb-1.5 text-xs font-semibold text-txt-4">{question.label}</p>
       {display.length === 0 ? (
-        <p className="text-sm italic text-txt-4">Bez odgovora</p>
+        <p className="text-sm italic text-txt-4">{noAnswerLabel}</p>
       ) : display.length === 1 ? (
         isUrl(String(display[0])) ? (
           <a

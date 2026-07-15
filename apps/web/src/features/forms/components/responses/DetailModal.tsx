@@ -32,9 +32,9 @@ export function DetailModal({
   });
 
   return createPortal(
-    <div className="fixed inset-0 z-9999 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-9999 flex items-end justify-center sm:items-center sm:p-4">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={manager.editing ? undefined : onClose} />
-      <div className="rounded-lg relative flex max-h-[90vh] w-full max-w-lg flex-col border border-border-hi bg-ink-200">
+      <div className="relative flex max-h-[92dvh] w-full max-w-lg flex-col rounded-t-2xl border border-border-hi bg-ink-200 sm:max-h-[90vh] sm:rounded-lg">
         <DetailModalHeader
           title={t("modal.responseTitle", { index: index + 1 })}
           submittedAt={formatSubmittedAt(response.submittedAt, i18n.language)}
@@ -56,7 +56,7 @@ export function DetailModal({
                 onToggleCheckbox={manager.toggleCheckbox}
               />
             ) : (
-              <ReadOnlyAnswerField key={question.id} question={question} answer={response.answers[question.id]} />
+              <ReadOnlyAnswerField key={question.id} question={question} answer={response.answers[question.id]} noAnswerLabel={t("modal.noAnswer")} />
             ),
           )}
         </div>
@@ -69,6 +69,9 @@ export function DetailModal({
           saveLabel={t("modal.save")}
           savingLabel={t("modal.saving")}
           cancelLabel={t("modal.cancel")}
+          prevLabel={t("modal.prev")}
+          nextLabel={t("modal.next")}
+          keyboardHintLabel={t("modal.keyboardNav")}
           onCancelEdit={manager.cancelEditing}
           onSave={() => void manager.saveChanges()}
           onPrev={onPrev}

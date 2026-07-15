@@ -84,9 +84,12 @@
             p.indexOf("/news") === 0 ||
             p.indexOf("/forms/") === 0 ||
             p.indexOf("/public/") === 0;
-          var skin = localStorage.getItem("ev-skin");
-          // "default" (or unset on a public route) means no skin = brand.
-          if (!publicRoute && skin && skin !== "default") {
+          // Fallback must match ThemeContext's skinSchema.catch("ocean") — if they
+          // disagree, the first paint uses one skin and React then swaps to the
+          // other, which is exactly the flash this script exists to prevent.
+          var skin = localStorage.getItem("ev-skin") || "ocean";
+          // "default" (or a public route) means no skin = brand.
+          if (!publicRoute && skin !== "default") {
             root.setAttribute("data-skin", skin);
           } else {
             root.removeAttribute("data-skin");

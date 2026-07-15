@@ -32,7 +32,9 @@
     "footerRows": "{{count}} lignes",
     "footerRowsFiltered": "{{visible}} / {{total}} lignes",
     "footerCols": "{{count}} colonnes",
-    "footerHidden": "({{count}} masquées)"
+    "footerHidden": "({{count}} masquées)",
+    "editCellHint": "Double-cliquez pour modifier",
+    "transferredFrom": "Points reportés de {{year}}"
   },
   "versionHistory": {
     "restoring": "Restauration en cours...",
@@ -58,7 +60,8 @@
     "saving": "Enregistrement...",
     "unhideAll": "Tout afficher ({{count}})",
     "importStudents": "Importer",
-    "addCol": "Colonne"
+    "addCol": "Colonne",
+    "copyColumns": "Copier les colonnes"
   },
   "colMenu": {
     "rename": "Renommer",
@@ -107,7 +110,15 @@
     "unlocked": "Feuille déverrouillée.",
     "lockError": "Erreur lors du verrouillage.",
     "lockedAction": "La feuille est verrouillée. Déverrouillez-la pour la modifier.",
-    "actionFailed": "Échec de l’action. Veuillez réessayer."
+    "actionFailed": "Échec de l’action. Veuillez réessayer.",
+    "importBoth": "{{added}} étudiants importés, données mises à jour pour {{updated}}.",
+    "importAdded": "{{count}} étudiants importés.",
+    "importUpdated": "Données mises à jour pour {{count}} étudiants.",
+    "importNone": "Tous les étudiants sont déjà dans le tableau.",
+    "importError": "Échec de l'importation des étudiants.",
+    "copyColumnsDone": "{{count}} colonnes copiées.",
+    "copyColumnsPartial": "{{copied}} colonnes copiées, {{skipped}} doublons ignorés.",
+    "copyColumnsNone": "Toutes les colonnes existent déjà dans ce tableau."
   },
   "confirm": {
     "deleteColTitle": "Supprimer la colonne",
@@ -297,6 +308,18 @@
     "bulletKeep": "Les points déjà saisis ne changent pas et aucune ligne n’est supprimée.",
     "note": "Cette action est sûre — elle peut être lancée plusieurs fois sans doublons.",
     "confirm": "Confirmer l’import",
+    "cancel": "Annuler"
+  },
+  "copyColumns": {
+    "title": "Copier les colonnes",
+    "subtitle": "Copiez la structure des colonnes depuis un autre tableau accessible",
+    "subjectLabel": "Matière",
+    "subjectPlaceholder": "Choisissez une matière",
+    "sheetLabel": "Tableau",
+    "sheetPlaceholder": "Choisissez un tableau",
+    "noSheets": "Cette matière n'a pas d'autres tableaux.",
+    "dedupeHint": "Les colonnes dont le nom existe déjà dans le tableau actuel sont ignorées, donc pas de doublons. Les points ne sont pas copiés — uniquement la structure.",
+    "confirm": "Copier",
     "cancel": "Annuler"
   }
 }

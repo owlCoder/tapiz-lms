@@ -27,6 +27,7 @@ interface SheetColumnActions {
   onEditCol: (col: Column) => void;
   onUnhideAll: () => void;
   onAddCol: () => void;
+  onCopyColumns: () => void;
 }
 
 interface SheetRowActions {
@@ -58,7 +59,7 @@ interface SheetFilterControls {
 export interface SheetContentProps {
   sheet: SheetFull;
   visibleCols: Column[];
-  numberCols: Column[];
+  filterCols: Column[];
   savingCell: boolean;
   isLocked: boolean;
   layout: SheetLayoutProps;
@@ -69,7 +70,7 @@ export interface SheetContentProps {
   onLockToggle: () => void;
 }
 
-export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLocked, layout, filter, columnActions, rowActions, dragHandlers, onLockToggle }: SheetContentProps) {
+export function SheetContent({ sheet, visibleCols, filterCols, savingCell, isLocked, layout, filter, columnActions, rowActions, dragHandlers, onLockToggle }: SheetContentProps) {
   const { t } = useNamespace('scoresheet');
   const [searchQuery, setSearchQuery] = useState("");
   const [sortConfig, setSortConfig] = useState<SortConfig>({ colId: "indexNumber", dir: "asc" });
@@ -102,7 +103,7 @@ export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLoc
         {layout.actionBarSlot ?? null}
       </div>
 
-      {numberCols.length > 0 && (
+      {filterCols.length > 0 && (
         <SidePanel
           isOpen={isFilterOpen}
           onClose={() => setIsFilterOpen(false)}
@@ -113,7 +114,7 @@ export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLoc
           closeLabel={t("filter.reset")}
         >
           <SheetFilterPanel
-            columns={numberCols}
+            columns={filterCols}
             filterState={filter.filterState}
             matchCount={filter.matchCount}
             onAdd={filter.onAdd}
@@ -130,7 +131,7 @@ export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLoc
         <div className="space-y-4">
           <SheetGrid
             sheet={sheet} visibleCols={visibleCols} hiddenCount={layout.hiddenCount} savingCell={savingCell}
-            hasFilter={numberCols.length > 0}
+            hasFilter={filterCols.length > 0}
             isFilterOpen={isFilterOpen}
             dragOverColId={dragHandlers.dragOverColId}
             onCellSave={isReadOnly ? noop : rowActions.onCellSave}
@@ -143,6 +144,7 @@ export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLoc
             onUnhideAll={columnActions.onUnhideAll}
             onImportStudents={isReadOnly ? noop : rowActions.onImportStudents}
             onAddCol={isReadOnly ? noop : columnActions.onAddCol}
+            onCopyColumns={isReadOnly ? noop : columnActions.onCopyColumns}
             rows={processedRows}
             searchQuery={searchQuery} onSearchChange={setSearchQuery}
             sortConfig={sortConfig} onSort={setSortConfig}

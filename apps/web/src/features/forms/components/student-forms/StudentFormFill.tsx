@@ -64,6 +64,7 @@ export function StudentFormFill({ formId, subjectId, onBack }: StudentFormFillPr
                 key={q.id}
                 question={{ id: q.id!, label: q.label, type: q.type, required: q.required, options: q.options as string[] | undefined, position: q.position ?? 0 }}
                 answer={submitted.answers[String(q.id)]}
+                noAnswerLabel={t("modal.noAnswer")}
               />
             ))}
           </div>

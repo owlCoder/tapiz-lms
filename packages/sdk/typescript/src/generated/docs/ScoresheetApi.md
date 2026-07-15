@@ -8,6 +8,7 @@ All URIs are relative to */api*
 |[**bulkGradeImportPreview**](#bulkgradeimportpreview) | **POST** /score-sheets/bulk-grade-import/preview | |
 |[**scoreSheetAddColumn**](#scoresheetaddcolumn) | **POST** /score-sheets/{id}/columns | |
 |[**scoreSheetAddRow**](#scoresheetaddrow) | **POST** /score-sheets/{id}/rows | |
+|[**scoreSheetCopyColumns**](#scoresheetcopycolumns) | **POST** /score-sheets/{id}/copy-columns | |
 |[**scoreSheetCreate**](#scoresheetcreate) | **POST** /score-sheets | |
 |[**scoreSheetDelete**](#scoresheetdelete) | **DELETE** /score-sheets/{id} | |
 |[**scoreSheetDeleteColumn**](#scoresheetdeletecolumn) | **DELETE** /score-sheets/columns/{colId} | |
@@ -18,7 +19,6 @@ All URIs are relative to */api*
 |[**scoreSheetLock**](#scoresheetlock) | **PATCH** /score-sheets/{id}/lock | |
 |[**scoreSheetRename**](#scoresheetrename) | **PATCH** /score-sheets/{id}/rename | |
 |[**scoreSheetReorderColumns**](#scoresheetreordercolumns) | **POST** /score-sheets/{id}/columns/reorder | |
-|[**scoreSheetRestoreSnapshot**](#scoresheetrestoresnapshot) | **POST** /score-sheets/{id}/restore-snapshot | |
 |[**scoreSheetSetCell**](#scoresheetsetcell) | **PUT** /score-sheets/cells | |
 |[**scoreSheetStudentSheet**](#scoresheetstudentsheet) | **GET** /score-sheets/student/sheet/{sheetId} | |
 |[**scoreSheetStudentSubjects**](#scoresheetstudentsubjects) | **GET** /score-sheets/student/subjects | |
@@ -249,6 +249,66 @@ const { status, data } = await apiInstance.scoreSheetAddRow(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**423** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **scoreSheetCopyColumns**
+> ScoreSheetCopyColumns200Response scoreSheetCopyColumns(scoreSheetCopyColumnsRequest)
+
+
+### Example
+
+```typescript
+import {
+    ScoresheetApi,
+    Configuration,
+    ScoreSheetCopyColumnsRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ScoresheetApi(configuration);
+
+let id: number; // (default to undefined)
+let scoreSheetCopyColumnsRequest: ScoreSheetCopyColumnsRequest; //
+
+const { status, data } = await apiInstance.scoreSheetCopyColumns(
+    id,
+    scoreSheetCopyColumnsRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **scoreSheetCopyColumnsRequest** | **ScoreSheetCopyColumnsRequest**|  | |
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**ScoreSheetCopyColumns200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
 |**400** | Error |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |
@@ -816,65 +876,6 @@ const { status, data } = await apiInstance.scoreSheetReorderColumns(
 |**403** | Error |  -  |
 |**404** | Error |  -  |
 |**423** | Error |  -  |
-|**500** | Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **scoreSheetRestoreSnapshot**
-> NewsDelete200Response scoreSheetRestoreSnapshot(scoreSheetRestoreSnapshotRequest)
-
-
-### Example
-
-```typescript
-import {
-    ScoresheetApi,
-    Configuration,
-    ScoreSheetRestoreSnapshotRequest
-} from '@tapizlabs/sdk-generated-ts';
-
-const configuration = new Configuration();
-const apiInstance = new ScoresheetApi(configuration);
-
-let id: number; // (default to undefined)
-let scoreSheetRestoreSnapshotRequest: ScoreSheetRestoreSnapshotRequest; //
-
-const { status, data } = await apiInstance.scoreSheetRestoreSnapshot(
-    id,
-    scoreSheetRestoreSnapshotRequest
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **scoreSheetRestoreSnapshotRequest** | **ScoreSheetRestoreSnapshotRequest**|  | |
-| **id** | [**number**] |  | defaults to undefined|
-
-
-### Return type
-
-**NewsDelete200Response**
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**404** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

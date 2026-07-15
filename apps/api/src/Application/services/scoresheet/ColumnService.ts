@@ -1,10 +1,11 @@
 import { MessageCode } from "../../../shared/errorCode";
-import { Result, ErrCode } from "../../../shared/result";
+import { Result, Ok, ErrCode } from "../../../shared/result";
+import { remapFormula } from "../../../Domain/utils/remapFormula";
 import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { ColumnType, ScoreColumn } from "../../../Domain/models/ScoreColumn";
 import { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
-import { IColumnService } from "../../../Domain/services/scoresheet/IColumnService";
+import { IColumnService, NewColumnSpec } from "../../../Domain/services/scoresheet/IColumnService";
 import { invalidatePattern } from "../../../Infrastructure/cache/cacheHelper";
 import { cacheKey } from "../../../shared/cacheKey";
 
@@ -41,6 +42,103 @@ export class ColumnService implements IColumnService {
     });
     if (result.ok) bustSheetForAllStudents(sheetId);
     return result;
+  }
+
+  async addColumnsBulk(assistantId: number, sheetId: number, cols: NewColumnSpec[]): Promise<Result<ScoreColumn[]>> {
+    const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
+    if (!sheetResult.ok) return sheetResult;
+    const sheet = sheetResult.value;
+    if (!sheet) return ErrCode(MessageCode.SHEET_NOT_FOUND);
+    if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
+      return ErrCode(MessageCode.ACCESS_DENIED);
+    if (sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
+    const validTypes: ColumnType[] = ["text", "number", "formula"];
+    const result = await this.columnRepo.addColumns(sheetId, cols.map((c, i) => ({
+      name: c.name,
+      type: validTypes.includes(c.type as ColumnType) ? (c.type as ColumnType) : "number",
+      formula: null,
+      position: sheet.columns.length + i,
+      maxPoints: c.maxPoints,
+      passThreshold: c.passThreshold,
+      isHidden: c.isHidden,
+    })));
+    if (result.ok) bustSheetForAllStudents(sheetId);
+    return result;
+  }
+
+  async setFormulasBulk(assistantId: number, sheetId: number, entries: Array<{ colId: number; formula: string }>): Promise<Result<void>> {
+    const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
+    if (!sheetResult.ok) return sheetResult;
+    const sheet = sheetResult.value;
+    if (!sheet) return ErrCode(MessageCode.SHEET_NOT_FOUND);
+    if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
+      return ErrCode(MessageCode.ACCESS_DENIED);
+    if (sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
+    // Only touch columns that actually belong to this sheet — stray ids are dropped.
+    const sheetColIds = new Set(sheet.columns.map((c) => c.id));
+    const result = await this.columnRepo.setFormulas(entries.filter((e) => sheetColIds.has(e.colId)));
+    if (result.ok) bustSheetForAllStudents(sheetId);
+    return result;
+  }
+
+  async copyColumnsFromSheet(assistantId: number, targetSheetId: number, sourceSheetId: number): Promise<Result<{ copied: number; skipped: number }>> {
+    if (targetSheetId === sourceSheetId) return ErrCode(MessageCode.SHEET_NOT_FOUND);
+
+    const targetResult = await this.sheetBaseRepo.getSheetFull(targetSheetId);
+    if (!targetResult.ok) return targetResult;
+    const target = targetResult.value;
+    if (!target) return ErrCode(MessageCode.SHEET_NOT_FOUND);
+    if (!(await this.accessHelper.checkAccess(assistantId, target.subject.id)))
+      return ErrCode(MessageCode.ACCESS_DENIED);
+    if (target.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
+
+    const sourceResult = await this.sheetBaseRepo.getSheetFull(sourceSheetId);
+    if (!sourceResult.ok) return sourceResult;
+    const source = sourceResult.value;
+    if (!source) return ErrCode(MessageCode.SHEET_NOT_FOUND);
+    if (!(await this.accessHelper.checkAccess(assistantId, source.subject.id)))
+      return ErrCode(MessageCode.ACCESS_DENIED);
+
+    // Dedupe by normalized name: a source column whose name already exists in the target is
+    // skipped, but still enters the formula id-map (pointing at the target's same-named
+    // column) so copied formulas that reference it keep working.
+    const normalize = (name: string) => name.trim().toLowerCase();
+    const targetColByName = new Map(target.columns.map((c) => [normalize(c.name), c]));
+
+    const idMap = new Map<number, number>();
+    const toCopy: typeof source.columns = [];
+    let skipped = 0;
+    for (const col of [...source.columns].sort((a, b) => a.position - b.position)) {
+      const existing = targetColByName.get(normalize(col.name));
+      if (existing) {
+        idMap.set(col.id, existing.id);
+        skipped++;
+      } else {
+        toCopy.push(col);
+      }
+    }
+    if (toCopy.length === 0) return Ok({ copied: 0, skipped });
+
+    const created = await this.columnRepo.addColumns(targetSheetId, toCopy.map((col, i) => ({
+      name: col.name, type: col.type, formula: null,
+      position: target.columns.length + i,
+      maxPoints: col.maxPoints, passThreshold: col.passThreshold, isHidden: col.isHidden,
+    })));
+    if (!created.ok) return created;
+    toCopy.forEach((col, i) => idMap.set(col.id, created.value[i].id));
+
+    const formulaEntries = toCopy
+      .map((col, i) => (col.type === "formula" && col.formula
+        ? { colId: created.value[i].id, formula: remapFormula(col.formula, idMap) }
+        : null))
+      .filter((e): e is { colId: number; formula: string } => e !== null);
+    if (formulaEntries.length > 0) {
+      const formulaResult = await this.columnRepo.setFormulas(formulaEntries);
+      if (!formulaResult.ok) return formulaResult;
+    }
+
+    bustSheetForAllStudents(targetSheetId);
+    return Ok({ copied: created.value.length, skipped });
   }
 
   async updateColumn(

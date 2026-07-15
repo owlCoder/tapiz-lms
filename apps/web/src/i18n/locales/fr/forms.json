@@ -96,7 +96,11 @@
     "edit": "Modifier",
     "cancel": "Annuler",
     "save": "Enregistrer",
-    "saving": "Enregistrement..."
+    "saving": "Enregistrement...",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "keyboardNav": "← → pour naviguer",
+    "noAnswer": "Sans réponse"
   },
   "responses": {
     "subtitle": "Réponses · {{count}} entrées",

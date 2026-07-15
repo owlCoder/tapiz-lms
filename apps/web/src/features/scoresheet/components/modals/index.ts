@@ -2,3 +2,4 @@
 export { NewSheetModal } from "./NewSheetModal";
 export { TransferWizard } from "./TransferWizard";
 export { ExportColumnsDialog } from "./ExportColumnsDialog";
+export { CopyColumnsDialog } from "./CopyColumnsDialog";

@@ -116,51 +116,12 @@ export function SheetFilterPanel({
 }: SheetFilterPanelProps) {
   const { t } = useNamespace("scoresheet");
   const hasConditions = filterState.conditions.length > 0;
+  const hasValues = filterState.conditions.some((condition) => condition.value.trim() !== "");
   const canActivate = hasConditions && matchCount > 0;
   const showReset = hasConditions || filterState.active;
 
   return (
     <div className="space-y-3.5">
-        <div
-          className="rounded-lg flex flex-col gap-3 border border-border-hi bg-ink-100 p-3.5 lg:flex-row lg:items-start lg:justify-between"
-          style={{
-            borderColor: "var(--color-border-hi)",
-          }}
-        >
-          <div className="min-w-0">
-            <div className="label mb-1">{t("filter.title")}</div>
-            <div className="text-sm text-txt-3">
-              {hasConditions ? t("filter.helper") : t("filter.empty")}
-            </div>
-          </div>
-
-          {hasConditions && (
-            <div
-              className={`inline-flex items-center gap-2 self-start rounded-full border px-3 py-1.5 text-sm ${
-                matchCount > 0
-                  ? "text-primary-500"
-                  : "text-warn"
-              }`}
-              style={{
-                animation: "var(--animate-scale-in)",
-                borderColor:
-                  matchCount > 0
-                    ? "color-mix(in srgb, var(--color-primary-300) 30%, var(--color-border))"
-                    : "color-mix(in srgb, var(--color-warn) 28%, var(--color-border))",
-                background:
-                  matchCount > 0
-                    ? "color-mix(in srgb, var(--color-primary-100) 16%, var(--color-ink-100))"
-                    : "color-mix(in srgb, var(--color-warn) 8%, var(--color-ink-100))",
-              }}
-            >
-              <span className={`h-2 w-2 shrink-0 rounded-full ${matchCount > 0 ? "bg-primary-300 tz-pulse" : "bg-warn"}`} />
-              <span className="text-[11px] font-semibold">
-                {matchCount > 0 ? t("filter.matchCount", { count: matchCount }) : t("filter.matchCountZero")}
-              </span>
-            </div>
-          )}
-        </div>
-
         {hasConditions && filterState.conditions.length > 1 && (
           <div className="space-y-2">
             <div className="text-center">
@@ -226,42 +187,63 @@ export function SheetFilterPanel({
           </div>
         )}
 
+        <Button
+          variant="outline-primary"
+          onClick={onAdd}
+          icon={<Plus size={14} />}
+          className="w-full"
+        >
+          {t("filter.addCondition")}
+        </Button>
+
+        {hasConditions && hasValues && (
+          <div className="flex justify-center">
+            <div
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 ${
+                matchCount > 0 ? "text-primary-500" : "text-warn"
+              }`}
+              style={{
+                animation: "var(--animate-scale-in)",
+                borderColor:
+                  matchCount > 0
+                    ? "color-mix(in srgb, var(--color-primary-300) 30%, var(--color-border))"
+                    : "color-mix(in srgb, var(--color-warn) 28%, var(--color-border))",
+                background:
+                  matchCount > 0
+                    ? "color-mix(in srgb, var(--color-primary-100) 16%, var(--color-ink-100))"
+                    : "color-mix(in srgb, var(--color-warn) 8%, var(--color-ink-100))",
+              }}
+            >
+              <span className={`h-2 w-2 shrink-0 rounded-full ${matchCount > 0 ? "bg-primary-300 tz-pulse" : "bg-warn"}`} />
+              <span className="text-[11px] font-semibold">
+                {matchCount > 0 ? t("filter.matchCount", { count: matchCount }) : t("filter.matchCountZero")}
+              </span>
+            </div>
+          </div>
+        )}
+
         <div
-          className="flex flex-col gap-3 border-t pt-3.5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between"
+          className="flex gap-2 border-t pt-3.5"
           style={{ borderColor: "color-mix(in srgb, var(--color-primary-300) 14%, var(--color-border))" }}
         >
           <Button
-            variant="outline-primary"
-            onClick={onAdd}
-            icon={<Plus size={14} />}
-            className="w-full sm:w-auto"
+            variant={filterState.active ? "primary" : "outline-primary"}
+            disabled={!canActivate && !filterState.active}
+            onClick={() => onSetActive(!filterState.active)}
+            icon={<Check size={14} />}
+            className="flex-1"
           >
-            {t("filter.addCondition")}
+            {t("filter.showInTable")}
           </Button>
-
-          <div className="flex flex-col gap-3 sm:ml-auto sm:items-end">
-            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-end">
-              <Button
-                variant={filterState.active ? "primary" : "outline-primary"}
-                disabled={!canActivate && !filterState.active}
-                onClick={() => onSetActive(!filterState.active)}
-                icon={<Check size={14} />}
-                className="w-full sm:w-auto"
-              >
-                {t("filter.showInTable")}
-              </Button>
-              {showReset && (
-                <Button
-                  variant="outline-secondary"
-                  onClick={onReset}
-                  icon={<RefreshCw size={14} />}
-                  className="w-full sm:w-auto"
-                >
-                  {t("filter.reset")}
-                </Button>
-              )}
-            </div>
-          </div>
+          {showReset && (
+            <Button
+              variant="outline-secondary"
+              onClick={onReset}
+              icon={<RefreshCw size={14} />}
+            >
+              {t("filter.reset")}
+            </Button>
+          )}
         </div>
       </div>
   );

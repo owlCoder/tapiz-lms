@@ -96,7 +96,11 @@
     "edit": "Szerkesztés",
     "cancel": "Mégsem",
     "save": "Mentés",
-    "saving": "Mentés..."
+    "saving": "Mentés...",
+    "prev": "Előző",
+    "next": "Következő",
+    "keyboardNav": "← → navigáció",
+    "noAnswer": "Nincs válasz"
   },
   "responses": {
     "subtitle": "Válaszok · {{count}} bejegyzés",

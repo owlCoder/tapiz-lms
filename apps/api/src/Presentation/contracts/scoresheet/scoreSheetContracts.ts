@@ -1,13 +1,13 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { errorEnvelopeSchema } from "../envelopes";
 import {
-  addColumnSchema, addRowSchema, columnIdParamSchema, reorderColumnsSchema, restoreSnapshotSchema,
+  addColumnSchema, addRowSchema, columnIdParamSchema, copyColumnsSchema, reorderColumnsSchema,
   renameSheetSchema, rowIdParamSchema, scoreSheetListQuerySchema, setCellSchema, sheetIdParamSchema,
   studentSheetIdParamSchema, transferSchema, updateColumnSchema, updateRowSchema,
   createSheetSchema,
 } from "../../schemas/scoresheet/scoreSheetSchemas";
 import {
-  importStudentsResultSchema, okResultSchema, scoreColumnSchema, scoreRowSchema,
+  copyColumnsResultSchema, importStudentsResultSchema, okResultSchema, scoreColumnSchema, scoreRowSchema,
   scoreSheetCreatedSchema, scoreSheetListSchema, sheetFullViewSchema, studentSheetViewSchema,
   subjectWithSheetsListSchema, transferResultSchema,
 } from "./scoreSheetResponses";
@@ -130,25 +130,6 @@ export const scoreSheetRenameContract = defineContract({
   },
 });
 
-export const scoreSheetRestoreSnapshotContract = defineContract({
-  operationId: "scoreSheetRestoreSnapshot",
-  tags: ["scoresheet"],
-  method: "post",
-  path: "/:id/restore-snapshot",
-  security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: [],
-  clientTargets: ["typescript"],
-  request: { body: restoreSnapshotSchema, contentType: "application/json", params: sheetIdParamSchema },
-  responses: {
-    200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
-});
-
 export const scoreSheetDeleteContract = defineContract({
   operationId: "scoreSheetDelete",
   tags: ["scoresheet"],
@@ -219,6 +200,26 @@ export const scoreSheetAddColumnContract = defineContract({
   request: { body: addColumnSchema, contentType: "application/json", params: sheetIdParamSchema },
   responses: {
     201: { json: scoreColumnSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    423: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const scoreSheetCopyColumnsContract = defineContract({
+  operationId: "scoreSheetCopyColumns",
+  tags: ["scoresheet"],
+  method: "post",
+  path: "/:id/copy-columns",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: copyColumnsSchema, contentType: "application/json", params: sheetIdParamSchema },
+  responses: {
+    200: { json: copyColumnsResultSchema },
     400: { json: errorEnvelopeSchema },
     401: { json: errorEnvelopeSchema },
     403: { json: errorEnvelopeSchema },
@@ -428,9 +429,9 @@ export const scoreSheetContractManifest = defineContractRouter({
     scoreSheetGetContract,
     scoreSheetCreateContract,
     scoreSheetRenameContract,
-    scoreSheetRestoreSnapshotContract,
     scoreSheetDeleteContract,
     scoreSheetAddColumnContract,
+    scoreSheetCopyColumnsContract,
     scoreSheetReorderColumnsContract,
     scoreSheetAddRowContract,
     scoreSheetImportStudentsContract,

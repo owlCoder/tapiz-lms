@@ -349,6 +349,7 @@ Class | Method | HTTP request | Description
 *ScoresheetApi* | [**bulkGradeImportPreview**](docs/ScoresheetApi.md#bulkgradeimportpreview) | **POST** /score-sheets/bulk-grade-import/preview | 
 *ScoresheetApi* | [**scoreSheetAddColumn**](docs/ScoresheetApi.md#scoresheetaddcolumn) | **POST** /score-sheets/{id}/columns | 
 *ScoresheetApi* | [**scoreSheetAddRow**](docs/ScoresheetApi.md#scoresheetaddrow) | **POST** /score-sheets/{id}/rows | 
+*ScoresheetApi* | [**scoreSheetCopyColumns**](docs/ScoresheetApi.md#scoresheetcopycolumns) | **POST** /score-sheets/{id}/copy-columns | 
 *ScoresheetApi* | [**scoreSheetCreate**](docs/ScoresheetApi.md#scoresheetcreate) | **POST** /score-sheets | 
 *ScoresheetApi* | [**scoreSheetDelete**](docs/ScoresheetApi.md#scoresheetdelete) | **DELETE** /score-sheets/{id} | 
 *ScoresheetApi* | [**scoreSheetDeleteColumn**](docs/ScoresheetApi.md#scoresheetdeletecolumn) | **DELETE** /score-sheets/columns/{colId} | 
@@ -359,7 +360,6 @@ Class | Method | HTTP request | Description
 *ScoresheetApi* | [**scoreSheetLock**](docs/ScoresheetApi.md#scoresheetlock) | **PATCH** /score-sheets/{id}/lock | 
 *ScoresheetApi* | [**scoreSheetRename**](docs/ScoresheetApi.md#scoresheetrename) | **PATCH** /score-sheets/{id}/rename | 
 *ScoresheetApi* | [**scoreSheetReorderColumns**](docs/ScoresheetApi.md#scoresheetreordercolumns) | **POST** /score-sheets/{id}/columns/reorder | 
-*ScoresheetApi* | [**scoreSheetRestoreSnapshot**](docs/ScoresheetApi.md#scoresheetrestoresnapshot) | **POST** /score-sheets/{id}/restore-snapshot | 
 *ScoresheetApi* | [**scoreSheetSetCell**](docs/ScoresheetApi.md#scoresheetsetcell) | **PUT** /score-sheets/cells | 
 *ScoresheetApi* | [**scoreSheetStudentSheet**](docs/ScoresheetApi.md#scoresheetstudentsheet) | **GET** /score-sheets/student/sheet/{sheetId} | 
 *ScoresheetApi* | [**scoreSheetStudentSubjects**](docs/ScoresheetApi.md#scoresheetstudentsubjects) | **GET** /score-sheets/student/subjects | 
@@ -734,6 +734,8 @@ Class | Method | HTTP request | Description
  - [ScoreSheetAddColumnRequest](docs/ScoreSheetAddColumnRequest.md)
  - [ScoreSheetAddRow201Response](docs/ScoreSheetAddRow201Response.md)
  - [ScoreSheetAddRowRequest](docs/ScoreSheetAddRowRequest.md)
+ - [ScoreSheetCopyColumns200Response](docs/ScoreSheetCopyColumns200Response.md)
+ - [ScoreSheetCopyColumnsRequest](docs/ScoreSheetCopyColumnsRequest.md)
  - [ScoreSheetCreate201Response](docs/ScoreSheetCreate201Response.md)
  - [ScoreSheetCreate201ResponseRowsInner](docs/ScoreSheetCreate201ResponseRowsInner.md)
  - [ScoreSheetCreate201ResponseRowsInnerCellsInner](docs/ScoreSheetCreate201ResponseRowsInnerCellsInner.md)
@@ -746,10 +748,6 @@ Class | Method | HTTP request | Description
  - [ScoreSheetList200ResponseInnerColumnsInner](docs/ScoreSheetList200ResponseInnerColumnsInner.md)
  - [ScoreSheetRenameRequest](docs/ScoreSheetRenameRequest.md)
  - [ScoreSheetReorderColumnsRequest](docs/ScoreSheetReorderColumnsRequest.md)
- - [ScoreSheetRestoreSnapshotRequest](docs/ScoreSheetRestoreSnapshotRequest.md)
- - [ScoreSheetRestoreSnapshotRequestSnapshot](docs/ScoreSheetRestoreSnapshotRequestSnapshot.md)
- - [ScoreSheetRestoreSnapshotRequestSnapshotColumnsInner](docs/ScoreSheetRestoreSnapshotRequestSnapshotColumnsInner.md)
- - [ScoreSheetRestoreSnapshotRequestSnapshotRowsInner](docs/ScoreSheetRestoreSnapshotRequestSnapshotRowsInner.md)
  - [ScoreSheetSetCellRequest](docs/ScoreSheetSetCellRequest.md)
  - [ScoreSheetStudentSheet200Response](docs/ScoreSheetStudentSheet200Response.md)
  - [ScoreSheetStudentSheet200ResponseColumnsInner](docs/ScoreSheetStudentSheet200ResponseColumnsInner.md)
