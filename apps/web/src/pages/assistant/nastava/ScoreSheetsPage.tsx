@@ -8,6 +8,7 @@ import { SheetContent } from "../../../features/scoresheet";
 import { SheetList } from "../../../features/scoresheet";
 import { SheetModalsRenderer } from "../../../features/scoresheet";
 import { ImportStudentsConfirmPanel } from "../../../features/scoresheet";
+import { CopyColumnsDialog } from "../../../features/scoresheet";
 import { PageHeader } from "@tapizlabs/ui";
 import { applyFormulas } from "../../../utils/scoreSheet";
 import { useSheets, useSheet } from "../../../features/scoresheet";
@@ -34,6 +35,8 @@ export default function ScoreSheetsPage() {
   const [activeTab, setActiveTab] = useState<"grid" | "stats">("grid");
   const [showBulkImport, setShowBulkImport] = useState(false);
   const [showImportStudentsConfirm, setShowImportStudentsConfirm] = useState(false);
+  const [showCopyColumns, setShowCopyColumns] = useState(false);
+  const [copyingColumns, setCopyingColumns] = useState(false);
 
   const { data: sheets = [], isLoading: loadingSheets } = useSheets(subjectId);
 
@@ -72,6 +75,7 @@ export default function ScoreSheetsPage() {
   const visibleCols = useMemo(() => sheet?.columns.filter((c) => !c.isHidden) ?? [], [sheet?.columns]);
   const hiddenCount = useMemo(() => (sheet?.columns.length ?? 0) - visibleCols.length, [sheet?.columns, visibleCols]);
   const numberCols = useMemo(() => sheet?.columns.filter((c) => c.type === "number") ?? [], [sheet?.columns]);
+  const filterCols = useMemo(() => sheet?.columns.filter((c) => c.type === "number" || c.type === "formula") ?? [], [sheet?.columns]);
   const {
     filterState,
     addCondition,
@@ -82,7 +86,7 @@ export default function ScoreSheetsPage() {
     reset,
     matchingRows,
     matchCount,
-  } = useSheetFilter(sheet?.rows ?? [], numberCols);
+  } = useSheetFilter(sheet?.rows ?? [], filterCols);
 
   const { dragOverColId, setDragColId, setDragOverColId, handleColDrop } = useColumnDragDrop(sheet, activeSheetId);
 
@@ -187,7 +191,7 @@ export default function ScoreSheetsPage() {
                 key={activeSheetId}
                 sheet={sheet}
                 visibleCols={visibleCols}
-                numberCols={numberCols}
+                filterCols={filterCols}
                 savingCell={savingCell}
                 isLocked={sheet.isLocked}
                 onLockToggle={() => actions.handleLockToggle(sheet.isLocked)}
@@ -226,6 +230,7 @@ export default function ScoreSheetsPage() {
                   onEditCol: actions.setEditingCol,
                   onUnhideAll: actions.handleUnhideAll,
                   onAddCol: () => actions.setShowAddCol(true),
+                  onCopyColumns: () => setShowCopyColumns(true),
                 }}
                 rowActions={{
                   onCellSave: handleCellSave,
@@ -254,6 +259,22 @@ export default function ScoreSheetsPage() {
           actions.handleImportStudents();
         }}
       />
+
+      {sheet && (
+        <CopyColumnsDialog
+          isOpen={showCopyColumns}
+          currentSheetId={sheet.id}
+          copying={copyingColumns}
+          onClose={() => setShowCopyColumns(false)}
+          onConfirm={(sourceSheetId) => {
+            setCopyingColumns(true);
+            void actions.handleCopyColumns(sourceSheetId).then((ok: boolean) => {
+              setCopyingColumns(false);
+              if (ok) setShowCopyColumns(false);
+            });
+          }}
+        />
+      )}
 
       {sheet && (
         <BulkGradeImportDialog

@@ -12,35 +12,6 @@ export const renameSheetSchema = z.object({
   name: z.string().min(1).max(100),
 });
 
-export const restoreSnapshotSchema = z.object({
-  snapshot: z.object({
-    id: z.number().int(),
-    name: z.string(),
-    academicYear: z.string(),
-    isLocked: z.boolean().optional(),
-    subject: z.object({ id: z.number().int(), name: z.string(), code: z.string() }),
-    columns: z.array(z.object({
-      id: z.number().int(),
-      name: z.string(),
-      type: z.enum(["text", "number", "formula"]),
-      maxPoints: z.number().nullable(),
-      passThreshold: z.number().nullable().optional().default(null),
-      position: z.number().int(),
-      formula: z.string().nullable(),
-      isHidden: z.boolean().optional().default(false),
-    })).max(200, "Previše kolona u snapshotu"),
-    rows: z.array(z.object({
-      id: z.number().int(),
-      position: z.number().int(),
-      studentId: z.number().nullable(),
-      studentName: z.string().nullable(),
-      indexNumber: z.string().nullable(),
-      transferredFromYear: z.string().nullable(),
-      computedCells: z.record(z.string(), z.string()),
-    })).max(2000, "Previše redova u snapshotu"),
-  }),
-});
-
 export const addColumnSchema = z.object({
   name: z.string().min(1).max(100),
   type: z.string().min(1),
@@ -59,6 +30,10 @@ export const updateColumnSchema = z.object({
 
 export const reorderColumnsSchema = z.object({
   orderedIds: z.array(z.number().int()),
+});
+
+export const copyColumnsSchema = z.object({
+  sourceSheetId: z.number().int().positive(),
 });
 
 export const setCellSchema = z.object({

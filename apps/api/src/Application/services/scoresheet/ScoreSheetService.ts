@@ -1,6 +1,6 @@
 import type { IScoreSheetService } from "../../../Domain/services/scoresheet/IScoreSheetService";
 import type { ISheetService } from "../../../Domain/services/scoresheet/ISheetService";
-import type { IColumnService } from "../../../Domain/services/scoresheet/IColumnService";
+import type { IColumnService, NewColumnSpec } from "../../../Domain/services/scoresheet/IColumnService";
 import type { IRowService } from "../../../Domain/services/scoresheet/IRowService";
 import type { ICellService } from "../../../Domain/services/scoresheet/ICellService";
 import type { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
@@ -33,12 +33,14 @@ export class ScoreSheetService implements IScoreSheetService {
   createSheet(assistantId: number, subjectId: number, name: string, academicYear: string): Promise<Result<ScoreSheet>> { return this.sheet.createSheet(assistantId, subjectId, name, academicYear); }
   deleteSheet(assistantId: number, sheetId: number): Promise<Result<void>> { return this.sheet.deleteSheet(assistantId, sheetId); }
   renameSheet(assistantId: number, sheetId: number, name: string): Promise<Result<void>> { return this.sheet.renameSheet(assistantId, sheetId, name); }
-  restoreSnapshot(assistantId: number, sheetId: number, snapshot: SheetFullView): Promise<Result<void>> { return this.sheet.restoreSnapshot(assistantId, sheetId, snapshot); }
   lockSheet(assistantId: number, sheetId: number): Promise<Result<void>> { return this.sheet.lockSheet(assistantId, sheetId); }
   unlockSheet(assistantId: number, sheetId: number): Promise<Result<void>> { return this.sheet.unlockSheet(assistantId, sheetId); }
 
   addColumn(assistantId: number, sheetId: number, name: string, type: string, maxPoints: number | null, passThreshold: number | null, formula: string | null): Promise<Result<ScoreColumn>> { return this.column.addColumn(assistantId, sheetId, name, type, maxPoints, passThreshold, formula); }
   updateColumn(assistantId: number, colId: number, updates: Partial<{ name: string; maxPoints: number | null; passThreshold: number | null; formula: string | null; isHidden: boolean }>): Promise<Result<void>> { return this.column.updateColumn(assistantId, colId, updates); }
+  addColumnsBulk(assistantId: number, sheetId: number, cols: NewColumnSpec[]): Promise<Result<ScoreColumn[]>> { return this.column.addColumnsBulk(assistantId, sheetId, cols); }
+  setFormulasBulk(assistantId: number, sheetId: number, entries: Array<{ colId: number; formula: string }>): Promise<Result<void>> { return this.column.setFormulasBulk(assistantId, sheetId, entries); }
+  copyColumnsFromSheet(assistantId: number, targetSheetId: number, sourceSheetId: number): Promise<Result<{ copied: number; skipped: number }>> { return this.column.copyColumnsFromSheet(assistantId, targetSheetId, sourceSheetId); }
   reorderColumns(assistantId: number, sheetId: number, orderedIds: number[]): Promise<Result<void>> { return this.column.reorderColumns(assistantId, sheetId, orderedIds); }
   deleteColumn(assistantId: number, colId: number): Promise<Result<void>> { return this.column.deleteColumn(assistantId, colId); }
 

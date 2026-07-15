@@ -4,7 +4,7 @@ import { scoreColumns, scoreSheets, subjects, quizzes, practicalActivities } fro
 import { ScoreColumn } from "../../../Domain/models/ScoreColumn";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import { Subject } from "../../../Domain/models/Subject";
-import { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
+import { IScoreColumnRepository, NewColumnRow } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
 import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 
@@ -26,6 +26,41 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
       return Ok(Object.assign(new ScoreColumn(), row));
     } catch {
       return Err("Greška pri dodavanju kolone", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async addColumns(sheetId: number, cols: NewColumnRow[]): Promise<Result<ScoreColumn[]>> {
+    if (cols.length === 0) return Ok([]);
+    try {
+      // Single multi-row INSERT; Postgres RETURNING preserves VALUES order, so the result
+      // array lines up index-for-index with `cols` (the template-clone idMap relies on this).
+      const rows = await this.db.insert(scoreColumns).values(
+        cols.map((c) => ({
+          name: c.name, type: c.type as typeof scoreColumns.$inferInsert["type"],
+          formula: c.formula, position: c.position,
+          maxPoints: c.maxPoints, passThreshold: c.passThreshold,
+          isHidden: c.isHidden, sheet_id: sheetId,
+        })),
+      ).returning();
+      return Ok(rows.map((row) => Object.assign(new ScoreColumn(), row)));
+    } catch {
+      return Err("Greška pri dodavanju kolona", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async setFormulas(entries: Array<{ colId: number; formula: string }>): Promise<Result<void>> {
+    if (entries.length === 0) return Ok(undefined);
+    try {
+      const caseExpr = sql`CASE ${sql.join(
+        entries.map((e) => sql`WHEN ${scoreColumns.id} = ${e.colId} THEN ${e.formula}`),
+        sql` `,
+      )} END`;
+      await this.db.update(scoreColumns)
+        .set({ formula: caseExpr })
+        .where(inArray(scoreColumns.id, entries.map((e) => e.colId)));
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri ažuriranju formula", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

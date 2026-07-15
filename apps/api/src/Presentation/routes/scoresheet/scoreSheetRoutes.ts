@@ -18,6 +18,7 @@ import {
   scoreSheetAddColumnContract,
   scoreSheetAddRowContract,
   scoreSheetContractManifest,
+  scoreSheetCopyColumnsContract,
   scoreSheetCreateContract,
   scoreSheetDeleteColumnContract,
   scoreSheetDeleteRowContract,
@@ -27,7 +28,6 @@ import {
   scoreSheetLockContract,
   scoreSheetRenameContract,
   scoreSheetReorderColumnsContract,
-  scoreSheetRestoreSnapshotContract,
   scoreSheetSetCellContract,
   scoreSheetStudentSheetContract,
   scoreSheetStudentSubjectsContract,
@@ -121,12 +121,6 @@ export function createScoreSheetRouter(
       return respond(c, scoreSheetRenameContract, 200, { ok: true });
     },
 
-    scoreSheetRestoreSnapshot: async (c, { body, params }) => {
-      const result = await svc.restoreSnapshot(c.get("user").sub, params.id, body.snapshot);
-      if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return respond(c, scoreSheetRestoreSnapshotContract, 200, { ok: true });
-    },
-
     scoreSheetDelete: async (c, { params }) => {
       void params;
       return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
@@ -136,6 +130,12 @@ export function createScoreSheetRouter(
       const result = await svc.addColumn(c.get("user").sub, params.id, body.name, body.type, body.maxPoints ?? null, body.passThreshold ?? null, body.formula ?? null);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, scoreSheetAddColumnContract, 201, result.value as unknown as z.infer<typeof scoreColumnSchema>);
+    },
+
+    scoreSheetCopyColumns: async (c, { body, params }) => {
+      const result = await svc.copyColumnsFromSheet(c.get("user").sub, params.id, body.sourceSheetId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, scoreSheetCopyColumnsContract, 200, result.value);
     },
 
     scoreSheetReorderColumns: async (c, { body, params }) => {

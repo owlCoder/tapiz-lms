@@ -30,16 +30,38 @@ export function TemplateAssistantChecklist({ templateSubjectId, selectedAssistan
 
   return (
     <div>
-      <label className="label mb-1.5 block">{t("form.templateAssistantsLabel")}</label>
-      <div className="space-y-1.5 rounded-lg border border-border bg-ink-300 p-2">
-        {assistants.map((a) => (
-          <label key={a.id} className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 hover:bg-ink-200">
-            <Checkbox checked={selectedAssistantIds.has(a.id)} onChange={() => onToggle(a.id)} size="md" />
-            <span className="truncate text-sm text-txt-2">
-              {a.firstName} {a.lastName} <span className="text-txt-4">({a.email})</span>
-            </span>
-          </label>
-        ))}
+      <div className="mb-1.5 flex items-center justify-between">
+        <label className="label mb-0 block">{t("form.templateAssistantsLabel")}</label>
+        <span className="text-[11px] font-semibold text-txt-4">
+          {selectedAssistantIds.size}/{assistants.length}
+        </span>
+      </div>
+      <div className="space-y-1.5">
+        {assistants.map((a) => {
+          const isSelected = selectedAssistantIds.has(a.id);
+          return (
+            <label
+              key={a.id}
+              className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 transition-colors ${
+                isSelected ? "border-primary-300/40 bg-ink-200" : "border-border bg-ink-300 hover:bg-ink-200"
+              }`}
+            >
+              <Checkbox checked={isSelected} onChange={() => onToggle(a.id)} size="md" />
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-[color-mix(in_srgb,var(--color-primary-300)_14%,var(--color-ink-100))]">
+                <span className="text-xs font-bold text-primary-300">
+                  {a.firstName[0]}
+                  {a.lastName[0]}
+                </span>
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-medium text-txt-1">
+                  {a.firstName} {a.lastName}
+                </p>
+                <p className="truncate text-xs text-txt-3">{a.email}</p>
+              </div>
+            </label>
+          );
+        })}
       </div>
     </div>
   );

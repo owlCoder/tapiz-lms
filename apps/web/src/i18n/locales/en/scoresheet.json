@@ -32,7 +32,9 @@
     "footerRows": "{{count}} rows",
     "footerRowsFiltered": "{{visible}} / {{total}} rows",
     "footerCols": "{{count}} columns",
-    "footerHidden": "({{count}} hidden)"
+    "footerHidden": "({{count}} hidden)",
+    "editCellHint": "Double-click to edit",
+    "transferredFrom": "Points carried over from {{year}}"
   },
   "versionHistory": {
     "restoring": "Restoring version...",
@@ -58,7 +60,8 @@
     "saving": "Saving...",
     "unhideAll": "Show all ({{count}})",
     "importStudents": "Import",
-    "addCol": "Column"
+    "addCol": "Column",
+    "copyColumns": "Copy columns"
   },
   "importStudentsPanel": {
     "title": "Import students",
@@ -118,7 +121,15 @@
     "unlocked": "Sheet unlocked.",
     "lockError": "Error locking sheet.",
     "lockedAction": "Sheet is locked. Unlock it to make changes.",
-    "actionFailed": "Action failed. Please try again."
+    "actionFailed": "Action failed. Please try again.",
+    "importBoth": "Imported {{added}} students, updated data for {{updated}}.",
+    "importAdded": "Imported {{count}} students.",
+    "importUpdated": "Data updated for {{count}} students.",
+    "importNone": "All students are already in the table.",
+    "importError": "Failed to import students.",
+    "copyColumnsDone": "Copied {{count}} columns.",
+    "copyColumnsPartial": "Copied {{copied}} columns, skipped {{skipped}} duplicates.",
+    "copyColumnsNone": "All columns already exist in this sheet."
   },
   "confirm": {
     "deleteColTitle": "Delete column",
@@ -298,5 +309,17 @@
     "range1": "25â50%",
     "range2": "50â75%",
     "range3": "75â100%"
+  },
+  "copyColumns": {
+    "title": "Copy columns",
+    "subtitle": "Copy the column layout from another sheet you have access to",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "Choose a subject",
+    "sheetLabel": "Sheet",
+    "sheetPlaceholder": "Choose a sheet",
+    "noSheets": "This subject has no other sheets.",
+    "dedupeHint": "Columns whose name already exists in the current sheet are skipped, so there are no duplicates. Points are not copied — only the column structure.",
+    "confirm": "Copy",
+    "cancel": "Cancel"
   }
 }

@@ -1,9 +1,10 @@
 // Virtualised scrollable grid rendering rows and columns of a score sheet.
-import { useRef, useDeferredValue, useState, useEffect, useCallback } from "react";
+import { useRef, useDeferredValue, useState, useEffect, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { SheetToolbar } from "./SheetToolbar";
 import { SheetTableHeader } from "./SheetTableHeader";
 import { SheetVirtualRows } from "./SheetVirtualRows";
+import { CellNavDirection } from "../sheet/SheetCell";
 import { SheetGridFooter } from "./SheetGridFooter";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Column } from "../../../../shared/models/Column";
@@ -37,6 +38,7 @@ interface Props {
   onUnhideAll: () => void;
   onImportStudents: () => void;
   onAddCol: () => void;
+  onCopyColumns: () => void;
   onLockToggle: () => void;
   onToggleFilter: () => void;
   rows: SheetFull["rows"];
@@ -73,6 +75,7 @@ export function SheetGrid({  sheet,
   onUnhideAll,
   onImportStudents,
   onAddCol,
+  onCopyColumns,
   onLockToggle,
   onToggleFilter,
 }: Props) {
@@ -83,6 +86,23 @@ export function SheetGrid({  sheet,
   const isFiltering = deferredSearch !== searchQuery;
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
+  const [editCell, setEditCell] = useState<{ rowId: number; colId: number } | null>(null);
+  // Row order snapshot taken when an edit session starts, so saving a value doesn't
+  // re-sort the table mid-entry and Enter/Tab keep walking the order the user sees.
+  const [frozenOrder, setFrozenOrder] = useState<number[] | null>(null);
+
+  const displayRows = useMemo(() => {
+    if (!frozenOrder) return rows;
+    const byId = new Map(rows.map(r => [r.id, r]));
+    const ordered: typeof rows = [];
+    for (const id of frozenOrder) {
+      const row = byId.get(id);
+      if (row) { ordered.push(row); byId.delete(id); }
+    }
+    // Rows added during the edit session go to the end.
+    for (const row of rows) if (byId.has(row.id)) ordered.push(row);
+    return ordered;
+  }, [rows, frozenOrder]);
 
   const updateScrollButtons = useCallback(() => {
     const el = scrollRef.current;
@@ -110,11 +130,62 @@ export function SheetGrid({  sheet,
 
   // eslint-disable-next-line react-hooks/incompatible-library
   const rowVirtualizer = useVirtualizer({
-    count: rows.length,
+    count: displayRows.length,
     getScrollElement: () => scrollRef.current,
     estimateSize: () => ROW_HEIGHT,
     overscan: OVERSCAN,
   });
+
+  const startEditCell = useCallback((rowId: number, colId: number) => {
+    setFrozenOrder(prev => prev ?? displayRows.map(r => r.id));
+    setEditCell({ rowId, colId });
+  }, [displayRows]);
+
+  // Edit session over → let the live sort order apply again.
+  useEffect(() => {
+    if (!editCell) setFrozenOrder(null);
+  }, [editCell]);
+
+  // Clears edit state only if this cell still owns it (a navigation may have already moved it elsewhere).
+  const stopEditCell = useCallback((rowId: number, colId: number) => {
+    setEditCell(prev => (prev && prev.rowId === rowId && prev.colId === colId ? null : prev));
+  }, []);
+
+  const navigateCell = useCallback((rowId: number, colId: number, dir: CellNavDirection) => {
+    const rowIdx = displayRows.findIndex(r => r.id === rowId);
+    const colIdx = visibleCols.findIndex(c => c.id === colId);
+    if (rowIdx === -1 || colIdx === -1) { setEditCell(null); return; }
+
+    const isEditable = (c: Column) => c.type !== "formula";
+    let nextRowIdx = rowIdx;
+    let nextColIdx = colIdx;
+
+    if (dir === "down" || dir === "up") {
+      nextRowIdx = dir === "down" ? rowIdx + 1 : rowIdx - 1;
+    } else {
+      const step = dir === "right" ? 1 : -1;
+      nextColIdx += step;
+      while (nextColIdx >= 0 && nextColIdx < visibleCols.length && !isEditable(visibleCols[nextColIdx])) {
+        nextColIdx += step;
+      }
+      // Past either edge: wrap to the first/last editable column of the adjacent row.
+      if (nextColIdx >= visibleCols.length) {
+        nextRowIdx = rowIdx + 1;
+        nextColIdx = visibleCols.findIndex(isEditable);
+      } else if (nextColIdx < 0) {
+        nextRowIdx = rowIdx - 1;
+        nextColIdx = visibleCols.length - 1;
+        while (nextColIdx >= 0 && !isEditable(visibleCols[nextColIdx])) nextColIdx--;
+      }
+    }
+
+    if (nextRowIdx < 0 || nextRowIdx >= displayRows.length || nextColIdx < 0) {
+      setEditCell(null);
+      return;
+    }
+    setEditCell({ rowId: displayRows[nextRowIdx].id, colId: visibleCols[nextColIdx].id });
+    rowVirtualizer.scrollToIndex(nextRowIdx);
+  }, [displayRows, visibleCols, rowVirtualizer]);
 
   const handleSort = (colId: typeof sortConfig.colId) => {
     onSort({
@@ -139,6 +210,7 @@ export function SheetGrid({  sheet,
         onToggleFilter={onToggleFilter}
         onImportStudents={onImportStudents}
         onAddCol={onAddCol}
+        onCopyColumns={onCopyColumns}
         onLockToggle={onLockToggle}
       />
 
@@ -198,11 +270,15 @@ export function SheetGrid({  sheet,
                   onDrop={onDrop}
                 />
                 <SheetVirtualRows
-                  rows={rows}
+                  rows={displayRows}
                   visibleCols={visibleCols}
                   virtualizer={rowVirtualizer}
                   isReadOnly={isReadOnly}
+                  editCell={editCell}
                   onCellSave={onCellSave}
+                  onStartEditCell={startEditCell}
+                  onStopEditCell={stopEditCell}
+                  onNavigateCell={navigateCell}
                   onDeleteRow={onDeleteRow}
                   onRowInfoSave={onRowInfoSave}
                 />

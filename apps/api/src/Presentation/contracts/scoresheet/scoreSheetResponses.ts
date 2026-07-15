@@ -162,6 +162,12 @@ export const importStudentsResultSchema = z.object({
   updated: z.int(),
 });
 
+/** Mirrors `ColumnService.copyColumnsFromSheet`'s `{ copied, skipped }` result. */
+export const copyColumnsResultSchema = z.object({
+  copied: z.int(),
+  skipped: z.int(),
+});
+
 /** Mirrors `Domain/dto/scoresheet/ScoreSheetPayloadDto.ts`'s `ScoreTransferResultDto`. */
 export const transferResultSchema = z.object({
   transferred: z.int(),

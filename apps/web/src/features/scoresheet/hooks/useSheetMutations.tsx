@@ -145,16 +145,32 @@ export function useSheetMutations({
       const res = await scoreSheetService.importStudents(activeSheetId);
       const { added, updated } = res.data;
       const msg = added > 0 && updated > 0
-        ? `Uvezeno ${added} studenata, ažurirani podaci za ${updated}.`
+        ? t("toasts.importBoth", { added, updated })
         : added > 0
-          ? `Uvezeno ${added} studenata.`
+          ? t("toasts.importAdded", { count: added })
           : updated > 0
-            ? `Podaci ažurirani za ${updated} studenata.`
-            : "Svi studenti su već u tabeli.";
+            ? t("toasts.importUpdated", { count: updated })
+            : t("toasts.importNone");
       showToast(msg, added > 0 || updated > 0);
       qc.invalidateQueries({ queryKey: qk.sheet(activeSheetId) });
-    } catch { showToast("Greška pri uvozu studenata.", false); }
-  }, [qc, activeSheetId, showToast]);
+    } catch { showToast(t("toasts.importError"), false); }
+  }, [qc, activeSheetId, showToast, t]);
+
+  const handleCopyColumns = useCallback(async (sourceSheetId: number) => {
+    if (!activeSheetId) return false;
+    try {
+      const res = await scoreSheetService.copyColumns(activeSheetId, sourceSheetId);
+      const { copied, skipped } = res.data;
+      const msg = copied > 0
+        ? (skipped > 0
+          ? t("toasts.copyColumnsPartial", { copied, skipped })
+          : t("toasts.copyColumnsDone", { count: copied }))
+        : t("toasts.copyColumnsNone");
+      showToast(msg, copied > 0);
+      qc.invalidateQueries({ queryKey: qk.sheet(activeSheetId) });
+      return true;
+    } catch (err) { reportError(err); return false; }
+  }, [qc, activeSheetId, showToast, t, reportError]);
 
   const handleCreateSheet = useCallback(async (name: string, year: string) => {
     if (!subjectId) return;
@@ -226,7 +242,7 @@ export function useSheetMutations({
     handleRenameCol, handleToggleHide,
     handleDeleteCol, handleDeleteRow, handleEditCol,
     handleAddColumn, handleUnhideAll, handleImportStudents,
-    handleCreateSheet,
+    handleCopyColumns, handleCreateSheet,
     handleExcelExport, handlePdfExport, handlePdfExportConfirm, handleRefetchSheet, handleLockToggle,
   };
 }

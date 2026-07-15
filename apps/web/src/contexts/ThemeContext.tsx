@@ -22,6 +22,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return skinSchema.catch("ocean").parse(localStorage.getItem("ev-skin"));
   });
 
+  // Persist the resolved skin if localStorage held nothing/garbage, so the
+  // index.html pre-paint script and React can never disagree on the fallback.
+  useLayoutEffect(() => {
+    if (localStorage.getItem("ev-skin") !== skin) localStorage.setItem("ev-skin", skin);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const setSkin = useCallback((s: Skin) => {
     localStorage.setItem("ev-skin", s);
     setSkinState(s);

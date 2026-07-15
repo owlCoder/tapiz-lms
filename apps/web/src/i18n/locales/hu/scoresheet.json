@@ -32,7 +32,9 @@
     "footerRows": "{{count}} sor",
     "footerRowsFiltered": "{{visible}} / {{total}} sor",
     "footerCols": "{{count}} oszlop",
-    "footerHidden": "({{count}} rejtett)"
+    "footerHidden": "({{count}} rejtett)",
+    "editCellHint": "Dupla kattintás a szerkesztéshez",
+    "transferredFrom": "Pontok áthozva innen: {{year}}"
   },
   "versionHistory": {
     "restoring": "Verzió visszaállítása...",
@@ -58,7 +60,8 @@
     "saving": "Mentés...",
     "unhideAll": "Összes megjelenítése ({{count}})",
     "importStudents": "Importálás",
-    "addCol": "Oszlop"
+    "addCol": "Oszlop",
+    "copyColumns": "Oszlopok másolása"
   },
   "colMenu": {
     "rename": "Átnevezés",
@@ -107,7 +110,15 @@
     "unlocked": "Zárolás feloldva.",
     "lockError": "Hiba a zárolás során.",
     "lockedAction": "A táblázat zárolva van. Oldja fel a módosításhoz.",
-    "actionFailed": "A művelet sikertelen. Próbálja újra."
+    "actionFailed": "A művelet sikertelen. Próbálja újra.",
+    "importBoth": "{{added}} hallgató importálva, {{updated}} adata frissítve.",
+    "importAdded": "{{count}} hallgató importálva.",
+    "importUpdated": "{{count}} hallgató adata frissítve.",
+    "importNone": "Minden hallgató már szerepel a táblázatban.",
+    "importError": "Nem sikerült importálni a hallgatókat.",
+    "copyColumnsDone": "{{count}} oszlop átmásolva.",
+    "copyColumnsPartial": "{{copied}} oszlop átmásolva, {{skipped}} duplikátum kihagyva.",
+    "copyColumnsNone": "Minden oszlop már létezik ebben a táblázatban."
   },
   "confirm": {
     "deleteColTitle": "Oszlop törlése",
@@ -298,5 +309,17 @@
     "note": "A művelet biztonságos — többször is futtatható duplikáció nélkül.",
     "confirm": "Importálás megerősítése",
     "cancel": "Mégse"
+  },
+  "copyColumns": {
+    "title": "Oszlopok másolása",
+    "subtitle": "Másolja át az oszlopszerkezetet egy másik elérhető táblázatból",
+    "subjectLabel": "Tantárgy",
+    "subjectPlaceholder": "Válasszon tantárgyat",
+    "sheetLabel": "Táblázat",
+    "sheetPlaceholder": "Válasszon táblázatot",
+    "noSheets": "Ennek a tantárgynak nincs másik táblázata.",
+    "dedupeHint": "Azok az oszlopok, amelyek neve már létezik a jelenlegi táblázatban, kimaradnak, így nincsenek duplikátumok. A pontok nem másolódnak — csak az oszlopszerkezet.",
+    "confirm": "Másolás",
+    "cancel": "Mégsem"
   }
 }

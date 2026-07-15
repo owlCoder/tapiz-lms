@@ -52,8 +52,8 @@ export const scoreSheetService = {
   transfer: (sourceSheetId: number, targetSheetId: number, columnMapping: { sourceColId: number; targetColId: number }[], studentIds?: number[]) =>
     apiClient.post<{ transferred: number }>("/score-sheets/transfer", { sourceSheetId, targetSheetId, columnMapping, ...(studentIds !== undefined ? { studentIds } : {}) }),
 
-  restoreSnapshot: (sheetId: number, snapshot: import("../../shared/models/SheetFull").SheetFull) =>
-    apiClient.post(`/score-sheets/${sheetId}/restore-snapshot`, { snapshot }),
+  copyColumns: (sheetId: number, sourceSheetId: number) =>
+    apiClient.post<{ copied: number; skipped: number }>(`/score-sheets/${sheetId}/copy-columns`, { sourceSheetId }),
 
   lock: (sheetId: number) =>
     apiClient.patch(`/score-sheets/${sheetId}/lock`, {}),

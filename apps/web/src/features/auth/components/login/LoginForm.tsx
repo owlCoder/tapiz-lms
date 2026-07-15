@@ -109,7 +109,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
             </div>
           )}
 
-          <div className={`space-y-4 ${shake ? "login-shake" : ""}`}>
+          <form className={`space-y-4 ${shake ? "login-shake" : ""}`} onSubmit={handleSubmit(onValid)}>
             <FormError message={error} className="mb-5" />
 
             <div className="login-fade-step step-1">
@@ -154,10 +154,10 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
 
             <div className="login-fade-step step-3">
               <Button
+                type="submit"
                 variant="primary"
                 fullWidth
                 size="lg"
-                onClick={handleSubmit(onValid)}
                 loading={loading}
                 icon={<Lock size={15} />}
                 iconRight={!loading ? <ArrowRight size={15} /> : undefined}
@@ -165,7 +165,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
                 {loading ? t("login.loggingIn", "Signing in...") : t("login.submit", "Sign in")}
               </Button>
             </div>
-          </div>
+          </form>
         </div>
       )}
 

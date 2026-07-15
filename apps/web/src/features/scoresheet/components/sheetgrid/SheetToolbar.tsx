@@ -1,5 +1,5 @@
 // Toolbar inside the sheet grid with search, hide-columns, and import controls.
-import { Search, X, Eye, UserPlus, Plus, Info, Lock, Intersect, ChevronDown, ChevronUp } from "@tapizlabs/ui";
+import { Search, X, Eye, UserPlus, Plus, Info, Lock, Intersect, ChevronDown, ChevronUp, Copy } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -15,6 +15,7 @@ interface SheetToolbarProps {
   onToggleFilter: () => void;
   onImportStudents: () => void;
   onAddCol: () => void;
+  onCopyColumns: () => void;
   onLockToggle: () => void;
 }
 
@@ -30,6 +31,7 @@ export function SheetToolbar({
   onToggleFilter,
   onImportStudents,
   onAddCol,
+  onCopyColumns,
   onLockToggle,
 }: SheetToolbarProps) {
   const { t } = useNamespace("scoresheet");
@@ -103,6 +105,14 @@ export function SheetToolbar({
           className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-all"
         >
           <UserPlus size={14} />{t("toolbar.importStudents")}
+        </Button>
+        <Button
+          variant="secondary"
+          onClick={onCopyColumns}
+          disabled={isLocked}
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-all"
+        >
+          <Copy size={14} />{t("toolbar.copyColumns")}
         </Button>
         <Button
           variant={isLocked ? "warning" : "secondary"}

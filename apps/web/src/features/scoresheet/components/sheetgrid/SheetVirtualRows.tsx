@@ -1,9 +1,10 @@
 // Renders only the visible subset of sheet rows for performance.
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Virtualizer } from "@tanstack/react-virtual";
 import { Column } from "../../../../shared/models/Column";
 import { SheetRow } from "../../../../shared/models/SheetRow";
-import { Cell } from "../sheet/SheetCell";
+import { Cell, CellNavDirection } from "../sheet/SheetCell";
 import { X } from "@tapizlabs/ui";
 
 interface InlineTextCellProps {
@@ -15,6 +16,7 @@ interface InlineTextCellProps {
 }
 
 function InlineTextCell({ value, isReadOnly, onSave, placeholder, mono }: InlineTextCellProps) {
+  const { t } = useTranslation("scoresheet");
   const [editing, setEditing] = useState(false);
   const [prevValue, setPrevValue] = useState(value);
   const [draft, setDraft] = useState(value ?? "");
@@ -50,7 +52,7 @@ function InlineTextCell({ value, isReadOnly, onSave, placeholder, mono }: Inline
     <div
       onDoubleClick={() => { if (!isReadOnly) setEditing(true); }}
       className={`px-3 py-2 min-h-8 cursor-default text-xs${mono ? " whitespace-nowrap" : ""} ${value ? "text-txt-1" : "text-txt-3 italic"}`}
-      title={isReadOnly ? undefined : "Dvaput kliknite da promenite"}
+      title={isReadOnly ? undefined : t("grid.editCellHint")}
     >
       {value || (placeholder ?? "—")}
     </div>
@@ -62,7 +64,11 @@ interface SheetVirtualRowsProps {
   visibleCols: Column[];
   virtualizer: Virtualizer<HTMLDivElement, Element>;
   isReadOnly: boolean;
+  editCell: { rowId: number; colId: number } | null;
   onCellSave: (rowId: number, colId: number, value: string) => void;
+  onStartEditCell: (rowId: number, colId: number) => void;
+  onStopEditCell: (rowId: number, colId: number) => void;
+  onNavigateCell: (rowId: number, colId: number, dir: CellNavDirection) => void;
   onDeleteRow: (rowId: number) => void;
   onRowInfoSave: (rowId: number, studentName: string | null, indexNumber: string | null) => void;
 }
@@ -72,10 +78,15 @@ export function SheetVirtualRows({
   visibleCols,
   virtualizer,
   isReadOnly,
+  editCell,
   onCellSave,
+  onStartEditCell,
+  onStopEditCell,
+  onNavigateCell,
   onDeleteRow,
   onRowInfoSave,
 }: SheetVirtualRowsProps) {
+  const { t } = useTranslation("scoresheet");
   const virtualItems = virtualizer.getVirtualItems();
   const totalHeight = virtualizer.getTotalSize();
 
@@ -107,7 +118,7 @@ export function SheetVirtualRows({
               <div className="flex items-center gap-1.5">
                 {row.transferredFromYear && (
                   <span
-                    title={`Poeni preneti iz ${row.transferredFromYear}`}
+                    title={t("grid.transferredFrom", { year: row.transferredFromYear })}
                     className="ml-3 w-2 h-2 rounded-full bg-signal-400 shrink-0"
                   />
                 )}
@@ -137,7 +148,11 @@ export function SheetVirtualRows({
                 isFormula={col.type === "formula"}
                 isText={col.type === "text"}
                 isReadOnly={isReadOnly}
+                isEditing={editCell?.rowId === row.id && editCell?.colId === col.id}
                 onSave={onCellSave}
+                onStartEdit={onStartEditCell}
+                onStopEdit={onStopEditCell}
+                onNavigate={onNavigateCell}
               />
             ))}
             <td className="border-b border-border px-2 py-2 flex items-center justify-center">

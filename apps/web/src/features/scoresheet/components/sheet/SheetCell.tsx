@@ -1,6 +1,8 @@
-// Editable table cell that saves on blur or Enter.
+// Editable table cell that saves on blur or Enter; edit state is controlled by the grid so Enter/Tab/arrows can move editing between cells.
 import { memo, useState, useEffect, useRef } from "react";
 import { numVal } from "../../../../utils/scoreSheet";
+
+export type CellNavDirection = "up" | "down" | "left" | "right";
 
 interface Props {
   value: string;
@@ -9,18 +11,36 @@ interface Props {
   isReadOnly?: boolean;
   rowId: number;
   colId: number;
+  isEditing: boolean;
   onSave: (rowId: number, colId: number, v: string) => void;
+  onStartEdit: (rowId: number, colId: number) => void;
+  onStopEdit: (rowId: number, colId: number) => void;
+  onNavigate: (rowId: number, colId: number, dir: CellNavDirection) => void;
 }
 
-export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId, colId, onSave }: Props) => {
-  const [editing, setEditing] = useState(false);
+export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId, colId, isEditing, onSave, onStartEdit, onStopEdit, onNavigate }: Props) => {
   const [draft, setDraft] = useState(value);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const committedRef = useRef(false);
   useEffect(() => { setDraft(value); }, [value]);
 
   const commit = () => {
-    setEditing(false);
+    if (committedRef.current) return;
+    committedRef.current = true;
     if (draft !== value) onSave(rowId, colId, draft);
+  };
+
+  const cancel = () => {
+    committedRef.current = true;
+    setDraft(value);
+    onStopEdit(rowId, colId);
+  };
+
+  const commitAndNavigate = (e: React.KeyboardEvent, dir: CellNavDirection) => {
+    e.preventDefault();
+    commit();
+    onNavigate(rowId, colId, dir);
   };
 
   const autoResize = (el: HTMLTextAreaElement) => {
@@ -29,14 +49,17 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId,
   };
 
   useEffect(() => {
-    if (editing && textareaRef.current) {
+    if (!isEditing) return;
+    committedRef.current = false;
+    if (textareaRef.current) {
       autoResize(textareaRef.current);
       textareaRef.current.focus();
 
       const len = textareaRef.current.value.length;
       textareaRef.current.setSelectionRange(len, len);
     }
-  }, [editing]);
+    inputRef.current?.select();
+  }, [isEditing]);
 
   if (isFormula) {
     const n = numVal(value);
@@ -51,30 +74,38 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId,
     <td
       className="border-b border-r border-border px-0 py-0 text-xs"
       onDoubleClick={() => {
-        if (!isReadOnly) setEditing(true);
+        if (!isReadOnly) onStartEdit(rowId, colId);
       }}
     >
-      {editing ? (
+      {isEditing ? (
         isText ? (
           <textarea
             ref={textareaRef}
             autoFocus
             value={draft}
             onChange={(e) => { setDraft(e.target.value); autoResize(e.target); }}
-            onBlur={commit}
+            onBlur={() => { commit(); onStopEdit(rowId, colId); }}
             onKeyDown={(e) => {
-
-              if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); commit(); }
-              if (e.key === "Escape") { setDraft(value); setEditing(false); }
+              if (e.key === "Enter" && !e.shiftKey) commitAndNavigate(e, "down");
+              if (e.key === "Tab") commitAndNavigate(e, e.shiftKey ? "left" : "right");
+              if (e.key === "Escape") cancel();
             }}
             className="w-full px-3 py-2 bg-ink-200 border-2 border-primary-300 outline-none text-txt-1 resize-none overflow-hidden"
             style={{ minWidth: 80, minHeight: 32 }}
             rows={1}
           />
         ) : (
-          <input autoFocus value={draft} type="number"
-            onChange={(e) => setDraft(e.target.value)} onBlur={commit}
-            onKeyDown={(e) => { if (e.key === "Enter") commit(); if (e.key === "Escape") { setDraft(value); setEditing(false); } }}
+          <input ref={inputRef} autoFocus value={draft} type="number"
+            onChange={(e) => setDraft(e.target.value)}
+            onBlur={() => { commit(); onStopEdit(rowId, colId); }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === "ArrowDown") commitAndNavigate(e, "down");
+              if (e.key === "ArrowUp") commitAndNavigate(e, "up");
+              if (e.key === "ArrowLeft") commitAndNavigate(e, "left");
+              if (e.key === "ArrowRight") commitAndNavigate(e, "right");
+              if (e.key === "Tab") commitAndNavigate(e, e.shiftKey ? "left" : "right");
+              if (e.key === "Escape") cancel();
+            }}
             className="w-full h-full px-3 py-2 bg-ink-200 border-2 border-primary-300 outline-none text-txt-1" style={{ minWidth: 80 }}
           />
         )

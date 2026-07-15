@@ -96,7 +96,11 @@
     "edit": "Izmeni",
     "cancel": "Otkaži",
     "save": "Sačuvaj",
-    "saving": "Čuvanje..."
+    "saving": "Čuvanje...",
+    "prev": "Prethodni",
+    "next": "Sledeći",
+    "keyboardNav": "← → navigacija",
+    "noAnswer": "Bez odgovora"
   },
   "responses": {
     "subtitle": "Odgovori · {{count}} unosa",

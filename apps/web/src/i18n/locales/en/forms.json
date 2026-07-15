@@ -96,7 +96,11 @@
     "edit": "Edit",
     "cancel": "Cancel",
     "save": "Save",
-    "saving": "Saving..."
+    "saving": "Saving...",
+    "prev": "Previous",
+    "next": "Next",
+    "keyboardNav": "← → to navigate",
+    "noAnswer": "No answer"
   },
   "responses": {
     "subtitle": "Responses · {{count}} entries",

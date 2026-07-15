@@ -32,7 +32,9 @@
     "footerRows": "{{count}} redova",
     "footerRowsFiltered": "{{visible}} / {{total}} redova",
     "footerCols": "{{count}} kolona",
-    "footerHidden": "({{count}} skriveno)"
+    "footerHidden": "({{count}} skriveno)",
+    "editCellHint": "Dvaput kliknite da promenite",
+    "transferredFrom": "Poeni preneti iz {{year}}"
   },
   "versionHistory": {
     "restoring": "Vraćanje verzije...",
@@ -58,7 +60,8 @@
     "saving": "Čuvanje...",
     "unhideAll": "Prikaži sve ({{count}})",
     "importStudents": "Uvoz",
-    "addCol": "Kolona"
+    "addCol": "Kolona",
+    "copyColumns": "Kopiraj kolone"
   },
   "importStudentsPanel": {
     "title": "Uvoz studenata",
@@ -118,7 +121,15 @@
     "unlocked": "Tabela otključana.",
     "lockError": "Greška pri zaključavanju tabele.",
     "lockedAction": "Tabela je zaključana. Otključajte je da biste pravili izmene.",
-    "actionFailed": "Akcija nije uspela. Pokušajte ponovo."
+    "actionFailed": "Akcija nije uspela. Pokušajte ponovo.",
+    "importBoth": "Uvezeno {{added}} studenata, ažurirani podaci za {{updated}}.",
+    "importAdded": "Uvezeno {{count}} studenata.",
+    "importUpdated": "Podaci ažurirani za {{count}} studenata.",
+    "importNone": "Svi studenti su već u tabeli.",
+    "importError": "Greška pri uvozu studenata.",
+    "copyColumnsDone": "Kopirano {{count}} kolona.",
+    "copyColumnsPartial": "Kopirano {{copied}} kolona, preskočeno {{skipped}} duplikata.",
+    "copyColumnsNone": "Sve kolone već postoje u ovoj tabeli."
   },
   "confirm": {
     "deleteColTitle": "Brisanje kolone",
@@ -298,5 +309,17 @@
     "range1": "25â50%",
     "range2": "50â75%",
     "range3": "75â100%"
+  },
+  "copyColumns": {
+    "title": "Kopiraj kolone",
+    "subtitle": "Prekopirajte raspored kolona iz druge tabele kojoj imate pristup",
+    "subjectLabel": "Predmet",
+    "subjectPlaceholder": "Izaberite predmet",
+    "sheetLabel": "Tabela",
+    "sheetPlaceholder": "Izaberite tabelu",
+    "noSheets": "Ovaj predmet nema drugih tabela.",
+    "dedupeHint": "Kolone čiji naziv već postoji u tekućoj tabeli se preskaču, tako da nema duplikata. Poeni se ne kopiraju — samo struktura kolona.",
+    "confirm": "Kopiraj",
+    "cancel": "Otkaži"
   }
 }

@@ -376,6 +376,8 @@ docs/ReportsApi.md
 docs/ScoreSheetAddColumnRequest.md
 docs/ScoreSheetAddRow201Response.md
 docs/ScoreSheetAddRowRequest.md
+docs/ScoreSheetCopyColumns200Response.md
+docs/ScoreSheetCopyColumnsRequest.md
 docs/ScoreSheetCreate201Response.md
 docs/ScoreSheetCreate201ResponseRowsInner.md
 docs/ScoreSheetCreate201ResponseRowsInnerCellsInner.md
@@ -388,10 +390,6 @@ docs/ScoreSheetList200ResponseInner.md
 docs/ScoreSheetList200ResponseInnerColumnsInner.md
 docs/ScoreSheetRenameRequest.md
 docs/ScoreSheetReorderColumnsRequest.md
-docs/ScoreSheetRestoreSnapshotRequest.md
-docs/ScoreSheetRestoreSnapshotRequestSnapshot.md
-docs/ScoreSheetRestoreSnapshotRequestSnapshotColumnsInner.md
-docs/ScoreSheetRestoreSnapshotRequestSnapshotRowsInner.md
 docs/ScoreSheetSetCellRequest.md
 docs/ScoreSheetStudentSheet200Response.md
 docs/ScoreSheetStudentSheet200ResponseColumnsInner.md
@@ -762,6 +760,8 @@ model/report-weekly200-response.ts
 model/score-sheet-add-column-request.ts
 model/score-sheet-add-row-request.ts
 model/score-sheet-add-row201-response.ts
+model/score-sheet-copy-columns-request.ts
+model/score-sheet-copy-columns200-response.ts
 model/score-sheet-create-request.ts
 model/score-sheet-create201-response-rows-inner-cells-inner.ts
 model/score-sheet-create201-response-rows-inner.ts
@@ -774,10 +774,6 @@ model/score-sheet-list200-response-inner-columns-inner.ts
 model/score-sheet-list200-response-inner.ts
 model/score-sheet-rename-request.ts
 model/score-sheet-reorder-columns-request.ts
-model/score-sheet-restore-snapshot-request-snapshot-columns-inner.ts
-model/score-sheet-restore-snapshot-request-snapshot-rows-inner.ts
-model/score-sheet-restore-snapshot-request-snapshot.ts
-model/score-sheet-restore-snapshot-request.ts
 model/score-sheet-set-cell-request.ts
 model/score-sheet-student-sheet200-response-columns-inner.ts
 model/score-sheet-student-sheet200-response-row.ts
