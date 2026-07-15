@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import { AppRoutes, MaintenanceGate } from "./app/routing";
 import { DevEnvironmentBadge } from "./app/DevEnvironmentBadge";
+import { AppErrorFallback } from "./app/AppErrorFallback";
 import { ErrorBoundary, setConfirmDialogDefaults } from "@tapizlabs/ui";
 import { LanguagePickerModal } from "./shared/components/ui/LanguagePickerModal";
 
@@ -13,7 +14,7 @@ export default function App() {
     cancelLabel: t("common.cancel"),
   });
   return (
-    <ErrorBoundary>
+    <ErrorBoundary fallback={<AppErrorFallback />}>
       <Suspense fallback={null}>
         <DevEnvironmentBadge />
         <LanguagePickerModal />

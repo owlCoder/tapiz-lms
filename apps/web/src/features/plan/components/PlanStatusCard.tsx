@@ -129,7 +129,9 @@ export function PlanStatusCard() {
             <ul className="flex flex-col gap-2">
               {features.map((f) => (
                 <li key={f} className="flex items-center gap-2 text-[12px] text-txt-2">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-tint-lavender"><CheckIcon color={accent} /></span>
+                  {/* Feature checks follow the active skin (tint chip already does); the
+                      hardcoded per-plan accent stays only on the plan badge identity. */}
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-tint-lavender"><CheckIcon color="var(--color-primary-300)" /></span>
                   {f}
                 </li>
               ))}
