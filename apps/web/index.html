@@ -39,6 +39,26 @@
         color: #f1f4f9;
       }
 
+      /* Skin-aware splash backgrounds — must mirror each skin's --color-ink-100
+         app canvas from @tapizlabs/ui theme.css, otherwise the pre-React frames
+         flash the default Ink brand before the bundle CSS (with the active
+         data-skin) loads. Keep in sync with theme.css when skins change. */
+      html.dark[data-skin="ocean"] { background: #0d111c; }
+      html.dark[data-skin="forest"] { background: #0d130e; }
+      html.dark[data-skin="rose"] { background: #180e14; }
+      html.dark[data-skin="graphite"] { background: #0e0e11; }
+      html.dark[data-skin="sand"] { background: #17120d; }
+      html.dark[data-skin="crimson"] { background: #190e0f; }
+      html.dark[data-skin="aurora"] { background: #0d1314; }
+
+      html:not(.dark)[data-skin="ocean"] { background: #f5f7fa; }
+      html:not(.dark)[data-skin="forest"] { background: #f5f8f5; }
+      html:not(.dark)[data-skin="rose"] { background: #f9f6f8; }
+      html:not(.dark)[data-skin="graphite"] { background: #f6f6f7; }
+      html:not(.dark)[data-skin="sand"] { background: #faf7f3; }
+      html:not(.dark)[data-skin="crimson"] { background: #f9f6f6; }
+      html:not(.dark)[data-skin="aurora"] { background: #f4f8f8; }
+
       body,
       #root {
         min-height: 100vh;

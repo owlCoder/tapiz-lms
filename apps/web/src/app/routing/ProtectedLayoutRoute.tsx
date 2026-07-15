@@ -3,6 +3,7 @@ import { ErrorBoundary } from "@tapizlabs/ui";
 import { useAuth } from "../../features/auth/hooks/useAuth";
 import type { UserRole } from "../../types/UserRole";
 import Layout from "../../shared/components/layout/UILayout";
+import { AppErrorFallback } from "../AppErrorFallback";
 
 interface Props {
   requiredRole: UserRole;
@@ -15,7 +16,7 @@ export function ProtectedLayoutRoute({ requiredRole }: Props) {
   if (user?.role !== requiredRole) return <Navigate to="/403" replace />;
 
   return (
-    <ErrorBoundary>
+    <ErrorBoundary fallback={<AppErrorFallback />}>
       <Layout wide>
         <Outlet />
       </Layout>
