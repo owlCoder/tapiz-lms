@@ -41,6 +41,7 @@ export const subjectFromTemplateResultSchema = z.object({
   clonedColumnCount: z.int(),
   columnCloneIncomplete: z.boolean(),
   copiedAssistantCount: z.int(),
+  copiedMaterialCount: z.int(),
 });
 
 /** Mirrors `Student` projection assembled by `SubjectEnrollmentRepository.findSubjectStudents`. */

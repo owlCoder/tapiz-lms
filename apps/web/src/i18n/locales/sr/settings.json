@@ -8,14 +8,16 @@
     "appearance": "Izgled",
     "language": "Jezik",
     "guide": "Vodič",
-    "about": "Info"
+    "about": "Info",
+    "accessibility": "Pristupačnost"
   },
   "sections": {
     "account": "Nalog",
     "appearance": "Izgled",
     "language": "Jezik",
     "guide": "Vodič",
-    "appInfo": "Informacije o aplikaciji"
+    "appInfo": "Informacije o aplikaciji",
+    "accessibility": "Pristupačnost"
   },
   "appearance": {
     "title": "Izgled",
@@ -130,5 +132,20 @@
       "noMatch": "Lozinke se ne poklapaju",
       "changeError": "Greška pri promeni lozinke"
     }
+  },
+  "accessibility": {
+    "fontTitle": "Veličina teksta",
+    "fontDesc": "Skalira ceo interfejs. Veće veličine poboljšavaju čitljivost.",
+    "font": {
+      "sm": "Mala",
+      "md": "Normalna",
+      "lg": "Velika",
+      "xl": "Najveća"
+    },
+    "readingTitle": "Čitanje i animacije",
+    "reduceMotion": "Smanji animacije",
+    "reduceMotionDesc": "Isključuje animacije i tranzicije u celoj aplikaciji.",
+    "underlineLinks": "Podvuci linkove",
+    "underlineLinksDesc": "Linkovi su uvek podvučeni, pa se razlikuju i bez boje."
   }
 }

@@ -25,6 +25,9 @@ export const PostsPage = lazyWithNs(() => import("../../pages/assistant/nastava/
 export const MaterialsPage = lazyWithNs(() => import("../../pages/assistant/nastava/MaterialsPage"), ["subjects"]);
 export const DocumentsPage = lazyWithNs(() => import("../../pages/assistant/nastava/DocumentsPage"), ["documents"]);
 export const OfficeHoursPage = lazyWithNs(() => import("../../pages/assistant/nastava/OfficeHoursPage"), ["subjects"]);
+export const ExamsPage = lazyWithNs(() => import("../../pages/assistant/nastava/ExamsPage"), ["subjects"]);
+export const TeamsPage = lazyWithNs(() => import("../../pages/assistant/nastava/TeamsPage"), ["subjects"]);
+export const SyllabusPage = lazyWithNs(() => import("../../pages/assistant/nastava/SyllabusPage"), ["subjects"]);
 export const KnowledgePage = lazyWithNs(() => import("../../pages/assistant/nastava/KnowledgePage"), ["knowledge"]);
 export const AttendancesPage = lazyWithNs(() => import("../../pages/assistant/evidencija/AttendancesPage"), ["attendance"]);
 export const AbsencesReportPage = lazyWithNs(() => import("../../pages/assistant/evidencija/AbsencesReportPage"), ["attendance", "analytics"]);

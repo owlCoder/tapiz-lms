@@ -16,6 +16,10 @@ export * from "./officeHours.schema";
 export * from "./activityLog.schema";
 export * from "./document.schema";
 
+export * from "./exam.schema";
+export * from "./team.schema";
+export * from "./syllabus.schema";
+
 export * from "./license.schema";
 export * from "./planDefinition.schema";
 export * from "./billing.schema";

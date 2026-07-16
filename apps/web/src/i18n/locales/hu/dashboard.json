@@ -48,7 +48,10 @@
       "about": "Az alkalmazásról",
       "officeHours": "Fogadóórák",
       "overview": "Tárgy áttekintés",
-      "forms": "Űrlapok"
+      "forms": "Űrlapok",
+      "exams": "Vizsgák",
+      "team": "Csapatom",
+      "syllabus": "Munkaterv"
     },
     "bento": {
       "status": "Állapot",

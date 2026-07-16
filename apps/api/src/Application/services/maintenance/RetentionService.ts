@@ -1,0 +1,110 @@
+import type { ILogger } from "../../../Domain/ports/ILogger";
+import type { IRetentionRepository } from "../../../Domain/repositories/maintenance/IRetentionRepository";
+import type { IRetentionService, RetentionRunReport } from "../../../Domain/services/maintenance/IRetentionService";
+
+/**
+ * Data-retention policy (documented in apps/api/RETENTION.md — keep both in sync):
+ * - attendances: rolled up into attendance_summaries per (student, subject), then raw
+ *   rows purged for academic years OLDER than current + previous (≈15-month grace).
+ * - notifications: purged after 12 months (reads cascade).
+ * - activity_logs: purged after 12 months.
+ * - audit_logs: purged after 24 months (admin/compliance value ages slower).
+ * - content_drafts: purged past their own expires_at (7-day TTL set on write).
+ * - Grades/scoresheets, knowledge results, forms, documents, materials: NEVER purged.
+ */
+const NOTIFICATION_RETENTION_MONTHS = 12;
+const ACTIVITY_LOG_RETENTION_MONTHS = 12;
+const AUDIT_LOG_RETENTION_MONTHS = 24;
+
+const BATCH_SIZE = 5000;
+// Stay well under Vercel's 60s maxDuration; an unfinished run reports done=false
+// and the external cron's next invocation continues where this one stopped.
+const TIME_BUDGET_MS = 40_000;
+
+/** Academic year label ("2025/2026") active on the given date; years start on Oct 1. */
+export function academicYearLabel(date: Date): string {
+  const start = date.getMonth() + 1 >= 10 ? date.getFullYear() : date.getFullYear() - 1;
+  return `${start}/${start + 1}`;
+}
+
+function previousAcademicYearLabel(current: string): string {
+  const start = parseInt(current.slice(0, 4), 10) - 1;
+  return `${start}/${start + 1}`;
+}
+
+function monthsAgo(now: Date, months: number): Date {
+  const d = new Date(now);
+  d.setMonth(d.getMonth() - months);
+  return d;
+}
+
+export class RetentionService implements IRetentionService {
+  constructor(
+    private readonly repo: IRetentionRepository,
+    private readonly logger: ILogger,
+  ) {}
+
+  async run(opts?: { dryRun?: boolean }): Promise<RetentionRunReport> {
+    const dryRun = opts?.dryRun ?? false;
+    const now = new Date();
+    const currentYear = academicYearLabel(now);
+    const previousYear = previousAcademicYearLabel(currentYear);
+    const cutoffs = {
+      notifications: monthsAgo(now, NOTIFICATION_RETENTION_MONTHS),
+      activityLogs: monthsAgo(now, ACTIVITY_LOG_RETENTION_MONTHS),
+      auditLogs: monthsAgo(now, AUDIT_LOG_RETENTION_MONTHS),
+    };
+
+    // Everything strictly older than the previous academic year is purgeable;
+    // the current and previous years always keep raw attendance rows.
+    const purgeableYears = await this.repo.listPurgeableAcademicYears(previousYear);
+
+    const report: RetentionRunReport = {
+      dryRun,
+      purgeableAcademicYears: purgeableYears,
+      keptAcademicYears: [currentYear, previousYear],
+      attendanceSummariesUpserted: 0,
+      attendancesDeleted: 0,
+      notificationsDeleted: 0,
+      activityLogsDeleted: 0,
+      auditLogsDeleted: 0,
+      draftsDeleted: 0,
+      done: true,
+    };
+
+    if (dryRun) {
+      const counts = await this.repo.countPurgeCandidates(purgeableYears, cutoffs);
+      report.attendancesDeleted = counts.attendances;
+      report.notificationsDeleted = counts.notifications;
+      report.activityLogsDeleted = counts.activityLogs;
+      report.auditLogsDeleted = counts.auditLogs;
+      report.draftsDeleted = counts.expiredDrafts;
+      return report;
+    }
+
+    // Aggregate BEFORE deleting — the upsert is idempotent, so a run that dies
+    // between the two steps just re-aggregates on the next invocation.
+    report.attendanceSummariesUpserted = await this.repo.upsertAttendanceSummaries(purgeableYears);
+
+    const deadline = Date.now() + TIME_BUDGET_MS;
+    const drain = async (step: () => Promise<number>, add: (n: number) => void): Promise<boolean> => {
+      for (;;) {
+        if (Date.now() >= deadline) return false;
+        const deleted = await step();
+        add(deleted);
+        if (deleted < BATCH_SIZE) return true;
+      }
+    };
+
+    const drained =
+      (await drain(() => this.repo.deleteAttendancesBatch(purgeableYears, BATCH_SIZE), (n) => { report.attendancesDeleted += n; }))
+      && (await drain(() => this.repo.deleteNotificationsBatch(cutoffs.notifications, BATCH_SIZE), (n) => { report.notificationsDeleted += n; }))
+      && (await drain(() => this.repo.deleteActivityLogsBatch(cutoffs.activityLogs, BATCH_SIZE), (n) => { report.activityLogsDeleted += n; }))
+      && (await drain(() => this.repo.deleteAuditLogsBatch(cutoffs.auditLogs, BATCH_SIZE), (n) => { report.auditLogsDeleted += n; }))
+      && (await drain(() => this.repo.deleteExpiredDraftsBatch(BATCH_SIZE), (n) => { report.draftsDeleted += n; }));
+
+    report.done = drained;
+    this.logger.info("Retention run finished", report);
+    return report;
+  }
+}

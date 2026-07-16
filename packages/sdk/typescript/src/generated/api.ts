@@ -24,6 +24,7 @@ export * from './api/auth-api';
 export * from './api/billing-api';
 export * from './api/documents-api';
 export * from './api/drafts-api';
+export * from './api/exams-api';
 export * from './api/faculty-manager-api';
 export * from './api/forms-api';
 export * from './api/institutions-api';
@@ -45,6 +46,8 @@ export * from './api/session-api';
 export * from './api/storage-settings-api';
 export * from './api/students-api';
 export * from './api/subjects-api';
+export * from './api/syllabus-api';
 export * from './api/system-api';
+export * from './api/teams-api';
 export * from './api/todos-api';
 

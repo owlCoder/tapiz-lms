@@ -3,7 +3,7 @@ import { InfoBanner } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@tapizlabs/ui";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
-import { AssistantMaterialList } from "../../../features/materials/components";
+import { AssistantMaterialList, DownloadArchiveButton } from "../../../features/materials/components";
 import { SkeletonMaterialList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { SkeletonPageHeader } from "@tapizlabs/ui";
 import { Skeleton } from "@tapizlabs/ui";
@@ -53,6 +53,11 @@ export default function MaterialsPage() {
         ) : <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} />}
 
         {/* Material list */}
+        {!isLoading && selected && (
+          <div className="flex justify-end">
+            <DownloadArchiveButton subjectId={selected.id} />
+          </div>
+        )}
         {isLoading ? <SkeletonMaterialList /> : selected && <AssistantMaterialList subjectId={selected.id} />}
       </div>
       </PlanGate>

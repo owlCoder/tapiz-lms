@@ -22,8 +22,8 @@ export function TableInsertPicker({ anchor, onPick, onClose }: Props) {
 
   return createPortal(
     <div
-      className="fixed z-50 p-2 rounded shadow-lg"
-      style={{ top: anchor.top, left: anchor.left, background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
+      className="fixed z-50 rounded-md border border-border-hi bg-ink-300 p-2 shadow-lg"
+      style={{ top: anchor.top, left: anchor.left }}
       onMouseLeave={onClose}
     >
       <div className="grid gap-0.5" style={{ gridTemplateColumns: `repeat(${MAX}, 16px)` }}>
@@ -37,16 +37,12 @@ export function TableInsertPicker({ anchor, onPick, onClose }: Props) {
               type="button"
               onMouseEnter={() => setHover({ r, c })}
               onClick={() => onPick(hover.r, hover.c)}
-              className="w-4 h-4 rounded-sm"
-              style={{
-                background: active ? "var(--color-primary-300)" : "var(--color-ink-100)",
-                border: "1px solid var(--color-border-hi)",
-              }}
+              className={`h-4 w-4 rounded-sm border border-border-hi ${active ? "bg-primary-300" : "bg-ink-100"}`}
             />
           );
         })}
       </div>
-      <p className="mt-1.5 text-xs text-center" style={{ color: "var(--color-txt-3)" }}>
+      <p className="mt-1.5 text-center text-xs text-txt-3">
         {t("editor.tableSize", { rows: hover.r, cols: hover.c })}
       </p>
     </div>,

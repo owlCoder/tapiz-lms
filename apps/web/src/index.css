@@ -386,3 +386,23 @@ html {
   font-weight: 500;
   color: var(--color-txt-2);
 }
+
+/* ── Accessibility preferences (Settings → Accessibility) ─────────────────────
+   Applied to <html> by shared/hooks/useAccessibility.ts. Font scale changes the
+   root font-size, which scales every rem-based (Tailwind) size in the app. */
+html[data-a11y-font="sm"] { font-size: 14px; }
+html[data-a11y-font="lg"] { font-size: 17.5px; }
+html[data-a11y-font="xl"] { font-size: 19px; }
+
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.a11y-underline-links a {
+  text-decoration: underline;
+}

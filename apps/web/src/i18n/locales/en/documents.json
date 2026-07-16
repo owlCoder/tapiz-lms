@@ -136,7 +136,8 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "zoomReset": "Reset zoom",
-    "pageOfShort": "{{n}} / {{total}}"
+    "pageOfShort": "{{n}} / {{total}}",
+    "placeholder": "Start typing your document…"
   },
   "pdf": {
     "config": "Settings",

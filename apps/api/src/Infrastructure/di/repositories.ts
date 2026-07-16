@@ -65,8 +65,11 @@ import { AuditRepository } from "../repositories/audit/AuditRepository";
 import { LicenseRepository } from "../repositories/license/LicenseRepository";
 import { PlanDefinitionRepository } from "../repositories/plan/PlanDefinitionRepository";
 import { InvoiceRepository } from "../repositories/billing/InvoiceRepository";
+import { RetentionRepository } from "../repositories/maintenance/RetentionRepository";
+import type { IRetentionRepository } from "../../Domain/repositories/maintenance/IRetentionRepository";
+import { buildPlanningRepositories, type PlanningRepositories } from "./repositories/buildPlanningRepositories";
 
-export interface AppRepositories {
+export interface AppRepositories extends PlanningRepositories {
   attendanceQueryRepo:    AttendanceQueryService;
   assistantRepo:          AssistantRepository;
   notificationRepo:       NotificationBaseRepository;
@@ -122,6 +125,7 @@ export interface AppRepositories {
   licenseRepo:            LicenseRepository;
   planDefinitionRepo:     PlanDefinitionRepository;
   invoiceRepo:            InvoiceRepository;
+  retentionRepo:          IRetentionRepository;
 }
 
 export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): AppRepositories {
@@ -136,8 +140,10 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildInstitutionRepositories(repoDb, logger),
     ...buildContentRepositories(repoDb, logger),
     ...buildDocumentRepositories(repoDb),
+    ...buildPlanningRepositories(repoDb),
     licenseRepo: new LicenseRepository(repoDb("LicenseRepository"), logger),
     planDefinitionRepo: new PlanDefinitionRepository(repoDb("PlanDefinitionRepository"), logger),
     invoiceRepo: new InvoiceRepository(repoDb("InvoiceRepository"), logger),
+    retentionRepo: new RetentionRepository(repoDb("RetentionRepository")),
   };
 }

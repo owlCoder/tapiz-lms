@@ -136,7 +136,8 @@
     "zoomIn": "Увећај",
     "zoomOut": "Умањи",
     "zoomReset": "Врати увећање",
-    "pageOfShort": "{{n}} / {{total}}"
+    "pageOfShort": "{{n}} / {{total}}",
+    "placeholder": "Почните да куцате…"
   },
   "pdf": {
     "config": "Подешавања",

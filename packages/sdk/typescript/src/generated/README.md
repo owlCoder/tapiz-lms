@@ -161,6 +161,14 @@ Class | Method | HTTP request | Description
 *DraftsApi* | [**draftGet**](docs/DraftsApi.md#draftget) | **GET** /drafts/{entityType} | 
 *DraftsApi* | [**draftList**](docs/DraftsApi.md#draftlist) | **GET** /drafts | 
 *DraftsApi* | [**draftSave**](docs/DraftsApi.md#draftsave) | **PUT** /drafts | 
+*ExamsApi* | [**examMyTerms**](docs/ExamsApi.md#exammyterms) | **GET** /exams/my | 
+*ExamsApi* | [**examRegister**](docs/ExamsApi.md#examregister) | **POST** /exams/terms/{id}/register | 
+*ExamsApi* | [**examRegistrationList**](docs/ExamsApi.md#examregistrationlist) | **GET** /exams/terms/{id}/registrations | 
+*ExamsApi* | [**examTermCreate**](docs/ExamsApi.md#examtermcreate) | **POST** /exams/subjects/{subjectId}/terms | 
+*ExamsApi* | [**examTermDelete**](docs/ExamsApi.md#examtermdelete) | **DELETE** /exams/terms/{id} | 
+*ExamsApi* | [**examTermList**](docs/ExamsApi.md#examtermlist) | **GET** /exams/subjects/{subjectId}/terms | 
+*ExamsApi* | [**examTermUpdate**](docs/ExamsApi.md#examtermupdate) | **PATCH** /exams/terms/{id} | 
+*ExamsApi* | [**examUnregister**](docs/ExamsApi.md#examunregister) | **DELETE** /exams/terms/{id}/register | 
 *FacultyManagerApi* | [**fmActivateAssistant**](docs/FacultyManagerApi.md#fmactivateassistant) | **PATCH** /faculty-manager/assistants/{id}/activate | 
 *FacultyManagerApi* | [**fmActivateStudent**](docs/FacultyManagerApi.md#fmactivatestudent) | **PATCH** /faculty-manager/students/{id}/activate | 
 *FacultyManagerApi* | [**fmApproveStudent**](docs/FacultyManagerApi.md#fmapprovestudent) | **PATCH** /faculty-manager/students/{id}/approve | 
@@ -296,6 +304,7 @@ Class | Method | HTTP request | Description
 *MaterialsApi* | [**materialCreatePublicToken**](docs/MaterialsApi.md#materialcreatepublictoken) | **POST** /materials/{id}/public-token | 
 *MaterialsApi* | [**materialDelete**](docs/MaterialsApi.md#materialdelete) | **DELETE** /materials/{id} | 
 *MaterialsApi* | [**materialDeleteAttachment**](docs/MaterialsApi.md#materialdeleteattachment) | **DELETE** /materials/{id}/attachments/{attachmentId} | 
+*MaterialsApi* | [**materialDownloadArchive**](docs/MaterialsApi.md#materialdownloadarchive) | **GET** /materials/subject/{subjectId}/archive | 
 *MaterialsApi* | [**materialGetAttachmentDownloadUrl**](docs/MaterialsApi.md#materialgetattachmentdownloadurl) | **GET** /materials/attachments/{attachmentId}/download | 
 *MaterialsApi* | [**materialGetById**](docs/MaterialsApi.md#materialgetbyid) | **GET** /materials/{id} | 
 *MaterialsApi* | [**materialGetBySubject**](docs/MaterialsApi.md#materialgetbysubject) | **GET** /materials/subject/{subjectId} | 
@@ -409,11 +418,23 @@ Class | Method | HTTP request | Description
 *SubjectsApi* | [**subjectSelfUnenroll**](docs/SubjectsApi.md#subjectselfunenroll) | **DELETE** /subjects/{id}/self-enroll | 
 *SubjectsApi* | [**subjectUnenrollStudent**](docs/SubjectsApi.md#subjectunenrollstudent) | **DELETE** /subjects/{id}/enroll/{studentId} | 
 *SubjectsApi* | [**subjectUpdate**](docs/SubjectsApi.md#subjectupdate) | **PATCH** /subjects/{id} | 
+*SyllabusApi* | [**syllabusCreate**](docs/SyllabusApi.md#syllabuscreate) | **POST** /syllabus/subjects/{subjectId} | 
+*SyllabusApi* | [**syllabusDelete**](docs/SyllabusApi.md#syllabusdelete) | **DELETE** /syllabus/{id} | 
+*SyllabusApi* | [**syllabusList**](docs/SyllabusApi.md#syllabuslist) | **GET** /syllabus/subjects/{subjectId} | 
+*SyllabusApi* | [**syllabusUpdate**](docs/SyllabusApi.md#syllabusupdate) | **PATCH** /syllabus/{id} | 
 *SystemApi* | [**healthLive**](docs/SystemApi.md#healthlive) | **GET** /health/live | 
 *SystemApi* | [**healthReady**](docs/SystemApi.md#healthready) | **GET** /health/ready | 
 *SystemApi* | [**maintenanceStart**](docs/SystemApi.md#maintenancestart) | **POST** /maintenance/start | 
 *SystemApi* | [**maintenanceStatus**](docs/SystemApi.md#maintenancestatus) | **GET** /maintenance/status | 
 *SystemApi* | [**maintenanceStop**](docs/SystemApi.md#maintenancestop) | **POST** /maintenance/stop | 
+*TeamsApi* | [**teamAddMember**](docs/TeamsApi.md#teamaddmember) | **POST** /teams/{teamId}/members | 
+*TeamsApi* | [**teamCreate**](docs/TeamsApi.md#teamcreate) | **POST** /teams/subjects/{subjectId} | 
+*TeamsApi* | [**teamDelete**](docs/TeamsApi.md#teamdelete) | **DELETE** /teams/{teamId} | 
+*TeamsApi* | [**teamList**](docs/TeamsApi.md#teamlist) | **GET** /teams/subjects/{subjectId} | 
+*TeamsApi* | [**teamMyTeam**](docs/TeamsApi.md#teammyteam) | **GET** /teams/subjects/{subjectId}/my | 
+*TeamsApi* | [**teamRandomize**](docs/TeamsApi.md#teamrandomize) | **POST** /teams/subjects/{subjectId}/randomize | 
+*TeamsApi* | [**teamRemoveMember**](docs/TeamsApi.md#teamremovemember) | **DELETE** /teams/{teamId}/members/{studentId} | 
+*TeamsApi* | [**teamRename**](docs/TeamsApi.md#teamrename) | **PATCH** /teams/{teamId} | 
 *TodosApi* | [**todoCreate**](docs/TodosApi.md#todocreate) | **POST** /todos | 
 *TodosApi* | [**todoDelete**](docs/TodosApi.md#tododelete) | **DELETE** /todos/{id} | 
 *TodosApi* | [**todoList**](docs/TodosApi.md#todolist) | **GET** /todos | 
@@ -551,6 +572,11 @@ Class | Method | HTTP request | Description
  - [DraftGet200Response](docs/DraftGet200Response.md)
  - [DraftList200ResponseInner](docs/DraftList200ResponseInner.md)
  - [DraftSaveRequest](docs/DraftSaveRequest.md)
+ - [ExamMyTerms200ResponseInner](docs/ExamMyTerms200ResponseInner.md)
+ - [ExamRegistrationList200ResponseInner](docs/ExamRegistrationList200ResponseInner.md)
+ - [ExamTermCreateRequest](docs/ExamTermCreateRequest.md)
+ - [ExamTermList200ResponseInner](docs/ExamTermList200ResponseInner.md)
+ - [ExamTermUpdateRequest](docs/ExamTermUpdateRequest.md)
  - [FmAssignAssistantToChairRequest](docs/FmAssignAssistantToChairRequest.md)
  - [FmCreateAssistant201Response](docs/FmCreateAssistant201Response.md)
  - [FmCreateAssistantRequest](docs/FmCreateAssistantRequest.md)
@@ -793,6 +819,14 @@ Class | Method | HTTP request | Description
  - [SubjectGetStudentsPaged200Response](docs/SubjectGetStudentsPaged200Response.md)
  - [SubjectReorderRequest](docs/SubjectReorderRequest.md)
  - [SubjectUpdateRequest](docs/SubjectUpdateRequest.md)
+ - [SyllabusCreateRequest](docs/SyllabusCreateRequest.md)
+ - [SyllabusList200ResponseInner](docs/SyllabusList200ResponseInner.md)
+ - [SyllabusUpdateRequest](docs/SyllabusUpdateRequest.md)
+ - [TeamAddMemberRequest](docs/TeamAddMemberRequest.md)
+ - [TeamList200ResponseInner](docs/TeamList200ResponseInner.md)
+ - [TeamList200ResponseInnerMembersInner](docs/TeamList200ResponseInnerMembersInner.md)
+ - [TeamMyTeam200Response](docs/TeamMyTeam200Response.md)
+ - [TeamRandomizeRequest](docs/TeamRandomizeRequest.md)
  - [TodoCreateRequest](docs/TodoCreateRequest.md)
  - [TodoList200ResponseInner](docs/TodoList200ResponseInner.md)
  - [TodoUpdateRequest](docs/TodoUpdateRequest.md)

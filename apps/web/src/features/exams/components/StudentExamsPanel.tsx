@@ -1,0 +1,133 @@
+import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { StudentExamTerm } from "@tapizlabs/sdk/exams";
+import { Button, ConfirmDialog, EmptyState, Skeleton } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
+import { useToast } from "../../../shared/hooks/useToast";
+import { useApiError } from "../../../shared/hooks/useApiError";
+import { formatDateTime } from "../../../utils/date";
+import { useMyExamTerms, useRegisterExam, useUnregisterExam } from "../hooks/useExams";
+
+interface StudentExamsPanelProps {
+  /** When set, only terms of this subject are shown (dashboard per-subject tab). */
+  subjectId?: number;
+}
+
+export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
+  const { t } = useTranslation("subjects");
+  const { showToast } = useToast();
+  const { resolveApiError } = useApiError();
+
+  const { data: allTerms = [], isLoading } = useMyExamTerms();
+  const { mutate: register, isPending: registering } = useRegisterExam();
+  const { mutate: unregister, isPending: unregistering } = useUnregisterExam();
+  const [confirmUnregister, setConfirmUnregister] = useState<StudentExamTerm | null>(null);
+
+  const terms = useMemo(
+    () => (subjectId ? allTerms.filter((term) => term.subjectId === subjectId) : allTerms),
+    [allTerms, subjectId],
+  );
+
+  const handleRegister = (term: StudentExamTerm) => {
+    register(term.id, {
+      onSuccess: () => showToast(t("exams.student.registerSuccess"), true),
+      onError: (err) => showToast(resolveApiError(err, t("exams.student.registerError")), false),
+    });
+  };
+
+  const handleUnregisterConfirm = () => {
+    if (!confirmUnregister) return;
+    unregister(confirmUnregister.id, {
+      onSuccess: () => {
+        showToast(t("exams.student.unregisterSuccess"), true);
+        setConfirmUnregister(null);
+      },
+      onError: (err) => {
+        showToast(resolveApiError(err, t("exams.student.unregisterError")), false);
+        setConfirmUnregister(null);
+      },
+    });
+  };
+
+  if (isLoading) {
+    return (
+      <div className="space-y-3">
+        {Array.from({ length: 2 }).map((_, i) => <Skeleton key={i} className="h-20 w-full" />)}
+      </div>
+    );
+  }
+
+  if (terms.length === 0) {
+    return <EmptyState icon={<Icon.Calendar size={22} />} message={t("exams.student.empty")} />;
+  }
+
+  return (
+    <div className="space-y-3">
+      {terms.map((term) => {
+        const deadline = term.registrationDeadline ?? term.examAt;
+        const registrationOpen = new Date(deadline) > new Date();
+        const isFull = term.maxSeats != null && term.registeredCount >= term.maxSeats && !term.isRegistered;
+
+        return (
+          <div key={term.id} className="rounded-lg border border-border-hi bg-ink-300 px-4 py-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-ink-400 text-primary-300">
+                <Icon.Calendar size={17} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-semibold text-txt-1">
+                  {term.name}
+                  {!subjectId && <span className="font-normal text-txt-3"> · {term.subjectName}</span>}
+                </p>
+                <p className="text-xs text-txt-3">
+                  {formatDateTime(term.examAt)}
+                  {term.location ? ` · ${term.location}` : ""}
+                </p>
+                <p className="text-xs text-txt-4">
+                  {t("exams.card.deadline")}: {formatDateTime(deadline)}
+                  {term.maxSeats != null && ` · ${t("exams.card.registered", { count: term.registeredCount })} / ${term.maxSeats}`}
+                </p>
+              </div>
+              <div className="shrink-0">
+                {term.isRegistered ? (
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-sm bg-ink-400 px-2 py-0.5 text-xs font-semibold text-primary-300">
+                      <Icon.Check size={12} /> {t("exams.student.registered")}
+                    </span>
+                    {registrationOpen && (
+                      <Button variant="secondary" size="sm" icon={<Icon.X size={13} />} loading={unregistering} onClick={() => setConfirmUnregister(term)}>
+                        {t("exams.student.unregister")}
+                      </Button>
+                    )}
+                  </div>
+                ) : registrationOpen ? (
+                  <Button variant="primary" size="sm" icon={!isFull ? <Icon.Check size={13} /> : undefined} loading={registering} disabled={isFull} onClick={() => handleRegister(term)}>
+                    {isFull ? t("exams.student.full") : t("exams.student.register")}
+                  </Button>
+                ) : (
+                  <span className="rounded-sm bg-ink-400 px-2 py-0.5 text-xs font-semibold text-txt-4">
+                    {t("exams.card.closed")}
+                  </span>
+                )}
+              </div>
+            </div>
+            {term.notes && <p className="mt-2 text-xs text-txt-3">{term.notes}</p>}
+          </div>
+        );
+      })}
+
+      {confirmUnregister && (
+        <ConfirmDialog
+          title={t("exams.student.unregisterTitle")}
+          description={t("exams.student.unregisterDesc", { name: confirmUnregister.name })}
+          confirmLabel={t("exams.student.unregister")}
+          danger
+          icon={<Icon.X size={16} />}
+          loading={unregistering}
+          onConfirm={handleUnregisterConfirm}
+          onCancel={() => setConfirmUnregister(null)}
+        />
+      )}
+    </div>
+  );
+}

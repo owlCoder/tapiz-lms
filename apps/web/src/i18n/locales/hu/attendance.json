@@ -4,7 +4,8 @@
     "subtitle": "{{count}} rögzített jelenlét",
     "info": "Az összes rögzített jelenlét a kiválasztott tárgyhoz.",
     "empty": "Nincs rögzített jelenlét.",
-    "selectSubject": "Válasszon tárgyat"
+    "selectSubject": "Válasszon tárgyat",
+    "retentionNotice": "Az alkalmankénti jelenléti bejegyzések a jelenlegi és az előző tanévre őrződnek meg; a régebbi évek csak tantárgyankénti összesítésként maradnak meg."
   },
   "toasts": {
     "added": "Jelenlét hozzáadva",

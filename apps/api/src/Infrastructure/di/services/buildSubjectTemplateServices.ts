@@ -1,6 +1,7 @@
 import { SubjectTemplateService } from "../../../Application/services/subject/SubjectTemplateService";
 import type { ISubjectService } from "../../../Domain/services/subject/ISubjectService";
 import type { IScoreSheetService } from "../../../Domain/services/scoresheet/IScoreSheetService";
+import type { IMaterialService } from "../../../Domain/services/material/IMaterialService";
 import type { AppServices } from "../services";
 
 /**
@@ -13,8 +14,9 @@ import type { AppServices } from "../services";
 export function buildSubjectTemplateServices(
   subjectService: ISubjectService,
   scoreSheetService: IScoreSheetService,
+  materialService: IMaterialService,
 ): Pick<AppServices, "subjectTemplateService"> {
   return {
-    subjectTemplateService: new SubjectTemplateService(subjectService, scoreSheetService),
+    subjectTemplateService: new SubjectTemplateService(subjectService, scoreSheetService, materialService),
   };
 }

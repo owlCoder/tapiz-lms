@@ -48,7 +48,10 @@
       "about": "O aplikaciji",
       "officeHours": "Konsultacije",
       "overview": "Pregled predmeta",
-      "forms": "Forme"
+      "forms": "Forme",
+      "exams": "Ispiti",
+      "team": "Moj tim",
+      "syllabus": "Plan rada"
     },
     "bento": {
       "status": "Status",

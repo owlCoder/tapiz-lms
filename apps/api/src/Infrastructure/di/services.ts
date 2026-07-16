@@ -25,8 +25,11 @@ import type { IPracticalActivityService } from "../../Domain/services/knowledge/
 import type { IQuizService }             from "../../Domain/services/knowledge/IQuizService";
 import type { ISubmissionGradingService } from "../../Domain/services/knowledge/ISubmissionGradingService";
 import type { IMaintenanceService }      from "../../Domain/services/maintenance/IMaintenanceService";
+import type { IRetentionService }        from "../../Domain/services/maintenance/IRetentionService";
+import { RetentionService }              from "../../Application/services/maintenance/RetentionService";
 import type { IMaterialPublicTokenService } from "../../Domain/services/material/IMaterialPublicTokenService";
 import type { IMaterialService }         from "../../Domain/services/material/IMaterialService";
+import type { IMaterialArchiveService }  from "../../Domain/services/material/IMaterialArchiveService";
 import type { INewsService }             from "../../Domain/services/news/INewsService";
 import type { INotificationBaseService } from "../../Domain/services/notification/INotificationBaseService";
 import type { IPostService }             from "../../Domain/services/post/IPostService";
@@ -61,8 +64,9 @@ import type { IInvoiceService } from "../../Domain/services/billing/IInvoiceServ
 import { buildBillingServices } from "./services/buildBillingServices";
 import type { IMailboxServiceClient } from "../../Domain/ports/IMailboxServiceClient";
 import { HttpMailboxServiceClient } from "../mailbox/HttpMailboxServiceClient";
+import { buildPlanningServices, type PlanningServices } from "./services/buildPlanningServices";
 
-export interface AppServices {
+export interface AppServices extends PlanningServices {
   logger:                  ILogger;
   authService:             IAuthService;
   todoService:             ITodoService;
@@ -80,6 +84,7 @@ export interface AppServices {
   bulkGradeImportService:  IBulkGradeImportService;
   postService:             IPostService;
   materialService:         IMaterialService;
+  materialArchiveService:  IMaterialArchiveService;
   materialPublicTokenService: IMaterialPublicTokenService;
   quizService:             IQuizService;
   bankService:             IQuestionBankService;
@@ -89,6 +94,7 @@ export interface AppServices {
   reportService:           IReportBaseService;
   sheetVersionService:     IScoresheetVersionService;
   maintenanceService:      IMaintenanceService;
+  retentionService:        IRetentionService;
   institutionService:      IInstitutionService;
   adminService:            IAdminService;
   fmService:               IFacultyManagerService;
@@ -125,8 +131,8 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const scopeResolver = new SubjectScopeResolver(db);
   const subject = buildSubjectServices(r, planDefinitionService, scopeResolver, logger);
   const academic = buildAcademicServices(r, logger, emailService);
-  const { subjectTemplateService } = buildSubjectTemplateServices(subject.subjectService, academic.scoreSheetService);
   const content = buildContentServices(r, logger, storageService, scopeResolver);
+  const { subjectTemplateService } = buildSubjectTemplateServices(subject.subjectService, academic.scoreSheetService, content.materialService);
   const knowledge = buildKnowledgeServices(r, logger, storageService, content.activityLogService, scopeResolver);
   const admin = buildAdminServices(r, logger);
   const documents = buildDocumentServices(r);
@@ -148,6 +154,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   );
   const billing = buildBillingServices(r, logger, licenseService, content.auditService);
   const storageSettingsService = new StorageSettingsService(r.facultyRepo, r.universityRepo, storageAdminClient, logger);
+  const retentionService = new RetentionService(r.retentionRepo, logger);
 
   return {
     logger,
@@ -164,5 +171,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...billing,
     mailboxClient,
     storageSettingsService,
+    retentionService,
+    ...buildPlanningServices(r),
   };
 }

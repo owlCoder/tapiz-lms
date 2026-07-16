@@ -286,10 +286,34 @@ export const materialRevokePublicTokenContract = defineContract({
   },
 });
 
+/**
+ * Streams a ZIP of every (student-visible, for students) material attachment of the subject.
+ * Bytes go through this server (storage → zip in memory → response), hence `binary`.
+ */
+export const materialDownloadArchiveContract = defineContract({
+  operationId: "materialDownloadArchive",
+  tags: ["materials"],
+  method: "get",
+  path: "/subject/:subjectId/archive",
+  security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: subjectIdParamSchema },
+  responses: {
+    200: { binary: true, contentType: "application/zip" },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const materialContractManifest = defineContractRouter({
   prefix: "/materials",
   routes: [
     materialGetBySubjectGroupedContract,
+    materialDownloadArchiveContract,
     materialGetBySubjectContract,
     materialGetAttachmentDownloadUrlContract,
     materialGetByIdContract,

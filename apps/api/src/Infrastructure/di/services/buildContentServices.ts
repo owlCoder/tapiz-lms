@@ -6,6 +6,7 @@ import { MaterialBaseService } from "../../../Application/services/material/Mate
 import { MaterialAttachmentService } from "../../../Application/services/material/MaterialAttachmentService";
 import { MaterialPublicTokenService } from "../../../Application/services/material/MaterialPublicTokenService";
 import { MaterialService } from "../../../Application/services/material/MaterialService";
+import { MaterialArchiveService } from "../../../Application/services/material/MaterialArchiveService";
 import { ActivityLogService } from "../../../Application/services/activityLog/ActivityLogService";
 import { TodoService } from "../../../Application/services/todo/TodoService";
 import { NewsService } from "../../../Application/services/news/NewsService";
@@ -29,6 +30,7 @@ export function buildContentServices(
   | "notificationService"
   | "postService"
   | "materialService"
+  | "materialArchiveService"
   | "materialPublicTokenService"
   | "todoService"
   | "newsService"
@@ -52,6 +54,14 @@ export function buildContentServices(
     notificationService,
     activityLogService,
   );
+  const materialArchiveService = new MaterialArchiveService(
+    r.materialRepo,
+    r.subjectAssistantRepo,
+    r.enrollmentChecker,
+    storageService,
+    scopeResolver,
+    logger,
+  );
   const materialPublicTokenService = new MaterialPublicTokenService(
     r.materialRepo,
     r.materialAttachmentRepo,
@@ -71,6 +81,7 @@ export function buildContentServices(
     notificationService,
     postService,
     materialService,
+    materialArchiveService,
     materialPublicTokenService,
     todoService,
     newsService,

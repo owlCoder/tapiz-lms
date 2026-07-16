@@ -23,6 +23,7 @@ import { createSubjectRouter }        from "../../Presentation/routes/subject/su
 import { createSheetVersionRouter }   from "../../Presentation/routes/scoresheet/scoresheetVersionRoutes";
 import { createHealthRouter }         from "../../Presentation/routes/system/healthRoutes";
 import { createMaintenanceRouter }    from "../../Presentation/routes/system/maintenanceRoutes";
+import { createRetentionRouter }      from "../../Presentation/routes/system/retentionRoutes";
 import { createKnowledgeRouter }      from "../../Presentation/routes/knowledge/knowledgeRoutes";
 import { createInstitutionRouter }    from "../../Presentation/routes/institution/institutionRoutes";
 import { createAdminRouter }          from "../../Presentation/routes/admin/adminRoutes";
@@ -43,6 +44,9 @@ import { createLicenseRouter }       from "../../Presentation/routes/license/lic
 import { createBillingRouter }        from "../../Presentation/routes/billing/billingRoutes";
 import { createMailboxRouter }        from "../../Presentation/routes/mailbox/mailboxRoutes";
 import { createStorageSettingsRouter } from "../../Presentation/routes/storageSettings/storageSettingsRoutes";
+import { createExamRouter }            from "../../Presentation/routes/exam/examRoutes";
+import { createTeamRouter }            from "../../Presentation/routes/team/teamRoutes";
+import { createSyllabusRouter }        from "../../Presentation/routes/syllabus/syllabusRoutes";
 
 import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
 
@@ -68,6 +72,7 @@ export interface AppRouters {
   versionHistory: Hono;
   health:         Hono;
   maintenance:    Hono;
+  retention:      Hono;
   knowledge:      Hono;
   institution:    Hono;
   admin:          Hono;
@@ -88,6 +93,9 @@ export interface AppRouters {
   billing:         Hono;
   mailbox:         Hono;
   storageSettings: Hono;
+  exams:           Hono;
+  teams:           Hono;
+  syllabus:        Hono;
 }
 
 export function buildContainer(db: Db): AppContainer {
@@ -109,7 +117,7 @@ export function buildContainer(db: Db): AppContainer {
     attendance:      createAttendanceRouter(services.attendanceService),
     assistant:      createAssistantRouter(services.assistantService),
     form:           createFormRouter(services.formService, services.formStudentService),
-    material:       createMaterialRouter(services.materialService, services.materialPublicTokenService),
+    material:       createMaterialRouter(services.materialService, services.materialPublicTokenService, services.materialArchiveService),
     publicMaterial: createPublicMaterialRouter(services.materialPublicTokenService),
     notification:   createNotificationRouter(services.notificationService),
     post:           createPostRouter(services.postService),
@@ -121,6 +129,7 @@ export function buildContainer(db: Db): AppContainer {
     versionHistory: createSheetVersionRouter(services.sheetVersionService),
     health:         createHealthRouter(services.logger),
     maintenance:    createMaintenanceRouter(services.maintenanceService),
+    retention:      createRetentionRouter(services.retentionService),
     knowledge:      createKnowledgeRouter(services.quizService, services.bankService, services.practicalService, services.submissionService, services.questionTagService),
     institution:    createInstitutionRouter(services.institutionService, repos.studyProgramRepo, services.auditService),
     admin:          createAdminRouter(services.adminService, services.institutionService, services.auditService),
@@ -141,6 +150,9 @@ export function buildContainer(db: Db): AppContainer {
     billing:         createBillingRouter(services.invoiceService),
     mailbox:         createMailboxRouter(services.mailboxClient),
     storageSettings: createStorageSettingsRouter(services.storageSettingsService),
+    exams:           createExamRouter(services.examService),
+    teams:           createTeamRouter(services.teamService),
+    syllabus:        createSyllabusRouter(services.syllabusService),
   };
   return { routers, planDefinitionService: services.planDefinitionService };
 }

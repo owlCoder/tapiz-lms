@@ -19,9 +19,8 @@ CREATE TABLE universities (
   license_id               INTEGER,
   is_active                BOOLEAN                  DEFAULT TRUE,
   created_at               TIMESTAMPTZ              DEFAULT NOW(),
-  -- Opt-in BYOS (Bring Your Own Storage, institution plan only) — see 05_byos_storage.sql
-  -- for the ALTER TABLE form applied to pre-existing databases; included directly here
-  -- so a from-scratch setup doesn't need to run 05 separately.
+  -- Opt-in BYOS (Bring Your Own Storage, institution plan only) — status mirror
+  -- of the storage service's provider_scope_bindings (HttpStorageAdminClient.ts).
   byos_storage_enabled     BOOLEAN                  DEFAULT FALSE,
   byos_storage_provider_id TEXT
 );
@@ -796,7 +795,61 @@ CREATE TABLE plan_definitions (
   updated_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
 
--- ── migrations ────────────────────────────────────────────────
--- Run once against existing databases that predate the CREATE above.
-ALTER TABLE documents
-  ADD COLUMN IF NOT EXISTS page_config JSONB NOT NULL DEFAULT '{}'::jsonb;
+-- ── exam registration ────────────────────────────────────────
+CREATE TABLE exam_terms (
+  id                    SERIAL       PRIMARY KEY,
+  subject_id            INTEGER      NOT NULL REFERENCES subjects(id)   ON DELETE CASCADE,
+  name                  VARCHAR(200) NOT NULL,
+  exam_at               TIMESTAMPTZ  NOT NULL,
+  location              VARCHAR(200) NOT NULL DEFAULT '',
+  registration_deadline TIMESTAMPTZ,
+  max_seats             INTEGER,
+  notes                 TEXT         NOT NULL DEFAULT '',
+  created_by            INTEGER      NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  created_at            TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+CREATE INDEX idx_exam_terms_subject ON exam_terms (subject_id, exam_at);
+
+CREATE TABLE exam_registrations (
+  id            SERIAL      PRIMARY KEY,
+  exam_term_id  INTEGER     NOT NULL REFERENCES exam_terms(id) ON DELETE CASCADE,
+  student_id    INTEGER     NOT NULL REFERENCES students(id)   ON DELETE CASCADE,
+  registered_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE UNIQUE INDEX uq_exam_registrations_term_student ON exam_registrations (exam_term_id, student_id);
+CREATE INDEX idx_exam_registrations_student ON exam_registrations (student_id);
+
+-- ── team projects ─────────────────────────────────────────────
+CREATE TABLE project_teams (
+  id         SERIAL       PRIMARY KEY,
+  subject_id INTEGER      NOT NULL REFERENCES subjects(id) ON DELETE CASCADE,
+  name       VARCHAR(100) NOT NULL,
+  created_at TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+CREATE INDEX idx_project_teams_subject ON project_teams (subject_id);
+
+CREATE TABLE project_team_members (
+  id         SERIAL      PRIMARY KEY,
+  team_id    INTEGER     NOT NULL REFERENCES project_teams(id) ON DELETE CASCADE,
+  -- Denormalized subject_id so "one team per student per subject" is a DB constraint.
+  subject_id INTEGER     NOT NULL REFERENCES subjects(id)      ON DELETE CASCADE,
+  student_id INTEGER     NOT NULL REFERENCES students(id)      ON DELETE CASCADE,
+  joined_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE UNIQUE INDEX uq_project_team_members_subject_student ON project_team_members (subject_id, student_id);
+CREATE INDEX idx_project_team_members_team ON project_team_members (team_id);
+CREATE INDEX idx_project_team_members_student ON project_team_members (student_id);
+
+-- ── weekly syllabus plan ──────────────────────────────────────
+CREATE TABLE syllabus_weeks (
+  id           SERIAL       PRIMARY KEY,
+  subject_id   INTEGER      NOT NULL REFERENCES subjects(id) ON DELETE CASCADE,
+  week_number  INTEGER      NOT NULL,
+  title        VARCHAR(200) NOT NULL,
+  description  TEXT         NOT NULL DEFAULT '',
+  material_ids JSONB        NOT NULL DEFAULT '[]',
+  created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  updated_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+CREATE UNIQUE INDEX uq_syllabus_weeks_subject_week ON syllabus_weeks (subject_id, week_number);
+CREATE INDEX idx_syllabus_weeks_subject ON syllabus_weeks (subject_id);

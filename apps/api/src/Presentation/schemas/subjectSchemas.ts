@@ -17,6 +17,7 @@ export const createSubjectSchema = z.object({
 export const createSubjectFromTemplateSchema = createSubjectSchema.extend({
   templateSubjectId: id,
   copyAssistantIds: z.array(id).optional().default([]),
+  copyMaterials: z.boolean().optional().default(false),
 });
 
 export const updateSubjectSchema = z.object({

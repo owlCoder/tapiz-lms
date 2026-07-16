@@ -39,6 +39,8 @@ interface Props {
   selectedTemplateAssistantIds?: Set<number>;
   onApplyTemplate?: (subject: Subject | null) => void;
   onToggleTemplateAssistant?: (assistantId: number) => void;
+  copyMaterials?: boolean;
+  onCopyMaterialsChange?: (v: boolean) => void;
 }
 
 export function SubjectForm({
@@ -47,6 +49,7 @@ export function SubjectForm({
   onSubmit, onCancel,
   templateSubjects = [], templateSubjectId = null, selectedTemplateAssistantIds = new Set(),
   onApplyTemplate, onToggleTemplateAssistant,
+  copyMaterials = false, onCopyMaterialsChange,
 }: Props) {
   const { t } = useTranslation("subjects");
   const currentYear = getCurrentAcademicYear();
@@ -83,6 +86,17 @@ export function SubjectForm({
                 selectedAssistantIds={selectedTemplateAssistantIds}
                 onToggle={onToggleTemplateAssistant}
               />
+            ) : null}
+            {templateSubjectId !== null && onCopyMaterialsChange ? (
+              <label className="flex cursor-pointer items-center gap-2 text-xs text-txt-2">
+                <input
+                  type="checkbox"
+                  checked={copyMaterials}
+                  onChange={(e) => onCopyMaterialsChange(e.target.checked)}
+                  className="accent-primary-300"
+                />
+                {t("form.copyMaterialsLabel")}
+              </label>
             ) : null}
           </>
         ) : null}

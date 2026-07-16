@@ -34,8 +34,9 @@ export function InsertRibbon({ editor, onImageClick }: Props) {
             type="button"
             title={t("editor.table")}
             onClick={openTablePicker}
-            className="flex h-13 w-12 flex-col items-center justify-center gap-1 rounded-sm border"
-            style={{ color: "var(--color-txt-1)", borderColor: "var(--color-border)", background: tablePickerOpen ? "var(--color-ink-400)" : "var(--color-ink-300)" }}
+            className={`flex h-13 w-12 flex-col items-center justify-center gap-1 rounded-sm border border-border text-txt-1 transition-colors ${
+              tablePickerOpen ? "bg-ink-400" : "bg-ink-300 hover:bg-ink-400"
+            }`}
           >
             <TableIcon size={22} />
             <span className="text-[9px] leading-none">{t("editor.table")}</span>
@@ -62,8 +63,7 @@ export function InsertRibbon({ editor, onImageClick }: Props) {
             type="button"
             title={t("editor.image")}
             onClick={onImageClick}
-            className="flex h-13 w-12 flex-col items-center justify-center gap-1 rounded-sm border"
-            style={{ color: "var(--color-txt-1)", borderColor: "var(--color-border)", background: "var(--color-ink-300)" }}
+            className="flex h-13 w-12 flex-col items-center justify-center gap-1 rounded-sm border border-border bg-ink-300 text-txt-1 transition-colors hover:bg-ink-400"
           >
             <ImageIcon size={22} />
             <span className="text-[9px] leading-none">{t("editor.image")}</span>

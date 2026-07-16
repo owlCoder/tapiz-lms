@@ -3,6 +3,7 @@ export { AssistantMaterialList } from "./AssistantMaterialList";
 export { MaterialAttachmentList } from "./MaterialAttachmentList";
 export { MaterialPublicLinkDialog } from "./MaterialPublicLinkDialog";
 export { StudentMaterialView } from "./StudentMaterialView";
+export { DownloadArchiveButton } from "./DownloadArchiveButton";
 export { FolderGroup, MaterialRow, MaterialsEmptyState, MaterialsHeader, useAssistantMaterialListManager, timeAgo, getFolderSuggestions, groupByFolder, sortFolders } from "./assistant-material-list";
 export type { AssistantMaterialListProps, MaterialRowProps, FolderGroupProps } from "./assistant-material-list";
 export { ALLOWED_MIME_TYPES, ALLOWED_ACCEPT, MATERIAL_INPUT_CLASSNAME, MATERIAL_LABEL_CLASSNAME, MaterialForm, MaterialFormAttachmentsSection, MaterialFormFields, PendingFileList, useMaterialFormManager, formatKilobytes } from "./material-form";

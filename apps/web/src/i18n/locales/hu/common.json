@@ -58,7 +58,10 @@
     "storageFileTypes": "Fájltípusok",
     "storageStatistics": "Statisztika",
     "storageAudit": "Előzmények",
-    "storageProvider": "Kihasználtság"
+    "storageProvider": "Kihasználtság",
+    "exams": "Vizsgák",
+    "teams": "Csapatok",
+    "syllabus": "Munkaterv"
   },
   "roles": {
     "student": "Hallgató",
@@ -353,7 +356,20 @@
     "QR_CODE_ALREADY_USED": "Ezt a QR-kódot már felhasználták.",
     "UNKNOWN_ENTITY_TYPE": "Ismeretlen entitástípus.",
     "VERSION_NOT_FOUND": "A verzió nem található.",
-    "RESPONSE_NOT_FOUND_OR_FORBIDDEN": "A válasz nem található, vagy nincs jogosultsága."
+    "RESPONSE_NOT_FOUND_OR_FORBIDDEN": "A válasz nem található, vagy nincs jogosultsága.",
+    "EXAM_TERM_NOT_FOUND": "A vizsgaidőpont nem található.",
+    "EXAM_REGISTRATION_CLOSED": "A jelentkezés erre a vizsgaidőpontra lezárult.",
+    "EXAM_TERM_FULL": "Erre a vizsgaidőpontra nincs több szabad hely.",
+    "EXAM_ALREADY_REGISTERED": "Már jelentkeztél erre a vizsgaidőpontra.",
+    "EXAM_NOT_REGISTERED": "Nem jelentkeztél erre a vizsgaidőpontra.",
+    "TEAM_NOT_FOUND": "A csapat nem található.",
+    "STUDENT_ALREADY_IN_TEAM": "A hallgató már tagja egy csapatnak ennél a tantárgynál.",
+    "TEAM_MEMBER_NOT_FOUND": "A hallgató nem tagja ennek a csapatnak.",
+    "NO_STUDENTS_TO_ASSIGN": "Nincs beosztatlan hallgató, akit el lehetne osztani.",
+    "SYLLABUS_WEEK_NOT_FOUND": "A munkaterv hete nem található.",
+    "SYLLABUS_WEEK_EXISTS": "Ilyen sorszámú hét már létezik.",
+    "ARCHIVE_EMPTY": "Nincs letölthető fájl.",
+    "ARCHIVE_TOO_LARGE": "A fájlok együttes mérete meghaladja az archívum korlátját."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Sikeres regisztráció.",

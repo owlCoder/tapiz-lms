@@ -136,7 +136,8 @@
     "zoomIn": "Nagyítás",
     "zoomOut": "Kicsinyítés",
     "zoomReset": "Nagyítás visszaállítása",
-    "pageOfShort": "{{n}} / {{total}}"
+    "pageOfShort": "{{n}} / {{total}}",
+    "placeholder": "Kezdjen el gépelni…"
   },
   "pdf": {
     "config": "Beállítások",

@@ -72,6 +72,18 @@ This API runs as Vercel Serverless Functions. Every decision about async work, s
 - Scheduled/periodic work (flush, cleanup) must be driven by an external cron (GitHub Actions or pg_cron), not `setInterval` alone.
 - The attendance flush worker (`startAttendanceFlushWorker`) is a best-effort optimization on warm instances; the external cron is the authoritative flush trigger.
 
+## Data retention
+
+Retention policy lives in [`RETENTION.md`](RETENTION.md) — read it before touching `attendances`, `attendance_summaries`, `notifications`, `activity_logs`, `audit_logs`, or `content_drafts`. Key facts: raw attendance rows exist only for the current + previous academic year (older years live in `attendance_summaries` per student+subject); notifications/activity logs purge at 12 months, audit logs at 24. Grades/scoresheets/knowledge/forms/documents are **never** purged. The job is `POST /retention/run` (CRON_SECRET, `?dryRun=1` supported), implemented in `Application/services/maintenance/RetentionService.ts` with batched deletes.
+
+## Tenancy (Phase-0 sharding seam — conventions, not infrastructure)
+
+Decided 2026-07-16 (analysis in `_local/reference/campus-sharding-analysis.md`). There is ONE shared database today and no plan to shard by default; a physically separate DB is a potential future Campus-plan feature. To keep that path cheap:
+
+- `authenticate` puts a `TenantContext` (`universityId`/`facultyId` from JWT claims) on the request: `c.get("tenant")` (`Infrastructure/tenancy/tenantContext.ts`).
+- **New** repositories/services obtain their DB handle via `getDb(tenant)` (`Infrastructure/db/index.ts`) instead of importing `db` directly. It returns the shared `db` today — it is a seam, not a router. Existing repositories are NOT being migrated retroactively; convert opportunistically when touching one.
+- **Control-plane domains** (would stay central under any sharding): identity/auth users, `oauth`, `license`, `plan`, `billing`, `admin`/institution registry, `news`, `maintenance`/`system`. **Tenant domains** (would follow a tenant's DB): `subjects`, `sessions`, `attendance`, `grades/scoresheet`, `knowledge`, `materials`, `posts`, `forms`, `documents`, `officeHours`, `todos`, `notifications`, `activityLog`. Do not add new SQL that JOINs across this boundary — go through a service call instead, so the boundary stays severable.
+
 Checks:
 
 ```bash

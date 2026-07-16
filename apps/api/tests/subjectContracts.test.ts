@@ -695,10 +695,10 @@ test("subjectRemoveAssistant: a service error (CANNOT_REMOVE_SELF_AS_OWNER) surf
 
 // ── manifest ──────────────────────────────────────────────────────────────────
 
-test("subjectContractManifest: has exactly 22 routes", async () => {
+test("subjectContractManifest: has exactly 23 routes", async () => {
   const { subjectContractManifest } = await import("../src/Presentation/contracts/subject/subjectContracts");
 
-  assert.equal(subjectContractManifest.routes.length, 22);
+  assert.equal(subjectContractManifest.routes.length, 23);
 });
 
 test("subjectContractManifest: Android-consumed routes (verified against apps/android Retrofit interfaces) include the android clientTarget", async () => {

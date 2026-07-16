@@ -58,7 +58,10 @@
     "storageFileTypes": "File Types",
     "storageStatistics": "Statistics",
     "storageAudit": "History",
-    "storageProvider": "Usage"
+    "storageProvider": "Usage",
+    "exams": "Exams",
+    "teams": "Teams",
+    "syllabus": "Work plan"
   },
   "roles": {
     "student": "Student",
@@ -353,7 +356,20 @@
     "QR_CODE_ALREADY_USED": "This QR code has already been used.",
     "UNKNOWN_ENTITY_TYPE": "Unknown entity type.",
     "VERSION_NOT_FOUND": "Version not found.",
-    "RESPONSE_NOT_FOUND_OR_FORBIDDEN": "Response not found or you do not have permission."
+    "RESPONSE_NOT_FOUND_OR_FORBIDDEN": "Response not found or you do not have permission.",
+    "EXAM_TERM_NOT_FOUND": "Exam term not found.",
+    "EXAM_REGISTRATION_CLOSED": "Registration for this exam term is closed.",
+    "EXAM_TERM_FULL": "This exam term has no remaining seats.",
+    "EXAM_ALREADY_REGISTERED": "You are already registered for this exam term.",
+    "EXAM_NOT_REGISTERED": "You are not registered for this exam term.",
+    "TEAM_NOT_FOUND": "Team not found.",
+    "STUDENT_ALREADY_IN_TEAM": "The student is already in a team for this subject.",
+    "TEAM_MEMBER_NOT_FOUND": "The student is not a member of this team.",
+    "NO_STUDENTS_TO_ASSIGN": "There are no unassigned students to distribute.",
+    "SYLLABUS_WEEK_NOT_FOUND": "Syllabus week not found.",
+    "SYLLABUS_WEEK_EXISTS": "A week with this number already exists.",
+    "ARCHIVE_EMPTY": "There are no files to download.",
+    "ARCHIVE_TOO_LARGE": "The combined file size exceeds the archive limit."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Registration successful.",

@@ -41,10 +41,9 @@ Sve ostalo (`MAIL_SERVICE_URL`, `STORAGE_SERVICE_URL`, itd.) može ostati prazno
 psql "$CONNSTRING" -f sql/01_create.sql       # sve tabele + kolone (uključuje BYOS kolone već ugrađene)
 psql "$CONNSTRING" -f sql/02_indexes.sql      # svi indeksi
 psql "$CONNSTRING" -f sql/03_pg_cron.sql      # cleanup cron poslovi (zahteva pg_cron ekstenziju na Aiven — Services → Extensions → pg_cron)
-psql "$CONNSTRING" -f sql/04_fix_session_type_typo.sql  # jednokratni data-fix, bezopasan no-op na praznoj bazi
 ```
 
-**`05_byos_storage.sql` se NE pokreće na svežoj bazi** — `01_create.sql` već sadrži te kolone direktno. `05` postoji samo za baze kreirane pre 2026-07-14 koje treba naknadno ažurirati.
+Jednokratne migracije (`04`–`06`: session-type typo fix, BYOS kolone, exam/team/syllabus tabele) su primenjene na prod i dev i obrisane — `01_create.sql` je jedini izvor šeme za svežu bazu.
 
 Ako nemaš `psql` instaliran (Windows bez Postgres client tools), koristi Node umesto toga — repo već ima `pg` kao zavisnost:
 

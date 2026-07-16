@@ -50,6 +50,10 @@ export const materialService = {
   getDownloadUrl: (attachmentId: number) =>
     apiClient.get<{ url: string }>(`/materials/attachments/${attachmentId}/download`),
 
+  /** ZIP of every (visible) material attachment of the subject — bytes, not a URL. */
+  downloadArchive: (subjectId: number) =>
+    apiClient.get<Blob>(`/materials/subject/${subjectId}/archive`, { responseType: "blob" }),
+
   reorder: (orderedIds: number[]) =>
     apiClient.post<{ message: string }>(`/materials/reorder`, { orderedIds }),
 

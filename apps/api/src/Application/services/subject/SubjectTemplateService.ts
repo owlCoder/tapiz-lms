@@ -1,6 +1,7 @@
 import type { ISubjectTemplateService } from "../../../Domain/services/subject/ISubjectTemplateService";
 import type { ISubjectService } from "../../../Domain/services/subject/ISubjectService";
 import type { IScoreSheetService } from "../../../Domain/services/scoresheet/IScoreSheetService";
+import type { IMaterialService } from "../../../Domain/services/material/IMaterialService";
 import type { CreateSubjectFromTemplateDto } from "../../../Domain/dto/subject/CreateSubjectFromTemplateDto";
 import type { SubjectFromTemplateResult } from "../../../Domain/dto/subject/SubjectFromTemplateResult";
 import type { PlanType } from "../../../Domain/types";
@@ -14,6 +15,7 @@ export class SubjectTemplateService implements ISubjectTemplateService {
   constructor(
     private readonly subjectService: ISubjectService,
     private readonly sheetService: IScoreSheetService,
+    private readonly materialService: IMaterialService,
   ) {}
 
   async createFromTemplate(
@@ -21,7 +23,7 @@ export class SubjectTemplateService implements ISubjectTemplateService {
     dto: CreateSubjectFromTemplateDto,
     plan?: PlanType,
   ): Promise<Result<SubjectFromTemplateResult>> {
-    const { templateSubjectId, copyAssistantIds, ...createDto } = dto;
+    const { templateSubjectId, copyAssistantIds, copyMaterials, ...createDto } = dto;
 
     // Access to the template subject is required before anything else — reuses the same
     // membership check getSubjectAssistants already enforces (owner or co-assistant).
@@ -95,8 +97,27 @@ export class SubjectTemplateService implements ISubjectTemplateService {
     );
     const copiedAssistantCount = assistantResults.filter((r) => r.ok).length;
 
+    // Materials: metadata only (title/description/folder), created unpublished with no schedule —
+    // file attachments deliberately stay behind (they live in per-subject storage scopes and
+    // usually change between academic years anyway).
+    let copiedMaterialCount = 0;
+    if (copyMaterials) {
+      const templateMaterials = await this.materialService.getBySubjectGrouped(templateSubjectId);
+      if (templateMaterials.ok) {
+        const materialResults = await mapWithConcurrency(templateMaterials.value, CONCURRENCY_LIMIT, (m) =>
+          this.materialService.create(assistantId, newSubject.id, {
+            title: m.title,
+            description: m.description,
+            folder: m.folder,
+            notifyOnPublish: false,
+          }),
+        );
+        copiedMaterialCount = materialResults.filter((r) => r.ok).length;
+      }
+    }
+
     return Ok({
-      subject: newSubject, sheetCloned, clonedColumnCount, columnCloneIncomplete, copiedAssistantCount,
+      subject: newSubject, sheetCloned, clonedColumnCount, columnCloneIncomplete, copiedAssistantCount, copiedMaterialCount,
     });
   }
 }

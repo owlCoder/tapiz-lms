@@ -4,6 +4,7 @@ import jwt from "jsonwebtoken";
 import { Hono } from "hono";
 import type { IMaterialService } from "../src/Domain/services/material/IMaterialService";
 import type { IMaterialPublicTokenService } from "../src/Domain/services/material/IMaterialPublicTokenService";
+import type { IMaterialArchiveService } from "../src/Domain/services/material/IMaterialArchiveService";
 import type { IPlanDefinitionService } from "../src/Domain/services/plan/IPlanDefinitionService";
 
 process.env.JWT_SECRET = "test-secret";
@@ -29,6 +30,7 @@ async function buildApp(
   materialService: Partial<IMaterialService>,
   tokenService: Partial<IMaterialPublicTokenService> = {},
   planFeatures: string[] = ["materials"],
+  archiveService: Partial<IMaterialArchiveService> = {},
 ) {
   const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
   const { createMaterialRouter } = await import("../src/Presentation/routes/material/materialRoutes");
@@ -40,7 +42,7 @@ async function buildApp(
   });
   app.route(
     "/materials",
-    createMaterialRouter(materialService as IMaterialService, tokenService as IMaterialPublicTokenService),
+    createMaterialRouter(materialService as IMaterialService, tokenService as IMaterialPublicTokenService, archiveService as IMaterialArchiveService),
   );
   return app;
 }
@@ -588,19 +590,19 @@ test("publicMaterialDownload: attachment download streams bytes with caller-set 
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("content-type"), "application/pdf");
   assert.equal(res.headers.get("content-disposition"), 'attachment; filename="x.pdf"');
-  assert.equal(res.headers.get("cache-control"), "private, max-age=300");
+  assert.equal(res.headers.get("cache-control"), "private, max-age=3600");
   const buf = new Uint8Array(await res.arrayBuffer());
   assert.deepEqual(Array.from(buf), Array.from(bytes));
 });
 
 // ── manifest sanity ──────────────────────────────────────────────────────────
 
-test("materialContractManifest: 13 routes, assistant-only writes use [assistant], reads use the full authenticated role list", async () => {
+test("materialContractManifest: 14 routes, assistant-only writes use [assistant], reads use the full authenticated role list", async () => {
   const { materialContractManifest } = await import("../src/Presentation/contracts/material/materialContracts");
 
-  assert.equal(materialContractManifest.routes.length, 13);
+  assert.equal(materialContractManifest.routes.length, 14);
   const readOps = new Set([
-    "materialGetBySubjectGrouped", "materialGetBySubject", "materialGetAttachmentDownloadUrl", "materialGetById",
+    "materialGetBySubjectGrouped", "materialGetBySubject", "materialGetAttachmentDownloadUrl", "materialGetById", "materialDownloadArchive",
   ]);
   for (const route of materialContractManifest.routes) {
     if (readOps.has(route.operationId)) {

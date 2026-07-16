@@ -27,3 +27,14 @@ export const pool = new Pool({
 
 export const db = drizzle(pool, { schema });
 export type Db = typeof db;
+
+/**
+ * Phase-0 sharding seam (campus-sharding analysis, 2026-07-16): resolve the database
+ * for a tenant. Today every tenant shares the single pool above, so this returns `db`
+ * unconditionally — but NEW repositories/services should obtain their handle through
+ * this function (passing the request's `c.get("tenant")`) so that a future Campus-plan
+ * tenant with a physically separate database only requires changing this one function.
+ */
+export function getDb(_tenant?: { universityId: number | null; facultyId: number | null }): Db {
+  return db;
+}

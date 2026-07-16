@@ -18,10 +18,10 @@ function countParagraphs(editor: Editor): number {
 function StatCell({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex flex-col items-center gap-0.5 px-3">
-      <span className="text-base font-semibold tabular-nums" style={{ color: "var(--color-txt-1)" }}>
+      <span className="text-base font-semibold tabular-nums text-txt-1">
         {value.toLocaleString()}
       </span>
-      <span className="text-[11px] font-medium" style={{ color: "var(--color-txt-4)" }}>
+      <span className="text-[11px] font-medium text-txt-4">
         {label}
       </span>
     </div>
@@ -46,16 +46,13 @@ export function ReviewPanel({ editor }: Props) {
   const paragraphs = countParagraphs(editor);
 
   return (
-    <div
-      className="flex items-stretch gap-0 overflow-x-auto px-1 py-1"
-      style={{ borderBottom: "1px solid var(--color-border)", background: "var(--color-ink-200)" }}
-    >
+    <div className="flex items-stretch gap-0 overflow-x-auto border-b border-border bg-ink-200 px-1 py-1">
       <RibbonGroup label={t("review.title")}>
         <Row>
           <StatCell label={t("review.words")}      value={words} />
-          <span className="h-8 w-px self-center" style={{ background: "var(--color-border)" }} />
+          <span className="h-8 w-px self-center bg-border" />
           <StatCell label={t("review.characters")} value={characters} />
-          <span className="h-8 w-px self-center" style={{ background: "var(--color-border)" }} />
+          <span className="h-8 w-px self-center bg-border" />
           <StatCell label={t("review.paragraphs")} value={paragraphs} />
         </Row>
       </RibbonGroup>
