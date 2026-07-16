@@ -22,8 +22,15 @@ function isUniqueViolation(e: unknown): boolean {
   return typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505";
 }
 
+// Must reference the outer table via a raw-qualified "exam_terms"."id", not an interpolated
+// ${examTerms.id} column object: when examTerms is the query's only FROM table (no joins, as in
+// listTermsBySubject/getTermById below), Drizzle emits that interpolation as a bare "id" — which
+// Postgres then resolves to the subquery's OWN "id" column (exam_registrations.id) instead of the
+// outer term id, silently comparing exam_term_id to a registration's own id and always matching 0
+// rows. Joined queries (e.g. listUpcomingTermsForStudent) aren't affected — Drizzle already
+// qualifies columns there to disambiguate the join, so this only bit the no-join call sites.
 const registeredCountSql = sql<number>`(
-  SELECT COUNT(*)::int FROM exam_registrations er WHERE er.exam_term_id = ${examTerms.id}
+  SELECT COUNT(*)::int FROM exam_registrations er WHERE er.exam_term_id = "exam_terms"."id"
 )`;
 
 export class ExamRepository implements IExamRepository {
