@@ -4,6 +4,7 @@ import { SessionBaseRepository } from "../../repositories/session/SessionBaseRep
 import { SheetVersionBaseRepository } from "../../repositories/SheetVersionBaseRepository";
 import { AttendanceBaseRepository } from "../../repositories/attendance/AttendanceBaseRepository";
 import { AttendanceStatisticsRepository } from "../../repositories/attendance/AttendanceStatisticsRepository";
+import { AttendanceWeeklyTrendRepository } from "../../repositories/attendance/AttendanceWeeklyTrendRepository";
 import { FormBaseRepository } from "../../repositories/form/FormBaseRepository";
 import { FormResponseRepository } from "../../repositories/form/FormResponseRepository";
 import { FormPublicRepository } from "../../repositories/form/FormPublicRepository";
@@ -13,6 +14,7 @@ import { ScoreColumnRepository } from "../../repositories/scoresheet/ScoreColumn
 import { ScoreRowRepository } from "../../repositories/scoresheet/ScoreRowRepository";
 import { ScoreCellRepository } from "../../repositories/scoresheet/ScoreCellRepository";
 import { StudentSheetQueryRepository } from "../../repositories/scoresheet/shared/StudentSheetQueryRepository";
+import { ScoreDistributionRepository } from "../../repositories/scoresheet/ScoreDistributionRepository";
 import type { AppRepositories } from "../repositories";
 
 export function buildAcademicRepositories(repoDb: (name: string) => Db): Pick<
@@ -22,6 +24,7 @@ export function buildAcademicRepositories(repoDb: (name: string) => Db): Pick<
   | "sheetVersionRepo"
   | "attendanceBaseRepo"
   | "attendanceStatsRepo"
+  | "attendanceWeeklyTrendRepo"
   | "formBaseRepo"
   | "formResponseRepo"
   | "formPublicRepo"
@@ -31,6 +34,7 @@ export function buildAcademicRepositories(repoDb: (name: string) => Db): Pick<
   | "rowRepo"
   | "cellRepo"
   | "studentSheetQueryRepo"
+  | "scoreDistributionRepo"
 > {
   return {
     attendanceQueryRepo: new AttendanceQueryService(repoDb("AttendanceQueryService")),
@@ -38,6 +42,7 @@ export function buildAcademicRepositories(repoDb: (name: string) => Db): Pick<
     sheetVersionRepo: new SheetVersionBaseRepository(repoDb("SheetVersionBaseRepository")),
     attendanceBaseRepo: new AttendanceBaseRepository(repoDb("AttendanceBaseRepository")),
     attendanceStatsRepo: new AttendanceStatisticsRepository(repoDb("AttendanceStatisticsRepository")),
+    attendanceWeeklyTrendRepo: new AttendanceWeeklyTrendRepository(repoDb("AttendanceWeeklyTrendRepository")),
     formBaseRepo: new FormBaseRepository(repoDb("FormBaseRepository")),
     formResponseRepo: new FormResponseRepository(repoDb("FormResponseRepository")),
     formPublicRepo: new FormPublicRepository(repoDb("FormPublicRepository")),
@@ -47,5 +52,6 @@ export function buildAcademicRepositories(repoDb: (name: string) => Db): Pick<
     rowRepo: new ScoreRowRepository(repoDb("ScoreRowRepository")),
     cellRepo: new ScoreCellRepository(repoDb("ScoreCellRepository")),
     studentSheetQueryRepo: new StudentSheetQueryRepository(repoDb("StudentSheetQueryRepository")),
+    scoreDistributionRepo: new ScoreDistributionRepository(repoDb("ScoreDistributionRepository")),
   };
 }

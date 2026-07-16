@@ -4,11 +4,12 @@ import { PlanGate } from "../../../features/plan/PlanGate";
 import { resolveTotalStudents } from "../../../utils/math";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { PageHeader } from "@tapizlabs/ui";
-import { usePdfActions, AnalyticsKpiRow, AnalyticsOverviewTab, PerformerTable, StudentStatsTable, type AnalyticsTab } from "../../../features/analytics";
+import { usePdfActions, AnalyticsKpiRow, AnalyticsOverviewTab, PerformerTable, StudentStatsTable, WeeklyTrendChart, type AnalyticsTab } from "../../../features/analytics";
+import { downloadCsv } from "../../../features/analytics/utils/exportCsv";
 import { Button } from "@tapizlabs/ui";
 import { Subject } from "../../../shared/models/Subject";
-import { useAttendanceStats, useAttendanceMatrix, useSessions, TypeFilterBar } from "../../../features/attendance";
-import { BarChart, Download, Eye, Table, Printer, Trophy } from "@tapizlabs/ui";
+import { useAttendanceStats, useAttendanceMatrix, useAttendanceWeeklyTrend, useSessions, TypeFilterBar } from "../../../features/attendance";
+import { BarChart, Download, Eye, Table, Printer, Trophy, Compare } from "@tapizlabs/ui";
 import type { SessionType } from "../../../constants/SessionTypes";
 import type { AttendanceMatrix } from "../../../shared/models/AttendanceStats";
 import { SkeletonAnalyticsPage } from "../../../shared/components/ui/skeleton/AnalyticsSkeleton";
@@ -33,6 +34,7 @@ export default function AnalyticsPage() {
     { key: "overview" as AnalyticsTab, label: t("tabs.overview"), icon: Eye },
     { key: "rang" as AnalyticsTab, label: t("tabs.ranking"), icon: Trophy },
     { key: "detalji" as AnalyticsTab, label: t("tabs.table"), icon: Table },
+    { key: "trend" as AnalyticsTab, label: t("tabs.weeklyTrend"), icon: Compare },
   ];
 
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -40,6 +42,7 @@ export default function AnalyticsPage() {
 
   const { data: statsRaw, isLoading: loadingStats } = useAttendanceStats(subjectId);
   const { data: matrixRaw, isLoading: loadingMatrix } = useAttendanceMatrix(subjectId);
+  const { data: weeklyTrend } = useAttendanceWeeklyTrend(activeTab === "trend" ? subjectId : null);
   const { data: sessions = [] } = useSessions(subjectId);
   const loading = loadingStats || loadingMatrix;
 
@@ -206,6 +209,39 @@ export default function AnalyticsPage() {
                   totalSessions={stats.totalSessions}
                   filteredStats={sessionTypeFilter ? stats : undefined}
                 />
+              </div>
+            )}
+
+            {activeTab === "trend" && (
+              <div className="animate-fade-in-up card">
+                <div className="flex items-start justify-between gap-3 mb-5">
+                  <div className="flex items-center gap-3">
+                    <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+                      <Compare size={16} />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-semibold text-txt-1">{t("charts.weeklyTrend.title")}</h3>
+                      <p className="text-xs text-txt-4 mt-0.5">{t("charts.weeklyTrend.subtitle")}</p>
+                    </div>
+                  </div>
+                  {weeklyTrend && weeklyTrend.weeks.length > 0 && (
+                    <Button
+                      variant="secondary"
+                      onClick={() => downloadCsv(
+                        `nedeljni_trend_${selectedSubject?.code ?? subjectId}.csv`,
+                        [t("charts.weeklyTrend.csvWeek"), t("charts.weeklyTrend.csvSessions"), t("charts.weeklyTrend.csvAttendances"), t("charts.weeklyTrend.csvPct")],
+                        weeklyTrend.weeks.map((w) => [w.weekStart, w.sessionCount, w.attendanceCount, w.avgAttendancePct]),
+                      )}
+                      icon={<Download size={14} />}
+                      className="whitespace-nowrap"
+                    >
+                      {t("common.exportCsv")}
+                    </Button>
+                  )}
+                </div>
+                <div className="h-80">
+                  {weeklyTrend && <WeeklyTrendChart trend={weeklyTrend} />}
+                </div>
               </div>
             )}
           </>

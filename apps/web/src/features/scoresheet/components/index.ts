@@ -1,5 +1,6 @@
 // Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
 export { StatsPanel } from "./StatsPanel";
+export { NewScoreColumnForm } from "./NewScoreColumnForm";
 export { VersionHistoryContent } from "./VersionHistoryPanel";
 export { AddColumnModal, ColumnTypeSelector, EditColumnModal } from "./columns";
 export type { ColumnType } from "./columns";

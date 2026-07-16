@@ -203,3 +203,18 @@ export const manualBulkAttendanceResultSchema = z.object({
   added: z.array(z.int()),
   duplicates: z.array(z.int()),
 });
+
+/** Mirrors `Domain/dto/attendance/AttendanceWeeklyTrend.ts`. */
+export const attendanceWeeklyPointSchema = z.object({
+  weekStart: z.string(),
+  sessionCount: z.int(),
+  attendanceCount: z.int(),
+  enrolledCount: z.int(),
+  avgAttendancePct: z.int(),
+});
+
+export const attendanceWeeklyTrendSchema = z.object({
+  subjectId: z.int(),
+  academicYear: z.string(),
+  weeks: z.array(attendanceWeeklyPointSchema),
+});

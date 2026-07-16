@@ -67,6 +67,10 @@ export const sheetIdParamSchema = z.object({
   id,
 });
 
+export const columnIdOptionalQuerySchema = z.object({
+  columnId: z.coerce.number().int().positive().optional(),
+});
+
 export const studentSheetIdParamSchema = z.object({
   sheetId: id,
 });

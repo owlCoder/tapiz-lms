@@ -35,6 +35,7 @@ import {
   scoreSheetUnlockContract,
   scoreSheetUpdateColumnContract,
   scoreSheetUpdateRowContract,
+  scoreSheetDistributionContract,
 } from "../../contracts/scoresheet/scoreSheetContracts";
 import {
   scoreColumnSchema, scoreRowSchema, scoreSheetCreatedSchema, scoreSheetListSchema, sheetFullViewSchema,
@@ -166,6 +167,12 @@ export function createScoreSheetRouter(
       const result = await svc.unlockSheet(c.get("user").sub, params.id);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, scoreSheetUnlockContract, 200, { ok: true });
+    },
+
+    scoreSheetDistribution: async (c, { params, query }) => {
+      const result = await svc.getDistribution(c.get("user").sub, params.id, query.columnId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, scoreSheetDistributionContract, 200, result.value);
     },
   });
 

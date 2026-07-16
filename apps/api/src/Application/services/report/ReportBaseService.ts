@@ -78,7 +78,7 @@ export class ReportBaseService implements IReportBaseService {
               remainingAllowed,
             };
           })
-          .filter((s) => s.remainingAllowed <= 2);
+          .filter((s) => s.remainingAllowed <= 1);
 
         const sessionAttendance = rows.map((r) => ({
           sessionNumber: r.sessionNumber,

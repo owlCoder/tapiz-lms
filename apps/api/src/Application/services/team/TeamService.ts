@@ -37,18 +37,18 @@ export class TeamService implements ITeamService {
     return this.repo.listBySubject(subjectId);
   }
 
-  async create(assistantId: number, subjectId: number, name: string): Promise<Result<TeamDto>> {
+  async create(assistantId: number, subjectId: number, name: string, scoreColumnId?: number | null): Promise<Result<TeamDto>> {
     const access = await this.assertAssistantAccess(assistantId, subjectId);
     if (!access.ok) return access;
-    return this.repo.create(subjectId, name);
+    return this.repo.create(subjectId, name, scoreColumnId);
   }
 
-  async rename(assistantId: number, teamId: number, name: string): Promise<Result<TeamDto>> {
+  async update(assistantId: number, teamId: number, data: { name?: string; scoreColumnId?: number | null }): Promise<Result<TeamDto>> {
     const team = await this.repo.getById(teamId);
     if (!team.ok) return team;
     const access = await this.assertAssistantAccess(assistantId, team.value.subjectId);
     if (!access.ok) return access;
-    return this.repo.rename(teamId, name);
+    return this.repo.update(teamId, data);
   }
 
   async delete(assistantId: number, teamId: number): Promise<Result<void>> {
@@ -73,6 +73,20 @@ export class TeamService implements ITeamService {
     if (!added.ok) return added;
     if (!added.value) return ErrCode(MessageCode.STUDENT_ALREADY_IN_TEAM);
     return this.repo.getById(teamId);
+  }
+
+  async addMembersBulk(assistantId: number, teamId: number, studentIds: number[]): Promise<Result<{ team: TeamDto; added: number[]; duplicates: number[] }>> {
+    const team = await this.repo.getById(teamId);
+    if (!team.ok) return team;
+    const access = await this.assertAssistantAccess(assistantId, team.value.subjectId);
+    if (!access.ok) return access;
+
+    const result = await this.repo.addMembersBulk(teamId, team.value.subjectId, studentIds);
+    if (!result.ok) return result;
+
+    const refreshed = await this.repo.getById(teamId);
+    if (!refreshed.ok) return refreshed;
+    return Ok({ team: refreshed.value, added: result.value.added, duplicates: result.value.duplicates });
   }
 
   async removeMember(assistantId: number, teamId: number, studentId: number): Promise<Result<TeamDto>> {

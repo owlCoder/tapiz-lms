@@ -27,11 +27,14 @@ export interface KnowledgeQuizDetail200Response {
     'status': KnowledgeQuizDetail200ResponseStatusEnum;
     'questionCount': number;
     'drawCount': number | null;
+    'drawMode': KnowledgeQuizDetail200ResponseDrawModeEnum;
     'createdAt': string;
     'shuffleQuestions': boolean;
     'shuffleOptions': boolean;
     'scoreColumnId': number | null;
     'penaltyPercent': number | null;
+    'drawBankId': number | null;
+    'drawTagIds': Array<number> | null;
     'questionIds': Array<number>;
     'updatedAt': string;
 }
@@ -49,5 +52,11 @@ export const KnowledgeQuizDetail200ResponseStatusEnum = {
 } as const;
 
 export type KnowledgeQuizDetail200ResponseStatusEnum = typeof KnowledgeQuizDetail200ResponseStatusEnum[keyof typeof KnowledgeQuizDetail200ResponseStatusEnum];
+export const KnowledgeQuizDetail200ResponseDrawModeEnum = {
+    fixed: 'fixed',
+    bank: 'bank',
+} as const;
+
+export type KnowledgeQuizDetail200ResponseDrawModeEnum = typeof KnowledgeQuizDetail200ResponseDrawModeEnum[keyof typeof KnowledgeQuizDetail200ResponseDrawModeEnum];
 
 

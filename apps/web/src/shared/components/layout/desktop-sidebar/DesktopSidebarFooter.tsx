@@ -3,8 +3,8 @@ import { Icons, Megaphone } from "@tapizlabs/ui";
 import type { AuthUser } from "../../../../models/auth/AuthUser";
 import { NotificationBell } from "../../ui/feedback/NotificationBell";
 import { LanguageSwitcher } from "../../ui/LanguageSwitcher";
+import { UserInitialsAvatar } from "../avatar/UserInitialsAvatar";
 import {
-  getUserInitials,
   getUserInstitutionLabel,
   getUserInstitutionTooltip,
 } from "./utils";
@@ -36,7 +36,6 @@ export function DesktopSidebarFooter({
   onLogout,
 }: DesktopSidebarFooterProps) {
   const { t } = useNamespace("common");
-  const initials = getUserInitials(user);
   const institutionLabel = getUserInstitutionLabel(user);
   const institutionTooltip = getUserInstitutionTooltip(user);
 
@@ -45,14 +44,8 @@ export function DesktopSidebarFooter({
       {!collapsed && (
         <div className="mb-1.5 flex items-stretch justify-between gap-2 px-1 py-2">
           <div className="flex min-w-0 items-stretch gap-2">
-            <div
-              className="my-auto grid h-7 w-7 shrink-0 place-items-center font-display text-[11px] font-bold text-primary-300"
-              style={{
-                background: "var(--tapiz-accent-soft)",
-                boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--color-primary-300) 35%, transparent)",
-              }}
-            >
-              {initials}
+            <div className="my-auto">
+              <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
             </div>
             <div className="min-w-0">
               <div className="overflow-hidden text-ellipsis whitespace-nowrap text-xs font-semibold text-txt-1">
@@ -87,17 +80,12 @@ export function DesktopSidebarFooter({
       {collapsed && (
         <div className="flex flex-col items-center gap-2 pb-1">
           <div
-            className="grid h-7 w-7 place-items-center font-display text-[11px] font-bold text-primary-300"
-            style={{
-              background: "var(--tapiz-accent-soft)",
-              boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--color-primary-300) 35%, transparent)",
-            }}
             title={[
               `${user?.firstName ?? ""} ${user?.lastName ?? ""}`.trim(),
               institutionLabel || undefined,
             ].filter(Boolean).join("\n")}
           >
-            {initials}
+            <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
           </div>
           {isStudent && <NotificationBell className="px-1.5 py-1" />}
         </div>

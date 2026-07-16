@@ -13,6 +13,7 @@ internal fun applyEn2(s: Strings) {
         homeQuickActionMyScores = "My scores"
         homeQuickActionSubjects = "Subjects"
         homeQuickActionAttendance = "Attendance"
+        homeQuickActionCalendar = "Calendar"
         homeSectionSchedule = "Schedule"
         homeNoSessionsForDay = "No recorded sessions for this day."
         monthCalMon = "Mon"
@@ -69,6 +70,18 @@ internal fun applyEn2(s: Strings) {
         scoresSubtitle = "Scores by subject and sheet"
         scoresLoadErrorFallback = "Unable to load scores."
         scoresNoColumnsYet = "This sheet has no columns yet."
+        calendarTitle = "Calendar"
+        calendarSubtitle = "Sessions by subject"
+        calendarSubjectPlaceholder = "Select a subject"
+        calendarSelectSubjectTitle = "Select a subject"
+        calendarSelectSubjectSubtitle = "Choose a subject to see its session calendar."
+        calendarNoAttendanceTitle = "No attendance recorded"
+        calendarNoAttendanceSubtitle = "There are no recorded sessions for this subject yet."
+        calendarSessionsThisMonthFormat = { n -> "$n sessions this month" }
+        calendarNoSessionsThisMonth = "No sessions this month"
+        calendarTodayAction = "Today"
+        calendarDayDetailTitleFormat = { date -> "Sessions — $date" }
+        calendarSessionNumberFormat = { n -> "Session #$n" }
         searchPlaceholder = "Search subjects and materials"
         searchPromptEmpty = "Type a subject or material name."
         searchNoResultsTitle = "No results"
@@ -264,6 +277,26 @@ internal fun applyEn2(s: Strings) {
         assistantNoPastSlotsSubtitle = "Past office hours slots will appear here."
         assistantSlotViewBookingsAction = "View bookings"
         assistantSlotActionsDescription = "Actions"
+        assistantQuickActionReports = "Reports"
+        assistantReportsTitle = "Reports"
+        assistantReportsSubtitle = "Weekly and monthly attendance overview"
+        assistantReportsInfoBanner = "This report shows average attendance, students at risk of exceeding their allowed absences, and the lowest-attendance sessions for each subject."
+        assistantReportPeriodWeekly = "Weekly"
+        assistantReportPeriodMonthly = "Monthly"
+        assistantReportsAtRiskTotalFormat = { count -> if (count == 1) "1 student is at risk" else "$count students are at risk" }
+        assistantReportsEmptyTitle = "No reports"
+        assistantReportsEmptySubtitle = "Attendance reports will appear here once data is available."
+        assistantReportTabOverview = "Overview"
+        assistantReportTabAtRisk = "At risk"
+        assistantReportEnrolledSessionsFormat = { enrolled, sessions -> "$enrolled enrolled · $sessions sessions" }
+        assistantReportAtRiskCountFormat = { count -> if (count == 1) "1 at risk" else "$count at risk" }
+        assistantReportNoSessionsTitle = "No sessions in this period"
+        assistantReportLowestSessionsLabel = "Lowest attendance"
+        assistantReportSessionTurnoutLabel = "Turnout by session"
+        assistantReportTurnoutFormat = { count, pct -> "$count ($pct%)" }
+        assistantReportNoAtRiskTitle = "No students at risk"
+        assistantReportNoAtRiskSubtitle = "All students are within their allowed absences."
+        assistantReportRemainingAllowedFormat = { remaining -> if (remaining == 1) "1 absence remaining" else "$remaining absences remaining" }
         assistantSubjectsTabActive = "Active"
         assistantSubjectsTabArchived = "Archived"
         assistantNoArchivedSubjectsTitle = "No archived subjects"

@@ -1,4 +1,6 @@
 import { defineContract, defineContractRouter } from "../defineContract";
+export { scoreSheetDistributionContract } from "./scoresheetDistributionContract";
+import { scoreSheetDistributionContract } from "./scoresheetDistributionContract";
 import { errorEnvelopeSchema } from "../envelopes";
 import {
   addColumnSchema, addRowSchema, columnIdParamSchema, copyColumnsSchema, reorderColumnsSchema,
@@ -437,5 +439,6 @@ export const scoreSheetContractManifest = defineContractRouter({
     scoreSheetImportStudentsContract,
     scoreSheetLockContract,
     scoreSheetUnlockContract,
+    scoreSheetDistributionContract,
   ],
 });

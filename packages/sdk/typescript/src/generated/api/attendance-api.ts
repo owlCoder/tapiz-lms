@@ -52,6 +52,8 @@ import type { AttendanceStats200Response } from '../model';
 // @ts-ignore
 import type { AttendanceStudentStats200Response } from '../model';
 // @ts-ignore
+import type { AttendanceWeeklyTrend200Response } from '../model';
+// @ts-ignore
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
 import type { DraftDelete200Response } from '../model';
@@ -566,6 +568,46 @@ export const AttendanceApiAxiosParamCreator = function (configuration?: Configur
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        attendanceWeeklyTrend: async (subjectId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'subjectId' is not null or undefined
+            assertParamExists('attendanceWeeklyTrend', 'subjectId', subjectId)
+            const localVarPath = `/attendance/weekly-trend`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (subjectId !== undefined) {
+                localVarQueryParameter['subjectId'] = subjectId;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -727,6 +769,18 @@ export const AttendanceApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['AttendanceApi.attendanceStudentStats']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async attendanceWeeklyTrend(subjectId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AttendanceWeeklyTrend200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.attendanceWeeklyTrend(subjectId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AttendanceApi.attendanceWeeklyTrend']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -852,6 +906,15 @@ export const AttendanceApiFactory = function (configuration?: Configuration, bas
         attendanceStudentStats(subjectId: number, page?: number, limit?: number, search?: string, sortKey?: string, sortDir?: AttendanceStudentStatsSortDirEnum, absenceThreshold?: number, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceStudentStats200Response> {
             return localVarFp.attendanceStudentStats(subjectId, page, limit, search, sortKey, sortDir, absenceThreshold, options).then((request) => request(axios, basePath));
         },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        attendanceWeeklyTrend(subjectId: number, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceWeeklyTrend200Response> {
+            return localVarFp.attendanceWeeklyTrend(subjectId, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -962,6 +1025,14 @@ export interface AttendanceApiInterface {
      * @throws {RequiredError}
      */
     attendanceStudentStats(subjectId: number, page?: number, limit?: number, search?: string, sortKey?: string, sortDir?: AttendanceStudentStatsSortDirEnum, absenceThreshold?: number, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceStudentStats200Response>;
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    attendanceWeeklyTrend(subjectId: number, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceWeeklyTrend200Response>;
 
 }
 
@@ -1095,6 +1166,16 @@ export class AttendanceApi extends BaseAPI implements AttendanceApiInterface {
      */
     public attendanceStudentStats(subjectId: number, page?: number, limit?: number, search?: string, sortKey?: string, sortDir?: AttendanceStudentStatsSortDirEnum, absenceThreshold?: number, options?: RawAxiosRequestConfig) {
         return AttendanceApiFp(this.configuration).attendanceStudentStats(subjectId, page, limit, search, sortKey, sortDir, absenceThreshold, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public attendanceWeeklyTrend(subjectId: number, options?: RawAxiosRequestConfig) {
+        return AttendanceApiFp(this.configuration).attendanceWeeklyTrend(subjectId, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

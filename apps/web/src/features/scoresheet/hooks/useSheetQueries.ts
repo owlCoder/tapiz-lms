@@ -22,6 +22,15 @@ export function useSheet(sheetId: number | null, opts?: { refetchIntervalMs?: nu
   });
 }
 
+export function useScoreDistribution(sheetId: number | null, columnId?: number) {
+  return useQuery({
+    queryKey: qk.scoreSheetDistribution(sheetId!, columnId),
+    queryFn: () => scoreSheetService.getDistribution(sheetId!, columnId).then((r) => r.data),
+    enabled: sheetId !== null,
+    staleTime: 10 * 60 * 1000, // matches backend cache TTL
+  });
+}
+
 export interface StudentSubjectWithSheets {
   subject: { id: number; name: string; code: string; absenceThreshold: number };
   sheets: { id: number; name: string; academicYear: string }[];

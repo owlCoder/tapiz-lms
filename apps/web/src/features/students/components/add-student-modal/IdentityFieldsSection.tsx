@@ -90,6 +90,8 @@ export function IdentityFieldsSection({
           <button
             type="button"
             onClick={onTogglePassword}
+            title={showPw ? t("students.add.hidePassword") : t("students.add.showPassword")}
+            aria-label={showPw ? t("students.add.hidePassword") : t("students.add.showPassword")}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-3 transition-colors hover:text-txt-2"
             tabIndex={-1}
           >

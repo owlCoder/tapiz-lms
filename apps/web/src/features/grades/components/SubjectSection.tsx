@@ -30,13 +30,19 @@ export function SubjectSection({ item }: SubjectSectionProps) {
       </button>
 
       {}
-      {open && (
-        <div className="space-y-3 pl-1">
-          {item.sheets.map((sheet) => (
-            <SheetCard key={sheet.id} sheetId={sheet.id} />
-          ))}
+      <div
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="space-y-3 pl-1 pb-0.5">
+            {item.sheets.map((sheet) => (
+              <SheetCard key={sheet.id} sheetId={sheet.id} />
+            ))}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

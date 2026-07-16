@@ -2,14 +2,15 @@ import { defineContract, defineContractRouter } from "../defineContract";
 import { errorEnvelopeSchema } from "../envelopes";
 import {
   addTeamMemberSchema,
+  addTeamMembersBulkSchema,
   createTeamSchema,
   randomizeTeamsSchema,
-  renameTeamSchema,
+  updateTeamSchema,
   teamIdParamSchema,
   teamMemberParamSchema,
   teamSubjectIdParamSchema,
 } from "../../schemas/teamSchemas";
-import { myTeamResultSchema, teamListSchema, teamOkResultSchema, teamSchema } from "./teamResponses";
+import { myTeamResultSchema, teamAddMembersBulkResultSchema, teamListSchema, teamOkResultSchema, teamSchema } from "./teamResponses";
 
 export const teamListContract = defineContract({
   operationId: "teamList",
@@ -91,7 +92,7 @@ export const teamRenameContract = defineContract({
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
   clientTargets: ["typescript"],
-  request: { body: renameTeamSchema, contentType: "application/json", params: teamIdParamSchema },
+  request: { body: updateTeamSchema, contentType: "application/json", params: teamIdParamSchema },
   responses: {
     200: { json: teamSchema },
     400: { json: errorEnvelopeSchema },
@@ -141,6 +142,25 @@ export const teamAddMemberContract = defineContract({
   },
 });
 
+export const teamAddMembersBulkContract = defineContract({
+  operationId: "teamAddMembersBulk",
+  tags: ["teams"],
+  method: "post",
+  path: "/:teamId/members/bulk",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: addTeamMembersBulkSchema, contentType: "application/json", params: teamIdParamSchema },
+  responses: {
+    200: { json: teamAddMembersBulkResultSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const teamRemoveMemberContract = defineContract({
   operationId: "teamRemoveMember",
   tags: ["teams"],
@@ -170,6 +190,7 @@ export const teamContractManifest = defineContractRouter({
     teamRenameContract,
     teamDeleteContract,
     teamAddMemberContract,
+    teamAddMembersBulkContract,
     teamRemoveMemberContract,
   ],
 });

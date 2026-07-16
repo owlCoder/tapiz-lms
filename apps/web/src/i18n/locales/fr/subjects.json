@@ -123,6 +123,8 @@
       "emailLabel": "Adresse e-mail",
       "passwordLabel": "Mot de passe",
       "passwordPlaceholder": "8 caractères minimum",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe",
       "revertEmail": "Revenir à l'auto-génération",
       "emailManual": "L'e-mail a été modifié manuellement",
       "emailAuto": "L'e-mail est auto-généré — vous pouvez le modifier",
@@ -631,13 +633,25 @@
       "noMembers": "Aucun membre pour le moment.",
       "delete": "Supprimer",
       "removeMember": "Retirer de l'équipe",
-      "addMember": "Ajouter",
-      "addMemberPlaceholder": "Ajouter un étudiant…"
+      "addMember": "Ajouter des étudiants",
+      "addMemberPlaceholder": "Ajouter un étudiant…",
+      "close": "Fermer"
+    },
+    "addMembers": {
+      "title": "Ajouter des étudiants",
+      "subtitle": "Équipe \"{{name}}\"",
+      "info": "Seuls les étudiants pas encore affectés à une équipe sont listés ici. Sélectionnez-en un ou plusieurs, puis confirmez pour les ajouter à cette équipe.",
+      "searchPlaceholder": "Rechercher des étudiants…",
+      "selectedCount": "{{count}} sélectionné(s)",
+      "noResults": "Aucun étudiant correspondant trouvé.",
+      "confirm": "Ajouter ({{count}})",
+      "success": "Étudiants ajoutés à l'équipe."
     },
     "randomize": {
       "button": "Répartition aléatoire ({{count}})",
       "title": "Répartition aléatoire",
       "subtitle": "{{count}} étudiants non affectés seront répartis",
+      "info": "Seuls les étudiants non affectés sont répartis. Choisissez de répartir par taille d'équipe fixe ou par nombre d'équipes fixe, puis confirmez.",
       "bySize": "Par taille d'équipe",
       "byCount": "Par nombre d'équipes",
       "sizeLabel": "Membres par équipe",
@@ -653,6 +667,30 @@
     },
     "student": {
       "noTeam": "Vous n'êtes pas encore dans une équipe pour cette matière."
+    },
+    "scoreColumn": {
+      "label": "Enregistrer dans le carnet de notes",
+      "optional": "(facultatif)",
+      "noSheets": "Aucun carnet de notes pour cette matière.",
+      "none": "Ne pas enregistrer",
+      "newColumn": "Nouvelle colonne dans le carnet"
+    },
+    "createPanel": {
+      "title": "Nouvelle équipe",
+      "info": "Donnez un nom à l'équipe et, en option, associez-la à une colonne du carnet de notes pour pouvoir la noter plus tard.",
+      "nameLabel": "Nom de l'équipe",
+      "namePlaceholder": "Nom de l'équipe",
+      "confirm": "Créer",
+      "cancel": "Annuler",
+      "success": "Équipe créée."
+    },
+    "grading": {
+      "openGrading": "Noter l'équipe",
+      "info": "Saisissez un nombre de points puis cliquez en dehors du champ — il est enregistré immédiatement dans la colonne du carnet de notes, sans bouton de sauvegarde séparé.",
+      "prepareRows": "Préparer les lignes du carnet",
+      "prepareRowsHint": "Certains membres n'ont pas encore de ligne dans \"{{sheet}}\".",
+      "prepareRowsError": "Échec de la préparation des lignes du carnet.",
+      "saveError": "Échec de l'enregistrement des points."
     }
   },
   "syllabus": {

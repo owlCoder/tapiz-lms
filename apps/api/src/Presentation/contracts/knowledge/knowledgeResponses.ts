@@ -153,6 +153,7 @@ export const quizSummarySchema = z.object({
   status: z.enum(["draft", "open", "closed"]),
   questionCount: z.int(),
   drawCount: z.int().nullable(),
+  drawMode: z.enum(["fixed", "bank"]),
   createdAt: z.string(),
 });
 
@@ -172,6 +173,9 @@ export const quizDetailSchema = quizSummarySchema.extend({
   scoreColumnId: z.int().nullable(),
   penaltyPercent: z.number().nullable(),
   drawCount: z.int().nullable(),
+  drawMode: z.enum(["fixed", "bank"]),
+  drawBankId: z.int().nullable(),
+  drawTagIds: z.array(z.int()).nullable(),
   questionIds: z.array(z.int()),
   updatedAt: z.string(),
 });
@@ -193,6 +197,9 @@ export const quizModelSchema = z.object({
   scoreColumnId: z.int().nullable(),
   penaltyPercent: z.number().nullable(),
   drawCount: z.int().nullable(),
+  drawMode: z.enum(["fixed", "bank"]),
+  drawBankId: z.int().nullable(),
+  drawTagIds: z.array(z.int()).nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });

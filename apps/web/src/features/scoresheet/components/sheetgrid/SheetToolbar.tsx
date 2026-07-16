@@ -49,7 +49,10 @@ export function SheetToolbar({
         />
         {searchQuery && (
           <button
+            type="button"
             onClick={() => onSearchChange("")}
+            title={t("toolbar.clearSearch")}
+            aria-label={t("toolbar.clearSearch")}
             className="absolute right-2 top-1/2 -translate-y-1/2 text-txt-3 hover:text-txt-2"
           >
             <X size={12} />
@@ -59,14 +62,14 @@ export function SheetToolbar({
 
       {}
       <div
-        className="flex items-center gap-1.5 text-[11px] sm:text-xs  px-2 py-1 rounded-full shadow-md w-fit"
+        className="flex items-center gap-1.5 text-[11px] sm:text-xs bg-ink-100 px-2 py-1 rounded-full shadow-md w-fit"
         title={t("toolbar.shiftEnterHint")}
       >
         <Info size={12} className="shrink-0" />
         <span className="sm:inline whitespace-nowrap">{t("toolbar.shiftEnterHint")}</span>
       </div>
       <div
-        className="flex items-center gap-1.5 text-[11px] sm:text-xs px-2 py-1 rounded-full  shadow-md w-fit"
+        className="flex items-center gap-1.5 text-[11px] sm:text-xs px-2 py-1 rounded-full bg-ink-100 shadow-md w-fit"
         title={t("toolbar.transferredPoints")}
       >
         <span className="w-2 h-2 rounded-full bg-signal-400 shrink-0"

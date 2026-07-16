@@ -3,3 +3,5 @@ export { AbsenceSpikesChart } from "./AbsenceSpikesChart";
 export { CumulativeAttendanceChart } from "./CumulativeAttendanceChart";
 export { DistributionChart } from "./DistributionChart";
 export { TrendChart } from "./TrendChart";
+export { WeeklyTrendChart } from "./WeeklyTrendChart";
+export { GradeHistogramChart } from "./GradeHistogramChart";

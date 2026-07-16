@@ -4,6 +4,7 @@ import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Quiz } from "../../../Domain/models/Quiz";
 import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
 import type { IQuizWriteRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizWriteRepository";
+import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
 import type { QuizSummaryDto, QuizDetailDto, CreateQuizDto, UpdateQuizDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { IQuizCrudService } from "../../../Domain/services/knowledge/IQuizCrudService";
 import { invalidate } from "../../../Infrastructure/cache/cacheHelper";
@@ -15,7 +16,17 @@ export class QuizCrudService implements IQuizCrudService {
   constructor(
     private readonly quizReadRepo: IQuizReadRepository,
     private readonly quizWriteRepo: IQuizWriteRepository,
+    private readonly bankReadRepo: IQuestionBankReadRepository,
   ) {}
+
+  private async validateDrawMode(assistantId: number, dto: CreateQuizDto | UpdateQuizDto): Promise<Result<void>> {
+    if (dto.drawMode !== "bank") return Ok(undefined);
+    if (!dto.drawBankId) return ErrCode(MessageCode.INVALID_DRAW_BANK_ID);
+    const ownerResult = await this.bankReadRepo.isOwner(dto.drawBankId, assistantId);
+    if (!ownerResult.ok) return ownerResult;
+    if (!ownerResult.value) return ErrCode(MessageCode.QUIZ_NOT_FOUND_OR_FORBIDDEN);
+    return Ok(undefined);
+  }
 
   getQuizzes(subjectId: number): Promise<Result<QuizSummaryDto[]>> {
     return this.quizReadRepo.findBySubject(subjectId);
@@ -33,14 +44,20 @@ export class QuizCrudService implements IQuizCrudService {
   }
 
   async createQuiz(assistantId: number, subjectId: number, dto: CreateQuizDto): Promise<Result<Quiz>> {
-    return this.quizWriteRepo.create(assistantId, subjectId, { ...dto, title: dto.title.trim() });
+    const drawModeResult = await this.validateDrawMode(assistantId, dto);
+    if (!drawModeResult.ok) return drawModeResult;
+    const questionIds = dto.drawMode === "bank" ? [] : dto.questionIds;
+    return this.quizWriteRepo.create(assistantId, subjectId, { ...dto, title: dto.title.trim(), questionIds });
   }
 
   async updateQuiz(assistantId: number, quizId: number, dto: UpdateQuizDto): Promise<Result<Quiz>> {
     const ownerResult = await this.quizReadRepo.isOwner(quizId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return ErrCode(MessageCode.QUIZ_NOT_FOUND_OR_FORBIDDEN);
-    const result = await this.quizWriteRepo.update(quizId, assistantId, dto);
+    const drawModeResult = await this.validateDrawMode(assistantId, dto);
+    if (!drawModeResult.ok) return drawModeResult;
+    const questionIds = dto.drawMode === "bank" ? [] : dto.questionIds;
+    const result = await this.quizWriteRepo.update(quizId, assistantId, dto.drawMode !== undefined ? { ...dto, questionIds } : dto);
     if (result.ok) {
       runInBackground("quiz-cache-invalidate-detail-update", invalidate(quizDetailKey(quizId)));
       runInBackground("quiz-cache-invalidate-questions-update", invalidate(quizQuestionsKey(quizId)));
@@ -69,10 +86,18 @@ export class QuizCrudService implements IQuizCrudService {
     if (!detailResult.ok || !detailResult.value) return;
     if (detailResult.value.status !== "open") return;
 
+    const valkey = getValkeyClient();
+
+    // Bank-mode quizzes draw fresh per attempt — never freeze a "first draw" into the
+    // shared questions cache key, or every student would get the same sample forever.
+    if (detailResult.value.drawMode === "bank") {
+      await valkey.setex(quizDetailKey(quizId), QUIZ_CACHE_TTL_S, JSON.stringify(detailResult.value));
+      return;
+    }
+
     const questionsResult = await this.quizReadRepo.findQuizQuestionsWithOptions(quizId);
     if (!questionsResult.ok) return;
 
-    const valkey = getValkeyClient();
     await Promise.all([
       valkey.setex(quizDetailKey(quizId),    QUIZ_CACHE_TTL_S, JSON.stringify(detailResult.value)),
       valkey.setex(quizQuestionsKey(quizId), QUIZ_CACHE_TTL_S, JSON.stringify(questionsResult.value)),

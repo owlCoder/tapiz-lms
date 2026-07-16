@@ -123,6 +123,8 @@
       "emailLabel": "E-mail cím",
       "passwordLabel": "Jelszó",
       "passwordPlaceholder": "Legalább 8 karakter",
+      "showPassword": "Jelszó megjelenítése",
+      "hidePassword": "Jelszó elrejtése",
       "revertEmail": "Visszaállítás automatikusra",
       "emailManual": "Az e-mail kézzel lett szerkesztve",
       "emailAuto": "Az e-mail automatikusan generálódik — szerkesztheti",
@@ -631,13 +633,25 @@
       "noMembers": "Még nincs tag.",
       "delete": "Törlés",
       "removeMember": "Eltávolítás a csapatból",
-      "addMember": "Hozzáadás",
-      "addMemberPlaceholder": "Hallgató hozzáadása…"
+      "addMember": "Hallgatók hozzáadása",
+      "addMemberPlaceholder": "Hallgató hozzáadása…",
+      "close": "Bezárás"
+    },
+    "addMembers": {
+      "title": "Hallgatók hozzáadása",
+      "subtitle": "\"{{name}}\" csapat",
+      "info": "Itt csak azok a hallgatók jelennek meg, akik még nincsenek csapatba osztva. Jelölj ki egyet vagy többet, majd erősítsd meg a hozzáadást ehhez a csapathoz.",
+      "searchPlaceholder": "Hallgatók keresése…",
+      "selectedCount": "{{count}} kiválasztva",
+      "noResults": "Nincs a keresésnek megfelelő hallgató.",
+      "confirm": "Hozzáadás ({{count}})",
+      "success": "A hallgatók hozzáadva a csapathoz."
     },
     "randomize": {
       "button": "Véletlenszerű elosztás ({{count}})",
       "title": "Véletlenszerű elosztás",
       "subtitle": "{{count}} beosztatlan hallgató kerül elosztásra",
+      "info": "Csak a beosztatlan hallgatók kerülnek elosztásra. Válaszd ki, hogy fix csapatméret vagy fix csapatszám szerint osztod el őket, majd erősítsd meg.",
       "bySize": "Csapatméret szerint",
       "byCount": "Csapatok száma szerint",
       "sizeLabel": "Tagok csapatonként",
@@ -653,6 +667,30 @@
     },
     "student": {
       "noTeam": "Még nem vagy csapatban ennél a tantárgynál."
+    },
+    "scoreColumn": {
+      "label": "Mentés az érdemjegy táblázatba",
+      "optional": "(opcionális)",
+      "noSheets": "Nincs érdemjegy táblázat ehhez a tantárgyhoz.",
+      "none": "Ne mentse",
+      "newColumn": "Új oszlop a táblázatban"
+    },
+    "createPanel": {
+      "title": "Új csapat",
+      "info": "Adj nevet a csapatnak, és opcionálisan kapcsold össze egy érdemjegy táblázat oszloppal, hogy később osztályozhasd.",
+      "nameLabel": "Csapat neve",
+      "namePlaceholder": "Csapat neve",
+      "confirm": "Létrehozás",
+      "cancel": "Mégse",
+      "success": "Csapat létrehozva."
+    },
+    "grading": {
+      "openGrading": "Csapat értékelése",
+      "info": "Írj be egy pontszámot, majd kattints a mezőn kívülre — azonnal mentésre kerül az érdemjegy táblázat oszlopába, külön mentés gomb nélkül.",
+      "prepareRows": "Táblázatsorok előkészítése",
+      "prepareRowsHint": "Néhány tagnak még nincs sora a(z) \"{{sheet}}\" táblázatban.",
+      "prepareRowsError": "Nem sikerült előkészíteni a táblázatsorokat.",
+      "saveError": "Nem sikerült menteni a pontszámot."
     }
   },
   "syllabus": {

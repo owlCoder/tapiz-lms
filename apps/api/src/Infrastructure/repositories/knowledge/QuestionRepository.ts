@@ -1,6 +1,6 @@
 import { eq, and, asc, count, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { questions, questionOptions } from "../../db/schema";
+import { questions, questionOptions, questionTagAssignments } from "../../db/schema";
 import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
 import type {
   QuestionDetailDto,
@@ -153,6 +153,44 @@ export class QuestionRepository implements IQuestionRepository {
       })));
     } catch (err) {
       this.logger.error("[QuestionRepository.drawRandom]", err);
+      return Err("Greška pri izvlačenju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async drawByBankAndTags(bankId: number, tagIds: number[], count: number): Promise<Result<QuestionDrawDto[]>> {
+    try {
+      let whereClause = eq(questions.bank_id, bankId);
+      if (tagIds.length > 0) {
+        const taggedIds = await this.db
+          .selectDistinct({ id: questionTagAssignments.question_id })
+          .from(questionTagAssignments)
+          .where(inArray(questionTagAssignments.tag_id, tagIds));
+        const taggedIdList = taggedIds.map((r) => r.id);
+        if (taggedIdList.length === 0) return Ok([]);
+        whereClause = and(whereClause, inArray(questions.id, taggedIdList))!;
+      }
+
+      const drawn = await this.db
+        .select({ id: questions.id, text: questions.text, type: questions.type, points: questions.points })
+        .from(questions)
+        .where(whereClause)
+        .orderBy(sql`RANDOM()`)
+        .limit(count);
+
+      if (drawn.length === 0) return Ok([]);
+
+      const questionIds = drawn.map((question) => question.id);
+      const tagsByQuestion = await loadQuestionTags(this.db, questionIds);
+
+      return Ok(drawn.map(q => ({
+        id:     q.id,
+        text:   q.text,
+        type:   q.type as "single" | "multiple" | "truefalse",
+        points: q.points,
+        tags:   tagsByQuestion.get(q.id) ?? [],
+      })));
+    } catch (err) {
+      this.logger.error("[QuestionRepository.drawByBankAndTags]", err);
       return Err("Greška pri izvlačenju pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }

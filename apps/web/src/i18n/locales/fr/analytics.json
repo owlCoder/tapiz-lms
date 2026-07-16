@@ -17,7 +17,8 @@
     "table": "Tableau",
     "reports": "Rapports",
     "compare": "Comparaison",
-    "studentTrend": "Tendances étudiantes"
+    "studentTrend": "Tendances étudiantes",
+    "weeklyTrend": "Tendance hebdomadaire"
   },
   "kpi": {
     "enrolledStudents": "Étudiants inscrits",
@@ -69,6 +70,26 @@
     },
     "distCompare": {
       "noData": "Aucune donnée de répartition des présences disponible",
+      "tooltip": "{{label}} : {{count}} étudiants"
+    },
+    "weeklyTrend": {
+      "title": "Tendance hebdomadaire de présence",
+      "subtitle": "Taux de présence moyen par semaine calendaire (année académique en cours + précédente)",
+      "dataset": "Taux de présence",
+      "tooltip": "{{pct}}% de présence",
+      "noData": "Aucune donnée de tendance hebdomadaire disponible",
+      "csvWeek": "Semaine",
+      "csvSessions": "Séances",
+      "csvAttendances": "Présences",
+      "csvPct": "Taux de présence"
+    },
+    "gradeHistogram": {
+      "dataset": "Étudiants",
+      "tooltip": "{{count}} étudiants",
+      "noData": "Aucune cellule notée pour cette colonne pour l'instant"
+    },
+    "gradeCohortCompare": {
+      "noData": "Aucune donnée de répartition des notes disponible",
       "tooltip": "{{label}} : {{count}} étudiants"
     }
   },

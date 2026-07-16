@@ -14,6 +14,7 @@ export interface TeamDto {
   id: number;
   subjectId: number;
   name: string;
+  scoreColumnId: number | null;
   createdAt: Date;
   members: TeamMemberDto[];
 }

@@ -19,7 +19,7 @@ export const quizService = {
 
   create: (subjectId: number, data: {
     title: string;
-    questionIds: number[];
+    questionIds?: number[];
     opensAt?: string;
     closesAt?: string;
     durationMinutes?: number;
@@ -31,6 +31,9 @@ export const quizService = {
     scoreColumnId?: number;
     penaltyPercent?: number;
     drawCount?: number;
+    drawMode?: "fixed" | "bank";
+    drawBankId?: number | null;
+    drawTagIds?: number[] | null;
   }) => apiClient.post<QuizDetailDto>(`/knowledge/quizzes/subject/${subjectId}`, data),
 
   update: (quizId: number, data: Partial<{
@@ -47,6 +50,9 @@ export const quizService = {
     scoreColumnId: number | null;
     penaltyPercent: number | null;
     drawCount: number | null;
+    drawMode: "fixed" | "bank";
+    drawBankId: number | null;
+    drawTagIds: number[] | null;
   }>) => apiClient.patch<QuizDetailDto>(`/knowledge/quizzes/${quizId}`, data),
 
   delete: (quizId: number) =>

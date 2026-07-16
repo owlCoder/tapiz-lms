@@ -313,5 +313,31 @@ internal fun applySr3(s: Strings) {
         // ui/assistant/dashboard/AssistantDashboardScreen.kt — InstitutionClockStrip
         assistantInstitutionUnknown = "Ustanova nije podešena"
         assistantClockLabel = "Vreme"
+
+        // App lock — ui/AppLockViewModel.kt / ui/AppLockScreen.kt / ui/settings/AppLockSettingsViewModel.kt
+        appLockSectionTitle = "Zaključavanje aplikacije"
+        appLockSectionSubtitle = "Zaštiti pristup PIN-om ili biometrijom."
+        appLockEnabledSwitchLabel = "Zaključavanje aplikacije"
+        appLockBiometricSwitchLabel = "Koristi biometriju"
+        appLockBiometricSwitchDescription = "Otisak prsta ili prepoznavanje lica pri otvaranju aplikacije."
+        appLockSetPinTitle = "Podesi PIN"
+        appLockChangePinTitle = "Promeni PIN"
+        appLockSetPinSubtitle = "Nije podešen"
+        appLockChangePinSubtitle = "Dodirni da promeniš"
+        appLockPinSheetSetTitle = "Podesi PIN"
+        appLockPinSheetChangeTitle = "Promeni PIN"
+        appLockNewPinLabel = "Novi PIN"
+        appLockConfirmPinLabel = "Potvrdi PIN"
+        appLockPinMismatchError = "PIN-ovi se ne poklapaju."
+        appLockPinLengthErrorFormat = { min, max -> "PIN mora imati $min-$max cifara." }
+        appLockSavePinAction = "Sačuvaj PIN"
+        appLockPinSavedToast = "PIN sačuvan"
+        appLockScreenTitle = "Otključaj Tapiz"
+        appLockScreenSubtitle = "Potvrdi identitet da nastaviš."
+        appLockUsePinInsteadAction = "Koristi PIN"
+        appLockTryBiometricAgainAction = "Pokušaj ponovo"
+        appLockUnlockAction = "Otključaj"
+        appLockWrongPinError = "Pogrešan PIN."
+        appLockBiometricFailedError = "Biometrijska provera nije uspela."
     }
 }

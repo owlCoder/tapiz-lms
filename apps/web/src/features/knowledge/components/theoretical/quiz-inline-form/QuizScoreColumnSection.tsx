@@ -1,5 +1,5 @@
 import { Plus } from "@tapizlabs/ui";
-import { NewScoreColumnForm } from "../NewScoreColumnForm";
+import { NewScoreColumnForm } from "../../../../scoresheet";
 import type { QuizFormState, ScoreColumnOption } from "./types";
 
 interface QuizScoreColumnSectionProps {

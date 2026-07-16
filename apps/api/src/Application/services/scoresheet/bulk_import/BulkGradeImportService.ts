@@ -71,7 +71,8 @@ export class BulkGradeImportService implements IBulkGradeImportService {
     }
 
     // Batch-insert rows that are not yet in the sheet (avoids N+1 INSERTs).
-    const needsInsert = okRows.filter((r) => r.resolvedStudentId !== null && !sheet.rows.find((sr) => sr.studentId === r.resolvedStudentId));
+    let rowByStudentId = new Map(sheet.rows.map((r) => [r.studentId, r]));
+    const needsInsert = okRows.filter((r) => r.resolvedStudentId !== null && !rowByStudentId.has(r.resolvedStudentId));
     if (needsInsert.length > 0) {
       const batchResult = await this.rowRepo.addRows(
         needsInsert.map((r, i) => ({
@@ -83,6 +84,7 @@ export class BulkGradeImportService implements IBulkGradeImportService {
       );
       if (!batchResult.ok) return batchResult;
       sheet.rows.push(...batchResult.value);
+      rowByStudentId = new Map(sheet.rows.map((r) => [r.studentId, r]));
     }
 
     const toWrite: ScoreCellValueDto[] = [];
@@ -91,7 +93,7 @@ export class BulkGradeImportService implements IBulkGradeImportService {
         errors.push({ studentIdentifier: row.studentIdentifier, errorCode: "STUDENT_UNRESOLVED" });
         continue;
       }
-      const existing = sheet.rows.find((r) => r.studentId === row.resolvedStudentId);
+      const existing = rowByStudentId.get(row.resolvedStudentId);
       if (!existing) {
         errors.push({ studentIdentifier: row.studentIdentifier, errorCode: "ROW_NOT_FOUND" });
         continue;

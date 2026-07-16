@@ -20,6 +20,9 @@ Name | Type | Description | Notes
 **scoreColumnId** | **number** |  | [default to undefined]
 **penaltyPercent** | **number** |  | [default to undefined]
 **drawCount** | **number** |  | [default to undefined]
+**drawMode** | **string** |  | [default to undefined]
+**drawBankId** | **number** |  | [default to undefined]
+**drawTagIds** | **Array&lt;number&gt;** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
 
@@ -44,6 +47,9 @@ const instance: KnowledgeQuizUpdate200Response = {
     scoreColumnId,
     penaltyPercent,
     drawCount,
+    drawMode,
+    drawBankId,
+    drawTagIds,
     createdAt,
     updatedAt,
 };

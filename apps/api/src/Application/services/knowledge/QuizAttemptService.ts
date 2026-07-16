@@ -4,6 +4,7 @@ import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowle
 import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
 import type { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
 import type { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
+import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
 import type { QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { IQuizAttemptService } from "../../../Domain/services/knowledge/IQuizAttemptService";
 import { QuizAttemptStartService } from "./QuizAttemptStartService";
@@ -19,8 +20,9 @@ export class QuizAttemptService implements IQuizAttemptService {
     scoreColumnRepo: IScoreColumnRepository,
     scoreRowRepo: IScoreRowRepository,
     scoreCellRepo: IScoreCellRepository,
+    questionRepo: IQuestionRepository,
   ) {
-    this.startService = new QuizAttemptStartService(quizReadRepo, quizAttemptRepo);
+    this.startService = new QuizAttemptStartService(quizReadRepo, quizAttemptRepo, questionRepo);
     this.scoreService = new QuizAttemptScoreService(
       quizReadRepo,
       quizAttemptRepo,

@@ -61,7 +61,9 @@
     "storageProvider": "Utilisation",
     "exams": "Examens",
     "teams": "Équipes",
-    "syllabus": "Plan de travail"
+    "syllabus": "Plan de travail",
+    "subject": "Matière",
+    "gradesAnalytics": "Notes et analytique"
   },
   "roles": {
     "student": "Étudiant",
@@ -112,6 +114,7 @@
     "refresh": "Actualiser la liste",
     "exportPdf": "Exporter en PDF",
     "exportExcel": "Exporter en Excel",
+    "exportCsv": "Exporter en CSV",
     "generating": "Génération...",
     "preparing": "Préparation...",
     "print": "Imprimer",

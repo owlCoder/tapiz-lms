@@ -333,6 +333,7 @@ class Strings internal constructor() {
     lateinit var homeQuickActionMyScores: String
     lateinit var homeQuickActionSubjects: String
     lateinit var homeQuickActionAttendance: String
+    lateinit var homeQuickActionCalendar: String
     lateinit var homeSectionSchedule: String
     lateinit var homeNoSessionsForDay: String
     // Month calendar — weekday abbreviations
@@ -396,6 +397,19 @@ class Strings internal constructor() {
     lateinit var scoresSubtitle: String
     lateinit var scoresLoadErrorFallback: String
     lateinit var scoresNoColumnsYet: String
+    // Student calendar screen
+    lateinit var calendarTitle: String
+    lateinit var calendarSubtitle: String
+    lateinit var calendarSubjectPlaceholder: String
+    lateinit var calendarSelectSubjectTitle: String
+    lateinit var calendarSelectSubjectSubtitle: String
+    lateinit var calendarNoAttendanceTitle: String
+    lateinit var calendarNoAttendanceSubtitle: String
+    lateinit var calendarSessionsThisMonthFormat: (Int) -> String
+    lateinit var calendarNoSessionsThisMonth: String
+    lateinit var calendarTodayAction: String
+    lateinit var calendarDayDetailTitleFormat: (String) -> String
+    lateinit var calendarSessionNumberFormat: (Int) -> String
     // Search overlay
     lateinit var searchPlaceholder: String
     lateinit var searchPromptEmpty: String
@@ -607,6 +621,27 @@ class Strings internal constructor() {
     lateinit var assistantNoPastSlotsSubtitle: String
     lateinit var assistantSlotViewBookingsAction: String
     lateinit var assistantSlotActionsDescription: String
+    // Assistant — reports (ui/assistant/reports/AssistantReportsScreen.kt)
+    lateinit var assistantQuickActionReports: String
+    lateinit var assistantReportsTitle: String
+    lateinit var assistantReportsSubtitle: String
+    lateinit var assistantReportsInfoBanner: String
+    lateinit var assistantReportPeriodWeekly: String
+    lateinit var assistantReportPeriodMonthly: String
+    lateinit var assistantReportsAtRiskTotalFormat: (Int) -> String
+    lateinit var assistantReportsEmptyTitle: String
+    lateinit var assistantReportsEmptySubtitle: String
+    lateinit var assistantReportTabOverview: String
+    lateinit var assistantReportTabAtRisk: String
+    lateinit var assistantReportEnrolledSessionsFormat: (Int, Int) -> String
+    lateinit var assistantReportAtRiskCountFormat: (Int) -> String
+    lateinit var assistantReportNoSessionsTitle: String
+    lateinit var assistantReportLowestSessionsLabel: String
+    lateinit var assistantReportSessionTurnoutLabel: String
+    lateinit var assistantReportTurnoutFormat: (Int, Int) -> String
+    lateinit var assistantReportNoAtRiskTitle: String
+    lateinit var assistantReportNoAtRiskSubtitle: String
+    lateinit var assistantReportRemainingAllowedFormat: (Int) -> String
     // Assistant — subjects list
     lateinit var assistantSubjectsTabActive: String
     lateinit var assistantSubjectsTabArchived: String
@@ -943,6 +978,32 @@ class Strings internal constructor() {
     // ui/assistant/dashboard/AssistantDashboardScreen.kt — InstitutionClockStrip
     lateinit var assistantInstitutionUnknown: String
     lateinit var assistantClockLabel: String
+
+    // App lock — ui/AppLockViewModel.kt / ui/AppLockScreen.kt / ui/settings/AppLockSettingsViewModel.kt
+    lateinit var appLockSectionTitle: String
+    lateinit var appLockSectionSubtitle: String
+    lateinit var appLockEnabledSwitchLabel: String
+    lateinit var appLockBiometricSwitchLabel: String
+    lateinit var appLockBiometricSwitchDescription: String
+    lateinit var appLockSetPinTitle: String
+    lateinit var appLockChangePinTitle: String
+    lateinit var appLockSetPinSubtitle: String
+    lateinit var appLockChangePinSubtitle: String
+    lateinit var appLockPinSheetSetTitle: String
+    lateinit var appLockPinSheetChangeTitle: String
+    lateinit var appLockNewPinLabel: String
+    lateinit var appLockConfirmPinLabel: String
+    lateinit var appLockPinMismatchError: String
+    lateinit var appLockPinLengthErrorFormat: (Int, Int) -> String
+    lateinit var appLockSavePinAction: String
+    lateinit var appLockPinSavedToast: String
+    lateinit var appLockScreenTitle: String
+    lateinit var appLockScreenSubtitle: String
+    lateinit var appLockUsePinInsteadAction: String
+    lateinit var appLockTryBiometricAgainAction: String
+    lateinit var appLockUnlockAction: String
+    lateinit var appLockWrongPinError: String
+    lateinit var appLockBiometricFailedError: String
 }
 
 /**

@@ -5,6 +5,7 @@ All URIs are relative to */api*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**teamAddMember**](#teamaddmember) | **POST** /teams/{teamId}/members | |
+|[**teamAddMembersBulk**](#teamaddmembersbulk) | **POST** /teams/{teamId}/members/bulk | |
 |[**teamCreate**](#teamcreate) | **POST** /teams/subjects/{subjectId} | |
 |[**teamDelete**](#teamdelete) | **DELETE** /teams/{teamId} | |
 |[**teamList**](#teamlist) | **GET** /teams/subjects/{subjectId} | |
@@ -73,8 +74,8 @@ const { status, data } = await apiInstance.teamAddMember(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **teamCreate**
-> TeamList200ResponseInner teamCreate(scoreSheetRenameRequest)
+# **teamAddMembersBulk**
+> TeamAddMembersBulk200Response teamAddMembersBulk(teamAddMembersBulkRequest)
 
 
 ### Example
@@ -83,18 +84,18 @@ const { status, data } = await apiInstance.teamAddMember(
 import {
     TeamsApi,
     Configuration,
-    ScoreSheetRenameRequest
+    TeamAddMembersBulkRequest
 } from '@tapizlabs/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new TeamsApi(configuration);
 
-let subjectId: number; // (default to undefined)
-let scoreSheetRenameRequest: ScoreSheetRenameRequest; //
+let teamId: number; // (default to undefined)
+let teamAddMembersBulkRequest: TeamAddMembersBulkRequest; //
 
-const { status, data } = await apiInstance.teamCreate(
-    subjectId,
-    scoreSheetRenameRequest
+const { status, data } = await apiInstance.teamAddMembersBulk(
+    teamId,
+    teamAddMembersBulkRequest
 );
 ```
 
@@ -102,7 +103,66 @@ const { status, data } = await apiInstance.teamCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **scoreSheetRenameRequest** | **ScoreSheetRenameRequest**|  | |
+| **teamAddMembersBulkRequest** | **TeamAddMembersBulkRequest**|  | |
+| **teamId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**TeamAddMembersBulk200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **teamCreate**
+> TeamList200ResponseInner teamCreate(teamCreateRequest)
+
+
+### Example
+
+```typescript
+import {
+    TeamsApi,
+    Configuration,
+    TeamCreateRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TeamsApi(configuration);
+
+let subjectId: number; // (default to undefined)
+let teamCreateRequest: TeamCreateRequest; //
+
+const { status, data } = await apiInstance.teamCreate(
+    subjectId,
+    teamCreateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **teamCreateRequest** | **TeamCreateRequest**|  | |
 | **subjectId** | [**number**] |  | defaults to undefined|
 
 
@@ -411,7 +471,7 @@ const { status, data } = await apiInstance.teamRemoveMember(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teamRename**
-> TeamList200ResponseInner teamRename(scoreSheetRenameRequest)
+> TeamList200ResponseInner teamRename(teamRenameRequest)
 
 
 ### Example
@@ -420,18 +480,18 @@ const { status, data } = await apiInstance.teamRemoveMember(
 import {
     TeamsApi,
     Configuration,
-    ScoreSheetRenameRequest
+    TeamRenameRequest
 } from '@tapizlabs/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new TeamsApi(configuration);
 
 let teamId: number; // (default to undefined)
-let scoreSheetRenameRequest: ScoreSheetRenameRequest; //
+let teamRenameRequest: TeamRenameRequest; //
 
 const { status, data } = await apiInstance.teamRename(
     teamId,
-    scoreSheetRenameRequest
+    teamRenameRequest
 );
 ```
 
@@ -439,7 +499,7 @@ const { status, data } = await apiInstance.teamRename(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **scoreSheetRenameRequest** | **ScoreSheetRenameRequest**|  | |
+| **teamRenameRequest** | **TeamRenameRequest**|  | |
 | **teamId** | [**number**] |  | defaults to undefined|
 
 

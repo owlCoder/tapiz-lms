@@ -6,10 +6,12 @@ import type { ICellService } from "../../../Domain/services/scoresheet/ICellServ
 import type { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
 import type { IEnrollmentService } from "../../../Domain/services/scoresheet/shared/IEnrollmentService";
 import type { ITransferService } from "../../../Domain/services/scoresheet/transfer/ITransferService";
+import type { IScoreDistributionService } from "../../../Domain/services/scoresheet/IScoreDistributionService";
 import type { Result } from "../../../shared/result";
 import type { StudentSheetView, SheetFullView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
 import type { SubjectWithSheets } from "../../../Domain/dto/scoresheet/SubjectWithSheets";
 import type { ScoreTransferColumnMappingDto, ScoreTransferResultDto } from "../../../Domain/dto/scoresheet/ScoreSheetPayloadDto";
+import type { ScoreDistribution } from "../../../Domain/dto/scoresheet/ScoreDistribution";
 import type { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import type { ScoreColumn } from "../../../Domain/models/ScoreColumn";
 import type { ScoreRow } from "../../../Domain/models/ScoreRow";
@@ -23,6 +25,7 @@ export class ScoreSheetService implements IScoreSheetService {
     private readonly studentQuery: IStudentSheetQueryService,
     private readonly enrollment: IEnrollmentService,
     private readonly transfer: ITransferService,
+    private readonly distribution: IScoreDistributionService,
   ) {}
 
   listSubjectsWithSheetsForStudent(studentId: number): Promise<Result<SubjectWithSheets[]>> { return this.studentQuery.listSubjectsWithSheetsForStudent(studentId); }
@@ -52,4 +55,6 @@ export class ScoreSheetService implements IScoreSheetService {
 
   importStudents(assistantId: number, sheetId: number): Promise<Result<{ added: number; updated: number }>> { return this.enrollment.importStudents(assistantId, sheetId); }
   transferPoints(assistantId: number, sourceSheetId: number, targetSheetId: number, columnMapping: ScoreTransferColumnMappingDto[], studentIds?: number[]): Promise<Result<ScoreTransferResultDto>> { return this.transfer.transferPoints(assistantId, sourceSheetId, targetSheetId, columnMapping, studentIds); }
+
+  getDistribution(assistantId: number, sheetId: number, columnId?: number): Promise<Result<ScoreDistribution>> { return this.distribution.getDistribution(assistantId, sheetId, columnId); }
 }

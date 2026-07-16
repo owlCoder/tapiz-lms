@@ -1,0 +1,18 @@
+import type { ComponentType } from "react";
+import { IntroIllustration } from "./IntroIllustration";
+import { NewDesignIllustration } from "./NewDesignIllustration";
+import { ThemesIllustration } from "./ThemesIllustration";
+import { BugfixesIllustration } from "./BugfixesIllustration";
+import { MailIllustration } from "./MailIllustration";
+import { ExamsIllustration } from "./ExamsIllustration";
+import { TeamsIllustration } from "./TeamsIllustration";
+
+export const illustrationMap: Record<string, ComponentType> = {
+  intro: IntroIllustration,
+  newDesign: NewDesignIllustration,
+  themes: ThemesIllustration,
+  bugfixes: BugfixesIllustration,
+  mail: MailIllustration,
+  exams: ExamsIllustration,
+  teams: TeamsIllustration,
+};

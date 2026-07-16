@@ -38,6 +38,7 @@ import rs.tapizlabs.lms.ui.assistant.dashboard.AssistantDashboardScreen
 import rs.tapizlabs.lms.ui.assistant.forms.AssistantFormDetailScreen
 import rs.tapizlabs.lms.ui.assistant.forms.AssistantFormsScreen
 import rs.tapizlabs.lms.ui.assistant.officehours.AssistantOfficeHoursScreen
+import rs.tapizlabs.lms.ui.assistant.reports.AssistantReportsScreen
 import rs.tapizlabs.lms.ui.assistant.settings.AssistantProfileOverlay
 import rs.tapizlabs.lms.ui.assistant.settings.AssistantSettingsScreen
 import rs.tapizlabs.lms.ui.assistant.settings.LicenseDetailOverlay
@@ -144,6 +145,8 @@ internal fun AssistantScaffold(
                     onFormsLocked = { upsellFeature = FeatureKeys.FORMS },
                     onOpenTodos = { navController.navigate(Routes.A_TODOS) },
                     onOpenOfficeHours = { navController.navigate(Routes.A_OFFICE_HOURS) },
+                    onOpenReports = { navController.navigate(Routes.A_REPORTS) },
+                    onReportsLocked = { upsellFeature = FeatureKeys.ANALYTICS },
                     onOpenSettings = { selectTab(Routes.A_SETTINGS) },
                     onAvatar = { profileOpen = true },
                     onOverlayVisibilityChanged = { dashboardOverlayOpen = it },
@@ -252,6 +255,10 @@ internal fun AssistantScaffold(
 
             slideComposable(Routes.A_OFFICE_HOURS) {
                 AssistantOfficeHoursScreen(onBack = { navController.popBackStack() })
+            }
+
+            slideComposable(Routes.A_REPORTS) {
+                AssistantReportsScreen(onBack = { navController.popBackStack() })
             }
 
             // (Security and About are now bottom-sheet overlays opened from Profile/Settings.)

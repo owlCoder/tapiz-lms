@@ -17,7 +17,8 @@
     "table": "Táblázat",
     "reports": "Jelentések",
     "compare": "Összehasonlítás",
-    "studentTrend": "Hallgatói trendek"
+    "studentTrend": "Hallgatói trendek",
+    "weeklyTrend": "Heti trend"
   },
   "kpi": {
     "enrolledStudents": "Beiratkozott hallgatók",
@@ -69,6 +70,26 @@
     },
     "distCompare": {
       "noData": "Nincs elérhető jelenléti megoszlási adat",
+      "tooltip": "{{label}}: {{count}} hallgató"
+    },
+    "weeklyTrend": {
+      "title": "Heti jelenléti trend",
+      "subtitle": "Átlagos jelenléti arány naptári hetenként (jelenlegi + előző tanév)",
+      "dataset": "Jelenléti arány",
+      "tooltip": "{{pct}}% jelenlét",
+      "noData": "Nincs elérhető heti trend adat",
+      "csvWeek": "Hét",
+      "csvSessions": "Foglalkozások",
+      "csvAttendances": "Jelenlétek",
+      "csvPct": "Jelenléti arány"
+    },
+    "gradeHistogram": {
+      "dataset": "Hallgatók",
+      "tooltip": "{{count}} hallgató",
+      "noData": "Ehhez az oszlophoz még nincs értékelt cella"
+    },
+    "gradeCohortCompare": {
+      "noData": "Nincs elérhető jegyeloszlási adat",
       "tooltip": "{{label}}: {{count}} hallgató"
     }
   },

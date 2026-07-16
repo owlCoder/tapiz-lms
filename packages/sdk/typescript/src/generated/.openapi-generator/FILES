@@ -98,6 +98,8 @@ docs/AttendanceStats200ResponsePerStudentInner.md
 docs/AttendanceStudentStats200Response.md
 docs/AttendanceStudentStats200ResponseDataInner.md
 docs/AttendanceStudentStats200ResponseDataInnerEnrollmentYear.md
+docs/AttendanceWeeklyTrend200Response.md
+docs/AttendanceWeeklyTrend200ResponseWeeksInner.md
 docs/AuditApi.md
 docs/AuditGetAll200Response.md
 docs/AuditGetAll200ResponseDataInner.md
@@ -395,6 +397,9 @@ docs/ScoreSheetCreate201Response.md
 docs/ScoreSheetCreate201ResponseRowsInner.md
 docs/ScoreSheetCreate201ResponseRowsInnerCellsInner.md
 docs/ScoreSheetCreateRequest.md
+docs/ScoreSheetDistribution200Response.md
+docs/ScoreSheetDistribution200ResponseColumnsInner.md
+docs/ScoreSheetDistribution200ResponseColumnsInnerBucketsInner.md
 docs/ScoreSheetGet200Response.md
 docs/ScoreSheetGet200ResponseRowsInner.md
 docs/ScoreSheetGet200ResponseSubject.md
@@ -459,10 +464,14 @@ docs/SyllabusList200ResponseInner.md
 docs/SyllabusUpdateRequest.md
 docs/SystemApi.md
 docs/TeamAddMemberRequest.md
+docs/TeamAddMembersBulk200Response.md
+docs/TeamAddMembersBulkRequest.md
+docs/TeamCreateRequest.md
 docs/TeamList200ResponseInner.md
 docs/TeamList200ResponseInnerMembersInner.md
 docs/TeamMyTeam200Response.md
 docs/TeamRandomizeRequest.md
+docs/TeamRenameRequest.md
 docs/TeamsApi.md
 docs/TodoCreateRequest.md
 docs/TodoList200ResponseInner.md
@@ -522,6 +531,8 @@ model/attendance-stats200-response.ts
 model/attendance-student-stats200-response-data-inner-enrollment-year.ts
 model/attendance-student-stats200-response-data-inner.ts
 model/attendance-student-stats200-response.ts
+model/attendance-weekly-trend200-response-weeks-inner.ts
+model/attendance-weekly-trend200-response.ts
 model/audit-get-all200-response-data-inner.ts
 model/audit-get-all200-response.ts
 model/auth-change-password-request.ts
@@ -798,6 +809,9 @@ model/score-sheet-create-request.ts
 model/score-sheet-create201-response-rows-inner-cells-inner.ts
 model/score-sheet-create201-response-rows-inner.ts
 model/score-sheet-create201-response.ts
+model/score-sheet-distribution200-response-columns-inner-buckets-inner.ts
+model/score-sheet-distribution200-response-columns-inner.ts
+model/score-sheet-distribution200-response.ts
 model/score-sheet-get200-response-rows-inner.ts
 model/score-sheet-get200-response-subject.ts
 model/score-sheet-get200-response.ts
@@ -855,10 +869,14 @@ model/syllabus-create-request.ts
 model/syllabus-list200-response-inner.ts
 model/syllabus-update-request.ts
 model/team-add-member-request.ts
+model/team-add-members-bulk-request.ts
+model/team-add-members-bulk200-response.ts
+model/team-create-request.ts
 model/team-list200-response-inner-members-inner.ts
 model/team-list200-response-inner.ts
 model/team-my-team200-response.ts
 model/team-randomize-request.ts
+model/team-rename-request.ts
 model/todo-create-request.ts
 model/todo-list200-response-inner.ts
 model/todo-update-request.ts

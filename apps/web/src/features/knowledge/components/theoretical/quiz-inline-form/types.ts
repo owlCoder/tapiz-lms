@@ -19,6 +19,9 @@ export interface QuizFormState {
   drawCount: string;
   scoreColumnId: number | null;
   penaltyPercent: string;
+  drawMode: "fixed" | "bank";
+  drawBankId: number | null;
+  drawTagIds: number[];
 }
 
 export interface QuizInlineFormProps {
@@ -32,10 +35,4 @@ export interface QuizInlineFormProps {
   onCancel: () => void;
 }
 
-export interface ScoreColumnOption {
-  id: number;
-  name: string;
-  maxPoints: number | null;
-  sheetName: string;
-  sheetId: number;
-}
+export type { ScoreColumnOption } from "../../../../scoresheet";

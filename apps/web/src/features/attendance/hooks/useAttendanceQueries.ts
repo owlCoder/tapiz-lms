@@ -41,6 +41,15 @@ export function useAttendanceMatrix(subjectId: number | null) {
   });
 }
 
+export function useAttendanceWeeklyTrend(subjectId: number | null) {
+  return useQuery({
+    queryKey: qk.attendanceWeeklyTrend(subjectId!),
+    queryFn: () => attendanceService.getWeeklyTrend(subjectId!).then((r) => r.data),
+    enabled: subjectId !== null,
+    staleTime: 5 * 60 * 1000, // matches backend cache TTL
+  });
+}
+
 export function useMyAttendance(subjectId: number | null) {
   return useQuery({
     queryKey: qk.attendanceMy(subjectId!),

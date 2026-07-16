@@ -3,6 +3,7 @@ import { Column } from "../../shared/models/Column";
 import { SheetFull } from "../../shared/models/SheetFull";
 import { SheetRow } from "../../shared/models/SheetRow";
 import { SheetSummary } from "../../shared/models/SheetSummary";
+import { ScoreDistribution } from "../../shared/models/ScoreDistribution";
 import apiClient from "../../client/apiClient";
 
 export const scoreSheetService = {
@@ -60,4 +61,9 @@ export const scoreSheetService = {
 
   unlock: (sheetId: number) =>
     apiClient.patch(`/score-sheets/${sheetId}/unlock`, {}),
+
+  getDistribution: (sheetId: number, columnId?: number) =>
+    apiClient.get<ScoreDistribution>(
+      `/score-sheets/${sheetId}/distribution${columnId ? `?columnId=${columnId}` : ""}`,
+    ),
 };

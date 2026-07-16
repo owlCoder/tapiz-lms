@@ -26,15 +26,21 @@ import type { AuthRegister400Response } from '../model';
 // @ts-ignore
 import type { NewsDelete200Response } from '../model';
 // @ts-ignore
-import type { ScoreSheetRenameRequest } from '../model';
-// @ts-ignore
 import type { TeamAddMemberRequest } from '../model';
+// @ts-ignore
+import type { TeamAddMembersBulk200Response } from '../model';
+// @ts-ignore
+import type { TeamAddMembersBulkRequest } from '../model';
+// @ts-ignore
+import type { TeamCreateRequest } from '../model';
 // @ts-ignore
 import type { TeamList200ResponseInner } from '../model';
 // @ts-ignore
 import type { TeamMyTeam200Response } from '../model';
 // @ts-ignore
 import type { TeamRandomizeRequest } from '../model';
+// @ts-ignore
+import type { TeamRenameRequest } from '../model';
 /**
  * TeamsApi - axios parameter creator
  */
@@ -84,16 +90,58 @@ export const TeamsApiAxiosParamCreator = function (configuration?: Configuration
         },
         /**
          * 
-         * @param {number} subjectId 
-         * @param {ScoreSheetRenameRequest} scoreSheetRenameRequest 
+         * @param {number} teamId 
+         * @param {TeamAddMembersBulkRequest} teamAddMembersBulkRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        teamCreate: async (subjectId: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        teamAddMembersBulk: async (teamId: number, teamAddMembersBulkRequest: TeamAddMembersBulkRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'teamId' is not null or undefined
+            assertParamExists('teamAddMembersBulk', 'teamId', teamId)
+            // verify required parameter 'teamAddMembersBulkRequest' is not null or undefined
+            assertParamExists('teamAddMembersBulk', 'teamAddMembersBulkRequest', teamAddMembersBulkRequest)
+            const localVarPath = `/teams/{teamId}/members/bulk`
+                .replace('{teamId}', encodeURIComponent(String(teamId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(teamAddMembersBulkRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {TeamCreateRequest} teamCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        teamCreate: async (subjectId: number, teamCreateRequest: TeamCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'subjectId' is not null or undefined
             assertParamExists('teamCreate', 'subjectId', subjectId)
-            // verify required parameter 'scoreSheetRenameRequest' is not null or undefined
-            assertParamExists('teamCreate', 'scoreSheetRenameRequest', scoreSheetRenameRequest)
+            // verify required parameter 'teamCreateRequest' is not null or undefined
+            assertParamExists('teamCreate', 'teamCreateRequest', teamCreateRequest)
             const localVarPath = `/teams/subjects/{subjectId}`
                 .replace('{subjectId}', encodeURIComponent(String(subjectId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -117,7 +165,7 @@ export const TeamsApiAxiosParamCreator = function (configuration?: Configuration
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(scoreSheetRenameRequest, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(teamCreateRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -321,15 +369,15 @@ export const TeamsApiAxiosParamCreator = function (configuration?: Configuration
         /**
          * 
          * @param {number} teamId 
-         * @param {ScoreSheetRenameRequest} scoreSheetRenameRequest 
+         * @param {TeamRenameRequest} teamRenameRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        teamRename: async (teamId: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        teamRename: async (teamId: number, teamRenameRequest: TeamRenameRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'teamId' is not null or undefined
             assertParamExists('teamRename', 'teamId', teamId)
-            // verify required parameter 'scoreSheetRenameRequest' is not null or undefined
-            assertParamExists('teamRename', 'scoreSheetRenameRequest', scoreSheetRenameRequest)
+            // verify required parameter 'teamRenameRequest' is not null or undefined
+            assertParamExists('teamRename', 'teamRenameRequest', teamRenameRequest)
             const localVarPath = `/teams/{teamId}`
                 .replace('{teamId}', encodeURIComponent(String(teamId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -353,7 +401,7 @@ export const TeamsApiAxiosParamCreator = function (configuration?: Configuration
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(scoreSheetRenameRequest, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(teamRenameRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -384,13 +432,26 @@ export const TeamsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @param {number} subjectId 
-         * @param {ScoreSheetRenameRequest} scoreSheetRenameRequest 
+         * @param {number} teamId 
+         * @param {TeamAddMembersBulkRequest} teamAddMembersBulkRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async teamCreate(subjectId: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TeamList200ResponseInner>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.teamCreate(subjectId, scoreSheetRenameRequest, options);
+        async teamAddMembersBulk(teamId: number, teamAddMembersBulkRequest: TeamAddMembersBulkRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TeamAddMembersBulk200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.teamAddMembersBulk(teamId, teamAddMembersBulkRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TeamsApi.teamAddMembersBulk']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {TeamCreateRequest} teamCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async teamCreate(subjectId: number, teamCreateRequest: TeamCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TeamList200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.teamCreate(subjectId, teamCreateRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TeamsApi.teamCreate']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -460,12 +521,12 @@ export const TeamsApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} teamId 
-         * @param {ScoreSheetRenameRequest} scoreSheetRenameRequest 
+         * @param {TeamRenameRequest} teamRenameRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async teamRename(teamId: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TeamList200ResponseInner>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.teamRename(teamId, scoreSheetRenameRequest, options);
+        async teamRename(teamId: number, teamRenameRequest: TeamRenameRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TeamList200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.teamRename(teamId, teamRenameRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TeamsApi.teamRename']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -491,13 +552,23 @@ export const TeamsApiFactory = function (configuration?: Configuration, basePath
         },
         /**
          * 
-         * @param {number} subjectId 
-         * @param {ScoreSheetRenameRequest} scoreSheetRenameRequest 
+         * @param {number} teamId 
+         * @param {TeamAddMembersBulkRequest} teamAddMembersBulkRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        teamCreate(subjectId: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options?: RawAxiosRequestConfig): AxiosPromise<TeamList200ResponseInner> {
-            return localVarFp.teamCreate(subjectId, scoreSheetRenameRequest, options).then((request) => request(axios, basePath));
+        teamAddMembersBulk(teamId: number, teamAddMembersBulkRequest: TeamAddMembersBulkRequest, options?: RawAxiosRequestConfig): AxiosPromise<TeamAddMembersBulk200Response> {
+            return localVarFp.teamAddMembersBulk(teamId, teamAddMembersBulkRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {TeamCreateRequest} teamCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        teamCreate(subjectId: number, teamCreateRequest: TeamCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<TeamList200ResponseInner> {
+            return localVarFp.teamCreate(subjectId, teamCreateRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -549,12 +620,12 @@ export const TeamsApiFactory = function (configuration?: Configuration, basePath
         /**
          * 
          * @param {number} teamId 
-         * @param {ScoreSheetRenameRequest} scoreSheetRenameRequest 
+         * @param {TeamRenameRequest} teamRenameRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        teamRename(teamId: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options?: RawAxiosRequestConfig): AxiosPromise<TeamList200ResponseInner> {
-            return localVarFp.teamRename(teamId, scoreSheetRenameRequest, options).then((request) => request(axios, basePath));
+        teamRename(teamId: number, teamRenameRequest: TeamRenameRequest, options?: RawAxiosRequestConfig): AxiosPromise<TeamList200ResponseInner> {
+            return localVarFp.teamRename(teamId, teamRenameRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -574,12 +645,21 @@ export interface TeamsApiInterface {
 
     /**
      * 
-     * @param {number} subjectId 
-     * @param {ScoreSheetRenameRequest} scoreSheetRenameRequest 
+     * @param {number} teamId 
+     * @param {TeamAddMembersBulkRequest} teamAddMembersBulkRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    teamCreate(subjectId: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options?: RawAxiosRequestConfig): AxiosPromise<TeamList200ResponseInner>;
+    teamAddMembersBulk(teamId: number, teamAddMembersBulkRequest: TeamAddMembersBulkRequest, options?: RawAxiosRequestConfig): AxiosPromise<TeamAddMembersBulk200Response>;
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {TeamCreateRequest} teamCreateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    teamCreate(subjectId: number, teamCreateRequest: TeamCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<TeamList200ResponseInner>;
 
     /**
      * 
@@ -626,11 +706,11 @@ export interface TeamsApiInterface {
     /**
      * 
      * @param {number} teamId 
-     * @param {ScoreSheetRenameRequest} scoreSheetRenameRequest 
+     * @param {TeamRenameRequest} teamRenameRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    teamRename(teamId: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options?: RawAxiosRequestConfig): AxiosPromise<TeamList200ResponseInner>;
+    teamRename(teamId: number, teamRenameRequest: TeamRenameRequest, options?: RawAxiosRequestConfig): AxiosPromise<TeamList200ResponseInner>;
 
 }
 
@@ -651,13 +731,24 @@ export class TeamsApi extends BaseAPI implements TeamsApiInterface {
 
     /**
      * 
-     * @param {number} subjectId 
-     * @param {ScoreSheetRenameRequest} scoreSheetRenameRequest 
+     * @param {number} teamId 
+     * @param {TeamAddMembersBulkRequest} teamAddMembersBulkRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public teamCreate(subjectId: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options?: RawAxiosRequestConfig) {
-        return TeamsApiFp(this.configuration).teamCreate(subjectId, scoreSheetRenameRequest, options).then((request) => request(this.axios, this.basePath));
+    public teamAddMembersBulk(teamId: number, teamAddMembersBulkRequest: TeamAddMembersBulkRequest, options?: RawAxiosRequestConfig) {
+        return TeamsApiFp(this.configuration).teamAddMembersBulk(teamId, teamAddMembersBulkRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {TeamCreateRequest} teamCreateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public teamCreate(subjectId: number, teamCreateRequest: TeamCreateRequest, options?: RawAxiosRequestConfig) {
+        return TeamsApiFp(this.configuration).teamCreate(subjectId, teamCreateRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -715,12 +806,12 @@ export class TeamsApi extends BaseAPI implements TeamsApiInterface {
     /**
      * 
      * @param {number} teamId 
-     * @param {ScoreSheetRenameRequest} scoreSheetRenameRequest 
+     * @param {TeamRenameRequest} teamRenameRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public teamRename(teamId: number, scoreSheetRenameRequest: ScoreSheetRenameRequest, options?: RawAxiosRequestConfig) {
-        return TeamsApiFp(this.configuration).teamRename(teamId, scoreSheetRenameRequest, options).then((request) => request(this.axios, this.basePath));
+    public teamRename(teamId: number, teamRenameRequest: TeamRenameRequest, options?: RawAxiosRequestConfig) {
+        return TeamsApiFp(this.configuration).teamRename(teamId, teamRenameRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

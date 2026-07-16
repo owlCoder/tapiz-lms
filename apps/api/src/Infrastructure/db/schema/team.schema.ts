@@ -8,6 +8,7 @@ export const projectTeams = pgTable("project_teams", {
   id:         serial("id").primaryKey(),
   subject_id: integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
   name:       varchar("name", { length: 100 }).notNull(),
+  scoreColumnId: integer("scoreColumnId"),
   createdAt:  timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
   index("idx_project_teams_subject").on(t.subject_id),

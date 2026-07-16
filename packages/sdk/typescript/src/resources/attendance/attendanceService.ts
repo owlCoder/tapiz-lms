@@ -2,7 +2,7 @@
 import apiClient from "../../client/apiClient";
 import type { ApiSuccessBody } from "../../contracts/success/apiSuccess.types";
 import type { Attendance, MyAttendance } from "../../shared/models/Attendance";
-import type { AttendanceStats, AttendanceMatrix } from "../../shared/models/AttendanceStats";
+import type { AttendanceStats, AttendanceMatrix, AttendanceWeeklyTrend } from "../../shared/models/AttendanceStats";
 import type { PageResult } from "../../types/pagination";
 import type { Row } from "../../shared/types/StatsRow";
 import type { SortKey, SortDir } from "../../shared/types/StatsRow";
@@ -53,6 +53,8 @@ export const attendanceService = {
     apiClient.get<AttendanceStats>(`/attendance/stats?subjectId=${subjectId}`),
   getMatrix: (subjectId: number) =>
     apiClient.get<AttendanceMatrix>(`/attendance/matrix?subjectId=${subjectId}`),
+  getWeeklyTrend: (subjectId: number) =>
+    apiClient.get<AttendanceWeeklyTrend>(`/attendance/weekly-trend?subjectId=${subjectId}`),
 
   manualAdd: (subjectId: number, studentId: number, sessionId: number) =>
     apiClient.post<Attendance>("/attendance/manual", { subjectId, studentId, sessionId }),

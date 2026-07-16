@@ -30,6 +30,9 @@ export interface KnowledgeQuizUpdate200Response {
     'scoreColumnId': number | null;
     'penaltyPercent': number | null;
     'drawCount': number | null;
+    'drawMode': KnowledgeQuizUpdate200ResponseDrawModeEnum;
+    'drawBankId': number | null;
+    'drawTagIds': Array<number> | null;
     'createdAt': string;
     'updatedAt': string;
 }
@@ -40,5 +43,11 @@ export const KnowledgeQuizUpdate200ResponseShowResultsAfterEnum = {
 } as const;
 
 export type KnowledgeQuizUpdate200ResponseShowResultsAfterEnum = typeof KnowledgeQuizUpdate200ResponseShowResultsAfterEnum[keyof typeof KnowledgeQuizUpdate200ResponseShowResultsAfterEnum];
+export const KnowledgeQuizUpdate200ResponseDrawModeEnum = {
+    fixed: 'fixed',
+    bank: 'bank',
+} as const;
+
+export type KnowledgeQuizUpdate200ResponseDrawModeEnum = typeof KnowledgeQuizUpdate200ResponseDrawModeEnum[keyof typeof KnowledgeQuizUpdate200ResponseDrawModeEnum];
 
 

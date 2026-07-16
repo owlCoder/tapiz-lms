@@ -24,8 +24,10 @@ export const qk = {
   myQrToken:         ()               => ["attendances", "my-qr-token"]       as const,
   attendanceStudentStats: (sid: number, page: number, limit: number, search: string | undefined, sortKey: string, sortDir: string, threshold: number) =>
     ["attendances", sid, "student-stats", page, limit, search, sortKey, sortDir, threshold] as const,
+  attendanceWeeklyTrend: (sid: number) => ["attendances", sid, "weekly-trend"] as const,
   sheets:            (sid: number)    => ["sheets", sid]                      as const,
   sheet:             (id: number)     => ["sheet", id]                        as const,
+  scoreSheetDistribution: (sheetId: number, columnId?: number) => ["sheet", sheetId, "distribution", columnId ?? "all"] as const,
   forms:             ()               => ["forms"]                            as const,
   form:              (id: number)     => ["forms", id]                        as const,
   formResponses:     (id: number)     => ["forms", id, "responses"]           as const,

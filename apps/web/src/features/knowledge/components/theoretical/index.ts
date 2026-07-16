@@ -1,7 +1,6 @@
 // Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
 export { BankTagsPanel } from "./BankTagsPanel";
 export { ExamDrawView } from "./ExamDrawView";
-export { NewScoreColumnForm } from "./NewScoreColumnForm";
 export { QuestionBankDetail } from "./QuestionBankDetail";
 export { QuestionBankList } from "./QuestionBankList";
 export { QuestionTagSelector } from "./QuestionTagSelector";

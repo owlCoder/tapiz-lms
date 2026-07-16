@@ -105,6 +105,7 @@ Class | Method | HTTP request | Description
 *AttendanceApi* | [**attendanceScanStudent**](docs/AttendanceApi.md#attendancescanstudent) | **POST** /attendance/scan-student | 
 *AttendanceApi* | [**attendanceStats**](docs/AttendanceApi.md#attendancestats) | **GET** /attendance/stats | 
 *AttendanceApi* | [**attendanceStudentStats**](docs/AttendanceApi.md#attendancestudentstats) | **GET** /attendance/student-stats | 
+*AttendanceApi* | [**attendanceWeeklyTrend**](docs/AttendanceApi.md#attendanceweeklytrend) | **GET** /attendance/weekly-trend | 
 *AuditApi* | [**auditGetAll**](docs/AuditApi.md#auditgetall) | **GET** /audit | 
 *AuditApi* | [**auditGetForFaculty**](docs/AuditApi.md#auditgetforfaculty) | **GET** /audit/my-faculty | 
 *AuthApi* | [**authApproveStudent**](docs/AuthApi.md#authapprovestudent) | **PATCH** /auth/approve-student/{id} | 
@@ -366,6 +367,7 @@ Class | Method | HTTP request | Description
 *ScoresheetApi* | [**scoreSheetDelete**](docs/ScoresheetApi.md#scoresheetdelete) | **DELETE** /score-sheets/{id} | 
 *ScoresheetApi* | [**scoreSheetDeleteColumn**](docs/ScoresheetApi.md#scoresheetdeletecolumn) | **DELETE** /score-sheets/columns/{colId} | 
 *ScoresheetApi* | [**scoreSheetDeleteRow**](docs/ScoresheetApi.md#scoresheetdeleterow) | **DELETE** /score-sheets/rows/{rowId} | 
+*ScoresheetApi* | [**scoreSheetDistribution**](docs/ScoresheetApi.md#scoresheetdistribution) | **GET** /score-sheets/{id}/distribution | 
 *ScoresheetApi* | [**scoreSheetGet**](docs/ScoresheetApi.md#scoresheetget) | **GET** /score-sheets/{id} | 
 *ScoresheetApi* | [**scoreSheetImportStudents**](docs/ScoresheetApi.md#scoresheetimportstudents) | **POST** /score-sheets/{id}/import-students | 
 *ScoresheetApi* | [**scoreSheetList**](docs/ScoresheetApi.md#scoresheetlist) | **GET** /score-sheets | 
@@ -431,6 +433,7 @@ Class | Method | HTTP request | Description
 *SystemApi* | [**maintenanceStatus**](docs/SystemApi.md#maintenancestatus) | **GET** /maintenance/status | 
 *SystemApi* | [**maintenanceStop**](docs/SystemApi.md#maintenancestop) | **POST** /maintenance/stop | 
 *TeamsApi* | [**teamAddMember**](docs/TeamsApi.md#teamaddmember) | **POST** /teams/{teamId}/members | 
+*TeamsApi* | [**teamAddMembersBulk**](docs/TeamsApi.md#teamaddmembersbulk) | **POST** /teams/{teamId}/members/bulk | 
 *TeamsApi* | [**teamCreate**](docs/TeamsApi.md#teamcreate) | **POST** /teams/subjects/{subjectId} | 
 *TeamsApi* | [**teamDelete**](docs/TeamsApi.md#teamdelete) | **DELETE** /teams/{teamId} | 
 *TeamsApi* | [**teamList**](docs/TeamsApi.md#teamlist) | **GET** /teams/subjects/{subjectId} | 
@@ -498,6 +501,8 @@ Class | Method | HTTP request | Description
  - [AttendanceStudentStats200Response](docs/AttendanceStudentStats200Response.md)
  - [AttendanceStudentStats200ResponseDataInner](docs/AttendanceStudentStats200ResponseDataInner.md)
  - [AttendanceStudentStats200ResponseDataInnerEnrollmentYear](docs/AttendanceStudentStats200ResponseDataInnerEnrollmentYear.md)
+ - [AttendanceWeeklyTrend200Response](docs/AttendanceWeeklyTrend200Response.md)
+ - [AttendanceWeeklyTrend200ResponseWeeksInner](docs/AttendanceWeeklyTrend200ResponseWeeksInner.md)
  - [AuditGetAll200Response](docs/AuditGetAll200Response.md)
  - [AuditGetAll200ResponseDataInner](docs/AuditGetAll200ResponseDataInner.md)
  - [AuthChangePasswordRequest](docs/AuthChangePasswordRequest.md)
@@ -773,6 +778,9 @@ Class | Method | HTTP request | Description
  - [ScoreSheetCreate201ResponseRowsInner](docs/ScoreSheetCreate201ResponseRowsInner.md)
  - [ScoreSheetCreate201ResponseRowsInnerCellsInner](docs/ScoreSheetCreate201ResponseRowsInnerCellsInner.md)
  - [ScoreSheetCreateRequest](docs/ScoreSheetCreateRequest.md)
+ - [ScoreSheetDistribution200Response](docs/ScoreSheetDistribution200Response.md)
+ - [ScoreSheetDistribution200ResponseColumnsInner](docs/ScoreSheetDistribution200ResponseColumnsInner.md)
+ - [ScoreSheetDistribution200ResponseColumnsInnerBucketsInner](docs/ScoreSheetDistribution200ResponseColumnsInnerBucketsInner.md)
  - [ScoreSheetGet200Response](docs/ScoreSheetGet200Response.md)
  - [ScoreSheetGet200ResponseRowsInner](docs/ScoreSheetGet200ResponseRowsInner.md)
  - [ScoreSheetGet200ResponseSubject](docs/ScoreSheetGet200ResponseSubject.md)
@@ -830,10 +838,14 @@ Class | Method | HTTP request | Description
  - [SyllabusList200ResponseInner](docs/SyllabusList200ResponseInner.md)
  - [SyllabusUpdateRequest](docs/SyllabusUpdateRequest.md)
  - [TeamAddMemberRequest](docs/TeamAddMemberRequest.md)
+ - [TeamAddMembersBulk200Response](docs/TeamAddMembersBulk200Response.md)
+ - [TeamAddMembersBulkRequest](docs/TeamAddMembersBulkRequest.md)
+ - [TeamCreateRequest](docs/TeamCreateRequest.md)
  - [TeamList200ResponseInner](docs/TeamList200ResponseInner.md)
  - [TeamList200ResponseInnerMembersInner](docs/TeamList200ResponseInnerMembersInner.md)
  - [TeamMyTeam200Response](docs/TeamMyTeam200Response.md)
  - [TeamRandomizeRequest](docs/TeamRandomizeRequest.md)
+ - [TeamRenameRequest](docs/TeamRenameRequest.md)
  - [TodoCreateRequest](docs/TodoCreateRequest.md)
  - [TodoList200ResponseInner](docs/TodoList200ResponseInner.md)
  - [TodoUpdateRequest](docs/TodoUpdateRequest.md)

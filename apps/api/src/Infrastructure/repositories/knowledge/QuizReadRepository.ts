@@ -40,6 +40,7 @@ export class QuizReadRepository implements IQuizReadRepository {
           createdAt:        quizzes.createdAt,
           questionCount:    count(quizQuestions.id),
           drawCount:        quizzes.drawCount,
+          drawMode:         quizzes.drawMode,
         })
         .from(quizzes)
         .leftJoin(quizQuestions, eq(quizQuestions.quiz_id, quizzes.id))
@@ -50,6 +51,7 @@ export class QuizReadRepository implements IQuizReadRepository {
       return Ok(rows.map(r => ({
         ...r,
         drawCount:        r.drawCount ?? null,
+        drawMode:         r.drawMode as "fixed" | "bank",
         showResultsAfter: r.showResultsAfter as "submission" | "closing",
         status: getQuizStatus(r.opensAt, r.closesAt),
       })));
@@ -80,6 +82,7 @@ export class QuizReadRepository implements IQuizReadRepository {
             createdAt:        quizzes.createdAt,
             questionCount:    count(quizQuestions.id),
             drawCount:        quizzes.drawCount,
+            drawMode:         quizzes.drawMode,
           })
           .from(quizzes)
           .leftJoin(quizQuestions, eq(quizQuestions.quiz_id, quizzes.id))
@@ -95,6 +98,7 @@ export class QuizReadRepository implements IQuizReadRepository {
         data: rows.map(r => ({
           ...r,
           drawCount:        r.drawCount ?? null,
+          drawMode:         r.drawMode as "fixed" | "bank",
           showResultsAfter: r.showResultsAfter as "submission" | "closing",
           status: getQuizStatus(r.opensAt, r.closesAt),
         })),
@@ -137,6 +141,9 @@ export class QuizReadRepository implements IQuizReadRepository {
         scoreColumnId:    q.scoreColumnId,
         penaltyPercent:   q.penaltyPercent ?? null,
         drawCount:        q.drawCount ?? null,
+        drawMode:         q.drawMode as "fixed" | "bank",
+        drawBankId:       q.drawBankId,
+        drawTagIds:       (q.drawTagIds as number[] | null) ?? null,
         questionCount:    questionIds.length,
         questionIds,
         status:           getQuizStatus(q.opensAt, q.closesAt),
