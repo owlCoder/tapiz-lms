@@ -136,7 +136,8 @@
     "zoomIn": "Zoom avant",
     "zoomOut": "Zoom arrière",
     "zoomReset": "Réinitialiser le zoom",
-    "pageOfShort": "{{n}} / {{total}}"
+    "pageOfShort": "{{n}} / {{total}}",
+    "placeholder": "Commencez à taper…"
   },
   "pdf": {
     "config": "Paramètres",

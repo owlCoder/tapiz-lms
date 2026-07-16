@@ -256,6 +256,22 @@ export const MessageCode = {
   UNKNOWN_ENTITY_TYPE: "UNKNOWN_ENTITY_TYPE",
   VERSION_NOT_FOUND: "VERSION_NOT_FOUND",
   RESPONSE_NOT_FOUND_OR_FORBIDDEN: "RESPONSE_NOT_FOUND_OR_FORBIDDEN",
+
+  // — Exams / teams / syllabus ——————————————————————————————————————————
+  EXAM_TERM_NOT_FOUND: "EXAM_TERM_NOT_FOUND",
+  EXAM_REGISTRATION_CLOSED: "EXAM_REGISTRATION_CLOSED",
+  EXAM_TERM_FULL: "EXAM_TERM_FULL",
+  EXAM_ALREADY_REGISTERED: "EXAM_ALREADY_REGISTERED",
+  EXAM_NOT_REGISTERED: "EXAM_NOT_REGISTERED",
+  EXAM_ELIGIBILITY_NOT_MET: "EXAM_ELIGIBILITY_NOT_MET",
+  TEAM_NOT_FOUND: "TEAM_NOT_FOUND",
+  STUDENT_ALREADY_IN_TEAM: "STUDENT_ALREADY_IN_TEAM",
+  TEAM_MEMBER_NOT_FOUND: "TEAM_MEMBER_NOT_FOUND",
+  NO_STUDENTS_TO_ASSIGN: "NO_STUDENTS_TO_ASSIGN",
+  SYLLABUS_WEEK_NOT_FOUND: "SYLLABUS_WEEK_NOT_FOUND",
+  SYLLABUS_WEEK_EXISTS: "SYLLABUS_WEEK_EXISTS",
+  ARCHIVE_EMPTY: "ARCHIVE_EMPTY",
+  ARCHIVE_TOO_LARGE: "ARCHIVE_TOO_LARGE",
 } as const;
 
 export type MessageCode = (typeof MessageCode)[keyof typeof MessageCode];
@@ -467,6 +483,21 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   UNKNOWN_ENTITY_TYPE: 400,
   VERSION_NOT_FOUND: 404,
   RESPONSE_NOT_FOUND_OR_FORBIDDEN: 403,
+  // Exams / teams / syllabus
+  EXAM_TERM_NOT_FOUND: 404,
+  EXAM_REGISTRATION_CLOSED: 409,
+  EXAM_TERM_FULL: 409,
+  EXAM_ALREADY_REGISTERED: 409,
+  EXAM_NOT_REGISTERED: 404,
+  EXAM_ELIGIBILITY_NOT_MET: 409,
+  TEAM_NOT_FOUND: 404,
+  STUDENT_ALREADY_IN_TEAM: 409,
+  TEAM_MEMBER_NOT_FOUND: 404,
+  NO_STUDENTS_TO_ASSIGN: 400,
+  SYLLABUS_WEEK_NOT_FOUND: 404,
+  SYLLABUS_WEEK_EXISTS: 409,
+  ARCHIVE_EMPTY: 404,
+  ARCHIVE_TOO_LARGE: 400,
 };
 
 /** English developer hint per MessageCode — for logs/Swagger only, never shown to users. */
@@ -676,4 +707,19 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   UNKNOWN_ENTITY_TYPE: "Unknown entity type",
   VERSION_NOT_FOUND: "Version not found",
   RESPONSE_NOT_FOUND_OR_FORBIDDEN: "Response not found or no permission",
+  // Exams / teams / syllabus
+  EXAM_TERM_NOT_FOUND: "Exam term not found",
+  EXAM_REGISTRATION_CLOSED: "Registration deadline for this exam term has passed",
+  EXAM_TERM_FULL: "Exam term has no remaining seats",
+  EXAM_ALREADY_REGISTERED: "Student is already registered for this exam term",
+  EXAM_NOT_REGISTERED: "Student is not registered for this exam term",
+  EXAM_ELIGIBILITY_NOT_MET: "Student does not meet the eligibility conditions for this exam term",
+  TEAM_NOT_FOUND: "Team not found",
+  STUDENT_ALREADY_IN_TEAM: "Student is already in a team for this subject",
+  TEAM_MEMBER_NOT_FOUND: "Student is not a member of this team",
+  NO_STUDENTS_TO_ASSIGN: "No unassigned enrolled students to distribute",
+  SYLLABUS_WEEK_NOT_FOUND: "Syllabus week not found",
+  SYLLABUS_WEEK_EXISTS: "A syllabus week with this number already exists for the subject",
+  ARCHIVE_EMPTY: "No attachments available to archive",
+  ARCHIVE_TOO_LARGE: "Combined attachment size exceeds the archive limit",
 };

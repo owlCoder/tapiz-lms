@@ -21,7 +21,21 @@ function getArgs(src: string): string[] {
   return args;
 }
 
-type CompareOp = "!=" | "==" | "<=" | ">=" | "<" | ">";
+export type CompareOp = "!=" | "==" | "<=" | ">=" | "<" | ">";
+
+/** Two-char operators first — matching order matters when scanning ("<=" before "<"). */
+export const COMPARE_OPS: readonly CompareOp[] = ["!=", "==", "<=", ">=", "<", ">"];
+
+export function compareNumbers(op: CompareOp, left: number, right: number): boolean {
+  switch (op) {
+    case "!=": return left !== right;
+    case "==": return left === right;
+    case "<=": return left <= right;
+    case ">=": return left >= right;
+    case "<":  return left < right;
+    case ">":  return left > right;
+  }
+}
 
 function evalCondition(cond: string, colValues: Record<string, number>): boolean {
   let c = cond.trim();
@@ -32,8 +46,7 @@ function evalCondition(cond: string, colValues: Record<string, number>): boolean
     return isNaN(val) ? "false" : "true";
   });
 
-  const OPS: CompareOp[] = ["!=", "==", "<=", ">=", "<", ">"];
-  for (const op of OPS) {
+  for (const op of COMPARE_OPS) {
     const idx = c.indexOf(op);
     if (idx !== -1) {
       const lhs = c.slice(0, idx).trim();
@@ -41,14 +54,7 @@ function evalCondition(cond: string, colValues: Record<string, number>): boolean
       const left  = resolveNum(lhs, colValues);
       const right = resolveNum(rhs, colValues);
       if (left === null || right === null) return false;
-      switch (op) {
-        case "!=": return left !== right;
-        case "==": return left === right;
-        case "<=": return left <= right;
-        case ">=": return left >= right;
-        case "<":  return left < right;
-        case ">":  return left > right;
-      }
+      return compareNumbers(op, left, right);
     }
   }
 

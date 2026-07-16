@@ -18,12 +18,13 @@ export function ToolbarButton({ active, disabled, onClick, title, children }: To
       title={title}
       onClick={onClick}
       disabled={disabled}
-      className="flex h-6 min-w-7 w-6 items-center justify-center rounded-sm text-xs font-medium transition-colors"
-      style={{
-        color: disabled ? "var(--color-txt-4)" : active ? "var(--color-primary-300)" : "var(--color-txt-2)",
-        background: active ? "color-mix(in srgb, var(--color-primary-300) 12%, transparent)" : "transparent",
-        border: active ? "1px solid color-mix(in srgb, var(--color-primary-300) 26%, transparent)" : "1px solid transparent",
-      }}
+      className={`flex h-6 min-w-7 w-6 items-center justify-center rounded-sm border text-xs font-medium transition-colors ${
+        disabled
+          ? "border-transparent text-txt-4"
+          : active
+            ? "border-primary-300/25 bg-primary-300/12 text-primary-300"
+            : "border-transparent text-txt-2 hover:bg-ink-300"
+      }`}
     >
       {children}
     </button>
@@ -35,7 +36,7 @@ export function RibbonGroup({ label, children }: { label: string; children: Reac
   return (
     <div className="flex shrink-0 flex-col justify-between px-2 py-1">
       <div className="flex flex-1 flex-col justify-center gap-1">{children}</div>
-      <div className="pt-1 text-center text-[11px] font-medium" style={{ color: "var(--color-txt-4)" }}>
+      <div className="pt-1 text-center text-[11px] font-medium text-txt-4">
         {label}
       </div>
     </div>
@@ -43,12 +44,7 @@ export function RibbonGroup({ label, children }: { label: string; children: Reac
 }
 
 export function RibbonSeparator() {
-  return (
-    <div
-      className="mx-1 self-stretch"
-      style={{ width: 1, background: "var(--color-border)", opacity: 0.6 }}
-    />
-  );
+  return <div className="mx-1 w-px self-stretch bg-border opacity-60" />;
 }
 
 export function Row({ children }: { children: React.ReactNode }) {
@@ -104,8 +100,8 @@ export function ToolbarSelect<T extends string>({ value, title, onChange, option
       title={title}
       value={value}
       onChange={(e) => onChange(e.target.value as T)}
-      className="h-6 rounded-sm px-1 text-xs outline-none"
-      style={{ width, color: "var(--color-txt-1)", background: "var(--color-ink-400)", border: "1px solid var(--color-border)" }}
+      className="h-6 rounded-sm border border-border bg-ink-400 px-1 text-xs text-txt-1 outline-none"
+      style={{ width }}
     >
       {options.map((o) => (
         <option key={o.value} value={o.value}>{o.label}</option>
@@ -117,7 +113,7 @@ export function ToolbarSelect<T extends string>({ value, title, onChange, option
 /** Letter glyph with an editable color swatch underneath — Word's font/highlight color split control. */
 export function ColorControl({ title, value, glyph, onPick }: { title: string; value: string; glyph: React.ReactNode; onPick: (hex: string) => void }) {
   return (
-    <label title={title} className="flex h-6 w-6 cursor-pointer flex-col items-center justify-center rounded-sm" style={{ color: "var(--color-txt-2)" }}>
+    <label title={title} className="flex h-6 w-6 cursor-pointer flex-col items-center justify-center rounded-sm text-txt-2">
       <span className="text-[13px] font-semibold leading-none">{glyph}</span>
       <span className="mt-0.5 h-1 w-4 rounded-sm" style={{ background: value }} />
       <input type="color" value={value} onChange={(e) => onPick(e.target.value)} className="sr-only" />
@@ -133,14 +129,9 @@ export function PasteButton({ label }: { label: string }) {
       type="button"
       disabled
       title={label}
-      className="flex h-13 w-12 flex-col items-center justify-center gap-1 rounded-sm border"
-      style={{
-        color: "var(--color-txt-1)",
-        borderColor: "var(--color-border)",
-        background: "var(--color-ink-300)",
-      }}
+      className="flex h-13 w-12 flex-col items-center justify-center gap-1 rounded-sm border border-border bg-ink-300 text-txt-1"
     >
-      <Icon.Clipboard size={20} style={{ color: "var(--color-primary-300)" }} />
+      <Icon.Clipboard size={20} className="text-primary-300" />
       <span className="text-[9px] leading-none">{label}</span>
     </button>
   );
@@ -155,12 +146,12 @@ export function ClipboardActionButton({ title, label, disabled, onClick, childre
       title={title}
       disabled={disabled}
       onClick={onClick}
-      className="flex items-center gap-1 rounded-sm px-1 py-0.5 text-[10px] leading-none transition-colors"
-      style={{ color: disabled ? "var(--color-txt-4)" : "var(--color-txt-2)", background: "transparent" }}
+      className={`flex items-center gap-1 rounded-sm px-1 py-0.5 text-[10px] leading-none transition-colors ${
+        disabled ? "text-txt-4" : "text-txt-2 hover:bg-ink-300"
+      }`}
     >
       <span className="inline-flex h-4 w-4 items-center justify-center">{children}</span>
       <span>{label}</span>
     </button>
   );
 }
-

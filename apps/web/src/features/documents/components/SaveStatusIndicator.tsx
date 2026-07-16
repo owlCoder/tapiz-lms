@@ -27,41 +27,38 @@ export function SaveStatusIndicator({ status, leaseState }: Props) {
   }, [status]);
 
   let label: string;
-  let color = "var(--color-txt-3)";
+  let colorClass = "text-txt-3";
 
   if (leaseState === "error") {
     label = t("status.leaseError");
-    color = "var(--color-warn, #e0a800)";
+    colorClass = "text-warn";
   } else if (leaseState === "denied" || leaseState === "lost") {
     label = t("status.lockedElsewhere");
-    color = "var(--color-warn, #e0a800)";
+    colorClass = "text-warn";
   } else if (status === "conflict") {
     label = t("status.lockedElsewhere");
-    color = "var(--color-warn, #e0a800)";
+    colorClass = "text-warn";
   } else if (status === "saving") {
     label = t("status.saving");
   } else if (status === "dirty") {
     label = t("status.unsaved");
   } else {
     if (savedFadePhase === "hidden") return null;
-    label = t("status.saved");
-    color = "var(--color-primary-300)";
     return (
       <span
-        className="text-xs font-medium"
+        className="text-xs font-medium text-primary-300"
         style={{
-          color,
           opacity: savedFadePhase === "fading" ? 0 : 1,
           transition: savedFadePhase === "fading" ? "opacity 0.4s ease" : "none",
         }}
       >
-        {label}
+        {t("status.saved")}
       </span>
     );
   }
 
   return (
-    <span className="text-xs font-medium" style={{ color }}>
+    <span className={`text-xs font-medium ${colorClass}`}>
       {label}
     </span>
   );

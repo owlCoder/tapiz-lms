@@ -104,7 +104,7 @@ export function DocumentTree({ bucket, selectedId, ownerActions, actions, storag
   const rootFolders = childFoldersByParent.get(null) ?? [];
 
   if (bucket.folders.length === 0 && bucket.documents.length === 0) {
-    return <p className="text-xs px-2 py-4" style={{ color: "var(--color-txt-4)" }}>{t("tree.empty")}</p>;
+    return <p className="px-2 py-4 text-xs text-txt-4">{t("tree.empty")}</p>;
   }
 
   const toggleFolder = (folderId: number) => {
@@ -147,13 +147,10 @@ export function DocumentTree({ bucket, selectedId, ownerActions, actions, storag
     return (
       <div key={folder.id} className="flex flex-col mb-1 last:mb-0">
         <div
-          className="flex items-center gap-2 px-2 py-1.5 rounded-sm"
-          style={{
-            marginLeft: `${depth * 14}px`,
-            background: dropTarget === `folder:${folder.id}`
-              ? "color-mix(in srgb, var(--color-primary-300) 14%, transparent)"
-              : "transparent",
-          }}
+          className={`flex items-center gap-2 rounded-sm px-2 py-1.5 ${
+            dropTarget === `folder:${folder.id}` ? "bg-primary-300/14" : ""
+          }`}
+          style={{ marginLeft: `${depth * 14}px` }}
           draggable={ownerActions}
           onDragStart={(event) => {
             if (!ownerActions || !actions.onMoveFolder) return;
@@ -203,36 +200,36 @@ export function DocumentTree({ bucket, selectedId, ownerActions, actions, storag
             }
           }}
         >
-          <button type="button" onClick={() => toggleFolder(folder.id)} className="shrink-0" style={{ color: "var(--color-txt-4)" }}>
+          <button type="button" onClick={() => toggleFolder(folder.id)} className="shrink-0 text-txt-4">
             {isExpanded ? <Icon.ChevronDown size={14} /> : <Icon.ChevronRight size={14} />}
           </button>
           <button
             type="button"
             onClick={() => toggleFolder(folder.id)}
-            className="flex flex-1 items-center gap-2 min-w-0 text-left"
+            className="flex min-w-0 flex-1 items-center gap-2 text-left"
           >
-            <span style={{ color: "var(--color-primary-300)" }}><FinderFolderIcon open={isExpanded} /></span>
-            <span className="flex-1 text-sm font-medium truncate" style={{ color: "var(--color-txt-2)" }}>{folder.name}</span>
+            <span className="text-primary-300"><FinderFolderIcon open={isExpanded} /></span>
+            <span className="flex-1 truncate text-sm font-medium text-txt-2">{folder.name}</span>
           </button>
           <div className="flex items-center gap-1 opacity-80" onClick={(e) => e.stopPropagation()}>
             {ownerActions && actions.onCreateDocumentInFolder && (
-              <button type="button" title={t("actions.newDocument")} onClick={() => actions.onCreateDocumentInFolder!(folder)} style={{ color: "var(--color-txt-4)" }}>
+              <button type="button" title={t("actions.newDocument")} className="text-txt-4 transition-colors hover:text-txt-2" onClick={() => actions.onCreateDocumentInFolder!(folder)}>
                 <AddDocumentIcon />
               </button>
             )}
             {ownerActions && actions.onShareFolder && (
-              <button type="button" title={t("actions.share")} onClick={() => actions.onShareFolder!(folder)}>
-                <span style={{ color: "var(--color-txt-4)" }}><ShareNodesIcon /></span>
+              <button type="button" title={t("actions.share")} className="text-txt-4 transition-colors hover:text-txt-2" onClick={() => actions.onShareFolder!(folder)}>
+                <ShareNodesIcon />
               </button>
             )}
             {ownerActions && actions.onRenameFolder && (
-              <button type="button" title={t("actions.rename")} onClick={() => actions.onRenameFolder!(folder)}>
-                <Icon.Edit size={13} style={{ color: "var(--color-txt-4)" }} />
+              <button type="button" title={t("actions.rename")} className="text-txt-4 transition-colors hover:text-txt-2" onClick={() => actions.onRenameFolder!(folder)}>
+                <Icon.Edit size={13} />
               </button>
             )}
             {ownerActions && actions.onDeleteFolder && (
-              <button type="button" title={t("actions.delete")} onClick={() => actions.onDeleteFolder!(folder)}>
-                <Icon.Trash size={13} style={{ color: "var(--color-warn)" }} />
+              <button type="button" title={t("actions.delete")} className="text-warn" onClick={() => actions.onDeleteFolder!(folder)}>
+                <Icon.Trash size={13} />
               </button>
             )}
           </div>
@@ -255,8 +252,8 @@ export function DocumentTree({ bucket, selectedId, ownerActions, actions, storag
             )}
             {childFolders.length === 0 && childDocs.length === 0 && (
               <p
-                className="text-xs py-1.5"
-                style={{ marginLeft: `${(depth + 1) * 14}px`, color: "var(--color-txt-4)" }}
+                className="py-1.5 text-xs text-txt-4"
+                style={{ marginLeft: `${(depth + 1) * 14}px` }}
               >
                 {t("workspace.emptySubject")}
               </p>
@@ -272,10 +269,7 @@ export function DocumentTree({ bucket, selectedId, ownerActions, actions, storag
       {rootFolders.map((folder) => renderFolder(folder))}
 
       <div
-        className="pl-6 rounded-sm"
-        style={{
-          background: dropTarget === "root" ? "color-mix(in srgb, var(--color-primary-300) 10%, transparent)" : "transparent",
-        }}
+        className={`rounded-sm pl-6 ${dropTarget === "root" ? "bg-primary-300/10" : ""}`}
         onDragOver={(event) => {
           if (!ownerActions) return;
           const dragType = event.dataTransfer.getData("application/tapiz-drag-type");

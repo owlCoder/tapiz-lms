@@ -8,14 +8,16 @@
     "appearance": "Appearance",
     "language": "Language",
     "guide": "Guide",
-    "about": "Info"
+    "about": "Info",
+    "accessibility": "Accessibility"
   },
   "sections": {
     "account": "Account",
     "appearance": "Appearance",
     "language": "Language",
     "guide": "Guide",
-    "appInfo": "Application information"
+    "appInfo": "Application information",
+    "accessibility": "Accessibility"
   },
   "appearance": {
     "title": "Appearance",
@@ -130,5 +132,20 @@
       "noMatch": "Passwords don't match",
       "changeError": "Error changing password"
     }
+  },
+  "accessibility": {
+    "fontTitle": "Text size",
+    "fontDesc": "Scales the whole interface. Larger sizes improve readability.",
+    "font": {
+      "sm": "Small",
+      "md": "Normal",
+      "lg": "Large",
+      "xl": "Extra large"
+    },
+    "readingTitle": "Reading & motion",
+    "reduceMotion": "Reduce motion",
+    "reduceMotionDesc": "Disables animations and transitions across the app.",
+    "underlineLinks": "Underline links",
+    "underlineLinksDesc": "Always underline links so they stand out without color."
   }
 }

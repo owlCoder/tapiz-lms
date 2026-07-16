@@ -8,14 +8,16 @@
     "appearance": "Apparence",
     "language": "Langue",
     "guide": "Guide",
-    "about": "À propos"
+    "about": "À propos",
+    "accessibility": "Accessibilité"
   },
   "sections": {
     "account": "Compte",
     "appearance": "Apparence",
     "language": "Langue",
     "guide": "Guide",
-    "appInfo": "Informations sur l'application"
+    "appInfo": "Informations sur l'application",
+    "accessibility": "Accessibilité"
   },
   "appearance": {
     "title": "Apparence",
@@ -130,5 +132,20 @@
       "noMatch": "Les mots de passe ne correspondent pas",
       "changeError": "Erreur lors du changement de mot de passe"
     }
+  },
+  "accessibility": {
+    "fontTitle": "Taille du texte",
+    "fontDesc": "Met à l'échelle toute l'interface. Les grandes tailles améliorent la lisibilité.",
+    "font": {
+      "sm": "Petite",
+      "md": "Normale",
+      "lg": "Grande",
+      "xl": "Très grande"
+    },
+    "readingTitle": "Lecture et animations",
+    "reduceMotion": "Réduire les animations",
+    "reduceMotionDesc": "Désactive les animations et transitions dans toute l'application.",
+    "underlineLinks": "Souligner les liens",
+    "underlineLinksDesc": "Les liens sont toujours soulignés pour rester visibles sans couleur."
   }
 }

@@ -48,6 +48,9 @@ import {
   MaterialsPage,
   MyQrPage,
   OfficeHoursPage,
+  ExamsPage,
+  TeamsPage,
+  SyllabusPage,
   NewsPage,
   NotFoundPage,
   OAuthAuthorizePage,
@@ -164,6 +167,9 @@ export function AppRoutes() {
         <Route path="materials" element={<MaterialsPage />} />
         <Route path="documents" element={<DocumentsPage />} />
         <Route path="office-hours" element={<OfficeHoursPage />} />
+        <Route path="exams" element={<ExamsPage />} />
+        <Route path="teams" element={<TeamsPage />} />
+        <Route path="syllabus" element={<SyllabusPage />} />
         <Route path="knowledge" element={<KnowledgePage />} />
         <Route path="todos" element={<TodosPage />} />
         <Route path="mail" element={<MailPage />} />

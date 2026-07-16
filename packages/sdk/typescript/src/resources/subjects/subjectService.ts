@@ -27,6 +27,7 @@ export interface SubjectFromTemplateResult {
   clonedColumnCount: number;
   columnCloneIncomplete: boolean;
   copiedAssistantCount: number;
+  copiedMaterialCount: number;
 }
 
 export interface SubjectStorageUsage {
@@ -77,9 +78,10 @@ export const subjectService = {
     copyAssistantIds: number[],
     smer?: string,
     sessionTypeLimits?: Record<string, number>,
+    copyMaterials?: boolean,
   ) =>
     apiClient.post<SubjectFromTemplateResult>("/subjects/from-template", {
-      templateSubjectId, name, code, academicYear, absenceThreshold, smer, sessionTypeLimits, copyAssistantIds,
+      templateSubjectId, name, code, academicYear, absenceThreshold, smer, sessionTypeLimits, copyAssistantIds, copyMaterials,
     }),
 
   update: (

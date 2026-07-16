@@ -12,7 +12,7 @@ interface Props {
 export function RibbonTabs({ activeTab, onTabChange }: Props) {
   const { t } = useTranslation("documents");
   return (
-    <div className="flex items-end gap-4 px-3 pt-0.5" style={{ color: "var(--color-txt-2)" }}>
+    <div className="flex items-end gap-4 px-3 pt-0.5 text-txt-2">
       {RIBBON_TABS.map((tab) => {
         const isActive = activeTab === tab;
         return (
@@ -20,11 +20,9 @@ export function RibbonTabs({ activeTab, onTabChange }: Props) {
             key={tab}
             type="button"
             onClick={() => onTabChange(tab)}
-            className="pb-1.5 text-sm font-medium capitalize transition-opacity"
-            style={{
-              color: isActive ? "var(--color-txt-1)" : "var(--color-txt-2)",
-              borderBottom: isActive ? "3px solid var(--color-primary-300)" : "3px solid transparent",
-            }}
+            className={`border-b-2 pb-1.5 text-sm font-medium capitalize transition-colors ${
+              isActive ? "border-primary-300 text-txt-1" : "border-transparent text-txt-2 hover:text-txt-1"
+            }`}
           >
             {tab === "header" ? t("pdf.header") : tab === "footer" ? t("pdf.footer") : t(`ribbon.${tab}`)}
           </button>

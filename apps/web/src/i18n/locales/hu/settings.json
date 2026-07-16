@@ -8,14 +8,16 @@
     "appearance": "Megjelenés",
     "language": "Nyelv",
     "guide": "Útmutató",
-    "about": "Infó"
+    "about": "Infó",
+    "accessibility": "Akadálymentesség"
   },
   "sections": {
     "account": "Fiók",
     "appearance": "Megjelenés",
     "language": "Nyelv",
     "guide": "Útmutató",
-    "appInfo": "Alkalmazásinformáció"
+    "appInfo": "Alkalmazásinformáció",
+    "accessibility": "Akadálymentesség"
   },
   "appearance": {
     "title": "Megjelenés",
@@ -130,5 +132,20 @@
       "noMatch": "A jelszavak nem egyeznek",
       "changeError": "Hiba a jelszó módosításakor"
     }
+  },
+  "accessibility": {
+    "fontTitle": "Szövegméret",
+    "fontDesc": "Az egész felületet átméretezi. A nagyobb méret javítja az olvashatóságot.",
+    "font": {
+      "sm": "Kicsi",
+      "md": "Normál",
+      "lg": "Nagy",
+      "xl": "Extra nagy"
+    },
+    "readingTitle": "Olvasás és animációk",
+    "reduceMotion": "Animációk csökkentése",
+    "reduceMotionDesc": "Kikapcsolja az animációkat és átmeneteket az egész alkalmazásban.",
+    "underlineLinks": "Linkek aláhúzása",
+    "underlineLinksDesc": "A linkek mindig aláhúzva jelennek meg, így szín nélkül is felismerhetők."
   }
 }

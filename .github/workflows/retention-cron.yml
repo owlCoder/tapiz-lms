@@ -1,0 +1,40 @@
+name: Data retention run
+
+# Weekly retention job (policy: apps/api/RETENTION.md). Calls the CRON_SECRET-protected
+# endpoint; a `done: false` response means batches remain, so we loop a few times.
+on:
+  schedule:
+    - cron: "0 3 * * 0" # Sundays 03:00 UTC
+  workflow_dispatch:
+    inputs:
+      dryRun:
+        description: "Dry run (report counts, delete nothing)"
+        type: boolean
+        default: false
+
+jobs:
+  retention:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run retention
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          API_URL: https://api.tapiz.site/api
+          DRY_RUN: ${{ inputs.dryRun && '1' || '0' }}
+        run: |
+          set -euo pipefail
+          QUERY=""
+          if [ "$DRY_RUN" = "1" ]; then QUERY="?dryRun=1"; fi
+          for i in 1 2 3 4 5; do
+            echo "Retention pass $i"
+            RESPONSE=$(curl -sS -f -X POST "$API_URL/retention/run$QUERY" \
+              -H "Authorization: Bearer $CRON_SECRET")
+            echo "$RESPONSE"
+            DONE=$(echo "$RESPONSE" | grep -o '"done":[a-z]*' | cut -d: -f2)
+            if [ "$DONE" = "true" ] || [ "$DRY_RUN" = "1" ]; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Retention did not drain in 5 passes — investigate table sizes (see RETENTION.md scaling note)."
+          exit 1

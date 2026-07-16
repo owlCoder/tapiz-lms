@@ -57,7 +57,8 @@
     "templatePlaceholder": "Nincs sablon — kezdés üresen",
     "templateHint": "Előre kitölti az alábbi mezőket, és lehetővé teszi az osztályzattáblázat oszlopainak és a társoktatóknak a másolását a kiválasztott tantárgyból.",
     "templateAssistantsLabel": "Az új tantárgyhoz hozzáadandó társoktatók",
-    "templateCloneIncomplete": "A tantárgy létrejött, de a sablonból csak {{count}} oszlop másolódott át az osztályzattáblázatba — ellenőrizze az új táblázatot."
+    "templateCloneIncomplete": "A tantárgy létrejött, de a sablonból csak {{count}} oszlop másolódott át az osztályzattáblázatba — ellenőrizze az új táblázatot.",
+    "copyMaterialsLabel": "Tananyagok másolása is (csatolt fájlok nélkül)"
   },
   "students": {
     "page": {
@@ -225,7 +226,10 @@
       "toastRevoked": "Link visszavonva",
       "toastRevokeError": "Nem sikerült visszavonni a linket",
       "toastCopied": "Link másolva"
-    }
+    },
+    "downloadArchive": "Összes letöltése (ZIP)",
+    "archiveEmpty": "Nincs letölthető fájl.",
+    "archiveError": "Az archívum letöltése nem sikerült."
   },
   "posts": {
     "actions": "Műveletek",
@@ -512,5 +516,174 @@
     "pickTitle": "Tantárgy kiválasztása",
     "searchPlaceholder": "Keresés tantárgy, kód vagy év alapján",
     "noResults": "Nincs a keresésnek megfelelő tantárgy."
+  },
+  "examsPage": {
+    "title": "Vizsgaidőpontok",
+    "subtitle": "Hozz létre vizsgaidőpontokat és kövesd a jelentkezéseket",
+    "info": "A hallgatók a saját irányítópultjukról jelentkeznek. A jelentkezés a határidőkor zárul, vagy a vizsga kezdetekor, ha nincs határidő.",
+    "noSubjects": "Nincs aktív tantárgyad."
+  },
+  "teamsPage": {
+    "title": "Projektcsapatok",
+    "subtitle": "Alakíts csapatokat kézzel vagy véletlenszerű elosztással",
+    "info": "Egy hallgató tantárgyanként csak egy csapat tagja lehet. A véletlenszerű elosztás csak a még beosztatlan hallgatókat érinti.",
+    "noSubjects": "Nincs aktív tantárgyad."
+  },
+  "syllabusPage": {
+    "title": "Munkaterv",
+    "subtitle": "Heti bontású tématerv kapcsolt tananyagokkal",
+    "info": "A hallgatók az irányítópultjukon látják a munkatervet. Kapcsolj tananyagokat az egyes hetekhez.",
+    "noSubjects": "Nincs aktív tantárgyad."
+  },
+  "exams": {
+    "newTerm": "Új vizsgaidőpont",
+    "empty": "Még nincs vizsgaidőpont.",
+    "createSuccess": "Vizsgaidőpont létrehozva.",
+    "updateSuccess": "Vizsgaidőpont módosítva.",
+    "deleteSuccess": "Vizsgaidőpont törölve.",
+    "deleteError": "A törlés nem sikerült.",
+    "deleteTitle": "Törlöd a vizsgaidőpontot?",
+    "deleteDesc": "A hallgatók összes jelentkezése is törlődik.",
+    "delete": "Törlés",
+    "card": {
+      "deadline": "Jelentkezés eddig",
+      "open": "Nyitva",
+      "closed": "Lezárva",
+      "registered": "{{count}} jelentkező",
+      "edit": "Szerkesztés",
+      "delete": "Törlés",
+      "noRegistrations": "Még nincs jelentkezés.",
+      "registeredStudentsTitle": "Jelentkezett hallgatók",
+      "registeredStudentsSubtitle": "{{count}} jelentkező",
+      "close": "Bezárás",
+      "exportExcel": "Exportálás Excelbe",
+      "exporting": "Exportálás…",
+      "exportSuccess": "Az Excel fájl letöltve.",
+      "exportError": "Az Excel exportálás sikertelen.",
+      "actions": "Műveletek",
+      "slotLabel": "Időpont",
+      "slotUnassigned": "Nincs kijelölt időpont",
+      "selectedCount": "{{count}} kiválasztva",
+      "bulkAssign": "Időpont hozzárendelése"
+    },
+    "form": {
+      "title": "Új vizsgaidőpont",
+      "editTitle": "Vizsgaidőpont szerkesztése",
+      "subtitle": "Dátum, helyszín és jelentkezési szabályok",
+      "cancel": "Mégse",
+      "save": "Mentés",
+      "saving": "Mentés…",
+      "saveError": "A mentés nem sikerült.",
+      "nameLabel": "Név",
+      "namePlaceholder": "pl. Januári vizsga",
+      "nameRequired": "A név megadása kötelező.",
+      "dateRequired": "A vizsga dátuma kötelező.",
+      "deadlineBeforeExam": "A jelentkezési határidőnek a vizsga előtt kell lennie.",
+      "examAtLabel": "A vizsga dátuma és ideje",
+      "deadlineLabel": "Jelentkezési határidő (opcionális)",
+      "locationLabel": "Helyszín",
+      "locationPlaceholder": "pl. 2. terem",
+      "maxSeatsLabel": "Max. helyek (opcionális)",
+      "maxSeatsPlaceholder": "Korlátlan",
+      "notesLabel": "Megjegyzések",
+      "eligibility": {
+        "sectionTitle": "Jelentkezési feltételek",
+        "hint": "A hallgatónak minden alábbi feltételt teljesítenie kell a jelentkezéshez.",
+        "addCondition": "Feltétel hozzáadása",
+        "sheetLabel": "Lap",
+        "columnLabel": "Oszlop",
+        "operatorLabel": "Operátor",
+        "thresholdLabel": "Küszöb",
+        "removeCondition": "Feltétel eltávolítása",
+        "invalid": "Minden feltételhez oszlop és számérték szükséges."
+      }
+    },
+    "student": {
+      "empty": "Nincs közelgő vizsgaidőpont.",
+      "register": "Jelentkezés",
+      "unregister": "Lejelentkezés",
+      "registered": "Jelentkezve",
+      "full": "Betelt",
+      "registerSuccess": "Jelentkeztél a vizsgára.",
+      "registerError": "A jelentkezés nem sikerült.",
+      "unregisterSuccess": "Lejelentkeztél a vizsgáról.",
+      "unregisterError": "A lejelentkezés nem sikerült.",
+      "unregisterTitle": "Lejelentkezel a vizsgáról?",
+      "unregisterDesc": "Lejelentkezel a(z) \"{{name}}\" időpontról.",
+      "yourSlot": "Az Ön időpontja"
+    }
+  },
+  "teams": {
+    "newTeam": "Csapat hozzáadása",
+    "newTeamPlaceholder": "Csapatnév",
+    "empty": "Még nincs csapat. Hozz létre egyet, vagy oszd el a hallgatókat véletlenszerűen.",
+    "createError": "A csapat létrehozása nem sikerült.",
+    "renameError": "A csapat átnevezése nem sikerült.",
+    "deleteSuccess": "Csapat törölve.",
+    "deleteError": "A csapat törlése nem sikerült.",
+    "deleteTitle": "Törlöd a csapatot?",
+    "deleteDesc": "A(z) \"{{name}}\" csapat és tagbeosztása törlődik.",
+    "delete": "Törlés",
+    "addMemberError": "A tag hozzáadása nem sikerült.",
+    "removeMemberError": "A tag eltávolítása nem sikerült.",
+    "card": {
+      "memberCount": "{{count}} tag",
+      "noMembers": "Még nincs tag.",
+      "delete": "Törlés",
+      "removeMember": "Eltávolítás a csapatból",
+      "addMember": "Hozzáadás",
+      "addMemberPlaceholder": "Hallgató hozzáadása…"
+    },
+    "randomize": {
+      "button": "Véletlenszerű elosztás ({{count}})",
+      "title": "Véletlenszerű elosztás",
+      "subtitle": "{{count}} beosztatlan hallgató kerül elosztásra",
+      "bySize": "Csapatméret szerint",
+      "byCount": "Csapatok száma szerint",
+      "sizeLabel": "Tagok csapatonként",
+      "countLabel": "Csapatok száma",
+      "prefixLabel": "Csapatnév előtag (opcionális)",
+      "prefixPlaceholder": "pl. Csapat",
+      "valueInvalid": "Adj meg érvényes számot.",
+      "error": "Az elosztás nem sikerült.",
+      "confirm": "Elosztás",
+      "cancel": "Mégse",
+      "success": "A hallgatók csapatokba lettek osztva.",
+      "noUnassigned": "Minden hallgató már csapatban van."
+    },
+    "student": {
+      "noTeam": "Még nem vagy csapatban ennél a tantárgynál."
+    }
+  },
+  "syllabus": {
+    "newWeek": "Hét hozzáadása",
+    "empty": "Még nincs munkaterv.",
+    "edit": "Szerkesztés",
+    "delete": "Törlés",
+    "createSuccess": "Hét hozzáadva.",
+    "updateSuccess": "Hét módosítva.",
+    "deleteSuccess": "Hét törölve.",
+    "deleteError": "A hét törlése nem sikerült.",
+    "deleteTitle": "Törlöd a hetet?",
+    "deleteDesc": "A(z) {{week}}. hét törlődik a munkatervből.",
+    "form": {
+      "title": "Új hét",
+      "editTitle": "Hét szerkesztése",
+      "subtitle": "Téma, leírás és kapcsolt tananyagok",
+      "cancel": "Mégse",
+      "save": "Mentés",
+      "saving": "Mentés…",
+      "saveError": "A hét mentése nem sikerült.",
+      "weekLabel": "Hét",
+      "weekInvalid": "A hét sorszáma 1 és 52 között lehet.",
+      "titleLabel": "Téma",
+      "titlePlaceholder": "pl. Bevezetés az adatbázisokba",
+      "titleRequired": "A téma megadása kötelező.",
+      "descriptionLabel": "Leírás",
+      "materialsLabel": "Kapcsolt tananyagok"
+    },
+    "student": {
+      "empty": "A munkaterv még nem lett közzétéve."
+    }
   }
 }

@@ -180,7 +180,13 @@ export default function AttendancesPage() {
           icon={<CheckSquare size={18} className="text-primary-300 mt-1" />}
           title={t("page.title")}
           subtitle={isLoading ? "" : t("page.subtitle", { count: totalItems })}
-          banner={<InfoBanner text={t("page.info")} />}
+          banner={
+            <div className="flex flex-col gap-2">
+              <InfoBanner text={t("page.info")} />
+              {/* Retention transparency — policy in apps/api/RETENTION.md */}
+              <InfoBanner text={t("page.retentionNotice")} />
+            </div>
+          }
         />
 
         {/* Subject tabs */}

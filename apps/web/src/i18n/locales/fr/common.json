@@ -58,7 +58,10 @@
     "storageFileTypes": "Types de fichiers",
     "storageStatistics": "Statistiques",
     "storageAudit": "Historique",
-    "storageProvider": "Utilisation"
+    "storageProvider": "Utilisation",
+    "exams": "Examens",
+    "teams": "Équipes",
+    "syllabus": "Plan de travail"
   },
   "roles": {
     "student": "Étudiant",
@@ -353,7 +356,21 @@
     "QR_CODE_ALREADY_USED": "Ce code QR a déjà été utilisé.",
     "UNKNOWN_ENTITY_TYPE": "Type d'entité inconnu.",
     "VERSION_NOT_FOUND": "Version introuvable.",
-    "RESPONSE_NOT_FOUND_OR_FORBIDDEN": "Réponse introuvable ou vous n'avez pas la permission."
+    "RESPONSE_NOT_FOUND_OR_FORBIDDEN": "Réponse introuvable ou vous n'avez pas la permission.",
+    "EXAM_TERM_NOT_FOUND": "Session d'examen introuvable.",
+    "EXAM_REGISTRATION_CLOSED": "Les inscriptions à cette session sont closes.",
+    "EXAM_TERM_FULL": "Cette session n'a plus de places disponibles.",
+    "EXAM_ALREADY_REGISTERED": "Vous êtes déjà inscrit à cette session.",
+    "EXAM_NOT_REGISTERED": "Vous n'êtes pas inscrit à cette session.",
+    "EXAM_ELIGIBILITY_NOT_MET": "Vous ne remplissez pas les conditions pour vous inscrire à cette session.",
+    "TEAM_NOT_FOUND": "Équipe introuvable.",
+    "STUDENT_ALREADY_IN_TEAM": "L'étudiant est déjà dans une équipe pour cette matière.",
+    "TEAM_MEMBER_NOT_FOUND": "L'étudiant n'est pas membre de cette équipe.",
+    "NO_STUDENTS_TO_ASSIGN": "Aucun étudiant non affecté à répartir.",
+    "SYLLABUS_WEEK_NOT_FOUND": "Semaine du plan introuvable.",
+    "SYLLABUS_WEEK_EXISTS": "Une semaine avec ce numéro existe déjà.",
+    "ARCHIVE_EMPTY": "Aucun fichier à télécharger.",
+    "ARCHIVE_TOO_LARGE": "La taille totale des fichiers dépasse la limite de l'archive."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Inscription réussie.",

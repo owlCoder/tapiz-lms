@@ -58,7 +58,10 @@
     "storageFileTypes": "Tipovi fajlova",
     "storageStatistics": "Statistika",
     "storageAudit": "Istorijat",
-    "storageProvider": "Iskorišćenost"
+    "storageProvider": "Iskorišćenost",
+    "exams": "Ispiti",
+    "teams": "Timovi",
+    "syllabus": "Plan rada"
   },
   "roles": {
     "student": "Student",
@@ -353,7 +356,21 @@
     "QR_CODE_ALREADY_USED": "QR kod je već iskorišćen.",
     "UNKNOWN_ENTITY_TYPE": "Nepoznat tip entiteta.",
     "VERSION_NOT_FOUND": "Verzija nije pronađena.",
-    "RESPONSE_NOT_FOUND_OR_FORBIDDEN": "Odgovor nije pronađen ili nemate dozvolu."
+    "RESPONSE_NOT_FOUND_OR_FORBIDDEN": "Odgovor nije pronađen ili nemate dozvolu.",
+    "EXAM_TERM_NOT_FOUND": "Ispitni rok nije pronađen.",
+    "EXAM_REGISTRATION_CLOSED": "Prijava za ovaj ispitni rok je zatvorena.",
+    "EXAM_TERM_FULL": "Nema više slobodnih mesta za ovaj rok.",
+    "EXAM_ALREADY_REGISTERED": "Već ste prijavljeni na ovaj ispitni rok.",
+    "EXAM_NOT_REGISTERED": "Niste prijavljeni na ovaj ispitni rok.",
+    "EXAM_ELIGIBILITY_NOT_MET": "Ne ispunjavate uslove za prijavu na ovaj ispitni rok.",
+    "TEAM_NOT_FOUND": "Tim nije pronađen.",
+    "STUDENT_ALREADY_IN_TEAM": "Student je već u timu na ovom predmetu.",
+    "TEAM_MEMBER_NOT_FOUND": "Student nije član ovog tima.",
+    "NO_STUDENTS_TO_ASSIGN": "Nema neraspoređenih studenata za raspodelu.",
+    "SYLLABUS_WEEK_NOT_FOUND": "Nedelja plana nije pronađena.",
+    "SYLLABUS_WEEK_EXISTS": "Nedelja sa ovim brojem već postoji.",
+    "ARCHIVE_EMPTY": "Nema fajlova za preuzimanje.",
+    "ARCHIVE_TOO_LARGE": "Ukupna veličina fajlova premašuje limit arhive."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Registracija uspešna.",

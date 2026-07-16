@@ -4,7 +4,8 @@
     "subtitle": "{{count}} recorded attendances",
     "info": "All recorded attendances for the selected subject.",
     "empty": "No recorded attendances.",
-    "selectSubject": "Select a subject"
+    "selectSubject": "Select a subject",
+    "retentionNotice": "Per-session attendance records are kept for the current and previous academic year; older years are stored as per-subject totals only."
   },
   "toasts": {
     "added": "Attendance added",

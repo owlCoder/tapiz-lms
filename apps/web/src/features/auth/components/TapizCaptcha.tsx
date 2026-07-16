@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   Mail, Edit, Book, Trophy, Calendar, BarChart, Clipboard, CheckCircle,
+  Lock, Bell, Clock, RefreshCw,
 } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
@@ -17,10 +18,19 @@ const ALL_ICONS: CaptchaIcon[] = [
   { id: "chart",      icon: <BarChart size={28}  className="w-7 h-7" /> },
   { id: "clipboard",  icon: <Clipboard size={28} className="w-7 h-7" /> },
   { id: "mail",       icon: <Mail size={28}      className="w-7 h-7" /> },
+  { id: "lock",       icon: <Lock size={28}      className="w-7 h-7" /> },
+  { id: "bell",       icon: <Bell size={28}      className="w-7 h-7" /> },
+  { id: "clock",      icon: <Clock size={28}     className="w-7 h-7" /> },
 ];
 
+/** Unbiased Fisher–Yates shuffle (Array.sort with a random comparator is biased). */
 function shuffle<T>(arr: T[]): T[] {
-  return [...arr].sort(() => Math.random() - 0.5);
+  const out = [...arr];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
 }
 
 function buildCaptcha() {
@@ -41,8 +51,14 @@ export function TapizCaptcha({ onVerified }: Props) {
   const [verified, setVerified] = useState(false);
   const [wrongAnim, setWrongAnim] = useState(false);
 
-  const handleSelect = (id: string) => {
+  const regenerate = () => {
     if (verified) return;
+    setSelected(null);
+    setChallenge(buildCaptcha());
+  };
+
+  const handleSelect = (id: string) => {
+    if (verified || wrongAnim) return;
     setSelected(id);
     if (id === challenge.target.id) {
       setVerified(true);
@@ -62,9 +78,21 @@ export function TapizCaptcha({ onVerified }: Props) {
       className="rounded-xl border border-border bg-ink-100 p-4"
       style={{ animation: "var(--animate-fade-in-up)", animationDelay: "260ms" }}
     >
-      <p className="text-xs font-semibold text-txt-2 mb-1">
-        {t("captcha.title")}
-      </p>
+      <div className="mb-1 flex items-center justify-between gap-2">
+        <p className="text-xs font-semibold text-txt-2">
+          {t("captcha.title")}
+        </p>
+        {!verified && (
+          <button
+            type="button"
+            onClick={regenerate}
+            title={t("captcha.footer")}
+            className="flex h-6 w-6 items-center justify-center rounded-md text-txt-4 transition-colors hover:bg-ink-200 hover:text-txt-2"
+          >
+            <RefreshCw size={13} />
+          </button>
+        )}
+      </div>
       {verified ? (
         <div className="flex items-center gap-2 py-2 text-good">
           <CheckCircle size={20} />
@@ -84,20 +112,20 @@ export function TapizCaptcha({ onVerified }: Props) {
               const isSelected = selected === icon.id;
               const isWrong = isSelected && !verified;
               return (
+                // Recognition happens by glyph alone — no visible caption that would
+                // hand out the answer; the accessible name stays for screen readers.
                 <button
                   key={icon.id}
                   type="button"
                   onClick={() => handleSelect(icon.id)}
-                  className={`flex flex-col items-center justify-center gap-1 rounded-lg border-2 p-3 transition-all duration-150 cursor-pointer
+                  aria-label={t(`captcha.icons.${icon.id}`)}
+                  className={`flex items-center justify-center rounded-lg border-2 p-3.5 transition-all duration-150 cursor-pointer
                     ${isWrong
                       ? "border-warn/40 bg-warn/10 text-warn"
                       : "border-border bg-ink-100 text-txt-2 hover:border-primary-400 hover:bg-primary-300/10 hover:text-primary-400"
                     }`}
                 >
                   <div className="text-current">{icon.icon}</div>
-                  <span className="text-[10px] font-medium leading-none text-center">
-                    {t(`captcha.icons.${icon.id}`)}
-                  </span>
                 </button>
               );
             })}
@@ -110,4 +138,3 @@ export function TapizCaptcha({ onVerified }: Props) {
     </div>
   );
 }
-

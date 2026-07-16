@@ -3,6 +3,7 @@ import { HTTPException } from "hono/http-exception";
 import jwt from "jsonwebtoken";
 import { z } from "zod";
 import type { JwtPayload, UserRole } from "../../Domain/types";
+import { tenantFromJwt, type TenantContext } from "../../Infrastructure/tenancy/tenantContext";
 import { JWT_SECRET } from "../../shared/config";
 import { DevHintByMessageCode, type MessageCode } from "../../shared/errorCode";
 import type { StructuredError } from "../../shared/result";
@@ -31,10 +32,11 @@ const jwtPayloadShape = z.object({
   tokenUse: z.string().optional(),
 }).refine((p) => p.temp !== true && p.tokenUse !== "refresh", { message: "non-access token not allowed" });
 
-// Extend Hono's context variable map so user is typed throughout the app
+// Extend Hono's context variable map so user + tenant are typed throughout the app
 declare module "hono" {
   interface ContextVariableMap {
     user: JwtPayload;
+    tenant: TenantContext;
   }
 }
 
@@ -55,6 +57,7 @@ export const authenticate = createMiddleware(async (c, next) => {
     throw unauthorized("SESSION_EXPIRED");
   }
   c.set("user", payload);
+  c.set("tenant", tenantFromJwt(payload));
   await next();
 });
 
@@ -68,7 +71,9 @@ export const optionalAuthenticate = createMiddleware(async (c, next) => {
     try {
       const decoded = jwt.verify(header.slice(7), JWT_SECRET, { algorithms: ["HS256"] });
       if (jwtPayloadShape.safeParse(decoded).success) {
-        c.set("user", decoded as unknown as JwtPayload);
+        const payload = decoded as unknown as JwtPayload;
+        c.set("user", payload);
+        c.set("tenant", tenantFromJwt(payload));
       }
     } catch {
       // Ignore — fall through as an anonymous request.

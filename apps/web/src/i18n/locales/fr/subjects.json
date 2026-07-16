@@ -57,7 +57,8 @@
     "templatePlaceholder": "Aucun modèle — partir de zéro",
     "templateHint": "Préremplit les champs ci-dessous et permet de cloner les colonnes du tableau de notes et les co-assistants de la matière choisie.",
     "templateAssistantsLabel": "Co-assistants à ajouter à la nouvelle matière",
-    "templateCloneIncomplete": "Matière créée, mais seulement {{count}} colonne(s) du tableau de notes ont pu être copiées du modèle — vérifiez le nouveau tableau."
+    "templateCloneIncomplete": "Matière créée, mais seulement {{count}} colonne(s) du tableau de notes ont pu être copiées du modèle — vérifiez le nouveau tableau.",
+    "copyMaterialsLabel": "Copier aussi les supports (sans les fichiers joints)"
   },
   "students": {
     "page": {
@@ -225,7 +226,10 @@
       "toastRevoked": "Lien révoqué",
       "toastRevokeError": "Échec de la révocation du lien",
       "toastCopied": "Lien copié"
-    }
+    },
+    "downloadArchive": "Tout télécharger (ZIP)",
+    "archiveEmpty": "Aucun fichier à télécharger.",
+    "archiveError": "Échec du téléchargement de l'archive."
   },
   "posts": {
     "actions": "Actions",
@@ -512,5 +516,174 @@
     "emptyEnrolled": "Aucun étudiant inscrit.",
     "emptyAvailable": "Tous les étudiants actifs sont déjà inscrits.",
     "searchPlaceholder": "Rechercher des étudiants..."
+  },
+  "examsPage": {
+    "title": "Sessions d'examen",
+    "subtitle": "Créez des sessions et suivez les inscriptions",
+    "info": "Les étudiants s'inscrivent depuis leur tableau de bord. Les inscriptions ferment à la date limite, ou au début de l'examen si aucune limite n'est fixée.",
+    "noSubjects": "Vous n'avez aucune matière active."
+  },
+  "teamsPage": {
+    "title": "Équipes de projet",
+    "subtitle": "Formez des équipes manuellement ou répartissez au hasard",
+    "info": "Un étudiant ne peut appartenir qu'à une seule équipe par matière. La répartition aléatoire ne concerne que les étudiants sans équipe.",
+    "noSubjects": "Vous n'avez aucune matière active."
+  },
+  "syllabusPage": {
+    "title": "Plan de travail",
+    "subtitle": "Plan hebdomadaire des thèmes avec supports liés",
+    "info": "Les étudiants voient le plan de travail sur leur tableau de bord. Liez des supports à chaque semaine.",
+    "noSubjects": "Vous n'avez aucune matière active."
+  },
+  "exams": {
+    "newTerm": "Nouvelle session",
+    "empty": "Aucune session d'examen pour le moment.",
+    "createSuccess": "Session créée.",
+    "updateSuccess": "Session modifiée.",
+    "deleteSuccess": "Session supprimée.",
+    "deleteError": "Échec de la suppression.",
+    "deleteTitle": "Supprimer la session ?",
+    "deleteDesc": "Toutes les inscriptions des étudiants seront également supprimées.",
+    "delete": "Supprimer",
+    "card": {
+      "deadline": "Inscription jusqu'au",
+      "open": "Ouverte",
+      "closed": "Fermée",
+      "registered": "{{count}} inscrits",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "noRegistrations": "Aucune inscription pour le moment.",
+      "registeredStudentsTitle": "Étudiants inscrits",
+      "registeredStudentsSubtitle": "{{count}} inscrits",
+      "close": "Fermer",
+      "exportExcel": "Exporter en Excel",
+      "exporting": "Exportation…",
+      "exportSuccess": "Le fichier Excel a été téléchargé.",
+      "exportError": "Échec de l'exportation Excel.",
+      "actions": "Actions",
+      "slotLabel": "Créneau",
+      "slotUnassigned": "Aucun créneau assigné",
+      "selectedCount": "{{count}} sélectionnés",
+      "bulkAssign": "Assigner le créneau"
+    },
+    "form": {
+      "title": "Nouvelle session",
+      "editTitle": "Modifier la session",
+      "subtitle": "Date, lieu et règles d'inscription",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "saveError": "Échec de l'enregistrement.",
+      "nameLabel": "Nom",
+      "namePlaceholder": "ex. Session de janvier",
+      "nameRequired": "Le nom est obligatoire.",
+      "dateRequired": "La date de l'examen est obligatoire.",
+      "deadlineBeforeExam": "La date limite doit précéder l'examen.",
+      "examAtLabel": "Date et heure de l'examen",
+      "deadlineLabel": "Date limite d'inscription (facultatif)",
+      "locationLabel": "Lieu",
+      "locationPlaceholder": "ex. Salle 2",
+      "maxSeatsLabel": "Places max. (facultatif)",
+      "maxSeatsPlaceholder": "Illimité",
+      "notesLabel": "Notes",
+      "eligibility": {
+        "sectionTitle": "Conditions d'inscription",
+        "hint": "L'étudiant doit remplir chacune des conditions ci-dessous pour s'inscrire à cette session.",
+        "addCondition": "Ajouter une condition",
+        "sheetLabel": "Feuille",
+        "columnLabel": "Colonne",
+        "operatorLabel": "Opérateur",
+        "thresholdLabel": "Seuil",
+        "removeCondition": "Supprimer la condition",
+        "invalid": "Chaque condition doit avoir une colonne et un seuil numérique."
+      }
+    },
+    "student": {
+      "empty": "Aucune session d'examen à venir.",
+      "register": "S'inscrire",
+      "unregister": "Se désinscrire",
+      "registered": "Inscrit",
+      "full": "Complet",
+      "registerSuccess": "Vous êtes inscrit à l'examen.",
+      "registerError": "Échec de l'inscription.",
+      "unregisterSuccess": "Vous êtes désinscrit de l'examen.",
+      "unregisterError": "Échec de la désinscription.",
+      "unregisterTitle": "Se désinscrire de l'examen ?",
+      "unregisterDesc": "Vous allez vous désinscrire de « {{name}} ».",
+      "yourSlot": "Votre créneau"
+    }
+  },
+  "teams": {
+    "newTeam": "Ajouter une équipe",
+    "newTeamPlaceholder": "Nom de l'équipe",
+    "empty": "Aucune équipe pour le moment. Créez-en une ou répartissez les étudiants au hasard.",
+    "createError": "Échec de la création de l'équipe.",
+    "renameError": "Échec du renommage de l'équipe.",
+    "deleteSuccess": "Équipe supprimée.",
+    "deleteError": "Échec de la suppression de l'équipe.",
+    "deleteTitle": "Supprimer l'équipe ?",
+    "deleteDesc": "L'équipe « {{name}} » et ses membres seront supprimés.",
+    "delete": "Supprimer",
+    "addMemberError": "Échec de l'ajout du membre.",
+    "removeMemberError": "Échec du retrait du membre.",
+    "card": {
+      "memberCount": "{{count}} membres",
+      "noMembers": "Aucun membre pour le moment.",
+      "delete": "Supprimer",
+      "removeMember": "Retirer de l'équipe",
+      "addMember": "Ajouter",
+      "addMemberPlaceholder": "Ajouter un étudiant…"
+    },
+    "randomize": {
+      "button": "Répartition aléatoire ({{count}})",
+      "title": "Répartition aléatoire",
+      "subtitle": "{{count}} étudiants non affectés seront répartis",
+      "bySize": "Par taille d'équipe",
+      "byCount": "Par nombre d'équipes",
+      "sizeLabel": "Membres par équipe",
+      "countLabel": "Nombre d'équipes",
+      "prefixLabel": "Préfixe du nom d'équipe (facultatif)",
+      "prefixPlaceholder": "ex. Équipe",
+      "valueInvalid": "Saisissez un nombre valide.",
+      "error": "Échec de la répartition.",
+      "confirm": "Répartir",
+      "cancel": "Annuler",
+      "success": "Étudiants répartis en équipes.",
+      "noUnassigned": "Tous les étudiants sont déjà en équipe."
+    },
+    "student": {
+      "noTeam": "Vous n'êtes pas encore dans une équipe pour cette matière."
+    }
+  },
+  "syllabus": {
+    "newWeek": "Ajouter une semaine",
+    "empty": "Aucun plan de travail pour le moment.",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "createSuccess": "Semaine ajoutée.",
+    "updateSuccess": "Semaine modifiée.",
+    "deleteSuccess": "Semaine supprimée.",
+    "deleteError": "Échec de la suppression de la semaine.",
+    "deleteTitle": "Supprimer la semaine ?",
+    "deleteDesc": "La semaine {{week}} sera retirée du plan de travail.",
+    "form": {
+      "title": "Nouvelle semaine",
+      "editTitle": "Modifier la semaine",
+      "subtitle": "Thème, description et supports liés",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "saveError": "Échec de l'enregistrement de la semaine.",
+      "weekLabel": "Semaine",
+      "weekInvalid": "Le numéro de semaine doit être entre 1 et 52.",
+      "titleLabel": "Thème",
+      "titlePlaceholder": "ex. Introduction aux bases de données",
+      "titleRequired": "Le thème est obligatoire.",
+      "descriptionLabel": "Description",
+      "materialsLabel": "Supports liés"
+    },
+    "student": {
+      "empty": "Le plan de travail n'a pas encore été publié."
+    }
   }
 }

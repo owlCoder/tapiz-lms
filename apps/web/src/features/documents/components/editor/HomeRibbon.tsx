@@ -85,7 +85,7 @@ export function HomeRibbon({ editor }: Props) {
           <ToolbarButton active={editor.isActive("underline")} title={t("editor.underline")} onClick={() => editor.chain().focus().toggleUnderline().run()}><span className="underline">U</span></ToolbarButton>
           <ToolbarButton active={editor.isActive("subscript")} title={t("editor.subscript")} onClick={() => editor.chain().focus().toggleSubscript().run()}><span className="leading-none">x<sub className="text-[8px]">2</sub></span></ToolbarButton>
           <ToolbarButton active={editor.isActive("superscript")} title={t("editor.superscript")} onClick={() => editor.chain().focus().toggleSuperscript().run()}><span className="leading-none">x<sup className="text-[8px]">2</sup></span></ToolbarButton>
-          <span className="mx-0.5 h-5 w-px self-center" style={{ background: "var(--color-border)" }} />
+          <span className="mx-0.5 h-5 w-px self-center bg-border" />
           <ColorControl title={t("editor.highlight")} glyph={<span style={{ background: "color-mix(in srgb, #facc15 60%, transparent)" }} className="px-0.5">▌</span>} value={currentHighlight} onPick={(hex) => editor.chain().focus().toggleHighlight({ color: hex }).run()} />
           <ColorControl title={t("editor.textColor")} glyph="A" value={currentColor} onPick={(hex) => editor.chain().focus().setColor(hex).run()} />
         </Row>

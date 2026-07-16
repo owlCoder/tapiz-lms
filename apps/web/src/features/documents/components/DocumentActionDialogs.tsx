@@ -93,7 +93,7 @@ export function DocumentNameDialog({ state, busy = false, onCancel, onSubmit }: 
           onSubmit(trimmed);
         }}
       >
-        <label className="text-xs font-medium" style={{ color: "var(--color-txt-3)" }}>
+        <label className="text-xs font-medium text-txt-3">
           {labelMap[state.mode]}
         </label>
         <Input

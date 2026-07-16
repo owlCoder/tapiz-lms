@@ -4,7 +4,8 @@
     "subtitle": "{{count}} présences enregistrées",
     "info": "Toutes les présences enregistrées pour la matière sélectionnée.",
     "empty": "Aucune présence enregistrée.",
-    "selectSubject": "Sélectionnez une matière"
+    "selectSubject": "Sélectionnez une matière",
+    "retentionNotice": "Les enregistrements de présence par séance sont conservés pour l'année universitaire en cours et la précédente ; les années plus anciennes ne sont conservées que sous forme de totaux par matière."
   },
   "toasts": {
     "added": "Présence ajoutée",

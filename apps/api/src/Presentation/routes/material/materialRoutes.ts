@@ -8,9 +8,11 @@ import { MessageCode } from "../../../shared/errorCode";
 import { checkUploadSize, checkUploadMime, parseParams } from "../../middleware/validate";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
+import type { IMaterialArchiveService } from "../../../Domain/services/material/IMaterialArchiveService";
 import {
   materialContractManifest,
   materialCreateContract,
+  materialDownloadArchiveContract,
   materialCreatePublicTokenContract,
   materialDeleteAttachmentContract,
   materialDeleteContract,
@@ -31,10 +33,27 @@ function isStudentVisibleMaterial(publishAt: Date | null, expiresAt: Date | null
   return (!publishAt || publishAt <= now) && (!expiresAt || expiresAt > now);
 }
 
-export function createMaterialRouter(materialService: IMaterialService, tokenService: IMaterialPublicTokenService): Hono {
+export function createMaterialRouter(
+  materialService: IMaterialService,
+  tokenService: IMaterialPublicTokenService,
+  archiveService: IMaterialArchiveService,
+): Hono {
   const r = new Hono();
 
   mountContractRouter(r, materialContractManifest, {
+    materialDownloadArchive: async (c, { params }) => {
+      const user = c.get("user");
+      const result = await archiveService.buildSubjectArchive(params.subjectId, { id: user.sub, role: user.role });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      const zip = result.value.zip;
+      return respond(c, materialDownloadArchiveContract, 200, {
+        body: zip.buffer.slice(zip.byteOffset, zip.byteOffset + zip.byteLength) as ArrayBuffer,
+        contentType: "application/zip",
+        contentDisposition: `attachment; filename="${result.value.fileName}"`,
+        contentLength: String(result.value.zip.byteLength),
+      });
+    },
+
     materialGetBySubjectGrouped: async (c, { params }) => {
       const result = await materialService.getBySubjectGrouped(params.subjectId, c.get("user").role === "student");
       if (!result.ok) return sendError(c, result.error, result.statusCode);

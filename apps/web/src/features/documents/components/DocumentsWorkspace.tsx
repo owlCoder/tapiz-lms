@@ -122,13 +122,13 @@ export function DocumentsWorkspace({ subjects }: Props) {
                       onClick={() => toggleYear(year)}
                       className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-ink-200"
                     >
-                      <span style={{ color: "var(--color-txt-4)" }}>
+                      <span className="text-txt-4">
                         {expandedYears.has(year) ? <Icon.ChevronDown size={14} /> : <Icon.ChevronRight size={14} />}
                       </span>
-                      <span className="shrink-0" style={{ color: "var(--color-primary-300)" }}>
+                      <span className="shrink-0 text-primary-300">
                         <SubjectFolderIcon open={expandedYears.has(year)} />
                       </span>
-                      <span className="text-[11px] font-semibold" style={{ color: "var(--color-txt-3)" }}>
+                      <span className="text-[11px] font-semibold text-txt-3">
                         {year}
                       </span>
                     </button>
@@ -138,13 +138,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                 const hasItems = bucket.folders.length > 0 || bucket.documents.length > 0;
                 const isExpanded = expandedSubjects.has(subject.id);
                 return (
-                  <div
-                    key={subject.id}
-                    className="overflow-hidden"
-                    style={{
-                      borderBottom: "1px solid color-mix(in srgb, var(--color-border) 80%, transparent)",
-                    }}
-                  >
+                  <div key={subject.id} className="overflow-hidden border-b border-border/80">
                     <div
                       role="button"
                       tabIndex={0}
@@ -153,15 +147,15 @@ export function DocumentsWorkspace({ subjects }: Props) {
                       className="w-full rounded-md px-2 py-2 text-left transition-colors cursor-pointer hover:bg-ink-200"
                     >
                       <div className="flex items-start gap-2">
-                        <span className="mt-0.5 shrink-0" style={{ color: "var(--color-txt-4)" }}>
+                        <span className="mt-0.5 shrink-0 text-txt-4">
                           {isExpanded ? <Icon.ChevronDown size={15} /> : <Icon.ChevronRight size={15} />}
                         </span>
-                        <span className="mt-0.5 shrink-0" style={{ color: "var(--color-primary-300)" }}>
+                        <span className="mt-0.5 shrink-0 text-primary-300">
                           <SubjectFolderIcon open={isExpanded} />
                         </span>
 
                         <div className="min-w-0 flex-1">
-                          <div className="text-[13px] font-medium truncate" style={{ color: "var(--color-txt-1)" }}>
+                          <div className="truncate text-[13px] font-medium text-txt-1">
                             {subject.name}
                           </div>
                         </div>
@@ -171,8 +165,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                               type="button"
                               title={t("actions.newDocument")}
                               onClick={() => wm.createDocument(subject.id, null)}
-                              className="opacity-80 transition-opacity hover:opacity-100"
-                              style={{ color: "var(--color-txt-4)" }}
+                              className="text-txt-4 opacity-80 transition-opacity hover:opacity-100"
                             >
                               <AddDocumentIcon />
                             </button>
@@ -180,8 +173,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                               type="button"
                               title={t("actions.newFolder")}
                               onClick={() => wm.createFolder(subject.id, null)}
-                              className="opacity-80 transition-opacity hover:opacity-100"
-                              style={{ color: "var(--color-txt-4)" }}
+                              className="text-txt-4 opacity-80 transition-opacity hover:opacity-100"
                             >
                               <AddFolderIcon />
                             </button>
@@ -202,7 +194,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                               storageKey={`tapiz-doc-tree-${wm.tab}-${subject.id}`}
                             />
                           ) : (
-                            <p className="text-xs px-8 py-2" style={{ color: "var(--color-txt-4)" }}>
+                            <p className="px-8 py-2 text-xs text-txt-4">
                               {t("workspace.emptySubject")}
                             </p>
                           )}

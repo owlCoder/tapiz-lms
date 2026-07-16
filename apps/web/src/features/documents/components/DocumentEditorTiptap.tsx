@@ -12,6 +12,7 @@ import { Subscript } from "@tiptap/extension-subscript";
 import { Superscript } from "@tiptap/extension-superscript";
 import { TextAlign } from "@tiptap/extension-text-align";
 import { CharacterCount } from "@tiptap/extension-character-count";
+import { Placeholder } from "@tiptap/extension-placeholder";
 import { useEffect, useRef, useState } from "react";
 import { Indent } from "./editor/indentExtension";
 import "./editor/documentSheet.css";
@@ -95,6 +96,7 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
       TableHeader,
       TableCell,
       CharacterCount,
+      Placeholder.configure({ placeholder: t("editor.placeholder") }),
     ],
     content: content as Content,
     editable,
@@ -119,12 +121,9 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
   }, [editor, onReady]);
 
   return (
-    <div
-      className="relative flex flex-col flex-1 min-h-0"
-      style={{ border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
-    >
+    <div className="relative flex flex-col flex-1 min-h-0 border border-border-hi bg-ink-300">
       <div
-        className="tapiz-doc-scroll-shell flex-1 min-h-0 overflow-auto px-4 py-5"
+        className="tapiz-doc-scroll-shell flex-1 min-h-0 overflow-auto px-4 py-8"
         style={{ background: "linear-gradient(180deg, color-mix(in srgb, var(--color-ink-200) 96%, transparent) 0%, color-mix(in srgb, var(--color-ink-100) 98%, transparent) 100%)" }}
       >
         <SinglePageSheet
@@ -156,17 +155,13 @@ function ZoomControl({ zoom, onZoom }: { zoom: number; onZoom: (z: number) => vo
   const { t } = useTranslation("documents");
   const clamp = (z: number) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(z * 100) / 100));
   return (
-    <div
-      className="absolute bottom-3 right-3 z-10 flex items-center gap-1 rounded-full px-1.5 py-1 shadow-md"
-      style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border)" }}
-    >
+    <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 rounded-full border border-border bg-ink-300 px-1.5 py-1 shadow-md">
       <button
         type="button"
         title={t("editor.zoomOut")}
         onClick={() => onZoom(clamp(zoom - ZOOM_STEP))}
         disabled={zoom <= ZOOM_MIN}
-        className="flex h-6 w-6 items-center justify-center rounded-full text-base leading-none disabled:opacity-40"
-        style={{ color: "var(--color-txt-2)" }}
+        className="flex h-6 w-6 items-center justify-center rounded-full text-base leading-none text-txt-2 disabled:opacity-40"
       >
         −
       </button>
@@ -174,8 +169,7 @@ function ZoomControl({ zoom, onZoom }: { zoom: number; onZoom: (z: number) => vo
         type="button"
         title={t("editor.zoomReset")}
         onClick={() => onZoom(1)}
-        className="min-w-11 text-center text-xs font-medium tabular-nums"
-        style={{ color: "var(--color-txt-2)" }}
+        className="min-w-11 text-center text-xs font-medium tabular-nums text-txt-2"
       >
         {Math.round(zoom * 100)}%
       </button>
@@ -184,8 +178,7 @@ function ZoomControl({ zoom, onZoom }: { zoom: number; onZoom: (z: number) => vo
         title={t("editor.zoomIn")}
         onClick={() => onZoom(clamp(zoom + ZOOM_STEP))}
         disabled={zoom >= ZOOM_MAX}
-        className="flex h-6 w-6 items-center justify-center rounded-full text-base leading-none disabled:opacity-40"
-        style={{ color: "var(--color-txt-2)" }}
+        className="flex h-6 w-6 items-center justify-center rounded-full text-base leading-none text-txt-2 disabled:opacity-40"
       >
         +
       </button>
@@ -247,8 +240,6 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, headerLabel
   return (
     <div className="tapiz-doc-sheet-shell" style={{ "--doc-zoom": zoom, ...resolvePageCssVars(pageConfig) } as React.CSSProperties}>
       <div className="tapiz-doc-sheet">
-        <div className="tapiz-doc-sheet-accent" />
-
         {/* Header, content and footer all live inside the single scroll viewport, so the header
             scrolls away with the text instead of staying pinned. The PDF export renders the real
             per-page header/footer server-side. Plain <div>s (not <header>/<footer>) so the global

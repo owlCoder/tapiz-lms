@@ -57,10 +57,7 @@ export function LayoutRibbon({ pageConfig, editable, editor, onChange }: Props) 
   ].join(" · ");
 
   return (
-    <div
-      className="flex items-stretch gap-0 overflow-x-auto px-1 py-1"
-      style={{ borderBottom: "1px solid var(--color-border)", background: "var(--color-ink-200)" }}
-    >
+    <div className="flex items-stretch gap-0 overflow-x-auto border-b border-border bg-ink-200 px-1 py-1">
       <RibbonGroup label={t("layout.groupPage")}>
         <Row>
           <ToolbarSelect<PageOrientation>
@@ -107,16 +104,13 @@ export function LayoutRibbon({ pageConfig, editable, editor, onChange }: Props) 
       </RibbonGroup>
 
       <div className="flex max-w-55 items-center px-3">
-        <p className="text-[11px] leading-4" style={{ color: "var(--color-txt-4)" }}>
+        <p className="text-[11px] leading-4 text-txt-4">
           {t("layout.previewNote")}
         </p>
       </div>
 
       <div className="ml-auto flex items-center px-3">
-        <span
-          className="rounded-full px-2.5 py-0.5 text-[12px]"
-          style={{ color: "var(--color-txt-3)", background: "var(--color-ink-300)", border: "1px solid var(--color-border)" }}
-        >
+        <span className="rounded-full border border-border bg-ink-300 px-2.5 py-0.5 text-xs text-txt-3">
           {configSummary}
         </span>
       </div>

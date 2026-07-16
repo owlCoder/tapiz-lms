@@ -57,7 +57,8 @@
     "templatePlaceholder": "No template — start blank",
     "templateHint": "Prefills the fields below and lets you clone the scoresheet columns and co-assistants from the picked subject.",
     "templateAssistantsLabel": "Co-assistants to add to the new subject",
-    "templateCloneIncomplete": "Subject created, but only {{count}} scoresheet column(s) could be copied from the template — check the new scoresheet."
+    "templateCloneIncomplete": "Subject created, but only {{count}} scoresheet column(s) could be copied from the template — check the new scoresheet.",
+    "copyMaterialsLabel": "Copy materials as well (without file attachments)"
   },
   "students": {
     "page": {
@@ -225,7 +226,10 @@
       "toastRevoked": "Link revoked",
       "toastRevokeError": "Failed to revoke link",
       "toastCopied": "Link copied"
-    }
+    },
+    "downloadArchive": "Download all (ZIP)",
+    "archiveEmpty": "There are no files to download.",
+    "archiveError": "Failed to download the archive."
   },
   "posts": {
     "actions": "Actions",
@@ -512,5 +516,174 @@
     "emptyEnrolled": "No enrolled students.",
     "emptyAvailable": "All active students are already enrolled.",
     "searchPlaceholder": "Search students..."
+  },
+  "examsPage": {
+    "title": "Exam terms",
+    "subtitle": "Create exam terms and track student registrations",
+    "info": "Students register for exam terms from their dashboard. Registration closes at the deadline, or at the exam start when no deadline is set.",
+    "noSubjects": "You have no active subjects."
+  },
+  "teamsPage": {
+    "title": "Project teams",
+    "subtitle": "Form teams manually or distribute students randomly",
+    "info": "A student can belong to only one team per subject. Random distribution assigns only students who are not in a team yet.",
+    "noSubjects": "You have no active subjects."
+  },
+  "syllabusPage": {
+    "title": "Work plan",
+    "subtitle": "Week-by-week plan of topics with linked materials",
+    "info": "Students see the work plan on their dashboard. Link materials to each week so students know what to read.",
+    "noSubjects": "You have no active subjects."
+  },
+  "exams": {
+    "newTerm": "New exam term",
+    "empty": "No exam terms yet.",
+    "createSuccess": "Exam term created.",
+    "updateSuccess": "Exam term updated.",
+    "deleteSuccess": "Exam term deleted.",
+    "deleteError": "Failed to delete the exam term.",
+    "deleteTitle": "Delete exam term?",
+    "deleteDesc": "All student registrations for this term will be deleted as well.",
+    "delete": "Delete",
+    "card": {
+      "deadline": "Registration until",
+      "open": "Open",
+      "closed": "Closed",
+      "registered": "{{count}} registered",
+      "edit": "Edit",
+      "delete": "Delete",
+      "noRegistrations": "No registrations yet.",
+      "registeredStudentsTitle": "Registered students",
+      "registeredStudentsSubtitle": "{{count}} registered",
+      "close": "Close",
+      "exportExcel": "Export to Excel",
+      "exporting": "Exporting…",
+      "exportSuccess": "Excel file downloaded.",
+      "exportError": "Excel export failed.",
+      "actions": "Actions",
+      "slotLabel": "Slot",
+      "slotUnassigned": "No slot assigned",
+      "selectedCount": "{{count}} selected",
+      "bulkAssign": "Assign slot"
+    },
+    "form": {
+      "title": "New exam term",
+      "editTitle": "Edit exam term",
+      "subtitle": "Date, location and registration rules",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving…",
+      "saveError": "Failed to save the exam term.",
+      "nameLabel": "Name",
+      "namePlaceholder": "e.g. January exam",
+      "nameRequired": "Name is required.",
+      "dateRequired": "Exam date is required.",
+      "deadlineBeforeExam": "The registration deadline must be before the exam.",
+      "examAtLabel": "Exam date and time",
+      "deadlineLabel": "Registration deadline (optional)",
+      "locationLabel": "Location",
+      "locationPlaceholder": "e.g. Hall 2",
+      "maxSeatsLabel": "Max seats (optional)",
+      "maxSeatsPlaceholder": "Unlimited",
+      "notesLabel": "Notes",
+      "eligibility": {
+        "sectionTitle": "Registration requirements",
+        "hint": "Students must meet every condition below to register for this term.",
+        "addCondition": "Add condition",
+        "sheetLabel": "Sheet",
+        "columnLabel": "Column",
+        "operatorLabel": "Operator",
+        "thresholdLabel": "Threshold",
+        "removeCondition": "Remove condition",
+        "invalid": "Each condition needs a column and a numeric threshold."
+      }
+    },
+    "student": {
+      "empty": "No upcoming exam terms.",
+      "register": "Register",
+      "unregister": "Unregister",
+      "registered": "Registered",
+      "full": "Full",
+      "registerSuccess": "You are registered for the exam.",
+      "registerError": "Registration failed.",
+      "unregisterSuccess": "You are unregistered from the exam.",
+      "unregisterError": "Unregistration failed.",
+      "unregisterTitle": "Unregister from exam?",
+      "unregisterDesc": "You are about to unregister from \"{{name}}\".",
+      "yourSlot": "Your slot"
+    }
+  },
+  "teams": {
+    "newTeam": "Add team",
+    "newTeamPlaceholder": "Team name",
+    "empty": "No teams yet. Create one or distribute students randomly.",
+    "createError": "Failed to create the team.",
+    "renameError": "Failed to rename the team.",
+    "deleteSuccess": "Team deleted.",
+    "deleteError": "Failed to delete the team.",
+    "deleteTitle": "Delete team?",
+    "deleteDesc": "Team \"{{name}}\" and its member assignments will be deleted.",
+    "delete": "Delete",
+    "addMemberError": "Failed to add the member.",
+    "removeMemberError": "Failed to remove the member.",
+    "card": {
+      "memberCount": "{{count}} members",
+      "noMembers": "No members yet.",
+      "delete": "Delete",
+      "removeMember": "Remove from team",
+      "addMember": "Add",
+      "addMemberPlaceholder": "Add a student…"
+    },
+    "randomize": {
+      "button": "Random distribution ({{count}})",
+      "title": "Random distribution",
+      "subtitle": "{{count}} unassigned students will be distributed",
+      "bySize": "By team size",
+      "byCount": "By number of teams",
+      "sizeLabel": "Members per team",
+      "countLabel": "Number of teams",
+      "prefixLabel": "Team name prefix (optional)",
+      "prefixPlaceholder": "e.g. Team",
+      "valueInvalid": "Enter a valid number.",
+      "error": "Distribution failed.",
+      "confirm": "Distribute",
+      "cancel": "Cancel",
+      "success": "Students distributed into teams.",
+      "noUnassigned": "All students are already in teams."
+    },
+    "student": {
+      "noTeam": "You are not in a team for this subject yet."
+    }
+  },
+  "syllabus": {
+    "newWeek": "Add week",
+    "empty": "No work plan yet.",
+    "edit": "Edit",
+    "delete": "Delete",
+    "createSuccess": "Week added.",
+    "updateSuccess": "Week updated.",
+    "deleteSuccess": "Week deleted.",
+    "deleteError": "Failed to delete the week.",
+    "deleteTitle": "Delete week?",
+    "deleteDesc": "Week {{week}} will be removed from the work plan.",
+    "form": {
+      "title": "New week",
+      "editTitle": "Edit week",
+      "subtitle": "Topic, description and linked materials",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving…",
+      "saveError": "Failed to save the week.",
+      "weekLabel": "Week",
+      "weekInvalid": "Week number must be between 1 and 52.",
+      "titleLabel": "Topic",
+      "titlePlaceholder": "e.g. Introduction to databases",
+      "titleRequired": "Topic is required.",
+      "descriptionLabel": "Description",
+      "materialsLabel": "Linked materials"
+    },
+    "student": {
+      "empty": "The work plan has not been published yet."
+    }
   }
 }

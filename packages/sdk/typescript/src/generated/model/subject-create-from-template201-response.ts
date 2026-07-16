@@ -23,5 +23,6 @@ export interface SubjectCreateFromTemplate201Response {
     'clonedColumnCount': number;
     'columnCloneIncomplete': boolean;
     'copiedAssistantCount': number;
+    'copiedMaterialCount': number;
 }
 

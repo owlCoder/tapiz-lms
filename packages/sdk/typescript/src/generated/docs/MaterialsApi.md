@@ -8,6 +8,7 @@ All URIs are relative to */api*
 |[**materialCreatePublicToken**](#materialcreatepublictoken) | **POST** /materials/{id}/public-token | |
 |[**materialDelete**](#materialdelete) | **DELETE** /materials/{id} | |
 |[**materialDeleteAttachment**](#materialdeleteattachment) | **DELETE** /materials/{id}/attachments/{attachmentId} | |
+|[**materialDownloadArchive**](#materialdownloadarchive) | **GET** /materials/subject/{subjectId}/archive | |
 |[**materialGetAttachmentDownloadUrl**](#materialgetattachmentdownloadurl) | **GET** /materials/attachments/{attachmentId}/download | |
 |[**materialGetById**](#materialgetbyid) | **GET** /materials/{id} | |
 |[**materialGetBySubject**](#materialgetbysubject) | **GET** /materials/subject/{subjectId} | |
@@ -243,6 +244,61 @@ const { status, data } = await apiInstance.materialDeleteAttachment(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **materialDownloadArchive**
+> File materialDownloadArchive()
+
+
+### Example
+
+```typescript
+import {
+    MaterialsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new MaterialsApi(configuration);
+
+let subjectId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.materialDownloadArchive(
+    subjectId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **subjectId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**File**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/zip, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Binary content |  -  |
 |**400** | Error |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |

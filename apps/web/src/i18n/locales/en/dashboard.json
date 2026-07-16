@@ -48,7 +48,10 @@
       "about": "About app",
       "officeHours": "Office hours",
       "overview": "Subject overview",
-      "forms": "Forms"
+      "forms": "Forms",
+      "exams": "Exams",
+      "team": "My team",
+      "syllabus": "Work plan"
     },
     "bento": {
       "status": "Status",

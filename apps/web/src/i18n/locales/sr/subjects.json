@@ -57,7 +57,8 @@
     "templatePlaceholder": "Bez šablona — kreni prazno",
     "templateHint": "Automatski popunjava polja ispod i omogućava kopiranje kolona tabele i koasistenata sa izabranog predmeta.",
     "templateAssistantsLabel": "Koasistenti koji se dodaju na novi predmet",
-    "templateCloneIncomplete": "Predmet je kreiran, ali je kopirano samo {{count}} kolona tabele iz šablona — proverite novu tabelu."
+    "templateCloneIncomplete": "Predmet je kreiran, ali je kopirano samo {{count}} kolona tabele iz šablona — proverite novu tabelu.",
+    "copyMaterialsLabel": "Kopiraj i materijale (bez priloženih fajlova)"
   },
   "students": {
     "page": {
@@ -225,7 +226,10 @@
       "toastRevoked": "Link opozvan",
       "toastRevokeError": "Greška pri opozivanju linka",
       "toastCopied": "Link kopiran"
-    }
+    },
+    "downloadArchive": "Preuzmi sve (ZIP)",
+    "archiveEmpty": "Nema fajlova za preuzimanje.",
+    "archiveError": "Preuzimanje arhive nije uspelo."
   },
   "posts": {
     "actions": "Akcije",
@@ -512,5 +516,174 @@
     "emptyEnrolled": "Nema upisanih studenata.",
     "emptyAvailable": "Svi aktivni studenti su već upisani.",
     "searchPlaceholder": "Pretražite studente..."
+  },
+  "examsPage": {
+    "title": "Ispitni rokovi",
+    "subtitle": "Kreiraj rokove i prati prijave studenata",
+    "info": "Studenti se prijavljuju na rokove sa svog dashboarda. Prijava se zatvara istekom roka za prijavu, ili početkom ispita ako rok nije zadat.",
+    "noSubjects": "Nemaš aktivnih predmeta."
+  },
+  "teamsPage": {
+    "title": "Timski projekti",
+    "subtitle": "Formiraj timove ručno ili nasumično rasporedi studente",
+    "info": "Student može biti u samo jednom timu po predmetu. Nasumična raspodela raspoređuje samo studente koji još nisu u timu.",
+    "noSubjects": "Nemaš aktivnih predmeta."
+  },
+  "syllabusPage": {
+    "title": "Plan rada",
+    "subtitle": "Plan tema po nedeljama sa povezanim materijalima",
+    "info": "Studenti vide plan rada na svom dashboardu. Poveži materijale sa nedeljama da studenti znaju šta da čitaju.",
+    "noSubjects": "Nemaš aktivnih predmeta."
+  },
+  "exams": {
+    "newTerm": "Novi rok",
+    "empty": "Još nema ispitnih rokova.",
+    "createSuccess": "Ispitni rok je kreiran.",
+    "updateSuccess": "Ispitni rok je izmenjen.",
+    "deleteSuccess": "Ispitni rok je obrisan.",
+    "deleteError": "Brisanje roka nije uspelo.",
+    "deleteTitle": "Obrisati ispitni rok?",
+    "deleteDesc": "Biće obrisane i sve prijave studenata za ovaj rok.",
+    "delete": "Obriši",
+    "card": {
+      "deadline": "Prijava do",
+      "open": "Otvorena",
+      "closed": "Zatvorena",
+      "registered": "Prijavljenih: {{count}}",
+      "edit": "Izmeni",
+      "delete": "Obriši",
+      "noRegistrations": "Još nema prijava.",
+      "registeredStudentsTitle": "Prijavljeni studenti",
+      "registeredStudentsSubtitle": "Prijavljenih: {{count}}",
+      "close": "Zatvori",
+      "exportExcel": "Izvezi u Excel",
+      "exporting": "Izvoz…",
+      "exportSuccess": "Excel fajl je preuzet.",
+      "exportError": "Neuspešan izvoz u Excel.",
+      "actions": "Akcije",
+      "slotLabel": "Termin",
+      "slotUnassigned": "Bez dodeljenog termina",
+      "selectedCount": "Izabrano: {{count}}",
+      "bulkAssign": "Dodeli termin"
+    },
+    "form": {
+      "title": "Novi ispitni rok",
+      "editTitle": "Izmena ispitnog roka",
+      "subtitle": "Datum, mesto i pravila prijave",
+      "cancel": "Otkaži",
+      "save": "Sačuvaj",
+      "saving": "Čuvanje…",
+      "saveError": "Čuvanje roka nije uspelo.",
+      "nameLabel": "Naziv",
+      "namePlaceholder": "npr. Januarski rok",
+      "nameRequired": "Naziv je obavezan.",
+      "dateRequired": "Datum ispita je obavezan.",
+      "deadlineBeforeExam": "Rok za prijavu mora biti pre ispita.",
+      "examAtLabel": "Datum i vreme ispita",
+      "deadlineLabel": "Rok za prijavu (opciono)",
+      "locationLabel": "Mesto",
+      "locationPlaceholder": "npr. Sala 2",
+      "maxSeatsLabel": "Maks. mesta (opciono)",
+      "maxSeatsPlaceholder": "Neograničeno",
+      "notesLabel": "Napomene",
+      "eligibility": {
+        "sectionTitle": "Uslovi za prijavu",
+        "hint": "Student mora da ispuni svaki od navedenih uslova da bi se prijavio na ovaj rok.",
+        "addCondition": "Dodaj uslov",
+        "sheetLabel": "Tabela",
+        "columnLabel": "Kolona",
+        "operatorLabel": "Operator",
+        "thresholdLabel": "Prag",
+        "removeCondition": "Ukloni uslov",
+        "invalid": "Svaki uslov mora imati kolonu i brojčani prag."
+      }
+    },
+    "student": {
+      "empty": "Nema predstojećih ispitnih rokova.",
+      "register": "Prijavi se",
+      "unregister": "Odjavi se",
+      "registered": "Prijavljen",
+      "full": "Popunjeno",
+      "registerSuccess": "Prijavljen si na ispit.",
+      "registerError": "Prijava nije uspela.",
+      "unregisterSuccess": "Odjavljen si sa ispita.",
+      "unregisterError": "Odjava nije uspela.",
+      "unregisterTitle": "Odjaviti se sa ispita?",
+      "unregisterDesc": "Odjavljuješ se sa roka \"{{name}}\".",
+      "yourSlot": "Vaš termin"
+    }
+  },
+  "teams": {
+    "newTeam": "Dodaj tim",
+    "newTeamPlaceholder": "Naziv tima",
+    "empty": "Još nema timova. Kreiraj tim ili nasumično rasporedi studente.",
+    "createError": "Kreiranje tima nije uspelo.",
+    "renameError": "Preimenovanje tima nije uspelo.",
+    "deleteSuccess": "Tim je obrisan.",
+    "deleteError": "Brisanje tima nije uspelo.",
+    "deleteTitle": "Obrisati tim?",
+    "deleteDesc": "Tim \"{{name}}\" i raspored njegovih članova biće obrisani.",
+    "delete": "Obriši",
+    "addMemberError": "Dodavanje člana nije uspelo.",
+    "removeMemberError": "Uklanjanje člana nije uspelo.",
+    "card": {
+      "memberCount": "Članova: {{count}}",
+      "noMembers": "Još nema članova.",
+      "delete": "Obriši",
+      "removeMember": "Ukloni iz tima",
+      "addMember": "Dodaj",
+      "addMemberPlaceholder": "Dodaj studenta…"
+    },
+    "randomize": {
+      "button": "Nasumična raspodela ({{count}})",
+      "title": "Nasumična raspodela",
+      "subtitle": "Biće raspoređeno {{count}} neraspoređenih studenata",
+      "bySize": "Po veličini tima",
+      "byCount": "Po broju timova",
+      "sizeLabel": "Članova po timu",
+      "countLabel": "Broj timova",
+      "prefixLabel": "Prefiks naziva tima (opciono)",
+      "prefixPlaceholder": "npr. Tim",
+      "valueInvalid": "Unesi ispravan broj.",
+      "error": "Raspodela nije uspela.",
+      "confirm": "Rasporedi",
+      "cancel": "Otkaži",
+      "success": "Studenti su raspoređeni u timove.",
+      "noUnassigned": "Svi studenti su već u timovima."
+    },
+    "student": {
+      "noTeam": "Još nisi u timu na ovom predmetu."
+    }
+  },
+  "syllabus": {
+    "newWeek": "Dodaj nedelju",
+    "empty": "Plan rada još nije unet.",
+    "edit": "Izmeni",
+    "delete": "Obriši",
+    "createSuccess": "Nedelja je dodata.",
+    "updateSuccess": "Nedelja je izmenjena.",
+    "deleteSuccess": "Nedelja je obrisana.",
+    "deleteError": "Brisanje nedelje nije uspelo.",
+    "deleteTitle": "Obrisati nedelju?",
+    "deleteDesc": "Nedelja {{week}} biće uklonjena iz plana rada.",
+    "form": {
+      "title": "Nova nedelja",
+      "editTitle": "Izmena nedelje",
+      "subtitle": "Tema, opis i povezani materijali",
+      "cancel": "Otkaži",
+      "save": "Sačuvaj",
+      "saving": "Čuvanje…",
+      "saveError": "Čuvanje nedelje nije uspelo.",
+      "weekLabel": "Nedelja",
+      "weekInvalid": "Broj nedelje mora biti između 1 i 52.",
+      "titleLabel": "Tema",
+      "titlePlaceholder": "npr. Uvod u baze podataka",
+      "titleRequired": "Tema je obavezna.",
+      "descriptionLabel": "Opis",
+      "materialsLabel": "Povezani materijali"
+    },
+    "student": {
+      "empty": "Plan rada još nije objavljen."
+    }
   }
 }

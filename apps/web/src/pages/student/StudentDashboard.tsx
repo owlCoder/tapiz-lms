@@ -8,7 +8,7 @@ import type { Subject } from "../../shared/models/Subject";
 import { useMyAttendance, useStudentSessions } from "../../features/attendance";
 import { useStudentMe } from "../../features/students";
 import { SelfEnrollmentPanel, useEnrolledSubjects } from "../../features/subjects";
-import { Clipboard, Layers, CheckSquare, Book, FileUpload, Calendar, FileText } from "@tapizlabs/ui";
+import { Clipboard, Layers, CheckSquare, Book, FileUpload, Calendar, FileText, Users, GraduationCap } from "@tapizlabs/ui";
 import { AppInfoCard } from "../../features/dashboard";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
@@ -20,6 +20,9 @@ import { StudentQuizView } from "../../features/knowledge";
 import { StudentPracticalView } from "../../features/knowledge";
 import { SectionHeader } from "./dashboard/SectionHeader";
 import { StudentOfficeHoursPanel } from "../../features/officeHours";
+import { StudentExamsPanel } from "../../features/exams";
+import { MyTeamPanel } from "../../features/teams";
+import { StudentSyllabusPanel } from "../../features/syllabus";
 import { StudentDashboardHero } from "./dashboard/StudentDashboardHero";
 import { StudentDashboardLoading } from "./dashboard/StudentDashboardLoading";
 import { DashboardBento } from "./dashboard/DashboardBento";
@@ -175,6 +178,21 @@ export default function StudentDashboard() {
       id: "officeHours", enabled: true, icon: <Book size={14} />,
       label: t("student.sections.officeHours"),
       render: () => <div className="p-4.5"><StudentOfficeHoursPanel subjectId={subjectId!} /></div>,
+    },
+    {
+      id: "exams", enabled: true, icon: <GraduationCap size={14} />,
+      label: t("student.sections.exams"),
+      render: () => <div className="p-4.5"><StudentExamsPanel subjectId={subjectId!} /></div>,
+    },
+    {
+      id: "team", enabled: true, icon: <Users size={14} />,
+      label: t("student.sections.team"),
+      render: () => <div className="p-4.5"><MyTeamPanel subjectId={subjectId!} /></div>,
+    },
+    {
+      id: "syllabus", enabled: true, icon: <Book size={14} />,
+      label: t("student.sections.syllabus"),
+      render: () => <div className="p-4.5"><StudentSyllabusPanel subjectId={subjectId!} /></div>,
     },
     {
       id: "attendance", enabled: true, icon: <Calendar size={14} />,

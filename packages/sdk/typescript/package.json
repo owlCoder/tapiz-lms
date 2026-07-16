@@ -95,6 +95,18 @@
       "types": "./dist/resources/materials/index.d.ts",
       "import": "./dist/resources/materials/index.js"
     },
+    "./exams": {
+      "types": "./dist/resources/exams/index.d.ts",
+      "import": "./dist/resources/exams/index.js"
+    },
+    "./teams": {
+      "types": "./dist/resources/teams/index.d.ts",
+      "import": "./dist/resources/teams/index.js"
+    },
+    "./syllabus": {
+      "types": "./dist/resources/syllabus/index.d.ts",
+      "import": "./dist/resources/syllabus/index.js"
+    },
     "./news": {
       "types": "./dist/resources/news/index.d.ts",
       "import": "./dist/resources/news/index.js"

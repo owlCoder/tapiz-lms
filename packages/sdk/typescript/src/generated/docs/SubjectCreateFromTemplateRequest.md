@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **allowSelfEnrollment** | **boolean** |  | [optional] [default to undefined]
 **templateSubjectId** | **number** |  | [default to undefined]
 **copyAssistantIds** | **Array&lt;number&gt;** |  | [default to undefined]
+**copyMaterials** | **boolean** |  | [default to false]
 
 ## Example
 
@@ -30,6 +31,7 @@ const instance: SubjectCreateFromTemplateRequest = {
     allowSelfEnrollment,
     templateSubjectId,
     copyAssistantIds,
+    copyMaterials,
 };
 ```
 

@@ -27,6 +27,9 @@ import { storageService } from "./storage";
 import { studentService } from "./students";
 import { subjectService } from "./subjects";
 import { todoService } from "./todos";
+import { examService } from "./exams";
+import { teamService } from "./teams";
+import { syllabusService } from "./syllabus";
 
 export * from "./activity-log";
 export * from "./admin";
@@ -56,6 +59,9 @@ export * from "./storage";
 export * from "./students";
 export * from "./subjects";
 export * from "./todos";
+export * from "./exams";
+export * from "./teams";
+export * from "./syllabus";
 
 export const resources = {
   activityLog: activityLogService,
@@ -93,4 +99,7 @@ export const resources = {
   students: studentService,
   subjects: subjectService,
   todos: todoService,
+  exams: examService,
+  teams: teamService,
+  syllabus: syllabusService,
 } as const;

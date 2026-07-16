@@ -8,6 +8,7 @@ import { useAuth } from "../../../../features/auth";
 import { AboutSection } from "../../../../features/settings";
 import { AccountSection } from "../../../../features/settings";
 import { AppearanceSection } from "../../../../features/settings";
+import { AccessibilitySection } from "../../../../features/settings";
 import { LanguageSection } from "../../../../features/settings";
 import { GuideSection } from "../../../../features/settings";
 
@@ -60,6 +61,7 @@ export function SettingsDialog({ onClose, onGuideOpen }: SettingsDialogProps) {
         <div className="min-w-0 flex-1">
           {section === "account" && <AccountSection />}
           {section === "appearance" && <AppearanceSection />}
+          {section === "accessibility" && <AccessibilitySection />}
           {section === "language" && <LanguageSection />}
           {section === "guide" && <GuideSection onStartWizard={handleStartWizard} />}
           {section === "about" && <AboutSection />}

@@ -38,15 +38,12 @@ export function ReferencesPanel({ editor }: Props) {
   const headings = collectHeadings(editor);
 
   return (
-    <div
-      className="flex flex-col gap-0 overflow-y-auto px-4 py-3"
-      style={{ borderBottom: "1px solid var(--color-border)", background: "var(--color-ink-200)", maxHeight: 200 }}
-    >
-      <div className="mb-2 text-[11px] font-medium" style={{ color: "var(--color-txt-4)" }}>
+    <div className="flex max-h-50 flex-col gap-0 overflow-y-auto border-b border-border bg-ink-200 px-4 py-3">
+      <div className="mb-2 text-[11px] font-medium text-txt-4">
         {t("references.toc")}
       </div>
       {headings.length === 0 ? (
-        <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>{t("references.empty")}</p>
+        <p className="text-xs text-txt-4">{t("references.empty")}</p>
       ) : (
         <ul className="flex flex-col gap-0.5">
           {headings.map((h) => (
@@ -57,13 +54,13 @@ export function ReferencesPanel({ editor }: Props) {
                 onClick={() =>
                   editor.chain().focus().setTextSelection(h.pos).scrollIntoView().run()
                 }
-                className="w-full rounded-sm px-2 py-0.5 text-left text-xs transition-colors hover:opacity-80"
-                style={{
-                  paddingLeft: h.level === 1 ? "0.5rem" : h.level === 2 ? "1.5rem" : "2.5rem",
-                  color: h.level === 1 ? "var(--color-txt-1)" : h.level === 2 ? "var(--color-txt-2)" : "var(--color-txt-3)",
-                  fontWeight: h.level === 1 ? 600 : 400,
-                  background: "transparent",
-                }}
+                className={`w-full rounded-sm py-0.5 pr-2 text-left text-xs transition-colors hover:opacity-80 ${
+                  h.level === 1
+                    ? "pl-2 font-semibold text-txt-1"
+                    : h.level === 2
+                      ? "pl-6 text-txt-2"
+                      : "pl-10 text-txt-3"
+                }`}
               >
                 {h.text || "—"}
               </button>

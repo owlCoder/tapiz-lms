@@ -1,0 +1,26 @@
+# SyllabusUpdateRequest
+
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**weekNumber** | **number** |  | [optional] [default to undefined]
+**title** | **string** |  | [optional] [default to undefined]
+**description** | **string** |  | [optional] [default to undefined]
+**materialIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
+
+## Example
+
+```typescript
+import { SyllabusUpdateRequest } from '@tapizlabs/sdk-generated-ts';
+
+const instance: SyllabusUpdateRequest = {
+    weekNumber,
+    title,
+    description,
+    materialIds,
+};
+```
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -19,6 +19,7 @@ interface UseSubjectFormReturn {
   editingSubject: Subject | null;
   templateSubjectId: number | null;
   selectedTemplateAssistantIds: Set<number>;
+  copyMaterials: boolean; setCopyMaterials: (v: boolean) => void;
   applyTemplate: (subject: Subject | null) => void;
   toggleTemplateAssistant: (assistantId: number) => void;
   startCreate: () => void;
@@ -51,10 +52,12 @@ export function useSubjectForm(): UseSubjectFormReturn {
   const [editingSubject, setEditingSubject]   = useState<Subject | null>(null);
   const [templateSubjectId, setTemplateSubjectId] = useState<number | null>(null);
   const [selectedTemplateAssistantIds, setSelectedTemplateAssistantIds] = useState<Set<number>>(new Set());
+  const [copyMaterials, setCopyMaterials] = useState(false);
 
   const resetTemplate = () => {
     setTemplateSubjectId(null);
     setSelectedTemplateAssistantIds(new Set());
+    setCopyMaterials(false);
   };
 
   const cancelForm = () => {
@@ -112,7 +115,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
       if (templateSubjectId !== null) {
         const res = await subjectService.createFromTemplate(
           templateSubjectId, formName, formCode, formAcademicYear, formThreshold,
-          Array.from(selectedTemplateAssistantIds), formSmer, formSessionTypeLimits,
+          Array.from(selectedTemplateAssistantIds), formSmer, formSessionTypeLimits, copyMaterials,
         );
         cancelForm(); onDone(res.data.subject);
         if (res.data.columnCloneIncomplete) onWarning?.(tSubjects("form.templateCloneIncomplete", { count: res.data.clonedColumnCount }));
@@ -151,6 +154,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
     formSessionTypeLimits, setFormSessionTypeLimits,
     formLoading, showCreateForm, setShowCreateForm,
     editingSubject, templateSubjectId, selectedTemplateAssistantIds,
+    copyMaterials, setCopyMaterials,
     applyTemplate, toggleTemplateAssistant,
     startCreate, startEdit, cancelForm, handleCreate, handleUpdate,
   };

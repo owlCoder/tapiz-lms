@@ -48,7 +48,10 @@
       "about": "À propos de l'application",
       "officeHours": "Heures de consultation",
       "overview": "Aperçu du cours",
-      "forms": "Formulaires"
+      "forms": "Formulaires",
+      "exams": "Examens",
+      "team": "Mon équipe",
+      "syllabus": "Plan de travail"
     },
     "bento": {
       "status": "Statut",

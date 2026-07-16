@@ -4,7 +4,8 @@
     "subtitle": "{{count}} evidentiranih prisustva",
     "info": "Sva evidentirana prisustva za izabrani predmet.",
     "empty": "Nema evidentiranih prisustva.",
-    "selectSubject": "Odaberite predmet"
+    "selectSubject": "Odaberite predmet",
+    "retentionNotice": "Pojedinačni zapisi prisustva čuvaju se za tekuću i prethodnu školsku godinu; starije godine čuvaju se samo kao zbirni podaci po predmetu."
   },
   "toasts": {
     "added": "Prisustvo dodato",

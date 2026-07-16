@@ -24,5 +24,6 @@ export interface SubjectCreateFromTemplateRequest {
     'allowSelfEnrollment'?: boolean;
     'templateSubjectId': number;
     'copyAssistantIds': Array<number>;
+    'copyMaterials': boolean;
 }
 

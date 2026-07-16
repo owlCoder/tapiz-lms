@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **clonedColumnCount** | **number** |  | [default to undefined]
 **columnCloneIncomplete** | **boolean** |  | [default to undefined]
 **copiedAssistantCount** | **number** |  | [default to undefined]
+**copiedMaterialCount** | **number** |  | [default to undefined]
 
 ## Example
 
@@ -22,6 +23,7 @@ const instance: SubjectCreateFromTemplate201Response = {
     clonedColumnCount,
     columnCloneIncomplete,
     copiedAssistantCount,
+    copiedMaterialCount,
 };
 ```
 

@@ -8,8 +8,7 @@ function PermissionBadge({ permission }: { permission: DocumentNodeDto["permissi
   const { t } = useTranslation("documents");
   if (permission === "owner") return null;
   return (
-    <span className="text-[10px] px-1.5 py-0.5 rounded"
-      style={{ background: "var(--color-ink-100)", color: "var(--color-txt-4)" }}>
+    <span className="rounded bg-ink-100 px-1.5 py-0.5 text-[10px] text-txt-4">
       {permission === "edit" ? t("permission.edit") : t("permission.view")}
     </span>
   );
@@ -27,12 +26,11 @@ export function DocumentRow({ doc, selected, ownerActions, actions }: Props) {
   const canEdit = doc.permission === "owner" || doc.permission === "edit";
   return (
     <div
-      className="flex items-center gap-2 px-2 py-1.5 cursor-pointer rounded-sm transition-colors"
+      className={`flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 transition-colors ${
+        selected ? "bg-primary-300/12" : "hover:bg-ink-200"
+      }`}
       draggable={ownerActions}
-      style={{
-        background: selected ? "color-mix(in srgb, var(--color-primary-300) 12%, transparent)" : "transparent",
-        boxShadow: selected ? "inset 2px 0 0 var(--color-primary-300)" : "none",
-      }}
+      style={selected ? { boxShadow: "inset 2px 0 0 var(--color-primary-300)" } : undefined}
       onDragStart={(event) => {
         if (!ownerActions) return;
         event.dataTransfer.effectAllowed = "move";
@@ -41,33 +39,33 @@ export function DocumentRow({ doc, selected, ownerActions, actions }: Props) {
       }}
       onClick={() => actions.onSelect(doc.id)}
     >
-      <Icon.FileText size={14} style={{ color: "var(--color-txt-4)" }} />
-      <span className="flex-1 text-sm truncate" style={{ color: "var(--color-txt-2)" }}>{doc.title}</span>
+      <Icon.FileText size={14} className="text-txt-4" />
+      <span className="flex-1 truncate text-sm text-txt-2">{doc.title}</span>
       <PermissionBadge permission={doc.permission} />
       <div className="flex items-center gap-1 opacity-80" onClick={(e) => e.stopPropagation()}>
         {ownerActions && actions.onShareDocument && (
-          <button type="button" title={t("actions.share")} onClick={() => actions.onShareDocument!(doc)}>
-            <span style={{ color: "var(--color-txt-4)" }}><ShareNodesIcon /></span>
+          <button type="button" title={t("actions.share")} className="text-txt-4 transition-colors hover:text-txt-2" onClick={() => actions.onShareDocument!(doc)}>
+            <ShareNodesIcon />
           </button>
         )}
         {actions.onDownloadDocumentPdf && (
-          <button type="button" title={t("pdf.download")} onClick={() => actions.onDownloadDocumentPdf!(doc)}>
-            <Icon.Download size={13} style={{ color: "var(--color-txt-4)" }} />
+          <button type="button" title={t("pdf.download")} className="text-txt-4 transition-colors hover:text-txt-2" onClick={() => actions.onDownloadDocumentPdf!(doc)}>
+            <Icon.Download size={13} />
           </button>
         )}
         {(ownerActions || canEdit) && actions.onRenameDocument && (
-          <button type="button" title={t("actions.rename")} onClick={() => actions.onRenameDocument!(doc)}>
-            <Icon.Edit size={13} style={{ color: "var(--color-txt-4)" }} />
+          <button type="button" title={t("actions.rename")} className="text-txt-4 transition-colors hover:text-txt-2" onClick={() => actions.onRenameDocument!(doc)}>
+            <Icon.Edit size={13} />
           </button>
         )}
         {(ownerActions || canEdit) && actions.onDuplicateDocument && (
-          <button type="button" title={t("actions.duplicate")} onClick={() => actions.onDuplicateDocument!(doc)}>
-            <Icon.Copy size={13} style={{ color: "var(--color-txt-4)" }} />
+          <button type="button" title={t("actions.duplicate")} className="text-txt-4 transition-colors hover:text-txt-2" onClick={() => actions.onDuplicateDocument!(doc)}>
+            <Icon.Copy size={13} />
           </button>
         )}
         {ownerActions && actions.onDeleteDocument && (
-          <button type="button" title={t("actions.delete")} onClick={() => actions.onDeleteDocument!(doc)}>
-            <Icon.Trash size={13} style={{ color: "var(--color-warn)" }} />
+          <button type="button" title={t("actions.delete")} className="text-warn transition-opacity hover:opacity-100" onClick={() => actions.onDeleteDocument!(doc)}>
+            <Icon.Trash size={13} />
           </button>
         )}
       </div>

@@ -220,6 +220,43 @@ export const MaterialsApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
+         * @param {number} subjectId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        materialDownloadArchive: async (subjectId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'subjectId' is not null or undefined
+            assertParamExists('materialDownloadArchive', 'subjectId', subjectId)
+            const localVarPath = `/materials/subject/{subjectId}/archive`
+                .replace('{subjectId}', encodeURIComponent(String(subjectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/zip,application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {number} attachmentId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -704,6 +741,18 @@ export const MaterialsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {number} subjectId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async materialDownloadArchive(subjectId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.materialDownloadArchive(subjectId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['MaterialsApi.materialDownloadArchive']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} attachmentId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -889,6 +938,15 @@ export const MaterialsApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
+         * @param {number} subjectId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        materialDownloadArchive(subjectId: number, options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.materialDownloadArchive(subjectId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} attachmentId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1035,6 +1093,14 @@ export interface MaterialsApiInterface {
 
     /**
      * 
+     * @param {number} subjectId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    materialDownloadArchive(subjectId: number, options?: RawAxiosRequestConfig): AxiosPromise<File>;
+
+    /**
+     * 
      * @param {number} attachmentId 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1173,6 +1239,16 @@ export class MaterialsApi extends BaseAPI implements MaterialsApiInterface {
      */
     public materialDeleteAttachment(id: number, attachmentId: number, options?: RawAxiosRequestConfig) {
         return MaterialsApiFp(this.configuration).materialDeleteAttachment(id, attachmentId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public materialDownloadArchive(subjectId: number, options?: RawAxiosRequestConfig) {
+        return MaterialsApiFp(this.configuration).materialDownloadArchive(subjectId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

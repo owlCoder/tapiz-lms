@@ -5,6 +5,7 @@ import {
   useStudentMaterialViewManager,
   type StudentMaterialViewProps,
 } from "./student-material-view";
+import { DownloadArchiveButton } from "./DownloadArchiveButton";
 
 export function StudentMaterialView({ subjectId }: StudentMaterialViewProps) {
   const manager = useStudentMaterialViewManager({ subjectId });
@@ -18,6 +19,9 @@ export function StudentMaterialView({ subjectId }: StudentMaterialViewProps) {
         manager.isLoading ? "opacity-60" : "opacity-100"
       }`}
     >
+      <div className="flex justify-end">
+        <DownloadArchiveButton subjectId={subjectId} />
+      </div>
       {manager.sortedFolders.map((folder) => (
         <FolderSection key={folder} folder={folder} materials={manager.grouped.get(folder) ?? []} />
       ))}
