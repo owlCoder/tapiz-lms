@@ -7,7 +7,7 @@
     "pricing": "Cenovnik",
     "faq": "FAQ",
     "login": "Prijava",
-    "dashboard": "Dashboard →",
+    "dashboard": "Kontrolna tabla →",
     "closeMenu": "Zatvori meni",
     "toggleTheme": "Promeni temu"
   },
@@ -17,7 +17,7 @@
     "headlineHighlight": "Jedna platforma.",
     "headlineSuffix": "Bez potrebe za IT sektorom.",
     "description": "Tapiz objedinjuje nastavu, planiranje, saradnju i monitoring u jedan povezan ekosistem — kao servis koji mi održavamo, ne kao još jedan server koji vaš fakultet mora da zakrpi i održava. Prijavite se jednom i svaki proizvod je spreman kada ste i vi — bez posebnog podešavanja i razbacanih naloga.",
-    "goToDashboard": "Idi na dashboard",
+    "goToDashboard": "Idi na kontrolnu tablu",
     "createAccount": "Kreirajte nalog",
     "haveAccount": "Imam nalog",
     "ctaPlayStore": "Preuzmi sa Google Play-a",

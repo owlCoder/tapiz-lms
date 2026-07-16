@@ -520,7 +520,7 @@
   "examsPage": {
     "title": "Ispitni rokovi",
     "subtitle": "Kreiraj rokove i prati prijave studenata",
-    "info": "Studenti se prijavljuju na rokove sa svog dashboarda. Prijava se zatvara istekom roka za prijavu, ili početkom ispita ako rok nije zadat.",
+    "info": "Studenti se prijavljuju na rokove sa svoje kontrolne table. Prijava se zatvara istekom roka za prijavu, ili početkom ispita ako rok nije zadat.",
     "noSubjects": "Nemaš aktivnih predmeta."
   },
   "teamsPage": {
@@ -532,7 +532,7 @@
   "syllabusPage": {
     "title": "Plan rada",
     "subtitle": "Plan tema po nedeljama sa povezanim materijalima",
-    "info": "Studenti vide plan rada na svom dashboardu. Poveži materijale sa nedeljama da studenti znaju šta da čitaju.",
+    "info": "Studenti vide plan rada na svojoj kontrolnoj tabli. Poveži materijale sa nedeljama da studenti znaju šta da čitaju.",
     "noSubjects": "Nemaš aktivnih predmeta."
   },
   "exams": {
