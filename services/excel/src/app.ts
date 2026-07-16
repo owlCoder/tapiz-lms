@@ -5,6 +5,7 @@ import { bodyLimit }   from "hono/body-limit";
 import { errorHandler } from "./middleware/errorHandler";
 import { scoresheetRouter } from "./routes/scoresheetRoute";
 import { formsRouter }      from "./routes/formsRoute";
+import { examRegistrationsRouter } from "./routes/examRegistrationsRoute";
 import { docsHtml }         from "./core/docs";
 
 const app = new Hono();
@@ -20,6 +21,7 @@ app.use("/api/excel/*", bodyLimit({ maxSize: 50 * 1024 * 1024 }));
 // ── Excel routes ───────────────────────────────────────────────────────────
 app.route("/api/excel/score-sheet", scoresheetRouter);
 app.route("/api/excel/forms",       formsRouter);
+app.route("/api/excel/exam-registrations", examRegistrationsRouter);
 
 // ── Health check ───────────────────────────────────────────────────────────
 app.get("/api/excel/health", (c) =>
