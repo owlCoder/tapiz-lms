@@ -10,6 +10,8 @@ export interface RetentionRunReport {
   activityLogsDeleted: number;
   auditLogsDeleted: number;
   draftsDeleted: number;
+  officeHoursSlotsDeleted: number;
+  quizAttemptPayloadsStripped: number;
   /** False when the time budget ran out before all batches drained — cron simply calls again. */
   done: boolean;
 }

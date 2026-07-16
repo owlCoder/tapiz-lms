@@ -8,13 +8,20 @@ import type { IRetentionService, RetentionRunReport } from "../../../Domain/serv
  *   rows purged for academic years OLDER than current + previous (≈15-month grace).
  * - notifications: purged after 12 months (reads cascade).
  * - activity_logs: purged after 12 months.
- * - audit_logs: purged after 24 months (admin/compliance value ages slower).
+ * - audit_logs: purged after 12 months (aligned with the other operational logs).
  * - content_drafts: purged past their own expires_at (7-day TTL set on write).
- * - Grades/scoresheets, knowledge results, forms, documents, materials: NEVER purged.
+ * - office_hours_slots: purged 12 months after the slot's start time (bookings cascade).
+ * - quiz_attempts: in-progress JSON (draftAnswers/questionOrder/optionOrders) is cleared
+ *   12 months after submission — score/maxScore and attempt_answers.selectedOptions
+ *   (still shown in results review) are never touched.
+ * - Grades/scoresheets, knowledge results (scores + selected answers), forms, documents,
+ *   materials: NEVER purged.
  */
 const NOTIFICATION_RETENTION_MONTHS = 12;
 const ACTIVITY_LOG_RETENTION_MONTHS = 12;
-const AUDIT_LOG_RETENTION_MONTHS = 24;
+const AUDIT_LOG_RETENTION_MONTHS = 12;
+const OFFICE_HOURS_RETENTION_MONTHS = 12;
+const QUIZ_ATTEMPT_PAYLOAD_RETENTION_MONTHS = 12;
 
 const BATCH_SIZE = 5000;
 // Stay well under Vercel's 60s maxDuration; an unfinished run reports done=false
@@ -53,6 +60,8 @@ export class RetentionService implements IRetentionService {
       notifications: monthsAgo(now, NOTIFICATION_RETENTION_MONTHS),
       activityLogs: monthsAgo(now, ACTIVITY_LOG_RETENTION_MONTHS),
       auditLogs: monthsAgo(now, AUDIT_LOG_RETENTION_MONTHS),
+      officeHours: monthsAgo(now, OFFICE_HOURS_RETENTION_MONTHS),
+      quizAttemptPayloads: monthsAgo(now, QUIZ_ATTEMPT_PAYLOAD_RETENTION_MONTHS),
     };
 
     // Everything strictly older than the previous academic year is purgeable;
@@ -69,6 +78,8 @@ export class RetentionService implements IRetentionService {
       activityLogsDeleted: 0,
       auditLogsDeleted: 0,
       draftsDeleted: 0,
+      officeHoursSlotsDeleted: 0,
+      quizAttemptPayloadsStripped: 0,
       done: true,
     };
 
@@ -79,6 +90,8 @@ export class RetentionService implements IRetentionService {
       report.activityLogsDeleted = counts.activityLogs;
       report.auditLogsDeleted = counts.auditLogs;
       report.draftsDeleted = counts.expiredDrafts;
+      report.officeHoursSlotsDeleted = counts.expiredOfficeHoursSlots;
+      report.quizAttemptPayloadsStripped = counts.quizAttemptPayloadsToStrip;
       return report;
     }
 
@@ -101,7 +114,9 @@ export class RetentionService implements IRetentionService {
       && (await drain(() => this.repo.deleteNotificationsBatch(cutoffs.notifications, BATCH_SIZE), (n) => { report.notificationsDeleted += n; }))
       && (await drain(() => this.repo.deleteActivityLogsBatch(cutoffs.activityLogs, BATCH_SIZE), (n) => { report.activityLogsDeleted += n; }))
       && (await drain(() => this.repo.deleteAuditLogsBatch(cutoffs.auditLogs, BATCH_SIZE), (n) => { report.auditLogsDeleted += n; }))
-      && (await drain(() => this.repo.deleteExpiredDraftsBatch(BATCH_SIZE), (n) => { report.draftsDeleted += n; }));
+      && (await drain(() => this.repo.deleteExpiredDraftsBatch(BATCH_SIZE), (n) => { report.draftsDeleted += n; }))
+      && (await drain(() => this.repo.deleteExpiredOfficeHoursSlotsBatch(cutoffs.officeHours, BATCH_SIZE), (n) => { report.officeHoursSlotsDeleted += n; }))
+      && (await drain(() => this.repo.stripQuizAttemptPayloadsBatch(cutoffs.quizAttemptPayloads, BATCH_SIZE), (n) => { report.quizAttemptPayloadsStripped += n; }));
 
     report.done = drained;
     this.logger.info("Retention run finished", report);

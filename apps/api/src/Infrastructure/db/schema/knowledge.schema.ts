@@ -87,6 +87,8 @@ export const quizAttempts = pgTable("quiz_attempts", {
 }, (t) => [
   index("idx_quiz_attempts_student").on(t.student_id),
   uniqueIndex("uq_quiz_attempt_active").on(t.quiz_id, t.student_id).where(sql`${t.submittedAt} IS NULL`),
+  // Retention job scans submitted attempts older than the payload-strip cutoff (see RETENTION.md).
+  index("idx_quiz_attempts_submitted_at").on(t.submittedAt),
 ]);
 
 export const attemptAnswers = pgTable("attempt_answers", {
