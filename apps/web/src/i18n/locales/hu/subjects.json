@@ -552,7 +552,19 @@
       "registered": "{{count}} jelentkező",
       "edit": "Szerkesztés",
       "delete": "Törlés",
-      "noRegistrations": "Még nincs jelentkezés."
+      "noRegistrations": "Még nincs jelentkezés.",
+      "registeredStudentsTitle": "Jelentkezett hallgatók",
+      "registeredStudentsSubtitle": "{{count}} jelentkező",
+      "close": "Bezárás",
+      "exportExcel": "Exportálás Excelbe",
+      "exporting": "Exportálás…",
+      "exportSuccess": "Az Excel fájl letöltve.",
+      "exportError": "Az Excel exportálás sikertelen.",
+      "actions": "Műveletek",
+      "slotLabel": "Időpont",
+      "slotUnassigned": "Nincs kijelölt időpont",
+      "selectedCount": "{{count}} kiválasztva",
+      "bulkAssign": "Időpont hozzárendelése"
     },
     "form": {
       "title": "Új vizsgaidőpont",
@@ -573,7 +585,18 @@
       "locationPlaceholder": "pl. 2. terem",
       "maxSeatsLabel": "Max. helyek (opcionális)",
       "maxSeatsPlaceholder": "Korlátlan",
-      "notesLabel": "Megjegyzések"
+      "notesLabel": "Megjegyzések",
+      "eligibility": {
+        "sectionTitle": "Jelentkezési feltételek",
+        "hint": "A hallgatónak minden alábbi feltételt teljesítenie kell a jelentkezéshez.",
+        "addCondition": "Feltétel hozzáadása",
+        "sheetLabel": "Lap",
+        "columnLabel": "Oszlop",
+        "operatorLabel": "Operátor",
+        "thresholdLabel": "Küszöb",
+        "removeCondition": "Feltétel eltávolítása",
+        "invalid": "Minden feltételhez oszlop és számérték szükséges."
+      }
     },
     "student": {
       "empty": "Nincs közelgő vizsgaidőpont.",
@@ -586,7 +609,8 @@
       "unregisterSuccess": "Lejelentkeztél a vizsgáról.",
       "unregisterError": "A lejelentkezés nem sikerült.",
       "unregisterTitle": "Lejelentkezel a vizsgáról?",
-      "unregisterDesc": "Lejelentkezel a(z) \"{{name}}\" időpontról."
+      "unregisterDesc": "Lejelentkezel a(z) \"{{name}}\" időpontról.",
+      "yourSlot": "Az Ön időpontja"
     }
   },
   "teams": {

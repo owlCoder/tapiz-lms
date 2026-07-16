@@ -1,14 +1,20 @@
 import { and, asc, eq, gte, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { examRegistrations, examTerms, students, studentSubjects, subjects, type ExamTermRow } from "../../db/schema";
+import {
+  examEligibilityConditions, examRegistrations, examTerms, scoreColumns, students, studentSubjects, subjects,
+  type ExamTermRow,
+} from "../../db/schema";
 import type { ExamRegisterOutcome, IExamRepository } from "../../../Domain/repositories/exam/IExamRepository";
 import type {
   CreateExamTermDto,
+  EligibilityConditionDto,
   ExamRegistrationDto,
   ExamTermDto,
+  SetEligibilityConditionsDto,
   StudentExamTermDto,
   UpdateExamTermDto,
 } from "../../../Domain/dto/exam/ExamDto";
+import type { CompareOp } from "../../../Domain/utils/evalFormula";
 import { Ok, Err, ErrCode, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 
@@ -126,6 +132,7 @@ export class ExamRepository implements IExamRepository {
           enrollmentYear: students.enrollmentYear,
           smer: students.smer,
           registeredAt: examRegistrations.registeredAt,
+          assignedSlotAt: examRegistrations.assignedSlotAt,
         })
         .from(examRegistrations)
         .innerJoin(students, eq(examRegistrations.student_id, students.id))
@@ -148,6 +155,10 @@ export class ExamRepository implements IExamRepository {
             SELECT er.id FROM exam_registrations er
             WHERE er.exam_term_id = ${examTerms.id} AND er.student_id = ${studentId}
           )`,
+          assignedSlotAt: sql<Date | null>`(
+            SELECT er.assigned_slot_at FROM exam_registrations er
+            WHERE er.exam_term_id = ${examTerms.id} AND er.student_id = ${studentId}
+          )`,
         })
         .from(examTerms)
         .innerJoin(subjects, eq(examTerms.subject_id, subjects.id))
@@ -161,6 +172,7 @@ export class ExamRepository implements IExamRepository {
         ...this.map(r.term, r.registeredCount),
         subjectName: r.subjectName,
         isRegistered: r.registrationId != null,
+        assignedSlotAt: r.assignedSlotAt,
       })));
     } catch {
       return Err("Greška pri učitavanju ispitnih rokova", StatusByCode[ErrorCode.INTERNAL]);
@@ -206,6 +218,95 @@ export class ExamRepository implements IExamRepository {
       return Ok(deleted.length > 0);
     } catch {
       return Err("Greška pri odjavi ispita", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async getRegistrationTermId(registrationId: number): Promise<Result<{ termId: number; subjectId: number }>> {
+    try {
+      const [row] = await this.db
+        .select({ termId: examTerms.id, subjectId: examTerms.subject_id })
+        .from(examRegistrations)
+        .innerJoin(examTerms, eq(examRegistrations.exam_term_id, examTerms.id))
+        .where(eq(examRegistrations.id, registrationId));
+      if (!row) return ErrCode(MessageCode.REGISTRATION_NOT_FOUND);
+      return Ok(row);
+    } catch {
+      return Err("Greška pri učitavanju prijave", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async assignSlot(registrationId: number, slotAt: Date | null): Promise<Result<ExamRegistrationDto>> {
+    try {
+      const [updated] = await this.db.update(examRegistrations)
+        .set({ assignedSlotAt: slotAt })
+        .where(eq(examRegistrations.id, registrationId))
+        .returning({ id: examRegistrations.id });
+      if (!updated) return ErrCode(MessageCode.REGISTRATION_NOT_FOUND);
+
+      const [row] = await this.db
+        .select({
+          id: examRegistrations.id,
+          studentId: students.id,
+          firstName: students.firstName,
+          lastName: students.lastName,
+          indexNumber: students.indexNumber,
+          enrollmentYear: students.enrollmentYear,
+          smer: students.smer,
+          registeredAt: examRegistrations.registeredAt,
+          assignedSlotAt: examRegistrations.assignedSlotAt,
+        })
+        .from(examRegistrations)
+        .innerJoin(students, eq(examRegistrations.student_id, students.id))
+        .where(eq(examRegistrations.id, registrationId));
+      if (!row) return ErrCode(MessageCode.REGISTRATION_NOT_FOUND);
+      return Ok(row);
+    } catch {
+      return Err("Greška pri dodeli termina", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async listEligibilityConditions(termId: number): Promise<Result<EligibilityConditionDto[]>> {
+    try {
+      const rows = await this.db
+        .select({
+          id: examEligibilityConditions.id,
+          sheetId: examEligibilityConditions.sheet_id,
+          columnId: examEligibilityConditions.column_id,
+          columnName: scoreColumns.name,
+          operator: examEligibilityConditions.operator,
+          thresholdValue: examEligibilityConditions.thresholdValue,
+        })
+        .from(examEligibilityConditions)
+        .innerJoin(scoreColumns, eq(examEligibilityConditions.column_id, scoreColumns.id))
+        .where(eq(examEligibilityConditions.exam_term_id, termId))
+        .orderBy(asc(examEligibilityConditions.id));
+      // `operator` is VARCHAR(2) in the DB but only ever written through `compareOpSchema`.
+      return Ok(rows.map((r) => ({ ...r, operator: r.operator as CompareOp })));
+    } catch {
+      return Err("Greška pri učitavanju uslova za prijavu", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async replaceEligibilityConditions(
+    termId: number,
+    conditions: SetEligibilityConditionsDto["conditions"],
+  ): Promise<Result<EligibilityConditionDto[]>> {
+    try {
+      await this.db.transaction(async (tx) => {
+        await tx.delete(examEligibilityConditions).where(eq(examEligibilityConditions.exam_term_id, termId));
+        if (conditions.length > 0) {
+          await tx.insert(examEligibilityConditions).values(conditions.map((c) => ({
+            exam_term_id: termId,
+            sheet_id: c.sheetId,
+            column_id: c.columnId,
+            operator: c.operator,
+            thresholdValue: c.thresholdValue,
+          })));
+        }
+      });
+      return this.listEligibilityConditions(termId);
+    } catch {
+      return Err("Greška pri čuvanju uslova za prijavu", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

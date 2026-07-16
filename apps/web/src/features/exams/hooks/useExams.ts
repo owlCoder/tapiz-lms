@@ -1,11 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { examService } from "@tapizlabs/sdk/exams";
-import type { CreateExamTermPayload, UpdateExamTermPayload } from "@tapizlabs/sdk/exams";
+import type { CreateExamTermPayload, SetEligibilityConditionsPayload, UpdateExamTermPayload } from "@tapizlabs/sdk/exams";
 
 export const examKeys = {
   terms: (subjectId: number) => ["exams", "terms", subjectId] as const,
   registrations: (termId: number) => ["exams", "registrations", termId] as const,
   myTerms: () => ["exams", "my-terms"] as const,
+  eligibility: (termId: number) => ["exams", "eligibility", termId] as const,
 };
 
 export function useExamTerms(subjectId: number | null) {
@@ -69,5 +70,30 @@ export function useUnregisterExam() {
   return useMutation({
     mutationFn: (termId: number) => examService.unregister(termId),
     onSuccess: () => qc.invalidateQueries({ queryKey: examKeys.myTerms() }),
+  });
+}
+
+export function useAssignExamSlot(termId: number) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ registrationId, assignedSlotAt }: { registrationId: number; assignedSlotAt: string | null }) =>
+      examService.assignSlot(termId, registrationId, { assignedSlotAt }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: examKeys.registrations(termId) }),
+  });
+}
+
+export function useEligibilityConditions(termId: number | null) {
+  return useQuery({
+    queryKey: examKeys.eligibility(termId!),
+    queryFn: () => examService.listEligibility(termId!).then((r) => r.data),
+    enabled: termId !== null,
+  });
+}
+
+export function useSetEligibilityConditions(termId: number) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: SetEligibilityConditionsPayload) => examService.setEligibility(termId, payload),
+    onSuccess: () => qc.invalidateQueries({ queryKey: examKeys.eligibility(termId) }),
   });
 }

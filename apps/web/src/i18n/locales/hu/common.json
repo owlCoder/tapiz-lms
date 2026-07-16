@@ -362,6 +362,7 @@
     "EXAM_TERM_FULL": "Erre a vizsgaidőpontra nincs több szabad hely.",
     "EXAM_ALREADY_REGISTERED": "Már jelentkeztél erre a vizsgaidőpontra.",
     "EXAM_NOT_REGISTERED": "Nem jelentkeztél erre a vizsgaidőpontra.",
+    "EXAM_ELIGIBILITY_NOT_MET": "Nem teljesíted az erre a vizsgaidőpontra való jelentkezés feltételeit.",
     "TEAM_NOT_FOUND": "A csapat nem található.",
     "STUDENT_ALREADY_IN_TEAM": "A hallgató már tagja egy csapatnak ennél a tantárgynál.",
     "TEAM_MEMBER_NOT_FOUND": "A hallgató nem tagja ennek a csapatnak.",

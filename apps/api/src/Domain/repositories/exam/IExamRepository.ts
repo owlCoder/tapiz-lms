@@ -1,8 +1,10 @@
 import type { Result } from "../../../shared/result";
 import type {
   CreateExamTermDto,
+  EligibilityConditionDto,
   ExamRegistrationDto,
   ExamTermDto,
+  SetEligibilityConditionsDto,
   StudentExamTermDto,
   UpdateExamTermDto,
 } from "../../dto/exam/ExamDto";
@@ -27,4 +29,13 @@ export interface IExamRepository {
   register(termId: number, studentId: number): Promise<Result<ExamRegisterOutcome>>;
   /** Returns `false` when no registration existed. */
   unregister(termId: number, studentId: number): Promise<Result<boolean>>;
+  /** Resolves the owning term/subject for an access check before any registration mutation. */
+  getRegistrationTermId(registrationId: number): Promise<Result<{ termId: number; subjectId: number }>>;
+  assignSlot(registrationId: number, slotAt: Date | null): Promise<Result<ExamRegistrationDto>>;
+  listEligibilityConditions(termId: number): Promise<Result<EligibilityConditionDto[]>>;
+  /** Replaces the term's whole condition list transactionally and returns the new state. */
+  replaceEligibilityConditions(
+    termId: number,
+    conditions: SetEligibilityConditionsDto["conditions"],
+  ): Promise<Result<EligibilityConditionDto[]>>;
 }

@@ -87,6 +87,12 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
                   {t("exams.card.deadline")}: {formatDateTime(deadline)}
                   {term.maxSeats != null && ` · ${t("exams.card.registered", { count: term.registeredCount })} / ${term.maxSeats}`}
                 </p>
+                {term.isRegistered && term.assignedSlotAt && (
+                  <p className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-primary-300">
+                    <Icon.Clock size={12} />
+                    {t("exams.student.yourSlot")}: {formatDateTime(term.assignedSlotAt)}
+                  </p>
+                )}
               </div>
               <div className="shrink-0">
                 {term.isRegistered ? (

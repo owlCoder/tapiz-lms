@@ -3,7 +3,10 @@ import type { IExamService } from "../../../Domain/services/exam/IExamService";
 import { sendError } from "../../middleware/errorHandler";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import {
+  examAssignSlotContract,
   examContractManifest,
+  examEligibilityListContract,
+  examEligibilitySetContract,
   examMyTermsContract,
   examRegisterContract,
   examRegistrationListContract,
@@ -81,6 +84,29 @@ export function createExamRouter(examService: IExamService): Hono {
       const result = await examService.unregister(c.get("user").sub, params.id);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, examUnregisterContract, 200, { ok: true });
+    },
+
+    examAssignSlot: async (c, { params, body }) => {
+      const result = await examService.assignSlot(
+        c.get("user").sub,
+        params.id,
+        params.registrationId,
+        body.assignedSlotAt != null ? new Date(body.assignedSlotAt) : null,
+      );
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, examAssignSlotContract, 200, result.value);
+    },
+
+    examEligibilityList: async (c, { params }) => {
+      const result = await examService.listEligibilityConditions(c.get("user").sub, params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, examEligibilityListContract, 200, result.value);
+    },
+
+    examEligibilitySet: async (c, { params, body }) => {
+      const result = await examService.setEligibilityConditions(c.get("user").sub, params.id, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, examEligibilitySetContract, 200, result.value);
     },
   });
 

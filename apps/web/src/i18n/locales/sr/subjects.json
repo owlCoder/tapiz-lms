@@ -552,7 +552,19 @@
       "registered": "Prijavljenih: {{count}}",
       "edit": "Izmeni",
       "delete": "Obriši",
-      "noRegistrations": "Još nema prijava."
+      "noRegistrations": "Još nema prijava.",
+      "registeredStudentsTitle": "Prijavljeni studenti",
+      "registeredStudentsSubtitle": "Prijavljenih: {{count}}",
+      "close": "Zatvori",
+      "exportExcel": "Izvezi u Excel",
+      "exporting": "Izvoz…",
+      "exportSuccess": "Excel fajl je preuzet.",
+      "exportError": "Neuspešan izvoz u Excel.",
+      "actions": "Akcije",
+      "slotLabel": "Termin",
+      "slotUnassigned": "Bez dodeljenog termina",
+      "selectedCount": "Izabrano: {{count}}",
+      "bulkAssign": "Dodeli termin"
     },
     "form": {
       "title": "Novi ispitni rok",
@@ -573,7 +585,18 @@
       "locationPlaceholder": "npr. Sala 2",
       "maxSeatsLabel": "Maks. mesta (opciono)",
       "maxSeatsPlaceholder": "Neograničeno",
-      "notesLabel": "Napomene"
+      "notesLabel": "Napomene",
+      "eligibility": {
+        "sectionTitle": "Uslovi za prijavu",
+        "hint": "Student mora da ispuni svaki od navedenih uslova da bi se prijavio na ovaj rok.",
+        "addCondition": "Dodaj uslov",
+        "sheetLabel": "Tabela",
+        "columnLabel": "Kolona",
+        "operatorLabel": "Operator",
+        "thresholdLabel": "Prag",
+        "removeCondition": "Ukloni uslov",
+        "invalid": "Svaki uslov mora imati kolonu i brojčani prag."
+      }
     },
     "student": {
       "empty": "Nema predstojećih ispitnih rokova.",
@@ -586,7 +609,8 @@
       "unregisterSuccess": "Odjavljen si sa ispita.",
       "unregisterError": "Odjava nije uspela.",
       "unregisterTitle": "Odjaviti se sa ispita?",
-      "unregisterDesc": "Odjavljuješ se sa roka \"{{name}}\"."
+      "unregisterDesc": "Odjavljuješ se sa roka \"{{name}}\".",
+      "yourSlot": "Vaš termin"
     }
   },
   "teams": {

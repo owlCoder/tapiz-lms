@@ -811,13 +811,26 @@ CREATE TABLE exam_terms (
 CREATE INDEX idx_exam_terms_subject ON exam_terms (subject_id, exam_at);
 
 CREATE TABLE exam_registrations (
-  id            SERIAL      PRIMARY KEY,
-  exam_term_id  INTEGER     NOT NULL REFERENCES exam_terms(id) ON DELETE CASCADE,
-  student_id    INTEGER     NOT NULL REFERENCES students(id)   ON DELETE CASCADE,
-  registered_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  id                SERIAL      PRIMARY KEY,
+  exam_term_id      INTEGER     NOT NULL REFERENCES exam_terms(id) ON DELETE CASCADE,
+  student_id        INTEGER     NOT NULL REFERENCES students(id)   ON DELETE CASCADE,
+  registered_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  assigned_slot_at  TIMESTAMPTZ
 );
 CREATE UNIQUE INDEX uq_exam_registrations_term_student ON exam_registrations (exam_term_id, student_id);
 CREATE INDEX idx_exam_registrations_student ON exam_registrations (student_id);
+
+-- Optional per-term registration gates: every condition must hold on the student's
+-- computed scoresheet value (AND-combined, numeric only). No conditions = open term.
+CREATE TABLE exam_eligibility_conditions (
+  id              SERIAL           PRIMARY KEY,
+  exam_term_id    INTEGER          NOT NULL REFERENCES exam_terms(id)    ON DELETE CASCADE,
+  sheet_id        INTEGER          NOT NULL REFERENCES score_sheets(id)  ON DELETE CASCADE,
+  column_id       INTEGER          NOT NULL REFERENCES score_columns(id) ON DELETE CASCADE,
+  operator        VARCHAR(2)       NOT NULL,
+  threshold_value DOUBLE PRECISION NOT NULL
+);
+CREATE INDEX idx_exam_eligibility_term ON exam_eligibility_conditions(exam_term_id);
 
 -- ── team projects ─────────────────────────────────────────────
 CREATE TABLE project_teams (
@@ -853,3 +866,18 @@ CREATE TABLE syllabus_weeks (
 );
 CREATE UNIQUE INDEX uq_syllabus_weeks_subject_week ON syllabus_weeks (subject_id, week_number);
 CREATE INDEX idx_syllabus_weeks_subject ON syllabus_weeks (subject_id);
+
+-- ── migrations ──────────────────────────────────────────────────
+-- Applied to dev/prod manually; squash away once confirmed applied everywhere.
+ALTER TABLE exam_registrations
+  ADD COLUMN IF NOT EXISTS assigned_slot_at TIMESTAMPTZ;
+
+CREATE TABLE IF NOT EXISTS exam_eligibility_conditions (
+  id              SERIAL           PRIMARY KEY,
+  exam_term_id    INTEGER          NOT NULL REFERENCES exam_terms(id)    ON DELETE CASCADE,
+  sheet_id        INTEGER          NOT NULL REFERENCES score_sheets(id)  ON DELETE CASCADE,
+  column_id       INTEGER          NOT NULL REFERENCES score_columns(id) ON DELETE CASCADE,
+  operator        VARCHAR(2)       NOT NULL,
+  threshold_value DOUBLE PRECISION NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_exam_eligibility_term ON exam_eligibility_conditions(exam_term_id);

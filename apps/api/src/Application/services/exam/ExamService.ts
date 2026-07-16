@@ -2,13 +2,18 @@ import type { IExamRepository } from "../../../Domain/repositories/exam/IExamRep
 import type { IExamService } from "../../../Domain/services/exam/IExamService";
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
+import type { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
 import type {
   CreateExamTermDto,
+  EligibilityConditionDto,
   ExamRegistrationDto,
   ExamTermDto,
+  SetEligibilityConditionsDto,
   StudentExamTermDto,
   UpdateExamTermDto,
 } from "../../../Domain/dto/exam/ExamDto";
+import type { StudentSheetView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
+import { compareNumbers } from "../../../Domain/utils/evalFormula";
 import { ErrCode, Ok, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 
@@ -22,6 +27,7 @@ export class ExamService implements IExamService {
     private readonly repo: IExamRepository,
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
     private readonly enrollmentChecker: IEnrollmentChecker,
+    private readonly studentSheetQuery: IStudentSheetQueryService,
   ) {}
 
   private async assertAssistantAccess(assistantId: number, subjectId: number): Promise<Result<void>> {
@@ -80,6 +86,10 @@ export class ExamService implements IExamService {
     if (!enrolled.ok) return enrolled;
     if (!enrolled.value) return ErrCode(MessageCode.NOT_ENROLLED);
 
+    const eligible = await this.checkEligibility(studentId, termId);
+    if (!eligible.ok) return eligible;
+    if (!eligible.value) return ErrCode(MessageCode.EXAM_ELIGIBILITY_NOT_MET);
+
     if (registrationClosesAt(term) <= new Date()) return ErrCode(MessageCode.EXAM_REGISTRATION_CLOSED);
     // Fast-fail on an obviously full term; the authoritative capacity check runs
     // atomically inside repo.register (term row locked), so a stale count here can't oversell.
@@ -102,5 +112,71 @@ export class ExamService implements IExamService {
     if (!removed.ok) return removed;
     if (!removed.value) return ErrCode(MessageCode.EXAM_NOT_REGISTERED);
     return Ok(undefined);
+  }
+
+  async assignSlot(
+    assistantId: number,
+    termId: number,
+    registrationId: number,
+    slotAt: Date | null,
+  ): Promise<Result<ExamRegistrationDto>> {
+    const owner = await this.repo.getRegistrationTermId(registrationId);
+    if (!owner.ok) return owner;
+
+    const access = await this.assertAssistantAccess(assistantId, owner.value.subjectId);
+    if (!access.ok) return access;
+
+    // Closes an IDOR-shaped edge case: an assistant with access to term A must not be able to
+    // mutate a registration under a different term by guessing/URL-editing the registration id.
+    if (owner.value.termId !== termId) return ErrCode(MessageCode.EXAM_TERM_NOT_FOUND);
+
+    return this.repo.assignSlot(registrationId, slotAt);
+  }
+
+  async listEligibilityConditions(assistantId: number, termId: number): Promise<Result<EligibilityConditionDto[]>> {
+    const term = await this.repo.getTermById(termId);
+    if (!term.ok) return term;
+    const access = await this.assertAssistantAccess(assistantId, term.value.subjectId);
+    if (!access.ok) return access;
+    return this.repo.listEligibilityConditions(termId);
+  }
+
+  async setEligibilityConditions(
+    assistantId: number,
+    termId: number,
+    dto: SetEligibilityConditionsDto,
+  ): Promise<Result<EligibilityConditionDto[]>> {
+    const term = await this.repo.getTermById(termId);
+    if (!term.ok) return term;
+    const access = await this.assertAssistantAccess(assistantId, term.value.subjectId);
+    if (!access.ok) return access;
+    return this.repo.replaceEligibilityConditions(termId, dto.conditions);
+  }
+
+  /**
+   * AND-combines the term's eligibility conditions against the student's computed scoresheet
+   * values. No conditions = always eligible. Fail-closed: a student with no row on the sheet or
+   * a non-numeric/missing value in the referenced column does not pass the gate.
+   */
+  private async checkEligibility(studentId: number, termId: number): Promise<Result<boolean>> {
+    const conditions = await this.repo.listEligibilityConditions(termId);
+    if (!conditions.ok) return conditions;
+    if (conditions.value.length === 0) return Ok(true);
+
+    const views = new Map<number, StudentSheetView>();
+    for (const sheetId of new Set(conditions.value.map((c) => c.sheetId))) {
+      const view = await this.studentSheetQuery.getSheetForStudent(studentId, sheetId);
+      if (!view.ok) return view;
+      views.set(sheetId, view.value);
+    }
+
+    for (const cond of conditions.value) {
+      const row = views.get(cond.sheetId)?.row;
+      if (!row) return Ok(false);
+      const value = parseFloat(row.computedCells[cond.columnId]);
+      if (Number.isNaN(value)) return Ok(false);
+      if (!compareNumbers(cond.operator, value, cond.thresholdValue)) return Ok(false);
+    }
+    return Ok(true);
   }
 }

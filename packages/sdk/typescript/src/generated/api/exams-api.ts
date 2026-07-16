@@ -24,6 +24,12 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
+import type { ExamAssignSlotRequest } from '../model';
+// @ts-ignore
+import type { ExamEligibilityList200ResponseInner } from '../model';
+// @ts-ignore
+import type { ExamEligibilitySetRequest } from '../model';
+// @ts-ignore
 import type { ExamMyTerms200ResponseInner } from '../model';
 // @ts-ignore
 import type { ExamRegistrationList200ResponseInner } from '../model';
@@ -40,6 +46,131 @@ import type { NewsDelete200Response } from '../model';
  */
 export const ExamsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * 
+         * @param {number} id 
+         * @param {number} registrationId 
+         * @param {ExamAssignSlotRequest} examAssignSlotRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        examAssignSlot: async (id: number, registrationId: number, examAssignSlotRequest: ExamAssignSlotRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('examAssignSlot', 'id', id)
+            // verify required parameter 'registrationId' is not null or undefined
+            assertParamExists('examAssignSlot', 'registrationId', registrationId)
+            // verify required parameter 'examAssignSlotRequest' is not null or undefined
+            assertParamExists('examAssignSlot', 'examAssignSlotRequest', examAssignSlotRequest)
+            const localVarPath = `/exams/terms/{id}/registrations/{registrationId}`
+                .replace('{id}', encodeURIComponent(String(id)))
+                .replace('{registrationId}', encodeURIComponent(String(registrationId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(examAssignSlotRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        examEligibilityList: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('examEligibilityList', 'id', id)
+            const localVarPath = `/exams/terms/{id}/eligibility`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {ExamEligibilitySetRequest} examEligibilitySetRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        examEligibilitySet: async (id: number, examEligibilitySetRequest: ExamEligibilitySetRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('examEligibilitySet', 'id', id)
+            // verify required parameter 'examEligibilitySetRequest' is not null or undefined
+            assertParamExists('examEligibilitySet', 'examEligibilitySetRequest', examEligibilitySetRequest)
+            const localVarPath = `/exams/terms/{id}/eligibility`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(examEligibilitySetRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * 
          * @param {*} [options] Override http request option.
@@ -353,6 +484,45 @@ export const ExamsApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
+         * @param {number} id 
+         * @param {number} registrationId 
+         * @param {ExamAssignSlotRequest} examAssignSlotRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async examAssignSlot(id: number, registrationId: number, examAssignSlotRequest: ExamAssignSlotRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ExamRegistrationList200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.examAssignSlot(id, registrationId, examAssignSlotRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ExamsApi.examAssignSlot']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async examEligibilityList(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ExamEligibilityList200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.examEligibilityList(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ExamsApi.examEligibilityList']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {ExamEligibilitySetRequest} examEligibilitySetRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async examEligibilitySet(id: number, examEligibilitySetRequest: ExamEligibilitySetRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ExamEligibilityList200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.examEligibilitySet(id, examEligibilitySetRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ExamsApi.examEligibilitySet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -459,6 +629,36 @@ export const ExamsApiFactory = function (configuration?: Configuration, basePath
     return {
         /**
          * 
+         * @param {number} id 
+         * @param {number} registrationId 
+         * @param {ExamAssignSlotRequest} examAssignSlotRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        examAssignSlot(id: number, registrationId: number, examAssignSlotRequest: ExamAssignSlotRequest, options?: RawAxiosRequestConfig): AxiosPromise<ExamRegistrationList200ResponseInner> {
+            return localVarFp.examAssignSlot(id, registrationId, examAssignSlotRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        examEligibilityList(id: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ExamEligibilityList200ResponseInner>> {
+            return localVarFp.examEligibilityList(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {ExamEligibilitySetRequest} examEligibilitySetRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        examEligibilitySet(id: number, examEligibilitySetRequest: ExamEligibilitySetRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<ExamEligibilityList200ResponseInner>> {
+            return localVarFp.examEligibilitySet(id, examEligibilitySetRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -539,6 +739,33 @@ export const ExamsApiFactory = function (configuration?: Configuration, basePath
 export interface ExamsApiInterface {
     /**
      * 
+     * @param {number} id 
+     * @param {number} registrationId 
+     * @param {ExamAssignSlotRequest} examAssignSlotRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    examAssignSlot(id: number, registrationId: number, examAssignSlotRequest: ExamAssignSlotRequest, options?: RawAxiosRequestConfig): AxiosPromise<ExamRegistrationList200ResponseInner>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    examEligibilityList(id: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ExamEligibilityList200ResponseInner>>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {ExamEligibilitySetRequest} examEligibilitySetRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    examEligibilitySet(id: number, examEligibilitySetRequest: ExamEligibilitySetRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<ExamEligibilityList200ResponseInner>>;
+
+    /**
+     * 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -608,6 +835,39 @@ export interface ExamsApiInterface {
  * ExamsApi - object-oriented interface
  */
 export class ExamsApi extends BaseAPI implements ExamsApiInterface {
+    /**
+     * 
+     * @param {number} id 
+     * @param {number} registrationId 
+     * @param {ExamAssignSlotRequest} examAssignSlotRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public examAssignSlot(id: number, registrationId: number, examAssignSlotRequest: ExamAssignSlotRequest, options?: RawAxiosRequestConfig) {
+        return ExamsApiFp(this.configuration).examAssignSlot(id, registrationId, examAssignSlotRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public examEligibilityList(id: number, options?: RawAxiosRequestConfig) {
+        return ExamsApiFp(this.configuration).examEligibilityList(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {ExamEligibilitySetRequest} examEligibilitySetRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public examEligibilitySet(id: number, examEligibilitySetRequest: ExamEligibilitySetRequest, options?: RawAxiosRequestConfig) {
+        return ExamsApiFp(this.configuration).examEligibilitySet(id, examEligibilitySetRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @param {*} [options] Override http request option.

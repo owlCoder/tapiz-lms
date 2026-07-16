@@ -1,3 +1,5 @@
+import type { CompareOp } from "../../utils/evalFormula";
+
 /** One exam term (`exam_terms` row) with its current registration count. */
 export interface ExamTermDto {
   id: number;
@@ -17,6 +19,7 @@ export interface ExamTermDto {
 export interface StudentExamTermDto extends ExamTermDto {
   subjectName: string;
   isRegistered: boolean;
+  assignedSlotAt: Date | null;
 }
 
 /** One registration row as the assistant sees it (who registered, when). */
@@ -29,6 +32,7 @@ export interface ExamRegistrationDto {
   enrollmentYear: number;
   smer: string;
   registeredAt: Date;
+  assignedSlotAt: Date | null;
 }
 
 export interface CreateExamTermDto {
@@ -47,4 +51,27 @@ export interface UpdateExamTermDto {
   registrationDeadline?: Date | null;
   maxSeats?: number | null;
   notes?: string;
+}
+
+/**
+ * One registration gate on a term: the student's computed value in `columnId` must satisfy
+ * `<operator> thresholdValue`. `columnName` is denormalized (joined) for display only.
+ */
+export interface EligibilityConditionDto {
+  id: number;
+  sheetId: number;
+  columnId: number;
+  columnName: string;
+  operator: CompareOp;
+  thresholdValue: number;
+}
+
+/** Replace-all payload: the term's full new condition list (empty array clears the gate). */
+export interface SetEligibilityConditionsDto {
+  conditions: {
+    sheetId: number;
+    columnId: number;
+    operator: CompareOp;
+    thresholdValue: number;
+  }[];
 }

@@ -42,7 +42,12 @@ export default function ExamsPage() {
         <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} />
       )}
 
-      {!isLoading && resolvedId && <AssistantExamsPanel subjectId={resolvedId} />}
+      {!isLoading && resolvedId && (
+        <AssistantExamsPanel
+          subjectId={resolvedId}
+          subjectName={subjects.find((s) => s.id === resolvedId)?.name ?? ""}
+        />
+      )}
     </div>
   );
 }

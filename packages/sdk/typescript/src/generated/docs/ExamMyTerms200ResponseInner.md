@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **registeredCount** | **number** |  | [default to undefined]
 **subjectName** | **string** |  | [default to undefined]
 **isRegistered** | **boolean** |  | [default to undefined]
+**assignedSlotAt** | **string** |  | [default to undefined]
 
 ## Example
 
@@ -38,6 +39,7 @@ const instance: ExamMyTerms200ResponseInner = {
     registeredCount,
     subjectName,
     isRegistered,
+    assignedSlotAt,
 };
 ```
 

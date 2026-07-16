@@ -23,5 +23,6 @@ export interface ExamRegistrationList200ResponseInner {
     'enrollmentYear': number;
     'smer': string;
     'registeredAt': string;
+    'assignedSlotAt': string | null;
 }
 

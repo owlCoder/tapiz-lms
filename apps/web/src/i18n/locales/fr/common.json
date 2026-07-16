@@ -362,6 +362,7 @@
     "EXAM_TERM_FULL": "Cette session n'a plus de places disponibles.",
     "EXAM_ALREADY_REGISTERED": "Vous êtes déjà inscrit à cette session.",
     "EXAM_NOT_REGISTERED": "Vous n'êtes pas inscrit à cette session.",
+    "EXAM_ELIGIBILITY_NOT_MET": "Vous ne remplissez pas les conditions pour vous inscrire à cette session.",
     "TEAM_NOT_FOUND": "Équipe introuvable.",
     "STUDENT_ALREADY_IN_TEAM": "L'étudiant est déjà dans une équipe pour cette matière.",
     "TEAM_MEMBER_NOT_FOUND": "L'étudiant n'est pas membre de cette équipe.",

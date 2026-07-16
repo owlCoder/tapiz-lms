@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **enrollmentYear** | **number** |  | [default to undefined]
 **smer** | **string** |  | [default to undefined]
 **registeredAt** | **string** |  | [default to undefined]
+**assignedSlotAt** | **string** |  | [default to undefined]
 
 ## Example
 
@@ -28,6 +29,7 @@ const instance: ExamRegistrationList200ResponseInner = {
     enrollmentYear,
     smer,
     registeredAt,
+    assignedSlotAt,
 };
 ```
 

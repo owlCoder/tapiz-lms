@@ -1,14 +1,19 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { errorEnvelopeSchema } from "../envelopes";
 import {
+  assignSlotSchema,
   createExamTermSchema,
+  examRegistrationIdParamSchema,
   examSubjectIdParamSchema,
   examTermIdParamSchema,
+  setEligibilityConditionsSchema,
   updateExamTermSchema,
 } from "../../schemas/examSchemas";
 import {
+  eligibilityConditionListSchema,
   examOkResultSchema,
   examRegistrationListSchema,
+  examRegistrationSchema,
   examTermListSchema,
   examTermSchema,
   studentExamTermListSchema,
@@ -164,6 +169,64 @@ export const examUnregisterContract = defineContract({
   },
 });
 
+export const examAssignSlotContract = defineContract({
+  operationId: "examAssignSlot",
+  tags: ["exams"],
+  method: "patch",
+  path: "/terms/:id/registrations/:registrationId",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: assignSlotSchema, contentType: "application/json", params: examRegistrationIdParamSchema },
+  responses: {
+    200: { json: examRegistrationSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const examEligibilityListContract = defineContract({
+  operationId: "examEligibilityList",
+  tags: ["exams"],
+  method: "get",
+  path: "/terms/:id/eligibility",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: examTermIdParamSchema },
+  responses: {
+    200: { json: eligibilityConditionListSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/** Replace-all semantics: the payload is the term's full new condition list (same precedent as `randomizeTeams`). */
+export const examEligibilitySetContract = defineContract({
+  operationId: "examEligibilitySet",
+  tags: ["exams"],
+  method: "put",
+  path: "/terms/:id/eligibility",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: setEligibilityConditionsSchema, contentType: "application/json", params: examTermIdParamSchema },
+  responses: {
+    200: { json: eligibilityConditionListSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const examContractManifest = defineContractRouter({
   prefix: "/exams",
   routes: [
@@ -175,5 +238,8 @@ export const examContractManifest = defineContractRouter({
     examMyTermsContract,
     examRegisterContract,
     examUnregisterContract,
+    examAssignSlotContract,
+    examEligibilityListContract,
+    examEligibilitySetContract,
   ],
 });

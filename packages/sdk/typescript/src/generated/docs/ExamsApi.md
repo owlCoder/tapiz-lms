@@ -4,6 +4,9 @@ All URIs are relative to */api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**examAssignSlot**](#examassignslot) | **PATCH** /exams/terms/{id}/registrations/{registrationId} | |
+|[**examEligibilityList**](#exameligibilitylist) | **GET** /exams/terms/{id}/eligibility | |
+|[**examEligibilitySet**](#exameligibilityset) | **PUT** /exams/terms/{id}/eligibility | |
 |[**examMyTerms**](#exammyterms) | **GET** /exams/my | |
 |[**examRegister**](#examregister) | **POST** /exams/terms/{id}/register | |
 |[**examRegistrationList**](#examregistrationlist) | **GET** /exams/terms/{id}/registrations | |
@@ -12,6 +15,182 @@ All URIs are relative to */api*
 |[**examTermList**](#examtermlist) | **GET** /exams/subjects/{subjectId}/terms | |
 |[**examTermUpdate**](#examtermupdate) | **PATCH** /exams/terms/{id} | |
 |[**examUnregister**](#examunregister) | **DELETE** /exams/terms/{id}/register | |
+
+# **examAssignSlot**
+> ExamRegistrationList200ResponseInner examAssignSlot(examAssignSlotRequest)
+
+
+### Example
+
+```typescript
+import {
+    ExamsApi,
+    Configuration,
+    ExamAssignSlotRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ExamsApi(configuration);
+
+let id: number; // (default to undefined)
+let registrationId: number; // (default to undefined)
+let examAssignSlotRequest: ExamAssignSlotRequest; //
+
+const { status, data } = await apiInstance.examAssignSlot(
+    id,
+    registrationId,
+    examAssignSlotRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **examAssignSlotRequest** | **ExamAssignSlotRequest**|  | |
+| **id** | [**number**] |  | defaults to undefined|
+| **registrationId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**ExamRegistrationList200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **examEligibilityList**
+> Array<ExamEligibilityList200ResponseInner> examEligibilityList()
+
+
+### Example
+
+```typescript
+import {
+    ExamsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ExamsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.examEligibilityList(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<ExamEligibilityList200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **examEligibilitySet**
+> Array<ExamEligibilityList200ResponseInner> examEligibilitySet(examEligibilitySetRequest)
+
+
+### Example
+
+```typescript
+import {
+    ExamsApi,
+    Configuration,
+    ExamEligibilitySetRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ExamsApi(configuration);
+
+let id: number; // (default to undefined)
+let examEligibilitySetRequest: ExamEligibilitySetRequest; //
+
+const { status, data } = await apiInstance.examEligibilitySet(
+    id,
+    examEligibilitySetRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **examEligibilitySetRequest** | **ExamEligibilitySetRequest**|  | |
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<ExamEligibilityList200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **examMyTerms**
 > Array<ExamMyTerms200ResponseInner> examMyTerms()

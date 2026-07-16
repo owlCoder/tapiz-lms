@@ -161,6 +161,9 @@ Class | Method | HTTP request | Description
 *DraftsApi* | [**draftGet**](docs/DraftsApi.md#draftget) | **GET** /drafts/{entityType} | 
 *DraftsApi* | [**draftList**](docs/DraftsApi.md#draftlist) | **GET** /drafts | 
 *DraftsApi* | [**draftSave**](docs/DraftsApi.md#draftsave) | **PUT** /drafts | 
+*ExamsApi* | [**examAssignSlot**](docs/ExamsApi.md#examassignslot) | **PATCH** /exams/terms/{id}/registrations/{registrationId} | 
+*ExamsApi* | [**examEligibilityList**](docs/ExamsApi.md#exameligibilitylist) | **GET** /exams/terms/{id}/eligibility | 
+*ExamsApi* | [**examEligibilitySet**](docs/ExamsApi.md#exameligibilityset) | **PUT** /exams/terms/{id}/eligibility | 
 *ExamsApi* | [**examMyTerms**](docs/ExamsApi.md#exammyterms) | **GET** /exams/my | 
 *ExamsApi* | [**examRegister**](docs/ExamsApi.md#examregister) | **POST** /exams/terms/{id}/register | 
 *ExamsApi* | [**examRegistrationList**](docs/ExamsApi.md#examregistrationlist) | **GET** /exams/terms/{id}/registrations | 
@@ -572,6 +575,10 @@ Class | Method | HTTP request | Description
  - [DraftGet200Response](docs/DraftGet200Response.md)
  - [DraftList200ResponseInner](docs/DraftList200ResponseInner.md)
  - [DraftSaveRequest](docs/DraftSaveRequest.md)
+ - [ExamAssignSlotRequest](docs/ExamAssignSlotRequest.md)
+ - [ExamEligibilityList200ResponseInner](docs/ExamEligibilityList200ResponseInner.md)
+ - [ExamEligibilitySetRequest](docs/ExamEligibilitySetRequest.md)
+ - [ExamEligibilitySetRequestConditionsInner](docs/ExamEligibilitySetRequestConditionsInner.md)
  - [ExamMyTerms200ResponseInner](docs/ExamMyTerms200ResponseInner.md)
  - [ExamRegistrationList200ResponseInner](docs/ExamRegistrationList200ResponseInner.md)
  - [ExamTermCreateRequest](docs/ExamTermCreateRequest.md)

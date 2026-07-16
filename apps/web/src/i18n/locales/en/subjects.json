@@ -552,7 +552,19 @@
       "registered": "{{count}} registered",
       "edit": "Edit",
       "delete": "Delete",
-      "noRegistrations": "No registrations yet."
+      "noRegistrations": "No registrations yet.",
+      "registeredStudentsTitle": "Registered students",
+      "registeredStudentsSubtitle": "{{count}} registered",
+      "close": "Close",
+      "exportExcel": "Export to Excel",
+      "exporting": "Exporting…",
+      "exportSuccess": "Excel file downloaded.",
+      "exportError": "Excel export failed.",
+      "actions": "Actions",
+      "slotLabel": "Slot",
+      "slotUnassigned": "No slot assigned",
+      "selectedCount": "{{count}} selected",
+      "bulkAssign": "Assign slot"
     },
     "form": {
       "title": "New exam term",
@@ -573,7 +585,18 @@
       "locationPlaceholder": "e.g. Hall 2",
       "maxSeatsLabel": "Max seats (optional)",
       "maxSeatsPlaceholder": "Unlimited",
-      "notesLabel": "Notes"
+      "notesLabel": "Notes",
+      "eligibility": {
+        "sectionTitle": "Registration requirements",
+        "hint": "Students must meet every condition below to register for this term.",
+        "addCondition": "Add condition",
+        "sheetLabel": "Sheet",
+        "columnLabel": "Column",
+        "operatorLabel": "Operator",
+        "thresholdLabel": "Threshold",
+        "removeCondition": "Remove condition",
+        "invalid": "Each condition needs a column and a numeric threshold."
+      }
     },
     "student": {
       "empty": "No upcoming exam terms.",
@@ -586,7 +609,8 @@
       "unregisterSuccess": "You are unregistered from the exam.",
       "unregisterError": "Unregistration failed.",
       "unregisterTitle": "Unregister from exam?",
-      "unregisterDesc": "You are about to unregister from \"{{name}}\"."
+      "unregisterDesc": "You are about to unregister from \"{{name}}\".",
+      "yourSlot": "Your slot"
     }
   },
   "teams": {

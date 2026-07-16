@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { compareOpSchema } from "../../schemas/examSchemas";
 
 /** Mirrors `Domain/dto/exam/ExamDto.ts` (wire shape: `Date` fields serialize to ISO strings). */
 export const examTermSchema = z.object({
@@ -20,6 +21,7 @@ export const examTermListSchema = z.array(examTermSchema);
 export const studentExamTermSchema = examTermSchema.extend({
   subjectName: z.string(),
   isRegistered: z.boolean(),
+  assignedSlotAt: z.string().nullable(),
 });
 
 export const studentExamTermListSchema = z.array(studentExamTermSchema);
@@ -33,6 +35,7 @@ export const examRegistrationSchema = z.object({
   enrollmentYear: z.int(),
   smer: z.string(),
   registeredAt: z.string(),
+  assignedSlotAt: z.string().nullable(),
 });
 
 export const examRegistrationListSchema = z.array(examRegistrationSchema);
@@ -40,3 +43,14 @@ export const examRegistrationListSchema = z.array(examRegistrationSchema);
 export const examOkResultSchema = z.object({
   ok: z.literal(true),
 });
+
+export const eligibilityConditionResponseSchema = z.object({
+  id: z.int(),
+  sheetId: z.int(),
+  columnId: z.int(),
+  columnName: z.string(),
+  operator: compareOpSchema,
+  thresholdValue: z.number(),
+});
+
+export const eligibilityConditionListSchema = z.array(eligibilityConditionResponseSchema);

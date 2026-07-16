@@ -18,6 +18,7 @@ export interface ExamTerm {
 export interface StudentExamTerm extends ExamTerm {
   subjectName: string;
   isRegistered: boolean;
+  assignedSlotAt: string | null;
 }
 
 export interface ExamRegistration {
@@ -29,6 +30,7 @@ export interface ExamRegistration {
   enrollmentYear: number;
   smer: string;
   registeredAt: string;
+  assignedSlotAt: string | null;
 }
 
 export interface CreateExamTermPayload {
@@ -41,6 +43,28 @@ export interface CreateExamTermPayload {
 }
 
 export type UpdateExamTermPayload = Partial<CreateExamTermPayload>;
+
+/** Same operator vocabulary as the API's scoresheet formula engine (`evalFormula.ts`). */
+export type CompareOp = "!=" | "==" | "<=" | ">=" | "<" | ">";
+
+/** One registration gate on a term; `columnName` is denormalized for display. */
+export interface EligibilityCondition {
+  id: number;
+  sheetId: number;
+  columnId: number;
+  columnName: string;
+  operator: CompareOp;
+  thresholdValue: number;
+}
+
+export interface SetEligibilityConditionsPayload {
+  conditions: {
+    sheetId: number;
+    columnId: number;
+    operator: CompareOp;
+    thresholdValue: number;
+  }[];
+}
 
 /**
  * Delegates to the generated `ExamsApi` client (`client/generatedApi.ts`). Methods return the
@@ -56,4 +80,10 @@ export const examService = {
   myTerms: () => examsApi.examMyTerms(),
   register: (termId: number) => examsApi.examRegister(termId),
   unregister: (termId: number) => examsApi.examUnregister(termId),
+  assignSlot: (termId: number, registrationId: number, payload: { assignedSlotAt: string | null }) =>
+    examsApi.examAssignSlot(termId, registrationId, payload),
+  listEligibility: (termId: number) => examsApi.examEligibilityList(termId),
+  /** Replace-all: sends the term's full new condition list (empty array clears the gate). */
+  setEligibility: (termId: number, payload: SetEligibilityConditionsPayload) =>
+    examsApi.examEligibilitySet(termId, payload),
 };

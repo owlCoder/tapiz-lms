@@ -180,6 +180,10 @@ docs/DraftGet200Response.md
 docs/DraftList200ResponseInner.md
 docs/DraftSaveRequest.md
 docs/DraftsApi.md
+docs/ExamAssignSlotRequest.md
+docs/ExamEligibilityList200ResponseInner.md
+docs/ExamEligibilitySetRequest.md
+docs/ExamEligibilitySetRequestConditionsInner.md
 docs/ExamMyTerms200ResponseInner.md
 docs/ExamRegistrationList200ResponseInner.md
 docs/ExamTermCreateRequest.md
@@ -595,6 +599,10 @@ model/draft-delete200-response.ts
 model/draft-get200-response.ts
 model/draft-list200-response-inner.ts
 model/draft-save-request.ts
+model/exam-assign-slot-request.ts
+model/exam-eligibility-list200-response-inner.ts
+model/exam-eligibility-set-request-conditions-inner.ts
+model/exam-eligibility-set-request.ts
 model/exam-my-terms200-response-inner.ts
 model/exam-registration-list200-response-inner.ts
 model/exam-term-create-request.ts

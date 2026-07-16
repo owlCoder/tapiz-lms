@@ -28,5 +28,6 @@ export interface ExamMyTerms200ResponseInner {
     'registeredCount': number;
     'subjectName': string;
     'isRegistered': boolean;
+    'assignedSlotAt': string | null;
 }
 

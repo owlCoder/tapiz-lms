@@ -552,7 +552,19 @@
       "registered": "Пријављених: {{count}}",
       "edit": "Измени",
       "delete": "Обриши",
-      "noRegistrations": "Још нема пријава."
+      "noRegistrations": "Још нема пријава.",
+      "registeredStudentsTitle": "Пријављени студенти",
+      "registeredStudentsSubtitle": "Пријављених: {{count}}",
+      "close": "Затвори",
+      "exportExcel": "Извези у Excel",
+      "exporting": "Извоз…",
+      "exportSuccess": "Excel фајл је преузет.",
+      "exportError": "Неуспешан извоз у Excel.",
+      "actions": "Акције",
+      "slotLabel": "Термин",
+      "slotUnassigned": "Без додељеног термина",
+      "selectedCount": "Изабрано: {{count}}",
+      "bulkAssign": "Додели термин"
     },
     "form": {
       "title": "Нови испитни рок",
@@ -573,7 +585,18 @@
       "locationPlaceholder": "нпр. Сала 2",
       "maxSeatsLabel": "Макс. места (опционо)",
       "maxSeatsPlaceholder": "Неограничено",
-      "notesLabel": "Напомене"
+      "notesLabel": "Напомене",
+      "eligibility": {
+        "sectionTitle": "Услови за пријаву",
+        "hint": "Студент мора да испуни сваки од наведених услова да би се пријавио на овај рок.",
+        "addCondition": "Додај услов",
+        "sheetLabel": "Табела",
+        "columnLabel": "Колона",
+        "operatorLabel": "Оператор",
+        "thresholdLabel": "Праг",
+        "removeCondition": "Уклони услов",
+        "invalid": "Сваки услов мора имати колону и бројчани праг."
+      }
     },
     "student": {
       "empty": "Нема предстојећих испитних рокова.",
@@ -586,7 +609,8 @@
       "unregisterSuccess": "Одјављен си са испита.",
       "unregisterError": "Одјава није успела.",
       "unregisterTitle": "Одјавити се са испита?",
-      "unregisterDesc": "Одјављујеш се са рока \"{{name}}\"."
+      "unregisterDesc": "Одјављујеш се са рока \"{{name}}\".",
+      "yourSlot": "Ваш термин"
     }
   },
   "teams": {

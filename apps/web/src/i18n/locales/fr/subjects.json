@@ -552,7 +552,19 @@
       "registered": "{{count}} inscrits",
       "edit": "Modifier",
       "delete": "Supprimer",
-      "noRegistrations": "Aucune inscription pour le moment."
+      "noRegistrations": "Aucune inscription pour le moment.",
+      "registeredStudentsTitle": "Étudiants inscrits",
+      "registeredStudentsSubtitle": "{{count}} inscrits",
+      "close": "Fermer",
+      "exportExcel": "Exporter en Excel",
+      "exporting": "Exportation…",
+      "exportSuccess": "Le fichier Excel a été téléchargé.",
+      "exportError": "Échec de l'exportation Excel.",
+      "actions": "Actions",
+      "slotLabel": "Créneau",
+      "slotUnassigned": "Aucun créneau assigné",
+      "selectedCount": "{{count}} sélectionnés",
+      "bulkAssign": "Assigner le créneau"
     },
     "form": {
       "title": "Nouvelle session",
@@ -573,7 +585,18 @@
       "locationPlaceholder": "ex. Salle 2",
       "maxSeatsLabel": "Places max. (facultatif)",
       "maxSeatsPlaceholder": "Illimité",
-      "notesLabel": "Notes"
+      "notesLabel": "Notes",
+      "eligibility": {
+        "sectionTitle": "Conditions d'inscription",
+        "hint": "L'étudiant doit remplir chacune des conditions ci-dessous pour s'inscrire à cette session.",
+        "addCondition": "Ajouter une condition",
+        "sheetLabel": "Feuille",
+        "columnLabel": "Colonne",
+        "operatorLabel": "Opérateur",
+        "thresholdLabel": "Seuil",
+        "removeCondition": "Supprimer la condition",
+        "invalid": "Chaque condition doit avoir une colonne et un seuil numérique."
+      }
     },
     "student": {
       "empty": "Aucune session d'examen à venir.",
@@ -586,7 +609,8 @@
       "unregisterSuccess": "Vous êtes désinscrit de l'examen.",
       "unregisterError": "Échec de la désinscription.",
       "unregisterTitle": "Se désinscrire de l'examen ?",
-      "unregisterDesc": "Vous allez vous désinscrire de « {{name}} »."
+      "unregisterDesc": "Vous allez vous désinscrire de « {{name}} ».",
+      "yourSlot": "Votre créneau"
     }
   },
   "teams": {

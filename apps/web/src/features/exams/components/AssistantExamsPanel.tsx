@@ -10,9 +10,10 @@ import { ExamTermCard } from "./ExamTermCard";
 
 interface AssistantExamsPanelProps {
   subjectId: number;
+  subjectName: string;
 }
 
-export function AssistantExamsPanel({ subjectId }: AssistantExamsPanelProps) {
+export function AssistantExamsPanel({ subjectId, subjectName }: AssistantExamsPanelProps) {
   const { t } = useTranslation("subjects");
   const { showToast } = useToast();
 
@@ -74,6 +75,7 @@ export function AssistantExamsPanel({ subjectId }: AssistantExamsPanelProps) {
           <ExamTermCard
             key={term.id}
             term={term}
+            subjectName={subjectName}
             onEdit={() => { setShowForm(false); setEditTerm(term); }}
             onDelete={() => setConfirmDelete(term)}
           />
