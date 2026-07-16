@@ -26,9 +26,9 @@ export class RetentionRepository implements IRetentionRepository {
 
   async countPurgeCandidates(
     years: string[],
-    cutoffs: { notifications: Date; activityLogs: Date; auditLogs: Date },
+    cutoffs: { notifications: Date; activityLogs: Date; auditLogs: Date; officeHours: Date; quizAttemptPayloads: Date },
   ): Promise<RetentionCandidateCounts> {
-    const [attendances, notifications, activityLogs, auditLogs, expiredDrafts] = await Promise.all([
+    const [attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, quizAttemptPayloadsToStrip] = await Promise.all([
       years.length === 0
         ? Promise.resolve(0)
         : this.count(sql`
@@ -41,8 +41,14 @@ export class RetentionRepository implements IRetentionRepository {
       this.count(sql`SELECT COUNT(*)::int AS n FROM activity_logs WHERE created_at < ${cutoffs.activityLogs}`),
       this.count(sql`SELECT COUNT(*)::int AS n FROM audit_logs WHERE created_at < ${cutoffs.auditLogs}`),
       this.count(sql`SELECT COUNT(*)::int AS n FROM content_drafts WHERE expires_at < NOW()`),
+      this.count(sql`SELECT COUNT(*)::int AS n FROM office_hours_slots WHERE starts_at < ${cutoffs.officeHours}`),
+      this.count(sql`
+        SELECT COUNT(*)::int AS n FROM quiz_attempts
+        WHERE "submittedAt" IS NOT NULL AND "submittedAt" < ${cutoffs.quizAttemptPayloads}
+          AND ("draftAnswers" != '{}'::jsonb OR "questionOrder" != '[]'::jsonb OR "optionOrders" != '{}'::jsonb)
+      `),
     ]);
-    return { attendances, notifications, activityLogs, auditLogs, expiredDrafts };
+    return { attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, quizAttemptPayloadsToStrip };
   }
 
   async upsertAttendanceSummaries(years: string[]): Promise<number> {
@@ -116,6 +122,31 @@ export class RetentionRepository implements IRetentionRepository {
     const result = await this.db.execute(sql`
       DELETE FROM content_drafts WHERE id IN (
         SELECT id FROM content_drafts WHERE expires_at < NOW() LIMIT ${limit}
+      )
+    `);
+    return result.rowCount ?? 0;
+  }
+
+  async deleteExpiredOfficeHoursSlotsBatch(cutoff: Date, limit: number): Promise<number> {
+    // office_hours_bookings cascade with the slot.
+    const result = await this.db.execute(sql`
+      DELETE FROM office_hours_slots WHERE id IN (
+        SELECT id FROM office_hours_slots WHERE starts_at < ${cutoff} LIMIT ${limit}
+      )
+    `);
+    return result.rowCount ?? 0;
+  }
+
+  async stripQuizAttemptPayloadsBatch(cutoff: Date, limit: number): Promise<number> {
+    // Only clears in-progress working state; score/maxScore and attempt_answers.selectedOptions
+    // (still read by the results review UI) are never touched.
+    const result = await this.db.execute(sql`
+      UPDATE quiz_attempts SET "draftAnswers" = '{}'::jsonb, "questionOrder" = '[]'::jsonb, "optionOrders" = '{}'::jsonb
+      WHERE id IN (
+        SELECT id FROM quiz_attempts
+        WHERE "submittedAt" IS NOT NULL AND "submittedAt" < ${cutoff}
+          AND ("draftAnswers" != '{}'::jsonb OR "questionOrder" != '[]'::jsonb OR "optionOrders" != '{}'::jsonb)
+        LIMIT ${limit}
       )
     `);
     return result.rowCount ?? 0;

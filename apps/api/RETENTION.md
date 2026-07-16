@@ -13,13 +13,30 @@
 | `attendance_summaries` | **Forever** | Written by the retention job before each purge; idempotent upsert |
 | `notifications` (+ `notification_reads` via cascade) | 12 months | Batched delete by `createdAt` |
 | `activity_logs` | 12 months | Batched delete by `created_at` |
-| `audit_logs` | 24 months (admin/compliance value ages slower) | Batched delete by `created_at` |
+| `audit_logs` | 12 months (aligned with the other operational logs; was 24) | Batched delete by `created_at` |
 | `content_drafts` | Own `expires_at` (7-day TTL on write) | Batched delete — the purge the schema comment always promised |
+| `office_hours_slots` (+ `office_hours_bookings` via cascade) | 12 months after `starts_at` | Batched delete — past slots have no ongoing value once the term has aged out |
+| `quiz_attempts` in-progress JSON (`draftAnswers`, `questionOrder`, `optionOrders`) | Cleared 12 months after `submittedAt` | Batched `UPDATE` to `'{}'`/`'[]'` — **never** touches `score`/`maxScore` |
 | Grades / scoresheets (all `score_*`, versions) | **Forever — never purged** (academic record) | — |
-| Knowledge (quizzes, attempts, answers) | Kept (results feed grades). *Future candidate:* purge per-answer rows ≥2 years after the attempt, keep attempt totals — **not implemented, decide separately** | — |
+| Knowledge results: `quiz_attempts.score`/`maxScore`, `attempt_answers.selectedOptions` | **Forever — never purged** (feeds grades + results review UI) | — |
 | Forms + responses | Kept. *Future candidate:* archive responses of closed forms ≥2 years — not implemented | — |
 | Documents (Tapiz Docs), materials, posts, subjects, sessions | Forever (sessions rows are small and anchor summaries' totals; material files live in the Storage service with its own lifecycle rules) | — |
 | Material public tokens | Already self-expiring (`expires_at` checked on read) | Pre-existing |
+
+Why `audit_logs` dropped from 24 to 12 months: the original 24-month figure treated every
+audit action as equally compliance-sensitive, but the action list (`Domain/models/AuditLog.ts`)
+mixes genuinely sensitive events (`login`, `license_*`, `invoice_*`, student/assistant
+activation) with high-frequency operational ones (`attendance_added`/`removed` fires per QR
+scan correction). Rather than split the table into two retention classes, it's aligned to the
+same 12 months as `activity_logs`/`notifications` — simpler, and 12 months already covers a
+full academic year plus grace for any dispute. Revisit only if a real compliance need for
+longer audit history surfaces.
+
+Why `quiz_attempts` gets its JSON stripped instead of the whole row deleted: `score`/`maxScore`
+are the academic record (never purged, matches grades policy) and `attempt_answers.selectedOptions`
+is still read by the results-review UI (`QuizAttemptQueryRepository`) for as long as a student
+might revisit their results. Only the *working state* used while the attempt was in progress
+(`draftAnswers`, `questionOrder`, `optionOrders`) has no value after submission and ages out.
 
 Why attendance purges by **closed academic year** and not a rolling 365 days: a rolling
 window would eat October rows of the *previous* year mid-appeal/retake season. The job keeps
@@ -60,6 +77,9 @@ CREATE INDEX IF NOT EXISTS idx_attendance_summaries_subject
   ON attendance_summaries (subject_id);
 CREATE INDEX IF NOT EXISTS idx_attendance_summaries_student_year
   ON attendance_summaries (student_id, academic_year);
+
+CREATE INDEX IF NOT EXISTS idx_quiz_attempts_submitted_at
+  ON quiz_attempts ("submittedAt");
 ```
 
 ## User-facing transparency
