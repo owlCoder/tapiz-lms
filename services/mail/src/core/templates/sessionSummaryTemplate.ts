@@ -45,8 +45,8 @@ export function sessionSummaryTemplate(
     .header h2 span { color: ${HEX.primary200}; }
     .header .badge {
       display: inline-block;
-      background: rgba(20, 150, 179, 0.15);
-      border: 1px solid rgba(20, 150, 179, 0.3);
+      background: rgba(30, 66, 113, 0.15);
+      border: 1px solid rgba(30, 66, 113, 0.3);
       padding: 3px 12px;
       font-size: 10px;
       font-weight: 700;

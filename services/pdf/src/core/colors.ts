@@ -1,24 +1,24 @@
 // ──────────────────────────────────────────────────────────────────
 //  Color Palette — matches Tapiz UI CSS custom properties
-//  Primary: Electric Cyan (--color-primary-* series)
+//  Primary: Light Ocean (--color-primary-* series)
 //  Print-safe: light backgrounds only, no dark fills except accents
 // ──────────────────────────────────────────────────────────────────
 export type RGB = [number, number, number];
 export const C: Record<string, RGB> = {
-  // Primary — Electric Cyan
-  primary:    [14,  116, 144],  // 500  #0e7490  (light-mode primary-500)
-  primary50:  [232, 251, 255],  // 50   #e8fbff
-  primary100: [199, 245, 255],  // 100  #c7f5ff
-  primary200: [153, 238, 255],  // 200  #99eeff
-  primary300: [14,  165, 201],  // 300  #0ea5c9  (light-mode primary-300)
-  primary400: [8,   145, 178],  // 400  #0891b2  (light-mode primary-400)
-  primary600: [20,  150, 179],  // 600  #1496b3
-  primary700: [14,  112, 136],  // 700  #0e7088
-  primary800: [10,  79,  96],   // 800  #0a4f60
-  primary900: [6,   47,  59],   // 900  #062f3b
+  // Primary — Light Ocean
+  primary:    [30,  66,  113],  // 500  #1e4271  (light-ocean primary-500)
+  primary50:  [238, 242, 247],  // 50   #eef2f7
+  primary100: [224, 232, 242],  // 100  approx tint of primary-300
+  primary200: [186, 205, 227],  // 200  approx tint of primary-300
+  primary300: [47,  106, 182],  // 300  #2f6ab6  (light-ocean primary-300)
+  primary400: [38,  85,  147],  // 400  #265593  (light-ocean primary-400)
+  primary600: [30,  66,  113],  // 600  #1e4271
+  primary700: [24,  53,  90],   // 700  darker shade of primary-500
+  primary800: [18,  40,  68],   // 800  darker shade of primary-500
+  primary900: [12,  27,  45],   // 900  darker shade of primary-500
 
   // Semantic — print-safe, light tint backgrounds
-  emerald:    [5,   150, 105],  // #059669 (light-mode good)
+  emerald:    [15,  145, 132],  // #0f9184 (light-ocean success-400)
   emerald50:  [209, 250, 229],
   amber:      [180, 83,  9],    // #b45309
   amber50:    [255, 251, 235],

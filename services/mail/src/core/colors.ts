@@ -1,16 +1,16 @@
 // ──────────────────────────────────────────────────────────────────
 //  Color Palette — matches Tapiz frontend CSS custom properties
-//  Primary: Electric Cyan (--color-primary-* series)
+//  Primary: Light Ocean (--color-primary-* series)
 // ──────────────────────────────────────────────────────────────────
 
 export const HEX = {
-  primary:    "#1496b3",
-  primary50:  "#e8fbff",
-  primary100: "#c7f5ff",
-  primary200: "#99eeff",
-  primary700: "#0e7088",
-  primary800: "#0a4f60",
-  primary900: "#062f3b",
+  primary:    "#1e4271",
+  primary50:  "#eef2f7",
+  primary100: "#e0e8f2",
+  primary200: "#bacde3",
+  primary700: "#18355a",
+  primary800: "#122844",
+  primary900: "#0c1b2d",
 
   gray50:  "#f9fafb",
   gray100: "#f3f4f6",
