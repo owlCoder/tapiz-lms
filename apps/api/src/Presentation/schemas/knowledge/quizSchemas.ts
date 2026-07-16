@@ -8,7 +8,7 @@ export const attemptIdParamSchema = z.object({ attemptId: id });
 
 export const createQuizBodySchema = z.object({
   title:            nonEmptyString.max(300),
-  questionIds:      z.array(id).min(1),
+  questionIds:      z.array(id).min(1).optional(),
   opensAt:          nonEmptyString,
   closesAt:         nonEmptyString,
   durationMinutes:  z.number().int().positive().optional(),
@@ -20,6 +20,9 @@ export const createQuizBodySchema = z.object({
   scoreColumnId:    z.number().int().positive().nullable().optional(),
   penaltyPercent:   z.number().min(0).max(100).nullable().optional(),
   drawCount:        z.number().int().positive().nullable().optional(),
+  drawMode:         z.enum(["fixed", "bank"]).optional(),
+  drawBankId:       id.nullable().optional(),
+  drawTagIds:       z.array(id).nullable().optional(),
 });
 
 export const updateQuizBodySchema = z.object({
@@ -36,6 +39,9 @@ export const updateQuizBodySchema = z.object({
   scoreColumnId:    z.number().int().positive().nullable().optional(),
   penaltyPercent:   z.number().min(0).max(100).nullable().optional(),
   drawCount:        z.number().int().positive().nullable().optional(),
+  drawMode:         z.enum(["fixed", "bank"]).optional(),
+  drawBankId:       id.nullable().optional(),
+  drawTagIds:       z.array(id).nullable().optional(),
 }).refine((v) => Object.keys(v).length > 0, { message: "Body ne sme biti prazan" });
 
 export const quizSubmitBodySchema = z.object({

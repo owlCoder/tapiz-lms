@@ -60,7 +60,13 @@ export function QuizCard({ quiz, isOpen, onToggleOpen }: QuizCardProps) {
         </div>
       </div>
 
-      {isOpen && <QuizAttemptHistory quizId={quiz.id} />}
+      <div
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
+          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">{isOpen && <QuizAttemptHistory quizId={quiz.id} />}</div>
+      </div>
     </div>
   );
 }

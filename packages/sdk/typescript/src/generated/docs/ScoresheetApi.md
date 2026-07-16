@@ -13,6 +13,7 @@ All URIs are relative to */api*
 |[**scoreSheetDelete**](#scoresheetdelete) | **DELETE** /score-sheets/{id} | |
 |[**scoreSheetDeleteColumn**](#scoresheetdeletecolumn) | **DELETE** /score-sheets/columns/{colId} | |
 |[**scoreSheetDeleteRow**](#scoresheetdeleterow) | **DELETE** /score-sheets/rows/{rowId} | |
+|[**scoreSheetDistribution**](#scoresheetdistribution) | **GET** /score-sheets/{id}/distribution | |
 |[**scoreSheetGet**](#scoresheetget) | **GET** /score-sheets/{id} | |
 |[**scoreSheetImportStudents**](#scoresheetimportstudents) | **POST** /score-sheets/{id}/import-students | |
 |[**scoreSheetList**](#scoresheetlist) | **GET** /score-sheets | |
@@ -537,6 +538,64 @@ const { status, data } = await apiInstance.scoreSheetDeleteRow(
 |**403** | Error |  -  |
 |**404** | Error |  -  |
 |**423** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **scoreSheetDistribution**
+> ScoreSheetDistribution200Response scoreSheetDistribution()
+
+
+### Example
+
+```typescript
+import {
+    ScoresheetApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ScoresheetApi(configuration);
+
+let id: number; // (default to undefined)
+let columnId: number; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.scoreSheetDistribution(
+    id,
+    columnId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+| **columnId** | [**number**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**ScoreSheetDistribution200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

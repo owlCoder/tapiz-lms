@@ -14,6 +14,9 @@ export class Quiz {
   scoreColumnId!: number | null;
   penaltyPercent!: number | null;
   drawCount!: number | null;
+  drawMode!: "fixed" | "bank";
+  drawBankId!: number | null;
+  drawTagIds!: number[] | null;
   createdAt!: Date;
   updatedAt!: Date;
 }

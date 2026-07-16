@@ -28,6 +28,9 @@ export interface KnowledgeQuizUpdateRequest {
     'scoreColumnId'?: number | null;
     'penaltyPercent'?: number | null;
     'drawCount'?: number | null;
+    'drawMode'?: KnowledgeQuizUpdateRequestDrawModeEnum;
+    'drawBankId'?: number | null;
+    'drawTagIds'?: Array<number> | null;
 }
 
 export const KnowledgeQuizUpdateRequestShowResultsAfterEnum = {
@@ -36,5 +39,11 @@ export const KnowledgeQuizUpdateRequestShowResultsAfterEnum = {
 } as const;
 
 export type KnowledgeQuizUpdateRequestShowResultsAfterEnum = typeof KnowledgeQuizUpdateRequestShowResultsAfterEnum[keyof typeof KnowledgeQuizUpdateRequestShowResultsAfterEnum];
+export const KnowledgeQuizUpdateRequestDrawModeEnum = {
+    fixed: 'fixed',
+    bank: 'bank',
+} as const;
+
+export type KnowledgeQuizUpdateRequestDrawModeEnum = typeof KnowledgeQuizUpdateRequestDrawModeEnum[keyof typeof KnowledgeQuizUpdateRequestDrawModeEnum];
 
 

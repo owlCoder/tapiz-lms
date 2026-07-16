@@ -22,6 +22,9 @@ function createEmptyForm(): QuizFormState {
     drawCount: "",
     scoreColumnId: null,
     penaltyPercent: "",
+    drawMode: "fixed",
+    drawBankId: null,
+    drawTagIds: [],
   };
 }
 
@@ -41,6 +44,9 @@ function formFromDetail(detail: QuizDetailDto, titlePrefix = ""): QuizFormState 
     drawCount: detail.drawCount != null ? String(detail.drawCount) : "",
     scoreColumnId: detail.scoreColumnId ?? null,
     penaltyPercent: detail.penaltyPercent != null ? String(detail.penaltyPercent) : "",
+    drawMode: detail.drawMode,
+    drawBankId: detail.drawBankId,
+    drawTagIds: detail.drawTagIds ?? [],
   };
 }
 

@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { EmptyState, Skeleton } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useMyTeam } from "../hooks/useTeams";
+import { UserInitialsAvatar } from "../../../shared/components/layout/avatar/UserInitialsAvatar";
 
 interface MyTeamPanelProps {
   subjectId: number;
@@ -30,11 +31,14 @@ export function MyTeamPanel({ subjectId }: MyTeamPanelProps) {
           <p className="text-xs text-txt-4">{t("teams.card.memberCount", { count: team.members.length })}</p>
         </div>
       </div>
-      <div className="space-y-1">
+      <div className="space-y-1.5">
         {team.members.map((m) => (
-          <div key={m.studentId} className="flex items-center justify-between text-xs">
-            <span className="text-txt-2">{m.lastName} {m.firstName}</span>
-            <span className="text-txt-4">{m.smer} {m.indexNumber}/{m.enrollmentYear}</span>
+          <div key={m.studentId} className="flex items-center gap-3 rounded-md border border-border-hi bg-ink-400 px-3 py-2">
+            <UserInitialsAvatar firstName={m.firstName} lastName={m.lastName} size="sm" />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium text-txt-1">{m.lastName} {m.firstName}</p>
+              <p className="text-xs text-txt-4">{m.smer} {m.indexNumber}/{m.enrollmentYear}</p>
+            </div>
           </div>
         ))}
       </div>

@@ -1,11 +1,11 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../../shared/queryKeys";
-import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
+import { useScoreColumnOptions } from "../../../../scoresheet";
 import { bankService, quizService } from "@tapizlabs/sdk/knowledge";
 import { localDatetimeToIso } from "../../../../../utils/date";
 import type { QuestionTagDto } from "../../../models/QuestionBank";
-import type { ScoreColumnOption, QuizInlineFormProps } from "./types";
+import type { QuizInlineFormProps } from "./types";
 
 export function useQuizInlineFormManager({
   mode,
@@ -33,32 +33,13 @@ export function useQuizInlineFormManager({
     enabled: !!selectedBankId,
   });
 
-  const { data: sheets = [] } = useQuery({
-    queryKey: ["scoreSheets", subjectId],
-    queryFn: () => scoreSheetService.list(subjectId).then((response) => response.data),
-  });
-
-  const scoreColumns = useMemo<ScoreColumnOption[]>(
-    () =>
-      sheets.flatMap((sheet) =>
-        (sheet.columns ?? [])
-          .filter((column) => column.type === "number")
-          .map((column) => ({
-            id: column.id,
-            name: column.name,
-            maxPoints: column.maxPoints ?? null,
-            sheetName: sheet.name,
-            sheetId: sheet.id,
-          }))
-      ),
-    [sheets]
-  );
+  const { sheets, scoreColumns } = useScoreColumnOptions(subjectId);
 
   const createMutation = useMutation({
     mutationFn: () =>
       quizService.create(subjectId, {
         title: form.title,
-        questionIds: form.selectedQuestionIds,
+        questionIds: form.drawMode === "bank" ? undefined : form.selectedQuestionIds,
         opensAt: localDatetimeToIso(form.opensAt)!,
         closesAt: localDatetimeToIso(form.closesAt)!,
         durationMinutes: form.durationMinutes ? parseInt(form.durationMinutes, 10) : undefined,
@@ -70,6 +51,9 @@ export function useQuizInlineFormManager({
         scoreColumnId: form.scoreColumnId ?? undefined,
         penaltyPercent: form.penaltyPercent ? parseFloat(form.penaltyPercent) : undefined,
         drawCount: form.drawCount ? parseInt(form.drawCount, 10) : undefined,
+        drawMode: form.drawMode,
+        drawBankId: form.drawMode === "bank" ? form.drawBankId : undefined,
+        drawTagIds: form.drawMode === "bank" ? form.drawTagIds : undefined,
       }),
     onSuccess: () => {
       onCreated();
@@ -88,10 +72,14 @@ export function useQuizInlineFormManager({
         shuffleOptions: form.shuffleOptions,
         showResultsAfter: form.showResultsAfter,
         showDetailedResults: form.showDetailedResults,
-        questionIds: form.selectedQuestionIds.length > 0 ? form.selectedQuestionIds : undefined,
+        questionIds:
+          form.drawMode === "bank" ? undefined : form.selectedQuestionIds.length > 0 ? form.selectedQuestionIds : undefined,
         scoreColumnId: form.scoreColumnId,
         penaltyPercent: form.penaltyPercent ? parseFloat(form.penaltyPercent) : null,
         drawCount: form.drawCount ? parseInt(form.drawCount, 10) : null,
+        drawMode: form.drawMode,
+        drawBankId: form.drawMode === "bank" ? form.drawBankId : null,
+        drawTagIds: form.drawMode === "bank" ? form.drawTagIds : null,
       }),
     onSuccess: () => {
       onCreated();
@@ -104,7 +92,8 @@ export function useQuizInlineFormManager({
     Boolean(form.title.trim()) &&
     Boolean(form.opensAt) &&
     Boolean(form.closesAt) &&
-    (mode === "edit" || form.selectedQuestionIds.length > 0);
+    (mode === "edit" ||
+      (form.drawMode === "bank" ? Boolean(form.drawBankId) : form.selectedQuestionIds.length > 0));
   const isPending = createMutation.isPending || updateMutation.isPending;
 
   const toggleQuestion = (questionId: number) => {

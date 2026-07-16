@@ -36,10 +36,13 @@ export class QuizWriteRepository implements IQuizWriteRepository {
           scoreColumnId:    dto.scoreColumnId ?? null,
           penaltyPercent:   dto.penaltyPercent ?? null,
           drawCount:        dto.drawCount ?? null,
+          drawMode:         dto.drawMode ?? "fixed",
+          drawBankId:       dto.drawBankId ?? null,
+          drawTagIds:       dto.drawTagIds ?? null,
         })
         .returning();
 
-      if (dto.questionIds.length > 0) {
+      if (dto.questionIds && dto.questionIds.length > 0) {
         await this.db.insert(quizQuestions).values(
           dto.questionIds.map((qId, i) => ({ quiz_id: row.id, question_id: qId, position: i }))
         );
@@ -67,6 +70,9 @@ export class QuizWriteRepository implements IQuizWriteRepository {
       if (dto.scoreColumnId    !== undefined) values.scoreColumnId    = dto.scoreColumnId;
       if (dto.penaltyPercent   !== undefined) values.penaltyPercent   = dto.penaltyPercent ?? null;
       if (dto.drawCount        !== undefined) values.drawCount        = dto.drawCount;
+      if (dto.drawMode         !== undefined) values.drawMode         = dto.drawMode;
+      if (dto.drawBankId       !== undefined) values.drawBankId       = dto.drawBankId;
+      if (dto.drawTagIds       !== undefined) values.drawTagIds       = dto.drawTagIds;
 
       const [row] = await this.db
         .update(quizzes)

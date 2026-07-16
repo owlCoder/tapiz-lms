@@ -102,6 +102,8 @@ fun AssistantDashboardScreen(
     onFormsLocked: () -> Unit,
     onOpenTodos: () -> Unit,
     onOpenOfficeHours: () -> Unit,
+    onOpenReports: () -> Unit,
+    onReportsLocked: () -> Unit,
     onOpenSettings: () -> Unit,
     onAvatar: () -> Unit,
     onOverlayVisibilityChanged: (Boolean) -> Unit = {},
@@ -114,6 +116,7 @@ fun AssistantDashboardScreen(
     val toast = LocalToast.current
     val dashboardHazeState = LocalChromeHazeState.current ?: remember { HazeState() }
     val formsUnlocked = rs.tapizlabs.lms.ui.gating.LocalEntitlements.current.hasFeature(rs.tapizlabs.lms.data.model.FeatureKeys.FORMS)
+    val analyticsUnlocked = rs.tapizlabs.lms.ui.gating.LocalEntitlements.current.hasFeature(rs.tapizlabs.lms.data.model.FeatureKeys.ANALYTICS)
     var searchOpen by remember { mutableStateOf(false) }
 
     androidx.activity.compose.BackHandler(enabled = searchOpen) { searchOpen = false }
@@ -242,6 +245,13 @@ fun AssistantDashboardScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         CompactQuickAction(strings.assistantQuickActionCreateQr, Icons.Outlined.QrCode2, Modifier.weight(1f), onClick = vm::openQrCreate)
                         CompactQuickAction(strings.navSettingsTitle, Icons.Outlined.Settings, Modifier.weight(1f), onClick = onOpenSettings)
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        CompactQuickAction(
+                            strings.assistantQuickActionReports, Icons.Outlined.Insights, Modifier.weight(1f),
+                            locked = !analyticsUnlocked,
+                        ) { if (analyticsUnlocked) onOpenReports() else onReportsLocked() }
+                        Spacer(Modifier.weight(1f))
                     }
                 }
             }

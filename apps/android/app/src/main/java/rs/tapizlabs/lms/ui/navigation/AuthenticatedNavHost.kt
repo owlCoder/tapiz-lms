@@ -13,6 +13,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import rs.tapizlabs.lms.ui.attendance.AttendanceScreen
+import rs.tapizlabs.lms.ui.calendar.StudentCalendarScreen
 import rs.tapizlabs.lms.ui.home.HomeScreen
 import rs.tapizlabs.lms.ui.news.NewsScreen
 import rs.tapizlabs.lms.ui.quiz.QuizAttemptScreen
@@ -60,6 +61,7 @@ internal fun AuthenticatedNavHost(
                 onNotifications = onOpenNotifications,
                 onAvatar = onOpenProfile,
                 onGoScores = { navController.navigate(Routes.SCORES) },
+                onGoCalendar = { navController.navigate(Routes.CALENDAR) },
                 onSearch = onOpenSearch,
             )
         }
@@ -94,6 +96,17 @@ internal fun AuthenticatedNavHost(
             popExitTransition = { detailPopExit() },
         ) {
             ScoresScreen(onBack = { navController.popBackStack() })
+        }
+
+        // Kalendar (student session calendar) — opens from a Home quick action.
+        composable(
+            Routes.CALENDAR,
+            enterTransition = { detailEnter() },
+            exitTransition = { detailExit() },
+            popEnterTransition = { detailPopEnter() },
+            popExitTransition = { detailPopExit() },
+        ) {
+            StudentCalendarScreen(onBack = { navController.popBackStack() })
         }
 
         // (Account security — 2FA, TOTP, deactivate — is now a bottom-sheet overlay

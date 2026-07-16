@@ -123,6 +123,8 @@
       "emailLabel": "E-mail adresa",
       "passwordLabel": "Lozinka",
       "passwordPlaceholder": "Minimalno 8 karaktera",
+      "showPassword": "Prikaži lozinku",
+      "hidePassword": "Sakrij lozinku",
       "indexPlaceholder": "npr. 55",
       "groupPlaceholder": "1–100",
       "lastNamePlaceholder": "Jovanović",
@@ -631,13 +633,25 @@
       "noMembers": "Još nema članova.",
       "delete": "Obriši",
       "removeMember": "Ukloni iz tima",
-      "addMember": "Dodaj",
-      "addMemberPlaceholder": "Dodaj studenta…"
+      "addMember": "Dodaj studente",
+      "addMemberPlaceholder": "Dodaj studenta…",
+      "close": "Zatvori"
+    },
+    "addMembers": {
+      "title": "Dodaj studente",
+      "subtitle": "Tim \"{{name}}\"",
+      "info": "Ovde su prikazani samo studenti koji još nisu u nekom timu. Izaberi jednog ili više, pa potvrdi da ih dodaš u ovaj tim.",
+      "searchPlaceholder": "Pretraži studente…",
+      "selectedCount": "Izabrano: {{count}}",
+      "noResults": "Nema studenata koji odgovaraju pretrazi.",
+      "confirm": "Dodaj ({{count}})",
+      "success": "Studenti su dodati u tim."
     },
     "randomize": {
       "button": "Nasumična raspodela ({{count}})",
       "title": "Nasumična raspodela",
       "subtitle": "Biće raspoređeno {{count}} neraspoređenih studenata",
+      "info": "Raspoređuju se samo neraspoređeni studenti. Izaberi da li deliš po fiksnoj veličini tima ili po fiksnom broju timova, pa potvrdi.",
       "bySize": "Po veličini tima",
       "byCount": "Po broju timova",
       "sizeLabel": "Članova po timu",
@@ -653,6 +667,30 @@
     },
     "student": {
       "noTeam": "Još nisi u timu na ovom predmetu."
+    },
+    "scoreColumn": {
+      "label": "Upisivanje u tabelu poena",
+      "optional": "(opciono)",
+      "noSheets": "Nema tabela poena za ovaj predmet.",
+      "none": "Ne upisuj",
+      "newColumn": "Nova kolona u tabeli"
+    },
+    "createPanel": {
+      "title": "Novi tim",
+      "info": "Daj timu naziv i, opciono, poveži ga sa kolonom u tabeli poena da bi kasnije mogao da ga ocenjuješ.",
+      "nameLabel": "Naziv tima",
+      "namePlaceholder": "Naziv tima",
+      "confirm": "Kreiraj",
+      "cancel": "Otkaži",
+      "success": "Tim je kreiran."
+    },
+    "grading": {
+      "openGrading": "Oceni tim",
+      "info": "Unesi broj poena i klikni van polja — odmah se čuva u koloni u tabeli poena, bez posebnog dugmeta za čuvanje.",
+      "prepareRows": "Pripremi redove u tabeli poena",
+      "prepareRowsHint": "Neki članovi još nemaju red u tabeli \"{{sheet}}\".",
+      "prepareRowsError": "Greška pri pripremi redova u tabeli poena.",
+      "saveError": "Greška pri čuvanju broja poena."
     }
   },
   "syllabus": {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, FormError } from "@tapizlabs/ui";
+import { Button, FormError, InfoBanner, SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { useRandomizeTeams } from "../hooks/useTeams";
@@ -43,15 +43,28 @@ export function RandomizeTeamsModal({ subjectId, unassignedCount, isOpen, onDone
   };
 
   return (
-    <BaseModal
+    <SidePanel
       isOpen={isOpen}
       onClose={() => onDone(false)}
       title={t("teams.randomize.title")}
       subtitle={t("teams.randomize.subtitle", { count: unassignedCount })}
-      icon={<Icon.Repeat size={18} />}
-      size="md"
+      icon={<Icon.Repeat size={18} className="text-primary-300" />}
+      width="md"
+      closeLabel={t("teams.randomize.cancel")}
+      footer={
+        <div className="flex gap-2">
+          <Button fullWidth icon={<Icon.Repeat size={14} />} loading={isPending} onClick={handleSubmit}>
+            {t("teams.randomize.confirm")}
+          </Button>
+          <Button variant="secondary" fullWidth onClick={() => onDone(false)}>
+            {t("teams.randomize.cancel")}
+          </Button>
+        </div>
+      }
     >
       <div className="space-y-4">
+        <InfoBanner text={t("teams.randomize.info")} />
+
         <div className="grid grid-cols-2 gap-2">
           <label className={`flex cursor-pointer items-center gap-2 border px-3 py-2 text-xs font-semibold ${mode === "size" ? "border-primary-300 text-txt-1" : "border-border-hi text-txt-3"}`}>
             <input type="radio" checked={mode === "size"} onChange={() => setMode("size")} className="accent-primary-300" />
@@ -90,16 +103,7 @@ export function RandomizeTeamsModal({ subjectId, unassignedCount, isOpen, onDone
         </div>
 
         <FormError message={error} />
-
-        <div className="flex gap-2">
-          <Button fullWidth icon={<Icon.Repeat size={14} />} loading={isPending} onClick={handleSubmit}>
-            {t("teams.randomize.confirm")}
-          </Button>
-          <Button variant="secondary" fullWidth onClick={() => onDone(false)}>
-            {t("teams.randomize.cancel")}
-          </Button>
-        </div>
       </div>
-    </BaseModal>
+    </SidePanel>
   );
 }

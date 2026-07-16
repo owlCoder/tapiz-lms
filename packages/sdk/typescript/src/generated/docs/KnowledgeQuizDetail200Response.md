@@ -17,11 +17,14 @@ Name | Type | Description | Notes
 **status** | **string** |  | [default to undefined]
 **questionCount** | **number** |  | [default to undefined]
 **drawCount** | **number** |  | [default to undefined]
+**drawMode** | **string** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **shuffleQuestions** | **boolean** |  | [default to undefined]
 **shuffleOptions** | **boolean** |  | [default to undefined]
 **scoreColumnId** | **number** |  | [default to undefined]
 **penaltyPercent** | **number** |  | [default to undefined]
+**drawBankId** | **number** |  | [default to undefined]
+**drawTagIds** | **Array&lt;number&gt;** |  | [default to undefined]
 **questionIds** | **Array&lt;number&gt;** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
 
@@ -43,11 +46,14 @@ const instance: KnowledgeQuizDetail200Response = {
     status,
     questionCount,
     drawCount,
+    drawMode,
     createdAt,
     shuffleQuestions,
     shuffleOptions,
     scoreColumnId,
     penaltyPercent,
+    drawBankId,
+    drawTagIds,
     questionIds,
     updatedAt,
 };

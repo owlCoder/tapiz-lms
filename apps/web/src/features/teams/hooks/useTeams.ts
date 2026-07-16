@@ -31,7 +31,8 @@ function useInvalidateTeams(subjectId: number) {
 export function useCreateTeam(subjectId: number) {
   const invalidate = useInvalidateTeams(subjectId);
   return useMutation({
-    mutationFn: (name: string) => teamService.create(subjectId, name),
+    mutationFn: ({ name, scoreColumnId }: { name: string; scoreColumnId?: number | null }) =>
+      teamService.create(subjectId, name, scoreColumnId),
     onSuccess: invalidate,
   });
 }
@@ -40,6 +41,15 @@ export function useRenameTeam(subjectId: number) {
   const invalidate = useInvalidateTeams(subjectId);
   return useMutation({
     mutationFn: ({ teamId, name }: { teamId: number; name: string }) => teamService.rename(teamId, name),
+    onSuccess: invalidate,
+  });
+}
+
+export function useUpdateTeam(subjectId: number) {
+  const invalidate = useInvalidateTeams(subjectId);
+  return useMutation({
+    mutationFn: ({ teamId, data }: { teamId: number; data: { name?: string; scoreColumnId?: number | null } }) =>
+      teamService.update(teamId, data),
     onSuccess: invalidate,
   });
 }
@@ -57,6 +67,15 @@ export function useAddTeamMember(subjectId: number) {
   return useMutation({
     mutationFn: ({ teamId, studentId }: { teamId: number; studentId: number }) =>
       teamService.addMember(teamId, studentId),
+    onSuccess: invalidate,
+  });
+}
+
+export function useAddTeamMembersBulk(subjectId: number) {
+  const invalidate = useInvalidateTeams(subjectId);
+  return useMutation({
+    mutationFn: ({ teamId, studentIds }: { teamId: number; studentIds: number[] }) =>
+      teamService.addMembersBulk(teamId, studentIds).then((r) => r.data),
     onSuccess: invalidate,
   });
 }

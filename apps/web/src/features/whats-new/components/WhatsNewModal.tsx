@@ -5,12 +5,8 @@ import { BaseModal, Button, ChevronLeft, ChevronRight, Megaphone } from "@tapizl
 import { ProgressBar } from "../../onboarding/components/ProgressBar";
 import { TypeBadge } from "../../../pages/public/changelog/TypeBadge";
 import { useChangelogReleases } from "../../../pages/public/changelog/useChangelogReleases";
-import { useTheme } from "../../../shared/hooks/useTheme";
 import { shouldShowWhatsNew, markWhatsNewSeen } from "../storage";
-
-function highlightImageSrc(image: string, isLight: boolean) {
-  return isLight ? image.replace(/\.svg$/, "-light.svg") : image;
-}
+import { illustrationMap } from "./illustrations/illustrationMap";
 
 export interface WhatsNewModalProps {
   /** Set true to force the modal open regardless of the seen/expiry gate (e.g. a "what's new" sidebar button). */
@@ -21,7 +17,6 @@ export interface WhatsNewModalProps {
 
 export function WhatsNewModal({ forceOpen = false, onForceOpenHandled }: WhatsNewModalProps = {}) {
   const { t } = useTranslation(["misc", "changelog"]);
-  const { theme } = useTheme();
   const { releases, loading } = useChangelogReleases();
   const [dismissed, setDismissed] = useState(false);
   const [slideIndex, setSlideIndex] = useState(0);
@@ -53,11 +48,10 @@ export function WhatsNewModal({ forceOpen = false, onForceOpenHandled }: WhatsNe
     >
       {highlight ? (
         <div className="flex flex-col gap-4">
-          <img
-            src={highlightImageSrc(highlight.image, theme === "light")}
-            alt=""
-            className="w-full rounded-lg border border-border"
-          />
+          {(() => {
+            const Illustration = illustrationMap[highlight.image];
+            return Illustration ? <Illustration /> : null;
+          })()}
           <div>
             <h3 className="font-display text-base font-semibold text-txt-1">
               {t(`changelog:${highlight.titleKey}`, { defaultValue: highlight.titleKey })}

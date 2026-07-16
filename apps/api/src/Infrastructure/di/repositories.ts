@@ -27,6 +27,7 @@ import { SubjectAssistantBaseRepository } from "../repositories/subject/SubjectA
 import { SheetVersionBaseRepository } from "../repositories/SheetVersionBaseRepository";
 import { AttendanceBaseRepository } from "../repositories/attendance/AttendanceBaseRepository";
 import { AttendanceStatisticsRepository } from "../repositories/attendance/AttendanceStatisticsRepository";
+import { AttendanceWeeklyTrendRepository } from "../repositories/attendance/AttendanceWeeklyTrendRepository";
 import { EnrollmentChecker } from "../repositories/student_subject/EnrollmentChecker";
 import { FormBaseRepository } from "../repositories/form/FormBaseRepository";
 import { FormResponseRepository } from "../repositories/form/FormResponseRepository";
@@ -37,6 +38,7 @@ import { ScoreColumnRepository } from "../repositories/scoresheet/ScoreColumnRep
 import { ScoreRowRepository } from "../repositories/scoresheet/ScoreRowRepository";
 import { ScoreCellRepository } from "../repositories/scoresheet/ScoreCellRepository";
 import { StudentSheetQueryRepository } from "../repositories/scoresheet/shared/StudentSheetQueryRepository";
+import { ScoreDistributionRepository } from "../repositories/scoresheet/ScoreDistributionRepository";
 import { EnrollmentQueryRepository } from "../repositories/subject/EnrollmentQueryRepository";
 import { SubjectBaseRepository } from "../repositories/subject/SubjectBaseRepository";
 import { SubjectEnrollmentRepository } from "../repositories/subject/SubjectEnrollmentRepository";
@@ -79,6 +81,7 @@ export interface AppRepositories extends PlanningRepositories {
   sheetVersionRepo:       SheetVersionBaseRepository;
   attendanceBaseRepo:     AttendanceBaseRepository;
   attendanceStatsRepo:    AttendanceStatisticsRepository;
+  attendanceWeeklyTrendRepo: AttendanceWeeklyTrendRepository;
   enrollmentChecker:      EnrollmentChecker;
   formBaseRepo:           FormBaseRepository;
   formResponseRepo:       FormResponseRepository;
@@ -89,6 +92,7 @@ export interface AppRepositories extends PlanningRepositories {
   rowRepo:                ScoreRowRepository;
   cellRepo:               ScoreCellRepository;
   studentSheetQueryRepo:  StudentSheetQueryRepository;
+  scoreDistributionRepo:  ScoreDistributionRepository;
   enrollmentQueryRepo:    EnrollmentQueryRepository;
   subjectBaseRepo:        SubjectBaseRepository;
   subjectEnrollmentRepo:  SubjectEnrollmentRepository;

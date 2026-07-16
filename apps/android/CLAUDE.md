@@ -8,8 +8,23 @@ at `https://api.tapiz.site/api`. Package `rs.tapizlabs.lms`, minSdk 26 / targetS
 graph — see `ui/navigation/MainScaffold.kt` (dispatcher), `StudentScaffold`
 (in the same file) and `AssistantScaffold`. Managers/admins use the web console
 and are rejected at login. Heavy edit flows (quiz/forms builder, scoresheet grid,
-documents, reports/PDF) stay **web-only**; the app shows read-only views or
-omits them.
+reports/PDF) stay **web-only**; the app shows read-only/response-only views or
+omits them. **Todos and Documents are assistant-only by backend contract**
+(every route `roles: ["assistant"]`; web only has `pages/assistant/TodosPage.tsx`
+/ `pages/assistant/nastava/DocumentsPage.tsx`, no student page) — don't add
+student screens for these, that's not a gap. **Office Hours and Forms are
+student+assistant** by backend contract (`officeHoursContracts.ts`/
+`formContracts.ts` each have a `roles: ["student"]` subset alongside the
+assistant routes) and already have screens for both roles: assistant gets
+dedicated top-level screens (`ui/assistant/officehours`, `ui/assistant/forms`,
+`OfficeHoursRepository`/`FormRepository`), while the **student** side is
+integrated as per-subject tabs inside `SubjectDetailScreen`
+(`SubjectTab.Konsultacije`/`SubjectTab.Forme` — booking/cancel via
+`vm.toggleBooking`, fill/review via `StudentFormFillSheet`), not a separate
+top-level route — don't assume they're missing just because
+`AuthenticatedNavHost`/`ui/officeHours`/`ui/forms` don't exist; check
+`SubjectDetailScreen.kt`/`SubjectDetailViewModel.kt` first. Tapiz Mail
+(webmail) is a deliberate exception — web-only, not ported into this app.
 
 ## Build & run (Windows gotcha)
 
@@ -72,7 +87,14 @@ Rules:
 - When the API shape differs, fix it in `data/model` — those are the only
   contract-coupled files. (e.g. fractional `points` must be `Double`, not `Int`.)
 - Mirror the web student role: see `../web/src/pages/student/`. Do not
-  pull in assistant-only features (to-dos, analytics, score editing, etc.).
+  pull in truly assistant-only features (analytics, score editing, attendance
+  session management, etc.). Todos/Office Hours/Forms/Documents are **not**
+  assistant-only — the web student role has them too (`features/todos`,
+  `features/officeHours`, `features/forms`, `features/documents`); they were
+  simply missing on the student side until added (see student `ui/todos`,
+  `ui/officeHours`, `ui/forms`, `ui/documents`).
+- Tapiz Mail (webmail) is a deliberate exception: it stays **web-only**, not
+  ported into this app, even though it's student-facing on web.
 
 ## Design language — **Ink & Ember** (follow this exactly)
 

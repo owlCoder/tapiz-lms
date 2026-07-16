@@ -17,7 +17,8 @@
     "table": "Tabela",
     "reports": "Izveštaji",
     "compare": "Poređenje",
-    "studentTrend": "Trend studenata"
+    "studentTrend": "Trend studenata",
+    "weeklyTrend": "Nedeljni trend"
   },
   "kpi": {
     "enrolledStudents": "Upisanih studenata",
@@ -69,6 +70,26 @@
     },
     "distCompare": {
       "noData": "Nema dostupnih podataka za distribuciju prisustva",
+      "tooltip": "{{label}}: {{count}} studenata"
+    },
+    "weeklyTrend": {
+      "title": "Nedeljni trend prisustva",
+      "subtitle": "Prosečna posećenost po kalendarskoj nedelji (tekuća + prethodna akademska godina)",
+      "dataset": "Stopa prisustva",
+      "tooltip": "{{pct}}% prisustva",
+      "noData": "Nema dostupnih podataka za nedeljni trend",
+      "csvWeek": "Nedelja",
+      "csvSessions": "Termini",
+      "csvAttendances": "Prisustva",
+      "csvPct": "Procenat prisustva"
+    },
+    "gradeHistogram": {
+      "dataset": "Studenti",
+      "tooltip": "{{count}} studenata",
+      "noData": "Još nema ocenjenih ćelija za ovu kolonu"
+    },
+    "gradeCohortCompare": {
+      "noData": "Nema dostupnih podataka za raspodelu ocena",
       "tooltip": "{{label}}: {{count}} studenata"
     }
   },

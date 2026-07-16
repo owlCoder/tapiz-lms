@@ -54,6 +54,7 @@
   "toolbar": {
     "filter": "Filter",
     "searchPlaceholder": "Pretražite tabelu...",
+    "clearSearch": "Obriši pretragu",
     "shiftEnterHint": "Shift+Enter za prelazak u novi red u tekst koloni",
     "doubleClickHint": "Dupli klik na ćeliju za izmenu",
     "transferredPoints": "Preneti poeni",
@@ -301,6 +302,8 @@
     "maxPoints": "Maksimalan broj poena",
     "noMax": "Bez ograničenja",
     "avg": "Prosek",
+    "median": "Medijana",
+    "graded": "Ocenjeno",
     "max": "Maks",
     "min": "Min",
     "passed": "Prošlo ≥{{threshold}}",

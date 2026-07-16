@@ -2,6 +2,7 @@ import type { QuestionOptionDto } from "./QuestionBank";
 
 export type QuizStatus = "draft" | "open" | "closed";
 export type ShowResultsAfter = "submission" | "closing";
+export type QuizDrawMode = "fixed" | "bank";
 
 export interface QuizSummaryDto {
   id: number;
@@ -16,6 +17,7 @@ export interface QuizSummaryDto {
   status: QuizStatus;
   questionCount: number;
   drawCount: number | null;
+  drawMode: QuizDrawMode;
   createdAt: string;
 }
 
@@ -24,6 +26,8 @@ export interface QuizDetailDto extends QuizSummaryDto {
   shuffleOptions: boolean;
   scoreColumnId: number | null;
   penaltyPercent: number | null;
+  drawBankId: number | null;
+  drawTagIds: number[] | null;
   questionIds: number[];
   updatedAt: string;
 }

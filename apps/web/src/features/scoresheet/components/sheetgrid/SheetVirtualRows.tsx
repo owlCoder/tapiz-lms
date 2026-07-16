@@ -157,8 +157,11 @@ export function SheetVirtualRows({
             ))}
             <td className="border-b border-border px-2 py-2 flex items-center justify-center">
               <button
+                type="button"
                 onClick={() => onDeleteRow(row.id)}
                 disabled={isReadOnly}
+                title={t("deleteRowTitle")}
+                aria-label={t("deleteRowTitle")}
                 className="group-hover:opacity-100 w-5 h-5 flex text-center items-center justify-center rounded text-warn hover:bg-warn/10 transition-all disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <X size={14} />

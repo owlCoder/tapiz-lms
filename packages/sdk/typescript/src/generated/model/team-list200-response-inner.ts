@@ -21,6 +21,7 @@ export interface TeamList200ResponseInner {
     'id': number;
     'subjectId': number;
     'name': string;
+    'scoreColumnId': number | null;
     'createdAt': string;
     'members': Array<TeamList200ResponseInnerMembersInner>;
 }

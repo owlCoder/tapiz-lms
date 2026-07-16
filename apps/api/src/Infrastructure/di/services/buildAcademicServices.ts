@@ -16,6 +16,7 @@ import { StudentSheetQueryService } from "../../../Application/services/scoreshe
 import { EnrollmentService } from "../../../Application/services/scoresheet/shared/EnrollmentService";
 import { TransferService } from "../../../Application/services/scoresheet/transfer/TransferService";
 import { ScoreSheetService } from "../../../Application/services/scoresheet/ScoreSheetService";
+import { ScoreDistributionService } from "../../../Application/services/scoresheet/ScoreDistributionService";
 import { BulkGradeImportService } from "../../../Application/services/scoresheet/bulk_import/BulkGradeImportService";
 import { ScoresheetVersionBaseService } from "../../../Application/services/scoresheet/version/ScoresheetVersionBaseService";
 import { HttpEmailService } from "../../email/HttpEmailService";
@@ -47,7 +48,7 @@ export function buildAcademicServices(
     r.subjectAssistantRepo,
     r.subjectEnrollmentRepo,
   );
-  const attendanceStatsSvc = new AttendanceStatisticsService(r.attendanceStatsRepo, r.subjectAssistantRepo);
+  const attendanceStatsSvc = new AttendanceStatisticsService(r.attendanceStatsRepo, r.subjectAssistantRepo, r.attendanceWeeklyTrendRepo, logger);
   const attendanceService = new AttendanceService(attendanceCoreSvc, attendanceStatsSvc);
   const sessionService = new SessionBaseService(
     r.sessionRepo,
@@ -71,7 +72,8 @@ export function buildAcademicServices(
   const studentQuerySvc = new StudentSheetQueryService(r.studentSheetQueryRepo, r.sheetBaseRepo, r.subjectEnrollmentRepo);
   const enrollmentSvc = new EnrollmentService(r.sheetBaseRepo, r.rowRepo, r.enrollmentQueryRepo, accessHelper);
   const transferSvc = new TransferService(r.sheetBaseRepo, r.cellRepo, r.rowRepo, accessHelper);
-  const scoreSheetService = new ScoreSheetService(sheetSvc, columnSvc, rowSvc, cellSvc, studentQuerySvc, enrollmentSvc, transferSvc);
+  const distributionSvc = new ScoreDistributionService(r.scoreDistributionRepo, r.sheetBaseRepo, accessHelper, logger);
+  const scoreSheetService = new ScoreSheetService(sheetSvc, columnSvc, rowSvc, cellSvc, studentQuerySvc, enrollmentSvc, transferSvc, distributionSvc);
   const bulkGradeImportService = new BulkGradeImportService(r.sheetBaseRepo, r.cellRepo, r.rowRepo, r.enrollmentQueryRepo, accessHelper);
   const sheetVersionService = new ScoresheetVersionBaseService(r.sheetVersionRepo);
 

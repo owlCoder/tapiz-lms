@@ -1,4 +1,4 @@
-import { eq, and, desc, gte } from "drizzle-orm";
+import { eq, and, desc, gte, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { activityLogs, assistants } from "../../db/schema";
 import { Ok, Err, type Result } from "../../../shared/result";
@@ -31,10 +31,10 @@ export class ActivityLogRepository implements IActivityLogRepository {
       const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
       const offset = (query.page - 1) * query.limit;
       const totalRows = await this.db
-        .select({ count: activityLogs.id })
+        .select({ count: sql<number>`COUNT(*)::int` })
         .from(activityLogs)
         .where(and(eq(activityLogs.assistantId, assistantId), gte(activityLogs.createdAt, since)));
-      const total = totalRows.length;
+      const total = totalRows[0]?.count ?? 0;
       const rows = await this.db
         .select()
         .from(activityLogs)
@@ -61,11 +61,11 @@ export class ActivityLogRepository implements IActivityLogRepository {
       // activity_logs.faculty_id is never populated at write time; join through assistants instead.
       // Inner join naturally excludes logs whose assistantId was set to null (deleted assistants).
       const totalRows = await this.db
-        .select({ logId: activityLogs.id })
+        .select({ count: sql<number>`COUNT(*)::int` })
         .from(activityLogs)
         .innerJoin(assistants, eq(activityLogs.assistantId, assistants.id))
         .where(and(eq(assistants.facultyId, facultyId), gte(activityLogs.createdAt, since)));
-      const total = totalRows.length;
+      const total = totalRows[0]?.count ?? 0;
       const rows = await this.db
         .select({ log: activityLogs })
         .from(activityLogs)

@@ -116,18 +116,26 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
     {
       kind: "group",
       group: {
-        key: "nastava", label: t("nav.teaching"), icon: SectionIcons.nastava,
+        key: "predmet", label: t("nav.subject"), icon: SectionIcons.nastava,
         items: [
-          { label: t("nav.subjects"),   to: "/assistant/subjects",     icon: Icons.book },
-          { label: t("nav.sessions"),   to: "/assistant/sessions",     icon: Icons.calendar },
-          { label: t("nav.scoresheets"), to: "/assistant/score-sheets", icon: Icons.table },
-          { label: t("nav.posts"),      to: "/assistant/posts",        icon: Icons.postClipboard, requiredFeature: "posts" },
-          { label: t("nav.materials"),  to: "/assistant/materials",    icon: Icons.layers,      requiredFeature: "materials" },
-          { label: t("nav.knowledge"),  to: "/assistant/knowledge",    icon: Icons.checkSquare, requiredFeature: "quizzes" },
+          { label: t("nav.subjects"),  to: "/assistant/subjects",  icon: Icons.book },
+          { label: t("nav.materials"), to: "/assistant/materials", icon: Icons.layers, requiredFeature: "materials" },
+          { label: t("nav.knowledge"), to: "/assistant/knowledge", icon: Icons.checkSquare, requiredFeature: "quizzes" },
+          { label: t("nav.syllabus"),  to: "/assistant/syllabus",  icon: Icons.book },
+        ],
+      },
+    },
+
+    {
+      kind: "group",
+      group: {
+        key: "nastavaUzivo", label: t("nav.teaching"), icon: SectionIcons.nastavaS,
+        items: [
+          { label: t("nav.sessions"),    to: "/assistant/sessions",     icon: Icons.calendar },
           { label: t("nav.officeHours"), to: "/assistant/office-hours", icon: Icons.officeHours },
-          { label: t("nav.exams"),    to: "/assistant/exams",    icon: Icons.calendarAlt },
-          { label: t("nav.teams"),    to: "/assistant/teams",    icon: Icons.users },
-          { label: t("nav.syllabus"), to: "/assistant/syllabus", icon: Icons.book },
+          { label: t("nav.exams"),       to: "/assistant/exams",        icon: Icons.calendarAlt },
+          { label: t("nav.teams"),       to: "/assistant/teams",        icon: Icons.users },
+          { label: t("nav.posts"),       to: "/assistant/posts",        icon: Icons.postClipboard, requiredFeature: "posts" },
         ],
       },
     },
@@ -150,12 +158,12 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
     {
       kind: "group",
       group: {
-        key: "analitika", label: t("nav.analytics"), icon: Icons.barChart,
-        requiredFeature: "analytics",
+        key: "oceneAnalitika", label: t("nav.gradesAnalytics"), icon: Icons.barChart,
         items: [
-          { label: t("nav.analytics"),   to: "/assistant/analytics",         icon: Icons.barChart },
-          { label: t("nav.reports"),    to: "/assistant/reports",            icon: Icons.report },
-          { label: t("nav.comparison"), to: "/assistant/analytics/compare",  icon: Icons.compare },
+          { label: t("nav.scoresheets"), to: "/assistant/score-sheets",      icon: Icons.table },
+          { label: t("nav.analytics"),   to: "/assistant/analytics",         icon: Icons.barChart, requiredFeature: "analytics" },
+          { label: t("nav.reports"),    to: "/assistant/reports",            icon: Icons.report,   requiredFeature: "analytics" },
+          { label: t("nav.comparison"), to: "/assistant/analytics/compare",  icon: Icons.compare,  requiredFeature: "analytics" },
         ],
       },
     },

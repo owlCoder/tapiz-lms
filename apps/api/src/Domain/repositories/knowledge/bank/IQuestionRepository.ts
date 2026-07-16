@@ -15,4 +15,5 @@ export interface IQuestionRepository {
   findQuestionsByIds(ids: number[]): Promise<Result<QuestionDetailDto[]>>;
   findQuestionsPaged(bankId: number, query: PageQuery & { search?: string }): Promise<Result<PageResult<QuestionDetailDto>>>;
   drawRandom(bankId: number, count: number): Promise<Result<QuestionDrawDto[]>>;
+  drawByBankAndTags(bankId: number, tagIds: number[], count: number): Promise<Result<QuestionDrawDto[]>>;
 }

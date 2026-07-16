@@ -25,6 +25,7 @@ object Routes {
     const val NEWS = "news"
     const val SECURITY = "security"
     const val SCORES = "scores"
+    const val CALENDAR = "calendar"
 
     const val SUBJECT_DETAIL = "subject/{subjectId}/{subjectName}"
     fun subjectDetail(id: Int, name: String) = "subject/$id/$name"
@@ -63,6 +64,7 @@ object Routes {
 
     const val A_TODOS = "a/todos"
     const val A_OFFICE_HOURS = "a/office-hours"
+    const val A_REPORTS = "a/reports"
 }
 
 /**

@@ -23,8 +23,8 @@ export function buildKnowledgeServices(
   "quizService" | "bankService" | "practicalService" | "submissionService" | "questionTagService"
 > {
   const bankService = new QuestionBankService(r.questionBankRepo, r.questionBankRepo, r.questionRepo);
-  const quizCrudService = new QuizCrudService(r.quizReadRepo, r.quizWriteRepo);
-  const quizAttemptService = new QuizAttemptService(r.quizReadRepo, r.quizAttemptRepo, r.columnRepo, r.rowRepo, r.cellRepo);
+  const quizCrudService = new QuizCrudService(r.quizReadRepo, r.quizWriteRepo, r.questionBankRepo);
+  const quizAttemptService = new QuizAttemptService(r.quizReadRepo, r.quizAttemptRepo, r.columnRepo, r.rowRepo, r.cellRepo, r.questionRepo);
   const quizAnalyticsSvc = new QuizAnalyticsService(r.quizReadRepo, r.quizAttemptRepo);
   const quizService = new QuizService(quizCrudService, quizAttemptService, quizAnalyticsSvc, activityLogService);
   const practicalService = new PracticalActivityBaseService(r.practicalRepo, storageService, logger, scopeResolver);

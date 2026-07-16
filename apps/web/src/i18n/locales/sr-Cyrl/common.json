@@ -61,7 +61,9 @@
     "storageProvider": "Искоришћеност",
     "exams": "Испити",
     "teams": "Тимови",
-    "syllabus": "План рада"
+    "syllabus": "План рада",
+    "subject": "Предмет",
+    "gradesAnalytics": "Оцене и аналитика"
   },
   "roles": {
     "student": "Студент",
@@ -112,6 +114,7 @@
     "refresh": "Освежи листу",
     "exportPdf": "Извоз у PDF",
     "exportExcel": "Извоз у Excel",
+    "exportCsv": "Извоз у CSV",
     "generating": "Генерисање...",
     "preparing": "Припрема...",
     "print": "Штампање",

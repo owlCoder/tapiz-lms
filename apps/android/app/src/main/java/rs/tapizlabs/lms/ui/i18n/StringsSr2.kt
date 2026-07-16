@@ -13,6 +13,7 @@ internal fun applySr2(s: Strings) {
         homeQuickActionMyScores = "Moji poeni"
         homeQuickActionSubjects = "Predmeti"
         homeQuickActionAttendance = "Prisustvo"
+        homeQuickActionCalendar = "Kalendar"
         homeSectionSchedule = "Raspored"
         homeNoSessionsForDay = "Nema evidentiranih sesija za ovaj dan."
         monthCalMon = "Pon"
@@ -69,6 +70,18 @@ internal fun applySr2(s: Strings) {
         scoresSubtitle = "Bodovi po predmetima i listama"
         scoresLoadErrorFallback = "Nije moguće učitati bodove."
         scoresNoColumnsYet = "Lista još nema kolone."
+        calendarTitle = "Kalendar"
+        calendarSubtitle = "Termini po predmetu"
+        calendarSubjectPlaceholder = "Izaberi predmet"
+        calendarSelectSubjectTitle = "Izaberi predmet"
+        calendarSelectSubjectSubtitle = "Odaberi predmet da vidiš kalendar termina."
+        calendarNoAttendanceTitle = "Nema evidentiranog prisustva"
+        calendarNoAttendanceSubtitle = "Za ovaj predmet još nema evidentiranih termina."
+        calendarSessionsThisMonthFormat = { n -> "$n termina ovog meseca" }
+        calendarNoSessionsThisMonth = "Nema termina ovog meseca"
+        calendarTodayAction = "Danas"
+        calendarDayDetailTitleFormat = { date -> "Termini — $date" }
+        calendarSessionNumberFormat = { n -> "Termin #$n" }
         searchPlaceholder = "Pretraži predmete i materijale"
         searchPromptEmpty = "Upiši naziv predmeta ili materijala."
         searchNoResultsTitle = "Nema rezultata"
@@ -264,6 +277,26 @@ internal fun applySr2(s: Strings) {
         assistantNoPastSlotsSubtitle = "Prošli termini konsultacija će se pojaviti ovde."
         assistantSlotViewBookingsAction = "Pregledaj prijave"
         assistantSlotActionsDescription = "Radnje"
+        assistantQuickActionReports = "Izveštaji"
+        assistantReportsTitle = "Izveštaji"
+        assistantReportsSubtitle = "Nedeljni i mesečni pregled prisustva"
+        assistantReportsInfoBanner = "Izveštaj prikazuje prosečno prisustvo, studente pod rizikom od prekoračenja dozvoljenih izostanaka i termine sa najslabijom posećenošću za svaki predmet."
+        assistantReportPeriodWeekly = "Nedeljno"
+        assistantReportPeriodMonthly = "Mesečno"
+        assistantReportsAtRiskTotalFormat = { count -> if (count == 1) "1 student je pod rizikom" else "$count studenata je pod rizikom" }
+        assistantReportsEmptyTitle = "Nema izveštaja"
+        assistantReportsEmptySubtitle = "Izveštaji o prisustvu će se ovde pojaviti kada budu dostupni podaci."
+        assistantReportTabOverview = "Pregled"
+        assistantReportTabAtRisk = "Rizik"
+        assistantReportEnrolledSessionsFormat = { enrolled, sessions -> "$enrolled upisanih · $sessions termina" }
+        assistantReportAtRiskCountFormat = { count -> if (count == 1) "1 pod rizikom" else "$count pod rizikom" }
+        assistantReportNoSessionsTitle = "Nema termina u ovom periodu"
+        assistantReportLowestSessionsLabel = "Najslabija posećenost"
+        assistantReportSessionTurnoutLabel = "Posećenost po terminu"
+        assistantReportTurnoutFormat = { count, pct -> "$count ($pct%)" }
+        assistantReportNoAtRiskTitle = "Nema studenata pod rizikom"
+        assistantReportNoAtRiskSubtitle = "Svi studenti su unutar dozvoljenog broja izostanaka."
+        assistantReportRemainingAllowedFormat = { remaining -> if (remaining == 1) "Još 1 dozvoljen izostanak" else "Još $remaining dozvoljenih izostanaka" }
         assistantSubjectsTabActive = "Aktivni"
         assistantSubjectsTabArchived = "Arhivirani"
         assistantNoArchivedSubjectsTitle = "Nema arhiviranih predmeta"

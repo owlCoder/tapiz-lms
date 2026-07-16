@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **title** | **string** |  | [default to undefined]
-**questionIds** | **Array&lt;number&gt;** |  | [default to undefined]
+**questionIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
 **opensAt** | **string** |  | [default to undefined]
 **closesAt** | **string** |  | [default to undefined]
 **durationMinutes** | **number** |  | [optional] [default to undefined]
@@ -18,6 +18,9 @@ Name | Type | Description | Notes
 **scoreColumnId** | **number** |  | [optional] [default to undefined]
 **penaltyPercent** | **number** |  | [optional] [default to undefined]
 **drawCount** | **number** |  | [optional] [default to undefined]
+**drawMode** | **string** |  | [optional] [default to undefined]
+**drawBankId** | **number** |  | [optional] [default to undefined]
+**drawTagIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -38,6 +41,9 @@ const instance: KnowledgeQuizCreateRequest = {
     scoreColumnId,
     penaltyPercent,
     drawCount,
+    drawMode,
+    drawBankId,
+    drawTagIds,
 };
 ```
 

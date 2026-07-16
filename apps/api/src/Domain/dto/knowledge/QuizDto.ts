@@ -13,6 +13,7 @@ export interface QuizSummaryDto {
   status: "draft" | "open" | "closed";
   questionCount: number;
   drawCount: number | null;
+  drawMode: "fixed" | "bank";
   createdAt: Date;
 }
 
@@ -22,6 +23,9 @@ export interface QuizDetailDto extends QuizSummaryDto {
   scoreColumnId: number | null;
   penaltyPercent: number | null;
   drawCount: number | null;
+  drawMode: "fixed" | "bank";
+  drawBankId: number | null;
+  drawTagIds: number[] | null;
   questionIds: number[];
   updatedAt: Date;
 }
@@ -39,7 +43,10 @@ export interface CreateQuizDto {
   scoreColumnId?: number;
   penaltyPercent?: number;
   drawCount?: number;
-  questionIds: number[];
+  drawMode?: "fixed" | "bank";
+  drawBankId?: number | null;
+  drawTagIds?: number[] | null;
+  questionIds?: number[];
 }
 
 export interface UpdateQuizDto {
@@ -55,6 +62,9 @@ export interface UpdateQuizDto {
   scoreColumnId?: number | null;
   penaltyPercent?: number | null;
   drawCount?: number | null;
+  drawMode?: "fixed" | "bank";
+  drawBankId?: number | null;
+  drawTagIds?: number[] | null;
   questionIds?: number[];
 }
 

@@ -5,12 +5,15 @@ import { Button, ConfirmDialog, EmptyState, Skeleton } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
+import { DeferredPanel } from "../../../shared/components/overlays/DeferredPanel";
 import { useSubjectStudents } from "../../subjects";
 import {
-  useAddTeamMember, useCreateTeam, useDeleteTeam, useRemoveTeamMember, useRenameTeam, useTeams,
+  useAddTeamMembersBulk, useDeleteTeam, useRemoveTeamMember, useRenameTeam, useTeams,
 } from "../hooks/useTeams";
 import { TeamCard } from "./TeamCard";
+import { NewTeamPanel } from "./NewTeamPanel";
 import { RandomizeTeamsModal } from "./RandomizeTeamsModal";
+import { AddTeamMembersPanel } from "./AddTeamMembersPanel";
 
 interface AssistantTeamsPanelProps {
   subjectId: number;
@@ -21,17 +24,17 @@ export function AssistantTeamsPanel({ subjectId }: AssistantTeamsPanelProps) {
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
 
-  const [newTeamName, setNewTeamName] = useState("");
+  const [showNewTeam, setShowNewTeam] = useState(false);
   const [showRandomize, setShowRandomize] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState<Team | null>(null);
+  const [addMembersTeam, setAddMembersTeam] = useState<Team | null>(null);
 
   const { data: teams = [], isLoading } = useTeams(subjectId);
   const { data: enrolledStudents = [] } = useSubjectStudents(subjectId);
 
-  const createTeam = useCreateTeam(subjectId);
   const renameTeam = useRenameTeam(subjectId);
   const deleteTeam = useDeleteTeam(subjectId);
-  const addMember = useAddTeamMember(subjectId);
+  const addMembersBulk = useAddTeamMembersBulk(subjectId);
   const removeMember = useRemoveTeamMember(subjectId);
 
   const assignedStudentIds = useMemo(
@@ -42,15 +45,6 @@ export function AssistantTeamsPanel({ subjectId }: AssistantTeamsPanelProps) {
 
   const onApiError = (err: unknown, fallbackKey: string) =>
     showToast(resolveApiError(err, t(fallbackKey)), false);
-
-  const handleCreate = () => {
-    const name = newTeamName.trim();
-    if (!name) return;
-    createTeam.mutate(name, {
-      onSuccess: () => setNewTeamName(""),
-      onError: (err) => onApiError(err, "teams.createError"),
-    });
-  };
 
   const handleDeleteConfirm = () => {
     if (!confirmDelete) return;
@@ -69,20 +63,9 @@ export function AssistantTeamsPanel({ subjectId }: AssistantTeamsPanelProps) {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <input
-            type="text"
-            value={newTeamName}
-            onChange={(e) => setNewTeamName(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter") handleCreate(); }}
-            placeholder={t("teams.newTeamPlaceholder")}
-            maxLength={100}
-            className="w-56 border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300"
-          />
-          <Button variant="secondary" icon={<Icon.Plus size={15} />} loading={createTeam.isPending} disabled={!newTeamName.trim()} onClick={handleCreate}>
-            {t("teams.newTeam")}
-          </Button>
-        </div>
+        <Button variant="secondary" icon={<Icon.Plus size={15} />} onClick={() => setShowNewTeam(true)}>
+          {t("teams.newTeam")}
+        </Button>
         <Button
           variant="primary"
           icon={<Icon.Repeat size={15} />}
@@ -108,28 +91,67 @@ export function AssistantTeamsPanel({ subjectId }: AssistantTeamsPanelProps) {
         {teams.map((team) => (
           <TeamCard
             key={team.id}
+            subjectId={subjectId}
             team={team}
-            enrolledStudents={enrolledStudents}
-            assignedStudentIds={assignedStudentIds}
+            hasUnassigned={unassignedCount > 0}
             onRename={(name) => renameTeam.mutate({ teamId: team.id, name }, { onError: (err) => onApiError(err, "teams.renameError") })}
             onDelete={() => setConfirmDelete(team)}
-            onAddMember={(studentId) => addMember.mutate({ teamId: team.id, studentId }, { onError: (err) => onApiError(err, "teams.addMemberError") })}
+            onOpenAddMembers={() => setAddMembersTeam(team)}
             onRemoveMember={(studentId) => removeMember.mutate({ teamId: team.id, studentId }, { onError: (err) => onApiError(err, "teams.removeMemberError") })}
           />
         ))}
       </div>
 
-      {showRandomize && (
-        <RandomizeTeamsModal
-          subjectId={subjectId}
-          unassignedCount={unassignedCount}
-          isOpen={showRandomize}
-          onDone={(ok) => {
-            setShowRandomize(false);
-            if (ok) showToast(t("teams.randomize.success"), true);
-          }}
-        />
-      )}
+      <DeferredPanel value={showNewTeam ? true : null}>
+        {(_value, open) => (
+          <NewTeamPanel
+            subjectId={subjectId}
+            isOpen={open}
+            onDone={(ok) => {
+              setShowNewTeam(false);
+              if (ok) showToast(t("teams.createPanel.success"), true);
+            }}
+          />
+        )}
+      </DeferredPanel>
+
+      <DeferredPanel value={showRandomize ? true : null}>
+        {(_value, open) => (
+          <RandomizeTeamsModal
+            subjectId={subjectId}
+            unassignedCount={unassignedCount}
+            isOpen={open}
+            onDone={(ok) => {
+              setShowRandomize(false);
+              if (ok) showToast(t("teams.randomize.success"), true);
+            }}
+          />
+        )}
+      </DeferredPanel>
+
+      <DeferredPanel value={addMembersTeam}>
+        {(team, open) => (
+          <AddTeamMembersPanel
+            team={team}
+            unassigned={enrolledStudents.filter((e) => !assignedStudentIds.has(e.student.id))}
+            isOpen={open}
+            isPending={addMembersBulk.isPending}
+            onClose={() => setAddMembersTeam(null)}
+            onConfirm={(studentIds) => {
+              addMembersBulk.mutate(
+                { teamId: team.id, studentIds },
+                {
+                  onSuccess: () => {
+                    showToast(t("teams.addMembers.success"), true);
+                    setAddMembersTeam(null);
+                  },
+                  onError: (err) => onApiError(err, "teams.addMemberError"),
+                },
+              );
+            }}
+          />
+        )}
+      </DeferredPanel>
 
       {confirmDelete && (
         <ConfirmDialog

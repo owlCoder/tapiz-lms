@@ -881,3 +881,11 @@ CREATE TABLE IF NOT EXISTS exam_eligibility_conditions (
   threshold_value DOUBLE PRECISION NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_exam_eligibility_term ON exam_eligibility_conditions(exam_term_id);
+
+ALTER TABLE quizzes
+  ADD COLUMN IF NOT EXISTS "drawMode" VARCHAR(20) NOT NULL DEFAULT 'fixed',
+  ADD COLUMN IF NOT EXISTS "drawBankId" INTEGER REFERENCES question_banks(id) ON DELETE SET NULL,
+  ADD COLUMN IF NOT EXISTS "drawTagIds" JSONB;
+
+ALTER TABLE project_teams
+  ADD COLUMN IF NOT EXISTS "scoreColumnId" INTEGER;

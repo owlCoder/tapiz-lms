@@ -4,6 +4,7 @@ import { sendError } from "../../middleware/errorHandler";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import {
   teamAddMemberContract,
+  teamAddMembersBulkContract,
   teamContractManifest,
   teamCreateContract,
   teamDeleteContract,
@@ -26,7 +27,7 @@ export function createTeamRouter(teamService: ITeamService): Hono {
     },
 
     teamCreate: async (c, { params, body }) => {
-      const result = await teamService.create(c.get("user").sub, params.subjectId, body.name);
+      const result = await teamService.create(c.get("user").sub, params.subjectId, body.name, body.scoreColumnId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, teamCreateContract, 201, result.value);
     },
@@ -44,7 +45,7 @@ export function createTeamRouter(teamService: ITeamService): Hono {
     },
 
     teamRename: async (c, { params, body }) => {
-      const result = await teamService.rename(c.get("user").sub, params.teamId, body.name);
+      const result = await teamService.update(c.get("user").sub, params.teamId, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, teamRenameContract, 200, result.value);
     },
@@ -59,6 +60,12 @@ export function createTeamRouter(teamService: ITeamService): Hono {
       const result = await teamService.addMember(c.get("user").sub, params.teamId, body.studentId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, teamAddMemberContract, 200, result.value);
+    },
+
+    teamAddMembersBulk: async (c, { params, body }) => {
+      const result = await teamService.addMembersBulk(c.get("user").sub, params.teamId, body.studentIds);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, teamAddMembersBulkContract, 200, result.value);
     },
 
     teamRemoveMember: async (c, { params }) => {

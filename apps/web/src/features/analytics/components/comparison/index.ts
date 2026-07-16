@@ -6,6 +6,8 @@ export { ComparisonStudentRow } from "./ComparisonStudentRow";
 export { DirectComparison } from "./DirectComparation";
 export { DistCompareChart } from "./DistCompareChart";
 export type { DistCompareChartProps } from "./DistCompareChart";
+export { GradeCohortCompareChart } from "./GradeCohortCompareChart";
+export type { GradeCohortCompareChartProps } from "./GradeCohortCompareChart";
 export { SessionPicker } from "./SessionPicker";
 export { SubjectPicker } from "./SubjectPicker";
 export type { SubjectPickerProps } from "./SubjectPicker";

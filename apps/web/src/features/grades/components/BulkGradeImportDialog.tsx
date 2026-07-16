@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Column } from "../../../shared/models/Column";
 import { FileUpload, Check, Info, Lock, X } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { Button, InfoBanner } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import { useBulkGradeImport } from "../hooks/useBulkGradeImport";
 import { BulkGradeImportPreviewTable } from "./BulkGradeImportPreviewTable";
@@ -81,7 +81,7 @@ export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: Bul
       }
     >
       <div className="space-y-4">
-        <p className="text-xs text-txt-3">{t("bulkImport.formatHint")}</p>
+        <InfoBanner text={t("bulkImport.formatHint")} />
         <pre className="rounded border border-border bg-ink-300 px-3 py-2 text-[12px] text-txt-2 leading-5 select-all overflow-x-auto">
 {`indexNumber,value\nPR 1/2024,18\nPR 2/2024,12`}
         </pre>

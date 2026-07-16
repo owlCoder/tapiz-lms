@@ -8,14 +8,20 @@ export const teamMemberParamSchema = z.object({ teamId: id, studentId: id });
 
 export const createTeamSchema = z.object({
   name: z.string().min(1).max(100),
+  scoreColumnId: id.nullable().optional(),
 });
 
-export const renameTeamSchema = z.object({
-  name: z.string().min(1).max(100),
-});
+export const updateTeamSchema = z.object({
+  name: z.string().min(1).max(100).optional(),
+  scoreColumnId: id.nullable().optional(),
+}).refine((v) => Object.keys(v).length > 0, { message: "Body ne sme biti prazan" });
 
 export const addTeamMemberSchema = z.object({
   studentId: z.int().positive(),
+});
+
+export const addTeamMembersBulkSchema = z.object({
+  studentIds: z.array(z.int().positive()).min(1).max(200),
 });
 
 export const randomizeTeamsSchema = z.object({

@@ -35,6 +35,7 @@ export const sessions = pgTable("sessions", {
   index("idx_sessions_qr_token").on(t.qrToken),
   index("idx_sessions_subject_number").on(t.subject_id, t.sessionNumber),
   index("idx_sessions_active_expires").on(t.subject_id, t.isActive, t.qrExpiresAt),
+  index("idx_sessions_subject_created_at").on(t.subject_id, t.createdAt),
   uniqueIndex("uq_sessions_subject_number_type").on(t.subject_id, t.sessionNumber, t.sessionType),
 ]);
 

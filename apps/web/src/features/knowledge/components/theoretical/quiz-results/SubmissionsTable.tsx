@@ -126,8 +126,13 @@ export function SubmissionsTable({
               <AttemptAnswerPanel attemptId={group.best.attemptId} onClose={() => onToggleAttempt(group.best.attemptId)} />
             )}
 
-            {isExpanded && hasMultipleAttempts && (
-              <div className="border-t border-border-hi bg-ink-300">
+            {hasMultipleAttempts && (
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
+                  isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden border-t border-border-hi bg-ink-300">
                 {group.attempts.map((attempt, attemptIndex) => {
                   const attemptPoints = attempt.submittedAt ? `${attempt.score ?? 0} / ${attempt.maxScore ?? 0}` : "-";
                   const attemptPercent = formatScorePercent(attempt.score, attempt.maxScore);
@@ -184,6 +189,7 @@ export function SubmissionsTable({
                     </div>
                   );
                 })}
+                </div>
               </div>
             )}
           </div>

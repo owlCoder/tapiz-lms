@@ -74,7 +74,17 @@ export function QuizAttemptHistory({ quizId }: QuizAttemptHistoryProps) {
               )}
             </div>
 
-            {isExpanded && hasAnswers && <AttemptAnswersPanel attempt={attempt} />}
+            {hasAnswers && (
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
+                  isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <AttemptAnswersPanel attempt={attempt} />
+                </div>
+              </div>
+            )}
           </div>
         );
       })}

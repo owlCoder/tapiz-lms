@@ -1,4 +1,5 @@
 import { Compare, X } from "@tapizlabs/ui";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface VersionDiffModalHeaderProps {
   title: string;
@@ -7,6 +8,7 @@ interface VersionDiffModalHeaderProps {
 }
 
 export function VersionDiffModalHeader({ title, subtitle, onClose }: VersionDiffModalHeaderProps) {
+  const { t } = useNamespace("scoresheet");
   return (
     <div className="flex shrink-0 items-center justify-between border-b border-border-hi px-5 py-3.5">
       <div className="flex min-w-0 items-center gap-2">
@@ -19,7 +21,10 @@ export function VersionDiffModalHeader({ title, subtitle, onClose }: VersionDiff
         </div>
       </div>
       <button
+        type="button"
         onClick={onClose}
+        title={t("close")}
+        aria-label={t("close")}
         className="border border-transparent bg-transparent p-1.5 text-txt-4 transition-colors hover:border-border-hi hover:bg-ink-400 hover:text-txt-1"
       >
         <X size={14} />

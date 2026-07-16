@@ -235,3 +235,30 @@ export const sheetVersionSchema = z.object({
 });
 
 export const sheetVersionListSchema = z.array(sheetVersionSchema);
+
+// ── Distribution (grade histogram / cohort analytics) ───────────────────────────────────────
+
+/** Mirrors `Domain/dto/scoresheet/ScoreDistribution.ts`. */
+export const scoreHistogramBucketSchema = z.object({
+  bucketStart: z.number(),
+  bucketEnd: z.number(),
+  count: z.int(),
+});
+
+export const scoreColumnDistributionSchema = z.object({
+  columnId: z.int(),
+  columnName: z.string(),
+  maxPoints: z.number().nullable(),
+  passThreshold: z.number().nullable(),
+  gradedCount: z.int(),
+  ungradedCount: z.int(),
+  mean: z.number().nullable(),
+  median: z.number().nullable(),
+  passRate: z.number().nullable(),
+  buckets: z.array(scoreHistogramBucketSchema),
+});
+
+export const scoreDistributionSchema = z.object({
+  sheetId: z.int(),
+  columns: z.array(scoreColumnDistributionSchema),
+});

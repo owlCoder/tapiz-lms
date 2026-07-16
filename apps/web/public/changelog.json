@@ -1,40 +1,58 @@
 [
   {
-    "version": "1.120726.1-w",
-    "date": "2026-07-12",
+    "version": "1.160726-w",
+    "date": "2026-07-16",
     "tag": "release",
     "expiryDays": 30,
     "changes": [
       {
         "key": "v1_120726_versioning_scheme_update",
         "type": "improved"
+      },
+      {
+        "key": "v1_160726_exams_management",
+        "type": "new"
+      },
+      {
+        "key": "v1_160726_teams_feature",
+        "type": "new"
       }
     ],
     "highlights": [
       {
-        "image": "/changelog/intro.svg",
+        "image": "intro",
         "titleKey": "whats_new_intro_title",
         "descriptionKey": "whats_new_intro_description"
       },
       {
-        "image": "/changelog/1.110726-new-design.svg",
+        "image": "newDesign",
         "titleKey": "v1_110726w_highlight_design_title",
         "descriptionKey": "v1_110726w_highlight_design_description"
       },
       {
-        "image": "/changelog/1.110726-themes.svg",
+        "image": "themes",
         "titleKey": "v1_110726w_highlight_themes_title",
         "descriptionKey": "v1_110726w_highlight_themes_description"
       },
       {
-        "image": "/changelog/1.110726-bugfixes.svg",
+        "image": "bugfixes",
         "titleKey": "v1_110726w_highlight_bugfixes_title",
         "descriptionKey": "v1_110726w_highlight_bugfixes_description"
       },
       {
-        "image": "/changelog/1.110726-mail.svg",
+        "image": "mail",
         "titleKey": "v1_110726w_highlight_mail_title",
         "descriptionKey": "v1_110726w_highlight_mail_description"
+      },
+      {
+        "image": "exams",
+        "titleKey": "v1_120726_highlight_exams_title",
+        "descriptionKey": "v1_120726_highlight_exams_description"
+      },
+      {
+        "image": "teams",
+        "titleKey": "v1_120726_highlight_teams_title",
+        "descriptionKey": "v1_120726_highlight_teams_description"
       }
     ]
   },
@@ -55,27 +73,27 @@
     ],
     "highlights": [
       {
-        "image": "/changelog/intro.svg",
+        "image": "intro",
         "titleKey": "whats_new_intro_title",
         "descriptionKey": "whats_new_intro_description"
       },
       {
-        "image": "/changelog/1.110726-new-design.svg",
+        "image": "newDesign",
         "titleKey": "v1_110726w_highlight_design_title",
         "descriptionKey": "v1_110726w_highlight_design_description"
       },
       {
-        "image": "/changelog/1.110726-themes.svg",
+        "image": "themes",
         "titleKey": "v1_110726w_highlight_themes_title",
         "descriptionKey": "v1_110726w_highlight_themes_description"
       },
       {
-        "image": "/changelog/1.110726-bugfixes.svg",
+        "image": "bugfixes",
         "titleKey": "v1_110726w_highlight_bugfixes_title",
         "descriptionKey": "v1_110726w_highlight_bugfixes_description"
       },
       {
-        "image": "/changelog/1.110726-mail.svg",
+        "image": "mail",
         "titleKey": "v1_110726w_highlight_mail_title",
         "descriptionKey": "v1_110726w_highlight_mail_description"
       }

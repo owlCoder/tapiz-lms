@@ -86,6 +86,7 @@ fun HomeScreen(
     onNotifications: () -> Unit,
     onAvatar: () -> Unit,
     onGoScores: () -> Unit,
+    onGoCalendar: () -> Unit,
     onSearch: () -> Unit,
     vm: HomeViewModel = hiltViewModel(),
 ) {
@@ -186,6 +187,7 @@ fun HomeScreen(
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     QuickAction(strings.homeQuickActionAttendance, Icons.Outlined.CheckCircle, Modifier.weight(1f), onClick = onGoAttendance)
+                    QuickAction(strings.homeQuickActionCalendar, Icons.Outlined.CalendarMonth, Modifier.weight(1f), onClick = onGoCalendar)
                 }
             }
         }

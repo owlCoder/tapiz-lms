@@ -54,6 +54,7 @@
   "toolbar": {
     "filter": "Filter",
     "searchPlaceholder": "Search table...",
+    "clearSearch": "Clear search",
     "shiftEnterHint": "Shift+Enter to insert a new line in text columns",
     "doubleClickHint": "Double-click a cell to edit",
     "transferredPoints": "Transferred points",
@@ -301,6 +302,8 @@
     "maxPoints": "Maximum points",
     "noMax": "No limit",
     "avg": "Avg",
+    "median": "Median",
+    "graded": "Graded",
     "max": "Max",
     "min": "Min",
     "passed": "Passed â¥{{threshold}}",

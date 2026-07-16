@@ -57,6 +57,9 @@ export const quizzes = pgTable("quizzes", {
   scoreColumnId:    integer("scoreColumnId"),
   penaltyPercent:   doublePrecision("penaltyPercent"),
   drawCount:        integer("drawCount"),
+  drawMode:         varchar("drawMode", { length: 20 }).notNull().default("fixed"),
+  drawBankId:       integer("drawBankId").references(() => questionBanks.id, { onDelete: "set null" }),
+  drawTagIds:       jsonb("drawTagIds").$type<number[] | null>(),
   createdAt:        timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   updatedAt:        timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [

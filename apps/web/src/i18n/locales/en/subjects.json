@@ -123,6 +123,8 @@
       "emailLabel": "Email address",
       "passwordLabel": "Password",
       "passwordPlaceholder": "Minimum 8 characters",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
       "revertEmail": "Revert to auto",
       "emailManual": "Email was manually edited",
       "emailAuto": "Email is auto-generated — you can edit it",
@@ -631,13 +633,25 @@
       "noMembers": "No members yet.",
       "delete": "Delete",
       "removeMember": "Remove from team",
-      "addMember": "Add",
-      "addMemberPlaceholder": "Add a student…"
+      "addMember": "Add students",
+      "addMemberPlaceholder": "Add a student…",
+      "close": "Close"
+    },
+    "addMembers": {
+      "title": "Add students",
+      "subtitle": "Team \"{{name}}\"",
+      "info": "Only students not yet assigned to any team are shown here. Select one or more, then confirm to add them to this team.",
+      "searchPlaceholder": "Search students…",
+      "selectedCount": "{{count}} selected",
+      "noResults": "No matching students found.",
+      "confirm": "Add ({{count}})",
+      "success": "Students added to the team."
     },
     "randomize": {
       "button": "Random distribution ({{count}})",
       "title": "Random distribution",
       "subtitle": "{{count}} unassigned students will be distributed",
+      "info": "Only unassigned students are distributed. Choose whether to split them by a fixed team size or a fixed number of teams, then confirm.",
       "bySize": "By team size",
       "byCount": "By number of teams",
       "sizeLabel": "Members per team",
@@ -653,6 +667,30 @@
     },
     "student": {
       "noTeam": "You are not in a team for this subject yet."
+    },
+    "scoreColumn": {
+      "label": "Save to score sheet",
+      "optional": "(optional)",
+      "noSheets": "No score sheets for this subject.",
+      "none": "Don't save",
+      "newColumn": "New column in sheet"
+    },
+    "createPanel": {
+      "title": "New team",
+      "info": "Give the team a name and, optionally, link it to a score sheet column to grade it later.",
+      "nameLabel": "Team name",
+      "namePlaceholder": "Team name",
+      "confirm": "Create",
+      "cancel": "Cancel",
+      "success": "Team created."
+    },
+    "grading": {
+      "openGrading": "Grade team",
+      "info": "Enter a points value and click away from the field — it's saved to the score sheet column immediately, no separate save button.",
+      "prepareRows": "Prepare score sheet rows",
+      "prepareRowsHint": "Some members don't have a row on \"{{sheet}}\" yet.",
+      "prepareRowsError": "Failed to prepare score sheet rows.",
+      "saveError": "Failed to save the points."
     }
   },
   "syllabus": {

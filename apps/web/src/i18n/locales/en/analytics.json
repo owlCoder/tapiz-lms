@@ -17,7 +17,8 @@
     "table": "Table",
     "reports": "Reports",
     "compare": "Compare",
-    "studentTrend": "Student trends"
+    "studentTrend": "Student trends",
+    "weeklyTrend": "Weekly trend"
   },
   "kpi": {
     "enrolledStudents": "Enrolled students",
@@ -69,6 +70,26 @@
     },
     "distCompare": {
       "noData": "No attendance distribution data available",
+      "tooltip": "{{label}}: {{count}} students"
+    },
+    "weeklyTrend": {
+      "title": "Weekly attendance trend",
+      "subtitle": "Average attendance rate per calendar week (current + previous academic year)",
+      "dataset": "Attendance rate",
+      "tooltip": "{{pct}}% attendance",
+      "noData": "No weekly trend data available",
+      "csvWeek": "Week",
+      "csvSessions": "Sessions",
+      "csvAttendances": "Attendances",
+      "csvPct": "Attendance %"
+    },
+    "gradeHistogram": {
+      "dataset": "Students",
+      "tooltip": "{{count}} students",
+      "noData": "No graded cells for this column yet"
+    },
+    "gradeCohortCompare": {
+      "noData": "No grade distribution data available",
       "tooltip": "{{label}}: {{count}} students"
     }
   },

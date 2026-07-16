@@ -56,6 +56,7 @@ export const scoreCells = pgTable("score_cells", {
   column_id: integer("column_id").notNull().references(() => scoreColumns.id, { onDelete: "cascade" }),
 }, (t) => [
   index("idx_score_cells_row").on(t.row_id),
+  index("idx_score_cells_column").on(t.column_id),
   uniqueIndex("score_cells_row_id_column_id_key").on(t.row_id, t.column_id),
 ]);
 

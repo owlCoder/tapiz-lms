@@ -5,8 +5,8 @@ import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.view.Display
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.fragment.app.FragmentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.compose.runtime.CompositionLocalProvider
@@ -26,8 +26,12 @@ import rs.tapizlabs.lms.ui.theme.TapizStudentTheme
 import rs.tapizlabs.lms.ui.theme.ThemeViewModel
 import javax.inject.Inject
 
+// FragmentActivity (not the plain ComponentActivity) — BiometricPrompt requires a
+// FragmentActivity host to attach its confirmation dialog fragment. This is a
+// standard, well-supported base class for Compose apps (setContent, edge-to-edge,
+// and the splash screen API all still work unchanged).
 @AndroidEntryPoint
-class MainActivity : ComponentActivity() {
+class MainActivity : FragmentActivity() {
 
     @Inject lateinit var themeStore: ThemeStore
 

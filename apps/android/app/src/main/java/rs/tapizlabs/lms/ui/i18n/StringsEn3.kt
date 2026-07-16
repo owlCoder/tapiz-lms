@@ -313,5 +313,31 @@ internal fun applyEn3(s: Strings) {
         // ui/assistant/dashboard/AssistantDashboardScreen.kt — InstitutionClockStrip
         assistantInstitutionUnknown = "Institution not set"
         assistantClockLabel = "Time"
+
+        // App lock — ui/AppLockViewModel.kt / ui/AppLockScreen.kt / ui/settings/AppLockSettingsViewModel.kt
+        appLockSectionTitle = "App lock"
+        appLockSectionSubtitle = "Protect access with a PIN or biometrics."
+        appLockEnabledSwitchLabel = "App lock"
+        appLockBiometricSwitchLabel = "Use biometrics"
+        appLockBiometricSwitchDescription = "Fingerprint or face recognition when opening the app."
+        appLockSetPinTitle = "Set PIN"
+        appLockChangePinTitle = "Change PIN"
+        appLockSetPinSubtitle = "Not set"
+        appLockChangePinSubtitle = "Tap to change"
+        appLockPinSheetSetTitle = "Set PIN"
+        appLockPinSheetChangeTitle = "Change PIN"
+        appLockNewPinLabel = "New PIN"
+        appLockConfirmPinLabel = "Confirm PIN"
+        appLockPinMismatchError = "PINs don't match."
+        appLockPinLengthErrorFormat = { min, max -> "PIN must be $min-$max digits." }
+        appLockSavePinAction = "Save PIN"
+        appLockPinSavedToast = "PIN saved"
+        appLockScreenTitle = "Unlock Tapiz"
+        appLockScreenSubtitle = "Confirm your identity to continue."
+        appLockUsePinInsteadAction = "Use PIN instead"
+        appLockTryBiometricAgainAction = "Try again"
+        appLockUnlockAction = "Unlock"
+        appLockWrongPinError = "Wrong PIN."
+        appLockBiometricFailedError = "Biometric check failed."
     }
 }

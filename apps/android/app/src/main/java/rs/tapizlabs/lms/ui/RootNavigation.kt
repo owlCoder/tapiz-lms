@@ -26,6 +26,7 @@ fun RootNavigation(
     appNavController: NavHostController,
     vm: RootViewModel = hiltViewModel(),
     onboardingVm: OnboardingViewModel = hiltViewModel(),
+    appLockVm: AppLockViewModel = hiltViewModel(),
 ) {
     val onboardingDone by onboardingVm.onboardingDone.collectAsStateWithLifecycle()
 
@@ -35,6 +36,7 @@ fun RootNavigation(
     }
 
     val session by vm.session.collectAsStateWithLifecycle()
+    val appLockState by appLockVm.state.collectAsStateWithLifecycle()
 
     when (val s = session) {
         // Owns its own animated background (busier drift than the static
@@ -43,15 +45,27 @@ fun RootNavigation(
         SessionState.Loading -> SessionLoadingScreen()
         SessionState.LoggedOut -> GradientBackground { AuthGraph() }
         is SessionState.LoggedIn -> {
-            GradientBackground {
-                // MainScaffold owns the whole authenticated area, including the QR
-                // scanner (now an overlay), so no extra nav graph is needed here.
-                MainScaffold(
-                    displayName = s.displayName,
-                    role = s.role,
-                    onLoggedOut = { /* token flow flips us back to auth automatically */ },
-                    navController = appNavController,
-                )
+            // App-lock gate: shown instead of MainScaffold when the user has opted
+            // in (enabled + a PIN or biometric configured) and hasn't unlocked yet
+            // this process lifetime. isUnlockedThisSession is in-memory only, so it
+            // naturally resets on process death — the gate is re-shown on every
+            // cold start, but not on every recomposition/navigation within a run.
+            val locked = appLockState.lockEnabled &&
+                (appLockState.hasPinSet || appLockState.biometricEnabled) &&
+                !appLockState.isUnlockedThisSession
+            if (locked) {
+                AppLockScreen(vm = appLockVm)
+            } else {
+                GradientBackground {
+                    // MainScaffold owns the whole authenticated area, including the QR
+                    // scanner (now an overlay), so no extra nav graph is needed here.
+                    MainScaffold(
+                        displayName = s.displayName,
+                        role = s.role,
+                        onLoggedOut = { /* token flow flips us back to auth automatically */ },
+                        navController = appNavController,
+                    )
+                }
             }
         }
     }

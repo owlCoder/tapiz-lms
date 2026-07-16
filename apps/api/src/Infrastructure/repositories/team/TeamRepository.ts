@@ -20,7 +20,14 @@ export class TeamRepository implements ITeamRepository {
   constructor(private readonly db: Db) {}
 
   private mapTeam(row: ProjectTeamRow, members: TeamMemberDto[]): TeamDto {
-    return { id: row.id, subjectId: row.subject_id, name: row.name, createdAt: row.createdAt, members };
+    return {
+      id: row.id,
+      subjectId: row.subject_id,
+      name: row.name,
+      scoreColumnId: row.scoreColumnId,
+      createdAt: row.createdAt,
+      members,
+    };
   }
 
   private async loadMembers(teamIds: number[]): Promise<Map<number, TeamMemberDto[]>> {
@@ -72,22 +79,27 @@ export class TeamRepository implements ITeamRepository {
     }
   }
 
-  async create(subjectId: number, name: string): Promise<Result<TeamDto>> {
+  async create(subjectId: number, name: string, scoreColumnId?: number | null): Promise<Result<TeamDto>> {
     try {
-      const [row] = await this.db.insert(projectTeams).values({ subject_id: subjectId, name }).returning();
+      const [row] = await this.db.insert(projectTeams)
+        .values({ subject_id: subjectId, name, scoreColumnId: scoreColumnId ?? null })
+        .returning();
       return Ok(this.mapTeam(row, []));
     } catch {
       return Err("Greška pri kreiranju tima", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
-  async rename(teamId: number, name: string): Promise<Result<TeamDto>> {
+  async update(teamId: number, data: { name?: string; scoreColumnId?: number | null }): Promise<Result<TeamDto>> {
     try {
-      const [row] = await this.db.update(projectTeams).set({ name }).where(eq(projectTeams.id, teamId)).returning();
+      const values: Partial<typeof projectTeams.$inferInsert> = {};
+      if (data.name !== undefined) values.name = data.name;
+      if (data.scoreColumnId !== undefined) values.scoreColumnId = data.scoreColumnId;
+      const [row] = await this.db.update(projectTeams).set(values).where(eq(projectTeams.id, teamId)).returning();
       if (!row) return ErrCode(MessageCode.TEAM_NOT_FOUND);
       return this.getById(row.id);
     } catch {
-      return Err("Greška pri preimenovanju tima", StatusByCode[ErrorCode.INTERNAL]);
+      return Err("Greška pri izmeni tima", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
@@ -108,6 +120,36 @@ export class TeamRepository implements ITeamRepository {
     } catch (e) {
       if (isUniqueViolation(e)) return Ok(false);
       return Err("Greška pri dodavanju člana tima", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async addMembersBulk(teamId: number, subjectId: number, studentIds: number[]): Promise<Result<{ added: number[]; duplicates: number[] }>> {
+    try {
+      // Three round trips total (enrollment SELECT, dedup SELECT, one multi-row INSERT) instead
+      // of a loop of single add-member calls — keeps this serverless-friendly under the Aiven
+      // connection limit regardless of how many students are selected. Sequential, not
+      // Promise.all: the pool holds a single connection (max: 1), so concurrent queries would
+      // just queue behind each other anyway.
+      const enrolledRows = await this.db
+        .select({ studentId: studentSubjects.student_id })
+        .from(studentSubjects)
+        .where(and(eq(studentSubjects.subject_id, subjectId), inArray(studentSubjects.student_id, studentIds)));
+      const existingRows = await this.db
+        .select({ studentId: projectTeamMembers.student_id })
+        .from(projectTeamMembers)
+        .where(and(eq(projectTeamMembers.subject_id, subjectId), inArray(projectTeamMembers.student_id, studentIds)));
+      const enrolled = new Set(enrolledRows.map((r) => r.studentId));
+      const alreadyInTeam = new Set(existingRows.map((r) => r.studentId));
+      const duplicates = studentIds.filter((id) => !enrolled.has(id) || alreadyInTeam.has(id));
+      const toInsert = studentIds.filter((id) => enrolled.has(id) && !alreadyInTeam.has(id));
+      if (toInsert.length > 0) {
+        await this.db.insert(projectTeamMembers).values(
+          toInsert.map((studentId) => ({ team_id: teamId, subject_id: subjectId, student_id: studentId })),
+        );
+      }
+      return Ok({ added: toInsert, duplicates });
+    } catch {
+      return Err("Greška pri dodavanju članova tima", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

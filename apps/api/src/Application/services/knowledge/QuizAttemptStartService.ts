@@ -2,6 +2,7 @@ import { Ok, resultErrorMessage, type Result, ErrCode } from "../../../shared/re
 import { MessageCode } from "../../../shared/errorCode";
 import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
 import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
+import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
 import type { AttemptQuestionDto, QuizAttemptStartDto, QuizDetailDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { QuestionDetailDto } from "../../../Domain/dto/knowledge/QuestionBankDto";
 import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
@@ -22,7 +23,21 @@ export class QuizAttemptStartService {
   constructor(
     private readonly quizReadRepo: IQuizReadRepository,
     private readonly quizAttemptRepo: IQuizAttemptRepository,
+    private readonly questionRepo: IQuestionRepository,
   ) {}
+
+  private static readonly DEFAULT_BANK_DRAW_COUNT = 10;
+
+  // Bank-mode quizzes draw fresh from the bank (optionally tag-filtered) instead of a fixed
+  // pre-selected pool. Never routed through the Valkey questions cache — that cache assumes
+  // one frozen question set per quiz, which would freeze the first draw for every student.
+  private async drawBankQuestions(quiz: QuizDetailDto): Promise<Result<QuestionDetailDto[]>> {
+    const count = quiz.drawCount ?? QuizAttemptStartService.DEFAULT_BANK_DRAW_COUNT;
+    const drawResult = await this.questionRepo.drawByBankAndTags(quiz.drawBankId!, quiz.drawTagIds ?? [], count);
+    if (!drawResult.ok) return drawResult;
+    const ids = drawResult.value.map((q) => q.id);
+    return this.questionRepo.findQuestionsByIds(ids);
+  }
 
   async loadQuiz(quizId: number): Promise<Result<QuizDetailDto>> {
     const cachedQuiz = await this.cachedQuiz(quizId);
@@ -87,14 +102,16 @@ export class QuizAttemptStartService {
     if (!quizResult.ok) return quizResult;
     const quiz = quizResult.value;
     if (quiz.status !== "open") return ErrCode(MessageCode.QUIZ_NOT_AVAILABLE);
+    const isBankMode = quiz.drawMode === "bank";
 
     // Count + active lookup + questions in parallel.
     // Questions are loaded eagerly because we need them if the active attempt is expired
     // (to score from draft) — the Valkey cache makes this a cheap read in the common case.
+    // Bank-mode quizzes never use the fixed-pool questions cache (see drawBankQuestions).
     const [countResult, activeResult, questionsEager] = await Promise.all([
       this.quizAttemptRepo.countAttempts(quizId, studentId),
       this.quizAttemptRepo.findActiveAttempt(quizId, studentId),
-      this.cachedQuestions(quizId),
+      isBankMode ? Promise.resolve(null) : this.cachedQuestions(quizId),
     ]);
     if (!activeResult.ok) return activeResult;
 
@@ -108,9 +125,14 @@ export class QuizAttemptStartService {
           const alreadyDone = await isSubmissionCommitted(active.id);
           if (!alreadyDone) {
             const { questionOrder } = getAttemptOrder(active);
+            // Bank-mode has no fixed pool to rescore from — rebuild strictly from this
+            // attempt's own snapshotted question ids (same snapshot fixed-mode uses too).
+            const questionsForScoring = isBankMode
+              ? await this.questionRepo.findQuestionsByIds(questionOrder).then((r) => (r.ok ? r.value : []))
+              : questionsEager ?? [];
             const { totalScore, maxScore, answers } = scoreAttemptQuestions(
               quiz,
-              questionsEager ?? [],
+              questionsForScoring,
               questionOrder,
               buildDraftSubmitDto(active.draftAnswers as Record<number, number[]> | null),
             );
@@ -140,24 +162,30 @@ export class QuizAttemptStartService {
         active = null;
     }
 
-    let questions = questionsEager;
-    if (!questions) {
-      const r = await this.quizReadRepo.findQuizQuestionsWithOptions(quizId);
-      if (!r.ok) return r;
-      questions = r.value;
-    }
-
     // Resume existing active attempt — avoids duplicate key on re-open or double-tap.
     // Build student-safe DTO from cached quiz questions instead of issuing another DB read.
     if (active) {
       const { questionOrder, optionOrders } = getAttemptOrder(active);
+      let resumeQuestions: QuestionDetailDto[];
+      if (isBankMode) {
+        // Bank-mode has no fixed pool — rebuild strictly from this attempt's own snapshotted ids.
+        const r = await this.questionRepo.findQuestionsByIds(questionOrder);
+        if (!r.ok) return r;
+        resumeQuestions = r.value;
+      } else if (questionsEager) {
+        resumeQuestions = questionsEager;
+      } else {
+        const r = await this.quizReadRepo.findQuizQuestionsWithOptions(quizId);
+        if (!r.ok) return r;
+        resumeQuestions = r.value;
+      }
       const expiresAt = getAttemptExpiryDate(active.startedAt, quiz.durationMinutes);
       return Ok({
         attemptId: active.id,
         quizId,
         title: quiz.title,
         durationMinutes: quiz.durationMinutes,
-        questions: this.buildAttemptQuestions(questions, questionOrder, optionOrders),
+        questions: this.buildAttemptQuestions(resumeQuestions, questionOrder, optionOrders),
         startedAt: active.startedAt,
         expiresAt,
         draftAnswers: active.draftAnswers ?? {},
@@ -167,8 +195,22 @@ export class QuizAttemptStartService {
     if (!countResult.ok) return countResult;
     if (countResult.value >= quiz.maxAttempts) return ErrCode(MessageCode.ATTEMPTS_EXHAUSTED);
 
+    let questions: QuestionDetailDto[];
+    if (isBankMode) {
+      const drawResult = await this.drawBankQuestions(quiz);
+      if (!drawResult.ok) return drawResult;
+      questions = drawResult.value;
+    } else if (questionsEager) {
+      questions = questionsEager;
+    } else {
+      const r = await this.quizReadRepo.findQuizQuestionsWithOptions(quizId);
+      if (!r.ok) return r;
+      questions = r.value;
+    }
+
     // If drawCount is set, randomly sample that many questions from the pool per attempt.
-    const pool = quiz.drawCount && quiz.drawCount < questions.length
+    // (Bank mode already drew exactly `count` questions from the bank, so the pool is used as-is.)
+    const pool = !isBankMode && quiz.drawCount && quiz.drawCount < questions.length
       ? shuffle(questions.map(q => q.id)).slice(0, quiz.drawCount)
       : questions.map(q => q.id);
     const questionOrder = quiz.shuffleQuestions ? shuffle(pool) : pool;

@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **id** | **number** |  | [default to undefined]
 **subjectId** | **number** |  | [default to undefined]
 **name** | **string** |  | [default to undefined]
+**scoreColumnId** | **number** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **members** | [**Array&lt;TeamList200ResponseInnerMembersInner&gt;**](TeamList200ResponseInnerMembersInner.md) |  | [default to undefined]
 
@@ -20,6 +21,7 @@ const instance: TeamMyTeam200Response = {
     id,
     subjectId,
     name,
+    scoreColumnId,
     createdAt,
     members,
 };

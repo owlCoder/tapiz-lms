@@ -19,6 +19,7 @@ import {
   scanAttendanceContract,
   scanStudentContract,
   studentStatsContract,
+  attendanceWeeklyTrendContract,
 } from "../../contracts/attendance/attendanceContracts";
 
 export function createAttendanceRouter(attendanceService: IAttendanceService): Hono {
@@ -119,6 +120,13 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
       const result = await attendanceService.getMatrixBySubject(query.subjectId, c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, attendanceMatrixContract, 200, result.value);
+    },
+
+    // GET /weekly-trend?subjectId=N
+    attendanceWeeklyTrend: async (c, { query }) => {
+      const result = await attendanceService.getWeeklyTrend(query.subjectId, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, attendanceWeeklyTrendContract, 200, result.value);
     },
 
     // POST /manual — assistant: manually record a single attendance

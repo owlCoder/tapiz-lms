@@ -2,10 +2,6 @@ import type { AuthUser } from "../../../../models/auth/AuthUser";
 
 const META_SEPARATOR = " · ";
 
-export function getUserInitials(user: AuthUser | null): string {
-  return `${user?.firstName?.[0] ?? ""}${user?.lastName?.[0] ?? ""}`;
-}
-
 export function getUserInstitutionLabel(user: AuthUser | null): string {
   return [
     user?.facultyShortName ?? user?.facultyName,

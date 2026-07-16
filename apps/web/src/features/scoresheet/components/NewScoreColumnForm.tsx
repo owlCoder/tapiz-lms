@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { scoreSheetService } from "../../../../features/scoresheet";
+import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
 import { Button } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
@@ -76,4 +76,3 @@ export function NewScoreColumnForm({ sheets, onCreated, onCancel }: Props) {
     </div>
   );
 }
-
