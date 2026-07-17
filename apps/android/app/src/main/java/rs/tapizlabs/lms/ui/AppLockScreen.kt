@@ -178,6 +178,7 @@ fun AppLockScreen(vm: AppLockViewModel = hiltViewModel()) {
             } else {
                 PinPad(
                     pinInput = state.pinInput,
+                    pinLength = state.pinLength,
                     onDigit = vm::onPinDigit,
                     onBackspace = vm::onPinBackspace,
                     onSubmit = vm::submitPin,
@@ -200,6 +201,7 @@ fun AppLockScreen(vm: AppLockViewModel = hiltViewModel()) {
 @Composable
 private fun PinPad(
     pinInput: String,
+    pinLength: Int,
     onDigit: (Char) -> Unit,
     onBackspace: () -> Unit,
     onSubmit: () -> Unit,
@@ -212,7 +214,7 @@ private fun PinPad(
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                repeat(6) { i ->
+                repeat(pinLength) { i ->
                     val filled = i < pinInput.length
                     Box(
                         modifier = Modifier
@@ -239,7 +241,7 @@ private fun PinPad(
             GlassButton(
                 strings.appLockUnlockAction,
                 onClick = onSubmit,
-                enabled = pinInput.length >= 4,
+                enabled = pinInput.length >= pinLength,
                 icon = Icons.Outlined.Lock,
             )
         }

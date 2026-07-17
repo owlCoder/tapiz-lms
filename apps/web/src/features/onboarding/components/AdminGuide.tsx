@@ -25,7 +25,7 @@ export function AdminGuide({ open, onClose }: Props) {
             <div className="text-[11px] font-semibold text-primary-300 mb-0.5">{t("adminGuide.badge")}</div>
             <div className="font-display font-bold text-sm text-txt-1">{t("adminGuide.title")}</div>
           </div>
-          <button onClick={onClose} className="text-txt-4 hover:text-txt-1 bg-none border-none cursor-pointer p-1">
+          <button onClick={onClose} className="text-txt-4 hover:text-txt-1 bg-none border-none cursor-pointer p-1 transition-colors">
             <X size={18} />
           </button>
         </div>

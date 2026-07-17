@@ -10,6 +10,7 @@ import { useAuthTarget } from "../../hooks/useAuthTarget";
 import { useMegaMenu } from "../../hooks/useMegaMenu";
 import { MegaMenu, type MegaMenuVariant } from "./MegaMenu";
 import { NavThemeToggle } from "./NavThemeToggle";
+import { NavAccessibilityToggle } from "./NavAccessibilityToggle";
 import { MobileNavDrawer } from "./MobileNavDrawer";
 
 type DropdownItem = { id: string; label: string; variant: MegaMenuVariant };
@@ -78,6 +79,7 @@ export function Navbar() {
 
         <div className="lp-nav-actions">
           <LanguageSwitcher variant="full" />
+          <NavAccessibilityToggle label={t("navbar.toggleAccessibility")} />
           <NavThemeToggle label={t("navbar.toggleTheme")} />
           <div className="lp-nav-desktop-actions">
             {!isAuthenticated && (

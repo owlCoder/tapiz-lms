@@ -3,5 +3,4 @@ export { Badge, ValuePill } from "./DiffBadge";
 export { TabularDiffView } from "./TabularDiffView";
 export { VersionDiffModal } from "./VersionDiffPanel";
 export { VersionMobileCards } from "./VersionMobileCards";
-export { VersionPagination } from "./VersionPagination";
 export { VersionTable } from "./VersionTable";

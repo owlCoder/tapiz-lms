@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
@@ -55,7 +54,6 @@ import rs.tapizlabs.lms.ui.i18n.LANGUAGE_SELECTION_ENABLED
 import rs.tapizlabs.lms.ui.i18n.LanguageViewModel
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.settings.AppLockSettingsViewModel
-import rs.tapizlabs.lms.ui.settings.PinSetupSheet
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.ThemeViewModel
 
@@ -70,9 +68,9 @@ fun AssistantSettingsScreen(
     onOpenAbout: () -> Unit,
     onScanLogin: () -> Unit,
     onOpenLicense: () -> Unit,
+    appLockVm: AppLockSettingsViewModel,
     themeVm: ThemeViewModel = hiltViewModel(),
     languageVm: LanguageViewModel = hiltViewModel(),
-    appLockVm: AppLockSettingsViewModel = hiltViewModel(),
 ) {
     val theme by themeVm.theme.collectAsStateWithLifecycle()
     val skin by themeVm.skin.collectAsStateWithLifecycle()
@@ -89,7 +87,6 @@ fun AssistantSettingsScreen(
 
     LaunchedEffect(appLockState.message) { appLockState.message?.let { toast.success(it); appLockVm.consumeMessage() } }
 
-    Box(Modifier.fillMaxSize()) {
     GradientBackground {
     LazyColumn(
         modifier = Modifier.fillMaxSize().statusBarsPadding(),
@@ -150,7 +147,7 @@ fun AssistantSettingsScreen(
                         Switch(checked = appLockState.enabled, onCheckedChange = appLockVm::setEnabled, colors = tapizSwitchColors())
                     }
 
-                    if (appLockState.enabled && biometricHardwareAvailable) {
+                    if (appLockState.enabled && appLockState.hasPinSet && biometricHardwareAvailable) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
                                 Text(
@@ -186,15 +183,5 @@ fun AssistantSettingsScreen(
         item { SectionHeader(strings.sectionMore, Icons.Outlined.Info) }
         item { SettingsNavRow(Icons.Outlined.Info, strings.aboutAppTitle, strings.aboutAppSubtitle, onOpenAbout) }
     }
-    }
-
-        PinSetupSheet(
-            visible = appLockState.showPinSheet,
-            state = appLockState,
-            onDismiss = appLockVm::closePinSheet,
-            onNewPinChange = appLockVm::setNewPin,
-            onConfirmPinChange = appLockVm::setConfirmPin,
-            onSave = appLockVm::savePin,
-        )
     }
 }

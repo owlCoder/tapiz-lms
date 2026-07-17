@@ -9,4 +9,4 @@ export { NewSheetModal, TransferWizard, CopyColumnsDialog } from "./modals";
 export { SheetActionBar, Cell, ColHeader, SheetContent, SheetFilterPanel, ImportStudentsConfirmPanel, SheetList, SheetLockedBanner, SheetModalsRenderer } from "./sheet";
 export type { SheetContentProps } from "./sheet";
 export { SheetGrid, SheetGridFooter, SheetTableHeader, SheetToolbar, SheetVirtualRows, SortIcon } from "./sheetgrid";
-export { Badge, ValuePill, TabularDiffView, VersionDiffModal, VersionMobileCards, VersionPagination, VersionTable } from "./versioning";
+export { Badge, ValuePill, TabularDiffView, VersionDiffModal, VersionMobileCards, VersionTable } from "./versioning";

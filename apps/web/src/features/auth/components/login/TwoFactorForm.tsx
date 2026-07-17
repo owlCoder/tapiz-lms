@@ -152,13 +152,13 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
       <div className="mt-6 text-xs text-center text-txt-3 leading-relaxed">
         {method === "totp" ? (
           <p>{t("login.twoFactor.noAppAccess")}{" "}
-            <button onClick={() => { setMode("recovery"); onErrorClear(); }} className="text-primary-300 hover:underline font-medium">
+            <button onClick={() => { setMode("recovery"); onErrorClear(); }} className="text-primary-300 hover:underline font-medium transition-colors">
               {t("login.twoFactor.useRecovery")}
             </button>
           </p>
         ) : (
           <p>{t("login.twoFactor.codeNotArrived")}{" "}
-            <button onClick={onBack} className="text-primary-300 hover:underline font-medium">{t("login.twoFactor.resend")}</button>{" "}
+            <button onClick={onBack} className="text-primary-300 hover:underline font-medium transition-colors">{t("login.twoFactor.resend")}</button>{" "}
             {t("login.twoFactor.contactAdmin")}
           </p>
         )}

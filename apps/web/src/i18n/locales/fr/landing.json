@@ -9,7 +9,8 @@
     "login": "Se connecter",
     "dashboard": "Tableau de bord →",
     "closeMenu": "Fermer le menu",
-    "toggleTheme": "Changer de thème"
+    "toggleTheme": "Changer de thème",
+    "toggleAccessibility": "Options d'accessibilité"
   },
   "hero": {
     "badge": "Un écosystème, huit produits",

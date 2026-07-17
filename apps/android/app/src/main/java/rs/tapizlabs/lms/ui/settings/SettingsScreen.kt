@@ -2,7 +2,6 @@ package rs.tapizlabs.lms.ui.settings
 
 import androidx.biometric.BiometricManager
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -59,9 +58,9 @@ import rs.tapizlabs.lms.ui.theme.ThemeViewModel
 fun SettingsScreen(
     onOpenAbout: () -> Unit,
     onScanLogin: () -> Unit,
+    appLockVm: AppLockSettingsViewModel,
     themeVm: ThemeViewModel = hiltViewModel(),
     languageVm: LanguageViewModel = hiltViewModel(),
-    appLockVm: AppLockSettingsViewModel = hiltViewModel(),
 ) {
     val theme by themeVm.theme.collectAsStateWithLifecycle()
     val skin by themeVm.skin.collectAsStateWithLifecycle()
@@ -77,8 +76,7 @@ fun SettingsScreen(
 
     LaunchedEffect(appLockState.message) { appLockState.message?.let { toast.success(it); appLockVm.consumeMessage() } }
 
-    Box(Modifier.fillMaxSize()) {
-        GradientBackground {
+    GradientBackground {
             LazyColumn(
                 modifier = Modifier.fillMaxSize().statusBarsPadding(),
                 contentPadding = PaddingValues(
@@ -137,7 +135,7 @@ fun SettingsScreen(
                                 Switch(checked = appLockState.enabled, onCheckedChange = appLockVm::setEnabled, colors = tapizSwitchColors())
                             }
 
-                            if (appLockState.enabled && biometricHardwareAvailable) {
+                            if (appLockState.enabled && appLockState.hasPinSet && biometricHardwareAvailable) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Column(Modifier.weight(1f)) {
                                         Text(
@@ -180,16 +178,6 @@ fun SettingsScreen(
                     )
                 }
             }
-        }
-
-        PinSetupSheet(
-            visible = appLockState.showPinSheet,
-            state = appLockState,
-            onDismiss = appLockVm::closePinSheet,
-            onNewPinChange = appLockVm::setNewPin,
-            onConfirmPinChange = appLockVm::setConfirmPin,
-            onSave = appLockVm::savePin,
-        )
     }
 }
 

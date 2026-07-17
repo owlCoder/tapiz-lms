@@ -20,6 +20,7 @@ data class AppLockUiState(
     val lockEnabled: Boolean = false,
     val biometricEnabled: Boolean = false,
     val hasPinSet: Boolean = false,
+    val pinLength: Int = 6,
     val isUnlockedThisSession: Boolean = false,
     val pinInput: String = "",
     val error: String? = null,
@@ -36,24 +37,27 @@ class AppLockViewModel @Inject constructor(
     private val appLockStore: AppLockStore,
 ) : ViewModel() {
 
-    private val config: StateFlow<Triple<Boolean, Boolean, Boolean>> = combine(
+    private data class Config(val enabled: Boolean, val biometric: Boolean, val hasPin: Boolean, val pinLength: Int)
+
+    private val config: StateFlow<Config> = combine(
         appLockStore.enabled,
         appLockStore.biometricEnabled,
         appLockStore.hasPinSet,
-    ) { enabled, biometric, hasPin -> Triple(enabled, biometric, hasPin) }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, Triple(false, false, false))
+        appLockStore.pinLength,
+    ) { enabled, biometric, hasPin, pinLength -> Config(enabled, biometric, hasPin, pinLength) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, Config(false, false, false, 6))
 
     private val _unlocked = MutableStateFlow(false)
     private val _pinInput = MutableStateFlow("")
     private val _error = MutableStateFlow<String?>(null)
 
     val state: StateFlow<AppLockUiState> = combine(config, _unlocked, _pinInput, _error) { cfg, unlocked, pin, error ->
-        val (enabled, biometric, hasPin) = cfg
         AppLockUiState(
             configLoading = false,
-            lockEnabled = enabled,
-            biometricEnabled = biometric,
-            hasPinSet = hasPin,
+            lockEnabled = cfg.enabled,
+            biometricEnabled = cfg.biometric,
+            hasPinSet = cfg.hasPin,
+            pinLength = cfg.pinLength,
             isUnlockedThisSession = unlocked,
             pinInput = pin,
             error = error,
@@ -62,8 +66,10 @@ class AppLockViewModel @Inject constructor(
 
     fun onPinDigit(digit: Char) {
         if (!digit.isDigit()) return
-        _pinInput.update { if (it.length >= 6) it else it + digit }
+        val maxLength = config.value.pinLength
+        _pinInput.update { if (it.length >= maxLength) it else it + digit }
         _error.value = null
+        if (_pinInput.value.length == maxLength) submitPin()
     }
 
     fun onPinBackspace() {

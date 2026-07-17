@@ -9,8 +9,8 @@ import { sheetVersionService } from "@tapizlabs/sdk/score-sheets";
 import { SkeletonVersionList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { VersionMobileCards } from "./versioning/VersionMobileCards";
 import { VersionTable } from "./versioning/VersionTable";
-import { VersionPagination } from "./versioning/VersionPagination";
 import { VersionDiffModal } from "./versioning/VersionDiffPanel";
+import { Pagination } from "../../../shared/components/shared/Pagination";
 
 function formatDate(iso: string) {
   const d = new Date(iso);
@@ -143,7 +143,7 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
               </p>
               <button
                 onClick={() => setCompareBase(null)}
-                className="text-[10px] text-violet-500 hover:text-violet-700 font-medium whitespace-nowrap"
+                className="text-[10px] text-violet-500 hover:text-violet-700 font-medium whitespace-nowrap transition-colors"
               >
                 {tc("common.cancel")}
               </button>
@@ -184,14 +184,15 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
                   onSelectCompareBase={versions.length > 1 ? handleSelectCompareBase : undefined}
                   compareLoading={compareLoading}
                 />
-                <VersionPagination
-                  page={page}
-                  totalPages={totalPages}
-                  totalCount={versions.length}
-                  pageSize={PAGE_SIZE}
-                  onPrev={() => setPage(p => p - 1)}
-                  onNext={() => setPage(p => p + 1)}
-                />
+                {totalPages > 1 && (
+                  <Pagination
+                    page={page}
+                    totalPages={totalPages}
+                    onChange={setPage}
+                    totalItems={versions.length}
+                    pageSize={PAGE_SIZE}
+                  />
+                )}
               </>
             )}
           </div>

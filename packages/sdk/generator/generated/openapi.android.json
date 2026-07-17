@@ -42813,6 +42813,12 @@
       "basicAuth": {
         "type": "http",
         "scheme": "basic"
+      },
+      "apiKeyAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "API key",
+        "description": "Machine-to-machine API key (tp_live_...)"
       }
     },
     "schemas": {}

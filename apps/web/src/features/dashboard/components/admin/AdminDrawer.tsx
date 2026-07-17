@@ -66,7 +66,7 @@ function DrawerSystemStatus() {
               {isError || !health ? t("adminDrawer.serverUnavailable") : ok ? t("adminDrawer.allSystemsOk") : t("adminDrawer.issuesPresent")}
             </span>
             {(isError || !health) && (
-              <button onClick={refetch} className="ml-auto text-[11px] text-primary-300 hover:underline">{t("adminDrawer.retry")}</button>
+              <button onClick={refetch} className="ml-auto text-[11px] text-primary-300 hover:underline transition-colors">{t("adminDrawer.retry")}</button>
             )}
           </div>
 

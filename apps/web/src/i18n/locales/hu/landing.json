@@ -9,7 +9,8 @@
     "login": "Bejelentkezés",
     "dashboard": "Irányítópult →",
     "closeMenu": "Menü bezárása",
-    "toggleTheme": "Téma váltása"
+    "toggleTheme": "Téma váltása",
+    "toggleAccessibility": "Akadálymentesítési beállítások"
   },
   "hero": {
     "badge": "Egy ökoszisztéma, nyolc termék",

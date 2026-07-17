@@ -206,9 +206,9 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
           <div className="flex items-center justify-between">
             <p className="text-xs font-medium text-txt-2">{t("transfer.studentsLabel")} ({selectedIds.size}/{studentRows.length})</p>
             <div className="flex gap-2">
-              <button onClick={selectAll}   className="text-xs text-primary-300 hover:underline">{t("transfer.selectAll")}</button>
+              <button onClick={selectAll}   className="text-xs text-primary-300 hover:underline transition-colors">{t("transfer.selectAll")}</button>
               <span className="text-txt-3">·</span>
-              <button onClick={deselectAll} className="text-xs text-txt-2 hover:underline">{t("transfer.deselectAll")}</button>
+              <button onClick={deselectAll} className="text-xs text-txt-2 hover:underline transition-colors">{t("transfer.deselectAll")}</button>
             </div>
           </div>
 
@@ -218,7 +218,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
             ) : studentRows.map(r => (
               <label
                 key={r.studentId}
-                className="flex items-center gap-3 px-2 py-1.5 rounded-lg hover:bg-ink-100 cursor-pointer select-none"
+                className="flex items-center gap-3 px-2 py-1.5 rounded-lg hover:bg-ink-100 cursor-pointer select-none transition-colors"
               >
                 <input
                   type="checkbox"

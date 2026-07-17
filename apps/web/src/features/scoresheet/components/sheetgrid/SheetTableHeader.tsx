@@ -1,4 +1,5 @@
 // Sticky header row of the score sheet grid with sort and drag handles.
+import { useTranslation } from "react-i18next";
 import { Column } from "../../../../shared/models/Column";
 import { ColHeader } from "../sheet/SheetColumnHeader";
 import { SortIcon } from "./SortIcon";
@@ -15,6 +16,7 @@ interface SheetTableHeaderProps {
   onDragStart: (id: number) => void;
   onDragOver: (e: React.DragEvent, id: number) => void;
   onDrop: (id: number) => void;
+  deleteEnabled: boolean;
 }
 
 export function SheetTableHeader({
@@ -29,7 +31,9 @@ export function SheetTableHeader({
   onDragStart,
   onDragOver,
   onDrop,
+  deleteEnabled,
 }: SheetTableHeaderProps) {
+  const { t } = useTranslation("scoresheet");
   const handleStudentSort = () => onSort("studentName");
   const handleIndexSort = () => onSort("indexNumber");
 
@@ -76,13 +80,15 @@ export function SheetTableHeader({
             isSorted={sortConfig.colId === col.id}
             sortDir={sortConfig.colId === col.id ? sortConfig.dir : null}
             onSort={() => onSort(col.id)}
+            deleteEnabled={deleteEnabled}
           />
         ))}
 
-        {}
-        <th className="select-none border-b border-r border-border bg-ink-100 px-3 py-2 text-center text-xs font-medium text-txt-1 whitespace-nowrap">
-          Brisanje
-        </th>
+        {deleteEnabled && (
+          <th className="select-none border-b border-r border-border bg-ink-100 px-3 py-2 text-center text-xs font-medium text-txt-1 whitespace-nowrap">
+            {t("grid.deleteColHeader")}
+          </th>
+        )}
       </tr>
     </thead>
   );
