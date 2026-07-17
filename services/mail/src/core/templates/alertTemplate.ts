@@ -1,4 +1,4 @@
-import { HEX } from "../colors";
+import { emailBaseStyles, emailFooter } from "../emailLayout";
 
 export function alertTemplate(params: {
   appName: string;
@@ -16,83 +16,28 @@ export function alertTemplate(params: {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${trigger} · ${projectName} · ${appName}</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'IBM Plex Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: #0c0f16;
-      margin: 0;
-      padding: 32px 20px;
-      line-height: 1.5;
-      color: #f1f4f9;
-    }
-    .container {
-      max-width: 560px;
-      margin: 0 auto;
-      background: #11151e;
-      border: 1px solid #1d2330;
-      overflow: hidden;
-    }
-    .header {
-      background: ${HEX.primary900};
-      padding: 28px;
-      text-align: center;
-      border-bottom: 2px solid #d97706;
-    }
-    .header h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.3px; color: #f1f4f9; }
-    .header h2 span { color: #fbbf24; }
+    ${emailBaseStyles()}
+
+    .header { border-bottom: 1px solid var(--border); }
+    .header h2 span { color: var(--signal); }
     .badge {
-      display: inline-block;
-      background: rgba(217, 119, 6, 0.15);
-      border: 1px solid rgba(217, 119, 6, 0.3);
-      padding: 3px 12px;
-      font-size: 10px;
-      font-weight: 700;
-      color: #fbbf24;
-      margin-top: 10px;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
+      background: var(--signal-soft);
+      border-color: color-mix(in srgb, var(--signal) 30%, transparent);
+      color: var(--signal);
     }
-    .content { padding: 32px 28px 28px; }
-    .instruction {
-      color: #aab3c2;
-      font-size: 14px;
-      margin-bottom: 20px;
-      border-left: 2px solid #d97706;
-      padding-left: 14px;
-    }
+    .instruction { border-left-color: var(--signal); }
     .title {
       font-size: 15px;
       font-weight: 600;
-      color: #f1f4f9;
-      background: #0c0f16;
-      border: 1px solid #1d2330;
+      color: var(--text-primary);
+      background: var(--bg-surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 14px 16px;
       margin-bottom: 20px;
       word-break: break-word;
     }
-    .btn-wrapper { text-align: center; margin: 24px 0; }
-    .btn {
-      display: inline-block;
-      background: ${HEX.primary};
-      color: #000000 !important;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 13px 28px;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-    }
-    .footer {
-      text-align: center;
-      padding: 0 28px 28px;
-      font-size: 11px;
-      color: #444c5c;
-      border-top: 1px solid #1d2330;
-      margin-top: 8px;
-      background: #0c0f16;
-    }
-    .footer p { margin: 8px 0; }
-    hr { margin: 14px 0 10px; border: none; height: 1px; background: #1d2330; }
+    .btn { background: var(--signal); }
   </style>
 </head>
 <body>
@@ -107,17 +52,13 @@ export function alertTemplate(params: {
       </div>
       <div class="title">
         ${issueTitle}
-        ${timesSeen ? `<br /><span style="color:#6b7686;font-weight:400;font-size:12px;">Viđeno ${timesSeen}×</span>` : ""}
+        ${timesSeen ? `<br /><span style="color:var(--text-muted);font-weight:400;font-size:12px;">Viđeno ${timesSeen}×</span>` : ""}
       </div>
       <div class="btn-wrapper">
         <a href="${issueUrl}" class="btn">Otvori u Sentinel-u</a>
       </div>
     </div>
-    <div class="footer">
-      <p>Automatski generisana poruka · Molimo Vas da ne odgovarate na ovaj e‑mail</p>
-      <hr />
-      <p>© ${new Date().getFullYear()} ${appName} — Sva prava zadržana.</p>
-    </div>
+    ${emailFooter(appName)}
   </div>
 </body>
 </html>`;

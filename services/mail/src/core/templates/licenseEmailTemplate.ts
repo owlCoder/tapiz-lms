@@ -1,4 +1,4 @@
-import { HEX } from "../colors";
+import { emailBaseStyles, emailFooter } from "../emailLayout";
 
 function licensePlanLabel(plan: "starter" | "pro" | "institution"): string {
   if (plan === "institution") return "Institution";
@@ -36,65 +36,12 @@ export function licenseKeyTemplate(
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Licencni ključ · ${appName}</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'IBM Plex Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: #0c0f16;
-      margin: 0;
-      padding: 32px 20px;
-      line-height: 1.5;
-      color: #f1f4f9;
-    }
-    .container {
-      max-width: 560px;
-      margin: 0 auto;
-      background: #11151e;
-      border: 1px solid #1d2330;
-      overflow: hidden;
-    }
-    .header {
-      background: ${HEX.primary900};
-      padding: 28px;
-      text-align: center;
-      border-bottom: 2px solid ${HEX.primary};
-    }
-    .header h2 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.3px;
-      color: #f1f4f9;
-    }
-    .header h2 span { color: ${HEX.primary200}; }
-    .badge {
-      display: inline-block;
-      background: rgba(30, 66, 113, 0.15);
-      border: 1px solid rgba(30, 66, 113, 0.3);
-      padding: 3px 12px;
-      font-size: 11px;
-      font-weight: 600;
-      color: ${HEX.primary200};
-      margin-top: 10px;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-    .content { padding: 32px 28px 28px; }
-    .greeting {
-      font-size: 15px;
-      font-weight: 500;
-      color: #f1f4f9;
-      margin-bottom: 8px;
-    }
-    .instruction {
-      color: #aab3c2;
-      font-size: 14px;
-      margin-bottom: 24px;
-      border-left: 2px solid ${HEX.primary};
-      padding-left: 14px;
-    }
+    ${emailBaseStyles()}
+
     .license-card {
-      background: #0c0f16;
-      border: 1px solid #1d2330;
+      background: var(--bg-surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 18px 20px 20px;
       text-align: center;
       margin: 20px 0 24px;
@@ -102,76 +49,48 @@ export function licenseKeyTemplate(
     .license-label {
       font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 0.08em;
       font-weight: 700;
-      color: ${HEX.primary};
+      color: var(--primary);
       display: inline-block;
       padding: 4px 10px;
-      background: rgba(30, 66, 113, 0.1);
-      border: 1px solid rgba(30, 66, 113, 0.2);
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-soft-border);
     }
     .license-key {
-      font-family: 'IBM Plex Mono', 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
       font-size: 24px;
       font-weight: 700;
       letter-spacing: 2px;
-      color: ${HEX.primary200};
+      color: var(--primary);
       padding: 18px 4px 10px;
       word-break: break-word;
       text-align: center;
     }
     .meta {
-      background: rgba(30, 66, 113, 0.06);
-      border: 1px solid rgba(30, 66, 113, 0.18);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-soft-border);
+      border-radius: 12px;
       padding: 12px 16px;
       margin: 20px 0;
       font-size: 13px;
-      color: #aab3c2;
+      color: var(--text-secondary);
     }
     .meta div { margin: 4px 0; }
-    .meta strong { color: ${HEX.primary200}; font-weight: 600; }
-    .cta {
-      text-align: center;
-      margin: 24px 0 10px;
-    }
+    .meta strong { color: var(--primary); font-weight: 600; }
+    .cta { text-align: center; margin: 24px 0 10px; }
     .cta span {
       display: inline-block;
-      background: ${HEX.primary};
-      color: #ffffff;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: 8px;
       padding: 11px 20px;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-    .warning {
-      background: rgba(217, 119, 6, 0.08);
-      border-left: 3px solid #d97706;
-      padding: 12px 16px;
-      margin: 28px 0 16px;
-      font-size: 13px;
-      color: #fbbf24;
-    }
-    .footer {
-      text-align: center;
-      padding: 0 28px 28px;
-      font-size: 11px;
-      color: #444c5c;
-      border-top: 1px solid #1d2330;
-      margin-top: 8px;
-      background: #0c0f16;
-    }
-    .footer p { margin: 8px 0; }
-    hr {
-      margin: 14px 0 10px;
-      border: none;
-      height: 1px;
-      background: #1d2330;
     }
     @media (max-width: 520px) {
-      body { padding: 12px; }
-      .content { padding: 24px 16px; }
       .license-key { font-size: 18px; letter-spacing: 1px; }
-      .header h2 { font-size: 18px; }
     }
   </style>
 </head>
@@ -203,11 +122,7 @@ export function licenseKeyTemplate(
         Čuvajte ovaj ključ bezbedno. Ključ se vezuje za instituciju prilikom aktivacije i može biti opozvan od strane administratora.
       </div>
     </div>
-    <div class="footer">
-      <p>Automatski generisana poruka · Molimo Vas da ne odgovarate na ovaj e‑mail</p>
-      <hr />
-      <p>© ${new Date().getFullYear()} ${appName} — Sva prava zadržana.</p>
-    </div>
+    ${emailFooter(appName)}
   </div>
 </body>
 </html>`;
