@@ -90,12 +90,19 @@ export function EcosystemLogoMark({
    * the crossing-gap effect shows as a solid unmasked bar. Defaults to the
    * app's main surface token; pass e.g. `--lp-bg` on the landing page, which
    * uses its own scoped background variable instead.
+   *
+   * Note: both "glyph" and "mono" render the ink bar via `currentColor` (only
+   * "solid" uses the fixed dark ink) so a "glyph" consumer stays theme-aware
+   * by setting `color` on the element/ancestor — e.g. the landing hero glyphs
+   * set `color: var(--lp-hero-glyph-ink)` on `.lp-hero-glyph`, which flips
+   * light/dark independently of `--lp-text`. The per-product accent thread is
+   * unaffected and keeps its real brand color for both "glyph" and "solid".
    */
   haloVar?: string;
   className?: string;
 }) {
   const glyph = GLYPHS[variant];
-  const ink = tone === "mono" ? "currentColor" : INK;
+  const ink = tone !== "solid" ? "currentColor" : INK;
   const accent = tone === "mono" ? "currentColor" : glyph.accent;
   const halo = tone === "solid" ? TILE_BG : tone === "mono" ? "none" : `var(${haloVar})`;
 

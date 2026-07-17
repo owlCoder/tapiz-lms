@@ -165,15 +165,15 @@
     "learnMore": "Tudjon meg többet",
     "account": {
       "title": "Egy fiók",
-      "body": "Jelentkezzen be egyszer a Tapiz Identity-vel, és minden termék azonnal felismeri."
+      "body": "Jelentkezzen be egyszer a Tapiz Identity-vel, és minden termék azonnal felismeri. Nincs szükség új jelszavakra vagy termékenkénti fiókokra."
     },
     "billing": {
       "title": "Megosztott jogosultságok",
-      "body": "A csomagja és funkciói végigkísérik az egész ökoszisztémán."
+      "body": "A csomagja és funkciói végigkísérik az egész ökoszisztémán. Frissítsen egyszer, és minden alkalmazás azonnal tudja."
     },
     "security": {
       "title": "Biztonság first",
-      "body": "2FA, auditnaplók és titkosított munkamenetek védik minden használt terméket."
+      "body": "2FA, auditnaplók és titkosított munkamenetek védik minden használt terméket. Minden egyetem és kar csak a saját adatait látja, másokét soha."
     },
     "sync": {
       "title": "Soha nem egyetlen hibapont",
@@ -265,7 +265,8 @@
       "register": "Regisztráció",
       "forgotPassword": "Elfelejtett jelszó",
       "statusPage": "Rendszerállapot",
-      "changelog": "Változásnapló"
+      "changelog": "Változásnapló",
+      "forFaculties": "Karoknak és egyetemeknek"
     },
     "privacy": "Adatvédelmi irányelvek",
     "terms": "Felhasználási feltételek",

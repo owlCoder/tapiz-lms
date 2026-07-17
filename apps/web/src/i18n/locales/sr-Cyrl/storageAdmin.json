@@ -48,7 +48,7 @@
     },
     "columns": {
       "scope": "Scope",
-      "extensions": "Дозвољене ексtензије",
+      "extensions": "Дозвољене екстензије",
       "setBy": "Поставио"
     },
     "editGlobalTitle": "Измени глобалну полису",

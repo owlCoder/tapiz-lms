@@ -165,15 +165,15 @@
     "learnMore": "En savoir plus",
     "account": {
       "title": "Un seul compte",
-      "body": "Connectez-vous une fois avec Tapiz Identity et chaque produit vous reconnaît instantanément."
+      "body": "Connectez-vous une fois avec Tapiz Identity et chaque produit vous reconnaît instantanément. Aucun nouveau mot de passe ni compte séparé par produit."
     },
     "billing": {
       "title": "Droits partagés",
-      "body": "Votre plan et vos fonctionnalités vous suivent dans tout l'écosystème."
+      "body": "Votre plan et vos fonctionnalités vous suivent dans tout l'écosystème. Mettez à niveau une fois, chaque application le sait immédiatement."
     },
     "security": {
       "title": "Sécurité avant tout",
-      "body": "2FA, journaux d'audit et sessions chiffrées protègent chaque produit que vous utilisez."
+      "body": "2FA, journaux d'audit et sessions chiffrées protègent chaque produit que vous utilisez. Chaque université et faculté ne voit que ses propres données, jamais celles des autres."
     },
     "sync": {
       "title": "Jamais un point unique de défaillance",
@@ -265,7 +265,8 @@
       "register": "S'inscrire",
       "forgotPassword": "Mot de passe oublié",
       "statusPage": "État du système",
-      "changelog": "Journal des modifications"
+      "changelog": "Journal des modifications",
+      "forFaculties": "Pour facultés et universités"
     },
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d'utilisation",

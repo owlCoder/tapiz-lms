@@ -47,6 +47,7 @@ export const PublicFormPage = lazyWithNs(() => import("../../pages/public/Public
 export const PublicFormResultsPage = lazyWithNs(() => import("../../pages/public/PublicFormResultsPage"), ["forms"]);
 export const PublicMaterialPage = lazyWithNs(() => import("../../pages/public/PublicMaterialPage"), ["common"]);
 export const LandingPage = lazyWithNs(() => import("../../pages/public/LandingPage"), ["landing"]);
+export const IntegrationPage = lazyWithNs(() => import("../../pages/public/IntegrationPage"), ["integration", "landing"]);
 export const PrivacyPolicyPage = lazyWithNs(() => import("../../pages/public/PrivacyPolicyPage"), ["landing"]);
 export const TermsOfServicePage = lazyWithNs(() => import("../../pages/public/TermsOfServicePage"), ["landing"]);
 export const StatusPage = lazyWithNs(() => import("../../pages/public/StatusPage"), ["misc"]);

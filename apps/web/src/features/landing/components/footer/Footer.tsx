@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { CreditCard, ExternalLink, FileText, HelpCircle, History, Layers, Lock, Mail, Server, Shield, UserCheck } from "@tapizlabs/ui";
+import { CreditCard, ExternalLink, FileText, HelpCircle, History, Layers, Lock, Mail, Server, Shield, University, UserCheck } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useEcosystemProducts } from "../../hooks/useEcosystemProducts";
 import { Brand } from "../primitives/Brand";
@@ -39,6 +39,7 @@ export function Footer() {
           <FooterLink href="#ecosystem" icon={<ExternalLink size={16} />}>{t("footer.links.ecosystem")}</FooterLink>
           <FooterLink href="#pricing" icon={<CreditCard size={16} />}>{t("footer.links.pricing")}</FooterLink>
           <FooterLink href="#faq" icon={<HelpCircle size={16} />}>{t("footer.links.faq")}</FooterLink>
+          <FooterLink href="/integration" icon={<University size={16} />}>{t("footer.links.forFaculties")}</FooterLink>
         </nav>
         <nav aria-label={t("footer.aria.ecosystemLinks")}>
           <strong>{t("footer.columns.ecosystem")}</strong>

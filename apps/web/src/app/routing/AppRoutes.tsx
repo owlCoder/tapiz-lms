@@ -41,6 +41,7 @@ import {
   GradesPage,
   KnowledgePage,
   DocumentsPage,
+  IntegrationPage,
   LandingPage,
   PrivacyPolicyPage,
   TermsOfServicePage,
@@ -92,6 +93,7 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Suspense fallback={null}><LandingPage /></Suspense>} />
+      <Route path="/integration" element={<Suspense fallback={null}><IntegrationPage /></Suspense>} />
       <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
       <Route path="/terms-of-service" element={<TermsOfServicePage />} />
       <Route path="/home" element={<HomeRedirect />} />

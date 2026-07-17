@@ -19,7 +19,7 @@ Visual language for the public ecosystem landing page. Lives in
 | Ink scale (dark fills) | `--lp-ink` (`#171321`), `--lp-ink-2` (`#1f1c2e`, dark cards), `--lp-ink-3` (`#312e3f`, dark-card hover) |
 | Accents | `--lp-orange` (`#fc6d26`, icon/number accent), `--lp-orange-deep` (`#e24329`), `--lp-purple` (`#7759c2`, link hover), `--lp-purple-soft` (`#a989f5`) |
 | Pastel tints | `--lp-tint-1` (`#f6f3fe`), `--lp-tint-2` (`#eee7fd`), `--lp-pink` (`#ffd4d8`) — CTA band + stack-card visuals |
-| Surfaces | `--lp-bg` (white / `--color-ink-000` in dark), `--lp-surface`, `--lp-surface-hi` (`#f2f1f5`), `--lp-hero-base` (`#ebeaec`) |
+| Surfaces | `--lp-bg` (white / `--color-ink-000` in dark), `--lp-surface`, `--lp-surface-hi` (`#f2f1f5`), `--lp-hero-base` (`#f3f1f6` light / `--lp-ink-2` dark — hero mesh backdrop also layers `--lp-orange`/`--lp-purple` radial tints on top via `background-image`, see `--lp-hero-glyph-halo`/`--lp-hero-glyph-ink`) |
 | Text | `--lp-text` (= ink), `--lp-muted` (`#74717a`), `--lp-muted-2`; on dark fills: `--lp-on-dark`, `--lp-on-dark-muted` (`#d1d0d3`) |
 | Borders | `--lp-border` (`#e8e7eb`), `--lp-border-hi` (`#d1d0d3`) |
 | Fonts | `--font-display` / `--font-body` — unchanged from the rest of Tapiz (stand-in for the reference's proprietary sans) |

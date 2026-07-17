@@ -165,15 +165,15 @@
     "learnMore": "Learn more",
     "account": {
       "title": "One Account",
-      "body": "Sign in once with Tapiz Identity and every product recognizes you instantly."
+      "body": "Sign in once with Tapiz Identity and every product recognizes you instantly. No new passwords or per-product accounts."
     },
     "billing": {
       "title": "Shared Entitlements",
-      "body": "Your plan and features travel with you across the whole ecosystem."
+      "body": "Your plan and features travel with you across the whole ecosystem. Upgrade once and every app knows instantly."
     },
     "security": {
       "title": "Security First",
-      "body": "2FA, audit logs and encrypted sessions protect every product you use."
+      "body": "2FA, audit logs and encrypted sessions protect every product you use. Each university and faculty sees only its own data, never anyone else's."
     },
     "sync": {
       "title": "Never a Single Point of Failure",
@@ -265,7 +265,8 @@
       "register": "Sign up",
       "forgotPassword": "Forgot password",
       "statusPage": "System status",
-      "changelog": "Changelog"
+      "changelog": "Changelog",
+      "forFaculties": "For faculties & universities"
     },
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",

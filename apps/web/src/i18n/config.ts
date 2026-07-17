@@ -24,6 +24,7 @@ export type Namespace =
   | 'documents'
   | 'mail'
   | 'storageAdmin'
+  | 'integration'
 
 type NsLoaders = Record<Namespace, () => Promise<unknown>>
 
@@ -50,6 +51,7 @@ const loaders: Record<Lang, NsLoaders> = {
     documents:     () => import('./locales/sr/documents.json'),
     mail:          () => import('./locales/sr/mail.json'),
     storageAdmin:  () => import('./locales/sr/storageAdmin.json'),
+    integration:   () => import('./locales/sr/integration.json'),
   },
   'sr-Cyrl': {
     common:        () => import('./locales/sr-Cyrl/common.json'),
@@ -73,6 +75,7 @@ const loaders: Record<Lang, NsLoaders> = {
     documents:     () => import('./locales/sr-Cyrl/documents.json'),
     mail:          () => import('./locales/sr-Cyrl/mail.json'),
     storageAdmin:  () => import('./locales/sr-Cyrl/storageAdmin.json'),
+    integration:   () => import('./locales/sr-Cyrl/integration.json'),
   },
   en: {
     common:        () => import('./locales/en/common.json'),
@@ -96,6 +99,7 @@ const loaders: Record<Lang, NsLoaders> = {
     documents:     () => import('./locales/en/documents.json'),
     mail:          () => import('./locales/en/mail.json'),
     storageAdmin:  () => import('./locales/en/storageAdmin.json'),
+    integration:   () => import('./locales/en/integration.json'),
   },
   hu: {
   common:        () => import('./locales/hu/common.json'),
@@ -119,6 +123,7 @@ const loaders: Record<Lang, NsLoaders> = {
   documents:     () => import('./locales/hu/documents.json'),
   mail:          () => import('./locales/hu/mail.json'),
   storageAdmin:  () => import('./locales/hu/storageAdmin.json'),
+  integration:   () => import('./locales/hu/integration.json'),
 },
 fr: {
   common:        () => import('./locales/fr/common.json'),
@@ -142,6 +147,7 @@ fr: {
   documents:     () => import('./locales/fr/documents.json'),
   mail:          () => import('./locales/fr/mail.json'),
   storageAdmin:  () => import('./locales/fr/storageAdmin.json'),
+  integration:   () => import('./locales/fr/integration.json'),
 },
 }
 

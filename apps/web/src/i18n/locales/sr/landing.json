@@ -14,10 +14,10 @@
   },
   "hero": {
     "badge": "Jedan ekosistem, osam proizvoda",
-    "headlinePrefix": "Prestanite da krpite pet različitih alata.",
+    "headlinePrefix": "Umorni od pet različitih alata?",
     "headlineHighlight": "Jedna platforma.",
     "headlineSuffix": "Bez potrebe za IT sektorom.",
-    "description": "Tapiz objedinjuje nastavu, planiranje, saradnju i monitoring u jedan povezan ekosistem — kao servis koji mi održavamo, ne kao još jedan server koji vaš fakultet mora da zakrpi i održava. Prijavite se jednom i svaki proizvod je spreman kada ste i vi — bez posebnog podešavanja i razbacanih naloga.",
+    "description": "Tapiz objedinjuje nastavu, planiranje, saradnju i monitoring u jedan povezan ekosistem koji mi održavamo — ne još jedan server za vaš fakultet. Prijavite se jednom i svaki proizvod je spreman, bez posebnog podešavanja.",
     "goToDashboard": "Idi na kontrolnu tablu",
     "createAccount": "Kreirajte nalog",
     "haveAccount": "Imam nalog",
@@ -165,15 +165,15 @@
     "learnMore": "Saznajte više",
     "account": {
       "title": "Jedan nalog",
-      "body": "Prijavite se jednom preko Tapiz Identity-ja i svaki proizvod vas odmah prepoznaje."
+      "body": "Prijavite se jednom preko Tapiz Identity-ja i svaki proizvod vas odmah prepoznaje. Nema novih lozinki ni posebnih naloga po proizvodu."
     },
     "billing": {
       "title": "Zajednička prava",
-      "body": "Vaš plan i funkcionalnosti prate vas kroz ceo ekosistem."
+      "body": "Vaš plan i funkcionalnosti prate vas kroz ceo ekosistem. Nadogradite jednom i svaka aplikacija to odmah zna."
     },
     "security": {
       "title": "Bezbednost na prvom mestu",
-      "body": "2FA, audit log i šifrovane sesije štite svaki proizvod koji koristite."
+      "body": "2FA, audit log i šifrovane sesije štite svaki proizvod koji koristite. Svaki univerzitet i fakultet vidi samo svoje podatke, nikada tuđe."
     },
     "sync": {
       "title": "Nikad jedna tačka otkaza",
@@ -265,7 +265,8 @@
       "register": "Registracija",
       "forgotPassword": "Zaboravljena lozinka",
       "statusPage": "Status sistema",
-      "changelog": "Istorija izmena"
+      "changelog": "Istorija izmena",
+      "forFaculties": "Za fakultete i univerzitete"
     },
     "privacy": "Politika privatnosti",
     "terms": "Uslovi korišćenja",
