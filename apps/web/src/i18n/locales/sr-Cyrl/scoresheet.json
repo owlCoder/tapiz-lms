@@ -15,6 +15,10 @@
   "sheetTab": "Табела",
   "statsTab": "Статистика",
   "advanced": "Напредно",
+  "advancedMenu": {
+    "enableDeletion": "Омогући брисање",
+    "disableDeletion": "Онемогући брисање"
+  },
   "exportDropdown": "Извоз",
   "exportExcel": "Извоз у Excel",
   "exportPdf": "Извоз у PDF",
@@ -25,8 +29,7 @@
   "changeLog": "Списак измена",
   "averagePerformance": "Просечан учинак",
   "grid": {
-    "scrollLeft": "Скролуј лево",
-    "scrollRight": "Скролуј десно",
+    "deleteColHeader": "Брисање",
     "emptyTitle": "Празна табела",
     "emptyDesc": "Додајте колоне и студенте",
     "footerRows": "{{count}} редова",

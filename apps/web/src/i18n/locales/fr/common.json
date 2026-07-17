@@ -63,7 +63,8 @@
     "teams": "Équipes",
     "syllabus": "Plan de travail",
     "subject": "Matière",
-    "gradesAnalytics": "Notes et analytique"
+    "gradesAnalytics": "Notes et analytique",
+    "apiKeys": "Clés API"
   },
   "roles": {
     "student": "Étudiant",

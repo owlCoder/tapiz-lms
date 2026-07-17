@@ -15,6 +15,10 @@
   "sheetTab": "Lap",
   "statsTab": "Statisztikák",
   "advanced": "Speciális",
+  "advancedMenu": {
+    "enableDeletion": "Törlés engedélyezése",
+    "disableDeletion": "Törlés letiltása"
+  },
   "exportDropdown": "Exportálás",
   "exportExcel": "Exportálás Excelbe",
   "exportPdf": "Exportálás PDF-be",
@@ -25,8 +29,7 @@
   "changeLog": "Változásnapló",
   "averagePerformance": "Átlagos teljesítmény",
   "grid": {
-    "scrollLeft": "Görgetés balra",
-    "scrollRight": "Görgetés jobbra",
+    "deleteColHeader": "Törlés",
     "emptyTitle": "Üres lap",
     "emptyDesc": "Adjon hozzá oszlopokat és hallgatókat",
     "footerRows": "{{count}} sor",

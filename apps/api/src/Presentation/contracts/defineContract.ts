@@ -9,7 +9,8 @@ export type ContractSecurity =
   | { type: "optionalBearer" }
   | { type: "bearer"; roles: UserRole[] }
   | { type: "basic" }
-  | { type: "requiredHeader"; name: string; value?: string };
+  | { type: "requiredHeader"; name: string; value?: string }
+  | { type: "apiKey"; scope: string };
 
 export type ContractClientTarget = "typescript" | "android";
 

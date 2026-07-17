@@ -70,6 +70,9 @@ import { InvoiceRepository } from "../repositories/billing/InvoiceRepository";
 import { RetentionRepository } from "../repositories/maintenance/RetentionRepository";
 import type { IRetentionRepository } from "../../Domain/repositories/maintenance/IRetentionRepository";
 import { buildPlanningRepositories, type PlanningRepositories } from "./repositories/buildPlanningRepositories";
+import { buildApiKeyRepositories } from "./repositories/buildApiKeyRepositories";
+import type { ApiKeyRepository } from "../repositories/apiKey/ApiKeyRepository";
+import type { IntegrationRepository } from "../repositories/integration/IntegrationRepository";
 
 export interface AppRepositories extends PlanningRepositories {
   attendanceQueryRepo:    AttendanceQueryService;
@@ -130,6 +133,8 @@ export interface AppRepositories extends PlanningRepositories {
   planDefinitionRepo:     PlanDefinitionRepository;
   invoiceRepo:            InvoiceRepository;
   retentionRepo:          IRetentionRepository;
+  apiKeyRepo:             ApiKeyRepository;
+  integrationRepo:        IntegrationRepository;
 }
 
 export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): AppRepositories {
@@ -149,5 +154,6 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     planDefinitionRepo: new PlanDefinitionRepository(repoDb("PlanDefinitionRepository"), logger),
     invoiceRepo: new InvoiceRepository(repoDb("InvoiceRepository"), logger),
     retentionRepo: new RetentionRepository(repoDb("RetentionRepository")),
+    ...buildApiKeyRepositories(repoDb),
   };
 }

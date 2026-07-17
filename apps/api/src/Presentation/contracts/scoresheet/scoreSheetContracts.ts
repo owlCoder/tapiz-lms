@@ -9,9 +9,9 @@ import {
   createSheetSchema,
 } from "../../schemas/scoresheet/scoreSheetSchemas";
 import {
-  copyColumnsResultSchema, importStudentsResultSchema, okResultSchema, scoreColumnSchema, scoreRowSchema,
-  scoreSheetCreatedSchema, scoreSheetListSchema, sheetFullViewSchema, studentSheetViewSchema,
-  subjectWithSheetsListSchema, transferResultSchema,
+  copyColumnsResultSchema, importStudentsResultSchema, okResultSchema,
+  scoreColumnSchema, scoreRowSchema, scoreSheetCreatedSchema, scoreSheetListSchema, sheetFullViewSchema,
+  studentSheetViewSchema, subjectWithSheetsListSchema, transferResultSchema,
 } from "./scoreSheetResponses";
 
 // ── Student-facing queries ───────────────────────────────────────────────────────────────────

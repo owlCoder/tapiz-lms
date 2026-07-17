@@ -653,5 +653,55 @@
       "boards_unlimited": "Boards korlátlan",
       "all": "Összes (korlátlan)"
     }
+  },
+  "apiKeys": {
+    "title": "API kulcsok",
+    "subtitle": "Gép-gép hozzáférési kulcsok kezelése · {{count}} rekord",
+    "info": "Az API kulcsokkal külső rendszerek (pl. egy egyetem hallgatói nyilvántartó irodája) emberi bejelentkezés nélkül olvashatnak adatokat az LMS-ből. A nyílt szöveges kulcs csak egyszer, közvetlenül a létrehozás után jelenik meg.",
+    "createSection": "Új API kulcs",
+    "createdSection": "API kulcs létrehozva",
+    "createdWarning": "Másolja ki most ezt a kulcsot — többé nem jelenik meg.",
+    "listSection": "API kulcsok listája",
+    "searchPlaceholder": "Szűrés név vagy előtag szerint...",
+    "empty": "Nincs API kulcs",
+    "columns": {
+      "name": "Név",
+      "prefix": "Előtag",
+      "scopes": "Jogosultságok",
+      "lastUsed": "Utolsó használat",
+      "status": "Állapot",
+      "actions": "Műveletek"
+    },
+    "form": {
+      "name": "Név",
+      "namePlaceholder": "pl. Hallgatói nyilvántartó iroda",
+      "universityId": "Egyetem ID",
+      "facultyId": "Kar ID",
+      "scopes": "Jogosultságok",
+      "key": "API kulcs",
+      "scopeDescriptions": {
+        "grades_read": "Egy tantárgy jegyeinek olvasása az osztályzati táblázatból.",
+        "students_read": "Egy tantárgyra beiratkozott hallgatók listájának olvasása.",
+        "attendance_read": "Fenntartva egy jövőbeli jelenlét-olvasási végponthoz (még nincs megvalósítva)."
+      }
+    },
+    "actions": {
+      "create": "Létrehozás",
+      "revoke": "Visszavonás"
+    },
+    "status": {
+      "active": "Aktív",
+      "revoked": "Visszavonva"
+    },
+    "revokeTitle": "API kulcs visszavonása",
+    "revokeDesc": "Biztosan visszavonja a(z) \"{{name}}\" kulcsot? Az ezt használó rendszerek azonnal elveszítik a hozzáférést. Ez nem vonható vissza.",
+    "usageSection": "Használat",
+    "usage": {
+      "intro": "Adja át a kulcsot a külső rendszer fejlesztőjének az alábbi alap URL-lel együtt. A hitelesítés a kulcs Bearer tokenként való elküldésével történik — bejelentkezés, munkamenet vagy sütik nélkül.",
+      "authHeader": "Minden kérésnek tartalmaznia kell ezt a fejlécet:",
+      "endpoints": "Az egyes jogosultságok által feloldott végpontok:",
+      "note": "A subjectId/studentId az LMS belső azonosítói — keresse ki egy meglévő exportból, vagy kérdezze meg egy oktatótól/kari menedzsertől az adott tantárgy azonosítóját.",
+      "tryIt": "Próbálja ki most:"
+    }
   }
 }

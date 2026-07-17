@@ -1,0 +1,120 @@
+# IntegrationApi
+
+All URIs are relative to */api*
+
+|Method | HTTP request | Description|
+|------------- | ------------- | -------------|
+|[**integrationGrades**](#integrationgrades) | **GET** /integrations/v1/grades | |
+|[**integrationStudents**](#integrationstudents) | **GET** /integrations/v1/students | |
+
+# **integrationGrades**
+> Array<IntegrationGrades200ResponseInner> integrationGrades()
+
+
+### Example
+
+```typescript
+import {
+    IntegrationApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationApi(configuration);
+
+let subjectId: number; // (default to undefined)
+let studentId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.integrationGrades(
+    subjectId,
+    studentId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **subjectId** | [**number**] |  | defaults to undefined|
+| **studentId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<IntegrationGrades200ResponseInner>**
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **integrationStudents**
+> Array<IntegrationStudents200ResponseInner> integrationStudents()
+
+
+### Example
+
+```typescript
+import {
+    IntegrationApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new IntegrationApi(configuration);
+
+let subjectId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.integrationStudents(
+    subjectId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **subjectId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<IntegrationStudents200ResponseInner>**
+
+### Authorization
+
+[apiKeyAuth](../README.md#apiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+

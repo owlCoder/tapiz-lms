@@ -63,7 +63,8 @@
     "teams": "Csapatok",
     "syllabus": "Munkaterv",
     "subject": "Tárgy",
-    "gradesAnalytics": "Érdemjegyek és analitika"
+    "gradesAnalytics": "Érdemjegyek és analitika",
+    "apiKeys": "API kulcsok"
   },
   "roles": {
     "student": "Hallgató",

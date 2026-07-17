@@ -1,7 +1,7 @@
 {
   "statusBar": {
     "uptime": "Време рада",
-    "api": "АПИ",
+    "api": "API",
     "database": "База",
     "infrastructure": "Инфраструктура",
     "operational": "Оперативно",
@@ -215,7 +215,7 @@
     "heapMemory": "Хееп меморија",
     "cpuSystem": "ЦПУ / Систем",
     "free": "слободно",
-    "apiVersion": "АПИ верзија",
+    "apiVersion": "API верзија",
     "latency": "мс латенција",
     "infrastructure": "Tapiz инфраструктура",
     "operational": "Оперативно",

@@ -50,6 +50,8 @@ import { storageSettingsContractManifest } from "../contracts/storageSettings/st
 import { examContractManifest } from "../contracts/exam/examContracts";
 import { teamContractManifest } from "../contracts/team/teamContracts";
 import { syllabusContractManifest } from "../contracts/syllabus/syllabusContracts";
+import { apiKeyContractManifest } from "../contracts/apiKey/apiKeyContracts";
+import { integrationContractManifest } from "../contracts/integration/integrationContracts";
 
 /**
  * Source of truth = the list of imported contract manifests below. As more domains migrate
@@ -111,6 +113,8 @@ const MANIFESTS: readonly ContractManifest[] = [
   examContractManifest,
   teamContractManifest,
   syllabusContractManifest,
+  apiKeyContractManifest,
+  integrationContractManifest,
 ];
 
 /** Hono's `:param` path syntax → OpenAPI's `{param}`. */
@@ -158,6 +162,8 @@ function securityFor(security: ContractSecurity): { security?: unknown[]; "x-tap
       return { security: [{ basicAuth: [] }] };
     case "requiredHeader":
       return { security: [{ [`header_${security.name}`]: [] }] };
+    case "apiKey":
+      return { security: [{ apiKeyAuth: [] }] };
   }
 }
 
@@ -304,6 +310,7 @@ export function buildOpenApiDocument(apiVersion: string, serverUrl?: string): Re
       securitySchemes: {
         bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" },
         basicAuth: { type: "http", scheme: "basic" },
+        apiKeyAuth: { type: "http", scheme: "bearer", bearerFormat: "API key", description: "Machine-to-machine API key (tp_live_...)" },
       },
     },
   };

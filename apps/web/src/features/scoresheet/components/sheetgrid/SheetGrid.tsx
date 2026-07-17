@@ -13,7 +13,6 @@ import { Table } from "@tapizlabs/ui";
 
 const ROW_HEIGHT = 41;
 const OVERSCAN = 10;
-const SCROLL_STEP = 200;
 
 interface Props {
   sheet: SheetFull;
@@ -38,9 +37,9 @@ interface Props {
   onUnhideAll: () => void;
   onImportStudents: () => void;
   onAddCol: () => void;
-  onCopyColumns: () => void;
   onLockToggle: () => void;
   onToggleFilter: () => void;
+  deleteEnabled: boolean;
   rows: SheetFull["rows"];
   searchQuery: string;
   onSearchChange: (v: string) => void;
@@ -75,17 +74,15 @@ export function SheetGrid({  sheet,
   onUnhideAll,
   onImportStudents,
   onAddCol,
-  onCopyColumns,
   onLockToggle,
   onToggleFilter,
+  deleteEnabled,
 }: Props) {
   "use no memo";
   const { t } = useTranslation("scoresheet");
   const scrollRef = useRef<HTMLDivElement>(null);
   const deferredSearch = useDeferredValue(searchQuery);
   const isFiltering = deferredSearch !== searchQuery;
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
   const [editCell, setEditCell] = useState<{ rowId: number; colId: number } | null>(null);
   // Row order snapshot taken when an edit session starts, so saving a value doesn't
   // re-sort the table mid-entry and Enter/Tab keep walking the order the user sees.
@@ -103,30 +100,6 @@ export function SheetGrid({  sheet,
     for (const row of rows) if (byId.has(row.id)) ordered.push(row);
     return ordered;
   }, [rows, frozenOrder]);
-
-  const updateScrollButtons = useCallback(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 0);
-    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
-  }, []);
-
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    updateScrollButtons();
-    el.addEventListener("scroll", updateScrollButtons);
-    const ro = new ResizeObserver(updateScrollButtons);
-    ro.observe(el);
-    return () => { el.removeEventListener("scroll", updateScrollButtons); ro.disconnect(); };
-  }, [updateScrollButtons]);
-
-  const scrollLeft = () => {
-    scrollRef.current?.scrollBy({ left: -SCROLL_STEP, behavior: "smooth" });
-  };
-  const scrollRight = () => {
-    scrollRef.current?.scrollBy({ left: SCROLL_STEP, behavior: "smooth" });
-  };
 
   // eslint-disable-next-line react-hooks/incompatible-library
   const rowVirtualizer = useVirtualizer({
@@ -210,7 +183,6 @@ export function SheetGrid({  sheet,
         onToggleFilter={onToggleFilter}
         onImportStudents={onImportStudents}
         onAddCol={onAddCol}
-        onCopyColumns={onCopyColumns}
         onLockToggle={onLockToggle}
       />
 
@@ -223,33 +195,6 @@ export function SheetGrid({  sheet,
           </div>
         ) : (
           <div className="relative">
-            {}
-            {canScrollLeft && (
-              <button
-                onClick={scrollLeft}
-                className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-7 h-12 flex items-center justify-center bg-ink-100/90 hover:bg-primary-300/10 border border-border rounded-r-lg shadow-md text-txt-2 hover:text-primary-300 transition-all"
-                title={t("grid.scrollLeft")}
-                style={{ marginTop: -12 }}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="15 18 9 12 15 6" />
-                </svg>
-              </button>
-            )}
-            {}
-            {canScrollRight && (
-              <button
-                onClick={scrollRight}
-                className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-7 h-12 flex items-center justify-center bg-ink-100/90 hover:bg-primary-300/10 border border-border rounded-l-lg shadow-md text-txt-2 hover:text-primary-300 transition-all"
-                title={t("grid.scrollRight")}
-                style={{ marginTop: -12 }}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-            )}
-
             <div
               ref={scrollRef}
               className="overflow-auto sheet-scroll"
@@ -268,6 +213,7 @@ export function SheetGrid({  sheet,
                   onDragStart={onDragStart}
                   onDragOver={onDragOver}
                   onDrop={onDrop}
+                  deleteEnabled={deleteEnabled}
                 />
                 <SheetVirtualRows
                   rows={displayRows}
@@ -281,6 +227,7 @@ export function SheetGrid({  sheet,
                   onNavigateCell={navigateCell}
                   onDeleteRow={onDeleteRow}
                   onRowInfoSave={onRowInfoSave}
+                  deleteEnabled={deleteEnabled}
                 />
               </table>
             </div>

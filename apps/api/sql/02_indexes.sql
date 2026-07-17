@@ -342,3 +342,7 @@ CREATE INDEX IF NOT EXISTS idx_document_shares_assistant ON document_shares (ass
 
 -- ── plan_definitions ─────────────────────────────────────────
 CREATE UNIQUE INDEX IF NOT EXISTS plan_definitions_name_unique ON plan_definitions (name);
+
+-- ── api_keys ─────────────────────────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_api_keys_university ON api_keys ("universityId");
+CREATE INDEX IF NOT EXISTS idx_api_keys_faculty    ON api_keys ("facultyId");

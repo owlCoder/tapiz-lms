@@ -16,6 +16,10 @@
   "statsTab": "Statistics",
   "exportExcel": "Excel Export",
   "advanced": "Advanced",
+  "advancedMenu": {
+    "enableDeletion": "Enable deletion",
+    "disableDeletion": "Disable deletion"
+  },
   "exportDropdown": "Export",
   "exportPdf": "PDF Export",
   "transferPoints": "Transfer points",
@@ -25,8 +29,7 @@
   "changeLog": "Changelog",
   "averagePerformance": "Average performance",
   "grid": {
-    "scrollLeft": "Scroll left",
-    "scrollRight": "Scroll right",
+    "deleteColHeader": "Delete",
     "emptyTitle": "Empty sheet",
     "emptyDesc": "Add columns and students",
     "footerRows": "{{count}} rows",
