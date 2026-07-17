@@ -24,6 +24,7 @@ import { TodosApi } from "../generated/api/todos-api";
 import { ExamsApi } from "../generated/api/exams-api";
 import { TeamsApi } from "../generated/api/teams-api";
 import { SyllabusApi } from "../generated/api/syllabus-api";
+import { ApiKeyApi } from "../generated/api/api-key-api";
 import apiClient from "./apiClient";
 
 /**
@@ -62,3 +63,4 @@ export const storageSettingsApi = /* @__PURE__ */ new StorageSettingsApi(undefin
 export const examsApi = /* @__PURE__ */ new ExamsApi(undefined, "", apiClient);
 export const teamsApi = /* @__PURE__ */ new TeamsApi(undefined, "", apiClient);
 export const syllabusApi = /* @__PURE__ */ new SyllabusApi(undefined, "", apiClient);
+export const apiKeyApi = /* @__PURE__ */ new ApiKeyApi(undefined, "", apiClient);

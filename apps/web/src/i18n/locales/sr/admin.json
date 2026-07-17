@@ -653,5 +653,55 @@
       "boards_unlimited": "Boards neograničeno",
       "all": "Sve (neograničeno)"
     }
+  },
+  "apiKeys": {
+    "title": "API ključevi",
+    "subtitle": "Upravljanje pristupnim ključevima za mašina-do-mašina integracije · {{count}} zapis(a)",
+    "info": "API ključevi omogućavaju spoljnim sistemima (npr. studentskoj službi univerziteta) da čitaju podatke iz LMS-a bez prijave korisnika. Ključ u čistom tekstu se prikazuje samo jednom, odmah nakon kreiranja.",
+    "createSection": "Novi API ključ",
+    "createdSection": "API ključ kreiran",
+    "createdWarning": "Sačuvajte ovaj ključ odmah — neće biti ponovo prikazan.",
+    "listSection": "Lista API ključeva",
+    "searchPlaceholder": "Filtriraj po nazivu ili prefiksu...",
+    "empty": "Nema API ključeva",
+    "columns": {
+      "name": "Naziv",
+      "prefix": "Prefiks",
+      "scopes": "Ovlašćenja",
+      "lastUsed": "Poslednje korišćen",
+      "status": "Status",
+      "actions": "Akcije"
+    },
+    "form": {
+      "name": "Naziv",
+      "namePlaceholder": "npr. Studentska služba",
+      "universityId": "ID univerziteta",
+      "facultyId": "ID fakulteta",
+      "scopes": "Ovlašćenja",
+      "key": "API ključ",
+      "scopeDescriptions": {
+        "grades_read": "Čitanje ocena iz predmetne tabele.",
+        "students_read": "Čitanje liste studenata upisanih na predmet.",
+        "attendance_read": "Rezervisano za budući endpoint za čitanje evidencije prisustva (još nije implementiran)."
+      }
+    },
+    "actions": {
+      "create": "Kreiraj",
+      "revoke": "Opozovi"
+    },
+    "status": {
+      "active": "Aktivan",
+      "revoked": "Opozvan"
+    },
+    "revokeTitle": "Opozovi API ključ",
+    "revokeDesc": "Da li ste sigurni da želite da opozovete \"{{name}}\"? Sistemi koji koriste ovaj ključ odmah gube pristup. Ova akcija je nepovratna.",
+    "usageSection": "Kako koristiti",
+    "usage": {
+      "intro": "Prosledite ključ programeru spoljnog sistema zajedno sa base URL-om ispod. Autentifikacija se vrši slanjem ključa kao Bearer token-a — bez prijave, sesije ili kolačića.",
+      "authHeader": "Svaki zahtev mora imati ovaj header:",
+      "endpoints": "Endpoint-i koje otključava svaki scope:",
+      "note": "subjectId/studentId su interni ID-jevi LMS-a — pronađite ih iz postojećeg izveštaja ili pitajte asistenta/menadžera fakulteta za ID odgovarajućeg predmeta.",
+      "tryIt": "Isprobaj odmah:"
+    }
   }
 }

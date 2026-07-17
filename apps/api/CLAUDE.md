@@ -74,7 +74,7 @@ This API runs as Vercel Serverless Functions. Every decision about async work, s
 
 ## Data retention
 
-Retention policy lives in [`RETENTION.md`](RETENTION.md) — read it before touching `attendances`, `attendance_summaries`, `notifications`, `activity_logs`, `audit_logs`, or `content_drafts`. Key facts: raw attendance rows exist only for the current + previous academic year (older years live in `attendance_summaries` per student+subject); notifications/activity logs purge at 12 months, audit logs at 24. Grades/scoresheets/knowledge/forms/documents are **never** purged. The job is `POST /retention/run` (CRON_SECRET, `?dryRun=1` supported), implemented in `Application/services/maintenance/RetentionService.ts` with batched deletes.
+Retention policy lives in [`RETENTION.md`](RETENTION.md) — read it before touching `attendances`, `attendance_summaries`, `notifications`, `activity_logs`, `audit_logs`, or `content_drafts`. Key facts: raw attendance rows exist only for the current + previous academic year (older years live in `attendance_summaries` per student+subject); notifications/activity logs/audit logs purge at 12 months. Grades/scoresheets/knowledge/forms/documents are **never** purged. The job is `POST /retention/run` (CRON_SECRET, `?dryRun=1` supported), implemented in `Application/services/maintenance/RetentionService.ts` with batched deletes.
 
 ## Tenancy (Phase-0 sharding seam — conventions, not infrastructure)
 

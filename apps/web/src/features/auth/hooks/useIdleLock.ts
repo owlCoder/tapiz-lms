@@ -8,7 +8,8 @@ import type { UserRole } from "../../../types/UserRole";
 const IDLE_LIMIT_MS = 15 * 60_000;
 const CHECK_INTERVAL_MS = 30_000;
 const ACTIVITY_WRITE_THROTTLE_MS = 5_000;
-const STORAGE_KEY = "idleLock:lastActivity";
+export const IDLE_LOCK_STORAGE_KEY = "idleLock:lastActivity";
+const STORAGE_KEY = IDLE_LOCK_STORAGE_KEY;
 const LOCKED_ROLES: UserRole[] = ["assistant", "faculty_manager", "super_admin"];
 const ACTIVITY_EVENTS = ["pointerdown", "keydown", "wheel", "touchstart", "scroll"] as const;
 

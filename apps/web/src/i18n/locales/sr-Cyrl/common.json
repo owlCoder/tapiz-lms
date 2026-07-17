@@ -63,7 +63,8 @@
     "teams": "Тимови",
     "syllabus": "План рада",
     "subject": "Предмет",
-    "gradesAnalytics": "Оцене и аналитика"
+    "gradesAnalytics": "Оцене и аналитика",
+    "apiKeys": "API ключеви"
   },
   "roles": {
     "student": "Студент",

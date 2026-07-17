@@ -16,6 +16,10 @@
   "statsTab": "Statistika",
   "averagePerformance": "Prosečan učinak",
   "advanced": "Napredno",
+  "advancedMenu": {
+    "enableDeletion": "Omogući brisanje",
+    "disableDeletion": "Onemogući brisanje"
+  },
   "exportDropdown": "Izvoz",
   "exportExcel": "Izvoz u Excel",
   "exportPdf": "Izvoz u PDF",
@@ -25,8 +29,7 @@
   "bulkImportTooltip": "Uvezi poene za više studenata odjednom iz CSV fajla",
   "changeLog": "Spisak izmena",
   "grid": {
-    "scrollLeft": "Skroluj levo",
-    "scrollRight": "Skroluj desno",
+    "deleteColHeader": "Brisanje",
     "emptyTitle": "Prazna tabela",
     "emptyDesc": "Dodajte kolone i studente",
     "footerRows": "{{count}} redova",

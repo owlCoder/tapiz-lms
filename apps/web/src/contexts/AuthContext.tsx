@@ -4,6 +4,7 @@ import type { AuthUser } from "../models/auth/AuthUser";
 import { storedAuthUserSchema } from "../models/auth/authUserSchema";
 import type { UserRole } from "../types/UserRole";
 import { AuthContext } from "../features/auth/hooks/useAuth";
+import { IDLE_LOCK_STORAGE_KEY } from "../features/auth/hooks/useIdleLock";
 
 interface JwtClaims {
   sub: number;
@@ -105,6 +106,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     localStorage.removeItem(FACULTY_LOGO_STORAGE_KEY);
+    // Stale idle-lock timestamps must not survive a logout — otherwise the next login's
+    // useIdleLock initializer reads a leftover old timestamp and locks the app immediately.
+    localStorage.removeItem(IDLE_LOCK_STORAGE_KEY);
     setUser(null);
   };
 

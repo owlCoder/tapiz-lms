@@ -63,7 +63,8 @@
     "teams": "Timovi",
     "syllabus": "Plan rada",
     "subject": "Predmet",
-    "gradesAnalytics": "Ocene i analitika"
+    "gradesAnalytics": "Ocene i analitika",
+    "apiKeys": "API ključevi"
   },
   "roles": {
     "student": "Student",

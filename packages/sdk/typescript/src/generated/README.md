@@ -91,6 +91,9 @@ Class | Method | HTTP request | Description
 *AdminUserApi* | [**adminUserUpdateStudentFaculty**](docs/AdminUserApi.md#adminuserupdatestudentfaculty) | **PATCH** /admin/students/{id}/faculty | 
 *AdminUserApi* | [**adminUserUpdateUniversity**](docs/AdminUserApi.md#adminuserupdateuniversity) | **PATCH** /admin/universities/{id} | 
 *AdminUserApi* | [**adminUserUploadFacultyLogo**](docs/AdminUserApi.md#adminuseruploadfacultylogo) | **POST** /admin/faculties/{id}/logo | 
+*ApiKeyApi* | [**apiKeyCreate**](docs/ApiKeyApi.md#apikeycreate) | **POST** /api-keys | 
+*ApiKeyApi* | [**apiKeyList**](docs/ApiKeyApi.md#apikeylist) | **GET** /api-keys | 
+*ApiKeyApi* | [**apiKeyRevoke**](docs/ApiKeyApi.md#apikeyrevoke) | **PATCH** /api-keys/{id}/revoke | 
 *AssistantsApi* | [**assistantGetAll**](docs/AssistantsApi.md#assistantgetall) | **GET** /assistants | 
 *AssistantsApi* | [**assistantUpdateMyInstitution**](docs/AssistantsApi.md#assistantupdatemyinstitution) | **PATCH** /assistants/me/institution | 
 *AttendanceApi* | [**attendanceAll**](docs/AttendanceApi.md#attendanceall) | **GET** /attendance/all | 
@@ -238,6 +241,8 @@ Class | Method | HTTP request | Description
 *InstitutionsApi* | [**institutionListFacultiesByUniversity**](docs/InstitutionsApi.md#institutionlistfacultiesbyuniversity) | **GET** /institutions/universities/{univId}/faculties | 
 *InstitutionsApi* | [**institutionListStudyProgramsByFaculty**](docs/InstitutionsApi.md#institutionliststudyprogramsbyfaculty) | **GET** /institutions/faculties/{facId}/study-programs | 
 *InstitutionsApi* | [**institutionListUniversities**](docs/InstitutionsApi.md#institutionlistuniversities) | **GET** /institutions/universities | 
+*IntegrationApi* | [**integrationGrades**](docs/IntegrationApi.md#integrationgrades) | **GET** /integrations/v1/grades | 
+*IntegrationApi* | [**integrationStudents**](docs/IntegrationApi.md#integrationstudents) | **GET** /integrations/v1/students | 
 *KnowledgeApi* | [**knowledgeBankAttemptsExport**](docs/KnowledgeApi.md#knowledgebankattemptsexport) | **GET** /knowledge/banks/{bankId}/attempts-export | 
 *KnowledgeApi* | [**knowledgeBankCreate**](docs/KnowledgeApi.md#knowledgebankcreate) | **POST** /knowledge/banks/subject/{subjectId} | 
 *KnowledgeApi* | [**knowledgeBankDelete**](docs/KnowledgeApi.md#knowledgebankdelete) | **DELETE** /knowledge/banks/{bankId} | 
@@ -473,6 +478,9 @@ Class | Method | HTTP request | Description
  - [AdminUserUpdateStudentFacultyRequest](docs/AdminUserUpdateStudentFacultyRequest.md)
  - [AdminUserUpdateUniversityRequest](docs/AdminUserUpdateUniversityRequest.md)
  - [AdminUserUploadFacultyLogoRequest](docs/AdminUserUploadFacultyLogoRequest.md)
+ - [ApiKeyCreate201Response](docs/ApiKeyCreate201Response.md)
+ - [ApiKeyCreateRequest](docs/ApiKeyCreateRequest.md)
+ - [ApiKeyList200ResponseInner](docs/ApiKeyList200ResponseInner.md)
  - [AssistantGetAll200ResponseInner](docs/AssistantGetAll200ResponseInner.md)
  - [AssistantUpdateMyInstitutionRequest](docs/AssistantUpdateMyInstitutionRequest.md)
  - [AttendanceAll200Response](docs/AttendanceAll200Response.md)
@@ -634,6 +642,8 @@ Class | Method | HTTP request | Description
  - [InstitutionListFacultiesByUniversity200ResponseInner](docs/InstitutionListFacultiesByUniversity200ResponseInner.md)
  - [InstitutionListStudyProgramsByFaculty200ResponseInner](docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md)
  - [InstitutionListUniversities200ResponseInner](docs/InstitutionListUniversities200ResponseInner.md)
+ - [IntegrationGrades200ResponseInner](docs/IntegrationGrades200ResponseInner.md)
+ - [IntegrationStudents200ResponseInner](docs/IntegrationStudents200ResponseInner.md)
  - [KnowledgeBankAttemptsExport200ResponseInner](docs/KnowledgeBankAttemptsExport200ResponseInner.md)
  - [KnowledgeBankCreate201Response](docs/KnowledgeBankCreate201Response.md)
  - [KnowledgeBankCreateRequest](docs/KnowledgeBankCreateRequest.md)
@@ -865,4 +875,9 @@ Authentication schemes defined for the API:
 ### basicAuth
 
 - **Type**: HTTP basic authentication
+
+<a id="apiKeyAuth"></a>
+### apiKeyAuth
+
+- **Type**: Bearer authentication (API key)
 

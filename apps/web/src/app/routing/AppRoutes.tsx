@@ -13,6 +13,7 @@ import {
   AdminFacultyManagersPage,
   AdminNewsPage,
   AdminLicensesPage,
+  AdminApiKeysPage,
   AdminPlansPage,
   AdminBillingPage,
   AdminAuditPage,
@@ -186,6 +187,7 @@ export function AppRoutes() {
         <Route path="news" element={<AdminNewsPage />} />
         <Route path="audit" element={<AdminAuditPage />} />
         <Route path="licenses" element={<AdminLicensesPage />} />
+        <Route path="api-keys" element={<AdminApiKeysPage />} />
         <Route path="plans" element={<AdminPlansPage />} />
         <Route path="billing" element={<AdminBillingPage />} />
         <Route path="storage/quotas" element={<AdminStorageQuotasPage />} />
@@ -203,6 +205,7 @@ export function AppRoutes() {
         <Route path="study-programs" element={<FMStudyProgramsPage />} />
         <Route path="audit" element={<FMAuditPage />} />
         <Route path="license" element={<FMLicensePage />} />
+        <Route path="api-keys" element={<AdminApiKeysPage />} />
       </Route>
 
       <Route path="/403" element={<ForbiddenPage />} />

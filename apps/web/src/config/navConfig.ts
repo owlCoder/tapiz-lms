@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
-import { Icons, Mail, HardDrive, Server, SectionIcons } from "@tapizlabs/ui";
+import { Icons, Mail, HardDrive, Server, Key, SectionIcons } from "@tapizlabs/ui";
 import { LicenseIcon } from "../features/license/components/LicenseIcon";
 
 export function getStudentNav(t: TFunction): NavEntry[] {
@@ -80,6 +80,7 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
         ],
       },
     },
+    { kind: "item", item: { label: t("nav.apiKeys"), to: "/super-admin/api-keys", icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" } },
     { kind: "item", item: { label: t("nav.news"),  to: "/super-admin/news",  icon: Icons.fileText } },
     { kind: "item", item: { label: t("nav.audit"), to: "/super-admin/audit", icon: Icons.history } },
   ];
@@ -93,6 +94,7 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
     { kind: "item", item: { label: t("nav.departments"),   to: "/faculty-manager/departments",   icon: Icons.grid } },
     { kind: "item", item: { label: t("nav.studyPrograms"), to: "/faculty-manager/study-programs", icon: Icons.book } },
     { kind: "item", item: { label: t("nav.license", { defaultValue: "Licenca" }), to: "/faculty-manager/license", icon: LicenseIcon({ size: 16 }) } },
+    { kind: "item", item: { label: t("nav.apiKeys"), to: "/faculty-manager/api-keys", icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" } },
     { kind: "item", item: { label: t("nav.audit"),         to: "/faculty-manager/audit",         icon: Icons.history } },
   ];
 }

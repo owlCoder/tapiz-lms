@@ -1,10 +1,13 @@
 import type { Hono, MiddlewareHandler } from "hono";
 import { authenticate, authorize, optionalAuthenticate, requireBasicAuthHeader, requireHeader } from "../middleware/auth";
 import { requireFeature } from "../middleware/planGuard";
+import { authenticateApiKey, requireScope } from "../middleware/apiKeyAuth";
+import type { IApiKeyService } from "../../Domain/services/apiKey/IApiKeyService";
+import type { ApiKeyScope } from "../../Domain/models/ApiKey";
 import { parseBody, parseCookies, parseFormBody, parseHeaders, parseParams, parseQuery } from "../middleware/validate";
 import type { ContractHandlers, ContractManifest, ParsedRequest, RouteContract } from "./defineContract";
 
-function middlewareFor(contract: RouteContract): MiddlewareHandler[] {
+function middlewareFor(contract: RouteContract, apiKeyService?: IApiKeyService): MiddlewareHandler[] {
   const chain: MiddlewareHandler[] = [];
 
   switch (contract.security.type) {
@@ -21,6 +24,10 @@ function middlewareFor(contract: RouteContract): MiddlewareHandler[] {
       break;
     case "requiredHeader":
       chain.push(requireHeader(contract.security.name, contract.security.value));
+      break;
+    case "apiKey":
+      if (!apiKeyService) throw new Error(`Contract "${contract.operationId}" uses apiKey security but no apiKeyService was passed to mountContractRouter`);
+      chain.push(authenticateApiKey(apiKeyService), requireScope(contract.security.scope as ApiKeyScope));
       break;
   }
 
@@ -66,9 +73,10 @@ export function mountContractRouter<M extends ContractManifest>(
   router: Hono,
   manifest: M,
   handlers: ContractHandlers<M>,
+  options?: { apiKeyService?: IApiKeyService },
 ): void {
   for (const contract of manifest.routes) {
-    const mw = middlewareFor(contract);
+    const mw = middlewareFor(contract, options?.apiKeyService);
     const handler = (handlers as unknown as Record<string, RouteContract>)[contract.operationId] as unknown as (
       c: import("hono").Context,
       parsed: ParsedRequest<RouteContract["request"]>,

@@ -111,6 +111,10 @@
       "types": "./dist/resources/news/index.d.ts",
       "import": "./dist/resources/news/index.js"
     },
+    "./api-keys": {
+      "types": "./dist/resources/api-keys/index.d.ts",
+      "import": "./dist/resources/api-keys/index.js"
+    },
     "./notifications": {
       "types": "./dist/resources/notifications/index.d.ts",
       "import": "./dist/resources/notifications/index.js"

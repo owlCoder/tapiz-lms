@@ -5,6 +5,7 @@ api.ts
 api/activity-log-api.ts
 api/admin-api.ts
 api/admin-user-api.ts
+api/api-key-api.ts
 api/assistants-api.ts
 api/attendance-api.ts
 api/audit-api.ts
@@ -16,6 +17,7 @@ api/exams-api.ts
 api/faculty-manager-api.ts
 api/forms-api.ts
 api/institutions-api.ts
+api/integration-api.ts
 api/knowledge-api.ts
 api/license-admin-api.ts
 api/license-api.ts
@@ -68,6 +70,10 @@ docs/AdminUserUpdateManagerRequest.md
 docs/AdminUserUpdateStudentFacultyRequest.md
 docs/AdminUserUpdateUniversityRequest.md
 docs/AdminUserUploadFacultyLogoRequest.md
+docs/ApiKeyApi.md
+docs/ApiKeyCreate201Response.md
+docs/ApiKeyCreateRequest.md
+docs/ApiKeyList200ResponseInner.md
 docs/AssistantGetAll200ResponseInner.md
 docs/AssistantUpdateMyInstitutionRequest.md
 docs/AssistantsApi.md
@@ -240,6 +246,9 @@ docs/InstitutionListFacultiesByUniversity200ResponseInner.md
 docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md
 docs/InstitutionListUniversities200ResponseInner.md
 docs/InstitutionsApi.md
+docs/IntegrationApi.md
+docs/IntegrationGrades200ResponseInner.md
+docs/IntegrationStudents200ResponseInner.md
 docs/KnowledgeApi.md
 docs/KnowledgeBankAttemptsExport200ResponseInner.md
 docs/KnowledgeBankCreate201Response.md
@@ -503,6 +512,9 @@ model/admin-user-update-manager-request.ts
 model/admin-user-update-student-faculty-request.ts
 model/admin-user-update-university-request.ts
 model/admin-user-upload-faculty-logo-request.ts
+model/api-key-create-request.ts
+model/api-key-create201-response.ts
+model/api-key-list200-response-inner.ts
 model/assistant-get-all200-response-inner.ts
 model/assistant-update-my-institution-request.ts
 model/attendance-all200-response.ts
@@ -665,6 +677,8 @@ model/institution-list-departments-by-faculty200-response-inner.ts
 model/institution-list-faculties-by-university200-response-inner.ts
 model/institution-list-study-programs-by-faculty200-response-inner.ts
 model/institution-list-universities200-response-inner.ts
+model/integration-grades200-response-inner.ts
+model/integration-students200-response-inner.ts
 model/knowledge-bank-attempts-export200-response-inner.ts
 model/knowledge-bank-create-request.ts
 model/knowledge-bank-create201-response.ts

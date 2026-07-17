@@ -65,8 +65,9 @@ import { buildBillingServices } from "./services/buildBillingServices";
 import type { IMailboxServiceClient } from "../../Domain/ports/IMailboxServiceClient";
 import { HttpMailboxServiceClient } from "../mailbox/HttpMailboxServiceClient";
 import { buildPlanningServices, type PlanningServices } from "./services/buildPlanningServices";
+import { buildApiKeyServices, type ApiKeyServices } from "./services/buildApiKeyServices";
 
-export interface AppServices extends PlanningServices {
+export interface AppServices extends PlanningServices, ApiKeyServices {
   logger:                  ILogger;
   authService:             IAuthService;
   todoService:             ITodoService;
@@ -173,5 +174,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     storageSettingsService,
     retentionService,
     ...buildPlanningServices(r),
+    ...buildApiKeyServices(r),
   };
 }

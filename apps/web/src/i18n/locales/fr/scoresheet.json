@@ -15,6 +15,10 @@
   "sheetTab": "Feuille",
   "statsTab": "Statistiques",
   "advanced": "Avancé",
+  "advancedMenu": {
+    "enableDeletion": "Activer la suppression",
+    "disableDeletion": "Désactiver la suppression"
+  },
   "exportDropdown": "Exporter",
   "exportExcel": "Exporter en Excel",
   "exportPdf": "Exporter en PDF",
@@ -25,8 +29,7 @@
   "changeLog": "Journal des modifications",
   "averagePerformance": "Performance moyenne",
   "grid": {
-    "scrollLeft": "Faire défiler à gauche",
-    "scrollRight": "Faire défiler à droite",
+    "deleteColHeader": "Supprimer",
     "emptyTitle": "Feuille vide",
     "emptyDesc": "Ajoutez des colonnes et des étudiants",
     "footerRows": "{{count}} lignes",

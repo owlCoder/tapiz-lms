@@ -653,5 +653,55 @@
       "boards_unlimited": "Boards illimité",
       "all": "Tout (illimité)"
     }
+  },
+  "apiKeys": {
+    "title": "Clés API",
+    "subtitle": "Gérer les clés d'accès machine-à-machine · {{count}} enregistrement(s)",
+    "info": "Les clés API permettent aux systèmes externes (par ex. le service des dossiers étudiants d'une université) de lire les données du LMS sans connexion humaine. La clé en clair n'est affichée qu'une seule fois, juste après la création.",
+    "createSection": "Nouvelle clé API",
+    "createdSection": "Clé API créée",
+    "createdWarning": "Copiez cette clé maintenant — elle ne sera plus affichée.",
+    "listSection": "Liste des clés API",
+    "searchPlaceholder": "Filtrer par nom ou préfixe...",
+    "empty": "Aucune clé API",
+    "columns": {
+      "name": "Nom",
+      "prefix": "Préfixe",
+      "scopes": "Portées",
+      "lastUsed": "Dernière utilisation",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "form": {
+      "name": "Nom",
+      "namePlaceholder": "ex. Service des dossiers étudiants",
+      "universityId": "ID université",
+      "facultyId": "ID faculté",
+      "scopes": "Portées",
+      "key": "Clé API",
+      "scopeDescriptions": {
+        "grades_read": "Lire les notes du relevé de notes d'une matière.",
+        "students_read": "Lire la liste des étudiants inscrits à une matière.",
+        "attendance_read": "Réservé pour un futur point de terminaison de lecture des présences (pas encore implémenté)."
+      }
+    },
+    "actions": {
+      "create": "Créer",
+      "revoke": "Révoquer"
+    },
+    "status": {
+      "active": "Actif",
+      "revoked": "Révoqué"
+    },
+    "revokeTitle": "Révoquer la clé API",
+    "revokeDesc": "Voulez-vous vraiment révoquer \"{{name}}\" ? Les systèmes utilisant cette clé perdront immédiatement l'accès. Cette action est irréversible.",
+    "usageSection": "Comment l'utiliser",
+    "usage": {
+      "intro": "Transmettez la clé au développeur du système externe avec l'URL de base ci-dessous. L'authentification se fait en envoyant la clé comme jeton Bearer — sans connexion, session ni cookies.",
+      "authHeader": "Chaque requête doit inclure cet en-tête :",
+      "endpoints": "Points de terminaison débloqués par chaque portée :",
+      "note": "subjectId/studentId sont des identifiants internes du LMS — trouvez-les via un export existant ou demandez à un assistant/responsable de faculté l'identifiant de la matière concernée.",
+      "tryIt": "Essayer maintenant :"
+    }
   }
 }

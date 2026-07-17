@@ -6,7 +6,7 @@ export type FeatureKey =
   | "qr_attendance" | "score_sheets" | "pdf_export" | "two_fa"
   | "materials" | "posts" | "notifications" | "analytics" | "quizzes"
   | "practical_activities" | "forms" | "csv_export" | "documents"
-  | "absence_reports" | "admin_panel" | "sso" | "sla";
+  | "absence_reports" | "admin_panel" | "sso" | "sla" | "api_keys";
 
 export type PlanFeature = FeatureKey | "*";
 

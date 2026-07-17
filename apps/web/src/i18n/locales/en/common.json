@@ -63,7 +63,8 @@
     "teams": "Teams",
     "syllabus": "Work plan",
     "subject": "Subject",
-    "gradesAnalytics": "Grades & Analytics"
+    "gradesAnalytics": "Grades & Analytics",
+    "apiKeys": "API Keys"
   },
   "roles": {
     "student": "Student",

@@ -7,7 +7,7 @@ export type FeatureKey =
   | "materials" | "posts" | "notifications" | "analytics" | "quizzes"
   | "practical_activities" | "forms" | "csv_export" | "documents"
   | "absence_reports" | "admin_panel" | "sso" | "sla" | "specs" | "mail"
-  | "byos_storage" | "boards_unlimited";
+  | "byos_storage" | "boards_unlimited" | "api_keys";
 
 export type PlanFeature = FeatureKey | "*";
 

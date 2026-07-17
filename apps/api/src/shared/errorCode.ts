@@ -273,6 +273,15 @@ export const MessageCode = {
   SYLLABUS_WEEK_EXISTS: "SYLLABUS_WEEK_EXISTS",
   ARCHIVE_EMPTY: "ARCHIVE_EMPTY",
   ARCHIVE_TOO_LARGE: "ARCHIVE_TOO_LARGE",
+
+  // — API keys / integrations ——————————————————————————————————————————
+  API_KEY_NOT_FOUND: "API_KEY_NOT_FOUND",
+  API_KEY_ALREADY_REVOKED: "API_KEY_ALREADY_REVOKED",
+  API_KEY_SCOPE_INVALID: "API_KEY_SCOPE_INVALID",
+  API_KEY_BOUND_TARGET_REQUIRED: "API_KEY_BOUND_TARGET_REQUIRED",
+  API_KEY_INVALID: "API_KEY_INVALID",
+  API_KEY_REVOKED: "API_KEY_REVOKED",
+  API_KEY_SCOPE_DENIED: "API_KEY_SCOPE_DENIED",
 } as const;
 
 export type MessageCode = (typeof MessageCode)[keyof typeof MessageCode];
@@ -500,6 +509,14 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   SYLLABUS_WEEK_EXISTS: 409,
   ARCHIVE_EMPTY: 404,
   ARCHIVE_TOO_LARGE: 400,
+  // API keys / integrations
+  API_KEY_NOT_FOUND: 404,
+  API_KEY_ALREADY_REVOKED: 409,
+  API_KEY_SCOPE_INVALID: 400,
+  API_KEY_BOUND_TARGET_REQUIRED: 400,
+  API_KEY_INVALID: 401,
+  API_KEY_REVOKED: 401,
+  API_KEY_SCOPE_DENIED: 403,
 };
 
 /** English developer hint per MessageCode — for logs/Swagger only, never shown to users. */
@@ -725,4 +742,12 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   SYLLABUS_WEEK_EXISTS: "A syllabus week with this number already exists for the subject",
   ARCHIVE_EMPTY: "No attachments available to archive",
   ARCHIVE_TOO_LARGE: "Combined attachment size exceeds the archive limit",
+  // API keys / integrations
+  API_KEY_NOT_FOUND: "API key not found",
+  API_KEY_ALREADY_REVOKED: "API key is already revoked",
+  API_KEY_SCOPE_INVALID: "One or more scopes are not recognized",
+  API_KEY_BOUND_TARGET_REQUIRED: "Exactly one of universityId/facultyId must be set",
+  API_KEY_INVALID: "API key is invalid",
+  API_KEY_REVOKED: "API key has been revoked",
+  API_KEY_SCOPE_DENIED: "API key does not have the required scope",
 };

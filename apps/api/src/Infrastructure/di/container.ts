@@ -47,6 +47,8 @@ import { createStorageSettingsRouter } from "../../Presentation/routes/storageSe
 import { createExamRouter }            from "../../Presentation/routes/exam/examRoutes";
 import { createTeamRouter }            from "../../Presentation/routes/team/teamRoutes";
 import { createSyllabusRouter }        from "../../Presentation/routes/syllabus/syllabusRoutes";
+import { createApiKeyRouter }          from "../../Presentation/routes/apiKey/apiKeyRoutes";
+import { createIntegrationRouter }     from "../../Presentation/routes/integration/integrationRoutes";
 
 import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
 
@@ -96,6 +98,8 @@ export interface AppRouters {
   exams:           Hono;
   teams:           Hono;
   syllabus:        Hono;
+  apiKeys:         Hono;
+  integrations:    Hono;
 }
 
 export function buildContainer(db: Db): AppContainer {
@@ -153,6 +157,8 @@ export function buildContainer(db: Db): AppContainer {
     exams:           createExamRouter(services.examService),
     teams:           createTeamRouter(services.teamService),
     syllabus:        createSyllabusRouter(services.syllabusService),
+    apiKeys:         createApiKeyRouter(services.apiKeyService),
+    integrations:    createIntegrationRouter(services.integrationService, services.apiKeyService),
   };
   return { routers, planDefinitionService: services.planDefinitionService };
 }

@@ -71,6 +71,7 @@ interface SheetVirtualRowsProps {
   onNavigateCell: (rowId: number, colId: number, dir: CellNavDirection) => void;
   onDeleteRow: (rowId: number) => void;
   onRowInfoSave: (rowId: number, studentName: string | null, indexNumber: string | null) => void;
+  deleteEnabled: boolean;
 }
 
 export function SheetVirtualRows({
@@ -85,6 +86,7 @@ export function SheetVirtualRows({
   onNavigateCell,
   onDeleteRow,
   onRowInfoSave,
+  deleteEnabled,
 }: SheetVirtualRowsProps) {
   const { t } = useTranslation("scoresheet");
   const virtualItems = virtualizer.getVirtualItems();
@@ -96,12 +98,13 @@ export function SheetVirtualRows({
 
   const lastItem = virtualItems[virtualItems.length - 1];
   const bottomSpacerHeight = totalHeight - (lastItem.start + lastItem.size);
+  const colCount = (deleteEnabled ? 3 : 2) + visibleCols.length;
 
   return (
     <tbody>
       {topSpacerHeight > 0 && (
         <tr>
-          <td colSpan={4 + visibleCols.length} style={{ height: topSpacerHeight, padding: 0, border: 0 }} />
+          <td colSpan={colCount} style={{ height: topSpacerHeight, padding: 0, border: 0 }} />
         </tr>
       )}
 
@@ -155,25 +158,27 @@ export function SheetVirtualRows({
                 onNavigate={onNavigateCell}
               />
             ))}
-            <td className="border-b border-border px-2 py-2 flex items-center justify-center">
-              <button
-                type="button"
-                onClick={() => onDeleteRow(row.id)}
-                disabled={isReadOnly}
-                title={t("deleteRowTitle")}
-                aria-label={t("deleteRowTitle")}
-                className="group-hover:opacity-100 w-5 h-5 flex text-center items-center justify-center rounded text-warn hover:bg-warn/10 transition-all disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <X size={14} />
-              </button>
-            </td>
+            {deleteEnabled && (
+              <td className="border-b border-border px-2 py-2 flex items-center justify-center">
+                <button
+                  type="button"
+                  onClick={() => onDeleteRow(row.id)}
+                  disabled={isReadOnly}
+                  title={t("confirm.deleteRowTitle")}
+                  aria-label={t("confirm.deleteRowTitle")}
+                  className="group-hover:opacity-100 w-5 h-5 flex text-center items-center justify-center rounded text-warn hover:bg-warn/10 transition-all disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <X size={14} />
+                </button>
+              </td>
+            )}
           </tr>
         );
       })}
 
       {bottomSpacerHeight > 0 && (
         <tr>
-          <td colSpan={4 + visibleCols.length} style={{ height: bottomSpacerHeight, padding: 0, border: 0 }} />
+          <td colSpan={colCount} style={{ height: bottomSpacerHeight, padding: 0, border: 0 }} />
         </tr>
       )}
     </tbody>

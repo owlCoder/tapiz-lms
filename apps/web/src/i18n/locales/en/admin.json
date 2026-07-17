@@ -653,5 +653,55 @@
       "boards_unlimited": "Boards unlimited",
       "all": "All (unlimited)"
     }
+  },
+  "apiKeys": {
+    "title": "API Keys",
+    "subtitle": "Manage machine-to-machine access keys · {{count}} record(s)",
+    "info": "API keys let external systems (e.g. a university student-records office) read data from LMS without a human login. The plaintext key is shown only once, right after creation.",
+    "createSection": "New API key",
+    "createdSection": "API key created",
+    "createdWarning": "Copy this key now — it will not be shown again.",
+    "listSection": "API key list",
+    "searchPlaceholder": "Filter by name or prefix...",
+    "empty": "No API keys",
+    "columns": {
+      "name": "Name",
+      "prefix": "Prefix",
+      "scopes": "Scopes",
+      "lastUsed": "Last used",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "e.g. Student records office",
+      "universityId": "University ID",
+      "facultyId": "Faculty ID",
+      "scopes": "Scopes",
+      "key": "API key",
+      "scopeDescriptions": {
+        "grades_read": "Read grades from any subject's score sheet.",
+        "students_read": "Read the list of students enrolled in a subject.",
+        "attendance_read": "Reserved for a future attendance-reading endpoint (not yet implemented)."
+      }
+    },
+    "actions": {
+      "create": "Create",
+      "revoke": "Revoke"
+    },
+    "status": {
+      "active": "Active",
+      "revoked": "Revoked"
+    },
+    "revokeTitle": "Revoke API key",
+    "revokeDesc": "Are you sure you want to revoke \"{{name}}\"? Systems using this key will immediately lose access. This cannot be undone.",
+    "usageSection": "How to use",
+    "usage": {
+      "intro": "Give the key to the external system's developer along with the base URL below. It authenticates by sending the key as a Bearer token — no login, no session, no cookies.",
+      "authHeader": "Every request needs this header:",
+      "endpoints": "Endpoints unlocked by each scope:",
+      "note": "subjectId/studentId are LMS internal ids — find them from an existing export or ask an assistant/faculty manager for the relevant subject's id.",
+      "tryIt": "Try it now:"
+    }
   }
 }

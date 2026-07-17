@@ -889,3 +889,18 @@ ALTER TABLE quizzes
 
 ALTER TABLE project_teams
   ADD COLUMN IF NOT EXISTS "scoreColumnId" INTEGER;
+
+-- ── api_keys ────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS api_keys (
+  id            SERIAL       PRIMARY KEY,
+  name          VARCHAR(150) NOT NULL,
+  "keyHash"     VARCHAR(64)  NOT NULL UNIQUE,
+  "keyPrefix"   VARCHAR(16)  NOT NULL,
+  "universityId" INTEGER     REFERENCES universities(id),
+  "facultyId"    INTEGER     REFERENCES faculties(id),
+  scopes        TEXT[]       NOT NULL,
+  "createdBy"   INTEGER      NOT NULL, -- polymorphic actor id (faculty_manager or super_admin), not FK-enforced
+  "createdAt"   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  "lastUsedAt"  TIMESTAMPTZ,
+  "revokedAt"   TIMESTAMPTZ
+);
