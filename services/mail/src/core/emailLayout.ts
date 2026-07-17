@@ -1,208 +1,80 @@
-import { DARK, LIGHT } from "./colors";
+import { LIGHT } from "./colors";
 
 // ──────────────────────────────────────────────────────────────────
-//  Shared theme-aware email shell — Brand 2.0 "Ink & Ember"
-//  Light palette is the base (best client support); a
-//  @media (prefers-color-scheme: dark) block re-points every custom
-//  property to the dark ramp for clients that honor it (Apple Mail,
-//  Outlook for Mac/new Outlook, some mobile Gmail).
+//  Shared inline-style email shell — Brand 2.0 "Ink & Ember" (light)
+//  Gmail (and many other clients) strip <style> blocks that use CSS
+//  custom properties / `*` selectors, so every visual property here
+//  is applied inline, element by element — the only rendering path
+//  that survives Gmail's sanitizer.
 // ──────────────────────────────────────────────────────────────────
 
-export function emailBaseStyles(): string {
-  return /* css */ `
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+export function emailDocumentOpen(title: string): string {
+  return /* html */ `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${title}</title>
+</head>
+<body style="margin:0;padding:32px 20px;background:${LIGHT.bgPage};font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.5;color:${LIGHT.textPrimary};">
+  <div style="max-width:560px;margin:0 auto;background:${LIGHT.bgSurface};border:1px solid ${LIGHT.border};border-radius:16px;overflow:hidden;">`;
+}
 
-    :root {
-      color-scheme: light dark;
-      --bg-page: ${LIGHT.bgPage};
-      --bg-surface: ${LIGHT.bgSurface};
-      --bg-surface-muted: ${LIGHT.bgSurfaceMuted};
-      --border: ${LIGHT.border};
-      --border-hi: ${LIGHT.borderHi};
-      --text-primary: ${LIGHT.textPrimary};
-      --text-secondary: ${LIGHT.textSecondary};
-      --text-muted: ${LIGHT.textMuted};
-      --text-disabled: ${LIGHT.textDisabled};
-      --primary: ${LIGHT.primary};
-      --primary-hover: ${LIGHT.primaryHover};
-      --primary-dark: ${LIGHT.primaryDark};
-      --primary-soft: ${LIGHT.primarySoft};
-      --primary-soft-border: ${LIGHT.primarySoftBorder};
-      --on-primary: ${LIGHT.onPrimary};
-      --signal: ${LIGHT.signal};
-      --signal-soft: ${LIGHT.signalSoft};
-      --success: ${LIGHT.success};
-      --success-soft: ${LIGHT.successSoft};
-      --warning: ${LIGHT.warning};
-      --warning-soft: ${LIGHT.warningSoft};
-      --danger: ${LIGHT.danger};
-      --danger-soft: ${LIGHT.dangerSoft};
-    }
+export function emailDocumentClose(): string {
+  return /* html */ `
+  </div>
+</body>
+</html>`;
+}
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg-page: ${DARK.bgPage};
-        --bg-surface: ${DARK.bgSurface};
-        --bg-surface-muted: ${DARK.bgSurfaceMuted};
-        --border: ${DARK.border};
-        --border-hi: ${DARK.borderHi};
-        --text-primary: ${DARK.textPrimary};
-        --text-secondary: ${DARK.textSecondary};
-        --text-muted: ${DARK.textMuted};
-        --text-disabled: ${DARK.textDisabled};
-        --primary: ${DARK.primary};
-        --primary-hover: ${DARK.primaryHover};
-        --primary-dark: ${DARK.primaryDark};
-        --primary-soft: ${DARK.primarySoft};
-        --primary-soft-border: ${DARK.primarySoftBorder};
-        --on-primary: ${DARK.onPrimary};
-        --signal: ${DARK.signal};
-        --signal-soft: ${DARK.signalSoft};
-        --success: ${DARK.success};
-        --success-soft: ${DARK.successSoft};
-        --warning: ${DARK.warning};
-        --warning-soft: ${DARK.warningSoft};
-        --danger: ${DARK.danger};
-        --danger-soft: ${DARK.dangerSoft};
-      }
-    }
+export function emailHeader(titleHtml: string, badgeLabel: string, accent: string = LIGHT.primary, accentSoft: string = LIGHT.primarySoft, accentSoftBorder: string = LIGHT.primarySoftBorder): string {
+  return /* html */ `
+    <div style="padding:28px;text-align:center;background:${LIGHT.bgSurfaceMuted};border-bottom:1px solid ${LIGHT.border};">
+      <h2 style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.03em;color:${LIGHT.textPrimary};">${titleHtml}</h2>
+      <div style="display:inline-block;background:${accentSoft};border:1px solid ${accentSoftBorder};border-radius:999px;padding:4px 14px;font-size:11px;font-weight:600;color:${accent};margin-top:12px;">${badgeLabel}</div>
+    </div>`;
+}
 
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg-page);
-      margin: 0;
-      padding: 32px 20px;
-      line-height: 1.5;
-      color: var(--text-primary);
-    }
+export function emailContentOpen(): string {
+  return /* html */ `<div style="padding:32px 28px 28px;">`;
+}
 
-    .container {
-      max-width: 560px;
-      margin: 0 auto;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-    }
+export function emailContentClose(): string {
+  return `</div>`;
+}
 
-    .header {
-      padding: 28px;
-      text-align: center;
-      background: var(--bg-surface-muted);
-      border-bottom: 1px solid var(--border);
-    }
+export function emailGreeting(text: string): string {
+  return /* html */ `<div style="font-size:15px;font-weight:600;color:${LIGHT.textPrimary};margin-bottom:8px;">${text}</div>`;
+}
 
-    .header h2 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-    }
+export function emailInstruction(html: string, accent: string = LIGHT.primary): string {
+  return /* html */ `<div style="color:${LIGHT.textSecondary};font-size:14px;margin-bottom:24px;border-left:3px solid ${accent};border-radius:4px;padding-left:14px;">${html}</div>`;
+}
 
-    .header h2 span { color: var(--primary); }
+export function emailButton(href: string, label: string, bg: string = LIGHT.primary, color: string = LIGHT.onPrimary): string {
+  return /* html */ `
+    <div style="text-align:center;margin:24px 0;">
+      <a href="${href}" style="display:inline-block;background:${bg};color:${color};text-decoration:none;font-size:14px;font-weight:700;padding:13px 28px;border-radius:8px;">${label}</a>
+    </div>`;
+}
 
-    .badge {
-      display: inline-block;
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-soft-border);
-      border-radius: 999px;
-      padding: 4px 14px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--primary);
-      margin-top: 12px;
-      letter-spacing: 0.02em;
-    }
+export function emailLinkFallback(href: string): string {
+  return /* html */ `
+    <div style="background:${LIGHT.bgSurfaceMuted};border:1px solid ${LIGHT.border};border-radius:8px;padding:12px 16px;margin:16px 0;font-size:11px;color:${LIGHT.textMuted};word-break:break-all;">
+      Ukoliko dugme ne radi, kopirajte sledeći link u pregledač:<br />
+      <a href="${href}" style="color:${LIGHT.primary};">${href}</a>
+    </div>`;
+}
 
-    .content { padding: 32px 28px 28px; }
-
-    .greeting {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-    }
-
-    .instruction {
-      color: var(--text-secondary);
-      font-size: 14px;
-      margin-bottom: 24px;
-      border-left: 3px solid var(--primary);
-      border-radius: 4px;
-      padding-left: 14px;
-    }
-
-    .btn-wrapper { text-align: center; margin: 24px 0; }
-
-    .btn {
-      display: inline-block;
-      background: var(--primary);
-      color: var(--on-primary) !important;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 13px 28px;
-      border-radius: 8px;
-      letter-spacing: 0.01em;
-    }
-
-    .link-fallback {
-      background: var(--bg-surface-muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin: 16px 0;
-      font-size: 11px;
-      color: var(--text-muted);
-      word-break: break-all;
-    }
-
-    .link-fallback a { color: var(--primary); }
-
-    .warning {
-      background: var(--warning-soft);
-      border-left: 3px solid var(--warning);
-      border-radius: 4px;
-      padding: 12px 16px;
-      margin: 20px 0 16px;
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    .footer {
-      text-align: center;
-      padding: 20px 28px 24px;
-      font-size: 11px;
-      color: var(--text-disabled);
-      border-top: 1px solid var(--border);
-      background: var(--bg-surface-muted);
-    }
-
-    .footer p { margin: 6px 0; }
-
-    hr {
-      margin: 10px 0;
-      border: none;
-      height: 1px;
-      background: var(--border);
-    }
-
-    @media (max-width: 520px) {
-      body { padding: 12px; }
-      .content { padding: 24px 16px; }
-      .header h2 { font-size: 18px; }
-      .btn { padding: 11px 20px; font-size: 13px; }
-    }
-  `;
+export function emailWarning(html: string): string {
+  return /* html */ `<div style="background:${LIGHT.warningSoft};border-left:3px solid ${LIGHT.warning};border-radius:4px;padding:12px 16px;margin:20px 0 16px;font-size:13px;color:${LIGHT.textSecondary};">${html}</div>`;
 }
 
 export function emailFooter(appName: string): string {
   return /* html */ `
-    <div class="footer">
-      <p>Automatski generisana poruka · Molimo Vas da ne odgovarate na ovaj e‑mail</p>
-      <hr />
-      <p>© ${new Date().getFullYear()} ${appName} — Sva prava zadržana.</p>
-    </div>
-  `;
+    <div style="text-align:center;padding:20px 28px 24px;font-size:11px;color:${LIGHT.textDisabled};border-top:1px solid ${LIGHT.border};background:${LIGHT.bgSurfaceMuted};">
+      <p style="margin:6px 0;">Automatski generisana poruka · Molimo Vas da ne odgovarate na ovaj e‑mail</p>
+      <hr style="margin:10px 0;border:none;height:1px;background:${LIGHT.border};" />
+      <p style="margin:6px 0;">© ${new Date().getFullYear()} ${appName} — Sva prava zadržana.</p>
+    </div>`;
 }

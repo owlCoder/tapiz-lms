@@ -1,4 +1,14 @@
-import { emailBaseStyles, emailFooter } from "../emailLayout";
+import { LIGHT } from "../colors";
+import {
+  emailButton,
+  emailContentClose,
+  emailContentOpen,
+  emailDocumentClose,
+  emailDocumentOpen,
+  emailFooter,
+  emailHeader,
+  emailInstruction,
+} from "../emailLayout";
 
 export function alertTemplate(params: {
   appName: string;
@@ -9,57 +19,22 @@ export function alertTemplate(params: {
   timesSeen?: number;
 }): string {
   const { appName, trigger, projectName, issueTitle, issueUrl, timesSeen } = params;
-  return /* html */ `<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${trigger} · ${projectName} · ${appName}</title>
-  <style>
-    ${emailBaseStyles()}
+  const signalSoftBorder = "#f6d9c9";
 
-    .header { border-bottom: 1px solid var(--border); }
-    .header h2 span { color: var(--signal); }
-    .badge {
-      background: var(--signal-soft);
-      border-color: color-mix(in srgb, var(--signal) 30%, transparent);
-      color: var(--signal);
-    }
-    .instruction { border-left-color: var(--signal); }
-    .title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-      background: var(--bg-surface-muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin-bottom: 20px;
-      word-break: break-word;
-    }
-    .btn { background: var(--signal); }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header">
-      <h2><span>${projectName}</span> · ${trigger}</h2>
-      <div class="badge">Tapiz Sentinel</div>
-    </div>
-    <div class="content">
-      <div class="instruction">
-        ${appName} je detektovao događaj koji zahteva pažnju u projektu <strong>${projectName}</strong>.
-      </div>
-      <div class="title">
+  return (
+    emailDocumentOpen(`${trigger} · ${projectName} · ${appName}`) +
+    emailHeader(`<span style="color:${LIGHT.signal};">${projectName}</span> · ${trigger}`, "Tapiz Sentinel", LIGHT.signal, LIGHT.signalSoft, signalSoftBorder) +
+    emailContentOpen() +
+    emailInstruction(`${appName} je detektovao događaj koji zahteva pažnju u projektu <strong>${projectName}</strong>.`, LIGHT.signal) +
+    /* html */ `
+      <div style="font-size:15px;font-weight:600;color:${LIGHT.textPrimary};background:${LIGHT.bgSurfaceMuted};border:1px solid ${LIGHT.border};border-radius:8px;padding:14px 16px;margin-bottom:20px;word-break:break-word;">
         ${issueTitle}
-        ${timesSeen ? `<br /><span style="color:var(--text-muted);font-weight:400;font-size:12px;">Viđeno ${timesSeen}×</span>` : ""}
+        ${timesSeen ? `<br /><span style="color:${LIGHT.textMuted};font-weight:400;font-size:12px;">Viđeno ${timesSeen}×</span>` : ""}
       </div>
-      <div class="btn-wrapper">
-        <a href="${issueUrl}" class="btn">Otvori u Sentinel-u</a>
-      </div>
-    </div>
-    ${emailFooter(appName)}
-  </div>
-</body>
-</html>`;
+    ` +
+    emailButton(issueUrl, "Otvori u Sentinel-u", LIGHT.signal) +
+    emailContentClose() +
+    emailFooter(appName) +
+    emailDocumentClose()
+  );
 }
