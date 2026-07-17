@@ -76,7 +76,7 @@ export function AvailableStudentList({
       </div>
 
       {!loadingEnrolled && hasActiveFilter && (
-        <button onClick={onClearFilter} className="text-xs text-primary-300 hover:text-primary-500 mb-2 ml-0.5">
+        <button onClick={onClearFilter} className="text-xs text-primary-300 hover:text-primary-500 mb-2 ml-0.5 transition-colors">
           {t("enrollment.clearFilter")}
         </button>
       )}

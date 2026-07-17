@@ -42,7 +42,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
       return (
         <a
           href={display} target="_blank" rel="noopener noreferrer"
-          className="flex items-center gap-1 hover:underline truncate max-w-40"
+          className="flex items-center gap-1 hover:underline truncate max-w-40 transition-colors"
           style={{ color: "var(--color-primary-400)" }}
           title={display} onClick={e => e.stopPropagation()}
         >
@@ -60,7 +60,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
       return (
         <a
           href={display} target="_blank" rel="noopener noreferrer"
-          className="flex items-center gap-1 hover:underline break-all"
+          className="flex items-center gap-1 hover:underline break-all transition-colors"
           style={{ color: "var(--color-primary-400)" }}
           onClick={e => e.stopPropagation()}
         >

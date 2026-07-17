@@ -1,7 +1,7 @@
-// Dialog for copying columns into the current sheet from another sheet the assistant can access.
+// Panel for copying columns into the current sheet from another sheet the assistant can access.
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Check, Copy, InfoBanner, X } from "@tapizlabs/ui";
+import { Button, Check, Copy, InfoBanner, SidePanel, X } from "@tapizlabs/ui";
 import { useMySubjects } from "../../../subjects";
 import { useSheets } from "../../hooks/useSheetQueries";
 
@@ -28,19 +28,36 @@ export function CopyColumnsDialog({ isOpen, currentSheetId, copying, onConfirm, 
   };
 
   return (
-    <BaseModal
+    <SidePanel
       isOpen={isOpen}
       onClose={onClose}
       title={t("copyColumns.title")}
       subtitle={t("copyColumns.subtitle")}
-      icon={<Copy size={18} />}
-      size="md"
+      icon={<Copy size={18} className="text-primary-300" />}
+      closeLabel={t("copyColumns.cancel")}
+      footer={
+        <div className="flex gap-2">
+          <Button
+            variant="primary"
+            fullWidth
+            disabled={sourceSheetId === null || copying}
+            loading={copying}
+            icon={<Check size={14} />}
+            onClick={() => sourceSheetId !== null && onConfirm(sourceSheetId)}
+          >
+            {t("copyColumns.confirm")}
+          </Button>
+          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />} disabled={copying}>
+            {t("copyColumns.cancel")}
+          </Button>
+        </div>
+      }
     >
-      <div className="space-y-3">
-        <div>
-          <label className="label">{t("copyColumns.subjectLabel")}</label>
+      <div className="space-y-5">
+        <label className="flex flex-col gap-1.5">
+          <span className="text-xs font-semibold text-txt-2">{t("copyColumns.subjectLabel")}</span>
           <select
-            className="input-field w-full"
+            className="input-field"
             value={sourceSubjectId !== null ? String(sourceSubjectId) : ""}
             onChange={(e) => handleSubjectChange(e.target.value)}
           >
@@ -49,16 +66,16 @@ export function CopyColumnsDialog({ isOpen, currentSheetId, copying, onConfirm, 
               <option key={s.id} value={s.id}>{s.name} ({s.code}, {s.academicYear})</option>
             ))}
           </select>
-        </div>
+        </label>
 
         {sourceSubjectId !== null && (
-          <div>
-            <label className="label">{t("copyColumns.sheetLabel")}</label>
+          <label className="flex flex-col gap-1.5">
+            <span className="text-xs font-semibold text-txt-2">{t("copyColumns.sheetLabel")}</span>
             {selectableSheets.length === 0 ? (
-              <p className="text-sm text-txt-3">{t("copyColumns.noSheets")}</p>
+              <p className="text-xs text-txt-3">{t("copyColumns.noSheets")}</p>
             ) : (
               <select
-                className="input-field w-full"
+                className="input-field"
                 value={sourceSheetId !== null ? String(sourceSheetId) : ""}
                 onChange={(e) => setSourceSheetId(e.target.value ? Number(e.target.value) : null)}
               >
@@ -68,27 +85,11 @@ export function CopyColumnsDialog({ isOpen, currentSheetId, copying, onConfirm, 
                 ))}
               </select>
             )}
-          </div>
+          </label>
         )}
 
         <InfoBanner text={t("copyColumns.dedupeHint")} />
-
-        <div className="flex gap-2 pt-1">
-          <Button
-            variant="primary"
-            className="flex-1"
-            disabled={sourceSheetId === null || copying}
-            loading={copying}
-            icon={<Check size={14} />}
-            onClick={() => sourceSheetId !== null && onConfirm(sourceSheetId)}
-          >
-            {t("copyColumns.confirm")}
-          </Button>
-          <Button variant="secondary" onClick={onClose} icon={<X size={14} />}>
-            {t("copyColumns.cancel")}
-          </Button>
-        </div>
       </div>
-    </BaseModal>
+    </SidePanel>
   );
 }

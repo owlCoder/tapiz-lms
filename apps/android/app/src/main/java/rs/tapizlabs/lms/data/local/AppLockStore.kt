@@ -3,6 +3,7 @@ package rs.tapizlabs.lms.data.local
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -34,10 +35,14 @@ class AppLockStore @Inject constructor(
     private val enabledKey = booleanPreferencesKey("applock_enabled")
     private val biometricEnabledKey = booleanPreferencesKey("applock_biometric_enabled")
     private val pinBlobKey = stringPreferencesKey("applock_pin_blob")
+    private val pinLengthKey = intPreferencesKey("applock_pin_length")
 
     val enabled: Flow<Boolean> = context.appLockDataStore.data.map { it[enabledKey] ?: false }
     val biometricEnabled: Flow<Boolean> = context.appLockDataStore.data.map { it[biometricEnabledKey] ?: false }
     val hasPinSet: Flow<Boolean> = context.appLockDataStore.data.map { !it[pinBlobKey].isNullOrBlank() }
+
+    /** Digit count of the stored PIN (4-6), so the unlock pad can size its dot row correctly. Not sensitive on its own — only the digits are. */
+    val pinLength: Flow<Int> = context.appLockDataStore.data.map { it[pinLengthKey] ?: 6 }
 
     suspend fun setEnabled(value: Boolean) {
         context.appLockDataStore.edit { it[enabledKey] = value }
@@ -47,16 +52,25 @@ class AppLockStore @Inject constructor(
         context.appLockDataStore.edit { it[biometricEnabledKey] = value }
     }
 
-    /** Encrypts [pin] via [Crypto] and persists the ciphertext blob. */
+    /** Encrypts [pin] via [Crypto] and persists the ciphertext blob alongside its plain digit count. */
     suspend fun setPin(pin: String) {
         val encrypted = crypto.encrypt(pin)
         context.appLockDataStore.edit { prefs ->
-            if (encrypted != null) prefs[pinBlobKey] = encrypted else prefs.remove(pinBlobKey)
+            if (encrypted != null) {
+                prefs[pinBlobKey] = encrypted
+                prefs[pinLengthKey] = pin.length
+            } else {
+                prefs.remove(pinBlobKey)
+                prefs.remove(pinLengthKey)
+            }
         }
     }
 
     suspend fun clearPin() {
-        context.appLockDataStore.edit { it.remove(pinBlobKey) }
+        context.appLockDataStore.edit {
+            it.remove(pinBlobKey)
+            it.remove(pinLengthKey)
+        }
     }
 
     /** Decrypts the stored PIN blob and compares it against [pin]; false if none is set. */

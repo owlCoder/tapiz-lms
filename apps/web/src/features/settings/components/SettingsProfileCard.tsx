@@ -53,7 +53,7 @@ export function ProfileCard({
             </span>
             <button
               onClick={copyEmail}
-              className="relative ml-auto shrink-0 cursor-pointer border-none bg-transparent p-1 text-txt-4 hover:text-primary-300"
+              className="relative ml-auto shrink-0 cursor-pointer border-none bg-transparent p-1 text-txt-4 hover:text-primary-300 transition-colors"
               aria-label={t("profileCard.copyEmail")}
             >
               {copied ? <Check size={13} className="text-good" /> : <Copy size={13} />}

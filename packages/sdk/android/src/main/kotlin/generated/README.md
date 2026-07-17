@@ -412,3 +412,8 @@ Authentication schemes defined for the API:
 
 - **Type**: HTTP basic authentication
 
+<a id="apiKeyAuth"></a>
+### apiKeyAuth
+
+- **Type**: HTTP Bearer Token authentication (API key)
+

@@ -87,7 +87,7 @@ export function SubjectListPanel({
                     </svg>
                   </div>
                   <div className="flex-1 text-left">
-                    <div className="text-[12px] font-semibold text-primary-400 group-hover:text-primary-300">
+                    <div className="text-[12px] font-semibold text-primary-400 transition-colors group-hover:text-primary-300">
                       {t("list.hiddenSubjects", { count: orderedSubjects.length - FREE_PLAN_SUBJECT_LIMIT })}
                     </div>
                     <div className="text-[11px] text-txt-4 mt-0.5">{t("list.upgradeForAccess")}</div>

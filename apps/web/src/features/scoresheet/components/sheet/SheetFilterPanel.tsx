@@ -133,7 +133,7 @@ export function SheetFilterPanel({
                 <button
                   type="button"
                   onClick={() => onSetLogic("AND")}
-                  className={`rounded-md px-3 py-1 text-[11px] font-semibold ${
+                  className={`rounded-md px-3 py-1 text-[11px] font-semibold transition-colors ${
                     filterState.logic === "AND" ? "bg-primary-300 text-black" : "text-txt-3 hover:text-txt-1"
                   }`}
                 >

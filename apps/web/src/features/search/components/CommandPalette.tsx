@@ -114,7 +114,7 @@ export function CommandPalette({ navItems }: Props) {
             className="cmd-input input-bare flex-1 bg-transparent border-none outline-none text-[14px] text-txt-1"
           />
           {query && (
-            <button onClick={() => setQuery("")} className="shrink-0 text-txt-4 leading-none hover:text-txt-2">
+            <button onClick={() => setQuery("")} className="shrink-0 text-txt-4 leading-none hover:text-txt-2 transition-colors">
               <X size={13} />
             </button>
           )}
@@ -130,7 +130,7 @@ export function CommandPalette({ navItems }: Props) {
               {sectionLabel}
             </span>
             {showRecent && (
-              <button onClick={() => clearRecent()} className="text-txt-4 hover:text-txt-2 leading-none">
+              <button onClick={() => clearRecent()} className="text-txt-4 hover:text-txt-2 leading-none transition-colors">
                 <X size={11} />
               </button>
             )}

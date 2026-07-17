@@ -9,7 +9,8 @@
     "login": "Prijava",
     "dashboard": "Kontrolna tabla →",
     "closeMenu": "Zatvori meni",
-    "toggleTheme": "Promeni temu"
+    "toggleTheme": "Promeni temu",
+    "toggleAccessibility": "Opcije pristupačnosti"
   },
   "hero": {
     "badge": "Jedan ekosistem, osam proizvoda",

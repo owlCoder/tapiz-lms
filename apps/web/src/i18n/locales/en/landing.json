@@ -9,7 +9,8 @@
     "login": "Sign in",
     "dashboard": "Dashboard →",
     "closeMenu": "Close menu",
-    "toggleTheme": "Toggle theme"
+    "toggleTheme": "Toggle theme",
+    "toggleAccessibility": "Accessibility options"
   },
   "hero": {
     "badge": "One ecosystem, eight products",

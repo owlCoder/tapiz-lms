@@ -63,11 +63,11 @@ export function AssistantPostRow({
             <Icon.FileText size={15} className="text-primary-300" />
           </div>
 
-          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-base font-semibold text-txt-1 group-hover:text-primary-300">{post.title}</span>
               <span
-                className={`shrink-0 border px-1.5 py-0.5 text-[10px] font-semibold ${
+                className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
                   post.isPublished
                     ? "border-good/25 bg-good/10 text-good"
                     : "border-border-hi bg-transparent text-txt-4"
@@ -88,7 +88,7 @@ export function AssistantPostRow({
                 </span>
               )}
               {post.publishAt && new Date(post.publishAt) > new Date() && (
-                <span className="inline-flex items-center gap-1 border border-signal-400/30 bg-signal-400/15 px-1.5 py-0.5 text-[11px] font-semibold text-signal-400">
+                <span className="inline-flex items-center gap-1 rounded-full border border-signal-400/30 bg-signal-400/15 px-2 py-0.5 text-[11px] font-semibold text-signal-400">
                   {t("posts.scheduled")} &middot;{" "}
                   {new Date(post.publishAt).toLocaleString(locale, {
                     day: "2-digit",
@@ -101,7 +101,7 @@ export function AssistantPostRow({
             </div>
 
             {post.attachments.length > 0 && (
-              <div className="mt-0.5">
+              <div className="mt-1">
                 <PostAttachmentList attachments={post.attachments} onDownload={handleDownload} />
               </div>
             )}

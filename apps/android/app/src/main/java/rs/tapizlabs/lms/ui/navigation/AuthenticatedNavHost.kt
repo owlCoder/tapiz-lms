@@ -18,6 +18,7 @@ import rs.tapizlabs.lms.ui.home.HomeScreen
 import rs.tapizlabs.lms.ui.news.NewsScreen
 import rs.tapizlabs.lms.ui.quiz.QuizAttemptScreen
 import rs.tapizlabs.lms.ui.scores.ScoresScreen
+import rs.tapizlabs.lms.ui.settings.AppLockSettingsViewModel
 import rs.tapizlabs.lms.ui.settings.SettingsScreen
 import rs.tapizlabs.lms.ui.subjects.SubjectDetailScreen
 import rs.tapizlabs.lms.ui.subjects.SubjectsScreen
@@ -37,6 +38,7 @@ internal fun AuthenticatedNavHost(
     onOpenSearch: () -> Unit,
     onOpenProfile: () -> Unit,
     onOpenAbout: () -> Unit,
+    appLockVm: AppLockSettingsViewModel,
 ) {
     fun openSubject(id: Int, name: String) = navController.navigate(Routes.subjectDetail(id, name))
     NavHost(
@@ -73,6 +75,7 @@ internal fun AuthenticatedNavHost(
             SettingsScreen(
                 onOpenAbout = onOpenAbout,
                 onScanLogin = onScan,
+                appLockVm = appLockVm,
             )
         }
 

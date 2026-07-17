@@ -62,9 +62,9 @@ export function MaterialRow({
   };
 
   return (
-    <div className="rounded-lg border border-border-hi bg-ink-300">
-      <div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-start">
-        <div className="shrink-0 self-start pt-0.5 flex flex-col gap-0.5">
+    <div className="rounded-lg group border border-border-hi bg-ink-300 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
+      <div className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-start">
+        <div className="shrink-0 self-start pt-1 flex flex-col gap-1">
           <button
             type="button"
             disabled={isFirst}
@@ -86,12 +86,12 @@ export function MaterialRow({
         </div>
 
         <div className="flex min-w-0 flex-1 items-start gap-3">
-          <div className="mt-0.5 shrink-0 rounded-lg bg-primary-300/8 p-2 ring-1 ring-inset ring-primary-300/15">
-            <Icon.Layers size={14} className="text-primary-300" />
+          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
+            <Icon.Layers size={15} className="text-primary-300" />
           </div>
 
-          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <span className="text-sm font-semibold text-txt-1">{material.title}</span>
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <span className="text-base font-semibold text-txt-1 group-hover:text-primary-300">{material.title}</span>
 
             {material.description && (
               <p className="line-clamp-2 text-xs text-txt-3">{material.description}</p>
@@ -106,7 +106,7 @@ export function MaterialRow({
                 </span>
               )}
               {material.publishAt && new Date(material.publishAt) > new Date() && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-1.5 py-0.5 bg-signal-400/15 text-signal-400 border border-signal-400/30">
+                <span className="inline-flex items-center gap-1 rounded-full border border-signal-400/30 bg-signal-400/15 px-2 py-0.5 text-[11px] font-semibold text-signal-400">
                   {t("materials.scheduled")} &middot;{" "}
                   {new Date(material.publishAt).toLocaleString(locale, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
                 </span>
@@ -114,7 +114,7 @@ export function MaterialRow({
             </div>
 
             {material.attachments.length > 0 && (
-              <div className="mt-0.5">
+              <div className="mt-1">
                 <MaterialAttachmentList attachments={material.attachments} onDownload={handleDownload} />
               </div>
             )}

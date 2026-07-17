@@ -37,6 +37,7 @@ export default function ScoreSheetsPage() {
   const [showImportStudentsConfirm, setShowImportStudentsConfirm] = useState(false);
   const [showCopyColumns, setShowCopyColumns] = useState(false);
   const [copyingColumns, setCopyingColumns] = useState(false);
+  const [deleteEnabled, setDeleteEnabled] = useState(false);
 
   const { data: sheets = [], isLoading: loadingSheets } = useSheets(subjectId);
 
@@ -204,11 +205,15 @@ export default function ScoreSheetsPage() {
                       onExcelExport={actions.handleExcelExport}
                       onPdfExport={actions.handlePdfExport}
                       onBulkImport={() => setShowBulkImport(true)}
+                      onCopyColumns={() => setShowCopyColumns(true)}
                       onTransfer={() => actions.setShowTransfer(true)}
                       onHistory={() => actions.setShowHistory(true)}
                       exportingExcel={actions.exportingExcel}
                       exportingPdf={actions.exportingPdf}
                       bulkImportDisabled={sheet.isLocked || numberCols.length === 0}
+                      copyColumnsDisabled={sheet.isLocked}
+                      deleteEnabled={deleteEnabled}
+                      onToggleDeleteEnabled={() => setDeleteEnabled((v) => !v)}
                     />
                   ),
                 }}
@@ -230,8 +235,8 @@ export default function ScoreSheetsPage() {
                   onEditCol: actions.setEditingCol,
                   onUnhideAll: actions.handleUnhideAll,
                   onAddCol: () => actions.setShowAddCol(true),
-                  onCopyColumns: () => setShowCopyColumns(true),
                 }}
+                deleteEnabled={deleteEnabled}
                 rowActions={{
                   onCellSave: handleCellSave,
                   onDeleteRow: actions.handleDeleteRow,

@@ -18,6 +18,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -56,6 +58,8 @@ import rs.tapizlabs.lms.ui.gating.LocalEntitlements
 import rs.tapizlabs.lms.ui.gating.UpsellSheet
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.settings.AboutOverlay
+import rs.tapizlabs.lms.ui.settings.AppLockSettingsViewModel
+import rs.tapizlabs.lms.ui.settings.PinSetupSheet
 import rs.tapizlabs.lms.ui.settings.SecurityOverlay
 import rs.tapizlabs.lms.ui.theme.Motion
 
@@ -71,6 +75,7 @@ internal fun AssistantScaffold(
     displayName: String,
     onLoggedOut: () -> Unit,
     navController: NavHostController,
+    appLockVm: AppLockSettingsViewModel = hiltViewModel(),
 ) {
     val strings = LocalStrings.current
     val tabs = tabsFor(UserRole.Assistant)
@@ -78,6 +83,7 @@ internal fun AssistantScaffold(
     val currentRoute = backStack?.destination?.route
     var dashboardOverlayOpen by remember { mutableStateOf(false) }
     val showBar = currentRoute in tabs.map { it.route } && !dashboardOverlayOpen
+    val appLockState by appLockVm.state.collectAsStateWithLifecycle()
     val chromeHazeState = remember { HazeState() }
 
     // Change-password is a bottom-sheet overlay (matches the student flow); the
@@ -99,11 +105,12 @@ internal fun AssistantScaffold(
     BackHandler(enabled = licenseOpen) { licenseOpen = false }
     BackHandler(enabled = aboutOpen) { aboutOpen = false }
     BackHandler(enabled = upsellFeature != null) { upsellFeature = null }
+    BackHandler(enabled = appLockState.showPinSheet) { appLockVm.closePinSheet() }
 
     // Soft blur on the content behind any open overlay (student-parity), animated
     // in/out so sheets float over a frosted backdrop (no-op below API 31).
     val backdropBlur by animateDpAsState(
-        targetValue = if (changePasswordOpen || securityOpen || profileOpen || scanOpen || licenseOpen || aboutOpen || upsellFeature != null) 14.dp else 0.dp,
+        targetValue = if (changePasswordOpen || securityOpen || profileOpen || scanOpen || licenseOpen || aboutOpen || upsellFeature != null || appLockState.showPinSheet) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "assistantBackdropBlur",
     )
@@ -167,6 +174,7 @@ internal fun AssistantScaffold(
                     onOpenAbout = { aboutOpen = true },
                     onScanLogin = { scanOpen = true },
                     onOpenLicense = { licenseOpen = true },
+                    appLockVm = appLockVm,
                 )
             }
 
@@ -323,6 +331,18 @@ internal fun AssistantScaffold(
 
         // "O aplikaciji" bottom-sheet, opened from Postavke.
         AboutOverlay(visible = aboutOpen, onDismiss = { aboutOpen = false })
+
+        // App-lock PIN setup/change sheet, opened from Postavke — rendered here
+        // (not inside AssistantSettingsScreen) so it floats above the floating
+        // GlassBottomBar and gets the shared blurred backdrop, student-parity.
+        PinSetupSheet(
+            visible = appLockState.showPinSheet,
+            state = appLockState,
+            onDismiss = appLockVm::closePinSheet,
+            onNewPinChange = appLockVm::setNewPin,
+            onConfirmPinChange = appLockVm::setConfirmPin,
+            onSave = appLockVm::savePin,
+        )
 
         val online by rememberIsOnline()
         AnimatedVisibility(

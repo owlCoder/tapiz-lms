@@ -59,6 +59,8 @@ import rs.tapizlabs.lms.ui.settings.AboutOverlay
 import rs.tapizlabs.lms.ui.quiz.QuizAttemptScreen
 import rs.tapizlabs.lms.ui.scores.ScoresScreen
 import rs.tapizlabs.lms.ui.search.SearchOverlay
+import rs.tapizlabs.lms.ui.settings.AppLockSettingsViewModel
+import rs.tapizlabs.lms.ui.settings.PinSetupSheet
 import rs.tapizlabs.lms.ui.settings.SecurityOverlay
 import rs.tapizlabs.lms.ui.settings.SettingsScreen
 import rs.tapizlabs.lms.ui.subjects.SubjectDetailScreen
@@ -97,6 +99,7 @@ private fun StudentScaffold(
     onLoggedOut: () -> Unit,
     navController: NavHostController,
     badgeVm: NotificationBadgeViewModel = hiltViewModel(),
+    appLockVm: AppLockSettingsViewModel = hiltViewModel(),
 ) {
     val strings = LocalStrings.current
     val studentTabs = tabsFor(UserRole.Student)
@@ -104,6 +107,7 @@ private fun StudentScaffold(
     val currentRoute = backStack?.destination?.route
     val showBar = currentRoute in studentTabs.map { it.route }
     val unreadCount by badgeVm.unread.collectAsStateWithLifecycle()
+    val appLockState by appLockVm.state.collectAsStateWithLifecycle()
     val chromeHazeState = remember { HazeState() }
 
     // Command-palette search + notifications overlays (Home top-bar icons).
@@ -136,6 +140,7 @@ private fun StudentScaffold(
     BackHandler(enabled = notifOpen) { notifOpen = false }
     BackHandler(enabled = searchOpen) { searchOpen = false }
     BackHandler(enabled = upsellFeature != null) { upsellFeature = null }
+    BackHandler(enabled = appLockState.showPinSheet) { appLockVm.closePinSheet() }
 
     // Refresh the bell badge whenever we return to a tab so it reflects the
     // latest unread state, and again when the notifications sheet closes (the
@@ -162,7 +167,7 @@ private fun StudentScaffold(
     // command palette feels like it floats above a frosted backdrop (blur is a
     // no-op below API 31, where it simply stays sharp).
     val backdropBlur by animateDpAsState(
-        targetValue = if (searchOpen || notifOpen || changePasswordOpen || securityOpen || aboutOpen || scanOpen || myQrOpen || profileOpen || upsellFeature != null) 14.dp else 0.dp,
+        targetValue = if (searchOpen || notifOpen || changePasswordOpen || securityOpen || aboutOpen || scanOpen || myQrOpen || profileOpen || upsellFeature != null || appLockState.showPinSheet) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "overlayBackdropBlur",
     )
@@ -193,6 +198,7 @@ private fun StudentScaffold(
                 onOpenSearch = { searchOpen = true },
                 onOpenProfile = { profileOpen = true },
                 onOpenAbout = { aboutOpen = true },
+                appLockVm = appLockVm,
             )
 
             if (showBar) {
@@ -249,6 +255,18 @@ private fun StudentScaffold(
 
         // "O aplikaciji" bottom-sheet, opened from Settings.
         AboutOverlay(visible = aboutOpen, onDismiss = { aboutOpen = false })
+
+        // App-lock PIN setup/change sheet, opened from Settings — rendered here
+        // (not inside SettingsScreen) so it sits above the floating GlassBottomBar
+        // and gets the shared blurred backdrop like the other overlays.
+        PinSetupSheet(
+            visible = appLockState.showPinSheet,
+            state = appLockState,
+            onDismiss = appLockVm::closePinSheet,
+            onNewPinChange = appLockVm::setNewPin,
+            onConfirmPinChange = appLockVm::setConfirmPin,
+            onSave = appLockVm::savePin,
+        )
 
         // QR scanner — a bottom-sheet overlay (bounded camera + status cards),
         // opened from Home / Attendance check-in / Settings login QR. Both the

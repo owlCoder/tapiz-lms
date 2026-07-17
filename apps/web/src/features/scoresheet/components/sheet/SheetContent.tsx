@@ -27,7 +27,6 @@ interface SheetColumnActions {
   onEditCol: (col: Column) => void;
   onUnhideAll: () => void;
   onAddCol: () => void;
-  onCopyColumns: () => void;
 }
 
 interface SheetRowActions {
@@ -68,9 +67,10 @@ export interface SheetContentProps {
   rowActions: SheetRowActions;
   dragHandlers: SheetDragHandlers;
   onLockToggle: () => void;
+  deleteEnabled: boolean;
 }
 
-export function SheetContent({ sheet, visibleCols, filterCols, savingCell, isLocked, layout, filter, columnActions, rowActions, dragHandlers, onLockToggle }: SheetContentProps) {
+export function SheetContent({ sheet, visibleCols, filterCols, savingCell, isLocked, layout, filter, columnActions, rowActions, dragHandlers, onLockToggle, deleteEnabled }: SheetContentProps) {
   const { t } = useNamespace('scoresheet');
   const [searchQuery, setSearchQuery] = useState("");
   const [sortConfig, setSortConfig] = useState<SortConfig>({ colId: "indexNumber", dir: "asc" });
@@ -144,7 +144,6 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell, isLoc
             onUnhideAll={columnActions.onUnhideAll}
             onImportStudents={isReadOnly ? noop : rowActions.onImportStudents}
             onAddCol={isReadOnly ? noop : columnActions.onAddCol}
-            onCopyColumns={isReadOnly ? noop : columnActions.onCopyColumns}
             rows={processedRows}
             searchQuery={searchQuery} onSearchChange={setSearchQuery}
             sortConfig={sortConfig} onSort={setSortConfig}
@@ -152,6 +151,7 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell, isLoc
             isReadOnly={isReadOnly}
             onLockToggle={onLockToggle}
             onToggleFilter={handleToggleFilter}
+            deleteEnabled={deleteEnabled}
           />
         </div>
       )}

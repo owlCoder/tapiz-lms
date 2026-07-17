@@ -36,7 +36,6 @@ import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -244,14 +243,10 @@ fun AssistantDashboardScreen(
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         CompactQuickAction(strings.assistantQuickActionCreateQr, Icons.Outlined.QrCode2, Modifier.weight(1f), onClick = vm::openQrCreate)
-                        CompactQuickAction(strings.navSettingsTitle, Icons.Outlined.Settings, Modifier.weight(1f), onClick = onOpenSettings)
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         CompactQuickAction(
                             strings.assistantQuickActionReports, Icons.Outlined.Insights, Modifier.weight(1f),
                             locked = !analyticsUnlocked,
                         ) { if (analyticsUnlocked) onOpenReports() else onReportsLocked() }
-                        Spacer(Modifier.weight(1f))
                     }
                 }
             }

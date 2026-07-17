@@ -156,8 +156,8 @@ html:not(.dark) .faculty-logo {
   background: var(--color-primary-300);
 }
 
-/* Slim, unobtrusive scrollbar for dense data grids (scoresheet): the floating
-   arrow buttons handle navigation, so the bar stays thin and only the thumb shows. */
+/* Slim, modern scrollbar for dense data grids (scoresheet) — the only horizontal-scroll
+   affordance (no arrow buttons), so the thumb stays visible at rest, not just on hover. */
 .sheet-scroll {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--color-primary-300) 55%, transparent) transparent;
@@ -174,14 +174,15 @@ html:not(.dark) .faculty-logo {
 }
 
 .sheet-scroll::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--color-primary-300) 45%, transparent);
+  background: color-mix(in srgb, var(--color-primary-300) 55%, transparent);
   border: 2px solid transparent;
   background-clip: padding-box;
   border-radius: 999px;
+  transition: background-color 0.15s ease;
 }
 
 .sheet-scroll:hover::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--color-primary-300) 75%, transparent);
+  background: color-mix(in srgb, var(--color-primary-300) 80%, transparent);
   background-clip: padding-box;
 }
 

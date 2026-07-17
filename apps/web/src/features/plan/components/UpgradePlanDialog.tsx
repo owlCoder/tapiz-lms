@@ -114,7 +114,7 @@ export function UpgradePlanDialog({ onClose }: Props) {
 
         <div className="px-6 pb-4 text-[11px] text-txt-4 text-center">
           {t("plan.dialog.contact")}{" "}
-          <a href="mailto:admin@example.com" className="text-primary-400 hover:text-primary-300 no-underline">admin@example.com</a>
+          <a href="mailto:admin@example.com" className="text-primary-400 hover:text-primary-300 no-underline transition-colors">admin@example.com</a>
         </div>
       </div>
     </div>,
