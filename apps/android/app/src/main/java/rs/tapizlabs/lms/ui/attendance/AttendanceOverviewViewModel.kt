@@ -17,6 +17,7 @@ import kotlinx.coroutines.sync.withPermit
 import rs.tapizlabs.lms.core.Outcome
 import rs.tapizlabs.lms.data.model.Subject
 import rs.tapizlabs.lms.data.repository.StudentRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 data class SubjectAttendance(
@@ -84,7 +85,7 @@ class AttendanceOverviewViewModel @Inject constructor(
                 loading = false,
                 refreshing = false,
                 rows = rows,
-                error = if (failures > 0) "Neki podaci o prisustvu trenutno nisu dostupni." else null,
+                error = if (failures > 0) CurrentStrings.value.attendancePartiallyUnavailableError else null,
             )
         }
     }

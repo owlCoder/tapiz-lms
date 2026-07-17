@@ -1,6 +1,5 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
-import { IntegrationCta } from "../primitives/IntegrationCta";
 
 type TimelineItem = { when: string; what: string; body: string };
 type NeedGroup = { title: string; items: string[] };
@@ -40,13 +39,6 @@ export function OnboardingSection() {
 
       <h2>{t("onboarding.midSemesterTitle")}</h2>
       <p className="lp-integration-footnote">{t("onboarding.midSemesterBody")}</p>
-
-      <IntegrationCta
-        title={t("onboarding.cta.title")}
-        description={t("onboarding.cta.description")}
-        buttonLabel={t("onboarding.cta.buttonLabel")}
-        href={t("onboarding.cta.href")}
-      />
     </article>
   );
 }

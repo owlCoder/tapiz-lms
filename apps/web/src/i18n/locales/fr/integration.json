@@ -21,38 +21,65 @@
     "onboarding": "Déploiement",
     "ecosystem": "Écosystème"
   },
-  "toc": {
-    "overview": { "title": "Aperçu de la plateforme", "description": "Ce qu'est Tapiz LMS et pourquoi il existe — l'essentiel sur une page, pour la direction de la faculté." },
-    "costs": { "title": "Comparaison des coûts réels", "description": "Une comparaison honnête : Excel et papier, Moodle auto-hébergé et Tapiz — avec des montants annuels réalistes." },
-    "savings": { "title": "Économies et retour sur investissement", "description": "Graphiques d'économies : heures des assistants, coût cumulé sur 3 ans et délai d'amortissement de la licence." },
-    "projections": { "title": "Projections de croissance", "description": "Une courbe d'adoption type sur la première année et comment les facultés étendent leur usage à travers l'écosystème Tapiz." },
-    "pilot": { "title": "Offre de programme pilote", "description": "Un semestre gratuit pour un département — répartition du travail, indicateurs de succès et conditions de suite." },
-    "pricing": { "title": "Tarifs", "description": "Starter (gratuit), Pro (à partir de 490 €/an) et Campus — plus le déroulement d'un achat institutionnel." },
-    "security": { "title": "Sécurité et données", "description": "Réponses pour les services IT et juridiques : données dans l'UE, chiffrement, 2FA, RGPD, export en fin de contrat." },
-    "onboarding": { "title": "Plan de déploiement", "description": "De la décision aux cours en deux semaines — ce que nous faisons, et le très peu que fait la faculté." },
-    "ecosystem": { "title": "L'écosystème Tapiz", "description": "Un seul compte débloque tout l'outillage : Boards, Whiteboard, Mail, Forms, Docs et une page de statut publique." }
-  },
   "overview": {
     "pill": "Pour les facultés et universités",
     "titlePrefix": "Un enseignement moderne sans serveurs, sans équipe IT, sans paperasse.",
     "titleHighlight": "Inscription en minutes, pas en semestre.",
     "description": "Tapiz LMS est une plateforme cloud pour la gestion de l'enseignement — présences, notes, supports, quiz et communication avec les étudiants en un seul endroit, avec des applications Android natives pour étudiants et enseignants.",
-    "problem": { "title": "Le problème que nous résolvons", "body": "Des registres dans des tableurs, des supports éparpillés entre e-mails et liens de partage, des présences sur papier. Ou Moodle — « gratuit », mais exigeant son propre serveur, une personne IT, des correctifs réguliers et des sauvegardes. Dans les deux cas, le personnel enseignant passe des heures en administration au lieu d'enseigner." },
-    "approach": { "title": "L'approche Tapiz", "body": "Une plateforme entièrement gérée : la faculté reçoit un compte et commence à travailler. Zéro serveur, zéro installation, zéro maintenance. Mises à jour, sauvegardes et correctifs de sécurité sont notre affaire, suivis en toute transparence sur une page de statut publique." },
+    "problem": {
+      "title": "Le problème que nous résolvons",
+      "body": "Des registres dans des tableurs, des supports éparpillés entre e-mails et liens de partage, des présences sur papier. Ou Moodle — « gratuit », mais exigeant son propre serveur, une personne IT, des correctifs réguliers et des sauvegardes. Dans les deux cas, le personnel enseignant passe des heures en administration au lieu d'enseigner."
+    },
+    "approach": {
+      "title": "L'approche Tapiz",
+      "body": "Une plateforme entièrement gérée : la faculté reçoit un compte et commence à travailler. Zéro serveur, zéro installation, zéro maintenance. Mises à jour, sauvegardes et correctifs de sécurité sont notre affaire, suivis en toute transparence sur une page de statut publique."
+    },
     "getTitle": "Ce que vous obtenez",
     "get": [
-      { "title": "Des registres sans papier", "items": ["Présence par QR — l'étudiant scanne, la présence est enregistrée", "Feuilles de notes avec export PDF/CSV", "Notes, activités et rapports d'absences"] },
-      { "title": "Enseignement et évaluation", "items": ["Supports et annonces par matière", "Quiz et contrôles de connaissances", "Permanences et notifications"] },
-      { "title": "Expérience mobile native", "items": ["De vraies applications Android pour étudiants et administration — pas un habillage web", "Tout est aussi sur le web, depuis n'importe quel appareil", "Un seul compte pour tout l'écosystème Tapiz"] }
+      {
+        "title": "Des registres sans papier",
+        "items": [
+          "Présence par QR — l'étudiant scanne, la présence est enregistrée",
+          "Feuilles de notes avec export PDF/CSV",
+          "Notes, activités et rapports d'absences"
+        ]
+      },
+      {
+        "title": "Enseignement et évaluation",
+        "items": [
+          "Supports et annonces par matière",
+          "Quiz et contrôles de connaissances",
+          "Permanences et notifications"
+        ]
+      },
+      {
+        "title": "Expérience mobile native",
+        "items": [
+          "De vraies applications Android pour étudiants et administration — pas un habillage web",
+          "Tout est aussi sur le web, depuis n'importe quel appareil",
+          "Un seul compte pour tout l'écosystème Tapiz"
+        ]
+      }
     ],
     "statsTitle": "Des chiffres qui parlent",
     "stats": [
-      { "value": "0", "label": "serveur, correctif ou sauvegarde dont votre équipe IT doive se soucier" },
-      { "value": "99,9 %", "label": "de disponibilité, suivie publiquement sur la page de statut" },
-      { "value": "2FA", "label": "protection à deux facteurs disponible sur chaque compte" },
-      { "value": "1 jour", "label": "de la décision au premier cours actif" }
-    ],
-    "cta": { "title": "Essayez dès aujourd'hui — gratuit, sans contrat.", "description": "Le plan Starter est gratuit pour toujours. Pour un pilote d'un semestre ou un devis, contactez-nous.", "buttonLabel": "tapiz.site", "href": "https://tapiz.site" }
+      {
+        "value": "0",
+        "label": "serveur, correctif ou sauvegarde dont votre équipe IT doive se soucier"
+      },
+      {
+        "value": "99,9 %",
+        "label": "de disponibilité, suivie publiquement sur la page de statut"
+      },
+      {
+        "value": "2FA",
+        "label": "protection à deux facteurs disponible sur chaque compte"
+      },
+      {
+        "value": "1 jour",
+        "label": "de la décision au premier cours actif"
+      }
+    ]
   },
   "costs": {
     "pill": "« Mais Moodle est gratuit ? »",
@@ -60,28 +87,94 @@
     "description": "Moodle ne coûte rien — jusqu'à ce qu'on compte le serveur, la personne qui le maintient, les mises à niveau semestrielles et les sauvegardes dont quelqu'un doit répondre. Voici une comparaison honnête des trois options réalistes d'une faculté aujourd'hui.",
     "tableTitle": "Comparaison poste par poste",
     "table": {
-      "headers": { "item": "Poste", "statusQuo": "Statu quo", "statusQuoSub": "(Excel + e-mail + Drive)", "moodle": "Moodle", "moodleSub": "(auto-hébergé)", "tapiz": "Tapiz Pro" },
+      "headers": {
+        "item": "Poste",
+        "statusQuo": "Statu quo",
+        "statusQuoSub": "(Excel + e-mail + Drive)",
+        "moodle": "Moodle",
+        "moodleSub": "(auto-hébergé)",
+        "tapiz": "Tapiz Pro"
+      },
       "rows": [
-        { "item": "Licence logicielle", "statusQuo": "0 €", "moodle": "0 €", "tapiz": "dès 490 €/an par faculté" },
-        { "item": "Serveur / hébergement", "statusQuo": "aucun", "moodle": "VPS ou serveur local : ~300–600 €/an + électricité/locaux si sur site*", "tapiz": "inclus — 0 €" },
-        { "item": "Maintenance IT", "statusQuo": "cachée : chaque assistant est son propre service IT", "moodle": "installation, correctifs, mises à niveau 2×/an, modules : réalistement 3–6 h/mois de travail qualifié (~900–1 800 €/an)*", "tapiz": "0 heure — nous maintenons" },
-        { "item": "Sauvegarde et restauration", "statusQuo": "inexistante — un portable perdu, ce sont des registres perdus", "moodle": "quelqu'un à la faculté doit la configurer et en répondre", "tapiz": "automatique, incluse" },
-        { "item": "Correctifs de sécurité", "statusQuo": "—", "moodle": "responsabilité de la faculté ; un Moodle non corrigé est un vecteur d'intrusion courant", "tapiz": "prioritaires, automatiques" },
-        { "item": "Expérience mobile", "statusQuo": "aucune", "moodle": "application générique (habillage web)", "tapiz": "applications Android natives pour étudiants et administration" },
-        { "item": "Relevé des présences", "statusQuo": "papier / ressaisie ultérieure", "moodle": "module + tenue manuelle", "tapiz": "scan QR en direct pendant le cours" },
-        { "item": "Support", "statusQuo": "personne", "moodle": "forums communautaires", "tapiz": "support prioritaire, contact direct" },
-        { "item": "Délai de lancement", "statusQuo": "—", "moodle": "des semaines (achat du serveur, installation, configuration)", "tapiz": "1 jour" },
-        { "item": "Coût annuel réaliste", "statusQuo": "« 0 € » + heures du personnel + risque de perte de données", "moodle": "~1 200–2 400 €/an* + responsabilité de la sécurité et des sauvegardes", "tapiz": "dès 490 €/an — fixe et prévisible", "highlight": true }
+        {
+          "item": "Licence logicielle",
+          "statusQuo": "0 €",
+          "moodle": "0 €",
+          "tapiz": "dès 490 €/an par faculté"
+        },
+        {
+          "item": "Serveur / hébergement",
+          "statusQuo": "aucun",
+          "moodle": "VPS ou serveur local : ~300–600 €/an + électricité/locaux si sur site*",
+          "tapiz": "inclus — 0 €"
+        },
+        {
+          "item": "Maintenance IT",
+          "statusQuo": "cachée : chaque assistant est son propre service IT",
+          "moodle": "installation, correctifs, mises à niveau 2×/an, modules : réalistement 3–6 h/mois de travail qualifié (~900–1 800 €/an)*",
+          "tapiz": "0 heure — nous maintenons"
+        },
+        {
+          "item": "Sauvegarde et restauration",
+          "statusQuo": "inexistante — un portable perdu, ce sont des registres perdus",
+          "moodle": "quelqu'un à la faculté doit la configurer et en répondre",
+          "tapiz": "automatique, incluse"
+        },
+        {
+          "item": "Correctifs de sécurité",
+          "statusQuo": "—",
+          "moodle": "responsabilité de la faculté ; un Moodle non corrigé est un vecteur d'intrusion courant",
+          "tapiz": "prioritaires, automatiques"
+        },
+        {
+          "item": "Expérience mobile",
+          "statusQuo": "aucune",
+          "moodle": "application générique (habillage web)",
+          "tapiz": "applications Android natives pour étudiants et administration"
+        },
+        {
+          "item": "Relevé des présences",
+          "statusQuo": "papier / ressaisie ultérieure",
+          "moodle": "module + tenue manuelle",
+          "tapiz": "scan QR en direct pendant le cours"
+        },
+        {
+          "item": "Support",
+          "statusQuo": "personne",
+          "moodle": "forums communautaires",
+          "tapiz": "support prioritaire, contact direct"
+        },
+        {
+          "item": "Délai de lancement",
+          "statusQuo": "—",
+          "moodle": "des semaines (achat du serveur, installation, configuration)",
+          "tapiz": "1 jour"
+        },
+        {
+          "item": "Coût annuel réaliste",
+          "statusQuo": "« 0 € » + heures du personnel + risque de perte de données",
+          "moodle": "~1 200–2 400 €/an* + responsabilité de la sécurité et des sauvegardes",
+          "tapiz": "dès 490 €/an — fixe et prévisible",
+          "highlight": true
+        }
       ],
       "footnote": "* Estimations : VPS/hébergement aux prix du marché régional ; travail IT à 25 €/h. Si la faculté a déjà un service IT, le coût n'est pas nul — ce sont des heures que ce service ne consacre pas à autre chose. Remplacez par vos propres chiffres si vous le souhaitez."
     },
     "questionsTitle": "Trois questions pour la discussion interne",
     "questions": [
-      { "title": "Qui est responsable ?", "body": "Si un serveur Moodle tombe en pleine session d'examens, ou si la base est compromise, qui en répond à la faculté ? Avec Tapiz, c'est notre obligation contractuelle, avec une disponibilité suivie publiquement." },
-      { "title": "Combien coûte l'heure d'un assistant ?", "body": "Chaque heure passée à ressaisir des présences papier et additionner des points dans un tableur est une heure qui ne va ni à l'enseignement, ni à la recherche, ni aux permanences. Multipliez par le nombre d'assistants et de semaines du semestre." },
-      { "title": "Qu'attendent les étudiants ?", "body": "Une génération qui fait tout sur son téléphone attend une application, pas un panneau d'affichage dans le hall. Une application Android native avec notifications, c'est la différence que les étudiants remarquent dès la première semaine." }
-    ],
-    "cta": { "title": "Constatez par vous-mêmes — gratuitement.", "description": "Le plan Starter (2 matières) est gratuit pour toujours. Comparez-le à votre processus actuel pendant un semestre.", "buttonLabel": "tapiz.site", "href": "https://tapiz.site" }
+      {
+        "title": "Qui est responsable ?",
+        "body": "Si un serveur Moodle tombe en pleine session d'examens, ou si la base est compromise, qui en répond à la faculté ? Avec Tapiz, c'est notre obligation contractuelle, avec une disponibilité suivie publiquement."
+      },
+      {
+        "title": "Combien coûte l'heure d'un assistant ?",
+        "body": "Chaque heure passée à ressaisir des présences papier et additionner des points dans un tableur est une heure qui ne va ni à l'enseignement, ni à la recherche, ni aux permanences. Multipliez par le nombre d'assistants et de semaines du semestre."
+      },
+      {
+        "title": "Qu'attendent les étudiants ?",
+        "body": "Une génération qui fait tout sur son téléphone attend une application, pas un panneau d'affichage dans le hall. Une application Android native avec notifications, c'est la différence que les étudiants remarquent dès la première semaine."
+      }
+    ]
   },
   "savings": {
     "pill": "Des chiffres, pas des promesses",
@@ -111,7 +204,9 @@
       "moodleLabel": "Moodle ≈ 5 900",
       "tapizLabelText": "Tapiz 1 470",
       "footnote": "Coût cumulé en € · écart après 3 ans : ≈ 4 430 € en faveur de Tapiz",
-      "year1": "Année 1", "year2": "Année 2", "year3": "Année 3",
+      "year1": "Année 1",
+      "year2": "Année 2",
+      "year3": "Année 3",
       "moodleYear1Tooltip": "Moodle, année 1 : ≈ 2 300 €",
       "moodleYear2Tooltip": "Moodle, année 2 : ≈ 4 100 €",
       "moodleYear3Tooltip": "Moodle, année 3 : ≈ 5 900 €",
@@ -121,24 +216,65 @@
     },
     "valueTitle": "La valeur du temps rendu",
     "valueStats": [
-      { "value": "45 h", "label": "économisées par assistant et par semestre (1,5 h par semaine × 30 semaines)" },
-      { "value": "270 h", "label": "par an pour une faculté de 6 assistants — près de 7 semaines de travail" },
-      { "value": "5,5×", "label": "valeur du temps économisé rapportée au prix de la licence (2 700 € vs 490 €)" },
-      { "value": "< 3 mois", "label": "délai d'amortissement de la licence par la seule économie de temps" }
+      {
+        "value": "45 h",
+        "label": "économisées par assistant et par semestre (1,5 h par semaine × 30 semaines)"
+      },
+      {
+        "value": "270 h",
+        "label": "par an pour une faculté de 6 assistants — près de 7 semaines de travail"
+      },
+      {
+        "value": "5,5×",
+        "label": "valeur du temps économisé rapportée au prix de la licence (2 700 € vs 490 €)"
+      },
+      {
+        "value": "< 3 mois",
+        "label": "délai d'amortissement de la licence par la seule économie de temps"
+      }
     ],
     "valueFootnote": "Le calcul : 270 h × 10 €/h (taux prudent) = 2 700 € de valeur de temps par an, contre 490 € de licence. Sans compter l'inquantifiable : moins d'erreurs de saisie, des réponses plus rapides aux étudiants, des archives impeccables pour l'accréditation.",
     "breakdownTitle": "D'où viennent concrètement les économies",
     "breakdown": {
-      "headers": { "activity": "Activité", "without": "Sans Tapiz", "with": "Avec Tapiz", "saving": "Économie" },
+      "headers": {
+        "activity": "Activité",
+        "without": "Sans Tapiz",
+        "with": "Avec Tapiz",
+        "saving": "Économie"
+      },
       "rows": [
-        { "activity": "Relevé des présences (par cours)", "without": "appel + ressaisie : 10–15 min", "with": "scan QR : 0 min pour l'assistant", "saving": "~12 min/cours" },
-        { "activity": "Saisie et addition des points (par session)", "without": "tableur + vérifications : 2–4 h", "with": "saisie des points, totaux automatiques : 15 min", "saving": "~3 h/session" },
-        { "activity": "Publication des supports et annonces", "without": "listes de diffusion, « où est le fichier ? » : 30 min/sem.", "with": "publier une fois, tout le monde est notifié : 5 min", "saving": "~25 min/sem." },
-        { "activity": "Rapports d'accréditation/commission", "without": "collecte dans les tableurs : des jours", "with": "export PDF/CSV : des minutes", "saving": "jours → minutes" },
-        { "activity": "Répondre à « combien ai-je de points ? »", "without": "e-mail par e-mail", "with": "l'étudiant le voit lui-même, dans l'application", "saving": "inquantifiable, mais le préféré de tous" }
+        {
+          "activity": "Relevé des présences (par cours)",
+          "without": "appel + ressaisie : 10–15 min",
+          "with": "scan QR : 0 min pour l'assistant",
+          "saving": "~12 min/cours"
+        },
+        {
+          "activity": "Saisie et addition des points (par session)",
+          "without": "tableur + vérifications : 2–4 h",
+          "with": "saisie des points, totaux automatiques : 15 min",
+          "saving": "~3 h/session"
+        },
+        {
+          "activity": "Publication des supports et annonces",
+          "without": "listes de diffusion, « où est le fichier ? » : 30 min/sem.",
+          "with": "publier une fois, tout le monde est notifié : 5 min",
+          "saving": "~25 min/sem."
+        },
+        {
+          "activity": "Rapports d'accréditation/commission",
+          "without": "collecte dans les tableurs : des jours",
+          "with": "export PDF/CSV : des minutes",
+          "saving": "jours → minutes"
+        },
+        {
+          "activity": "Répondre à « combien ai-je de points ? »",
+          "without": "e-mail par e-mail",
+          "with": "l'étudiant le voit lui-même, dans l'application",
+          "saving": "inquantifiable, mais le préféré de tous"
+        }
       ]
-    },
-    "cta": { "title": "Vérifiez le calcul pour votre faculté.", "description": "Envoyez-nous votre nombre d'assistants et de matières — nous renvoyons une projection d'économies personnalisée.", "buttonLabel": "Demander une projection", "href": "mailto:admin@example.com" }
+    }
   },
   "projections": {
     "pill": "Où vous en serez dans un an",
@@ -148,7 +284,11 @@
       "title": "L'adoption sur la première année",
       "assumptions": "Courbe type : département pilote au premier semestre, extension à toute la faculté au deuxième, plein régime à partir de la troisième année d'utilisation.",
       "ariaLabel": "Courbe d'adoption : de 15 % le premier mois à plus de 90 % d'utilisateurs actifs après un an",
-      "month1": "Mois 1", "month3": "Mois 3", "month6": "Mois 6", "month9": "Mois 9", "month12": "Mois 12",
+      "month1": "Mois 1",
+      "month3": "Mois 3",
+      "month6": "Mois 6",
+      "month9": "Mois 9",
+      "month12": "Mois 12",
       "month1Tooltip": "Mois 1 : ≈ 15 % — département pilote, premières connexions",
       "month3Tooltip": "Mois 3 : ≈ 40 % — tout le semestre sur Tapiz",
       "month6Tooltip": "Mois 6 : ≈ 65 % — extension à toute la faculté",
@@ -159,31 +299,78 @@
     },
     "monthlyTitle": "Ce qui change concrètement, mois après mois",
     "monthly": [
-      { "value": "M1", "label": "Le département pilote vit sur Tapiz — présences et notes sans papier" },
-      { "value": "M3", "label": "Tout le premier semestre bouclé via le système — plus de comparaison avec l'ancienne méthode" },
-      { "value": "M6", "label": "Toute la faculté est passée au système — les nouveaux enseignants sont formés en un jour" },
-      { "value": "M12", "label": "Tapiz, c'est « comme on travaille » — la question n'est plus si, mais comment on faisait avant" }
+      {
+        "value": "M1",
+        "label": "Le département pilote vit sur Tapiz — présences et notes sans papier"
+      },
+      {
+        "value": "M3",
+        "label": "Tout le premier semestre bouclé via le système — plus de comparaison avec l'ancienne méthode"
+      },
+      {
+        "value": "M6",
+        "label": "Toute la faculté est passée au système — les nouveaux enseignants sont formés en un jour"
+      },
+      {
+        "value": "M12",
+        "label": "Tapiz, c'est « comme on travaille » — la question n'est plus si, mais comment on faisait avant"
+      }
     ],
     "comparisonTitle": "Comparaison : première semaine face à aujourd'hui (faculté type)",
     "comparison": {
-      "headers": { "metric": "Indicateur", "before": "Avant Tapiz", "after": "12 mois plus tard" },
+      "headers": {
+        "metric": "Indicateur",
+        "before": "Avant Tapiz",
+        "after": "12 mois plus tard"
+      },
       "rows": [
-        { "metric": "Temps de relevé des présences par cours", "before": "10–15 min manuellement", "after": "0 min — scan QR" },
-        { "metric": "Où sont les notes et points en cours", "before": "dans les fichiers personnels de chaque assistant", "after": "à un seul endroit, visible en direct par les étudiants" },
-        { "metric": "Comment l'étudiant apprend l'emploi du temps ou une annonce", "before": "panneau d'affichage, listes de diffusion", "after": "notification push sur le téléphone" },
-        { "metric": "Préparation des rapports pour la commission ou l'accréditation", "before": "des jours, compilation manuelle", "after": "export PDF/CSV en quelques minutes" },
-        { "metric": "Intégration d'un nouvel assistant dans le système", "before": "—", "after": "1 jour, sans intervention IT" }
+        {
+          "metric": "Temps de relevé des présences par cours",
+          "before": "10–15 min manuellement",
+          "after": "0 min — scan QR"
+        },
+        {
+          "metric": "Où sont les notes et points en cours",
+          "before": "dans les fichiers personnels de chaque assistant",
+          "after": "à un seul endroit, visible en direct par les étudiants"
+        },
+        {
+          "metric": "Comment l'étudiant apprend l'emploi du temps ou une annonce",
+          "before": "panneau d'affichage, listes de diffusion",
+          "after": "notification push sur le téléphone"
+        },
+        {
+          "metric": "Préparation des rapports pour la commission ou l'accréditation",
+          "before": "des jours, compilation manuelle",
+          "after": "export PDF/CSV en quelques minutes"
+        },
+        {
+          "metric": "Intégration d'un nouvel assistant dans le système",
+          "before": "—",
+          "after": "1 jour, sans intervention IT"
+        }
       ]
     },
     "growthTitle": "Croissance dans l'écosystème — vous ne vous arrêtez pas au LMS",
     "growthIntro": "Les facultés restent rarement sur un seul outil. Le parcours type au cours de la première année :",
     "growthTimeline": [
-      { "when": "Mois 1–2", "what": "Tapiz LMS pour l'enseignement", "body": "Présences, notes, supports — le flux de travail de base." },
-      { "when": "Mois 3–6", "what": "Tapiz Boards pour les projets et travaux de fin d'études", "body": "Les départements commencent à suivre les mémoires et travaux de fin d'études via des tableaux kanban — sans connexion supplémentaire." },
-      { "when": "Mois 6–12", "what": "Tapiz Mail et Whiteboard en usage quotidien", "body": "La correspondance officielle et les consultations en ligne rejoignent le même écosystème — un seul compte, tout au même endroit." }
+      {
+        "when": "Mois 1–2",
+        "what": "Tapiz LMS pour l'enseignement",
+        "body": "Présences, notes, supports — le flux de travail de base."
+      },
+      {
+        "when": "Mois 3–6",
+        "what": "Tapiz Boards pour les projets et travaux de fin d'études",
+        "body": "Les départements commencent à suivre les mémoires et travaux de fin d'études via des tableaux kanban — sans connexion supplémentaire."
+      },
+      {
+        "when": "Mois 6–12",
+        "what": "Tapiz Mail et Whiteboard en usage quotidien",
+        "body": "La correspondance officielle et les consultations en ligne rejoignent le même écosystème — un seul compte, tout au même endroit."
+      }
     ],
-    "disclaimer": "Ces chiffres sont des projections types fondées sur les schémas habituels d'adoption de plateformes similaires dans l'enseignement, et non une mesure de votre faculté en particulier. Votre rythme dépend de la taille de la faculté et du nombre de matières engagées dans le pilote — l'offre de programme pilote permet de convenir ensemble d'indicateurs adaptés à votre situation.",
-    "cta": { "title": "Découvrez où vous en seriez dans un an.", "description": "Réservez un court échange — nous vous montrons une projection adaptée à la taille de votre faculté.", "buttonLabel": "Réserver un échange", "href": "mailto:admin@example.com" }
+    "disclaimer": "Ces chiffres sont des projections types fondées sur les schémas habituels d'adoption de plateformes similaires dans l'enseignement, et non une mesure de votre faculté en particulier. Votre rythme dépend de la taille de la faculté et du nombre de matières engagées dans le pilote — l'offre de programme pilote permet de convenir ensemble d'indicateurs adaptés à votre situation."
   },
   "pilot": {
     "pill": "Sans risque · sans engagement · sans carte",
@@ -191,53 +378,152 @@
     "description": "Nous ne vous demandons pas d'acheter un logiciel que vous n'avez pas essayé. Nous proposons un pilote : un département ou une année d'étude utilise Tapiz pendant un semestre, avec toutes les fonctions Pro et notre accompagnement, sans frais et sans obligation de continuer.",
     "detailsTitle": "À quoi ressemble le pilote",
     "details": [
-      { "label": "Durée", "value": "Un semestre (ou jusqu'à la fin du semestre en cours, selon accord)." },
-      { "label": "Périmètre", "value": "Un département, une année d'étude ou jusqu'à 5 matières — vous choisissez là où l'effet sera le plus visible." },
-      { "label": "Fonctionnalités", "value": "Plan Pro complet : présences, feuilles de notes, supports, quiz, notifications, applications Android." },
-      { "label": "Prix", "value": "0 €. Aucun coût caché, aucune facturation automatique à l'issue." },
-      { "label": "Obligation de suite", "value": "Aucune. À la fin du pilote, vous décidez : continuer en Pro, passer au Starter gratuit, ou exporter toutes les données et arrêter là." }
+      {
+        "label": "Durée",
+        "value": "Un semestre (ou jusqu'à la fin du semestre en cours, selon accord)."
+      },
+      {
+        "label": "Périmètre",
+        "value": "Un département, une année d'étude ou jusqu'à 5 matières — vous choisissez là où l'effet sera le plus visible."
+      },
+      {
+        "label": "Fonctionnalités",
+        "value": "Plan Pro complet : présences, feuilles de notes, supports, quiz, notifications, applications Android."
+      },
+      {
+        "label": "Prix",
+        "value": "0 €. Aucun coût caché, aucune facturation automatique à l'issue."
+      },
+      {
+        "label": "Obligation de suite",
+        "value": "Aucune. À la fin du pilote, vous décidez : continuer en Pro, passer au Starter gratuit, ou exporter toutes les données et arrêter là."
+      }
     ],
     "divisionTitle": "Répartition du travail — nous faisons la partie difficile",
-    "weDo": { "title": "Ce que fait l'équipe Tapiz", "items": ["Nous créons la faculté, les départements et les matières dans le système", "Nous importons la liste des étudiants (CSV ou liste de la scolarité)", "Nous animons la formation du personnel — 1 heure, sur place ou en ligne", "Support direct pendant tout le pilote — pas de file de tickets", "À la fin : un rapport d'utilisation pour la direction"] },
-    "youDo": { "title": "Ce que fait la faculté", "items": ["Désigne une personne de contact (vice-doyen à la pédagogie ou chef de département)", "Fournit la liste des matières et des étudiants du pilote", "Le personnel utilise le système dans l'enseignement courant", "C'est tout — ni installation, ni serveurs, ni travail IT"] },
+    "weDo": {
+      "title": "Ce que fait l'équipe Tapiz",
+      "items": [
+        "Nous créons la faculté, les départements et les matières dans le système",
+        "Nous importons la liste des étudiants (CSV ou liste de la scolarité)",
+        "Nous animons la formation du personnel — 1 heure, sur place ou en ligne",
+        "Support direct pendant tout le pilote — pas de file de tickets",
+        "À la fin : un rapport d'utilisation pour la direction"
+      ]
+    },
+    "youDo": {
+      "title": "Ce que fait la faculté",
+      "items": [
+        "Désigne une personne de contact (vice-doyen à la pédagogie ou chef de département)",
+        "Fournit la liste des matières et des étudiants du pilote",
+        "Le personnel utilise le système dans l'enseignement courant",
+        "C'est tout — ni installation, ni serveurs, ni travail IT"
+      ]
+    },
     "successTitle": "Comment nous mesurons le succès du pilote",
     "successIntro": "Au démarrage, nous convenons ensemble de trois indicateurs, par exemple :",
     "successMetrics": [
-      { "label": "Temps", "value": "minutes hebdomadaires qu'un assistant consacre aux présences et aux notes, avant et après." },
-      { "label": "Adoption", "value": "part des étudiants utilisant activement l'application ou le web en fin de semestre." },
-      { "label": "Satisfaction", "value": "une courte enquête auprès du personnel et des étudiants en fin de semestre, via Tapiz Forms." }
+      {
+        "label": "Temps",
+        "value": "minutes hebdomadaires qu'un assistant consacre aux présences et aux notes, avant et après."
+      },
+      {
+        "label": "Adoption",
+        "value": "part des étudiants utilisant activement l'application ou le web en fin de semestre."
+      },
+      {
+        "label": "Satisfaction",
+        "value": "une courte enquête auprès du personnel et des étudiants en fin de semestre, via Tapiz Forms."
+      }
     ],
     "successFootnote": "Si les indicateurs ne montrent pas de valeur claire, nous nous quittons sans un euro signé, et vous exportez et conservez vos données.",
     "afterTitle": "Après le pilote",
-    "afterBody": "Les facultés qui continuent passent au plan Pro — dès 490 € par an et par faculté — avec un prix verrouillé au jour de la signature du pilote, donc aucune hausse entre le pilote et le contrat. Toutes les données saisies pendant le pilote restent : pas de ressaisie, le semestre continue sans interruption. Pour les universités multi-facultés, nous préparons un devis Campus.",
-    "cta": { "title": "Réservez votre date de démarrage.", "description": "De la confirmation au premier cours actif, il s'écoule un jour ouvré.", "buttonLabel": "Nous contacter", "href": "mailto:admin@example.com" }
+    "afterBody": "Les facultés qui continuent passent au plan Pro — dès 490 € par an et par faculté — avec un prix verrouillé au jour de la signature du pilote, donc aucune hausse entre le pilote et le contrat. Toutes les données saisies pendant le pilote restent : pas de ressaisie, le semestre continue sans interruption. Pour les universités multi-facultés, nous préparons un devis Campus."
   },
   "pricing": {
     "pill": "Des plans à l'échelle de l'institution",
     "title": "Commencez gratuitement. Payez quand vous voyez la valeur.",
     "description": "Commencez avec une matière, étendez à un département, puis adoptez Tapiz comme système central de toute la faculté — sans changer vos méthodes de travail et sans coûts cachés.",
     "plans": {
-      "starter": { "name": "Starter", "price": "Gratuit", "period": "pour toujours — sans carte, sans expiration", "description": "Tout le nécessaire pour une matière ou un essai du système.", "features": ["Jusqu'à 2 matières", "Présence par QR", "Feuilles de notes", "Export PDF", "Protection 2FA"] },
-      "pro": { "name": "Pro", "badge": "Le plus populaire", "price": "dès 490 €", "period": "par an, par faculté", "description": "Un espace de travail complet pour tous les assistants et enseignants d'une faculté.", "features": ["Jusqu'à 10 matières", "Annonces et supports de cours", "Gestion des étudiants et des groupes", "Quiz et contrôles de connaissances", "Activités pratiques", "Notifications", "Export PDF", "E-mail universitaire dans Tapiz (Mail)", "Support prioritaire"] },
-      "campus": { "name": "Campus", "price": "Sur devis", "period": "pour facultés et universités à gestion centralisée", "description": "Tout le plan Pro, plus la couche institutionnelle.", "features": ["Tout le plan Pro", "Analytique complète et rapports avancés", "Comparaison de sessions et de matières", "Tapiz Forms à travers départements et équipes", "Espace Tapiz Docs pour les documents institutionnels", "Export CSV et rapports d'absences"] }
+      "starter": {
+        "name": "Starter",
+        "price": "Gratuit",
+        "period": "pour toujours — sans carte, sans expiration",
+        "description": "Tout le nécessaire pour une matière ou un essai du système.",
+        "features": [
+          "Jusqu'à 2 matières",
+          "Présence par QR",
+          "Feuilles de notes",
+          "Export PDF",
+          "Protection 2FA"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "badge": "Le plus populaire",
+        "price": "dès 490 €",
+        "period": "par an, par faculté",
+        "description": "Un espace de travail complet pour tous les assistants et enseignants d'une faculté.",
+        "features": [
+          "Jusqu'à 10 matières",
+          "Annonces et supports de cours",
+          "Gestion des étudiants et des groupes",
+          "Quiz et contrôles de connaissances",
+          "Activités pratiques",
+          "Notifications",
+          "Export PDF",
+          "E-mail universitaire dans Tapiz (Mail)",
+          "Support prioritaire"
+        ]
+      },
+      "campus": {
+        "name": "Campus",
+        "price": "Sur devis",
+        "period": "pour facultés et universités à gestion centralisée",
+        "description": "Tout le plan Pro, plus la couche institutionnelle.",
+        "features": [
+          "Tout le plan Pro",
+          "Analytique complète et rapports avancés",
+          "Comparaison de sessions et de matières",
+          "Tapiz Forms à travers départements et équipes",
+          "Espace Tapiz Docs pour les documents institutionnels",
+          "Export CSV et rapports d'absences"
+        ]
+      }
     },
     "footer": "Tous les plans incluent le chiffrement SSL, des sauvegardes automatiques et des mises à jour de sécurité prioritaires. Chaque faculté dispose de son propre quota de stockage de fichiers (Campus : quota personnalisé sur accord).",
     "contextTitle": "Le prix, mis en perspective",
     "contextStats": [
-      { "value": "< 1 €", "label": "par étudiant et par an dans une faculté de 500+ étudiants (Pro)" },
-      { "value": "~41 €", "label": "par mois — moins qu'une licence Office pour une équipe" },
-      { "value": "2–4×", "label": "moins cher que le coût annuel réaliste d'un Moodle auto-hébergé*" }
+      {
+        "value": "< 1 €",
+        "label": "par étudiant et par an dans une faculté de 500+ étudiants (Pro)"
+      },
+      {
+        "value": "~41 €",
+        "label": "par mois — moins qu'une licence Office pour une équipe"
+      },
+      {
+        "value": "2–4×",
+        "label": "moins cher que le coût annuel réaliste d'un Moodle auto-hébergé*"
+      }
     ],
     "contextFootnote": "* Voir le volet « Coûts réels » — un serveur Moodle plus la maintenance IT coûte réalistement 1 200–2 400 € par an.",
     "procurementTitle": "Comment se déroule l'achat",
     "procurementIntro": "Nous savons comment fonctionnent les achats universitaires — le processus est donc conçu pour les institutions, pas pour les cartes bancaires :",
     "procurementSteps": [
-      { "title": "Demande", "body": "Indiquez-nous le nombre de matières et d'étudiants ; nous renvoyons un devis officiel sous 2 jours ouvrés." },
-      { "title": "Facture pro forma", "body": "Avec tous les éléments dont votre comptabilité a besoin." },
-      { "title": "Activation", "body": "Au paiement constaté, la licence est activée ; matières et étudiants sont importés le jour même." }
+      {
+        "title": "Demande",
+        "body": "Indiquez-nous le nombre de matières et d'étudiants ; nous renvoyons un devis officiel sous 2 jours ouvrés."
+      },
+      {
+        "title": "Facture pro forma",
+        "body": "Avec tous les éléments dont votre comptabilité a besoin."
+      },
+      {
+        "title": "Activation",
+        "body": "Au paiement constaté, la licence est activée ; matières et étudiants sont importés le jour même."
+      }
     ],
-    "procurementFootnote": "Facturation annuelle, d'avance. Pas de reconduction automatique sans votre confirmation — avant l'échéance, vous recevez un avis et un nouveau devis.",
-    "cta": { "title": "Demandez un devis pour votre faculté.", "description": "Ou commencez gratuitement dès maintenant — Starter n'exige ni carte ni contrat.", "buttonLabel": "Demander un devis", "href": "mailto:admin@example.com" }
+    "procurementFootnote": "Facturation annuelle, d'avance. Pas de reconduction automatique sans votre confirmation — avant l'échéance, vous recevez un avis et un nouveau devis."
   },
   "security": {
     "pill": "FAQ technique",
@@ -247,33 +533,65 @@
       {
         "title": "Données et infrastructure",
         "items": [
-          { "question": "Où se trouvent physiquement nos données ?", "answer": "Sur l'infrastructure de fournisseurs cloud de premier plan (Vercel pour les applications, Aiven pour les bases de données, Cloudflare R2 pour les fichiers), dans des centres de données de l'Union européenne. Les données ne quittent pas la région UE." },
-          { "question": "Les données sont-elles chiffrées ?", "answer": "Oui — tout le trafic passe exclusivement par HTTPS/TLS en transit, et les bases de données comme le stockage de fichiers sont aussi chiffrés au repos au niveau du fournisseur." },
-          { "question": "Comment les sauvegardes sont-elles réalisées ?", "answer": "Automatiquement, au niveau de la base de données managée, avec restauration à un instant donné (point-in-time recovery). La faculté n'a rien à configurer ni à surveiller." },
-          { "question": "Quelle est la disponibilité, et comment la vérifier ?", "answer": "L'objectif est de 99,9 %, et la disponibilité réelle de chaque composant est visible publiquement en temps réel sur status.tapiz.site. Nous ne demandons pas de nous croire sur parole — vérifiez à tout moment." },
-          { "question": "Comment suivez-vous les erreurs et les performances ?", "answer": "Un système interne de suivi des erreurs, des performances et d'alerte (Tapiz Sentinel) surveille la production 24 h/24 — les incidents sont le plus souvent détectés et résolus avant que les utilisateurs ne les signalent." }
+          {
+            "question": "Où se trouvent physiquement nos données ?",
+            "answer": "Sur l'infrastructure de fournisseurs cloud de premier plan (Vercel pour les applications, Aiven pour les bases de données, Cloudflare R2 pour les fichiers), dans des centres de données de l'Union européenne. Les données ne quittent pas la région UE."
+          },
+          {
+            "question": "Les données sont-elles chiffrées ?",
+            "answer": "Oui — tout le trafic passe exclusivement par HTTPS/TLS en transit, et les bases de données comme le stockage de fichiers sont aussi chiffrés au repos au niveau du fournisseur."
+          },
+          {
+            "question": "Comment les sauvegardes sont-elles réalisées ?",
+            "answer": "Automatiquement, au niveau de la base de données managée, avec restauration à un instant donné (point-in-time recovery). La faculté n'a rien à configurer ni à surveiller."
+          },
+          {
+            "question": "Quelle est la disponibilité, et comment la vérifier ?",
+            "answer": "L'objectif est de 99,9 %, et la disponibilité réelle de chaque composant est visible publiquement en temps réel sur status.tapiz.site. Nous ne demandons pas de nous croire sur parole — vérifiez à tout moment."
+          },
+          {
+            "question": "Comment suivez-vous les erreurs et les performances ?",
+            "answer": "Un système interne de suivi des erreurs, des performances et d'alerte (Tapiz Sentinel) surveille la production 24 h/24 — les incidents sont le plus souvent détectés et résolus avant que les utilisateurs ne les signalent."
+          }
         ]
       },
       {
         "title": "Accès et authentification",
         "items": [
-          { "question": "Comment la connexion des utilisateurs est-elle gérée ?", "answer": "Authentification unique centralisée — un compte pour tous les produits Tapiz — via le standard OAuth 2.0 avec PKCE. Les mots de passe ne sont stockés que sous forme hachée ; l'authentification à deux facteurs (TOTP 2FA) est disponible sur chaque compte." },
-          { "question": "Qui a accès aux données de notre faculté ?", "answer": "L'accès est strictement séparé par rôle (étudiant, assistant, gestionnaire de faculté, administrateur) et par institution — le personnel d'une faculté ne voit pas les données d'une autre. Toutes les actions administratives sont consignées dans un journal d'audit accessible à la direction." },
-          { "question": "Le personnel de Tapiz peut-il lire nos données ?", "answer": "L'accès opérationnel à la production est limité au strict nécessaire pour la maintenance et le support, et n'est pas utilisé pour consulter contenus pédagogiques ou notes, sauf demande explicite de la faculté lors d'un dépannage." }
+          {
+            "question": "Comment la connexion des utilisateurs est-elle gérée ?",
+            "answer": "Authentification unique centralisée — un compte pour tous les produits Tapiz — via le standard OAuth 2.0 avec PKCE. Les mots de passe ne sont stockés que sous forme hachée ; l'authentification à deux facteurs (TOTP 2FA) est disponible sur chaque compte."
+          },
+          {
+            "question": "Qui a accès aux données de notre faculté ?",
+            "answer": "L'accès est strictement séparé par rôle (étudiant, assistant, gestionnaire de faculté, administrateur) et par institution — le personnel d'une faculté ne voit pas les données d'une autre. Toutes les actions administratives sont consignées dans un journal d'audit accessible à la direction."
+          },
+          {
+            "question": "Le personnel de Tapiz peut-il lire nos données ?",
+            "answer": "L'accès opérationnel à la production est limité au strict nécessaire pour la maintenance et le support, et n'est pas utilisé pour consulter contenus pédagogiques ou notes, sauf demande explicite de la faculté lors d'un dépannage."
+          }
         ]
       },
       {
         "title": "Conformité et propriété des données",
         "items": [
-          { "question": "Le système est-il conforme au RGPD ?", "answer": "Oui — les données sont traitées dans l'UE, selon le principe de minimisation, et la faculté reste responsable du traitement tandis que Tapiz agit comme sous-traitant. Un accord de traitement des données (DPA) est signé avec le contrat commercial." },
-          { "question": "À qui appartiennent les données, et que se passe-t-il en cas de résiliation ?", "answer": "Les données restent toujours la propriété de la faculté. À tout moment, et en particulier à la résiliation, vous pouvez exporter l'intégralité des registres dans des formats standard (CSV/PDF). Après résiliation et export confirmé, les données sont définitivement supprimées de la production dans un délai convenu." },
-          { "question": "Sommes-nous captifs de Tapiz (vendor lock-in) ?", "answer": "Non. L'export de données est une fonction standard, pas un service à part. L'écosystème est aussi volontairement faiblement couplé : les outils compagnons ne dépendent du système central qu'à la connexion — la panne d'un composant n'entraîne pas les autres." }
+          {
+            "question": "Le système est-il conforme au RGPD ?",
+            "answer": "Oui — les données sont traitées dans l'UE, selon le principe de minimisation, et la faculté reste responsable du traitement tandis que Tapiz agit comme sous-traitant. Un accord de traitement des données (DPA) est signé avec le contrat commercial."
+          },
+          {
+            "question": "À qui appartiennent les données, et que se passe-t-il en cas de résiliation ?",
+            "answer": "Les données restent toujours la propriété de la faculté. À tout moment, et en particulier à la résiliation, vous pouvez exporter l'intégralité des registres dans des formats standard (CSV/PDF). Après résiliation et export confirmé, les données sont définitivement supprimées de la production dans un délai convenu."
+          },
+          {
+            "question": "Sommes-nous captifs de Tapiz (vendor lock-in) ?",
+            "answer": "Non. L'export de données est une fonction standard, pas un service à part. L'écosystème est aussi volontairement faiblement couplé : les outils compagnons ne dépendent du système central qu'à la connexion — la panne d'un composant n'entraîne pas les autres."
+          }
         ]
       }
     ],
     "itTitle": "Ce que votre service IT doit faire",
-    "itBody": "Rien. Aucun serveur à acheter, aucune installation, aucun port à ouvrir, aucun agent sur les postes. Tapiz fonctionne dans le navigateur et via les applications Android sur HTTPS standard. La seule « intégration » est la remise de la liste des étudiants au déploiement, et c'est nous qui la traitons.",
-    "cta": { "title": "Une question absente d'ici ?", "description": "Nous organisons volontiers un appel technique avec votre service IT — d'ingénieur à ingénieur, sans discours commercial.", "buttonLabel": "Planifier un appel technique", "href": "mailto:admin@example.com" }
+    "itBody": "Rien. Aucun serveur à acheter, aucune installation, aucun port à ouvrir, aucun agent sur les postes. Tapiz fonctionne dans le navigateur et via les applications Android sur HTTPS standard. La seule « intégration » est la remise de la liste des étudiants au déploiement, et c'est nous qui la traitons."
   },
   "onboarding": {
     "pill": "De la décision aux cours : 2 semaines",
@@ -281,18 +599,53 @@
     "description": "La plus grande crainte d'un nouveau système n'est pas le prix, c'est la migration. Le processus se réduit donc à une liste d'étudiants et une heure de formation. Nous faisons tout le reste.",
     "timelineTitle": "Calendrier",
     "timeline": [
-      { "when": "Jour 1 — le jour même de la confirmation", "what": "Création de la faculté et des comptes", "body": "Nous ouvrons votre faculté dans le système et créons départements et matières selon votre organisation. Le gestionnaire de faculté reçoit un compte administrateur protégé par 2FA." },
-      { "when": "Jours 2–3", "what": "Import des étudiants et enseignants", "body": "Transmettez la liste des étudiants de la scolarité dans le format que vous utilisez déjà. Nous importons les étudiants par année et par groupe et créons les comptes des enseignants et assistants." },
-      { "when": "Semaine 1", "what": "Formation du personnel — 1 heure", "body": "Une session, sur place ou en ligne, pour tous les assistants et enseignants : publier une annonce, déposer des supports, présence QR en cours, saisie des points." },
-      { "when": "Semaine 2", "what": "Premiers cours en production", "body": "L'enseignement passe par Tapiz : les étudiants se connectent, scannent leur présence au premier cours, reçoivent supports et notifications sur leur téléphone." },
-      { "when": "Fin du mois 1", "what": "Bilan et ajustements", "body": "Un court appel avec votre contact : ce qui marche très bien, ce qu'il faut ajuster. Ensuite, fonctionnement normal avec support prioritaire." }
+      {
+        "when": "Jour 1 — le jour même de la confirmation",
+        "what": "Création de la faculté et des comptes",
+        "body": "Nous ouvrons votre faculté dans le système et créons départements et matières selon votre organisation. Le gestionnaire de faculté reçoit un compte administrateur protégé par 2FA."
+      },
+      {
+        "when": "Jours 2–3",
+        "what": "Import des étudiants et enseignants",
+        "body": "Transmettez la liste des étudiants de la scolarité dans le format que vous utilisez déjà. Nous importons les étudiants par année et par groupe et créons les comptes des enseignants et assistants."
+      },
+      {
+        "when": "Semaine 1",
+        "what": "Formation du personnel — 1 heure",
+        "body": "Une session, sur place ou en ligne, pour tous les assistants et enseignants : publier une annonce, déposer des supports, présence QR en cours, saisie des points."
+      },
+      {
+        "when": "Semaine 2",
+        "what": "Premiers cours en production",
+        "body": "L'enseignement passe par Tapiz : les étudiants se connectent, scannent leur présence au premier cours, reçoivent supports et notifications sur leur téléphone."
+      },
+      {
+        "when": "Fin du mois 1",
+        "what": "Bilan et ajustements",
+        "body": "Un court appel avec votre contact : ce qui marche très bien, ce qu'il faut ajuster. Ensuite, fonctionnement normal avec support prioritaire."
+      }
     ],
     "needTitle": "Ce qu'il nous faut de votre part — liste complète",
-    "needBefore": { "title": "Avant le démarrage (une seule fois)", "items": ["Une personne de contact (nom et e-mail)", "La liste des matières avec enseignants et assistants", "La liste des étudiants par année", "Un créneau pour la formation d'une heure"] },
-    "needNot": { "title": "Ce dont vous n'avez certainement pas besoin", "items": ["Serveur, hébergement ou projet IT", "Installer quoi que ce soit sur les postes de la faculté", "Engager des consultants externes", "Changer votre mode de notation — Tapiz s'adapte à vos barèmes, pas l'inverse"] },
+    "needBefore": {
+      "title": "Avant le démarrage (une seule fois)",
+      "items": [
+        "Une personne de contact (nom et e-mail)",
+        "La liste des matières avec enseignants et assistants",
+        "La liste des étudiants par année",
+        "Un créneau pour la formation d'une heure"
+      ]
+    },
+    "needNot": {
+      "title": "Ce dont vous n'avez certainement pas besoin",
+      "items": [
+        "Serveur, hébergement ou projet IT",
+        "Installer quoi que ce soit sur les postes de la faculté",
+        "Engager des consultants externes",
+        "Changer votre mode de notation — Tapiz s'adapte à vos barèmes, pas l'inverse"
+      ]
+    },
     "midSemesterTitle": "Démarrer en cours de semestre ?",
-    "midSemesterBody": "C'est possible. Présences et points sont saisis à partir du jour du déploiement, et les registres existants sont importés dans les feuilles de notes — pas besoin de réinitialiser le semestre. Le moment le plus naturel reste néanmoins le début de semestre ou la rentrée d'octobre.",
-    "cta": { "title": "Réservez votre créneau de déploiement.", "description": "La capacité de déploiement par semestre est limitée — les facultés sont intégrées par ordre d'inscription.", "buttonLabel": "Nous contacter", "href": "mailto:admin@example.com" }
+    "midSemesterBody": "C'est possible. Présences et points sont saisis à partir du jour du déploiement, et les registres existants sont importés dans les feuilles de notes — pas besoin de réinitialiser le semestre. Le moment le plus naturel reste néanmoins le début de semestre ou la rentrée d'octobre."
   },
   "ecosystem": {
     "pill": "Il grandit avec vous",
@@ -300,22 +653,48 @@
     "description": "Tapiz LMS est le centre, mais le même compte ouvre tout un ensemble d'outils d'enseignement et de collaboration — sans nouvelles inscriptions, sans nouveaux mots de passe ni contrats. Chaque outil fonctionne aussi seul : ce n'est pas un pack à utiliser en entier, mais une plateforme à débloquer à votre rythme.",
     "toolsTitle": "Les outils que votre faculté obtient avec le même compte",
     "tools": [
-      { "name": "Tapiz LMS — le centre", "body": "Matières, présences QR, feuilles de notes, supports, quiz, permanences, notifications, analytique. Web + applications Android natives pour étudiants et administration. Comptes, rôles et licences de tout le reste vivent ici." },
-      { "name": "Tapiz Boards — organisation d'équipes", "body": "Tableaux kanban pour projets étudiants, départements et équipes de recherche — tâches, échéances, collaboration. Idéal pour suivre mémoires et travaux de fin d'études." },
-      { "name": "Tapiz Whiteboard — un tableau pour enseigner", "body": "Un tableau blanc numérique pour cours, permanences et travail à distance — dessiner et expliquer en temps réel, sans installation, dans le navigateur." },
-      { "name": "Tapiz Mail — e-mail universitaire", "body": "Une boîte universitaire intégrée à Tapiz (plan Pro) — la correspondance officielle au même endroit que les cours, au lieu d'adresses privées dispersées." },
-      { "name": "Tapiz Forms et Docs — travail institutionnel", "body": "Enquêtes et formulaires à travers départements et équipes et un espace partagé pour les documents institutionnels (plan Campus)." },
-      { "name": "Tapiz Cloud — transparence", "body": "Une page de statut publique où chacun — votre service IT comme vos étudiants — voit en temps réel la disponibilité de chaque composant." }
+      {
+        "name": "Tapiz LMS — le centre",
+        "body": "Matières, présences QR, feuilles de notes, supports, quiz, permanences, notifications, analytique. Web + applications Android natives pour étudiants et administration. Comptes, rôles et licences de tout le reste vivent ici."
+      },
+      {
+        "name": "Tapiz Boards — organisation d'équipes",
+        "body": "Tableaux kanban pour projets étudiants, départements et équipes de recherche — tâches, échéances, collaboration. Idéal pour suivre mémoires et travaux de fin d'études."
+      },
+      {
+        "name": "Tapiz Whiteboard — un tableau pour enseigner",
+        "body": "Un tableau blanc numérique pour cours, permanences et travail à distance — dessiner et expliquer en temps réel, sans installation, dans le navigateur."
+      },
+      {
+        "name": "Tapiz Mail — e-mail universitaire",
+        "body": "Une boîte universitaire intégrée à Tapiz (plan Pro) — la correspondance officielle au même endroit que les cours, au lieu d'adresses privées dispersées."
+      },
+      {
+        "name": "Tapiz Forms et Docs — travail institutionnel",
+        "body": "Enquêtes et formulaires à travers départements et équipes et un espace partagé pour les documents institutionnels (plan Campus)."
+      },
+      {
+        "name": "Tapiz Cloud — transparence",
+        "body": "Une page de statut publique où chacun — votre service IT comme vos étudiants — voit en temps réel la disponibilité de chaque composant."
+      }
     ],
     "architectureTitle": "Une architecture qui protège la faculté, pas le fournisseur",
     "architectureBody": "L'écosystème suit le principe « hub & spokes » : le LMS est le centre d'identité, et chaque outil compagnon est une application autonome qui ne dépend du centre qu'à la connexion, jamais pendant le travail. Concrètement :",
     "architecturePoints": [
-      { "title": "Pas d'effet domino", "body": "si un composant est indisponible, les autres continuent normalement." },
-      { "title": "Pas de contrainte", "body": "vous n'utilisez que le LMS ? Très bien. Vous ajoutez Boards l'an prochain ? Mêmes comptes, zéro migration." },
-      { "title": "Pas de captivité", "body": "chaque outil a son export de données ; aucun ne tient les données d'un autre en otage." }
+      {
+        "title": "Pas d'effet domino",
+        "body": "si un composant est indisponible, les autres continuent normalement."
+      },
+      {
+        "title": "Pas de contrainte",
+        "body": "vous n'utilisez que le LMS ? Très bien. Vous ajoutez Boards l'an prochain ? Mêmes comptes, zéro migration."
+      },
+      {
+        "title": "Pas de captivité",
+        "body": "chaque outil a son export de données ; aucun ne tient les données d'un autre en otage."
+      }
     ],
     "adminTitle": "Un abonnement, une administration",
-    "adminBody": "Pour la direction, cela signifie un contrat, une facture annuelle, une liste d'utilisateurs — au lieu de cinq outils différents avec cinq inscriptions, cinq politiques de confidentialité et cinq endroits où les données fuient. Quand un étudiant est diplômé ou qu'un assistant part, un seul compte est fermé et l'accès disparaît partout.",
-    "cta": { "title": "Commencez par le LMS. Le reste est déjà là.", "description": "Chaque outil de l'écosystème peut être essayé immédiatement, avec le même compte.", "buttonLabel": "tapiz.site", "href": "https://tapiz.site" }
+    "adminBody": "Pour la direction, cela signifie un contrat, une facture annuelle, une liste d'utilisateurs — au lieu de cinq outils différents avec cinq inscriptions, cinq politiques de confidentialité et cinq endroits où les données fuient. Quand un étudiant est diplômé ou qu'un assistant part, un seul compte est fermé et l'accès disparaît partout."
   }
 }

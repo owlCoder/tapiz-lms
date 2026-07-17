@@ -2,7 +2,6 @@ import { Check } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
 import { StatGrid } from "../primitives/StatGrid";
-import { IntegrationCta } from "../primitives/IntegrationCta";
 
 type Plan = { name: string; price: string; period: string; description: string; features: string[]; badge?: string };
 type Stat = { value: string; label: string };
@@ -57,13 +56,6 @@ export function PricingSection() {
         ))}
       </ol>
       <p className="lp-integration-footnote">{t("pricing.procurementFootnote")}</p>
-
-      <IntegrationCta
-        title={t("pricing.cta.title")}
-        description={t("pricing.cta.description")}
-        buttonLabel={t("pricing.cta.buttonLabel")}
-        href={t("pricing.cta.href")}
-      />
     </article>
   );
 }

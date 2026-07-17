@@ -7,8 +7,7 @@
     "operational": "Operativno",
     "allOk": "Svi sistemi rade ispravno",
     "issues": "Prisutni problemi",
-    "unavailable": "Server nije dostupan",
-    "adminPanel": "Operativni panel"
+    "unavailable": "Server nije dostupan"
   },
   "greetings": {
     "morning": "Dobro jutro",

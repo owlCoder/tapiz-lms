@@ -6,7 +6,7 @@ import { useAuth } from "../../features/auth";
 import { SectionHeader } from "../../features/dashboard";
 import { Skeleton } from "@tapizlabs/ui";
 import { adminService } from "../../features/admin";
-import { MaintenanceCard, AdminDrawer } from "../../features/dashboard";
+import { MaintenanceCard } from "../../features/dashboard";
 import { University as UniversityIcon, Faculty, Layers, Grid, Users, UserCheck, CheckSquare } from "@tapizlabs/ui";
 import { AppInfoCard } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard";
@@ -21,7 +21,6 @@ export default function AdminDashboardPage() {
   const { t } = useTranslation("dashboard");
   const { user } = useAuth();
   const [now, setNow] = useState(new Date());
-  const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
@@ -93,9 +92,8 @@ export default function AdminDashboardPage() {
           {/* 00 · Status sistema */}
           <section>
             <SectionHeader num="00" title={t("admin.sections.system")} />
-            <StatusBar onAdminOpen={() => setDrawerOpen(true)} />
+            <StatusBar />
             <MaintenanceCard userId={user?.sub ?? 0} />
-            <AdminDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} userId={user?.sub ?? 0} />
           </section>
 
           {/* 01 · KPI section */}

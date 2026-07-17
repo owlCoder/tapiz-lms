@@ -183,7 +183,18 @@
     "redirect": "Ne aggódjon, automatikusan átirányítjuk, amint a frissítés befejeződik.",
     "estimatedTime": "Becsült hátralévő idő",
     "min": "perc",
-    "sec": "mp"
+    "sec": "mp",
+    "gameIntro": "Nincs mit tennie várakozás közben? Kerülgessen néhány üstököst addig is."
+  },
+  "offline": {
+    "title": "Nincs kapcsolat",
+    "description": "Úgy tűnik, nincs internetkapcsolata. A Tapiz automatikusan újracsatlakozik, amint a kapcsolat helyreáll.",
+    "game": {
+      "start": "Játsszon várakozás közben",
+      "retry": "Próbálja újra",
+      "over": "Pontszám: {{score}}",
+      "hint": "Mozogjon és kerülje az üstökösöket — gyűjtsön lila csillagokat +5-ért"
+    }
   },
   "news": {
     "metaTitle": "Hírek",
@@ -211,40 +222,6 @@
     "tag": "Update_available",
     "home": "Kezdőlap",
     "reload": "Oldal újratöltése"
-  },
-  "adminDrawer": {
-    "header": "Adminisztráció",
-    "title": "Rendszerállapot és karbantartás",
-    "serverUnavailable": "A szerver nem érhető el",
-    "allSystemsOk": "Minden rendszer működik",
-    "issuesPresent": "Problémák észlelve",
-    "retry": "Újra",
-    "database": "Adatbázis",
-    "uptime": "Üzemidő",
-    "heap": "HEAP",
-    "cpu": "CPU",
-    "api": "API",
-    "infrastructure": "Infrastruktúra",
-    "operational": "Működik",
-    "freeMemory": "szabad",
-    "latency": "késleltetés",
-    "maintenanceActiveTag": "// Karbantartás aktív",
-    "maintenanceInactiveTag": "Rendszer · karbantartás",
-    "maintenanceActiveDesc": "Minden hallgató és más felhasználó a karbantartási értesítést látja.",
-    "maintenanceInactiveDescPre": "A mód elindításakor a felhasználók átirányításra kerülnek a(z)",
-    "maintenanceInactiveDescPage": "„Rendszer karbantartás alatt”",
-    "remaining": "Hátralévő",
-    "stopMaintenance": "Karbantartási mód leállítása",
-    "confirmDuration": "Indítás megerősítése a következő időtartamra:",
-    "confirmMinutes": "{{count}} perc",
-    "confirmLogoutWarning": "Minden hallgató ki lesz jelentkeztetve.",
-    "confirm": "Megerősítés",
-    "cancel": "Mégse",
-    "durationLabel": "Időtartam (perc)",
-    "durationValue": "{{Count}} perc",
-    "durationMin": "1 Perc",
-    "durationMax": "60 Perc",
-    "startMaintenance": "Karbantartási mód indítása"
   },
   "publicMaterial": {
     "loading": "Betöltés...",

@@ -3,6 +3,7 @@ import { useEffect, useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useMaintenance } from "../../features/dashboard/hooks/useMaintenance";
 import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
+import { CometDodge } from "../../features/offline";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
@@ -55,7 +56,7 @@ export default function MaintenancePage() {
 
   return (
     <div
-      className="fixed inset-0 flex flex-col items-center justify-center px-6 text-center overflow-hidden text-txt-1"
+      className="fixed inset-0 flex flex-col items-center justify-center gap-6 px-6 py-10 text-center overflow-y-auto text-txt-1"
       style={{
         background:
           "radial-gradient(38rem 28rem at 8% -6%, color-mix(in srgb, var(--color-primary-300) 13%, transparent), transparent), radial-gradient(32rem 26rem at 100% 4%, color-mix(in srgb, var(--color-signal-400) 9%, transparent), transparent), var(--color-ink-000)",
@@ -97,6 +98,11 @@ export default function MaintenancePage() {
             <Countdown expiresAt={expiresAt} minLabel={t("maintenance.min")} secLabel={t("maintenance.sec")} />
           </div>
         )}
+      </div>
+
+      <div className="relative z-10 flex w-full max-w-sm flex-col items-center gap-3">
+        <p className="text-txt-3 text-xs max-w-xs">{t("maintenance.gameIntro")}</p>
+        <CometDodge />
       </div>
     </div>
   );

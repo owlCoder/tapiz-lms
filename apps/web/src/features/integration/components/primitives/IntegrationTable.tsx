@@ -1,6 +1,16 @@
 import type { ReactNode } from "react";
 
-export function IntegrationTable({ headers, rows }: { headers: ReactNode[]; rows: { cells: ReactNode[]; highlight?: boolean }[] }) {
+type Row = { cells: ReactNode[]; highlight?: boolean };
+
+/**
+ * Modern comparison table used across the integration deck. On wide screens it
+ * renders as a rounded, zebra-striped table; below 720px it collapses each row
+ * into a stacked card where every cell is prefixed by its column label
+ * (`data-label`, derived from `headers` when they are plain strings).
+ */
+export function IntegrationTable({ headers, rows }: { headers: ReactNode[]; rows: Row[] }) {
+  const labels = headers.map((h) => (typeof h === "string" ? h : ""));
+
   return (
     <div className="lp-integration-table-wrap">
       <table className="lp-integration-table">
@@ -15,7 +25,9 @@ export function IntegrationTable({ headers, rows }: { headers: ReactNode[]; rows
           {rows.map((row, index) => (
             <tr key={index} className={row.highlight ? "is-highlighted" : ""}>
               {row.cells.map((cell, cellIndex) => (
-                <td key={cellIndex}>{cell}</td>
+                <td key={cellIndex} data-label={labels[cellIndex] || undefined}>
+                  <span className="lp-integration-td-value">{cell}</span>
+                </td>
               ))}
             </tr>
           ))}

@@ -1,4 +1,3 @@
-import { Gear } from "@tapizlabs/ui";
 import { useHealthReadyQuery } from "../../hooks/useHealthReadyQuery";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -10,11 +9,7 @@ function formatUptime(sec: number) {
   return `${m}m`;
 }
 
-interface StatusBarProps {
-  onAdminOpen?: () => void;
-}
-
-export function StatusBar({ onAdminOpen }: StatusBarProps) {
+export function StatusBar() {
   const { t } = useNamespace('dashboard');
   const { data: health, isError } = useHealthReadyQuery();
 
@@ -45,15 +40,6 @@ export function StatusBar({ onAdminOpen }: StatusBarProps) {
           </div>
         ))}
       </div>
-      {onAdminOpen && (
-        <button
-          onClick={onAdminOpen}
-          className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors text-[11px] font-medium shrink-0"
-        >
-          <Gear size={12} />
-          <span>{t("statusBar.adminPanel")}</span>
-        </button>
-      )}
     </div>
   );
 }

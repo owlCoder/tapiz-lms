@@ -4,7 +4,6 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
 import { LogoMarkTile } from "../../../landing/components/primitives/LogoMarkTile";
 import type { LogoMarkVariant } from "../../../landing/models/ecosystemProducts";
-import { IntegrationCta } from "../primitives/IntegrationCta";
 
 type Tool = { name: string; body: string };
 type ArchitecturePoint = { title: string; body: string };
@@ -61,13 +60,6 @@ export function EcosystemSection() {
 
       <h2>{t("ecosystem.adminTitle")}</h2>
       <p className="lp-integration-footnote">{t("ecosystem.adminBody")}</p>
-
-      <IntegrationCta
-        title={t("ecosystem.cta.title")}
-        description={t("ecosystem.cta.description")}
-        buttonLabel={t("ecosystem.cta.buttonLabel")}
-        href={t("ecosystem.cta.href")}
-      />
     </article>
   );
 }

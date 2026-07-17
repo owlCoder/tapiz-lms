@@ -7,8 +7,7 @@
     "operational": "Működő",
     "allOk": "Minden rendszer működik",
     "issues": "Problémák észlelve",
-    "unavailable": "Szerver nem elérhető",
-    "adminPanel": "Admin panel"
+    "unavailable": "Szerver nem elérhető"
   },
   "greetings": {
     "morning": "Jó reggelt",

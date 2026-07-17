@@ -7,8 +7,7 @@
     "operational": "Operational",
     "allOk": "All systems operational",
     "issues": "Issues detected",
-    "unavailable": "Server unavailable",
-    "adminPanel": "Admin panel"
+    "unavailable": "Server unavailable"
   },
   "greetings": {
     "morning": "Good morning",

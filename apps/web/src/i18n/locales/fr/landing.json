@@ -13,27 +13,32 @@
     "toggleAccessibility": "Options d'accessibilité"
   },
   "hero": {
-    "badge": "Un écosystème, huit produits",
-    "headlinePrefix": "Arrêtez de jongler avec cinq outils différents.",
-    "headlineHighlight": "Une seule plateforme.",
-    "headlineSuffix": "Aucun service informatique requis.",
-    "description": "Tapiz réunit l'enseignement, la planification, la collaboration et la supervision dans un écosystème connecté — un service géré, pas un serveur de plus que votre faculté doit patcher et maintenir. Connectez-vous une fois et chaque produit est prêt quand vous l'êtes — sans configuration séparée ni comptes dispersés.",
+    "badge": "Un écosystème Tapiz",
+    "headlinePrefix": "La suite d'enseignement et de collaboration pour",
+    "headlineHighlight": "toute votre faculté.",
+    "headlineSuffix": "Une seule connexion. Aucune charge informatique.",
+    "description": "Tapiz réunit l'enseignement, la planification, la collaboration et la supervision dans un écosystème géré — sans infrastructure à faire fonctionner ou maintenir pour votre faculté. Un seul compte, une seule connexion, chaque produit prêt dès le premier jour.",
+    "ctaIntegration": "Pour les institutions",
     "goToDashboard": "Aller au tableau de bord",
     "createAccount": "Créer un compte",
     "haveAccount": "Se connecter",
     "ctaPlayStore": "Disponible sur Google Play",
-    "tiles": [
+    "cards": [
       {
-        "title": "Une seule plateforme",
-        "body": "Huit produits conçus sur mesure qui partagent un même compte, un même forfait et une même connexion — votre équipe passe son temps à travailler, pas à configurer des outils."
+        "stat": "7",
+        "statLabel": "produits connectés",
+        "title": "Conçus pour fonctionner ensemble",
+        "body": "LMS, tableaux, tableau blanc, supervision et plus — connectés par conception, pas ajoutés après coup.",
+        "points": ["LMS, Boards, Whiteboard, Cloud", "Système de design partagé entre les produits", "Modèle de données cohérent, sans duplication", "Les nouveaux produits s'intègrent nativement à l'écosystème"],
+        "ctaLabel": "Découvrir l’écosystème"
       },
       {
-        "title": "Droits partagés",
-        "body": "Votre forfait et vos autorisations vous suivent dans tout l'écosystème. Mettez à niveau une fois et chaque produit se débloque instantanément, sur tous vos appareils."
-      },
-      {
-        "title": "Sécurité intégrée",
-        "body": "Authentification à deux facteurs, sessions chiffrées et journaux d'audit complets protègent chaque produit — un seul standard de sécurité, partout où vous travaillez."
+        "stat": "1",
+        "statLabel": "connexion pour tous",
+        "title": "Une identité, tous les produits",
+        "body": "Connectez-vous une fois. Votre forfait et vos accès vous suivent partout.",
+        "points": ["Authentification unique pour tous les produits", "Un seul forfait, sans facturation séparée par produit", "Comptes université, faculté ou individuels", "Accès conservé sur l'ensemble de vos appareils"],
+        "ctaLabel": "Voir les forfaits"
       }
     ]
   },

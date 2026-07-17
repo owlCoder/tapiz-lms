@@ -1,7 +1,6 @@
 import { Check } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
-import { IntegrationCta } from "../primitives/IntegrationCta";
 
 type DetailRow = { label: string; value: string };
 type WorkGroup = { title: string; items: string[] };
@@ -56,13 +55,6 @@ export function PilotSection() {
       <div className="lp-integration-card is-muted">
         <p>{t("pilot.afterBody")}</p>
       </div>
-
-      <IntegrationCta
-        title={t("pilot.cta.title")}
-        description={t("pilot.cta.description")}
-        buttonLabel={t("pilot.cta.buttonLabel")}
-        href={t("pilot.cta.href")}
-      />
     </article>
   );
 }

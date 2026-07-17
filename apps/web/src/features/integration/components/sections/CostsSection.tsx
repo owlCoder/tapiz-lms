@@ -1,7 +1,6 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
 import { IntegrationTable } from "../primitives/IntegrationTable";
-import { IntegrationCta } from "../primitives/IntegrationCta";
 
 type CostRow = { item: string; statusQuo: string; moodle: string; tapiz: string; highlight?: boolean };
 type Question = { title: string; body: string };
@@ -36,13 +35,6 @@ export function CostsSection() {
           </div>
         ))}
       </div>
-
-      <IntegrationCta
-        title={t("costs.cta.title")}
-        description={t("costs.cta.description")}
-        buttonLabel={t("costs.cta.buttonLabel")}
-        href={t("costs.cta.href")}
-      />
     </article>
   );
 }

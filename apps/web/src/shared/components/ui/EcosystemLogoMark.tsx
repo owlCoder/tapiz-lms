@@ -93,10 +93,9 @@ export function EcosystemLogoMark({
    *
    * Note: both "glyph" and "mono" render the ink bar via `currentColor` (only
    * "solid" uses the fixed dark ink) so a "glyph" consumer stays theme-aware
-   * by setting `color` on the element/ancestor — e.g. the landing hero glyphs
-   * set `color: var(--lp-hero-glyph-ink)` on `.lp-hero-glyph`, which flips
-   * light/dark independently of `--lp-text`. The per-product accent thread is
-   * unaffected and keeps its real brand color for both "glyph" and "solid".
+   * by setting `color` on the element/ancestor (e.g. a theme-flipping token),
+   * independently of `--lp-text`. The per-product accent thread is unaffected
+   * and keeps its real brand color for both "glyph" and "solid".
    */
   haloVar?: string;
   className?: string;

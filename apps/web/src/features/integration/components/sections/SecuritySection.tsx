@@ -1,6 +1,5 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
-import { IntegrationCta } from "../primitives/IntegrationCta";
 
 type QaItem = { question: string; answer: string };
 type QaGroup = { title: string; items: QaItem[] };
@@ -31,13 +30,6 @@ export function SecuritySection() {
       <div className="lp-integration-card is-primary">
         <p>{t("security.itBody")}</p>
       </div>
-
-      <IntegrationCta
-        title={t("security.cta.title")}
-        description={t("security.cta.description")}
-        buttonLabel={t("security.cta.buttonLabel")}
-        href={t("security.cta.href")}
-      />
     </article>
   );
 }

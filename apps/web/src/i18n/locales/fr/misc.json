@@ -183,7 +183,18 @@
     "redirect": "Ne vous inquiétez pas, vous serez automatiquement redirigé une fois la mise à jour terminée.",
     "estimatedTime": "Temps restant estimé",
     "min": "min",
-    "sec": "sec"
+    "sec": "sec",
+    "gameIntro": "Rien à faire en attendant ? Évitez quelques comètes en attendant."
+  },
+  "offline": {
+    "title": "Aucune connexion",
+    "description": "Vous semblez être hors ligne. Tapiz se reconnectera automatiquement dès que votre connexion sera rétablie.",
+    "game": {
+      "start": "Jouer en attendant",
+      "retry": "Réessayer",
+      "over": "Score : {{score}}",
+      "hint": "Déplacez-vous pour esquiver les comètes — attrapez les étoiles violettes pour +5"
+    }
   },
   "news": {
     "metaTitle": "Actualités",
@@ -211,40 +222,6 @@
     "tag": "Update_available",
     "home": "Accueil",
     "reload": "Recharger la page"
-  },
-  "adminDrawer": {
-    "header": "Administration",
-    "title": "État du système et maintenance",
-    "serverUnavailable": "Serveur indisponible",
-    "allSystemsOk": "Tous les systèmes sont opérationnels",
-    "issuesPresent": "Problèmes détectés",
-    "retry": "Réessayer",
-    "database": "Base de données",
-    "uptime": "Disponibilité",
-    "heap": "HEAP",
-    "cpu": "CPU",
-    "api": "API",
-    "infrastructure": "Infrastructure",
-    "operational": "Opérationnel",
-    "freeMemory": "libre",
-    "latency": "latence",
-    "maintenanceActiveTag": "// Maintenance active",
-    "maintenanceInactiveTag": "Système · maintenance",
-    "maintenanceActiveDesc": "Tous les étudiants et autres utilisateurs voient l'avis de maintenance.",
-    "maintenanceInactiveDescPre": "Lorsque vous démarrez le mode, les utilisateurs seront redirigés vers la page",
-    "maintenanceInactiveDescPage": "« Système en maintenance »",
-    "remaining": "Restant",
-    "stopMaintenance": "Arrêter le mode maintenance",
-    "confirmDuration": "Confirmer le démarrage pour une durée de",
-    "confirmMinutes": "{{count}} minutes",
-    "confirmLogoutWarning": "Tous les étudiants seront déconnectés.",
-    "confirm": "Confirmer",
-    "cancel": "Annuler",
-    "durationLabel": "Durée (minutes)",
-    "durationValue": "{{count}} MIN",
-    "durationMin": "1 MIN",
-    "durationMax": "60 MIN",
-    "startMaintenance": "Démarrer le mode maintenance"
   },
   "publicMaterial": {
     "loading": "Chargement...",

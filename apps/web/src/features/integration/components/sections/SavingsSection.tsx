@@ -2,7 +2,6 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
 import { StatGrid } from "../primitives/StatGrid";
 import { IntegrationTable } from "../primitives/IntegrationTable";
-import { IntegrationCta } from "../primitives/IntegrationCta";
 import { AnnualCostChart, CumulativeCostChart } from "../charts";
 
 type Stat = { value: string; label: string };
@@ -70,13 +69,6 @@ export function SavingsSection() {
           t("savings.breakdown.headers.saving"),
         ]}
         rows={breakdownRows.map((row) => ({ cells: [row.activity, row.without, row.with, row.saving] }))}
-      />
-
-      <IntegrationCta
-        title={t("savings.cta.title")}
-        description={t("savings.cta.description")}
-        buttonLabel={t("savings.cta.buttonLabel")}
-        href={t("savings.cta.href")}
       />
     </article>
   );

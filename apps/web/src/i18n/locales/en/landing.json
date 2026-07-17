@@ -13,27 +13,32 @@
     "toggleAccessibility": "Accessibility options"
   },
   "hero": {
-    "badge": "One ecosystem, eight products",
-    "headlinePrefix": "Stop stitching five tools together.",
-    "headlineHighlight": "One platform.",
-    "headlineSuffix": "Zero IT department required.",
-    "description": "Tapiz brings teaching, planning, collaboration and monitoring together in one connected ecosystem — a managed service, not another server for your faculty to patch and maintain. Sign in once and every product is ready when you are — no separate setup, no scattered accounts.",
+    "badge": "One Tapiz ecosystem",
+    "headlinePrefix": "The teaching and collaboration stack for",
+    "headlineHighlight": "your entire faculty.",
+    "headlineSuffix": "One login. No IT overhead.",
+    "description": "Tapiz brings teaching, planning, collaboration and monitoring together in one managed ecosystem — no infrastructure for your faculty to run or patch. One account, one sign-in, every product ready from day one.",
+    "ctaIntegration": "For institutions",
     "goToDashboard": "Go to dashboard",
     "createAccount": "Create account",
     "haveAccount": "Sign in",
     "ctaPlayStore": "Get it on Google Play",
-    "tiles": [
+    "cards": [
       {
-        "title": "One platform",
-        "body": "Eight purpose-built products that share a single account, plan and sign-in — so your team spends its time working, not configuring tools."
+        "stat": "7",
+        "statLabel": "connected products",
+        "title": "Built to work together",
+        "body": "LMS, boards, whiteboard, monitoring and more, connected by design — not bolted on.",
+        "points": ["LMS, Boards, Whiteboard, Cloud", "Shared design system across products", "Consistent data model, no duplication", "New products join the ecosystem by default"],
+        "ctaLabel": "Explore the ecosystem"
       },
       {
-        "title": "Shared entitlements",
-        "body": "Your plan and permissions follow you across the entire ecosystem. Upgrade once and every product unlocks instantly, on every device you use."
-      },
-      {
-        "title": "Security built in",
-        "body": "Two-factor authentication, encrypted sessions and complete audit trails protect every product — one security standard, everywhere you work."
+        "stat": "1",
+        "statLabel": "sign-in for all of them",
+        "title": "One identity, every product",
+        "body": "Sign in once. Your plan and access follow you across the whole ecosystem.",
+        "points": ["Single sign-on across every product", "One subscription plan, no per-product billing", "University, faculty or individual accounts", "Access persists across devices"],
+        "ctaLabel": "See the plans"
       }
     ]
   },

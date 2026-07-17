@@ -390,6 +390,8 @@ class Strings internal constructor() {
     lateinit var assistantScanEmptyHint: String
     // Attendance overview — errors
     lateinit var attendancePartiallyUnavailableError: String
+    // Search — errors
+    lateinit var materialsPartiallyUnavailableError: String
     // Scores screen
     lateinit var scoresEmptyTitle: String
     lateinit var scoresEmptySubtitle: String

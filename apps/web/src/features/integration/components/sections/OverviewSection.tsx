@@ -2,7 +2,6 @@ import { CheckCircle, Clock, GraduationCap, QrCode, Smartphone } from "@tapizlab
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
 import { StatGrid } from "../primitives/StatGrid";
-import { IntegrationCta } from "../primitives/IntegrationCta";
 
 type GetCard = { title: string; items: string[] };
 type Stat = { value: string; label: string };
@@ -54,13 +53,6 @@ export function OverviewSection() {
 
       <h2>{t("overview.statsTitle")}</h2>
       <StatGrid stats={stats} />
-
-      <IntegrationCta
-        title={t("overview.cta.title")}
-        description={t("overview.cta.description")}
-        buttonLabel={t("overview.cta.buttonLabel")}
-        href={t("overview.cta.href")}
-      />
     </article>
   );
 }

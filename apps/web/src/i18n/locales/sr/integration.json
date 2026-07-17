@@ -21,38 +21,65 @@
     "onboarding": "Uvođenje",
     "ecosystem": "Ekosistem"
   },
-  "toc": {
-    "overview": { "title": "Pregled platforme", "description": "Šta je Tapiz LMS i zašto postoji — sve bitno na jednoj strani za upravu fakulteta." },
-    "costs": { "title": "Poređenje stvarnih troškova", "description": "Pošteno poređenje: Excel i papir, Moodle na sopstvenom serveru i Tapiz — sa realnim godišnjim iznosima." },
-    "savings": { "title": "Uštede i povraćaj ulaganja", "description": "Grafikoni ušteda: sati asistenata, kumulativni trošak kroz 3 godine i period otplate licence." },
-    "projections": { "title": "Projekcije i rezultati", "description": "Kriva usvajanja kroz prvu godinu i tipičan put rasta kroz ceo Tapiz ekosistem." },
-    "pilot": { "title": "Ponuda pilot programa", "description": "Besplatan semestar za jednu katedru — podela posla, merila uspeha i uslovi nastavka." },
-    "pricing": { "title": "Cenovnik", "description": "Starter (besplatno), Pro (od 490 EUR godišnje) i Campus — plus kako izgleda nabavka za instituciju." },
-    "security": { "title": "Bezbednost i podaci", "description": "Odgovori za IT i pravnu službu: podaci u EU, enkripcija, 2FA, GDPR, izvoz podataka pri raskidu." },
-    "onboarding": { "title": "Plan uvođenja", "description": "Od odluke do nastave za dve nedelje — šta radimo mi, a šta (vrlo malo) fakultet." },
-    "ecosystem": { "title": "Tapiz ekosistem", "description": "Jedan nalog otključava ceo alat-set: Boards, Whiteboard, Mail, Forms, Docs i javni status platforme." }
-  },
   "overview": {
     "pill": "Za fakultete i univerzitete",
     "titlePrefix": "Moderna nastava bez servera, IT tima i administracije.",
     "titleHighlight": "Prijava za minute, ne za semestar.",
     "description": "Tapiz LMS je cloud platforma za vođenje nastave — prisustvo, bodovi, materijali, kvizovi i komunikacija sa studentima na jednom mestu, sa native Android aplikacijama za studente i nastavnike.",
-    "problem": { "title": "Problem koji rešavamo", "body": "Evidencija u tabelama, materijali po mejlovima i linkovima ka deljenim diskovima, prisustvo na papiru. Ili Moodle — „besplatan”, ali traži sopstveni server, IT osobu, redovne zakrpe i backup. U oba slučaja nastavno osoblje troši sate na administraciju umesto na nastavu." },
-    "approach": { "title": "Tapiz pristup", "body": "Potpuno vođena (managed) platforma: fakultet dobija nalog i počinje da radi. Nula servera, nula instalacija, nula održavanja. Nadogradnje, backup i bezbednosne zakrpe su naša briga — transparentno praćeni na javnoj status stranici." },
+    "problem": {
+      "title": "Problem koji rešavamo",
+      "body": "Evidencija u tabelama, materijali po mejlovima i linkovima ka deljenim diskovima, prisustvo na papiru. Ili Moodle — „besplatan”, ali traži sopstveni server, IT osobu, redovne zakrpe i backup. U oba slučaja nastavno osoblje troši sate na administraciju umesto na nastavu."
+    },
+    "approach": {
+      "title": "Tapiz pristup",
+      "body": "Potpuno vođena (managed) platforma: fakultet dobija nalog i počinje da radi. Nula servera, nula instalacija, nula održavanja. Nadogradnje, backup i bezbednosne zakrpe su naša briga — transparentno praćeni na javnoj status stranici."
+    },
     "getTitle": "Šta dobijate",
     "get": [
-      { "title": "Evidencija bez papira", "items": ["QR evidencija prisustva — student skenira, prisustvo upisano", "Bodovne tabele sa PDF/CSV izvozom", "Ocene, aktivnosti i izveštaji o izostancima"] },
-      { "title": "Nastava i provera znanja", "items": ["Materijali i nastavne objave po predmetu", "Kvizovi i provere znanja", "Termini konsultacija i obaveštenja"] },
-      { "title": "Native mobilno iskustvo", "items": ["Prave Android aplikacije za studente i administraciju — ne web wrapper", "Sve funkcije i na webu, sa bilo kog uređaja", "Jedan nalog za ceo Tapiz ekosistem"] }
+      {
+        "title": "Evidencija bez papira",
+        "items": [
+          "QR evidencija prisustva — student skenira, prisustvo upisano",
+          "Bodovne tabele sa PDF/CSV izvozom",
+          "Ocene, aktivnosti i izveštaji o izostancima"
+        ]
+      },
+      {
+        "title": "Nastava i provera znanja",
+        "items": [
+          "Materijali i nastavne objave po predmetu",
+          "Kvizovi i provere znanja",
+          "Termini konsultacija i obaveštenja"
+        ]
+      },
+      {
+        "title": "Native mobilno iskustvo",
+        "items": [
+          "Prave Android aplikacije za studente i administraciju — ne web wrapper",
+          "Sve funkcije i na webu, sa bilo kog uređaja",
+          "Jedan nalog za ceo Tapiz ekosistem"
+        ]
+      }
     ],
     "statsTitle": "Brojke koje govore",
     "stats": [
-      { "value": "0", "label": "servera, zakrpa ili backup-ova za koje vaš IT tim brine" },
-      { "value": "99,9%", "label": "dostupnost, javno praćena na status stranici" },
-      { "value": "2FA", "label": "dvofaktorska zaštita uključena za svaki nalog" },
-      { "value": "1 dan", "label": "od odluke do prvog aktivnog predmeta" }
-    ],
-    "cta": { "title": "Probajte danas — besplatno i bez ugovora.", "description": "Starter plan je uvek besplatan. Za pilot ceo semestar ili ponudu za fakultet, javite se.", "buttonLabel": "tapiz.site", "href": "https://tapiz.site" }
+      {
+        "value": "0",
+        "label": "servera, zakrpa ili backup-ova za koje vaš IT tim brine"
+      },
+      {
+        "value": "99,9%",
+        "label": "dostupnost, javno praćena na status stranici"
+      },
+      {
+        "value": "2FA",
+        "label": "dvofaktorska zaštita uključena za svaki nalog"
+      },
+      {
+        "value": "1 dan",
+        "label": "od odluke do prvog aktivnog predmeta"
+      }
+    ]
   },
   "costs": {
     "pill": "„Ali Moodle je besplatan?”",
@@ -60,28 +87,94 @@
     "description": "Moodle ne košta ništa — dok ne uračunate server, osobu koja ga održava, nadogradnje dva puta godišnje i backup za koji neko mora da odgovara. Evo poštenog poređenja tri realne opcije koje fakultet danas ima.",
     "tableTitle": "Poređenje po stavkama",
     "table": {
-      "headers": { "item": "Stavka", "statusQuo": "Status quo", "statusQuoSub": "(Excel + mejl + Drive)", "moodle": "Moodle", "moodleSub": "(samostalno hostovanje)", "tapiz": "Tapiz Pro" },
+      "headers": {
+        "item": "Stavka",
+        "statusQuo": "Status quo",
+        "statusQuoSub": "(Excel + mejl + Drive)",
+        "moodle": "Moodle",
+        "moodleSub": "(samostalno hostovanje)",
+        "tapiz": "Tapiz Pro"
+      },
       "rows": [
-        { "item": "Licenca softvera", "statusQuo": "0 EUR", "moodle": "0 EUR", "tapiz": "od 490 EUR/god po fakultetu" },
-        { "item": "Server / hosting", "statusQuo": "nema", "moodle": "VPS ili fakultetski server: ~300–600 EUR/god + struja/prostor ako je lokalno*", "tapiz": "uključeno — 0 EUR" },
-        { "item": "IT održavanje", "statusQuo": "skriveno: svaki asistent je sam sebi IT", "moodle": "instalacija, zakrpe, nadogradnje 2×godišnje, moduli: realno 3–6 h mesečno stručnog rada (~900–1.800 EUR/god)*", "tapiz": "0 sati — mi održavamo" },
-        { "item": "Backup i oporavak", "statusQuo": "ne postoji — jedan izgubljen laptop znači izgubljenu evidenciju", "moodle": "neko na fakultetu mora da ga podesi i odgovara za njega", "tapiz": "automatski, uključeno" },
-        { "item": "Bezbednosne zakrpe", "statusQuo": "—", "moodle": "odgovornost fakulteta; nezakrpljen Moodle je čest vektor upada", "tapiz": "prioritetne, automatske" },
-        { "item": "Mobilno iskustvo", "statusQuo": "nema", "moodle": "generička aplikacija (web wrapper)", "tapiz": "native Android aplikacije za studente i administraciju" },
-        { "item": "Evidencija prisustva", "statusQuo": "papir / naknadno prekucavanje", "moodle": "modul + ručno vođenje", "tapiz": "QR skeniranje uživo na času" },
-        { "item": "Podrška", "statusQuo": "niko", "moodle": "forumi zajednice", "tapiz": "prioritetna podrška, direktan kontakt" },
-        { "item": "Vreme do pokretanja", "statusQuo": "—", "moodle": "nedelje (nabavka servera, instalacija, konfiguracija)", "tapiz": "1 dan" },
-        { "item": "Realan godišnji trošak", "statusQuo": "„0 EUR” + sati nastavnog osoblja + rizik gubitka podataka", "moodle": "~1.200–2.400 EUR/god* + odgovornost za bezbednost i backup", "tapiz": "od 490 EUR/god — fiksno i predvidivo", "highlight": true }
+        {
+          "item": "Licenca softvera",
+          "statusQuo": "0 EUR",
+          "moodle": "0 EUR",
+          "tapiz": "od 490 EUR/god po fakultetu"
+        },
+        {
+          "item": "Server / hosting",
+          "statusQuo": "nema",
+          "moodle": "VPS ili fakultetski server: ~300–600 EUR/god + struja/prostor ako je lokalno*",
+          "tapiz": "uključeno — 0 EUR"
+        },
+        {
+          "item": "IT održavanje",
+          "statusQuo": "skriveno: svaki asistent je sam sebi IT",
+          "moodle": "instalacija, zakrpe, nadogradnje 2×godišnje, moduli: realno 3–6 h mesečno stručnog rada (~900–1.800 EUR/god)*",
+          "tapiz": "0 sati — mi održavamo"
+        },
+        {
+          "item": "Backup i oporavak",
+          "statusQuo": "ne postoji — jedan izgubljen laptop znači izgubljenu evidenciju",
+          "moodle": "neko na fakultetu mora da ga podesi i odgovara za njega",
+          "tapiz": "automatski, uključeno"
+        },
+        {
+          "item": "Bezbednosne zakrpe",
+          "statusQuo": "—",
+          "moodle": "odgovornost fakulteta; nezakrpljen Moodle je čest vektor upada",
+          "tapiz": "prioritetne, automatske"
+        },
+        {
+          "item": "Mobilno iskustvo",
+          "statusQuo": "nema",
+          "moodle": "generička aplikacija (web wrapper)",
+          "tapiz": "native Android aplikacije za studente i administraciju"
+        },
+        {
+          "item": "Evidencija prisustva",
+          "statusQuo": "papir / naknadno prekucavanje",
+          "moodle": "modul + ručno vođenje",
+          "tapiz": "QR skeniranje uživo na času"
+        },
+        {
+          "item": "Podrška",
+          "statusQuo": "niko",
+          "moodle": "forumi zajednice",
+          "tapiz": "prioritetna podrška, direktan kontakt"
+        },
+        {
+          "item": "Vreme do pokretanja",
+          "statusQuo": "—",
+          "moodle": "nedelje (nabavka servera, instalacija, konfiguracija)",
+          "tapiz": "1 dan"
+        },
+        {
+          "item": "Realan godišnji trošak",
+          "statusQuo": "„0 EUR” + sati nastavnog osoblja + rizik gubitka podataka",
+          "moodle": "~1.200–2.400 EUR/god* + odgovornost za bezbednost i backup",
+          "tapiz": "od 490 EUR/god — fiksno i predvidivo",
+          "highlight": true
+        }
       ],
       "footnote": "* Procene: VPS/hosting po tržišnim cenama u regionu; IT rad računat po 25 EUR/h. Ako fakultet već ima IT službu, trošak nije 0 — to su sati koje ta služba ne provodi na drugim zadacima. Zamenite sopstvenim brojkama po želji."
     },
     "questionsTitle": "Tri pitanja za internu diskusiju",
     "questions": [
-      { "title": "Ko je odgovoran?", "body": "Ako Moodle server padne u ispitnom roku ili baza bude kompromitovana — ko na fakultetu odgovara? Kod Tapiz-a je to naša ugovorna obaveza, sa javno praćenom dostupnošću." },
-      { "title": "Koliko košta sat asistenta?", "body": "Svaki sat prekucavanja prisustva sa papira i sabiranja bodova u tabeli je sat koji ne ide u nastavu, istraživanje ili konsultacije. Pomnožite brojem asistenata i nedelja u semestru." },
-      { "title": "Šta studenti očekuju?", "body": "Generacija koja sve radi telefonom očekuje aplikaciju, ne oglasnu tablu u holu. Native Android aplikacija sa obaveštenjima je razlika koju studenti primete prve nedelje." }
-    ],
-    "cta": { "title": "Uverite se sami — besplatno.", "description": "Starter plan (2 predmeta) je zauvek besplatan. Uporedite sa svojim trenutnim procesom jedan semestar.", "buttonLabel": "tapiz.site", "href": "https://tapiz.site" }
+      {
+        "title": "Ko je odgovoran?",
+        "body": "Ako Moodle server padne u ispitnom roku ili baza bude kompromitovana — ko na fakultetu odgovara? Kod Tapiz-a je to naša ugovorna obaveza, sa javno praćenom dostupnošću."
+      },
+      {
+        "title": "Koliko košta sat asistenta?",
+        "body": "Svaki sat prekucavanja prisustva sa papira i sabiranja bodova u tabeli je sat koji ne ide u nastavu, istraživanje ili konsultacije. Pomnožite brojem asistenata i nedelja u semestru."
+      },
+      {
+        "title": "Šta studenti očekuju?",
+        "body": "Generacija koja sve radi telefonom očekuje aplikaciju, ne oglasnu tablu u holu. Native Android aplikacija sa obaveštenjima je razlika koju studenti primete prve nedelje."
+      }
+    ]
   },
   "savings": {
     "pill": "Brojke, ne obećanja",
@@ -111,7 +204,9 @@
       "moodleLabel": "Moodle ≈ 5.900",
       "tapizLabelText": "Tapiz 1.470",
       "footnote": "Kumulativni trošak u EUR · razlika posle 3 godine: ≈ 4.430 EUR u korist Tapiz-a",
-      "year1": "1. godina", "year2": "2. godina", "year3": "3. godina",
+      "year1": "1. godina",
+      "year2": "2. godina",
+      "year3": "3. godina",
       "moodleYear1Tooltip": "Moodle, 1. godina: ≈ 2.300 EUR",
       "moodleYear2Tooltip": "Moodle, 2. godina: ≈ 4.100 EUR",
       "moodleYear3Tooltip": "Moodle, 3. godina: ≈ 5.900 EUR",
@@ -121,24 +216,65 @@
     },
     "valueTitle": "Vrednost vraćenog vremena",
     "valueStats": [
-      { "value": "45 h", "label": "ušteđeno po asistentu po semestru (1,5 h nedeljno × 30 nedelja)" },
-      { "value": "270 h", "label": "godišnje po fakultetu sa 6 asistenata — skoro 7 radnih nedelja" },
-      { "value": "5,5×", "label": "vrednost ušteđenog vremena naspram cene licence (2.700 vs 490 EUR)" },
-      { "value": "< 3 mes.", "label": "period otplate licence samo kroz uštedu vremena" }
+      {
+        "value": "45 h",
+        "label": "ušteđeno po asistentu po semestru (1,5 h nedeljno × 30 nedelja)"
+      },
+      {
+        "value": "270 h",
+        "label": "godišnje po fakultetu sa 6 asistenata — skoro 7 radnih nedelja"
+      },
+      {
+        "value": "5,5×",
+        "label": "vrednost ušteđenog vremena naspram cene licence (2.700 vs 490 EUR)"
+      },
+      {
+        "value": "< 3 mes.",
+        "label": "period otplate licence samo kroz uštedu vremena"
+      }
     ],
     "valueFootnote": "Račun: 270 h × 10 EUR/h konzervativne cene sata = 2.700 EUR vrednosti vremena godišnje, naspram 490 EUR licence. Ne računa nemerljivo: manje grešaka u evidenciji, brži odgovori studentima, uredna arhiva za akreditaciju.",
     "breakdownTitle": "Gde uštede konkretno nastaju",
     "breakdown": {
-      "headers": { "activity": "Aktivnost", "without": "Bez Tapiz-a", "with": "Sa Tapiz-om", "saving": "Ušteda" },
+      "headers": {
+        "activity": "Aktivnost",
+        "without": "Bez Tapiz-a",
+        "with": "Sa Tapiz-om",
+        "saving": "Ušteda"
+      },
       "rows": [
-        { "activity": "Evidencija prisustva (po času)", "without": "prozivka + prekucavanje: 10–15 min", "with": "QR sken: 0 min za asistenta", "saving": "~12 min/čas" },
-        { "activity": "Unos i sabiranje bodova (po roku)", "without": "tabela + provere: 2–4 h", "with": "unos poena, zbir automatski: 15 min", "saving": "~3 h/rok" },
-        { "activity": "Objava materijala i obaveštenja", "without": "mejl liste, pitanja „gde je fajl”: 30 min/ned", "with": "objava jednom, notifikacija svima: 5 min", "saving": "~25 min/ned" },
-        { "activity": "Izveštaj za akreditaciju/komisiju", "without": "skupljanje po tabelama: dani", "with": "PDF/CSV izvoz: minuti", "saving": "dani → minuti" },
-        { "activity": "Odgovaranje na „koliko imam bodova?”", "without": "mejl po mejl", "with": "student vidi sam, u aplikaciji", "saving": "nemerljivo, ali svima najdraže" }
+        {
+          "activity": "Evidencija prisustva (po času)",
+          "without": "prozivka + prekucavanje: 10–15 min",
+          "with": "QR sken: 0 min za asistenta",
+          "saving": "~12 min/čas"
+        },
+        {
+          "activity": "Unos i sabiranje bodova (po roku)",
+          "without": "tabela + provere: 2–4 h",
+          "with": "unos poena, zbir automatski: 15 min",
+          "saving": "~3 h/rok"
+        },
+        {
+          "activity": "Objava materijala i obaveštenja",
+          "without": "mejl liste, pitanja „gde je fajl”: 30 min/ned",
+          "with": "objava jednom, notifikacija svima: 5 min",
+          "saving": "~25 min/ned"
+        },
+        {
+          "activity": "Izveštaj za akreditaciju/komisiju",
+          "without": "skupljanje po tabelama: dani",
+          "with": "PDF/CSV izvoz: minuti",
+          "saving": "dani → minuti"
+        },
+        {
+          "activity": "Odgovaranje na „koliko imam bodova?”",
+          "without": "mejl po mejl",
+          "with": "student vidi sam, u aplikaciji",
+          "saving": "nemerljivo, ali svima najdraže"
+        }
       ]
-    },
-    "cta": { "title": "Proverite račun na svom fakultetu.", "description": "Pošaljite broj asistenata i predmeta — vraćamo personalizovanu projekciju uštede za vaš slučaj.", "buttonLabel": "Zatražite projekciju", "href": "mailto:admin@example.com" }
+    }
   },
   "projections": {
     "pill": "Gde ćete biti za godinu dana",
@@ -148,7 +284,11 @@
       "title": "Usvajanje kroz prvu godinu",
       "assumptions": "Tipična kriva: pilot katedra u prvom semestru, širenje na ceo fakultet u drugom, pun obim od treće godine rada.",
       "ariaLabel": "Kriva usvajanja: od 15% u prvom mesecu do preko 90% aktivnih korisnika posle godinu dana",
-      "month1": "1. mesec", "month3": "3. mesec", "month6": "6. mesec", "month9": "9. mesec", "month12": "12. mesec",
+      "month1": "1. mesec",
+      "month3": "3. mesec",
+      "month6": "6. mesec",
+      "month9": "9. mesec",
+      "month12": "12. mesec",
       "month1Tooltip": "Mesec 1: ≈ 15% — pilot katedra, prve prijave",
       "month3Tooltip": "Mesec 3: ≈ 40% — ceo semestar na Tapiz-u",
       "month6Tooltip": "Mesec 6: ≈ 65% — širenje na ceo fakultet",
@@ -159,31 +299,78 @@
     },
     "monthlyTitle": "Šta se konkretno menja iz meseca u mesec",
     "monthly": [
-      { "value": "M1", "label": "Pilot katedra živi na Tapiz-u — prisustvo i bodovi bez papira" },
-      { "value": "M3", "label": "Ceo prvi semestar završen kroz sistem — nema poređenja sa starim načinom" },
-      { "value": "M6", "label": "Ceo fakultet prešao — novi nastavnici se uvode za jedan dan" },
-      { "value": "M12", "label": "Tapiz je „kako mi to radimo” — pitanje više nije da li, nego kako smo ranije bez njega" }
+      {
+        "value": "M1",
+        "label": "Pilot katedra živi na Tapiz-u — prisustvo i bodovi bez papira"
+      },
+      {
+        "value": "M3",
+        "label": "Ceo prvi semestar završen kroz sistem — nema poređenja sa starim načinom"
+      },
+      {
+        "value": "M6",
+        "label": "Ceo fakultet prešao — novi nastavnici se uvode za jedan dan"
+      },
+      {
+        "value": "M12",
+        "label": "Tapiz je „kako mi to radimo” — pitanje više nije da li, nego kako smo ranije bez njega"
+      }
     ],
     "comparisonTitle": "Poređenje: prva nedelja naspram danas (tipičan fakultet)",
     "comparison": {
-      "headers": { "metric": "Merilo", "before": "Pre Tapiz-a", "after": "12 meseci kasnije" },
+      "headers": {
+        "metric": "Merilo",
+        "before": "Pre Tapiz-a",
+        "after": "12 meseci kasnije"
+      },
       "rows": [
-        { "metric": "Vreme za evidenciju prisustva po času", "before": "10–15 min ručno", "after": "0 min — QR sken" },
-        { "metric": "Gde su tekuće ocene i bodovi", "before": "u ličnim tabelama svakog asistenta", "after": "na jednom mestu, vidljivo studentima uživo" },
-        { "metric": "Kako student saznaje raspored ili obaveštenje", "before": "oglasna tabla, mejl liste", "after": "push notifikacija na telefonu" },
-        { "metric": "Priprema izveštaja za komisiju ili akreditaciju", "before": "danima, ručno sastavljanje", "after": "PDF/CSV izvoz za par minuta" },
-        { "metric": "Uvođenje novog asistenta u sistem", "before": "—", "after": "1 dan, bez IT uključivanja" }
+        {
+          "metric": "Vreme za evidenciju prisustva po času",
+          "before": "10–15 min ručno",
+          "after": "0 min — QR sken"
+        },
+        {
+          "metric": "Gde su tekuće ocene i bodovi",
+          "before": "u ličnim tabelama svakog asistenta",
+          "after": "na jednom mestu, vidljivo studentima uživo"
+        },
+        {
+          "metric": "Kako student saznaje raspored ili obaveštenje",
+          "before": "oglasna tabla, mejl liste",
+          "after": "push notifikacija na telefonu"
+        },
+        {
+          "metric": "Priprema izveštaja za komisiju ili akreditaciju",
+          "before": "danima, ručno sastavljanje",
+          "after": "PDF/CSV izvoz za par minuta"
+        },
+        {
+          "metric": "Uvođenje novog asistenta u sistem",
+          "before": "—",
+          "after": "1 dan, bez IT uključivanja"
+        }
       ]
     },
     "growthTitle": "Rast u ekosistemu — ne stajete na LMS-u",
     "growthIntro": "Fakulteti retko ostaju samo na jednom alatu. Tipičan put u prvoj godini:",
     "growthTimeline": [
-      { "when": "Mesec 1–2", "what": "Tapiz LMS za nastavu", "body": "Prisustvo, bodovi, materijali — osnovni radni tok." },
-      { "when": "Mesec 3–6", "what": "Tapiz Boards za projekte i završne radove", "body": "Katedre počinju da prate seminarske i diplomske radove kroz kanban table — bez dodatne prijave." },
-      { "when": "Mesec 6–12", "what": "Tapiz Mail i Whiteboard u svakodnevnoj upotrebi", "body": "Službena prepiska i online konsultacije prelaze u isti ekosistem — jedan nalog, sve na jednom mestu." }
+      {
+        "when": "Mesec 1–2",
+        "what": "Tapiz LMS za nastavu",
+        "body": "Prisustvo, bodovi, materijali — osnovni radni tok."
+      },
+      {
+        "when": "Mesec 3–6",
+        "what": "Tapiz Boards za projekte i završne radove",
+        "body": "Katedre počinju da prate seminarske i diplomske radove kroz kanban table — bez dodatne prijave."
+      },
+      {
+        "when": "Mesec 6–12",
+        "what": "Tapiz Mail i Whiteboard u svakodnevnoj upotrebi",
+        "body": "Službena prepiska i online konsultacije prelaze u isti ekosistem — jedan nalog, sve na jednom mestu."
+      }
     ],
-    "disclaimer": "Ove brojke su tipične projekcije zasnovane na uobičajenim obrascima uvođenja sličnih platformi u obrazovanju, ne merenje vašeg konkretnog fakulteta. Vaš tempo zavisi od veličine fakulteta i broja predmeta u pilotu — u ponudi pilot programa dogovaramo merila prilagođena vama.",
-    "cta": { "title": "Vidite gde biste bili za godinu dana.", "description": "Zakažite kratak razgovor — pokazujemo vam projekciju prilagođenu veličini vašeg fakulteta.", "buttonLabel": "Zakažite razgovor", "href": "mailto:admin@example.com" }
+    "disclaimer": "Ove brojke su tipične projekcije zasnovane na uobičajenim obrascima uvođenja sličnih platformi u obrazovanju, ne merenje vašeg konkretnog fakulteta. Vaš tempo zavisi od veličine fakulteta i broja predmeta u pilotu — u ponudi pilot programa dogovaramo merila prilagođena vama."
   },
   "pilot": {
     "pill": "Bez rizika · bez obaveza · bez kartice",
@@ -191,53 +378,152 @@
     "description": "Ne tražimo da kupite softver koji niste probali. Predlažemo pilot: jedna katedra ili jedna godina studija koristi Tapiz jedan semestar, sa punom Pro funkcionalnošću i našom podrškom — bez ikakve naknade i bez obaveze nastavka.",
     "detailsTitle": "Kako pilot izgleda",
     "details": [
-      { "label": "Trajanje", "value": "Jedan semestar (ili do kraja tekućeg semestra, po dogovoru)." },
-      { "label": "Obim", "value": "Jedna katedra, jedna godina studija ili do 5 predmeta — vi birate gde bi efekat bio najvidljiviji." },
-      { "label": "Funkcionalnost", "value": "Pun Pro plan: prisustvo, bodovne tabele, materijali, kvizovi, obaveštenja, Android aplikacije." },
-      { "label": "Cena", "value": "0 EUR. Bez skrivenih troškova, bez automatskog naplaćivanja po isteku." },
-      { "label": "Obaveza nastavka", "value": "Nikakva. Po isteku pilota odlučujete: nastavak na Pro planu, prelazak na besplatni Starter, ili izvoz svih podataka i kraj saradnje." }
+      {
+        "label": "Trajanje",
+        "value": "Jedan semestar (ili do kraja tekućeg semestra, po dogovoru)."
+      },
+      {
+        "label": "Obim",
+        "value": "Jedna katedra, jedna godina studija ili do 5 predmeta — vi birate gde bi efekat bio najvidljiviji."
+      },
+      {
+        "label": "Funkcionalnost",
+        "value": "Pun Pro plan: prisustvo, bodovne tabele, materijali, kvizovi, obaveštenja, Android aplikacije."
+      },
+      {
+        "label": "Cena",
+        "value": "0 EUR. Bez skrivenih troškova, bez automatskog naplaćivanja po isteku."
+      },
+      {
+        "label": "Obaveza nastavka",
+        "value": "Nikakva. Po isteku pilota odlučujete: nastavak na Pro planu, prelazak na besplatni Starter, ili izvoz svih podataka i kraj saradnje."
+      }
     ],
     "divisionTitle": "Podela posla — mi radimo teži deo",
-    "weDo": { "title": "Šta radi Tapiz tim", "items": ["Kreiramo fakultet, katedre i predmete u sistemu", "Uvozimo spisak studenata (CSV ili spisak iz studentske službe)", "Održimo obuku za nastavnike i asistente — 1 sat, uživo ili online", "Direktna podrška tokom celog pilota — bez tiket sistema", "Na kraju: izveštaj o korišćenju za upravu fakulteta"] },
-    "youDo": { "title": "Šta radi fakultet", "items": ["Odredi kontakt osobu (prodekan za nastavu ili šef katedre)", "Dostavi spisak predmeta i studenata za pilot", "Nastavnici koriste sistem u redovnoj nastavi", "To je sve — nema instalacije, servera ni IT posla"] },
+    "weDo": {
+      "title": "Šta radi Tapiz tim",
+      "items": [
+        "Kreiramo fakultet, katedre i predmete u sistemu",
+        "Uvozimo spisak studenata (CSV ili spisak iz studentske službe)",
+        "Održimo obuku za nastavnike i asistente — 1 sat, uživo ili online",
+        "Direktna podrška tokom celog pilota — bez tiket sistema",
+        "Na kraju: izveštaj o korišćenju za upravu fakulteta"
+      ]
+    },
+    "youDo": {
+      "title": "Šta radi fakultet",
+      "items": [
+        "Odredi kontakt osobu (prodekan za nastavu ili šef katedre)",
+        "Dostavi spisak predmeta i studenata za pilot",
+        "Nastavnici koriste sistem u redovnoj nastavi",
+        "To je sve — nema instalacije, servera ni IT posla"
+      ]
+    },
     "successTitle": "Kako merimo uspeh pilota",
     "successIntro": "Na početku zajedno dogovorimo tri merila, na primer:",
     "successMetrics": [
-      { "label": "Vreme", "value": "koliko minuta nedeljno asistent troši na evidenciju prisustva i bodova — pre i posle." },
-      { "label": "Usvajanje", "value": "procenat studenata koji aktivno koriste aplikaciju ili web do kraja semestra." },
-      { "label": "Zadovoljstvo", "value": "kratka anketa nastavnika i studenata na kraju semestra, kroz Tapiz Forms." }
+      {
+        "label": "Vreme",
+        "value": "koliko minuta nedeljno asistent troši na evidenciju prisustva i bodova — pre i posle."
+      },
+      {
+        "label": "Usvajanje",
+        "value": "procenat studenata koji aktivno koriste aplikaciju ili web do kraja semestra."
+      },
+      {
+        "label": "Zadovoljstvo",
+        "value": "kratka anketa nastavnika i studenata na kraju semestra, kroz Tapiz Forms."
+      }
     ],
     "successFootnote": "Ako merila ne pokažu jasnu vrednost — rastajemo se bez ijednog potpisanog evra, a podatke izvozite i zadržavate.",
     "afterTitle": "Šta posle pilota",
-    "afterBody": "Fakulteti koji nastave posle pilota prelaze na Pro plan — od 490 EUR godišnje po fakultetu — sa cenom zaključanom na dan potpisivanja pilota, pa nema poskupljenja između pilota i ugovora. Svi podaci uneti tokom pilota ostaju: nema ponovnog unosa, semestar se nastavlja bez prekida. Za univerzitete sa više fakulteta pripremamo Campus ponudu po dogovoru.",
-    "cta": { "title": "Rezervišite termin početka.", "description": "Od potvrde do prvog aktivnog predmeta prolazi jedan radni dan.", "buttonLabel": "Javite nam se", "href": "mailto:admin@example.com" }
+    "afterBody": "Fakulteti koji nastave posle pilota prelaze na Pro plan — od 490 EUR godišnje po fakultetu — sa cenom zaključanom na dan potpisivanja pilota, pa nema poskupljenja između pilota i ugovora. Svi podaci uneti tokom pilota ostaju: nema ponovnog unosa, semestar se nastavlja bez prekida. Za univerzitete sa više fakulteta pripremamo Campus ponudu po dogovoru."
   },
   "pricing": {
     "pill": "Planovi koji skaliraju sa institucijom",
     "title": "Počnite besplatno. Platite tek kad vidite vrednost.",
     "description": "Počnite sa jednim predmetom, proširite na katedru, pa uvedite Tapiz kao centralni sistem za ceo fakultet — bez promene radnog toka i bez skrivenih troškova.",
     "plans": {
-      "starter": { "name": "Starter", "price": "Besplatno", "period": "zauvek — bez kartice, bez isteka", "description": "Sve što je potrebno za jedan predmet ili pilotiranje sistema.", "features": ["Do 2 predmeta", "QR evidencija prisustva", "Bodovne tabele", "PDF izvoz", "2FA zaštita"] },
-      "pro": { "name": "Pro", "badge": "Najpopularniji", "price": "od 490 EUR", "period": "godišnje, po fakultetu", "description": "Kompletan radni prostor za sve asistente i nastavnike jednog fakulteta.", "features": ["Do 10 predmeta", "Nastavne objave i materijali", "Upravljanje studentima i grupama", "Kvizovi i provera znanja", "Praktične aktivnosti", "Obaveštenja", "PDF izvoz", "Univerzitetski imejl u Tapiz-u (Mail)", "Prioritetna podrška"] },
-      "campus": { "name": "Campus", "price": "Po dogovoru", "period": "za fakultete i univerzitete sa centralizovanim upravljanjem", "description": "Sve iz Pro plana, plus institucionalni nivo.", "features": ["Sve iz Pro plana", "Kompletna analitika i napredni izveštaji", "Poređenje sesija i predmeta", "Tapiz Forms kroz departmane i timove", "Tapiz Docs radni prostor za institucionalne materijale", "CSV izvoz i izveštaji o izostancima"] }
+      "starter": {
+        "name": "Starter",
+        "price": "Besplatno",
+        "period": "zauvek — bez kartice, bez isteka",
+        "description": "Sve što je potrebno za jedan predmet ili pilotiranje sistema.",
+        "features": [
+          "Do 2 predmeta",
+          "QR evidencija prisustva",
+          "Bodovne tabele",
+          "PDF izvoz",
+          "2FA zaštita"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "badge": "Najpopularniji",
+        "price": "od 490 EUR",
+        "period": "godišnje, po fakultetu",
+        "description": "Kompletan radni prostor za sve asistente i nastavnike jednog fakulteta.",
+        "features": [
+          "Do 10 predmeta",
+          "Nastavne objave i materijali",
+          "Upravljanje studentima i grupama",
+          "Kvizovi i provera znanja",
+          "Praktične aktivnosti",
+          "Obaveštenja",
+          "PDF izvoz",
+          "Univerzitetski imejl u Tapiz-u (Mail)",
+          "Prioritetna podrška"
+        ]
+      },
+      "campus": {
+        "name": "Campus",
+        "price": "Po dogovoru",
+        "period": "za fakultete i univerzitete sa centralizovanim upravljanjem",
+        "description": "Sve iz Pro plana, plus institucionalni nivo.",
+        "features": [
+          "Sve iz Pro plana",
+          "Kompletna analitika i napredni izveštaji",
+          "Poređenje sesija i predmeta",
+          "Tapiz Forms kroz departmane i timove",
+          "Tapiz Docs radni prostor za institucionalne materijale",
+          "CSV izvoz i izveštaji o izostancima"
+        ]
+      }
     },
     "footer": "Svi planovi uključuju SSL enkripciju, automatske backup-ove i prioritetne bezbednosne nadogradnje. Svaki fakultet dobija sopstvenu kvotu prostora za fajlove (Campus: prilagođena kvota po dogovoru).",
     "contextTitle": "Da stavimo cenu u kontekst",
     "contextStats": [
-      { "value": "< 1 EUR", "label": "po studentu godišnje na fakultetu od 500+ studenata (Pro)" },
-      { "value": "~41 EUR", "label": "mesečno — manje od jedne službene licence za Office po timu" },
-      { "value": "2–4×", "label": "jeftinije od realnog godišnjeg troška samostalnog Moodle hostovanja*" }
+      {
+        "value": "< 1 EUR",
+        "label": "po studentu godišnje na fakultetu od 500+ studenata (Pro)"
+      },
+      {
+        "value": "~41 EUR",
+        "label": "mesečno — manje od jedne službene licence za Office po timu"
+      },
+      {
+        "value": "2–4×",
+        "label": "jeftinije od realnog godišnjeg troška samostalnog Moodle hostovanja*"
+      }
     ],
     "contextFootnote": "* Vidi sekciju „Stvarni troškovi” — Moodle server i IT održavanje realno košta 1.200–2.400 EUR godišnje.",
     "procurementTitle": "Kako izgleda nabavka",
     "procurementIntro": "Znamo kako funkcionišu fakultetske nabavke — zato je proces napravljen za institucije, ne za kreditne kartice:",
     "procurementSteps": [
-      { "title": "Upit", "body": "Javite nam broj predmeta i studenata; vraćamo zvaničnu ponudu u roku od 2 radna dana." },
-      { "title": "Predračun / profaktura", "body": "Sa svim elementima potrebnim vašoj službi računovodstva." },
-      { "title": "Aktivacija", "body": "Po evidentiranoj uplati aktiviramo licencu; predmeti i studenti se uvoze isti dan." }
+      {
+        "title": "Upit",
+        "body": "Javite nam broj predmeta i studenata; vraćamo zvaničnu ponudu u roku od 2 radna dana."
+      },
+      {
+        "title": "Predračun / profaktura",
+        "body": "Sa svim elementima potrebnim vašoj službi računovodstva."
+      },
+      {
+        "title": "Aktivacija",
+        "body": "Po evidentiranoj uplati aktiviramo licencu; predmeti i studenti se uvoze isti dan."
+      }
     ],
-    "procurementFootnote": "Plaćanje jednom godišnje, unapred. Nema automatskog produženja bez vaše potvrde — pre isteka licence dobijate obaveštenje i novu ponudu.",
-    "cta": { "title": "Zatražite ponudu za svoj fakultet.", "description": "Ili počnite odmah besplatno — Starter plan ne traži ni karticu ni ugovor.", "buttonLabel": "Zatražite ponudu", "href": "mailto:admin@example.com" }
+    "procurementFootnote": "Plaćanje jednom godišnje, unapred. Nema automatskog produženja bez vaše potvrde — pre isteka licence dobijate obaveštenje i novu ponudu."
   },
   "security": {
     "pill": "Tehnički FAQ",
@@ -247,33 +533,65 @@
       {
         "title": "Podaci i infrastruktura",
         "items": [
-          { "question": "Gde se fizički nalaze naši podaci?", "answer": "Na infrastrukturi vodećih cloud provajdera (Vercel za aplikacije, Aiven za baze podataka, Cloudflare R2 za fajlove), u data-centrima u Evropskoj uniji. Podaci ne napuštaju EU region." },
-          { "question": "Da li su podaci enkriptovani?", "answer": "Da — sav saobraćaj ide isključivo preko HTTPS/TLS enkripcije u tranzitu, a baze i skladište fajlova su enkriptovani i u mirovanju na nivou provajdera." },
-          { "question": "Kako se rade backup-ovi?", "answer": "Automatski, na nivou upravljane baze podataka, sa mogućnošću oporavka u vremenskoj tački (point-in-time recovery). Fakultet ne mora ništa da podešava niti nadgleda." },
-          { "question": "Kolika je dostupnost sistema i kako da je proverimo?", "answer": "Ciljna dostupnost je 99,9%, a stvarna dostupnost svake komponente je javno vidljiva u realnom vremenu na status.tapiz.site. Ne tražimo da nam verujete na reč — proverite bilo kad." },
-          { "question": "Kako pratite greške i performanse?", "answer": "Interni sistem za praćenje grešaka, performansi i uzbunjivanje (Tapiz Sentinel) nadgleda produkciju 24/7 — incidenti se najčešće detektuju i rešavaju pre nego što ih korisnici prijave." }
+          {
+            "question": "Gde se fizički nalaze naši podaci?",
+            "answer": "Na infrastrukturi vodećih cloud provajdera (Vercel za aplikacije, Aiven za baze podataka, Cloudflare R2 za fajlove), u data-centrima u Evropskoj uniji. Podaci ne napuštaju EU region."
+          },
+          {
+            "question": "Da li su podaci enkriptovani?",
+            "answer": "Da — sav saobraćaj ide isključivo preko HTTPS/TLS enkripcije u tranzitu, a baze i skladište fajlova su enkriptovani i u mirovanju na nivou provajdera."
+          },
+          {
+            "question": "Kako se rade backup-ovi?",
+            "answer": "Automatski, na nivou upravljane baze podataka, sa mogućnošću oporavka u vremenskoj tački (point-in-time recovery). Fakultet ne mora ništa da podešava niti nadgleda."
+          },
+          {
+            "question": "Kolika je dostupnost sistema i kako da je proverimo?",
+            "answer": "Ciljna dostupnost je 99,9%, a stvarna dostupnost svake komponente je javno vidljiva u realnom vremenu na status.tapiz.site. Ne tražimo da nam verujete na reč — proverite bilo kad."
+          },
+          {
+            "question": "Kako pratite greške i performanse?",
+            "answer": "Interni sistem za praćenje grešaka, performansi i uzbunjivanje (Tapiz Sentinel) nadgleda produkciju 24/7 — incidenti se najčešće detektuju i rešavaju pre nego što ih korisnici prijave."
+          }
         ]
       },
       {
         "title": "Pristup i autentifikacija",
         "items": [
-          { "question": "Kako je rešena prijava korisnika?", "answer": "Centralizovan single sign-on — jedan nalog za sve Tapiz proizvode — preko industrijskog standarda OAuth 2.0 sa PKCE. Lozinke se čuvaju isključivo heširane; dvofaktorska autentifikacija (TOTP 2FA) je dostupna svakom nalogu." },
-          { "question": "Ko sve ima pristup podacima našeg fakulteta?", "answer": "Pristup je striktno odvojen po ulogama (student, asistent, menadžer fakulteta, administrator) i po instituciji — nastavnik jednog fakulteta ne može videti podatke drugog. Sve administrativne radnje se beleže u revizioni dnevnik dostupan menadžmentu fakulteta." },
-          { "question": "Da li Tapiz osoblje može da čita naše podatke?", "answer": "Operativni pristup produkciji ograničen je na minimum potreban za održavanje i podršku i ne koristi se za uvid u nastavne sadržaje ili ocene, osim na izričit zahtev fakulteta pri rešavanju problema." }
+          {
+            "question": "Kako je rešena prijava korisnika?",
+            "answer": "Centralizovan single sign-on — jedan nalog za sve Tapiz proizvode — preko industrijskog standarda OAuth 2.0 sa PKCE. Lozinke se čuvaju isključivo heširane; dvofaktorska autentifikacija (TOTP 2FA) je dostupna svakom nalogu."
+          },
+          {
+            "question": "Ko sve ima pristup podacima našeg fakulteta?",
+            "answer": "Pristup je striktno odvojen po ulogama (student, asistent, menadžer fakulteta, administrator) i po instituciji — nastavnik jednog fakulteta ne može videti podatke drugog. Sve administrativne radnje se beleže u revizioni dnevnik dostupan menadžmentu fakulteta."
+          },
+          {
+            "question": "Da li Tapiz osoblje može da čita naše podatke?",
+            "answer": "Operativni pristup produkciji ograničen je na minimum potreban za održavanje i podršku i ne koristi se za uvid u nastavne sadržaje ili ocene, osim na izričit zahtev fakulteta pri rešavanju problema."
+          }
         ]
       },
       {
         "title": "Usklađenost i vlasništvo nad podacima",
         "items": [
-          { "question": "Da li je sistem usklađen sa GDPR-om?", "answer": "Da — podaci se obrađuju u EU, po principu minimizacije, a fakultet ostaje rukovalac podataka dok je Tapiz obrađivač. Ugovor o obradi podataka (DPA) potpisujemo uz komercijalni ugovor." },
-          { "question": "Čiji su podaci — i šta se dešava ako raskinemo saradnju?", "answer": "Podaci su uvek vlasništvo fakulteta. U svakom trenutku, i posebno pri raskidu, možete izvesti kompletne evidencije u standardnim formatima (CSV/PDF). Po raskidu i potvrdi izvoza, podaci se trajno brišu iz produkcije u dogovorenom roku." },
-          { "question": "Da li smo zaključani za Tapiz (vendor lock-in)?", "answer": "Ne. Izvoz podataka je standardna funkcija, ne posebna usluga. Arhitektura ekosistema je i namerno labavo spregnuta: prateći alati zavise od centralnog sistema samo pri prijavi — pad jedne komponente ne obara ostale." }
+          {
+            "question": "Da li je sistem usklađen sa GDPR-om?",
+            "answer": "Da — podaci se obrađuju u EU, po principu minimizacije, a fakultet ostaje rukovalac podataka dok je Tapiz obrađivač. Ugovor o obradi podataka (DPA) potpisujemo uz komercijalni ugovor."
+          },
+          {
+            "question": "Čiji su podaci — i šta se dešava ako raskinemo saradnju?",
+            "answer": "Podaci su uvek vlasništvo fakulteta. U svakom trenutku, i posebno pri raskidu, možete izvesti kompletne evidencije u standardnim formatima (CSV/PDF). Po raskidu i potvrdi izvoza, podaci se trajno brišu iz produkcije u dogovorenom roku."
+          },
+          {
+            "question": "Da li smo zaključani za Tapiz (vendor lock-in)?",
+            "answer": "Ne. Izvoz podataka je standardna funkcija, ne posebna usluga. Arhitektura ekosistema je i namerno labavo spregnuta: prateći alati zavise od centralnog sistema samo pri prijavi — pad jedne komponente ne obara ostale."
+          }
         ]
       }
     ],
     "itTitle": "Šta vaša IT služba treba da uradi",
-    "itBody": "Ništa. Nema servera za nabavku, nema instalacije, nema portova za otvaranje, nema agenta na računarima. Tapiz radi u pregledaču i kroz Android aplikacije preko standardnog HTTPS-a. Jedina „integracija” je dostavljanje spiska studenata pri uvođenju — a i to radimo mi.",
-    "cta": { "title": "Imate pitanje koje nije ovde?", "description": "Rado organizujemo tehnički poziv sa vašom IT službom — inženjer sa inženjerima, bez prodajne priče.", "buttonLabel": "Zakažite tehnički poziv", "href": "mailto:admin@example.com" }
+    "itBody": "Ništa. Nema servera za nabavku, nema instalacije, nema portova za otvaranje, nema agenta na računarima. Tapiz radi u pregledaču i kroz Android aplikacije preko standardnog HTTPS-a. Jedina „integracija” je dostavljanje spiska studenata pri uvođenju — a i to radimo mi."
   },
   "onboarding": {
     "pill": "Od odluke do nastave: 2 nedelje",
@@ -281,18 +599,53 @@
     "description": "Najveći strah kod uvođenja novog sistema nije cena — nego migracija. Zato je ceo proces sveden na jedan spisak studenata i jedan sat obuke. Sve ostalo radimo mi.",
     "timelineTitle": "Vremenski plan",
     "timeline": [
-      { "when": "Dan 1 — isti dan po potvrdi", "what": "Kreiranje fakulteta i naloga", "body": "Otvaramo vaš fakultet u sistemu, kreiramo katedre i predmete po vašem rasporedu. Menadžer fakulteta dobija administratorski nalog sa 2FA zaštitom." },
-      { "when": "Dan 2–3", "what": "Uvoz studenata i nastavnika", "body": "Dostavite spisak studenata iz studentske službe u formatu koji već imate. Mi uvozimo studente po godinama i grupama i kreiramo naloge za nastavnike i asistente." },
-      { "when": "Nedelja 1", "what": "Obuka nastavnog osoblja — 1 sat", "body": "Jedan termin, uživo ili online, za sve asistente i nastavnike: kreiranje objave, kačenje materijala, QR prisustvo na času, unos bodova." },
-      { "when": "Nedelja 2", "what": "Prvi predmeti uživo", "body": "Nastava kreće kroz Tapiz: studenti se prijavljuju, skeniraju QR prisustvo na prvom času, dobijaju materijale i obaveštenja na telefon." },
-      { "when": "Kraj 1. meseca", "what": "Pregled i doterivanje", "body": "Kratak poziv sa kontakt osobom: šta radi odlično, šta da doteramo. Od tada — redovan rad uz prioritetnu podršku." }
+      {
+        "when": "Dan 1 — isti dan po potvrdi",
+        "what": "Kreiranje fakulteta i naloga",
+        "body": "Otvaramo vaš fakultet u sistemu, kreiramo katedre i predmete po vašem rasporedu. Menadžer fakulteta dobija administratorski nalog sa 2FA zaštitom."
+      },
+      {
+        "when": "Dan 2–3",
+        "what": "Uvoz studenata i nastavnika",
+        "body": "Dostavite spisak studenata iz studentske službe u formatu koji već imate. Mi uvozimo studente po godinama i grupama i kreiramo naloge za nastavnike i asistente."
+      },
+      {
+        "when": "Nedelja 1",
+        "what": "Obuka nastavnog osoblja — 1 sat",
+        "body": "Jedan termin, uživo ili online, za sve asistente i nastavnike: kreiranje objave, kačenje materijala, QR prisustvo na času, unos bodova."
+      },
+      {
+        "when": "Nedelja 2",
+        "what": "Prvi predmeti uživo",
+        "body": "Nastava kreće kroz Tapiz: studenti se prijavljuju, skeniraju QR prisustvo na prvom času, dobijaju materijale i obaveštenja na telefon."
+      },
+      {
+        "when": "Kraj 1. meseca",
+        "what": "Pregled i doterivanje",
+        "body": "Kratak poziv sa kontakt osobom: šta radi odlično, šta da doteramo. Od tada — redovan rad uz prioritetnu podršku."
+      }
     ],
     "needTitle": "Šta nam treba od vas — kompletna lista",
-    "needBefore": { "title": "Pre početka (jednokratno)", "items": ["Kontakt osoba fakulteta (ime i imejl)", "Spisak predmeta sa nastavnicima i asistentima", "Spisak studenata po godinama", "Termin za obuku od 1 sat"] },
-    "needNot": { "title": "Šta vam sigurno ne treba", "items": ["Server, hosting ili IT projekat", "Instalacija bilo čega na fakultetske računare", "Angažovanje spoljnih konsultanata", "Promena postojećeg načina ocenjivanja — Tapiz se prilagođava vašim bodovnim šemama, ne obrnuto"] },
+    "needBefore": {
+      "title": "Pre početka (jednokratno)",
+      "items": [
+        "Kontakt osoba fakulteta (ime i imejl)",
+        "Spisak predmeta sa nastavnicima i asistentima",
+        "Spisak studenata po godinama",
+        "Termin za obuku od 1 sat"
+      ]
+    },
+    "needNot": {
+      "title": "Šta vam sigurno ne treba",
+      "items": [
+        "Server, hosting ili IT projekat",
+        "Instalacija bilo čega na fakultetske računare",
+        "Angažovanje spoljnih konsultanata",
+        "Promena postojećeg načina ocenjivanja — Tapiz se prilagođava vašim bodovnim šemama, ne obrnuto"
+      ]
+    },
     "midSemesterTitle": "Uvođenje usred semestra?",
-    "midSemesterBody": "Može. Prisustvo i bodovi se unose od dana uvođenja, a postojeća evidencija se uvozi kroz bodovne tabele — semestar ne mora da se „resetuje”. Ipak, najprirodniji trenutak za start je početak semestra ili oktobarski upis.",
-    "cta": { "title": "Rezervišite termin uvođenja.", "description": "Kapacitet za uvođenja je ograničen po semestru — fakulteti se uvode redom prijave.", "buttonLabel": "Javite nam se", "href": "mailto:admin@example.com" }
+    "midSemesterBody": "Može. Prisustvo i bodovi se unose od dana uvođenja, a postojeća evidencija se uvozi kroz bodovne tabele — semestar ne mora da se „resetuje”. Ipak, najprirodniji trenutak za start je početak semestra ili oktobarski upis."
   },
   "ecosystem": {
     "pill": "Raste sa vama",
@@ -300,22 +653,48 @@
     "description": "Tapiz LMS je centar, ali isti nalog otvara ceo skup alata za nastavu i saradnju — bez novih registracija, lozinki i ugovora. Svaki alat radi i samostalno: ovo nije paket koji morate celi da koristite, nego platforma koju otključavate svojim tempom.",
     "toolsTitle": "Alati koje vaš fakultet dobija istim nalogom",
     "tools": [
-      { "name": "Tapiz LMS — centar", "body": "Predmeti, QR prisustvo, bodovne tabele, materijali, kvizovi, konsultacije, obaveštenja, analitika. Web i native Android aplikacije za studente i administraciju. Ovde žive nalozi, uloge i licence za sve ostalo." },
-      { "name": "Tapiz Boards — organizacija timova", "body": "Kanban table za studentske projekte, katedre i naučne timove — zadaci, rokovi, saradnja. Idealno za praćenje seminarskih i završnih radova." },
-      { "name": "Tapiz Whiteboard — tabla za nastavu", "body": "Digitalna bela tabla za predavanja, konsultacije i rad na daljinu — crtanje i objašnjavanje u realnom vremenu, bez instalacije, u pregledaču." },
-      { "name": "Tapiz Mail — univerzitetski imejl", "body": "Univerzitetsko sanduče integrisano u Tapiz (Pro plan) — službena prepiska na istom mestu gde su i predmeti, umesto po privatnim adresama." },
-      { "name": "Tapiz Forms i Docs — institucionalni rad", "body": "Ankete i formulari kroz departmane i timove i zajednički radni prostor za institucionalne dokumente (Campus plan)." },
-      { "name": "Tapiz Cloud — transparentnost rada", "body": "Javna status stranica na kojoj svako — i vaša IT služba i studenti — u realnom vremenu vidi dostupnost svake komponente." }
+      {
+        "name": "Tapiz LMS — centar",
+        "body": "Predmeti, QR prisustvo, bodovne tabele, materijali, kvizovi, konsultacije, obaveštenja, analitika. Web i native Android aplikacije za studente i administraciju. Ovde žive nalozi, uloge i licence za sve ostalo."
+      },
+      {
+        "name": "Tapiz Boards — organizacija timova",
+        "body": "Kanban table za studentske projekte, katedre i naučne timove — zadaci, rokovi, saradnja. Idealno za praćenje seminarskih i završnih radova."
+      },
+      {
+        "name": "Tapiz Whiteboard — tabla za nastavu",
+        "body": "Digitalna bela tabla za predavanja, konsultacije i rad na daljinu — crtanje i objašnjavanje u realnom vremenu, bez instalacije, u pregledaču."
+      },
+      {
+        "name": "Tapiz Mail — univerzitetski imejl",
+        "body": "Univerzitetsko sanduče integrisano u Tapiz (Pro plan) — službena prepiska na istom mestu gde su i predmeti, umesto po privatnim adresama."
+      },
+      {
+        "name": "Tapiz Forms i Docs — institucionalni rad",
+        "body": "Ankete i formulari kroz departmane i timove i zajednički radni prostor za institucionalne dokumente (Campus plan)."
+      },
+      {
+        "name": "Tapiz Cloud — transparentnost rada",
+        "body": "Javna status stranica na kojoj svako — i vaša IT služba i studenti — u realnom vremenu vidi dostupnost svake komponente."
+      }
     ],
     "architectureTitle": "Arhitektura koja štiti fakultet, ne dobavljača",
     "architectureBody": "Ekosistem je građen po principu „centar i paoci” (hub & spokes): LMS je centar identiteta, a svaki prateći alat je samostalna aplikacija koja od centra zavisi samo u trenutku prijave — nikada tokom rada. Praktične posledice za vas:",
     "architecturePoints": [
-      { "title": "Nema domino-efekta", "body": "ako je bilo koja komponenta nedostupna, ostale nastavljaju da rade normalno." },
-      { "title": "Nema prisile", "body": "koristite samo LMS? Odlično. Dodate Boards sledeće godine? Isti nalozi, nula migracije." },
-      { "title": "Nema lock-in-a", "body": "svaki alat ima izvoz podataka; nijedan ne drži podatke drugog kao taoca." }
+      {
+        "title": "Nema domino-efekta",
+        "body": "ako je bilo koja komponenta nedostupna, ostale nastavljaju da rade normalno."
+      },
+      {
+        "title": "Nema prisile",
+        "body": "koristite samo LMS? Odlično. Dodate Boards sledeće godine? Isti nalozi, nula migracije."
+      },
+      {
+        "title": "Nema lock-in-a",
+        "body": "svaki alat ima izvoz podataka; nijedan ne drži podatke drugog kao taoca."
+      }
     ],
     "adminTitle": "Jedna pretplata, jedna administracija",
-    "adminBody": "Za upravu fakulteta ovo znači jedan ugovor, jednu godišnju fakturu, jedan spisak korisnika — umesto pet različitih alata sa pet registracija, pet politika privatnosti i pet mesta gde podaci cure. Kada student diplomira ili asistent ode, gasi se jedan nalog i pristup nestaje svuda.",
-    "cta": { "title": "Počnite od LMS-a. Ostalo je već tu.", "description": "Svaki alat iz ekosistema možete probati odmah, istim nalogom.", "buttonLabel": "tapiz.site", "href": "https://tapiz.site" }
+    "adminBody": "Za upravu fakulteta ovo znači jedan ugovor, jednu godišnju fakturu, jedan spisak korisnika — umesto pet različitih alata sa pet registracija, pet politika privatnosti i pet mesta gde podaci cure. Kada student diplomira ili asistent ode, gasi se jedan nalog i pristup nestaje svuda."
   }
 }

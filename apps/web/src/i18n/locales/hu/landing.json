@@ -13,27 +13,32 @@
     "toggleAccessibility": "Akadálymentesítési beállítások"
   },
   "hero": {
-    "badge": "Egy ökoszisztéma, nyolc termék",
-    "headlinePrefix": "Ne foltozzon össze öt különböző eszközt.",
-    "headlineHighlight": "Egyetlen platform.",
-    "headlineSuffix": "IT-részleg nélkül.",
-    "description": "A Tapiz egyetlen összekapcsolt ökoszisztémában egyesíti az oktatást, a tervezést, az együttműködést és a monitorozást — ez egy általunk üzemeltetett szolgáltatás, nem egy újabb szerver, amit a karának kell patchelnie és karbantartania. Jelentkezzen be egyszer, és minden termék készen áll, amikor Ön is — külön beállítás és szétszórt fiókok nélkül.",
+    "badge": "Egy Tapiz ökoszisztéma",
+    "headlinePrefix": "Az oktatási és együttműködési rendszer",
+    "headlineHighlight": "az Ön egész karának.",
+    "headlineSuffix": "Egyetlen bejelentkezés. Nulla IT-terhelés.",
+    "description": "A Tapiz egyetlen üzemeltetett ökoszisztémában egyesíti az oktatást, a tervezést, az együttműködést és a monitorozást — nincs olyan infrastruktúra, amit a karának kellene üzemeltetnie vagy karbantartania. Egy fiók, egy bejelentkezés, minden termék készen áll az első naptól.",
+    "ctaIntegration": "Intézményeknek",
     "goToDashboard": "Ugrás az irányítópultra",
     "createAccount": "Fiók létrehozása",
     "haveAccount": "Bejelentkezés",
     "ctaPlayStore": "Szerezd meg a Google Play-en",
-    "tiles": [
+    "cards": [
       {
-        "title": "Egyetlen platform",
-        "body": "Nyolc célra szabott termék, közös fiókkal, csomaggal és bejelentkezéssel — a csapata a munkára fordítja az idejét, nem az eszközök beállítására."
+        "stat": "7",
+        "statLabel": "összekapcsolt termék",
+        "title": "Együttműködésre tervezve",
+        "body": "LMS, táblák, rajztábla, felügyelet és több — tervezésnél összekapcsolva, nem utólag hozzátoldva.",
+        "points": ["LMS, Boards, Whiteboard, Cloud", "Közös design rendszer minden terméken", "Egységes adatmodell, duplikáció nélkül", "Az új termékek natívan illeszkednek az ökoszisztémába"],
+        "ctaLabel": "Ökoszisztéma felfedezése"
       },
       {
-        "title": "Megosztott jogosultságok",
-        "body": "Csomagja és jogosultságai az egész ökoszisztémában elkísérik. Egyszeri frissítés után minden termék azonnal elérhetővé válik, minden eszközén."
-      },
-      {
-        "title": "Beépített biztonság",
-        "body": "Kétfaktoros hitelesítés, titkosított munkamenetek és teljes auditnaplók védik az összes terméket — egyetlen biztonsági szabvány, bárhol is dolgozik."
+        "stat": "1",
+        "statLabel": "bejelentkezés mindegyikhez",
+        "title": "Egy identitás, minden termék",
+        "body": "Jelentkezzen be egyszer. Csomagja és hozzáférése követi Önt az egész ökoszisztémában.",
+        "points": ["Egyszeri bejelentkezés minden termékhez", "Egy előfizetés, termékenkénti számlázás nélkül", "Egyetemi, kari vagy egyéni fiókok", "A hozzáférés minden eszközön megmarad"],
+        "ctaLabel": "Csomagok megtekintése"
       }
     ]
   },

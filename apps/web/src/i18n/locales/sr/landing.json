@@ -13,27 +13,32 @@
     "toggleAccessibility": "Opcije pristupačnosti"
   },
   "hero": {
-    "badge": "Jedan ekosistem, osam proizvoda",
-    "headlinePrefix": "Umorni od pet različitih alata?",
-    "headlineHighlight": "Jedna platforma.",
-    "headlineSuffix": "Bez potrebe za IT sektorom.",
-    "description": "Tapiz objedinjuje nastavu, planiranje, saradnju i monitoring u jedan povezan ekosistem koji mi održavamo — ne još jedan server za vaš fakultet. Prijavite se jednom i svaki proizvod je spreman, bez posebnog podešavanja.",
+    "badge": "Jedan Tapiz ekosistem",
+    "headlinePrefix": "Platforma za nastavu i saradnju za",
+    "headlineHighlight": "ceo vaš fakultet.",
+    "headlineSuffix": "Jedna prijava. Bez IT opterećenja.",
+    "description": "Tapiz objedinjuje nastavu, planiranje, saradnju i monitoring u jedan upravljan ekosistem — bez infrastrukture koju vaš fakultet treba da održava. Jedan nalog, jedna prijava, svaki proizvod spreman od prvog dana.",
+    "ctaIntegration": "Za institucije",
     "goToDashboard": "Idi na kontrolnu tablu",
     "createAccount": "Kreirajte nalog",
     "haveAccount": "Imam nalog",
     "ctaPlayStore": "Preuzmi sa Google Play-a",
-    "tiles": [
+    "cards": [
       {
-        "title": "Jedna platforma",
-        "body": "Osam namenski razvijenih proizvoda koji dele jedan nalog, jedan plan i jednu prijavu — vaš tim vreme troši na rad, a ne na podešavanje alata."
+        "stat": "7",
+        "statLabel": "povezanih proizvoda",
+        "title": "Osmišljeni da rade zajedno",
+        "body": "LMS, table, tabla, monitoring i još — povezani po dizajnu, ne naknadno spojeni.",
+        "points": ["LMS, Boards, Whiteboard, Cloud", "Zajednički dizajn sistem za sve proizvode", "Jedinstven model podataka, bez dupliranja", "Novi proizvodi se prirodno uklapaju u ekosistem"],
+        "ctaLabel": "Pogledaj ekosistem"
       },
       {
-        "title": "Deljena prava pristupa",
-        "body": "Vaš plan i dozvole prate vas kroz ceo ekosistem. Nadogradite jednom i svaki proizvod se otključava odmah, na svakom uređaju koji koristite."
-      },
-      {
-        "title": "Ugrađena bezbednost",
-        "body": "Dvofaktorska autentifikacija, šifrovane sesije i potpuni revizijski zapisi štite svaki proizvod — jedan bezbednosni standard, gde god da radite."
+        "stat": "1",
+        "statLabel": "prijava za sve njih",
+        "title": "Jedan identitet, svaki proizvod",
+        "body": "Prijavite se jednom. Vaš plan i pristup prate vas kroz ceo ekosistem.",
+        "points": ["Jedinstvena prijava za sve proizvode", "Jedna pretplata, bez odvojenog naplaćivanja po proizvodu", "Nalozi za univerzitet, fakultet ili pojedinca", "Pristup ostaje aktivan na svim uređajima"],
+        "ctaLabel": "Vidi planove"
       }
     ]
   },

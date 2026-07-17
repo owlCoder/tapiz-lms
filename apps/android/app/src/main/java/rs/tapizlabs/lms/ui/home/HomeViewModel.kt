@@ -18,6 +18,7 @@ import rs.tapizlabs.lms.core.Outcome
 import rs.tapizlabs.lms.data.model.MyAttendanceResponse
 import rs.tapizlabs.lms.data.model.Subject
 import rs.tapizlabs.lms.data.repository.StudentRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 /**
@@ -161,7 +162,7 @@ class HomeViewModel @Inject constructor(
                         // Subjects loaded; a partial attendance failure is a soft notice
                         // over the populated dashboard, not a blocking error.
                         error = null,
-                        notice = if (failures > 0) "Neki podaci o prisustvu trenutno nisu dostupni." else null,
+                        notice = if (failures > 0) CurrentStrings.value.attendancePartiallyUnavailableError else null,
                     )
                 }
             }

@@ -7,8 +7,7 @@
     "operational": "Opérationnel",
     "allOk": "Tous les systèmes sont opérationnels",
     "issues": "Problèmes détectés",
-    "unavailable": "Serveur indisponible",
-    "adminPanel": "Panel admin"
+    "unavailable": "Serveur indisponible"
   },
   "greetings": {
     "morning": "Bonjour",

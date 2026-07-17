@@ -64,6 +64,7 @@ internal fun applyEn2(s: Strings) {
         assistantScanScannedCountFormat = { n -> "Recorded: $n" }
         assistantScanEmptyHint = "Point the camera at a student's \"My QR\" code — attendance is recorded instantly."
         attendancePartiallyUnavailableError = "Some attendance data is currently unavailable."
+        materialsPartiallyUnavailableError = "Some materials are currently unavailable."
         scoresEmptyTitle = "No scores yet"
         scoresEmptySubtitle = "Scores will appear once an assistant enters them."
         scoresTitle = "My scores"

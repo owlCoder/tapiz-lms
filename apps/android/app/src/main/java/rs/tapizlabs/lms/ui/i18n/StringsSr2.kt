@@ -64,6 +64,7 @@ internal fun applySr2(s: Strings) {
         assistantScanScannedCountFormat = { n -> "Evidentirano: $n" }
         assistantScanEmptyHint = "Uperi kameru na \"Moj QR\" kod studenta — prisustvo se beleži odmah."
         attendancePartiallyUnavailableError = "Neki podaci o prisustvu trenutno nisu dostupni."
+        materialsPartiallyUnavailableError = "Neki materijali trenutno nisu dostupni."
         scoresEmptyTitle = "Još nema bodova"
         scoresEmptySubtitle = "Poeni će se pojaviti čim ih asistent unese."
         scoresTitle = "Moji poeni"

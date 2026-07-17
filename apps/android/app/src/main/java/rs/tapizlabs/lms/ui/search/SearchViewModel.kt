@@ -120,7 +120,7 @@ class SearchViewModel @Inject constructor(
         _state.update {
             it.copy(
                 loading = false,
-                error = if (hasPartialFailure) "Neki materijali trenutno nisu dostupni." else null,
+                error = if (hasPartialFailure) CurrentStrings.value.materialsPartiallyUnavailableError else null,
                 subjects = matchedSubjects,
                 materials = materialHits,
             )

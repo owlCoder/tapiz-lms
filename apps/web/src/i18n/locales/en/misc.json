@@ -155,7 +155,18 @@
     "redirect": "Don't worry, you will be automatically redirected once the upgrade is complete.",
     "estimatedTime": "Estimated remaining time",
     "min": "min",
-    "sec": "sec"
+    "sec": "sec",
+    "gameIntro": "Nothing to do but wait? Dodge some comets in the meantime."
+  },
+  "offline": {
+    "title": "No connection",
+    "description": "You appear to be offline. Tapiz will reconnect automatically as soon as your connection is back.",
+    "game": {
+      "start": "Play while you wait",
+      "retry": "Try again",
+      "over": "Score: {{score}}",
+      "hint": "Move to dodge comets — grab purple stars for +5"
+    }
   },
   "todos": {
     "title": "My to-dos",
@@ -211,40 +222,6 @@
     "tag": "Update_available",
     "home": "Home",
     "reload": "Reload page"
-  },
-  "adminDrawer": {
-    "header": "Administration",
-    "title": "System status and maintenance",
-    "serverUnavailable": "Server unavailable",
-    "allSystemsOk": "All systems operational",
-    "issuesPresent": "Issues present",
-    "retry": "Retry",
-    "database": "Database",
-    "uptime": "Uptime",
-    "heap": "HEAP",
-    "cpu": "CPU",
-    "api": "API",
-    "infrastructure": "Infrastructure",
-    "operational": "Operational",
-    "freeMemory": "free",
-    "latency": "latency",
-    "maintenanceActiveTag": "// Maintenance active",
-    "maintenanceInactiveTag": "System · maintenance",
-    "maintenanceActiveDesc": "All students and other users see the maintenance notice.",
-    "maintenanceInactiveDescPre": "When you start the mode, users will be redirected to the",
-    "maintenanceInactiveDescPage": "\"System under maintenance\"",
-    "remaining": "Remaining",
-    "stopMaintenance": "Stop maintenance mode",
-    "confirmDuration": "Confirm starting for a duration of",
-    "confirmMinutes": "{{count}} minutes",
-    "confirmLogoutWarning": "All students will be logged out.",
-    "confirm": "Confirm",
-    "cancel": "Cancel",
-    "durationLabel": "Duration (minutes)",
-    "durationValue": "{{count}} MIN",
-    "durationMin": "1 MIN",
-    "durationMax": "60 MIN",
-    "startMaintenance": "Start maintenance mode"
   },
   "publicMaterial": {
     "loading": "Loading...",

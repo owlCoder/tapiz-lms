@@ -2,7 +2,6 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionHeader } from "../../../landing/components/primitives/SectionHeader";
 import { StatGrid } from "../primitives/StatGrid";
 import { IntegrationTable } from "../primitives/IntegrationTable";
-import { IntegrationCta } from "../primitives/IntegrationCta";
 import { AdoptionCurveChart } from "../charts";
 
 type Stat = { value: string; label: string };
@@ -63,13 +62,6 @@ export function ProjectionsSection() {
       <div className="lp-integration-card is-muted">
         <p>{t("projections.disclaimer")}</p>
       </div>
-
-      <IntegrationCta
-        title={t("projections.cta.title")}
-        description={t("projections.cta.description")}
-        buttonLabel={t("projections.cta.buttonLabel")}
-        href={t("projections.cta.href")}
-      />
     </article>
   );
 }

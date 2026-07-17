@@ -155,7 +155,18 @@
     "redirect": "Bez brige, bićete automatski preusmereni čim nadogradnja bude gotova.",
     "estimatedTime": "Procenjeno preostalo vreme",
     "min": "min",
-    "sec": "sek"
+    "sec": "sek",
+    "gameIntro": "Nemate šta drugo da radite dok čekate? Izbegavajte komete u međuvremenu."
+  },
+  "offline": {
+    "title": "Nema veze",
+    "description": "Izgleda da nemate internet vezu. Tapiz će se automatski ponovo povezati čim veza bude uspostavljena.",
+    "game": {
+      "start": "Igrajte dok čekate",
+      "retry": "Pokušaj ponovo",
+      "over": "Rezultat: {{score}}",
+      "hint": "Pomerajte se i izbegavajte komete — hvatajte ljubičaste zvezde za +5"
+    }
   },
   "todos": {
     "title": "Moje obaveze",
@@ -211,40 +222,6 @@
     "tag": "Update_available",
     "home": "Početna",
     "reload": "Osveži stranicu"
-  },
-  "adminDrawer": {
-    "header": "Administracija",
-    "title": "Status sistema i održavanje",
-    "serverUnavailable": "Server nije dostupan",
-    "allSystemsOk": "Svi sistemi rade ispravno",
-    "issuesPresent": "Prisutni problemi",
-    "retry": "Ponovi",
-    "database": "Baza",
-    "uptime": "Uptime",
-    "heap": "HEAP",
-    "cpu": "CPU",
-    "api": "API",
-    "infrastructure": "Infrastruktura",
-    "operational": "Operativno",
-    "freeMemory": "slobodno",
-    "latency": "latencija",
-    "maintenanceActiveTag": "// Maintanance aktivan",
-    "maintenanceInactiveTag": "Sistem · održavanje",
-    "maintenanceActiveDesc": "Svi studenti i ostali korisnici vide obaveštenje o nadogradnji.",
-    "maintenanceInactiveDescPre": "Kada pokrenete režim, korisnici bice preusmereni na stranicu",
-    "maintenanceInactiveDescPage": "„Sistem u nadogradnji“",
-    "remaining": "Preostalo",
-    "stopMaintenance": "Zaustavite režim održavanja",
-    "confirmDuration": "Potvrdite pokretanje u trajanju od",
-    "confirmMinutes": "{{count}} minuta",
-    "confirmLogoutWarning": "Svi studenti bice odjavljeni.",
-    "confirm": "Potvrda",
-    "cancel": "Odustani",
-    "durationLabel": "Trajanje (minuta)",
-    "durationValue": "{{count}} MIN",
-    "durationMin": "1 MIN",
-    "durationMax": "60 MIN",
-    "startMaintenance": "Pokrenite režim održavanja"
   },
   "publicMaterial": {
     "loading": "Učitavanje...",

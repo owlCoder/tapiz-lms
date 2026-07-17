@@ -155,7 +155,18 @@
     "redirect": "Без бриге, бићете аутоматски преусмерени чим надоградња буде завршена.",
     "estimatedTime": "Процењено преостало време",
     "min": "мин",
-    "sec": "сек"
+    "sec": "сек",
+    "gameIntro": "Немате шта друго да радите док чекате? Избегавајте комете у међувремену."
+  },
+  "offline": {
+    "title": "Нема везе",
+    "description": "Изгледа да немате интернет везу. Tapiz ће се аутоматски поново повезати чим веза буде успостављена.",
+    "game": {
+      "start": "Играјте док чекате",
+      "retry": "Покушај поново",
+      "over": "Резултат: {{score}}",
+      "hint": "Померајте се и избегавајте комете — хватајте љубичасте звезде за +5"
+    }
   },
   "todos": {
     "title": "Моје обавезе",
@@ -183,7 +194,7 @@
     "save": "Сачувај",
     "cancel": "Одустани",
     "deleteTitle": "Обриши задатак",
-    "deleteDesc": "Da li ste sigurni da zelite da obrisete zadatak \"{{content}}\"?"
+    "deleteDesc": "Да ли сте сигурни да желите да обришете задатак \"{{content}}\"?"
   },
   "news": {
     "metaTitle": "Вести",
@@ -211,40 +222,6 @@
     "tag": "Update_available",
     "home": "Почетна",
     "reload": "Освежи страницу"
-  },
-  "adminDrawer": {
-    "header": "Администрација",
-    "title": "Стање система и одржавање",
-    "serverUnavailable": "Сервер није доступан",
-    "allSystemsOk": "Сви системи су оперативни",
-    "issuesPresent": "Постоје проблеми",
-    "retry": "Покушај поново",
-    "database": "База података",
-    "uptime": "Уптајм",
-    "heap": "HEAP",
-    "cpu": "CPU",
-    "api": "API",
-    "infrastructure": "Инфраструктура",
-    "operational": "Оперативно",
-    "freeMemory": "слободно",
-    "latency": "латенција",
-    "maintenanceActiveTag": "// Одржавање активно",
-    "maintenanceInactiveTag": "Систем · одржавање",
-    "maintenanceActiveDesc": "Сви студенти и остали корисници виде обавештење о одржавању.",
-    "maintenanceInactiveDescPre": "Када покренете режим, корисници ће бити преусмерени на страницу",
-    "maintenanceInactiveDescPage": "„Систем је на одржавању”",
-    "remaining": "Преостало",
-    "stopMaintenance": "Заустави режим одржавања",
-    "confirmDuration": "Потврдите покретање у трајању од",
-    "confirmMinutes": "{{count}} минута",
-    "confirmLogoutWarning": "Сви студенти ће бити одјављени.",
-    "confirm": "Потврди",
-    "cancel": "Откажи",
-    "durationLabel": "Трајање (минути)",
-    "durationValue": "{{count}} МИН",
-    "durationMin": "1 МИН",
-    "durationMax": "60 МИН",
-    "startMaintenance": "Покрени режим одржавања"
   },
   "publicMaterial": {
     "loading": "Учитавање...",
