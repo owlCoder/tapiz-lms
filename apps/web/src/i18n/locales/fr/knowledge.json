@@ -302,6 +302,7 @@
     "taskFiles": "Fichiers de tâche ({{count}})",
     "noAttachments": "Aucun fichier joint.",
     "submissions": "Travaux rendus ({{count}})",
+    "submissionsTitle": "Travaux rendus par les étudiants",
     "noSubmissions": "Aucun rendu.",
     "scoreLabel": "pts",
     "gradeButton": "Évaluer",

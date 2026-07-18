@@ -302,6 +302,7 @@
     "taskFiles": "Task files ({{count}})",
     "noAttachments": "No attached files.",
     "submissions": "Submissions ({{count}})",
+    "submissionsTitle": "Student submissions",
     "noSubmissions": "No submissions.",
     "scoreLabel": "pts",
     "gradeButton": "Grade",

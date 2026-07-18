@@ -304,6 +304,7 @@
     "taskFiles": "Fajlovi zadatka ({{count}})",
     "noAttachments": "Nema priloženih fajlova.",
     "submissions": "Predati radovi ({{count}})",
+    "submissionsTitle": "Predati radovi studenata",
     "noSubmissions": "Nema predaja.",
     "scoreLabel": "bod.",
     "commentPrefix": "Komentar: ",

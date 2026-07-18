@@ -302,6 +302,7 @@
     "taskFiles": "Фајлови задатка ({{count}})",
     "noAttachments": "Нема приложених фајлова.",
     "submissions": "Предати радови ({{count}})",
+    "submissionsTitle": "Предати радови студената",
     "noSubmissions": "Нема предаја.",
     "scoreLabel": "бод.",
     "gradeButton": "Оцени",

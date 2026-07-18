@@ -302,6 +302,7 @@
     "taskFiles": "Feladatfájlok ({{count}})",
     "noAttachments": "Nincs csatolt fájl.",
     "submissions": "Beadott munkák ({{count}})",
+    "submissionsTitle": "Hallgatói beadott munkák",
     "noSubmissions": "Nincs beadás.",
     "scoreLabel": "pont",
     "gradeButton": "Értékel",
