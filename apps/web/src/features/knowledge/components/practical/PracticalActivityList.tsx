@@ -34,7 +34,7 @@ export function PracticalActivityList({ subjectId, initialActivityId }: Practica
           <PracticalActivityDetail
             activityId={manager.selectedId}
             subjectId={subjectId}
-            autoOpenSubmissions={manager.selectedId === initialActivityId}
+            autoOpenSubmissions={manager.selectedId === manager.autoOpenSubmissionsId}
           />
         )}
       </div>
@@ -88,6 +88,7 @@ export function PracticalActivityList({ subjectId, initialActivityId }: Practica
               index={index + 1}
               isEditLoading={manager.loadingEditId === activity.id}
               onOpen={() => manager.setSelectedId(activity.id)}
+              onGrade={() => manager.openGrading(activity.id)}
               onEdit={() => void manager.openEdit(activity.id)}
               onDelete={() => manager.setConfirmDelete(activity)}
             />

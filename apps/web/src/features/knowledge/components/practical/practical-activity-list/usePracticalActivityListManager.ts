@@ -18,6 +18,11 @@ export function usePracticalActivityListManager({ subjectId, initialActivityId }
   // Deep-link target is applied once, from the lazy initializer, since it's only meaningful on
   // first mount (arriving from the grading queue) — not synced via an effect.
   const [selectedId, setSelectedId] = useState<number | null>(() => initialActivityId ?? null);
+  // Set alongside selectedId when a row's "Grade" quick-action is clicked, so the detail view
+  // skips straight to the submissions panel instead of requiring a second "Open" click.
+  const [autoOpenSubmissionsId, setAutoOpenSubmissionsId] = useState<number | null>(
+    () => initialActivityId ?? null,
+  );
   const [formMode, setFormMode] = useState<ActivityFormMode | null>(null);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [loadingEditId, setLoadingEditId] = useState<number | null>(null);
@@ -65,6 +70,11 @@ export function usePracticalActivityListManager({ subjectId, initialActivityId }
     },
   });
 
+  const openGrading = (activityId: number) => {
+    setSelectedId(activityId);
+    setAutoOpenSubmissionsId(activityId);
+  };
+
   const openCreate = () => {
     setEditingId(null);
     setForm(emptyActivityForm());
@@ -102,6 +112,7 @@ export function usePracticalActivityListManager({ subjectId, initialActivityId }
     activities,
     isLoading,
     selectedId,
+    autoOpenSubmissionsId,
     formMode,
     loadingEditId,
     form,
@@ -114,6 +125,7 @@ export function usePracticalActivityListManager({ subjectId, initialActivityId }
     setConfirmDelete,
     openCreate,
     openEdit,
+    openGrading,
     cancelForm,
     submitForm,
     confirmDeleteActivity: () => {

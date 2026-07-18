@@ -305,6 +305,7 @@
     "noSubmissions": "No submissions.",
     "scoreLabel": "pts",
     "gradeButton": "Grade",
+    "gradeQuickAction": "Grade",
     "commentPrefix": "Comment: ",
     "gradeSection": "Grade submission",
     "pointsLabel": "Points",

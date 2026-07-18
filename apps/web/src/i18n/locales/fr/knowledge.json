@@ -305,6 +305,7 @@
     "noSubmissions": "Aucun rendu.",
     "scoreLabel": "pts",
     "gradeButton": "Évaluer",
+    "gradeQuickAction": "Évaluer",
     "commentPrefix": "Commentaire : ",
     "gradeSection": "Évaluation",
     "pointsLabel": "Points",

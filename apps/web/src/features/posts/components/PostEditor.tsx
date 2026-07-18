@@ -2,7 +2,7 @@ import { useEditor, EditorContent, type Content } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import Placeholder from "@tiptap/extension-placeholder";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { normalizePostEditorContent, parsePostEditorContent } from "./post-list/utils";
 
@@ -50,6 +50,7 @@ function Divider() {
 
 export function PostEditor({ content, onChange, readOnly = false, placeholder = "Unesite sadržaj objave..." }: PostEditorProps) {
   const { t } = useTranslation("subjects");
+  const [isFocused, setIsFocused] = useState(false);
   const editor = useEditor({
     extensions: [
       StarterKit.configure({ codeBlock: { HTMLAttributes: { class: "tiptap-code-block" } } }),
@@ -61,6 +62,8 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
     onUpdate: ({ editor }) => {
       onChange(JSON.stringify(editor.getJSON()));
     },
+    onFocus: () => setIsFocused(true),
+    onBlur: () => setIsFocused(false),
   });
 
   // Sync external content changes (e.g. when editing an existing post)
@@ -87,8 +90,11 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
 
   return (
     <div
-      className="flex flex-col"
-      style={{ border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+      className="flex flex-col border transition-colors duration-150"
+      style={{
+        borderColor: isFocused ? "var(--color-primary-300)" : "var(--color-border-hi)",
+        background: "var(--color-ink-300)",
+      }}
     >
       {/* Toolbar */}
       <div
@@ -199,7 +205,7 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
           (not just the first line). Clicks that land inside the ProseMirror
           content keep their natural caret placement. */}
       <div
-        className="tiptap-editor px-3 py-3 min-h-48 max-h-128 overflow-y-auto text-sm cursor-text"
+        className="tiptap-editor px-3 py-3 min-h-48 max-h-128 overflow-y-auto text-sm cursor-text [&_.ProseMirror]:outline-none"
         style={{ color: "var(--color-txt-1)" }}
         onMouseDown={(e) => {
           if (!(e.target as HTMLElement).closest(".ProseMirror")) {

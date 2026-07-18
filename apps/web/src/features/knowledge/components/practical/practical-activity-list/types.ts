@@ -24,6 +24,7 @@ export interface PracticalActivityRowProps {
   index: number;
   isEditLoading: boolean;
   onOpen: () => void;
+  onGrade: () => void;
   onEdit: () => void;
   onDelete: () => void;
 }

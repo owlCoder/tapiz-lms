@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
-import { ActionMenu } from "@tapizlabs/ui";
+import { ActionMenu, Button } from "@tapizlabs/ui";
 import type { PracticalActivityRowProps } from "./types";
 import { formatDate } from "./utils";
 
@@ -9,6 +9,7 @@ export function PracticalActivityRow({
   index,
   isEditLoading,
   onOpen,
+  onGrade,
   onEdit,
   onDelete,
 }: PracticalActivityRowProps) {
@@ -48,7 +49,17 @@ export function PracticalActivityRow({
           </div>
         </div>
 
-        <div className="lg:shrink-0 lg:self-center">
+        <div className="flex items-center gap-2 lg:shrink-0 lg:self-center">
+          {activity.submissionCount > 0 && (
+            <Button
+              size="sm"
+              variant="secondary"
+              icon={<Icon.FileText size={13} />}
+              onClick={onGrade}
+            >
+              {t("practical.gradeQuickAction")}
+            </Button>
+          )}
           <ActionMenu
             label={t("practical.actions")}
             icon={<Icon.Gear size={12} />}
