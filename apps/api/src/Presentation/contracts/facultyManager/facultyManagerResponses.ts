@@ -89,7 +89,7 @@ export const assistantDetailSchema = z.object({
   chairId: z.int().nullable(),
 });
 
-/** Mirrors `Domain/models/Student.ts`'s `Student` as returned by `getStudents`/`getPendingStudents`/`getStudentById`. */
+/** Mirrors `Domain/models/Student.ts`'s `Student` as returned by `getStudentById` (`findByIdFull` — full model). */
 export const studentSchema = z.object({
   id: z.int(),
   smer: z.string(),
@@ -110,6 +110,23 @@ export const studentSchema = z.object({
   universityId: z.int().nullable(),
   facultyId: z.int().nullable(),
   allowDuplicateIndex: z.boolean(),
+});
+
+/** Mirrors `StudentBaseRepository.findByFaculty`/`findPendingByFaculty`'s `PUBLIC_COLS` projection (list view — no password/2FA fields), same split as `assistantListItemSchema`. */
+export const studentListItemSchema = z.object({
+  id: z.int(),
+  smer: z.string(),
+  indexNumber: z.int(),
+  enrollmentYear: z.int(),
+  lastName: z.string(),
+  firstName: z.string(),
+  email: z.string(),
+  grupa: z.int().nullable(),
+  isActive: z.boolean(),
+  isApproved: z.boolean(),
+  createdAt: z.string(),
+  universityId: z.int().nullable(),
+  facultyId: z.int().nullable(),
 });
 
 /** Mirrors `Domain/dto/analytics/FacultyAnalyticsDto.ts`'s `FacultyKpiSummary`. */

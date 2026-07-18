@@ -64,7 +64,6 @@ docs/AdminUserListAssistants200Response.md
 docs/AdminUserListAssistants200ResponseDataInner.md
 docs/AdminUserListManagers200ResponseInner.md
 docs/AdminUserListStudents200Response.md
-docs/AdminUserListStudents200ResponseDataInner.md
 docs/AdminUserResetManagerPassword200Response.md
 docs/AdminUserUpdateManagerRequest.md
 docs/AdminUserUpdateStudentFacultyRequest.md
@@ -212,6 +211,7 @@ docs/FmGetAssistants200ResponseInner.md
 docs/FmGetHealthScore200Response.md
 docs/FmGetHealthScore200ResponseAttendance.md
 docs/FmGetProfile200Response.md
+docs/FmGetStudents200ResponseInner.md
 docs/FmUnassignAssistantFromChairRequest.md
 docs/FmUpdateAssistantRequest.md
 docs/FmUpdateDepartmentRequest.md
@@ -508,7 +508,6 @@ model/admin-user-get-university200-response.ts
 model/admin-user-list-assistants200-response-data-inner.ts
 model/admin-user-list-assistants200-response.ts
 model/admin-user-list-managers200-response-inner.ts
-model/admin-user-list-students200-response-data-inner.ts
 model/admin-user-list-students200-response.ts
 model/admin-user-reset-manager-password200-response.ts
 model/admin-user-update-manager-request.ts
@@ -647,6 +646,7 @@ model/fm-get-assistants200-response-inner.ts
 model/fm-get-health-score200-response-attendance.ts
 model/fm-get-health-score200-response.ts
 model/fm-get-profile200-response.ts
+model/fm-get-students200-response-inner.ts
 model/fm-unassign-assistant-from-chair-request.ts
 model/fm-update-assistant-request.ts
 model/fm-update-department-request.ts

@@ -58,6 +58,9 @@ const sampleQuizDetail = {
   shuffleOptions: false,
   scoreColumnId: null,
   penaltyPercent: null,
+  drawMode: "fixed" as const,
+  drawBankId: null,
+  drawTagIds: null,
   questionIds: [1, 2],
   updatedAt: "2026-01-01T00:00:00.000Z",
 };
@@ -78,6 +81,9 @@ const sampleQuizModel = {
   scoreColumnId: null,
   penaltyPercent: null,
   drawCount: null,
+  drawMode: "fixed" as const,
+  drawBankId: null,
+  drawTagIds: null,
   createdAt: "2026-01-01T00:00:00.000Z",
   updatedAt: "2026-01-01T00:00:00.000Z",
 };

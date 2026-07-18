@@ -892,7 +892,7 @@ This endpoint does not have any parameters.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **fmGetPendingStudents**
-> Array<StudentUpdate200Response> fmGetPendingStudents()
+> Array<FmGetStudents200ResponseInner> fmGetPendingStudents()
 
 
 ### Example
@@ -915,7 +915,7 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-**Array<StudentUpdate200Response>**
+**Array<FmGetStudents200ResponseInner>**
 
 ### Authorization
 
@@ -1042,7 +1042,7 @@ const { status, data } = await apiInstance.fmGetStudentById(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **fmGetStudents**
-> Array<StudentUpdate200Response> fmGetStudents()
+> Array<FmGetStudents200ResponseInner> fmGetStudents()
 
 
 ### Example
@@ -1065,7 +1065,7 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-**Array<StudentUpdate200Response>**
+**Array<FmGetStudents200ResponseInner>**
 
 ### Authorization
 

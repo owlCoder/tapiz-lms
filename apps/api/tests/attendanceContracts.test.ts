@@ -780,32 +780,32 @@ test("flush: with the correct CRON_SECRET bearer header succeeds with { ok: true
 
 // ── Client targeting ──────────────────────────────────────────────────────────
 
-test("attendanceContractManifest: 8 of 12 routes target android (excludes attendanceAll, attendanceStudentStats, attendanceMatrix, attendanceManualAdd)", async () => {
+test("attendanceContractManifest: 8 of 13 routes target android (excludes attendanceAll, attendanceStudentStats, attendanceMatrix, attendanceManualAdd, attendanceWeeklyTrend)", async () => {
   const { attendanceContractManifest } = await import("../src/Presentation/contracts/attendance/attendanceContracts");
 
   const androidRoutes = attendanceContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
   const tsOnlyRoutes = attendanceContractManifest.routes.filter((c) => !c.clientTargets.includes("android"));
 
   assert.equal(androidRoutes.length, 8);
-  assert.equal(tsOnlyRoutes.length, 4);
+  assert.equal(tsOnlyRoutes.length, 5);
   assert.deepEqual(
     tsOnlyRoutes.map((c) => c.operationId).sort(),
-    ["attendanceAll", "attendanceManualAdd", "attendanceMatrix", "attendanceStudentStats"],
+    ["attendanceAll", "attendanceManualAdd", "attendanceMatrix", "attendanceStudentStats", "attendanceWeeklyTrend"],
   );
 });
 
-test("attendanceContractManifest: analytics-gated routes are exactly stats/student-stats/matrix", async () => {
+test("attendanceContractManifest: analytics-gated routes are exactly stats/student-stats/matrix/weekly-trend", async () => {
   const { attendanceContractManifest } = await import("../src/Presentation/contracts/attendance/attendanceContracts");
 
   const gated = attendanceContractManifest.routes.filter((c) => c.requiredFeatures.includes("analytics"));
 
   assert.deepEqual(
     gated.map((c) => c.operationId).sort(),
-    ["attendanceMatrix", "attendanceStats", "attendanceStudentStats"],
+    ["attendanceMatrix", "attendanceStats", "attendanceStudentStats", "attendanceWeeklyTrend"],
   );
 });
 
-test("attendanceContractManifest: 9 routes are assistant-only, 3 are student-only", async () => {
+test("attendanceContractManifest: 10 routes are assistant-only, 3 are student-only", async () => {
   const { attendanceContractManifest } = await import("../src/Presentation/contracts/attendance/attendanceContracts");
 
   const assistantRoutes = attendanceContractManifest.routes.filter(
@@ -815,7 +815,7 @@ test("attendanceContractManifest: 9 routes are assistant-only, 3 are student-onl
     (c) => c.security.type === "bearer" && c.security.roles.includes("student"),
   );
 
-  assert.equal(assistantRoutes.length, 9);
+  assert.equal(assistantRoutes.length, 10);
   assert.equal(studentRoutes.length, 3);
   assert.deepEqual(studentRoutes.map((c) => c.operationId).sort(), ["attendanceMy", "attendanceMyQrToken", "attendanceScan"]);
 });

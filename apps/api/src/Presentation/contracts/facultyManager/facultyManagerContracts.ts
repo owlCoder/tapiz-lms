@@ -25,6 +25,7 @@ import {
   facultyKpiSummarySchema,
   facultyManagerProfileSchema,
   messageOnlyResultSchema,
+  studentListItemSchema,
   studentSchema,
   studyProgramSchema,
 } from "./facultyManagerResponses";
@@ -308,7 +309,7 @@ export const fmGetStudentsContract = defineContract({
   clientTargets: ["typescript"],
   request: {},
   responses: {
-    200: { json: z.array(studentSchema) },
+    200: { json: z.array(studentListItemSchema) },
     ...commonErrorResponses,
   },
 });
@@ -323,7 +324,7 @@ export const fmGetPendingStudentsContract = defineContract({
   clientTargets: ["typescript"],
   request: {},
   responses: {
-    200: { json: z.array(studentSchema) },
+    200: { json: z.array(studentListItemSchema) },
     ...commonErrorResponses,
   },
 });

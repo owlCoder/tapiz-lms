@@ -46,6 +46,8 @@ import type { FmGetHealthScore200Response } from '../model';
 // @ts-ignore
 import type { FmGetProfile200Response } from '../model';
 // @ts-ignore
+import type { FmGetStudents200ResponseInner } from '../model';
+// @ts-ignore
 import type { FmUnassignAssistantFromChairRequest } from '../model';
 // @ts-ignore
 import type { FmUpdateAssistantRequest } from '../model';
@@ -1245,7 +1247,7 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fmGetPendingStudents(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<StudentUpdate200Response>>> {
+        async fmGetPendingStudents(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<FmGetStudents200ResponseInner>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fmGetPendingStudents(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmGetPendingStudents']?.[localVarOperationServerIndex]?.url;
@@ -1279,7 +1281,7 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fmGetStudents(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<StudentUpdate200Response>>> {
+        async fmGetStudents(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<FmGetStudents200ResponseInner>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fmGetStudents(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmGetStudents']?.[localVarOperationServerIndex]?.url;
@@ -1518,7 +1520,7 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmGetPendingStudents(options?: RawAxiosRequestConfig): AxiosPromise<Array<StudentUpdate200Response>> {
+        fmGetPendingStudents(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetStudents200ResponseInner>> {
             return localVarFp.fmGetPendingStudents(options).then((request) => request(axios, basePath));
         },
         /**
@@ -1543,7 +1545,7 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmGetStudents(options?: RawAxiosRequestConfig): AxiosPromise<Array<StudentUpdate200Response>> {
+        fmGetStudents(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetStudents200ResponseInner>> {
             return localVarFp.fmGetStudents(options).then((request) => request(axios, basePath));
         },
         /**
@@ -1743,7 +1745,7 @@ export interface FacultyManagerApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    fmGetPendingStudents(options?: RawAxiosRequestConfig): AxiosPromise<Array<StudentUpdate200Response>>;
+    fmGetPendingStudents(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetStudents200ResponseInner>>;
 
     /**
      * 
@@ -1765,7 +1767,7 @@ export interface FacultyManagerApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    fmGetStudents(options?: RawAxiosRequestConfig): AxiosPromise<Array<StudentUpdate200Response>>;
+    fmGetStudents(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetStudents200ResponseInner>>;
 
     /**
      * 

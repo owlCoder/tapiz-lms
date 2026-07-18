@@ -15,10 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { AdminUserListStudents200ResponseDataInner } from './admin-user-list-students200-response-data-inner';
+import type { FmGetStudents200ResponseInner } from './fm-get-students200-response-inner';
 
 export interface AdminUserListStudents200Response {
-    'data': Array<AdminUserListStudents200ResponseDataInner>;
+    'data': Array<FmGetStudents200ResponseInner>;
     'total': number;
     'page': number;
     'limit': number;
