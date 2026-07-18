@@ -99,6 +99,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.setItem("user", JSON.stringify(toStoredUser(authUser)));
     if (resolvedLogo) localStorage.setItem(FACULTY_LOGO_STORAGE_KEY, resolvedLogo);
     else localStorage.removeItem(FACULTY_LOGO_STORAGE_KEY);
+    // A stale idle-lock timestamp from a previous session (one that ended without an explicit
+    // logout, e.g. token expiry or closing the tab) must not survive into a fresh login — otherwise
+    // useIdleLock's initializer reads that old timestamp and locks the app immediately post-login.
+    localStorage.removeItem(IDLE_LOCK_STORAGE_KEY);
     setUser(authUser);
   };
 
