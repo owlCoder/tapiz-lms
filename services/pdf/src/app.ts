@@ -14,6 +14,7 @@ import { quizScoresRouter } from "./routes/quizScoresRoute";
 import { documentRouter } from "./routes/documentRoute";
 import { teamsRouter } from "./routes/teamsRoute";
 import { invoiceRouter } from "./routes/invoiceRoute";
+import { transcriptRouter } from "./routes/transcriptRoute";
 import { docsHtml } from "./core/docs";
 
 const app = new Hono();
@@ -33,6 +34,7 @@ app.route("/api/pdf/quiz-scores",   quizScoresRouter);
 app.route("/api/pdf/document",      documentRouter);
 app.route("/api/pdf/teams",         teamsRouter);
 app.route("/api/pdf/invoice",       invoiceRouter);
+app.route("/api/pdf/transcript",    transcriptRouter);
 
 app.get("/api/health", (c: Context) => c.json({ status: "ok", ts: new Date().toISOString() }));
 app.get("/",           (c: Context) => c.html(docsHtml));

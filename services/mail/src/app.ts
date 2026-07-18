@@ -8,6 +8,8 @@ import { send2faRouter } from "./routes/send2faRoute";
 import { sendResetPasswordRouter } from "./routes/sendResetPasswordRoute";
 import { sendSessionSummaryRouter } from "./routes/sendSessionSummaryRoute";
 import { sendLicenseRouter } from "./routes/sendLicenseRoute";
+import { sendLicenseExpiryReminderRouter } from "./routes/sendLicenseExpiryReminderRoute";
+import { sendStorageQuotaAlertRouter } from "./routes/sendStorageQuotaAlertRoute";
 import { sendInvoiceRouter } from "./routes/sendInvoiceRoute";
 import { sendAlertRouter } from "./routes/sendAlertRoute";
 import { docsHtml } from "./core/docs";
@@ -34,6 +36,8 @@ app.route("/api/mail/send-2fa", send2faRouter);
 app.route("/api/mail/send-reset-password", sendResetPasswordRouter);
 app.route("/api/mail/send-session-summary", sendSessionSummaryRouter);
 app.route("/api/mail/send-license", sendLicenseRouter);
+app.route("/api/mail/send-license-expiry-reminder", sendLicenseExpiryReminderRouter);
+app.route("/api/mail/send-storage-quota-alert", sendStorageQuotaAlertRouter);
 app.route("/api/mail/send-invoice", sendInvoiceRouter);
 app.route("/api/mail/send-alert", sendAlertRouter);
 
