@@ -163,7 +163,9 @@
     "alreadyHasPoints": "Ima poene",
     "selectAll": "Označi sve",
     "deselectAll": "Poništi sve",
-    "noStudents": "Nema studenata koji postoje u obe tabele."
+    "noStudents": "Nema studenata koji postoje u obe tabele.",
+    "previewMoreCount": "+{{count}} više",
+    "previewTextHint": "Tekst kolone su prikazane samo radi konteksta i ne prenose se."
   },
   "modal": {
     "title": "Nova tabela",

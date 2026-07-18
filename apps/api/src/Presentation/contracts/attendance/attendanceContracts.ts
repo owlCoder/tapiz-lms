@@ -1,6 +1,8 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { attendanceWeeklyTrendContract } from "./attendanceWeeklyTrendContract";
 export { attendanceWeeklyTrendContract } from "./attendanceWeeklyTrendContract";
+import { myAllAttendanceContract } from "./attendanceMyAllContract";
+export { myAllAttendanceContract } from "./attendanceMyAllContract";
 import { errorEnvelopeSchema } from "../envelopes";
 import {
   allAttendanceQuerySchema,
@@ -285,6 +287,7 @@ export const attendanceContractManifest = defineContractRouter({
   routes: [
     scanAttendanceContract,
     myAttendanceContract,
+    myAllAttendanceContract,
     myQrTokenContract,
     scanStudentContract,
     attendanceBySessionContract,

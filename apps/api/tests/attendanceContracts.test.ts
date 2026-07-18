@@ -345,6 +345,53 @@ test("attendanceMy: a missing subjectId is rejected with 400", async () => {
   assert.equal(res.status, 400);
 });
 
+// ── attendanceMyAll (GET /attendance/my-all) ─────────────────────────────────
+
+test("attendanceMyAll: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({ getMyAllAttendance: async () => ({ ok: true, value: [] }) });
+
+  const res = await app.request("/attendance/my-all");
+
+  assert.equal(res.status, 401);
+});
+
+test("attendanceMyAll: an assistant is rejected with 403", async () => {
+  const app = await buildApp({ getMyAllAttendance: async () => ({ ok: true, value: [] }) });
+
+  const res = await app.request("/attendance/my-all", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 403);
+});
+
+test("attendanceMyAll: a student gets the { subjects } shape as 200", async () => {
+  const app = await buildApp({
+    getMyAllAttendance: async () => ({
+      ok: true,
+      value: [{
+        subjectId: 1,
+        subjectName: "Osnove distribuiranog programiranja",
+        subjectCode: "ODP",
+        attendedCurrentYear: 6,
+        totalSessionsCurrentYear: 8,
+        attendedAllTime: 20,
+        totalSessionsAllTime: 24,
+      }],
+    }),
+  });
+
+  const res = await app.request("/attendance/my-all", {
+    headers: { authorization: `Bearer ${studentToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as { subjects: Array<Record<string, unknown>> };
+  assert.equal(body.subjects.length, 1);
+  assert.equal(body.subjects[0]?.subjectId, 1);
+  assert.equal(body.subjects[0]?.attendedAllTime, 20);
+});
+
 // ── attendanceBySession (GET /attendance/by-session/:sessionId) ──────────────
 
 test("attendanceBySession: without a bearer token is rejected with 401", async () => {
@@ -780,17 +827,17 @@ test("flush: with the correct CRON_SECRET bearer header succeeds with { ok: true
 
 // ── Client targeting ──────────────────────────────────────────────────────────
 
-test("attendanceContractManifest: 8 of 13 routes target android (excludes attendanceAll, attendanceStudentStats, attendanceMatrix, attendanceManualAdd, attendanceWeeklyTrend)", async () => {
+test("attendanceContractManifest: 8 of 14 routes target android (excludes attendanceAll, attendanceStudentStats, attendanceMatrix, attendanceManualAdd, attendanceWeeklyTrend, attendanceMyAll)", async () => {
   const { attendanceContractManifest } = await import("../src/Presentation/contracts/attendance/attendanceContracts");
 
   const androidRoutes = attendanceContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
   const tsOnlyRoutes = attendanceContractManifest.routes.filter((c) => !c.clientTargets.includes("android"));
 
   assert.equal(androidRoutes.length, 8);
-  assert.equal(tsOnlyRoutes.length, 5);
+  assert.equal(tsOnlyRoutes.length, 6);
   assert.deepEqual(
     tsOnlyRoutes.map((c) => c.operationId).sort(),
-    ["attendanceAll", "attendanceManualAdd", "attendanceMatrix", "attendanceStudentStats", "attendanceWeeklyTrend"],
+    ["attendanceAll", "attendanceManualAdd", "attendanceMatrix", "attendanceMyAll", "attendanceStudentStats", "attendanceWeeklyTrend"],
   );
 });
 
@@ -805,7 +852,7 @@ test("attendanceContractManifest: analytics-gated routes are exactly stats/stude
   );
 });
 
-test("attendanceContractManifest: 10 routes are assistant-only, 3 are student-only", async () => {
+test("attendanceContractManifest: 10 routes are assistant-only, 4 are student-only", async () => {
   const { attendanceContractManifest } = await import("../src/Presentation/contracts/attendance/attendanceContracts");
 
   const assistantRoutes = attendanceContractManifest.routes.filter(
@@ -816,6 +863,6 @@ test("attendanceContractManifest: 10 routes are assistant-only, 3 are student-on
   );
 
   assert.equal(assistantRoutes.length, 10);
-  assert.equal(studentRoutes.length, 3);
-  assert.deepEqual(studentRoutes.map((c) => c.operationId).sort(), ["attendanceMy", "attendanceMyQrToken", "attendanceScan"]);
+  assert.equal(studentRoutes.length, 4);
+  assert.deepEqual(studentRoutes.map((c) => c.operationId).sort(), ["attendanceMy", "attendanceMyAll", "attendanceMyQrToken", "attendanceScan"]);
 });

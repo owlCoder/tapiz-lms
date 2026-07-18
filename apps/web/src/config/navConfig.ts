@@ -14,6 +14,7 @@ export function getStudentNav(t: TFunction): NavEntry[] {
         items: [
           { label: t("nav.calendar"),  to: "/dashboard/calendar", icon: Icons.calendarAlt },
           { label: t("nav.myPoints"), to: "/dashboard/grades",   icon: Icons.grades },
+          { label: t("nav.transcript"), to: "/dashboard/transcript", icon: Icons.fileText },
         ],
       },
     },

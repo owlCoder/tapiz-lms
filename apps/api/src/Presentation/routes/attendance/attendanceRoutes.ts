@@ -15,6 +15,7 @@ import {
   deleteAttendanceContract,
   manualAttendanceContract,
   myAttendanceContract,
+  myAllAttendanceContract,
   myQrTokenContract,
   scanAttendanceContract,
   scanStudentContract,
@@ -74,6 +75,13 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
       const result = await attendanceService.getMyAttendance(c.get("user").sub, query.subjectId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, myAttendanceContract, 200, result.value);
+    },
+
+    // GET /my-all — student: attendance summary across every enrolled subject
+    attendanceMyAll: async (c) => {
+      const result = await attendanceService.getMyAllAttendance(c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, myAllAttendanceContract, 200, { subjects: result.value });
     },
 
     // GET /by-session/:sessionId — assistant: all attendances for a specific session

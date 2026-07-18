@@ -39,6 +39,7 @@ import {
   ForgotPasswordPage,
   FormsPage,
   GradesPage,
+  TranscriptPage,
   KnowledgePage,
   GradingQueuePage,
   DocumentsPage,
@@ -145,6 +146,7 @@ export function AppRoutes() {
         <Route path="scan" element={<ScanPage />} />
         <Route path="my-qr" element={<MyQrPage />} />
         <Route path="grades" element={<GradesPage />} />
+        <Route path="transcript" element={<TranscriptPage />} />
         <Route path="calendar" element={<StudentCalendarPage />} />
         <Route path="mail" element={<MailPage />} />
       </Route>

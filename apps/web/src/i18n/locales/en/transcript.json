@@ -1,0 +1,26 @@
+{
+  "page": {
+    "title": "Transcript",
+    "subtitle": "Consolidated academic overview",
+    "info": "Overview of your attendance and score sheets across every enrolled subject. Export a PDF summary at any time.",
+    "empty": "No enrolled subjects yet."
+  },
+  "summary": {
+    "subjectsCount": "Subjects",
+    "overallAttendance": "Overall attendance"
+  },
+  "subjectCard": {
+    "sheetsLabel": "Score sheets",
+    "attendanceLabel": "Attendance",
+    "examStatus": {
+      "registered": "{{count}} registered",
+      "passed": "{{count}} passed",
+      "upcoming": "{{count}} upcoming"
+    },
+    "viewGrades": "View grades"
+  },
+  "export": {
+    "button": "Export PDF",
+    "error": "Failed to export transcript."
+  }
+}

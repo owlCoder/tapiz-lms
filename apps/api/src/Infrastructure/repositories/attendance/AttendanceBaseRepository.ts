@@ -1,11 +1,12 @@
 import { eq, and, desc, sql, inArray, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { attendances, sessions, subjects, students } from "../../db/schema";
+import { attendances, attendanceSummaries, sessions, subjects, students, studentSubjects } from "../../db/schema";
 import { Attendance } from "../../../Domain/models/Attendance";
 import { Student } from "../../../Domain/models/Student";
 import { Session } from "../../../Domain/models/Session";
 import { Subject } from "../../../Domain/models/Subject";
 import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendance/IAttendanceBaseRepository";
+import type { AttendanceSubjectSummary } from "../../../Domain/dto/attendance/AttendanceSubjectSummary";
 import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 
@@ -211,6 +212,67 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
       return Ok(buildAttendance(rows[0], student as Partial<typeof students.$inferSelect>, session as Partial<typeof sessions.$inferSelect>));
     } catch {
       return Err("Greška pri čuvanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  // One bulk query for current+previous-year (raw `attendances`) totals across every enrolled
+  // subject, plus one bulk query summing the `attendance_summaries` rollup (closed academic
+  // years, see RETENTION.md) for the same student — never loops per-subject.
+  async findAllSubjectsSummaryForStudent(studentId: number): Promise<Result<AttendanceSubjectSummary[]>> {
+    try {
+      const enrolledRows = await this.db
+        .select({ subjectId: subjects.id, subjectName: subjects.name, subjectCode: subjects.code })
+        .from(studentSubjects)
+        .innerJoin(subjects, eq(studentSubjects.subject_id, subjects.id))
+        .where(eq(studentSubjects.student_id, studentId));
+      if (enrolledRows.length === 0) return Ok([]);
+
+      const subjectIds = enrolledRows.map(r => r.subjectId);
+
+      const [currentYearRows, sessionCountRows, summaryRows] = await Promise.all([
+        this.db
+          .select({ subjectId: sessions.subject_id, attended: sql<number>`count(distinct ${attendances.id})::int` })
+          .from(attendances)
+          .innerJoin(sessions, eq(attendances.session_id, sessions.id))
+          .where(and(eq(attendances.student_id, studentId), inArray(sessions.subject_id, subjectIds)))
+          .groupBy(sessions.subject_id),
+        this.db
+          .select({ subjectId: sessions.subject_id, total: sql<number>`count(*)::int` })
+          .from(sessions)
+          .where(inArray(sessions.subject_id, subjectIds))
+          .groupBy(sessions.subject_id),
+        this.db
+          .select({
+            subjectId: attendanceSummaries.subject_id,
+            attended: sql<number>`sum(${attendanceSummaries.attendedCount})::int`,
+            total: sql<number>`sum(${attendanceSummaries.totalSessions})::int`,
+          })
+          .from(attendanceSummaries)
+          .where(and(eq(attendanceSummaries.student_id, studentId), inArray(attendanceSummaries.subject_id, subjectIds)))
+          .groupBy(attendanceSummaries.subject_id),
+      ]);
+
+      const currentAttendedBySubject = new Map(currentYearRows.map(r => [r.subjectId, r.attended]));
+      const currentTotalBySubject = new Map(sessionCountRows.map(r => [r.subjectId, r.total]));
+      const summaryBySubject = new Map(summaryRows.map(r => [r.subjectId, r]));
+
+      const result: AttendanceSubjectSummary[] = enrolledRows.map(r => {
+        const attendedCurrentYear = currentAttendedBySubject.get(r.subjectId) ?? 0;
+        const totalSessionsCurrentYear = currentTotalBySubject.get(r.subjectId) ?? 0;
+        const summary = summaryBySubject.get(r.subjectId);
+        return {
+          subjectId: r.subjectId,
+          subjectName: r.subjectName,
+          subjectCode: r.subjectCode,
+          attendedCurrentYear,
+          totalSessionsCurrentYear,
+          attendedAllTime: attendedCurrentYear + (summary?.attended ?? 0),
+          totalSessionsAllTime: totalSessionsCurrentYear + (summary?.total ?? 0),
+        };
+      });
+      return Ok(result);
+    } catch {
+      return Err("Greška pri učitavanju zbirnog prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

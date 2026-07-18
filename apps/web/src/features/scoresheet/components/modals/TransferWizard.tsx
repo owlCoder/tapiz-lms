@@ -18,12 +18,23 @@ interface SheetOption {
   subjectCode: string;
 }
 
+interface PreviewCell {
+  columnId: number;
+  name: string;
+  type: "text" | "number" | "formula";
+  value: string;
+  passThreshold: number | null;
+}
+
 interface StudentPickerRow {
   studentId: number;
   studentName: string | null;
   indexNumber: string | null;
   hasExistingValue: boolean;
+  preview: PreviewCell[];
 }
+
+const MAX_PREVIEW_PILLS = 4;
 
 export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
   isOpen: boolean; sheet: SheetFull; allSheets?: SheetSummary[]; onClose: () => void; onDone: () => void;
@@ -86,6 +97,13 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
     [mapping],
   );
 
+  // Full source columns (incl. text), for the per-student preview — unlike srcCols/tgtCols this
+  // is not filtered, since text columns are shown for context even though they're never mapped.
+  const previewColumns = useMemo(
+    () => (sourceSheet?.columns ?? []).slice().sort((a, b) => a.position - b.position),
+    [sourceSheet],
+  );
+
   // Build student picker rows: students present in both source and target sheets
   const studentRows = useMemo<StudentPickerRow[]>(() => {
     if (!sourceSheet) return [];
@@ -101,14 +119,24 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
               return v !== undefined && v !== "" && v !== "0";
             })
           : false;
+        const preview = previewColumns
+          .map(col => ({
+            columnId: col.id,
+            name: col.name,
+            type: col.type,
+            passThreshold: col.passThreshold,
+            value: r.computedCells[col.id],
+          }))
+          .filter((p): p is PreviewCell => p.value !== undefined && p.value !== "" && p.value !== "0");
         return {
           studentId: r.studentId!,
           studentName: r.studentName,
           indexNumber: r.indexNumber,
           hasExistingValue,
+          preview,
         };
       });
-  }, [sourceSheet, sheet.rows, activeMapping]);
+  }, [sourceSheet, sheet.rows, activeMapping, previewColumns]);
 
   // Selected student IDs state — default: all without existing values selected.
   // Reset selection whenever studentRows reference changes (source or mapping changed).
@@ -212,29 +240,71 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
             </div>
           </div>
 
+          {studentRows.some(r => r.preview.some(p => p.type === "text")) && (
+            <p className="text-[11px] text-txt-3">{t("transfer.previewTextHint")}</p>
+          )}
+
           <div className="space-y-1">
             {studentRows.length === 0 ? (
               <p className="text-xs text-txt-3 py-2">{t("transfer.noStudents")}</p>
-            ) : studentRows.map(r => (
+            ) : studentRows.map(r => {
+              const shown = r.preview.slice(0, MAX_PREVIEW_PILLS);
+              const extra = r.preview.length - shown.length;
+              return (
               <label
                 key={r.studentId}
-                className="flex items-center gap-3 px-2 py-1.5 rounded-lg hover:bg-ink-100 cursor-pointer select-none transition-colors"
+                className="flex flex-col gap-1 px-2 py-1.5 rounded-lg hover:bg-ink-100 cursor-pointer select-none transition-colors"
               >
-                <input
-                  type="checkbox"
-                  checked={selectedIds.has(r.studentId)}
-                  onChange={() => toggleStudent(r.studentId)}
-                  className="accent-primary-300"
-                />
-                <span className="flex-1 text-xs text-txt-1 truncate">
-                  {r.studentName ?? `ID ${r.studentId}`}
-                  {r.indexNumber && <span className="ml-1 text-txt-3">({r.indexNumber})</span>}
+                <span className="flex items-center gap-3">
+                  <input
+                    type="checkbox"
+                    checked={selectedIds.has(r.studentId)}
+                    onChange={() => toggleStudent(r.studentId)}
+                    className="accent-primary-300"
+                  />
+                  <span className="flex-1 text-xs text-txt-1 truncate">
+                    {r.studentName ?? `ID ${r.studentId}`}
+                    {r.indexNumber && <span className="ml-1 text-txt-3">({r.indexNumber})</span>}
+                  </span>
+                  {r.hasExistingValue && (
+                    <Badge variant="warning">{t("transfer.alreadyHasPoints")}</Badge>
+                  )}
                 </span>
-                {r.hasExistingValue && (
-                  <Badge variant="warning">{t("transfer.alreadyHasPoints")}</Badge>
+                {shown.length > 0 && (
+                  <span className="ml-7 flex flex-wrap items-center gap-1">
+                    {shown.map(p => {
+                      if (p.type === "text") {
+                        return (
+                          <span
+                            key={p.columnId}
+                            className="inline-flex items-center rounded-full border border-dashed border-txt-3 px-2 py-0.5 text-[11px] text-txt-3 max-w-40 truncate"
+                          >
+                            {p.name}: {p.value}
+                          </span>
+                        );
+                      }
+                      const num = Number(p.value);
+                      const isNum = !Number.isNaN(num);
+                      const variant: "success" | "danger" | "muted" =
+                        p.passThreshold == null || !isNum
+                          ? "muted"
+                          : num >= p.passThreshold
+                            ? "success"
+                            : "danger";
+                      return (
+                        <Badge key={p.columnId} variant={variant} className="max-w-40 truncate">
+                          {p.name}: {p.value}
+                        </Badge>
+                      );
+                    })}
+                    {extra > 0 && (
+                      <span className="text-[11px] text-txt-3">{t("transfer.previewMoreCount", { count: extra })}</span>
+                    )}
+                  </span>
                 )}
               </label>
-            ))}
+              );
+            })}
           </div>
         </div>
       ) : (

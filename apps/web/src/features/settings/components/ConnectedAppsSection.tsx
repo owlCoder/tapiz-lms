@@ -6,11 +6,27 @@ import { useApiError } from "../../../shared/hooks/useApiError";
 import { formatDate } from "../../../utils/date";
 import { useOAuthConnections, useRevokeOAuthConnection } from "../hooks/useOAuthConnections";
 import { SettingsCard } from "./shared/SettingsCard";
+import { EcosystemLogoMark, type LogoMarkVariant } from "../../../shared/components/ui/EcosystemLogoMark";
 import type { OAuthConnectionDto } from "@tapizlabs/sdk/contracts";
 
 interface ConnectedAppsSectionProps {
   onBack: () => void;
 }
+
+// OAuth `client_id` values are configured server-side (OAUTH_CLIENTS) and don't
+// always match the product's repo/domain name 1:1 (e.g. "tapiz-specgen").
+const CLIENT_ID_TO_LOGO_VARIANT: Record<string, LogoMarkVariant> = {
+  "tapiz-boards": "boards",
+  "tapiz-whiteboard": "whiteboard",
+  "tapiz-specs": "specs",
+  "tapiz-specgen": "specs",
+  "tapiz-specsgen": "specs",
+  "tapiz-cloud-status": "cloud",
+  "tapiz-playground": "playground",
+  "tapiz-sentinel": "sentinel",
+  "tapiz-pulse": "pulse",
+  "tapiz-vault": "vault",
+};
 
 export function ConnectedAppsSection({ onBack }: ConnectedAppsSectionProps) {
   const { t } = useNamespace("settings");
@@ -65,13 +81,15 @@ export function ConnectedAppsSection({ onBack }: ConnectedAppsSectionProps) {
 
         {!isLoading && !isError && (connections?.length ?? 0) > 0 && (
           <div className="space-y-2">
-            {connections!.map((conn) => (
+            {connections!.map((conn) => {
+              const logoVariant = CLIENT_ID_TO_LOGO_VARIANT[conn.clientId];
+              return (
               <div
                 key={conn.id}
                 className="flex items-center gap-3 rounded-xl border border-border bg-ink-300/40 p-3"
               >
                 <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-300/10 text-primary-300 ring-1 ring-inset ring-primary-300/20">
-                  <Link2 size={16} />
+                  {logoVariant ? <EcosystemLogoMark variant={logoVariant} tone="mono" size={18} /> : <Link2 size={16} />}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="font-display text-sm font-semibold text-txt-1">{conn.clientId}</div>
@@ -85,7 +103,8 @@ export function ConnectedAppsSection({ onBack }: ConnectedAppsSectionProps) {
                   {t("connectedApps.revoke")}
                 </Button>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </SettingsCard>

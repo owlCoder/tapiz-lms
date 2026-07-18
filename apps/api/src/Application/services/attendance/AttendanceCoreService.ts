@@ -67,6 +67,10 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     return Ok({ attendances: attendancesResult.value, totalSessions: countResult.value });
   }
 
+  async getMyAllAttendance(studentId: number) {
+    return this.attendanceBaseRepo.findAllSubjectsSummaryForStudent(studentId);
+  }
+
   async getAllBySubjectPaged(subjectId: number, assistantId: number, query: PageQuery): Promise<Result<PageResult<Attendance>>> {
     const accessResult = await this.accessService.ensureAssistantSubjectAccess(assistantId, subjectId);
     if (!accessResult.ok) return accessResult;

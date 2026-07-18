@@ -25,6 +25,7 @@ export type Namespace =
   | 'mail'
   | 'storageAdmin'
   | 'integration'
+  | 'transcript'
 
 type NsLoaders = Record<Namespace, () => Promise<unknown>>
 
@@ -52,6 +53,7 @@ const loaders: Record<Lang, NsLoaders> = {
     mail:          () => import('./locales/sr/mail.json'),
     storageAdmin:  () => import('./locales/sr/storageAdmin.json'),
     integration:   () => import('./locales/sr/integration.json'),
+    transcript:    () => import('./locales/sr/transcript.json'),
   },
   'sr-Cyrl': {
     common:        () => import('./locales/sr-Cyrl/common.json'),
@@ -76,6 +78,7 @@ const loaders: Record<Lang, NsLoaders> = {
     mail:          () => import('./locales/sr-Cyrl/mail.json'),
     storageAdmin:  () => import('./locales/sr-Cyrl/storageAdmin.json'),
     integration:   () => import('./locales/sr-Cyrl/integration.json'),
+    transcript:    () => import('./locales/sr-Cyrl/transcript.json'),
   },
   en: {
     common:        () => import('./locales/en/common.json'),
@@ -100,6 +103,7 @@ const loaders: Record<Lang, NsLoaders> = {
     mail:          () => import('./locales/en/mail.json'),
     storageAdmin:  () => import('./locales/en/storageAdmin.json'),
     integration:   () => import('./locales/en/integration.json'),
+    transcript:    () => import('./locales/en/transcript.json'),
   },
   hu: {
   common:        () => import('./locales/hu/common.json'),
@@ -124,6 +128,7 @@ const loaders: Record<Lang, NsLoaders> = {
   mail:          () => import('./locales/hu/mail.json'),
   storageAdmin:  () => import('./locales/hu/storageAdmin.json'),
   integration:   () => import('./locales/hu/integration.json'),
+  transcript:    () => import('./locales/hu/transcript.json'),
 },
 fr: {
   common:        () => import('./locales/fr/common.json'),
@@ -148,6 +153,7 @@ fr: {
   mail:          () => import('./locales/fr/mail.json'),
   storageAdmin:  () => import('./locales/fr/storageAdmin.json'),
   integration:   () => import('./locales/fr/integration.json'),
+  transcript:    () => import('./locales/fr/transcript.json'),
 },
 }
 
@@ -194,7 +200,7 @@ const ALL_NAMESPACES: Namespace[] = [
   'common', 'landing', 'auth', 'dashboard', 'analytics', 'attendance',
   'scoresheet', 'subjects', 'knowledge', 'forms', 'admin', 'settings',
   'onboarding', 'notifications', 'calendar', 'misc', 'changelog', 'audit', 'documents', 'mail',
-  'storageAdmin',
+  'storageAdmin', 'transcript',
 ]
 
 export async function loadAndSwitch(lang: Lang, namespaces: Namespace[] = ALL_NAMESPACES) {

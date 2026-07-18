@@ -218,3 +218,18 @@ export const attendanceWeeklyTrendSchema = z.object({
   academicYear: z.string(),
   weeks: z.array(attendanceWeeklyPointSchema),
 });
+
+/** Mirrors `Domain/dto/attendance/AttendanceSubjectSummary.ts`. */
+export const myAllAttendanceSubjectSchema = z.object({
+  subjectId: z.int(),
+  subjectName: z.string(),
+  subjectCode: z.string(),
+  attendedCurrentYear: z.int(),
+  totalSessionsCurrentYear: z.int(),
+  attendedAllTime: z.int(),
+  totalSessionsAllTime: z.int(),
+});
+
+export const myAllAttendanceResponseSchema = z.object({
+  subjects: z.array(myAllAttendanceSubjectSchema),
+});

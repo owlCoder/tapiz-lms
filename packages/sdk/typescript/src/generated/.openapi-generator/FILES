@@ -91,6 +91,8 @@ docs/AttendanceMatrix200ResponseRowsInner.md
 docs/AttendanceMy200Response.md
 docs/AttendanceMy200ResponseAttendancesInner.md
 docs/AttendanceMy200ResponseAttendancesInnerSession.md
+docs/AttendanceMyAll200Response.md
+docs/AttendanceMyAll200ResponseSubjectsInner.md
 docs/AttendanceMyQrToken200Response.md
 docs/AttendanceScan200Response.md
 docs/AttendanceScanRequest.md
@@ -534,6 +536,8 @@ model/attendance-manual-bulk-add-request.ts
 model/attendance-manual-bulk-add201-response.ts
 model/attendance-matrix200-response-rows-inner.ts
 model/attendance-matrix200-response.ts
+model/attendance-my-all200-response-subjects-inner.ts
+model/attendance-my-all200-response.ts
 model/attendance-my-qr-token200-response.ts
 model/attendance-my200-response-attendances-inner-session.ts
 model/attendance-my200-response-attendances-inner.ts

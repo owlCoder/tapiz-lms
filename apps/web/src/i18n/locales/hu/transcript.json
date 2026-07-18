@@ -1,0 +1,26 @@
+{
+  "page": {
+    "title": "Leckekönyv",
+    "subtitle": "Összesített tanulmányi áttekintés",
+    "info": "Áttekintés a jelenlétről és az érdemjegy táblázatokról minden felvett tantárgyra vonatkozóan. PDF összefoglalót bármikor exportálhat.",
+    "empty": "Még nincs felvett tantárgy."
+  },
+  "summary": {
+    "subjectsCount": "Tantárgyak",
+    "overallAttendance": "Összesített jelenlét"
+  },
+  "subjectCard": {
+    "sheetsLabel": "Érdemjegy táblázatok",
+    "attendanceLabel": "Jelenlét",
+    "examStatus": {
+      "registered": "{{count}} jelentkezett",
+      "passed": "{{count}} teljesített",
+      "upcoming": "{{count}} közelgő"
+    },
+    "viewGrades": "Jegyek megtekintése"
+  },
+  "export": {
+    "button": "PDF exportálása",
+    "error": "A leckekönyv exportálása sikertelen."
+  }
+}

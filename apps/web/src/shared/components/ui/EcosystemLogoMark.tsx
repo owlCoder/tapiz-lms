@@ -1,4 +1,4 @@
-export type LogoMarkVariant = "lms" | "boards" | "playground" | "whiteboard" | "cloud" | "specs" | "sentinel" | "pulse";
+export type LogoMarkVariant = "lms" | "boards" | "playground" | "whiteboard" | "cloud" | "specs" | "sentinel" | "pulse" | "vault";
 
 /**
  * Local replacement for `@tapizlabs/ui`'s `LogoMark` (being phased out of the
@@ -60,6 +60,14 @@ const GLYPHS: Record<LogoMarkVariant, { barPath: string; accentPath: string; acc
     barPath: "M11 24 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0",
     accentPath: "M10 38 L38 10",
     accent: "#d9930d",
+  },
+  vault: {
+    // Padlock shackle (ink bar) sitting on top of the padlock body (accent).
+    barPath: "M15 22 V16 a9 9 0 1 1 18 0 V22",
+    accentPath: "M11 22 H37 V40 H11 Z",
+    // Crimson skin's light-mode accent (`--tapiz-skin-crimson-accent` in theme.css) —
+    // Vault's default brand accent is the "crimson" TAPIZ_SKIN, unused by any other product.
+    accent: "#b83b3b",
   },
 };
 

@@ -163,7 +163,9 @@
     "alreadyHasPoints": "Has points",
     "selectAll": "Select all",
     "deselectAll": "Deselect all",
-    "noStudents": "No matching students found in both sheets."
+    "noStudents": "No matching students found in both sheets.",
+    "previewMoreCount": "+{{count}} more",
+    "previewTextHint": "Text columns are shown for context only and are not copied."
   },
   "modal": {
     "title": "New sheet",

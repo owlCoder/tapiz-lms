@@ -152,7 +152,9 @@
     "alreadyHasPoints": "Van pontja",
     "selectAll": "Mindet kiválaszt",
     "deselectAll": "Kijelölés törlése",
-    "noStudents": "Nincs közös hallgató a két lapon."
+    "noStudents": "Nincs közös hallgató a két lapon.",
+    "previewMoreCount": "+{{count}} további",
+    "previewTextHint": "A szöveges oszlopok csak tájékoztató jellegűek, nem kerülnek átmásolásra."
   },
   "modal": {
     "title": "Új lap",

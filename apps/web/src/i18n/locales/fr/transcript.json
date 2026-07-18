@@ -1,0 +1,26 @@
+{
+  "page": {
+    "title": "Relevé de notes",
+    "subtitle": "Aperçu académique consolidé",
+    "info": "Aperçu de votre présence et de vos feuilles de notes pour toutes les matières inscrites. Exportez un résumé PDF à tout moment.",
+    "empty": "Aucune matière inscrite pour le moment."
+  },
+  "summary": {
+    "subjectsCount": "Matières",
+    "overallAttendance": "Présence globale"
+  },
+  "subjectCard": {
+    "sheetsLabel": "Feuilles de notes",
+    "attendanceLabel": "Présence",
+    "examStatus": {
+      "registered": "{{count}} inscrit(s)",
+      "passed": "{{count}} réussi(s)",
+      "upcoming": "{{count}} à venir"
+    },
+    "viewGrades": "Voir les notes"
+  },
+  "export": {
+    "button": "Exporter en PDF",
+    "error": "Échec de l'exportation du relevé."
+  }
+}

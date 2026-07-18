@@ -152,7 +152,9 @@
     "alreadyHasPoints": "A des points",
     "selectAll": "Tout sélectionner",
     "deselectAll": "Tout désélectionner",
-    "noStudents": "Aucun étudiant commun dans les deux feuilles."
+    "noStudents": "Aucun étudiant commun dans les deux feuilles.",
+    "previewMoreCount": "+{{count}} de plus",
+    "previewTextHint": "Les colonnes de texte sont affichées à titre indicatif uniquement et ne sont pas copiées."
   },
   "modal": {
     "title": "Nouvelle feuille",

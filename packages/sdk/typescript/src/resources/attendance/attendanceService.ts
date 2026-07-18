@@ -2,7 +2,7 @@
 import apiClient from "../../client/apiClient";
 import type { ApiSuccessBody } from "../../contracts/success/apiSuccess.types";
 import type { Attendance, MyAttendance } from "../../shared/models/Attendance";
-import type { AttendanceStats, AttendanceMatrix, AttendanceWeeklyTrend } from "../../shared/models/AttendanceStats";
+import type { AttendanceStats, AttendanceMatrix, AttendanceWeeklyTrend, AttendanceSubjectSummary } from "../../shared/models/AttendanceStats";
 import type { PageResult } from "../../types/pagination";
 import type { Row } from "../../shared/types/StatsRow";
 import type { SortKey, SortDir } from "../../shared/types/StatsRow";
@@ -27,6 +27,8 @@ export const attendanceService = {
     apiClient.get<{ attendances: MyAttendance[]; totalSessions: number }>(
       `/attendance/my?subjectId=${subjectId}`,
     ),
+  getMyAll: () =>
+    apiClient.get<{ subjects: AttendanceSubjectSummary[] }>("/attendance/my-all"),
   getAll: (subjectId: number, page = 1, limit = 50) =>
     apiClient.get<PageResult<Attendance>>(`/attendance/all?subjectId=${subjectId}&page=${page}&limit=${limit}`),
   // Fetches every attendance record for a subject by paging through the

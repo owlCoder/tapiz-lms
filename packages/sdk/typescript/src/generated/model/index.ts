@@ -40,6 +40,8 @@ export * from './attendance-matrix200-response-rows-inner';
 export * from './attendance-my200-response';
 export * from './attendance-my200-response-attendances-inner';
 export * from './attendance-my200-response-attendances-inner-session';
+export * from './attendance-my-all200-response';
+export * from './attendance-my-all200-response-subjects-inner';
 export * from './attendance-my-qr-token200-response';
 export * from './attendance-scan200-response';
 export * from './attendance-scan-request';

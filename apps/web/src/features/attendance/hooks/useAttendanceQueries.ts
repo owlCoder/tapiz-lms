@@ -59,6 +59,14 @@ export function useMyAttendance(subjectId: number | null) {
   });
 }
 
+export function useMyAllAttendance() {
+  return useQuery({
+    queryKey: qk.attendanceMyAll(),
+    queryFn: () => attendanceService.getMyAll().then((r) => r.data.subjects),
+    staleTime: 5 * 60 * 1000,
+  });
+}
+
 export function useStudentStatsPaged(
   subjectId: number | null,
   page: number,

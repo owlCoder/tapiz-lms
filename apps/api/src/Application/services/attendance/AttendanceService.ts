@@ -5,6 +5,7 @@ import type { Result } from "../../../shared/result";
 import type { Attendance } from "../../../Domain/models/Attendance";
 import type { AttendanceStats, AttendanceMatrix } from "../../../Domain/dto/attendance/AttendanceStats";
 import type { AttendanceWeeklyTrend } from "../../../Domain/dto/attendance/AttendanceWeeklyTrend";
+import type { AttendanceSubjectSummary } from "../../../Domain/dto/attendance/AttendanceSubjectSummary";
 import type { StudentStatsRow } from "../../../Domain/dto/attendance/StudentStatsRow";
 import type { ScanQRDto } from "../../../Domain/dto/attendance/ScanQRDto";
 import type { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
@@ -23,6 +24,7 @@ export class AttendanceService implements IAttendanceService {
   issueStudentQr(studentId: number, firstName: string, lastName: string): Promise<Result<StudentQrTokenResult>> { return this.core.issueStudentQr(studentId, firstName, lastName); }
   scanStudent(assistantId: number, dto: ScanStudentQRDto): Promise<Result<ScanStudentResult>> { return this.core.scanStudent(assistantId, dto); }
   getMyAttendance(studentId: number, subjectId: number): Promise<Result<{ attendances: Attendance[]; totalSessions: number }>> { return this.core.getMyAttendance(studentId, subjectId); }
+  getMyAllAttendance(studentId: number): Promise<Result<AttendanceSubjectSummary[]>> { return this.core.getMyAllAttendance(studentId); }
   getAllBySubjectPaged(subjectId: number, assistantId: number, query: PageQuery): Promise<Result<PageResult<Attendance>>> { return this.core.getAllBySubjectPaged(subjectId, assistantId, query); }
   manualAdd(subjectId: number, studentId: number, sessionId: number, assistantId: number): Promise<Result<Attendance>> { return this.core.manualAdd(subjectId, studentId, sessionId, assistantId); }
   manualBulkAdd(subjectId: number, studentIds: number[], sessionId: number, assistantId: number): Promise<Result<{ added: number[]; duplicates: number[]; invalidStudents: number[] }>> { return this.core.manualBulkAdd(subjectId, studentIds, sessionId, assistantId); }

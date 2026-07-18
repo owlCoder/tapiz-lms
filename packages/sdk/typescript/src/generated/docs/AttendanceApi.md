@@ -11,6 +11,7 @@ All URIs are relative to */api*
 |[**attendanceManualBulkAdd**](#attendancemanualbulkadd) | **POST** /attendance/manual-bulk | |
 |[**attendanceMatrix**](#attendancematrix) | **GET** /attendance/matrix | |
 |[**attendanceMy**](#attendancemy) | **GET** /attendance/my | |
+|[**attendanceMyAll**](#attendancemyall) | **GET** /attendance/my-all | |
 |[**attendanceMyQrToken**](#attendancemyqrtoken) | **GET** /attendance/my-qr-token | |
 |[**attendanceScan**](#attendancescan) | **POST** /attendance/scan | |
 |[**attendanceScanStudent**](#attendancescanstudent) | **POST** /attendance/scan-student | |
@@ -404,6 +405,52 @@ const { status, data } = await apiInstance.attendanceMy(
 |-------------|-------------|------------------|
 |**200** | Success |  -  |
 |**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **attendanceMyAll**
+> AttendanceMyAll200Response attendanceMyAll()
+
+
+### Example
+
+```typescript
+import {
+    AttendanceApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AttendanceApi(configuration);
+
+const { status, data } = await apiInstance.attendanceMyAll();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**AttendanceMyAll200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**500** | Error |  -  |

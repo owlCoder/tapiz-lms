@@ -5,6 +5,7 @@ import { ScanStudentQRDto } from "../../dto/attendance/ScanStudentQRDto";
 import { ScanStudentResult } from "../../dto/attendance/ScanStudentResult";
 import { StudentQrTokenResult } from "../../dto/attendance/StudentQrTokenResult";
 import { Attendance } from "../../models/Attendance";
+import type { AttendanceSubjectSummary } from "../../dto/attendance/AttendanceSubjectSummary";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 
 export interface IAttendanceBaseService {
@@ -12,6 +13,7 @@ export interface IAttendanceBaseService {
   issueStudentQr(studentId: number, firstName: string, lastName: string): Promise<Result<StudentQrTokenResult>>;
   scanStudent(assistantId: number, dto: ScanStudentQRDto): Promise<Result<ScanStudentResult>>;
   getMyAttendance(studentId: number, subjectId: number): Promise<Result<{ attendances: Attendance[]; totalSessions: number }>>;
+  getMyAllAttendance(studentId: number): Promise<Result<AttendanceSubjectSummary[]>>;
   getAllBySubjectPaged(subjectId: number, assistantId: number, query: PageQuery): Promise<Result<PageResult<Attendance>>>;
   manualAdd(subjectId: number, studentId: number, sessionId: number, assistantId: number): Promise<Result<Attendance>>;
   manualBulkAdd(subjectId: number, studentIds: number[], sessionId: number, assistantId: number): Promise<Result<{ added: number[]; duplicates: number[]; invalidStudents: number[] }>>;
