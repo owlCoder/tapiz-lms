@@ -5,6 +5,7 @@ import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } fr
 import { SectionHeader } from "../../features/dashboard";
 import { useApiKeys, type ApiKey, type ApiKeyScope, type CreateApiKeyPayload } from "../../features/integrations";
 import { useAuth } from "../../features/auth";
+import { PlanGate } from "../../features/plan";
 import { env } from "../../lib/env";
 
 const ALL_SCOPES: ApiKeyScope[] = ["grades:read", "students:read", "attendance:read"];
@@ -73,7 +74,7 @@ export default function AdminApiKeysPage() {
     setKeyCopied(true);
   };
 
-  return (
+  const content = (
     <>
       <div className="min-w-0 space-y-5">
         <PageHeader
@@ -327,4 +328,11 @@ Authorization: Bearer &lt;api_key&gt;
       )}
     </>
   );
+
+  // Super-admin is never plan-gated (this page's own account has no institution/plan of its own);
+  // only the faculty-manager view is gated behind the api_keys feature.
+  if (isFacultyManager) {
+    return <PlanGate feature="api_keys">{content}</PlanGate>;
+  }
+  return content;
 }

@@ -128,17 +128,6 @@ export function SubjectForm({
               value={absenceThreshold} onChange={(e) => onThresholdChange(Math.max(0, Number(e.target.value)))} />
           </div>
           <div>
-            <label className="label">{t("form.minAttendancePctLabel")}</label>
-            <input className="input-field w-full" type="number" min={0} max={100} step={1} placeholder={t("form.minAttendancePctPlaceholder")}
-              value={minAttendancePct ?? ""}
-              onChange={(e) => {
-                const raw = e.target.value;
-                if (raw === "") { onMinAttendancePctChange(null); return; }
-                onMinAttendancePctChange(Math.min(100, Math.max(0, Number(raw))));
-              }} />
-            <p className="text-[11px] text-txt-4 mt-1">{t("form.minAttendancePctHint")}</p>
-          </div>
-          <div>
             <label className="label">{t("form.majorLabel")}</label>
             {mode === "create" ? (
               <div className="flex items-center gap-2">
@@ -164,6 +153,18 @@ export function SubjectForm({
               </div>
             )}
           </div>
+        </div>
+        {/* Min. % prisustva — pun red, izdvojeno jer nosi duz podnaslov koji lomi 2-kolonski grid */}
+        <div>
+          <label className="label">{t("form.minAttendancePctLabel")}</label>
+          <input className="input-field w-full" type="number" min={0} max={100} step={1} placeholder={t("form.minAttendancePctPlaceholder")}
+            value={minAttendancePct ?? ""}
+            onChange={(e) => {
+              const raw = e.target.value;
+              if (raw === "") { onMinAttendancePctChange(null); return; }
+              onMinAttendancePctChange(Math.min(100, Math.max(0, Number(raw))));
+            }} />
+          <p className="text-[11px] text-txt-4 mt-1">{t("form.minAttendancePctHint")}</p>
         </div>
         {/* Izostanci po tipu nastave */}
         <div>
