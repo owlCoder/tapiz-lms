@@ -111,6 +111,15 @@
     "headline": "Plans that scale with the institution.",
     "description": "Start with one course, expand to a team, then introduce Tapiz as a central system for the whole faculty without changing the workflow.",
     "footer": "All plans include SSL encryption, automatic backups and priority security updates.",
+    "calculator": {
+      "badge": "calculator",
+      "headline": "Find your plan",
+      "description": "Tell us how many subjects (courses) you plan to run — the calculator matches you to the right plan automatically.",
+      "label": "{{count}} subjects",
+      "manualLabel": "or enter a number:",
+      "matchBadge": "Recommended for you",
+      "contactBadge": "Talk to us for a custom quote"
+    },
     "storageFeature": "{{amount}} file storage per faculty",
     "storageFeatureUnlimited": "Custom file storage quota, per agreement",
     "plans": {

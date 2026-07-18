@@ -1462,6 +1462,120 @@ html.dark .lp-page .lp-price-card ul li svg {
   color: var(--lp-muted);
 }
 
+/* ---------- pricing: interactive plan calculator ---------- */
+
+.lp-calc-section {
+  margin: 0 0 2.75rem;
+  padding: 2rem clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: var(--lp-radius);
+  border: 1px solid var(--lp-border);
+  background: var(--lp-surface);
+}
+
+.lp-calc-section .lp-section-head {
+  margin-bottom: 1.75rem;
+}
+
+.lp-calc-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: 2rem;
+  align-items: start;
+}
+
+.lp-calc-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+}
+
+.lp-calc-label {
+  font-family: var(--lp-font);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--lp-text);
+}
+
+.lp-calc-slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  appearance: none;
+  background: var(--lp-border-hi);
+  outline: none;
+  cursor: pointer;
+}
+
+.lp-calc-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--lp-purple);
+  border: 3px solid var(--lp-bg);
+  box-shadow: 0 0 0 1px var(--lp-purple);
+  cursor: pointer;
+}
+
+.lp-calc-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--lp-bg);
+  border-radius: 999px;
+  background: var(--lp-purple);
+  box-shadow: 0 0 0 1px var(--lp-purple);
+  cursor: pointer;
+}
+
+.lp-calc-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--lp-muted);
+}
+
+.lp-calc-manual {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--lp-muted);
+}
+
+.lp-calc-number {
+  width: 5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--lp-radius-sm);
+  border: 1px solid var(--lp-border-hi);
+  background: var(--lp-bg);
+  color: var(--lp-text);
+  font-size: 0.9rem;
+}
+
+.lp-calc-result {
+  margin: 0;
+}
+
+.lp-calc-result-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--lp-purple);
+  background: color-mix(in srgb, var(--lp-purple) 12%, transparent);
+}
+
+@media (max-width: 900px) {
+  .lp-calc-card {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1024px) {
   .lp-pricing-grid {
     grid-template-columns: 1fr;

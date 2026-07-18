@@ -3,6 +3,7 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 import { usePlanData } from "../../../plan/models/planData";
 import { SectionHeader } from "../primitives/SectionHeader";
 import { LandingButton } from "../primitives/LandingButton";
+import { PlanCalculator } from "./PlanCalculator";
 
 export function PricingSection() {
   const { t } = useNamespace("landing");
@@ -12,6 +13,15 @@ export function PricingSection() {
     <section id="pricing" className="lp-section lp-pricing-section">
       <div className="lp-container">
         <SectionHeader eyebrow={t("pricing.badge")} title={t("pricing.headline")} description={t("pricing.description")} align="center" />
+        <div className="lp-calc-section">
+          <SectionHeader
+            eyebrow={t("pricing.calculator.badge")}
+            title={t("pricing.calculator.headline")}
+            description={t("pricing.calculator.description")}
+            align="center"
+          />
+          <PlanCalculator />
+        </div>
         <div className="lp-pricing-grid">
           {plans.map((plan) => (
             <article key={plan.type} className={`lp-price-card ${plan.highlighted ? "is-highlighted" : ""}`}>

@@ -111,6 +111,15 @@
     "headline": "Planovi koji skaliraju sa institucijom.",
     "description": "Počnite sa jednim predmetom, proširite na tim, pa uvedite Tapiz kao centralni sistem za ceo fakultet bez promene radnog toka.",
     "footer": "Svi planovi uključuju SSL enkripciju, automatske backup-ove i prioritetne sigurnosne nadogradnje.",
+    "calculator": {
+      "badge": "kalkulator",
+      "headline": "Pronađite svoj plan",
+      "description": "Recite nam koliko predmeta planirate da vodite — kalkulator vas automatski povezuje sa odgovarajućim planom.",
+      "label": "{{count}} predmeta",
+      "manualLabel": "ili unesite broj:",
+      "matchBadge": "Preporučeno za vas",
+      "contactBadge": "Kontaktirajte nas za prilagođenu ponudu"
+    },
     "storageFeature": "{{amount}} prostora za fajlove po fakultetu",
     "storageFeatureUnlimited": "Prilagođena kvota prostora za fajlove, po dogovoru",
     "plans": {

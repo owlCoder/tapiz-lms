@@ -111,6 +111,15 @@
     "headline": "Csomagok, amelyek az intézménnyel skálázódnak.",
     "description": "Induljon egy tantárggyal, bővítse csapatra, majd vezesse be a Tapizt központi rendszerként az egész karon a munkafolyamat megváltoztatása nélkül.",
     "footer": "Minden csomag tartalmaz SSL titkosítást, automatikus biztonsági mentéseket és prioritásos biztonsági frissítéseket.",
+    "calculator": {
+      "badge": "kalkulátor",
+      "headline": "Találja meg a csomagját",
+      "description": "Mondja meg, hány tantárgyat tervez futtatni — a kalkulátor automatikusan a megfelelő csomaghoz igazítja.",
+      "label": "{{count}} tantárgy",
+      "manualLabel": "vagy adjon meg egy számot:",
+      "matchBadge": "Az Ön számára ajánlott",
+      "contactBadge": "Kérjen egyedi ajánlatot"
+    },
     "storageFeature": "{{amount}} fájltárhely karonként",
     "storageFeatureUnlimited": "Egyedi fájltárhely-kvóta, megállapodás szerint",
     "plans": {
