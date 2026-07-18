@@ -58,6 +58,8 @@ import type { IDocumentFolderService } from "../../Domain/services/documents/IDo
 import type { ILicenseService } from "../../Domain/services/license/ILicenseService";
 import { LicenseService } from "../../Application/services/license/LicenseService";
 import { LicenseMailClient } from "../../Application/services/license/LicenseMailClient";
+import { StorageQuotaAlertService } from "../../Application/services/storage/StorageQuotaAlertService";
+import { StorageQuotaAlertMailClient } from "../../Application/services/storage/StorageQuotaAlertMailClient";
 import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
 import { PlanDefinitionService } from "../../Application/services/plan/PlanDefinitionService";
 import type { IInvoiceService } from "../../Domain/services/billing/IInvoiceService";
@@ -108,6 +110,7 @@ export interface AppServices extends PlanningServices, ApiKeyServices {
   documentService:         IDocumentService;
   documentFolderService:   IDocumentFolderService;
   licenseService:          ILicenseService;
+  storageQuotaAlertService: StorageQuotaAlertService;
   planDefinitionService:   IPlanDefinitionService;
   invoiceService:          IInvoiceService;
   mailboxClient:           IMailboxServiceClient;
@@ -156,6 +159,18 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const billing = buildBillingServices(r, logger, licenseService, content.auditService);
   const storageSettingsService = new StorageSettingsService(r.facultyRepo, r.universityRepo, storageAdminClient, logger);
   const retentionService = new RetentionService(r.retentionRepo, logger);
+  const storageQuotaAlertMailClient = new StorageQuotaAlertMailClient({
+    baseUrl: process.env.MAIL_SERVICE_URL ?? "",
+    secret: process.env.MAIL_SERVICE_SECRET ?? "",
+  });
+  const storageQuotaAlertService = new StorageQuotaAlertService(
+    storageAdminClient,
+    r.storageQuotaAlertRepo,
+    r.facultyRepo,
+    r.facultyManagerRepo,
+    logger,
+    storageQuotaAlertMailClient,
+  );
 
   return {
     logger,
@@ -172,6 +187,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...billing,
     mailboxClient,
     storageSettingsService,
+    storageQuotaAlertService,
     retentionService,
     ...buildPlanningServices(r),
     ...buildApiKeyServices(r),

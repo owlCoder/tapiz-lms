@@ -1,0 +1,107 @@
+import { useState } from "react";
+import { useNamespace } from "../../../i18n/useNamespace";
+import { Button, ChevronLeft, ConfirmDialog, EmptyState, Link2, Skeleton, X } from "@tapizlabs/ui";
+import { useToast } from "../../../shared/hooks/useToast";
+import { useApiError } from "../../../shared/hooks/useApiError";
+import { formatDate } from "../../../utils/date";
+import { useOAuthConnections, useRevokeOAuthConnection } from "../hooks/useOAuthConnections";
+import { SettingsCard } from "./shared/SettingsCard";
+import type { OAuthConnectionDto } from "@tapizlabs/sdk/contracts";
+
+interface ConnectedAppsSectionProps {
+  onBack: () => void;
+}
+
+export function ConnectedAppsSection({ onBack }: ConnectedAppsSectionProps) {
+  const { t } = useNamespace("settings");
+  const { showToast } = useToast();
+  const { resolveApiError } = useApiError();
+
+  const { data: connections, isLoading, isError } = useOAuthConnections();
+  const { mutate: revoke, isPending: revoking } = useRevokeOAuthConnection();
+  const [confirmTarget, setConfirmTarget] = useState<OAuthConnectionDto | null>(null);
+
+  const handleRevoke = () => {
+    if (!confirmTarget) return;
+    revoke(confirmTarget.id, {
+      onSuccess: () => {
+        showToast(t("connectedApps.revokeSuccess"), true);
+        setConfirmTarget(null);
+      },
+      onError: (err) => {
+        showToast(resolveApiError(err, t("connectedApps.revokeError")), false);
+        setConfirmTarget(null);
+      },
+    });
+  };
+
+  return (
+    <div className="space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
+      <button
+        type="button"
+        onClick={onBack}
+        className="flex items-center gap-1.5 text-xs font-semibold text-txt-3 transition-colors hover:text-txt-1"
+      >
+        <ChevronLeft size={14} /> {t("connectedApps.back")}
+      </button>
+
+      <SettingsCard>
+        <h3 className="mb-1 font-display text-sm font-bold text-txt-1">{t("connectedApps.title")}</h3>
+        <p className="mb-3 text-[13px] leading-snug text-txt-3">{t("connectedApps.intro")}</p>
+
+        {isLoading && (
+          <div className="space-y-2">
+            {[0, 1].map((i) => <Skeleton key={i} className="h-14 w-full" />)}
+          </div>
+        )}
+
+        {!isLoading && isError && (
+          <p className="text-[13px] text-warn">{t("connectedApps.loadError")}</p>
+        )}
+
+        {!isLoading && !isError && (connections?.length ?? 0) === 0 && (
+          <EmptyState icon={<Link2 size={20} />} message={t("connectedApps.empty")} />
+        )}
+
+        {!isLoading && !isError && (connections?.length ?? 0) > 0 && (
+          <div className="space-y-2">
+            {connections!.map((conn) => (
+              <div
+                key={conn.id}
+                className="flex items-center gap-3 rounded-xl border border-border bg-ink-300/40 p-3"
+              >
+                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-300/10 text-primary-300 ring-1 ring-inset ring-primary-300/20">
+                  <Link2 size={16} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="font-display text-sm font-semibold text-txt-1">{conn.clientId}</div>
+                  <div className="mt-0.5 text-[12px] text-txt-3">
+                    {t("connectedApps.connectedSince", { date: formatDate(conn.createdAt) })}
+                    {" · "}
+                    {t("connectedApps.lastUsed", { date: formatDate(conn.lastUsedAt) })}
+                  </div>
+                </div>
+                <Button variant="secondary" size="sm" icon={<X size={13} />} onClick={() => setConfirmTarget(conn)}>
+                  {t("connectedApps.revoke")}
+                </Button>
+              </div>
+            ))}
+          </div>
+        )}
+      </SettingsCard>
+
+      {confirmTarget && (
+        <ConfirmDialog
+          title={t("connectedApps.revokeConfirmTitle")}
+          description={t("connectedApps.revokeConfirmDesc", { clientId: confirmTarget.clientId })}
+          confirmLabel={t("connectedApps.revoke")}
+          danger
+          icon={<X size={16} />}
+          loading={revoking}
+          onConfirm={handleRevoke}
+          onCancel={() => setConfirmTarget(null)}
+        />
+      )}
+    </div>
+  );
+}

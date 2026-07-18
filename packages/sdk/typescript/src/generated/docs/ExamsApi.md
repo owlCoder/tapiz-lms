@@ -239,7 +239,7 @@ This endpoint does not have any parameters.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **examRegister**
-> NewsDelete200Response examRegister()
+> NewsDelete200Response examRegister(examRegisterRequest)
 
 
 ### Example
@@ -247,16 +247,19 @@ This endpoint does not have any parameters.
 ```typescript
 import {
     ExamsApi,
-    Configuration
+    Configuration,
+    ExamRegisterRequest
 } from '@tapizlabs/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new ExamsApi(configuration);
 
 let id: number; // (default to undefined)
+let examRegisterRequest: ExamRegisterRequest; //
 
 const { status, data } = await apiInstance.examRegister(
-    id
+    id,
+    examRegisterRequest
 );
 ```
 
@@ -264,6 +267,7 @@ const { status, data } = await apiInstance.examRegister(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **examRegisterRequest** | **ExamRegisterRequest**|  | |
 | **id** | [**number**] |  | defaults to undefined|
 
 
@@ -277,7 +281,7 @@ const { status, data } = await apiInstance.examRegister(
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

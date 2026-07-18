@@ -118,4 +118,8 @@ export class LicenseService implements ILicenseService {
   async expireDueLicenses(now = new Date()): Promise<Result<License[]>> {
     return this.lifecycleService.expireDueLicenses(now);
   }
+
+  async sendExpiryReminders(windowDays: number, now = new Date()): Promise<Result<number>> {
+    return this.issuanceService.sendExpiryReminders(windowDays, now);
+  }
 }

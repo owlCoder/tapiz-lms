@@ -27,5 +27,7 @@ export interface ILicenseRepository {
   create(data: CreateLicenseData): Promise<Result<License>>;
   update(id: number, data: Partial<License>): Promise<Result<License>>;
   markExpired(cutoff: Date): Promise<Result<License[]>>;
+  /** Active licenses expiring within `[from, to]` that haven't had a reminder sent yet. */
+  findExpiringForReminder(from: Date, to: Date): Promise<Result<License[]>>;
   delete(id: number): Promise<Result<void>>;
 }

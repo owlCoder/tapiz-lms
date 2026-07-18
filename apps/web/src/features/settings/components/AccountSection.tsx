@@ -9,7 +9,7 @@ import { TwoFactorRow } from "./TwoFactorRow";
 import { useProfile } from "../hooks/useProfile";
 import { useFacultyManagerProfile, useAdminProfile } from "../hooks/useProfileQueries";
 import { AssistantProfile, StudentProfile, FacultyManagerProfile, SuperAdminProfile } from "../../../types/SettingsDialog";
-import { Ban, ChevronRight, Edit, Lock, QrCode, Shield } from "@tapizlabs/ui";
+import { Ban, ChevronRight, Edit, Link2, Lock, QrCode, Shield } from "@tapizlabs/ui";
 import { SRow } from "./shared/SRow";
 import { SettingsCard } from "./shared/SettingsCard";
 import { DeactivationForm } from "./DeactivationForm";
@@ -17,6 +17,7 @@ import { SessionsSubSection } from "../../../shared/components/shared/SessionsSu
 import { ProfileEditForm } from "./ProfileEditForm";
 import { QrScannerModal } from "./QrScannerModal";
 import { StorageSettingsSection } from "./StorageSettingsSection";
+import { ConnectedAppsSection } from "./ConnectedAppsSection";
 
 
 export function AccountSection() {
@@ -38,6 +39,7 @@ export function AccountSection() {
   const [editView, setEditView] = useState(false);
   const [showSessions, setShowSessions] = useState(false);
   const [showQrScanner, setShowQrScanner] = useState(false);
+  const [showConnectedApps, setShowConnectedApps] = useState(false);
 
   const isLoading = isSuperAdmin ? adminLoading : isFacultyManager ? fmLoading : profileLoading;
 
@@ -93,6 +95,10 @@ export function AccountSection() {
 
   if (showSessions) {
     return <SessionsSubSection onBack={() => setShowSessions(false)} />;
+  }
+
+  if (showConnectedApps) {
+    return <ConnectedAppsSection onBack={() => setShowConnectedApps(false)} />;
   }
 
   if (editView) {
@@ -153,6 +159,13 @@ export function AccountSection() {
             label={t("account.qrLogin")}
             desc={t("account.qrLoginDesc")}
             onClick={() => setShowQrScanner(true)}
+            right={<ChevronRight size={14} className="text-txt-3" />}
+          />
+          <SRow
+            icon={<Link2 size={18} />}
+            label={t("account.connectedApps")}
+            desc={t("account.connectedAppsDesc")}
+            onClick={() => setShowConnectedApps(true)}
             right={<ChevronRight size={14} className="text-txt-3" />}
           />
         </div>

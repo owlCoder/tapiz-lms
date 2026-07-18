@@ -12,6 +12,7 @@ import { effectivePlan, entitlementsForPlan, type BindingPlanSnapshot } from "./
 const CODE_TTL_S = 60;
 const ACCESS_TOKEN_TTL_S = 300;
 const CODE_KEY_PREFIX = "oauth:code:";
+const REVOKED_GRANT_KEY_PREFIX = "oauth:revoked-grant:";
 
 export type OAuthClient = {
   client_id: string;
@@ -103,16 +104,38 @@ export async function consumeAuthorizationCode(code: string): Promise<Authorizat
 // Access token claims are deliberately NOT a valid LMS session payload:
 // `sub` is a string ("role:id") and `aud` is the client — the LMS `authenticate`
 // middleware requires a numeric `sub`, so this token can never be replayed
-// against regular LMS endpoints.
-export function issueAccessToken(userId: number, role: UserRole, clientId: string): string {
+// against regular LMS endpoints. `gid` (grant id, the persisted oauth_grants row)
+// lets an already-issued token be revoked before its 300s TTL naturally expires —
+// see verifyAccessToken's blocklist check and revokeGrant() below.
+export function issueAccessToken(userId: number, role: UserRole, clientId: string, grantId: number): string {
   return jwt.sign(
-    { sub: `${role}:${userId}`, scope: "profile" },
+    { sub: `${role}:${userId}`, scope: "profile", gid: grantId },
     JWT_SECRET,
     { algorithm: "HS256", expiresIn: ACCESS_TOKEN_TTL_S, audience: clientId },
   );
 }
 
-export function verifyAccessToken(token: string, clientIds: string[]): { userId: number; role: UserRole } | null {
+/**
+ * Revocation for a token still within its (short, 300s max) TTL: a Valkey key with a TTL
+ * matching the token's remaining lifetime, checked by verifyAccessToken. This is deliberately
+ * NOT a DB read on the hot path — connected-apps revoke is rare and this list is tiny/short-lived
+ * (never outlives one access token's lifetime), unlike the persisted oauth_grants row which is
+ * the source of truth for the "connected apps" list itself.
+ */
+export async function blockGrant(grantId: number): Promise<void> {
+  const valkey = await getReadyValkeyClient();
+  await valkey.set(REVOKED_GRANT_KEY_PREFIX + grantId, "1", "EX", ACCESS_TOKEN_TTL_S);
+}
+
+async function isGrantBlocked(grantId: number): Promise<boolean> {
+  const valkey = await getReadyValkeyClient();
+  return (await valkey.exists(REVOKED_GRANT_KEY_PREFIX + grantId)) === 1;
+}
+
+export async function verifyAccessToken(
+  token: string,
+  clientIds: string[],
+): Promise<{ userId: number; role: UserRole; grantId: number } | null> {
   if (clientIds.length === 0) return null;
   try {
     const decoded = jwt.verify(token, JWT_SECRET, {
@@ -121,8 +144,10 @@ export function verifyAccessToken(token: string, clientIds: string[]): { userId:
     }) as jwt.JwtPayload;
     const [role, idStr] = String(decoded.sub ?? "").split(":");
     const userId = Number(idStr);
-    if (!role || !Number.isInteger(userId)) return null;
-    return { userId, role: role as UserRole };
+    const grantId = Number(decoded.gid);
+    if (!role || !Number.isInteger(userId) || !Number.isInteger(grantId)) return null;
+    if (await isGrantBlocked(grantId)) return null;
+    return { userId, role: role as UserRole, grantId };
   } catch {
     return null;
   }

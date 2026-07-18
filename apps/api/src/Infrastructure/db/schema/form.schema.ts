@@ -4,6 +4,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { subjects } from "./subject.schema";
 import { assistants, students } from "./auth.schema";
+import type { QuestionCondition } from "../../../Domain/dto/forms/FormQuestionDto";
 
 export const forms = pgTable("forms", {
   id:           serial("id").primaryKey(),
@@ -44,6 +45,7 @@ export const formQuestions = pgTable("form_questions", {
   required:  boolean("required").notNull().default(false),
   options:   jsonb("options").$type<string[]>().default([]),
   position:  integer("position").notNull().default(0),
+  condition: jsonb("condition").$type<QuestionCondition | null>(),
   createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
   index("idx_form_questions_form").on(t.formId),

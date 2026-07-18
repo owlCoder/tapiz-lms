@@ -24,3 +24,5 @@ export * from "./license.schema";
 export * from "./planDefinition.schema";
 export * from "./billing.schema";
 export * from "./apiKey.schema";
+export * from "./storageQuotaAlert.schema";
+export * from "./oauth.schema";

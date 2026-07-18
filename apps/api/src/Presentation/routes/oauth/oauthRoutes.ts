@@ -1,8 +1,10 @@
 import { Hono } from "hono";
 import { oauthTokenBodySchema } from "../../schemas/oauth/oauthSchemas";
 import type { IOAuthProfileRepository } from "../../../Domain/repositories/oauth/IOAuthProfileRepository";
+import type { IOAuthGrantRepository } from "../../../Domain/repositories/oauth/IOAuthGrantRepository";
 import {
   ACCESS_TOKEN_EXPIRES_IN,
+  blockGrant,
   consumeAuthorizationCode,
   createAuthorizationCode,
   findClient,
@@ -17,7 +19,17 @@ import {
 } from "../../../Application/services/oauth/OAuthService";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
-import { oauthAuthorizeContract, oauthContractManifest, oauthTokenContract, oauthUserinfoContract } from "../../contracts/oauth/oauthContracts";
+import { sendError } from "../../middleware/errorHandler";
+import { structuredError } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import {
+  oauthAuthorizeContract,
+  oauthConnectionListContract,
+  oauthConnectionRevokeContract,
+  oauthContractManifest,
+  oauthTokenContract,
+  oauthUserinfoContract,
+} from "../../contracts/oauth/oauthContracts";
 
 // RFC 6749 error shape — consumed by Auth.js (oauth4webapi), not by our UI,
 // so errors here use the spec format instead of the app-wide sendError shape.
@@ -40,7 +52,7 @@ function parseBasicAuth(header: string | undefined): { clientId: string; clientS
   }
 }
 
-export function createOAuthRouter(profileRepo: IOAuthProfileRepository): Hono {
+export function createOAuthRouter(profileRepo: IOAuthProfileRepository, grantRepo: IOAuthGrantRepository): Hono {
   const router = new Hono();
 
   mountContractRouter(router, oauthContractManifest, {
@@ -130,7 +142,12 @@ export function createOAuthRouter(profileRepo: IOAuthProfileRepository): Hono {
         return respond(c, oauthTokenContract, e.status, e.body);
       }
 
-      const accessToken = issueAccessToken(codePayload.userId, codePayload.role, client.client_id);
+      const grant = await grantRepo.upsertActive(codePayload.userId, codePayload.role, client.client_id);
+      if (!grant.ok) {
+        const e = oauthTemporaryUnavailable();
+        return respond(c, oauthTokenContract, e.status, e.body);
+      }
+      const accessToken = issueAccessToken(codePayload.userId, codePayload.role, client.client_id, grant.value.id);
       c.header("Cache-Control", "no-store");
       c.header("Pragma", "no-cache");
       return respond(c, oauthTokenContract, 200, {
@@ -145,7 +162,7 @@ export function createOAuthRouter(profileRepo: IOAuthProfileRepository): Hono {
     oauthUserinfo: async (c) => {
       const header = c.req.header("authorization");
       const token = header?.startsWith("Bearer ") ? header.slice(7) : null;
-      const verified = token ? verifyAccessToken(token, loadClients().map(cl => cl.client_id)) : null;
+      const verified = token ? await verifyAccessToken(token, loadClients().map(cl => cl.client_id)) : null;
       if (!verified) {
         const e = oauthError(401, "invalid_token", "Neispravan ili istekao access token");
         c.header("WWW-Authenticate", "Bearer");
@@ -159,6 +176,28 @@ export function createOAuthRouter(profileRepo: IOAuthProfileRepository): Hono {
         return respond(c, oauthUserinfoContract, 401, e.body);
       }
       return respond(c, oauthUserinfoContract, 200, info);
+    },
+
+    // ── Connected apps (end-user Settings UI) ─────────────────────────────────
+    oauthConnectionList: async (c) => {
+      const user = c.get("user");
+      const result = await grantRepo.listActive(user.sub, user.role);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, oauthConnectionListContract, 200, result.value.map((g) => ({
+        id: g.id,
+        clientId: g.clientId,
+        createdAt: g.createdAt.toISOString(),
+        lastUsedAt: g.lastUsedAt.toISOString(),
+      })));
+    },
+
+    oauthConnectionRevoke: async (c, { params }) => {
+      const user = c.get("user");
+      const result = await grantRepo.revoke(params.id, user.sub, user.role);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      if (!result.value) return sendError(c, structuredError(MessageCode.OAUTH_CONNECTION_NOT_FOUND), 404);
+      await blockGrant(params.id);
+      return respond(c, oauthConnectionRevokeContract, 200, { ok: true });
     },
   });
 

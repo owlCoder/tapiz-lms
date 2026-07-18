@@ -48,15 +48,23 @@ export function FormBuilder({ isOpen, initialForm, onSave, onCancel }: Props) {
   const updateQ = (idx: number, patch: Partial<FormQuestion>) =>
     setQuestions((q) => q.map((x, i) => (i === idx ? { ...x, ...patch } : x)));
 
+  /** Drops any `condition` that no longer references a question earlier in the list (removed or reordered past it). */
+  const clearInvalidConditions = (list: FormQuestion[]): FormQuestion[] =>
+    list.map((q, idx) => {
+      if (!q.condition) return q;
+      const validTargetIds = new Set(list.slice(0, idx).map((p) => p.id).filter((id) => id != null));
+      return validTargetIds.has(q.condition.questionId) ? q : { ...q, condition: null };
+    });
+
   const removeQ = (idx: number) =>
-    setQuestions((q) => q.filter((_, i) => i !== idx));
+    setQuestions((q) => clearInvalidConditions(q.filter((_, i) => i !== idx)));
 
   const moveQ = (idx: number, dir: -1 | 1) => {
     const next = [...questions];
     const swap = idx + dir;
     if (swap < 0 || swap >= next.length) return;
     [next[idx], next[swap]] = [next[swap], next[idx]];
-    setQuestions(next);
+    setQuestions(clearInvalidConditions(next));
   };
 
   const addOption = (idx: number) => updateQ(idx, { options: [...(questions[idx].options ?? []), ""] });
@@ -176,6 +184,7 @@ export function FormBuilder({ isOpen, initialForm, onSave, onCancel }: Props) {
             question={q}
             index={idx}
             total={questions.length}
+            priorQuestions={questions.slice(0, idx)}
             onUpdate={(patch) => updateQ(idx, patch)}
             onRemove={() => removeQ(idx)}
             onMove={(dir) => moveQ(idx, dir)}

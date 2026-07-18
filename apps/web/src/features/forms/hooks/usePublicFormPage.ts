@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { Form } from "../models";
 import { formService } from "@tapizlabs/sdk/forms";
 import type { PublicFormAnswers, PublicFormErrors } from "../components/public-form";
-import { getPublicFormStatus, isValidPublicForm } from "../components/public-form";
+import { evaluateCondition, getPublicFormStatus, isValidPublicForm } from "../components/public-form";
 
 type UsePublicFormPageOptions = {
   requiredMessage: string;
@@ -48,7 +48,7 @@ export function usePublicFormPage({ requiredMessage, submitErrorMessage, token }
     if (!form) return false;
     const nextErrors: PublicFormErrors = {};
     for (const question of form.questions ?? []) {
-      if (!question.required || !question.id) continue;
+      if (!question.required || !question.id || !evaluateCondition(question.condition, answers)) continue;
       const value = answers[question.id];
       if (!value || (Array.isArray(value) ? value.length === 0 : value.trim() === "")) {
         nextErrors[question.id] = requiredMessage;

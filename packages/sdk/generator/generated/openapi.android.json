@@ -17904,6 +17904,38 @@
                           "type": "integer",
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
+                        },
+                        "condition": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "questionId": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "operator": {
+                              "type": "string",
+                              "enum": [
+                                "equals",
+                                "notEquals",
+                                "in"
+                              ]
+                            },
+                            "value": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "questionId",
+                            "operator",
+                            "value"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -18226,6 +18258,37 @@
                             "type": "integer",
                             "minimum": -9007199254740991,
                             "maximum": 9007199254740991
+                          },
+                          "condition": {
+                            "nullable": true,
+                            "type": "object",
+                            "properties": {
+                              "questionId": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "operator": {
+                                "type": "string",
+                                "enum": [
+                                  "equals",
+                                  "notEquals",
+                                  "in"
+                                ]
+                              },
+                              "value": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "questionId",
+                              "operator",
+                              "value"
+                            ],
+                            "additionalProperties": false
                           }
                         },
                         "required": [
@@ -18234,7 +18297,8 @@
                           "type",
                           "required",
                           "options",
-                          "position"
+                          "position",
+                          "condition"
                         ],
                         "additionalProperties": false
                       }
@@ -18479,6 +18543,38 @@
                           "type": "integer",
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
+                        },
+                        "condition": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "questionId": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "operator": {
+                              "type": "string",
+                              "enum": [
+                                "equals",
+                                "notEquals",
+                                "in"
+                              ]
+                            },
+                            "value": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "questionId",
+                            "operator",
+                            "value"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [

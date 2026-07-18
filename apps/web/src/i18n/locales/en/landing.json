@@ -118,7 +118,16 @@
       "label": "{{count}} subjects",
       "manualLabel": "or enter a number:",
       "matchBadge": "Recommended for you",
-      "contactBadge": "Talk to us for a custom quote"
+      "contactBadge": "Talk to us for a custom quote",
+      "addOnsLabel": "Anything else you need?",
+      "addOns": {
+        "quizzes": { "name": "Quizzes", "desc": "Question banks, grading, practical activities" },
+        "mail": { "name": "University mail", "desc": "Connected inbox inside Tapiz" },
+        "analytics": { "name": "Analytics", "desc": "Attendance trends, grade distributions" },
+        "byos_storage": { "name": "Bring your own storage", "desc": "Institution-owned file storage" },
+        "sso": { "name": "Single sign-on", "desc": "SSO across the whole Tapiz ecosystem" },
+        "absence_reports": { "name": "Absence reports", "desc": "Automated weekly/monthly PDF reports" }
+      }
     },
     "storageFeature": "{{amount}} file storage per faculty",
     "storageFeatureUnlimited": "Custom file storage quota, per agreement",

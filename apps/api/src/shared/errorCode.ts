@@ -163,6 +163,8 @@ export const MessageCode = {
   FORM_NOT_AVAILABLE: "FORM_NOT_AVAILABLE",
   FORM_NOT_LINKED: "FORM_NOT_LINKED",
   FORM_ALREADY_RESPONDED: "FORM_ALREADY_RESPONDED",
+  FORM_REQUIRED_QUESTION_MISSING: "FORM_REQUIRED_QUESTION_MISSING",
+  FORM_CONDITION_INVALID: "FORM_CONDITION_INVALID",
 
   // — Files / uploads ——————————————————————————————————————————————————
   FILE_TOO_LARGE: "FILE_TOO_LARGE",
@@ -265,6 +267,7 @@ export const MessageCode = {
   EXAM_ALREADY_REGISTERED: "EXAM_ALREADY_REGISTERED",
   EXAM_NOT_REGISTERED: "EXAM_NOT_REGISTERED",
   EXAM_ELIGIBILITY_NOT_MET: "EXAM_ELIGIBILITY_NOT_MET",
+  EXAM_TIME_CONFLICT: "EXAM_TIME_CONFLICT",
   TEAM_NOT_FOUND: "TEAM_NOT_FOUND",
   STUDENT_ALREADY_IN_TEAM: "STUDENT_ALREADY_IN_TEAM",
   TEAM_MEMBER_NOT_FOUND: "TEAM_MEMBER_NOT_FOUND",
@@ -282,6 +285,9 @@ export const MessageCode = {
   API_KEY_INVALID: "API_KEY_INVALID",
   API_KEY_REVOKED: "API_KEY_REVOKED",
   API_KEY_SCOPE_DENIED: "API_KEY_SCOPE_DENIED",
+
+  // — OAuth (connected apps) ————————————————————————————————————————————
+  OAUTH_CONNECTION_NOT_FOUND: "OAUTH_CONNECTION_NOT_FOUND",
 } as const;
 
 export type MessageCode = (typeof MessageCode)[keyof typeof MessageCode];
@@ -410,6 +416,8 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   FORM_NOT_AVAILABLE: 403,
   FORM_NOT_LINKED: 400,
   FORM_ALREADY_RESPONDED: 409,
+  FORM_REQUIRED_QUESTION_MISSING: 400,
+  FORM_CONDITION_INVALID: 400,
   // Files / uploads
   FILE_TOO_LARGE: 400,
   FILE_WRONG_SUBMISSION: 400,
@@ -501,6 +509,7 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   EXAM_ALREADY_REGISTERED: 409,
   EXAM_NOT_REGISTERED: 404,
   EXAM_ELIGIBILITY_NOT_MET: 409,
+  EXAM_TIME_CONFLICT: 409,
   TEAM_NOT_FOUND: 404,
   STUDENT_ALREADY_IN_TEAM: 409,
   TEAM_MEMBER_NOT_FOUND: 404,
@@ -517,6 +526,7 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   API_KEY_INVALID: 401,
   API_KEY_REVOKED: 401,
   API_KEY_SCOPE_DENIED: 403,
+  OAUTH_CONNECTION_NOT_FOUND: 404,
 };
 
 /** English developer hint per MessageCode — for logs/Swagger only, never shown to users. */
@@ -643,6 +653,8 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   FORM_NOT_AVAILABLE: "Form is not available",
   FORM_NOT_LINKED: "Form is not linked to a subject and cannot be shared",
   FORM_ALREADY_RESPONDED: "You have already responded to this form",
+  FORM_REQUIRED_QUESTION_MISSING: "A required, currently-visible question is missing an answer",
+  FORM_CONDITION_INVALID: "A question's condition references a non-existent, self, or later question (creating a form does not allow conditions between not-yet-created questions)",
   // Files / uploads
   FILE_TOO_LARGE: "File exceeds maximum allowed size",
   FILE_WRONG_SUBMISSION: "File does not belong to your submission",
@@ -734,6 +746,7 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   EXAM_ALREADY_REGISTERED: "Student is already registered for this exam term",
   EXAM_NOT_REGISTERED: "Student is not registered for this exam term",
   EXAM_ELIGIBILITY_NOT_MET: "Student does not meet the eligibility conditions for this exam term",
+  EXAM_TIME_CONFLICT: "Student is already registered for another exam at an overlapping time",
   TEAM_NOT_FOUND: "Team not found",
   STUDENT_ALREADY_IN_TEAM: "Student is already in a team for this subject",
   TEAM_MEMBER_NOT_FOUND: "Student is not a member of this team",
@@ -750,4 +763,5 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   API_KEY_INVALID: "API key is invalid",
   API_KEY_REVOKED: "API key has been revoked",
   API_KEY_SCOPE_DENIED: "API key does not have the required scope",
+  OAUTH_CONNECTION_NOT_FOUND: "No active OAuth connection with this id for the current user",
 };

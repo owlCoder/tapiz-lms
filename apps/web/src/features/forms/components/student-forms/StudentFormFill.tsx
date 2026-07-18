@@ -5,6 +5,7 @@ import { useApiError } from "../../../../shared/hooks/useApiError";
 import { useStudentFormView, useMyFormResponse, useSubmitStudentForm } from "../../hooks/useFormQueries";
 import { PublicFormQuestionField } from "../public-form/PublicFormQuestionField";
 import { ReadOnlyAnswerField } from "../responses/detail-modal/ReadOnlyAnswerField";
+import { evaluateCondition } from "../public-form/utils";
 import type { PublicFormAnswers, PublicFormErrors } from "../public-form/types";
 
 interface StudentFormFillProps {
@@ -59,14 +60,16 @@ export function StudentFormFill({ formId, subjectId, onBack }: StudentFormFillPr
           <h3 className="text-base font-bold text-txt-1">{form.title}</h3>
           <p className="text-xs font-semibold text-txt-4">{t("student.yourAnswer")}</p>
           <div className="space-y-4">
-            {questions.map((q) => (
-              <ReadOnlyAnswerField
-                key={q.id}
-                question={{ id: q.id!, label: q.label, type: q.type, required: q.required, options: q.options as string[] | undefined, position: q.position ?? 0 }}
-                answer={submitted.answers[String(q.id)]}
-                noAnswerLabel={t("modal.noAnswer")}
-              />
-            ))}
+            {questions
+              .filter((q) => evaluateCondition(q.condition, submitted.answers))
+              .map((q) => (
+                <ReadOnlyAnswerField
+                  key={q.id}
+                  question={{ id: q.id!, label: q.label, type: q.type, required: q.required, options: q.options as string[] | undefined, position: q.position ?? 0 }}
+                  answer={submitted.answers[String(q.id)]}
+                  noAnswerLabel={t("modal.noAnswer")}
+                />
+              ))}
           </div>
         </div>
       </div>
@@ -86,7 +89,7 @@ export function StudentFormFill({ formId, subjectId, onBack }: StudentFormFillPr
   const validate = (): boolean => {
     const next: PublicFormErrors = {};
     for (const q of questions) {
-      if (!q.required || !q.id) continue;
+      if (!q.required || !q.id || !evaluateCondition(q.condition, answers)) continue;
       const v = answers[String(q.id)];
       const empty = v == null || (Array.isArray(v) ? v.length === 0 : String(v).trim() === "");
       if (empty) next[String(q.id)] = t("student.required");
@@ -110,19 +113,21 @@ export function StudentFormFill({ formId, subjectId, onBack }: StudentFormFillPr
         </div>
 
         <div className="space-y-3">
-          {questions.map((q, i) => (
-            <PublicFormQuestionField
-              key={q.id}
-              answer={answers[String(q.id)]}
-              error={q.id ? errors[String(q.id)] : undefined}
-              index={i}
-              question={q}
-              textPlaceholder={t("student.textPlaceholder")}
-              numberPlaceholder={t("student.numberPlaceholder")}
-              selectPlaceholder={t("student.selectPlaceholder")}
-              onAnswerChange={onAnswerChange}
-            />
-          ))}
+          {questions.map((q, i) =>
+            evaluateCondition(q.condition, answers) ? (
+              <PublicFormQuestionField
+                key={q.id}
+                answer={answers[String(q.id)]}
+                error={q.id ? errors[String(q.id)] : undefined}
+                index={i}
+                question={q}
+                textPlaceholder={t("student.textPlaceholder")}
+                numberPlaceholder={t("student.numberPlaceholder")}
+                selectPlaceholder={t("student.selectPlaceholder")}
+                onAnswerChange={onAnswerChange}
+              />
+            ) : null,
+          )}
         </div>
 
         {submit.isError && <FormError message={resolveApiError(submit.error, t("student.submitError"))} />}

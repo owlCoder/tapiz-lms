@@ -20,6 +20,8 @@ export interface IExamRepository {
   listRegistrations(termId: number): Promise<Result<ExamRegistrationDto[]>>;
   /** Upcoming terms across every subject the student is enrolled in, newest exam last. */
   listUpcomingTermsForStudent(studentId: number): Promise<Result<StudentExamTermDto[]>>;
+  /** Upcoming terms the student is actually registered for (subset of the above), for conflict checks. */
+  listRegisteredUpcomingTermsForStudent(studentId: number): Promise<Result<ExamTermDto[]>>;
   /**
    * Atomically registers the student while the term still has free capacity —
    * the capacity check and the INSERT run under a lock on the term row, so two

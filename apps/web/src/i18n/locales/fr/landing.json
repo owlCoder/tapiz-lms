@@ -118,7 +118,16 @@
       "label": "{{count}} matières",
       "manualLabel": "ou saisissez un nombre :",
       "matchBadge": "Recommandé pour vous",
-      "contactBadge": "Contactez-nous pour un devis personnalisé"
+      "contactBadge": "Contactez-nous pour un devis personnalisé",
+      "addOnsLabel": "Besoin d'autre chose ?",
+      "addOns": {
+        "quizzes": { "name": "Quiz", "desc": "Banques de questions, notation, activités pratiques" },
+        "mail": { "name": "Messagerie universitaire", "desc": "Boîte de réception connectée dans Tapiz" },
+        "analytics": { "name": "Analytique", "desc": "Tendances de présence, répartition des notes" },
+        "byos_storage": { "name": "Stockage personnalisé", "desc": "Fichiers hébergés par l'institution" },
+        "sso": { "name": "Authentification unique (SSO)", "desc": "SSO sur tout l'écosystème Tapiz" },
+        "absence_reports": { "name": "Rapports d'absences", "desc": "Rapports PDF hebdomadaires/mensuels automatiques" }
+      }
     },
     "storageFeature": "{{amount}} de stockage de fichiers par faculté",
     "storageFeatureUnlimited": "Quota de stockage personnalisé, sur devis",

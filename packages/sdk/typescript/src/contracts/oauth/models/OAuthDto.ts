@@ -12,3 +12,11 @@ export interface OAuthAuthorizeResponseDto {
   code: string;
   state: string | null;
 }
+
+/** One authorized third-party app for the current user (Settings → connected apps). */
+export interface OAuthConnectionDto {
+  id: number;
+  clientId: string;
+  createdAt: string;
+  lastUsedAt: string;
+}

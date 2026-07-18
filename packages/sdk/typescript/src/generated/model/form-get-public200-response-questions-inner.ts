@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { FormGetPublic200ResponseQuestionsInnerCondition } from './form-get-public200-response-questions-inner-condition';
 
 export interface FormGetPublic200ResponseQuestionsInner {
     'id': number;
@@ -21,5 +24,6 @@ export interface FormGetPublic200ResponseQuestionsInner {
     'required': boolean;
     'options': Array<string>;
     'position': number;
+    'condition': FormGetPublic200ResponseQuestionsInnerCondition | null;
 }
 

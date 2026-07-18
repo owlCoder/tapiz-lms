@@ -24,6 +24,7 @@ import { createSheetVersionRouter }   from "../../Presentation/routes/scoresheet
 import { createHealthRouter }         from "../../Presentation/routes/system/healthRoutes";
 import { createMaintenanceRouter }    from "../../Presentation/routes/system/maintenanceRoutes";
 import { createRetentionRouter }      from "../../Presentation/routes/system/retentionRoutes";
+import { createStorageQuotaAlertRouter } from "../../Presentation/routes/storage/storageQuotaAlertRoutes";
 import { createKnowledgeRouter }      from "../../Presentation/routes/knowledge/knowledgeRoutes";
 import { createInstitutionRouter }    from "../../Presentation/routes/institution/institutionRoutes";
 import { createAdminRouter }          from "../../Presentation/routes/admin/adminRoutes";
@@ -75,6 +76,7 @@ export interface AppRouters {
   health:         Hono;
   maintenance:    Hono;
   retention:      Hono;
+  storageQuotaAlert: Hono;
   knowledge:      Hono;
   institution:    Hono;
   admin:          Hono;
@@ -134,11 +136,12 @@ export function buildContainer(db: Db): AppContainer {
     health:         createHealthRouter(services.logger),
     maintenance:    createMaintenanceRouter(services.maintenanceService),
     retention:      createRetentionRouter(services.retentionService),
+    storageQuotaAlert: createStorageQuotaAlertRouter(services.storageQuotaAlertService),
     knowledge:      createKnowledgeRouter(services.quizService, services.bankService, services.practicalService, services.submissionService, services.questionTagService),
     institution:    createInstitutionRouter(services.institutionService, repos.studyProgramRepo, services.auditService),
     admin:          createAdminRouter(services.adminService, services.institutionService, services.auditService),
     facultyManager: createFacultyManagerRouter(services.fmService, services.auditService, services.facultyAnalyticsService),
-    oauth:          createOAuthRouter(repos.oauthProfileRepo),
+    oauth:          createOAuthRouter(repos.oauthProfileRepo, repos.oauthGrantRepo),
     todos:          createTodoRouter(services.todoService),
     news:           createNewsRouter(services.newsService),
     audit:          createAuditRouter(services.auditService),

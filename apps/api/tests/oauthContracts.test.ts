@@ -5,6 +5,7 @@ import jwt from "jsonwebtoken";
 import { Hono } from "hono";
 import type Redis from "ioredis";
 import type { IOAuthProfileRepository, OAuthProfileRow } from "../src/Domain/repositories/oauth/IOAuthProfileRepository";
+import type { IOAuthGrantRepository } from "../src/Domain/repositories/oauth/IOAuthGrantRepository";
 
 process.env.JWT_SECRET = "test-secret";
 process.env.OAUTH_CLIENTS = JSON.stringify([
@@ -43,8 +44,27 @@ function makeFakeRedis(): Redis {
     del: async (key: string) => {
       store.delete(key) ? 1 : 0;
     },
+    exists: async (key: string) => (store.has(key) ? 1 : 0),
   };
   return fake as unknown as Redis;
+}
+
+function makeFakeGrantRepo(): IOAuthGrantRepository {
+  let nextId = 1;
+  const grants = new Map<number, { userId: number; role: string; clientId: string }>();
+  return {
+    upsertActive: async (userId, role, clientId) => {
+      const existing = [...grants.entries()].find(
+        ([, g]) => g.userId === userId && g.role === role && g.clientId === clientId,
+      );
+      if (existing) return { ok: true, value: { id: existing[0] } };
+      const id = nextId++;
+      grants.set(id, { userId, role, clientId });
+      return { ok: true, value: { id } };
+    },
+    listActive: async () => ({ ok: true, value: [] }),
+    revoke: async () => ({ ok: true, value: true }),
+  } as unknown as IOAuthGrantRepository;
 }
 
 function makeClosedRedis(): Redis {
@@ -57,7 +77,7 @@ function makeClosedRedis(): Redis {
 
 const silentLogger = { info: () => {}, warn: () => {}, error: () => {}, debug: () => {} };
 
-async function buildApp(profileRepo: Partial<IOAuthProfileRepository>) {
+async function buildApp(profileRepo: Partial<IOAuthProfileRepository>, grantRepo?: IOAuthGrantRepository) {
   const { setValkeyClient } = await import("../src/Infrastructure/cache/valkeyClient");
   const { setAppLogger } = await import("../src/Infrastructure/logging/appLogger");
   setAppLogger(silentLogger);
@@ -67,7 +87,7 @@ async function buildApp(profileRepo: Partial<IOAuthProfileRepository>) {
   const { createOAuthRouter } = await import("../src/Presentation/routes/oauth/oauthRoutes");
   const app = new Hono();
   app.onError(errorHandler);
-  app.route("/oauth", createOAuthRouter(profileRepo as IOAuthProfileRepository));
+  app.route("/oauth", createOAuthRouter(profileRepo as IOAuthProfileRepository, grantRepo ?? makeFakeGrantRepo()));
   return app;
 }
 
@@ -521,12 +541,116 @@ test("oauthUserinfo: a valid access token for a now-deactivated account is rejec
   assert.equal(body.error, "invalid_token");
 });
 
+test("oauthUserinfo: a token whose grant was revoked is rejected with 401 even though the JWT itself hasn't expired", async () => {
+  let revoked = false;
+  const grantRepo: IOAuthGrantRepository = {
+    upsertActive: async () => ({ ok: true, value: { id: 42 } }),
+    listActive: async () => ({ ok: true, value: [] }),
+    revoke: async () => {
+      revoked = true;
+      return { ok: true, value: true };
+    },
+  };
+  const app = await buildApp({
+    getProfile: async () => activeStudentRow,
+    getFacultyBinding: async () => ({ shortName: "FTN", plan: "starter", licenseActive: false, licenseExpiresAt: null, licenseUpdatedAt: null }),
+  }, grantRepo);
+
+  const accessToken = await issueAccessTokenViaFlow(app);
+  // Sanity: the token is valid before revocation.
+  const before = await app.request("/oauth/userinfo", { headers: { authorization: `Bearer ${accessToken}` } });
+  assert.equal(before.status, 200);
+
+  const revokeToken = signToken({ sub: 1, role: "student" });
+  const revokeRes = await app.request("/oauth/connections/42", { method: "DELETE", headers: { authorization: `Bearer ${revokeToken}` } });
+  assert.equal(revokeRes.status, 200);
+  assert.ok(revoked);
+
+  const after = await app.request("/oauth/userinfo", { headers: { authorization: `Bearer ${accessToken}` } });
+  assert.equal(after.status, 401);
+});
+
+// ── /oauth/connections (list + revoke) ──────────────────────────────────────
+
+test("oauthConnectionList: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({});
+
+  const res = await app.request("/oauth/connections");
+
+  assert.equal(res.status, 401);
+});
+
+test("oauthConnectionList: a valid session returns the caller's own active grants", async () => {
+  const token = signToken({ sub: 1, role: "student" });
+  const grantRepo: IOAuthGrantRepository = {
+    upsertActive: async () => ({ ok: true, value: { id: 1 } }),
+    listActive: async (userId, role) => ({
+      ok: true,
+      value: userId === 1 && role === "student"
+        ? [{ id: 1, clientId: "boards", createdAt: new Date("2026-01-01T00:00:00.000Z"), lastUsedAt: new Date("2026-01-02T00:00:00.000Z") }]
+        : [],
+    }),
+    revoke: async () => ({ ok: true, value: true }),
+  };
+  const app = await buildApp({}, grantRepo);
+
+  const res = await app.request("/oauth/connections", { headers: { authorization: `Bearer ${token}` } });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as { id: number; clientId: string }[];
+  assert.equal(body.length, 1);
+  assert.equal(body[0].clientId, "boards");
+});
+
+test("oauthConnectionRevoke: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({});
+
+  const res = await app.request("/oauth/connections/1", { method: "DELETE" });
+
+  assert.equal(res.status, 401);
+});
+
+test("oauthConnectionRevoke: revoking someone else's (or a nonexistent) grant returns 404", async () => {
+  const token = signToken({ sub: 1, role: "student" });
+  const grantRepo: IOAuthGrantRepository = {
+    upsertActive: async () => ({ ok: true, value: { id: 1 } }),
+    listActive: async () => ({ ok: true, value: [] }),
+    revoke: async () => ({ ok: true, value: false }), // not owned / already revoked / doesn't exist
+  };
+  const app = await buildApp({}, grantRepo);
+
+  const res = await app.request("/oauth/connections/999", { method: "DELETE", headers: { authorization: `Bearer ${token}` } });
+
+  assert.equal(res.status, 404);
+});
+
+test("oauthConnectionRevoke: a valid, owned grant is revoked and returns { ok: true }", async () => {
+  const token = signToken({ sub: 1, role: "student" });
+  let revokedId: number | null = null;
+  const grantRepo: IOAuthGrantRepository = {
+    upsertActive: async () => ({ ok: true, value: { id: 1 } }),
+    listActive: async () => ({ ok: true, value: [] }),
+    revoke: async (id) => {
+      revokedId = id;
+      return { ok: true, value: true };
+    },
+  };
+  const app = await buildApp({}, grantRepo);
+
+  const res = await app.request("/oauth/connections/1", { method: "DELETE", headers: { authorization: `Bearer ${token}` } });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as { ok: boolean };
+  assert.equal(body.ok, true);
+  assert.equal(revokedId, 1);
+});
+
 // ── Manifest sanity ────────────────────────────────────────────────────────
 
-test("oauthContractManifest: all 3 routes are typescript-only clientTargets (no Android consumer)", async () => {
+test("oauthContractManifest: all 5 routes are typescript-only clientTargets (no Android consumer)", async () => {
   const { oauthContractManifest } = await import("../src/Presentation/contracts/oauth/oauthContracts");
 
-  assert.equal(oauthContractManifest.routes.length, 3);
+  assert.equal(oauthContractManifest.routes.length, 5);
   for (const route of oauthContractManifest.routes) {
     assert.deepEqual(route.clientTargets, ["typescript"]);
   }

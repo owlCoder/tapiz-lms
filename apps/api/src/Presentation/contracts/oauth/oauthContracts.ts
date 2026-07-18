@@ -1,6 +1,14 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { oauthAuthorizeBodySchema } from "../../schemas/oauth/oauthSchemas";
-import { oauthAuthorizeResultSchema, oauthErrorSchema, oauthTokenResultSchema, oauthUserInfoResultSchema } from "./oauthResponses";
+import { errorEnvelopeSchema } from "../envelopes";
+import { oauthAuthorizeBodySchema, oauthConnectionIdParamSchema } from "../../schemas/oauth/oauthSchemas";
+import {
+  oauthAuthorizeResultSchema,
+  oauthConnectionListSchema,
+  oauthErrorSchema,
+  oauthOkResultSchema,
+  oauthTokenResultSchema,
+  oauthUserInfoResultSchema,
+} from "./oauthResponses";
 
 /**
  * Called by the LMS UI consent screen (Bearer session) — the UI owns the browser redirect
@@ -71,7 +79,48 @@ export const oauthUserinfoContract = defineContract({
   },
 });
 
+/** End-user-facing "connected apps" list (Settings UI) — the current user's own grants only. */
+export const oauthConnectionListContract = defineContract({
+  operationId: "oauthConnectionList",
+  tags: ["oauth"],
+  method: "get",
+  path: "/connections",
+  security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: oauthConnectionListSchema },
+    401: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/** Revokes one of the current user's own grants — scoped by ownership inside the handler, not just the id. */
+export const oauthConnectionRevokeContract = defineContract({
+  operationId: "oauthConnectionRevoke",
+  tags: ["oauth"],
+  method: "delete",
+  path: "/connections/:id",
+  security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: oauthConnectionIdParamSchema },
+  responses: {
+    200: { json: oauthOkResultSchema },
+    401: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const oauthContractManifest = defineContractRouter({
   prefix: "/oauth",
-  routes: [oauthAuthorizeContract, oauthTokenContract, oauthUserinfoContract],
+  routes: [
+    oauthAuthorizeContract,
+    oauthTokenContract,
+    oauthUserinfoContract,
+    oauthConnectionListContract,
+    oauthConnectionRevokeContract,
+  ],
 });

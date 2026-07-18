@@ -615,7 +615,9 @@
       "unregisterError": "Unregistration failed.",
       "unregisterTitle": "Unregister from exam?",
       "unregisterDesc": "You are about to unregister from \"{{name}}\".",
-      "yourSlot": "Your slot"
+      "yourSlot": "Your slot",
+      "conflictTitle": "Overlapping exam time",
+      "registerAnyway": "Register anyway"
     }
   },
   "teams": {

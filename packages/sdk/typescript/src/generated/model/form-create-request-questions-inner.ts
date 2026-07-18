@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { FormCreateRequestQuestionsInnerCondition } from './form-create-request-questions-inner-condition';
 
 export interface FormCreateRequestQuestionsInner {
     'id'?: number;
@@ -21,5 +24,6 @@ export interface FormCreateRequestQuestionsInner {
     'required': boolean;
     'options'?: Array<string>;
     'position'?: number;
+    'condition'?: FormCreateRequestQuestionsInnerCondition | null;
 }
 

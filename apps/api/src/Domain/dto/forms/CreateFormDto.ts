@@ -1,4 +1,4 @@
-import { QuestionOptions } from "./FormQuestionDto";
+import { QuestionCondition, QuestionOptions } from "./FormQuestionDto";
 
 export interface CreateFormDto {
   title: string;
@@ -12,5 +12,6 @@ export interface CreateFormDto {
     type?: string;
     required?: boolean;
     options?: QuestionOptions;
+    condition?: QuestionCondition | null;
   }[];
 }

@@ -22,6 +22,16 @@ function registrationClosesAt(term: ExamTermDto): Date {
   return term.registrationDeadline ?? term.examAt;
 }
 
+/** Assumed exam duration for conflict detection — exam terms only store a start time (`examAt`). */
+const EXAM_ASSUMED_DURATION_MINUTES = 120;
+
+function overlaps(aStart: Date, bStart: Date, durationMinutes: number): boolean {
+  const durationMs = durationMinutes * 60_000;
+  const aEnd = aStart.getTime() + durationMs;
+  const bEnd = bStart.getTime() + durationMs;
+  return aStart.getTime() < bEnd && bStart.getTime() < aEnd;
+}
+
 export class ExamService implements IExamService {
   constructor(
     private readonly repo: IExamRepository,
@@ -77,7 +87,7 @@ export class ExamService implements IExamService {
     return this.repo.listUpcomingTermsForStudent(studentId);
   }
 
-  async register(studentId: number, termId: number): Promise<Result<void>> {
+  async register(studentId: number, termId: number, confirmConflict = false): Promise<Result<void>> {
     const termResult = await this.repo.getTermById(termId);
     if (!termResult.ok) return termResult;
     const term = termResult.value;
@@ -85,6 +95,20 @@ export class ExamService implements IExamService {
     const enrolled = await this.enrollmentChecker.isStudentEnrolled(studentId, term.subjectId);
     if (!enrolled.ok) return enrolled;
     if (!enrolled.value) return ErrCode(MessageCode.NOT_ENROLLED);
+
+    if (!confirmConflict) {
+      const registeredTerms = await this.repo.listRegisteredUpcomingTermsForStudent(studentId);
+      if (!registeredTerms.ok) return registeredTerms;
+      const conflict = registeredTerms.value.find((other) =>
+        overlaps(term.examAt, other.examAt, EXAM_ASSUMED_DURATION_MINUTES),
+      );
+      if (conflict) {
+        return ErrCode(MessageCode.EXAM_TIME_CONFLICT, {
+          conflictingTermName: conflict.name,
+          conflictingExamAt: conflict.examAt.toISOString(),
+        });
+      }
+    }
 
     const eligible = await this.checkEligibility(studentId, termId);
     if (!eligible.ok) return eligible;

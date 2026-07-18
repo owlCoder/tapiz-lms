@@ -5,6 +5,18 @@ export interface StorageAdminClientConfig {
   baseUrl: string;
 }
 
+export interface StorageQuotaRow {
+  scope: string;
+  limitBytes: number;
+  softThresholdPct: number;
+  usage?: {
+    usedBytes: number;
+    freeBytes: number | null;
+    usedPct: number;
+    state: "ok" | "warning" | "exceeded";
+  };
+}
+
 /**
  * Thin client for Tapiz Storage v2's admin-plane `PUT/DELETE /api/admin/quotas/:scope`,
  * used server-side to push the resolved storage quota (plan default or per-license
@@ -21,6 +33,22 @@ export class HttpStorageAdminClient {
 
   private serviceToken(): string {
     return jwt.sign({ sub: "lms-api", role: "super_admin" }, JWT_SECRET, { expiresIn: "1m" });
+  }
+
+  /**
+   * One call, all scopes — the storage service already computes usage/state for every
+   * quota row in a single query (`adminService.ts`'s `listQuotas`), so this must stay a
+   * single bulk request rather than one call per institution.
+   */
+  async listQuotas(): Promise<StorageQuotaRow[]> {
+    const res = await fetch(`${this.config.baseUrl}/api/admin/quotas`, {
+      headers: { authorization: `Bearer ${this.serviceToken()}` },
+    });
+    if (!res.ok) {
+      const body = await res.text();
+      throw new Error(`Storage listQuotas failed (${res.status}): ${body}`);
+    }
+    return (await res.json()) as StorageQuotaRow[];
   }
 
   async setQuota(scope: string, limitBytes: number): Promise<void> {

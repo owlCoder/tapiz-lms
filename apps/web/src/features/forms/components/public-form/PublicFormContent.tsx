@@ -4,7 +4,7 @@ import { EcosystemLogoMark } from "../../../../shared/components/ui/EcosystemLog
 import type { Form } from "../../models";
 import { PublicFormQuestionField } from "./PublicFormQuestionField";
 import type { PublicFormAnswers, PublicFormErrors } from "./types";
-import { formatPublicFormDateTime } from "./utils";
+import { evaluateCondition, formatPublicFormDateTime } from "./utils";
 
 type PublicFormContentProps = {
   answers: PublicFormAnswers;
@@ -61,19 +61,21 @@ export function PublicFormContent({
           </div>
         </div>
 
-        {(form.questions ?? []).map((question, index) => (
-          <PublicFormQuestionField
-            key={question.id ?? index}
-            answer={question.id ? answers[question.id] : undefined}
-            error={question.id ? errors[question.id] : undefined}
-            index={index}
-            question={question}
-            textPlaceholder={textPlaceholder}
-            numberPlaceholder={numberPlaceholder}
-            selectPlaceholder={selectPlaceholder}
-            onAnswerChange={onAnswerChange}
-          />
-        ))}
+        {(form.questions ?? [])
+          .filter((question) => evaluateCondition(question.condition, answers))
+          .map((question, index) => (
+            <PublicFormQuestionField
+              key={question.id ?? index}
+              answer={question.id ? answers[question.id] : undefined}
+              error={question.id ? errors[question.id] : undefined}
+              index={index}
+              question={question}
+              textPlaceholder={textPlaceholder}
+              numberPlaceholder={numberPlaceholder}
+              selectPlaceholder={selectPlaceholder}
+              onAnswerChange={onAnswerChange}
+            />
+          ))}
 
         {submitError && (
           <div className="flex items-start gap-2.5 rounded-xl border border-warn/20 bg-warn/10 px-4 py-3 text-sm text-warn">

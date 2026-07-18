@@ -156,7 +156,13 @@
     "optionPlaceholder": "Опција {{index}}",
     "addOption": "Додај опцију",
     "required": "Обавезно поље",
-    "remove": "Уклони питање"
+    "remove": "Уклони питање",
+    "untitled": "(питање без наслова)",
+    "conditional": "Прикажи само ако се други одговор поклапа",
+    "conditionShowIf": "Прикажи ако",
+    "conditionEquals": "је једнако",
+    "conditionNotEquals": "није једнако",
+    "conditionValuePlaceholder": "Очекивани одговор"
   },
   "publicResults": {
     "title": "Резултати анкете",

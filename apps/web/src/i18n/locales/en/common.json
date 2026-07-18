@@ -368,6 +368,7 @@
     "EXAM_ALREADY_REGISTERED": "You are already registered for this exam term.",
     "EXAM_NOT_REGISTERED": "You are not registered for this exam term.",
     "EXAM_ELIGIBILITY_NOT_MET": "You do not meet the requirements to register for this exam term.",
+    "EXAM_TIME_CONFLICT": "This overlaps with your exam \"{{conflictingTermName}}\".",
     "TEAM_NOT_FOUND": "Team not found.",
     "STUDENT_ALREADY_IN_TEAM": "The student is already in a team for this subject.",
     "TEAM_MEMBER_NOT_FOUND": "The student is not a member of this team.",

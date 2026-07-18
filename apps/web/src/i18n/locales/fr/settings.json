@@ -66,7 +66,23 @@
     "editDataDescAssistant": "Modifiez votre prénom, nom ou adresse e-mail.",
     "editDataDescStudent": "Modifiez votre prénom, nom ou numéro de groupe.",
     "deactivate": "Désactiver le compte",
-    "deactivateDesc": "Désactive définitivement l'accès. Les données restent enregistrées."
+    "deactivateDesc": "Désactive définitivement l'accès. Les données restent enregistrées.",
+    "connectedApps": "Applications connectées",
+    "connectedAppsDesc": "Gérez les applications tierces autorisées à accéder à votre compte."
+  },
+  "connectedApps": {
+    "title": "Applications connectées",
+    "intro": "Ces applications peuvent accéder à vos informations de profil de base. Vous pouvez révoquer l'accès à tout moment.",
+    "empty": "Aucune application connectée.",
+    "connectedSince": "Connecté depuis le {{date}}",
+    "lastUsed": "Dernière utilisation le {{date}}",
+    "revoke": "Révoquer",
+    "revokeConfirmTitle": "Révoquer l'accès ?",
+    "revokeConfirmDesc": "« {{clientId}} » ne pourra plus accéder à votre compte.",
+    "revokeSuccess": "Accès révoqué.",
+    "revokeError": "Échec de la révocation de l'accès.",
+    "loadError": "Échec du chargement des applications connectées.",
+    "back": "Retour"
   },
   "storage": {
     "title": "Stockage",

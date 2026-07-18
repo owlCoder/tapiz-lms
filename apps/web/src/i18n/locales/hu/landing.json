@@ -118,7 +118,16 @@
       "label": "{{count}} tantárgy",
       "manualLabel": "vagy adjon meg egy számot:",
       "matchBadge": "Az Ön számára ajánlott",
-      "contactBadge": "Kérjen egyedi ajánlatot"
+      "contactBadge": "Kérjen egyedi ajánlatot",
+      "addOnsLabel": "Van még valamire szüksége?",
+      "addOns": {
+        "quizzes": { "name": "Kvízek", "desc": "Kérdésbankok, értékelés, gyakorlati feladatok" },
+        "mail": { "name": "Egyetemi levelezés", "desc": "Csatlakoztatott postafiók a Tapizon belül" },
+        "analytics": { "name": "Analitika", "desc": "Jelenléti trendek, jegyeloszlás" },
+        "byos_storage": { "name": "Saját tárhely", "desc": "Az intézmény saját tárhelyén tárolt fájlok" },
+        "sso": { "name": "Egyszeri bejelentkezés (SSO)", "desc": "SSO a teljes Tapiz ökoszisztémában" },
+        "absence_reports": { "name": "Hiányzási jelentések", "desc": "Automatikus heti/havi PDF jelentések" }
+      }
     },
     "storageFeature": "{{amount}} fájltárhely karonként",
     "storageFeatureUnlimited": "Egyedi fájltárhely-kvóta, megállapodás szerint",

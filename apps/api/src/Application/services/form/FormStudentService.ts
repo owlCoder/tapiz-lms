@@ -5,6 +5,7 @@ import { StudentFormDetailDto } from "../../../Domain/dto/forms/StudentFormDetai
 import { StudentFormResponseDto } from "../../../Domain/dto/forms/StudentFormResponseDto";
 import { StudentFormSummaryDto } from "../../../Domain/dto/forms/StudentFormSummaryDto";
 import { formWindowError } from "../../../Domain/utils/formWindow";
+import { hasMissingRequiredAnswer } from "../../../Domain/utils/formConditions";
 import { IFormStudentService } from "../../../Domain/services/form/IFormStudentService";
 import { IFormStudentRepository } from "../../../Domain/repositories/form/IFormStudentRepository";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
@@ -39,6 +40,13 @@ export class FormStudentService implements IFormStudentService {
     const guard = await this.guardFormAccess(formId, studentId);
     if (!guard.ok) return guard;
     if (guard.value == null) return ErrCode(MessageCode.FORM_NOT_AVAILABLE);
+
+    const detail = await this.repo.findForFill(formId);
+    if (!detail.ok) return detail;
+    if (detail.value && hasMissingRequiredAnswer(detail.value.questions, answers)) {
+      return ErrCode(MessageCode.FORM_REQUIRED_QUESTION_MISSING);
+    }
+
     return this.repo.insertStudentResponse(formId, studentId, answers, ip);
   }
 

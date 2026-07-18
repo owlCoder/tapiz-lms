@@ -27,3 +27,7 @@ export const oauthTokenBodySchema = z.object({
 
 export type OAuthAuthorizeBody = z.infer<typeof oauthAuthorizeBodySchema>;
 export type OAuthTokenBody = z.infer<typeof oauthTokenBodySchema>;
+
+export const oauthConnectionIdParamSchema = z.object({
+  id: z.coerce.number().int().positive(),
+});

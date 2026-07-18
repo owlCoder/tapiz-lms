@@ -30,6 +30,10 @@ export const assignSlotSchema = z.object({
   assignedSlotAt: isoDate.nullable(),
 });
 
+export const examRegisterSchema = z.object({
+  confirmConflict: z.boolean().optional(),
+});
+
 /** Same operator vocabulary as `Domain/utils/evalFormula.ts`'s `CompareOp` — don't invent new names. */
 export const compareOpSchema = z.enum(["!=", "==", "<=", ">=", "<", ">"]);
 

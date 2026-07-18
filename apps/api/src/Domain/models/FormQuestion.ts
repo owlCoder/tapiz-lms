@@ -1,5 +1,5 @@
 import { Form } from "./Form";
-import { QuestionOptions } from "../dto/forms/FormQuestionDto";
+import { QuestionCondition, QuestionOptions } from "../dto/forms/FormQuestionDto";
 
 export class FormQuestion {
   id!: number;
@@ -9,6 +9,7 @@ export class FormQuestion {
   required!: boolean;
   options!: QuestionOptions;
   position!: number;
+  condition!: QuestionCondition | null;
   createdAt!: Date;
   form!: Form;
 }

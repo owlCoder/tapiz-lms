@@ -8,6 +8,7 @@ import type { IDraftRepository } from "../../Domain/repositories/draft/IDraftRep
 import type { IFacultyAnalyticsRepository } from "../../Domain/repositories/analytics/IFacultyAnalyticsRepository";
 import type { ILoginCandidateRepository } from "../../Domain/repositories/auth/ILoginCandidateRepository";
 import type { IOAuthProfileRepository } from "../../Domain/repositories/oauth/IOAuthProfileRepository";
+import type { IOAuthGrantRepository } from "../../Domain/repositories/oauth/IOAuthGrantRepository";
 import { buildAuthRepositories } from "./repositories/buildAuthRepositories";
 import { buildOAuthRepositories } from "./repositories/buildOAuthRepositories";
 import { buildSubjectRepositories } from "./repositories/buildSubjectRepositories";
@@ -65,6 +66,7 @@ import { TodoRepository } from "../repositories/todo/TodoRepository";
 import { NewsRepository } from "../repositories/news/NewsRepository";
 import { AuditRepository } from "../repositories/audit/AuditRepository";
 import { LicenseRepository } from "../repositories/license/LicenseRepository";
+import { StorageQuotaAlertRepository } from "../repositories/storage/StorageQuotaAlertRepository";
 import { PlanDefinitionRepository } from "../repositories/plan/PlanDefinitionRepository";
 import { InvoiceRepository } from "../repositories/billing/InvoiceRepository";
 import { RetentionRepository } from "../repositories/maintenance/RetentionRepository";
@@ -115,6 +117,7 @@ export interface AppRepositories extends PlanningRepositories {
   facultyManagerRepo:     FacultyManagerRepository;
   loginCandidateRepo:     ILoginCandidateRepository;
   oauthProfileRepo:       IOAuthProfileRepository;
+  oauthGrantRepo:         IOAuthGrantRepository;
   universityRepo:         UniversityRepository;
   facultyRepo:            FacultyRepository;
   departmentRepo:         DepartmentRepository;
@@ -130,6 +133,7 @@ export interface AppRepositories extends PlanningRepositories {
   documentRepo:           DocumentRepository;
   documentFolderRepo:     DocumentFolderRepository;
   licenseRepo:            LicenseRepository;
+  storageQuotaAlertRepo:  StorageQuotaAlertRepository;
   planDefinitionRepo:     PlanDefinitionRepository;
   invoiceRepo:            InvoiceRepository;
   retentionRepo:          IRetentionRepository;
@@ -151,6 +155,7 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildDocumentRepositories(repoDb),
     ...buildPlanningRepositories(repoDb),
     licenseRepo: new LicenseRepository(repoDb("LicenseRepository"), logger),
+    storageQuotaAlertRepo: new StorageQuotaAlertRepository(repoDb("StorageQuotaAlertRepository")),
     planDefinitionRepo: new PlanDefinitionRepository(repoDb("PlanDefinitionRepository"), logger),
     invoiceRepo: new InvoiceRepository(repoDb("InvoiceRepository"), logger),
     retentionRepo: new RetentionRepository(repoDb("RetentionRepository")),

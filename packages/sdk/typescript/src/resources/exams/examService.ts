@@ -78,7 +78,8 @@ export const examService = {
   deleteTerm: (termId: number) => examsApi.examTermDelete(termId),
   listRegistrations: (termId: number) => examsApi.examRegistrationList(termId),
   myTerms: () => examsApi.examMyTerms(),
-  register: (termId: number) => examsApi.examRegister(termId),
+  /** `confirmConflict: true` skips the overlapping-exam-time warning after the student confirms. */
+  register: (termId: number, confirmConflict = false) => examsApi.examRegister(termId, { confirmConflict }),
   unregister: (termId: number) => examsApi.examUnregister(termId),
   assignSlot: (termId: number, registrationId: number, payload: { assignedSlotAt: string | null }) =>
     examsApi.examAssignSlot(termId, registrationId, payload),

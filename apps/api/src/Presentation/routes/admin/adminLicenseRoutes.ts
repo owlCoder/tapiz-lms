@@ -30,6 +30,21 @@ export function createAdminLicenseRouter(licenseService: ILicenseService): Hono 
     return c.json({ expired: result.value.length, licenses: result.value });
   });
 
+  // Same CRON_SECRET-bearer precedent as `/expire-due` above — a scheduled job (not a user),
+  // no `ContractSecurity` variant fits, so this stays outside the contract manifest too.
+  r.post("/send-expiry-reminders", async (c) => {
+    const secret = process.env.CRON_SECRET;
+    const provided = Buffer.from(c.req.header("authorization") ?? "");
+    const expected = Buffer.from(`Bearer ${secret ?? ""}`);
+    if (!secret || provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
+      return c.json({ error: "Unauthorized" }, 401);
+    }
+
+    const result = await licenseService.sendExpiryReminders(30);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ sent: result.value });
+  });
+
   mountContractRouter(r, licenseAdminContractManifest, {
     licenseAdminList: async (c, { query }) => {
       const result = await licenseService.listLicenses(query);

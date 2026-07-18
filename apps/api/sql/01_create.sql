@@ -890,6 +890,12 @@ ALTER TABLE quizzes
 ALTER TABLE project_teams
   ADD COLUMN IF NOT EXISTS "scoreColumnId" INTEGER;
 
+ALTER TABLE licenses
+  ADD COLUMN IF NOT EXISTS last_reminder_sent_at TIMESTAMPTZ;
+
+ALTER TABLE form_questions
+  ADD COLUMN IF NOT EXISTS condition JSONB;
+
 -- ── api_keys ────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS api_keys (
   id            SERIAL       PRIMARY KEY,
@@ -904,3 +910,23 @@ CREATE TABLE IF NOT EXISTS api_keys (
   "lastUsedAt"  TIMESTAMPTZ,
   "revokedAt"   TIMESTAMPTZ
 );
+
+-- ── storage_quota_alerts ──────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS storage_quota_alerts (
+  scope            VARCHAR(200) PRIMARY KEY,
+  last_state       VARCHAR(16)  NOT NULL,
+  last_alerted_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+-- ── oauth_grants ───────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS oauth_grants (
+  id            SERIAL       PRIMARY KEY,
+  user_id       INTEGER      NOT NULL,
+  role          VARCHAR(20)  NOT NULL,
+  client_id     VARCHAR(100) NOT NULL,
+  created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  last_used_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  revoked_at    TIMESTAMPTZ,
+  UNIQUE (user_id, role, client_id)
+);
+CREATE INDEX IF NOT EXISTS idx_oauth_grants_user ON oauth_grants(user_id, role);

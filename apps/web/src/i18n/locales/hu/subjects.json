@@ -615,7 +615,9 @@
       "unregisterError": "A lejelentkezés nem sikerült.",
       "unregisterTitle": "Lejelentkezel a vizsgáról?",
       "unregisterDesc": "Lejelentkezel a(z) \"{{name}}\" időpontról.",
-      "yourSlot": "Az Ön időpontja"
+      "yourSlot": "Az Ön időpontja",
+      "conflictTitle": "Átfedő vizsgaidőpont",
+      "registerAnyway": "Jelentkezés mindenképp"
     }
   },
   "teams": {

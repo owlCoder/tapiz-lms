@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **required** | **boolean** |  | [default to undefined]
 **_options** | **Array&lt;string&gt;** |  | [default to undefined]
 **position** | **number** |  | [default to undefined]
+**condition** | [**FormGetPublic200ResponseQuestionsInnerCondition**](FormGetPublic200ResponseQuestionsInnerCondition.md) |  | [default to undefined]
 
 ## Example
 
@@ -24,6 +25,7 @@ const instance: FormGetPublic200ResponseQuestionsInner = {
     required,
     _options,
     position,
+    condition,
 };
 ```
 

@@ -1451,6 +1451,33 @@ html.dark .lp-page .lp-price-card ul li svg {
   color: var(--lp-purple-soft);
 }
 
+html.dark .lp-page .lp-calc-addon-icon {
+  color: var(--lp-purple-soft);
+}
+
+html.dark .lp-page .lp-calc-addon.is-active .lp-calc-addon-icon,
+html.dark .lp-page .lp-calc-addon.is-active .lp-calc-addon-check {
+  background: var(--lp-purple-soft);
+  border-color: var(--lp-purple-soft);
+  color: var(--lp-ink);
+}
+
+html.dark .lp-page .lp-calc-slider {
+  background: linear-gradient(
+    to right,
+    var(--lp-purple-soft) 0%,
+    var(--lp-purple-soft) var(--lp-calc-slider-pct, 0%),
+    var(--lp-border-hi) var(--lp-calc-slider-pct, 0%),
+    var(--lp-border-hi) 100%
+  );
+}
+
+html.dark .lp-page .lp-calc-slider::-webkit-slider-thumb,
+html.dark .lp-page .lp-calc-slider::-moz-range-thumb {
+  background: var(--lp-purple-soft);
+  box-shadow: 0 0 0 1px var(--lp-purple-soft), 0 2px 8px rgba(169, 137, 245, 0.35);
+}
+
 .lp-price-card .lp-full-button {
   margin-top: auto;
 }
@@ -1478,8 +1505,8 @@ html.dark .lp-page .lp-price-card ul li svg {
 
 .lp-calc-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  gap: 2.5rem;
   align-items: start;
 }
 
@@ -1502,30 +1529,49 @@ html.dark .lp-page .lp-price-card ul li svg {
   height: 6px;
   border-radius: 999px;
   appearance: none;
-  background: var(--lp-border-hi);
-  outline: none;
   cursor: pointer;
+  outline: none;
+  background: linear-gradient(
+    to right,
+    var(--lp-purple) 0%,
+    var(--lp-purple) var(--lp-calc-slider-pct, 0%),
+    var(--lp-border-hi) var(--lp-calc-slider-pct, 0%),
+    var(--lp-border-hi) 100%
+  );
+  transition: background 120ms ease;
 }
 
 .lp-calc-slider::-webkit-slider-thumb {
   appearance: none;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border-radius: 999px;
   background: var(--lp-purple);
   border: 3px solid var(--lp-bg);
-  box-shadow: 0 0 0 1px var(--lp-purple);
+  box-shadow: 0 0 0 1px var(--lp-purple), 0 2px 8px rgba(119, 89, 194, 0.35);
   cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+.lp-calc-slider:hover::-webkit-slider-thumb,
+.lp-calc-slider:active::-webkit-slider-thumb {
+  transform: scale(1.12);
 }
 
 .lp-calc-slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border: 3px solid var(--lp-bg);
   border-radius: 999px;
   background: var(--lp-purple);
-  box-shadow: 0 0 0 1px var(--lp-purple);
+  box-shadow: 0 0 0 1px var(--lp-purple), 0 2px 8px rgba(119, 89, 194, 0.35);
   cursor: pointer;
+}
+
+.lp-calc-slider::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--lp-purple);
 }
 
 .lp-calc-scale {
@@ -1554,6 +1600,105 @@ html.dark .lp-page .lp-price-card ul li svg {
   font-size: 0.9rem;
 }
 
+.lp-calc-addons {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--lp-border);
+}
+
+.lp-calc-addons-label {
+  margin: 0 0 0.85rem;
+  font-family: var(--lp-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--lp-text);
+}
+
+.lp-calc-addons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.lp-calc-addon {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--lp-radius-sm);
+  border: 1px solid var(--lp-border-hi);
+  background: var(--lp-bg);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.lp-calc-addon:hover {
+  border-color: var(--lp-purple);
+}
+
+.lp-calc-addon.is-active {
+  border-color: var(--lp-purple);
+  background: color-mix(in srgb, var(--lp-purple) 6%, var(--lp-bg));
+  box-shadow: 0 0 0 1px var(--lp-purple);
+}
+
+.lp-calc-addon-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: var(--lp-radius-sm);
+  background: color-mix(in srgb, var(--lp-purple) 10%, transparent);
+  color: var(--lp-purple);
+}
+
+.lp-calc-addon.is-active .lp-calc-addon-icon {
+  background: var(--lp-purple);
+  color: #ffffff;
+}
+
+.lp-calc-addon-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.lp-calc-addon-name {
+  font-family: var(--lp-font);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--lp-text);
+}
+
+.lp-calc-addon-desc {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--lp-muted);
+}
+
+.lp-calc-addon-check {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 0.1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--lp-border-hi);
+  color: transparent;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.lp-calc-addon.is-active .lp-calc-addon-check {
+  background: var(--lp-purple);
+  border-color: var(--lp-purple);
+  color: #ffffff;
+}
+
 .lp-calc-result {
   margin: 0;
 }
@@ -1572,6 +1717,10 @@ html.dark .lp-page .lp-price-card ul li svg {
 
 @media (max-width: 900px) {
   .lp-calc-card {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-calc-addons-grid {
     grid-template-columns: 1fr;
   }
 }

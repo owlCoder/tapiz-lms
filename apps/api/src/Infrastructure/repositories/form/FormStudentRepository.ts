@@ -91,6 +91,7 @@ export class FormStudentRepository implements IFormStudentRepository {
         questions: questions.map(q => ({
           id: q.id, label: q.label, type: q.type, required: q.required,
           options: (q.options as string[]) ?? [], position: q.position,
+          condition: q.condition,
         })),
       });
     } catch {

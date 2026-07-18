@@ -84,6 +84,7 @@ export class FormBaseRepository implements IFormBaseRepository {
               required: q.required ?? false,
               options: q.options ?? [],
               position: idx,
+              condition: q.condition ?? null,
             })),
           );
         }
@@ -123,6 +124,7 @@ export class FormBaseRepository implements IFormBaseRepository {
         questions: questions.map(q => ({
           id: q.id, label: q.label, type: q.type, required: q.required,
           options: (q.options as string[]) ?? [], position: q.position,
+          condition: q.condition,
         })),
       });
     } catch {
@@ -206,11 +208,12 @@ export class FormBaseRepository implements IFormBaseRepository {
         const match = newQsMap.get(existingQ.id);
         if (!match) return Promise.resolve();
         return tx.update(formQuestions).set({
-          label:    match.label,
-          type:     match.type     ?? existingQ.type,
-          required: match.required ?? existingQ.required,
-          options:  match.options  ?? existingQ.options,
-          position: match.position ?? existingQ.position,
+          label:     match.label,
+          type:      match.type      ?? existingQ.type,
+          required:  match.required  ?? existingQ.required,
+          options:   match.options   ?? existingQ.options,
+          position:  match.position  ?? existingQ.position,
+          condition: match.condition !== undefined ? match.condition : existingQ.condition,
         }).where(eq(formQuestions.id, existingQ.id));
       }),
     );
@@ -219,11 +222,12 @@ export class FormBaseRepository implements IFormBaseRepository {
     if (insertQs.length > 0) {
       await tx.insert(formQuestions).values(insertQs.map(q => ({
         formId,
-        label:    q.label,
-        type:     q.type     ?? "text",
-        required: q.required ?? false,
-        options:  q.options  ?? [],
-        position: q.position ?? 0,
+        label:     q.label,
+        type:      q.type      ?? "text",
+        required:  q.required  ?? false,
+        options:   q.options   ?? [],
+        position:  q.position  ?? 0,
+        condition: q.condition ?? null,
       })));
     }
   }

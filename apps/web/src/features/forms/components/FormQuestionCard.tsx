@@ -2,7 +2,7 @@ import { useNamespace } from '../../../i18n/useNamespace';
 import * as Icon from "@tapizlabs/ui";
 import { Checkbox } from "@tapizlabs/ui";
 import { FormQuestion } from "../models/FormQuestion";
-import { QuestionType } from "../../../types/question";
+import { QuestionConditionOperator, QuestionType } from "../../../types/question";
 
 function needsOptions(type: QuestionType) {
   return ["select", "radio", "checkbox"].includes(type);
@@ -12,6 +12,8 @@ interface Props {
   question: FormQuestion;
   index: number;
   total: number;
+  /** Every question earlier in the form that this one could show a "depends on" picker for (must already have a saved `id`). */
+  priorQuestions: FormQuestion[];
   onUpdate: (patch: Partial<FormQuestion>) => void;
   onRemove: () => void;
   onMove: (dir: -1 | 1) => void;
@@ -20,8 +22,10 @@ interface Props {
   onRemoveOption: (oIdx: number) => void;
 }
 
-export function FormQuestionCard({ question, index, total, onUpdate, onRemove, onMove, onAddOption, onUpdateOption, onRemoveOption }: Props) {
+export function FormQuestionCard({ question, index, total, priorQuestions, onUpdate, onRemove, onMove, onAddOption, onUpdateOption, onRemoveOption }: Props) {
   const { t } = useNamespace('forms');
+  const conditionCandidates = priorQuestions.filter((q) => q.id != null);
+  const triggerQuestion = conditionCandidates.find((q) => q.id === question.condition?.questionId);
 
   const QUESTION_TYPES: { value: QuestionType; label: string }[] = [
     { value: "text",     label: t("questionTypes.short")    },
@@ -82,6 +86,73 @@ export function FormQuestionCard({ question, index, total, onUpdate, onRemove, o
 
           <Checkbox label={t("question.required")} checked={question.required}
             onChange={(e) => onUpdate({ required: e.target.checked })} size="sm" />
+
+          {conditionCandidates.length > 0 && (
+            <div className="pl-1 space-y-2">
+              <Checkbox
+                label={t("question.conditional")}
+                checked={question.condition != null}
+                onChange={(e) =>
+                  onUpdate({
+                    condition: e.target.checked
+                      ? { questionId: conditionCandidates[0].id!, operator: "equals", value: [""] }
+                      : null,
+                  })
+                }
+                size="sm"
+              />
+              {question.condition && (
+                <div className="flex gap-2 flex-wrap items-center">
+                  <span className="text-xs text-txt-3">{t("question.conditionShowIf")}</span>
+                  <select
+                    className="input-field w-44 text-sm py-1.5"
+                    value={question.condition.questionId}
+                    onChange={(e) =>
+                      onUpdate({ condition: { ...question.condition!, questionId: Number(e.target.value) } })
+                    }
+                  >
+                    {conditionCandidates.map((q) => (
+                      <option key={q.id} value={q.id}>{q.label || t("question.untitled")}</option>
+                    ))}
+                  </select>
+                  <select
+                    className="input-field w-36 text-sm py-1.5"
+                    value={question.condition.operator}
+                    onChange={(e) =>
+                      onUpdate({
+                        condition: { ...question.condition!, operator: e.target.value as QuestionConditionOperator },
+                      })
+                    }
+                  >
+                    <option value="equals">{t("question.conditionEquals")}</option>
+                    <option value="notEquals">{t("question.conditionNotEquals")}</option>
+                  </select>
+                  {needsOptions(triggerQuestion?.type ?? "text") && (triggerQuestion?.options?.length ?? 0) > 0 ? (
+                    <select
+                      className="input-field flex-1 min-w-32 text-sm py-1.5"
+                      value={question.condition.value[0] ?? ""}
+                      onChange={(e) =>
+                        onUpdate({ condition: { ...question.condition!, value: [e.target.value] } })
+                      }
+                    >
+                      {triggerQuestion!.options!.map((opt) => (
+                        <option key={opt} value={opt}>{opt}</option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input
+                      className="input-field flex-1 min-w-32 text-sm py-1.5"
+                      placeholder={t("question.conditionValuePlaceholder")}
+                      value={question.condition.value[0] ?? ""}
+                      onChange={(e) =>
+                        onUpdate({ condition: { ...question.condition!, value: [e.target.value] } })
+                      }
+                    />
+                  )}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         <button onClick={onRemove} className="text-txt-3 hover:text-warn transition-colors shrink-0 mt-1" title={t("question.remove")}>

@@ -23,6 +23,7 @@
 
 package rs.tapizlms.sdk.generated.models
 
+import rs.tapizlms.sdk.generated.models.FormGetForAssistant200ResponseQuestionsInnerCondition
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -37,6 +38,7 @@ import kotlinx.serialization.Contextual
  * @param required 
  * @param options 
  * @param position 
+ * @param condition 
  */
 @Serializable
 
@@ -58,7 +60,10 @@ data class FormGetForAssistant200ResponseQuestionsInner (
     val options: kotlin.collections.List<kotlin.String>,
 
     @SerialName(value = "position")
-    val position: kotlin.Int
+    val position: kotlin.Int,
+
+    @SerialName(value = "condition")
+    val condition: FormGetForAssistant200ResponseQuestionsInnerCondition?
 
 ) {
 

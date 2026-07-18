@@ -16,7 +16,11 @@ export interface IExamService {
   deleteTerm(assistantId: number, termId: number): Promise<Result<void>>;
   listRegistrations(assistantId: number, termId: number): Promise<Result<ExamRegistrationDto[]>>;
   listMyTerms(studentId: number): Promise<Result<StudentExamTermDto[]>>;
-  register(studentId: number, termId: number): Promise<Result<void>>;
+  /**
+   * `confirmConflict: true` skips the overlapping-exam-time check (used when the student has
+   * already been warned by the client and chose to register anyway).
+   */
+  register(studentId: number, termId: number, confirmConflict?: boolean): Promise<Result<void>>;
   unregister(studentId: number, termId: number): Promise<Result<void>>;
   assignSlot(assistantId: number, termId: number, registrationId: number, slotAt: Date | null): Promise<Result<ExamRegistrationDto>>;
   listEligibilityConditions(assistantId: number, termId: number): Promise<Result<EligibilityConditionDto[]>>;

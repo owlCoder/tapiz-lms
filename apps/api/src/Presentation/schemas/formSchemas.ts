@@ -5,6 +5,17 @@ const token = z.string().trim().min(1);
 const answerValueSchema = z.union([z.string(), z.array(z.string())]);
 const isoDateTime = z.string().datetime({ offset: true });
 
+/**
+ * Same operator vocabulary as `Domain/dto/forms/FormQuestionDto.ts`'s `QuestionConditionOperator`.
+ * `value` is always an array (even for a single-value equals/notEquals check) — see that file's
+ * doc comment for why this avoids a Kotlin-codegen-breaking union.
+ */
+const conditionSchema = z.object({
+  questionId: z.number().int().positive(),
+  operator: z.enum(["equals", "notEquals", "in"]),
+  value: z.array(z.string()),
+});
+
 const questionSchema = z.object({
   id: z.number().int().optional(),
   label: z.string().min(1),
@@ -15,6 +26,7 @@ const questionSchema = z.object({
   // every stored value is a string array and the web client already types it `string[]`.
   options: z.array(z.string()).optional(),
   position: z.number().int().optional(),
+  condition: conditionSchema.nullable().optional(),
 });
 
 export const createFormSchema = z.object({

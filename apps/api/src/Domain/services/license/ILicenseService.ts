@@ -17,4 +17,6 @@ export interface ILicenseService {
   deleteLicense(id: number, actorId: number): Promise<Result<void>>;
   getCurrentForBinding(boundType: LicenseBoundType, boundId: number): Promise<Result<EffectiveLicenseSnapshot>>;
   expireDueLicenses(now?: Date): Promise<Result<License[]>>;
+  /** Sends a one-time expiry-reminder email to licenses expiring within `windowDays`. Returns count sent. */
+  sendExpiryReminders(windowDays: number, now?: Date): Promise<Result<number>>;
 }

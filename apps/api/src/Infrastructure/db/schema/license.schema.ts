@@ -19,6 +19,7 @@ export const licenses = pgTable("licenses", {
   issuedAt:            timestamp("issued_at", { withTimezone: true }).notNull().defaultNow(),
   activatedAt:         timestamp("activated_at", { withTimezone: true }),
   expiresAt:           timestamp("expires_at", { withTimezone: true }),
+  lastReminderSentAt:  timestamp("last_reminder_sent_at", { withTimezone: true }),
   revokedAt:           timestamp("revoked_at", { withTimezone: true }),
   revokedReason:       text("revoked_reason"),
   supersedesLicenseId: integer("supersedes_license_id").references((): AnyPgColumn => licenses.id, { onDelete: "set null" }),

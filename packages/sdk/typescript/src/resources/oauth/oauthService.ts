@@ -1,5 +1,5 @@
 import { oauthApi } from "../../client/generatedApi";
-import type { OAuthAuthorizeRequestDto } from "../../contracts/oauth/models/OAuthDto";
+import type { OAuthAuthorizeRequestDto, OAuthConnectionDto } from "../../contracts/oauth/models/OAuthDto";
 
 /**
  * LMS kao OAuth identity provider (SSO za Tapiz Boards). Delegates to the generated `OauthApi`
@@ -11,4 +11,8 @@ import type { OAuthAuthorizeRequestDto } from "../../contracts/oauth/models/OAut
 export const oauthService = {
   /** Odobri zahtev klijenta — vraća jednokratni authorization code za redirect nazad. */
   approve: (dto: OAuthAuthorizeRequestDto) => oauthApi.oauthAuthorize(dto),
+  /** Lista aplikacija koje trenutni korisnik ima povezane (Settings). */
+  listConnections: (): Promise<{ data: OAuthConnectionDto[] }> => oauthApi.oauthConnectionList(),
+  /** Opoziva jedno povezivanje — odmah blokira aktivan access token (i pored preostalog TTL-a). */
+  revokeConnection: (id: number) => oauthApi.oauthConnectionRevoke(id),
 };

@@ -68,6 +68,34 @@ export class LicenseIssuanceService {
     return Ok({ license: existing, message: "Licenca je poslata na mejl" });
   }
 
+  /**
+   * Cron-driven (see `adminLicenseRoutes.ts`'s `/send-expiry-reminders`, same CRON_SECRET
+   * pattern as `/expire-due`): one reminder email per license expiring within `windowDays`,
+   * sent at most once — `findExpiringForReminder` excludes licenses with `lastReminderSentAt`
+   * already set, and this only stamps it after a successful send so a mail-service outage
+   * leaves the license eligible for the next run instead of silently skipping it forever.
+   */
+  async sendExpiryReminders(windowDays: number, now = new Date()): Promise<Result<number>> {
+    if (!this.mailClient?.isEnabled()) return Ok(0);
+    const to = addDays(now, windowDays);
+    const due = await this.licenseRepo.findExpiringForReminder(now, to);
+    if (!due.ok) return due;
+
+    let sent = 0;
+    for (const license of due.value) {
+      if (!license.issuedToEmail || !license.expiresAt) continue;
+      const daysUntilExpiry = Math.ceil((license.expiresAt.getTime() - now.getTime()) / 86_400_000);
+      try {
+        await this.mailClient.sendExpiryReminder(license.issuedToEmail, license, daysUntilExpiry);
+      } catch {
+        continue; // leave lastReminderSentAt unset so the next cron run retries this license
+      }
+      await this.licenseRepo.update(license.id, { lastReminderSentAt: now });
+      sent += 1;
+    }
+    return Ok(sent);
+  }
+
   normalizeKey(key: string): string {
     return normalizeLicenseKey(key);
   }

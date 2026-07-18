@@ -1,4 +1,4 @@
-import { and, desc, eq, ilike, lte, or } from "drizzle-orm";
+import { and, desc, eq, gte, ilike, isNull, lte, or } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { licenses, faculties, universities } from "../../db/schema";
 import type { License, LicenseBoundType } from "../../../Domain/models/License";
@@ -29,6 +29,7 @@ function rowToLicense(row: typeof licenses.$inferSelect, boundName: string | nul
     issuedAt: row.issuedAt,
     activatedAt: row.activatedAt ?? null,
     expiresAt: row.expiresAt ?? null,
+    lastReminderSentAt: row.lastReminderSentAt ?? null,
     revokedAt: row.revokedAt ?? null,
     revokedReason: row.revokedReason ?? null,
     supersedesLicenseId: row.supersedesLicenseId ?? null,
@@ -154,6 +155,22 @@ export class LicenseRepository implements ILicenseRepository {
     } catch (err) {
       this.logger.error("Greška pri isteku licenci", err);
       return Err("Greška pri isteku licenci", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findExpiringForReminder(from: Date, to: Date): Promise<Result<License[]>> {
+    try {
+      const rows = await this.db.select().from(licenses)
+        .where(and(
+          eq(licenses.status, "active"),
+          gte(licenses.expiresAt, from),
+          lte(licenses.expiresAt, to),
+          isNull(licenses.lastReminderSentAt),
+        ));
+      return Ok(rows.map((r) => rowToLicense(r)));
+    } catch (err) {
+      this.logger.error("Greška pri učitavanju licenci za podsetnik", err);
+      return Err("Greška pri učitavanju licenci za podsetnik", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

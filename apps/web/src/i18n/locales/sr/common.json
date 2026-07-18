@@ -368,6 +368,7 @@
     "EXAM_ALREADY_REGISTERED": "Već ste prijavljeni na ovaj ispitni rok.",
     "EXAM_NOT_REGISTERED": "Niste prijavljeni na ovaj ispitni rok.",
     "EXAM_ELIGIBILITY_NOT_MET": "Ne ispunjavate uslove za prijavu na ovaj ispitni rok.",
+    "EXAM_TIME_CONFLICT": "Ovo se poklapa sa vašim ispitom \"{{conflictingTermName}}\".",
     "TEAM_NOT_FOUND": "Tim nije pronađen.",
     "STUDENT_ALREADY_IN_TEAM": "Student je već u timu na ovom predmetu.",
     "TEAM_MEMBER_NOT_FOUND": "Student nije član ovog tima.",

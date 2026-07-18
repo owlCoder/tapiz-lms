@@ -192,6 +192,7 @@ docs/ExamEligibilityList200ResponseInner.md
 docs/ExamEligibilitySetRequest.md
 docs/ExamEligibilitySetRequestConditionsInner.md
 docs/ExamMyTerms200ResponseInner.md
+docs/ExamRegisterRequest.md
 docs/ExamRegistrationList200ResponseInner.md
 docs/ExamTermCreateRequest.md
 docs/ExamTermList200ResponseInner.md
@@ -218,10 +219,12 @@ docs/FmUpdateDepartmentRequest.md
 docs/FormCreate201Response.md
 docs/FormCreateRequest.md
 docs/FormCreateRequestQuestionsInner.md
+docs/FormCreateRequestQuestionsInnerCondition.md
 docs/FormGetForAssistant200Response.md
 docs/FormGetMyResponse200Response.md
 docs/FormGetPublic200Response.md
 docs/FormGetPublic200ResponseQuestionsInner.md
+docs/FormGetPublic200ResponseQuestionsInnerCondition.md
 docs/FormGetPublicResults200Response.md
 docs/FormGetPublicResults200ResponseData.md
 docs/FormGetPublicResults200ResponseDataResponsesInner.md
@@ -367,6 +370,7 @@ docs/OauthApi.md
 docs/OauthAuthorize200Response.md
 docs/OauthAuthorize400Response.md
 docs/OauthAuthorizeRequest.md
+docs/OauthConnectionList200ResponseInner.md
 docs/OauthToken200Response.md
 docs/OauthUserinfo200Response.md
 docs/OfficeHoursApi.md
@@ -629,6 +633,7 @@ model/exam-eligibility-list200-response-inner.ts
 model/exam-eligibility-set-request-conditions-inner.ts
 model/exam-eligibility-set-request.ts
 model/exam-my-terms200-response-inner.ts
+model/exam-register-request.ts
 model/exam-registration-list200-response-inner.ts
 model/exam-term-create-request.ts
 model/exam-term-list200-response-inner.ts
@@ -650,6 +655,7 @@ model/fm-get-students200-response-inner.ts
 model/fm-unassign-assistant-from-chair-request.ts
 model/fm-update-assistant-request.ts
 model/fm-update-department-request.ts
+model/form-create-request-questions-inner-condition.ts
 model/form-create-request-questions-inner.ts
 model/form-create-request.ts
 model/form-create201-response.ts
@@ -662,6 +668,7 @@ model/form-get-public-results200-response-stats-questions-inner-options-inner.ts
 model/form-get-public-results200-response-stats-questions-inner.ts
 model/form-get-public-results200-response-stats.ts
 model/form-get-public-results200-response.ts
+model/form-get-public200-response-questions-inner-condition.ts
 model/form-get-public200-response-questions-inner.ts
 model/form-get-public200-response.ts
 model/form-get-response-stats200-response.ts
@@ -792,6 +799,7 @@ model/notification-unread-count200-response.ts
 model/oauth-authorize-request.ts
 model/oauth-authorize200-response.ts
 model/oauth-authorize400-response.ts
+model/oauth-connection-list200-response-inner.ts
 model/oauth-token200-response.ts
 model/oauth-userinfo200-response.ts
 model/office-hours-book-slot-request.ts

@@ -156,7 +156,13 @@
     "optionPlaceholder": "Option {{index}}",
     "addOption": "Add option",
     "required": "Required field",
-    "remove": "Remove question"
+    "remove": "Remove question",
+    "untitled": "(untitled question)",
+    "conditional": "Show only if another answer matches",
+    "conditionShowIf": "Show if",
+    "conditionEquals": "equals",
+    "conditionNotEquals": "does not equal",
+    "conditionValuePlaceholder": "Expected answer"
   },
   "publicResults": {
     "title": "Survey Results",

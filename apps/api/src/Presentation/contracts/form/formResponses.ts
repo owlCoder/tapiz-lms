@@ -8,6 +8,14 @@ const answersSchema = z.record(z.string(), answerValueSchema);
 // array, not a record|array union).
 const questionOptionsSchema = z.array(z.string());
 
+/** Mirrors `Domain/dto/forms/FormQuestionDto.ts`'s `QuestionCondition` — `value` is always an
+ * array (avoids a Kotlin-codegen-breaking union; see that file's doc comment). */
+const questionConditionSchema = z.object({
+  questionId: z.number().int(),
+  operator: z.enum(["equals", "notEquals", "in"]),
+  value: z.array(z.string()),
+});
+
 /** Mirrors `Domain/dto/forms/FormQuestionDto.ts`. */
 export const formQuestionSchema = z.object({
   id: z.number().int(),
@@ -16,6 +24,7 @@ export const formQuestionSchema = z.object({
   required: z.boolean(),
   options: questionOptionsSchema,
   position: z.number().int(),
+  condition: questionConditionSchema.nullable(),
 });
 
 /** Mirrors `Domain/dto/forms/FormSummaryDto.ts` (wire shape: `Date` fields serialize to ISO strings). */

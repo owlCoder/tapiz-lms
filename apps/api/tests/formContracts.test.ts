@@ -395,7 +395,7 @@ test("formGetResponses: a found form returns the questions/responses shape as 20
     getResponses: async () => ({
       ok: true,
       value: {
-        questions: [{ id: 1, label: "Q1", type: "text", required: true, options: [], position: 0 }],
+        questions: [{ id: 1, label: "Q1", type: "text", required: true, options: [], position: 0, condition: null }],
         responses: [{ id: 1, answers: { q1: "yes" }, submittedAt: new Date("2026-01-01T00:00:00.000Z") }],
       },
     }),

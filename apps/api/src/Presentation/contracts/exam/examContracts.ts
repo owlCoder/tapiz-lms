@@ -3,6 +3,7 @@ import { errorEnvelopeSchema } from "../envelopes";
 import {
   assignSlotSchema,
   createExamTermSchema,
+  examRegisterSchema,
   examRegistrationIdParamSchema,
   examSubjectIdParamSchema,
   examTermIdParamSchema,
@@ -129,6 +130,10 @@ export const examMyTermsContract = defineContract({
   },
 });
 
+/**
+ * `body.confirmConflict: true` skips the overlapping-exam-time check the service otherwise runs —
+ * the client sets this after showing the student a confirmation dialog for the initial 409.
+ */
 export const examRegisterContract = defineContract({
   operationId: "examRegister",
   tags: ["exams"],
@@ -137,7 +142,7 @@ export const examRegisterContract = defineContract({
   security: { type: "bearer", roles: ["student"] },
   requiredFeatures: [],
   clientTargets: ["typescript"],
-  request: { params: examTermIdParamSchema },
+  request: { body: examRegisterSchema, contentType: "application/json", params: examTermIdParamSchema },
   responses: {
     201: { json: examOkResultSchema },
     400: { json: errorEnvelopeSchema },

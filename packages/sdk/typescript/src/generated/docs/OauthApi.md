@@ -5,6 +5,8 @@ All URIs are relative to */api*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**oauthAuthorize**](#oauthauthorize) | **POST** /oauth/authorize | |
+|[**oauthConnectionList**](#oauthconnectionlist) | **GET** /oauth/connections | |
+|[**oauthConnectionRevoke**](#oauthconnectionrevoke) | **DELETE** /oauth/connections/{id} | |
 |[**oauthToken**](#oauthtoken) | **POST** /oauth/token | |
 |[**oauthUserinfo**](#oauthuserinfo) | **GET** /oauth/userinfo | |
 
@@ -58,6 +60,104 @@ const { status, data } = await apiInstance.oauthAuthorize(
 |**200** | Success |  -  |
 |**400** | Error |  -  |
 |**401** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **oauthConnectionList**
+> Array<OauthConnectionList200ResponseInner> oauthConnectionList()
+
+
+### Example
+
+```typescript
+import {
+    OauthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new OauthApi(configuration);
+
+const { status, data } = await apiInstance.oauthConnectionList();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<OauthConnectionList200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **oauthConnectionRevoke**
+> NewsDelete200Response oauthConnectionRevoke()
+
+
+### Example
+
+```typescript
+import {
+    OauthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new OauthApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.oauthConnectionRevoke(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**NewsDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

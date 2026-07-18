@@ -28,6 +28,7 @@ export interface License {
   issuedAt: Date;
   activatedAt: Date | null;
   expiresAt: Date | null;
+  lastReminderSentAt: Date | null;
   revokedAt: Date | null;
   revokedReason: string | null;
   supersedesLicenseId: number | null;

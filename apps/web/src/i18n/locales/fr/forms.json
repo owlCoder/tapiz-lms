@@ -156,7 +156,13 @@
     "optionPlaceholder": "Option {{index}}",
     "addOption": "Ajouter une option",
     "required": "Champ obligatoire",
-    "remove": "Supprimer la question"
+    "remove": "Supprimer la question",
+    "untitled": "(question sans titre)",
+    "conditional": "Afficher uniquement si une autre réponse correspond",
+    "conditionShowIf": "Afficher si",
+    "conditionEquals": "égale",
+    "conditionNotEquals": "n'égale pas",
+    "conditionValuePlaceholder": "Réponse attendue"
   },
   "publicResults": {
     "title": "Résultats du sondage",

@@ -338,6 +338,8 @@ Class | Method | HTTP request | Description
 *NotificationsApi* | [**notificationSend**](docs/NotificationsApi.md#notificationsend) | **POST** /notifications/send | 
 *NotificationsApi* | [**notificationUnreadCount**](docs/NotificationsApi.md#notificationunreadcount) | **GET** /notifications/unread-count | 
 *OauthApi* | [**oauthAuthorize**](docs/OauthApi.md#oauthauthorize) | **POST** /oauth/authorize | 
+*OauthApi* | [**oauthConnectionList**](docs/OauthApi.md#oauthconnectionlist) | **GET** /oauth/connections | 
+*OauthApi* | [**oauthConnectionRevoke**](docs/OauthApi.md#oauthconnectionrevoke) | **DELETE** /oauth/connections/{id} | 
 *OauthApi* | [**oauthToken**](docs/OauthApi.md#oauthtoken) | **POST** /oauth/token | 
 *OauthApi* | [**oauthUserinfo**](docs/OauthApi.md#oauthuserinfo) | **GET** /oauth/userinfo | 
 *OfficeHoursApi* | [**officeHoursBookSlot**](docs/OfficeHoursApi.md#officehoursbookslot) | **POST** /office-hours/slots/{slotId}/book | 
@@ -594,6 +596,7 @@ Class | Method | HTTP request | Description
  - [ExamEligibilitySetRequest](docs/ExamEligibilitySetRequest.md)
  - [ExamEligibilitySetRequestConditionsInner](docs/ExamEligibilitySetRequestConditionsInner.md)
  - [ExamMyTerms200ResponseInner](docs/ExamMyTerms200ResponseInner.md)
+ - [ExamRegisterRequest](docs/ExamRegisterRequest.md)
  - [ExamRegistrationList200ResponseInner](docs/ExamRegistrationList200ResponseInner.md)
  - [ExamTermCreateRequest](docs/ExamTermCreateRequest.md)
  - [ExamTermList200ResponseInner](docs/ExamTermList200ResponseInner.md)
@@ -618,10 +621,12 @@ Class | Method | HTTP request | Description
  - [FormCreate201Response](docs/FormCreate201Response.md)
  - [FormCreateRequest](docs/FormCreateRequest.md)
  - [FormCreateRequestQuestionsInner](docs/FormCreateRequestQuestionsInner.md)
+ - [FormCreateRequestQuestionsInnerCondition](docs/FormCreateRequestQuestionsInnerCondition.md)
  - [FormGetForAssistant200Response](docs/FormGetForAssistant200Response.md)
  - [FormGetMyResponse200Response](docs/FormGetMyResponse200Response.md)
  - [FormGetPublic200Response](docs/FormGetPublic200Response.md)
  - [FormGetPublic200ResponseQuestionsInner](docs/FormGetPublic200ResponseQuestionsInner.md)
+ - [FormGetPublic200ResponseQuestionsInnerCondition](docs/FormGetPublic200ResponseQuestionsInnerCondition.md)
  - [FormGetPublicResults200Response](docs/FormGetPublicResults200Response.md)
  - [FormGetPublicResults200ResponseData](docs/FormGetPublicResults200ResponseData.md)
  - [FormGetPublicResults200ResponseDataResponsesInner](docs/FormGetPublicResults200ResponseDataResponsesInner.md)
@@ -756,6 +761,7 @@ Class | Method | HTTP request | Description
  - [OauthAuthorize200Response](docs/OauthAuthorize200Response.md)
  - [OauthAuthorize400Response](docs/OauthAuthorize400Response.md)
  - [OauthAuthorizeRequest](docs/OauthAuthorizeRequest.md)
+ - [OauthConnectionList200ResponseInner](docs/OauthConnectionList200ResponseInner.md)
  - [OauthToken200Response](docs/OauthToken200Response.md)
  - [OauthUserinfo200Response](docs/OauthUserinfo200Response.md)
  - [OfficeHoursBookSlotRequest](docs/OfficeHoursBookSlotRequest.md)

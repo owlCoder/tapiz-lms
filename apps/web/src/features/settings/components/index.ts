@@ -12,4 +12,5 @@ export { QrScannerModal } from "./QrScannerModal";
 export { ProfileCard } from "./SettingsProfileCard";
 export { TwoFactorRow } from "./TwoFactorRow";
 export { StorageSettingsSection } from "./StorageSettingsSection";
+export { ConnectedAppsSection } from "./ConnectedAppsSection";
 export { SettingsCard, SInput, SRow } from "./shared";

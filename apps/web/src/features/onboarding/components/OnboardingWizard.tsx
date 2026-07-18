@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useMySubjects } from "../../../features/subjects";
@@ -11,26 +11,64 @@ import { QrStep } from "./steps/QrStep";
 import { ChevronLeft } from "@tapizlabs/ui";
 import { STEPS } from "../../../constants/OnboardingSteps";
 import { StepStrip } from "./steps/StepStrip";
-import { ONBOARDING_KEY } from "../../../constants/OnboardingSteps";
+import { ONBOARDING_KEY, ONBOARDING_PROGRESS_KEY } from "../../../constants/OnboardingSteps";
 
 export interface OnboardingWizardProps {
   open: boolean;
   onClose: () => void;
 }
 
+interface OnboardingProgress {
+  stepIndex: number;
+  createdSubjectId: number | null;
+  createdSubjectName: string | null;
+  createdSessionId: number | null;
+}
+
+function readProgress(): OnboardingProgress {
+  const fallback: OnboardingProgress = {
+    stepIndex: 0,
+    createdSubjectId: null,
+    createdSubjectName: null,
+    createdSessionId: null,
+  };
+  try {
+    const raw = localStorage.getItem(ONBOARDING_PROGRESS_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw) as Partial<OnboardingProgress>;
+    return {
+      stepIndex: typeof parsed.stepIndex === "number" ? parsed.stepIndex : fallback.stepIndex,
+      createdSubjectId: parsed.createdSubjectId ?? fallback.createdSubjectId,
+      createdSubjectName: parsed.createdSubjectName ?? fallback.createdSubjectName,
+      createdSessionId: parsed.createdSessionId ?? fallback.createdSessionId,
+    };
+  } catch {
+    return fallback;
+  }
+}
+
 export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
   const { t } = useTranslation("onboarding");
   const { data: subjects = [] } = useMySubjects();
 
-  const [stepIndex, setStepIndex] = useState(0);
-  const [createdSubjectId, setCreatedSubjectId] = useState<number | null>(null);
-  const [createdSubjectName, setCreatedSubjectName] = useState<string | null>(null);
-  const [, setCreatedSessionId] = useState<number | null>(null);
+  const initialProgress = readProgress();
+  const [stepIndex, setStepIndex] = useState(initialProgress.stepIndex);
+  const [createdSubjectId, setCreatedSubjectId] = useState<number | null>(initialProgress.createdSubjectId);
+  const [createdSubjectName, setCreatedSubjectName] = useState<string | null>(initialProgress.createdSubjectName);
+  const [createdSessionId, setCreatedSessionId] = useState<number | null>(initialProgress.createdSessionId);
+
+  useEffect(() => {
+    localStorage.setItem(
+      ONBOARDING_PROGRESS_KEY,
+      JSON.stringify({ stepIndex, createdSubjectId, createdSubjectName, createdSessionId }),
+    );
+  }, [stepIndex, createdSubjectId, createdSubjectName, createdSessionId]);
 
   const existingSubject = subjects[0];
 
   const finish = () => {
     localStorage.setItem(ONBOARDING_KEY, "true");
+    localStorage.removeItem(ONBOARDING_PROGRESS_KEY);
     onClose();
   };
 

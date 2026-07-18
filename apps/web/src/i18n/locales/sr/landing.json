@@ -118,7 +118,16 @@
       "label": "{{count}} predmeta",
       "manualLabel": "ili unesite broj:",
       "matchBadge": "Preporučeno za vas",
-      "contactBadge": "Kontaktirajte nas za prilagođenu ponudu"
+      "contactBadge": "Kontaktirajte nas za prilagođenu ponudu",
+      "addOnsLabel": "Treba li vam još nešto?",
+      "addOns": {
+        "quizzes": { "name": "Kvizovi", "desc": "Banke pitanja, ocenjivanje, praktične aktivnosti" },
+        "mail": { "name": "Univerzitetski mejl", "desc": "Povezan inbox unutar Tapiz-a" },
+        "analytics": { "name": "Analitika", "desc": "Trend prisustva, distribucija ocena" },
+        "byos_storage": { "name": "Sopstveno skladište", "desc": "Fajlovi na infrastrukturi institucije" },
+        "sso": { "name": "Jedinstvena prijava (SSO)", "desc": "SSO kroz ceo Tapiz ekosistem" },
+        "absence_reports": { "name": "Izveštaji o izostancima", "desc": "Automatski nedeljni/mesečni PDF izveštaji" }
+      }
     },
     "storageFeature": "{{amount}} prostora za fajlove po fakultetu",
     "storageFeatureUnlimited": "Prilagođena kvota prostora za fajlove, po dogovoru",

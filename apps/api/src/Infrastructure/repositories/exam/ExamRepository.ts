@@ -186,6 +186,23 @@ export class ExamRepository implements IExamRepository {
     }
   }
 
+  async listRegisteredUpcomingTermsForStudent(studentId: number): Promise<Result<ExamTermDto[]>> {
+    try {
+      const rows = await this.db
+        .select({ term: examTerms, registeredCount: registeredCountSql })
+        .from(examTerms)
+        .innerJoin(
+          examRegistrations,
+          and(eq(examRegistrations.exam_term_id, examTerms.id), eq(examRegistrations.student_id, studentId)),
+        )
+        .where(gte(examTerms.examAt, sql`NOW()`))
+        .orderBy(asc(examTerms.examAt));
+      return Ok(rows.map((r) => this.map(r.term, r.registeredCount)));
+    } catch {
+      return Err("Greška pri učitavanju prijavljenih ispitnih rokova", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async register(termId: number, studentId: number): Promise<Result<ExamRegisterOutcome>> {
     try {
       // Short transaction off the hot paths: FOR UPDATE on the term row serializes

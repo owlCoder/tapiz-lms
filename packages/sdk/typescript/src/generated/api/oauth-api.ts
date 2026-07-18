@@ -22,11 +22,17 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { AuthRegister400Response } from '../model';
+// @ts-ignore
+import type { NewsDelete200Response } from '../model';
+// @ts-ignore
 import type { OauthAuthorize200Response } from '../model';
 // @ts-ignore
 import type { OauthAuthorize400Response } from '../model';
 // @ts-ignore
 import type { OauthAuthorizeRequest } from '../model';
+// @ts-ignore
+import type { OauthConnectionList200ResponseInner } from '../model';
 // @ts-ignore
 import type { OauthToken200Response } from '../model';
 // @ts-ignore
@@ -68,6 +74,76 @@ export const OauthApiAxiosParamCreator = function (configuration?: Configuration
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(oauthAuthorizeRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        oauthConnectionList: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/oauth/connections`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        oauthConnectionRevoke: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('oauthConnectionRevoke', 'id', id)
+            const localVarPath = `/oauth/connections/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -158,6 +234,29 @@ export const OauthApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        async oauthConnectionList(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<OauthConnectionList200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.oauthConnectionList(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['OauthApi.oauthConnectionList']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async oauthConnectionRevoke(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.oauthConnectionRevoke(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['OauthApi.oauthConnectionRevoke']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         async oauthToken(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OauthToken200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.oauthToken(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
@@ -198,6 +297,23 @@ export const OauthApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        oauthConnectionList(options?: RawAxiosRequestConfig): AxiosPromise<Array<OauthConnectionList200ResponseInner>> {
+            return localVarFp.oauthConnectionList(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        oauthConnectionRevoke(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+            return localVarFp.oauthConnectionRevoke(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         oauthToken(options?: RawAxiosRequestConfig): AxiosPromise<OauthToken200Response> {
             return localVarFp.oauthToken(options).then((request) => request(axios, basePath));
         },
@@ -229,6 +345,21 @@ export interface OauthApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
+    oauthConnectionList(options?: RawAxiosRequestConfig): AxiosPromise<Array<OauthConnectionList200ResponseInner>>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    oauthConnectionRevoke(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
     oauthToken(options?: RawAxiosRequestConfig): AxiosPromise<OauthToken200Response>;
 
     /**
@@ -252,6 +383,25 @@ export class OauthApi extends BaseAPI implements OauthApiInterface {
      */
     public oauthAuthorize(oauthAuthorizeRequest: OauthAuthorizeRequest, options?: RawAxiosRequestConfig) {
         return OauthApiFp(this.configuration).oauthAuthorize(oauthAuthorizeRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public oauthConnectionList(options?: RawAxiosRequestConfig) {
+        return OauthApiFp(this.configuration).oauthConnectionList(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public oauthConnectionRevoke(id: number, options?: RawAxiosRequestConfig) {
+        return OauthApiFp(this.configuration).oauthConnectionRevoke(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

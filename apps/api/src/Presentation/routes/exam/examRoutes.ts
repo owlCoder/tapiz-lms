@@ -74,8 +74,8 @@ export function createExamRouter(examService: IExamService): Hono {
       return respond(c, examMyTermsContract, 200, result.value);
     },
 
-    examRegister: async (c, { params }) => {
-      const result = await examService.register(c.get("user").sub, params.id);
+    examRegister: async (c, { params, body }) => {
+      const result = await examService.register(c.get("user").sub, params.id, body.confirmConflict ?? false);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, examRegisterContract, 201, { ok: true });
     },

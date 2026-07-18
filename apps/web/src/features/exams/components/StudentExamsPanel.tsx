@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import type { ApiErrorBody } from "@tapizlabs/sdk/contracts";
 import type { StudentExamTerm } from "@tapizlabs/sdk/exams";
 import { Button, ConfirmDialog, EmptyState, Skeleton } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
@@ -7,6 +8,17 @@ import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { formatDateTime } from "../../../utils/date";
 import { useMyExamTerms, useRegisterExam, useUnregisterExam } from "../hooks/useExams";
+
+interface ApiErrorLike {
+  response?: { data?: ApiErrorBody };
+}
+
+function readErrorCode(error: unknown): string | undefined {
+  if (error && typeof error === "object" && "response" in error) {
+    return (error as ApiErrorLike).response?.data?.code;
+  }
+  return undefined;
+}
 
 interface StudentExamsPanelProps {
   /** When set, only terms of this subject are shown (dashboard per-subject tab). */
@@ -22,17 +34,37 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
   const { mutate: register, isPending: registering } = useRegisterExam();
   const { mutate: unregister, isPending: unregistering } = useUnregisterExam();
   const [confirmUnregister, setConfirmUnregister] = useState<StudentExamTerm | null>(null);
+  const [conflictTerm, setConflictTerm] = useState<StudentExamTerm | null>(null);
+  const [conflictMessage, setConflictMessage] = useState<string | null>(null);
 
   const terms = useMemo(
     () => (subjectId ? allTerms.filter((term) => term.subjectId === subjectId) : allTerms),
     [allTerms, subjectId],
   );
 
-  const handleRegister = (term: StudentExamTerm) => {
-    register(term.id, {
-      onSuccess: () => showToast(t("exams.student.registerSuccess"), true),
-      onError: (err) => showToast(resolveApiError(err, t("exams.student.registerError")), false),
-    });
+  const handleRegister = (term: StudentExamTerm, confirmConflict = false) => {
+    register(
+      { termId: term.id, confirmConflict },
+      {
+        onSuccess: () => {
+          showToast(t("exams.student.registerSuccess"), true);
+          setConflictTerm(null);
+        },
+        onError: (err) => {
+          if (readErrorCode(err) === "EXAM_TIME_CONFLICT") {
+            setConflictMessage(resolveApiError(err));
+            setConflictTerm(term);
+            return;
+          }
+          showToast(resolveApiError(err, t("exams.student.registerError")), false);
+        },
+      },
+    );
+  };
+
+  const handleRegisterAnyway = () => {
+    if (!conflictTerm) return;
+    handleRegister(conflictTerm, true);
   };
 
   const handleUnregisterConfirm = () => {
@@ -132,6 +164,18 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
           loading={unregistering}
           onConfirm={handleUnregisterConfirm}
           onCancel={() => setConfirmUnregister(null)}
+        />
+      )}
+
+      {conflictTerm && (
+        <ConfirmDialog
+          title={t("exams.student.conflictTitle")}
+          description={conflictMessage ?? ""}
+          confirmLabel={t("exams.student.registerAnyway")}
+          icon={<Icon.Clock size={16} />}
+          loading={registering}
+          onConfirm={handleRegisterAnyway}
+          onCancel={() => setConflictTerm(null)}
         />
       )}
     </div>

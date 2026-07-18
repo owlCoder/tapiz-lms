@@ -1,4 +1,4 @@
-import { QuestionOptions } from "./FormQuestionDto";
+import { QuestionCondition, QuestionOptions } from "./FormQuestionDto";
 
 export interface UpdateFormDto {
   title?: string;
@@ -15,5 +15,6 @@ export interface UpdateFormDto {
     required?: boolean;
     options?: QuestionOptions;
     position?: number;
+    condition?: QuestionCondition | null;
   }[];
 }

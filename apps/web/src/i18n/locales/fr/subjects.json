@@ -615,7 +615,9 @@
       "unregisterError": "Échec de la désinscription.",
       "unregisterTitle": "Se désinscrire de l'examen ?",
       "unregisterDesc": "Vous allez vous désinscrire de « {{name}} ».",
-      "yourSlot": "Votre créneau"
+      "yourSlot": "Votre créneau",
+      "conflictTitle": "Chevauchement d'horaires d'examen",
+      "registerAnyway": "S'inscrire quand même"
     }
   },
   "teams": {

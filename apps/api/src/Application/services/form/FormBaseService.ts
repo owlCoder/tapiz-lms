@@ -8,6 +8,7 @@ import { FormShareDto, ShareFormDto } from "../../../Domain/dto/forms/FormShareD
 import { IFormBaseRepository } from "../../../Domain/repositories/form/IFormBaseRepository";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import { IFormBaseService } from "../../../Domain/services/form/IFormBaseService";
+import { validateFormConditions } from "../../../Domain/utils/formConditions";
 
 export class FormBaseService implements IFormBaseService {
   constructor(
@@ -20,6 +21,9 @@ export class FormBaseService implements IFormBaseService {
   }
 
   async create(assistantId: number, dto: CreateFormDto): Promise<Result<{ id: number; publicToken: string }>> {
+    // No question in a create payload has a real id yet, so no condition can validly
+    // reference one — see validateFormConditions' doc comment.
+    if (dto.questions?.some((q) => q.condition)) return ErrCode(MessageCode.FORM_CONDITION_INVALID);
     return this.formBaseRepo.create(assistantId, dto);
   }
 
@@ -28,6 +32,15 @@ export class FormBaseService implements IFormBaseService {
   }
 
   async update(formId: number, assistantId: number, dto: UpdateFormDto): Promise<Result<void>> {
+    if (dto.questions) {
+      const existing = await this.formBaseRepo.findByIdForAssistant(formId, assistantId);
+      if (!existing.ok) return existing;
+      if (!existing.value) return ErrCode(MessageCode.FORM_NOT_FOUND);
+      const existingQuestionIds = new Set(existing.value.questions.map((q) => q.id));
+      if (!validateFormConditions(dto.questions, existingQuestionIds)) {
+        return ErrCode(MessageCode.FORM_CONDITION_INVALID);
+      }
+    }
     return this.formBaseRepo.update(formId, assistantId, dto);
   }
 

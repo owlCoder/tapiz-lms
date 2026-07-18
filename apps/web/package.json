@@ -28,7 +28,7 @@
     "@tapizlabs/identity": "^0.1.2",
     "@tapizlabs/sdk": "^0.1.25",
     "@tapizlabs/telemetry": "^0.2.1",
-    "@tapizlabs/ui": "^2.3.6",
+    "@tapizlabs/ui": "^2.3.7",
     "@tiptap/extension-character-count": "3.25.0",
     "@tiptap/extension-color": "3.25.0",
     "@tiptap/extension-highlight": "3.25.0",

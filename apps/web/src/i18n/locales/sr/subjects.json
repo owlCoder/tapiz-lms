@@ -615,7 +615,9 @@
       "unregisterError": "Odjava nije uspela.",
       "unregisterTitle": "Odjaviti se sa ispita?",
       "unregisterDesc": "Odjavljuješ se sa roka \"{{name}}\".",
-      "yourSlot": "Vaš termin"
+      "yourSlot": "Vaš termin",
+      "conflictTitle": "Poklapanje termina ispita",
+      "registerAnyway": "Ipak se prijavi"
     }
   },
   "teams": {

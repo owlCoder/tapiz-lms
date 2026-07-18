@@ -21,7 +21,7 @@ export interface StudentFormResponse {
   submittedAt: string;
 }
 
-import { QuestionType } from "../../../types/question";
+import { QuestionCondition, QuestionType } from "../../../types/question";
 
 export interface StudentFormQuestion {
   id?: number;
@@ -30,6 +30,7 @@ export interface StudentFormQuestion {
   required: boolean;
   options: string[];
   position?: number;
+  condition?: QuestionCondition | null;
 }
 
 /**

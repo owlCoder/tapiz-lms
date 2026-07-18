@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **required** | **boolean** |  | [default to undefined]
 **_options** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **position** | **number** |  | [optional] [default to undefined]
+**condition** | [**FormCreateRequestQuestionsInnerCondition**](FormCreateRequestQuestionsInnerCondition.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -24,6 +25,7 @@ const instance: FormCreateRequestQuestionsInner = {
     required,
     _options,
     position,
+    condition,
 };
 ```
 

@@ -60,7 +60,8 @@ export function useDeleteExamTerm(subjectId: number) {
 export function useRegisterExam() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (termId: number) => examService.register(termId),
+    mutationFn: ({ termId, confirmConflict }: { termId: number; confirmConflict?: boolean }) =>
+      examService.register(termId, confirmConflict),
     onSuccess: () => qc.invalidateQueries({ queryKey: examKeys.myTerms() }),
   });
 }

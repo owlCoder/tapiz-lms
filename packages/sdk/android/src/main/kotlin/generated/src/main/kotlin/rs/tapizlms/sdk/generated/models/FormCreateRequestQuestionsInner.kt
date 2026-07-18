@@ -23,6 +23,7 @@
 
 package rs.tapizlms.sdk.generated.models
 
+import rs.tapizlms.sdk.generated.models.FormCreateRequestQuestionsInnerCondition
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -37,6 +38,7 @@ import kotlinx.serialization.Contextual
  * @param id 
  * @param options 
  * @param position 
+ * @param condition 
  */
 @Serializable
 
@@ -58,7 +60,10 @@ data class FormCreateRequestQuestionsInner (
     val options: kotlin.collections.List<kotlin.String>? = null,
 
     @SerialName(value = "position")
-    val position: kotlin.Int? = null
+    val position: kotlin.Int? = null,
+
+    @SerialName(value = "condition")
+    val condition: FormCreateRequestQuestionsInnerCondition? = null
 
 ) {
 

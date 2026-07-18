@@ -6,6 +6,7 @@ import { IFormPublicRepository } from "../../../Domain/repositories/form/IFormPu
 import { IFormBaseRepository } from "../../../Domain/repositories/form/IFormBaseRepository";
 import { IFormResponseService, FormResponseStatsDto } from "../../../Domain/services/form/IFormResponseService";
 import { MessageCode } from "../../../shared/errorCode";
+import { hasMissingRequiredAnswer } from "../../../Domain/utils/formConditions";
 
 export class FormResponseService implements IFormResponseService {
   constructor(
@@ -71,6 +72,11 @@ export class FormResponseService implements IFormResponseService {
   }
 
   async submitResponse(token: string, answers: Record<string, string | string[]>, ip: string | null): Promise<Result<void>> {
+    const form = await this.formPublicRepo.findPublicByToken(token);
+    if (!form.ok) return form;
+    if (form.value && hasMissingRequiredAnswer(form.value.questions, answers)) {
+      return ErrCode(MessageCode.FORM_REQUIRED_QUESTION_MISSING);
+    }
     return this.formResponseRepo.submitResponse(token, answers, ip);
   }
 

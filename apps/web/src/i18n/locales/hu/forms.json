@@ -156,7 +156,13 @@
     "optionPlaceholder": "{{index}}. lehetőség",
     "addOption": "Lehetőség hozzáadása",
     "required": "Kötelező mező",
-    "remove": "Kérdés eltávolítása"
+    "remove": "Kérdés eltávolítása",
+    "untitled": "(névtelen kérdés)",
+    "conditional": "Csak akkor jelenjen meg, ha egy másik válasz egyezik",
+    "conditionShowIf": "Megjelenítés, ha",
+    "conditionEquals": "egyenlő",
+    "conditionNotEquals": "nem egyenlő",
+    "conditionValuePlaceholder": "Várt válasz"
   },
   "publicResults": {
     "title": "Felmérés eredményei",
