@@ -3,8 +3,9 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Button } from "@tapizlabs/ui";
-import { Grid, Plus } from "@tapizlabs/ui";
-import { InfoBanner, NameForm } from "../../features/admin";
+import { SidePanel } from "@tapizlabs/ui";
+import { Grid, Plus, Check, X } from "@tapizlabs/ui";
+import { InfoBanner, Field, adminInputClass as iS } from "../../features/admin";
 import {
   FMChairAssistantsPanel,
   FMChairsTable,
@@ -58,33 +59,16 @@ export default function FMDepartmentsPage() {
               variant="primary"
               icon={<Plus size={14} />}
               onClick={() => {
-                actions.setShowDeptCreate((current) => !current);
+                actions.setShowDeptCreate(true);
                 actions.setShowChairCreate(false);
               }}
             >
-              {actions.showDeptCreate ? t("fm.departments.toggleCloseDept") : t("fm.departments.toggleOpenDept")}
+              {t("fm.departments.toggleOpenDept")}
             </Button>
           }
         />
 
         <InfoBanner text={t("fm.departments.info")} />
-
-        {actions.showDeptCreate && (
-          <div className="space-y-3">
-            <SectionHeader num="+" title={t("departments.newDept").toUpperCase()} />
-            <NameForm
-              title={t("departments.newDept")}
-              form={actions.deptForm}
-              onChange={actions.setDeptForm}
-              onSave={() => actions.createDeptMutation.mutate()}
-              onCancel={() => {
-                actions.setShowDeptCreate(false);
-                actions.setDeptForm(EMPTY_NAME_FORM);
-              }}
-              isPending={actions.createDeptMutation.isPending}
-            />
-          </div>
-        )}
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <section>
@@ -120,29 +104,14 @@ export default function FMDepartmentsPage() {
                   size="xs"
                   icon={<Plus size={12} />}
                   onClick={() => {
-                    actions.setShowChairCreate((current) => !current);
+                    actions.setShowChairCreate(true);
                     actions.setChairForm(EMPTY_NAME_FORM);
                   }}
                 >
-                  {actions.showChairCreate ? t("fm.departments.toggleCloseChair") : t("fm.departments.toggleOpenChair")}
+                  {t("fm.departments.toggleOpenChair")}
                 </Button>
               )}
             </div>
-
-            {actions.showChairCreate && actions.selectedDept && (
-              <NameForm
-                title={t("departments.newChair")}
-                form={actions.chairForm}
-                onChange={actions.setChairForm}
-                onSave={() => actions.createChairMutation.mutate()}
-                onCancel={() => {
-                  actions.setShowChairCreate(false);
-                  actions.setChairForm(EMPTY_NAME_FORM);
-                }}
-                isPending={actions.createChairMutation.isPending}
-                borderColor="border-signal-400/40"
-              />
-            )}
 
             <FMChairsTable
               chairs={chairs}
@@ -195,6 +164,70 @@ export default function FMDepartmentsPage() {
           />
         )}
       </div>
+
+      <SidePanel
+        isOpen={actions.showDeptCreate}
+        onClose={() => { actions.setShowDeptCreate(false); actions.setDeptForm(EMPTY_NAME_FORM); }}
+        title={t("departments.newDept")}
+        icon={<Plus size={18} className="text-primary-300" />}
+        closeLabel={t("departments.cancelLabel")}
+        footer={
+          <div className="flex gap-2">
+            <Button
+              variant="primary" fullWidth icon={<Check size={14} />}
+              onClick={() => actions.createDeptMutation.mutate()}
+              loading={actions.createDeptMutation.isPending}
+              disabled={!actions.deptForm.name.trim()}
+            >
+              {t("departments.saveLabel")}
+            </Button>
+            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { actions.setShowDeptCreate(false); actions.setDeptForm(EMPTY_NAME_FORM); }}>
+              {t("departments.cancelLabel")}
+            </Button>
+          </div>
+        }
+      >
+        <div className="grid grid-cols-1 gap-4">
+          <Field label={t("departments.nameLabel")}>
+            <input className={iS} value={actions.deptForm.name} onChange={(e) => actions.setDeptForm({ ...actions.deptForm, name: e.target.value })} placeholder={t("departments.nameLabel")} />
+          </Field>
+          <Field label={t("departments.shortNameLabel")}>
+            <input className={iS} value={actions.deptForm.shortName} onChange={(e) => actions.setDeptForm({ ...actions.deptForm, shortName: e.target.value })} placeholder={t("departments.shortNameLabel")} />
+          </Field>
+        </div>
+      </SidePanel>
+
+      <SidePanel
+        isOpen={actions.showChairCreate}
+        onClose={() => { actions.setShowChairCreate(false); actions.setChairForm(EMPTY_NAME_FORM); }}
+        title={t("departments.newChair")}
+        icon={<Plus size={18} className="text-primary-300" />}
+        closeLabel={t("departments.cancelLabel")}
+        footer={
+          <div className="flex gap-2">
+            <Button
+              variant="primary" fullWidth icon={<Check size={14} />}
+              onClick={() => actions.createChairMutation.mutate()}
+              loading={actions.createChairMutation.isPending}
+              disabled={!actions.chairForm.name.trim()}
+            >
+              {t("departments.saveLabel")}
+            </Button>
+            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { actions.setShowChairCreate(false); actions.setChairForm(EMPTY_NAME_FORM); }}>
+              {t("departments.cancelLabel")}
+            </Button>
+          </div>
+        }
+      >
+        <div className="grid grid-cols-1 gap-4">
+          <Field label={t("departments.nameLabel")}>
+            <input className={iS} value={actions.chairForm.name} onChange={(e) => actions.setChairForm({ ...actions.chairForm, name: e.target.value })} placeholder={t("departments.nameLabel")} />
+          </Field>
+          <Field label={t("departments.shortNameLabel")}>
+            <input className={iS} value={actions.chairForm.shortName} onChange={(e) => actions.setChairForm({ ...actions.chairForm, shortName: e.target.value })} placeholder={t("departments.shortNameLabel")} />
+          </Field>
+        </div>
+      </SidePanel>
 
       <FMDepartmentsDeleteDialog
         deleteTarget={actions.deleteTarget}

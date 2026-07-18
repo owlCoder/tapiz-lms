@@ -100,7 +100,7 @@ export default function AdminUniversitiesPage() {
 
         <section>
           <SectionHeader num="01" title={t("universities.section")} />
-          <div className="border border-border">
+          <div className="rounded-lg overflow-hidden border border-border">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
                 <tr className="border-b border-border bg-ink-300">

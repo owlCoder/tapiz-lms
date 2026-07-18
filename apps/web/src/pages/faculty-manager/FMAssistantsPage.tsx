@@ -6,11 +6,11 @@ import { PageHeader } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
-import { Users, Plus, UserCheck, UserMinus } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
+import { Users, Plus, Check, X, UserCheck, UserMinus, FormError } from "@tapizlabs/ui";
 import { facultyManagerService } from "../../features/facultyManager";
-import { AdminSearchInput } from "../../features/admin";
+import { AdminSearchInput, Field, adminInputClass as iS } from "../../features/admin";
 import { InfoBanner } from "../../features/admin";
-import { FMAssistantCreateForm } from "../../features/facultyManager";
 import { FMAssistantTableRow, type FMAssistantRow } from "../../features/facultyManager";
 import { FMAssistantSkeletonRows } from "../../features/facultyManager";
 import {
@@ -21,15 +21,18 @@ import {
   type FMDeptOption,
 } from "../../features/facultyManager";
 
+type PanelMode = { type: "create" } | { type: "edit"; item: FMAssistantRow } | null;
+
 export default function FMAssistantsPage() {
   const { t } = useTranslation("admin");
   const qc = useQueryClient();
   const { showToast } = useToast();
-  const [showCreate, setShowCreate] = useState(false);
+  const [panel, setPanel] = useState<PanelMode>(null);
   const [createForm, setCreateForm] = useState(EMPTY_FM_ASSISTANT_CREATE);
-  const [editTarget, setEditTarget] = useState<FMAssistantRow | null>(null);
   const [editForm, setEditForm] = useState<FMAssistantEditForm>(EMPTY_FM_ASSISTANT_EDIT);
   const [confirmToggle, setConfirmToggle] = useState<FMAssistantRow | null>(null);
+
+  const closePanel = () => setPanel(null);
   const [search, setSearch] = useState("");
 
   const { data: assistants = [], isLoading } = useQuery<FMAssistantRow[]>({
@@ -67,7 +70,7 @@ export default function FMAssistantsPage() {
     }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["fm", "assistants"] });
-      setShowCreate(false);
+      closePanel();
       setCreateForm(EMPTY_FM_ASSISTANT_CREATE);
     },
   });
@@ -80,7 +83,7 @@ export default function FMAssistantsPage() {
       departmentId: editForm.departmentId ? Number(editForm.departmentId) : null,
       chairId: editForm.chairId ? Number(editForm.chairId) : null,
     }),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["fm", "assistants"] }); setEditTarget(null); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["fm", "assistants"] }); closePanel(); },
   });
 
   const activateMutation = useMutation({
@@ -89,6 +92,7 @@ export default function FMAssistantsPage() {
     onError: () => showToast(t("fm.assistants.toasts.toggleError"), false),
   });
 
+  const openCreate = () => { setCreateForm(EMPTY_FM_ASSISTANT_CREATE); setPanel({ type: "create" }); };
   const openEdit = (a: FMAssistantRow) => {
     setEditForm({
       firstName: a.firstName,
@@ -97,8 +101,17 @@ export default function FMAssistantsPage() {
       departmentId: a.departmentId != null ? String(a.departmentId) : "",
       chairId: a.chairId != null ? String(a.chairId) : "",
     });
-    setEditTarget(a);
+    setPanel({ type: "edit", item: a });
   };
+
+  const savePanel = () => {
+    if (panel?.type === "create") createMutation.mutate();
+    else if (panel?.type === "edit") editMutation.mutate(panel.item.id);
+  };
+  const savePending = createMutation.isPending || editMutation.isPending;
+  const panelTitle = panel?.type === "create" ? t("fm.assistantForm.sectionTitle")
+    : panel?.type === "edit" ? `${panel.item.firstName} ${panel.item.lastName}`
+      : "";
 
   const filtered = search.trim()
     ? assistants.filter((a) => `${a.firstName} ${a.lastName} ${a.email}`.toLowerCase().includes(search.trim().toLowerCase()))
@@ -112,26 +125,13 @@ export default function FMAssistantsPage() {
           title={t("fm.assistants.title")}
           subtitle={t("fm.assistants.subtitle", { count: assistants.length })}
           action={
-            <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setShowCreate((v) => !v); setEditTarget(null); }}>
-              {showCreate ? t("fm.assistants.toggleClose") : t("fm.assistants.toggleOpen")}
+            <Button variant="primary" icon={<Plus size={14} />} onClick={openCreate}>
+              {t("fm.assistants.toggleOpen")}
             </Button>
           }
         />
 
         <InfoBanner text={t("fm.assistants.info")} />
-
-        {showCreate && (
-          <FMAssistantCreateForm
-            form={createForm} onChange={setCreateForm}
-            onSave={() => createMutation.mutate()}
-            onCancel={() => { setShowCreate(false); setCreateForm(EMPTY_FM_ASSISTANT_CREATE); }}
-            isPending={createMutation.isPending}
-            isError={createMutation.isError}
-            departments={departments}
-            chairs={createChairs}
-            chairsLoading={createChairsLoading}
-          />
-        )}
 
         <AdminSearchInput
           value={search}
@@ -141,7 +141,7 @@ export default function FMAssistantsPage() {
 
         <section>
           <SectionHeader num="01" title={t("fm.assistants.section")} />
-          <div className="border border-border">
+          <div className="rounded-lg overflow-hidden border border-border">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
                 <tr className="border-b border-border bg-ink-300">
@@ -156,16 +156,8 @@ export default function FMAssistantsPage() {
                 ) : filtered.map((a) => (
                   <FMAssistantTableRow
                     key={a.id} a={a}
-                    isEditOpen={editTarget?.id === a.id}
-                    editForm={editForm} onEditFormChange={setEditForm}
                     onEdit={openEdit}
                     onToggleActive={setConfirmToggle}
-                    onSaveEdit={() => editMutation.mutate(a.id)}
-                    onCancelEdit={() => setEditTarget(null)}
-                    editPending={editMutation.isPending}
-                    departments={departments}
-                    editChairs={editChairs}
-                    editChairsLoading={editChairsLoading}
                   />
                 ))}
               </tbody>
@@ -173,6 +165,104 @@ export default function FMAssistantsPage() {
           </div>
         </section>
       </div>
+
+      <SidePanel
+        isOpen={panel !== null}
+        onClose={closePanel}
+        title={panelTitle}
+        icon={<Users size={18} className="text-primary-300" />}
+        closeLabel={t("fm.assistantForm.cancel")}
+        footer={
+          <div className="flex gap-2">
+            <Button variant="primary" fullWidth icon={<Check size={14} />} onClick={savePanel} loading={savePending}>
+              {panel?.type === "edit" ? t("departments.saveLabel") : t("fm.assistantForm.create")}
+            </Button>
+            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={closePanel}>
+              {t("fm.assistantForm.cancel")}
+            </Button>
+          </div>
+        }
+      >
+        {panel?.type === "create" ? (
+          <div className="grid grid-cols-1 gap-4">
+            <Field label={t("fm.assistantForm.firstName")}>
+              <input className={iS} value={createForm.firstName} onChange={(e) => setCreateForm({ ...createForm, firstName: e.target.value })} />
+            </Field>
+            <Field label={t("fm.assistantForm.lastName")}>
+              <input className={iS} value={createForm.lastName} onChange={(e) => setCreateForm({ ...createForm, lastName: e.target.value })} />
+            </Field>
+            <Field label={t("fm.assistantForm.email")}>
+              <input type="email" className={iS} value={createForm.email} onChange={(e) => setCreateForm({ ...createForm, email: e.target.value })} placeholder="email@example.com" />
+            </Field>
+            <Field label={t("fm.assistantForm.password")}>
+              <input type="password" className={iS} value={createForm.password} onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })} />
+            </Field>
+            <Field label={t("fm.assistantForm.department")}>
+              <select
+                className={iS}
+                value={createForm.departmentId}
+                onChange={(e) => setCreateForm({ ...createForm, departmentId: e.target.value, chairId: "" })}
+              >
+                <option value="">{t("fm.assistantForm.noAssigned")}</option>
+                {departments.map((d) => (
+                  <option key={d.id} value={d.id}>{d.name}{d.shortName ? ` (${d.shortName})` : ""}</option>
+                ))}
+              </select>
+            </Field>
+            <Field label={t("fm.assistantForm.chair")}>
+              <select
+                className={iS}
+                value={createForm.chairId}
+                onChange={(e) => setCreateForm({ ...createForm, chairId: e.target.value })}
+                disabled={!createForm.departmentId || createChairsLoading}
+              >
+                <option value="">{t("fm.assistantForm.noAssigned")}</option>
+                {createChairs.map((ch) => (
+                  <option key={ch.id} value={ch.id}>{ch.name}{ch.shortName ? ` (${ch.shortName})` : ""}</option>
+                ))}
+              </select>
+            </Field>
+            <FormError message={createMutation.isError ? t("fm.assistantForm.createError") : null} />
+          </div>
+        ) : panel?.type === "edit" ? (
+          <div className="grid grid-cols-1 gap-4">
+            <Field label={t("fm.assistantForm.firstName")}>
+              <input className={iS} value={editForm.firstName} onChange={(e) => setEditForm({ ...editForm, firstName: e.target.value })} />
+            </Field>
+            <Field label={t("fm.assistantForm.lastName")}>
+              <input className={iS} value={editForm.lastName} onChange={(e) => setEditForm({ ...editForm, lastName: e.target.value })} />
+            </Field>
+            <Field label={t("fm.assistantForm.email")}>
+              <input type="email" className={iS} value={editForm.email} onChange={(e) => setEditForm({ ...editForm, email: e.target.value })} />
+            </Field>
+            <Field label={t("fm.assistantForm.department")}>
+              <select
+                className={iS}
+                value={editForm.departmentId}
+                onChange={(e) => setEditForm({ ...editForm, departmentId: e.target.value, chairId: "" })}
+              >
+                <option value="">{t("fm.assistantForm.noAssigned")}</option>
+                {departments.map((d) => (
+                  <option key={d.id} value={d.id}>{d.name}{d.shortName ? ` (${d.shortName})` : ""}</option>
+                ))}
+              </select>
+            </Field>
+            <Field label={t("fm.assistantForm.chair")}>
+              <select
+                className={iS}
+                value={editForm.chairId}
+                onChange={(e) => setEditForm({ ...editForm, chairId: e.target.value })}
+                disabled={!editForm.departmentId || editChairsLoading}
+              >
+                <option value="">{t("fm.assistantForm.noAssigned")}</option>
+                {editChairs.map((ch) => (
+                  <option key={ch.id} value={ch.id}>{ch.name}{ch.shortName ? ` (${ch.shortName})` : ""}</option>
+                ))}
+              </select>
+            </Field>
+          </div>
+        ) : null}
+      </SidePanel>
 
       {confirmToggle && (
         <ConfirmDialog

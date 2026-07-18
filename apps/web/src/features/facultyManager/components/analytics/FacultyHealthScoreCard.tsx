@@ -34,7 +34,7 @@ export function FacultyHealthScoreCard() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-4 border border-border bg-ink-200 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-lg border border-border bg-ink-200 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="text-[11px] font-semibold text-txt-3">{t("fm.healthScore.title")}</div>
           <p className="mt-1 max-w-md text-[12px] text-txt-4">{t("fm.healthScore.subtitle")}</p>

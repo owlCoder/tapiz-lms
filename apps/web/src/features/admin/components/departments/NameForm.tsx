@@ -17,7 +17,7 @@ interface Props {
 export function NameForm({ title, form, onChange, onSave, onCancel, isPending, borderColor = "border-primary-300/40" }: Props) {
   const { t } = useTranslation("admin");
   return (
-    <div className={`border-2 ${borderColor} bg-ink-200 p-4 space-y-3 animate-fade-in-up`}>
+    <div className={`rounded-lg border-2 ${borderColor} bg-ink-200 p-4 space-y-3 animate-fade-in-up`}>
       <p className="text-[11px] font-semibold text-txt-4">{title}</p>
       <div className="grid grid-cols-2 gap-3">
         <Field label={t("departments.nameLabel")}>

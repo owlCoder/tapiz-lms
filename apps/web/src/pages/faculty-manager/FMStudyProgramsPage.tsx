@@ -5,6 +5,7 @@ import { PageHeader } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import { Book, Plus, Check, X, Ban, CheckCircle } from "@tapizlabs/ui";
 import { facultyManagerService, type StudyProgram } from "../../features/facultyManager";
 import { Field } from "../../features/admin";
@@ -56,50 +57,17 @@ export default function FMStudyProgramsPage() {
           title={t("fm.studyPrograms.title")}
           subtitle={t("fm.studyPrograms.subtitle")}
           action={
-            <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setShowCreate((v) => !v); }}>
-              {showCreate ? t("fm.studyPrograms.toggleClose") : t("fm.studyPrograms.toggleOpen")}
+            <Button variant="primary" icon={<Plus size={14} />} onClick={() => setShowCreate(true)}>
+              {t("fm.studyPrograms.toggleOpen")}
             </Button>
           }
         />
 
         <InfoBanner text={t("fm.studyPrograms.info")} />
 
-        {showCreate && (
-          <div className="rounded-xl border-2 border-primary-300/40 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
-            <SectionHeader num="+" title={t("fm.studyPrograms.newTitle").toUpperCase()} />
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Field label={t("fm.studyPrograms.fields.name")}>
-                <input className={iS} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-              </Field>
-              <Field label={t("fm.studyPrograms.fields.shortName")}>
-                <input className={iS} maxLength={20} value={form.shortName} onChange={(e) => setForm({ ...form, shortName: e.target.value })} />
-              </Field>
-              <Field label={`${t("fm.studyPrograms.fields.fullName")} ${t("fm.studyPrograms.fields.optional")}`}>
-                <input className={iS} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} />
-              </Field>
-              <Field label={`${t("fm.studyPrograms.fields.englishName")} ${t("fm.studyPrograms.fields.optional")}`}>
-                <input className={iS} value={form.englishName} onChange={(e) => setForm({ ...form, englishName: e.target.value })} />
-              </Field>
-            </div>
-            <div className="flex gap-2 justify-end">
-              <Button variant="secondary" size="xs" icon={<X size={12} />} onClick={() => { setShowCreate(false); setForm(EMPTY_FORM); }}>
-                {t("departments.cancelLabel")}
-              </Button>
-              <Button
-                variant="primary" size="xs" icon={<Check size={12} />}
-                onClick={() => createMutation.mutate()}
-                loading={createMutation.isPending}
-                disabled={!form.name.trim() || !form.shortName.trim()}
-              >
-                {t("departments.saveLabel")}
-              </Button>
-            </div>
-          </div>
-        )}
-
         <section>
           <SectionHeader num="01" title={t("fm.studyPrograms.section")} />
-          <div className="border border-border">
+          <div className="rounded-lg overflow-hidden border border-border">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
                 <tr className="border-b border-border bg-ink-300">
@@ -148,6 +116,44 @@ export default function FMStudyProgramsPage() {
           </div>
         </section>
       </div>
+
+      <SidePanel
+        isOpen={showCreate}
+        onClose={() => { setShowCreate(false); setForm(EMPTY_FORM); }}
+        title={t("fm.studyPrograms.newTitle")}
+        icon={<Plus size={18} className="text-primary-300" />}
+        closeLabel={t("departments.cancelLabel")}
+        footer={
+          <div className="flex gap-2">
+            <Button
+              variant="primary" fullWidth icon={<Check size={14} />}
+              onClick={() => createMutation.mutate()}
+              loading={createMutation.isPending}
+              disabled={!form.name.trim() || !form.shortName.trim()}
+            >
+              {t("departments.saveLabel")}
+            </Button>
+            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { setShowCreate(false); setForm(EMPTY_FORM); }}>
+              {t("departments.cancelLabel")}
+            </Button>
+          </div>
+        }
+      >
+        <div className="grid grid-cols-1 gap-4">
+          <Field label={t("fm.studyPrograms.fields.name")}>
+            <input className={iS} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+          </Field>
+          <Field label={t("fm.studyPrograms.fields.shortName")}>
+            <input className={iS} maxLength={20} value={form.shortName} onChange={(e) => setForm({ ...form, shortName: e.target.value })} />
+          </Field>
+          <Field label={`${t("fm.studyPrograms.fields.fullName")} ${t("fm.studyPrograms.fields.optional")}`}>
+            <input className={iS} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} />
+          </Field>
+          <Field label={`${t("fm.studyPrograms.fields.englishName")} ${t("fm.studyPrograms.fields.optional")}`}>
+            <input className={iS} value={form.englishName} onChange={(e) => setForm({ ...form, englishName: e.target.value })} />
+          </Field>
+        </div>
+      </SidePanel>
 
       {confirmToggle && (
         <ConfirmDialog

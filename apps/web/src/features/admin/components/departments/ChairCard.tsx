@@ -13,7 +13,7 @@ interface Props {
 export function ChairCard({ ch, onEdit, onArchive }: Props) {
   const { t } = useNamespace('admin');
   return (
-    <div className={`border border-border bg-ink-200 p-3 transition-colors hover:border-border-hi ${!ch.isActive ? "opacity-50" : ""}`}>
+    <div className={`rounded-lg border border-border bg-ink-200 p-3 transition-colors hover:border-border-hi ${!ch.isActive ? "opacity-50" : ""}`}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="text-sm font-semibold text-txt-1 truncate">{ch.name}</div>

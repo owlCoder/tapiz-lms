@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../features/auth";
 import { SectionHeader } from "../../features/dashboard";
-import { Book, Grid, Skeleton, UserCheck, Users } from "@tapizlabs/ui";
+import { ArrowRight, Book, Grid, Skeleton, UserCheck, Users } from "@tapizlabs/ui";
 import { facultyManagerService, FacultyKpiDashboard, FacultyHealthScoreCard } from "../../features/facultyManager";
 import { AppInfoCard } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard";
@@ -145,7 +145,7 @@ export default function FMDashboardPage() {
                 <Link
                   key={to}
                   to={to}
-                  className="group relative flex items-center gap-3.5 bg-ink-200 p-[18px_20px] transition-colors hover:bg-ink-300 no-underline"
+                  className="group relative flex items-center gap-3.5 bg-ink-200 py-4.5 px-5 transition-colors hover:bg-ink-300 no-underline"
                 >
                   <span className={`absolute left-0 top-0 bottom-0 w-0.75 ${accent} opacity-0 group-hover:opacity-100 transition-opacity`} />
                   <span className="rounded-lg w-9 h-9 bg-ink-300 border border-border-hi flex items-center justify-center text-primary-300 shrink-0">
@@ -156,9 +156,7 @@ export default function FMDashboardPage() {
                     <span className="block mt-0.5 text-[11px] font-semibold text-txt-3 truncate">{desc}</span>
                   </span>
                   <span className="ml-auto text-txt-4 group-hover:text-primary-300 group-hover:translate-x-0.5 transition-all">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
+                    <ArrowRight size={16} />
                   </span>
                 </Link>
               ))}

@@ -34,7 +34,7 @@ export function FilterBar({
           onFaculty(null);
           onSmer?.("");
         }}
-        className="rounded-sm px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 min-w-[180px]"
+        className="rounded-sm px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 min-w-45"
       >
         <option value="">{t("shared.filters.allUniversities")}</option>
         {universities.map((u) => (
@@ -48,7 +48,7 @@ export function FilterBar({
           onSmer?.("");
         }}
         disabled={!universityId}
-        className="rounded-sm px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 disabled:opacity-40 min-w-[180px]"
+        className="rounded-sm px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 disabled:opacity-40 min-w-45"
       >
         <option value="">{t("shared.filters.allFaculties")}</option>
         {faculties.map((f) => (
@@ -61,7 +61,7 @@ export function FilterBar({
           placeholder={t("shared.filters.majorPlaceholder")}
           value={smer ?? ""}
           onChange={(e) => onSmer(e.target.value)}
-          className="font-semibold rounded-sm px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 min-w-[140px]"
+          className="font-semibold rounded-sm px-3 py-1.5 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300 min-w-35"
         />
       )}
     </div>
