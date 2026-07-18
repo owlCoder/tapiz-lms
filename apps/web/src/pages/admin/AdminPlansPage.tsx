@@ -115,7 +115,8 @@ export default function AdminPlansPage() {
           {plans.isLoading ? (
             <PlanTableSkeleton />
           ) : (
-            <div className="rounded-lg mt-4 max-w-full overflow-x-auto border border-border bg-ink-200">
+            <div className="rounded-lg mt-4 max-w-full overflow-hidden border border-border bg-ink-200">
+            <div className="overflow-x-auto">
               <table className="min-w-160 w-full text-left border-collapse">
                 <thead className="bg-ink-300 border-b border-border">
                   <tr>
@@ -168,6 +169,7 @@ export default function AdminPlansPage() {
                   )}
                 </tbody>
               </table>
+            </div>
             </div>
           )}
         </section>

@@ -84,7 +84,8 @@ export default function AdminLicensesPage() {
               width={380}
             />
           </div>
-          <div className="rounded-lg max-w-full overflow-x-auto border border-border bg-ink-200">
+          <div className="rounded-lg max-w-full overflow-hidden border border-border bg-ink-200">
+          <div className="overflow-x-auto">
           <table className="min-w-190 w-full text-left border-collapse">
             <thead className="bg-ink-300 border-b border-border">
               <tr>{[
@@ -176,6 +177,7 @@ export default function AdminLicensesPage() {
               {!licenses.isLoading && rows.length === 0 && <tr><td colSpan={7} className="px-3 py-8 text-center text-xs text-txt-4">{t("licenses.empty")}</td></tr>}
             </tbody>
           </table>
+          </div>
           </div>
         </section>
       </div>

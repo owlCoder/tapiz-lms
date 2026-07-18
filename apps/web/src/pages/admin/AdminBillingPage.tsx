@@ -222,7 +222,8 @@ export default function AdminBillingPage() {
           <div className="mt-4 mb-4 max-w-full sm:max-w-95">
             <AdminSearchInput value={search} onChange={setSearch} placeholder={t("billing.searchPlaceholder")} width={380} />
           </div>
-          <div className="rounded-lg max-w-full overflow-x-auto border border-border bg-ink-200">
+          <div className="rounded-lg max-w-full overflow-hidden border border-border bg-ink-200">
+          <div className="overflow-x-auto">
             <table className="min-w-190 w-full text-left border-collapse">
               <thead className="bg-ink-300 border-b border-border">
                 <tr>{[
@@ -288,6 +289,7 @@ export default function AdminBillingPage() {
                 )}
               </tbody>
             </table>
+          </div>
           </div>
         </section>
       </div>
