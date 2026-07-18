@@ -8,7 +8,8 @@ import type { PlanType } from "../../contracts/plan/models/planConfig";
  * doesn't own (e.g. a super-admin picking an institution in the invoice-creation form), where only
  * a `LicenseDto` from `licenseAdminList` is available, not an `EffectiveLicenseSnapshot`.
  */
-export const EARLY_RENEWAL_DAYS_THRESHOLD = 60;
+export const EARLY_RENEWAL_DAYS_THRESHOLD_MIN = 60;
+export const EARLY_RENEWAL_DAYS_THRESHOLD_MAX = 120;
 export const EARLY_RENEWAL_DISCOUNT_PERCENT = 10;
 
 /** Pure eligibility check against a license's own status/expiry fields (works for `LicenseDto` or `EffectiveLicenseSnapshot`-shaped input). */
@@ -22,7 +23,7 @@ export function isEarlyRenewalEligible(
   const expiresAt = new Date(expiresAtRaw);
   if (Number.isNaN(expiresAt.getTime())) return false;
   const daysUntilExpiry = (expiresAt.getTime() - now.getTime()) / (24 * 3600 * 1000);
-  return daysUntilExpiry >= EARLY_RENEWAL_DAYS_THRESHOLD;
+  return daysUntilExpiry >= EARLY_RENEWAL_DAYS_THRESHOLD_MIN && daysUntilExpiry <= EARLY_RENEWAL_DAYS_THRESHOLD_MAX;
 }
 
 /** Applies `EARLY_RENEWAL_DISCOUNT_PERCENT` off a minor-unit price, rounded to the nearest minor unit. */
