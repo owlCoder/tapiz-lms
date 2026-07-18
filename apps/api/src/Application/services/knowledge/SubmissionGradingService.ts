@@ -7,6 +7,7 @@ import type {
   SubmissionDto,
   MySubmissionDto,
   GradeSubmissionDto,
+  UngradedSubmissionDto,
 } from "../../../Domain/dto/knowledge/PracticalActivityDto";
 import type { ISubmissionGradingService } from "../../../Domain/services/knowledge/ISubmissionGradingService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
@@ -151,5 +152,9 @@ export class SubmissionGradingService implements ISubmissionGradingService {
     if (!ownerResult.value) return ErrCode(MessageCode.ACCESS_DENIED);
 
     return this.repo.gradeSubmission(submissionId, dto);
+  }
+
+  getGradingQueue(assistantId: number): Promise<Result<UngradedSubmissionDto[]>> {
+    return this.repo.findUngradedSubmissionsForAssistant(assistantId);
   }
 }

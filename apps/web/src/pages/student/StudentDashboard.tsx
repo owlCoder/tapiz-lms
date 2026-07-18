@@ -82,6 +82,7 @@ export default function StudentDashboard() {
             remainingAbsences,
             meetsRequirement,
             streak,
+            examEligibility,
           } = computeStats(attendances, totalSessions, selectedSubject, type);
           const { doughnut: doughnutData } = buildChartData(attendances, totalSessions, p700, [
             t("student.kpi.present"),
@@ -100,6 +101,7 @@ export default function StudentDashboard() {
             meetsRequirement,
             streak,
             doughnutData,
+            examEligibility,
           };
         }),
     [allAttendances, availableSessionTypes, totalSessionsByType, selectedSubject, p700, t],

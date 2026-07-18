@@ -31,6 +31,7 @@ function rowToSubject(row: typeof subjects.$inferSelect, assistant?: AssistantSa
   s.sortOrder           = row.sortOrder;
   s.absenceThreshold    = row.absenceThreshold;
   s.sessionTypeLimits   = (row.sessionTypeLimits as Record<string, number>) ?? {};
+  s.minAttendancePct    = row.minAttendancePct;
   s.isActive            = row.isActive;
   s.allowSelfEnrollment = row.allowSelfEnrollment;
   s.smer                = row.smer;
@@ -106,6 +107,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         sortOrder: data.sortOrder ?? 0,
         absenceThreshold: data.absenceThreshold ?? 5,
         sessionTypeLimits: data.sessionTypeLimits ?? {},
+        minAttendancePct: data.minAttendancePct ?? null,
         isActive: data.isActive ?? true,
         allowSelfEnrollment: data.allowSelfEnrollment ?? false,
         smer: data.smer ?? "PR",
@@ -127,6 +129,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         academicYear: subject.academicYear, sortOrder: subject.sortOrder,
         absenceThreshold: subject.absenceThreshold,
         sessionTypeLimits: subject.sessionTypeLimits,
+        minAttendancePct: subject.minAttendancePct,
         isActive: subject.isActive,
         allowSelfEnrollment: subject.allowSelfEnrollment,
         // smer intentionally excluded — immutable after creation

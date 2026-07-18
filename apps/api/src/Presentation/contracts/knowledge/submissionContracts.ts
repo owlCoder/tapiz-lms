@@ -9,6 +9,7 @@ import {
 } from "../../schemas/knowledge/practicalSchemas";
 import {
   downloadUrlSchema,
+  gradingQueueSchema,
   messageResultSchema,
   mySubmissionOrNullSchema,
   submissionListSchema,
@@ -43,6 +44,29 @@ export const submissionsListContract = defineContract({
     401: { json: errorEnvelopeSchema },
     403: { json: errorEnvelopeSchema },
     404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/**
+ * Assistant-facing cross-subject grading queue: every ungraded practical submission across all
+ * activities the assistant owns, sorted by submission date (oldest/most-urgent first). Client
+ * sorts further by `deadline` if it wants deadline-first ordering — `deadline` (activity's
+ * `uploadsCloseAt`) is nullable since not every activity sets a close date.
+ */
+export const gradingQueueContract = defineContract({
+  operationId: "knowledgeGradingQueue",
+  tags: ["knowledge"],
+  method: "get",
+  path: "/grading-queue",
+  security: assistantSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: gradingQueueSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
     500: { json: errorEnvelopeSchema },
   },
 });
@@ -137,6 +161,7 @@ export const submissionContractManifest = defineContractRouter({
   prefix: "/knowledge/practical",
   routes: [
     submissionsListContract,
+    gradingQueueContract,
     mySubmissionContract,
     submissionFileDeleteContract,
     submissionFileDownloadContract,

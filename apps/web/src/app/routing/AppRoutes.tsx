@@ -40,6 +40,7 @@ import {
   FormsPage,
   GradesPage,
   KnowledgePage,
+  GradingQueuePage,
   DocumentsPage,
   IntegrationPage,
   LandingPage,
@@ -174,6 +175,7 @@ export function AppRoutes() {
         <Route path="teams" element={<TeamsPage />} />
         <Route path="syllabus" element={<SyllabusPage />} />
         <Route path="knowledge" element={<KnowledgePage />} />
+        <Route path="grading-queue" element={<GradingQueuePage />} />
         <Route path="todos" element={<TodosPage />} />
         <Route path="mail" element={<MailPage />} />
       </Route>

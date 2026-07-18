@@ -89,6 +89,7 @@ export default function SubjectsPage() {
                   academicYear={form.formAcademicYear}
                   absenceThreshold={form.formThreshold}
                   sessionTypeLimits={form.formSessionTypeLimits}
+                  minAttendancePct={form.formMinAttendancePct}
                   smer={form.editingSubject ? (form.editingSubject.smer ?? "") : form.formSmer}
                   loading={form.formLoading}
                   onNameChange={form.setFormName}
@@ -96,6 +97,7 @@ export default function SubjectsPage() {
                   onAcademicYearChange={form.setFormAcademicYear}
                   onThresholdChange={form.setFormThreshold}
                   onLimitsChange={form.setFormSessionTypeLimits}
+                  onMinAttendancePctChange={form.setFormMinAttendancePct}
                   onSmerChange={form.setFormSmer}
                   templateSubjects={controller.subjects}
                   templateSubjectId={form.templateSubjectId}

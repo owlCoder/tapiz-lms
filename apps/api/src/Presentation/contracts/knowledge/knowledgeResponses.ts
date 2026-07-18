@@ -340,3 +340,18 @@ export const mySubmissionSchema = z.object({
 
 /** `getMySubmission` returns `null` when the student has not submitted yet (preserved as-is). */
 export const mySubmissionOrNullSchema = mySubmissionSchema.nullable();
+
+/** One ungraded submission row in the cross-subject grading queue. */
+export const ungradedSubmissionSchema = z.object({
+  submissionId: z.int(),
+  activityId: z.int(),
+  activityTitle: z.string(),
+  subjectId: z.int(),
+  subjectName: z.string(),
+  studentId: z.int(),
+  studentName: z.string(),
+  submittedAt: z.string(),
+  deadline: z.string().nullable(),
+});
+
+export const gradingQueueSchema = z.array(ungradedSubmissionSchema);

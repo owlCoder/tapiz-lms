@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **sortOrder** | **number** |  | [default to undefined]
 **absenceThreshold** | **number** |  | [default to undefined]
 **sessionTypeLimits** | **{ [key: string]: number; }** |  | [default to undefined]
+**minAttendancePct** | **number** |  | [default to undefined]
 **isActive** | **boolean** |  | [default to undefined]
 **allowSelfEnrollment** | **boolean** |  | [default to undefined]
 **smer** | **string** |  | [default to undefined]
@@ -31,6 +32,7 @@ const instance: SubjectGetAll200ResponseInner = {
     sortOrder,
     absenceThreshold,
     sessionTypeLimits,
+    minAttendancePct,
     isActive,
     allowSelfEnrollment,
     smer,

@@ -6,6 +6,7 @@ import type {
   SubmissionDto,
   ActivityAttachmentDto,
   SubmissionFileDto,
+  UngradedSubmissionDto,
 } from "../../contracts/knowledge/models/PracticalActivity";
 
 // ── Practical Activities ───────────────────────────────────────────────────────
@@ -59,6 +60,10 @@ export const practicalService = {
 
   getAllSubmissions: (activityId: number) =>
     apiClient.get<SubmissionDto[]>(`/knowledge/practical/${activityId}/submissions`),
+
+  /** Cross-subject grading queue: every ungraded submission across all activities the current assistant owns. */
+  getGradingQueue: () =>
+    apiClient.get<UngradedSubmissionDto[]>(`/knowledge/practical/grading-queue`),
 
   getMySubmission: (activityId: number) =>
     apiClient.get<MySubmissionDto | null>(`/knowledge/practical/${activityId}/my-submission`),

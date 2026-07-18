@@ -11,8 +11,14 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border-hi) transparent;
+}
+
+/* Firefox only — see index.css for why Chromium must not get `scrollbar-width`. */
+@supports (-moz-appearance: none) {
+  .tapiz-doc-scroll-shell {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-hi) transparent;
+  }
 }
 
 .tapiz-doc-sheet-shell {
@@ -97,9 +103,36 @@
   overflow-x: hidden;
   background: #ffffff;
   scrollbar-gutter: stable;
-  /* Keep the scrollbar paper-toned so the sheet still reads as one white page. */
-  scrollbar-width: thin;
-  scrollbar-color: #c6cdd6 #ffffff;
+}
+
+/* Firefox only — see index.css for why Chromium must not get `scrollbar-width`.
+   Keep the scrollbar paper-toned so the sheet still reads as one white page. */
+@supports (-moz-appearance: none) {
+  .tapiz-doc-sheet-body-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #c6cdd6 #ffffff;
+  }
+}
+
+.tapiz-doc-sheet-body-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.tapiz-doc-sheet-body-scroll::-webkit-scrollbar-button {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.tapiz-doc-sheet-body-scroll::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+.tapiz-doc-sheet-body-scroll::-webkit-scrollbar-thumb {
+  background: #c6cdd6;
+  border: 2px solid #ffffff;
+  background-clip: padding-box;
+  border-radius: 999px;
 }
 
 .tapiz-doc-flow {

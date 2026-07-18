@@ -36,6 +36,11 @@
       "remainingAbsences": "Још {{count}} дозвољених",
       "thresholdExceeded": "Прекорачен праг!"
     },
+    "exam": {
+      "canMiss": "Можете изостати још {{count}} пута за испит ({{pct}}%)",
+      "lastChance": "Још један изостанак губите право изласка на испит ({{pct}}%)",
+      "ineligible": "Изгубљено право изласка на испит (испод {{pct}}%)"
+    },
     "sections": {
       "enrollment": "Упис на предмете",
       "subject": "Предмет",
@@ -364,6 +369,7 @@
       "licenseStatus": "Статус лиценце",
       "facultyOverview": "Преглед факултета",
       "modules": "Модули",
+      "healthScore": "Оцена стања факултета",
       "subjectAnalytics": "Аналитика по предметима",
       "about": "О апликацији"
     },

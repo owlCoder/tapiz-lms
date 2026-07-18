@@ -19,6 +19,7 @@ All URIs are relative to */api*
 |[**fmGetAssistants**](#fmgetassistants) | **GET** /faculty-manager/assistants | |
 |[**fmGetChairs**](#fmgetchairs) | **GET** /faculty-manager/departments/{deptId}/chairs | |
 |[**fmGetDepartments**](#fmgetdepartments) | **GET** /faculty-manager/departments | |
+|[**fmGetHealthScore**](#fmgethealthscore) | **GET** /faculty-manager/analytics/health-score | |
 |[**fmGetPendingStudents**](#fmgetpendingstudents) | **GET** /faculty-manager/students/pending | |
 |[**fmGetProfile**](#fmgetprofile) | **GET** /faculty-manager/me | |
 |[**fmGetStudentById**](#fmgetstudentbyid) | **GET** /faculty-manager/students/{id} | |
@@ -821,6 +822,53 @@ This endpoint does not have any parameters.
 ### Return type
 
 **Array<InstitutionListDepartmentsByFaculty200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **fmGetHealthScore**
+> FmGetHealthScore200Response fmGetHealthScore()
+
+
+### Example
+
+```typescript
+import {
+    FacultyManagerApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new FacultyManagerApi(configuration);
+
+const { status, data } = await apiInstance.fmGetHealthScore();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**FmGetHealthScore200Response**
 
 ### Authorization
 

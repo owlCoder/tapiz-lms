@@ -1,10 +1,11 @@
 import { eq, and, asc, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { activitySubmissions, submissionFiles, students } from "../../db/schema";
+import { activitySubmissions, submissionFiles, students, practicalActivities, subjects } from "../../db/schema";
 import { ActivitySubmission } from "../../../Domain/models/ActivitySubmission";
 import { SubmissionFile } from "../../../Domain/models/SubmissionFile";
 import type { IActivitySubmissionRepository } from "../../../Domain/repositories/knowledge/practical/IActivitySubmissionRepository";
-import type { SubmissionDto, MySubmissionDto, GradeSubmissionDto } from "../../../Domain/dto/knowledge/PracticalActivityDto";
+import type { SubmissionDto, MySubmissionDto, GradeSubmissionDto, UngradedSubmissionDto } from "../../../Domain/dto/knowledge/PracticalActivityDto";
+import { isNull } from "drizzle-orm";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
@@ -185,6 +186,43 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.findMySubmission]", err);
       return Err("Greška pri učitavanju predaje", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findUngradedSubmissionsForAssistant(assistantId: number): Promise<Result<UngradedSubmissionDto[]>> {
+    try {
+      const rows = await this.db.select({
+        submissionId: activitySubmissions.id,
+        activityId: practicalActivities.id,
+        activityTitle: practicalActivities.title,
+        subjectId: subjects.id,
+        subjectName: subjects.name,
+        studentId: students.id,
+        firstName: students.firstName, lastName: students.lastName,
+        submittedAt: activitySubmissions.submittedAt,
+        deadline: practicalActivities.uploadsCloseAt,
+      })
+        .from(activitySubmissions)
+        .innerJoin(practicalActivities, eq(practicalActivities.id, activitySubmissions.activity_id))
+        .innerJoin(subjects, eq(subjects.id, practicalActivities.subject_id))
+        .innerJoin(students, eq(students.id, activitySubmissions.student_id))
+        .where(and(eq(practicalActivities.assistant_id, assistantId), isNull(activitySubmissions.score)))
+        .orderBy(asc(activitySubmissions.submittedAt));
+
+      return Ok(rows.map(r => ({
+        submissionId: r.submissionId,
+        activityId: r.activityId,
+        activityTitle: r.activityTitle,
+        subjectId: r.subjectId,
+        subjectName: r.subjectName,
+        studentId: r.studentId,
+        studentName: `${r.firstName} ${r.lastName}`,
+        submittedAt: r.submittedAt,
+        deadline: r.deadline,
+      })));
+    } catch (err) {
+      this.logger.error("[ActivitySubmissionRepository.findUngradedSubmissionsForAssistant]", err);
+      return Err("Greška pri učitavanju predaja za ocenjivanje", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

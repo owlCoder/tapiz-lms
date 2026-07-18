@@ -11,6 +11,17 @@
     "practical": "Praktična provera",
     "examDraw": "Ispitna pitanja"
   },
+  "gradingQueue": {
+    "title": "Red za ocenjivanje",
+    "subtitle": "{{count}} neocenjenih predaja na svim vašim predmetima",
+    "info": "Sve neocenjene praktične predaje na svim predmetima koje predajete, sortirane po hitnosti (rok ili datum predaje). Kliknite na red da ga otvorite na ekranu za ocenjivanje predmeta.",
+    "emptyTitle": "Nema ničega za ocenjivanje",
+    "emptyDescription": "Sve predaje na vašim predmetima su ocenjene.",
+    "submittedAt": "Predato {{date}}",
+    "deadline": "Rok {{date}}",
+    "overdue": "Kasni",
+    "grade": "Oceni"
+  },
   "examDraw": {
     "bankLabel": "Banka pitanja",
     "countLabel": "Pitanja",

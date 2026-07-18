@@ -40,6 +40,9 @@ export interface EffectiveLicenseSnapshot {
   status: LicenseStatus | "none";
   isTrial: boolean;
   graceUntil: string | null;
+  /** Early-renewal discount eligibility — see `apps/api`'s `Application/services/license/earlyRenewal.ts`. */
+  earlyRenewalEligible: boolean;
+  earlyRenewalDiscountPercent: number | null;
 }
 
 export interface IssueLicensePayload {

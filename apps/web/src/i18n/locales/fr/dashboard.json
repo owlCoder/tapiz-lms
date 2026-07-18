@@ -36,6 +36,11 @@
       "remainingAbsences": "{{count}} supplémentaire(s) autorisé(s)",
       "thresholdExceeded": "Seuil dépassé !"
     },
+    "exam": {
+      "canMiss": "Encore {{count}} absence(s) possible(s) pour l'examen ({{pct}}%)",
+      "lastChance": "Une absence de plus fait perdre l'éligibilité à l'examen ({{pct}}%)",
+      "ineligible": "Éligibilité à l'examen perdue (sous {{pct}}%)"
+    },
     "sections": {
       "enrollment": "Inscription aux cours",
       "subject": "Matière",
@@ -364,6 +369,7 @@
       "licenseStatus": "Statut de la licence",
       "facultyOverview": "Aperçu de la faculté",
       "modules": "Modules",
+      "healthScore": "Score de santé de l'établissement",
       "subjectAnalytics": "Analytique par matière",
       "about": "À propos de l'application"
     },

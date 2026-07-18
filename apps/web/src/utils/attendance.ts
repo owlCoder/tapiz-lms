@@ -88,6 +88,7 @@ export function computeStats(
   const meetsRequirement = missing <= absenceThreshold;
   const needed = Math.max(0, missing - absenceThreshold);
   const streak = computeStreak(attendances, sessionTypeFilter);
+  const examEligibility = computeExamEligibility(missing, totalSessions, selectedSubject?.minAttendancePct ?? null);
 
   return {
     attended,
@@ -98,5 +99,34 @@ export function computeStats(
     meetsRequirement,
     needed,
     streak,
+    examEligibility,
   };
+}
+
+export interface ExamEligibilityStats {
+  minAttendancePct: number;
+  /** Max total absences allowed while still meeting minAttendancePct (floor — a session missed beyond this drops below the threshold). */
+  maxAbsencesAllowed: number;
+  /** How many more sessions the student can still miss and remain eligible (0 if already ineligible). */
+  remainingAbsences: number;
+  /** True once missing another session would (or already did) drop attendance below minAttendancePct. */
+  isEligible: boolean;
+}
+
+/**
+ * Computes exam-eligibility "attendance cost" from a subject's optional minAttendancePct rule.
+ * Returns null when the subject has no rule configured (most subjects) or there are no sessions yet.
+ * maxAbsencesAllowed is floored: floor(totalSessions * (1 - minAttendancePct/100)) is the largest
+ * absence count that still keeps attended/totalSessions >= minAttendancePct/100.
+ */
+export function computeExamEligibility(
+  missing: number,
+  totalSessions: number,
+  minAttendancePct: number | null,
+): ExamEligibilityStats | null {
+  if (minAttendancePct == null || totalSessions <= 0) return null;
+  const maxAbsencesAllowed = Math.floor(totalSessions * (1 - minAttendancePct / 100));
+  const remainingAbsences = Math.max(0, maxAbsencesAllowed - missing);
+  const isEligible = missing <= maxAbsencesAllowed;
+  return { minAttendancePct, maxAbsencesAllowed, remainingAbsences, isEligible };
 }

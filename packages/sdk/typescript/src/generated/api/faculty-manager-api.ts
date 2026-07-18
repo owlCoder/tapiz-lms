@@ -42,6 +42,8 @@ import type { FmGetAnalyticsKpi200Response } from '../model';
 // @ts-ignore
 import type { FmGetAssistants200ResponseInner } from '../model';
 // @ts-ignore
+import type { FmGetHealthScore200Response } from '../model';
+// @ts-ignore
 import type { FmGetProfile200Response } from '../model';
 // @ts-ignore
 import type { FmUnassignAssistantFromChairRequest } from '../model';
@@ -600,6 +602,39 @@ export const FacultyManagerApiAxiosParamCreator = function (configuration?: Conf
          */
         fmGetDepartments: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/faculty-manager/departments`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fmGetHealthScore: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/faculty-manager/analytics/health-score`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1199,6 +1234,17 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        async fmGetHealthScore(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FmGetHealthScore200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.fmGetHealthScore(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmGetHealthScore']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         async fmGetPendingStudents(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<StudentUpdate200Response>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fmGetPendingStudents(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
@@ -1464,6 +1510,14 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        fmGetHealthScore(options?: RawAxiosRequestConfig): AxiosPromise<FmGetHealthScore200Response> {
+            return localVarFp.fmGetHealthScore(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         fmGetPendingStudents(options?: RawAxiosRequestConfig): AxiosPromise<Array<StudentUpdate200Response>> {
             return localVarFp.fmGetPendingStudents(options).then((request) => request(axios, basePath));
         },
@@ -1676,6 +1730,13 @@ export interface FacultyManagerApiInterface {
      * @throws {RequiredError}
      */
     fmGetDepartments(options?: RawAxiosRequestConfig): AxiosPromise<Array<InstitutionListDepartmentsByFaculty200ResponseInner>>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    fmGetHealthScore(options?: RawAxiosRequestConfig): AxiosPromise<FmGetHealthScore200Response>;
 
     /**
      * 
@@ -1912,6 +1973,15 @@ export class FacultyManagerApi extends BaseAPI implements FacultyManagerApiInter
      */
     public fmGetDepartments(options?: RawAxiosRequestConfig) {
         return FacultyManagerApiFp(this.configuration).fmGetDepartments(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public fmGetHealthScore(options?: RawAxiosRequestConfig) {
+        return FacultyManagerApiFp(this.configuration).fmGetHealthScore(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

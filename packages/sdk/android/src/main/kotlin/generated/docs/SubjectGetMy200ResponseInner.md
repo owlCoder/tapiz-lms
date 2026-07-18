@@ -11,6 +11,7 @@
 | **sortOrder** | **kotlin.Int** |  |  |
 | **absenceThreshold** | **kotlin.Int** |  |  |
 | **sessionTypeLimits** | **kotlin.collections.Map&lt;kotlin.String, kotlin.Int&gt;** |  |  |
+| **minAttendancePct** | **kotlin.Int** |  |  |
 | **isActive** | **kotlin.Boolean** |  |  |
 | **allowSelfEnrollment** | **kotlin.Boolean** |  |  |
 | **smer** | **kotlin.String** |  |  |

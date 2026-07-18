@@ -12,6 +12,7 @@ export const subjects = pgTable("subjects", {
   sortOrder:            integer("sort_order").notNull().default(0),
   absenceThreshold:     integer("absenceThreshold").notNull().default(5),
   sessionTypeLimits:    jsonb("sessionTypeLimits").notNull().default({}),
+  minAttendancePct:     integer("minAttendancePct"),
   isActive:             boolean("isActive").notNull().default(true),
   allowSelfEnrollment:  boolean("allowSelfEnrollment").notNull().default(false),
   smer:                 varchar("smer", { length: 10 }).notNull().default("PR"),

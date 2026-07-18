@@ -60,6 +60,8 @@ import type { KnowledgeBankTagsList200ResponseInner } from '../model';
 // @ts-ignore
 import type { KnowledgeBanksBySubject200Response } from '../model';
 // @ts-ignore
+import type { KnowledgeGradingQueue200ResponseInner } from '../model';
+// @ts-ignore
 import type { KnowledgeMySubmission200Response } from '../model';
 // @ts-ignore
 import type { KnowledgePracticalBySubject200ResponseInner } from '../model';
@@ -797,6 +799,39 @@ export const KnowledgeApiAxiosParamCreator = function (configuration?: Configura
             if (limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
             }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        knowledgeGradingQueue: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/knowledge/practical/grading-queue`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
             localVarHeaderParameter['Accept'] = 'application/json';
 
@@ -1935,6 +1970,17 @@ export const KnowledgeApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async knowledgeGradingQueue(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<KnowledgeGradingQueue200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.knowledgeGradingQueue(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.knowledgeGradingQueue']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} activityId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2398,6 +2444,14 @@ export const KnowledgeApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        knowledgeGradingQueue(options?: RawAxiosRequestConfig): AxiosPromise<Array<KnowledgeGradingQueue200ResponseInner>> {
+            return localVarFp.knowledgeGradingQueue(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} activityId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -2770,6 +2824,13 @@ export interface KnowledgeApiInterface {
      * @throws {RequiredError}
      */
     knowledgeBanksBySubject(subjectId: number, page?: number, limit?: number, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeBanksBySubject200Response>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    knowledgeGradingQueue(options?: RawAxiosRequestConfig): AxiosPromise<Array<KnowledgeGradingQueue200ResponseInner>>;
 
     /**
      * 
@@ -3154,6 +3215,15 @@ export class KnowledgeApi extends BaseAPI implements KnowledgeApiInterface {
      */
     public knowledgeBanksBySubject(subjectId: number, page?: number, limit?: number, options?: RawAxiosRequestConfig) {
         return KnowledgeApiFp(this.configuration).knowledgeBanksBySubject(subjectId, page, limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public knowledgeGradingQueue(options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).knowledgeGradingQueue(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

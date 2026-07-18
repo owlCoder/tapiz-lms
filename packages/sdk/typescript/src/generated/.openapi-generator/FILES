@@ -209,6 +209,8 @@ docs/FmGetAnalyticsKpi200Response.md
 docs/FmGetAnalyticsKpi200ResponseAtRiskStudentsInner.md
 docs/FmGetAnalyticsKpi200ResponseSubjectActivityInner.md
 docs/FmGetAssistants200ResponseInner.md
+docs/FmGetHealthScore200Response.md
+docs/FmGetHealthScore200ResponseAttendance.md
 docs/FmGetProfile200Response.md
 docs/FmUnassignAssistantFromChairRequest.md
 docs/FmUpdateAssistantRequest.md
@@ -274,6 +276,7 @@ docs/KnowledgeBankTagCreateRequest.md
 docs/KnowledgeBankTagsList200ResponseInner.md
 docs/KnowledgeBanksBySubject200Response.md
 docs/KnowledgeBanksBySubject200ResponseDataInner.md
+docs/KnowledgeGradingQueue200ResponseInner.md
 docs/KnowledgeMySubmission200Response.md
 docs/KnowledgePracticalBySubject200ResponseInner.md
 docs/KnowledgePracticalCreate201Response.md
@@ -641,6 +644,8 @@ model/fm-get-analytics-kpi200-response-at-risk-students-inner.ts
 model/fm-get-analytics-kpi200-response-subject-activity-inner.ts
 model/fm-get-analytics-kpi200-response.ts
 model/fm-get-assistants200-response-inner.ts
+model/fm-get-health-score200-response-attendance.ts
+model/fm-get-health-score200-response.ts
 model/fm-get-profile200-response.ts
 model/fm-unassign-assistant-from-chair-request.ts
 model/fm-update-assistant-request.ts
@@ -703,6 +708,7 @@ model/knowledge-bank-tag-create-request.ts
 model/knowledge-bank-tags-list200-response-inner.ts
 model/knowledge-banks-by-subject200-response-data-inner.ts
 model/knowledge-banks-by-subject200-response.ts
+model/knowledge-grading-queue200-response-inner.ts
 model/knowledge-my-submission200-response.ts
 model/knowledge-practical-by-subject200-response-inner.ts
 model/knowledge-practical-create-request.ts

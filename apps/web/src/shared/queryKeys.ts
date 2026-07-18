@@ -58,6 +58,7 @@ export const qk = {
   practicalActivity:    (activityId: number)  => ["knowledge", "practical", "detail", activityId]  as const,
   practicalSubmissions: (activityId: number)  => ["knowledge", "practical", activityId, "submissions"] as const,
   mySubmission:         (activityId: number)  => ["knowledge", "practical", activityId, "my-submission"] as const,
+  gradingQueue:         ()                    => ["knowledge", "practical", "grading-queue"] as const,
   notifications:     ()               => ["notifications"]                    as const,
   notifUnread:       ()               => ["notifications", "unread"]          as const,
   reportWeekly:      ()               => ["reports", "weekly"]                as const,

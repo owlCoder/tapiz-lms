@@ -12,9 +12,9 @@ import {
   usePracticalActivityListManager,
 } from "./practical-activity-list";
 
-export function PracticalActivityList({ subjectId }: PracticalActivityListProps) {
+export function PracticalActivityList({ subjectId, initialActivityId }: PracticalActivityListProps) {
   const { t } = useTranslation("knowledge");
-  const manager = usePracticalActivityListManager({ subjectId });
+  const manager = usePracticalActivityListManager({ subjectId, initialActivityId });
 
   if (manager.isLoading) return <PracticalActivityListSkeleton />;
 
@@ -30,7 +30,13 @@ export function PracticalActivityList({ subjectId }: PracticalActivityListProps)
         >
           {t("practical.allActivities")}
         </Button>
-        {activity && <PracticalActivityDetail activityId={manager.selectedId} subjectId={subjectId} />}
+        {activity && (
+          <PracticalActivityDetail
+            activityId={manager.selectedId}
+            subjectId={subjectId}
+            autoOpenSubmissions={manager.selectedId === initialActivityId}
+          />
+        )}
       </div>
     );
   }

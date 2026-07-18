@@ -2,6 +2,8 @@ import type { PracticalActivitySummaryDto } from "../../../models/PracticalActiv
 
 export interface PracticalActivityListProps {
   subjectId: number;
+  /** Deep-link target (e.g. from the grading queue): auto-opens this activity's detail/submissions view on mount. */
+  initialActivityId?: number | null;
 }
 
 export interface ActivityFormState {

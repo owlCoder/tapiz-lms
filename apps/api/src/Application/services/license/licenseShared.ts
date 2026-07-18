@@ -18,9 +18,14 @@ export function addDays(base: Date, days: number): Date {
 
 export function snapshotFromLicense(license: License | null): EffectiveLicenseSnapshot {
   if (!license || license.status !== "active") {
-    return { plan: "starter", licenseId: null, licenseActive: false, licenseExpiresAt: null, status: "none", isTrial: false, graceUntil: null };
+    return {
+      plan: "starter", licenseId: null, licenseActive: false, licenseExpiresAt: null, status: "none",
+      isTrial: false, graceUntil: null, earlyRenewalEligible: false, earlyRenewalDiscountPercent: null,
+    };
   }
   const g = graceUntil(license.expiresAt);
+  // Eligibility is recomputed at every read boundary (see `withEarlyRenewal`), never trusted
+  // from here — this constructor just needs to satisfy the type with safe defaults.
   return {
     plan: license.plan,
     licenseId: license.id,
@@ -29,6 +34,8 @@ export function snapshotFromLicense(license: License | null): EffectiveLicenseSn
     status: license.status,
     isTrial: license.isTrial,
     graceUntil: g ? g.toISOString() : null,
+    earlyRenewalEligible: false,
+    earlyRenewalDiscountPercent: null,
   };
 }
 

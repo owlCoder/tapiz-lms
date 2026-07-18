@@ -5,6 +5,7 @@ import { useNamespace } from "../../../i18n/useNamespace";
 import { RadialProgress } from "../../../features/attendance";
 import { getCssVar } from "../../../utils/theme";
 import { ThresholdBadge } from "./ThresholdBadge";
+import { ExamEligibilityBadge } from "./ExamEligibilityBadge";
 import type { PerTypeData } from "./types";
 import { dateLocale } from "../../../utils/date";
 
@@ -17,6 +18,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
   const {
     attendances, totalSessions, attended, pct, missing,
     absenceThreshold, remainingAbsences, meetsRequirement, streak, doughnutData,
+    examEligibility,
   } = data;
 
   const dotEntries = useMemo(() =>
@@ -53,7 +55,10 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
         <div className="rounded-lg border border-border bg-ink-200 animate-fade-in-up [animation-delay:60ms]">
           <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
             <span className="text-[11px] font-semibold text-txt-3">{t("student.attendance.attendanceCard")}</span>
-            <ThresholdBadge meetsRequirement={meetsRequirement} remainingAbsences={remainingAbsences} />
+            <div className="flex items-center gap-1.5">
+              <ThresholdBadge meetsRequirement={meetsRequirement} remainingAbsences={remainingAbsences} />
+              {examEligibility && <ExamEligibilityBadge eligibility={examEligibility} />}
+            </div>
           </div>
           <div className="p-5 flex flex-col sm:flex-row items-center gap-6">
             <div className="relative shrink-0">

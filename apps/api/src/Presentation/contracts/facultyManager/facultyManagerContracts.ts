@@ -21,6 +21,7 @@ import {
   assistantListItemSchema,
   chairSchema,
   departmentSchema,
+  facultyHealthScoreSchema,
   facultyKpiSummarySchema,
   facultyManagerProfileSchema,
   messageOnlyResultSchema,
@@ -442,6 +443,26 @@ export const fmGetAnalyticsKpiContract = defineContract({
   },
 });
 
+/**
+ * Institution Health Score — single 0-100 composite + green/yellow/red band, built from a
+ * deterministic weighted average of attendance/grades/activity/license-utilization sub-scores.
+ * See `FacultyAnalyticsRepository.getHealthScore` for the exact formula/weights/thresholds.
+ */
+export const fmGetHealthScoreContract = defineContract({
+  operationId: "fmGetHealthScore",
+  tags: ["faculty-manager"],
+  method: "get",
+  path: "/analytics/health-score",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: facultyHealthScoreSchema },
+    ...commonErrorResponses,
+  },
+});
+
 // ── Per-sub-router manifests ─────────────────────────────────────────────────
 // The handwritten faculty-manager router was already split into 4 sub-router files
 // (department/chair, assistant, student, study-program) plus the top-level profile+analytics
@@ -453,7 +474,7 @@ export const fmGetAnalyticsKpiContract = defineContract({
 
 export const facultyManagerCoreContractManifest = defineContractRouter({
   prefix: "/faculty-manager",
-  routes: [fmGetProfileContract, fmGetAnalyticsKpiContract],
+  routes: [fmGetProfileContract, fmGetAnalyticsKpiContract, fmGetHealthScoreContract],
 });
 
 export const fmDepartmentContractManifest = defineContractRouter({

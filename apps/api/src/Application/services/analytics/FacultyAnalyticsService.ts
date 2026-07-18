@@ -1,4 +1,4 @@
-import type { FacultyKpiSummary } from "../../../Domain/dto/analytics/FacultyAnalyticsDto";
+import type { FacultyHealthScore, FacultyKpiSummary } from "../../../Domain/dto/analytics/FacultyAnalyticsDto";
 import type { IFacultyAnalyticsRepository } from "../../../Domain/repositories/analytics/IFacultyAnalyticsRepository";
 import type { IFacultyAnalyticsService } from "../../../Domain/services/analytics/IFacultyAnalyticsService";
 import type { Result } from "../../../shared/result";
@@ -14,6 +14,14 @@ export class FacultyAnalyticsService implements IFacultyAnalyticsService {
     return getOrSet(key, CACHE_TTL_SECONDS, () => {
       const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
       return this.repo.getKpiSummary(facultyId, since);
+    });
+  }
+
+  getHealthScore(facultyId: number, days = 30): Promise<Result<FacultyHealthScore>> {
+    const key = `analytics:faculty-health-score:${facultyId}:${days}`;
+    return getOrSet(key, CACHE_TTL_SECONDS, () => {
+      const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+      return this.repo.getHealthScore(facultyId, since);
     });
   }
 }

@@ -25,6 +25,7 @@ export interface SubjectGetAll200ResponseInner {
     'sortOrder': number;
     'absenceThreshold': number;
     'sessionTypeLimits': { [key: string]: number; };
+    'minAttendancePct': number | null;
     'isActive': boolean;
     'allowSelfEnrollment': boolean;
     'smer': string;

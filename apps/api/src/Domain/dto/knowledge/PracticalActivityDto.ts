@@ -35,6 +35,19 @@ export interface MySubmissionDto {
   files: SubmissionFileDto[];
 }
 
+/** One ungraded practical submission, aggregated across every activity the assistant owns — grading queue source item. */
+export interface UngradedSubmissionDto {
+  submissionId: number;
+  activityId: number;
+  activityTitle: string;
+  subjectId: number;
+  subjectName: string;
+  studentId: number;
+  studentName: string;
+  submittedAt: Date;
+  deadline: Date | null;
+}
+
 export interface PracticalActivitySummaryDto {
   id: number;
   title: string;

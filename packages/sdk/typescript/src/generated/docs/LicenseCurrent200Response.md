@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **status** | **string** |  | [default to undefined]
 **isTrial** | **boolean** |  | [default to undefined]
 **graceUntil** | **string** |  | [default to undefined]
+**earlyRenewalEligible** | **boolean** |  | [default to undefined]
+**earlyRenewalDiscountPercent** | **number** |  | [default to undefined]
 **activationId** | **number** |  | [optional] [default to undefined]
 **licenseKey** | **string** |  | [optional] [default to undefined]
 
@@ -28,6 +30,8 @@ const instance: LicenseCurrent200Response = {
     status,
     isTrial,
     graceUntil,
+    earlyRenewalEligible,
+    earlyRenewalDiscountPercent,
     activationId,
     licenseKey,
 };

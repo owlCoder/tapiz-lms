@@ -5,6 +5,7 @@ import type {
   SubmissionDto,
   MySubmissionDto,
   GradeSubmissionDto,
+  UngradedSubmissionDto,
 } from "../../../dto/knowledge/PracticalActivityDto";
 
 export interface IActivitySubmissionRepository {
@@ -20,4 +21,6 @@ export interface IActivitySubmissionRepository {
   findMySubmission(activityId: number, studentId: number): Promise<Result<MySubmissionDto | null>>;
   /** All submission files (with storage fileId) across every submission for an activity — used to clean up storage before deleting the activity. */
   findAllSubmissionFilesByActivity(activityId: number): Promise<Result<SubmissionFile[]>>;
+  /** All ungraded (score IS NULL) submissions across every practical activity owned by this assistant — cross-subject grading queue. */
+  findUngradedSubmissionsForAssistant(assistantId: number): Promise<Result<UngradedSubmissionDto[]>>;
 }

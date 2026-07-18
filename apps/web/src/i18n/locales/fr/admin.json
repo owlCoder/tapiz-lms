@@ -280,7 +280,12 @@
       "vat": "TVA (20%)",
       "total": "Total",
       "sectionBuyer": "Institution et acheteur",
-      "sectionLines": "Lignes"
+      "sectionLines": "Lignes",
+      "applyDiscount": "Appliquer la remise de renouvellement anticipé de {{percent}} %",
+      "discountApplied": "Remise de renouvellement anticipé appliquée ({{percent}} %)"
+    },
+    "discount": {
+      "eligibleBanner": "La licence de cette institution est éligible à une remise de renouvellement anticipé ({{percent}} % de réduction) — renouvellement 60 jours ou plus avant expiration. Utilisez « Appliquer la remise » sur chaque ligne pour la refléter dans la facture."
     },
     "errors": {
       "pickInstitution": "Sélectionnez une institution (faculté ou université).",
@@ -489,6 +494,7 @@
       "activate": "Activer la licence",
       "activateError": "Échec de l'activation de la licence.",
       "activateSuccess": "Licence activée avec succès.",
+      "earlyRenewalBanner": "Renouvelez maintenant et économisez {{percent}} % — votre licence expire le {{date}}, ce qui est éligible à notre remise de renouvellement anticipé.",
       "idActivationText": "L'ID d'activation est un identifiant unique utilisé lors de l'application de la licence à votre compte ou établissement. Communiquez-le au support si nécessaire."
     },
     "departments": {
@@ -560,6 +566,23 @@
       "loading": "Chargement des analyses...",
       "subjectActivityTitle": "Activité par matière (30 derniers jours)",
       "subjects": "Matières"
+    },
+    "healthScore": {
+      "activity": "Activité",
+      "activityDetail": "Récence des connexions assistants + utilisation de la plateforme",
+      "attendance": "Présence",
+      "attendanceDetail": "Taux de présence moyen (30 derniers jours)",
+      "bandGreen": "En bonne santé",
+      "bandRed": "À risque",
+      "bandYellow": "Nécessite attention",
+      "grades": "Notes",
+      "gradesDetail": "Taux de réussite sur les colonnes de notes évaluées",
+      "licenseUtilization": "Utilisation de la licence",
+      "licenseUtilizationDetail": "Matières utilisées vs. limite de sièges de la licence",
+      "loading": "Calcul du score de santé...",
+      "noData": "Pas encore de données",
+      "subtitle": "Un score unique de 0 à 100 résumant l'état actuel de votre faculté, basé sur la présence, les notes, l'activité et l'utilisation de la licence.",
+      "title": "Score de santé de l'établissement"
     }
   },
   "news": {

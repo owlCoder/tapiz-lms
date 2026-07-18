@@ -11,6 +11,17 @@
     "practical": "Gyakorlati felmérés",
     "examDraw": "Vizsgakérdések"
   },
+  "gradingQueue": {
+    "title": "Javítási sor",
+    "subtitle": "{{count}} javítatlan beadás az összes tárgyadból",
+    "info": "Az összes tárgyad javítatlan gyakorlati beadásai, sürgősség szerint rendezve (határidő vagy beadás dátuma). Kattints egy sorra a tárgy javítási képernyőjének megnyitásához.",
+    "emptyTitle": "Nincs mit javítani",
+    "emptyDescription": "Minden beadás javítva van az összes tárgyadban.",
+    "submittedAt": "Beadva {{date}}",
+    "deadline": "Határidő {{date}}",
+    "overdue": "Lejárt",
+    "grade": "Javítás"
+  },
   "examDraw": {
     "bankLabel": "Kérdésbank",
     "countLabel": "Kérdések",

@@ -36,6 +36,7 @@ import kotlinx.serialization.Contextual
  * @param academicYear 
  * @param absenceThreshold 
  * @param sessionTypeLimits 
+ * @param minAttendancePct 
  * @param smer 
  * @param allowSelfEnrollment 
  */
@@ -57,6 +58,9 @@ data class SubjectUpdateRequest (
 
     @SerialName(value = "sessionTypeLimits")
     val sessionTypeLimits: kotlin.collections.Map<kotlin.String, kotlin.Int>? = null,
+
+    @SerialName(value = "minAttendancePct")
+    val minAttendancePct: kotlin.Int? = null,
 
     @SerialName(value = "smer")
     val smer: kotlin.String? = null,

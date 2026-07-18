@@ -4,6 +4,7 @@ import type {
   SubmissionDto,
   MySubmissionDto,
   GradeSubmissionDto,
+  UngradedSubmissionDto,
 } from "../../dto/knowledge/PracticalActivityDto";
 
 export interface ISubmissionGradingService {
@@ -14,4 +15,6 @@ export interface ISubmissionGradingService {
   getMySubmission(activityId: number, studentId: number): Promise<Result<MySubmissionDto | null>>;
   getAllSubmissions(assistantId: number, activityId: number): Promise<Result<SubmissionDto[]>>;
   gradeSubmission(assistantId: number, submissionId: number, dto: GradeSubmissionDto): Promise<Result<void>>;
+  /** Cross-subject grading queue: every ungraded practical submission across all activities this assistant owns. */
+  getGradingQueue(assistantId: number): Promise<Result<UngradedSubmissionDto[]>>;
 }

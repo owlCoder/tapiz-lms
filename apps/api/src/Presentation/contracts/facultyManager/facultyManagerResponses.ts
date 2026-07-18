@@ -137,3 +137,20 @@ export const facultyKpiSummarySchema = z.object({
   totalActiveAssistants: z.int(),
   totalActiveStudents: z.int(),
 });
+
+/** Shared shape for each of the 4 sub-scores in `facultyHealthScoreSchema` — mirrors `HealthSubScore`. */
+const healthSubScoreSchema = z.object({
+  score: z.number(),
+  weight: z.number(),
+  detail: z.record(z.string(), z.number().nullable()),
+});
+
+/** Mirrors `Domain/dto/analytics/FacultyAnalyticsDto.ts`'s `FacultyHealthScore`. */
+export const facultyHealthScoreSchema = z.object({
+  score: z.int(),
+  band: z.enum(["green", "yellow", "red"]),
+  attendance: healthSubScoreSchema,
+  grades: healthSubScoreSchema,
+  activity: healthSubScoreSchema,
+  licenseUtilization: healthSubScoreSchema,
+});

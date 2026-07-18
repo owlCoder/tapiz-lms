@@ -54,3 +54,16 @@ export interface PracticalActivityDetailDto extends PracticalActivitySummaryDto 
   scoreColumnId: number | null;
   attachments: ActivityAttachmentDto[];
 }
+
+/** One ungraded practical submission in the assistant's cross-subject grading queue. */
+export interface UngradedSubmissionDto {
+  submissionId: number;
+  activityId: number;
+  activityTitle: string;
+  subjectId: number;
+  subjectName: string;
+  studentId: number;
+  studentName: string;
+  submittedAt: string;
+  deadline: string | null;
+}

@@ -4,5 +4,7 @@ export type { FMDeptOption, FMChairOption, FMAssistantEditForm, FMAssistantRow, 
 export { facultyManagerService } from "@tapizlabs/sdk/faculty-manager";
 export type { StudyProgram } from "@tapizlabs/sdk/faculty-manager";
 export { FacultyKpiDashboard }  from "./components/analytics/FacultyKpiDashboard";
-export { useFacultyKpi }        from "./hooks/useFacultyAnalytics";
+export { FacultyHealthScoreCard } from "./components/analytics/FacultyHealthScoreCard";
+export { useFacultyKpi, useFacultyHealthScore } from "./hooks/useFacultyAnalytics";
 export type { FacultyKpiSummary, SubjectActivityKpi } from "@tapizlabs/sdk/faculty-manager";
+export type { FacultyHealthScore, HealthSubScore } from "@tapizlabs/sdk/faculty-manager";

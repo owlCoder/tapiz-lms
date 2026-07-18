@@ -11,6 +11,17 @@
     "practical": "Évaluation pratique",
     "examDraw": "Questions d'examen"
   },
+  "gradingQueue": {
+    "title": "File de correction",
+    "subtitle": "{{count}} travaux non corrigés dans toutes vos matières",
+    "info": "Tous les travaux pratiques non corrigés dans toutes les matières que vous enseignez, triés par urgence (échéance ou date de soumission). Cliquez sur une ligne pour l'ouvrir dans l'écran de correction de la matière.",
+    "emptyTitle": "Rien à corriger",
+    "emptyDescription": "Tous les travaux de vos matières ont été corrigés.",
+    "submittedAt": "Soumis le {{date}}",
+    "deadline": "Échéance {{date}}",
+    "overdue": "En retard",
+    "grade": "Corriger"
+  },
   "examDraw": {
     "bankLabel": "Banque de questions",
     "countLabel": "Questions",

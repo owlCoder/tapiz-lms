@@ -280,7 +280,12 @@
       "vat": "VAT (20%)",
       "total": "Total",
       "sectionBuyer": "Institution & buyer",
-      "sectionLines": "Line items"
+      "sectionLines": "Line items",
+      "applyDiscount": "Apply {{percent}}% early-renewal discount",
+      "discountApplied": "Early-renewal discount applied ({{percent}}%)"
+    },
+    "discount": {
+      "eligibleBanner": "This institution's license qualifies for an early-renewal discount ({{percent}}% off) — renewing 60+ days before expiry. Use \"Apply discount\" on each line to reflect it in the invoice."
     },
     "errors": {
       "pickInstitution": "Select an institution (faculty or university).",
@@ -489,7 +494,8 @@
       "activate": "Activate license",
       "activateError": "License activation failed.",
       "activateSuccess": "License activated successfully.",
-      "idActivationText": "The Activation ID is a unique identifier used when applying the license to your account or institution. Share the Activation ID with support if needed."
+      "idActivationText": "The Activation ID is a unique identifier used when applying the license to your account or institution. Share the Activation ID with support if needed.",
+      "earlyRenewalBanner": "Renew now and save {{percent}}% — your license expires on {{date}}, which qualifies for our early-renewal discount."
     },
     "departments": {
       "info": "Manage departments and chairs — create, view and delete organizational units of the faculty.",
@@ -560,6 +566,23 @@
       "colPosts": "Posts",
       "atRiskStudentsTitle": "At-risk students",
       "absencesSuffix": "absences"
+    },
+    "healthScore": {
+      "loading": "Computing health score...",
+      "title": "Institution health score",
+      "subtitle": "A single 0-100 score summarizing how healthy your faculty looks right now, based on attendance, grades, activity, and license usage.",
+      "bandGreen": "Healthy",
+      "bandYellow": "Needs attention",
+      "bandRed": "At risk",
+      "attendance": "Attendance",
+      "attendanceDetail": "Avg. attendance rate (last 30 days)",
+      "grades": "Grades",
+      "gradesDetail": "Pass rate across graded scoresheet columns",
+      "activity": "Activity",
+      "activityDetail": "Assistant login recency + platform usage",
+      "licenseUtilization": "License usage",
+      "licenseUtilizationDetail": "Subjects used vs. licensed seat limit",
+      "noData": "No data yet"
     }
   },
   "news": {

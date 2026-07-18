@@ -9,6 +9,7 @@ import { activityIdParamSchema } from "../../schemas/knowledge/practicalSchemas"
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
 import {
+  gradingQueueContract,
   mySubmissionContract,
   submissionContractManifest,
   submissionFileDeleteContract,
@@ -25,6 +26,12 @@ export function createPracticalSubmissionRouter(submissionService: ISubmissionGr
       const result = await submissionService.getAllSubmissions(c.get("user").sub, params.activityId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, submissionsListContract, 200, result.value);
+    },
+
+    knowledgeGradingQueue: async (c) => {
+      const result = await submissionService.getGradingQueue(c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, gradingQueueContract, 200, result.value);
     },
 
     knowledgeMySubmission: async (c, { params }) => {

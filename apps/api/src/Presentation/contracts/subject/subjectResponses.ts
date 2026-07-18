@@ -25,6 +25,7 @@ export const subjectSchema = z.object({
   sortOrder: z.int(),
   absenceThreshold: z.int(),
   sessionTypeLimits: z.record(z.string(), z.int()),
+  minAttendancePct: z.int().min(0).max(100).nullable(),
   isActive: z.boolean(),
   allowSelfEnrollment: z.boolean(),
   smer: z.string(),

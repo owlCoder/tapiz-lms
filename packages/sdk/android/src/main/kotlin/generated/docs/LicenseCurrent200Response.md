@@ -11,6 +11,8 @@
 | **status** | [**inline**](#Status) |  |  |
 | **isTrial** | **kotlin.Boolean** |  |  |
 | **graceUntil** | **kotlin.String** |  |  |
+| **earlyRenewalEligible** | **kotlin.Boolean** |  |  |
+| **earlyRenewalDiscountPercent** | **kotlin.Int** |  |  |
 | **activationId** | **kotlin.Int** |  |  [optional] |
 | **licenseKey** | **kotlin.String** |  |  [optional] |
 

@@ -9,6 +9,8 @@ import {
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
 import { useInvoices, formatMinor, type CreateInvoiceLinePayload } from "../../features/billing";
+import { useLicenses } from "../../features/license";
+import { isEarlyRenewalEligible, applyEarlyRenewalDiscount, EARLY_RENEWAL_DISCOUNT_PERCENT } from "@tapizlabs/sdk/license";
 import { AdminBillingStatusBadge } from "./AdminBillingStatusBadge";
 
 interface Institution { id: number; name: string; shortName: string; city?: string | null; contactEmail?: string | null }
@@ -70,6 +72,15 @@ export default function AdminBillingPage() {
     queryFn: () => adminService.getFaculties(form.universityId!).then((r) => r.data),
     enabled: form.boundType === "faculty" && form.universityId != null,
   });
+  const licenses = useLicenses();
+
+  // Postojeća licenca vezana za izabranu instituciju — koristi se samo za prikaz
+  // popusta za ranu obnovu; nije obavezna (nova institucija još nema licencu).
+  const boundLicense = useMemo(
+    () => (licenses.data ?? []).find((l) => l.boundType === form.boundType && l.boundId === form.boundId) ?? null,
+    [licenses.data, form.boundType, form.boundId],
+  );
+  const earlyRenewalEligible = !!boundLicense && isEarlyRenewalEligible(boundLicense);
 
   const rows = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -315,6 +326,11 @@ export default function AdminBillingPage() {
                 meta: buyerComplete ? <CheckCircle size={14} className="text-signal-400" /> : null,
                 content: (
                   <div className="space-y-4">
+                    {earlyRenewalEligible && (
+                      <InfoBanner
+                        text={t("billing.discount.eligibleBanner", { percent: EARLY_RENEWAL_DISCOUNT_PERCENT })}
+                      />
+                    )}
                     {/* Institucija + plan */}
                     <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
                       <Field label={t("billing.form.boundType")}>
@@ -402,19 +418,31 @@ export default function AdminBillingPage() {
                 content: (
                   <div className="space-y-2">
                     {form.lines.map((line, idx) => (
-                      <div key={idx} className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_80px_120px_auto]">
-                        <Input value={line.description} onChange={(e) => setLine(idx, { description: e.target.value })} placeholder={t("billing.form.lineDescription")} />
-                        <Input type="number" min={1} value={line.quantity} onChange={(e) => setLine(idx, { quantity: Number(e.target.value) })} placeholder={t("billing.form.quantity")} />
-                        {/* Cena se unosi u DINARIMA; payload je u para (minor) → ×100. */}
-                        <Input
-                          type="number"
-                          min={0}
-                          step="0.01"
-                          value={line.unitPriceMinor ? line.unitPriceMinor / 100 : ""}
-                          onChange={(e) => setLine(idx, { unitPriceMinor: Math.round(Number(e.target.value) * 100) })}
-                          placeholder={t("billing.form.unitPriceMajor")}
-                        />
-                        <Button variant="ghost" size="sm" icon={<Trash size={14} />} onClick={() => setForm((f) => ({ ...f, lines: f.lines.filter((_, i) => i !== idx) }))} disabled={form.lines.length === 1} />
+                      <div key={idx} className="space-y-1">
+                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_80px_120px_auto]">
+                          <Input value={line.description} onChange={(e) => setLine(idx, { description: e.target.value })} placeholder={t("billing.form.lineDescription")} />
+                          <Input type="number" min={1} value={line.quantity} onChange={(e) => setLine(idx, { quantity: Number(e.target.value) })} placeholder={t("billing.form.quantity")} />
+                          {/* Cena se unosi u DINARIMA; payload je u para (minor) → ×100. */}
+                          <Input
+                            type="number"
+                            min={0}
+                            step="0.01"
+                            value={line.unitPriceMinor ? line.unitPriceMinor / 100 : ""}
+                            onChange={(e) => setLine(idx, { unitPriceMinor: Math.round(Number(e.target.value) * 100) })}
+                            placeholder={t("billing.form.unitPriceMajor")}
+                          />
+                          <Button variant="ghost" size="sm" icon={<Trash size={14} />} onClick={() => setForm((f) => ({ ...f, lines: f.lines.filter((_, i) => i !== idx) }))} disabled={form.lines.length === 1} />
+                        </div>
+                        {earlyRenewalEligible && line.unitPriceMinor > 0 && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            icon={<CheckCircle size={12} />}
+                            onClick={() => setLine(idx, { unitPriceMinor: applyEarlyRenewalDiscount(line.unitPriceMinor) })}
+                          >
+                            {t("billing.form.applyDiscount", { percent: EARLY_RENEWAL_DISCOUNT_PERCENT })}
+                          </Button>
+                        )}
                       </div>
                     ))}
                     <Button variant="secondary" size="sm" icon={<Plus size={14} />} onClick={() => setForm((f) => ({ ...f, lines: [...f.lines, emptyLine()] }))}>

@@ -280,7 +280,12 @@
       "vat": "PDV (20%)",
       "total": "Ukupno",
       "sectionBuyer": "Institucija i kupac",
-      "sectionLines": "Stavke"
+      "sectionLines": "Stavke",
+      "applyDiscount": "Primeni popust od {{percent}}% za ranu obnovu",
+      "discountApplied": "Popust za ranu obnovu primenjen ({{percent}}%)"
+    },
+    "discount": {
+      "eligibleBanner": "Licenca ove institucije ostvaruje popust za ranu obnovu ({{percent}}% popusta) — obnavlja se 60+ dana pre isteka. Koristi „Primeni popust” na svakoj stavci da se odrazi na fakturi."
     },
     "errors": {
       "pickInstitution": "Izaberi instituciju (fakultet ili univerzitet).",
@@ -489,6 +494,7 @@
       "activate": "Aktiviraj licencu",
       "activateError": "Aktivacija licence nije uspela.",
       "activateSuccess": "Licenca je uspešno aktivirana.",
+      "earlyRenewalBanner": "Obnovi sada i uštedi {{percent}}% — licenca ističe {{date}}, što ostvaruje popust za ranu obnovu.",
       "idActivationText": "ID aktivacije je jedinstveni identifikator upotrebljen u toku primene licence na Vaš nalog ili ustanovu. Activation ID priložite po potrebi korisničkoj podršci."
     },
     "departments": {
@@ -560,6 +566,23 @@
       "colPosts": "Objave",
       "atRiskStudentsTitle": "Rizični studenti",
       "absencesSuffix": "izostanaka"
+    },
+    "healthScore": {
+      "loading": "Izračunavanje ocene stanja...",
+      "title": "Ocena stanja fakulteta",
+      "subtitle": "Jedinstvena ocena od 0 do 100 koja sažima trenutno stanje vašeg fakulteta na osnovu prisustva, ocena, aktivnosti i iskorišćenosti licence.",
+      "bandGreen": "Zdravo stanje",
+      "bandYellow": "Potrebna pažnja",
+      "bandRed": "Rizično stanje",
+      "attendance": "Prisustvo",
+      "attendanceDetail": "Prosečna stopa prisustva (poslednjih 30 dana)",
+      "grades": "Ocene",
+      "gradesDetail": "Prolaznost na ocenjenim kolonama tabele",
+      "activity": "Aktivnost",
+      "activityDetail": "Učestalost prijava asistenata + korišćenje platforme",
+      "licenseUtilization": "Iskorišćenost licence",
+      "licenseUtilizationDetail": "Iskorišćeni predmeti u odnosu na limit licence",
+      "noData": "Još nema podataka"
     }
   },
   "news": {

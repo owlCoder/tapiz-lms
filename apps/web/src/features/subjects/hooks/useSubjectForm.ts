@@ -14,6 +14,7 @@ interface UseSubjectFormReturn {
   formThreshold: number; setFormThreshold: (v: number) => void;
   formSmer: string; setFormSmer: (v: string) => void;
   formSessionTypeLimits: Record<string, number>; setFormSessionTypeLimits: (v: Record<string, number>) => void;
+  formMinAttendancePct: number | null; setFormMinAttendancePct: (v: number | null) => void;
   formLoading: boolean;
   showCreateForm: boolean; setShowCreateForm: (v: boolean) => void;
   editingSubject: Subject | null;
@@ -47,6 +48,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
   const [formThreshold, setFormThreshold]     = useState(30);
   const [formSmer, setFormSmer]               = useState("PR");
   const [formSessionTypeLimits, setFormSessionTypeLimits] = useState<Record<string, number>>({});
+  const [formMinAttendancePct, setFormMinAttendancePct] = useState<number | null>(null);
   const [formLoading, setFormLoading]         = useState(false);
   const [showCreateForm, setShowCreateForm]   = useState(false);
   const [editingSubject, setEditingSubject]   = useState<Subject | null>(null);
@@ -64,13 +66,14 @@ export function useSubjectForm(): UseSubjectFormReturn {
     setShowCreateForm(false); setEditingSubject(null);
     setFormName(""); setFormCode(""); setFormAcademicYear(DEFAULT_YEAR);
     setFormThreshold(30); setFormSmer("PR"); setFormSessionTypeLimits({});
+    setFormMinAttendancePct(null);
     resetTemplate();
   };
 
   const startCreate = () => {
     setEditingSubject(null); setFormName(""); setFormCode("");
     setFormAcademicYear(DEFAULT_YEAR); setFormThreshold(30); setFormSmer("PR");
-    setFormSessionTypeLimits({}); setShowCreateForm(true);
+    setFormSessionTypeLimits({}); setFormMinAttendancePct(null); setShowCreateForm(true);
     resetTemplate();
   };
 
@@ -79,6 +82,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
     setFormAcademicYear(s.academicYear || DEFAULT_YEAR);
     setFormThreshold(s.absenceThreshold);
     setFormSessionTypeLimits(s.sessionTypeLimits ?? {});
+    setFormMinAttendancePct(s.minAttendancePct ?? null);
     setShowCreateForm(false);
     resetTemplate();
   };
@@ -94,6 +98,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
     setFormThreshold(subject.absenceThreshold);
     setFormSmer(subject.smer ?? "PR");
     setFormSessionTypeLimits(subject.sessionTypeLimits ?? {});
+    setFormMinAttendancePct(subject.minAttendancePct ?? null);
   };
 
   const toggleTemplateAssistant = (assistantId: number) => {
@@ -115,12 +120,12 @@ export function useSubjectForm(): UseSubjectFormReturn {
       if (templateSubjectId !== null) {
         const res = await subjectService.createFromTemplate(
           templateSubjectId, formName, formCode, formAcademicYear, formThreshold,
-          Array.from(selectedTemplateAssistantIds), formSmer, formSessionTypeLimits, copyMaterials,
+          Array.from(selectedTemplateAssistantIds), formSmer, formSessionTypeLimits, copyMaterials, formMinAttendancePct,
         );
         cancelForm(); onDone(res.data.subject);
         if (res.data.columnCloneIncomplete) onWarning?.(tSubjects("form.templateCloneIncomplete", { count: res.data.clonedColumnCount }));
       } else {
-        const res = await subjectService.create(formName, formCode, formAcademicYear, formThreshold, formSmer, formSessionTypeLimits);
+        const res = await subjectService.create(formName, formCode, formAcademicYear, formThreshold, formSmer, formSessionTypeLimits, formMinAttendancePct);
         cancelForm(); onDone(res.data);
       }
     } catch (e) {
@@ -139,6 +144,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
       const res = await subjectService.update(editingSubject.id, {
         name: formName, code: formCode, academicYear: formAcademicYear,
         absenceThreshold: formThreshold, sessionTypeLimits: formSessionTypeLimits,
+        minAttendancePct: formMinAttendancePct,
       });
       cancelForm(); onDone(res.data, selectedSubjectId === editingSubject.id);
     } catch (e) {
@@ -152,6 +158,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
     formThreshold, setFormThreshold,
     formSmer, setFormSmer,
     formSessionTypeLimits, setFormSessionTypeLimits,
+    formMinAttendancePct, setFormMinAttendancePct,
     formLoading, showCreateForm, setShowCreateForm,
     editingSubject, templateSubjectId, selectedTemplateAssistantIds,
     copyMaterials, setCopyMaterials,

@@ -16,6 +16,8 @@ const INACTIVE_LICENSE_SNAPSHOT: EffectiveLicenseSnapshot = {
   status: "none",
   isTrial: false,
   graceUntil: null,
+  earlyRenewalEligible: false,
+  earlyRenewalDiscountPercent: null,
 };
 
 export const licenseCacheKey = (boundType: LicenseBoundType, boundId: number) =>

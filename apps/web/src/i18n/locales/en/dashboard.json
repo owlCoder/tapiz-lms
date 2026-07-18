@@ -36,6 +36,11 @@
       "remainingAbsences": "{{count}} more allowed",
       "thresholdExceeded": "Threshold exceeded!"
     },
+    "exam": {
+      "canMiss": "Can miss {{count}} more for exam ({{pct}}%)",
+      "lastChance": "One more absence loses exam eligibility ({{pct}}%)",
+      "ineligible": "Exam eligibility lost (below {{pct}}%)"
+    },
     "sections": {
       "enrollment": "Course enrollment",
       "subject": "Subject",
@@ -364,6 +369,7 @@
       "licenseStatus": "License status",
       "facultyOverview": "Faculty overview",
       "modules": "Modules",
+      "healthScore": "Institution health score",
       "subjectAnalytics": "Subject analytics",
       "about": "About app"
     },

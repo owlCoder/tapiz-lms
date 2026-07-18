@@ -36,6 +36,11 @@
       "remainingAbsences": "Még {{count}} hiányzás megengedett",
       "thresholdExceeded": "Küszöb túllépve!"
     },
+    "exam": {
+      "canMiss": "Még {{count}} hiányzás engedélyezett a vizsgához ({{pct}}%)",
+      "lastChance": "Még egy hiányzás elveszíti a vizsgajogosultságot ({{pct}}%)",
+      "ineligible": "Vizsgajogosultság elveszett ({{pct}}% alatt)"
+    },
     "sections": {
       "enrollment": "Tárgyfelvétel",
       "subject": "Tárgy",
@@ -364,6 +369,7 @@
       "licenseStatus": "Licenc állapot",
       "facultyOverview": "Kari áttekintés",
       "modules": "Modulok",
+      "healthScore": "Intézményi egészségi pontszám",
       "subjectAnalytics": "Tantárgyi analitika",
       "about": "Az alkalmazásról"
     },

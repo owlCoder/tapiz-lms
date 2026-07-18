@@ -24,6 +24,7 @@ interface Props {
   academicYear: string;
   absenceThreshold: number;
   sessionTypeLimits: Record<string, number>;
+  minAttendancePct: number | null;
   smer?: string;
   loading: boolean;
   onNameChange: (v: string) => void;
@@ -31,6 +32,7 @@ interface Props {
   onAcademicYearChange: (v: string) => void;
   onThresholdChange: (v: number) => void;
   onLimitsChange: (v: Record<string, number>) => void;
+  onMinAttendancePctChange: (v: number | null) => void;
   onSmerChange?: (v: string) => void;
   onSubmit: () => void;
   onCancel: () => void;
@@ -44,8 +46,8 @@ interface Props {
 }
 
 export function SubjectForm({
-  isOpen, mode, name, code, academicYear, absenceThreshold, sessionTypeLimits, smer = "PR", loading,
-  onNameChange, onCodeChange, onAcademicYearChange, onThresholdChange, onLimitsChange, onSmerChange,
+  isOpen, mode, name, code, academicYear, absenceThreshold, sessionTypeLimits, minAttendancePct, smer = "PR", loading,
+  onNameChange, onCodeChange, onAcademicYearChange, onThresholdChange, onLimitsChange, onMinAttendancePctChange, onSmerChange,
   onSubmit, onCancel,
   templateSubjects = [], templateSubjectId = null, selectedTemplateAssistantIds = new Set(),
   onApplyTemplate, onToggleTemplateAssistant,
@@ -124,6 +126,17 @@ export function SubjectForm({
             <label className="label">{t("form.absenceThresholdLabel")}</label>
             <input className="input-field w-full" type="number" min={0} max={999} step={1} placeholder={t("form.absencePlaceholder")}
               value={absenceThreshold} onChange={(e) => onThresholdChange(Math.max(0, Number(e.target.value)))} />
+          </div>
+          <div>
+            <label className="label">{t("form.minAttendancePctLabel")}</label>
+            <input className="input-field w-full" type="number" min={0} max={100} step={1} placeholder={t("form.minAttendancePctPlaceholder")}
+              value={minAttendancePct ?? ""}
+              onChange={(e) => {
+                const raw = e.target.value;
+                if (raw === "") { onMinAttendancePctChange(null); return; }
+                onMinAttendancePctChange(Math.min(100, Math.max(0, Number(raw))));
+              }} />
+            <p className="text-[11px] text-txt-4 mt-1">{t("form.minAttendancePctHint")}</p>
           </div>
           <div>
             <label className="label">{t("form.majorLabel")}</label>

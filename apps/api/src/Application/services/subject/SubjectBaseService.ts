@@ -96,6 +96,7 @@ export class SubjectBaseService implements ISubjectBaseService {
       academicYear,
       absenceThreshold: dto.absenceThreshold ?? 30,
       sessionTypeLimits: dto.sessionTypeLimits ?? {},
+      minAttendancePct: dto.minAttendancePct ?? null,
       sortOrder: nextOrder,
       smer,
       assistant: assistantResult.value,
@@ -136,6 +137,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     subject.academicYear = newYear;
     if (dto.absenceThreshold !== undefined) subject.absenceThreshold = dto.absenceThreshold;
     if (dto.sessionTypeLimits !== undefined) subject.sessionTypeLimits = dto.sessionTypeLimits;
+    if (dto.minAttendancePct !== undefined) subject.minAttendancePct = dto.minAttendancePct;
     if (dto.allowSelfEnrollment !== undefined) subject.allowSelfEnrollment = dto.allowSelfEnrollment;
     const updateResult = await this.subjectRepo.update(subject);
     if (updateResult.ok) await invalidatePattern(cacheKey("subjects") + ":*");

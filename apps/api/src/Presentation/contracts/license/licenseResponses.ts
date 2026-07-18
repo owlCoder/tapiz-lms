@@ -14,6 +14,9 @@ const effectiveLicenseSnapshotSchema = z.object({
   status: z.union([licenseStatusSchema, z.literal("none")]),
   isTrial: z.boolean(),
   graceUntil: z.string().nullable(),
+  /** Early-renewal discount eligibility — see `Application/services/license/earlyRenewal.ts`. */
+  earlyRenewalEligible: z.boolean(),
+  earlyRenewalDiscountPercent: z.int().nullable(),
 });
 
 /**

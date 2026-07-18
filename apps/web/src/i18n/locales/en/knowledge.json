@@ -11,6 +11,17 @@
     "practical": "Practical assessment",
     "examDraw": "Exam questions"
   },
+  "gradingQueue": {
+    "title": "Grading queue",
+    "subtitle": "{{count}} ungraded submissions across all your subjects",
+    "info": "All ungraded practical submissions across every subject you teach, sorted by urgency (deadline or submission date). Click a row to open it in the subject's grading screen.",
+    "emptyTitle": "Nothing to grade",
+    "emptyDescription": "All submissions across your subjects have been graded.",
+    "submittedAt": "Submitted {{date}}",
+    "deadline": "Deadline {{date}}",
+    "overdue": "Overdue",
+    "grade": "Grade"
+  },
   "examDraw": {
     "bankLabel": "Question bank",
     "countLabel": "Questions",

@@ -39,6 +39,7 @@ import kotlinx.serialization.Contextual
  * @param sortOrder 
  * @param absenceThreshold 
  * @param sessionTypeLimits 
+ * @param minAttendancePct 
  * @param isActive 
  * @param allowSelfEnrollment 
  * @param smer 
@@ -69,6 +70,9 @@ data class SubjectGetMy200ResponseInner (
 
     @SerialName(value = "sessionTypeLimits")
     val sessionTypeLimits: kotlin.collections.Map<kotlin.String, kotlin.Int>,
+
+    @SerialName(value = "minAttendancePct")
+    val minAttendancePct: kotlin.Int?,
 
     @SerialName(value = "isActive")
     val isActive: kotlin.Boolean,

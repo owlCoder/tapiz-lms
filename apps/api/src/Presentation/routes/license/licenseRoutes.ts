@@ -4,6 +4,7 @@ import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { ILicenseService } from "../../../Domain/services/license/ILicenseService";
 import { strongestSnapshot } from "../../../Infrastructure/cache/licenseCache";
+import { withEarlyRenewal } from "../../../Application/services/license/earlyRenewal";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { licenseActivateContract, licenseContractManifest, licenseCurrentContract } from "../../contracts/license/licenseContracts";
 import { respond } from "../../contracts/respond";
@@ -32,7 +33,7 @@ export function createLicenseRouter(licenseService: ILicenseService): Hono {
         return sendError(c, universityResult.error, universityResult.statusCode);
       }
 
-      const snapshot = strongestSnapshot([facultyResult?.value, universityResult?.value]);
+      const snapshot = withEarlyRenewal(strongestSnapshot([facultyResult?.value, universityResult?.value]));
       if (user.role !== "faculty_manager" || !snapshot.licenseId) {
         return respond(c, licenseCurrentContract, 200, snapshot);
       }

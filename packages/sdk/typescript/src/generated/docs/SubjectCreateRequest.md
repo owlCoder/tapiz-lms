@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **academicYear** | **string** |  | [optional] [default to undefined]
 **absenceThreshold** | **number** |  | [optional] [default to undefined]
 **sessionTypeLimits** | **{ [key: string]: number; }** |  | [optional] [default to undefined]
+**minAttendancePct** | **number** |  | [optional] [default to undefined]
 **smer** | **string** |  | [optional] [default to undefined]
 **allowSelfEnrollment** | **boolean** |  | [optional] [default to undefined]
 
@@ -24,6 +25,7 @@ const instance: SubjectCreateRequest = {
     academicYear,
     absenceThreshold,
     sessionTypeLimits,
+    minAttendancePct,
     smer,
     allowSelfEnrollment,
 };

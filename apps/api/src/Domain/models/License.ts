@@ -43,4 +43,12 @@ export interface EffectiveLicenseSnapshot {
   status: LicenseStatus | "none";
   isTrial: boolean;
   graceUntil: string | null;
+  /**
+   * Early-renewal discount eligibility, derived from `licenseExpiresAt` vs "now" at read time
+   * (never persisted into the cached snapshot — see `Application/services/license/earlyRenewal.ts`).
+   * `true` only for an active, non-trial license expiring in >= EARLY_RENEWAL_DAYS_THRESHOLD days.
+   */
+  earlyRenewalEligible: boolean;
+  /** Percentage off the renewal price when `earlyRenewalEligible` is true, else `null`. */
+  earlyRenewalDiscountPercent: number | null;
 }

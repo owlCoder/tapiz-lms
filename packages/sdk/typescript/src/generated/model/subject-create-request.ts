@@ -20,6 +20,7 @@ export interface SubjectCreateRequest {
     'academicYear'?: string;
     'absenceThreshold'?: number;
     'sessionTypeLimits'?: { [key: string]: number; };
+    'minAttendancePct'?: number | null;
     'smer'?: string;
     'allowSelfEnrollment'?: boolean;
 }

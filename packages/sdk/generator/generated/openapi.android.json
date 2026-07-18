@@ -8630,6 +8630,15 @@
                       "nullable": true,
                       "type": "string"
                     },
+                    "earlyRenewalEligible": {
+                      "type": "boolean"
+                    },
+                    "earlyRenewalDiscountPercent": {
+                      "nullable": true,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "activationId": {
                       "nullable": true,
                       "type": "integer",
@@ -8647,7 +8656,9 @@
                     "licenseExpiresAt",
                     "status",
                     "isTrial",
-                    "graceUntil"
+                    "graceUntil",
+                    "earlyRenewalEligible",
+                    "earlyRenewalDiscountPercent"
                   ],
                   "additionalProperties": false
                 }
@@ -19478,6 +19489,12 @@
                           "maximum": 9007199254740991
                         }
                       },
+                      "minAttendancePct": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
                       "isActive": {
                         "type": "boolean"
                       },
@@ -19529,6 +19546,7 @@
                       "sortOrder",
                       "absenceThreshold",
                       "sessionTypeLimits",
+                      "minAttendancePct",
                       "isActive",
                       "allowSelfEnrollment",
                       "smer",
@@ -19708,6 +19726,12 @@
                           "maximum": 9007199254740991
                         }
                       },
+                      "minAttendancePct": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
                       "isActive": {
                         "type": "boolean"
                       },
@@ -19759,6 +19783,7 @@
                       "sortOrder",
                       "absenceThreshold",
                       "sessionTypeLimits",
+                      "minAttendancePct",
                       "isActive",
                       "allowSelfEnrollment",
                       "smer",
@@ -19939,6 +19964,12 @@
                           "maximum": 9007199254740991
                         }
                       },
+                      "minAttendancePct": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
                       "isActive": {
                         "type": "boolean"
                       },
@@ -19990,6 +20021,7 @@
                       "sortOrder",
                       "absenceThreshold",
                       "sessionTypeLimits",
+                      "minAttendancePct",
                       "isActive",
                       "allowSelfEnrollment",
                       "smer",
@@ -20169,6 +20201,12 @@
                           "maximum": 9007199254740991
                         }
                       },
+                      "minAttendancePct": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
                       "isActive": {
                         "type": "boolean"
                       },
@@ -20220,6 +20258,7 @@
                       "sortOrder",
                       "absenceThreshold",
                       "sessionTypeLimits",
+                      "minAttendancePct",
                       "isActive",
                       "allowSelfEnrollment",
                       "smer",
@@ -20966,6 +21005,12 @@
                       "maximum": 9007199254740991
                     }
                   },
+                  "minAttendancePct": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
                   "smer": {
                     "type": "string"
                   },
@@ -21018,6 +21063,12 @@
                         "maximum": 9007199254740991
                       }
                     },
+                    "minAttendancePct": {
+                      "nullable": true,
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
                     "isActive": {
                       "type": "boolean"
                     },
@@ -21069,6 +21120,7 @@
                     "sortOrder",
                     "absenceThreshold",
                     "sessionTypeLimits",
+                    "minAttendancePct",
                     "isActive",
                     "allowSelfEnrollment",
                     "smer",

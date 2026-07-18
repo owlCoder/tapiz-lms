@@ -1,4 +1,6 @@
 import apiClient from "../../client/apiClient";
+import { facultyManagerApi } from "../../client/generatedApi";
+import type { FmGetHealthScore200ResponseBandEnum } from "../../generated/model";
 
 export interface SubjectActivityKpi {
   subjectId:         number;
@@ -25,7 +27,29 @@ export interface FacultyKpiSummary {
   totalActiveStudents:    number;
 }
 
+/** One weighted sub-score feeding into `FacultyHealthScore` — mirrors the backend's `HealthSubScore`. */
+export interface HealthSubScore {
+  score: number;
+  weight: number;
+  detail: Record<string, number | null>;
+}
+
+/** Institution Health Score — 0-100 composite + green/yellow/red band, with a 4-way breakdown. */
+export interface FacultyHealthScore {
+  score: number;
+  band: FmGetHealthScoreBand;
+  attendance: HealthSubScore;
+  grades: HealthSubScore;
+  activity: HealthSubScore;
+  licenseUtilization: HealthSubScore;
+}
+
+export type FmGetHealthScoreBand = FmGetHealthScore200ResponseBandEnum;
+
 export const facultyAnalyticsService = {
   getKpi: (days = 30) =>
     apiClient.get<FacultyKpiSummary>("/faculty-manager/analytics/kpi", { params: { days } }),
+
+  getHealthScore: () =>
+    facultyManagerApi.fmGetHealthScore().then((r) => r.data as unknown as FacultyHealthScore),
 };

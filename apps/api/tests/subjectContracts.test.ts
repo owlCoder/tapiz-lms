@@ -31,6 +31,7 @@ const sampleSubject = {
   sortOrder: 0,
   absenceThreshold: 30,
   sessionTypeLimits: {},
+  minAttendancePct: null,
   isActive: true,
   allowSelfEnrollment: false,
   smer: "PR",

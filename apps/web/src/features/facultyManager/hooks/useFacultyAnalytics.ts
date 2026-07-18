@@ -7,3 +7,10 @@ export function useFacultyKpi(days = 30) {
     queryFn:  () => facultyAnalyticsService.getKpi(days).then((r) => r.data),
   });
 }
+
+export function useFacultyHealthScore() {
+  return useQuery({
+    queryKey: ["faculty-analytics", "health-score"],
+    queryFn:  () => facultyAnalyticsService.getHealthScore(),
+  });
+}

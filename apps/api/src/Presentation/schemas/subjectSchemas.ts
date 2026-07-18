@@ -4,12 +4,15 @@ const id = z.coerce.number().int().positive();
 
 const sessionTypeLimitsSchema = z.record(z.string(), z.number().int().min(0)).optional();
 
+const minAttendancePctSchema = z.number().int().min(0).max(100).nullable().optional();
+
 export const createSubjectSchema = z.object({
   name: z.string().min(1).max(100),
   code: z.string().min(1).max(20),
   academicYear: z.string().optional(),
   absenceThreshold: z.number().int().min(0).optional(),
   sessionTypeLimits: sessionTypeLimitsSchema,
+  minAttendancePct: minAttendancePctSchema,
   smer: z.string().optional(),
   allowSelfEnrollment: z.boolean().optional(),
 });
@@ -26,6 +29,7 @@ export const updateSubjectSchema = z.object({
   academicYear: z.string().optional(),
   absenceThreshold: z.number().int().min(0).optional(),
   sessionTypeLimits: sessionTypeLimitsSchema,
+  minAttendancePct: minAttendancePctSchema,
   smer: z.string().optional(),
   allowSelfEnrollment: z.boolean().optional(),
 });

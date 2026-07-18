@@ -9,12 +9,15 @@ import { emptyActivityForm, formFromDetail, toActivityPayload } from "./utils";
 
 interface UsePracticalActivityListManagerParams {
   subjectId: number;
+  initialActivityId?: number | null;
 }
 
-export function usePracticalActivityListManager({ subjectId }: UsePracticalActivityListManagerParams) {
+export function usePracticalActivityListManager({ subjectId, initialActivityId }: UsePracticalActivityListManagerParams) {
   const queryClient = useQueryClient();
 
-  const [selectedId, setSelectedId] = useState<number | null>(null);
+  // Deep-link target is applied once, from the lazy initializer, since it's only meaningful on
+  // first mount (arriving from the grading queue) — not synced via an effect.
+  const [selectedId, setSelectedId] = useState<number | null>(() => initialActivityId ?? null);
   const [formMode, setFormMode] = useState<ActivityFormMode | null>(null);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [loadingEditId, setLoadingEditId] = useState<number | null>(null);

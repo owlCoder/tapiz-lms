@@ -1,4 +1,5 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { InfoBanner } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { PageHeader } from "@tapizlabs/ui";
@@ -18,6 +19,7 @@ type KnowledgeTab = "banks" | "quizzes" | "practical" | "examDraw";
 
 export default function KnowledgePage() {
   const { t } = useNamespace("knowledge");
+  const [searchParams, setSearchParams] = useSearchParams();
   const TABS: { id: KnowledgeTab; label: string; icon: React.ReactNode }[] = [
     { id: "banks",    label: t("tabs.banks"),    icon: <Icon.Book size={14} /> },
     { id: "quizzes",  label: t("tabs.quizzes"),  icon: <Icon.CheckSquare size={14} /> },
@@ -30,8 +32,27 @@ export default function KnowledgePage() {
     .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
 
   const defaultId = useMemo(() => subjects[0]?.id ?? null, [subjects]);
-  const [selectedId, setSelectedId] = useState<number | null>(null);
-  const [activeTab, setActiveTab] = useState<KnowledgeTab>("banks");
+  // Deep-link support from the grading queue (?subjectId=&activityId=): auto-select subject +
+  // "practical" tab and pass the target activity down to PracticalActivityList to auto-open its
+  // submissions panel, then clear the URL params so subsequent in-page navigation (subject tabs,
+  // activity list back button) isn't fighting stale URL state.
+  const initialSubjectIdParam = searchParams.get("subjectId");
+  const initialActivityIdParam = searchParams.get("activityId");
+  const deepLinkSubjectId = initialSubjectIdParam ? Number(initialSubjectIdParam) : null;
+  const deepLinkActivityId = initialActivityIdParam ? Number(initialActivityIdParam) : null;
+
+  const [selectedId, setSelectedId] = useState<number | null>(deepLinkSubjectId);
+  const [activeTab, setActiveTab] = useState<KnowledgeTab>(deepLinkActivityId ? "practical" : "banks");
+  const [pendingActivityId] = useState<number | null>(deepLinkActivityId);
+
+  useEffect(() => {
+    if (deepLinkSubjectId === null) return;
+    setSearchParams({}, { replace: true });
+    // Deep-link params are only meaningful on first mount (navigated in from the grading queue);
+    // intentionally not re-running this on every searchParams identity change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const resolvedId = selectedId ?? defaultId;
   const resolvedSubject = subjects.find(s => s.id === resolvedId) ?? null;
   const activeTabIndex = TABS.findIndex((tab) => tab.id === activeTab);
@@ -80,7 +101,12 @@ export default function KnowledgePage() {
                       <SectionHeader num="01" title={TABS[activeTabIndex]?.label ?? ""} />
                       {activeTab === "banks"     && <QuestionBankList subjectId={resolvedId} />}
                       {activeTab === "quizzes"   && <QuizList subjectId={resolvedId} />}
-                      {activeTab === "practical" && <PracticalActivityList subjectId={resolvedId} />}
+                      {activeTab === "practical" && (
+                        <PracticalActivityList
+                          subjectId={resolvedId}
+                          initialActivityId={pendingActivityId}
+                        />
+                      )}
                     </>
                   )}
                 </div>

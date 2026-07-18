@@ -9,6 +9,7 @@ import type { IPracticalActivityRepository } from "../../../Domain/repositories/
 import type {
   PracticalActivitySummaryDto, PracticalActivityDetailDto, SubmissionDto,
   MySubmissionDto, CreatePracticalActivityDto, UpdatePracticalActivityDto, GradeSubmissionDto,
+  UngradedSubmissionDto,
 } from "../../../Domain/dto/knowledge/PracticalActivityDto";
 import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
@@ -161,5 +162,9 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
 
   findMySubmission(activityId: number, studentId: number): Promise<Result<MySubmissionDto | null>> {
     return this.submissionRepo.findMySubmission(activityId, studentId);
+  }
+
+  findUngradedSubmissionsForAssistant(assistantId: number): Promise<Result<UngradedSubmissionDto[]>> {
+    return this.submissionRepo.findUngradedSubmissionsForAssistant(assistantId);
   }
 }

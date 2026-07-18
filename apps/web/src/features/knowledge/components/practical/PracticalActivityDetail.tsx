@@ -16,9 +16,11 @@ import { PracticalActivityDetailSkeleton, SubmissionRow, formatBytes, formatDate
 interface PracticalActivityDetailProps {
   activityId: number;
   subjectId: number;
+  /** Auto-opens the submissions side panel on mount — used when arriving via a grading-queue deep link. */
+  autoOpenSubmissions?: boolean;
 }
 
-export function PracticalActivityDetail({ activityId, subjectId }: PracticalActivityDetailProps) {
+export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmissions }: PracticalActivityDetailProps) {
   const { t } = useTranslation("knowledge");
   const queryClient = useQueryClient();
   const { showToast } = useToast();
@@ -26,7 +28,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmDeleteAttId, setConfirmDeleteAttId] = useState<number | null>(null);
   const [gradingId, setGradingId] = useState<number | null>(null);
-  const [submissionsOpen, setSubmissionsOpen] = useState(false);
+  const [submissionsOpen, setSubmissionsOpen] = useState(!!autoOpenSubmissions);
 
   const { data: activity, isLoading } = useQuery({
     queryKey: qk.practicalActivity(activityId),

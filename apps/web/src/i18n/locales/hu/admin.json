@@ -280,7 +280,12 @@
       "vat": "ÁFA (20%)",
       "total": "Összesen",
       "sectionBuyer": "Intézmény és vevő",
-      "sectionLines": "Tételek"
+      "sectionLines": "Tételek",
+      "applyDiscount": "{{percent}}% korai megújítási kedvezmény alkalmazása",
+      "discountApplied": "Korai megújítási kedvezmény alkalmazva ({{percent}}%)"
+    },
+    "discount": {
+      "eligibleBanner": "Ez az intézmény licence jogosult a korai megújítási kedvezményre ({{percent}}% kedvezmény) — a lejárat előtt 60+ nappal újít meg. Használd a „Kedvezmény alkalmazása” gombot az egyes tételeknél, hogy megjelenjen a számlán."
     },
     "errors": {
       "pickInstitution": "Válassz intézményt (kar vagy egyetem).",
@@ -489,6 +494,7 @@
       "activate": "Licenc aktiválása",
       "activateError": "A licenc aktiválása nem sikerült.",
       "activateSuccess": "A licenc sikeresen aktiválva.",
+      "earlyRenewalBanner": "Újíts meg most, és spórolj {{percent}}%-ot — a licenced {{date}} napon jár le, ami jogosult a korai megújítási kedvezményre.",
       "idActivationText": "Az aktiválási azonosító egy egyedi azonosító, amelyet a licenc fiókjára vagy intézményére való alkalmazásakor használnak. Szükség esetén ossza meg a támogatással."
     },
     "departments": {
@@ -560,6 +566,23 @@
       "loading": "Elemzések betöltése...",
       "subjectActivityTitle": "Aktivitás tantárgyanként (elmúlt 30 nap)",
       "subjects": "Tantárgyak"
+    },
+    "healthScore": {
+      "activity": "Aktivitás",
+      "activityDetail": "Asszisztensek bejelentkezési gyakorisága + platformhasználat",
+      "attendance": "Jelenlét",
+      "attendanceDetail": "Átlagos jelenléti arány (elmúlt 30 nap)",
+      "bandGreen": "Egészséges",
+      "bandRed": "Veszélyeztetett",
+      "bandYellow": "Figyelmet igényel",
+      "grades": "Jegyek",
+      "gradesDetail": "Átmenési arány az értékelt osztályzási oszlopokban",
+      "licenseUtilization": "Licenc kihasználtság",
+      "licenseUtilizationDetail": "Felhasznált tantárgyak a licencelt helyek korlátjához képest",
+      "loading": "Egészségi pontszám számítása...",
+      "noData": "Még nincs adat",
+      "subtitle": "Egyetlen 0-100 közötti pontszám, amely összefoglalja kar jelenlegi állapotát a jelenlét, jegyek, aktivitás és licenchasználat alapján.",
+      "title": "Intézményi egészségi pontszám"
     }
   },
   "news": {

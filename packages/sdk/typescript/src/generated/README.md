@@ -191,6 +191,7 @@ Class | Method | HTTP request | Description
 *FacultyManagerApi* | [**fmGetAssistants**](docs/FacultyManagerApi.md#fmgetassistants) | **GET** /faculty-manager/assistants | 
 *FacultyManagerApi* | [**fmGetChairs**](docs/FacultyManagerApi.md#fmgetchairs) | **GET** /faculty-manager/departments/{deptId}/chairs | 
 *FacultyManagerApi* | [**fmGetDepartments**](docs/FacultyManagerApi.md#fmgetdepartments) | **GET** /faculty-manager/departments | 
+*FacultyManagerApi* | [**fmGetHealthScore**](docs/FacultyManagerApi.md#fmgethealthscore) | **GET** /faculty-manager/analytics/health-score | 
 *FacultyManagerApi* | [**fmGetPendingStudents**](docs/FacultyManagerApi.md#fmgetpendingstudents) | **GET** /faculty-manager/students/pending | 
 *FacultyManagerApi* | [**fmGetProfile**](docs/FacultyManagerApi.md#fmgetprofile) | **GET** /faculty-manager/me | 
 *FacultyManagerApi* | [**fmGetStudentById**](docs/FacultyManagerApi.md#fmgetstudentbyid) | **GET** /faculty-manager/students/{id} | 
@@ -260,6 +261,7 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeBankTagsList**](docs/KnowledgeApi.md#knowledgebanktagslist) | **GET** /knowledge/banks/{bankId}/tags | 
 *KnowledgeApi* | [**knowledgeBankUpdate**](docs/KnowledgeApi.md#knowledgebankupdate) | **PATCH** /knowledge/banks/{bankId} | 
 *KnowledgeApi* | [**knowledgeBanksBySubject**](docs/KnowledgeApi.md#knowledgebanksbysubject) | **GET** /knowledge/banks/subject/{subjectId} | 
+*KnowledgeApi* | [**knowledgeGradingQueue**](docs/KnowledgeApi.md#knowledgegradingqueue) | **GET** /knowledge/practical/grading-queue | 
 *KnowledgeApi* | [**knowledgeMySubmission**](docs/KnowledgeApi.md#knowledgemysubmission) | **GET** /knowledge/practical/{activityId}/my-submission | 
 *KnowledgeApi* | [**knowledgePracticalAttachmentDelete**](docs/KnowledgeApi.md#knowledgepracticalattachmentdelete) | **DELETE** /knowledge/practical/{activityId}/attachments/{attachmentId} | 
 *KnowledgeApi* | [**knowledgePracticalAttachmentDownload**](docs/KnowledgeApi.md#knowledgepracticalattachmentdownload) | **GET** /knowledge/practical/attachments/{attachmentId}/download | 
@@ -607,6 +609,8 @@ Class | Method | HTTP request | Description
  - [FmGetAnalyticsKpi200ResponseAtRiskStudentsInner](docs/FmGetAnalyticsKpi200ResponseAtRiskStudentsInner.md)
  - [FmGetAnalyticsKpi200ResponseSubjectActivityInner](docs/FmGetAnalyticsKpi200ResponseSubjectActivityInner.md)
  - [FmGetAssistants200ResponseInner](docs/FmGetAssistants200ResponseInner.md)
+ - [FmGetHealthScore200Response](docs/FmGetHealthScore200Response.md)
+ - [FmGetHealthScore200ResponseAttendance](docs/FmGetHealthScore200ResponseAttendance.md)
  - [FmGetProfile200Response](docs/FmGetProfile200Response.md)
  - [FmUnassignAssistantFromChairRequest](docs/FmUnassignAssistantFromChairRequest.md)
  - [FmUpdateAssistantRequest](docs/FmUpdateAssistantRequest.md)
@@ -668,6 +672,7 @@ Class | Method | HTTP request | Description
  - [KnowledgeBankTagsList200ResponseInner](docs/KnowledgeBankTagsList200ResponseInner.md)
  - [KnowledgeBanksBySubject200Response](docs/KnowledgeBanksBySubject200Response.md)
  - [KnowledgeBanksBySubject200ResponseDataInner](docs/KnowledgeBanksBySubject200ResponseDataInner.md)
+ - [KnowledgeGradingQueue200ResponseInner](docs/KnowledgeGradingQueue200ResponseInner.md)
  - [KnowledgeMySubmission200Response](docs/KnowledgeMySubmission200Response.md)
  - [KnowledgePracticalBySubject200ResponseInner](docs/KnowledgePracticalBySubject200ResponseInner.md)
  - [KnowledgePracticalCreate201Response](docs/KnowledgePracticalCreate201Response.md)

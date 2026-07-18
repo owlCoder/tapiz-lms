@@ -38,6 +38,8 @@ import kotlinx.serialization.Contextual
  * @param status 
  * @param isTrial 
  * @param graceUntil 
+ * @param earlyRenewalEligible 
+ * @param earlyRenewalDiscountPercent 
  * @param activationId 
  * @param licenseKey 
  */
@@ -65,6 +67,12 @@ data class LicenseCurrent200Response (
 
     @SerialName(value = "graceUntil")
     val graceUntil: kotlin.String?,
+
+    @SerialName(value = "earlyRenewalEligible")
+    val earlyRenewalEligible: kotlin.Boolean,
+
+    @SerialName(value = "earlyRenewalDiscountPercent")
+    val earlyRenewalDiscountPercent: kotlin.Int?,
 
     @SerialName(value = "activationId")
     val activationId: kotlin.Int? = null,

@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
-import { Icons, Mail, HardDrive, Server, Key, SectionIcons } from "@tapizlabs/ui";
+import { Icons, Mail, HardDrive, Server, Key, ClipboardCheck, SectionIcons } from "@tapizlabs/ui";
 import { LicenseIcon } from "../features/license/components/LicenseIcon";
 
 export function getStudentNav(t: TFunction): NavEntry[] {
@@ -123,6 +123,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
           { label: t("nav.subjects"),  to: "/assistant/subjects",  icon: Icons.book },
           { label: t("nav.materials"), to: "/assistant/materials", icon: Icons.layers, requiredFeature: "materials" },
           { label: t("nav.knowledge"), to: "/assistant/knowledge", icon: Icons.checkSquare, requiredFeature: "quizzes" },
+          { label: t("nav.gradingQueue"), to: "/assistant/grading-queue", icon: createElement(ClipboardCheck, { size: 16 }), requiredFeature: "quizzes" },
           { label: t("nav.syllabus"),  to: "/assistant/syllabus",  icon: Icons.book },
         ],
       },

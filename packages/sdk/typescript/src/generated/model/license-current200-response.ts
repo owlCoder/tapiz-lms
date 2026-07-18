@@ -22,6 +22,8 @@ export interface LicenseCurrent200Response {
     'status': LicenseCurrent200ResponseStatusEnum;
     'isTrial': boolean;
     'graceUntil': string | null;
+    'earlyRenewalEligible': boolean;
+    'earlyRenewalDiscountPercent': number | null;
     'activationId'?: number | null;
     'licenseKey'?: string;
 }
