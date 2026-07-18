@@ -17,7 +17,7 @@ export function FacultyHealthScoreCard() {
     return (
       <div className="space-y-4">
         <Skeleton className="h-24 w-full" />
-        <div className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-4">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
           {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-20 w-full" />)}
         </div>
       </div>
@@ -45,7 +45,7 @@ export function FacultyHealthScoreCard() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-4">
+      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
         {subScores.map(({ label, detailLabel, sub }) => (
           <SubScoreCell key={label} label={label} detailLabel={detailLabel} sub={sub} />
         ))}

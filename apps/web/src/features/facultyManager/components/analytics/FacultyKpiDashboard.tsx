@@ -12,7 +12,7 @@ export function FacultyKpiDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
         <KpiCard label={t("fm.kpiDashboard.activeAssistants")} value={data.totalActiveAssistants} />
         <KpiCard label={t("fm.kpiDashboard.activeStudents")}  value={data.totalActiveStudents}   />
         <KpiCard label={t("fm.kpiDashboard.subjects")}            value={data.subjectActivity.length} />
@@ -24,24 +24,28 @@ export function FacultyKpiDashboard() {
           <div className="mb-2 text-[11px] font-semibold text-txt-3">
             {t("fm.kpiDashboard.subjectActivityTitle")}
           </div>
+          <div className="rounded-lg overflow-hidden border border-border bg-ink-200">
+          <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-border text-txt-3">
-                <th className="py-2 pr-4 text-left text-[11px] font-semibold">{t("fm.kpiDashboard.colSubject")}</th>
-                <th className="py-2 pr-4 text-right text-[11px] font-semibold">{t("fm.kpiDashboard.colQuizzes")}</th>
-                <th className="py-2 text-right text-[11px] font-semibold">{t("fm.kpiDashboard.colPosts")}</th>
+            <thead className="bg-ink-300 border-b border-border">
+              <tr>
+                <th className="py-2 px-3 text-left text-[11px] font-semibold text-txt-4">{t("fm.kpiDashboard.colSubject")}</th>
+                <th className="py-2 px-3 text-right text-[11px] font-semibold text-txt-4">{t("fm.kpiDashboard.colQuizzes")}</th>
+                <th className="py-2 px-3 text-right text-[11px] font-semibold text-txt-4">{t("fm.kpiDashboard.colPosts")}</th>
               </tr>
             </thead>
             <tbody>
               {data.subjectActivity.map((s) => (
-                <tr key={s.subjectId} className="border-b border-border">
-                  <td className="py-2 pr-4 text-txt-1">{s.subjectName}</td>
-                  <td className="py-2 pr-4 text-right text-txt-2">{s.activeQuizCount}</td>
-                  <td className="py-2 text-right text-txt-2">{s.postCount}</td>
+                <tr key={s.subjectId} className="border-b border-border last:border-b-0">
+                  <td className="py-2 px-3 text-xs text-txt-1">{s.subjectName}</td>
+                  <td className="py-2 px-3 text-right text-xs text-txt-2">{s.activeQuizCount}</td>
+                  <td className="py-2 px-3 text-right text-xs text-txt-2">{s.postCount}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          </div>
+          </div>
         </div>
       )}
 
