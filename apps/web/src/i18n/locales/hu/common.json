@@ -55,6 +55,7 @@
     "documents": "Dokumentumok",
     "plans": "Csomagok",
     "billing": "Számlák",
+    "billingUsage": "Használat",
     "storage": "Tárhely",
     "storageQuotas": "Kvóták",
     "storageFileTypes": "Fájltípusok",

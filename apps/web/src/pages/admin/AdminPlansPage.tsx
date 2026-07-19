@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, SidePanel, PageHeader, FormError, Edit, Grid, Check, X } from "@tapizlabs/ui";
+import { Badge, Button, SidePanel, PageHeader, FormError, Edit, Grid, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
@@ -140,14 +140,11 @@ export default function AdminPlansPage() {
                       <td className="px-3 py-3 max-w-xs">
                         <div className="flex flex-wrap gap-1">
                           {plan.features.includes("*") ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-signal-400/15 text-signal-400 border border-signal-400/30">
-                              <Check size={10} />
-                              {t("plans.features.all")}
-                            </span>
+                            <Badge variant="success">
+                              <span className="inline-flex items-center gap-1"><Check size={10} />{t("plans.features.all")}</span>
+                            </Badge>
                           ) : plan.features.map((f) => (
-                            <span key={f} className="px-2 py-0.5 rounded text-[11px] font-semibold bg-ink-400/60 text-txt-2 border border-border">
-                              {t(`plans.features.${f}`, { defaultValue: f })}
-                            </span>
+                            <Badge key={f} variant="muted">{t(`plans.features.${f}`, { defaultValue: f })}</Badge>
                           ))}
                         </div>
                       </td>

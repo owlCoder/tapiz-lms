@@ -2,7 +2,7 @@ import apiClient from "../../client/apiClient";
 import { billingApi } from "../../client/generatedApi";
 import { getTapizSdkConfig } from "../../config/sdkConfig";
 import type {
-  CreateInvoiceDraftPayload, InvoiceActionResult, InvoiceDto, InvoiceListParams,
+  BillingUsageSnapshotDto, CreateInvoiceDraftPayload, InvoiceActionResult, InvoiceDto, InvoiceListParams,
   InvoiceWithLinesDto, MarkInvoicePaidPayload, UpdateInvoiceDraftPayload, VoidInvoicePayload,
 } from "../../contracts/billing/models/invoiceModels";
 
@@ -32,6 +32,8 @@ export const billingService = {
     billingApi.billingVoid(id, payload).then((r) => r.data as unknown as InvoiceActionResult),
   regeneratePdf: (id: number) =>
     billingApi.billingRegeneratePdf(id).then((r) => r.data as unknown as InvoiceDto),
+  getUsage: (boundType: "faculty" | "university", boundId: number) =>
+    billingApi.billingUsage(boundType, boundId).then((r) => r.data as unknown as BillingUsageSnapshotDto),
 
   /** Download sačuvanog PDF-a kroz rest-api (auth-protected). */
   async downloadPdf(id: number, number?: string | null): Promise<void> {

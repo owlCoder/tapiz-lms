@@ -43,6 +43,7 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/admin/plans", routers.adminPlans);
   app.route("/admin/billing", routers.billing);
   app.route("/admin", routers.admin);
+  app.route("/admin", routers.departmentQuota);
   app.route("/faculty-manager", routers.facultyManager);
   app.route("/versions", routers.versionHistory);
   // Canonical public health alias — GET /api/health returns 200 without auth.

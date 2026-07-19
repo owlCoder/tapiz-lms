@@ -40,6 +40,10 @@ import type { AdminInstitutionUpdateUniversityRequest } from '../model';
 // @ts-ignore
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
+import type { DepartmentQuotaGet200Response } from '../model';
+// @ts-ignore
+import type { DepartmentQuotaUpsertRequest } from '../model';
+// @ts-ignore
 import type { DraftDelete200Response } from '../model';
 // @ts-ignore
 import type { InstitutionListChairsByDepartment200ResponseInner } from '../model';
@@ -670,6 +674,85 @@ export const AdminApiAxiosParamCreator = function (configuration?: Configuration
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @param {number} departmentId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        departmentQuotaGet: async (departmentId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'departmentId' is not null or undefined
+            assertParamExists('departmentQuotaGet', 'departmentId', departmentId)
+            const localVarPath = `/admin/departments/{departmentId}/quota`
+                .replace('{departmentId}', encodeURIComponent(String(departmentId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} departmentId 
+         * @param {DepartmentQuotaUpsertRequest} departmentQuotaUpsertRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        departmentQuotaUpsert: async (departmentId: number, departmentQuotaUpsertRequest: DepartmentQuotaUpsertRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'departmentId' is not null or undefined
+            assertParamExists('departmentQuotaUpsert', 'departmentId', departmentId)
+            // verify required parameter 'departmentQuotaUpsertRequest' is not null or undefined
+            assertParamExists('departmentQuotaUpsert', 'departmentQuotaUpsertRequest', departmentQuotaUpsertRequest)
+            const localVarPath = `/admin/departments/{departmentId}/quota`
+                .replace('{departmentId}', encodeURIComponent(String(departmentId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(departmentQuotaUpsertRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -875,6 +958,31 @@ export const AdminApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['AdminApi.adminInstitutionUpdateUniversity']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * 
+         * @param {number} departmentId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async departmentQuotaGet(departmentId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DepartmentQuotaGet200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.departmentQuotaGet(departmentId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminApi.departmentQuotaGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} departmentId 
+         * @param {DepartmentQuotaUpsertRequest} departmentQuotaUpsertRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async departmentQuotaUpsert(departmentId: number, departmentQuotaUpsertRequest: DepartmentQuotaUpsertRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DepartmentQuotaGet200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.departmentQuotaUpsert(departmentId, departmentQuotaUpsertRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminApi.departmentQuotaUpsert']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -1032,6 +1140,25 @@ export const AdminApiFactory = function (configuration?: Configuration, basePath
         adminInstitutionUpdateUniversity(id: number, adminInstitutionUpdateUniversityRequest: AdminInstitutionUpdateUniversityRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListUniversities200ResponseInner> {
             return localVarFp.adminInstitutionUpdateUniversity(id, adminInstitutionUpdateUniversityRequest, options).then((request) => request(axios, basePath));
         },
+        /**
+         * 
+         * @param {number} departmentId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        departmentQuotaGet(departmentId: number, options?: RawAxiosRequestConfig): AxiosPromise<DepartmentQuotaGet200Response> {
+            return localVarFp.departmentQuotaGet(departmentId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} departmentId 
+         * @param {DepartmentQuotaUpsertRequest} departmentQuotaUpsertRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        departmentQuotaUpsert(departmentId: number, departmentQuotaUpsertRequest: DepartmentQuotaUpsertRequest, options?: RawAxiosRequestConfig): AxiosPromise<DepartmentQuotaGet200Response> {
+            return localVarFp.departmentQuotaUpsert(departmentId, departmentQuotaUpsertRequest, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -1170,6 +1297,23 @@ export interface AdminApiInterface {
      * @throws {RequiredError}
      */
     adminInstitutionUpdateUniversity(id: number, adminInstitutionUpdateUniversityRequest: AdminInstitutionUpdateUniversityRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListUniversities200ResponseInner>;
+
+    /**
+     * 
+     * @param {number} departmentId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    departmentQuotaGet(departmentId: number, options?: RawAxiosRequestConfig): AxiosPromise<DepartmentQuotaGet200Response>;
+
+    /**
+     * 
+     * @param {number} departmentId 
+     * @param {DepartmentQuotaUpsertRequest} departmentQuotaUpsertRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    departmentQuotaUpsert(departmentId: number, departmentQuotaUpsertRequest: DepartmentQuotaUpsertRequest, options?: RawAxiosRequestConfig): AxiosPromise<DepartmentQuotaGet200Response>;
 
 }
 
@@ -1339,6 +1483,27 @@ export class AdminApi extends BaseAPI implements AdminApiInterface {
      */
     public adminInstitutionUpdateUniversity(id: number, adminInstitutionUpdateUniversityRequest: AdminInstitutionUpdateUniversityRequest, options?: RawAxiosRequestConfig) {
         return AdminApiFp(this.configuration).adminInstitutionUpdateUniversity(id, adminInstitutionUpdateUniversityRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} departmentId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public departmentQuotaGet(departmentId: number, options?: RawAxiosRequestConfig) {
+        return AdminApiFp(this.configuration).departmentQuotaGet(departmentId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} departmentId 
+     * @param {DepartmentQuotaUpsertRequest} departmentQuotaUpsertRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public departmentQuotaUpsert(departmentId: number, departmentQuotaUpsertRequest: DepartmentQuotaUpsertRequest, options?: RawAxiosRequestConfig) {
+        return AdminApiFp(this.configuration).departmentQuotaUpsert(departmentId, departmentQuotaUpsertRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

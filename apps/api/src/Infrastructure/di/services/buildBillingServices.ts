@@ -7,6 +7,7 @@ import type { SellerSnapshot } from "../../../Domain/models/Invoice";
 import { InvoiceService } from "../../../Application/services/billing/InvoiceService";
 import { InvoicePdfClient } from "../../../Application/services/billing/InvoicePdfClient";
 import { InvoiceMailClient } from "../../../Application/services/billing/InvoiceMailClient";
+import { HttpStorageUsageClient } from "../../storage/HttpStorageUsageClient";
 
 /** Podaci prodavca (jedan pravni subjekt) iz env-a; snapshot-uju se na svaku fakturu. */
 function sellerFromEnv(): SellerSnapshot {
@@ -39,6 +40,10 @@ export function buildBillingServices(
     baseUrl: process.env.MAIL_SERVICE_URL ?? "",
     secret: process.env.MAIL_SERVICE_SECRET ?? "",
   });
+  const storageUsageClient = new HttpStorageUsageClient({
+    baseUrl: process.env.STORAGE_SERVICE_URL ?? "",
+    secret: process.env.STORAGE_SERVICE_SECRET ?? "",
+  });
   const invoiceService = new InvoiceService(
     r.invoiceRepo,
     licenseService,
@@ -46,6 +51,12 @@ export function buildBillingServices(
     mailClient,
     sellerFromEnv(),
     auditService,
+    r.licenseRepo,
+    r.planDefinitionRepo,
+    r.facultyRepo,
+    r.universityRepo,
+    r.studentRepo,
+    storageUsageClient,
   );
   return { invoiceService };
 }

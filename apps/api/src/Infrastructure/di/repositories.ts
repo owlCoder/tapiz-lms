@@ -60,6 +60,7 @@ import { FacultyManagerRepository } from "../repositories/FacultyManagerReposito
 import { UniversityRepository } from "../repositories/institution/UniversityRepository";
 import { FacultyRepository } from "../repositories/institution/FacultyRepository";
 import { DepartmentRepository } from "../repositories/institution/DepartmentRepository";
+import type { DepartmentQuotaRepository } from "../repositories/institution/DepartmentQuotaRepository";
 import { ChairRepository } from "../repositories/institution/ChairRepository";
 import { StudyProgramRepository } from "../repositories/institution/StudyProgramRepository";
 import { TodoRepository } from "../repositories/todo/TodoRepository";
@@ -121,6 +122,7 @@ export interface AppRepositories extends PlanningRepositories {
   universityRepo:         UniversityRepository;
   facultyRepo:            FacultyRepository;
   departmentRepo:         DepartmentRepository;
+  departmentQuotaRepo:    DepartmentQuotaRepository;
   chairRepo:              ChairRepository;
   studyProgramRepo:       StudyProgramRepository;
   todoRepo:               TodoRepository;

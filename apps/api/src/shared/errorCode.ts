@@ -213,6 +213,7 @@ export const MessageCode = {
   INVALID_LICENSE_KEY: "INVALID_LICENSE_KEY",
   ONLY_REVOKED_OR_EXPIRED_LICENSE_CAN_BE_DELETED: "ONLY_REVOKED_OR_EXPIRED_LICENSE_CAN_BE_DELETED",
   LICENSE_HAS_INVOICES: "LICENSE_HAS_INVOICES",
+  DEPARTMENT_QUOTA_EXCEEDS_FACULTY_LIMIT: "DEPARTMENT_QUOTA_EXCEEDS_FACULTY_LIMIT",
 
   // — Billing / invoices ————————————————————————————————————————————————
   INVOICE_NOT_FOUND: "INVOICE_NOT_FOUND",
@@ -225,6 +226,8 @@ export const MessageCode = {
   INVOICE_PDF_NOT_AVAILABLE: "INVOICE_PDF_NOT_AVAILABLE",
   INVOICE_PDF_RENDER_FAILED: "INVOICE_PDF_RENDER_FAILED",
   LICENSE_REQUIRED_FOR_INVOICE: "LICENSE_REQUIRED_FOR_INVOICE",
+  INVOICE_PREFILL_WITH_MANUAL_LINES: "INVOICE_PREFILL_WITH_MANUAL_LINES",
+  INVOICE_ZERO_TOTAL: "INVOICE_ZERO_TOTAL",
 
   // — Posts / dates —————————————————————————————————————————————————————
   EXPIRY_BEFORE_PUBLISH: "EXPIRY_BEFORE_PUBLISH",
@@ -463,6 +466,7 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   INVALID_LICENSE_KEY: 400,
   ONLY_REVOKED_OR_EXPIRED_LICENSE_CAN_BE_DELETED: 400,
   LICENSE_HAS_INVOICES: 409,
+  DEPARTMENT_QUOTA_EXCEEDS_FACULTY_LIMIT: 409,
   // Billing / invoices
   INVOICE_NOT_FOUND: 404,
   INVOICE_NOT_DRAFT: 409,
@@ -474,6 +478,8 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   INVOICE_PDF_NOT_AVAILABLE: 404,
   INVOICE_PDF_RENDER_FAILED: 502,
   LICENSE_REQUIRED_FOR_INVOICE: 400,
+  INVOICE_PREFILL_WITH_MANUAL_LINES: 400,
+  INVOICE_ZERO_TOTAL: 400,
   // Posts / dates
   EXPIRY_BEFORE_PUBLISH: 400,
   INVALID_EXPIRY_DATE: 400,
@@ -703,6 +709,7 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   INVALID_LICENSE_KEY: "Invalid license key format",
   ONLY_REVOKED_OR_EXPIRED_LICENSE_CAN_BE_DELETED: "Only a revoked or expired license can be deleted",
   LICENSE_HAS_INVOICES: "License has related invoices and cannot be deleted",
+  DEPARTMENT_QUOTA_EXCEEDS_FACULTY_LIMIT: "Sum of department quotas would exceed the faculty's own plan/license quota",
   // Billing / invoices
   INVOICE_NOT_FOUND: "Invoice not found",
   INVOICE_NOT_DRAFT: "Only a draft invoice can be edited or issued",
@@ -714,6 +721,8 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   INVOICE_PDF_NOT_AVAILABLE: "Invoice PDF is not available",
   INVOICE_PDF_RENDER_FAILED: "Invoice PDF rendering failed",
   LICENSE_REQUIRED_FOR_INVOICE: "A valid license is required to create an invoice",
+  INVOICE_PREFILL_WITH_MANUAL_LINES: "Cannot combine prefillFromUsage with manually supplied lines",
+  INVOICE_ZERO_TOTAL: "Invoice total must be greater than zero to issue — fill in unit prices first",
   // Posts / dates
   EXPIRY_BEFORE_PUBLISH: "Expiry date must be after the publish date",
   INVALID_EXPIRY_DATE: "Expiry date is not valid",

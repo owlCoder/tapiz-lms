@@ -12,6 +12,7 @@ All URIs are relative to */api*
 | [**billingMarkPaid**](BillingApi.md#billingMarkPaid) | **POST** admin/billing/{id}/mark-paid |  |
 | [**billingRegeneratePdf**](BillingApi.md#billingRegeneratePdf) | **POST** admin/billing/{id}/regenerate-pdf |  |
 | [**billingUpdateDraft**](BillingApi.md#billingUpdateDraft) | **PUT** admin/billing/{id} |  |
+| [**billingUsage**](BillingApi.md#billingUsage) | **GET** admin/billing/usage/{boundType}/{boundId} |  |
 | [**billingVoid**](BillingApi.md#billingVoid) | **POST** admin/billing/{id}/void |  |
 
 
@@ -347,6 +348,48 @@ Configure bearerAuth:
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(BillingApi::class.java)
+val boundType : kotlin.String = boundType_example // kotlin.String | 
+val boundId : kotlin.Int = 56 // kotlin.Int | 
+
+launch(Dispatchers.IO) {
+    val result : BillingUsage200Response = webService.billingUsage(boundType, boundId)
+}
+```
+
+### Parameters
+| **boundType** | **kotlin.String**|  | [enum: faculty, university] |
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **boundId** | **kotlin.Int**|  | |
+
+### Return type
+
+[**BillingUsage200Response**](BillingUsage200Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 

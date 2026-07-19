@@ -60,6 +60,8 @@ import type { KnowledgeBankTagsList200ResponseInner } from '../model';
 // @ts-ignore
 import type { KnowledgeBanksBySubject200Response } from '../model';
 // @ts-ignore
+import type { KnowledgeDuplicateGroups200ResponseInner } from '../model';
+// @ts-ignore
 import type { KnowledgeGradingQueue200ResponseInner } from '../model';
 // @ts-ignore
 import type { KnowledgeMySubmission200Response } from '../model';
@@ -799,6 +801,43 @@ export const KnowledgeApiAxiosParamCreator = function (configuration?: Configura
             if (limit !== undefined) {
                 localVarQueryParameter['limit'] = limit;
             }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} activityId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        knowledgeDuplicateGroups: async (activityId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'activityId' is not null or undefined
+            assertParamExists('knowledgeDuplicateGroups', 'activityId', activityId)
+            const localVarPath = `/knowledge/practical/{activityId}/duplicates`
+                .replace('{activityId}', encodeURIComponent(String(activityId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
             localVarHeaderParameter['Accept'] = 'application/json';
 
@@ -1970,6 +2009,18 @@ export const KnowledgeApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {number} activityId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async knowledgeDuplicateGroups(activityId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<KnowledgeDuplicateGroups200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.knowledgeDuplicateGroups(activityId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.knowledgeDuplicateGroups']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -2444,6 +2495,15 @@ export const KnowledgeApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
+         * @param {number} activityId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        knowledgeDuplicateGroups(activityId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<KnowledgeDuplicateGroups200ResponseInner>> {
+            return localVarFp.knowledgeDuplicateGroups(activityId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -2824,6 +2884,14 @@ export interface KnowledgeApiInterface {
      * @throws {RequiredError}
      */
     knowledgeBanksBySubject(subjectId: number, page?: number, limit?: number, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeBanksBySubject200Response>;
+
+    /**
+     * 
+     * @param {number} activityId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    knowledgeDuplicateGroups(activityId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<KnowledgeDuplicateGroups200ResponseInner>>;
 
     /**
      * 
@@ -3215,6 +3283,16 @@ export class KnowledgeApi extends BaseAPI implements KnowledgeApiInterface {
      */
     public knowledgeBanksBySubject(subjectId: number, page?: number, limit?: number, options?: RawAxiosRequestConfig) {
         return KnowledgeApiFp(this.configuration).knowledgeBanksBySubject(subjectId, page, limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} activityId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public knowledgeDuplicateGroups(activityId: number, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).knowledgeDuplicateGroups(activityId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

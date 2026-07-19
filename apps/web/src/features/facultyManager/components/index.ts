@@ -3,5 +3,5 @@ export { EMPTY_FM_ASSISTANT_CREATE, EMPTY_FM_ASSISTANT_EDIT, FMAssistantSkeleton
 export type { FMDeptOption, FMChairOption, FMAssistantEditForm, FMAssistantRow } from "./assistants";
 export { FMStudentSkeletonRows, FMStudentTableRow, FMPendingStudentTableRow } from "./students";
 export type { FMStudentRow } from "./students";
-export { FMDepartmentsTable, FMChairsTable, FMChairAssistantsPanel } from "./departments";
+export { FMDepartmentsTable, FMChairsTable, FMChairAssistantsPanel, FMDepartmentQuotaPanel } from "./departments";
 export type { FMDepartment, FMChair, FMAssistantRow as FMDepartmentAssistantRow } from "./departments";

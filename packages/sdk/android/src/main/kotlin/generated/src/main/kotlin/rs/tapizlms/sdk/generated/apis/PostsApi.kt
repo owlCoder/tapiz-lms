@@ -10,6 +10,8 @@ import kotlinx.serialization.Serializable
 import rs.tapizlms.sdk.generated.models.AuthRegister400Response
 import rs.tapizlms.sdk.generated.models.PostAttachmentDownload200Response
 import rs.tapizlms.sdk.generated.models.PostListBySubject200Response
+import rs.tapizlms.sdk.generated.models.PostVotePoll200Response
+import rs.tapizlms.sdk.generated.models.PostVotePollRequest
 
 interface PostsApi {
     /**
@@ -47,5 +49,24 @@ interface PostsApi {
      */
     @GET("posts/subject/{subjectId}")
     suspend fun postListBySubject(@Path("subjectId") subjectId: kotlin.Int, @Query("page") page: kotlin.Int? = 1, @Query("limit") limit: kotlin.Int? = 10): Response<PostListBySubject200Response>
+
+    /**
+     * POST posts/{id}/poll/vote
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *  - 404: Error
+     *  - 500: Error
+     *
+     * @param id 
+     * @param postVotePollRequest 
+     * @return [PostVotePoll200Response]
+     */
+    @POST("posts/{id}/poll/vote")
+    suspend fun postVotePoll(@Path("id") id: kotlin.Int, @Body postVotePollRequest: PostVotePollRequest): Response<PostVotePoll200Response>
 
 }

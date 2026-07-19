@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **lockAfter** | **string** |  | [default to undefined]
 **notifyOnPublish** | **boolean** |  | [default to undefined]
 **publishToAllGroups** | **boolean** |  | [default to undefined]
+**poll** | [**PostListBySubject200ResponseDataInnerPoll**](PostListBySubject200ResponseDataInnerPoll.md) |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
 
@@ -38,6 +39,7 @@ const instance: PostGetById200Response = {
     lockAfter,
     notifyOnPublish,
     publishToAllGroups,
+    poll,
     createdAt,
     updatedAt,
 };

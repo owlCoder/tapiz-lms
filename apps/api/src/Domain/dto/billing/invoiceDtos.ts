@@ -30,6 +30,7 @@ export interface CreateInvoiceDraftDto {
   dueDays?: number | null;
   supplyDate?: string | null;
   notes?: string | null;
+  prefillFromUsage?: boolean;
 }
 
 export interface MarkInvoicePaidDto {

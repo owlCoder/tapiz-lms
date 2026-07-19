@@ -2,15 +2,19 @@ import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
 import { errorEnvelopeSchema } from "../envelopes";
 import {
-  createInvoiceDraftSchema, invoiceIdParamSchema, invoiceListQuerySchema,
+  billingUsageParamSchema, createInvoiceDraftSchema, invoiceIdParamSchema, invoiceListQuerySchema,
   markInvoicePaidSchema, voidInvoiceSchema,
 } from "../../schemas/billingSchemas";
 import {
   billingAnalyticsResultSchema, invoiceActionResultSchema, invoiceListResultSchema, invoiceSchema, invoiceWithLinesSchema,
 } from "./billingResponses";
+import { billingUsageSnapshotSchema } from "./billingUsageResponses";
 
 /** All billing routes are `super_admin`-only — mirrors the legacy router's `r.use("*", authorize("super_admin"))`. */
 const billingSecurity = { type: "bearer" as const, roles: ["super_admin" as const] };
+
+/** Read-only usage snapshot: super_admin (any institution) or faculty_manager (own institution only, enforced in the handler). */
+const billingUsageSecurity = { type: "bearer" as const, roles: ["faculty_manager" as const, "super_admin" as const] };
 
 export const billingListContract = defineContract({
   operationId: "billingList",
@@ -67,6 +71,29 @@ export const billingAnalyticsContract = defineContract({
     400: { json: errorEnvelopeSchema },
     401: { json: errorEnvelopeSchema },
     403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/**
+ * Registered before `billingGetContract` — its `path: "/:id"` param uses `z.coerce.number().int().positive()`,
+ * so the literal `"usage"` segment would 400 if the param route matched first (same precedent as `billingAnalyticsContract`).
+ */
+export const billingUsageContract = defineContract({
+  operationId: "billingUsage",
+  tags: ["billing"],
+  method: "get",
+  path: "/usage/:boundType/:boundId",
+  security: billingUsageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { params: billingUsageParamSchema },
+  responses: {
+    200: { json: billingUsageSnapshotSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
     500: { json: errorEnvelopeSchema },
   },
 });
@@ -224,6 +251,7 @@ export const billingContractManifest = defineContractRouter({
     billingListContract,
     billingCreateDraftContract,
     billingAnalyticsContract,
+    billingUsageContract,
     billingGetContract,
     billingUpdateDraftContract,
     billingIssueContract,

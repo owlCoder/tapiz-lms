@@ -36,6 +36,7 @@ export interface BillingCreateDraftRequest {
     'dueDays'?: number | null;
     'supplyDate'?: string | null;
     'notes'?: string | null;
+    'prefillFromUsage'?: boolean;
 }
 
 export const BillingCreateDraftRequestBoundTypeEnum = {

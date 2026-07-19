@@ -1,5 +1,6 @@
 import apiClient from "../../client/apiClient";
-import { adminUserApi } from "../../client/generatedApi";
+import { adminUserApi, departmentsApi } from "../../client/generatedApi";
+import type { DepartmentQuotaDto, UpsertDepartmentQuotaPayload } from "../../contracts/admin/models/departmentQuotaModels";
 
 const INST = "/institutions";
 
@@ -38,6 +39,12 @@ export const adminService = {
     apiClient.patch(`${INST}/admin/chairs/${id}`, data),
   archiveChair: (id: number, isActive: boolean) =>
     apiClient.patch(`${INST}/admin/chairs/${id}/archive`, { isActive }),
+
+  // Department quota allocation (faculty_manager, own faculty, or super_admin) — separate isolated domain, does not touch License/Invoice.
+  getDepartmentQuota: (departmentId: number) =>
+    departmentsApi.departmentQuotaGet(departmentId).then((r) => r.data as unknown as DepartmentQuotaDto),
+  upsertDepartmentQuota: (departmentId: number, payload: UpsertDepartmentQuotaPayload) =>
+    departmentsApi.departmentQuotaUpsert(departmentId, payload).then((r) => r.data as unknown as DepartmentQuotaDto),
 
   // Faculty CRUD (via institutions admin routes) — separate, already-migrated domain.
   createFaculty: (data: object) => apiClient.post(`${INST}/admin/faculties`, data),

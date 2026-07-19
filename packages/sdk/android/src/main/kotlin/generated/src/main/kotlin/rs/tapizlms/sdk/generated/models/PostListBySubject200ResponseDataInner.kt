@@ -24,6 +24,7 @@
 package rs.tapizlms.sdk.generated.models
 
 import rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInnerAttachmentsInner
+import rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInnerPoll
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -45,6 +46,7 @@ import kotlinx.serialization.Contextual
  * @param lockAfter 
  * @param notifyOnPublish 
  * @param publishToAllGroups 
+ * @param poll 
  * @param createdAt 
  * @param updatedAt 
  */
@@ -90,6 +92,9 @@ data class PostListBySubject200ResponseDataInner (
 
     @SerialName(value = "publishToAllGroups")
     val publishToAllGroups: kotlin.Boolean,
+
+    @SerialName(value = "poll")
+    val poll: PostListBySubject200ResponseDataInnerPoll?,
 
     @SerialName(value = "createdAt")
     val createdAt: kotlin.String,

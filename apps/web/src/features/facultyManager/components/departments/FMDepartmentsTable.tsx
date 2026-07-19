@@ -1,4 +1,4 @@
-import { Trash } from "@tapizlabs/ui";
+import { Trash, HardDrive } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { DataTable, type Column } from "@tapizlabs/ui";
 import type { FMDepartment } from "./types";
@@ -13,8 +13,10 @@ interface FMDepartmentsTableProps {
   shortNameColumnLabel: string;
   actionsColumnLabel: string;
   deleteLabel: string;
+  quotaLabel: string;
   onSelectDepartment: (departmentId: number) => void;
   onDeleteDepartment: (department: FMDepartment) => void;
+  onQuotaDepartment: (department: FMDepartment) => void;
 }
 
 export function FMDepartmentsTable({
@@ -25,8 +27,10 @@ export function FMDepartmentsTable({
   nameColumnLabel,
   shortNameColumnLabel,
   deleteLabel,
+  quotaLabel,
   onSelectDepartment,
   onDeleteDepartment,
+  onQuotaDepartment,
 }: FMDepartmentsTableProps) {
   const columns: Column<FMDepartment>[] = [
     {
@@ -57,7 +61,15 @@ export function FMDepartmentsTable({
       emptyState={emptyLabel}
       onRowClick={(dept) => onSelectDepartment(dept.id)}
       rowActions={(dept) => (
-        <div onClick={(e) => e.stopPropagation()}>
+        <div className="flex justify-end gap-2" onClick={(e) => e.stopPropagation()}>
+          <Button
+            variant="secondary"
+            size="xs"
+            icon={<HardDrive size={12} />}
+            onClick={() => onQuotaDepartment(dept)}
+          >
+            {quotaLabel}
+          </Button>
           <Button
             variant="outline-danger"
             size="xs"
@@ -86,7 +98,15 @@ export function FMDepartmentsTable({
                 </p>
               )}
             </div>
-            <div onClick={(e) => e.stopPropagation()}>
+            <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
+              <Button
+                variant="secondary"
+                size="xs"
+                icon={<HardDrive size={12} />}
+                onClick={() => onQuotaDepartment(dept)}
+              >
+                {quotaLabel}
+              </Button>
               <Button
                 variant="outline-danger"
                 size="xs"

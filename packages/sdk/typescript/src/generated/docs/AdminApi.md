@@ -20,6 +20,8 @@ All URIs are relative to */api*
 |[**adminInstitutionUpdateDepartment**](#admininstitutionupdatedepartment) | **PATCH** /institutions/admin/departments/{id} | |
 |[**adminInstitutionUpdateFaculty**](#admininstitutionupdatefaculty) | **PATCH** /institutions/admin/faculties/{id} | |
 |[**adminInstitutionUpdateUniversity**](#admininstitutionupdateuniversity) | **PATCH** /institutions/admin/universities/{id} | |
+|[**departmentQuotaGet**](#departmentquotaget) | **GET** /admin/departments/{departmentId}/quota | |
+|[**departmentQuotaUpsert**](#departmentquotaupsert) | **PUT** /admin/departments/{departmentId}/quota | |
 
 # **adminInstitutionCreateChair**
 > InstitutionListChairsByDepartment200ResponseInner adminInstitutionCreateChair(adminInstitutionCreateChairRequest)
@@ -907,6 +909,121 @@ const { status, data } = await apiInstance.adminInstitutionUpdateUniversity(
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **departmentQuotaGet**
+> DepartmentQuotaGet200Response departmentQuotaGet()
+
+
+### Example
+
+```typescript
+import {
+    AdminApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AdminApi(configuration);
+
+let departmentId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.departmentQuotaGet(
+    departmentId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **departmentId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**DepartmentQuotaGet200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **departmentQuotaUpsert**
+> DepartmentQuotaGet200Response departmentQuotaUpsert(departmentQuotaUpsertRequest)
+
+
+### Example
+
+```typescript
+import {
+    AdminApi,
+    Configuration,
+    DepartmentQuotaUpsertRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AdminApi(configuration);
+
+let departmentId: number; // (default to undefined)
+let departmentQuotaUpsertRequest: DepartmentQuotaUpsertRequest; //
+
+const { status, data } = await apiInstance.departmentQuotaUpsert(
+    departmentId,
+    departmentQuotaUpsertRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **departmentQuotaUpsertRequest** | **DepartmentQuotaUpsertRequest**|  | |
+| **departmentId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**DepartmentQuotaGet200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**409** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -65,6 +65,7 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
           { label: t("nav.licenses"), to: "/super-admin/licenses", icon: LicenseIcon({ size: 16 }) },
           { label: t("nav.plans"),    to: "/super-admin/plans",    icon: Icons.grid },
           { label: t("nav.billing"),  to: "/super-admin/billing",  icon: Icons.receipt },
+          { label: t("nav.billingUsage"), to: "/super-admin/billing/usage", icon: createElement(HardDrive, { size: 16 }) },
         ],
       },
     },

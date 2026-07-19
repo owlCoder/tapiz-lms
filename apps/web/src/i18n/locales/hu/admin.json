@@ -329,6 +329,26 @@
       "paidLicenseFailed": "A számla kifizetve, de a licenc aktiválása sikertelen."
     }
   },
+  "billingUsage": {
+    "title": "Használat",
+    "subtitle": "Aktív hallgatók, tárhelyhasználat és kvóta intézményenként — a használat alapú számlázás alapja.",
+    "info": "Válasszon intézményt a jelenlegi időszak használati adatainak megtekintéséhez. A kari menedzserek csak a saját intézményüket látják.",
+    "form": {
+      "boundType": "Intézmény típusa",
+      "faculty": "Kar",
+      "university": "Egyetem",
+      "pickInstitution": "Válasszon intézményt a használat megtekintéséhez"
+    },
+    "fields": {
+      "activeStudents": "Aktív hallgatók",
+      "storage": "Tárhely",
+      "period": "Időszak"
+    },
+    "empty": "Válasszon fent egy intézményt a használat megtekintéséhez.",
+    "errors": {
+      "generic": "A használati adatok betöltése sikertelen."
+    }
+  },
   "licenses": {
     "title": "Licencek",
     "subtitle": "Digitális licenckulcsok kiadása, küldése és kezelése · {{count}} bejegyzés",
@@ -521,6 +541,20 @@
         "noOptions": "Minden asszisztens már hozzá van rendelve",
         "viewAll": "Személyzet",
         "searchPlaceholder": "Asszisztensek keresése..."
+      },
+      "quota": {
+        "action": "Kvóta",
+        "title": "Tanszéki kvóta",
+        "subtitle": "{{name}} — a kar teljes kvótájából a tanszéknek elkülönített tárhely és licenchely",
+        "maxStorageGb": "Max. tárhely (GB)",
+        "maxStorageGbPlaceholder": "Üres = nincs tanszéki korlát",
+        "maxLicenseSeats": "Max. licenchelyek száma",
+        "maxLicenseSeatsPlaceholder": "Üres = nincs tanszéki korlát",
+        "save": "Mentés",
+        "cancel": "Mégse",
+        "toastSaved": "Tanszéki kvóta mentve",
+        "toastError": "A tanszéki kvóta mentése sikertelen",
+        "errorExceedsFaculty": "A tanszéki kvóták összege meghaladná a kar saját (terv/licenc) kvótáját."
       }
     },
     "studyPrograms": {

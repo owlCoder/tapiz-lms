@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { PostCreateRequestPollOptionsInner } from './post-create-request-poll-options-inner';
 
 export interface PostCreateRequest {
     'title': string;
@@ -23,5 +26,7 @@ export interface PostCreateRequest {
     'lockAfter'?: string | null;
     'notifyOnPublish'?: boolean;
     'publishToAllGroups'?: boolean;
+    'pollOptions'?: Array<PostCreateRequestPollOptionsInner>;
+    'pollClosesAt'?: string | null;
 }
 

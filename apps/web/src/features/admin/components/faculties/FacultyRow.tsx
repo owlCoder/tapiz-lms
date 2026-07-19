@@ -2,6 +2,7 @@ import { useNamespace } from '../../../../i18n/useNamespace';
 import { Edit, Trash, Gear, Image } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { PlanBadge } from "../PlanBadge";
+import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 
 export interface Faculty {
   id: number; name: string; shortName: string;
@@ -21,7 +22,7 @@ export function FacultyRow({ f, onEdit, onLicense, onLogo, onDelete }: Props) {
   const { t } = useNamespace('admin');
 
   const licenseCell = f.licenseActive
-    ? <span className="text-[11px] font-semibold text-signal-400">{t("shared.status.licenseActive")}</span>
+    ? <StatusBadge variant="active" label={t("shared.status.licenseActive")} />
     : <span className="text-txt-4 text-xs">—</span>;
 
   const actions = (

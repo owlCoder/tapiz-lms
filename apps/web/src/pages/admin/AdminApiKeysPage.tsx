@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Ban, Button, ConfirmDialog, Copy, Eye, EyeOff, Key, PageHeader, Plus, SidePanel, X } from "@tapizlabs/ui";
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
+import { StatusBadge } from "../../shared/components/ui/feedback/StatusBadge";
 import { useApiKeys, type ApiKey, type ApiKeyScope, type CreateApiKeyPayload } from "../../features/integrations";
 import { useAuth } from "../../features/auth";
 import { PlanGate } from "../../features/plan";
@@ -153,11 +154,7 @@ Authorization: Bearer &lt;api_key&gt;
                     <td className="px-3 py-3 text-xs text-txt-3">{k.scopes.join(", ")}</td>
                     <td className="px-3 py-3 text-xs text-txt-3">{formatDate(k.lastUsedAt)}</td>
                     <td className="px-3 py-3 text-xs">
-                      {k.revokedAt ? (
-                        <span className="text-warn">{t("apiKeys.status.revoked")}</span>
-                      ) : (
-                        <span className="text-signal-500">{t("apiKeys.status.active")}</span>
-                      )}
+                      <StatusBadge variant={k.revokedAt ? "danger" : "active"} label={t(k.revokedAt ? "apiKeys.status.revoked" : "apiKeys.status.active")} />
                     </td>
                     <td className="px-3 py-3">
                       {!k.revokedAt && (

@@ -1,6 +1,7 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { Edit, Ban, RefreshCw } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
+import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 
 export interface Department { id: number; name: string; shortName: string | null; isActive?: boolean; }
 
@@ -26,7 +27,7 @@ export function DepartmentCard({ d, isSelected, onSelect, onEdit, onArchive }: P
           <div className="text-sm font-semibold text-txt-1 truncate">{d.name}</div>
           {d.shortName && <div className="text-[11px] text-txt-4 mt-0.5">{d.shortName}</div>}
           {!d.isActive && (
-            <span className="inline-block mt-1 text-[11px] font-semibold text-warn">{t("shared.status.archived")}</span>
+            <span className="inline-block mt-1"><StatusBadge variant="warning" label={t("shared.status.archived")} /></span>
           )}
         </div>
         <div className="flex gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>

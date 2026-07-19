@@ -18,6 +18,7 @@ export interface IStudentBaseRepository {
   save(student: Partial<Student>): Promise<Result<Student>>;
   update(student: Student): Promise<Result<Student>>;
   count(): Promise<Result<number>>;
+  countActiveByFaculty(facultyId: number): Promise<Result<number>>;
   setActive(id: number, isActive: boolean): Promise<Result<void>>;
   setApproved(id: number, isApproved: boolean): Promise<Result<void>>;
   deleteStudent(id: number): Promise<Result<void>>;

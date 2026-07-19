@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **dueDays** | **number** |  | [optional] [default to undefined]
 **supplyDate** | **string** |  | [optional] [default to undefined]
 **notes** | **string** |  | [optional] [default to undefined]
+**prefillFromUsage** | **boolean** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -48,6 +49,7 @@ const instance: BillingCreateDraftRequest = {
     dueDays,
     supplyDate,
     notes,
+    prefillFromUsage,
 };
 ```
 

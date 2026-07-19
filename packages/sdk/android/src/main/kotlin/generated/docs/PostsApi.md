@@ -6,6 +6,7 @@ All URIs are relative to */api*
 | ------------- | ------------- | ------------- |
 | [**postAttachmentDownload**](PostsApi.md#postAttachmentDownload) | **GET** posts/attachments/{attachmentId}/download |  |
 | [**postListBySubject**](PostsApi.md#postListBySubject) | **GET** posts/subject/{subjectId} |  |
+| [**postVotePoll**](PostsApi.md#postVotePoll) | **POST** posts/{id}/poll/vote |  |
 
 
 
@@ -90,5 +91,47 @@ Configure bearerAuth:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(PostsApi::class.java)
+val id : kotlin.Int = 56 // kotlin.Int | 
+val postVotePollRequest : PostVotePollRequest =  // PostVotePollRequest | 
+
+launch(Dispatchers.IO) {
+    val result : PostVotePoll200Response = webService.postVotePoll(id, postVotePollRequest)
+}
+```
+
+### Parameters
+| **id** | **kotlin.Int**|  | |
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **postVotePollRequest** | [**PostVotePollRequest**](PostVotePollRequest.md)|  | |
+
+### Return type
+
+[**PostVotePoll200Response**](PostVotePoll200Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

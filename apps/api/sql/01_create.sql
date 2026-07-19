@@ -982,3 +982,24 @@ CREATE TABLE IF NOT EXISTS poll_votes (
   PRIMARY KEY (post_id, student_id)
 );
 ALTER TABLE submission_files ADD COLUMN IF NOT EXISTS "contentHash" VARCHAR(64);
+
+-- ── department_quota_allocations ───────────────────────────────
+CREATE TABLE IF NOT EXISTS department_quota_allocations (
+  id                 SERIAL      PRIMARY KEY,
+  department_id      INTEGER     NOT NULL REFERENCES departments(id),
+  max_storage_bytes  BIGINT,
+  max_license_seats  INTEGER,
+  created_by         INTEGER     NOT NULL,
+  created_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at         TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- ── billing.invoices: widen invoices_number_when_issued to allow void without a number ──
+-- The `invoices`/`billing` schema itself predates this file (created outside this squash),
+-- so this constraint isn't defined above — only the fix is recorded here (applied to dev+prod
+-- 2026-07-19). Voiding a draft (status draft → void) never assigns a number — a draft never had
+-- a real document — but the original constraint only exempted status='draft', so `markVoid`
+-- crashed with a CHECK violation on any draft void. Now void is exempt too.
+ALTER TABLE billing.invoices DROP CONSTRAINT IF EXISTS invoices_number_when_issued;
+ALTER TABLE billing.invoices ADD CONSTRAINT invoices_number_when_issued
+  CHECK ((number IS NOT NULL) OR (status IN ('draft', 'void')));

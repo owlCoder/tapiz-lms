@@ -329,6 +329,26 @@
       "paidLicenseFailed": "Facture payée, mais l'activation de la licence a échoué."
     }
   },
+  "billingUsage": {
+    "title": "Utilisation",
+    "subtitle": "Étudiants actifs, utilisation du stockage et quota par institution — la base de la facturation à l'usage.",
+    "info": "Choisissez une institution pour voir son utilisation pour la période en cours. Les gestionnaires de faculté ne voient que leur propre institution.",
+    "form": {
+      "boundType": "Type d'institution",
+      "faculty": "Faculté",
+      "university": "Université",
+      "pickInstitution": "Choisissez une institution pour voir l'utilisation"
+    },
+    "fields": {
+      "activeStudents": "Étudiants actifs",
+      "storage": "Stockage",
+      "period": "Période"
+    },
+    "empty": "Sélectionnez une institution ci-dessus pour voir son utilisation.",
+    "errors": {
+      "generic": "Échec du chargement de l'utilisation."
+    }
+  },
   "licenses": {
     "title": "Licences",
     "subtitle": "Émettre, envoyer et gérer les clés de licence numériques · {{count}} enregistrement(s)",
@@ -521,6 +541,20 @@
         "noOptions": "Tous les assistants sont déjà assignés",
         "viewAll": "Personnel",
         "searchPlaceholder": "Rechercher des assistants..."
+      },
+      "quota": {
+        "action": "Quota",
+        "title": "Quota du département",
+        "subtitle": "{{name}} — stockage et sièges de licence réservés sur le quota global de la faculté",
+        "maxStorageGb": "Stockage max (Go)",
+        "maxStorageGbPlaceholder": "Vide = pas de limite spécifique au département",
+        "maxLicenseSeats": "Sièges de licence max",
+        "maxLicenseSeatsPlaceholder": "Vide = pas de limite spécifique au département",
+        "save": "Enregistrer",
+        "cancel": "Annuler",
+        "toastSaved": "Quota du département enregistré",
+        "toastError": "Échec de l'enregistrement du quota du département",
+        "errorExceedsFaculty": "La somme des quotas des départements dépasserait le quota propre de la faculté (plan/licence)."
       }
     },
     "studyPrograms": {

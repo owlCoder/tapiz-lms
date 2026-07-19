@@ -69,6 +69,8 @@ Class | Method | HTTP request | Description
 *AdminApi* | [**adminInstitutionUpdateDepartment**](docs/AdminApi.md#admininstitutionupdatedepartment) | **PATCH** /institutions/admin/departments/{id} | 
 *AdminApi* | [**adminInstitutionUpdateFaculty**](docs/AdminApi.md#admininstitutionupdatefaculty) | **PATCH** /institutions/admin/faculties/{id} | 
 *AdminApi* | [**adminInstitutionUpdateUniversity**](docs/AdminApi.md#admininstitutionupdateuniversity) | **PATCH** /institutions/admin/universities/{id} | 
+*AdminApi* | [**departmentQuotaGet**](docs/AdminApi.md#departmentquotaget) | **GET** /admin/departments/{departmentId}/quota | 
+*AdminApi* | [**departmentQuotaUpsert**](docs/AdminApi.md#departmentquotaupsert) | **PUT** /admin/departments/{departmentId}/quota | 
 *AdminUserApi* | [**adminUserActivateAssistant**](docs/AdminUserApi.md#adminuseractivateassistant) | **PATCH** /admin/assistants/{id}/activate | 
 *AdminUserApi* | [**adminUserActivateManager**](docs/AdminUserApi.md#adminuseractivatemanager) | **PATCH** /admin/faculty-managers/{id}/activate | 
 *AdminUserApi* | [**adminUserActivateStudent**](docs/AdminUserApi.md#adminuseractivatestudent) | **PATCH** /admin/students/{id}/activate | 
@@ -140,7 +142,10 @@ Class | Method | HTTP request | Description
 *BillingApi* | [**billingPdf**](docs/BillingApi.md#billingpdf) | **GET** /admin/billing/{id}/pdf | 
 *BillingApi* | [**billingRegeneratePdf**](docs/BillingApi.md#billingregeneratepdf) | **POST** /admin/billing/{id}/regenerate-pdf | 
 *BillingApi* | [**billingUpdateDraft**](docs/BillingApi.md#billingupdatedraft) | **PUT** /admin/billing/{id} | 
+*BillingApi* | [**billingUsage**](docs/BillingApi.md#billingusage) | **GET** /admin/billing/usage/{boundType}/{boundId} | 
 *BillingApi* | [**billingVoid**](docs/BillingApi.md#billingvoid) | **POST** /admin/billing/{id}/void | 
+*DepartmentsApi* | [**departmentQuotaGet**](docs/DepartmentsApi.md#departmentquotaget) | **GET** /admin/departments/{departmentId}/quota | 
+*DepartmentsApi* | [**departmentQuotaUpsert**](docs/DepartmentsApi.md#departmentquotaupsert) | **PUT** /admin/departments/{departmentId}/quota | 
 *DocumentsApi* | [**documentAcquireLease**](docs/DocumentsApi.md#documentacquirelease) | **POST** /documents/{id}/lease | 
 *DocumentsApi* | [**documentCreate**](docs/DocumentsApi.md#documentcreate) | **POST** /documents | 
 *DocumentsApi* | [**documentDelete**](docs/DocumentsApi.md#documentdelete) | **DELETE** /documents/{id} | 
@@ -262,6 +267,7 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeBankTagsList**](docs/KnowledgeApi.md#knowledgebanktagslist) | **GET** /knowledge/banks/{bankId}/tags | 
 *KnowledgeApi* | [**knowledgeBankUpdate**](docs/KnowledgeApi.md#knowledgebankupdate) | **PATCH** /knowledge/banks/{bankId} | 
 *KnowledgeApi* | [**knowledgeBanksBySubject**](docs/KnowledgeApi.md#knowledgebanksbysubject) | **GET** /knowledge/banks/subject/{subjectId} | 
+*KnowledgeApi* | [**knowledgeDuplicateGroups**](docs/KnowledgeApi.md#knowledgeduplicategroups) | **GET** /knowledge/practical/{activityId}/duplicates | 
 *KnowledgeApi* | [**knowledgeGradingQueue**](docs/KnowledgeApi.md#knowledgegradingqueue) | **GET** /knowledge/practical/grading-queue | 
 *KnowledgeApi* | [**knowledgeMySubmission**](docs/KnowledgeApi.md#knowledgemysubmission) | **GET** /knowledge/practical/{activityId}/my-submission | 
 *KnowledgeApi* | [**knowledgePracticalAttachmentDelete**](docs/KnowledgeApi.md#knowledgepracticalattachmentdelete) | **DELETE** /knowledge/practical/{activityId}/attachments/{attachmentId} | 
@@ -366,6 +372,7 @@ Class | Method | HTTP request | Description
 *PostsApi* | [**postSchedule**](docs/PostsApi.md#postschedule) | **PATCH** /posts/{id}/schedule | 
 *PostsApi* | [**postUpdate**](docs/PostsApi.md#postupdate) | **PATCH** /posts/{id} | 
 *PostsApi* | [**postUploadAttachment**](docs/PostsApi.md#postuploadattachment) | **POST** /posts/{id}/attachments | 
+*PostsApi* | [**postVotePoll**](docs/PostsApi.md#postvotepoll) | **POST** /posts/{id}/poll/vote | 
 *ReportsApi* | [**reportMonthly**](docs/ReportsApi.md#reportmonthly) | **GET** /reports/monthly | 
 *ReportsApi* | [**reportWeekly**](docs/ReportsApi.md#reportweekly) | **GET** /reports/weekly | 
 *ScoresheetApi* | [**bulkGradeImportCommit**](docs/ScoresheetApi.md#bulkgradeimportcommit) | **POST** /score-sheets/bulk-grade-import/commit | 
@@ -561,6 +568,7 @@ Class | Method | HTTP request | Description
  - [BillingList200ResponseInner](docs/BillingList200ResponseInner.md)
  - [BillingList200ResponseInnerSellerSnapshot](docs/BillingList200ResponseInnerSellerSnapshot.md)
  - [BillingMarkPaidRequest](docs/BillingMarkPaidRequest.md)
+ - [BillingUsage200Response](docs/BillingUsage200Response.md)
  - [BillingVoidRequest](docs/BillingVoidRequest.md)
  - [BulkGradeImportCommit200Response](docs/BulkGradeImportCommit200Response.md)
  - [BulkGradeImportCommit200ResponseErrorsInner](docs/BulkGradeImportCommit200ResponseErrorsInner.md)
@@ -568,6 +576,8 @@ Class | Method | HTTP request | Description
  - [BulkGradeImportCommitRequestRowsInner](docs/BulkGradeImportCommitRequestRowsInner.md)
  - [BulkGradeImportPreview200Response](docs/BulkGradeImportPreview200Response.md)
  - [BulkGradeImportPreview200ResponseRowsInner](docs/BulkGradeImportPreview200ResponseRowsInner.md)
+ - [DepartmentQuotaGet200Response](docs/DepartmentQuotaGet200Response.md)
+ - [DepartmentQuotaUpsertRequest](docs/DepartmentQuotaUpsertRequest.md)
  - [DocumentAcquireLease200Response](docs/DocumentAcquireLease200Response.md)
  - [DocumentAcquireLeaseRequest](docs/DocumentAcquireLeaseRequest.md)
  - [DocumentCreate201Response](docs/DocumentCreate201Response.md)
@@ -680,6 +690,8 @@ Class | Method | HTTP request | Description
  - [KnowledgeBankTagsList200ResponseInner](docs/KnowledgeBankTagsList200ResponseInner.md)
  - [KnowledgeBanksBySubject200Response](docs/KnowledgeBanksBySubject200Response.md)
  - [KnowledgeBanksBySubject200ResponseDataInner](docs/KnowledgeBanksBySubject200ResponseDataInner.md)
+ - [KnowledgeDuplicateGroups200ResponseInner](docs/KnowledgeDuplicateGroups200ResponseInner.md)
+ - [KnowledgeDuplicateGroups200ResponseInnerFilesInner](docs/KnowledgeDuplicateGroups200ResponseInnerFilesInner.md)
  - [KnowledgeGradingQueue200ResponseInner](docs/KnowledgeGradingQueue200ResponseInner.md)
  - [KnowledgeMySubmission200Response](docs/KnowledgeMySubmission200Response.md)
  - [KnowledgePracticalBySubject200ResponseInner](docs/KnowledgePracticalBySubject200ResponseInner.md)
@@ -779,12 +791,17 @@ Class | Method | HTTP request | Description
  - [PostAttachmentDownload200Response](docs/PostAttachmentDownload200Response.md)
  - [PostCreate201Response](docs/PostCreate201Response.md)
  - [PostCreateRequest](docs/PostCreateRequest.md)
+ - [PostCreateRequestPollOptionsInner](docs/PostCreateRequestPollOptionsInner.md)
  - [PostGetById200Response](docs/PostGetById200Response.md)
  - [PostListBySubject200Response](docs/PostListBySubject200Response.md)
  - [PostListBySubject200ResponseDataInner](docs/PostListBySubject200ResponseDataInner.md)
  - [PostListBySubject200ResponseDataInnerAttachmentsInner](docs/PostListBySubject200ResponseDataInnerAttachmentsInner.md)
+ - [PostListBySubject200ResponseDataInnerPoll](docs/PostListBySubject200ResponseDataInnerPoll.md)
+ - [PostListBySubject200ResponseDataInnerPollOptionsInner](docs/PostListBySubject200ResponseDataInnerPollOptionsInner.md)
  - [PostScheduleRequest](docs/PostScheduleRequest.md)
  - [PostUpdateRequest](docs/PostUpdateRequest.md)
+ - [PostVotePoll200Response](docs/PostVotePoll200Response.md)
+ - [PostVotePollRequest](docs/PostVotePollRequest.md)
  - [PublicMaterialGet200Response](docs/PublicMaterialGet200Response.md)
  - [PublicMaterialGet200ResponseAttachmentsInner](docs/PublicMaterialGet200ResponseAttachmentsInner.md)
  - [ReportMonthly200Response](docs/ReportMonthly200Response.md)

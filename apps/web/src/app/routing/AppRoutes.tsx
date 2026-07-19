@@ -16,6 +16,7 @@ import {
   AdminApiKeysPage,
   AdminPlansPage,
   AdminBillingPage,
+  AdminBillingUsagePage,
   AdminAuditPage,
   AdminStorageQuotasPage,
   AdminStorageFileTypesPage,
@@ -196,6 +197,7 @@ export function AppRoutes() {
         <Route path="api-keys" element={<AdminApiKeysPage />} />
         <Route path="plans" element={<AdminPlansPage />} />
         <Route path="billing" element={<AdminBillingPage />} />
+        <Route path="billing/usage" element={<AdminBillingUsagePage />} />
         <Route path="storage/quotas" element={<AdminStorageQuotasPage />} />
         <Route path="storage/file-types" element={<AdminStorageFileTypesPage />} />
         <Route path="storage/statistics" element={<AdminStorageStatisticsPage />} />

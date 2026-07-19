@@ -23,6 +23,7 @@ export * from './api/attendance-api';
 export * from './api/audit-api';
 export * from './api/auth-api';
 export * from './api/billing-api';
+export * from './api/departments-api';
 export * from './api/documents-api';
 export * from './api/drafts-api';
 export * from './api/exams-api';

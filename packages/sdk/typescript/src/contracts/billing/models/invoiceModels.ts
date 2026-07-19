@@ -91,10 +91,12 @@ export interface CreateInvoiceDraftPayload {
   buyerVatId?: string | null;
   buyerRegistrationNo?: string | null;
   buyerEmail?: string | null;
-  lines: CreateInvoiceLinePayload[];
+  // Required unless `prefillFromUsage` is true.
+  lines?: CreateInvoiceLinePayload[];
   dueDays?: number | null;
   supplyDate?: string | null;
   notes?: string | null;
+  prefillFromUsage?: boolean;
 }
 
 /** Izmena nacrta — isti payload kao kreiranje (samo za status 'draft'). */
@@ -116,4 +118,14 @@ export interface InvoiceListParams {
   boundId?: number;
   year?: number;
   search?: string;
+}
+
+export interface BillingUsageSnapshotDto {
+  boundType: InvoiceBoundType;
+  boundId: number;
+  activeStudentCount: number;
+  storageBytesUsed: number;
+  storageBytesQuota: number | null;
+  periodStart: string;
+  periodEnd: string;
 }

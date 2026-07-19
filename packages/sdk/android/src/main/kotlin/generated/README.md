@@ -113,6 +113,7 @@ All URIs are relative to */api*
 | *BillingApi* | [**billingMarkPaid**](docs/BillingApi.md#billingmarkpaid) | **POST** admin/billing/{id}/mark-paid |  |
 | *BillingApi* | [**billingRegeneratePdf**](docs/BillingApi.md#billingregeneratepdf) | **POST** admin/billing/{id}/regenerate-pdf |  |
 | *BillingApi* | [**billingUpdateDraft**](docs/BillingApi.md#billingupdatedraft) | **PUT** admin/billing/{id} |  |
+| *BillingApi* | [**billingUsage**](docs/BillingApi.md#billingusage) | **GET** admin/billing/usage/{boundType}/{boundId} |  |
 | *BillingApi* | [**billingVoid**](docs/BillingApi.md#billingvoid) | **POST** admin/billing/{id}/void |  |
 | *DocumentsApi* | [**documentDelete**](docs/DocumentsApi.md#documentdelete) | **DELETE** documents/{id} |  |
 | *DocumentsApi* | [**documentFolderDelete**](docs/DocumentsApi.md#documentfolderdelete) | **DELETE** document-folders/{id} |  |
@@ -185,6 +186,7 @@ All URIs are relative to */api*
 | *PlanAdminApi* | [**planAdminUpdate**](docs/PlanAdminApi.md#planadminupdate) | **PUT** admin/plans/{id} |  |
 | *PostsApi* | [**postAttachmentDownload**](docs/PostsApi.md#postattachmentdownload) | **GET** posts/attachments/{attachmentId}/download |  |
 | *PostsApi* | [**postListBySubject**](docs/PostsApi.md#postlistbysubject) | **GET** posts/subject/{subjectId} |  |
+| *PostsApi* | [**postVotePoll**](docs/PostsApi.md#postvotepoll) | **POST** posts/{id}/poll/vote |  |
 | *ReportsApi* | [**reportMonthly**](docs/ReportsApi.md#reportmonthly) | **GET** reports/monthly |  |
 | *ReportsApi* | [**reportWeekly**](docs/ReportsApi.md#reportweekly) | **GET** reports/weekly |  |
 | *ScoresheetApi* | [**scoreSheetGet**](docs/ScoresheetApi.md#scoresheetget) | **GET** score-sheets/{id} |  |
@@ -302,6 +304,7 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.BillingList200ResponseInner](docs/BillingList200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.BillingList200ResponseInnerSellerSnapshot](docs/BillingList200ResponseInnerSellerSnapshot.md)
  - [rs.tapizlms.sdk.generated.models.BillingMarkPaidRequest](docs/BillingMarkPaidRequest.md)
+ - [rs.tapizlms.sdk.generated.models.BillingUsage200Response](docs/BillingUsage200Response.md)
  - [rs.tapizlms.sdk.generated.models.BillingVoidRequest](docs/BillingVoidRequest.md)
  - [rs.tapizlms.sdk.generated.models.DocumentFolderUpdate200Response](docs/DocumentFolderUpdate200Response.md)
  - [rs.tapizlms.sdk.generated.models.DocumentFolderUpdateRequest](docs/DocumentFolderUpdateRequest.md)
@@ -360,6 +363,10 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.PostListBySubject200Response](docs/PostListBySubject200Response.md)
  - [rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInner](docs/PostListBySubject200ResponseDataInner.md)
  - [rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInnerAttachmentsInner](docs/PostListBySubject200ResponseDataInnerAttachmentsInner.md)
+ - [rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInnerPoll](docs/PostListBySubject200ResponseDataInnerPoll.md)
+ - [rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInnerPollOptionsInner](docs/PostListBySubject200ResponseDataInnerPollOptionsInner.md)
+ - [rs.tapizlms.sdk.generated.models.PostVotePoll200Response](docs/PostVotePoll200Response.md)
+ - [rs.tapizlms.sdk.generated.models.PostVotePollRequest](docs/PostVotePollRequest.md)
  - [rs.tapizlms.sdk.generated.models.ReportMonthly200Response](docs/ReportMonthly200Response.md)
  - [rs.tapizlms.sdk.generated.models.ReportWeekly200Response](docs/ReportWeekly200Response.md)
  - [rs.tapizlms.sdk.generated.models.ReportWeekly200ResponseReportsInner](docs/ReportWeekly200ResponseReportsInner.md)

@@ -21,6 +21,7 @@ export * from "./knowledge/models/QuestionBank";
 export * from "./knowledge/models/Quiz";
 export * from "./license/models/licenseModels";
 export * from "./billing/models/invoiceModels";
+export * from "./admin/models/departmentQuotaModels";
 export * from "./materials/models/MaterialAttachmentDto";
 export * from "./materials/models/MaterialDetailDto";
 export * from "./materials/models/MaterialSummaryDto";

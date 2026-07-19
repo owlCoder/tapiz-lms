@@ -183,6 +183,16 @@ export class StudentBaseRepository implements IStudentBaseRepository {
     }
   }
 
+  async countActiveByFaculty(facultyId: number): Promise<Result<number>> {
+    try {
+      const [{ total }] = await this.db.select({ total: count() }).from(students)
+        .where(and(eq(students.facultyId, facultyId), eq(students.isActive, true), eq(students.isApproved, true)));
+      return Ok(Number(total));
+    } catch {
+      return Err("Greška pri brojanju studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async setActive(id: number, isActive: boolean): Promise<Result<void>> {
     try {
       await this.db.update(students).set({ isActive }).where(eq(students.id, id));

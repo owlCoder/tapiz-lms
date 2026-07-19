@@ -1,15 +1,17 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Button } from "@tapizlabs/ui";
-import { SidePanel } from "@tapizlabs/ui";
-import { Grid, Plus, Check, X } from "@tapizlabs/ui";
+import { SidePanel, useToast } from "@tapizlabs/ui";
+import { Grid, Plus, Check, X, Icons } from "@tapizlabs/ui";
 import { InfoBanner, Field, adminInputClass as iS } from "../../features/admin";
 import {
   FMChairAssistantsPanel,
   FMChairsTable,
   FMDepartmentsTable,
+  FMDepartmentQuotaPanel,
   facultyManagerService,
   type FMChair,
   type FMDepartment,
@@ -25,8 +27,10 @@ export default function FMDepartmentsPage() {
   const { t } = useTranslation("admin");
   const { t: tc } = useTranslation("common");
   const queryClient = useQueryClient();
+  const { showToast } = useToast();
 
   const actions = useFMDepartmentsPageActions({ queryClient });
+  const [quotaTarget, setQuotaTarget] = useState<FMDepartment | null>(null);
 
   const { data: departments = [], isLoading: loadingDepartments } = useQuery<FMDepartment[]>({
     queryKey: ["fm", "departments"],
@@ -83,8 +87,10 @@ export default function FMDepartmentsPage() {
               shortNameColumnLabel={t("fm.departments.columns.short")}
               actionsColumnLabel={t("fm.departments.columns.actions")}
               deleteLabel={t("fm.departments.confirm.deleteLabel")}
+              quotaLabel={t("fm.departments.quota.action")}
               onSelectDepartment={actions.handleSelectDepartment}
               onDeleteDepartment={(department) => actions.setDeleteTarget({ type: "dept", item: department })}
+              onQuotaDepartment={setQuotaTarget}
             />
           </section>
 
@@ -129,40 +135,6 @@ export default function FMDepartmentsPage() {
             />
           </section>
         </div>
-
-        {actions.selectedChair && actions.selectedDept && (
-          <FMChairAssistantsPanel
-            selectedChairId={actions.selectedChair}
-            selectedChairName={selectedChairObj?.shortName ?? selectedChairObj?.name ?? ""}
-            title={t("fm.departments.chairAssistants.title").toUpperCase()}
-            searchPlaceholder={t("fm.departments.chairAssistants.searchPlaceholder")}
-            emptyLabel={t("fm.departments.chairAssistants.empty")}
-            unassignLabel={t("fm.departments.chairAssistants.unassign")}
-            assistants={allAssistants}
-            searchInput={actions.searchInput}
-            searchOpen={actions.searchOpen}
-            unassigning={actions.unassignMutation.isPending}
-            onSearchInputChange={actions.setSearchInput}
-            onSearchOpenChange={actions.setSearchOpen}
-            onClearSearch={() => {
-              actions.setSearchInput("");
-              actions.setSearchOpen(false);
-            }}
-            onAssignAssistant={(assistantId) =>
-              actions.assignMutation.mutate({
-                chairId: actions.selectedChair!,
-                assistantId,
-                departmentId: actions.selectedDept!,
-              })
-            }
-            onUnassignAssistant={(assistantId) =>
-              actions.unassignMutation.mutate({
-                chairId: actions.selectedChair!,
-                assistantId,
-              })
-            }
-          />
-        )}
       </div>
 
       <SidePanel
@@ -235,6 +207,54 @@ export default function FMDepartmentsPage() {
         onConfirm={actions.handleDelete}
         onCancel={() => actions.setDeleteTarget(null)}
       />
+
+      <FMDepartmentQuotaPanel
+        departmentId={quotaTarget?.id ?? null}
+        departmentName={quotaTarget?.shortName ?? quotaTarget?.name ?? ""}
+        onClose={() => setQuotaTarget(null)}
+        onSaved={() => { setQuotaTarget(null); showToast(t("fm.departments.quota.toastSaved"), true); }}
+      />
+
+      <SidePanel
+        isOpen={actions.selectedChair != null && actions.selectedDept != null}
+        onClose={() => actions.setSelectedChair(null)}
+        title={t("fm.departments.chairAssistants.title")}
+        subtitle={selectedChairObj?.shortName ?? selectedChairObj?.name ?? ""}
+        icon={Icons.users}
+        closeLabel={tc("common.close")}
+      >
+        {actions.selectedChair && actions.selectedDept && (
+          <FMChairAssistantsPanel
+            selectedChairId={actions.selectedChair}
+            searchPlaceholder={t("fm.departments.chairAssistants.searchPlaceholder")}
+            emptyLabel={t("fm.departments.chairAssistants.empty")}
+            unassignLabel={t("fm.departments.chairAssistants.unassign")}
+            assistants={allAssistants}
+            searchInput={actions.searchInput}
+            searchOpen={actions.searchOpen}
+            unassigning={actions.unassignMutation.isPending}
+            onSearchInputChange={actions.setSearchInput}
+            onSearchOpenChange={actions.setSearchOpen}
+            onClearSearch={() => {
+              actions.setSearchInput("");
+              actions.setSearchOpen(false);
+            }}
+            onAssignAssistant={(assistantId) =>
+              actions.assignMutation.mutate({
+                chairId: actions.selectedChair!,
+                assistantId,
+                departmentId: actions.selectedDept!,
+              })
+            }
+            onUnassignAssistant={(assistantId) =>
+              actions.unassignMutation.mutate({
+                chairId: actions.selectedChair!,
+                assistantId,
+              })
+            }
+          />
+        )}
+      </SidePanel>
     </>
   );
 }

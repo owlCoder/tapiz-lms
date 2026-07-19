@@ -16,6 +16,7 @@ import type { ITwoFactorService }        from "../../Domain/services/auth/twofa/
 import type { IFacultyAnalyticsService } from "../../Domain/services/analytics/IFacultyAnalyticsService";
 import type { IDraftService }            from "../../Domain/services/draft/IDraftService";
 import type { IFacultyManagerService }   from "../../Domain/services/facultyManager/IFacultyManagerService";
+import type { DepartmentQuotaService } from "../../Application/services/admin/DepartmentQuotaService";
 import type { IFormService }             from "../../Domain/services/form/IFormService";
 import type { IFormStudentService }      from "../../Domain/services/form/IFormStudentService";
 import type { IInstitutionService }      from "../../Domain/services/institution/IInstitutionService";
@@ -101,6 +102,7 @@ export interface AppServices extends PlanningServices, ApiKeyServices {
   institutionService:      IInstitutionService;
   adminService:            IAdminService;
   fmService:               IFacultyManagerService;
+  departmentQuotaService:  DepartmentQuotaService;
   newsService:             INewsService;
   auditService:            IAuditService;
   draftService:            IDraftService;

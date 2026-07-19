@@ -55,6 +55,7 @@
     "documents": "Documents",
     "plans": "Plans",
     "billing": "Invoices",
+    "billingUsage": "Usage",
     "storage": "Storage",
     "storageQuotas": "Quotas",
     "storageFileTypes": "File Types",

@@ -2,6 +2,7 @@ import { ReportBaseService } from "../../../Application/services/report/ReportBa
 import { MaintenanceService } from "../../../Application/services/maintenance/MaintenanceService";
 import { InstitutionService } from "../../../Application/services/institution/InstitutionService";
 import { AdminService } from "../../../Application/services/admin/AdminService";
+import { DepartmentQuotaService } from "../../../Application/services/admin/DepartmentQuotaService";
 import { FacultyManagerService } from "../../../Application/services/facultyManager/FacultyManagerService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { AppRepositories } from "../repositories";
@@ -12,7 +13,7 @@ export function buildAdminServices(
   logger: ILogger,
 ): Pick<
   AppServices,
-  "reportService" | "maintenanceService" | "institutionService" | "adminService" | "fmService"
+  "reportService" | "maintenanceService" | "institutionService" | "adminService" | "fmService" | "departmentQuotaService"
 > {
   const reportService = new ReportBaseService(r.subjectAssistantRepo, r.attendanceQueryRepo, logger);
   const maintenanceService = new MaintenanceService();
@@ -27,6 +28,7 @@ export function buildAdminServices(
     r.facultyRepo,
     r.studyProgramRepo,
   );
+  const departmentQuotaService = new DepartmentQuotaService(r.departmentQuotaRepo, r.departmentRepo, r.licenseRepo, r.planDefinitionRepo);
 
-  return { reportService, maintenanceService, institutionService, adminService, fmService };
+  return { reportService, maintenanceService, institutionService, adminService, fmService, departmentQuotaService };
 }

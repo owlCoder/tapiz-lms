@@ -87,6 +87,7 @@ docs/BillingGet200ResponseLinesInner.md
 docs/BillingList200ResponseInner.md
 docs/BillingList200ResponseInnerSellerSnapshot.md
 docs/BillingMarkPaidRequest.md
+docs/BillingUsage200Response.md
 docs/BillingVoidRequest.md
 docs/DocumentFolderUpdate200Response.md
 docs/DocumentFolderUpdateRequest.md
@@ -156,6 +157,10 @@ docs/PostAttachmentDownload200Response.md
 docs/PostListBySubject200Response.md
 docs/PostListBySubject200ResponseDataInner.md
 docs/PostListBySubject200ResponseDataInnerAttachmentsInner.md
+docs/PostListBySubject200ResponseDataInnerPoll.md
+docs/PostListBySubject200ResponseDataInnerPollOptionsInner.md
+docs/PostVotePoll200Response.md
+docs/PostVotePollRequest.md
 docs/PostsApi.md
 docs/ReportMonthly200Response.md
 docs/ReportWeekly200Response.md
@@ -331,6 +336,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/BillingGet200ResponseLinesInner
 src/main/kotlin/rs/tapizlms/sdk/generated/models/BillingList200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/BillingList200ResponseInnerSellerSnapshot.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/BillingMarkPaidRequest.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/BillingUsage200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/BillingVoidRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/DocumentFolderUpdate200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/DocumentFolderUpdateRequest.kt
@@ -389,6 +395,10 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/PostAttachmentDownload200Respon
 src/main/kotlin/rs/tapizlms/sdk/generated/models/PostListBySubject200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/PostListBySubject200ResponseDataInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/PostListBySubject200ResponseDataInnerAttachmentsInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/PostListBySubject200ResponseDataInnerPoll.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/PostListBySubject200ResponseDataInnerPollOptionsInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/PostVotePoll200Response.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/PostVotePollRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ReportMonthly200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ReportWeekly200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ReportWeekly200ResponseReportsInner.kt
@@ -532,6 +542,7 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/BillingGet200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/BillingList200ResponseInnerSellerSnapshotTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/BillingList200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/BillingMarkPaidRequestTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/BillingUsage200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/BillingVoidRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/DocumentFolderUpdate200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/DocumentFolderUpdateRequestTest.kt
@@ -588,8 +599,12 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200ResponseLimitsVal
 src/test/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/PostAttachmentDownload200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/PostListBySubject200ResponseDataInnerAttachmentsInnerTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/PostListBySubject200ResponseDataInnerPollOptionsInnerTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/PostListBySubject200ResponseDataInnerPollTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/PostListBySubject200ResponseDataInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/PostListBySubject200ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/PostVotePoll200ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/PostVotePollRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ReportMonthly200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ReportWeekly200ResponseReportsInnerLowestSessionsInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ReportWeekly200ResponseReportsInnerSessionAttendanceInnerTest.kt

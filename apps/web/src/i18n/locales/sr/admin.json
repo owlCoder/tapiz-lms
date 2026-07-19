@@ -329,6 +329,26 @@
       "paidLicenseFailed": "Faktura plaćena, ali aktivacija licence nije uspela."
     }
   },
+  "billingUsage": {
+    "title": "Potrošnja",
+    "subtitle": "Aktivni studenti, iskorišćen prostor za skladištenje i kvota po instituciji — osnova za obračun potrošnje.",
+    "info": "Izaberite instituciju da vidite trenutnu potrošnju za period. Menadžeri fakulteta vide samo svoju instituciju.",
+    "form": {
+      "boundType": "Tip institucije",
+      "faculty": "Fakultet",
+      "university": "Univerzitet",
+      "pickInstitution": "Izaberite instituciju da vidite potrošnju"
+    },
+    "fields": {
+      "activeStudents": "Aktivni studenti",
+      "storage": "Skladište",
+      "period": "Period"
+    },
+    "empty": "Izaberite instituciju iznad da vidite njenu potrošnju.",
+    "errors": {
+      "generic": "Učitavanje potrošnje nije uspelo."
+    }
+  },
   "licenses": {
     "title": "Licence",
     "subtitle": "Izdavanje, slanje i upravljanje digitalnim licencnim ključevima · {{count}} zapisa",
@@ -521,6 +541,20 @@
         "noOptions": "Svi asistenti su već dodeljeni",
         "viewAll": "Osoblje",
         "searchPlaceholder": "Pretraži asistente..."
+      },
+      "quota": {
+        "action": "Kvota",
+        "title": "Kvota departmana",
+        "subtitle": "{{name}} — prostor za skladištenje i broj licenci izdvojeni iz ukupne kvote fakulteta",
+        "maxStorageGb": "Maks. prostor (GB)",
+        "maxStorageGbPlaceholder": "Prazno = nema posebnog limita za departman",
+        "maxLicenseSeats": "Maks. broj licenci",
+        "maxLicenseSeatsPlaceholder": "Prazno = nema posebnog limita za departman",
+        "save": "Sačuvaj",
+        "cancel": "Otkaži",
+        "toastSaved": "Kvota departmana sačuvana",
+        "toastError": "Čuvanje kvote departmana nije uspelo",
+        "errorExceedsFaculty": "Zbir kvota departmana bi prevazišao sopstvenu kvotu fakulteta (plan/licenca)."
       }
     },
     "studyPrograms": {

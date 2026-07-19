@@ -36,6 +36,8 @@ import type { BillingList200ResponseInner } from '../model';
 // @ts-ignore
 import type { BillingMarkPaidRequest } from '../model';
 // @ts-ignore
+import type { BillingUsage200Response } from '../model';
+// @ts-ignore
 import type { BillingVoidRequest } from '../model';
 /**
  * BillingApi - axios parameter creator
@@ -415,6 +417,47 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
+         * @param {BillingUsageBoundTypeEnum} boundType 
+         * @param {number} boundId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        billingUsage: async (boundType: BillingUsageBoundTypeEnum, boundId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'boundType' is not null or undefined
+            assertParamExists('billingUsage', 'boundType', boundType)
+            // verify required parameter 'boundId' is not null or undefined
+            assertParamExists('billingUsage', 'boundId', boundId)
+            const localVarPath = `/admin/billing/usage/{boundType}/{boundId}`
+                .replace('{boundType}', encodeURIComponent(String(boundType)))
+                .replace('{boundId}', encodeURIComponent(String(boundId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {BillingVoidRequest} billingVoidRequest 
          * @param {*} [options] Override http request option.
@@ -581,6 +624,19 @@ export const BillingApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {BillingUsageBoundTypeEnum} boundType 
+         * @param {number} boundId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async billingUsage(boundType: BillingUsageBoundTypeEnum, boundId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BillingUsage200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.billingUsage(boundType, boundId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BillingApi.billingUsage']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {BillingVoidRequest} billingVoidRequest 
          * @param {*} [options] Override http request option.
@@ -691,6 +747,16 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
+         * @param {BillingUsageBoundTypeEnum} boundType 
+         * @param {number} boundId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        billingUsage(boundType: BillingUsageBoundTypeEnum, boundId: number, options?: RawAxiosRequestConfig): AxiosPromise<BillingUsage200Response> {
+            return localVarFp.billingUsage(boundType, boundId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {BillingVoidRequest} billingVoidRequest 
          * @param {*} [options] Override http request option.
@@ -784,6 +850,15 @@ export interface BillingApiInterface {
      * @throws {RequiredError}
      */
     billingUpdateDraft(id: number, billingCreateDraftRequest: BillingCreateDraftRequest, options?: RawAxiosRequestConfig): AxiosPromise<BillingCreateDraft201Response>;
+
+    /**
+     * 
+     * @param {BillingUsageBoundTypeEnum} boundType 
+     * @param {number} boundId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    billingUsage(boundType: BillingUsageBoundTypeEnum, boundId: number, options?: RawAxiosRequestConfig): AxiosPromise<BillingUsage200Response>;
 
     /**
      * 
@@ -899,6 +974,17 @@ export class BillingApi extends BaseAPI implements BillingApiInterface {
 
     /**
      * 
+     * @param {BillingUsageBoundTypeEnum} boundType 
+     * @param {number} boundId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public billingUsage(boundType: BillingUsageBoundTypeEnum, boundId: number, options?: RawAxiosRequestConfig) {
+        return BillingApiFp(this.configuration).billingUsage(boundType, boundId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {number} id 
      * @param {BillingVoidRequest} billingVoidRequest 
      * @param {*} [options] Override http request option.
@@ -921,3 +1007,8 @@ export const BillingListBoundTypeEnum = {
     university: 'university',
 } as const;
 export type BillingListBoundTypeEnum = typeof BillingListBoundTypeEnum[keyof typeof BillingListBoundTypeEnum];
+export const BillingUsageBoundTypeEnum = {
+    faculty: 'faculty',
+    university: 'university',
+} as const;
+export type BillingUsageBoundTypeEnum = typeof BillingUsageBoundTypeEnum[keyof typeof BillingUsageBoundTypeEnum];

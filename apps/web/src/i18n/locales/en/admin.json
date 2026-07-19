@@ -329,6 +329,26 @@
       "paidLicenseFailed": "Invoice paid, but license activation failed."
     }
   },
+  "billingUsage": {
+    "title": "Usage",
+    "subtitle": "Active students, storage usage and quota per institution — the basis for usage-based billing.",
+    "info": "Pick an institution to see its current-period usage snapshot. Faculty managers only see their own institution.",
+    "form": {
+      "boundType": "Institution type",
+      "faculty": "Faculty",
+      "university": "University",
+      "pickInstitution": "Pick an institution to view usage"
+    },
+    "fields": {
+      "activeStudents": "Active students",
+      "storage": "Storage",
+      "period": "Period"
+    },
+    "empty": "Select an institution above to see its usage.",
+    "errors": {
+      "generic": "Failed to load usage."
+    }
+  },
   "licenses": {
     "title": "Licenses",
     "subtitle": "Issue, deliver and manage digital license keys · {{count}} record(s)",
@@ -521,6 +541,20 @@
         "noOptions": "All assistants are already assigned",
         "viewAll": "Staff",
         "searchPlaceholder": "Search assistants..."
+      },
+      "quota": {
+        "action": "Quota",
+        "title": "Department quota",
+        "subtitle": "{{name}} — storage and license seats carved out of the faculty's overall quota",
+        "maxStorageGb": "Max storage (GB)",
+        "maxStorageGbPlaceholder": "Empty = no department limit",
+        "maxLicenseSeats": "Max license seats",
+        "maxLicenseSeatsPlaceholder": "Empty = no department limit",
+        "save": "Save",
+        "cancel": "Cancel",
+        "toastSaved": "Department quota saved",
+        "toastError": "Failed to save department quota",
+        "errorExceedsFaculty": "Sum of department quotas would exceed the faculty's own plan/license quota."
       }
     },
     "studyPrograms": {

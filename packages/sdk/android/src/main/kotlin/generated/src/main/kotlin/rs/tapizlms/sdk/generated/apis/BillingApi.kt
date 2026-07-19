@@ -14,6 +14,7 @@ import rs.tapizlms.sdk.generated.models.BillingCreateDraftRequest
 import rs.tapizlms.sdk.generated.models.BillingGet200Response
 import rs.tapizlms.sdk.generated.models.BillingList200ResponseInner
 import rs.tapizlms.sdk.generated.models.BillingMarkPaidRequest
+import rs.tapizlms.sdk.generated.models.BillingUsage200Response
 import rs.tapizlms.sdk.generated.models.BillingVoidRequest
 
 interface BillingApi {
@@ -190,6 +191,35 @@ interface BillingApi {
      */
     @PUT("admin/billing/{id}")
     suspend fun billingUpdateDraft(@Path("id") id: kotlin.Int, @Body billingCreateDraftRequest: BillingCreateDraftRequest): Response<BillingCreateDraft201Response>
+
+
+    /**
+    * enum for parameter boundType
+    */
+    @Serializable
+    enum class BoundTypeBillingUsage(val value: kotlin.String) {
+        @SerialName(value = "faculty") faculty("faculty"),
+        @SerialName(value = "university") university("university")
+    }
+
+    /**
+     * GET admin/billing/usage/{boundType}/{boundId}
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *  - 404: Error
+     *  - 500: Error
+     *
+     * @param boundType 
+     * @param boundId 
+     * @return [BillingUsage200Response]
+     */
+    @GET("admin/billing/usage/{boundType}/{boundId}")
+    suspend fun billingUsage(@Path("boundType") boundType: kotlin.String, @Path("boundId") boundId: kotlin.Int): Response<BillingUsage200Response>
 
     /**
      * POST admin/billing/{id}/void

@@ -28,6 +28,7 @@ import { createStorageQuotaAlertRouter } from "../../Presentation/routes/storage
 import { createKnowledgeRouter }      from "../../Presentation/routes/knowledge/knowledgeRoutes";
 import { createInstitutionRouter }    from "../../Presentation/routes/institution/institutionRoutes";
 import { createAdminRouter }          from "../../Presentation/routes/admin/adminRoutes";
+import { createDepartmentQuotaRouter } from "../../Presentation/routes/admin/departmentQuotaRoutes";
 import { createFacultyManagerRouter } from "../../Presentation/routes/faculty-manager/facultyManagerRoutes";
 import { createOAuthRouter }          from "../../Presentation/routes/oauth/oauthRoutes";
 import { createTodoRouter }           from "../../Presentation/routes/todo/todoRoutes";
@@ -80,6 +81,7 @@ export interface AppRouters {
   knowledge:      Hono;
   institution:    Hono;
   admin:          Hono;
+  departmentQuota: Hono;
   facultyManager: Hono;
   oauth:          Hono;
   todos:          Hono;
@@ -140,6 +142,7 @@ export function buildContainer(db: Db): AppContainer {
     knowledge:      createKnowledgeRouter(services.quizService, services.bankService, services.practicalService, services.submissionService, services.questionTagService),
     institution:    createInstitutionRouter(services.institutionService, repos.studyProgramRepo, services.auditService),
     admin:          createAdminRouter(services.adminService, services.institutionService, services.auditService),
+    departmentQuota: createDepartmentQuotaRouter(services.departmentQuotaService, repos.departmentRepo),
     facultyManager: createFacultyManagerRouter(services.fmService, services.auditService, services.facultyAnalyticsService),
     oauth:          createOAuthRouter(repos.oauthProfileRepo, repos.oauthGrantRepo),
     todos:          createTodoRouter(services.todoService),

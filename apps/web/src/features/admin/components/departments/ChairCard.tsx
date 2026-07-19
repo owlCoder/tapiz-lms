@@ -1,6 +1,7 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { Edit, Ban, RefreshCw } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
+import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 
 export interface Chair { id: number; name: string; shortName: string | null; isActive?: boolean; }
 
@@ -19,7 +20,7 @@ export function ChairCard({ ch, onEdit, onArchive }: Props) {
           <div className="text-sm font-semibold text-txt-1 truncate">{ch.name}</div>
           {ch.shortName && <div className="text-[11px] text-txt-4 mt-0.5">{ch.shortName}</div>}
           {!ch.isActive && (
-            <span className="inline-block mt-1 text-[11px] font-semibold text-warn">{t("shared.status.archived")}</span>
+            <span className="inline-block mt-1"><StatusBadge variant="warning" label={t("shared.status.archived")} /></span>
           )}
         </div>
         <div className="flex gap-1 shrink-0">

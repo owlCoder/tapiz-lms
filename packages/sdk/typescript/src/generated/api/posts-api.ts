@@ -41,6 +41,10 @@ import type { PostListBySubject200ResponseDataInnerAttachmentsInner } from '../m
 import type { PostScheduleRequest } from '../model';
 // @ts-ignore
 import type { PostUpdateRequest } from '../model';
+// @ts-ignore
+import type { PostVotePoll200Response } from '../model';
+// @ts-ignore
+import type { PostVotePollRequest } from '../model';
 /**
  * PostsApi - axios parameter creator
  */
@@ -408,6 +412,48 @@ export const PostsApiAxiosParamCreator = function (configuration?: Configuration
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @param {number} id 
+         * @param {PostVotePollRequest} postVotePollRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postVotePoll: async (id: number, postVotePollRequest: PostVotePollRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('postVotePoll', 'id', id)
+            // verify required parameter 'postVotePollRequest' is not null or undefined
+            assertParamExists('postVotePoll', 'postVotePollRequest', postVotePollRequest)
+            const localVarPath = `/posts/{id}/poll/vote`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(postVotePollRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -531,6 +577,19 @@ export const PostsApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['PostsApi.postUploadAttachment']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * 
+         * @param {number} id 
+         * @param {PostVotePollRequest} postVotePollRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postVotePoll(id: number, postVotePollRequest: PostVotePollRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PostVotePoll200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postVotePoll(id, postVotePollRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PostsApi.postVotePoll']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -627,6 +686,16 @@ export const PostsApiFactory = function (configuration?: Configuration, basePath
         postUploadAttachment(id: number, options?: RawAxiosRequestConfig): AxiosPromise<PostListBySubject200ResponseDataInnerAttachmentsInner> {
             return localVarFp.postUploadAttachment(id, options).then((request) => request(axios, basePath));
         },
+        /**
+         * 
+         * @param {number} id 
+         * @param {PostVotePollRequest} postVotePollRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postVotePoll(id: number, postVotePollRequest: PostVotePollRequest, options?: RawAxiosRequestConfig): AxiosPromise<PostVotePoll200Response> {
+            return localVarFp.postVotePoll(id, postVotePollRequest, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -711,6 +780,15 @@ export interface PostsApiInterface {
      * @throws {RequiredError}
      */
     postUploadAttachment(id: number, options?: RawAxiosRequestConfig): AxiosPromise<PostListBySubject200ResponseDataInnerAttachmentsInner>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {PostVotePollRequest} postVotePollRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    postVotePoll(id: number, postVotePollRequest: PostVotePollRequest, options?: RawAxiosRequestConfig): AxiosPromise<PostVotePoll200Response>;
 
 }
 
@@ -812,6 +890,17 @@ export class PostsApi extends BaseAPI implements PostsApiInterface {
      */
     public postUploadAttachment(id: number, options?: RawAxiosRequestConfig) {
         return PostsApiFp(this.configuration).postUploadAttachment(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {PostVotePollRequest} postVotePollRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public postVotePoll(id: number, postVotePollRequest: PostVotePollRequest, options?: RawAxiosRequestConfig) {
+        return PostsApiFp(this.configuration).postVotePoll(id, postVotePollRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

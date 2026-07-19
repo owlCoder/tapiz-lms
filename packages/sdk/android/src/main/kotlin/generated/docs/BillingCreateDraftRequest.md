@@ -22,6 +22,7 @@
 | **dueDays** | **kotlin.Int** |  |  [optional] |
 | **supplyDate** | [**java.time.LocalDate**](java.time.LocalDate.md) |  |  [optional] |
 | **notes** | **kotlin.String** |  |  [optional] |
+| **prefillFromUsage** | **kotlin.Boolean** |  |  [optional] |
 
 
 <a id="BoundType"></a>

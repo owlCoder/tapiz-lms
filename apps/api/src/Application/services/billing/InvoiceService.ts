@@ -1,9 +1,16 @@
 import type { IInvoiceService } from "../../../Domain/services/billing/IInvoiceService";
 import type { IInvoiceRepository, CreateInvoiceData } from "../../../Domain/repositories/billing/IInvoiceRepository";
 import type { ILicenseService } from "../../../Domain/services/license/ILicenseService";
+import type { ILicenseRepository } from "../../../Domain/repositories/license/ILicenseRepository";
+import type { IPlanDefinitionRepository } from "../../../Domain/repositories/plan/IPlanDefinitionRepository";
+import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
+import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
+import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
+import type { HttpStorageUsageClient } from "../../../Infrastructure/storage/HttpStorageUsageClient";
 import type { DownloadResult } from "../../../Domain/ports/IFileStorageProvider";
 import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
 import type { Invoice, InvoiceWithLines, SellerSnapshot } from "../../../Domain/models/Invoice";
+import type { LicenseBoundType } from "../../../Domain/models/License";
 import type {
   CreateInvoiceDraftDto,
   InvoiceActionResultDto,
@@ -13,8 +20,11 @@ import type {
 } from "../../../Domain/dto/billing/invoiceDtos";
 import type { IssueLicenseDto } from "../../../Domain/dto/license/licenseDtos";
 import type { BillingAnalyticsDto } from "../../../Domain/dto/billing/billingAnalyticsDtos";
+import type { BillingUsageSnapshotDto } from "../../../Domain/dto/billing/billingUsageDtos";
 import { Ok, ErrCode, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Err } from "../../../shared/result";
 import {
   computeInvoiceTotals, computeLineSubtotalMinor, lineVatMinor, totalsAreConsistent, negateTotals,
 } from "../../../shared/money";
@@ -23,6 +33,7 @@ import { buildIpsQrString } from "../../../shared/ipsQr";
 import { InvoicePdfClient, type InvoiceDocType } from "./InvoicePdfClient";
 import { InvoiceMailClient } from "./InvoiceMailClient";
 import { BillingAuditLogger } from "./BillingAuditLogger";
+import { bestLicense, resolveStorageQuotaBytes } from "../license/licenseShared";
 
 const DEFAULT_VAT_BPS = 2000; // 20%
 const DEFAULT_DUE_DAYS = 15;
@@ -42,7 +53,13 @@ export class InvoiceService implements IInvoiceService {
     private readonly pdfClient: InvoicePdfClient,
     private readonly mailClient: InvoiceMailClient,
     private readonly seller: SellerSnapshot,
-    auditService?: IAuditService,
+    auditService: IAuditService | undefined,
+    private readonly licenseRepo: ILicenseRepository,
+    private readonly planDefinitionRepo: IPlanDefinitionRepository,
+    private readonly facultyRepo: IFacultyRepository,
+    private readonly universityRepo: IUniversityRepository,
+    private readonly studentRepo: IStudentBaseRepository,
+    private readonly storageUsageClient: HttpStorageUsageClient,
   ) {
     this.audit = new BillingAuditLogger(auditService);
   }
@@ -65,10 +82,30 @@ export class InvoiceService implements IInvoiceService {
     return Ok(found.value);
   }
 
+  /** Usage-derived line items for `prefillFromUsage` — unit prices are left at 0 for the admin to fill in before issuing. */
+  private async usageLines(boundType: CreateInvoiceDraftDto["boundType"], boundId: number): Promise<Result<CreateInvoiceDraftDto["lines"]>> {
+    const snapshot = await this.getUsageSnapshot(boundType, boundId);
+    if (!snapshot.ok) return snapshot as unknown as Result<CreateInvoiceDraftDto["lines"]>;
+    const storageGb = Math.round((snapshot.value.storageBytesUsed / 1e9) * 100) / 100;
+    return Ok([
+      { description: "Storage usage (GB)", quantity: Math.max(1, Math.ceil(storageGb)), unitPriceMinor: 0 },
+      { description: "Active students", quantity: Math.max(1, snapshot.value.activeStudentCount), unitPriceMinor: 0 },
+    ]);
+  }
+
   /** Mapiraj DTO nacrta u repo podatke + izračunaj sve iznose (deljeno create/update). */
-  private buildDraftData(input: CreateInvoiceDraftDto, actorId: number): CreateInvoiceData {
+  private async buildDraftData(input: CreateInvoiceDraftDto, actorId: number): Promise<Result<CreateInvoiceData>> {
     const vatRateBps = DEFAULT_VAT_BPS;
-    const computedLines = input.lines.map((l) => {
+    let lines = input.lines;
+    if (input.prefillFromUsage) {
+      // Manual lines + prefillFromUsage together is caller confusion, not a silent override —
+      // surface it instead of discarding whatever the caller sent.
+      if (input.lines.length) return ErrCode(MessageCode.INVOICE_PREFILL_WITH_MANUAL_LINES);
+      const prefilled = await this.usageLines(input.boundType, input.boundId);
+      if (!prefilled.ok) return prefilled as unknown as Result<CreateInvoiceData>;
+      lines = prefilled.value;
+    }
+    const computedLines = lines.map((l) => {
       const lineSubtotalMinor = computeLineSubtotalMinor({ quantity: l.quantity, unitPriceMinor: l.unitPriceMinor });
       const lvat = lineVatMinor(lineSubtotalMinor, l.vatRateBps ?? vatRateBps);
       return {
@@ -81,7 +118,7 @@ export class InvoiceService implements IInvoiceService {
     });
     const totals = computeInvoiceTotals(computedLines.map((l) => l.lineSubtotalMinor), vatRateBps);
 
-    return {
+    return Ok({
       licenseId: input.licenseId ?? null,
       boundType: input.boundType,
       boundId: input.boundId,
@@ -106,31 +143,33 @@ export class InvoiceService implements IInvoiceService {
       notes: input.notes ?? null,
       issuedBy: actorId,
       lines: computedLines,
-    };
+    });
   }
 
   async createDraft(input: CreateInvoiceDraftDto, actorId: number): Promise<Result<InvoiceActionResultDto>> {
-    if (!input.lines.length) return ErrCode(MessageCode.INVOICE_NO_LINES);
+    if (!input.prefillFromUsage && !input.lines.length) return ErrCode(MessageCode.INVOICE_NO_LINES);
 
     // Faktura bira instituciju + plan; licenca NE mora postojati — nastaje pri plaćanju.
     // (Ako je licenseId prosleđen, to je obnova postojeće licence.)
-    const data = this.buildDraftData(input, actorId);
-    const created = await this.invoiceRepo.createDraft(data);
+    const data = await this.buildDraftData(input, actorId);
+    if (!data.ok) return data;
+    const created = await this.invoiceRepo.createDraft(data.value);
     if (!created.ok) return created;
     await this.audit.log(actorId, "invoice_created", created.value);
     return Ok({ invoice: created.value, message: "Nacrt fakture je kreiran" });
   }
 
   async updateDraft(id: number, input: CreateInvoiceDraftDto, actorId: number): Promise<Result<InvoiceActionResultDto>> {
-    if (!input.lines.length) return ErrCode(MessageCode.INVOICE_NO_LINES);
+    if (!input.prefillFromUsage && !input.lines.length) return ErrCode(MessageCode.INVOICE_NO_LINES);
     const found = await this.invoiceRepo.findById(id);
     if (!found.ok) return found;
     if (!found.value) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
     // Samo nacrt je promenljiv; izdata faktura je pravni dokument.
     if (found.value.status !== "draft") return ErrCode(MessageCode.INVOICE_NOT_DRAFT);
 
-    const data = this.buildDraftData(input, actorId);
-    const updated = await this.invoiceRepo.updateDraft(id, data);
+    const data = await this.buildDraftData(input, actorId);
+    if (!data.ok) return data;
+    const updated = await this.invoiceRepo.updateDraft(id, data.value);
     if (!updated.ok) return updated;
     await this.audit.log(actorId, "invoice_updated", updated.value);
     return Ok({ invoice: updated.value, message: "Nacrt fakture je izmenjen" });
@@ -151,6 +190,11 @@ export class InvoiceService implements IInvoiceService {
     // Gate 2: novac mora biti konzistentan.
     if (!totalsAreConsistent({ subtotalMinor: draft.subtotalMinor, vatMinor: draft.vatMinor, totalMinor: draft.totalMinor })) {
       return ErrCode(MessageCode.INVOICE_TOTALS_MISMATCH);
+    }
+    // Gate 3: totalMinor=0 je skoro uvek zaboravljena cena posle prefillFromUsage (placeholder 0),
+    // ne stvarna namera da se izda faktura bez naplate — blokiraj izdavanje dok se cene ne popune.
+    if (draft.totalMinor <= 0) {
+      return ErrCode(MessageCode.INVOICE_ZERO_TOTAL);
     }
 
     const now = new Date();
@@ -423,6 +467,59 @@ export class InvoiceService implements IInvoiceService {
         currency: inv.currency,
         paidAt: inv.paidAt ? new Date(inv.paidAt).toISOString() : "",
       })),
+    });
+  }
+
+  /** Faculty ids under a binding: the faculty itself, or every faculty of a university (best-effort sum, not a hard cross-tenant JOIN). */
+  private async facultyIdsForBinding(boundType: LicenseBoundType, boundId: number): Promise<Result<number[]>> {
+    if (boundType === "faculty") return Ok([boundId]);
+    const faculties = await this.facultyRepo.findByUniversity(boundId);
+    if (!faculties.ok) return faculties;
+    return Ok(faculties.value.map((f) => f.id));
+  }
+
+  async getUsageSnapshot(boundType: LicenseBoundType, boundId: number): Promise<Result<BillingUsageSnapshotDto>> {
+    const binding = boundType === "faculty" ? await this.facultyRepo.findById(boundId) : await this.universityRepo.findById(boundId);
+    if (!binding.ok) return binding as Result<BillingUsageSnapshotDto>;
+    if (!binding.value) return Err(boundType === "faculty" ? "Fakultet nije pronađen" : "Univerzitet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+
+    const facultyIds = await this.facultyIdsForBinding(boundType, boundId);
+    if (!facultyIds.ok) return facultyIds as Result<BillingUsageSnapshotDto>;
+    const counts = await Promise.all(facultyIds.value.map((id) => this.studentRepo.countActiveByFaculty(id)));
+    const failedCount = counts.find((c) => !c.ok);
+    if (failedCount && !failedCount.ok) return failedCount as Result<BillingUsageSnapshotDto>;
+    const activeStudentCount = counts.reduce((sum, c) => sum + (c.ok ? c.value : 0), 0);
+
+    const activeLicenses = await this.licenseRepo.findActiveForBinding(boundType, boundId);
+    if (!activeLicenses.ok) return activeLicenses as Result<BillingUsageSnapshotDto>;
+    const license = bestLicense(activeLicenses.value);
+    const planName = license?.plan ?? "starter";
+    const planDef = await this.planDefinitionRepo.findByName(planName);
+    const planDefaultBytes = planDef.ok ? planDef.value?.maxStorageBytes ?? null : null;
+    const storageBytesQuota = resolveStorageQuotaBytes(license, planDefaultBytes);
+
+    // For a university binding, storage may be tracked per-faculty scope (`lms/faculty:<id>`)
+    // rather than under the university's own scope — sum both so the snapshot doesn't silently
+    // report 0 for a university whose faculties actually hold the usage.
+    const scopes = boundType === "faculty"
+      ? [`lms/faculty:${boundId}`]
+      : [`lms/university:${boundId}`, ...facultyIds.value.map((id) => `lms/faculty:${id}`)];
+    const usages = await Promise.allSettled(scopes.map((scope) => this.storageUsageClient.getUsage(scope)));
+    // Storage service outage must not block a usage read; a failed scope contributes 0 rather than failing the whole snapshot.
+    const storageBytesUsed = usages.reduce((sum, r) => sum + (r.status === "fulfilled" ? r.value.usedBytes : 0), 0);
+
+    const now = new Date();
+    const periodStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+    const periodEnd = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0, 23, 59, 59, 999));
+
+    return Ok({
+      boundType,
+      boundId,
+      activeStudentCount,
+      storageBytesUsed,
+      storageBytesQuota,
+      periodStart: periodStart.toISOString(),
+      periodEnd: periodEnd.toISOString(),
     });
   }
 }

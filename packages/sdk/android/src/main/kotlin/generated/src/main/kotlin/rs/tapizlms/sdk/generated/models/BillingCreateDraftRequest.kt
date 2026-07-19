@@ -50,6 +50,7 @@ import kotlinx.serialization.Contextual
  * @param dueDays 
  * @param supplyDate 
  * @param notes 
+ * @param prefillFromUsage 
  */
 @Serializable
 
@@ -65,7 +66,7 @@ data class BillingCreateDraftRequest (
     val plan: BillingCreateDraftRequest.Plan,
 
     @SerialName(value = "lines")
-    val lines: kotlin.collections.List<BillingCreateDraftRequestLinesInner>,
+    val lines: kotlin.collections.List<BillingCreateDraftRequestLinesInner> = arrayListOf(),
 
     @SerialName(value = "durationDays")
     val durationDays: kotlin.Int? = null,
@@ -107,7 +108,10 @@ data class BillingCreateDraftRequest (
     val supplyDate: java.time.LocalDate? = null,
 
     @SerialName(value = "notes")
-    val notes: kotlin.String? = null
+    val notes: kotlin.String? = null,
+
+    @SerialName(value = "prefillFromUsage")
+    val prefillFromUsage: kotlin.Boolean? = null
 
 ) {
 

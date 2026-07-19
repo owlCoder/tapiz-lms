@@ -6,8 +6,6 @@ import type { FMAssistantRow } from "./types";
 
 interface FMChairAssistantsPanelProps {
   selectedChairId: number;
-  selectedChairName: string;
-  title: string;
   searchPlaceholder: string;
   emptyLabel: string;
   unassignLabel: string;
@@ -24,8 +22,6 @@ interface FMChairAssistantsPanelProps {
 
 export function FMChairAssistantsPanel({
   selectedChairId,
-  selectedChairName,
-  title,
   searchPlaceholder,
   emptyLabel,
   unassignLabel,
@@ -72,12 +68,7 @@ export function FMChairAssistantsPanel({
 
   return (
     <section className="animate-fade-in-up">
-      <div className="mb-2 flex items-center justify-between">
-        <h3 className="text-[11px] font-semibold text-txt-4">
-          {title} · {selectedChairName}
-        </h3>
-      </div>
-      <div className="rounded-lg space-y-4 border border-border bg-ink-200 p-4">
+      <div className="space-y-4">
         <div ref={searchRef} className="relative">
           <input
             type="text"

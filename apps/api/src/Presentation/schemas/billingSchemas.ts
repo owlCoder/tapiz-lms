@@ -3,6 +3,11 @@ import { INVOICE_STATUSES } from "../../Domain/models/Invoice";
 
 export const invoiceIdParamSchema = z.object({ id: z.coerce.number().int().positive() });
 
+export const billingUsageParamSchema = z.object({
+  boundType: z.enum(["faculty", "university"]),
+  boundId: z.coerce.number().int().positive(),
+});
+
 export const invoiceListQuerySchema = z.object({
   status: z.enum(INVOICE_STATUSES).optional(),
   licenseId: z.coerce.number().int().positive().optional(),
@@ -35,10 +40,15 @@ export const createInvoiceDraftSchema = z.object({
   buyerVatId: z.string().trim().max(24).nullable().optional(),
   buyerRegistrationNo: z.string().trim().max(32).nullable().optional(),
   buyerEmail: z.string().email().nullable().optional(),
-  lines: z.array(invoiceLineSchema).min(1),
+  // Required unless `prefillFromUsage` is true, in which case the service populates it instead.
+  lines: z.array(invoiceLineSchema).default([]),
   dueDays: z.number().int().positive().max(365).nullable().optional(),
   supplyDate: z.string().date().nullable().optional(),
   notes: z.string().max(2000).nullable().optional(),
+  prefillFromUsage: z.boolean().optional(),
+}).refine((v) => v.prefillFromUsage || v.lines.length > 0, {
+  message: "lines must have at least one item unless prefillFromUsage is true",
+  path: ["lines"],
 });
 
 export const markInvoicePaidSchema = z.object({

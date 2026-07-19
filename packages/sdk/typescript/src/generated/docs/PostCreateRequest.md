@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **lockAfter** | **string** |  | [optional] [default to undefined]
 **notifyOnPublish** | **boolean** |  | [optional] [default to undefined]
 **publishToAllGroups** | **boolean** |  | [optional] [default to undefined]
+**pollOptions** | [**Array&lt;PostCreateRequestPollOptionsInner&gt;**](PostCreateRequestPollOptionsInner.md) |  | [optional] [default to undefined]
+**pollClosesAt** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -28,6 +30,8 @@ const instance: PostCreateRequest = {
     lockAfter,
     notifyOnPublish,
     publishToAllGroups,
+    pollOptions,
+    pollClosesAt,
 };
 ```
 

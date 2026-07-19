@@ -9,10 +9,13 @@ import type {
 } from "../../dto/billing/invoiceDtos";
 import type { DownloadResult } from "../../ports/IFileStorageProvider";
 import type { BillingAnalyticsDto } from "../../dto/billing/billingAnalyticsDtos";
+import type { BillingUsageSnapshotDto } from "../../dto/billing/billingUsageDtos";
+import type { LicenseBoundType } from "../../models/License";
 
 export interface IInvoiceService {
   listInvoices(query?: InvoiceListQueryDto): Promise<Result<Invoice[]>>;
   getBillingAnalytics(months: number): Promise<Result<BillingAnalyticsDto>>;
+  getUsageSnapshot(boundType: LicenseBoundType, boundId: number): Promise<Result<BillingUsageSnapshotDto>>;
   getInvoice(id: number): Promise<Result<InvoiceWithLines>>;
   createDraft(input: CreateInvoiceDraftDto, actorId: number): Promise<Result<InvoiceActionResultDto>>;
   updateDraft(id: number, input: CreateInvoiceDraftDto, actorId: number): Promise<Result<InvoiceActionResultDto>>;

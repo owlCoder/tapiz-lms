@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { PostListBySubject200ResponseDataInnerAttachmentsInner } from './post-list-by-subject200-response-data-inner-attachments-inner';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { PostListBySubject200ResponseDataInnerPoll } from './post-list-by-subject200-response-data-inner-poll';
 
 export interface PostListBySubject200ResponseDataInner {
     'id': number;
@@ -31,6 +34,7 @@ export interface PostListBySubject200ResponseDataInner {
     'lockAfter': string | null;
     'notifyOnPublish': boolean;
     'publishToAllGroups': boolean;
+    'poll': PostListBySubject200ResponseDataInnerPoll | null;
     'createdAt': string;
     'updatedAt': string;
 }
