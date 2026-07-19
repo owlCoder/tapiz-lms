@@ -1,4 +1,10 @@
 {
+  "institutions": {
+    "title": "Institutions",
+    "subtitle": "Universities, faculties, departments and chairs — all in one place.",
+    "info": "The full organizational structure — from universities down to faculties, departments and chairs.",
+    "section": "Universities"
+  },
   "universities": {
     "title": "Universities",
     "subtitle": "{{count}} {{label}} · License and plan management",
@@ -120,9 +126,9 @@
   "faculties": {
     "title": "Faculties",
     "subtitleSelected": "{{count}} faculties · {{name}}",
-    "subtitleEmpty": "Select a university to view faculties",
+    "subtitleEmpty": "Expand a university to manage its faculties",
     "sectionUniversity": "University selection",
-    "section": "Faculty list",
+    "section": "Universities",
     "columns": {
       "name": "Name",
       "short": "Short",
@@ -332,19 +338,15 @@
   "billingUsage": {
     "title": "Usage",
     "subtitle": "Active students, storage usage and quota per institution — the basis for usage-based billing.",
-    "info": "Pick an institution to see its current-period usage snapshot. Faculty managers only see their own institution.",
-    "form": {
-      "boundType": "Institution type",
-      "faculty": "Faculty",
-      "university": "University",
-      "pickInstitution": "Pick an institution to view usage"
-    },
+    "info": "Expand a university to see its faculties' current-period usage.",
     "fields": {
       "activeStudents": "Active students",
       "storage": "Storage",
       "period": "Period"
     },
-    "empty": "Select an institution above to see its usage.",
+    "empty": "Loading usage overview…",
+    "noUniversities": "No universities found.",
+    "noFaculties": "This university has no faculties yet.",
     "errors": {
       "generic": "Failed to load usage."
     },
@@ -352,7 +354,9 @@
       "notEnoughData": "Not enough usage history yet to forecast a trend — check back after a couple of months.",
       "eta": "At the current growth rate, storage quota will be exceeded in about {{count}} days.",
       "alreadyExceeded": "Storage usage has already exceeded the quota.",
-      "stable": "Storage usage is stable or not growing — no quota overrun expected."
+      "stable": "Storage usage is stable or not growing — no quota overrun expected.",
+      "show": "Show forecast",
+      "hide": "Hide forecast"
     }
   },
   "departmentUsage": {
@@ -367,6 +371,7 @@
     },
     "noQuota": "Not set",
     "empty": "No departments found.",
+    "smer": "Track",
     "studentCountCaveat": "Active student counts are an approximation based on subject enrollment, not a direct department roster.",
     "errors": {
       "generic": "Failed to load department usage."

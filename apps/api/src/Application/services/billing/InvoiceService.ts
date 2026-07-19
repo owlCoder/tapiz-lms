@@ -20,7 +20,7 @@ import type {
 } from "../../../Domain/dto/billing/invoiceDtos";
 import type { IssueLicenseDto } from "../../../Domain/dto/license/licenseDtos";
 import type { BillingAnalyticsDto } from "../../../Domain/dto/billing/billingAnalyticsDtos";
-import type { BillingUsageSnapshotDto } from "../../../Domain/dto/billing/billingUsageDtos";
+import type { BillingUsageSnapshotDto, UniversityUsageOverviewDto } from "../../../Domain/dto/billing/billingUsageDtos";
 import type { BillingUsageForecastDto } from "../../../Domain/dto/billing/billingForecastDtos";
 import type { IUsageSnapshotRepository } from "../../../Domain/repositories/billing/IUsageSnapshotRepository";
 import { Ok, ErrCode, type Result } from "../../../shared/result";
@@ -546,6 +546,45 @@ export class InvoiceService implements IInvoiceService {
       storageBytesPerDayTrend: slopePerDay,
       daysUntilStorageQuotaExceeded: daysUntilExceeded,
     });
+  }
+
+  /**
+   * The university row already aggregates all of its faculties (`getUsageSnapshot("university", ...)`
+   * sums every faculty's students/storage into the university total — same rollup billing uses).
+   * The nested faculty rows are that same total's breakdown, not a separate/independent number —
+   * the UI must present them as "university total, broken down by faculty," not as two unrelated figures.
+   */
+  async getUsageOverview(): Promise<Result<UniversityUsageOverviewDto[]>> {
+    const universities = await this.universityRepo.findAll();
+    if (!universities.ok) return universities as unknown as Result<UniversityUsageOverviewDto[]>;
+
+    const rows = await Promise.all(universities.value.map(async (u) => {
+      const [uniSnapshot, faculties] = await Promise.all([
+        this.getUsageSnapshot("university", u.id),
+        this.facultyRepo.findByUniversity(u.id),
+      ]);
+      const facultyRows = faculties.ok ? await Promise.all(faculties.value.map(async (f) => {
+        const snapshot = await this.getUsageSnapshot("faculty", f.id);
+        return {
+          facultyId: f.id,
+          facultyName: f.name,
+          activeStudentCount: snapshot.ok ? snapshot.value.activeStudentCount : 0,
+          storageBytesUsed: snapshot.ok ? snapshot.value.storageBytesUsed : 0,
+          storageBytesQuota: snapshot.ok ? snapshot.value.storageBytesQuota : null,
+        };
+      })) : [];
+
+      return {
+        universityId: u.id,
+        universityName: u.name,
+        activeStudentCount: uniSnapshot.ok ? uniSnapshot.value.activeStudentCount : 0,
+        storageBytesUsed: uniSnapshot.ok ? uniSnapshot.value.storageBytesUsed : 0,
+        storageBytesQuota: uniSnapshot.ok ? uniSnapshot.value.storageBytesQuota : null,
+        faculties: facultyRows,
+      };
+    }));
+
+    return Ok(rows);
   }
 
   async captureUsageSnapshots(): Promise<Result<number>> {

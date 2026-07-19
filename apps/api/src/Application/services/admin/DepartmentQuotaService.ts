@@ -104,9 +104,9 @@ export class DepartmentQuotaService {
   }
 
   /**
-   * One row per department of `facultyId`: quota allocation (real) + active-student count
-   * (approximated — see `IStudentBaseRepository.countActiveByDepartments`, no direct
-   * student→department link exists in this schema). Storage *consumption* per department is
+   * One row per department of `facultyId`: quota allocation (real) + active-student count broken
+   * down by smer (approximated — see `IStudentBaseRepository.countActiveByDepartmentsGroupedBySmer`,
+   * no direct student→department link exists in this schema). Storage *consumption* per department is
    * intentionally not attempted: the storage service only tracks usage at faculty/university
    * scope, so only the allocated quota is shown here.
    */
@@ -116,22 +116,27 @@ export class DepartmentQuotaService {
     if (departments.value.length === 0) return Ok([]);
 
     const departmentIds = departments.value.map((d) => d.id);
-    const [allocations, studentCounts] = await Promise.all([
+    const [allocations, studentCountsBySmer] = await Promise.all([
       this.quotaRepo.findByFaculty(facultyId),
-      this.studentRepo.countActiveByDepartments(departmentIds),
+      this.studentRepo.countActiveByDepartmentsGroupedBySmer(departmentIds),
     ]);
     if (!allocations.ok) return allocations as unknown as Result<DepartmentUsageRowDto[]>;
-    if (!studentCounts.ok) return studentCounts as unknown as Result<DepartmentUsageRowDto[]>;
+    if (!studentCountsBySmer.ok) return studentCountsBySmer as unknown as Result<DepartmentUsageRowDto[]>;
 
     const allocationByDept = new Map(allocations.value.map((a) => [a.departmentId, a]));
     return Ok(departments.value.map((d) => {
       const allocation = allocationByDept.get(d.id);
+      const bySmerMap = studentCountsBySmer.value.get(d.id) ?? new Map<string, number>();
+      const bySmer = Array.from(bySmerMap.entries())
+        .map(([smer, activeStudentCount]) => ({ smer, activeStudentCount }))
+        .sort((a, b) => a.smer.localeCompare(b.smer));
       return {
         departmentId: d.id,
         departmentName: d.name,
         maxStorageBytes: allocation?.maxStorageBytes ?? null,
         maxLicenseSeats: allocation?.maxLicenseSeats ?? null,
-        activeStudentCount: studentCounts.value.get(d.id) ?? 0,
+        activeStudentCount: bySmer.reduce((sum, s) => sum + s.activeStudentCount, 0),
+        bySmer,
       };
     }));
   }

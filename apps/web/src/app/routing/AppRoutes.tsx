@@ -8,8 +8,7 @@ import {
   AbsencesReportPage,
   AdminAssistantsPage,
   AdminDashboardPage,
-  AdminDepartmentsPage,
-  AdminFacultiesPage,
+  AdminInstitutionsPage,
   AdminFacultyManagersPage,
   AdminNewsPage,
   AdminLicensesPage,
@@ -24,7 +23,6 @@ import {
   AdminStorageAuditPage,
   AdminStorageProviderPage,
   AdminStudentsPage,
-  AdminUniversitiesPage,
   AnalyticsPage,
   AssistantDashboard,
   AttendancesPage,
@@ -186,9 +184,7 @@ export function AppRoutes() {
 
       <Route path="/super-admin" element={<ProtectedLayoutRoute requiredRole="super_admin" />}>
         <Route index element={<AdminDashboardPage />} />
-        <Route path="universities" element={<AdminUniversitiesPage />} />
-        <Route path="faculties" element={<AdminFacultiesPage />} />
-        <Route path="departments" element={<AdminDepartmentsPage />} />
+        <Route path="institutions" element={<AdminInstitutionsPage />} />
         <Route path="assistants" element={<AdminAssistantsPage />} />
         <Route path="students" element={<AdminStudentsPage />} />
         <Route path="managers" element={<AdminFacultyManagersPage />} />

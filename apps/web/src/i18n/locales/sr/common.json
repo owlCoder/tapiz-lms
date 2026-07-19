@@ -11,6 +11,7 @@
     "scanStudents": "Skeniraj QR",
     "home": "Početna",
     "universities": "Univerziteti",
+    "institutions": "Ustanove",
     "faculties": "Fakulteti",
     "licenses": "Licence",
     "license": "Licenca",
@@ -73,12 +74,12 @@
   "roles": {
     "student": "Student",
     "assistant": "Nastavno osoblje",
-    "super_admin": "Super Admin",
+    "super_admin": "Administrator",
     "faculty_manager": "Menadžer",
     "badge_student": "Student",
     "badge_assistant": " Nastavno osoblje",
     "badge_manager": "Menadžer",
-    "badge_super_admin": "Super admin"
+    "badge_super_admin": "Administrator"
   },
   "sidebar": {
     "logout": "Odjava",

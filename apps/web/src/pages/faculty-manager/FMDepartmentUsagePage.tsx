@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PageHeader, Grid } from "@tapizlabs/ui";
+import { PageHeader, Grid, ChevronDown, ChevronRight } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { InfoBanner, useDepartmentUsage } from "../../features/admin";
+import type { DepartmentUsageRowDto } from "../../features/admin";
 import { formatBytes } from "../../features/storage-admin";
 import { useAuth } from "../../features/auth/hooks/useAuth";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
@@ -21,6 +23,43 @@ function DepartmentUsageSkeletonRows() {
   );
 }
 
+function DepartmentRow({ row, expanded, onToggle }: { row: DepartmentUsageRowDto; expanded: boolean; onToggle: () => void }) {
+  const { t } = useTranslation("admin");
+  const hasSmerBreakdown = row.bySmer.length > 0;
+
+  return (
+    <>
+      <tr className="border-b border-border last:border-b-0 hover:bg-ink-300/40 transition-colors">
+        <td className="font-semibold px-3 py-3 text-xs text-txt-1 whitespace-nowrap">
+          <button
+            type="button"
+            onClick={onToggle}
+            disabled={!hasSmerBreakdown}
+            className="flex items-center gap-1.5 disabled:cursor-default"
+          >
+            {hasSmerBreakdown ? (expanded ? <ChevronDown size={13} className="text-txt-4" /> : <ChevronRight size={13} className="text-txt-4" />) : <span className="w-3.25" />}
+            {row.departmentName}
+          </button>
+        </td>
+        <td className="px-3 py-3 text-xs text-txt-3 whitespace-nowrap">{row.activeStudentCount}</td>
+        <td className="px-3 py-3 text-xs text-txt-3 whitespace-nowrap">
+          {row.maxStorageBytes != null ? formatBytes(row.maxStorageBytes) : t("departmentUsage.noQuota")}
+        </td>
+        <td className="px-3 py-3 text-xs text-txt-3 whitespace-nowrap">
+          {row.maxLicenseSeats ?? t("departmentUsage.noQuota")}
+        </td>
+      </tr>
+      {expanded && hasSmerBreakdown && row.bySmer.map((s) => (
+        <tr key={s.smer} className="border-b border-border last:border-b-0 bg-ink-300/20">
+          <td className="px-3 py-2 pl-8 text-[11px] text-txt-4 whitespace-nowrap">{t("departmentUsage.smer")} · {s.smer}</td>
+          <td className="px-3 py-2 text-[11px] text-txt-4 whitespace-nowrap">{s.activeStudentCount}</td>
+          <td className="px-3 py-2" colSpan={2} />
+        </tr>
+      ))}
+    </>
+  );
+}
+
 export default function FMDepartmentUsagePage() {
   const { t } = useTranslation("admin");
   const { user } = useAuth();
@@ -28,6 +67,7 @@ export default function FMDepartmentUsagePage() {
 
   const usage = useDepartmentUsage(facultyId);
   const rows = usage.data ?? [];
+  const [expandedDeptId, setExpandedDeptId] = useState<number | null>(null);
 
   return (
     <div className="min-w-0 space-y-5">
@@ -58,16 +98,12 @@ export default function FMDepartmentUsagePage() {
                   <tr><td colSpan={4} className="px-3 py-8 text-center text-xs text-signal-400">{t("departmentUsage.errors.generic")}</td></tr>
                 )}
                 {!usage.isLoading && !usage.isError && rows.map((row) => (
-                  <tr key={row.departmentId} className="border-b border-border last:border-b-0 hover:bg-ink-300/40 transition-colors">
-                    <td className="font-semibold px-3 py-3 text-xs text-txt-1 whitespace-nowrap">{row.departmentName}</td>
-                    <td className="px-3 py-3 text-xs text-txt-3 whitespace-nowrap">{row.activeStudentCount}</td>
-                    <td className="px-3 py-3 text-xs text-txt-3 whitespace-nowrap">
-                      {row.maxStorageBytes != null ? formatBytes(row.maxStorageBytes) : t("departmentUsage.noQuota")}
-                    </td>
-                    <td className="px-3 py-3 text-xs text-txt-3 whitespace-nowrap">
-                      {row.maxLicenseSeats ?? t("departmentUsage.noQuota")}
-                    </td>
-                  </tr>
+                  <DepartmentRow
+                    key={row.departmentId}
+                    row={row}
+                    expanded={expandedDeptId === row.departmentId}
+                    onToggle={() => setExpandedDeptId((cur) => (cur === row.departmentId ? null : row.departmentId))}
+                  />
                 ))}
                 {!usage.isLoading && !usage.isError && rows.length === 0 && (
                   <tr><td colSpan={4} className="px-3 py-8 text-center text-xs text-txt-4">{t("departmentUsage.empty")}</td></tr>

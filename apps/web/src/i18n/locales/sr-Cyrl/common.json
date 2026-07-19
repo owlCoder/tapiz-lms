@@ -11,6 +11,7 @@
     "scanStudents": "Скенирај QR",
     "home": "Почетна",
     "universities": "Универзитети",
+    "institutions": "Установе",
     "faculties": "Факултети",
     "licenses": "Лиценце",
     "license": "Лиценца",
@@ -73,7 +74,7 @@
   "roles": {
     "student": "Студент",
     "assistant": "Наставно особље",
-    "super_admin": "Супер Админ",
+    "super_admin": "Администратор",
     "faculty_manager": "Менаџер",
     "badge_student": "Студент",
     "badge_assistant": "Наставно особље",

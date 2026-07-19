@@ -11,6 +11,7 @@
     "scanStudents": "QR beolvasása",
     "home": "Főoldal",
     "universities": "Egyetemek",
+    "institutions": "Intézmények",
     "faculties": "Karok",
     "licenses": "Licencek",
     "license": "Licenc",
@@ -73,12 +74,12 @@
   "roles": {
     "student": "Hallgató",
     "assistant": "Oktató",
-    "super_admin": "Szuper adminisztrátor",
+    "super_admin": "Adminisztrátor",
     "faculty_manager": "Menedzser",
     "badge_student": "Hallgató",
     "badge_assistant": "Tanári kar",
     "badge_manager": "Menedzser",
-    "badge_super_admin": "Szuper admin"
+    "badge_super_admin": "Adminisztrátor"
   },
   "sidebar": {
     "logout": "Kijelentkezés",

@@ -1,4 +1,10 @@
 {
+  "institutions": {
+    "title": "Ustanove",
+    "subtitle": "Univerziteti, fakulteti, departmani i katedre — sve na jednom mestu.",
+    "info": "Kompletna organizaciona struktura — od univerziteta, preko fakulteta, do departmana i katedri.",
+    "section": "Univerziteti"
+  },
   "universities": {
     "title": "Univerziteti",
     "subtitle": "{{count}} {{label}} · Upravljanje licencama i planovima",
@@ -120,9 +126,9 @@
   "faculties": {
     "title": "Fakulteti",
     "subtitleSelected": "{{count}} fakulteta · {{name}}",
-    "subtitleEmpty": "Odaberi univerzitet za prikaz fakulteta",
+    "subtitleEmpty": "Proširite univerzitet da upravljate njegovim fakultetima",
     "sectionUniversity": "Odabir univerziteta",
-    "section": "Lista fakulteta",
+    "section": "Univerziteti",
     "universityLabel": "Univerzitet",
     "empty": "Nema fakulteta",
     "toggleOpen": "Novi fakultet",
@@ -332,19 +338,15 @@
   "billingUsage": {
     "title": "Potrošnja",
     "subtitle": "Aktivni studenti, iskorišćen prostor za skladištenje i kvota po instituciji — osnova za obračun potrošnje.",
-    "info": "Izaberite instituciju da vidite trenutnu potrošnju za period. Menadžeri fakulteta vide samo svoju instituciju.",
-    "form": {
-      "boundType": "Tip institucije",
-      "faculty": "Fakultet",
-      "university": "Univerzitet",
-      "pickInstitution": "Izaberite instituciju da vidite potrošnju"
-    },
+    "info": "Proširite univerzitet da vidite potrošnju njegovih fakulteta za tekući period.",
     "fields": {
       "activeStudents": "Aktivni studenti",
       "storage": "Skladište",
       "period": "Period"
     },
-    "empty": "Izaberite instituciju iznad da vidite njenu potrošnju.",
+    "empty": "Učitavanje pregleda potrošnje…",
+    "noUniversities": "Nema pronađenih univerziteta.",
+    "noFaculties": "Ovaj univerzitet još uvek nema fakultete.",
     "errors": {
       "generic": "Učitavanje potrošnje nije uspelo."
     },
@@ -352,7 +354,9 @@
       "notEnoughData": "Još uvek nema dovoljno istorijskih podataka za projekciju trenda — proverite ponovo za nekoliko meseci.",
       "eta": "Pri trenutnoj stopi rasta, kvota za skladištenje će biti prekoračena za oko {{count}} dana.",
       "alreadyExceeded": "Potrošnja skladišta je već prekoračila kvotu.",
-      "stable": "Potrošnja skladišta je stabilna ili ne raste — ne očekuje se prekoračenje kvote."
+      "stable": "Potrošnja skladišta je stabilna ili ne raste — ne očekuje se prekoračenje kvote.",
+      "show": "Prikaži projekciju",
+      "hide": "Sakrij projekciju"
     }
   },
   "departmentUsage": {
@@ -367,6 +371,7 @@
     },
     "noQuota": "Nije podešeno",
     "empty": "Nema pronađenih departmana.",
+    "smer": "Smer",
     "studentCountCaveat": "Broj aktivnih studenata je aproksimacija na osnovu upisa na predmete, ne direktan spisak studenata departmana.",
     "errors": {
       "generic": "Učitavanje potrošnje departmana nije uspelo."

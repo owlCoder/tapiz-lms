@@ -35,17 +35,7 @@ export function getStudentNav(t: TFunction): NavEntry[] {
 export function getSuperAdminNav(t: TFunction): NavEntry[] {
   return [
     { kind: "item", item: { label: t("nav.home"), to: "/super-admin", icon: Icons.home } },
-    {
-      kind: "group",
-      group: {
-        key: "institucije", label: t("nav.universities"), icon: Icons.university,
-        items: [
-          { label: t("nav.universities"), to: "/super-admin/universities", icon: Icons.university },
-          { label: t("nav.faculties"),    to: "/super-admin/faculties",    icon: Icons.clipboard },
-          { label: t("nav.departments"),  to: "/super-admin/departments",  icon: Icons.grid },
-        ],
-      },
-    },
+    { kind: "item", item: { label: t("nav.institutions"), to: "/super-admin/institutions", icon: Icons.university } },
     {
       kind: "group",
       group: {

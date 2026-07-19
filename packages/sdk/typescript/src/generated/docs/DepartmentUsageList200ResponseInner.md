@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **maxStorageBytes** | **number** |  | [default to undefined]
 **maxLicenseSeats** | **number** |  | [default to undefined]
 **activeStudentCount** | **number** |  | [default to undefined]
+**bySmer** | [**Array&lt;DepartmentUsageList200ResponseInnerBySmerInner&gt;**](DepartmentUsageList200ResponseInnerBySmerInner.md) |  | [default to undefined]
 
 ## Example
 
@@ -22,6 +23,7 @@ const instance: DepartmentUsageList200ResponseInner = {
     maxStorageBytes,
     maxLicenseSeats,
     activeStudentCount,
+    bySmer,
 };
 ```
 

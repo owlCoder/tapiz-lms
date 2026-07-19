@@ -3,3 +3,4 @@ export { FacultyLogoFormCell } from "./FacultyLogoFormCell";
 export { FacultyRow } from "./FacultyRow";
 export type { Faculty } from "./FacultyRow";
 export { FacultySkeletonRows } from "./FacultySkeletonRows";
+export { FacultyCard } from "./FacultyCard";

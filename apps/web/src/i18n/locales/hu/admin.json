@@ -1,4 +1,10 @@
 {
+  "institutions": {
+    "title": "Intézmények",
+    "subtitle": "Egyetemek, karok, tanszékek és szakok — egy helyen.",
+    "info": "Bontson ki egy egyetemet a karok, tanszékek és szakok kezeléséhez.",
+    "section": "Egyetemek"
+  },
   "universities": {
     "title": "Egyetemek",
     "subtitle": "{{count}} {{label}} · Licenc- és tervkezelés",
@@ -120,12 +126,12 @@
   "faculties": {
     "title": "Karok",
     "subtitleSelected": "{{count}} kar · {{name}}",
-    "subtitleEmpty": "Válasszon egyetemet a karok megtekintéséhez",
+    "subtitleEmpty": "Bontson ki egy egyetemet a karok kezeléséhez",
     "toggleOpen": "Új kar",
     "toggleClose": "Bezárás",
     "info": "Karok kezelése egyetemenként — adatok, tervek és licencek szerkesztése.",
     "sectionUniversity": "Egyetem kiválasztása",
-    "section": "Karok listája",
+    "section": "Egyetemek",
     "columns": {
       "name": "NÉV",
       "short": "Rövid",
@@ -332,19 +338,15 @@
   "billingUsage": {
     "title": "Használat",
     "subtitle": "Aktív hallgatók, tárhelyhasználat és kvóta intézményenként — a használat alapú számlázás alapja.",
-    "info": "Válasszon intézményt a jelenlegi időszak használati adatainak megtekintéséhez. A kari menedzserek csak a saját intézményüket látják.",
-    "form": {
-      "boundType": "Intézmény típusa",
-      "faculty": "Kar",
-      "university": "Egyetem",
-      "pickInstitution": "Válasszon intézményt a használat megtekintéséhez"
-    },
+    "info": "Bontson ki egy egyetemet, hogy lássa a karok jelenlegi időszaki használatát.",
     "fields": {
       "activeStudents": "Aktív hallgatók",
       "storage": "Tárhely",
       "period": "Időszak"
     },
-    "empty": "Válasszon fent egy intézményt a használat megtekintéséhez.",
+    "empty": "Használati áttekintés betöltése…",
+    "noUniversities": "Nem található egyetem.",
+    "noFaculties": "Ennek az egyetemnek még nincs kara.",
     "errors": {
       "generic": "A használati adatok betöltése sikertelen."
     },
@@ -352,7 +354,9 @@
       "notEnoughData": "Még nincs elég használati előzmény a trend előrejelzéséhez — nézzen vissza néhány hónap múlva.",
       "eta": "A jelenlegi növekedési ütem mellett a tárhelykvóta körülbelül {{count}} nap múlva merül ki.",
       "alreadyExceeded": "A tárhelyhasználat már meghaladta a kvótát.",
-      "stable": "A tárhelyhasználat stabil vagy nem növekszik — nem várható kvótatúllépés."
+      "stable": "A tárhelyhasználat stabil vagy nem növekszik — nem várható kvótatúllépés.",
+      "show": "Előrejelzés megjelenítése",
+      "hide": "Előrejelzés elrejtése"
     }
   },
   "departmentUsage": {
@@ -367,6 +371,7 @@
     },
     "noQuota": "Nincs beállítva",
     "empty": "Nem található tanszék.",
+    "smer": "Szak",
     "studentCountCaveat": "Az aktív hallgatói létszám tantárgyi beiratkozáson alapuló közelítés, nem a tanszék közvetlen névsora.",
     "errors": {
       "generic": "A tanszéki használati adatok betöltése sikertelen."

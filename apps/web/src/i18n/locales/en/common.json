@@ -11,6 +11,7 @@
     "scanStudents": "Scan QR",
     "home": "Home",
     "universities": "Universities",
+    "institutions": "Institutions",
     "faculties": "Faculties",
     "licenses": "Licenses",
     "license": "License",
@@ -73,12 +74,12 @@
   "roles": {
     "student": "Student",
     "assistant": "Teaching Staff",
-    "super_admin": "Super Admin",
+    "super_admin": "Administrator",
     "faculty_manager": "Manager",
     "badge_student": "Student",
     "badge_assistant": "Teaching staff",
     "badge_manager": "Manager",
-    "badge_super_admin": "Super admin"
+    "badge_super_admin": "Administrator"
   },
   "sidebar": {
     "logout": "Logout",

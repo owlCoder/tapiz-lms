@@ -137,3 +137,20 @@ export interface BillingUsageForecastDto {
   storageBytesPerDayTrend: number;
   daysUntilStorageQuotaExceeded: number | null;
 }
+
+export interface FacultyUsageRowDto {
+  facultyId: number;
+  facultyName: string;
+  activeStudentCount: number;
+  storageBytesUsed: number;
+  storageBytesQuota: number | null;
+}
+
+export interface UniversityUsageOverviewDto {
+  universityId: number;
+  universityName: string;
+  activeStudentCount: number;
+  storageBytesUsed: number;
+  storageBytesQuota: number | null;
+  faculties: FacultyUsageRowDto[];
+}

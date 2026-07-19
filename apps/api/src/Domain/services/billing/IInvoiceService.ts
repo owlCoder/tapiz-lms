@@ -9,7 +9,7 @@ import type {
 } from "../../dto/billing/invoiceDtos";
 import type { DownloadResult } from "../../ports/IFileStorageProvider";
 import type { BillingAnalyticsDto } from "../../dto/billing/billingAnalyticsDtos";
-import type { BillingUsageSnapshotDto } from "../../dto/billing/billingUsageDtos";
+import type { BillingUsageSnapshotDto, UniversityUsageOverviewDto } from "../../dto/billing/billingUsageDtos";
 import type { BillingUsageForecastDto } from "../../dto/billing/billingForecastDtos";
 import type { LicenseBoundType } from "../../models/License";
 
@@ -18,6 +18,8 @@ export interface IInvoiceService {
   getBillingAnalytics(months: number): Promise<Result<BillingAnalyticsDto>>;
   getUsageSnapshot(boundType: LicenseBoundType, boundId: number): Promise<Result<BillingUsageSnapshotDto>>;
   getUsageForecast(boundType: LicenseBoundType, boundId: number): Promise<Result<BillingUsageForecastDto>>;
+  /** All universities with their faculties nested, each carrying its own usage snapshot — drives the super-admin expand/collapse usage cards. */
+  getUsageOverview(): Promise<Result<UniversityUsageOverviewDto[]>>;
   /** Captures the current usage snapshot for every faculty/university with an active license, for forecast history. Cron-only. */
   captureUsageSnapshots(): Promise<Result<number>>;
   getInvoice(id: number): Promise<Result<InvoiceWithLines>>;

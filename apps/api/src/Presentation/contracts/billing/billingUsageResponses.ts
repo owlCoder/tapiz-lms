@@ -17,3 +17,22 @@ export const billingUsageForecastSchema = z.object({
   storageBytesPerDayTrend: z.number(),
   daysUntilStorageQuotaExceeded: z.int().nullable(),
 });
+
+export const facultyUsageRowSchema = z.object({
+  facultyId: z.int(),
+  facultyName: z.string(),
+  activeStudentCount: z.int(),
+  storageBytesUsed: z.int(),
+  storageBytesQuota: z.int().nullable(),
+});
+
+export const universityUsageOverviewSchema = z.object({
+  universityId: z.int(),
+  universityName: z.string(),
+  activeStudentCount: z.int(),
+  storageBytesUsed: z.int(),
+  storageBytesQuota: z.int().nullable(),
+  faculties: z.array(facultyUsageRowSchema),
+});
+
+export const billingUsageOverviewListSchema = z.array(universityUsageOverviewSchema);

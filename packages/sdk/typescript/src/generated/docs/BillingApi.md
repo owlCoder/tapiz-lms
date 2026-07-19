@@ -15,6 +15,7 @@ All URIs are relative to */api*
 |[**billingUpdateDraft**](#billingupdatedraft) | **PUT** /admin/billing/{id} | |
 |[**billingUsage**](#billingusage) | **GET** /admin/billing/usage/{boundType}/{boundId} | |
 |[**billingUsageForecast**](#billingusageforecast) | **GET** /admin/billing/usage/{boundType}/{boundId}/forecast | |
+|[**billingUsageOverview**](#billingusageoverview) | **GET** /admin/billing/usage-overview | |
 |[**billingVoid**](#billingvoid) | **POST** /admin/billing/{id}/void | |
 
 # **billingAnalytics**
@@ -650,6 +651,52 @@ const { status, data } = await apiInstance.billingUsageForecast(
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **billingUsageOverview**
+> Array<BillingUsageOverview200ResponseInner> billingUsageOverview()
+
+
+### Example
+
+```typescript
+import {
+    BillingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new BillingApi(configuration);
+
+const { status, data } = await apiInstance.billingUsageOverview();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<BillingUsageOverview200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

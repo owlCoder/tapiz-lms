@@ -2,3 +2,4 @@
 export { UniversityRow } from "./UniversityRow";
 export type { University } from "./UniversityRow";
 export { UniversitySkeletonRows } from "./UniversitySkeletonRows";
+export { UniversityCard } from "./UniversityCard";

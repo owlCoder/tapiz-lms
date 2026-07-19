@@ -20,12 +20,14 @@ export interface IStudentBaseRepository {
   count(): Promise<Result<number>>;
   countActiveByFaculty(facultyId: number): Promise<Result<number>>;
   /**
-   * Distinct active-student count per department, approximated via student → student_subjects
-   * → subjects → subject_assistants → assistants.departmentId (there is no direct student→department
-   * link in this schema — see `DepartmentUsageService` for the caveat this implies). Returns a
-   * `Map` keyed by departmentId; departments with zero matching students are simply absent.
+   * Distinct active-student count per department, broken down by `students.smer` (free-text
+   * field, e.g. "PR") — approximated via student → student_subjects → subjects →
+   * subject_assistants → assistants.departmentId (there is no direct student→department link in
+   * this schema — see `DepartmentUsageService` for the caveat this implies). Returns a `Map` keyed
+   * by departmentId, each value a `Map` keyed by smer (normalized/trimmed) to distinct
+   * active-student count for that department+smer pair; sum the inner map for the department total.
    */
-  countActiveByDepartments(departmentIds: number[]): Promise<Result<Map<number, number>>>;
+  countActiveByDepartmentsGroupedBySmer(departmentIds: number[]): Promise<Result<Map<number, Map<string, number>>>>;
   setActive(id: number, isActive: boolean): Promise<Result<void>>;
   setApproved(id: number, isApproved: boolean): Promise<Result<void>>;
   deleteStudent(id: number): Promise<Result<void>>;

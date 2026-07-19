@@ -157,6 +157,8 @@ docs/BillingList200ResponseInnerSellerSnapshot.md
 docs/BillingMarkPaidRequest.md
 docs/BillingUsage200Response.md
 docs/BillingUsageForecast200Response.md
+docs/BillingUsageOverview200ResponseInner.md
+docs/BillingUsageOverview200ResponseInnerFacultiesInner.md
 docs/BillingVoidRequest.md
 docs/BulkGradeImportCommit200Response.md
 docs/BulkGradeImportCommit200ResponseErrorsInner.md
@@ -167,6 +169,7 @@ docs/BulkGradeImportPreview200ResponseRowsInner.md
 docs/DepartmentQuotaGet200Response.md
 docs/DepartmentQuotaUpsertRequest.md
 docs/DepartmentUsageList200ResponseInner.md
+docs/DepartmentUsageList200ResponseInnerBySmerInner.md
 docs/DepartmentsApi.md
 docs/DocumentAcquireLease200Response.md
 docs/DocumentAcquireLeaseRequest.md
@@ -614,6 +617,8 @@ model/billing-list200-response-inner-seller-snapshot.ts
 model/billing-list200-response-inner.ts
 model/billing-mark-paid-request.ts
 model/billing-usage-forecast200-response.ts
+model/billing-usage-overview200-response-inner-faculties-inner.ts
+model/billing-usage-overview200-response-inner.ts
 model/billing-usage200-response.ts
 model/billing-void-request.ts
 model/bulk-grade-import-commit-request-rows-inner.ts
@@ -624,6 +629,7 @@ model/bulk-grade-import-preview200-response-rows-inner.ts
 model/bulk-grade-import-preview200-response.ts
 model/department-quota-get200-response.ts
 model/department-quota-upsert-request.ts
+model/department-usage-list200-response-inner-by-smer-inner.ts
 model/department-usage-list200-response-inner.ts
 model/document-acquire-lease-request.ts
 model/document-acquire-lease200-response.ts

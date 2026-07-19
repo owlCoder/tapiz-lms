@@ -7,7 +7,7 @@ import { mountContractRouter } from "../../contracts/mountContractRouter";
 import {
   billingAnalyticsContract, billingContractManifest, billingCreateDraftContract, billingGetContract, billingIssueContract,
   billingListContract, billingMarkPaidContract, billingPdfContract, billingRegeneratePdfContract,
-  billingUpdateDraftContract, billingUsageContract, billingUsageForecastContract, billingVoidContract,
+  billingUpdateDraftContract, billingUsageContract, billingUsageForecastContract, billingUsageOverviewContract, billingVoidContract,
 } from "../../contracts/billing/billingContracts";
 import { respond } from "../../contracts/respond";
 
@@ -25,6 +25,12 @@ export function createBillingRouter(invoiceService: IInvoiceService): Hono {
       const result = await invoiceService.getBillingAnalytics(query.months ?? 12);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, billingAnalyticsContract, 200, result.value);
+    },
+
+    billingUsageOverview: async (c) => {
+      const result = await invoiceService.getUsageOverview();
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, billingUsageOverviewContract, 200, result.value);
     },
 
     billingUsage: async (c, { params }) => {

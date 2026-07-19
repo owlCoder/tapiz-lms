@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { DepartmentUsageList200ResponseInnerBySmerInner } from './department-usage-list200-response-inner-by-smer-inner';
 
 export interface DepartmentUsageList200ResponseInner {
     'departmentId': number;
@@ -20,5 +23,6 @@ export interface DepartmentUsageList200ResponseInner {
     'maxStorageBytes': number | null;
     'maxLicenseSeats': number | null;
     'activeStudentCount': number;
+    'bySmer': Array<DepartmentUsageList200ResponseInnerBySmerInner>;
 }
 

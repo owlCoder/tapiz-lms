@@ -145,6 +145,7 @@ Class | Method | HTTP request | Description
 *BillingApi* | [**billingUpdateDraft**](docs/BillingApi.md#billingupdatedraft) | **PUT** /admin/billing/{id} | 
 *BillingApi* | [**billingUsage**](docs/BillingApi.md#billingusage) | **GET** /admin/billing/usage/{boundType}/{boundId} | 
 *BillingApi* | [**billingUsageForecast**](docs/BillingApi.md#billingusageforecast) | **GET** /admin/billing/usage/{boundType}/{boundId}/forecast | 
+*BillingApi* | [**billingUsageOverview**](docs/BillingApi.md#billingusageoverview) | **GET** /admin/billing/usage-overview | 
 *BillingApi* | [**billingVoid**](docs/BillingApi.md#billingvoid) | **POST** /admin/billing/{id}/void | 
 *DepartmentsApi* | [**departmentQuotaGet**](docs/DepartmentsApi.md#departmentquotaget) | **GET** /admin/departments/{departmentId}/quota | 
 *DepartmentsApi* | [**departmentQuotaUpsert**](docs/DepartmentsApi.md#departmentquotaupsert) | **PUT** /admin/departments/{departmentId}/quota | 
@@ -573,6 +574,8 @@ Class | Method | HTTP request | Description
  - [BillingMarkPaidRequest](docs/BillingMarkPaidRequest.md)
  - [BillingUsage200Response](docs/BillingUsage200Response.md)
  - [BillingUsageForecast200Response](docs/BillingUsageForecast200Response.md)
+ - [BillingUsageOverview200ResponseInner](docs/BillingUsageOverview200ResponseInner.md)
+ - [BillingUsageOverview200ResponseInnerFacultiesInner](docs/BillingUsageOverview200ResponseInnerFacultiesInner.md)
  - [BillingVoidRequest](docs/BillingVoidRequest.md)
  - [BulkGradeImportCommit200Response](docs/BulkGradeImportCommit200Response.md)
  - [BulkGradeImportCommit200ResponseErrorsInner](docs/BulkGradeImportCommit200ResponseErrorsInner.md)
@@ -583,6 +586,7 @@ Class | Method | HTTP request | Description
  - [DepartmentQuotaGet200Response](docs/DepartmentQuotaGet200Response.md)
  - [DepartmentQuotaUpsertRequest](docs/DepartmentQuotaUpsertRequest.md)
  - [DepartmentUsageList200ResponseInner](docs/DepartmentUsageList200ResponseInner.md)
+ - [DepartmentUsageList200ResponseInnerBySmerInner](docs/DepartmentUsageList200ResponseInnerBySmerInner.md)
  - [DocumentAcquireLease200Response](docs/DocumentAcquireLease200Response.md)
  - [DocumentAcquireLeaseRequest](docs/DocumentAcquireLeaseRequest.md)
  - [DocumentCreate201Response](docs/DocumentCreate201Response.md)

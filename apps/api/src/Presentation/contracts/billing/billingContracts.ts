@@ -8,7 +8,7 @@ import {
 import {
   billingAnalyticsResultSchema, invoiceActionResultSchema, invoiceListResultSchema, invoiceSchema, invoiceWithLinesSchema,
 } from "./billingResponses";
-import { billingUsageSnapshotSchema, billingUsageForecastSchema } from "./billingUsageResponses";
+import { billingUsageSnapshotSchema, billingUsageForecastSchema, billingUsageOverviewListSchema } from "./billingUsageResponses";
 
 /** All billing routes are `super_admin`-only — mirrors the legacy router's `r.use("*", authorize("super_admin"))`. */
 const billingSecurity = { type: "bearer" as const, roles: ["super_admin" as const] };
@@ -69,6 +69,23 @@ export const billingAnalyticsContract = defineContract({
   responses: {
     200: { json: billingAnalyticsResultSchema },
     400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const billingUsageOverviewContract = defineContract({
+  operationId: "billingUsageOverview",
+  tags: ["billing"],
+  method: "get",
+  path: "/usage-overview",
+  security: billingSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: billingUsageOverviewListSchema },
     401: { json: errorEnvelopeSchema },
     403: { json: errorEnvelopeSchema },
     500: { json: errorEnvelopeSchema },
@@ -274,6 +291,7 @@ export const billingContractManifest = defineContractRouter({
     billingListContract,
     billingCreateDraftContract,
     billingAnalyticsContract,
+    billingUsageOverviewContract,
     billingUsageContract,
     billingUsageForecastContract,
     billingGetContract,

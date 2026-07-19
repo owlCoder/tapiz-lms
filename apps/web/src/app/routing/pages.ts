@@ -60,9 +60,7 @@ export const ForbiddenPage = lazyWithNs(() => import("../../pages/public/Forbidd
 export const ServerErrorPage = lazyWithNs(() => import("../../pages/public/ServerErrorPage"), ["misc"]);
 
 export const AdminDashboardPage = lazyWithNs(() => import("../../pages/admin/AdminDashboardPage"), ["dashboard", "admin"]);
-export const AdminUniversitiesPage = lazyWithNs(() => import("../../pages/admin/AdminUniversitiesPage"), ["admin"]);
-export const AdminFacultiesPage = lazyWithNs(() => import("../../pages/admin/AdminFacultiesPage"), ["admin"]);
-export const AdminDepartmentsPage = lazyWithNs(() => import("../../pages/admin/AdminDepartmentsPage"), ["admin"]);
+export const AdminInstitutionsPage = lazyWithNs(() => import("../../pages/admin/AdminInstitutionsPage"), ["admin"]);
 export const AdminAssistantsPage = lazyWithNs(() => import("../../pages/admin/AdminAssistantsPage"), ["admin"]);
 export const AdminStudentsPage = lazyWithNs(() => import("../../pages/admin/AdminStudentsPage"), ["admin"]);
 export const AdminFacultyManagersPage = lazyWithNs(() => import("../../pages/admin/AdminFacultyManagersPage"), ["admin"]);

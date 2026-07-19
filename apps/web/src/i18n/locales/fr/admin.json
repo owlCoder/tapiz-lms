@@ -1,4 +1,10 @@
 {
+  "institutions": {
+    "title": "Institutions",
+    "subtitle": "Universités, facultés, départements et filières — tout au même endroit.",
+    "info": "Développez une université pour gérer ses facultés, départements et filières.",
+    "section": "Universités"
+  },
   "universities": {
     "title": "Universités",
     "subtitle": "{{count}} {{label}} · Gestion des licences et des plans",
@@ -120,9 +126,9 @@
   "faculties": {
     "title": "Facultés",
     "subtitleSelected": "{{count}} facultés · {{name}}",
-    "subtitleEmpty": "Sélectionnez une université pour voir les facultés",
+    "subtitleEmpty": "Développez une université pour gérer ses facultés",
     "sectionUniversity": "Sélection de l'université",
-    "section": "Liste des facultés",
+    "section": "Universités",
     "columns": {
       "name": "NOM",
       "short": "Abrév.",
@@ -332,19 +338,15 @@
   "billingUsage": {
     "title": "Utilisation",
     "subtitle": "Étudiants actifs, utilisation du stockage et quota par institution — la base de la facturation à l'usage.",
-    "info": "Choisissez une institution pour voir son utilisation pour la période en cours. Les gestionnaires de faculté ne voient que leur propre institution.",
-    "form": {
-      "boundType": "Type d'institution",
-      "faculty": "Faculté",
-      "university": "Université",
-      "pickInstitution": "Choisissez une institution pour voir l'utilisation"
-    },
+    "info": "Développez une université pour voir l'utilisation de ses facultés pour la période en cours.",
     "fields": {
       "activeStudents": "Étudiants actifs",
       "storage": "Stockage",
       "period": "Période"
     },
-    "empty": "Sélectionnez une institution ci-dessus pour voir son utilisation.",
+    "empty": "Chargement de l'aperçu de l'utilisation…",
+    "noUniversities": "Aucune université trouvée.",
+    "noFaculties": "Cette université n'a pas encore de facultés.",
     "errors": {
       "generic": "Échec du chargement de l'utilisation."
     },
@@ -352,7 +354,9 @@
       "notEnoughData": "Pas encore assez d'historique d'utilisation pour prévoir une tendance — revenez dans quelques mois.",
       "eta": "Au rythme de croissance actuel, le quota de stockage sera dépassé dans environ {{count}} jours.",
       "alreadyExceeded": "L'utilisation du stockage a déjà dépassé le quota.",
-      "stable": "L'utilisation du stockage est stable ou ne croît pas — aucun dépassement de quota prévu."
+      "stable": "L'utilisation du stockage est stable ou ne croît pas — aucun dépassement de quota prévu.",
+      "show": "Afficher la prévision",
+      "hide": "Masquer la prévision"
     }
   },
   "departmentUsage": {
@@ -367,6 +371,7 @@
     },
     "noQuota": "Non défini",
     "empty": "Aucun département trouvé.",
+    "smer": "Filière",
     "studentCountCaveat": "Le nombre d'étudiants actifs est une approximation basée sur les inscriptions aux matières, pas une liste directe des étudiants du département.",
     "errors": {
       "generic": "Échec du chargement de l'utilisation des départements."

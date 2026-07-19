@@ -193,20 +193,33 @@ export class StudentBaseRepository implements IStudentBaseRepository {
     }
   }
 
-  async countActiveByDepartments(departmentIds: number[]): Promise<Result<Map<number, number>>> {
+  async countActiveByDepartmentsGroupedBySmer(departmentIds: number[]): Promise<Result<Map<number, Map<string, number>>>> {
     if (departmentIds.length === 0) return Ok(new Map());
     try {
       const rows = await this.db
-        .select({ departmentId: assistants.departmentId, activeStudentCount: countDistinct(studentSubjects.student_id) })
+        .select({
+          departmentId: assistants.departmentId,
+          smer: students.smer,
+          activeStudentCount: countDistinct(studentSubjects.student_id),
+        })
         .from(studentSubjects)
         .innerJoin(subjectAssistants, eq(subjectAssistants.subject_id, studentSubjects.subject_id))
         .innerJoin(assistants, eq(assistants.id, subjectAssistants.assistant_id))
         .innerJoin(students, eq(students.id, studentSubjects.student_id))
         .where(and(inArray(assistants.departmentId, departmentIds), eq(students.isActive, true), eq(students.isApproved, true)))
-        .groupBy(assistants.departmentId);
-      return Ok(new Map(rows.filter((r) => r.departmentId != null).map((r) => [r.departmentId as number, Number(r.activeStudentCount)])));
+        .groupBy(assistants.departmentId, students.smer);
+
+      const result = new Map<number, Map<string, number>>();
+      for (const row of rows) {
+        if (row.departmentId == null) continue;
+        const smerKey = row.smer?.trim() || "—";
+        const bySmer = result.get(row.departmentId) ?? new Map<string, number>();
+        bySmer.set(smerKey, Number(row.activeStudentCount));
+        result.set(row.departmentId, bySmer);
+      }
+      return Ok(result);
     } catch {
-      return Err("Greška pri brojanju studenata po departmanima", StatusByCode[ErrorCode.INTERNAL]);
+      return Err("Greška pri brojanju studenata po departmanima i smerovima", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
