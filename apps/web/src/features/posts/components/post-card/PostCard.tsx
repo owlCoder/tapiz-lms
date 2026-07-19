@@ -23,8 +23,6 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
 
   return (
     <div className="rounded-lg flex flex-col border border-border-hi bg-ink-200 [animation:var(--animate-fade-in-up)]">
-      <div className={post.isPublished ? "h-0.5 bg-good/35" : "h-0.5 bg-primary-300/18"} />
-
       <div className="flex flex-col gap-3 p-4">
         <PostCardHeader post={post} />
         <PostCardContent post={post} isAssistant={isAssistant} onDownload={handleDownload} />

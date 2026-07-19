@@ -64,7 +64,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
 
   if (activityLoading || submissionLoading) {
     return (
-      <div className="space-y-3 border-x border-b border-border-hi bg-ink-400 px-4 py-4 animate-pulse">
+      <div className="space-y-3 border-x border-b border-border-hi bg-ink-200 px-4 py-4 animate-pulse">
         <Skeleton className="h-3 w-48" />
         <Skeleton className="h-8 w-full" />
       </div>
@@ -74,9 +74,9 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
   if (!activity) return null;
 
   return (
-    <div className="space-y-4 border-x border-b border-border-hi bg-ink-400 px-4 py-4">
+    <div className="divide-y divide-border border-x border-b border-border-hi bg-ink-200 px-4">
       {activity.description && (
-        <div>
+        <div className="py-4">
           <p className="mb-1 text-xs font-semibold text-txt-3">{t("practical.taskDescription")}</p>
           {isJsonContent(activity.description) ? (
             <PostEditor content={activity.description} onChange={() => {}} readOnly />
@@ -87,17 +87,20 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
       )}
 
       {activity.attachments.length > 0 && (
-        <div>
+        <div className="py-4">
           <p className="mb-2 text-xs font-semibold text-txt-3">{t("practical.taskFiles", { count: activity.attachments.length })}</p>
           <div className="space-y-1">
             {activity.attachments.map((attachment) => (
               <div
                 key={attachment.id}
-                className="rounded-lg flex items-center justify-between border border-border-hi bg-ink-300 px-3 py-2"
+                className="rounded-md flex items-center justify-between border border-border-hi px-2.5 py-2 transition-colors hover:border-primary-300/40 hover:bg-ink-300"
               >
-                <div>
-                  <p className="text-xs font-medium text-txt-1">{attachment.fileName}</p>
-                  <p className="text-[10px] text-txt-4">{formatBytes(attachment.size)}</p>
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <Icon.FileText size={14} className="shrink-0 text-txt-4" />
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-medium text-txt-1">{attachment.fileName}</p>
+                    <p className="text-[10px] text-txt-4">{formatBytes(attachment.size)}</p>
+                  </div>
                 </div>
                 <Button
                   size="xs"
@@ -113,13 +116,14 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
         </div>
       )}
 
-      <div>
+      <div className="-mx-4 bg-primary-300/5 px-4 py-4">
         <p className="mb-2 text-xs font-semibold text-txt-3">{t("practical.yourSubmission")}</p>
 
         {uploadOpen && (
           <div className="mb-3 space-y-2">
             <InfoBanner text={t("practical.antiCheatBanner")} variant="info" />
             <FileDropzone
+              dropzoneSize="compact"
               title={t("practical.dropzoneTitle")}
               dragActiveTitle={t("practical.dropzoneDragActive")}
               description={t("practical.dropzoneDescription")}
@@ -142,13 +146,16 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
             {submission.files.map((file) => (
               <div
                 key={file.id}
-                className="rounded-lg flex items-center justify-between border border-border-hi bg-ink-300 px-3 py-2"
+                className="rounded-md flex items-center justify-between border border-primary-300/20 bg-primary-300/5 px-2.5 py-2 transition-colors hover:border-primary-300/40"
               >
-                <div>
-                  <p className="text-xs font-medium text-txt-1">{file.fileName}</p>
-                  <p className="text-[10px] text-txt-4">{formatBytes(file.size)}</p>
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <Icon.FileText size={14} className="shrink-0 text-txt-4" />
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-medium text-txt-1">{file.fileName}</p>
+                    <p className="text-[10px] text-txt-4">{formatBytes(file.size)}</p>
+                  </div>
                 </div>
-                <div className="flex gap-1.5">
+                <div className="flex shrink-0 gap-1.5">
                   <Button
                     size="xs"
                     variant="ghost"
@@ -195,4 +202,3 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
     </div>
   );
 }
-

@@ -15,7 +15,7 @@ interface PostSchedulePanelProps {
   onClear:               () => void;
 }
 
-const inputCls = "w-full border border-border bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none focus:border-primary-300";
+const inputCls = "input-field text-xs";
 
 export function PostSchedulePanel({
   enabled,

@@ -82,7 +82,7 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
 
   if (isLoading) {
     return (
-      <div className="border-x border-b border-border-hi bg-ink-400 px-4 py-4">
+      <div className="border-x border-b border-border-hi bg-ink-200 px-4 py-4">
         <PracticalActivityDetailSkeleton />
       </div>
     );
@@ -90,8 +90,8 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
   if (!activity) return null;
 
   return (
-    <div className="space-y-6 border-x border-b border-border-hi bg-ink-400 px-4 py-4">
-      <div>
+    <div className="divide-y divide-border border-x border-b border-border-hi bg-ink-200 px-4">
+      <div className="py-4">
         <div className="flex flex-wrap gap-4 text-xs text-txt-4">
           <span>
             {t("practical.visibleFrom")} {formatDate(activity.visibleFrom)}
@@ -114,13 +114,14 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
           ))}
       </div>
 
-      <div>
+      <div className="py-4">
         <p className="mb-2 text-xs font-semibold text-txt-3">
           {t("practical.taskFiles", { count: activity.attachments.length })}
         </p>
 
         <div className="mb-3">
           <FileDropzone
+            dropzoneSize="compact"
             title={t("practical.dropzoneTitle")}
             dragActiveTitle={t("practical.dropzoneDragActive")}
             description={t("practical.dropzoneDescription")}
@@ -142,13 +143,16 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
             {activity.attachments.map((attachment) => (
               <div
                 key={attachment.id}
-                className="rounded-lg flex items-center justify-between border border-border-hi bg-ink-300 px-3 py-2"
+                className="rounded-md flex items-center justify-between border border-border-hi px-2.5 py-2 transition-colors hover:border-primary-300/40 hover:bg-ink-300"
               >
-                <div>
-                  <p className="text-xs font-medium text-txt-1">{attachment.fileName}</p>
-                  <p className="text-[10px] text-txt-4">{formatBytes(attachment.size)}</p>
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <Icon.FileText size={14} className="shrink-0 text-txt-4" />
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-medium text-txt-1">{attachment.fileName}</p>
+                    <p className="text-[10px] text-txt-4">{formatBytes(attachment.size)}</p>
+                  </div>
                 </div>
-                <div className="flex gap-1.5">
+                <div className="flex shrink-0 gap-1.5">
                   <Button
                     size="xs"
                     variant="ghost"
@@ -171,9 +175,9 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
         )}
       </div>
 
-      <div className="rounded-lg flex items-center justify-between border border-border-hi bg-ink-300 px-4 py-3">
+      <div className="flex items-center justify-between py-4">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary-300/8">
             <Icon.FileText size={15} className="text-primary-300" />
           </div>
           <div className="min-w-0">

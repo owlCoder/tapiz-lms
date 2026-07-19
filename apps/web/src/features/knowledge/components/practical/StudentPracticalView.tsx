@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { qk } from "../../../../shared/queryKeys";
 import { practicalService } from "@tapizlabs/sdk/knowledge";
 import * as Icon from "@tapizlabs/ui";
+import { LIST_ROW_PADDING_CLASSNAME, LIST_ROW_SHELL_CLASSNAME } from "../../../../shared/components/ui/listRowStyles";
 import {
   ActivityDetailExpanded,
   StudentPracticalViewEmptyState,
@@ -16,6 +18,7 @@ interface StudentPracticalViewProps {
 }
 
 export function StudentPracticalView({ subjectId }: StudentPracticalViewProps) {
+  const { t } = useTranslation("knowledge");
   const { data: activities = [], isLoading } = useQuery({
     queryKey: qk.practicalActivities(subjectId),
     queryFn: () => practicalService.list(subjectId).then((response) => response.data),
@@ -34,38 +37,51 @@ export function StudentPracticalView({ subjectId }: StudentPracticalViewProps) {
 
         return (
           <div key={activity.id}>
-            <div
-              className="rounded-lg cursor-pointer border border-border-hi bg-ink-300 px-4 py-3"
+            <button
+              type="button"
+              className={`${LIST_ROW_SHELL_CLASSNAME} ${LIST_ROW_PADDING_CLASSNAME} block w-full text-left ${
+                expanded ? "rounded-b-none border-b-transparent" : ""
+              }`}
               onClick={() => setOpenId(expanded ? null : activity.id)}
             >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="mb-1 flex items-center gap-2">
-                    <p className="text-sm font-semibold text-txt-1">{activity.title}</p>
-                    <span className="rounded-lg border border-border-hi bg-ink-400 px-1.5 py-0.5 text-[11px] text-txt-3">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender">
+                  <Icon.FileText size={16} className="text-primary-300" />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="truncate text-base font-semibold text-txt-1">{activity.title}</p>
+                    <span className="rounded-full shrink-0 border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
                       {activity.activityType}
                     </span>
                     {openUploads && (
-                      <span className="rounded-full border border-good/40 bg-good/10 px-1.5 py-0.5 text-[10px] text-good">
-                        Upload otvoren
+                      <span className="rounded-full shrink-0 border border-good/40 bg-good/10 px-2 py-0.5 text-[11px] font-medium text-good">
+                        {t("practical.uploadOpenBadge")}
                       </span>
                     )}
                   </div>
-                  <div className="flex flex-wrap gap-3 text-xs text-txt-4">
-                    <span>
-                      Upload: {formatDate(activity.uploadsOpenAt)} - {formatDate(activity.uploadsCloseAt)}
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-full border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
+                      {t("practical.uploadRange", {
+                        from: formatDate(activity.uploadsOpenAt),
+                        to: formatDate(activity.uploadsCloseAt),
+                      })}
                     </span>
-                    <span>{activity.attachmentCount} fajlova zadatka</span>
+                    <span className="rounded-full border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
+                      {t("practical.attachments", { count: activity.attachmentCount })}
+                    </span>
                   </div>
                 </div>
+
                 <Icon.ChevronDown
                   size={14}
-                  className={`text-txt-4 transition-transform duration-150 ${
+                  className={`shrink-0 text-txt-4 transition-transform duration-150 ${
                     expanded ? "rotate-180" : "rotate-0"
                   }`}
                 />
               </div>
-            </div>
+            </button>
 
             {expanded && <ActivityDetailExpanded activityId={activity.id} uploadOpen={openUploads} />}
           </div>

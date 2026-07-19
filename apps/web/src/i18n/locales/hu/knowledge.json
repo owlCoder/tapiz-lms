@@ -287,6 +287,7 @@
     "empty": "Nincs tevékenység ehhez a tárgyhoz.",
     "studentEmpty": "Ehhez a tárgyhoz nem érhető el tevékenység.",
     "attachments": "{{count}} feladatfájl",
+    "uploadOpenBadge": "Feltöltés nyitva",
     "open": "Megnyitás",
     "collapse": "Összecsukás",
     "actions": "Műveletek",
