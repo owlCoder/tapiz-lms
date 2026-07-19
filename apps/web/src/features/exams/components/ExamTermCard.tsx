@@ -5,6 +5,7 @@ import { examExcelService } from "@tapizlabs/sdk/exams";
 import { ActionMenu, Button, Checkbox, EmptyState, SidePanel, Skeleton } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { Pagination } from "../../../shared/components/shared/Pagination";
+import { LIST_ROW_CLASSNAME } from "../../../shared/components/ui/listRowStyles";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { formatDateTime, isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date";
@@ -93,7 +94,7 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
   };
 
   return (
-    <div className="rounded-lg border border-border-hi bg-ink-300 px-4 py-4 space-y-3">
+    <div className={`${LIST_ROW_CLASSNAME} space-y-3`}>
       <div className="flex items-start gap-3">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-ink-400 text-primary-300">
           <Icon.Calendar size={17} />

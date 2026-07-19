@@ -20,8 +20,9 @@ export class PostService implements IPostService {
     private readonly activityLog?: IActivityLogService,
   ) {}
 
-  getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number): Promise<Result<PostPage>> { return this.base.getBySubject(subjectId, publishedOnly, page, limit); }
-  getById(id: number): Promise<Result<PostDetailDto>> { return this.base.getById(id); }
+  getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number, requesterStudentId: number | null): Promise<Result<PostPage>> { return this.base.getBySubject(subjectId, publishedOnly, page, limit, requesterStudentId); }
+  getById(id: number, requesterStudentId: number | null): Promise<Result<PostDetailDto>> { return this.base.getById(id, requesterStudentId); }
+  votePoll(studentId: number, postId: number, optionId: number): Promise<Result<void>> { return this.base.votePoll(studentId, postId, optionId); }
 
   async create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>> {
     const result = await this.base.create(assistantId, subjectId, dto);
@@ -51,7 +52,7 @@ export class PostService implements IPostService {
   }
 
   async delete(assistantId: number, id: number): Promise<Result<void>> {
-    const existing = await this.base.getById(id);
+    const existing = await this.base.getById(id, null);
     // Must read + delete storage files BEFORE the DB delete below: the DB
     // cascade (post_attachments.post_id → posts.id) removes the attachment
     // rows the moment the post row is deleted, so there would be nothing

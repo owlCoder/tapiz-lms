@@ -241,6 +241,11 @@ CREATE INDEX IF NOT EXISTS idx_posts_subject_created ON posts (subject_id, "crea
 CREATE INDEX IF NOT EXISTS idx_posts_assistant       ON posts (assistant_id);
 CREATE INDEX IF NOT EXISTS idx_post_attachments_post ON post_attachments (post_id);
 
+-- ── poll_options / poll_votes ────────────────────────────────
+-- poll_votes' primary key (post_id, student_id) already covers per-post/per-student
+-- lookups — no separate index needed there.
+CREATE INDEX IF NOT EXISTS idx_poll_options_post ON poll_options (post_id);
+
 -- ── materials ────────────────────────────────────────────────
 CREATE INDEX IF NOT EXISTS idx_materials_subject             ON materials (subject_id);
 CREATE INDEX IF NOT EXISTS idx_materials_subject_folder      ON materials (subject_id, folder);
@@ -280,6 +285,8 @@ CREATE INDEX IF NOT EXISTS idx_activity_submissions_activity ON activity_submiss
 
 -- ── submission_files ─────────────────────────────────────────
 CREATE INDEX IF NOT EXISTS idx_submission_files_submission ON submission_files (submission_id);
+-- "Tapiz AntiCheat" exact-match duplicate grouping (WHERE "contentHash" IS NOT NULL)
+CREATE INDEX IF NOT EXISTS idx_submission_files_hash ON submission_files ("contentHash");
 
 -- ── assistant_todos ──────────────────────────────────────────
 -- listByAssistant — primary access pattern

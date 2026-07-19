@@ -55,12 +55,10 @@ export function PostEditorModal({ subjectId, post, isOpen = true, onClose }: Pos
           pendingFiles={manager.pendingFiles}
           uploadingFile={manager.uploadingFile}
           deletingId={manager.deletingId}
-          fileInputRef={manager.fileInputRef}
-          onFileSelect={manager.handleFileSelect}
+          onFilesSelected={manager.handleFilesSelected}
           onDeleteAttachment={manager.handleDeleteAttachment}
           onDownloadAttachment={manager.handleDownload}
           onRemovePendingFile={manager.removePendingFile}
-          onOpenFilePicker={manager.openFilePicker}
         />
 
         <PostPublishToggle

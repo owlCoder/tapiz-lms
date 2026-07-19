@@ -23,6 +23,12 @@ export const createPostBodySchema = z.object({
   lockAfter: isoDateTime.optional().nullable(),
   notifyOnPublish: z.boolean().optional(),
   publishToAllGroups: z.boolean().optional(),
+  pollOptions: z.array(z.object({ label: nonEmptyString.max(200) })).min(2).max(10).optional(),
+  pollClosesAt: isoDateTime.optional().nullable(),
+});
+
+export const votePollBodySchema = z.object({
+  optionId: id,
 });
 
 export const updatePostBodySchema = z.object({

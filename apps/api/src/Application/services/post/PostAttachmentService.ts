@@ -38,7 +38,7 @@ export class PostAttachmentService implements IPostAttachmentService {
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
 
-    const postResult = await this.postRepo.findById(postId);
+    const postResult = await this.postRepo.findById(postId, null);
     if (!postResult.ok) return postResult;
     if (!postResult.value) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
 
@@ -58,7 +58,7 @@ export class PostAttachmentService implements IPostAttachmentService {
   async deleteAllForPost(postId: number): Promise<void> {
     const result = await this.attachmentRepo.findByPost(postId);
     if (!result.ok) return;
-    const postResult = await this.postRepo.findById(postId);
+    const postResult = await this.postRepo.findById(postId, null);
     if (!postResult.ok || !postResult.value) return;
     const scope = await this.scopeResolver.resolveSubjectScope(postResult.value.subject_id);
     await Promise.allSettled(result.value.map((a) => this.storage.delete(a.fileId, scope)));
@@ -74,7 +74,7 @@ export class PostAttachmentService implements IPostAttachmentService {
     if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
     if (attachResult.value.post_id !== postId) return ErrCode(MessageCode.FILE_WRONG_POST);
 
-    const postResult = await this.postRepo.findById(postId);
+    const postResult = await this.postRepo.findById(postId, null);
     if (!postResult.ok) return postResult;
     if (!postResult.value) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
     const scope = await this.scopeResolver.resolveSubjectScope(postResult.value.subject_id);
@@ -95,7 +95,7 @@ export class PostAttachmentService implements IPostAttachmentService {
     if (!attachResult.ok) return attachResult;
     if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
 
-    const postResult = await this.postRepo.findById(attachResult.value.post_id);
+    const postResult = await this.postRepo.findById(attachResult.value.post_id, null);
     if (!postResult.ok) return postResult;
     if (!postResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
     const scope = await this.scopeResolver.resolveSubjectScope(postResult.value.subject_id);

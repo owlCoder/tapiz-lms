@@ -1,5 +1,4 @@
-import { useRef, useState } from "react";
-import type { ChangeEvent } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { postService } from "@tapizlabs/sdk/posts";
@@ -23,7 +22,11 @@ export function usePostFormManager({
   const [title, setTitle] = useState(post?.title ?? "");
   const [content, setContent] = useState(post?.content ?? "");
   const [isPublished, setIsPublished] = useState(post?.isPublished ?? false);
-  const [showSchedule, setShowSchedule] = useState(true);
+  // Edit mode defaults to showing the panel when the post already has scheduling
+  // fields set, so an assistant editing a scheduled post doesn't lose that context.
+  const [showSchedule, setShowSchedule] = useState(
+    isEdit ? Boolean(post?.publishAt || post?.expiresAt) : false,
+  );
   const [scheduleCleared, setScheduleCleared] = useState(false);
   const [publishAt, setPublishAtState] = useState(isoToLocalDatetimeInput(post?.publishAt));
   const [expiresAt, setExpiresAtState] = useState(isoToLocalDatetimeInput(post?.expiresAt));
@@ -34,7 +37,9 @@ export function usePostFormManager({
   const [uploadingFile, setUploadingFile] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [hasPoll, setHasPoll] = useState(false);
+  const [pollOptions, setPollOptions] = useState<string[]>(["", ""]);
+  const [pollClosesAt, setPollClosesAt] = useState("");
 
   usePostDraftAutosave({
     subjectId,
@@ -50,6 +55,11 @@ export function usePostFormManager({
       if (!content.trim() || content === "{}") throw new Error("Sadržaj je obavezan");
       if (publishAt && expiresAt && new Date(expiresAt) <= new Date(publishAt)) {
         throw new Error("Datum isteka mora biti posle datuma objave");
+      }
+
+      const trimmedPollOptions = hasPoll ? pollOptions.map((o) => o.trim()).filter(Boolean) : [];
+      if (hasPoll && trimmedPollOptions.length < 2) {
+        throw new Error(t("posts.poll.needTwoOptions"));
       }
 
       const scheduleFields = scheduleCleared ? {
@@ -70,7 +80,13 @@ export function usePostFormManager({
         return;
       }
 
-      const createRes = await postService.create(subjectId, { title, content, isPublished, ...scheduleFields });
+      const createRes = await postService.create(subjectId, {
+        title, content, isPublished, ...scheduleFields,
+        ...(trimmedPollOptions.length >= 2 ? {
+          pollOptions: trimmedPollOptions.map((label) => ({ label })),
+          pollClosesAt: localDatetimeToIso(pollClosesAt),
+        } : {}),
+      });
       const newPostId = createRes.data.id;
       for (const file of pendingFiles) {
         await postService.uploadAttachment(newPostId, file);
@@ -84,10 +100,9 @@ export function usePostFormManager({
     onError: (e: Error) => setError(e.message),
   });
 
-  const handleFileSelect = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const handleFilesSelected = async (files: FileList) => {
+    const file = files[0];
     if (!file) return;
-    if (fileInputRef.current) fileInputRef.current.value = "";
 
     if (!ALLOWED_MIME_TYPES.has(file.type)) {
       setError(t("posts.allowedFormats"));
@@ -157,6 +172,20 @@ export function usePostFormManager({
     setScheduleCleared(true);
   };
 
+  const toggleSchedule = () => setShowSchedule((prev) => !prev);
+
+  const togglePoll = () => setHasPoll((prev) => !prev);
+
+  const setPollOption = (index: number, value: string) => {
+    setPollOptions((prev) => prev.map((option, i) => (i === index ? value : option)));
+  };
+
+  const addPollOption = () => setPollOptions((prev) => [...prev, ""]);
+
+  const removePollOption = (index: number) => {
+    setPollOptions((prev) => prev.filter((_, i) => i !== index));
+  };
+
   return {
     isEdit,
     title,
@@ -181,17 +210,24 @@ export function usePostFormManager({
     deletingId,
     error,
     setError,
-    fileInputRef,
     savePending: saveMutation.isPending,
-    handleFileSelect,
+    handleFilesSelected,
     handleDeleteAttachment,
     handleDownload,
     removePendingFile,
-    openFilePicker: () => fileInputRef.current?.click(),
     clearSchedule,
+    toggleSchedule,
     handleSave: () => {
       setError(null);
       saveMutation.mutate();
     },
+    hasPoll,
+    togglePoll,
+    pollOptions,
+    setPollOption,
+    addPollOption,
+    removePollOption,
+    pollClosesAt,
+    setPollClosesAt,
   };
 }

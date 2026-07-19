@@ -11,6 +11,21 @@ export const postAttachmentSchema = z.object({
   uploadedAt: z.string(),
 });
 
+/** Mirrors `Domain/dto/posts/PollOptionDto.ts`. */
+export const pollOptionSchema = z.object({
+  id: z.number().int(),
+  label: z.string(),
+  position: z.number().int(),
+  voteCount: z.number().int(),
+});
+
+/** Mirrors `Domain/dto/posts/PollOptionDto.ts`'s `PollDto`. `myVote` is the requester's own option id, or null if unvoted/not a student. */
+export const pollSchema = z.object({
+  closesAt: z.string().nullable(),
+  options: z.array(pollOptionSchema),
+  myVote: z.number().int().nullable(),
+});
+
 /** Mirrors `Domain/dto/posts/PostSummaryDto.ts`, as returned by `getBySubject` (list). */
 export const postSummarySchema = z.object({
   id: z.number().int(),
@@ -26,6 +41,7 @@ export const postSummarySchema = z.object({
   lockAfter: z.string().nullable(),
   notifyOnPublish: z.boolean(),
   publishToAllGroups: z.boolean(),
+  poll: pollSchema.nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -52,9 +68,13 @@ export const postDetailSchema = z.object({
   lockAfter: z.string().nullable(),
   notifyOnPublish: z.boolean(),
   publishToAllGroups: z.boolean(),
+  poll: pollSchema.nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
+
+/** `POST /:id/poll/vote` result — returns the fresh poll state (updated counts + own vote). */
+export const pollVoteResultSchema = pollSchema;
 
 /**
  * `create`/`update`/`schedule` resolve to `Domain/models/Post.ts` (the bare model, no

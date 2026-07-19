@@ -67,3 +67,14 @@ export interface UngradedSubmissionDto {
   submittedAt: string;
   deadline: string | null;
 }
+
+/** AntiCheat exact-match group: submission files sharing an identical content-hash within one activity. */
+export interface DuplicateGroupDto {
+  files: {
+    submissionId: number;
+    studentId: number;
+    studentName: string;
+    fileId: number;
+    fileName: string;
+  }[];
+}

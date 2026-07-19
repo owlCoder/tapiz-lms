@@ -156,8 +156,14 @@ export const submissionFiles = pgTable("submission_files", {
   mimeType:      varchar("mimeType", { length: 127 }).notNull().default("application/octet-stream"),
   size:          integer("size").notNull().default(0),
   uploadedAt:    timestamp("uploadedAt", { withTimezone: true }).notNull().defaultNow(),
+  /** SHA-256 hex of the raw file bytes, computed at upload time. Used only to group
+   * bit-for-bit identical submissions within the same activity (AntiCheat exact-match check) —
+   * not a security/integrity hash, so no salt/HMAC needed. Nullable: files uploaded before this
+   * column existed have no hash and are simply excluded from duplicate grouping. */
+  contentHash:   varchar("contentHash", { length: 64 }),
 }, (t) => [
   index("idx_submission_files_submission").on(t.submission_id),
+  index("idx_submission_files_hash").on(t.contentHash),
 ]);
 
 export const questionTags = pgTable("question_tags", {

@@ -5,6 +5,7 @@ import type {
   MySubmissionDto,
   GradeSubmissionDto,
   UngradedSubmissionDto,
+  DuplicateGroupDto,
 } from "../../dto/knowledge/PracticalActivityDto";
 
 export interface ISubmissionGradingService {
@@ -17,4 +18,6 @@ export interface ISubmissionGradingService {
   gradeSubmission(assistantId: number, submissionId: number, dto: GradeSubmissionDto): Promise<Result<void>>;
   /** Cross-subject grading queue: every ungraded practical submission across all activities this assistant owns. */
   getGradingQueue(assistantId: number): Promise<Result<UngradedSubmissionDto[]>>;
+  /** AntiCheat exact-match check: groups of submission files with identical content-hash within one activity. Assistant/owner only. */
+  getDuplicateGroups(assistantId: number, activityId: number): Promise<Result<DuplicateGroupDto[]>>;
 }

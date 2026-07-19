@@ -4,6 +4,7 @@ import { SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { PostFormAttachmentsSection } from "./PostFormAttachmentsSection";
 import { PostFormFields } from "./PostFormFields";
+import { PostFormPollSection } from "./PostFormPollSection";
 import { PostPublishToggle } from "./PostPublishToggle";
 import { PostSchedulePanel } from "./PostSchedulePanel";
 import type { PostFormProps } from "./types";
@@ -74,20 +75,34 @@ export function PostForm({
           pendingFiles={manager.pendingFiles}
           uploadingFile={manager.uploadingFile}
           deletingId={manager.deletingId}
-          fileInputRef={manager.fileInputRef}
-          onFileSelect={manager.handleFileSelect}
+          onFilesSelected={manager.handleFilesSelected}
           onDeleteAttachment={manager.handleDeleteAttachment}
           onDownloadAttachment={manager.handleDownload}
           onRemovePendingFile={manager.removePendingFile}
-          onOpenFilePicker={manager.openFilePicker}
         />
 
-        <div className="space-y-3">
+        <div className="divide-y divide-border *:py-3 first:*:pt-0">
           <PostPublishToggle
             isPublished={manager.isPublished}
             onToggle={() => manager.setIsPublished(!manager.isPublished)}
           />
+
+          {!manager.isEdit && (
+            <PostFormPollSection
+              hasPoll={manager.hasPoll}
+              onTogglePoll={manager.togglePoll}
+              pollOptions={manager.pollOptions}
+              onPollOptionChange={manager.setPollOption}
+              onAddPollOption={manager.addPollOption}
+              onRemovePollOption={manager.removePollOption}
+              pollClosesAt={manager.pollClosesAt}
+              onPollClosesAtChange={manager.setPollClosesAt}
+            />
+          )}
+
           <PostSchedulePanel
+            enabled={manager.showSchedule}
+            onToggleEnabled={manager.toggleSchedule}
             publishAt={manager.publishAt}
             setPublishAt={manager.setPublishAt}
             expiresAt={manager.expiresAt}

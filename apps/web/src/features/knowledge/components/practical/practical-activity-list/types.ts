@@ -23,6 +23,8 @@ export interface PracticalActivityRowProps {
   activity: PracticalActivitySummaryDto;
   index: number;
   isEditLoading: boolean;
+  /** Whether this row's detail is currently expanded inline below it. */
+  isOpen: boolean;
   onOpen: () => void;
   onGrade: () => void;
   onEdit: () => void;

@@ -1,4 +1,5 @@
 import type { PostAttachmentDto } from "./PostAttachmentDto";
+import type { PollDto } from "./PollOptionDto";
 
 export interface PostSummaryDto {
   id: number;
@@ -14,6 +15,8 @@ export interface PostSummaryDto {
   lockAfter: Date | null;
   notifyOnPublish: boolean;
   publishToAllGroups: boolean;
+  /** Present only when the post has an attached poll. */
+  poll: PollDto | null;
   createdAt: Date;
   updatedAt: Date;
 }

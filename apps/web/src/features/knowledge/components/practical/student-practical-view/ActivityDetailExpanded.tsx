@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { qk } from "../../../../../shared/queryKeys";
@@ -7,6 +7,8 @@ import { useToast } from "../../../../../shared/hooks/useToast";
 import { useApiError } from "../../../../../shared/hooks/useApiError";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
+import { FileDropzone } from "@tapizlabs/ui";
+import { InfoBanner } from "@tapizlabs/ui";
 import { Skeleton } from "@tapizlabs/ui";
 import { PostEditor } from "../../../../posts/components/PostEditor";
 import * as Icon from "@tapizlabs/ui";
@@ -22,7 +24,6 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmDeleteFileId, setConfirmDeleteFileId] = useState<number | null>(null);
 
   const { data: activity, isLoading: activityLoading } = useQuery({
@@ -113,32 +114,24 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
       )}
 
       <div>
-        <div className="mb-2 flex items-center justify-between">
-          <p className="text-xs font-semibold text-txt-3">{t("practical.yourSubmission")}</p>
-          {uploadOpen && (
-            <>
-              <input
-                ref={fileInputRef}
-                type="file"
-                className="hidden"
-                onChange={(event) => {
-                  const file = event.target.files?.[0];
-                  if (file) uploadMutation.mutate(file);
-                  event.target.value = "";
-                }}
-              />
-              <Button
-                size="xs"
-                variant="ghost"
-                icon={<Icon.Plus size={12} />}
-                loading={uploadMutation.isPending}
-                onClick={() => fileInputRef.current?.click()}
-              >
-                {t("practical.addFile")}
-              </Button>
-            </>
-          )}
-        </div>
+        <p className="mb-2 text-xs font-semibold text-txt-3">{t("practical.yourSubmission")}</p>
+
+        {uploadOpen && (
+          <div className="mb-3 space-y-2">
+            <InfoBanner text={t("practical.antiCheatBanner")} variant="info" />
+            <FileDropzone
+              title={t("practical.dropzoneTitle")}
+              dragActiveTitle={t("practical.dropzoneDragActive")}
+              description={t("practical.dropzoneDescription")}
+              actionLabel={t("practical.addFile")}
+              disabled={uploadMutation.isPending}
+              onFilesSelected={(files) => {
+                const file = files[0];
+                if (file) uploadMutation.mutate(file);
+              }}
+            />
+          </div>
+        )}
 
         {!submission || submission.files.length === 0 ? (
           <p className="rounded-lg border border-dashed border-border-hi py-3 text-center text-xs text-txt-4">

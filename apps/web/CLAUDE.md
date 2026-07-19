@@ -37,7 +37,7 @@ Import all UI primitives from `@tapizlabs/ui`. Do not reimplement existing compo
 - Info/warning banners → `<InfoBanner>`
 - Modals → `<BaseModal>` or `<ConfirmDialog>`
 - Buttons, inputs, badges, tables, etc. → from `@tapizlabs/ui`
-- Theming/skins: `contexts/ThemeContext.tsx` + `shared/hooks/useApplySkin.ts` apply light/dark + the 8 `data-skin` color skins from `@tapizlabs/ui@^2.3.1`; picker UI in `features/settings/components/AppearanceSection.tsx`. Marketing/landing pages ignore `data-skin` by design.
+- Theming/skins: `contexts/ThemeContext.tsx` + `shared/hooks/useApplySkin.ts` apply light/dark + the 8 `data-skin` color skins from `@tapizlabs/ui` (installed version drifts — check `package.json` or `npm view @tapizlabs/ui version`); picker UI in `features/settings/components/AppearanceSection.tsx`. Marketing/landing pages ignore `data-skin` by design.
 
 ## Rules
 
@@ -54,7 +54,7 @@ Import all UI primitives from `@tapizlabs/ui`. Do not reimplement existing compo
 
 ## Versioning & Changelog
 
-App version scheme is `vM.DDMMYY` (major.dayMonthYear, e.g. `1.110726` = major 1, 11 July 2026) — **not semver**. Source of truth: `apps/web/package.json`'s `version` field; keep `public/changelog.json`'s latest entry's `version` in sync with it whenever bumping.
+App version follows the ecosystem `M.DDMMYY[.N]-w` scheme documented in the workspace root `CLAUDE.md` (e.g. `1.160726-w` = major 1, 16 July 2026, web build) — **not semver**. Source of truth: `apps/web/package.json`'s `version` field; keep `public/changelog.json`'s latest entry's `version` in sync with it whenever bumping.
 
 When shipping a release worth surfacing to users:
 - Bump `package.json` `version` to the new `vM.DDMMYY`.

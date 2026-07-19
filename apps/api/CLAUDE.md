@@ -1,15 +1,15 @@
 # tapiz-lms / apps/api Rules
 
-TypeScript Hono REST API with Clean Architecture running on **Vercel Serverless**. Part of the `tapiz-lms` monorepo (not the legacy `tapiz-rest-api` repo) — see root [`../../CLAUDE.md`](../../CLAUDE.md) if present, and [`MAP.md`](MAP.md) for navigation.
+TypeScript Hono REST API with Clean Architecture running on **Vercel Serverless**. Part of the `tapiz-lms` monorepo (not the legacy `tapiz-rest-api` repo) — see workspace root [`../../../CLAUDE.md`](../../../CLAUDE.md) and [`MAP.md`](MAP.md) for navigation.
 
 ## Structure
 
-- `src/Presentation`: Hono routes (thin factories calling `mountContractRouter`), `contracts/` (RouteContract pattern — all 28 domains migrated), middleware, OpenAPI, request schemas.
+- `src/Presentation`: Hono routes (thin factories calling `mountContractRouter`), `contracts/` (RouteContract pattern — all domains migrated, 36 and counting), middleware, OpenAPI, request schemas.
 - `src/Domain`: DTOs, models, ports, repository/service interfaces, domain utils.
 - `src/Application`: service implementations and orchestration.
 - `src/Infrastructure`: db, repositories, cache, config, logging, DI, external adapters.
 
-## RouteContract pattern (the only pattern for new routes; all 28 domains are migrated — see `MAP.md` for per-domain quirks and exceptions)
+## RouteContract pattern (the only pattern for new routes; all domains are migrated — see `MAP.md` for per-domain quirks and exceptions)
 
 A domain's routing + OpenAPI doc come from **one** declarative source: a contract manifest, not a hand-written route file plus a hand-maintained OpenAPI doc.
 

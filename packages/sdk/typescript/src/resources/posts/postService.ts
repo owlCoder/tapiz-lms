@@ -9,6 +9,7 @@ export interface PostPage {
 }
 import type { PostDetailDto } from "../../contracts/posts/models/PostDetailDto";
 import type { PostAttachmentDto } from "../../contracts/posts/models/PostAttachmentDto";
+import type { PollDto } from "../../contracts/posts/models/PollDto";
 
 export const postService = {
   listBySubject: (subjectId: number, page = 1, limit = 10) =>
@@ -21,7 +22,11 @@ export const postService = {
     title: string; content: string; isPublished?: boolean;
     publishAt?: string | null; expiresAt?: string | null;
     notifyOnPublish?: boolean; publishToAllGroups?: boolean;
+    pollOptions?: { label: string }[]; pollClosesAt?: string | null;
   }) => apiClient.post<PostDetailDto>(`/posts/subject/${subjectId}`, data),
+
+  votePoll: (postId: number, optionId: number) =>
+    apiClient.post<PollDto>(`/posts/${postId}/poll/vote`, { optionId }),
 
   update: (id: number, data: {
     title?: string; content?: string; isPublished?: boolean;

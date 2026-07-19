@@ -6,4 +6,5 @@ export class SubmissionFile {
   mimeType!: string;
   size!: number;
   uploadedAt!: Date;
+  contentHash!: string | null;
 }

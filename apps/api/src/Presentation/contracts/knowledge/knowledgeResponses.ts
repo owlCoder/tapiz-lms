@@ -355,3 +355,16 @@ export const ungradedSubmissionSchema = z.object({
 });
 
 export const gradingQueueSchema = z.array(ungradedSubmissionSchema);
+
+/** AntiCheat exact-match group: submission files sharing an identical content-hash within one activity. */
+export const duplicateGroupSchema = z.object({
+  files: z.array(z.object({
+    submissionId: z.int(),
+    studentId: z.int(),
+    studentName: z.string(),
+    fileId: z.int(),
+    fileName: z.string(),
+  })),
+});
+
+export const duplicateGroupListSchema = z.array(duplicateGroupSchema);

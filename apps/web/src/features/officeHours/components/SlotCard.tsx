@@ -4,6 +4,7 @@ import type { SlotDto } from "@tapizlabs/sdk/office-hours";
 import { useSlotBookings } from "../hooks/useOfficeHours";
 import { ActionMenu, Button, SidePanel, Skeleton } from "@tapizlabs/ui";
 import { Pagination } from "../../../shared/components/shared/Pagination";
+import { LIST_ROW_CLASSNAME } from "../../../shared/components/ui/listRowStyles";
 import * as Icon from "@tapizlabs/ui";
 import { dateLocale } from "../../../utils/date";
 
@@ -63,7 +64,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
 
   return (
     <>
-      <div className="rounded-lg group border border-border-hi bg-ink-300 px-4 py-4 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
+      <div className={LIST_ROW_CLASSNAME}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
         <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
           <span className="text-xs font-semibold text-primary-300">

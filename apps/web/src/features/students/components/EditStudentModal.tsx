@@ -1,7 +1,7 @@
 // Side panel for editing a student's name, academic fields and account status.
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapizlabs/ui";
+import { Button, Switch } from "@tapizlabs/ui";
 import { Student } from "../../../shared/models/Student";
 import { Edit, X, Check } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
@@ -211,25 +211,12 @@ export function EditStudentModal({ student, isOpen, saving, onSave, onCancel }: 
         </div>
 
         <div className="flex items-center justify-between rounded-md border border-border bg-ink-300 px-3 py-2.5">
-          <div>
-            <p className="text-[13px] font-medium text-txt-1">{t("students.edit.accountStatus")}</p>
-            <p className="mt-0.5 text-[11px] text-txt-3">
-              {form.isActive ? t("students.edit.canLogin") : t("students.edit.accessBlocked")}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => set("isActive", !form.isActive)}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none ${
-              form.isActive ? "bg-primary-500" : "bg-ink-200"
-            }`}
-          >
-            <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-ink-100 shadow transition-transform duration-200 ${
-                form.isActive ? "translate-x-6" : "translate-x-1"
-              }`}
-            />
-          </button>
+          <Switch
+            checked={form.isActive}
+            onChange={(checked) => set("isActive", checked)}
+            label={t("students.edit.accountStatus")}
+            description={form.isActive ? t("students.edit.canLogin") : t("students.edit.accessBlocked")}
+          />
         </div>
       </div>
     </SidePanel>

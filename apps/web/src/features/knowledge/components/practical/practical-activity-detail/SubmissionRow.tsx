@@ -9,6 +9,8 @@ import type { SubmissionDto } from "../../../models/PracticalActivity";
 interface SubmissionRowProps {
   submission: SubmissionDto;
   isGrading: boolean;
+  /** True when Tapiz AntiCheat found another submission in this activity with byte-identical file content. */
+  isFlagged?: boolean;
   onStartGrade: () => void;
   onCancelGrade: () => void;
   onGraded: () => void;
@@ -21,6 +23,7 @@ const inputClassName =
 export function SubmissionRow({
   submission,
   isGrading,
+  isFlagged,
   onStartGrade,
   onCancelGrade,
   onGraded,
@@ -46,11 +49,22 @@ export function SubmissionRow({
   };
 
   return (
-    <div className="rounded-lg border border-border-hi bg-ink-300">
+    <div className={`rounded-lg border bg-ink-300 ${isFlagged ? "border-signal-400/40" : "border-border-hi"}`}>
       <div className="space-y-2 px-4 py-3">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium text-txt-1">{submission.studentName}</p>
+            <div className="flex items-center gap-1.5">
+              <p className="text-sm font-medium text-txt-1">{submission.studentName}</p>
+              {isFlagged && (
+                <span
+                  className="inline-flex items-center gap-1 rounded-md border border-signal-400/30 bg-signal-400/10 px-1.5 py-0.5 text-[10px] font-semibold text-signal-500"
+                  title={t("practical.antiCheatFlagTitle")}
+                >
+                  <Icon.Ban size={10} />
+                  {t("practical.antiCheatFlag")}
+                </span>
+              )}
+            </div>
             <p className="text-xs text-txt-4">
               {submission.smer} {submission.indexNumber}/{submission.enrollmentYear}
             </p>

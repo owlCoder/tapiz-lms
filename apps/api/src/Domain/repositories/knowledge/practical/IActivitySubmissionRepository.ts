@@ -12,7 +12,9 @@ export interface IActivitySubmissionRepository {
   findOrCreateSubmission(activityId: number, studentId: number): Promise<Result<ActivitySubmission>>;
   findSubmission(activityId: number, studentId: number): Promise<Result<ActivitySubmission | null>>;
   findSubmissionById(submissionId: number): Promise<Result<ActivitySubmission | null>>;
-  addSubmissionFile(submissionId: number, fileId: string, fileName: string, mimeType: string, size: number): Promise<Result<SubmissionFile>>;
+  addSubmissionFile(submissionId: number, fileId: string, fileName: string, mimeType: string, size: number, contentHash: string): Promise<Result<SubmissionFile>>;
+  /** Groups submission files by identical contentHash within one activity — exact-match duplicate detection ("AntiCheat"). Only returns groups with 2+ members; files with a null hash (uploaded before this column existed) are excluded. */
+  findDuplicateGroups(activityId: number): Promise<Result<{ contentHash: string; files: { submissionId: number; studentId: number; studentName: string; fileId: number; fileName: string }[] }[]>>;
   deleteSubmissionFile(fileId: number, submissionId: number): Promise<Result<void>>;
   findSubmissionFile(fileId: number): Promise<Result<SubmissionFile | null>>;
   findSubmissionFiles(submissionId: number): Promise<Result<SubmissionFile[]>>;

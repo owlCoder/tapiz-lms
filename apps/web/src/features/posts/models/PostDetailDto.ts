@@ -1,4 +1,5 @@
 import type { PostAttachmentDto } from "./PostAttachmentDto";
+import type { PollDto } from "./PollDto";
 
 export interface PostDetailDto {
   id: number;
@@ -13,6 +14,7 @@ export interface PostDetailDto {
   lockAfter: string | null;
   notifyOnPublish: boolean;
   publishToAllGroups: boolean;
+  poll: PollDto | null;
   createdAt: string;
   updatedAt: string;
 }

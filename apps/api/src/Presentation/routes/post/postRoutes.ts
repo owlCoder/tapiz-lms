@@ -17,6 +17,7 @@ import {
   postScheduleContract,
   postUpdateContract,
   postUploadAttachmentContract,
+  postVotePollContract,
 } from "../../contracts/post/postContracts";
 
 function isStudentVisibleContent(isPublished: boolean, publishAt: Date | null, expiresAt: Date | null): boolean {
@@ -31,7 +32,8 @@ export function createPostRouter(postService: IPostService): Hono {
     postListBySubject: async (c, { params, query }) => {
       const user          = c.get("user");
       const publishedOnly = user.role === "student";
-      const result = await postService.getBySubject(params.subjectId, publishedOnly, query.page, query.limit);
+      const requesterStudentId = user.role === "student" ? user.sub : null;
+      const result = await postService.getBySubject(params.subjectId, publishedOnly, query.page, query.limit, requesterStudentId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, postListBySubjectContract, 200, result.value);
     },
@@ -43,7 +45,9 @@ export function createPostRouter(postService: IPostService): Hono {
     },
 
     postGetById: async (c, { params }) => {
-      const result = await postService.getById(params.id);
+      const user = c.get("user");
+      const requesterStudentId = user.role === "student" ? user.sub : null;
+      const result = await postService.getById(params.id, requesterStudentId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       if (
         c.get("user").role === "student" &&
@@ -63,6 +67,8 @@ export function createPostRouter(postService: IPostService): Hono {
         expiresAt:          body.expiresAt  != null ? new Date(body.expiresAt)  : null,
         notifyOnPublish:    body.notifyOnPublish    ?? false,
         publishToAllGroups: body.publishToAllGroups ?? false,
+        pollOptions:        body.pollOptions,
+        pollClosesAt:       body.pollClosesAt != null ? new Date(body.pollClosesAt) : null,
       });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, postCreateContract, 201, result.value);
@@ -118,6 +124,15 @@ export function createPostRouter(postService: IPostService): Hono {
       const result = await postService.deleteAttachment(c.get("user").sub, params.id, params.attachmentId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, postDeleteAttachmentContract, 200, { message: "Fajl obrisan" });
+    },
+
+    postVotePoll: async (c, { params, body }) => {
+      const studentId = c.get("user").sub;
+      const voteResult = await postService.votePoll(studentId, params.id, body.optionId);
+      if (!voteResult.ok) return sendError(c, voteResult.error, voteResult.statusCode);
+      const freshResult = await postService.getById(params.id, studentId);
+      if (!freshResult.ok) return sendError(c, freshResult.error, freshResult.statusCode);
+      return respond(c, postVotePollContract, 200, freshResult.value.poll ?? { closesAt: null, options: [], myVote: null });
     },
   });
 

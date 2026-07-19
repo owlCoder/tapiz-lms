@@ -18,29 +18,6 @@ export function PracticalActivityList({ subjectId, initialActivityId }: Practica
 
   if (manager.isLoading) return <PracticalActivityListSkeleton />;
 
-  if (manager.selectedId) {
-    const activity = manager.activities.find((item) => item.id === manager.selectedId);
-    return (
-      <div className="space-y-4">
-        <Button
-          variant="secondary"
-          size="sm"
-          icon={<Icon.ChevronLeft size={13} />}
-          onClick={() => manager.setSelectedId(null)}
-        >
-          {t("practical.allActivities")}
-        </Button>
-        {activity && (
-          <PracticalActivityDetail
-            activityId={manager.selectedId}
-            subjectId={subjectId}
-            autoOpenSubmissions={manager.selectedId === manager.autoOpenSubmissionsId}
-          />
-        )}
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-end">
@@ -80,19 +57,31 @@ export function PracticalActivityList({ subjectId, initialActivityId }: Practica
       {manager.activities.length === 0 && !manager.formMode ? (
         <PracticalActivitiesEmptyState />
       ) : (
-        <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-          {manager.activities.map((activity, index) => (
-            <PracticalActivityRow
-              key={activity.id}
-              activity={activity}
-              index={index + 1}
-              isEditLoading={manager.loadingEditId === activity.id}
-              onOpen={() => manager.setSelectedId(activity.id)}
-              onGrade={() => manager.openGrading(activity.id)}
-              onEdit={() => void manager.openEdit(activity.id)}
-              onDelete={() => manager.setConfirmDelete(activity)}
-            />
-          ))}
+        <div className="space-y-3">
+          {manager.activities.map((activity, index) => {
+            const isOpen = manager.selectedId === activity.id;
+            return (
+              <div key={activity.id}>
+                <PracticalActivityRow
+                  activity={activity}
+                  index={index + 1}
+                  isEditLoading={manager.loadingEditId === activity.id}
+                  isOpen={isOpen}
+                  onOpen={() => manager.setSelectedId(isOpen ? null : activity.id)}
+                  onGrade={() => manager.openGrading(activity.id)}
+                  onEdit={() => void manager.openEdit(activity.id)}
+                  onDelete={() => manager.setConfirmDelete(activity)}
+                />
+                {isOpen && (
+                  <PracticalActivityDetail
+                    activityId={activity.id}
+                    subjectId={subjectId}
+                    autoOpenSubmissions={activity.id === manager.autoOpenSubmissionsId}
+                  />
+                )}
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

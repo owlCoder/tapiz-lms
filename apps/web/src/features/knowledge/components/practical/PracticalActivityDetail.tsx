@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
@@ -8,6 +8,8 @@ import { useApiError } from "../../../../shared/hooks/useApiError";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
+import { InfoBanner } from "@tapizlabs/ui";
+import { FileDropzone } from "@tapizlabs/ui";
 import { PostEditor } from "../../../posts/components/PostEditor";
 import { Skeleton } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
@@ -25,7 +27,6 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmDeleteAttId, setConfirmDeleteAttId] = useState<number | null>(null);
   const [gradingId, setGradingId] = useState<number | null>(null);
   const [submissionsOpen, setSubmissionsOpen] = useState(!!autoOpenSubmissions);
@@ -39,6 +40,15 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
     queryKey: qk.practicalSubmissions(activityId),
     queryFn: () => practicalService.getAllSubmissions(activityId).then((response) => response.data),
   });
+
+  // AntiCheat: only fetched while the submissions panel is actually open (assistant is
+  // reviewing) — no point paying the query cost while the panel is collapsed.
+  const { data: duplicateGroups = [] } = useQuery({
+    queryKey: qk.practicalDuplicates(activityId),
+    queryFn: () => practicalService.getDuplicateGroups(activityId).then((response) => response.data),
+    enabled: submissionsOpen,
+  });
+  const flaggedSubmissionIds = new Set(duplicateGroups.flatMap((g) => g.files.map((f) => f.submissionId)));
 
   const uploadMutation = useMutation({
     mutationFn: (file: File) => practicalService.uploadAttachment(activityId, file),
@@ -70,18 +80,18 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
     onError: (e) => showToast(resolveApiError(e, t("practical.downloadError")), false),
   });
 
-  if (isLoading) return <PracticalActivityDetailSkeleton />;
+  if (isLoading) {
+    return (
+      <div className="border-x border-b border-border-hi bg-ink-400 px-4 py-4">
+        <PracticalActivityDetailSkeleton />
+      </div>
+    );
+  }
   if (!activity) return null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 border-x border-b border-border-hi bg-ink-400 px-4 py-4">
       <div>
-        <div className="mb-1 flex items-center gap-2">
-          <h3 className="text-sm font-semibold text-txt-1">{activity.title}</h3>
-          <span className="rounded-lg border border-border-hi bg-ink-400 px-1.5 py-0.5 text-[11px] text-txt-3">
-            {activity.activityType}
-          </span>
-        </div>
         <div className="flex flex-wrap gap-4 text-xs text-txt-4">
           <span>
             {t("practical.visibleFrom")} {formatDate(activity.visibleFrom)}
@@ -105,31 +115,22 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
       </div>
 
       <div>
-        <div className="mb-2 flex items-center justify-between">
-          <p className="text-xs font-semibold text-txt-3">
-            {t("practical.taskFiles", { count: activity.attachments.length })}
-          </p>
-          <div>
-            <input
-              ref={fileInputRef}
-              type="file"
-              className="hidden"
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                if (file) uploadMutation.mutate(file);
-                event.target.value = "";
-              }}
-            />
-            <Button
-              size="xs"
-              variant="ghost"
-              icon={<Icon.Plus size={12} />}
-              loading={uploadMutation.isPending}
-              onClick={() => fileInputRef.current?.click()}
-            >
-              {t("practical.addFile")}
-            </Button>
-          </div>
+        <p className="mb-2 text-xs font-semibold text-txt-3">
+          {t("practical.taskFiles", { count: activity.attachments.length })}
+        </p>
+
+        <div className="mb-3">
+          <FileDropzone
+            title={t("practical.dropzoneTitle")}
+            dragActiveTitle={t("practical.dropzoneDragActive")}
+            description={t("practical.dropzoneDescription")}
+            actionLabel={t("practical.addFile")}
+            disabled={uploadMutation.isPending}
+            onFilesSelected={(files) => {
+              const file = files[0];
+              if (file) uploadMutation.mutate(file);
+            }}
+          />
         </div>
 
         {activity.attachments.length === 0 ? (
@@ -223,11 +224,13 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
           </p>
         ) : (
           <div className="space-y-2">
+            <InfoBanner text={t("practical.antiCheatBanner")} variant="info" />
             {submissions.map((submission) => (
               <SubmissionRow
                 key={submission.id}
                 submission={submission}
                 isGrading={gradingId === submission.id}
+                isFlagged={flaggedSubmissionIds.has(submission.id)}
                 onStartGrade={() => setGradingId(submission.id)}
                 onCancelGrade={() => setGradingId(null)}
                 onGraded={() => {

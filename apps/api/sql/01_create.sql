@@ -397,6 +397,8 @@ CREATE TABLE posts (
   lock_after              TIMESTAMPTZ   NULL,
   notify_on_publish       BOOLEAN       NOT NULL DEFAULT FALSE,
   publish_to_all_groups   BOOLEAN       NOT NULL DEFAULT FALSE,
+  -- Optional lightweight poll attached to this post (see poll_options/poll_votes below).
+  poll_closes_at          TIMESTAMPTZ   NULL,
   "createdAt"             TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   "updatedAt"             TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
@@ -409,6 +411,29 @@ CREATE TABLE post_attachments (
   "mimeType"   VARCHAR(127)  NOT NULL DEFAULT 'application/octet-stream',
   size         INTEGER       NOT NULL DEFAULT 0,
   "uploadedAt" TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+);
+
+-- ── poll_options / poll_votes ────────────────────────────────
+-- Lightweight yes/no or multiple-choice poll attached to a post (posts.poll_closes_at
+-- above). vote_count is a denormalized counter, incremented/decremented atomically
+-- alongside poll_votes writes — feed/detail reads only this column, never COUNT(*)
+-- over poll_votes.
+CREATE TABLE poll_options (
+  id         SERIAL       PRIMARY KEY,
+  post_id    INTEGER      NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
+  label      VARCHAR(200) NOT NULL,
+  position   SMALLINT     NOT NULL DEFAULT 0,
+  vote_count INTEGER      NOT NULL DEFAULT 0
+);
+
+-- One row per student per post — composite PK is the only guard against double-voting.
+-- A re-vote UPDATEs this row in place; no history of past votes is kept.
+CREATE TABLE poll_votes (
+  post_id    INTEGER     NOT NULL REFERENCES posts(id)        ON DELETE CASCADE,
+  student_id INTEGER     NOT NULL REFERENCES students(id)     ON DELETE CASCADE,
+  option_id  INTEGER     NOT NULL REFERENCES poll_options(id)  ON DELETE CASCADE,
+  voted_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (post_id, student_id)
 );
 
 -- ── materials ────────────────────────────────────────────────
@@ -577,7 +602,11 @@ CREATE TABLE submission_files (
   "fileName"    VARCHAR(300)  NOT NULL,
   "mimeType"    VARCHAR(127)  NOT NULL DEFAULT 'application/octet-stream',
   size          INTEGER       NOT NULL DEFAULT 0,
-  "uploadedAt"  TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+  "uploadedAt"  TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  -- SHA-256 hex of raw file bytes, computed at upload time — "Tapiz AntiCheat"
+  -- exact-match duplicate detection within one practical activity. Nullable:
+  -- files uploaded before this column existed simply have no hash.
+  "contentHash" VARCHAR(64)
 );
 
 -- ── assistant_todos ──────────────────────────────────────────
@@ -930,3 +959,26 @@ CREATE TABLE IF NOT EXISTS oauth_grants (
   UNIQUE (user_id, role, client_id)
 );
 CREATE INDEX IF NOT EXISTS idx_oauth_grants_user ON oauth_grants(user_id, role);
+
+-- ── migrations ──────────────────────────────────────────────────
+-- Applied to dev/prod manually; squash away once confirmed applied everywhere.
+-- (2026-07-19 post polls + AntiCheat columns are already squashed into the
+-- posts/poll_options/poll_votes/submission_files definitions above — this
+-- statement-per-line form is what was actually run against dev/prod for that
+-- change, kept here only as the applied-migration record.)
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS poll_closes_at TIMESTAMPTZ;
+CREATE TABLE IF NOT EXISTS poll_options (
+  id         SERIAL       PRIMARY KEY,
+  post_id    INTEGER      NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
+  label      VARCHAR(200) NOT NULL,
+  position   SMALLINT     NOT NULL DEFAULT 0,
+  vote_count INTEGER      NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS poll_votes (
+  post_id    INTEGER     NOT NULL REFERENCES posts(id)        ON DELETE CASCADE,
+  student_id INTEGER     NOT NULL REFERENCES students(id)     ON DELETE CASCADE,
+  option_id  INTEGER     NOT NULL REFERENCES poll_options(id)  ON DELETE CASCADE,
+  voted_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (post_id, student_id)
+);
+ALTER TABLE submission_files ADD COLUMN IF NOT EXISTS "contentHash" VARCHAR(64);

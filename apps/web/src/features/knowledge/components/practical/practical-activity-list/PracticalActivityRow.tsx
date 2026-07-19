@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
 import { ActionMenu, Button } from "@tapizlabs/ui";
+import { LIST_ROW_CLASSNAME } from "../../../../../shared/components/ui/listRowStyles";
 import type { PracticalActivityRowProps } from "./types";
 import { formatDate } from "./utils";
 
@@ -8,6 +9,7 @@ export function PracticalActivityRow({
   activity,
   index,
   isEditLoading,
+  isOpen,
   onOpen,
   onGrade,
   onEdit,
@@ -16,7 +18,7 @@ export function PracticalActivityRow({
   const { t } = useTranslation("knowledge");
 
   return (
-    <div className="rounded-lg group border border-border-hi bg-ink-300 px-4 py-3 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
+    <div className={LIST_ROW_CLASSNAME}>
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender">
           <span className="text-xs font-semibold text-primary-300">
@@ -25,7 +27,11 @@ export function PracticalActivityRow({
         </div>
 
         <div className="min-w-0 flex-1">
-          <button className="min-w-0 text-left" onClick={onOpen}>
+          <button className="flex min-w-0 items-center gap-2 text-left" onClick={onOpen}>
+            <Icon.ChevronDown
+              size={13}
+              className={`shrink-0 text-txt-4 transition-transform duration-150 ${isOpen ? "rotate-180" : "rotate-0"}`}
+            />
             <span className="flex items-center gap-2">
               <span className="truncate text-base font-semibold text-txt-1 group-hover:text-primary-300">{activity.title}</span>
               <span className="rounded-full shrink-0 border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
@@ -68,8 +74,8 @@ export function PracticalActivityRow({
             items={[
               {
                 key: "open",
-                label: t("practical.open"),
-                icon: <Icon.ChevronRight size={14} />,
+                label: isOpen ? t("practical.collapse") : t("practical.open"),
+                icon: isOpen ? <Icon.ChevronUp size={14} /> : <Icon.ChevronRight size={14} />,
                 onSelect: onOpen,
               },
               {

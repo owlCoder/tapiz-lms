@@ -4,6 +4,7 @@ import { MaterialForm } from "../material-form";
 import { MaterialAttachmentList } from "../MaterialAttachmentList";
 import { MaterialPublicLinkDialog } from "../MaterialPublicLinkDialog";
 import { DeferredPanel } from "../../../../shared/components/overlays/DeferredPanel";
+import { LIST_ROW_PADDING_CLASSNAME, LIST_ROW_SHELL_CLASSNAME } from "../../../../shared/components/ui/listRowStyles";
 import { ActionMenu } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { materialService } from "@tapizlabs/sdk/materials";
@@ -62,8 +63,8 @@ export function MaterialRow({
   };
 
   return (
-    <div className="rounded-lg group border border-border-hi bg-ink-300 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
-      <div className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-start">
+    <div className={LIST_ROW_SHELL_CLASSNAME}>
+      <div className={`flex flex-col gap-3 sm:flex-row sm:items-start ${LIST_ROW_PADDING_CLASSNAME}`}>
         <div className="shrink-0 self-start pt-1 flex flex-col gap-1">
           <button
             type="button"

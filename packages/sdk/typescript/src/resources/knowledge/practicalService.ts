@@ -7,6 +7,7 @@ import type {
   ActivityAttachmentDto,
   SubmissionFileDto,
   UngradedSubmissionDto,
+  DuplicateGroupDto,
 } from "../../contracts/knowledge/models/PracticalActivity";
 
 // ── Practical Activities ───────────────────────────────────────────────────────
@@ -84,4 +85,8 @@ export const practicalService = {
 
   gradeSubmission: (submissionId: number, data: { score?: number; comment?: string }) =>
     apiClient.patch<{ message: string }>(`/knowledge/practical/submissions/${submissionId}/grade`, data),
+
+  /** AntiCheat: exact-hash duplicate file groups within this activity's submissions. */
+  getDuplicateGroups: (activityId: number) =>
+    apiClient.get<DuplicateGroupDto[]>(`/knowledge/practical/${activityId}/duplicates`),
 };

@@ -1,5 +1,4 @@
-import { useRef, useState } from "react";
-import type { ChangeEvent } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
@@ -25,7 +24,6 @@ export function usePostEditorModalManager({
   const [pendingFiles, setPendingFiles] = useState<File[]>([]);
   const [uploadingFile, setUploadingFile] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const saveMutation = useMutation({
     mutationFn: async () => {
@@ -51,10 +49,9 @@ export function usePostEditorModalManager({
     onError: (e: Error) => setError(e.message),
   });
 
-  const handleFileSelect = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+  const handleFilesSelected = async (files: FileList) => {
+    const file = files[0];
     if (!file) return;
-    if (fileInputRef.current) fileInputRef.current.value = "";
 
     if (!ALLOWED_MIME_TYPES.has(file.type)) {
       setError(t("posts.allowedFormats"));
@@ -117,17 +114,15 @@ export function usePostEditorModalManager({
     uploadingFile,
     deletingId,
     error,
-    fileInputRef,
     savePending: saveMutation.isPending,
     setTitle,
     setContent,
     setIsPublished,
     setError,
-    handleFileSelect,
+    handleFilesSelected,
     handleDeleteAttachment,
     handleDownload,
     removePendingFile,
-    openFilePicker: () => fileInputRef.current?.click(),
     handleSave: () => {
       setError(null);
       saveMutation.mutate();

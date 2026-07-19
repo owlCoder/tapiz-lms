@@ -1,4 +1,4 @@
-import { eq, and, asc, inArray } from "drizzle-orm";
+import { eq, and, asc, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { activitySubmissions, submissionFiles, students, practicalActivities, subjects } from "../../db/schema";
 import { ActivitySubmission } from "../../../Domain/models/ActivitySubmission";
@@ -50,13 +50,52 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
     }
   }
 
-  async addSubmissionFile(submissionId: number, fileId: string, fileName: string, mimeType: string, size: number): Promise<Result<SubmissionFile>> {
+  async addSubmissionFile(submissionId: number, fileId: string, fileName: string, mimeType: string, size: number, contentHash: string): Promise<Result<SubmissionFile>> {
     try {
-      const [row] = await this.db.insert(submissionFiles).values({ submission_id: submissionId, fileId, fileName, mimeType, size }).returning();
+      const [row] = await this.db.insert(submissionFiles).values({ submission_id: submissionId, fileId, fileName, mimeType, size, contentHash }).returning();
       return Ok(rowToFile(row));
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.addSubmissionFile]", err);
       return Err("Greška pri dodavanju fajla", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findDuplicateGroups(activityId: number): Promise<Result<{ contentHash: string; files: { submissionId: number; studentId: number; studentName: string; fileId: number; fileName: string }[] }[]>> {
+    try {
+      const rows = await this.db
+        .select({
+          contentHash: submissionFiles.contentHash,
+          submissionId: activitySubmissions.id,
+          studentId: activitySubmissions.student_id,
+          firstName: students.firstName,
+          lastName: students.lastName,
+          fileId: submissionFiles.id,
+          fileName: submissionFiles.fileName,
+        })
+        .from(submissionFiles)
+        .innerJoin(activitySubmissions, eq(activitySubmissions.id, submissionFiles.submission_id))
+        .innerJoin(students, eq(students.id, activitySubmissions.student_id))
+        .where(and(eq(activitySubmissions.activity_id, activityId), sql`${submissionFiles.contentHash} IS NOT NULL`));
+
+      const byHash = new Map<string, typeof rows>();
+      for (const r of rows) {
+        const hash = r.contentHash!;
+        const list = byHash.get(hash) ?? [];
+        list.push(r);
+        byHash.set(hash, list);
+      }
+
+      const groups = [...byHash.entries()]
+        .filter(([, files]) => files.length > 1)
+        .map(([contentHash, files]) => ({
+          contentHash,
+          files: files.map(f => ({ submissionId: f.submissionId, studentId: f.studentId, studentName: `${f.firstName} ${f.lastName}`, fileId: f.fileId, fileName: f.fileName })),
+        }));
+
+      return Ok(groups);
+    } catch (err) {
+      this.logger.error("[ActivitySubmissionRepository.findDuplicateGroups]", err);
+      return Err("Greška pri proveri sličnosti predaja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

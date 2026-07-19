@@ -132,8 +132,8 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
     return this.submissionRepo.findSubmissionById(submissionId);
   }
 
-  addSubmissionFile(submissionId: number, fileId: string, fileName: string, mimeType: string, size: number): Promise<Result<SubmissionFile>> {
-    return this.submissionRepo.addSubmissionFile(submissionId, fileId, fileName, mimeType, size);
+  addSubmissionFile(submissionId: number, fileId: string, fileName: string, mimeType: string, size: number, contentHash: string): Promise<Result<SubmissionFile>> {
+    return this.submissionRepo.addSubmissionFile(submissionId, fileId, fileName, mimeType, size, contentHash);
   }
 
   deleteSubmissionFile(fileId: number, submissionId: number): Promise<Result<void>> {
@@ -166,5 +166,9 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
 
   findUngradedSubmissionsForAssistant(assistantId: number): Promise<Result<UngradedSubmissionDto[]>> {
     return this.submissionRepo.findUngradedSubmissionsForAssistant(assistantId);
+  }
+
+  findDuplicateGroups(activityId: number) {
+    return this.submissionRepo.findDuplicateGroups(activityId);
   }
 }

@@ -1,7 +1,7 @@
 import {
-  pgTable, serial, varchar, integer, boolean, text, timestamp, index,
+  pgTable, serial, varchar, integer, boolean, text, timestamp, index, smallint, primaryKey,
 } from "drizzle-orm/pg-core";
-import { assistants } from "./auth.schema";
+import { assistants, students } from "./auth.schema";
 import { subjects } from "./subject.schema";
 
 export const posts = pgTable("posts", {
@@ -18,11 +18,33 @@ export const posts = pgTable("posts", {
   lockAfter:            timestamp("lock_after", { withTimezone: true }),
   notifyOnPublish:      boolean("notify_on_publish").notNull().default(false),
   publishToAllGroups:   boolean("publish_to_all_groups").notNull().default(false),
+  pollClosesAt:         timestamp("poll_closes_at", { withTimezone: true }),
 }, (t) => [
   index("idx_posts_subject").on(t.subject_id),
   index("idx_posts_subject_created").on(t.subject_id, t.createdAt),
   index("idx_posts_assistant").on(t.assistant_id),
   index("idx_posts_publish_at").on(t.publishAt),
+]);
+
+/** Poll option belonging to a post. `voteCount` is a denormalized counter, incremented/decremented atomically alongside `poll_votes` writes — list/detail views read only this column, never COUNT(*) over poll_votes. */
+export const pollOptions = pgTable("poll_options", {
+  id:        serial("id").primaryKey(),
+  post_id:   integer("post_id").notNull().references(() => posts.id, { onDelete: "cascade" }),
+  label:     varchar("label", { length: 200 }).notNull(),
+  position:  smallint("position").notNull().default(0),
+  voteCount: integer("vote_count").notNull().default(0),
+}, (t) => [
+  index("idx_poll_options_post").on(t.post_id),
+]);
+
+/** One row per student per post — composite PK is the only thing enforcing "one vote per student" (no separate unique index needed). Re-voting UPDATEs this row in place; no history of past votes is kept. */
+export const pollVotes = pgTable("poll_votes", {
+  post_id:    integer("post_id").notNull().references(() => posts.id, { onDelete: "cascade" }),
+  student_id: integer("student_id").notNull().references(() => students.id, { onDelete: "cascade" }),
+  option_id:  integer("option_id").notNull().references(() => pollOptions.id, { onDelete: "cascade" }),
+  votedAt:    timestamp("voted_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  primaryKey({ columns: [t.post_id, t.student_id] }),
 ]);
 
 export const postAttachments = pgTable("post_attachments", {
@@ -39,3 +61,5 @@ export const postAttachments = pgTable("post_attachments", {
 
 export type PostRow           = typeof posts.$inferSelect;
 export type PostAttachmentRow = typeof postAttachments.$inferSelect;
+export type PollOptionRow     = typeof pollOptions.$inferSelect;
+export type PollVoteRow       = typeof pollVotes.$inferSelect;

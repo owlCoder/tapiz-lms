@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
 import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import type { SubmissionFile } from "../../../Domain/models/SubmissionFile";
@@ -8,6 +9,7 @@ import type {
   MySubmissionDto,
   GradeSubmissionDto,
   UngradedSubmissionDto,
+  DuplicateGroupDto,
 } from "../../../Domain/dto/knowledge/PracticalActivityDto";
 import type { ISubmissionGradingService } from "../../../Domain/services/knowledge/ISubmissionGradingService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
@@ -50,6 +52,10 @@ export class SubmissionGradingService implements ISubmissionGradingService {
 
     const scope = await this.scopeResolver.resolveSubjectScope(activity.subject_id);
 
+    // Hashed here (not in storage) so the "AntiCheat" duplicate check stays LMS-side —
+    // computed over the raw bytes before upload, cheap (single pass, buffer already in memory).
+    const contentHash = createHash("sha256").update(buffer).digest("hex");
+
     let uploaded;
     try {
       // Submission files are student work — private (only presigned URL, not
@@ -61,7 +67,7 @@ export class SubmissionGradingService implements ISubmissionGradingService {
       return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);
     }
 
-    return this.repo.addSubmissionFile(submissionResult.value.id, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
+    return this.repo.addSubmissionFile(submissionResult.value.id, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size, contentHash);
   }
 
   async deleteSubmissionFile(studentId: number, activityId: number, fileId: number): Promise<Result<void>> {
@@ -156,5 +162,15 @@ export class SubmissionGradingService implements ISubmissionGradingService {
 
   getGradingQueue(assistantId: number): Promise<Result<UngradedSubmissionDto[]>> {
     return this.repo.findUngradedSubmissionsForAssistant(assistantId);
+  }
+
+  async getDuplicateGroups(assistantId: number, activityId: number): Promise<Result<DuplicateGroupDto[]>> {
+    const ownerResult = await this.repo.isOwner(activityId, assistantId);
+    if (!ownerResult.ok) return ownerResult;
+    if (!ownerResult.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND_OR_FORBIDDEN);
+
+    const result = await this.repo.findDuplicateGroups(activityId);
+    if (!result.ok) return result;
+    return Ok(result.value.map(g => ({ files: g.files })));
   }
 }

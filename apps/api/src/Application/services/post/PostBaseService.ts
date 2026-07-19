@@ -11,20 +11,27 @@ import type { IPostBaseService } from "../../../Domain/services/post/IPostBaseSe
 export class PostBaseService implements IPostBaseService {
   constructor(private readonly postRepo: IPostRepository) {}
 
-  getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number): Promise<Result<PostPage>> {
-    return this.postRepo.findBySubject(subjectId, publishedOnly, page, limit);
+  getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number, requesterStudentId: number | null): Promise<Result<PostPage>> {
+    return this.postRepo.findBySubject(subjectId, publishedOnly, page, limit, requesterStudentId);
   }
 
-  async getById(id: number): Promise<Result<PostDetailDto>> {
-    const result = await this.postRepo.findById(id);
+  async getById(id: number, requesterStudentId: number | null): Promise<Result<PostDetailDto>> {
+    const result = await this.postRepo.findById(id, requesterStudentId);
     if (!result.ok) return result;
     if (!result.value) return ErrCode(MessageCode.POST_NOT_FOUND);
     return Ok(result.value);
   }
 
+  votePoll(studentId: number, postId: number, optionId: number): Promise<Result<void>> {
+    return this.postRepo.votePoll(postId, studentId, optionId);
+  }
+
   async create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>> {
     if (dto.publishAt && dto.expiresAt && dto.expiresAt <= dto.publishAt) {
       return ErrCode(MessageCode.EXPIRY_BEFORE_PUBLISH);
+    }
+    if (dto.pollOptions && dto.pollOptions.length < 2) {
+      return ErrCode(MessageCode.POLL_OPTION_INVALID);
     }
 
     return this.postRepo.create(assistantId, subjectId, {
@@ -36,6 +43,8 @@ export class PostBaseService implements IPostBaseService {
       lockAfter:          dto.lockAfter          ?? null,
       notifyOnPublish:    dto.notifyOnPublish    ?? false,
       publishToAllGroups: dto.publishToAllGroups ?? false,
+      pollOptions:        dto.pollOptions?.map(o => ({ label: o.label.trim() })),
+      pollClosesAt:       dto.pollClosesAt ?? null,
     });
   }
 
@@ -43,7 +52,7 @@ export class PostBaseService implements IPostBaseService {
     const ownerResult = await this.postRepo.isOwner(id, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
-    const currentResult = await this.postRepo.findById(id);
+    const currentResult = await this.postRepo.findById(id, null);
     if (!currentResult.ok) return currentResult;
     if (!currentResult.value) return ErrCode(MessageCode.POST_NOT_FOUND);
 

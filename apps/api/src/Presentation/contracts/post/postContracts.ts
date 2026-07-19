@@ -9,6 +9,7 @@ import {
   schedulePostBodySchema,
   subjectIdParamSchema,
   updatePostBodySchema,
+  votePollBodySchema,
 } from "../../schemas/postSchemas";
 import {
   postAttachmentDeleteResultSchema,
@@ -18,6 +19,7 @@ import {
   postDetailSchema,
   postModelSchema,
   postPageSchema,
+  pollVoteResultSchema,
 } from "./postResponses";
 
 export const postListBySubjectContract = defineContract({
@@ -180,6 +182,25 @@ export const postUploadAttachmentContract = defineContract({
   },
 });
 
+export const postVotePollContract = defineContract({
+  operationId: "postVotePoll",
+  tags: ["posts"],
+  method: "post",
+  path: "/:id/poll/vote",
+  security: { type: "bearer", roles: ["student"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { params: postIdParamSchema, body: votePollBodySchema, contentType: "application/json" },
+  responses: {
+    200: { json: pollVoteResultSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const postDeleteAttachmentContract = defineContract({
   operationId: "postDeleteAttachment",
   tags: ["posts"],
@@ -210,5 +231,6 @@ export const postContractManifest = defineContractRouter({
     postDeleteContract,
     postUploadAttachmentContract,
     postDeleteAttachmentContract,
+    postVotePollContract,
   ],
 });

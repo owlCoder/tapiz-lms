@@ -9,6 +9,7 @@ import {
 } from "../../schemas/knowledge/practicalSchemas";
 import {
   downloadUrlSchema,
+  duplicateGroupListSchema,
   gradingQueueSchema,
   messageResultSchema,
   mySubmissionOrNullSchema,
@@ -128,6 +129,26 @@ export const submissionFileDownloadContract = defineContract({
   },
 });
 
+/** AntiCheat: exact-hash duplicate groups within one activity's submissions — assistant/owner-only, never exposed to students. */
+export const duplicateGroupsContract = defineContract({
+  operationId: "knowledgeDuplicateGroups",
+  tags: ["knowledge"],
+  method: "get",
+  path: "/:activityId/duplicates",
+  security: assistantSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: activityIdParamSchema },
+  responses: {
+    200: { json: duplicateGroupListSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const submissionGradeContract = defineContract({
   operationId: "knowledgeSubmissionGrade",
   tags: ["knowledge"],
@@ -166,5 +187,6 @@ export const submissionContractManifest = defineContractRouter({
     submissionFileDeleteContract,
     submissionFileDownloadContract,
     submissionGradeContract,
+    duplicateGroupsContract,
   ],
 });

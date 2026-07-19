@@ -27,7 +27,7 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
 
       <div className="flex flex-col gap-3 p-4">
         <PostCardHeader post={post} />
-        <PostCardContent post={post} onDownload={handleDownload} />
+        <PostCardContent post={post} isAssistant={isAssistant} onDownload={handleDownload} />
       </div>
 
       <PostCardFooter

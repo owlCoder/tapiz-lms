@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { PostForm } from "../post-form";
 import { DeferredPanel } from "../../../../shared/components/overlays/DeferredPanel";
 import { PostAttachmentList } from "../PostAttachmentList";
+import { PostPollBlock } from "../post-card/PostPollBlock";
+import { LIST_ROW_PADDING_CLASSNAME, LIST_ROW_SHELL_CLASSNAME } from "../../../../shared/components/ui/listRowStyles";
 import { ActionMenu } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { postService } from "@tapizlabs/sdk/posts";
@@ -56,8 +58,8 @@ export function AssistantPostRow({
   };
 
   return (
-    <div className="rounded-lg group border border-border-hi bg-ink-300 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
-      <div className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-start">
+    <div className={LIST_ROW_SHELL_CLASSNAME}>
+      <div className={`flex flex-col gap-3 sm:flex-row sm:items-start ${LIST_ROW_PADDING_CLASSNAME}`}>
         <div className="flex min-w-0 flex-1 items-start gap-3">
           <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
             <Icon.FileText size={15} className="text-primary-300" />
@@ -78,6 +80,10 @@ export function AssistantPostRow({
             </div>
 
             {post.contentPreview && <p className="line-clamp-2 text-xs text-txt-3">{post.contentPreview}</p>}
+
+            {post.poll && (
+              <PostPollBlock postId={post.id} poll={post.poll} canVote={false} className="" />
+            )}
 
             <div className="flex items-center gap-3 text-[11px] text-txt-4">
               <span>{timeAgo(post.createdAt)}</span>

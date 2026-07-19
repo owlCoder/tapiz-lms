@@ -9,6 +9,7 @@ import { activityIdParamSchema } from "../../schemas/knowledge/practicalSchemas"
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
 import {
+  duplicateGroupsContract,
   gradingQueueContract,
   mySubmissionContract,
   submissionContractManifest,
@@ -57,6 +58,12 @@ export function createPracticalSubmissionRouter(submissionService: ISubmissionGr
       const result = await submissionService.gradeSubmission(c.get("user").sub, params.submissionId, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, submissionGradeContract, 200, { message: "Ocena sačuvana" });
+    },
+
+    knowledgeDuplicateGroups: async (c, { params }) => {
+      const result = await submissionService.getDuplicateGroups(c.get("user").sub, params.activityId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, duplicateGroupsContract, 200, result.value);
     },
   });
 

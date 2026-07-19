@@ -97,3 +97,14 @@ export interface GradeSubmissionDto {
   score?: number;
   comment?: string;
 }
+
+/** One "AntiCheat" duplicate-file group: submissions across the activity that share an identical file content-hash. */
+export interface DuplicateGroupDto {
+  files: {
+    submissionId: number;
+    studentId: number;
+    studentName: string;
+    fileId: number;
+    fileName: string;
+  }[];
+}

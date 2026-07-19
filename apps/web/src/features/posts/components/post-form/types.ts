@@ -1,4 +1,3 @@
-import type { ChangeEvent, RefObject } from "react";
 import type { PostAttachmentDto } from "../../models/PostAttachmentDto";
 import type { PostDetailDto } from "../../models/PostDetailDto";
 
@@ -36,13 +35,21 @@ export interface PostFormManager {
   deletingId: number | null;
   error: string | null;
   setError: (value: string | null) => void;
-  fileInputRef: RefObject<HTMLInputElement | null>;
   savePending: boolean;
-  handleFileSelect: (e: ChangeEvent<HTMLInputElement>) => Promise<void>;
+  handleFilesSelected: (files: FileList) => Promise<void>;
   handleDeleteAttachment: (attachmentId: number) => Promise<void>;
   handleDownload: (attachmentId: number) => Promise<void>;
   removePendingFile: (index: number) => void;
-  openFilePicker: () => void;
   clearSchedule: () => void;
+  toggleSchedule: () => void;
   handleSave: () => void;
+  /** Poll editing is only offered when creating a new post — backend has no "attach poll" update endpoint. */
+  hasPoll: boolean;
+  togglePoll: () => void;
+  pollOptions: string[];
+  setPollOption: (index: number, value: string) => void;
+  addPollOption: () => void;
+  removePollOption: (index: number) => void;
+  pollClosesAt: string;
+  setPollClosesAt: (value: string) => void;
 }
