@@ -21,9 +21,9 @@ dedicated top-level screens (`ui/assistant/officehours`, `ui/assistant/forms`,
 integrated as per-subject tabs inside `SubjectDetailScreen`
 (`SubjectTab.Konsultacije`/`SubjectTab.Forme` — booking/cancel via
 `vm.toggleBooking`, fill/review via `StudentFormFillSheet`), not a separate
-top-level route — don't assume they're missing just because
-`AuthenticatedNavHost`/`ui/officeHours`/`ui/forms` don't exist; check
-`SubjectDetailScreen.kt`/`SubjectDetailViewModel.kt` first. Tapiz Mail
+top-level route or nav destination — no standalone `ui/officeHours`/`ui/forms`
+package exists for the student side; check `SubjectDetailScreen.kt`/
+`SubjectDetailViewModel.kt` first before assuming it's a gap. Tapiz Mail
 (webmail) is a deliberate exception — web-only, not ported into this app.
 
 ## Build & run (Windows gotcha)
@@ -54,7 +54,7 @@ ui/assistant     assistant-only screens (dashboard, subjects, attendance, scores
                  forms, analytics, settings/license)
 ui/gating        feature gating: LocalEntitlements.hasFeature(key), LockableNavRow,
                  LockedPanel, UpsellSheet (web usePlan() parity)
-ui/theme         TapizColors (light/dark), AppColors accessor
+ui/theme         TapizColors (light/dark × 8 skins, TapizSkin), AppColors accessor
 
 Both roles share polish primitives — do NOT fork per-role visuals: ThemePickerCard
 + SettingsNavRow (SettingsComponents.kt), InlineSearchField (filter long lists),
@@ -88,17 +88,14 @@ Rules:
   contract-coupled files. (e.g. fractional `points` must be `Double`, not `Int`.)
 - Mirror the web student role: see `../web/src/pages/student/`. Do not
   pull in truly assistant-only features (analytics, score editing, attendance
-  session management, etc.). Todos/Office Hours/Forms/Documents are **not**
-  assistant-only — the web student role has them too (`features/todos`,
-  `features/officeHours`, `features/forms`, `features/documents`); they were
-  simply missing on the student side until added (see student `ui/todos`,
-  `ui/officeHours`, `ui/forms`, `ui/documents`).
-- Tapiz Mail (webmail) is a deliberate exception: it stays **web-only**, not
-  ported into this app, even though it's student-facing on web.
+  session management, etc.) — see the intro paragraph above for the
+  Todos/Documents/Office Hours/Forms role split and Tapiz Mail exception.
 
 ## Design language — **Ink & Ember** (follow this exactly)
 
-Repalette to `@tapizlabs/ui@2.0.0` "Ink & Ember" landed 2026-07-10 — see
+Repalette to `@tapizlabs/ui` "Ink & Ember" (introduced in `2.0.0`; check root
+`CLAUDE.md`/`npm view @tapizlabs/ui version` for the current published number,
+it drifts) landed 2026-07-10 — see
 `../../../_local/reference/design-guidelines.md` and `tapiz-design-system/src/theme.css` for the
 canonical web tokens this maps from. **Not** glassmorphism/liquid-glass (that
 was tried and rejected — translucent surfaces drowned into content). Component
@@ -114,12 +111,23 @@ screen in this style:
   is **primary (purple)** — `#7759C2` light / `#A989F5` dark, pulled
   byte-for-byte from `@tapizlabs/ui`'s `--color-primary-300/500`; `coral` now
   carries the **ember-orange/signal** role (`#E24329` light / `#FC6D26` dark)
-  for danger, `mint` for success. This **diverges from Tapiz Boards**, which
-  still runs the pre-2.0 cyan palette (`ui/theme/TapizColors.kt` — no longer
-  byte-for-byte synced; Boards migrates separately). Dark canvas is near-black
-  purple ink (`#110E1A → #171321`, not navy, not pitch black); light canvas is
+  for danger, `mint` for success. Dark canvas is near-black purple ink
+  (`#110E1A → #171321`, not navy, not pitch black); light canvas is
   white/near-white (`#F7F6F9 → #F2F1F5`). Don't introduce new hex literals in
   screens — add a token to `TapizColors` if you truly need one.
+- **Skins:** same 8-skin system as the other ecosystem Android apps —
+  `TapizSkin` enum (`ui/theme/TapizColors.kt`), persisted via `ThemeStore`
+  (DataStore), applied through `ThemeViewModel`/`colorsFor(skin, isDark)`,
+  picker in `SettingsComponents.kt` (student + assistant Settings both use
+  it). **Fallback default is `TapizSkin.OCEAN`** (`DarkColors`/`LightColors`) —
+  differs from Boards (`Default`/purple), cloud-status/android-admin
+  (`Graphite`), and Vault (`Crimson`); check this file before assuming a
+  shared default across apps. **No theme flash on launch:** `ThemeViewModel`
+  seeds the `theme`/`skin` `StateFlow` with a synchronous blocking `ThemeStore`
+  read (`themeBlocking()`/`skinBlocking()`, `SharingStarted.Eagerly`), so the
+  first Compose frame already has the persisted theme/skin. Same pattern in
+  Boards/cloud-status/Vault — keep it when adding a new persisted DataStore
+  value that affects first render.
 - **Background:** `GradientBackground` = canvas gradient + two primary (purple)
   radial corner glows with Boards' geometry (radius 700/600), visible in
   **both** themes (dark 0.09/0.05, light 0.14/0.10). The dark-mode glow is what

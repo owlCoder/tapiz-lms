@@ -56,4 +56,4 @@ npm run generate:contracts:check  # generate:contracts, then fail on git diff OR
 
 ## Keep this current
 
-If you move/rename/add a workspace, app, or package, update the table above by hand — there is no `gen-all-maps.mjs` wired for this monorepo yet (the ecosystem-root `scripts/gen-map.mjs` works per-package if copied in; `packages/sdk/*` are already wired with it).
+If you move/rename/add a workspace, app, or package, update the table above by hand — this monorepo has no root `src/`, so it's excluded from `claude-mapper`'s auto-scan; `packages/sdk/*` sub-packages can still run `npx claude-mapper generate` individually if they have a real `src/` tree.
