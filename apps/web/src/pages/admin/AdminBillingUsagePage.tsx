@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { PageHeader, Progress, HardDrive } from "@tapizlabs/ui";
 import { InfoBanner, Field, adminInputClass as inputClass, useUniversities, useFacultiesByUniversity } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
-import { useBillingUsage } from "../../features/billing";
+import { useBillingUsage, useBillingUsageForecast } from "../../features/billing";
 import { formatBytes } from "../../features/storage-admin";
 
 interface Institution { id: number; name: string }
@@ -31,6 +31,7 @@ export default function AdminBillingUsagePage() {
   const institutions: Institution[] = boundType === "faculty" ? faculties : universities;
 
   const usage = useBillingUsage(boundId != null ? boundType : null, boundId);
+  const forecast = useBillingUsageForecast(boundId != null ? boundType : null, boundId);
 
   const quota = usage.data?.storageBytesQuota;
   const hasQuota = quota != null;
@@ -111,6 +112,21 @@ export default function AdminBillingUsagePage() {
               </div>
             </div>
           </div>
+
+          {forecast.data && (
+            forecast.data.sampleSize < 2 ? (
+              <InfoBanner variant="info" text={t("billingUsage.forecast.notEnoughData")} />
+            ) : forecast.data.daysUntilStorageQuotaExceeded === 0 ? (
+              <InfoBanner variant="warn" text={t("billingUsage.forecast.alreadyExceeded")} />
+            ) : forecast.data.daysUntilStorageQuotaExceeded != null ? (
+              <InfoBanner
+                variant={forecast.data.daysUntilStorageQuotaExceeded <= 30 ? "warn" : "info"}
+                text={t("billingUsage.forecast.eta", { count: forecast.data.daysUntilStorageQuotaExceeded })}
+              />
+            ) : (
+              <InfoBanner variant="info" text={t("billingUsage.forecast.stable")} />
+            )
+          )}
         </section>
       ) : null}
     </div>

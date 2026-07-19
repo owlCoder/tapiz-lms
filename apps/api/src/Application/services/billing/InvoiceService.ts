@@ -21,6 +21,8 @@ import type {
 import type { IssueLicenseDto } from "../../../Domain/dto/license/licenseDtos";
 import type { BillingAnalyticsDto } from "../../../Domain/dto/billing/billingAnalyticsDtos";
 import type { BillingUsageSnapshotDto } from "../../../Domain/dto/billing/billingUsageDtos";
+import type { BillingUsageForecastDto } from "../../../Domain/dto/billing/billingForecastDtos";
+import type { IUsageSnapshotRepository } from "../../../Domain/repositories/billing/IUsageSnapshotRepository";
 import { Ok, ErrCode, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
@@ -34,6 +36,9 @@ import { InvoicePdfClient, type InvoiceDocType } from "./InvoicePdfClient";
 import { InvoiceMailClient } from "./InvoiceMailClient";
 import { BillingAuditLogger } from "./BillingAuditLogger";
 import { bestLicense, resolveStorageQuotaBytes } from "../license/licenseShared";
+import { daysUntilQuotaExceeded } from "./usageForecastMath";
+
+const FORECAST_SNAPSHOT_LIMIT = 6;
 
 const DEFAULT_VAT_BPS = 2000; // 20%
 const DEFAULT_DUE_DAYS = 15;
@@ -60,6 +65,7 @@ export class InvoiceService implements IInvoiceService {
     private readonly universityRepo: IUniversityRepository,
     private readonly studentRepo: IStudentBaseRepository,
     private readonly storageUsageClient: HttpStorageUsageClient,
+    private readonly usageSnapshotRepo: IUsageSnapshotRepository,
   ) {
     this.audit = new BillingAuditLogger(auditService);
   }
@@ -521,5 +527,57 @@ export class InvoiceService implements IInvoiceService {
       periodStart: periodStart.toISOString(),
       periodEnd: periodEnd.toISOString(),
     });
+  }
+
+  async getUsageForecast(boundType: LicenseBoundType, boundId: number): Promise<Result<BillingUsageForecastDto>> {
+    const history = await this.usageSnapshotRepo.findRecent(boundType, boundId, FORECAST_SNAPSHOT_LIMIT);
+    if (!history.ok) return history as Result<BillingUsageForecastDto>;
+
+    const points = history.value.map((s) => ({ capturedAt: s.capturedAt, value: s.storageBytesUsed }));
+    // Quota can drift between snapshots (plan/license change) — the most recent captured quota
+    // is the right one to forecast against, not an average across history.
+    const latestQuota = history.value.at(-1)?.storageBytesQuota ?? null;
+    const { slopePerDay, daysUntilExceeded } = daysUntilQuotaExceeded(points, latestQuota);
+
+    return Ok({
+      boundType,
+      boundId,
+      sampleSize: history.value.length,
+      storageBytesPerDayTrend: slopePerDay,
+      daysUntilStorageQuotaExceeded: daysUntilExceeded,
+    });
+  }
+
+  async captureUsageSnapshots(): Promise<Result<number>> {
+    const activeLicenses = await this.licenseRepo.list({ status: "active" });
+    if (!activeLicenses.ok) return activeLicenses as Result<number>;
+
+    const bindings = activeLicenses.value
+      .filter((l): l is typeof l & { boundType: LicenseBoundType; boundId: number } => l.boundType != null && l.boundId != null)
+      .map((l) => ({ boundType: l.boundType, boundId: l.boundId }));
+    // Dedupe: a faculty/university could theoretically show up twice if licenses were ever
+    // double-activated for the same binding (shouldn't happen, but the cron must stay idempotent-safe).
+    const seen = new Set<string>();
+    const uniqueBindings = bindings.filter((b) => {
+      const key = `${b.boundType}:${b.boundId}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+
+    let captured = 0;
+    for (const b of uniqueBindings) {
+      const snapshot = await this.getUsageSnapshot(b.boundType, b.boundId);
+      if (!snapshot.ok) continue;
+      const saved = await this.usageSnapshotRepo.create({
+        boundType: snapshot.value.boundType,
+        boundId: snapshot.value.boundId,
+        activeStudentCount: snapshot.value.activeStudentCount,
+        storageBytesUsed: snapshot.value.storageBytesUsed,
+        storageBytesQuota: snapshot.value.storageBytesQuota,
+      });
+      if (saved.ok) captured += 1;
+    }
+    return Ok(captured);
   }
 }

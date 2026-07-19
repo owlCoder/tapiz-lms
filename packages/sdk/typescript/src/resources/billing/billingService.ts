@@ -2,8 +2,8 @@ import apiClient from "../../client/apiClient";
 import { billingApi } from "../../client/generatedApi";
 import { getTapizSdkConfig } from "../../config/sdkConfig";
 import type {
-  BillingUsageSnapshotDto, CreateInvoiceDraftPayload, InvoiceActionResult, InvoiceDto, InvoiceListParams,
-  InvoiceWithLinesDto, MarkInvoicePaidPayload, UpdateInvoiceDraftPayload, VoidInvoicePayload,
+  BillingUsageForecastDto, BillingUsageSnapshotDto, CreateInvoiceDraftPayload, InvoiceActionResult, InvoiceDto,
+  InvoiceListParams, InvoiceWithLinesDto, MarkInvoicePaidPayload, UpdateInvoiceDraftPayload, VoidInvoicePayload,
 } from "../../contracts/billing/models/invoiceModels";
 
 /**
@@ -34,6 +34,8 @@ export const billingService = {
     billingApi.billingRegeneratePdf(id).then((r) => r.data as unknown as InvoiceDto),
   getUsage: (boundType: "faculty" | "university", boundId: number) =>
     billingApi.billingUsage(boundType, boundId).then((r) => r.data as unknown as BillingUsageSnapshotDto),
+  getUsageForecast: (boundType: "faculty" | "university", boundId: number) =>
+    billingApi.billingUsageForecast(boundType, boundId).then((r) => r.data as unknown as BillingUsageForecastDto),
 
   /** Download sačuvanog PDF-a kroz rest-api (auth-protected). */
   async downloadPdf(id: number, number?: string | null): Promise<void> {

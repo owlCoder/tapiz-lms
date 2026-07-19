@@ -44,6 +44,7 @@ import { createAdminLicenseRouter }  from "../../Presentation/routes/admin/admin
 import { createAdminPlanRouter }     from "../../Presentation/routes/admin/adminPlanRoutes";
 import { createLicenseRouter }       from "../../Presentation/routes/license/licenseRoutes";
 import { createBillingRouter }        from "../../Presentation/routes/billing/billingRoutes";
+import { createBillingUsageSnapshotCronRouter } from "../../Presentation/routes/billing/billingUsageSnapshotCronRoutes";
 import { createMailboxRouter }        from "../../Presentation/routes/mailbox/mailboxRoutes";
 import { createStorageSettingsRouter } from "../../Presentation/routes/storageSettings/storageSettingsRoutes";
 import { createExamRouter }            from "../../Presentation/routes/exam/examRoutes";
@@ -97,6 +98,7 @@ export interface AppRouters {
   adminPlans:      Hono;
   licenses:        Hono;
   billing:         Hono;
+  billingUsageSnapshotCron: Hono;
   mailbox:         Hono;
   storageSettings: Hono;
   exams:           Hono;
@@ -158,6 +160,7 @@ export function buildContainer(db: Db): AppContainer {
     adminPlans:      createAdminPlanRouter(services.planDefinitionService),
     licenses:        createLicenseRouter(services.licenseService),
     billing:         createBillingRouter(services.invoiceService),
+    billingUsageSnapshotCron: createBillingUsageSnapshotCronRouter(services.invoiceService),
     mailbox:         createMailboxRouter(services.mailboxClient),
     storageSettings: createStorageSettingsRouter(services.storageSettingsService),
     exams:           createExamRouter(services.examService),

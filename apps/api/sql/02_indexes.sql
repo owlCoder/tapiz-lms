@@ -356,3 +356,6 @@ CREATE INDEX IF NOT EXISTS idx_api_keys_faculty    ON api_keys ("facultyId");
 
 -- ── department_quota_allocations ──────────────────────────────
 CREATE UNIQUE INDEX IF NOT EXISTS department_quota_allocations_department_id_unique ON department_quota_allocations (department_id);
+
+-- ── usage_snapshots ────────────────────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_usage_snapshots_bound_captured ON usage_snapshots (bound_type, bound_id, captured_at);

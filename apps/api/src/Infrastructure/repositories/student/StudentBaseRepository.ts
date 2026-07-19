@@ -1,6 +1,6 @@
-import { eq, and, asc, desc, or, ilike, sql, count, SQL } from "drizzle-orm";
+import { eq, and, asc, desc, or, ilike, sql, count, countDistinct, inArray, SQL } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { students } from "../../db/schema";
+import { students, studentSubjects, subjectAssistants, assistants } from "../../db/schema";
 import { Student } from "../../../Domain/models/Student";
 import { IStudentBaseRepository, StudentFilterOptions } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
@@ -190,6 +190,23 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       return Ok(Number(total));
     } catch {
       return Err("Greška pri brojanju studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async countActiveByDepartments(departmentIds: number[]): Promise<Result<Map<number, number>>> {
+    if (departmentIds.length === 0) return Ok(new Map());
+    try {
+      const rows = await this.db
+        .select({ departmentId: assistants.departmentId, activeStudentCount: countDistinct(studentSubjects.student_id) })
+        .from(studentSubjects)
+        .innerJoin(subjectAssistants, eq(subjectAssistants.subject_id, studentSubjects.subject_id))
+        .innerJoin(assistants, eq(assistants.id, subjectAssistants.assistant_id))
+        .innerJoin(students, eq(students.id, studentSubjects.student_id))
+        .where(and(inArray(assistants.departmentId, departmentIds), eq(students.isActive, true), eq(students.isApproved, true)))
+        .groupBy(assistants.departmentId);
+      return Ok(new Map(rows.filter((r) => r.departmentId != null).map((r) => [r.departmentId as number, Number(r.activeStudentCount)])));
+    } catch {
+      return Err("Greška pri brojanju studenata po departmanima", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

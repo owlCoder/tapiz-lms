@@ -1003,3 +1003,17 @@ CREATE TABLE IF NOT EXISTS department_quota_allocations (
 ALTER TABLE billing.invoices DROP CONSTRAINT IF EXISTS invoices_number_when_issued;
 ALTER TABLE billing.invoices ADD CONSTRAINT invoices_number_when_issued
   CHECK ((number IS NOT NULL) OR (status IN ('draft', 'void')));
+
+-- ── usage_snapshots ─────────────────────────────────────────────
+-- Monthly point-in-time capture (`POST /billing/usage-snapshots/run`, CRON_SECRET) of
+-- InvoiceService.getUsageSnapshot() output — the persistence layer that makes usage
+-- trend/forecast (`GET /admin/billing/usage/:boundType/:boundId/forecast`) possible.
+CREATE TABLE IF NOT EXISTS usage_snapshots (
+  id                     SERIAL      PRIMARY KEY,
+  bound_type             VARCHAR(20) NOT NULL,
+  bound_id               INTEGER     NOT NULL,
+  active_student_count   INTEGER     NOT NULL,
+  storage_bytes_used     BIGINT      NOT NULL,
+  storage_bytes_quota    BIGINT,
+  captured_at            TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

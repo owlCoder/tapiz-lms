@@ -83,4 +83,5 @@ export const FMDashboardPage = lazyWithNs(() => import("../../pages/faculty-mana
 export const FMAssistantsPage = lazyWithNs(() => import("../../pages/faculty-manager/FMAssistantsPage"), ["admin"]);
 export const FMStudentsPage = lazyWithNs(() => import("../../pages/faculty-manager/FMStudentsPage"), ["admin"]);
 export const FMDepartmentsPage = lazyWithNs(() => import("../../pages/faculty-manager/FMDepartmentsPage"), ["admin"]);
+export const FMDepartmentUsagePage = lazyWithNs(() => import("../../pages/faculty-manager/FMDepartmentUsagePage"), ["admin", "common", "storageAdmin"]);
 export const FMStudyProgramsPage = lazyWithNs(() => import("../../pages/faculty-manager/FMStudyProgramsPage"), ["admin"]);

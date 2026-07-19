@@ -71,6 +71,7 @@ Class | Method | HTTP request | Description
 *AdminApi* | [**adminInstitutionUpdateUniversity**](docs/AdminApi.md#admininstitutionupdateuniversity) | **PATCH** /institutions/admin/universities/{id} | 
 *AdminApi* | [**departmentQuotaGet**](docs/AdminApi.md#departmentquotaget) | **GET** /admin/departments/{departmentId}/quota | 
 *AdminApi* | [**departmentQuotaUpsert**](docs/AdminApi.md#departmentquotaupsert) | **PUT** /admin/departments/{departmentId}/quota | 
+*AdminApi* | [**departmentUsageList**](docs/AdminApi.md#departmentusagelist) | **GET** /admin/faculties/{facultyId}/department-usage | 
 *AdminUserApi* | [**adminUserActivateAssistant**](docs/AdminUserApi.md#adminuseractivateassistant) | **PATCH** /admin/assistants/{id}/activate | 
 *AdminUserApi* | [**adminUserActivateManager**](docs/AdminUserApi.md#adminuseractivatemanager) | **PATCH** /admin/faculty-managers/{id}/activate | 
 *AdminUserApi* | [**adminUserActivateStudent**](docs/AdminUserApi.md#adminuseractivatestudent) | **PATCH** /admin/students/{id}/activate | 
@@ -143,9 +144,11 @@ Class | Method | HTTP request | Description
 *BillingApi* | [**billingRegeneratePdf**](docs/BillingApi.md#billingregeneratepdf) | **POST** /admin/billing/{id}/regenerate-pdf | 
 *BillingApi* | [**billingUpdateDraft**](docs/BillingApi.md#billingupdatedraft) | **PUT** /admin/billing/{id} | 
 *BillingApi* | [**billingUsage**](docs/BillingApi.md#billingusage) | **GET** /admin/billing/usage/{boundType}/{boundId} | 
+*BillingApi* | [**billingUsageForecast**](docs/BillingApi.md#billingusageforecast) | **GET** /admin/billing/usage/{boundType}/{boundId}/forecast | 
 *BillingApi* | [**billingVoid**](docs/BillingApi.md#billingvoid) | **POST** /admin/billing/{id}/void | 
 *DepartmentsApi* | [**departmentQuotaGet**](docs/DepartmentsApi.md#departmentquotaget) | **GET** /admin/departments/{departmentId}/quota | 
 *DepartmentsApi* | [**departmentQuotaUpsert**](docs/DepartmentsApi.md#departmentquotaupsert) | **PUT** /admin/departments/{departmentId}/quota | 
+*DepartmentsApi* | [**departmentUsageList**](docs/DepartmentsApi.md#departmentusagelist) | **GET** /admin/faculties/{facultyId}/department-usage | 
 *DocumentsApi* | [**documentAcquireLease**](docs/DocumentsApi.md#documentacquirelease) | **POST** /documents/{id}/lease | 
 *DocumentsApi* | [**documentCreate**](docs/DocumentsApi.md#documentcreate) | **POST** /documents | 
 *DocumentsApi* | [**documentDelete**](docs/DocumentsApi.md#documentdelete) | **DELETE** /documents/{id} | 
@@ -569,6 +572,7 @@ Class | Method | HTTP request | Description
  - [BillingList200ResponseInnerSellerSnapshot](docs/BillingList200ResponseInnerSellerSnapshot.md)
  - [BillingMarkPaidRequest](docs/BillingMarkPaidRequest.md)
  - [BillingUsage200Response](docs/BillingUsage200Response.md)
+ - [BillingUsageForecast200Response](docs/BillingUsageForecast200Response.md)
  - [BillingVoidRequest](docs/BillingVoidRequest.md)
  - [BulkGradeImportCommit200Response](docs/BulkGradeImportCommit200Response.md)
  - [BulkGradeImportCommit200ResponseErrorsInner](docs/BulkGradeImportCommit200ResponseErrorsInner.md)
@@ -578,6 +582,7 @@ Class | Method | HTTP request | Description
  - [BulkGradeImportPreview200ResponseRowsInner](docs/BulkGradeImportPreview200ResponseRowsInner.md)
  - [DepartmentQuotaGet200Response](docs/DepartmentQuotaGet200Response.md)
  - [DepartmentQuotaUpsertRequest](docs/DepartmentQuotaUpsertRequest.md)
+ - [DepartmentUsageList200ResponseInner](docs/DepartmentUsageList200ResponseInner.md)
  - [DocumentAcquireLease200Response](docs/DocumentAcquireLease200Response.md)
  - [DocumentAcquireLeaseRequest](docs/DocumentAcquireLeaseRequest.md)
  - [DocumentCreate201Response](docs/DocumentCreate201Response.md)

@@ -114,6 +114,7 @@ All URIs are relative to */api*
 | *BillingApi* | [**billingRegeneratePdf**](docs/BillingApi.md#billingregeneratepdf) | **POST** admin/billing/{id}/regenerate-pdf |  |
 | *BillingApi* | [**billingUpdateDraft**](docs/BillingApi.md#billingupdatedraft) | **PUT** admin/billing/{id} |  |
 | *BillingApi* | [**billingUsage**](docs/BillingApi.md#billingusage) | **GET** admin/billing/usage/{boundType}/{boundId} |  |
+| *BillingApi* | [**billingUsageForecast**](docs/BillingApi.md#billingusageforecast) | **GET** admin/billing/usage/{boundType}/{boundId}/forecast |  |
 | *BillingApi* | [**billingVoid**](docs/BillingApi.md#billingvoid) | **POST** admin/billing/{id}/void |  |
 | *DocumentsApi* | [**documentDelete**](docs/DocumentsApi.md#documentdelete) | **DELETE** documents/{id} |  |
 | *DocumentsApi* | [**documentFolderDelete**](docs/DocumentsApi.md#documentfolderdelete) | **DELETE** document-folders/{id} |  |
@@ -305,6 +306,7 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.BillingList200ResponseInnerSellerSnapshot](docs/BillingList200ResponseInnerSellerSnapshot.md)
  - [rs.tapizlms.sdk.generated.models.BillingMarkPaidRequest](docs/BillingMarkPaidRequest.md)
  - [rs.tapizlms.sdk.generated.models.BillingUsage200Response](docs/BillingUsage200Response.md)
+ - [rs.tapizlms.sdk.generated.models.BillingUsageForecast200Response](docs/BillingUsageForecast200Response.md)
  - [rs.tapizlms.sdk.generated.models.BillingVoidRequest](docs/BillingVoidRequest.md)
  - [rs.tapizlms.sdk.generated.models.DocumentFolderUpdate200Response](docs/DocumentFolderUpdate200Response.md)
  - [rs.tapizlms.sdk.generated.models.DocumentFolderUpdateRequest](docs/DocumentFolderUpdateRequest.md)

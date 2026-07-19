@@ -7,7 +7,7 @@ import { mountContractRouter } from "../../contracts/mountContractRouter";
 import {
   billingAnalyticsContract, billingContractManifest, billingCreateDraftContract, billingGetContract, billingIssueContract,
   billingListContract, billingMarkPaidContract, billingPdfContract, billingRegeneratePdfContract,
-  billingUpdateDraftContract, billingUsageContract, billingVoidContract,
+  billingUpdateDraftContract, billingUsageContract, billingUsageForecastContract, billingVoidContract,
 } from "../../contracts/billing/billingContracts";
 import { respond } from "../../contracts/respond";
 
@@ -36,6 +36,17 @@ export function createBillingRouter(invoiceService: IInvoiceService): Hono {
       const result = await invoiceService.getUsageSnapshot(params.boundType, params.boundId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, billingUsageContract, 200, result.value);
+    },
+
+    billingUsageForecast: async (c, { params }) => {
+      const user = c.get("user");
+      if (user.role === "faculty_manager") {
+        const ownsBinding = params.boundType === "faculty" ? user.facultyId === params.boundId : user.universityId === params.boundId;
+        if (!ownsBinding) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
+      }
+      const result = await invoiceService.getUsageForecast(params.boundType, params.boundId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, billingUsageForecastContract, 200, result.value);
     },
 
     billingCreateDraft: async (c, { body }) => {

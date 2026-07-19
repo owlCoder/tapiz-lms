@@ -347,6 +347,29 @@
     "empty": "Válasszon fent egy intézményt a használat megtekintéséhez.",
     "errors": {
       "generic": "A használati adatok betöltése sikertelen."
+    },
+    "forecast": {
+      "notEnoughData": "Még nincs elég használati előzmény a trend előrejelzéséhez — nézzen vissza néhány hónap múlva.",
+      "eta": "A jelenlegi növekedési ütem mellett a tárhelykvóta körülbelül {{count}} nap múlva merül ki.",
+      "alreadyExceeded": "A tárhelyhasználat már meghaladta a kvótát.",
+      "stable": "A tárhelyhasználat stabil vagy nem növekszik — nem várható kvótatúllépés."
+    }
+  },
+  "departmentUsage": {
+    "title": "Tanszéki használat",
+    "subtitle": "Kiosztott tárhely-/hely-kvóta és aktív hallgatók tanszékenként.",
+    "info": "Az aktív hallgatói létszám a tanszék asszisztensein keresztüli tantárgyi beiratkozásokból közelített érték — nem a tanszék közvetlen névsora.",
+    "columns": {
+      "name": "Tanszék",
+      "activeStudents": "Aktív hallgatók",
+      "maxStorage": "Tárhelykvóta",
+      "maxSeats": "Helykvóta"
+    },
+    "noQuota": "Nincs beállítva",
+    "empty": "Nem található tanszék.",
+    "studentCountCaveat": "Az aktív hallgatói létszám tantárgyi beiratkozáson alapuló közelítés, nem a tanszék közvetlen névsora.",
+    "errors": {
+      "generic": "A tanszéki használati adatok betöltése sikertelen."
     }
   },
   "licenses": {

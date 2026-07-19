@@ -347,6 +347,29 @@
     "empty": "Select an institution above to see its usage.",
     "errors": {
       "generic": "Failed to load usage."
+    },
+    "forecast": {
+      "notEnoughData": "Not enough usage history yet to forecast a trend — check back after a couple of months.",
+      "eta": "At the current growth rate, storage quota will be exceeded in about {{count}} days.",
+      "alreadyExceeded": "Storage usage has already exceeded the quota.",
+      "stable": "Storage usage is stable or not growing — no quota overrun expected."
+    }
+  },
+  "departmentUsage": {
+    "title": "Department Usage",
+    "subtitle": "Allocated storage/seat quota and active students per department.",
+    "info": "Active student counts are approximated from subject enrollment through each department's assistants — not a direct department roster.",
+    "columns": {
+      "name": "Department",
+      "activeStudents": "Active students",
+      "maxStorage": "Storage quota",
+      "maxSeats": "Seat quota"
+    },
+    "noQuota": "Not set",
+    "empty": "No departments found.",
+    "studentCountCaveat": "Active student counts are an approximation based on subject enrollment, not a direct department roster.",
+    "errors": {
+      "generic": "Failed to load department usage."
     }
   },
   "licenses": {

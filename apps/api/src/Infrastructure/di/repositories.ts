@@ -70,6 +70,7 @@ import { LicenseRepository } from "../repositories/license/LicenseRepository";
 import { StorageQuotaAlertRepository } from "../repositories/storage/StorageQuotaAlertRepository";
 import { PlanDefinitionRepository } from "../repositories/plan/PlanDefinitionRepository";
 import { InvoiceRepository } from "../repositories/billing/InvoiceRepository";
+import { UsageSnapshotRepository } from "../repositories/billing/UsageSnapshotRepository";
 import { RetentionRepository } from "../repositories/maintenance/RetentionRepository";
 import type { IRetentionRepository } from "../../Domain/repositories/maintenance/IRetentionRepository";
 import { buildPlanningRepositories, type PlanningRepositories } from "./repositories/buildPlanningRepositories";
@@ -138,6 +139,7 @@ export interface AppRepositories extends PlanningRepositories {
   storageQuotaAlertRepo:  StorageQuotaAlertRepository;
   planDefinitionRepo:     PlanDefinitionRepository;
   invoiceRepo:            InvoiceRepository;
+  usageSnapshotRepo:      UsageSnapshotRepository;
   retentionRepo:          IRetentionRepository;
   apiKeyRepo:             ApiKeyRepository;
   integrationRepo:        IntegrationRepository;
@@ -160,6 +162,7 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     storageQuotaAlertRepo: new StorageQuotaAlertRepository(repoDb("StorageQuotaAlertRepository")),
     planDefinitionRepo: new PlanDefinitionRepository(repoDb("PlanDefinitionRepository"), logger),
     invoiceRepo: new InvoiceRepository(repoDb("InvoiceRepository"), logger),
+    usageSnapshotRepo: new UsageSnapshotRepository(repoDb("UsageSnapshotRepository")),
     retentionRepo: new RetentionRepository(repoDb("RetentionRepository")),
     ...buildApiKeyRepositories(repoDb),
   };

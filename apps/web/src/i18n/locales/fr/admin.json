@@ -347,6 +347,29 @@
     "empty": "Sélectionnez une institution ci-dessus pour voir son utilisation.",
     "errors": {
       "generic": "Échec du chargement de l'utilisation."
+    },
+    "forecast": {
+      "notEnoughData": "Pas encore assez d'historique d'utilisation pour prévoir une tendance — revenez dans quelques mois.",
+      "eta": "Au rythme de croissance actuel, le quota de stockage sera dépassé dans environ {{count}} jours.",
+      "alreadyExceeded": "L'utilisation du stockage a déjà dépassé le quota.",
+      "stable": "L'utilisation du stockage est stable ou ne croît pas — aucun dépassement de quota prévu."
+    }
+  },
+  "departmentUsage": {
+    "title": "Utilisation des départements",
+    "subtitle": "Quota de stockage/places alloué et étudiants actifs par département.",
+    "info": "Le nombre d'étudiants actifs est approximé à partir des inscriptions aux matières via les assistants du département — ce n'est pas une liste directe des étudiants du département.",
+    "columns": {
+      "name": "Département",
+      "activeStudents": "Étudiants actifs",
+      "maxStorage": "Quota de stockage",
+      "maxSeats": "Quota de places"
+    },
+    "noQuota": "Non défini",
+    "empty": "Aucun département trouvé.",
+    "studentCountCaveat": "Le nombre d'étudiants actifs est une approximation basée sur les inscriptions aux matières, pas une liste directe des étudiants du département.",
+    "errors": {
+      "generic": "Échec du chargement de l'utilisation des départements."
     }
   },
   "licenses": {

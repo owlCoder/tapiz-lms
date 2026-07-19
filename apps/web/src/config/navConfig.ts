@@ -94,6 +94,7 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
     { kind: "item", item: { label: t("nav.assistants"),    to: "/faculty-manager/assistants",    icon: Icons.users } },
     { kind: "item", item: { label: t("nav.students"),      to: "/faculty-manager/students",      icon: Icons.userCheck } },
     { kind: "item", item: { label: t("nav.departments"),   to: "/faculty-manager/departments",   icon: Icons.grid } },
+    { kind: "item", item: { label: t("nav.departmentUsage"), to: "/faculty-manager/department-usage", icon: createElement(HardDrive, { size: 16 }) } },
     { kind: "item", item: { label: t("nav.studyPrograms"), to: "/faculty-manager/study-programs", icon: Icons.book } },
     { kind: "item", item: { label: t("nav.license", { defaultValue: "Licenca" }), to: "/faculty-manager/license", icon: LicenseIcon({ size: 16 }) } },
     { kind: "item", item: { label: t("nav.apiKeys"), to: "/faculty-manager/api-keys", icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" } },

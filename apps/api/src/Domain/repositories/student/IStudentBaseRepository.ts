@@ -19,6 +19,13 @@ export interface IStudentBaseRepository {
   update(student: Student): Promise<Result<Student>>;
   count(): Promise<Result<number>>;
   countActiveByFaculty(facultyId: number): Promise<Result<number>>;
+  /**
+   * Distinct active-student count per department, approximated via student → student_subjects
+   * → subjects → subject_assistants → assistants.departmentId (there is no direct student→department
+   * link in this schema — see `DepartmentUsageService` for the caveat this implies). Returns a
+   * `Map` keyed by departmentId; departments with zero matching students are simply absent.
+   */
+  countActiveByDepartments(departmentIds: number[]): Promise<Result<Map<number, number>>>;
   setActive(id: number, isActive: boolean): Promise<Result<void>>;
   setApproved(id: number, isApproved: boolean): Promise<Result<void>>;
   deleteStudent(id: number): Promise<Result<void>>;

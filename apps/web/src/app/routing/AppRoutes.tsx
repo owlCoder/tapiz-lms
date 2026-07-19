@@ -31,6 +31,7 @@ import {
   CalendarPage,
   ChangelogPage,
   FMDepartmentsPage,
+  FMDepartmentUsagePage,
   FMAssistantsPage,
   FMDashboardPage,
   FMStudentsPage,
@@ -210,6 +211,7 @@ export function AppRoutes() {
         <Route path="assistants" element={<FMAssistantsPage />} />
         <Route path="students" element={<FMStudentsPage />} />
         <Route path="departments" element={<FMDepartmentsPage />} />
+        <Route path="department-usage" element={<FMDepartmentUsagePage />} />
         <Route path="study-programs" element={<FMStudyProgramsPage />} />
         <Route path="audit" element={<FMAuditPage />} />
         <Route path="license" element={<FMLicensePage />} />

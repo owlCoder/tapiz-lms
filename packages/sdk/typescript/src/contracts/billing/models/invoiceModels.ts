@@ -129,3 +129,11 @@ export interface BillingUsageSnapshotDto {
   periodStart: string;
   periodEnd: string;
 }
+
+export interface BillingUsageForecastDto {
+  boundType: InvoiceBoundType;
+  boundId: number;
+  sampleSize: number;
+  storageBytesPerDayTrend: number;
+  daysUntilStorageQuotaExceeded: number | null;
+}

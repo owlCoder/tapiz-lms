@@ -9,3 +9,11 @@ export const billingUsageSnapshotSchema = z.object({
   periodStart: z.string(),
   periodEnd: z.string(),
 });
+
+export const billingUsageForecastSchema = z.object({
+  boundType: z.enum(["faculty", "university"]),
+  boundId: z.int(),
+  sampleSize: z.int(),
+  storageBytesPerDayTrend: z.number(),
+  daysUntilStorageQuotaExceeded: z.int().nullable(),
+});

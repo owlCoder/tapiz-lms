@@ -14,6 +14,7 @@ All URIs are relative to */api*
 |[**billingRegeneratePdf**](#billingregeneratepdf) | **POST** /admin/billing/{id}/regenerate-pdf | |
 |[**billingUpdateDraft**](#billingupdatedraft) | **PUT** /admin/billing/{id} | |
 |[**billingUsage**](#billingusage) | **GET** /admin/billing/usage/{boundType}/{boundId} | |
+|[**billingUsageForecast**](#billingusageforecast) | **GET** /admin/billing/usage/{boundType}/{boundId}/forecast | |
 |[**billingVoid**](#billingvoid) | **POST** /admin/billing/{id}/void | |
 
 # **billingAnalytics**
@@ -572,6 +573,64 @@ const { status, data } = await apiInstance.billingUsage(
 ### Return type
 
 **BillingUsage200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **billingUsageForecast**
+> BillingUsageForecast200Response billingUsageForecast()
+
+
+### Example
+
+```typescript
+import {
+    BillingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new BillingApi(configuration);
+
+let boundType: 'faculty' | 'university'; // (default to undefined)
+let boundId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.billingUsageForecast(
+    boundType,
+    boundId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **boundType** | [**&#39;faculty&#39; | &#39;university&#39;**]**Array<&#39;faculty&#39; &#124; &#39;university&#39;>** |  | defaults to undefined|
+| **boundId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**BillingUsageForecast200Response**
 
 ### Authorization
 

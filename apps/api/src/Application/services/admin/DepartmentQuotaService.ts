@@ -2,8 +2,10 @@ import type { IDepartmentQuotaRepository } from "../../../Domain/repositories/in
 import type { IDepartmentRepository } from "../../../Domain/repositories/institution/IDepartmentRepository";
 import type { ILicenseRepository } from "../../../Domain/repositories/license/ILicenseRepository";
 import type { IPlanDefinitionRepository } from "../../../Domain/repositories/plan/IPlanDefinitionRepository";
+import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import type { DepartmentQuotaAllocation } from "../../../Domain/models/DepartmentQuotaAllocation";
 import type { DepartmentQuotaDto, UpsertDepartmentQuotaDto } from "../../../Domain/dto/admin/DepartmentQuotaDto";
+import type { DepartmentUsageRowDto } from "../../../Domain/dto/admin/DepartmentUsageDto";
 import { Ok, ErrCode, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { bestLicense, resolveStorageQuotaBytes } from "../license/licenseShared";
@@ -24,6 +26,7 @@ export class DepartmentQuotaService {
     private readonly departmentRepo: IDepartmentRepository,
     private readonly licenseRepo: ILicenseRepository,
     private readonly planDefinitionRepo: IPlanDefinitionRepository,
+    private readonly studentRepo: IStudentBaseRepository,
   ) {}
 
   async getQuota(departmentId: number, facultyId: number): Promise<Result<DepartmentQuotaDto>> {
@@ -98,5 +101,38 @@ export class DepartmentQuotaService {
     );
     if (!saved.ok) return saved;
     return Ok(toDto(departmentId, saved.value));
+  }
+
+  /**
+   * One row per department of `facultyId`: quota allocation (real) + active-student count
+   * (approximated — see `IStudentBaseRepository.countActiveByDepartments`, no direct
+   * student→department link exists in this schema). Storage *consumption* per department is
+   * intentionally not attempted: the storage service only tracks usage at faculty/university
+   * scope, so only the allocated quota is shown here.
+   */
+  async getFacultyDepartmentUsage(facultyId: number): Promise<Result<DepartmentUsageRowDto[]>> {
+    const departments = await this.departmentRepo.findByFaculty(facultyId);
+    if (!departments.ok) return departments as unknown as Result<DepartmentUsageRowDto[]>;
+    if (departments.value.length === 0) return Ok([]);
+
+    const departmentIds = departments.value.map((d) => d.id);
+    const [allocations, studentCounts] = await Promise.all([
+      this.quotaRepo.findByFaculty(facultyId),
+      this.studentRepo.countActiveByDepartments(departmentIds),
+    ]);
+    if (!allocations.ok) return allocations as unknown as Result<DepartmentUsageRowDto[]>;
+    if (!studentCounts.ok) return studentCounts as unknown as Result<DepartmentUsageRowDto[]>;
+
+    const allocationByDept = new Map(allocations.value.map((a) => [a.departmentId, a]));
+    return Ok(departments.value.map((d) => {
+      const allocation = allocationByDept.get(d.id);
+      return {
+        departmentId: d.id,
+        departmentName: d.name,
+        maxStorageBytes: allocation?.maxStorageBytes ?? null,
+        maxLicenseSeats: allocation?.maxLicenseSeats ?? null,
+        activeStudentCount: studentCounts.value.get(d.id) ?? 0,
+      };
+    }));
   }
 }

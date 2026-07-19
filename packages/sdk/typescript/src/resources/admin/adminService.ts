@@ -1,6 +1,7 @@
 import apiClient from "../../client/apiClient";
 import { adminUserApi, departmentsApi } from "../../client/generatedApi";
 import type { DepartmentQuotaDto, UpsertDepartmentQuotaPayload } from "../../contracts/admin/models/departmentQuotaModels";
+import type { DepartmentUsageRowDto } from "../../contracts/admin/models/departmentUsageModels";
 
 const INST = "/institutions";
 
@@ -45,6 +46,8 @@ export const adminService = {
     departmentsApi.departmentQuotaGet(departmentId).then((r) => r.data as unknown as DepartmentQuotaDto),
   upsertDepartmentQuota: (departmentId: number, payload: UpsertDepartmentQuotaPayload) =>
     departmentsApi.departmentQuotaUpsert(departmentId, payload).then((r) => r.data as unknown as DepartmentQuotaDto),
+  getFacultyDepartmentUsage: (facultyId: number) =>
+    departmentsApi.departmentUsageList(facultyId).then((r) => r.data as unknown as DepartmentUsageRowDto[]),
 
   // Faculty CRUD (via institutions admin routes) — separate, already-migrated domain.
   createFaculty: (data: object) => apiClient.post(`${INST}/admin/faculties`, data),

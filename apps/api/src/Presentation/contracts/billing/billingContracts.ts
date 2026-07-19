@@ -8,7 +8,7 @@ import {
 import {
   billingAnalyticsResultSchema, invoiceActionResultSchema, invoiceListResultSchema, invoiceSchema, invoiceWithLinesSchema,
 } from "./billingResponses";
-import { billingUsageSnapshotSchema } from "./billingUsageResponses";
+import { billingUsageSnapshotSchema, billingUsageForecastSchema } from "./billingUsageResponses";
 
 /** All billing routes are `super_admin`-only — mirrors the legacy router's `r.use("*", authorize("super_admin"))`. */
 const billingSecurity = { type: "bearer" as const, roles: ["super_admin" as const] };
@@ -90,6 +90,29 @@ export const billingUsageContract = defineContract({
   request: { params: billingUsageParamSchema },
   responses: {
     200: { json: billingUsageSnapshotSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/**
+ * Registered before `billingGetContract` for the same literal-segment-vs-param-route reason as
+ * `billingAnalyticsContract`/`billingUsageContract` above.
+ */
+export const billingUsageForecastContract = defineContract({
+  operationId: "billingUsageForecast",
+  tags: ["billing"],
+  method: "get",
+  path: "/usage/:boundType/:boundId/forecast",
+  security: billingUsageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { params: billingUsageParamSchema },
+  responses: {
+    200: { json: billingUsageForecastSchema },
     400: { json: errorEnvelopeSchema },
     401: { json: errorEnvelopeSchema },
     403: { json: errorEnvelopeSchema },
@@ -252,6 +275,7 @@ export const billingContractManifest = defineContractRouter({
     billingCreateDraftContract,
     billingAnalyticsContract,
     billingUsageContract,
+    billingUsageForecastContract,
     billingGetContract,
     billingUpdateDraftContract,
     billingIssueContract,

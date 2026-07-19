@@ -57,6 +57,7 @@ export function buildBillingServices(
     r.universityRepo,
     r.studentRepo,
     storageUsageClient,
+    r.usageSnapshotRepo,
   );
   return { invoiceService };
 }

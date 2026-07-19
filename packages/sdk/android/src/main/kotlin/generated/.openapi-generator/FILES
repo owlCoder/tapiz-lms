@@ -88,6 +88,7 @@ docs/BillingList200ResponseInner.md
 docs/BillingList200ResponseInnerSellerSnapshot.md
 docs/BillingMarkPaidRequest.md
 docs/BillingUsage200Response.md
+docs/BillingUsageForecast200Response.md
 docs/BillingVoidRequest.md
 docs/DocumentFolderUpdate200Response.md
 docs/DocumentFolderUpdateRequest.md
@@ -337,6 +338,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/BillingList200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/BillingList200ResponseInnerSellerSnapshot.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/BillingMarkPaidRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/BillingUsage200Response.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/BillingUsageForecast200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/BillingVoidRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/DocumentFolderUpdate200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/DocumentFolderUpdateRequest.kt
@@ -543,6 +545,7 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/BillingList200ResponseInnerSell
 src/test/kotlin/rs/tapizlms/sdk/generated/models/BillingList200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/BillingMarkPaidRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/BillingUsage200ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/BillingUsageForecast200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/BillingVoidRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/DocumentFolderUpdate200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/DocumentFolderUpdateRequestTest.kt

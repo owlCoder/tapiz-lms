@@ -347,6 +347,29 @@
     "empty": "Izaberite instituciju iznad da vidite njenu potrošnju.",
     "errors": {
       "generic": "Učitavanje potrošnje nije uspelo."
+    },
+    "forecast": {
+      "notEnoughData": "Još uvek nema dovoljno istorijskih podataka za projekciju trenda — proverite ponovo za nekoliko meseci.",
+      "eta": "Pri trenutnoj stopi rasta, kvota za skladištenje će biti prekoračena za oko {{count}} dana.",
+      "alreadyExceeded": "Potrošnja skladišta je već prekoračila kvotu.",
+      "stable": "Potrošnja skladišta je stabilna ili ne raste — ne očekuje se prekoračenje kvote."
+    }
+  },
+  "departmentUsage": {
+    "title": "Potrošnja departmana",
+    "subtitle": "Dodeljena kvota skladišta/mesta i aktivni studenti po departmanu.",
+    "info": "Broj aktivnih studenata je aproksimiran preko upisa na predmete čiji asistenti pripadaju departmanu — nije direktan spisak studenata departmana.",
+    "columns": {
+      "name": "Departman",
+      "activeStudents": "Aktivni studenti",
+      "maxStorage": "Kvota skladišta",
+      "maxSeats": "Kvota mesta"
+    },
+    "noQuota": "Nije podešeno",
+    "empty": "Nema pronađenih departmana.",
+    "studentCountCaveat": "Broj aktivnih studenata je aproksimacija na osnovu upisa na predmete, ne direktan spisak studenata departmana.",
+    "errors": {
+      "generic": "Učitavanje potrošnje departmana nije uspelo."
     }
   },
   "licenses": {

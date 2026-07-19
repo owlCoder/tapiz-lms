@@ -38,6 +38,8 @@ import type { BillingMarkPaidRequest } from '../model';
 // @ts-ignore
 import type { BillingUsage200Response } from '../model';
 // @ts-ignore
+import type { BillingUsageForecast200Response } from '../model';
+// @ts-ignore
 import type { BillingVoidRequest } from '../model';
 /**
  * BillingApi - axios parameter creator
@@ -458,6 +460,47 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
+         * @param {BillingUsageForecastBoundTypeEnum} boundType 
+         * @param {number} boundId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        billingUsageForecast: async (boundType: BillingUsageForecastBoundTypeEnum, boundId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'boundType' is not null or undefined
+            assertParamExists('billingUsageForecast', 'boundType', boundType)
+            // verify required parameter 'boundId' is not null or undefined
+            assertParamExists('billingUsageForecast', 'boundId', boundId)
+            const localVarPath = `/admin/billing/usage/{boundType}/{boundId}/forecast`
+                .replace('{boundType}', encodeURIComponent(String(boundType)))
+                .replace('{boundId}', encodeURIComponent(String(boundId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {BillingVoidRequest} billingVoidRequest 
          * @param {*} [options] Override http request option.
@@ -637,6 +680,19 @@ export const BillingApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {BillingUsageForecastBoundTypeEnum} boundType 
+         * @param {number} boundId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async billingUsageForecast(boundType: BillingUsageForecastBoundTypeEnum, boundId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BillingUsageForecast200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.billingUsageForecast(boundType, boundId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BillingApi.billingUsageForecast']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {BillingVoidRequest} billingVoidRequest 
          * @param {*} [options] Override http request option.
@@ -757,6 +813,16 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
+         * @param {BillingUsageForecastBoundTypeEnum} boundType 
+         * @param {number} boundId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        billingUsageForecast(boundType: BillingUsageForecastBoundTypeEnum, boundId: number, options?: RawAxiosRequestConfig): AxiosPromise<BillingUsageForecast200Response> {
+            return localVarFp.billingUsageForecast(boundType, boundId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {BillingVoidRequest} billingVoidRequest 
          * @param {*} [options] Override http request option.
@@ -859,6 +925,15 @@ export interface BillingApiInterface {
      * @throws {RequiredError}
      */
     billingUsage(boundType: BillingUsageBoundTypeEnum, boundId: number, options?: RawAxiosRequestConfig): AxiosPromise<BillingUsage200Response>;
+
+    /**
+     * 
+     * @param {BillingUsageForecastBoundTypeEnum} boundType 
+     * @param {number} boundId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    billingUsageForecast(boundType: BillingUsageForecastBoundTypeEnum, boundId: number, options?: RawAxiosRequestConfig): AxiosPromise<BillingUsageForecast200Response>;
 
     /**
      * 
@@ -985,6 +1060,17 @@ export class BillingApi extends BaseAPI implements BillingApiInterface {
 
     /**
      * 
+     * @param {BillingUsageForecastBoundTypeEnum} boundType 
+     * @param {number} boundId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public billingUsageForecast(boundType: BillingUsageForecastBoundTypeEnum, boundId: number, options?: RawAxiosRequestConfig) {
+        return BillingApiFp(this.configuration).billingUsageForecast(boundType, boundId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {number} id 
      * @param {BillingVoidRequest} billingVoidRequest 
      * @param {*} [options] Override http request option.
@@ -1012,3 +1098,8 @@ export const BillingUsageBoundTypeEnum = {
     university: 'university',
 } as const;
 export type BillingUsageBoundTypeEnum = typeof BillingUsageBoundTypeEnum[keyof typeof BillingUsageBoundTypeEnum];
+export const BillingUsageForecastBoundTypeEnum = {
+    faculty: 'faculty',
+    university: 'university',
+} as const;
+export type BillingUsageForecastBoundTypeEnum = typeof BillingUsageForecastBoundTypeEnum[keyof typeof BillingUsageForecastBoundTypeEnum];
