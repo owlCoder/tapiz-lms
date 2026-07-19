@@ -7,7 +7,7 @@ serverless has no long-lived connections, so there is no IDLE/background sync).
 - Keep routes thin: parse/validate request (Zod), call service, return response.
 - Validate ALL external input with Zod — no `any` for request payloads.
 - Do not change request/response contract without checking callers in
-  `tapiz-lms/apps/api` and `tapiz-lms/apps/web` (added later by agent 3).
+  `tapiz-lms/apps/api` and `tapiz-lms/apps/web`.
 - Do not expose technical error details to users.
 - Prefer small targeted edits over broad rewrites.
 
