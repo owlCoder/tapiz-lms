@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { PageHeader, SidePanel, FormError, Button, ConfirmDialog, Faculty as FacultyIcon, Plus, Trash, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
-import { adminService, InfoBanner, Field, adminInputClass as iS } from "../../features/admin";
+import { adminService, InfoBanner, Field, adminInputClass as iS, useUniversities, useFacultiesByUniversity } from "../../features/admin";
 import { FacultyRow, type Faculty, FacultySkeletonRows, FacultyLogoFormCell } from "../../features/admin";
 import { PLAN_TYPES } from "../../features/plan/planConfig";
-
-interface University { id: number; name: string; shortName: string; }
 
 type PanelMode =
   | { type: "create" }
@@ -26,16 +24,9 @@ export default function AdminFacultiesPage() {
   const [licForm, setLicForm] = useState({ plan: "pro", licenseActive: false, licenseExpiresAt: "" });
   const [deleteTarget, setDeleteTarget] = useState<Faculty | null>(null);
 
-  const { data: universities = [] } = useQuery<University[]>({
-    queryKey: ["admin", "universities"],
-    queryFn: () => adminService.getUniversities().then((r) => r.data),
-  });
+  const { data: universities = [] } = useUniversities();
 
-  const { data: faculties = [], isLoading } = useQuery<Faculty[]>({
-    queryKey: ["admin", "faculties", selectedUnivId],
-    queryFn: () => adminService.getFaculties(selectedUnivId!).then((r) => r.data),
-    enabled: selectedUnivId != null,
-  });
+  const { data: faculties = [], isLoading } = useFacultiesByUniversity(selectedUnivId);
 
   const invalidate = () => qc.invalidateQueries({ queryKey: ["admin", "faculties"] });
   const closePanel = () => setPanel(null);

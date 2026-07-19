@@ -5,14 +5,13 @@ import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../features/auth";
 import { SectionHeader } from "../../features/dashboard";
 import { Skeleton } from "@tapizlabs/ui";
-import { adminService } from "../../features/admin";
+import { adminService, useUniversities } from "../../features/admin";
 import { MaintenanceCard } from "../../features/dashboard";
 import { University as UniversityIcon, Faculty, Layers, Grid, Users, UserCheck, CheckSquare, ArrowRight } from "@tapizlabs/ui";
 import { AppInfoCard } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard";
 import { AdminKpiCard } from "../../features/admin/components";
 
-interface University { id: number; name: string; isActive: boolean | null; }
 interface PageResult { total: number; }
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
@@ -27,10 +26,7 @@ export default function AdminDashboardPage() {
     return () => clearInterval(id);
   }, []);
 
-  const { data: universities = [], isLoading: loadingUnivs } = useQuery<University[]>({
-    queryKey: ["admin", "universities"],
-    queryFn: () => adminService.getUniversities().then((r) => r.data),
-  });
+  const { data: universities = [], isLoading: loadingUnivs } = useUniversities();
 
   const { data: assistantsPage, isLoading: loadingAssistants } = useQuery<PageResult>({
     queryKey: ["admin", "assistants", 1, ""],

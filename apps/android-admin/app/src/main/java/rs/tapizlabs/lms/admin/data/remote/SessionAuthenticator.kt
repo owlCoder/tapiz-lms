@@ -2,7 +2,6 @@ package rs.tapizlabs.lms.admin.data.remote
 
 import kotlinx.coroutines.runBlocking
 import okhttp3.Authenticator
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.Route
@@ -39,8 +38,4 @@ class SessionAuthenticator @Inject constructor(
         }
         return count
     }
-
-    // Unused for now but kept so the shape matches the eventual refresh-capable
-    // implementation (avoids a second unrelated diff when refresh lands).
-    private val unusedRefreshClient = OkHttpClient()
 }

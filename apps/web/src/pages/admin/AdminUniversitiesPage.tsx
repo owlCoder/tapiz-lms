@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { PageHeader, SidePanel, FormError, Button, ConfirmDialog, Layers, Plus, Trash, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
-import { adminService, InfoBanner, Field, adminInputClass as iS } from "../../features/admin";
+import { adminService, InfoBanner, Field, adminInputClass as iS, useUniversities } from "../../features/admin";
 import { UniversityRow, type University } from "../../features/admin";
 import { UniversitySkeletonRows } from "../../features/admin";
 import { PLAN_TYPES } from "../../features/plan/planConfig";
@@ -19,10 +19,7 @@ export default function AdminUniversitiesPage() {
   const [licForm, setLicForm] = useState({ plan: "pro", licenseActive: false, licenseExpiresAt: "" });
   const [deleteTarget, setDeleteTarget] = useState<University | null>(null);
 
-  const { data: universities = [], isLoading } = useQuery<University[]>({
-    queryKey: ["admin", "universities"],
-    queryFn: () => adminService.getUniversities().then((r) => r.data),
-  });
+  const { data: universities = [], isLoading } = useUniversities();
 
   const invalidate = () => qc.invalidateQueries({ queryKey: ["admin", "universities"] });
   const closePanel = () => setPanel(null);

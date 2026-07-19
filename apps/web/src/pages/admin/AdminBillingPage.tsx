@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useQuery } from "@tanstack/react-query";
-import { adminService } from "@tapizlabs/sdk/admin";
 import {
   Accordion, ActionMenu, Ban, BaseModal, Button, CheckCircle, Download, Edit, FormError, Gear,
   Input, PageHeader, Plus, Receipt, SidePanel, Textarea, Trash, useToast,
 } from "@tapizlabs/ui";
-import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
+import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass, useUniversities, useFacultiesByUniversity } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
 import { useInvoices, formatMinor, type CreateInvoiceLinePayload } from "../../features/billing";
 import { useLicenses } from "../../features/license";
@@ -63,15 +61,9 @@ export default function AdminBillingPage() {
   const [payModal, setPayModal] = useState<{ id: number; ref: string } | null>(null);
   const [voidModal, setVoidModal] = useState<{ id: number; reason: string } | null>(null);
 
-  const { data: universities = [] } = useQuery<Institution[]>({
-    queryKey: ["admin", "universities"],
-    queryFn: () => adminService.getUniversities().then((r) => r.data),
-  });
-  const { data: faculties = [] } = useQuery<Institution[]>({
-    queryKey: ["admin", "faculties", form.universityId],
-    queryFn: () => adminService.getFaculties(form.universityId!).then((r) => r.data),
-    enabled: form.boundType === "faculty" && form.universityId != null,
-  });
+  const { data: universities = [] } = useUniversities();
+  const { data: allFaculties = [] } = useFacultiesByUniversity(form.boundType === "faculty" ? form.universityId : null);
+  const faculties: Institution[] = allFaculties;
   const licenses = useLicenses();
 
   // Postojeća licenca vezana za izabranu instituciju — koristi se samo za prikaz

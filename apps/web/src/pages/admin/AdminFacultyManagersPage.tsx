@@ -16,8 +16,10 @@ import {
   EMPTY_EDIT,
   type FacultyManager,
   useAllFaculties,
+  useUniversities,
+  useFacultiesByUniversity,
 } from "../../features/admin";
-import { AdminFacultyManagersDialogs, useFacultyManagersView, type Faculty, type University } from "./admin-faculty-managers-page";
+import { AdminFacultyManagersDialogs, useFacultyManagersView } from "./admin-faculty-managers-page";
 
 type PanelMode = { type: "create" } | { type: "edit"; m: FacultyManager } | null;
 
@@ -42,22 +44,11 @@ export default function AdminFacultyManagersPage() {
     queryFn: () => adminService.getFacultyManagers().then((r) => r.data),
   });
 
-  const { data: universities = [] } = useQuery<University[]>({
-    queryKey: ["admin", "universities"],
-    queryFn: () => adminService.getUniversities().then((r) => r.data),
-  });
+  const { data: universities = [] } = useUniversities();
 
-  const { data: faculties = [] } = useQuery<Faculty[]>({
-    queryKey: ["admin", "faculties", createForm.universityId],
-    queryFn: () => adminService.getFaculties(createForm.universityId as number).then((r) => r.data),
-    enabled: !!createForm.universityId,
-  });
+  const { data: faculties = [] } = useFacultiesByUniversity(createForm.universityId || null);
 
-  const { data: filterFaculties = [] } = useQuery<Faculty[]>({
-    queryKey: ["admin", "faculties", filterUnivId],
-    queryFn: () => adminService.getFaculties(filterUnivId as number).then((r) => r.data),
-    enabled: !!filterUnivId,
-  });
+  const { data: filterFaculties = [] } = useFacultiesByUniversity(filterUnivId || null);
 
   const { data: allFaculties = [] } = useAllFaculties();
 

@@ -6,9 +6,7 @@ import { Pagination } from "../../shared/components/shared/Pagination";
 import { History } from "@tapizlabs/ui";
 import { AuditLogTable, AuditActionFilter, auditService } from "../../features/audit";
 import type { AuditPageResult } from "../../features/audit";
-import { adminService } from "../../features/admin";
-import type { University } from "../../features/admin";
-import type { Faculty } from "../../features/admin";
+import { useUniversities, useFacultiesByUniversity } from "../../features/admin";
 
 export default function AdminAuditPage() {
   const { t } = useTranslation("audit");
@@ -17,16 +15,8 @@ export default function AdminAuditPage() {
   const [universityId, setUniversityId] = useState<number | undefined>(undefined);
   const [facultyId, setFacultyId] = useState<number | undefined>(undefined);
 
-  const { data: universities } = useQuery<University[]>({
-    queryKey: ["admin", "universities"],
-    queryFn: () => adminService.getUniversities().then((r) => r.data as University[]),
-  });
-
-  const { data: faculties } = useQuery<Faculty[]>({
-    queryKey: ["admin", "faculties", universityId],
-    queryFn: () => adminService.getFaculties(universityId!).then((r) => r.data as Faculty[]),
-    enabled: universityId !== undefined,
-  });
+  const { data: universities } = useUniversities();
+  const { data: faculties } = useFacultiesByUniversity(universityId);
 
   function handleUniversityChange(val: string) {
     const id = val ? Number(val) : undefined;

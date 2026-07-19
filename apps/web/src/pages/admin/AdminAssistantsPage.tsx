@@ -5,12 +5,10 @@ import { useToast } from "../../shared/hooks/useToast";
 import { PageHeader, SidePanel, Button, ConfirmDialog, Users, UserCheck, UserMinus, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Pagination } from "../../shared/components/shared/Pagination";
-import { adminService, AdminSearchInput, FilterBar, InfoBanner, Field, adminInputClass as iS, useAllFaculties } from "../../features/admin";
+import { adminService, AdminSearchInput, FilterBar, InfoBanner, Field, adminInputClass as iS, useAllFaculties, useUniversities, useFacultiesByUniversity } from "../../features/admin";
 import { AssistantTableRow, type AssistantRow } from "../../features/admin";
 import { AssistantSkeletonRows } from "../../features/admin";
 
-interface University { id: number; name: string; shortName: string; }
-interface Faculty { id: number; name: string; shortName: string; }
 interface PageResult { data: AssistantRow[]; total: number; page: number; totalPages: number; }
 
 export default function AdminAssistantsPage() {
@@ -32,22 +30,11 @@ export default function AdminAssistantsPage() {
     placeholderData: (prev) => prev,
   });
 
-  const { data: universities = [] } = useQuery<University[]>({
-    queryKey: ["admin", "universities"],
-    queryFn: () => adminService.getUniversities().then((r) => r.data),
-  });
+  const { data: universities = [] } = useUniversities();
 
-  const { data: filterFaculties = [] } = useQuery<Faculty[]>({
-    queryKey: ["admin", "faculties", filterUnivId],
-    queryFn: () => adminService.getFaculties(filterUnivId as number).then((r) => r.data),
-    enabled: !!filterUnivId,
-  });
+  const { data: filterFaculties = [] } = useFacultiesByUniversity(filterUnivId || null);
 
-  const { data: instFaculties = [] } = useQuery<Faculty[]>({
-    queryKey: ["admin", "faculties", instForm.universityId],
-    queryFn: () => adminService.getFaculties(instForm.universityId as number).then((r) => r.data),
-    enabled: !!instForm.universityId,
-  });
+  const { data: instFaculties = [] } = useFacultiesByUniversity(instForm.universityId || null);
 
   const { data: allFaculties = [] } = useAllFaculties();
 

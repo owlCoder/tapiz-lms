@@ -124,43 +124,42 @@ export class InvoiceRepository implements IInvoiceRepository {
         issuedCount: Number(r.issued_count),
       }));
 
-      const planResult = await this.db.execute<{ plan: string | null; paid_total_minor: string; paid_count: string }>(sql`
-        select plan, sum(total_minor)::bigint as paid_total_minor, count(*) as paid_count
-        from ${invoices} where status = 'paid' and paid_at >= ${fromMonth}::date
-        group by plan
-      `);
+      const [planResult, boundResult, outstandingResult, overdueResult, allTimeResult, recentRows] = await Promise.all([
+        this.db.execute<{ plan: string | null; paid_total_minor: string; paid_count: string }>(sql`
+          select plan, sum(total_minor)::bigint as paid_total_minor, count(*) as paid_count
+          from ${invoices} where status = 'paid' and paid_at >= ${fromMonth}::date
+          group by plan
+        `),
+        this.db.execute<{ bound_type: string | null; paid_total_minor: string; paid_count: string }>(sql`
+          select bound_type, sum(total_minor)::bigint as paid_total_minor, count(*) as paid_count
+          from ${invoices} where status = 'paid' and paid_at >= ${fromMonth}::date
+          group by bound_type
+        `),
+        this.db.execute<{ total_minor: string; cnt: string }>(sql`
+          select coalesce(sum(total_minor), 0)::bigint as total_minor, count(*) as cnt
+          from ${invoices} where status = 'issued' and paid_at is null
+        `),
+        this.db.execute<{ total_minor: string; cnt: string }>(sql`
+          select coalesce(sum(total_minor), 0)::bigint as total_minor, count(*) as cnt
+          from ${invoices} where status = 'issued' and paid_at is null and due_date < current_date
+        `),
+        this.db.execute<{ total_minor: string }>(sql`
+          select coalesce(sum(total_minor), 0)::bigint as total_minor from ${invoices} where status = 'paid'
+        `),
+        this.db.select().from(invoices)
+          .where(eq(invoices.status, "paid"))
+          .orderBy(desc(invoices.paidAt))
+          .limit(recentLimit),
+      ]);
       const byPlan: RevenueBreakdownRow[] = planResult.rows.map((r) => ({
         key: r.plan, paidTotalMinor: Number(r.paid_total_minor), paidCount: Number(r.paid_count),
       }));
-
-      const boundResult = await this.db.execute<{ bound_type: string | null; paid_total_minor: string; paid_count: string }>(sql`
-        select bound_type, sum(total_minor)::bigint as paid_total_minor, count(*) as paid_count
-        from ${invoices} where status = 'paid' and paid_at >= ${fromMonth}::date
-        group by bound_type
-      `);
       const byBoundType: RevenueBreakdownRow[] = boundResult.rows.map((r) => ({
         key: r.bound_type, paidTotalMinor: Number(r.paid_total_minor), paidCount: Number(r.paid_count),
       }));
-
-      const outstandingResult = await this.db.execute<{ total_minor: string; cnt: string }>(sql`
-        select coalesce(sum(total_minor), 0)::bigint as total_minor, count(*) as cnt
-        from ${invoices} where status = 'issued' and paid_at is null
-      `);
-      const overdueResult = await this.db.execute<{ total_minor: string; cnt: string }>(sql`
-        select coalesce(sum(total_minor), 0)::bigint as total_minor, count(*) as cnt
-        from ${invoices} where status = 'issued' and paid_at is null and due_date < current_date
-      `);
-      const allTimeResult = await this.db.execute<{ total_minor: string }>(sql`
-        select coalesce(sum(total_minor), 0)::bigint as total_minor from ${invoices} where status = 'paid'
-      `);
       const outstandingRow = outstandingResult.rows[0];
       const overdueRow = overdueResult.rows[0];
       const allTimeRow = allTimeResult.rows[0];
-
-      const recentRows = await this.db.select().from(invoices)
-        .where(eq(invoices.status, "paid"))
-        .orderBy(desc(invoices.paidAt))
-        .limit(recentLimit);
 
       return Ok({
         months,

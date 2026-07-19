@@ -3,10 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { PageHeader, SidePanel, Button, Skeleton, ConfirmDialog, Grid, Plus, Ban, RefreshCw, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
-import { adminService, InfoBanner, Field, adminInputClass as iS, DepartmentCard, ChairCard, type Department, type Chair } from "../../features/admin";
-
-interface University { id: number; name: string; shortName: string; }
-interface Faculty { id: number; name: string; shortName: string; }
+import { adminService, InfoBanner, Field, adminInputClass as iS, DepartmentCard, ChairCard, type Department, type Chair, useUniversities, useFacultiesByUniversity } from "../../features/admin";
 
 type ArchiveTarget = { kind: "dept"; item: Department } | { kind: "chair"; item: Chair } | null;
 type PanelMode =
@@ -30,16 +27,9 @@ export default function AdminDepartmentsPage() {
 
   const closePanel = () => setPanel(null);
 
-  const { data: universities = [] } = useQuery<University[]>({
-    queryKey: ["admin", "universities"],
-    queryFn: () => adminService.getUniversities().then((r) => r.data),
-  });
+  const { data: universities = [] } = useUniversities();
 
-  const { data: faculties = [], isLoading: loadingFac } = useQuery<Faculty[]>({
-    queryKey: ["admin", "faculties", selectedUnivId],
-    queryFn: () => adminService.getFaculties(selectedUnivId!).then((r) => r.data),
-    enabled: selectedUnivId != null,
-  });
+  const { data: faculties = [], isLoading: loadingFac } = useFacultiesByUniversity(selectedUnivId);
 
   const { data: departments = [], isLoading: loadingDept } = useQuery<Department[]>({
     queryKey: ["admin", "departments", selectedFacId],
