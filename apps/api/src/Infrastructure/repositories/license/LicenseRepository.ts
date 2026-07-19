@@ -1,7 +1,7 @@
 import { and, desc, eq, gte, ilike, isNull, lte, or } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { licenses, faculties, universities } from "../../db/schema";
-import type { License, LicenseBoundType } from "../../../Domain/models/License";
+import type { License, LicenseBoundType, LicenseStatus } from "../../../Domain/models/License";
 import type { ILicenseRepository, CreateLicenseData } from "../../../Domain/repositories/license/ILicenseRepository";
 import type { LicenseListQueryDto } from "../../../Domain/dto/license/licenseDtos";
 import { Err, Ok, ErrCode, type Result } from "../../../shared/result";
@@ -139,6 +139,23 @@ export class LicenseRepository implements ILicenseRepository {
       const [row] = await this.db.update(licenses).set(values).where(eq(licenses.id, id)).returning();
       if (!row) return ErrCode(MessageCode.LICENSE_NOT_FOUND);
       return Ok(rowToLicense(row));
+    } catch (err) {
+      this.logger.error("Greška pri ažuriranju licence", err);
+      return Err("Greška pri ažuriranju licence", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async updateIfStatus(id: number, expectedStatus: LicenseStatus, data: Partial<License>): Promise<Result<License | null>> {
+    try {
+      const values: Record<string, unknown> = { updatedAt: new Date() };
+      for (const [k, v] of Object.entries(data)) {
+        if (k === "id" || k === "key" || k === "createdAt") continue;
+        values[k] = v;
+      }
+      const [row] = await this.db.update(licenses).set(values)
+        .where(and(eq(licenses.id, id), eq(licenses.status, expectedStatus)))
+        .returning();
+      return Ok(row ? rowToLicense(row) : null);
     } catch (err) {
       this.logger.error("Greška pri ažuriranju licence", err);
       return Err("Greška pri ažuriranju licence", StatusByCode[ErrorCode.INTERNAL]);

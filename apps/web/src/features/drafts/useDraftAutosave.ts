@@ -27,10 +27,13 @@ export function useDraftAutosave({ entityType = "post", subjectId, entityId, tit
       const { title: t, content: ct } = currentRef.current;
       const key = `${t}|||${ct}`;
       if (key === lastSavedRef.current) return;
-      lastSavedRef.current = key;
-      draftService.save(entityType, { title: t, body: ct }, entityId ?? null, subjectId).catch(() => {
-        // fire-and-forget — autosave failure is non-critical
-      });
+      // Only mark as saved once the request actually resolves — on failure this key
+      // stays unmarked so the next 30s tick retries instead of silently giving up.
+      draftService.save(entityType, { title: t, body: ct }, entityId ?? null, subjectId)
+        .then(() => { lastSavedRef.current = key; })
+        .catch(() => {
+          // fire-and-forget — autosave failure is non-critical, will retry next tick
+        });
     }, 30_000);
 
     return () => {

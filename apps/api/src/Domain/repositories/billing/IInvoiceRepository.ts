@@ -83,12 +83,19 @@ export interface IInvoiceRepository {
   createDraft(data: CreateInvoiceData): Promise<Result<InvoiceWithLines>>;
   /** Izmena nacrta: update polja + zameni stavke (atomično). Samo za status 'draft'. */
   updateDraft(id: number, data: CreateInvoiceData): Promise<Result<InvoiceWithLines>>;
-  /** Atomično: dodeli sledeći broj za godinu + flip na 'issued' + datumi + seller. */
-  issueInTx(data: IssueInvoiceData): Promise<Result<Invoice>>;
+  /**
+   * Atomično: dodeli sledeći broj za godinu + flip na 'issued' + datumi + seller.
+   * Conditional on the row still being 'draft'; returns `Ok(null)` (not an error) if a
+   * concurrent call already issued/changed it, so the caller can distinguish that race
+   * from "invoice not found" and avoid double-issuing / burning a duplicate number.
+   */
+  issueInTx(data: IssueInvoiceData): Promise<Result<Invoice | null>>;
   setPdfStorageKey(id: number, key: string): Promise<Result<Invoice>>;
   setLicenseId(id: number, licenseId: number): Promise<Result<Invoice>>;
-  markPaid(id: number, paidAt: Date, paymentRef: string): Promise<Result<Invoice>>;
-  markVoid(id: number, reason: string): Promise<Result<Invoice>>;
+  /** Conditional on status='issued'; returns `Ok(null)` if already paid/void/not found. */
+  markPaid(id: number, paidAt: Date, paymentRef: string): Promise<Result<Invoice | null>>;
+  /** Conditional on status in ('draft','issued','paid'); returns `Ok(null)` if already void/not found. */
+  markVoid(id: number, reason: string): Promise<Result<Invoice | null>>;
   /** Knjižno odobrenje sa sopstvenim brojem (deli sekvencu) — atomično. */
   createCreditNoteInTx(data: CreditNoteData, year: number): Promise<Result<InvoiceWithLines>>;
 }

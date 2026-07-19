@@ -26,6 +26,12 @@ export interface ILicenseRepository {
   findActiveForBinding(boundType: LicenseBoundType, boundId: number): Promise<Result<License[]>>;
   create(data: CreateLicenseData): Promise<Result<License>>;
   update(id: number, data: Partial<License>): Promise<Result<License>>;
+  /**
+   * Conditional update: only writes if the row's current status matches `expectedStatus`.
+   * Returns `Ok(null)` (not an error) if no row matched, so callers can distinguish
+   * "someone else already changed it" from "not found" and race-guard status transitions.
+   */
+  updateIfStatus(id: number, expectedStatus: LicenseStatus, data: Partial<License>): Promise<Result<License | null>>;
   markExpired(cutoff: Date): Promise<Result<License[]>>;
   /** Active licenses expiring within `[from, to]` that haven't had a reminder sent yet. */
   findExpiringForReminder(from: Date, to: Date): Promise<Result<License[]>>;

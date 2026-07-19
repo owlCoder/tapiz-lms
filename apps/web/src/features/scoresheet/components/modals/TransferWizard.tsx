@@ -1,5 +1,5 @@
 // Step-by-step wizard for copying scores from one sheet into another.
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { SheetFull } from "../../../../shared/models/SheetFull";
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
 import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
@@ -80,12 +80,20 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
     })();
   }, [sheet.id, isOpen]);
 
+  const loadSourceRequestIdRef = useRef(0);
   const loadSource = async (id: number) => {
+    const requestId = ++loadSourceRequestIdRef.current;
     setLoadingSrc(true);
     setMapping({});
     setStep("source");
-    try { const r = await scoreSheetService.get(id); setSourceSheet(r.data); }
-    finally { setLoadingSrc(false); }
+    try {
+      const r = await scoreSheetService.get(id);
+      // Guard against an earlier, slower response landing after a later selection.
+      if (requestId !== loadSourceRequestIdRef.current) return;
+      setSourceSheet(r.data);
+    } finally {
+      if (requestId === loadSourceRequestIdRef.current) setLoadingSrc(false);
+    }
   };
 
   const srcCols = sourceSheet?.columns.filter(c => c.type !== "text") ?? [];

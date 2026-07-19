@@ -190,6 +190,14 @@ test("activateLicense still revokes superseded key and syncs faculty snapshot", 
       activeForBinding = [pending];
       return Ok(pending);
     },
+    updateIfStatus: async (id: number, expectedStatus: string, data: Partial<License>) => {
+      const current = id === 2 ? previous : pending;
+      if (current.status !== expectedStatus) return Ok(null);
+      updatedIds.push(id);
+      Object.assign(current, data);
+      if (id !== 2) activeForBinding = [pending];
+      return Ok(current);
+    },
     markExpired: async () => Ok([]),
   };
   const facultyRepo = {

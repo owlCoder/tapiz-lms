@@ -165,6 +165,8 @@ export class InvoiceService implements IInvoiceService {
       sellerSnapshot: this.seller,
     });
     if (!issued.ok) return issued;
+    // null = a concurrent issueInvoice call already flipped this draft (race lost).
+    if (!issued.value) return ErrCode(MessageCode.INVOICE_NOT_DRAFT);
 
     // PDF se NE čuva — deterministički je (render iz nepromenljivog snapshot-a),
     // pa se generiše on-demand pri preuzimanju. Pri izdavanju samo (best-effort)
@@ -228,6 +230,8 @@ export class InvoiceService implements IInvoiceService {
     const paidAt = input.paidAt ? new Date(input.paidAt) : new Date();
     const updated = await this.invoiceRepo.markPaid(id, paidAt, input.paymentRef);
     if (!updated.ok) return updated;
+    // null = a concurrent markPaid call already flipped this invoice (race lost).
+    if (!updated.value) return ErrCode(MessageCode.INVOICE_NOT_ISSUED);
 
     // Integracija sa license lifecycle: plaćena faktura KREIRA (ako ne postoji) i
     // aktivira licencu vezanu za instituciju. Nema viseće licence pre uplate.
@@ -292,6 +296,7 @@ export class InvoiceService implements IInvoiceService {
       // Nacrt se samo gasi (nema broj, nema dokument).
       const voided = await this.invoiceRepo.markVoid(id, input.reason);
       if (!voided.ok) return voided;
+      if (!voided.value) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
       await this.audit.log(actorId, "invoice_voided", voided.value, { reason: input.reason });
       return Ok({ invoice: voided.value, message: "Nacrt je poništen" });
     }
@@ -333,6 +338,7 @@ export class InvoiceService implements IInvoiceService {
 
     const voided = await this.invoiceRepo.markVoid(id, input.reason);
     if (!voided.ok) return voided;
+    if (!voided.value) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
 
     await this.renderAndMail(creditNote.value);
     await this.audit.log(actorId, "invoice_voided", voided.value, { reason: input.reason, creditNoteId: creditNote.value.id });

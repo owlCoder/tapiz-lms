@@ -1,4 +1,4 @@
-import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
+import { and, desc, eq, ilike, inArray, or, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { invoices, invoiceLines, invoiceNumberSeq } from "../../db/schema";
 import type { Invoice, InvoiceLine, InvoiceWithLines, SellerSnapshot } from "../../../Domain/models/Invoice";
@@ -279,11 +279,14 @@ export class InvoiceRepository implements IInvoiceRepository {
     }
   }
 
-  async issueInTx(data: IssueInvoiceData): Promise<Result<Invoice>> {
+  async issueInTx(data: IssueInvoiceData): Promise<Result<Invoice | null>> {
     try {
       const row = await this.db.transaction(async (tx) => {
         const seq = await this.nextSeq(tx, data.year);
         const number = `${data.year}-${String(seq).padStart(6, "0")}`;
+        // Conditional on status still being "draft" — guards against a concurrent issueInvoice
+        // call for the same draft winning the race and overwriting this transaction's write
+        // (which would silently burn/orphan a legally-sequential invoice number).
         const [inv] = await tx.update(invoices).set({
           number,
           status: "issued",
@@ -292,10 +295,10 @@ export class InvoiceRepository implements IInvoiceRepository {
           dueDate: data.dueDate,
           sellerSnapshot: data.sellerSnapshot,
           updatedAt: new Date(),
-        }).where(eq(invoices.id, data.invoiceId)).returning();
+        }).where(and(eq(invoices.id, data.invoiceId), eq(invoices.status, "draft"))).returning();
         return inv;
       });
-      if (!row) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
+      if (!row) return Ok(null);
       return Ok(rowToInvoice(row));
     } catch (err) {
       this.logger.error("Greška pri izdavanju fakture", err);
@@ -329,26 +332,24 @@ export class InvoiceRepository implements IInvoiceRepository {
     }
   }
 
-  async markPaid(id: number, paidAt: Date, paymentRef: string): Promise<Result<Invoice>> {
+  async markPaid(id: number, paidAt: Date, paymentRef: string): Promise<Result<Invoice | null>> {
     try {
       const [row] = await this.db.update(invoices)
         .set({ status: "paid", paidAt, paymentRef, updatedAt: new Date() })
-        .where(eq(invoices.id, id)).returning();
-      if (!row) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
-      return Ok(rowToInvoice(row));
+        .where(and(eq(invoices.id, id), eq(invoices.status, "issued"))).returning();
+      return Ok(row ? rowToInvoice(row) : null);
     } catch (err) {
       this.logger.error("Greška pri označavanju plaćanja", err);
       return Err("Greška pri označavanju plaćanja", intern);
     }
   }
 
-  async markVoid(id: number, reason: string): Promise<Result<Invoice>> {
+  async markVoid(id: number, reason: string): Promise<Result<Invoice | null>> {
     try {
       const [row] = await this.db.update(invoices)
         .set({ status: "void", voidReason: reason, voidedAt: new Date(), updatedAt: new Date() })
-        .where(eq(invoices.id, id)).returning();
-      if (!row) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
-      return Ok(rowToInvoice(row));
+        .where(and(eq(invoices.id, id), inArray(invoices.status, ["draft", "issued", "paid"]))).returning();
+      return Ok(row ? rowToInvoice(row) : null);
     } catch (err) {
       this.logger.error("Greška pri storniranju fakture", err);
       return Err("Greška pri storniranju fakture", intern);

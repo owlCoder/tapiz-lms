@@ -18,34 +18,60 @@ export function useTodoMutations() {
   const invalidate = () => qc.invalidateQueries({ queryKey: TODO_QK });
 
   const optimisticUpdate = (updater: (prev: TodoSummaryDto[]) => TodoSummaryDto[]) => {
+    const snapshot = qc.getQueryData<TodoSummaryDto[]>(TODO_QK);
     qc.setQueryData<TodoSummaryDto[]>(TODO_QK, (prev) =>
       prev ? updater(prev) : prev,
     );
+    return snapshot;
   };
 
   const create = async (content: string) => {
-    const res = await todoService.create({ content });
-    optimisticUpdate((prev) => [...prev, res.data]);
+    try {
+      const res = await todoService.create({ content });
+      optimisticUpdate((prev) => [...prev, res.data]);
+    } finally {
+      await invalidate();
+    }
   };
 
   const toggle = async (id: number, is_done: boolean) => {
-    optimisticUpdate((prev) =>
+    const snapshot = optimisticUpdate((prev) =>
       prev.map((t) => (t.id === id ? { ...t, is_done } : t)),
     );
-    await todoService.update(id, { is_done: is_done });
-    await invalidate();
+    try {
+      await todoService.update(id, { is_done: is_done });
+    } catch (err) {
+      qc.setQueryData(TODO_QK, snapshot);
+      throw err;
+    } finally {
+      await invalidate();
+    }
   };
 
   const updateContent = async (id: number, content: string) => {
-    await todoService.update(id, { content });
-    optimisticUpdate((prev) =>
+    const snapshot = optimisticUpdate((prev) =>
       prev.map((t) => (t.id === id ? { ...t, content } : t)),
     );
+    try {
+      await todoService.update(id, { content });
+    } catch (err) {
+      qc.setQueryData(TODO_QK, snapshot);
+      throw err;
+    } finally {
+      await invalidate();
+    }
   };
 
   const remove = async (id: number) => {
-    optimisticUpdate((prev) => prev.filter((t) => t.id !== id));
-    await todoService.delete(id);
+    const snapshot = optimisticUpdate((prev) => prev.filter((t) => t.id !== id));
+    try {
+      await todoService.delete(id);
+    } catch (err) {
+      qc.setQueryData(TODO_QK, snapshot);
+      throw err;
+    } finally {
+      await invalidate();
+    }
   };
 
   return { create, toggle, updateContent, remove };

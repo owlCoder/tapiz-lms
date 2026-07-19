@@ -42,7 +42,9 @@ export class LicenseLifecycleService {
     }
 
     const expiry = license.isTrial ? addDays(new Date(), license.trialDays ?? 7) : license.expiresAt;
-    const updated = await this.licenseRepo.update(license.id, {
+    // Conditional on status still being "unused" — guards against a concurrent activateLicense
+    // call for the same key winning the race between the check above and this write.
+    const updated = await this.licenseRepo.updateIfStatus(license.id, "unused", {
       status: "active",
       boundType: input.boundType,
       boundId: input.boundId,
@@ -52,6 +54,7 @@ export class LicenseLifecycleService {
       revokedReason: null,
     });
     if (!updated.ok) return updated;
+    if (!updated.value) return ErrCode(MessageCode.LICENSE_NOT_AVAILABLE);
     await this.snapshotService.syncBindingSnapshot(input.boundType, input.boundId);
     await this.auditLogger.log(actorId, "license_activated", updated.value, { boundType: input.boundType, boundId: input.boundId });
     return Ok({ license: updated.value, message: "Licenca je aktivirana" });
