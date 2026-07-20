@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { AxiosError } from "axios";
@@ -38,6 +38,7 @@ export default function OAuthAuthorizePage() {
   const location = useLocation();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [autoApproveFailed, setAutoApproveFailed] = useState(false);
 
   const params = useMemo(() => {
     const raw = Object.fromEntries(new URLSearchParams(location.search));
@@ -54,11 +55,9 @@ export default function OAuthAuthorizePage() {
     }
   }, [isLoading, isAuthenticated, params, location, navigate]);
 
-  if (isLoading || (!isAuthenticated && params)) return null;
-
   const clientName = params ? (CLIENT_NAMES[params.client_id] ?? params.client_id) : "";
 
-  const handleApprove = async () => {
+  const handleApprove = useCallback(async () => {
     if (!params) return;
     setSubmitting(true);
     setError("");
@@ -77,6 +76,7 @@ export default function OAuthAuthorizePage() {
       window.location.replace(target.toString());
     } catch (err) {
       setSubmitting(false);
+      setAutoApproveFailed(true);
       if (err instanceof AxiosError && err.response?.data?.error === "access_denied") {
         setError(t("oauth.errors.accountDeactivated"));
       } else if (err instanceof AxiosError && err.response?.status === 400) {
@@ -85,7 +85,21 @@ export default function OAuthAuthorizePage() {
         setError(t("oauth.errors.serverError"));
       }
     }
-  };
+  }, [params, t]);
+
+  // Svi Tapiz proizvodi su first-party klijenti (isti vlasnik oba kraja) —
+  // čim postoji LMS sesija, odobri pristup odmah bez consent ekrana. Ekran
+  // se i dalje renderuje (ispod) samo kao fallback ako auto-approve padne.
+  // Ref (ne state) sprečava dupli poziv bez setState-a unutar samog efekta.
+  const autoApproveAttempted = useRef(false);
+  useEffect(() => {
+    if (!isLoading && isAuthenticated && params && !autoApproveAttempted.current) {
+      autoApproveAttempted.current = true;
+      void handleApprove();
+    }
+  }, [isLoading, isAuthenticated, params, handleApprove]);
+
+  if (isLoading || (!isAuthenticated && params) || (isAuthenticated && params && !autoApproveFailed)) return null;
 
   const handleDeny = () => {
     if (!params) return;
@@ -156,7 +170,12 @@ export default function OAuthAuthorizePage() {
                 >
                   {t("oauth.deny")}
                 </Button>
-                <Button fullWidth icon={<Check size={15} />} onClick={handleApprove} loading={submitting}>
+                <Button
+                  fullWidth
+                  icon={<Check size={15} />}
+                  onClick={handleApprove}
+                  loading={submitting}
+                >
                   {t("oauth.allow")}
                 </Button>
               </div>
