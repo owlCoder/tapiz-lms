@@ -3,15 +3,16 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Monochrome "T" glyph for themed icons (Android 13+) — system applies a single tint. -->
+    <!-- Monochrome "L" glyph for themed icons (Android 13+) — system applies a single tint. -->
     <path
-        android:pathData="M30.67,40.67 L77.33,40.67"
+        android:pathData="M44,27.33 L44,70.67 L74,70.67"
         android:strokeColor="#FFFFFF"
         android:strokeWidth="15"
         android:strokeLineCap="round"
+        android:strokeLineJoin="round"
         android:fillColor="#00000000" />
     <path
-        android:pathData="M54,24 L54,84"
+        android:pathData="M64,37.33 L80.67,54"
         android:strokeColor="#FFFFFF"
         android:strokeWidth="15"
         android:strokeLineCap="round"

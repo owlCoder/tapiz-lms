@@ -79,7 +79,7 @@
     "products": {
       "lms": {
         "name": "Tapiz LMS",
-        "description": "Prisustvo, bodovanje, materijali i analitika za obrazovne timove — uz ugrađene Docs, Forms i integraciju sa univerzitetskim Mail nalogom."
+        "description": "Prisustvo, bodovanje, materijali i analitika za obrazovne timove, uz ugrađene Docs, Forms i integraciju sa univerzitetskim Mail nalogom."
       },
       "vault": {
         "name": "Tapiz Vault",
@@ -119,7 +119,7 @@
     "calculator": {
       "badge": "kalkulator",
       "headline": "Pronađite svoj plan",
-      "description": "Recite nam koliko predmeta planirate da vodite — kalkulator vas automatski povezuje sa odgovarajućim planom.",
+      "description": "Recite nam koliko predmeta planirate da vodite. Kalkulator vas automatski povezuje sa odgovarajućim planom.",
       "label": "{{count}} predmeta",
       "manualLabel": "ili unesite broj:",
       "matchBadge": "Preporučeno za vas",
@@ -197,7 +197,7 @@
     },
     "billing": {
       "title": "Nastava vidljiva svima kojima treba",
-      "body": "Objave, materijali, rokovi, kvizovi i praktične aktivnosti su na pravom mestu — studenti vide svoje obaveze, a tim prati isti plan."
+      "body": "Objave, materijali, rokovi, kvizovi i praktične aktivnosti su na pravom mestu: studenti vide svoje obaveze, a tim prati isti plan."
     },
     "security": {
       "title": "Uvid koji vodi do odluke",
@@ -237,15 +237,15 @@
     "items": [
       {
         "question": "Zašto da ne koristimo Moodle ili Excel i email?",
-        "answer": "Moodle je besplatan za preuzimanje, ali neko i dalje mora da ga održava: serveri, ažuriranja, sigurnosne zakrpe i posvećen administrator. Tapiz je servis koji mi održavamo — bez infrastrukture koju treba održavati, sa native Android aplikacijama koje vaši studenti već znaju da koriste, i modernim interfejsom od prvog dana. Plaćate uštedu vremena, ne softver koji tehnički možete dobiti besplatno."
+        "answer": "Moodle je besplatan za preuzimanje, ali neko i dalje mora da ga održava: serveri, ažuriranja, sigurnosne zakrpe i posvećen administrator. Tapiz je servis koji mi održavamo. Bez infrastrukture koju treba održavati, sa native Android aplikacijama koje vaši studenti već znaju da koriste, i modernim interfejsom od prvog dana. Plaćate uštedu vremena, ne softver koji tehnički možete dobiti besplatno."
       },
       {
         "question": "Da li mi treba poseban nalog za svaki proizvod?",
-        "answer": "Ne. Jedan Tapiz nalog radi na svim proizvodima u ekosistemu — prijavite se jednom i pristupite svemu na šta imate pravo."
+        "answer": "Ne. Jedan Tapiz nalog radi na svim proizvodima u ekosistemu: prijavite se jednom i pristupite svemu na šta imate pravo."
       },
       {
         "question": "Šta se dešava ako Tapiz LMS ne radi?",
-        "answer": "Ostali proizvodi nastavljaju da rade. Svaki od njih proverava vaša prava samo prilikom prijave (keširano nekoliko minuta) i vraća se na besplatan nivo ako ta provera ne uspe — ništa ne zavisi od Tapiz-a u realnom vremenu."
+        "answer": "Ostali proizvodi nastavljaju da rade. Svaki od njih proverava vaša prava samo prilikom prijave (keširano nekoliko minuta) i vraća se na besplatan nivo ako ta provera ne uspe. Ništa ne zavisi od Tapiz-a u realnom vremenu."
       },
       {
         "question": "Da li se moji podaci dele između proizvoda?",
@@ -257,7 +257,7 @@
       },
       {
         "question": "Mogu li da koristim samo jedan proizvod bez ostalih?",
-        "answer": "Da. Svaki proizvod radi samostalno — koristite samo ono što vam treba. Zajednički nalog je pogodnost, a ne obaveza."
+        "answer": "Da. Svaki proizvod radi samostalno, koristite samo ono što vam treba. Zajednički nalog je pogodnost, a ne obaveza."
       },
       {
         "question": "Da li je ekosistem bezbedan?",
@@ -276,7 +276,7 @@
     ]
   },
   "footer": {
-    "tagline": "Jedan ekosistem povezanih proizvoda za nastavu, planiranje, izgradnju i monitoring — izgrađen na zajedničkom identitetu.",
+    "tagline": "Jedan ekosistem povezanih proizvoda za nastavu, planiranje, izgradnju i monitoring, izgrađen na zajedničkom identitetu.",
     "status": "Status · operativan",
     "columns": {
       "product": "Proizvod",
@@ -316,11 +316,11 @@
       },
       {
         "title": "2. Podaci koje obrađujemo",
-        "text": "Obrađujemo podatke potrebne da bi sistem radio pouzdano: ime i prezime, email adresu, ulogu naloga i podatke specifične za pojedini proizvod, kao što su nastavne sesije, evidencija prisustva, projektne table, sadržaj digitalne table, praćene aplikacije i incidenti statusa — u zavisnosti od toga koje proizvode koristite.\n\nTakođe obrađujemo tehničke podatke kao što su vreme prijave, IP adresa, tip pregledača, događaji iz audit log-a, podaci o uspešnim i neuspešnim pokušajima autentikacije, podešavanja jezika i teme, kao i osnovni dijagnostički zapisi potrebni za bezbednost, stabilnost i otklanjanje grešaka."
+        "text": "Obrađujemo podatke potrebne da bi sistem radio pouzdano: ime i prezime, email adresu, ulogu naloga i podatke specifične za pojedini proizvod, kao što su nastavne sesije, evidencija prisustva, projektne table, sadržaj digitalne table, praćene aplikacije i incidenti statusa, u zavisnosti od toga koje proizvode koristite.\n\nTakođe obrađujemo tehničke podatke kao što su vreme prijave, IP adresa, tip pregledača, događaji iz audit log-a, podaci o uspešnim i neuspešnim pokušajima autentikacije, podešavanja jezika i teme, kao i osnovni dijagnostički zapisi potrebni za bezbednost, stabilnost i otklanjanje grešaka."
       },
       {
         "title": "3. Svrhe obrade podataka",
-        "text": "Podaci se koriste za rad osnovnih funkcionalnosti svakog proizvoda, upravljanje vašim zajedničkim nalogom i pravima kroz ceo ekosistem, pružanje analitike ovlašćenim korisnicima, generisanje izveštaja/izvoza i održavanje bezbednosti naloga. Tapiz ne koristi vaše podatke za oglašavanje, profilisanje u marketinške svrhe niti prodaju trećim stranama.\n\nAnalitika i evidencija prikazuju se samo ovlašćenim korisnicima relevantnog proizvoda — na primer, student vidi sopstveni napredak u Tapiz LMS-u, dok korisnik Tapiz Boards-a vidi samo table kojima ima pristup."
+        "text": "Podaci se koriste za rad osnovnih funkcionalnosti svakog proizvoda, upravljanje vašim zajedničkim nalogom i pravima kroz ceo ekosistem, pružanje analitike ovlašćenim korisnicima, generisanje izveštaja/izvoza i održavanje bezbednosti naloga. Tapiz ne koristi vaše podatke za oglašavanje, profilisanje u marketinške svrhe niti prodaju trećim stranama.\n\nAnalitika i evidencija prikazuju se samo ovlašćenim korisnicima relevantnog proizvoda. Na primer, student vidi sopstveni napredak u Tapiz LMS-u, dok korisnik Tapiz Boards-a vidi samo table kojima ima pristup."
       },
       {
         "title": "4. Pravni osnov i uloge u obradi",
@@ -378,7 +378,7 @@
       },
       {
         "title": "6. Sadržaj korisnika i institucije",
-        "text": "Korisnici i institucije zadržavaju prava na sadržaj koji dodaju u bilo koji Tapiz proizvod — dokumente, table, sadržaj digitalne table, forme, odgovore, komentare i druge podatke. Tapiz Labs ne stiče vlasništvo nad tim sadržajem.\n\nDajete Tapiz Labs-u ograničeno pravo da obrađuje taj sadržaj isključivo radi pružanja usluge, prikaza u aplikaciji, izrade izveštaja, čuvanja rezervnih kopija, podrške i tehničkog održavanja."
+        "text": "Korisnici i institucije zadržavaju prava na sadržaj koji dodaju u bilo koji Tapiz proizvod: dokumente, table, sadržaj digitalne table, forme, odgovore, komentare i druge podatke. Tapiz Labs ne stiče vlasništvo nad tim sadržajem.\n\nDajete Tapiz Labs-u ograničeno pravo da obrađuje taj sadržaj isključivo radi pružanja usluge, prikaza u aplikaciji, izrade izveštaja, čuvanja rezervnih kopija, podrške i tehničkog održavanja."
       },
       {
         "title": "7. Dostupnost i održavanje servisa",

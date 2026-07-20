@@ -22,8 +22,8 @@ export type LogoMarkVariant = "lms" | "boards" | "playground" | "whiteboard" | "
  */
 const GLYPHS: Record<LogoMarkVariant, { barPath: string; accentPath: string; accent: string }> = {
   lms: {
-    barPath: "M10 16 H38",
-    accentPath: "M24 6 V42",
+    barPath: "M18 8 V34 H36",
+    accentPath: "M30 14 L40 24",
     accent: "#5b74e8",
   },
   boards: {

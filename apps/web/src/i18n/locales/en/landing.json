@@ -79,7 +79,7 @@
     "products": {
       "lms": {
         "name": "Tapiz LMS",
-        "description": "Attendance, scoring, materials and analytics for educational teams — plus Docs, Forms and university Mail integration built in."
+        "description": "Attendance, scoring, materials and analytics for educational teams, plus Docs, Forms and university Mail integration built in."
       },
       "vault": {
         "name": "Tapiz Vault",
@@ -119,7 +119,7 @@
     "calculator": {
       "badge": "calculator",
       "headline": "Find your plan",
-      "description": "Tell us how many subjects (courses) you plan to run — the calculator matches you to the right plan automatically.",
+      "description": "Tell us how many subjects (courses) you plan to run. The calculator matches you to the right plan automatically.",
       "label": "{{count}} subjects",
       "manualLabel": "or enter a number:",
       "matchBadge": "Recommended for you",
@@ -197,7 +197,7 @@
     },
     "billing": {
       "title": "Teaching visible to the people who need it",
-      "body": "Announcements, materials, deadlines, quizzes and practical activities live in the right place — students see their obligations and the team follows one plan."
+      "body": "Announcements, materials, deadlines, quizzes and practical activities live in the right place: students see their obligations and the team follows one plan."
     },
     "security": {
       "title": "Insight that leads to action",
@@ -237,15 +237,15 @@
     "items": [
       {
         "question": "Why not just use Moodle or spreadsheets and email?",
-        "answer": "Moodle is free to download, but someone still has to run it: servers, updates, security patches and a dedicated administrator. Tapiz is a managed service — no infrastructure to maintain, native Android apps your students already know how to use, and a modern interface from day one. You're paying for time saved, not for software you could technically get for free."
+        "answer": "Moodle is free to download, but someone still has to run it: servers, updates, security patches and a dedicated administrator. Tapiz is a managed service. No infrastructure to maintain, native Android apps your students already know how to use, and a modern interface from day one. You're paying for time saved, not for software you could technically get for free."
       },
       {
         "question": "Do I need a separate account for each product?",
-        "answer": "No. One Tapiz account works across every product in the ecosystem — sign in once and access whatever you're entitled to."
+        "answer": "No. One Tapiz account works across every product in the ecosystem: sign in once and access whatever you're entitled to."
       },
       {
         "question": "What happens if Tapiz LMS is down?",
-        "answer": "Other products keep working. Each one only checks your entitlements at login (cached for a few minutes) and falls back to its free tier if that check can't complete — nothing depends on Tapiz at runtime."
+        "answer": "Other products keep working. Each one only checks your entitlements at login (cached for a few minutes) and falls back to its free tier if that check can't complete. Nothing depends on Tapiz at runtime."
       },
       {
         "question": "Is my data shared between products?",
@@ -257,7 +257,7 @@
       },
       {
         "question": "Can I use just one product without the rest?",
-        "answer": "Yes. Every product runs standalone — use only what you need. The shared account is a convenience, not a requirement."
+        "answer": "Yes. Every product runs standalone, use only what you need. The shared account is a convenience, not a requirement."
       },
       {
         "question": "Is the ecosystem secure?",
@@ -276,7 +276,7 @@
     ]
   },
   "footer": {
-    "tagline": "One ecosystem of connected products for teaching, planning, building and monitoring — built on one shared identity.",
+    "tagline": "One ecosystem of connected products for teaching, planning, building and monitoring, built on one shared identity.",
     "status": "Status · operational",
     "columns": {
       "product": "Product",
@@ -320,7 +320,7 @@
       },
       {
         "title": "3. Purposes of processing",
-        "text": "Data is used to operate each product's core functionality, manage your shared account and entitlements across the ecosystem, provide analytics to authorized users, generate exports/reports and maintain account security. Tapiz does not use your data for advertising, marketing profiling or sale to third parties.\n\nAnalytics and records are shown only to authorized users of the relevant product — for example, a student sees their own progress in Tapiz LMS, while a Tapiz Boards user sees only the boards they have access to."
+        "text": "Data is used to operate each product's core functionality, manage your shared account and entitlements across the ecosystem, provide analytics to authorized users, generate exports/reports and maintain account security. Tapiz does not use your data for advertising, marketing profiling or sale to third parties.\n\nAnalytics and records are shown only to authorized users of the relevant product. For example, a student sees their own progress in Tapiz LMS, while a Tapiz Boards user sees only the boards they have access to."
       },
       {
         "title": "4. Legal basis and processing roles",
@@ -378,7 +378,7 @@
       },
       {
         "title": "6. User and institution content",
-        "text": "Users and institutions retain rights to the content they add to any Tapiz product — documents, boards, whiteboards, forms, responses, comments and other data. Tapiz Labs does not take ownership of that content.\n\nYou grant Tapiz Labs a limited right to process that content only to provide the service, display it in the application, generate reports, maintain backups, provide support and perform technical maintenance."
+        "text": "Users and institutions retain rights to the content they add to any Tapiz product: documents, boards, whiteboards, forms, responses, comments and other data. Tapiz Labs does not take ownership of that content.\n\nYou grant Tapiz Labs a limited right to process that content only to provide the service, display it in the application, generate reports, maintain backups, provide support and perform technical maintenance."
       },
       {
         "title": "7. Service availability and maintenance",

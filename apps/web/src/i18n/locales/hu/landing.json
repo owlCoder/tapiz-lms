@@ -79,7 +79,7 @@
     "products": {
       "lms": {
         "name": "Tapiz LMS",
-        "description": "Jelenlét, pontozás, anyagok és analitika oktatási csapatoknak — beépített Docs, Forms és egyetemi Mail integrációval."
+        "description": "Jelenlét, pontozás, anyagok és analitika oktatási csapatoknak, beépített Docs, Forms és egyetemi Mail integrációval."
       },
       "vault": {
         "name": "Tapiz Vault",
@@ -119,7 +119,7 @@
     "calculator": {
       "badge": "kalkulátor",
       "headline": "Találja meg a csomagját",
-      "description": "Mondja meg, hány tantárgyat tervez futtatni — a kalkulátor automatikusan a megfelelő csomaghoz igazítja.",
+      "description": "Mondja meg, hány tantárgyat tervez futtatni. A kalkulátor automatikusan a megfelelő csomaghoz igazítja.",
       "label": "{{count}} tantárgy",
       "manualLabel": "vagy adjon meg egy számot:",
       "matchBadge": "Az Ön számára ajánlott",
@@ -197,7 +197,7 @@
     },
     "billing": {
       "title": "Oktatás a megfelelő emberek számára láthatóan",
-      "body": "Közlemények, tananyagok, határidők, kvízek és gyakorlati feladatok a megfelelő helyen vannak — a hallgatók látják kötelezettségeiket, a csapat pedig egy terv szerint dolgozik."
+      "body": "Közlemények, tananyagok, határidők, kvízek és gyakorlati feladatok a megfelelő helyen vannak: a hallgatók látják kötelezettségeiket, a csapat pedig egy terv szerint dolgozik."
     },
     "security": {
       "title": "Döntést támogató áttekintés",
@@ -237,15 +237,15 @@
     "items": [
       {
         "question": "Miért ne használjunk inkább Moodle-t vagy táblázatokat és emailt?",
-        "answer": "A Moodle ingyenesen letölthető, de valakinek üzemeltetnie kell: szerverek, frissítések, biztonsági javítások és egy dedikált adminisztrátor. A Tapiz egy általunk üzemeltetett szolgáltatás — nincs karbantartandó infrastruktúra, natív Android alkalmazások, amelyeket a hallgatói már ismernek, és modern felület az első naptól. Időmegtakarításért fizet, nem olyan szoftverért, amit technikailag ingyen is megszerezhetne."
+        "answer": "A Moodle ingyenesen letölthető, de valakinek üzemeltetnie kell: szerverek, frissítések, biztonsági javítások és egy dedikált adminisztrátor. A Tapiz egy általunk üzemeltetett szolgáltatás. Nincs karbantartandó infrastruktúra, natív Android alkalmazások, amelyeket a hallgatói már ismernek, és modern felület az első naptól. Időmegtakarításért fizet, nem olyan szoftverért, amit technikailag ingyen is megszerezhetne."
       },
       {
         "question": "Minden termékhez külön fiók kell?",
-        "answer": "Nem. Egy Tapiz fiók minden termékkel működik az ökoszisztémában — jelentkezzen be egyszer, és érje el, amire jogosult."
+        "answer": "Nem. Egy Tapiz fiók minden termékkel működik az ökoszisztémában: jelentkezzen be egyszer, és érje el, amire jogosult."
       },
       {
         "question": "Mi történik, ha a Tapiz LMS nem elérhető?",
-        "answer": "A többi termék tovább működik. Mindegyik csak bejelentkezéskor ellenőrzi a jogosultságait (néhány percig gyorsítótárazva), és ha ez nem sikerül, visszaáll az ingyenes szintre — futásidőben semmi sem függ a Tapiztól."
+        "answer": "A többi termék tovább működik. Mindegyik csak bejelentkezéskor ellenőrzi a jogosultságait (néhány percig gyorsítótárazva), és ha ez nem sikerül, visszaáll az ingyenes szintre. Futásidőben semmi sem függ a Tapiztól."
       },
       {
         "question": "Megosztásra kerülnek az adataim a termékek között?",
@@ -257,7 +257,7 @@
       },
       {
         "question": "Használhatok csak egy terméket a többi nélkül?",
-        "answer": "Igen. Minden termék önállóan fut — csak azt használja, amire szüksége van. A megosztott fiók kényelmi szolgáltatás, nem követelmény."
+        "answer": "Igen. Minden termék önállóan fut, csak azt használja, amire szüksége van. A megosztott fiók kényelmi szolgáltatás, nem követelmény."
       },
       {
         "question": "Biztonságos az ökoszisztéma?",
@@ -276,7 +276,7 @@
     ]
   },
   "footer": {
-    "tagline": "Egy összekapcsolt termékökoszisztéma oktatáshoz, tervezéshez, építéshez és felügyelethez — egy megosztott identitásra épülve.",
+    "tagline": "Egy összekapcsolt termékökoszisztéma oktatáshoz, tervezéshez, építéshez és felügyelethez, egy megosztott identitásra épülve.",
     "status": "Állapot · működik",
     "columns": {
       "product": "Termék",
@@ -316,11 +316,11 @@
       },
       {
         "title": "2. Kezelt adatok",
-        "text": "A szolgáltatás megbízható működéséhez szükséges adatokat kezeljük: név, email, fiókszerepkör, valamint terméktől függő adatok, például oktatási foglalkozások, jelenléti nyilvántartások, projekttáblák, rajztábla-tartalom, felügyelt alkalmazások és állapot-incidensek — attól függően, mely termékeket használja.\n\nTechnikai adatokat is kezelünk, például bejelentkezési időt, IP-címet, böngészőtípust, auditnapló-eseményeket, sikeres és sikertelen hitelesítési kísérleteket, nyelvi és téma-beállításokat, valamint a biztonsághoz, stabilitáshoz és hibakereséshez szükséges diagnosztikai naplókat."
+        "text": "A szolgáltatás megbízható működéséhez szükséges adatokat kezeljük: név, email, fiókszerepkör, valamint terméktől függő adatok, például oktatási foglalkozások, jelenléti nyilvántartások, projekttáblák, rajztábla-tartalom, felügyelt alkalmazások és állapot-incidensek, attól függően, mely termékeket használja.\n\nTechnikai adatokat is kezelünk, például bejelentkezési időt, IP-címet, böngészőtípust, auditnapló-eseményeket, sikeres és sikertelen hitelesítési kísérleteket, nyelvi és téma-beállításokat, valamint a biztonsághoz, stabilitáshoz és hibakereséshez szükséges diagnosztikai naplókat."
       },
       {
         "title": "3. Az adatkezelés céljai",
-        "text": "Az adatokat az egyes termékek alapfunkcióinak működtetésére, a megosztott fiók és jogosultságok kezelésére az egész ökoszisztémában, jogosult felhasználóknak szóló analitika biztosítására, exportok/jelentések generálására és a fiókbiztonság fenntartására használjuk. A Tapiz nem használja adatait reklámra, marketingprofilozásra vagy harmadik félnek történő értékesítésre.\n\nAz elemzések és nyilvántartások csak az adott termék jogosult felhasználóinak láthatók — például egy hallgató a saját előrehaladását látja a Tapiz LMS-ben, míg egy Tapiz Boards felhasználó csak azokat a táblákat látja, amelyekhez hozzáférése van."
+        "text": "Az adatokat az egyes termékek alapfunkcióinak működtetésére, a megosztott fiók és jogosultságok kezelésére az egész ökoszisztémában, jogosult felhasználóknak szóló analitika biztosítására, exportok/jelentések generálására és a fiókbiztonság fenntartására használjuk. A Tapiz nem használja adatait reklámra, marketingprofilozásra vagy harmadik félnek történő értékesítésre.\n\nAz elemzések és nyilvántartások csak az adott termék jogosult felhasználóinak láthatók. Például egy hallgató a saját előrehaladását látja a Tapiz LMS-ben, míg egy Tapiz Boards felhasználó csak azokat a táblákat látja, amelyekhez hozzáférése van."
       },
       {
         "title": "4. Jogalap és szerepek",
@@ -332,7 +332,7 @@
       },
       {
         "title": "6. Biztonság és hozzáférés",
-        "text": "A Tapiz technikai és szervezési védelmi intézkedéseket alkalmaz: titkosítás átvitel közben, szerepköralapú hozzáférés, kétfaktoros hitelesítés, auditnapló, korlátozott adminjogok, biztonsági mentések és a kritikus szolgáltatási folyamatok felügyelete — egységesen az egész ökoszisztémában.\n\nEgyetlen rendszer sem kockázatmentes. Folyamatosan fejlesztjük a kontrollokat, figyeljük az incidensjeleket, korlátozzuk az adathozzáférést, és javasoljuk az erős jelszavak, a 2FA és a hozzáférés megadására/visszavonására vonatkozó világos belső eljárások használatát."
+        "text": "A Tapiz technikai és szervezési védelmi intézkedéseket alkalmaz: titkosítás átvitel közben, szerepköralapú hozzáférés, kétfaktoros hitelesítés, auditnapló, korlátozott adminjogok, biztonsági mentések és a kritikus szolgáltatási folyamatok felügyelete, egységesen az egész ökoszisztémában.\n\nEgyetlen rendszer sem kockázatmentes. Folyamatosan fejlesztjük a kontrollokat, figyeljük az incidensjeleket, korlátozzuk az adathozzáférést, és javasoljuk az erős jelszavak, a 2FA és a hozzáférés megadására/visszavonására vonatkozó világos belső eljárások használatát."
       },
       {
         "title": "7. Megőrzés, archiválás és törlés",
@@ -340,7 +340,7 @@
       },
       {
         "title": "8. Sütik és helyi tárhely",
-        "text": "Olyan sütiket és helyi tárhelyet használunk, amelyek szükségesek a bejelentkezéshez, a munkamenet folytonosságához a termékek között, a visszaélés-megelőzéshez, a nyelvi és téma-beállításokhoz, valamint az alkalmazás alapműködéséhez. Ezeket a mechanizmusokat nem használjuk adateladásra vagy harmadik féltől származó hirdetésekre.\n\nHa a jövőben további analitikai vagy marketingeszközök jelennek meg, azokat egyértelműen jelezzük, és csak a vonatkozó jogszabályoknak és — ahol szükséges — a hozzájárulási beállításoknak megfelelően használjuk."
+        "text": "Olyan sütiket és helyi tárhelyet használunk, amelyek szükségesek a bejelentkezéshez, a munkamenet folytonosságához a termékek között, a visszaélés-megelőzéshez, a nyelvi és téma-beállításokhoz, valamint az alkalmazás alapműködéséhez. Ezeket a mechanizmusokat nem használjuk adateladásra vagy harmadik féltől származó hirdetésekre.\n\nHa a jövőben további analitikai vagy marketingeszközök jelennek meg, azokat egyértelműen jelezzük, és csak a vonatkozó jogszabályoknak és, ahol szükséges, a hozzájárulási beállításoknak megfelelően használjuk."
       },
       {
         "title": "9. Felhasználói jogok",
@@ -378,7 +378,7 @@
       },
       {
         "title": "6. Felhasználói és intézményi tartalom",
-        "text": "A felhasználók és intézmények megtartják jogaikat a bármely Tapiz termékhez hozzáadott tartalom felett — dokumentumok, táblák, rajztáblák, űrlapok, válaszok, megjegyzések és más adatok. A Tapiz Labs nem szerzi meg e tartalom tulajdonjogát.\n\nÖn korlátozott jogot biztosít a Tapiz Labsnak arra, hogy ezt a tartalmat kizárólag a szolgáltatás nyújtásához, az alkalmazásbeli megjelenítéshez, jelentések készítéséhez, biztonsági mentésekhez, támogatáshoz és technikai karbantartáshoz kezelje."
+        "text": "A felhasználók és intézmények megtartják jogaikat a bármely Tapiz termékhez hozzáadott tartalom felett: dokumentumok, táblák, rajztáblák, űrlapok, válaszok, megjegyzések és más adatok. A Tapiz Labs nem szerzi meg e tartalom tulajdonjogát.\n\nÖn korlátozott jogot biztosít a Tapiz Labsnak arra, hogy ezt a tartalmat kizárólag a szolgáltatás nyújtásához, az alkalmazásbeli megjelenítéshez, jelentések készítéséhez, biztonsági mentésekhez, támogatáshoz és technikai karbantartáshoz kezelje."
       },
       {
         "title": "7. Elérhetőség és karbantartás",

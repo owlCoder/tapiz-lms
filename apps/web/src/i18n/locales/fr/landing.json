@@ -79,7 +79,7 @@
     "products": {
       "lms": {
         "name": "Tapiz LMS",
-        "description": "Présence, notation, supports et analytique pour les équipes pédagogiques — avec Docs, Forms et l'intégration Mail universitaire inclus."
+        "description": "Présence, notation, supports et analytique pour les équipes pédagogiques, avec Docs, Forms et l'intégration Mail universitaire inclus."
       },
       "vault": {
         "name": "Tapiz Vault",
@@ -119,7 +119,7 @@
     "calculator": {
       "badge": "calculateur",
       "headline": "Trouvez votre forfait",
-      "description": "Indiquez combien de matières (cours) vous prévoyez de gérer — le calculateur vous associe automatiquement au bon forfait.",
+      "description": "Indiquez combien de matières (cours) vous prévoyez de gérer. Le calculateur vous associe automatiquement au bon forfait.",
       "label": "{{count}} matières",
       "manualLabel": "ou saisissez un nombre :",
       "matchBadge": "Recommandé pour vous",
@@ -197,7 +197,7 @@
     },
     "billing": {
       "title": "Un enseignement visible par les bonnes personnes",
-      "body": "Annonces, supports, échéances, quiz et activités pratiques sont au bon endroit — les étudiants voient leurs obligations et l'équipe suit le même plan."
+      "body": "Annonces, supports, échéances, quiz et activités pratiques sont au bon endroit : les étudiants voient leurs obligations et l'équipe suit le même plan."
     },
     "security": {
       "title": "Des informations qui mènent à l'action",
@@ -237,15 +237,15 @@
     "items": [
       {
         "question": "Pourquoi ne pas simplement utiliser Moodle ou des tableurs et emails ?",
-        "answer": "Moodle est gratuit à télécharger, mais quelqu'un doit tout de même l'exploiter : serveurs, mises à jour, correctifs de sécurité et administrateur dédié. Tapiz est un service géré — aucune infrastructure à maintenir, des applications Android natives que vos étudiants savent déjà utiliser, et une interface moderne dès le premier jour. Vous payez du temps gagné, pas un logiciel que vous pourriez techniquement obtenir gratuitement."
+        "answer": "Moodle est gratuit à télécharger, mais quelqu'un doit tout de même l'exploiter : serveurs, mises à jour, correctifs de sécurité et administrateur dédié. Tapiz est un service géré. Aucune infrastructure à maintenir, des applications Android natives que vos étudiants savent déjà utiliser, et une interface moderne dès le premier jour. Vous payez du temps gagné, pas un logiciel que vous pourriez techniquement obtenir gratuitement."
       },
       {
         "question": "Ai-je besoin d'un compte séparé pour chaque produit ?",
-        "answer": "Non. Un seul compte Tapiz fonctionne sur tous les produits de l'écosystème — connectez-vous une fois et accédez à ce à quoi vous avez droit."
+        "answer": "Non. Un seul compte Tapiz fonctionne sur tous les produits de l'écosystème : connectez-vous une fois et accédez à ce à quoi vous avez droit."
       },
       {
         "question": "Que se passe-t-il si Tapiz LMS est hors service ?",
-        "answer": "Les autres produits continuent de fonctionner. Chacun ne vérifie vos droits qu'à la connexion (mis en cache quelques minutes) et revient à son niveau gratuit si cette vérification échoue — rien ne dépend de Tapiz en temps réel."
+        "answer": "Les autres produits continuent de fonctionner. Chacun ne vérifie vos droits qu'à la connexion (mis en cache quelques minutes) et revient à son niveau gratuit si cette vérification échoue. Rien ne dépend de Tapiz en temps réel."
       },
       {
         "question": "Mes données sont-elles partagées entre les produits ?",
@@ -257,7 +257,7 @@
       },
       {
         "question": "Puis-je utiliser un seul produit sans les autres ?",
-        "answer": "Oui. Chaque produit fonctionne de manière autonome — utilisez seulement ce dont vous avez besoin. Le compte partagé est une commodité, pas une obligation."
+        "answer": "Oui. Chaque produit fonctionne de manière autonome, utilisez seulement ce dont vous avez besoin. Le compte partagé est une commodité, pas une obligation."
       },
       {
         "question": "L'écosystème est-il sécurisé ?",
@@ -276,7 +276,7 @@
     ]
   },
   "footer": {
-    "tagline": "Un écosystème de produits connectés pour enseigner, planifier, construire et surveiller — basé sur une identité partagée.",
+    "tagline": "Un écosystème de produits connectés pour enseigner, planifier, construire et surveiller, basé sur une identité partagée.",
     "status": "Statut · opérationnel",
     "columns": {
       "product": "Produit",
@@ -320,7 +320,7 @@
       },
       {
         "title": "3. Finalités du traitement",
-        "text": "Les données servent à faire fonctionner les fonctionnalités essentielles de chaque produit, à gérer votre compte partagé et vos droits à travers l'écosystème, à fournir de l'analytique aux utilisateurs autorisés, à générer des exports/rapports et à maintenir la sécurité du compte. Tapiz n'utilise pas vos données pour la publicité, le profilage marketing ou la vente à des tiers.\n\nL'analytique et les relevés ne sont visibles que par les utilisateurs autorisés du produit concerné — par exemple, un étudiant voit sa propre progression dans Tapiz LMS, tandis qu'un utilisateur de Tapiz Boards ne voit que les tableaux auxquels il a accès."
+        "text": "Les données servent à faire fonctionner les fonctionnalités essentielles de chaque produit, à gérer votre compte partagé et vos droits à travers l'écosystème, à fournir de l'analytique aux utilisateurs autorisés, à générer des exports/rapports et à maintenir la sécurité du compte. Tapiz n'utilise pas vos données pour la publicité, le profilage marketing ou la vente à des tiers.\n\nL'analytique et les relevés ne sont visibles que par les utilisateurs autorisés du produit concerné. Par exemple, un étudiant voit sa propre progression dans Tapiz LMS, tandis qu'un utilisateur de Tapiz Boards ne voit que les tableaux auxquels il a accès."
       },
       {
         "title": "4. Base juridique et rôles",
@@ -378,7 +378,7 @@
       },
       {
         "title": "6. Contenu des utilisateurs et établissements",
-        "text": "Les utilisateurs et établissements conservent leurs droits sur le contenu qu'ils ajoutent à tout produit Tapiz — documents, tableaux, tableaux blancs, formulaires, réponses, commentaires et autres données. Tapiz Labs n'en devient pas propriétaire.\n\nVous accordez à Tapiz Labs un droit limité de traiter ce contenu uniquement pour fournir le service, l'afficher dans l'application, générer des rapports, maintenir les sauvegardes, fournir l'assistance et assurer la maintenance technique."
+        "text": "Les utilisateurs et établissements conservent leurs droits sur le contenu qu'ils ajoutent à tout produit Tapiz : documents, tableaux, tableaux blancs, formulaires, réponses, commentaires et autres données. Tapiz Labs n'en devient pas propriétaire.\n\nVous accordez à Tapiz Labs un droit limité de traiter ce contenu uniquement pour fournir le service, l'afficher dans l'application, générer des rapports, maintenir les sauvegardes, fournir l'assistance et assurer la maintenance technique."
       },
       {
         "title": "7. Disponibilité et maintenance",

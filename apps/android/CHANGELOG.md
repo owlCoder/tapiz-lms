@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.200726-a] — 2026-07-20
+
+### Changed
+- New brand glyph: the "L" mark (Learning) replaces the previous horizontal-bar-crossed-by-a-full-height-vertical-stem mark, which read as a religious cross. Updated launcher icon, monochrome themed icon, and splash screen.
+
 ## [3.0.12] — 2026-07-02
 
 ### Fixed

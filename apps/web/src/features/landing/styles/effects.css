@@ -597,7 +597,9 @@ html.dark .lp-page:not(.auth-page) .btn-primary:hover {
   position: absolute;
   inset: 0;
   width: 100%;
-  background: var(--lp-bg);
+  background: color-mix(in srgb, var(--lp-bg) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
   padding: 1.25rem;
   overflow-y: auto;
   transform: translateX(100%);
