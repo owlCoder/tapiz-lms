@@ -43,12 +43,16 @@ Radii: `--lp-radius-sm: 4px` (buttons), `--lp-radius: 20px` (cards), `--lp-radiu
 - **Features**: **sticky stacking cards** (`position: sticky`, `top: 120px + index*20px`),
   white 16px cards with top shadow, left copy (orange icon → h3 → muted body →
   secondary button), right pastel purple→pink gradient visual.
-- **Ecosystem**: **hub & spokes cards** — a featured full-width LMS card (pastel
-  tint-1→tint-2 gradient, purple "flagship" pill badge, 40px logo tile) above a
-  3-col grid (2-col ≤1024px, 1-col ≤640px) of bordered `--lp-surface` spoke
-  cards. Whole card is the link; every card ends with a small secondary-style
-  "Otvori" button (`.lp-eco-open`, 4px radius, bottom-aligned) that inverts to
-  an ink fill and slides its chevron on card hover.
+- **Ecosystem**: **hub & spoke list** — a featured LMS card left (pastel
+  tint-1→tint-2 gradient, purple "flagship" pill badge, 36px logo tile,
+  vertically centered content, "Otvori" button `.lp-eco-open` inverts to an
+  ink fill on hover) beside a bordered `--lp-surface` row-list of the other
+  7 products (`.lp-eco-list`/`.lp-eco-row`) — each row is a compact
+  logo + name + description + trailing chevron, divided by `--lp-border`,
+  hover shifts padding-left and tints the name/chevron in that product's
+  brand accent (`--eco-accent`, set inline per row from `TAPIZ_PRODUCTS`).
+  Collapses to a single stacked column ≤1024px; rows wrap the description
+  to its own line ≤640px.
 - **Stats band**: full-bleed `--lp-ink` section with an 18px dot grid; `--lp-ink-2`
   cards that scale 1.05 on hover and flip the big number to orange.
 - **Pricing**: 3 plan cards (Starter/Pro/Campus) sourced from the shared

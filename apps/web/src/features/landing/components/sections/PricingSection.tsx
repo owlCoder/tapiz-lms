@@ -1,30 +1,27 @@
+import type { CSSProperties } from "react";
 import { Check } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { usePlanData } from "../../../plan/models/planData";
+import { useRevealOnView } from "../../hooks/useRevealOnView";
 import { SectionHeader } from "../primitives/SectionHeader";
 import { LandingButton } from "../primitives/LandingButton";
-import { PlanCalculator } from "./PlanCalculator";
 
 export function PricingSection() {
   const { t } = useNamespace("landing");
   const plans = usePlanData();
+  const { ref, isVisible } = useRevealOnView<HTMLDivElement>();
 
   return (
     <section id="pricing" className="lp-section lp-pricing-section">
       <div className="lp-container">
         <SectionHeader eyebrow={t("pricing.badge")} title={t("pricing.headline")} description={t("pricing.description")} align="center" />
-        <div className="lp-calc-section">
-          <SectionHeader
-            eyebrow={t("pricing.calculator.badge")}
-            title={t("pricing.calculator.headline")}
-            description={t("pricing.calculator.description")}
-            align="center"
-          />
-          <PlanCalculator />
-        </div>
-        <div className="lp-pricing-grid">
-          {plans.map((plan) => (
-            <article key={plan.type} className={`lp-price-card ${plan.highlighted ? "is-highlighted" : ""}`}>
+        <div ref={ref} className={`lp-pricing-grid${isVisible ? " lp-reveal-visible" : ""}`}>
+          {plans.map((plan, index) => (
+            <article
+              key={plan.type}
+              className={`lp-price-card lp-reveal-stagger ${plan.highlighted ? "is-highlighted" : ""}`}
+              style={{ "--reveal-index": index } as CSSProperties}
+            >
               {plan.badge && <span className="lp-price-badge">{plan.badge}</span>}
               <span className="lp-price-name">{plan.name}</span>
               <h3>{plan.price}</h3>
@@ -44,6 +41,7 @@ export function PricingSection() {
             </article>
           ))}
         </div>
+        <p className="lp-pricing-guidance">{t("pricing.calculator.description")}</p>
         <p className="lp-pricing-note">{t("pricing.footer")}</p>
       </div>
     </section>

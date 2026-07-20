@@ -38,6 +38,7 @@
 
 .auth-page > .auth-page-content {
   flex: 1;
+  min-width: 0;
   height: 100%;
   overflow-y: auto;
 }
@@ -173,13 +174,36 @@ html.dark .auth-aside {
       color-mix(in srgb, var(--lp-purple) 0%, transparent) 68%
     );
 }
+.auth-lms-backdrop{position:absolute;z-index:0;inset:0;overflow:hidden;pointer-events:none}
+.auth-lms-backdrop::before{content:"";position:absolute;inset:7rem 0 4rem;background:repeating-linear-gradient(to bottom,transparent 0 72px,color-mix(in srgb,var(--lp-border-hi) 38%,transparent) 73px);opacity:.32;-webkit-mask-image:linear-gradient(to right,transparent 2%,#000 24%,#000 78%,transparent);mask-image:linear-gradient(to right,transparent 2%,#000 24%,#000 78%,transparent)}
+.auth-lms-pattern{position:absolute;inset:5.5rem -11rem 3rem -6rem;display:grid;grid-template-columns:repeat(3,minmax(170px,1fr));align-content:center;gap:.75rem;opacity:.4;transform:rotate(-3deg);-webkit-mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.9) 16%,rgba(0,0,0,.42) 82%,transparent);mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.9) 16%,rgba(0,0,0,.42) 82%,transparent)}
+.auth-lms-pattern>span{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:.4rem .65rem;min-height:78px;padding:.9rem;border:1px solid color-mix(in srgb,var(--lp-border-hi) 76%,transparent);border-radius:15px;background:linear-gradient(120deg,color-mix(in srgb,var(--lp-surface) 52%,transparent),color-mix(in srgb,var(--lp-surface) 24%,transparent));box-shadow:inset 3px 0 0 color-mix(in srgb,var(--lp-purple) 24%,transparent)}
+.auth-lms-pattern>span:nth-child(2),.auth-lms-pattern>span:nth-child(5){transform:translateY(2rem)}.auth-lms-pattern>span:nth-child(3),.auth-lms-pattern>span:nth-child(6){transform:translateY(.75rem)}
+.auth-lms-pattern i{grid-row:1/-1;width:29px;height:29px;border-radius:9px;background:color-mix(in srgb,var(--lp-purple) 13%,transparent);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--lp-orange) 40%,transparent)}
+.auth-lms-pattern b{height:5px;align-self:center;border-radius:999px;background:color-mix(in srgb,var(--lp-text) 15%,transparent)}.auth-lms-pattern b:last-child{width:62%}
+.auth-lms-schedule{position:absolute;top:19%;right:4%;width:42%;height:25%;border:1px solid color-mix(in srgb,var(--lp-border-hi) 72%,transparent);border-radius:18px;background-color:color-mix(in srgb,var(--lp-surface) 24%,transparent);background-image:linear-gradient(to right,color-mix(in srgb,var(--lp-border-hi) 46%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--lp-border-hi) 46%,transparent) 1px,transparent 1px);background-size:25% 100%,100% 33.333%;opacity:.48;transform:rotate(3deg)}
+.auth-lms-schedule span{position:absolute;height:12%;border-radius:999px;background:color-mix(in srgb,var(--lp-purple-soft) 42%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--lp-purple) 7%,transparent)}.auth-lms-schedule span:nth-child(1){top:18%;left:7%;width:31%}.auth-lms-schedule span:nth-child(2){top:49%;left:29%;width:38%;background:color-mix(in srgb,var(--lp-orange) 34%,transparent)}.auth-lms-schedule span:nth-child(3){top:79%;left:55%;width:28%}.auth-lms-schedule span:nth-child(4){top:18%;right:6%;width:18%;background:color-mix(in srgb,var(--lp-orange) 30%,transparent)}
+.auth-lms-progress{position:absolute;right:7%;bottom:12%;width:118px;height:118px;border-radius:999px;background:conic-gradient(color-mix(in srgb,var(--lp-purple-soft) 48%,transparent) 0 72%,color-mix(in srgb,var(--lp-border-hi) 44%,transparent) 72%);opacity:.38;-webkit-mask:radial-gradient(circle,transparent 54%,#000 56%);mask:radial-gradient(circle,transparent 54%,#000 56%)}
+.auth-lms-progress i,.auth-lms-progress b,.auth-lms-progress span{position:absolute;inset:13px;border:1px solid color-mix(in srgb,var(--lp-border-hi) 64%,transparent);border-radius:inherit}.auth-lms-progress b{inset:27px}.auth-lms-progress span{inset:42px;background:color-mix(in srgb,var(--lp-orange) 20%,transparent)}
+.auth-lms-edge{position:absolute;top:35%;right:-50px;display:grid;gap:.6rem;width:110px;opacity:.58;transform:rotate(4deg)}
+.auth-lms-edge i{height:42px;border:1px solid color-mix(in srgb,var(--lp-border-hi) 70%,transparent);border-radius:11px;background:color-mix(in srgb,var(--lp-surface) 62%,transparent);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--lp-orange) 32%,transparent)}.auth-lms-edge i:nth-child(2){width:82%}
 
 /* aside footer: ink-based text so it stays readable over the warm mesh
    (app txt tokens are tuned for app surfaces, not the gradient) */
 .auth-aside-footer {
-  border-top: 1px solid color-mix(in srgb, var(--lp-text) 14%, transparent);
+  position: relative;
+  min-height: 64px;
+  border-top: 1px solid color-mix(in srgb, var(--lp-border) 78%, transparent);
   color: color-mix(in srgb, var(--lp-text) 82%, transparent);
+  background: color-mix(in srgb, var(--lp-hero-base) 24%, transparent);
+  backdrop-filter: blur(14px);
 }
+.auth-footer-identity{display:inline-flex;align-items:center;gap:.65rem;color:var(--lp-text)}
+.auth-footer-identity>span{display:grid;gap:.08rem;line-height:1.1}
+.auth-footer-identity strong,.auth-footer-identity small{display:block}
+.auth-footer-identity strong{font-size:.68rem;font-weight:760;letter-spacing:.01em}
+.auth-footer-identity small{color:color-mix(in srgb,var(--lp-text) 58%,transparent);font-family:var(--font-mono);font-size:.52rem;font-weight:650;letter-spacing:.1em;text-transform:uppercase}
+html.dark .auth-aside-footer{background:color-mix(in srgb,var(--lp-ink-2) 76%,transparent)}
 
 /* kicker + subtitle over the mesh: same reasoning as the footer above — the
    app's text-txt-2/text-txt-3 tokens are mid-gray for readability on dark
@@ -192,6 +216,21 @@ html.dark .auth-aside {
 .auth-subtitle {
   color: color-mix(in srgb, var(--lp-text) 78%, transparent);
 }
+
+.auth-login-pitch,
+.auth-register-pitch{max-width:42rem}
+.auth-lms-workflow{overflow:hidden;border:1px solid color-mix(in srgb,var(--lp-border-hi) 72%,transparent);border-radius:14px;background:color-mix(in srgb,var(--lp-surface) 42%,transparent);backdrop-filter:blur(10px)}
+.auth-lms-workflow-step{position:relative;display:grid;grid-template-columns:auto 1fr;gap:.7rem;padding:.9rem .85rem}
+.auth-lms-workflow-step+.auth-lms-workflow-step{border-left:1px solid color-mix(in srgb,var(--lp-border-hi) 72%,transparent)}
+.auth-lms-workflow-step>span{color:var(--lp-purple-soft);font-family:var(--font-mono);font-size:.56rem;font-weight:800;letter-spacing:.08em}
+.auth-lms-workflow-step strong,.auth-lms-workflow-step small{display:block}.auth-lms-workflow-step strong{color:var(--lp-text);font-size:.72rem;font-weight:760}.auth-lms-workflow-step small{margin-top:.3rem;color:color-mix(in srgb,var(--lp-text) 58%,transparent);font-size:.58rem;line-height:1.35}
+.auth-lms-workflow-step:not(:last-child)::after{content:"→";position:absolute;z-index:2;top:50%;right:-.45rem;display:grid;width:.9rem;height:.9rem;place-items:center;border-radius:999px;background:var(--lp-hero-base);color:var(--lp-purple-soft);font-size:.58rem;transform:translateY(-50%)}
+html.dark .auth-lms-workflow-step:not(:last-child)::after{background:var(--lp-ink-2)}
+.auth-register-steps{border:1px solid color-mix(in srgb,var(--lp-border-hi) 72%,transparent);border-radius:14px;background:color-mix(in srgb,var(--lp-surface) 38%,transparent);backdrop-filter:blur(10px)}
+.auth-register-step.is-current{background:color-mix(in srgb,var(--lp-purple) 12%,transparent)}
+.auth-register-step.is-done{color:color-mix(in srgb,var(--lp-text) 72%,transparent)}
+.auth-register-login-link{position:absolute;top:1.5rem;right:1.75rem;align-items:center;gap:.45rem;border-radius:8px;padding:.5rem .65rem;color:var(--color-txt-3);font-size:.7rem;font-weight:700;text-decoration:none;transition:color .16s ease,background .16s ease}
+.auth-register-login-link:hover{background:var(--color-ink-200);color:var(--color-primary-300)}
 
 /* gradient accent text — same clip as the landing headline highlight */
 .auth-accent {

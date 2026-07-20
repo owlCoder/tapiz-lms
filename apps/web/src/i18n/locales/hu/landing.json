@@ -13,11 +13,11 @@
     "toggleAccessibility": "Akadálymentesítési beállítások"
   },
   "hero": {
-    "badge": "Egy Tapiz ökoszisztéma",
-    "headlinePrefix": "Az oktatási és együttműködési rendszer",
-    "headlineHighlight": "az Ön egész karának.",
-    "headlineSuffix": "Egyetlen bejelentkezés. Nulla IT-terhelés.",
-    "description": "A Tapiz egyetlen üzemeltetett ökoszisztémában egyesíti az oktatást, a tervezést, az együttműködést és a monitorozást — nincs olyan infrastruktúra, amit a karának kellene üzemeltetnie vagy karbantartania. Egy fiók, egy bejelentkezés, minden termék készen áll az első naptól.",
+    "badge": "Tapiz LMS karoknak és egyetemeknek",
+    "headlinePrefix": "Az oktatási munka minden napi eleme",
+    "headlineHighlight": "egy helyen.",
+    "headlineSuffix": "Kevesebb táblázat és e-mail. Több idő a hallgatókra.",
+    "description": "A Tapiz LMS egyesíti a jelenlétet, pontozást, tananyagokat, közleményeket, kvízeket és analitikát. Az oktatók egyszerűbben dolgoznak, a hallgatók mindig tudják, mi következik, a kar pedig világos és ellenőrizhető nyilvántartást kap. Az Android alkalmazás gyors műveleteket és útközbeni hozzáférést biztosít az oktatáshoz.",
     "ctaIntegration": "Intézményeknek",
     "goToDashboard": "Ugrás az irányítópultra",
     "createAccount": "Fiók létrehozása",
@@ -25,20 +25,20 @@
     "ctaPlayStore": "Szerezd meg a Google Play-en",
     "cards": [
       {
-        "stat": "7",
-        "statLabel": "összekapcsolt termék",
-        "title": "Együttműködésre tervezve",
-        "body": "LMS, táblák, rajztábla, felügyelet és több — tervezésnél összekapcsolva, nem utólag hozzátoldva.",
-        "points": ["LMS, Boards, Whiteboard, Cloud", "Közös design rendszer minden terméken", "Egységes adatmodell, duplikáció nélkül", "Az új termékek natívan illeszkednek az ökoszisztémába"],
-        "ctaLabel": "Ökoszisztéma felfedezése"
+        "stat": "6",
+        "statLabel": "alapvető LMS-munkafolyamat",
+        "title": "Az első órától a fejlődés tiszta áttekintéséig",
+        "body": "Egy munkatér oktatóknak, asszisztenseknek, hallgatóknak és adminisztrációnak.",
+        "points": ["QR-jelenléti nyilvántartás", "Ponttáblák és jegyek", "Tananyagok, közlemények és értesítések", "Kvízek, űrlapok és analitika"],
+        "ctaLabel": "Funkciók megtekintése"
       },
       {
         "stat": "1",
-        "statLabel": "bejelentkezés mindegyikhez",
-        "title": "Egy identitás, minden termék",
-        "body": "Jelentkezzen be egyszer. Csomagja és hozzáférése követi Önt az egész ökoszisztémában.",
-        "points": ["Egyszeri bejelentkezés minden termékhez", "Egy előfizetés, termékenkénti számlázás nélkül", "Egyetemi, kari vagy egyéni fiókok", "A hozzáférés minden eszközön megmarad"],
-        "ctaLabel": "Csomagok megtekintése"
+        "statLabel": "fiók a teljes ökoszisztémához",
+        "title": "Kezdje az LMS-szel. Bővítse, amikor szükséges.",
+        "body": "Nincsenek új fiókok, ismétlődő adatbevitel vagy elszigetelt eszközök.",
+        "points": ["Egy bejelentkezés a Tapiz Identity segítségével", "Docs, Forms és egyetemi Mail az LMS mellett", "Tapiz Boards és Whiteboard csapatmunkához", "Közös biztonság és hozzáférési jogok"],
+        "ctaLabel": "Intézményi működés megismerése"
       }
     ]
   },
@@ -67,18 +67,23 @@
     ]
   },
   "trust": {
-    "label": "A Tapiz ökoszisztéma termékei"
+    "label": "A Tapiz LMS kapcsolódik a csapat következő eszközeihez"
   },
   "ecosystem": {
     "kicker": "ökoszisztéma",
-    "headline": "Teljes platform, termékről termékre.",
-    "description": "Minden Tapiz termék önállóan működik, és egyetlen feladatban nyújt kiemelkedőt — miközben közös identitást, csomagot és biztonsági modellt használnak. Kezdje azzal az eszközzel, amelyre ma szüksége van, és bővítsen a saját tempójában.",
+    "headline": "Kezdje az LMS-szel. Bővítsen migráció nélkül.",
+    "description": "A Tapiz LMS az oktatás központi helye. Amikor a csapatnak dokumentumokra, űrlapokra, levelezésre vagy együttműködésre van szüksége, a kapcsolódó Tapiz termékek már ugyanazt a fiókot, hozzáférést és biztonsági modellt használják.",
     "visit": "Megnyitás",
     "hubBadge": "Zászlóshajó termék",
+    "hubConnects": "még {{count}} Tapiz termékhez kapcsolódik",
     "products": {
       "lms": {
         "name": "Tapiz LMS",
         "description": "Jelenlét, pontozás, anyagok és analitika oktatási csapatoknak — beépített Docs, Forms és egyetemi Mail integrációval."
+      },
+      "vault": {
+        "name": "Tapiz Vault",
+        "description": "Jelszókezelő és gyors SSO-belépés a többi Tapiz termékhez, biztonságosan tárolt hitelesítő adatokkal."
       },
       "boards": {
         "name": "Tapiz Boards",
@@ -182,25 +187,25 @@
     }
   },
   "features": {
-    "kicker": "miért a tapiz",
-    "headline": "Egy rendszerként megálmodva. Bizalomra építve.",
-    "description": "Minden termék ugyanarra az alapra épül — egy fiók, egy jogosultsági modell, egy biztonsági szabvány —, így egy új eszköz bevezetése perceket vesz igénybe, nem migrációkat.",
+    "kicker": "amit kap",
+    "headline": "Kevesebb adminisztráció. Átláthatóbb oktatás. Biztonságosabb adatok.",
+    "description": "A Tapiz egy rendszerben kezeli a napi oktatási folyamatokat, majd természetesen kapcsolja őket dokumentum-, kommunikációs és együttműködési eszközökhöz.",
     "learnMore": "Tudjon meg többet",
     "account": {
-      "title": "Egy fiók",
-      "body": "Jelentkezzen be egyszer a Tapiz Identity-vel, és minden termék azonnal felismeri. Nincs szükség új jelszavakra vagy termékenkénti fiókokra."
+      "title": "Nyilvántartás kézi újrabevitel nélkül",
+      "body": "A QR-jelenlét, pontok és jegyek a tárgyhoz és a hallgatóhoz kapcsolódnak. Nincsenek párhuzamos táblázatok vagy az utolsó fájl keresése."
     },
     "billing": {
-      "title": "Megosztott jogosultságok",
-      "body": "A csomagja és funkciói végigkísérik az egész ökoszisztémán. Frissítsen egyszer, és minden alkalmazás azonnal tudja."
+      "title": "Oktatás a megfelelő emberek számára láthatóan",
+      "body": "Közlemények, tananyagok, határidők, kvízek és gyakorlati feladatok a megfelelő helyen vannak — a hallgatók látják kötelezettségeiket, a csapat pedig egy terv szerint dolgozik."
     },
     "security": {
-      "title": "Biztonság first",
-      "body": "2FA, auditnaplók és titkosított munkamenetek védik minden használt terméket. Minden egyetem és kar csak a saját adatait látja, másokét soha."
+      "title": "Döntést támogató áttekintés",
+      "body": "A jelenléti és teljesítményanalitika időben feltárja a trendeket. Az oktatók és a vezetés megbízható képet kap kézi összesítés nélkül."
     },
     "sync": {
-      "title": "Soha nem egyetlen hibapont",
-      "body": "Minden termék csak bejelentkezéskor ellenőrzi a Tapizt, néhány percre gyorsítótárazva — soha nem minden egyes kérésnél. Ha a Tapiz LMS leáll, a Boards, a Whiteboard és minden más termék tovább működik. Ez a legtöbb all-in-one platformra nem igaz."
+      "title": "Ökoszisztéma, amely Önnel együtt növekszik",
+      "body": "A Tapiz LMS kiindulópont, nem sziget. Amikor szükséges, ugyanazzal a fiókkal és biztonsági szabályokkal adja hozzá a Docs, Forms, Mail, Tapiz Boards és Whiteboard eszközöket."
     }
   },
   "megaMenu": {
@@ -262,12 +267,12 @@
   },
   "cta": {
     "eyebrow": "Kezdjük el",
-    "title": "Kezdjen a Tapizzal még ma.",
-    "description": "Hozza létre fiókját egyszer, és oldja fel a teljes ökoszisztémát — oktatás, tervezés, együttműködés és monitorozás, percek alatt készen.",
+    "title": "Tegye átláthatóbbá a teljes kar munkafolyamatát.",
+    "description": "Kezdje a Tapiz LMS-szel egy tárgyhoz vagy kari pilotként. Amikor készen áll, az ökoszisztéma a csapattal együtt bővül.",
     "bullets": [
-      "Ingyenes szint a kezdéshez",
-      "Egy fiók minden termékhez",
-      "Bankkártya nélkül"
+      "Ingyenes szint az első tárgyhoz",
+      "Egy fiók az LMS-hez és kapcsolódó termékekhez",
+      "Szerverek, javítások és karbantartás nélkül"
     ]
   },
   "footer": {

@@ -16,6 +16,14 @@ type Meteor = { x: number; y: number; vx: number; vy: number; len: number; life:
 type Rgb = { r: number; g: number; b: number };
 type ThemeVars = { orange: Rgb; purple: Rgb; star: Rgb; ink: Rgb; planet: Rgb; light: boolean };
 
+const NETWORK_NODES = [
+  { x: 0.1, y: 0.23, accent: "purple" },
+  { x: 0.35, y: 0.34, accent: "orange" },
+  { x: 0.56, y: 0.18, accent: "purple" },
+  { x: 0.74, y: 0.42, accent: "orange" },
+  { x: 0.91, y: 0.27, accent: "purple" },
+] as const;
+
 const hexToRgb = (hex: string): Rgb => {
   const m = hex.replace("#", "").trim();
   const v = m.length === 3 ? m.split("").map((c) => c + c).join("") : m;
@@ -49,13 +57,15 @@ export function HeroCosmos() {
     let clipRects: { x: number; y: number; w: number; h: number; r: number }[] = [];
     const pointer = { x: -9999, y: -9999, active: false };
     const drift = { x: 0, y: 0 };
+    let isInView = true;
+    let isDocumentVisible = !document.hidden;
 
     const readTheme = (): ThemeVars => {
       const s = getComputedStyle(canvas);
       const g = (n: string, fb: string) => s.getPropertyValue(n).trim() || fb;
       return {
-        orange: hexToRgb(g("--lp-orange", "#fc6d26")),
-        purple: hexToRgb(g("--lp-purple", "#7759c2")),
+        orange: hexToRgb(g("--lp-orange", "#17b3a3")),
+        purple: hexToRgb(g("--lp-purple", "#3b7fd4")),
         star: hexToRgb(g("--lp-cosmos-star", "#6b6484")),
         ink: hexToRgb(g("--lp-cosmos-ink", "#f4f2f9")),
         planet: hexToRgb(g("--lp-cosmos-star", "#6b6484")),
@@ -67,15 +77,21 @@ export function HeroCosmos() {
 
     const seed = () => {
       meteors = [];
-      const count = Math.min(110, Math.round((width * height) / 15000));
-      stars = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        z: 0.25 + Math.random() * 0.75,
-        r: 0.35 + Math.random() * 1.5,
-        tw: Math.random() * Math.PI * 2,
-        hue: Math.random(), // 0 = star color, 1 = tinted (orange/purple accent)
-      }));
+      // two depth bands in one array: a faint, slow "distant" majority (low z)
+      // plus a smaller "near" group (high z) that drifts/twinkles more — reads
+      // as actual depth rather than a single flat plane of dots.
+      const count = Math.min(150, Math.round((width * height) / 12000));
+      stars = Array.from({ length: count }, () => {
+        const isNear = Math.random() < 0.22;
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          z: isNear ? 0.65 + Math.random() * 0.45 : 0.08 + Math.random() * 0.35,
+          r: isNear ? 0.6 + Math.random() * 1.6 : 0.25 + Math.random() * 0.8,
+          tw: Math.random() * Math.PI * 2,
+          hue: Math.random(), // 0 = star color, 1 = tinted (orange/purple accent)
+        };
+      });
       // planets on smooth tilted orbits around two loose centers — kept low/central
       // in each cluster so orbits stay clear of the side-card header (icon + stat)
       // sitting in the top-left of the two right-most panels.
@@ -179,6 +195,16 @@ export function HeroCosmos() {
       wash(0.03, -0.08, theme.orange, na, maxDim * 0.85);
       wash(1.0, 1.08, theme.purple, na, maxDim * 0.9);
 
+      // a third, slowly drifting aurora wash — gives the corner glows a gentle
+      // "breathing" quality instead of feeling like a static painted backdrop
+      if (!reduce) {
+        const auroraT = time / 9000;
+        const ax = 0.5 + Math.sin(auroraT) * 0.42;
+        const ay = 0.5 + Math.cos(auroraT * 0.8) * 0.38;
+        const auroraA = (theme.light ? 0.01 : 0.018) * (0.6 + 0.4 * Math.sin(auroraT * 1.3));
+        wash(ax, ay, theme.purple, auroraA, maxDim * 0.6);
+      }
+
       // easing parallax pull (subtle)
       const tX = pointer.active ? (pointer.x - width / 2) * 0.005 : 0;
       const tY = pointer.active ? (pointer.y - height / 2) * 0.005 : 0;
@@ -186,6 +212,31 @@ export function HeroCosmos() {
       drift.y += (tY - drift.y) * 0.04;
 
       const minDim = Math.min(width, height);
+
+      // ---- faint depth grid: a slow-drifting field of dots, radially faded so it
+      // reads as depth cues rather than a flat technical overlay ----
+      {
+        const spacing = 46;
+        const gx = drift.x * 2;
+        const gy = drift.y * 2 + (reduce ? 0 : (time / 260) % spacing);
+        const cx = width / 2;
+        const cy = height / 2;
+        const maxR = Math.hypot(cx, cy);
+        const baseA = theme.light ? 0.05 : 0.07;
+        for (let y = -spacing; y < height + spacing; y += spacing) {
+          for (let x = -spacing; x < width + spacing; x += spacing) {
+            const px = x + gx;
+            const py = y + gy;
+            const d = Math.hypot(px - cx, py - cy) / maxR;
+            const a = baseA * (1 - Math.min(1, d));
+            if (a <= 0.003) continue;
+            ctx.beginPath();
+            ctx.arc(px, py, 1, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${theme.star.r},${theme.star.g},${theme.star.b},${a})`;
+            ctx.fill();
+          }
+        }
+      }
 
       // ---- stars: soft glow dots, a few accent-tinted ----
       for (const star of stars) {
@@ -223,6 +274,42 @@ export function HeroCosmos() {
             ctx.stroke();
           }
         }
+      }
+
+      // ---- service constellation: a deliberately small, calm network that
+      // suggests connected Tapiz products without competing with the copy ----
+      const nodePositions = NETWORK_NODES.map((node) => ({
+        x: node.x * width + drift.x * 2,
+        y: node.y * height + drift.y * 2,
+        color: node.accent === "orange" ? theme.orange : theme.purple,
+      }));
+      ctx.lineWidth = 0.75;
+      for (let i = 0; i < nodePositions.length - 1; i++) {
+        const from = nodePositions[i];
+        const to = nodePositions[i + 1];
+        const pulse = reduce ? 0.12 : 0.09 + Math.sin(time / 1500 + i) * 0.04;
+        const line = ctx.createLinearGradient(from.x, from.y, to.x, to.y);
+        line.addColorStop(0, `rgba(${from.color.r},${from.color.g},${from.color.b},${pulse})`);
+        line.addColorStop(1, `rgba(${to.color.r},${to.color.g},${to.color.b},${pulse})`);
+        ctx.strokeStyle = line;
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
+      }
+      for (const node of nodePositions) {
+        const nodePulse = reduce ? 1 : 0.82 + Math.sin(time / 1100 + node.x) * 0.18;
+        const halo = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, 13);
+        halo.addColorStop(0, `rgba(${node.color.r},${node.color.g},${node.color.b},${0.22 * nodePulse})`);
+        halo.addColorStop(1, `rgba(${node.color.r},${node.color.g},${node.color.b},0)`);
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = `rgba(${node.color.r},${node.color.g},${node.color.b},${0.7 * nodePulse})`;
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
       }
 
       // ---- meteors / shooting stars: occasional streaks with a fading tail ----
@@ -367,7 +454,7 @@ export function HeroCosmos() {
       }
 
       if (clipRects.length) ctx.restore();
-      raf = requestAnimationFrame(render);
+      raf = !reduce && isInView && isDocumentVisible ? requestAnimationFrame(render) : 0;
     };
 
     const onMove = (e: PointerEvent) => {
@@ -392,20 +479,39 @@ export function HeroCosmos() {
     });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-skin"] });
 
+    const startIfNeeded = () => {
+      if (!reduce && isInView && isDocumentVisible && !raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(render);
+      }
+    };
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      isInView = entry?.isIntersecting ?? false;
+      startIfNeeded();
+    }, { threshold: 0.01 });
+    visibilityObserver.observe(canvas);
+    const onVisibilityChange = () => {
+      isDocumentVisible = !document.hidden;
+      startIfNeeded();
+    };
+
     resize();
     raf = requestAnimationFrame(render);
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerleave", onLeave, { passive: true });
     window.addEventListener("scroll", readClip, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       themeObserver.disconnect();
+      visibilityObserver.disconnect();
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("scroll", readClip);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
 

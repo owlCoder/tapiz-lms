@@ -13,11 +13,11 @@
     "toggleAccessibility": "Accessibility options"
   },
   "hero": {
-    "badge": "One Tapiz ecosystem",
-    "headlinePrefix": "The teaching and collaboration stack for",
-    "headlineHighlight": "your entire faculty.",
-    "headlineSuffix": "One login. No IT overhead.",
-    "description": "Tapiz brings teaching, planning, collaboration and monitoring together in one managed ecosystem — no infrastructure for your faculty to run or patch. One account, one sign-in, every product ready from day one.",
+    "badge": "Tapiz LMS for faculties and universities",
+    "headlinePrefix": "Everything for the daily work of",
+    "headlineHighlight": "teaching in one place.",
+    "headlineSuffix": "Fewer spreadsheets and emails. More time for students.",
+    "description": "Tapiz LMS brings attendance, scoring, materials, announcements, quizzes and analytics together. Teachers work with less friction, students always know what is next, and faculties gain a clear, auditable record. The Android app keeps quick actions and teaching access close at hand.",
     "ctaIntegration": "For institutions",
     "goToDashboard": "Go to dashboard",
     "createAccount": "Create account",
@@ -25,20 +25,20 @@
     "ctaPlayStore": "Get it on Google Play",
     "cards": [
       {
-        "stat": "7",
-        "statLabel": "connected products",
-        "title": "Built to work together",
-        "body": "LMS, boards, whiteboard, monitoring and more, connected by design — not bolted on.",
-        "points": ["LMS, Boards, Whiteboard, Cloud", "Shared design system across products", "Consistent data model, no duplication", "New products join the ecosystem by default"],
-        "ctaLabel": "Explore the ecosystem"
+        "stat": "6",
+        "statLabel": "essential LMS workflows",
+        "title": "From the first class to a clear view of progress",
+        "body": "One workspace for teachers, assistants, students and administration.",
+        "points": ["QR attendance tracking", "Score sheets and grades", "Materials, announcements and notifications", "Quizzes, forms and analytics"],
+        "ctaLabel": "Explore the features"
       },
       {
         "stat": "1",
-        "statLabel": "sign-in for all of them",
-        "title": "One identity, every product",
-        "body": "Sign in once. Your plan and access follow you across the whole ecosystem.",
-        "points": ["Single sign-on across every product", "One subscription plan, no per-product billing", "University, faculty or individual accounts", "Access persists across devices"],
-        "ctaLabel": "See the plans"
+        "statLabel": "account for the whole ecosystem",
+        "title": "Start with LMS. Expand when you need to.",
+        "body": "No new accounts, duplicate data entry or disconnected tools.",
+        "points": ["One sign-in through Tapiz Identity", "Docs, Forms and university Mail alongside LMS", "Tapiz Boards and Whiteboard for team collaboration", "Shared security and access rights"],
+        "ctaLabel": "How it works for institutions"
       }
     ]
   },
@@ -67,18 +67,23 @@
     ]
   },
   "trust": {
-    "label": "The products of the Tapiz ecosystem"
+    "label": "Tapiz LMS connects to the tools your team needs next"
   },
   "ecosystem": {
     "kicker": "ecosystem",
-    "headline": "A complete platform, one product at a time.",
-    "description": "Each Tapiz product stands on its own and excels at a single job — yet all of them share the same identity, plan and security model. Start with the tool you need today and grow at your own pace.",
+    "headline": "Start with LMS. Expand without migration.",
+    "description": "Tapiz LMS is the central place for teaching. When your team needs documents, forms, mail or collaboration, connected Tapiz products already share the same account, access rights and security model.",
     "visit": "Visit",
     "hubBadge": "Flagship product",
+    "hubConnects": "connects to {{count}} more Tapiz products",
     "products": {
       "lms": {
         "name": "Tapiz LMS",
         "description": "Attendance, scoring, materials and analytics for educational teams — plus Docs, Forms and university Mail integration built in."
+      },
+      "vault": {
+        "name": "Tapiz Vault",
+        "description": "Password manager and fast SSO sign-in for other Tapiz products, with securely stored credentials."
       },
       "boards": {
         "name": "Tapiz Boards",
@@ -182,25 +187,25 @@
     }
   },
   "features": {
-    "kicker": "why tapiz",
-    "headline": "Designed as one system. Engineered for trust.",
-    "description": "Every product is built on the same foundation — one account, one entitlement model, one security standard — so adopting a new tool takes minutes, not migrations.",
+    "kicker": "what you get",
+    "headline": "Less administration. Clearer teaching. Safer data.",
+    "description": "Tapiz handles daily teaching workflows in one system, then naturally connects them to tools for documents, communication and collaboration.",
     "learnMore": "Learn more",
     "account": {
-      "title": "One Account",
-      "body": "Sign in once with Tapiz Identity and every product recognizes you instantly. No new passwords or per-product accounts."
+      "title": "Records without manual re-entry",
+      "body": "QR attendance, scores and grades remain attached to the subject and student. No parallel spreadsheets or hunting for the latest file."
     },
     "billing": {
-      "title": "Shared Entitlements",
-      "body": "Your plan and features travel with you across the whole ecosystem. Upgrade once and every app knows instantly."
+      "title": "Teaching visible to the people who need it",
+      "body": "Announcements, materials, deadlines, quizzes and practical activities live in the right place — students see their obligations and the team follows one plan."
     },
     "security": {
-      "title": "Security First",
-      "body": "2FA, audit logs and encrypted sessions protect every product you use. Each university and faculty sees only its own data, never anyone else's."
+      "title": "Insight that leads to action",
+      "body": "Attendance and achievement analytics reveal trends early. Teachers and leadership get a reliable overview without manually totaling data."
     },
     "sync": {
-      "title": "Never a Single Point of Failure",
-      "body": "Every product only checks Tapiz at login, cached for minutes — never on every request. If Tapiz LMS goes down, Boards, Whiteboard and every other product keep working. That's not true of most all-in-one platforms."
+      "title": "An ecosystem that grows with you",
+      "body": "Tapiz LMS is a starting point, not an island. Add Docs, Forms, Mail, Tapiz Boards and Whiteboard with the same account and security rules when you need them."
     }
   },
   "megaMenu": {
@@ -262,12 +267,12 @@
   },
   "cta": {
     "eyebrow": "Get started",
-    "title": "Start building with Tapiz today.",
-    "description": "Create your account once and unlock the entire ecosystem — teaching, planning, collaboration and monitoring, ready within minutes.",
+    "title": "Bring a clearer workflow to your whole faculty.",
+    "description": "Start with Tapiz LMS for a single subject or as a faculty pilot. When you are ready, the ecosystem grows with your team.",
     "bullets": [
-      "Free tier to get started",
-      "One account for every product",
-      "No credit card required"
+      "Free tier for your first subject",
+      "One account for LMS and connected products",
+      "No servers, patches or maintenance"
     ]
   },
   "footer": {

@@ -13,11 +13,11 @@
     "toggleAccessibility": "Options d'accessibilité"
   },
   "hero": {
-    "badge": "Un écosystème Tapiz",
-    "headlinePrefix": "La suite d'enseignement et de collaboration pour",
-    "headlineHighlight": "toute votre faculté.",
-    "headlineSuffix": "Une seule connexion. Aucune charge informatique.",
-    "description": "Tapiz réunit l'enseignement, la planification, la collaboration et la supervision dans un écosystème géré — sans infrastructure à faire fonctionner ou maintenir pour votre faculté. Un seul compte, une seule connexion, chaque produit prêt dès le premier jour.",
+    "badge": "Tapiz LMS pour les facultés et universités",
+    "headlinePrefix": "Tout le travail quotidien de",
+    "headlineHighlight": "l'enseignement au même endroit.",
+    "headlineSuffix": "Moins de tableurs et d'e-mails. Plus de temps pour les étudiants.",
+    "description": "Tapiz LMS réunit présence, notation, supports, annonces, quiz et analytique. Les enseignants travaillent plus simplement, les étudiants savent toujours ce qui les attend et la faculté dispose d'un suivi clair et vérifiable. L'application Android permet des actions rapides et l'accès aux cours en déplacement.",
     "ctaIntegration": "Pour les institutions",
     "goToDashboard": "Aller au tableau de bord",
     "createAccount": "Créer un compte",
@@ -25,20 +25,20 @@
     "ctaPlayStore": "Disponible sur Google Play",
     "cards": [
       {
-        "stat": "7",
-        "statLabel": "produits connectés",
-        "title": "Conçus pour fonctionner ensemble",
-        "body": "LMS, tableaux, tableau blanc, supervision et plus — connectés par conception, pas ajoutés après coup.",
-        "points": ["LMS, Boards, Whiteboard, Cloud", "Système de design partagé entre les produits", "Modèle de données cohérent, sans duplication", "Les nouveaux produits s'intègrent nativement à l'écosystème"],
-        "ctaLabel": "Découvrir l’écosystème"
+        "stat": "6",
+        "statLabel": "flux LMS essentiels",
+        "title": "Du premier cours à une vision claire des progrès",
+        "body": "Un espace de travail pour enseignants, assistants, étudiants et administration.",
+        "points": ["Suivi de présence par QR", "Tableaux de points et notes", "Supports, annonces et notifications", "Quiz, formulaires et analytique"],
+        "ctaLabel": "Découvrir les fonctionnalités"
       },
       {
         "stat": "1",
-        "statLabel": "connexion pour tous",
-        "title": "Une identité, tous les produits",
-        "body": "Connectez-vous une fois. Votre forfait et vos accès vous suivent partout.",
-        "points": ["Authentification unique pour tous les produits", "Un seul forfait, sans facturation séparée par produit", "Comptes université, faculté ou individuels", "Accès conservé sur l'ensemble de vos appareils"],
-        "ctaLabel": "Voir les forfaits"
+        "statLabel": "compte pour tout l'écosystème",
+        "title": "Commencez avec le LMS. Évoluez lorsque nécessaire.",
+        "body": "Pas de nouveaux comptes, de saisie doublée ou d'outils déconnectés.",
+        "points": ["Une connexion via Tapiz Identity", "Docs, Forms et Mail universitaire avec le LMS", "Tapiz Boards et Whiteboard pour la collaboration", "Sécurité et droits d'accès partagés"],
+        "ctaLabel": "Fonctionnement pour les institutions"
       }
     ]
   },
@@ -67,18 +67,23 @@
     ]
   },
   "trust": {
-    "label": "Les produits de l'écosystème Tapiz"
+    "label": "Tapiz LMS se connecte aux outils dont votre équipe a besoin ensuite"
   },
   "ecosystem": {
     "kicker": "écosystème",
-    "headline": "Une plateforme complète, produit par produit.",
-    "description": "Chaque produit Tapiz fonctionne de manière autonome et excelle dans une seule mission — tout en partageant la même identité, le même forfait et le même modèle de sécurité. Commencez par l'outil dont vous avez besoin aujourd'hui et évoluez à votre rythme.",
+    "headline": "Commencez avec le LMS. Évoluez sans migration.",
+    "description": "Tapiz LMS est le point central de l'enseignement. Lorsque votre équipe a besoin de documents, formulaires, mail ou collaboration, les produits Tapiz connectés partagent déjà le même compte, les mêmes accès et le même modèle de sécurité.",
     "visit": "Visiter",
     "hubBadge": "Produit phare",
+    "hubConnects": "connecté à {{count}} autres produits Tapiz",
     "products": {
       "lms": {
         "name": "Tapiz LMS",
         "description": "Présence, notation, supports et analytique pour les équipes pédagogiques — avec Docs, Forms et l'intégration Mail universitaire inclus."
+      },
+      "vault": {
+        "name": "Tapiz Vault",
+        "description": "Gestionnaire de mots de passe et connexion SSO rapide aux autres produits Tapiz, avec des identifiants conservés en sécurité."
       },
       "boards": {
         "name": "Tapiz Boards",
@@ -182,25 +187,25 @@
     }
   },
   "features": {
-    "kicker": "pourquoi tapiz",
-    "headline": "Pensé comme un seul système. Conçu pour inspirer confiance.",
-    "description": "Chaque produit repose sur la même fondation — un compte, un modèle de droits et un standard de sécurité — si bien qu'adopter un nouvel outil prend quelques minutes, pas des migrations.",
+    "kicker": "ce que vous obtenez",
+    "headline": "Moins d'administration. Un enseignement plus clair. Des données plus sûres.",
+    "description": "Tapiz gère les flux quotidiens d'enseignement dans un seul système, puis les relie naturellement aux outils de documents, communication et collaboration.",
     "learnMore": "En savoir plus",
     "account": {
-      "title": "Un seul compte",
-      "body": "Connectez-vous une fois avec Tapiz Identity et chaque produit vous reconnaît instantanément. Aucun nouveau mot de passe ni compte séparé par produit."
+      "title": "Des registres sans ressaisie manuelle",
+      "body": "Présence QR, points et notes restent liés à la matière et à l'étudiant. Pas de tableurs parallèles ni de recherche du dernier fichier."
     },
     "billing": {
-      "title": "Droits partagés",
-      "body": "Votre plan et vos fonctionnalités vous suivent dans tout l'écosystème. Mettez à niveau une fois, chaque application le sait immédiatement."
+      "title": "Un enseignement visible par les bonnes personnes",
+      "body": "Annonces, supports, échéances, quiz et activités pratiques sont au bon endroit — les étudiants voient leurs obligations et l'équipe suit le même plan."
     },
     "security": {
-      "title": "Sécurité avant tout",
-      "body": "2FA, journaux d'audit et sessions chiffrées protègent chaque produit que vous utilisez. Chaque université et faculté ne voit que ses propres données, jamais celles des autres."
+      "title": "Des informations qui mènent à l'action",
+      "body": "L'analytique de présence et de réussite révèle les tendances à temps. Enseignants et direction obtiennent une vue fiable sans addition manuelle."
     },
     "sync": {
-      "title": "Jamais un point unique de défaillance",
-      "body": "Chaque produit ne vérifie Tapiz qu'à la connexion, mis en cache quelques minutes — jamais à chaque requête. Si Tapiz LMS tombe en panne, Boards, Whiteboard et tous les autres produits continuent de fonctionner. Ce n'est pas le cas de la plupart des plateformes tout-en-un."
+      "title": "Un écosystème qui évolue avec vous",
+      "body": "Tapiz LMS est un point de départ, pas une île. Ajoutez Docs, Forms, Mail, Tapiz Boards et Whiteboard avec le même compte et les mêmes règles de sécurité lorsque nécessaire."
     }
   },
   "megaMenu": {
@@ -262,12 +267,12 @@
   },
   "cta": {
     "eyebrow": "Commencer",
-    "title": "Commencez avec Tapiz dès aujourd'hui.",
-    "description": "Créez votre compte une seule fois et débloquez tout l'écosystème — enseignement, planification, collaboration et supervision, prêts en quelques minutes.",
+    "title": "Apportez un flux de travail plus clair à toute votre faculté.",
+    "description": "Commencez avec Tapiz LMS pour une matière ou comme pilote de faculté. Lorsque vous êtes prêt, l'écosystème évolue avec votre équipe.",
     "bullets": [
-      "Offre gratuite pour commencer",
-      "Un seul compte pour tous les produits",
-      "Sans carte bancaire"
+      "Offre gratuite pour votre première matière",
+      "Un compte pour le LMS et les produits connectés",
+      "Sans serveurs, correctifs ni maintenance"
     ]
   },
   "footer": {

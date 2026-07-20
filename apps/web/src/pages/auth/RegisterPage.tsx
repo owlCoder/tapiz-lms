@@ -16,10 +16,6 @@ import { useApplySkin } from "../../shared/hooks/useApplySkin";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
-declare const __APP_VERSION__: string;
-const APP_VERSION = __APP_VERSION__;
-
-
 export default function RegisterPage() {
   const { t } = useNamespace("auth");
   const { resolveApiError } = useApiError();
@@ -88,10 +84,10 @@ export default function RegisterPage() {
     <>
     <SEOHead title="Registracija" description="Kreirajte nalog na Tapiz LMS platformi." canonical="/register" noIndex />
     <div className="auth-page lp-page">
-      <RegisterSidePanel step={step} stepsCount={STEPS.length} appVersion={APP_VERSION} />
+      <RegisterSidePanel step={step} stepsCount={STEPS.length} />
 
       {/* -- Right form panel ----------------------------------- */}
-      <div className="auth-page-content flex flex-col lg:border-l lg:border-border">
+      <div className="auth-page-content relative flex flex-col lg:border-l lg:border-border">
         {/* Progress bar */}
         <div className="h-1 shrink-0 rounded-full bg-ink-400 overflow-hidden">
           <div
@@ -101,6 +97,10 @@ export default function RegisterPage() {
         </div>
 
         <div className="flex flex-1 flex-col items-center justify-center px-6 py-8">
+          <Link to="/login" className="auth-register-login-link hidden lg:inline-flex">
+            <ArrowLeft size={13} />
+            {t("common.backToLogin")}
+          </Link>
           {/* Mobile: logo + steps */}
           <div
             className="mb-7 text-center lg:hidden animate-fade-in-down"
@@ -228,16 +228,8 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        {/* Bottom footer */}
-        <div
-          className="flex justify-between border-t border-border px-6 py-3 text-[10px] tracking-[0.12em] text-txt-4"
-        >
-          <span>{t("register.formId")}</span>
-          <span>ENCRYPTED · TLS 1.3</span>
-        </div>
       </div>
     </div>
     </>
   );
 }
-

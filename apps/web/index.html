@@ -59,6 +59,13 @@
       html:not(.dark)[data-skin="crimson"] { background: #f9f6f6; }
       html:not(.dark)[data-skin="aurora"] { background: #f4f8f8; }
 
+      /* "/" marketing landing: locked Tapiz Ocean palette, ignores skin (see
+         script below) — must mirror --lp-bg/--lp-ink from features/landing/
+         styles/effects.css or the pre-React frame flashes the generic Ink
+         brand background before the landing's own CSS repaints it. */
+      html[data-landing] { background: #ffffff; }
+      html.dark[data-landing] { background: #0a0d15; }
+
       body,
       #root {
         min-height: 100vh;
@@ -114,8 +121,19 @@
           } else {
             root.removeAttribute("data-skin");
           }
+
+          // The "/" marketing landing (LandingPage.tsx, .lp-page) locks its own
+          // Tapiz Ocean palette regardless of skin — mark it so the pre-paint
+          // background below matches --lp-bg/--lp-ink instead of falling
+          // through to the generic Ink brand background and flashing indigo.
+          if (p === "/") {
+            root.setAttribute("data-landing", "true");
+          } else {
+            root.removeAttribute("data-landing");
+          }
         } catch (_) {
           root.removeAttribute("data-skin");
+          root.removeAttribute("data-landing");
         }
       })();
     </script>

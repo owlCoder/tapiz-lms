@@ -5,9 +5,9 @@ html {
 }
 
 /*
- * GitLab-homepage mirror (per explicit request): light-only-first marketing
- * look built on a near-black ink (#171321), warm orange/coral accents, soft
- * purple-tinted surfaces and big flat display type. Section anatomy follows
+ * GitLab-homepage mirror (per explicit request): light-first marketing
+ * look built on the Tapiz Ocean ink scale, teal/sky accents, soft
+ * blue-tinted surfaces and big flat display type. Section anatomy follows
  * the gitlab.com homepage: rounded mesh hero card with dark overlapping
  * feature cards, grayscale logo marquee, sticky stacking cards, 3-col
  * industry-style grid, dark dotted stats band and a pastel gradient CTA band.
@@ -26,37 +26,37 @@ html {
   --lp-radius-lg: 44px;
   --lp-radius-pill: 999px;
 
-  /* GitLab-style palette — local to this page, not a Tapiz design token */
-  --lp-ink: #171321;
-  --lp-ink-2: #1f1c2e;
-  --lp-ink-3: #312e3f;
-  --lp-orange: #fc6d26;
-  --lp-orange-deep: #e24329;
-  --lp-purple: #7759c2;
-  --lp-purple-soft: #a989f5;
-  --lp-tint-1: #f6f3fe;
-  --lp-tint-2: #eee7fd;
-  --lp-pink: #ffd4d8;
+  /* Tapiz Ocean palette — deliberately locked for the marketing surface. */
+  --lp-ink: #0a0d15;
+  --lp-ink-2: #0d111c;
+  --lp-ink-3: #1a2030;
+  --lp-orange: #17b3a3;
+  --lp-orange-deep: #0f9184;
+  --lp-purple: #3b7fd4;
+  --lp-purple-soft: #7fb5f2;
+  --lp-tint-1: #eff6ff;
+  --lp-tint-2: #e0edfe;
+  --lp-pink: #d8f3f0;
   --lp-accent: var(--lp-orange);
 
   --lp-bg: #ffffff;
   --lp-surface: #ffffff;
-  --lp-surface-hi: #f2f1f5;
-  --lp-hero-base: #f3f1f6;
+  --lp-surface-hi: #f1f5f9;
+  --lp-hero-base: #f2f7fb;
   /* interactive cosmos backdrop (light theme → light card fill, dark stars) */
-  --lp-cosmos-ink: #f4f2f9;
-  --lp-cosmos-star: #6b6484;
-  --lp-cosmos-line: rgba(119, 89, 194, 0.45);
-  --lp-cosmos-border: #e5e2ee;
+  --lp-cosmos-ink: #f2f7fb;
+  --lp-cosmos-star: #3f628b;
+  --lp-cosmos-line: rgba(59, 127, 212, 0.45);
+  --lp-cosmos-border: #dce7f2;
   --lp-cosmos-text: var(--lp-ink);
-  --lp-cosmos-muted: #605c6b;
-  --lp-border: #e8e7eb;
-  --lp-border-hi: #d1d0d3;
+  --lp-cosmos-muted: #536174;
+  --lp-border: #e2e8f0;
+  --lp-border-hi: #cbd5e1;
   --lp-text: var(--lp-ink);
-  --lp-muted: #74717a;
-  --lp-muted-2: #a2a1a6;
+  --lp-muted: #6b7789;
+  --lp-muted-2: #9aa4b5;
   --lp-on-dark: #ffffff;
-  --lp-on-dark-muted: #d1d0d3;
+  --lp-on-dark-muted: #d0d3da;
 
   --lp-shadow-stack: 0 -4px 20px rgba(0, 0, 0, 0.08);
   --lp-shadow-card-hover: 0 6px 10px rgba(0, 0, 0, 0.15);
@@ -72,25 +72,25 @@ html {
 }
 
 html.dark .lp-page {
-  --lp-bg: var(--color-ink-000);
-  --lp-surface: var(--color-ink-200);
-  --lp-surface-hi: var(--color-ink-300);
-  --lp-border: var(--color-border);
-  --lp-border-hi: var(--color-border-hi);
-  --lp-text: var(--color-txt-1);
-  --lp-muted: var(--color-txt-2);
-  --lp-muted-2: var(--color-txt-3);
-  --lp-tint-1: var(--color-ink-200);
-  --lp-tint-2: var(--color-ink-300);
-  --lp-pink: #4b2f3d;
+  --lp-bg: #0a0d15;
+  --lp-surface: #121724;
+  --lp-surface-hi: #1a2030;
+  --lp-border: #242b3c;
+  --lp-border-hi: #3a4256;
+  --lp-text: #f4f7fb;
+  --lp-muted: #d0d3da;
+  --lp-muted-2: #a0a6b2;
+  --lp-tint-1: #121724;
+  --lp-tint-2: #1a2030;
+  --lp-pink: #12343b;
 
   --lp-shadow-stack: 0 -4px 20px rgba(0, 0, 0, 0.4);
   --lp-shadow-card-hover: 0 6px 10px rgba(0, 0, 0, 0.45);
-  --lp-hero-base: var(--lp-ink-2);
+  --lp-hero-base: #0d111c;
   /* interactive cosmos backdrop (dark theme → dark card fill, bright stars) */
-  --lp-cosmos-ink: #0d0b14;
-  --lp-cosmos-star: #cfc9e6;
-  --lp-cosmos-line: rgba(169, 137, 245, 0.42);
+  --lp-cosmos-ink: #080c14;
+  --lp-cosmos-star: #c6dffd;
+  --lp-cosmos-line: rgba(127, 181, 242, 0.42);
   --lp-cosmos-border: rgba(255, 255, 255, 0.1);
   --lp-cosmos-text: var(--lp-on-dark);
   --lp-cosmos-muted: var(--lp-on-dark-muted);
@@ -98,6 +98,37 @@ html.dark .lp-page {
 
 .lp-page * {
   box-sizing: border-box;
+}
+
+/* Landing scrollbar: the global app scrollbar (index.css) is tinted with
+   --color-primary-300 (indigo), which clashes with the locked Tapiz Ocean
+   palette here. The visible viewport scrollbar's ::-webkit-scrollbar-thumb
+   pseudo-element only matches when hooked off `html` — verified via CDP
+   (CSS.getMatchedStylesForNode): a `body`-rooted selector, with or without
+   :has(), NEVER appears in the matched pseudo-element rule list in
+   Chromium, even though `body:has(...)` matches fine as a plain element
+   selector elsewhere. Must be `html:has(main.lp-page)`. Also can't use
+   var(--lp-accent): it's only declared on .lp-page itself, and custom
+   properties don't cascade upward to this rule's own scope, so the var()
+   would resolve to nothing and the whole declaration would be dropped as
+   invalid — hardcode the ocean teal (--lp-orange's value) instead, same as
+   index.html's pre-paint splash CSS does for the same cross-scope reason. */
+@supports (-moz-appearance: none) {
+  html:has(main.lp-page) {
+    scrollbar-color: color-mix(in srgb, #17b3a3 55%, transparent) transparent;
+  }
+}
+
+html:has(main.lp-page) ::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, #17b3a3 45%, transparent);
+}
+
+html:has(main.lp-page) ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, #17b3a3 70%, transparent);
+}
+
+html:has(main.lp-page) ::-webkit-scrollbar-thumb:active {
+  background: #17b3a3;
 }
 
 .lp-container {
@@ -197,9 +228,9 @@ html.dark .lp-page:not(.auth-page) .btn-primary {
 }
 
 html.dark .lp-page:not(.auth-page) .btn-primary:hover {
-  background: #d1d0d3 !important;
+  background: #d0d3da !important;
   color: var(--lp-ink) !important;
-  border-color: #d1d0d3 !important;
+  border-color: #d0d3da !important;
 }
 
 .lp-page:not(.auth-page) .btn-secondary {
@@ -678,8 +709,7 @@ html.dark .lp-page:not(.auth-page) .btn-primary:hover {
   }
 }
 
-/* ---------- hero (rounded 32px mesh card inset from the page edge, centered ink copy,
- * dark feature cards overlapping the card's bottom edge — GitLab homepage hero v2) ---------- */
+/* ---------- hero: animated Tapiz cosmos with a focused LMS proposition ---------- */
 
 .lp-hero {
   position: relative;
@@ -687,10 +717,7 @@ html.dark .lp-page:not(.auth-page) .btn-primary:hover {
   isolation: isolate;
 }
 
-/* interactive cosmos field — a single transparent canvas covering the split;
-   the starfield/planets are painted ONLY inside the panel rectangles (clipped
-   in JS), so each card is filled by the field and the gaps between cards stay
-   page-white, slicing the universe. */
+/* Canvas is clipped into the panel silhouettes by HeroCosmos. */
 .lp-hero-cosmos {
   position: absolute;
   inset: 0;
@@ -700,19 +727,17 @@ html.dark .lp-page:not(.auth-page) .btn-primary:hover {
   pointer-events: none;
 }
 
-/* 3 tall vertical panels side by side — widths 3/5 · 1/5 · 1/5, white gaps between */
+/* 3 panels: a clear product proposition plus two proof cards. */
 .lp-hero-split {
   position: relative;
   display: grid;
   grid-template-columns: 3fr 1fr 1fr;
   gap: 1.5rem;
-  min-height: 680px;
+  min-height: 620px;
   align-items: stretch;
-  /* hide native cursor — the canvas draws a custom comet cursor over the field */
   cursor: none;
 }
 
-/* but keep a real pointer on interactive controls inside the hero */
 .lp-hero-split a,
 .lp-hero-split button,
 .lp-hero-split .lp-playstore-button {
@@ -723,8 +748,7 @@ html.dark .lp-page:not(.auth-page) .btn-primary:hover {
   .lp-hero-split { cursor: auto; }
 }
 
-/* panels are transparent — their fill IS the cosmos canvas (clipped per-card);
-   a hairline border + rounded corners define each card, white gaps slice the field */
+/* Panels stay transparent so the animated cosmos remains visible behind the copy. */
 .lp-hero-panel {
   position: relative;
   z-index: 1;
@@ -849,7 +873,6 @@ html.dark .lp-page .lp-hero-eyebrow {
   border-color: color-mix(in srgb, var(--lp-purple-soft) 40%, transparent);
 }
 
-/* copy sits on the cosmos field → theme-aware text (light card=ink, dark card=white) */
 .lp-hero-copy-top h1 {
   font-family: var(--lp-font);
   font-size: clamp(2.9rem, 6vw, 5rem);
@@ -881,27 +904,38 @@ html.dark .lp-page .lp-hero-eyebrow {
   display: flex;
   flex-direction: row;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 0.85rem;
+  width: min(100%, 30.75rem);
 }
 
-.lp-hero-actions .btn-primary,
-.lp-hero-actions .btn-secondary {
-  height: 3rem;
+.lp-hero-actions .btn-primary {
+  height: 48px !important;
+  min-height: 48px;
+  width: 12rem;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 0 !important;
+  font-size: 1rem;
 }
 
 .lp-playstore-button {
-  display: block;
-  height: 3rem;
+  display: inline-flex;
+  flex: none;
   width: auto;
-  aspect-ratio: 238.96 / 70.87;
-  border-radius: var(--lp-radius-sm);
-  overflow: hidden;
+  height: 72px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
 }
 
-.lp-playstore-button svg {
+.lp-playstore-button img {
   display: block;
-  width: 100%;
+  width: auto;
   height: 100%;
 }
 
@@ -1021,86 +1055,74 @@ html.dark .lp-page .lp-hero-side-points li svg {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 640px) {
   .lp-hero-actions {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.65rem;
+  }
+
+  .lp-hero-actions .btn-primary {
+    display: none;
+  }
+
+  .lp-playstore-button {
+    height: 84px;
   }
 }
 
 /* ---------- trust band: grayscale logo marquee with edge fade (GitLab customer logos) ---------- */
 
 .lp-trust-section {
-  padding-block: clamp(3rem, 6vw, 4rem);
+  padding-block: clamp(2.25rem, 4vw, 3.25rem);
+  border-bottom: 1px solid var(--lp-border);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lp-surface-hi) 38%, transparent), transparent);
+}
+
+.lp-trust-shell {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
 }
 
 .lp-trust-label {
-  text-align: center;
+  max-width: 46ch;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--lp-muted);
-  margin: 0 0 2rem;
+  margin: 0;
+  text-align: center;
 }
 
-.lp-trust-marquee {
-  position: relative;
-  display: flex;
-  gap: 4rem;
-  overflow: hidden;
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 0, 0, 0.5) 10%,
-    rgba(0, 0, 0, 1) 30%,
-    rgba(0, 0, 0, 1) 70%,
-    rgba(0, 0, 0, 0.5) 90%,
-    transparent 100%
-  );
-}
-
-.lp-trust-marquee:hover .lp-trust-track,
-.lp-trust-marquee:focus-within .lp-trust-track {
-  animation-play-state: paused;
-}
-
-.lp-trust-track {
-  flex-shrink: 0;
-  display: flex;
-  gap: 4rem;
-  align-items: center;
-  animation: lpMarqueeScroll 20s linear infinite;
+.lp-trust-products {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 100%;
 }
 
 .lp-trust-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  color: var(--lp-muted);
+  gap: 0.4rem;
+  padding: 0.48rem 0.7rem;
+  border: 1px solid var(--lp-border);
+  border-radius: var(--lp-radius-sm);
+  background: var(--lp-surface);
+  color: var(--lp-text);
   font-family: var(--lp-font);
   font-weight: 700;
   font-size: 1rem;
   white-space: nowrap;
   text-decoration: none;
-  filter: grayscale(1);
-  opacity: 0.75;
-  transition: filter 0.16s ease, opacity 0.16s ease;
+  font-size: 0.84rem;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .lp-trust-item:hover {
-  filter: grayscale(0);
-  opacity: 1;
-}
-
-@keyframes lpMarqueeScroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(calc(-100% - 4rem));
-  }
+  border-color: var(--lp-purple);
+  background: var(--lp-tint-1);
 }
 
 /* ---------- features: sticky stacking cards (GitLab HomepageStackingCards) ---------- */
@@ -1108,34 +1130,39 @@ html.dark .lp-page .lp-hero-side-points li svg {
 .lp-stack-list {
   list-style: none;
   display: grid;
-  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
   margin: 0;
   padding: 0;
 }
 
+.lp-features-section {
+  position: relative;
+  background: linear-gradient(180deg, var(--lp-bg), var(--lp-tint-1) 46%, var(--lp-bg));
+}
+
 .lp-stack-card {
-  position: sticky;
-  top: calc(120px + (var(--index) * 20px));
+  position: relative;
   background-color: var(--lp-surface);
   border-radius: var(--lp-radius);
   overflow: hidden;
-  box-shadow: var(--lp-shadow-stack);
+  border: 1px solid var(--lp-border);
+  box-shadow: 0 16px 40px -34px rgba(23, 19, 33, 0.5);
   width: 100%;
   margin-bottom: 2rem;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-self: stretch;
 }
 
-@media (min-width: 861px) {
-  .lp-stack-card {
-    flex-direction: row;
-  }
+.lp-stack-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--lp-border-hi);
 }
 
 .lp-stack-card-copy {
   flex: 1;
-  padding: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -1164,63 +1191,135 @@ html.dark .lp-page .lp-hero-side-points li svg {
 }
 
 .lp-stack-card-visual {
-  flex: 1;
-  min-height: 260px;
-  background: linear-gradient(
-    90deg,
-    var(--lp-tint-2) 2.53%,
-    rgba(246, 243, 254, 0.83) 50.98%,
-    rgba(255, 212, 216, 0.45) 100%
-  );
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 0 0 38%;
+  min-height: auto;
+  background:
+    radial-gradient(circle at 72% 22%, color-mix(in srgb, var(--lp-orange) 18%, transparent), transparent 32%),
+    radial-gradient(circle at 20% 88%, color-mix(in srgb, var(--lp-purple) 24%, transparent), transparent 42%),
+    linear-gradient(145deg, var(--lp-tint-2), var(--lp-tint-1));
   display: grid;
   place-items: center;
   color: var(--lp-purple);
 }
 
+.lp-stack-card-visual::before,
+.lp-stack-card-visual::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+/* A quiet grid and orbit make the icon read like a focused product action,
+   not a decorative symbol floating in an empty gradient. */
+.lp-stack-card-visual::before {
+  inset: 1.4rem;
+  border: 1px solid color-mix(in srgb, var(--lp-purple) 18%, transparent);
+  border-radius: 1.25rem;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--lp-purple) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--lp-purple) 10%, transparent) 1px, transparent 1px);
+  background-size: 1.75rem 1.75rem;
+  opacity: 0.85;
+}
+
+.lp-stack-card-visual::after {
+  width: 11rem;
+  height: 11rem;
+  border: 1px solid color-mix(in srgb, var(--lp-orange) 30%, transparent);
+  border-radius: 50%;
+  right: -3.5rem;
+  bottom: -4.5rem;
+}
+
 html.dark .lp-page .lp-stack-card-visual {
-  background: linear-gradient(90deg, var(--lp-ink-2) 2.53%, var(--lp-ink-3) 100%);
+  background:
+    radial-gradient(circle at 72% 22%, color-mix(in srgb, var(--lp-orange) 14%, transparent), transparent 32%),
+    radial-gradient(circle at 20% 88%, color-mix(in srgb, var(--lp-purple-soft) 22%, transparent), transparent 42%),
+    linear-gradient(145deg, #101827, #1a2638);
   color: var(--lp-purple-soft);
 }
 
 .lp-stack-card-visual-icon {
+  position: relative;
+  z-index: 1;
   width: 5.5rem;
   height: 5.5rem;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(119, 89, 194, 0.25);
+  background: color-mix(in srgb, var(--lp-bg) 68%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lp-purple) 38%, transparent);
   display: grid;
   place-items: center;
+  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--lp-purple) 65%, transparent);
 }
 
 html.dark .lp-page .lp-stack-card-visual-icon {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(169, 137, 245, 0.3);
+  background: color-mix(in srgb, var(--lp-ink) 34%, transparent);
+  border-color: color-mix(in srgb, var(--lp-purple-soft) 46%, transparent);
+  box-shadow: 0 16px 32px -18px color-mix(in srgb, var(--lp-purple-soft) 55%, transparent);
 }
 
 @media (max-width: 860px) {
+  .lp-stack-list { grid-template-columns: 1fr; }
+
   .lp-stack-card-visual {
     display: none;
   }
 }
 
-/* ---------- ecosystem: hub & spokes cards (featured LMS card + 3-col spoke grid) ---------- */
+/* ---------- ecosystem: hub & spokes (full-height featured LMS card left, 2-col spoke grid right) ---------- */
+
+.lp-eco-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.lp-eco-layout .lp-eco-row {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.1s + var(--eco-row-index, 0) * 0.06s);
+}
+
+.lp-eco-layout.lp-eco-layout-visible .lp-eco-row {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 .lp-eco-featured {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.85rem;
-  margin-bottom: 1.5rem;
-  padding: clamp(1.75rem, 4vw, 2.75rem);
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 2rem;
   border-radius: var(--lp-radius);
   border: 1px solid var(--lp-border);
-  background: linear-gradient(135deg, var(--lp-tint-1), var(--lp-tint-2));
+  background: var(--lp-surface);
   text-decoration: none;
-  transition: border-color 0.2s ease-in-out;
+  box-shadow: 0 18px 44px -36px rgba(23, 19, 33, 0.55);
+  transition: border-color 0.2s ease-in-out, transform 0.25s ease, box-shadow 0.25s ease;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .lp-eco-featured:hover {
   border-color: var(--lp-border-hi);
+  transform: translateY(-3px);
+  box-shadow: 0 26px 54px -38px rgba(23, 19, 33, 0.7);
+}
+
+html.dark .lp-page .lp-eco-featured {
+  border-color: var(--lp-border);
+}
+
+html.dark .lp-page .lp-eco-featured:hover {
+  border-color: color-mix(in srgb, var(--lp-purple-soft) 40%, rgba(255, 255, 255, 0.08));
 }
 
 .lp-eco-featured-top {
@@ -1261,6 +1360,33 @@ html.dark .lp-page .lp-eco-badge {
   line-height: 1.6;
 }
 
+.lp-eco-featured-connects {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.4rem 0 0.2rem;
+}
+
+.lp-eco-featured-connects-icons {
+  display: flex;
+}
+
+.lp-eco-featured-connects-icons .lp-logo-tile {
+  margin-left: -0.5rem;
+  border-radius: 9px;
+  box-shadow: 0 0 0 2px var(--lp-surface);
+}
+
+.lp-eco-featured-connects-icons .lp-logo-tile:first-child {
+  margin-left: 0;
+}
+
+.lp-eco-featured-connects-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--lp-muted);
+}
+
 .lp-eco-open {
   display: inline-flex;
   align-items: center;
@@ -1281,69 +1407,99 @@ html.dark .lp-page .lp-eco-badge {
   transition: transform 0.2s ease-in-out;
 }
 
-.lp-eco-featured .lp-eco-open {
-  margin-top: 0.35rem;
-}
-
-.lp-eco-card:hover .lp-eco-open,
 .lp-eco-featured:hover .lp-eco-open {
   background: var(--lp-text);
   border-color: var(--lp-text);
   color: var(--lp-bg);
 }
 
-.lp-eco-card:hover .lp-eco-open svg,
 .lp-eco-featured:hover .lp-eco-open svg {
   transform: translateX(4px);
 }
 
-.lp-eco-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-
-.lp-eco-card {
+.lp-eco-list {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 1.6rem;
   border-radius: var(--lp-radius);
   border: 1px solid var(--lp-border);
   background: var(--lp-surface);
+  overflow: hidden;
+}
+
+.lp-eco-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 1.25rem;
+  border-bottom: 1px solid var(--lp-border);
   text-decoration: none;
-  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+  transition: background-color 0.2s ease-in-out, padding-left 0.2s ease-in-out;
 }
 
-.lp-eco-card:hover {
+.lp-eco-row:last-child {
+  border-bottom: none;
+}
+
+.lp-eco-row:hover {
   background: var(--lp-surface-hi);
-  border-color: var(--lp-border-hi);
+  padding-left: 1.6rem;
 }
 
-.lp-eco-name {
+.lp-eco-row-name {
   font-family: var(--lp-font);
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--lp-text);
+  width: 9rem;
+  flex-shrink: 0;
+  transition: color 0.2s ease-in-out;
 }
 
-.lp-eco-card p {
-  margin: 0 0 0.85rem;
+.lp-eco-row:hover .lp-eco-row-name {
+  color: var(--eco-accent, var(--lp-text));
+}
+
+.lp-eco-row-desc {
   color: var(--lp-muted);
-  line-height: 1.6;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  flex: 1;
+  min-width: 0;
+}
+
+.lp-eco-row-arrow {
+  flex-shrink: 0;
+  color: var(--lp-muted);
+  transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.lp-eco-row:hover .lp-eco-row-arrow {
+  transform: translateX(4px);
+  color: var(--eco-accent, var(--lp-text));
 }
 
 @media (max-width: 1024px) {
-  .lp-eco-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .lp-eco-layout {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
-  .lp-eco-grid {
-    grid-template-columns: 1fr;
+  .lp-trust-products { grid-template-columns: repeat(2, max-content); }
+
+  .lp-eco-row {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+  }
+
+  .lp-eco-row-name {
+    width: auto;
+  }
+
+  .lp-eco-row-desc {
+    flex-basis: 100%;
+    width: auto;
+    order: 3;
   }
 }
 
@@ -1356,6 +1512,11 @@ html.dark .lp-page .lp-eco-badge {
   align-items: stretch;
 }
 
+.lp-pricing-section {
+  background: transparent;
+  border-block: 0;
+}
+
 .lp-price-card {
   position: relative;
   display: flex;
@@ -1366,11 +1527,12 @@ html.dark .lp-page .lp-eco-badge {
   border-radius: var(--lp-radius);
   border: 1px solid var(--lp-border);
   background: var(--lp-surface);
-  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, transform 0.2s ease;
 }
 
 .lp-price-card:hover {
   border-color: var(--lp-border-hi);
+  transform: translateY(-4px);
 }
 
 .lp-price-card.is-highlighted {
@@ -1475,7 +1637,7 @@ html.dark .lp-page .lp-calc-slider {
 html.dark .lp-page .lp-calc-slider::-webkit-slider-thumb,
 html.dark .lp-page .lp-calc-slider::-moz-range-thumb {
   background: var(--lp-purple-soft);
-  box-shadow: 0 0 0 1px var(--lp-purple-soft), 0 2px 8px rgba(169, 137, 245, 0.35);
+  box-shadow: 0 0 0 1px var(--lp-purple-soft), 0 2px 8px rgba(127, 181, 242, 0.35);
 }
 
 .lp-price-card .lp-full-button {
@@ -1487,6 +1649,14 @@ html.dark .lp-page .lp-calc-slider::-moz-range-thumb {
   text-align: center;
   font-size: 0.9rem;
   color: var(--lp-muted);
+}
+
+.lp-pricing-guidance {
+  max-width: 56ch;
+  margin: 2rem auto 0;
+  color: var(--lp-muted);
+  text-align: center;
+  line-height: 1.55;
 }
 
 /* ---------- pricing: interactive plan calculator ---------- */
@@ -1548,7 +1718,7 @@ html.dark .lp-page .lp-calc-slider::-moz-range-thumb {
   border-radius: 999px;
   background: var(--lp-purple);
   border: 3px solid var(--lp-bg);
-  box-shadow: 0 0 0 1px var(--lp-purple), 0 2px 8px rgba(119, 89, 194, 0.35);
+  box-shadow: 0 0 0 1px var(--lp-purple), 0 2px 8px rgba(59, 127, 212, 0.35);
   cursor: pointer;
   transition: transform 150ms ease;
 }
@@ -1564,7 +1734,7 @@ html.dark .lp-page .lp-calc-slider::-moz-range-thumb {
   border: 3px solid var(--lp-bg);
   border-radius: 999px;
   background: var(--lp-purple);
-  box-shadow: 0 0 0 1px var(--lp-purple), 0 2px 8px rgba(119, 89, 194, 0.35);
+  box-shadow: 0 0 0 1px var(--lp-purple), 0 2px 8px rgba(59, 127, 212, 0.35);
   cursor: pointer;
 }
 
@@ -1733,7 +1903,7 @@ html.dark .lp-page .lp-calc-slider::-moz-range-thumb {
   }
 }
 
-/* ---------- stats band (dark dotted section, #1f1c2e cards — GitLab card carousel) ---------- */
+/* ---------- stats band (dark dotted Ocean cards — GitLab card carousel) ---------- */
 
 .lp-stats-section {
   background-color: var(--lp-ink);
@@ -1805,6 +1975,10 @@ html.dark .lp-page .lp-calc-slider::-moz-range-thumb {
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
   gap: clamp(2rem, 5vw, 5rem);
   align-items: start;
+}
+
+.lp-faq-section {
+  background: linear-gradient(180deg, var(--lp-bg), var(--lp-tint-1));
 }
 
 .lp-faq-intro {
@@ -1927,19 +2101,24 @@ html.dark .lp-page .lp-faq-item button:hover span:first-child {
 /* CTA as a rounded inset mesh card — bookend of the hero */
 
 .lp-cta-section {
-  padding-block: 0 var(--lp-section-y);
+  padding-block: clamp(3.5rem, 7vw, 6.5rem) var(--lp-section-y);
 }
 
 .lp-cta-stage {
   position: relative;
   overflow: hidden;
   border-radius: var(--lp-radius-lg);
-  background: linear-gradient(115deg, var(--lp-tint-2) 0%, var(--lp-tint-1) 52%, var(--lp-pink) 100%);
-  padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 5rem);
-  text-align: center;
+  background:
+    radial-gradient(circle at 94% 8%, color-mix(in srgb, var(--lp-pink) 64%, transparent), transparent 28%),
+    radial-gradient(circle at 8% 100%, color-mix(in srgb, var(--lp-purple-soft) 22%, transparent), transparent 34%),
+    linear-gradient(118deg, var(--lp-tint-2) 0%, var(--lp-tint-1) 58%, color-mix(in srgb, var(--lp-pink) 62%, var(--lp-tint-1)) 100%);
+  padding: clamp(2.5rem, 5vw, 4.75rem) clamp(1.5rem, 5vw, 4.75rem);
+  text-align: left;
   display: grid;
-  justify-items: center;
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1.12fr) minmax(19rem, 0.88fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+  box-shadow: 0 24px 56px -44px color-mix(in srgb, var(--lp-purple) 58%, transparent);
 }
 
 /* soft warm glows echoing the hero mesh (decorative only) */
@@ -1956,7 +2135,7 @@ html.dark .lp-page .lp-faq-item button:hover span:first-child {
   height: 40rem;
   right: -14rem;
   top: -20rem;
-  background: radial-gradient(circle, color-mix(in srgb, var(--lp-orange) 20%, transparent), transparent 65%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--lp-orange) 16%, transparent), transparent 65%);
 }
 
 .lp-cta-stage::after {
@@ -1964,7 +2143,7 @@ html.dark .lp-page .lp-faq-item button:hover span:first-child {
   height: 34rem;
   left: -14rem;
   bottom: -18rem;
-  background: radial-gradient(circle, color-mix(in srgb, var(--lp-purple) 18%, transparent), transparent 65%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--lp-purple) 16%, transparent), transparent 65%);
 }
 
 .lp-cta-stage > * {
@@ -1982,73 +2161,125 @@ html.dark .lp-page .lp-faq-item button:hover span:first-child {
   letter-spacing: 0.02em;
 }
 
+.lp-cta-copy {
+  display: grid;
+  justify-items: start;
+  gap: 1.4rem;
+}
+
+.lp-cta-convert {
+  display: grid;
+  align-content: center;
+  gap: 1.75rem;
+  max-width: 23rem;
+  padding: 1.75rem;
+  border-radius: var(--lp-radius);
+  background: color-mix(in srgb, var(--lp-bg) 55%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+html.dark .lp-page .lp-cta-convert {
+  background: color-mix(in srgb, var(--lp-ink-2) 55%, transparent);
+}
+
 html.dark .lp-page .lp-cta-stage {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(circle at 88% 10%, color-mix(in srgb, var(--lp-purple-soft) 18%, transparent), transparent 32%),
+    radial-gradient(circle at 15% 90%, color-mix(in srgb, var(--lp-purple) 20%, transparent), transparent 38%),
+    linear-gradient(118deg, #0a0d15 0%, #0d1827 52%, #13283a 100%);
 }
 
 .lp-cta-stage h2 {
   font-family: var(--lp-font);
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.3rem, 4.6vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
   margin: 0;
-  max-width: 26ch;
+  max-width: 15ch;
   color: var(--lp-text);
   text-wrap: balance;
 }
 
 .lp-cta-stage p {
-  color: var(--lp-text);
-  max-width: 52ch;
-  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-  line-height: 1.5;
+  color: var(--lp-muted);
+  max-width: 46ch;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.55;
   margin: 0;
 }
 
 .lp-cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.5rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+}
+
+.lp-cta-actions .btn-primary {
+  min-height: 3rem;
+  min-width: min(100%, 18rem);
+}
+
+.lp-cta-actions .lp-btn-ghost {
+  font-size: 0.9rem;
 }
 
 .lp-cta-bullets {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 1.75rem;
-  margin: 0.25rem 0 0;
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
   padding: 0;
+  border: 0;
+  background: transparent;
   list-style: none;
 }
 
 .lp-cta-bullets li {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.9rem;
-  font-weight: 600;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 500;
   color: var(--lp-text);
 }
 
 .lp-cta-bullets li svg {
-  color: var(--lp-purple);
   flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  padding: 0.24rem;
+  box-sizing: border-box;
+  border-radius: 999px;
+  color: var(--lp-purple);
+  background: color-mix(in srgb, var(--lp-purple) 14%, transparent);
 }
 
 html.dark .lp-page .lp-cta-bullets li svg {
   color: var(--lp-purple-soft);
+  background: color-mix(in srgb, var(--lp-purple-soft) 20%, transparent);
 }
 
 @media (max-width: 640px) {
+  .lp-cta-stage {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .lp-cta-convert {
+    width: 100%;
+  }
+
   .lp-cta-actions {
-    flex-direction: column;
+    width: 100%;
+  }
+
+  .lp-cta-actions .btn-primary {
     width: 100%;
   }
 
   .lp-cta-bullets {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: 1fr;
     gap: 0.5rem;
   }
 }
@@ -2056,10 +2287,31 @@ html.dark .lp-page .lp-cta-bullets li svg {
 /* ---------- footer (dense multi-column, purple link hover) ---------- */
 
 .lp-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding-block: clamp(3rem, 6vw, 4.5rem) 1.75rem;
-  border-top: 1px solid var(--lp-border);
-  background: var(--lp-bg);
+  border-top: 1px solid color-mix(in srgb, var(--lp-purple) 13%, var(--lp-border));
+  background:
+    radial-gradient(circle at 92% 7%, color-mix(in srgb, var(--lp-purple) 11%, transparent), transparent 34%),
+    radial-gradient(circle at 7% 100%, color-mix(in srgb, var(--lp-orange) 8%, transparent), transparent 28%),
+    linear-gradient(180deg, #f8fbff, #eef6fb);
 }
+.lp-footer::before{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background-image:linear-gradient(to right,color-mix(in srgb,var(--lp-purple) 7%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--lp-purple) 7%,transparent) 1px,transparent 1px);background-size:88px 88px;opacity:.45;-webkit-mask-image:linear-gradient(105deg,transparent 4%,rgba(0,0,0,.6) 32%,rgba(0,0,0,.2) 76%,transparent);mask-image:linear-gradient(105deg,transparent 4%,rgba(0,0,0,.6) 32%,rgba(0,0,0,.2) 76%,transparent)}
+html.dark .lp-page .lp-footer{background:radial-gradient(circle at 92% 7%,color-mix(in srgb,var(--lp-purple-soft) 13%,transparent),transparent 34%),radial-gradient(circle at 7% 100%,color-mix(in srgb,var(--lp-orange) 5%,transparent),transparent 28%),linear-gradient(180deg,color-mix(in srgb,var(--lp-surface) 72%,var(--lp-bg)),var(--lp-bg))}
+.lp-footer>.lp-container{position:relative;z-index:1}
+.lp-footer-course-pattern{position:absolute;z-index:0;right:-5rem;bottom:-5rem;display:grid;grid-template-columns:repeat(3,180px);gap:.7rem;width:590px;pointer-events:none;opacity:.31;transform:rotate(-5deg)}
+html.dark .lp-footer-course-pattern{opacity:.4}
+.lp-footer-course-pattern>span{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:.35rem .6rem;min-height:72px;padding:.8rem;border:1px solid color-mix(in srgb,var(--lp-border-hi) 70%,transparent);border-radius:14px;background:color-mix(in srgb,var(--lp-surface) 56%,transparent)}
+.lp-footer-course-pattern>span:nth-child(2),.lp-footer-course-pattern>span:nth-child(5){transform:translateY(1.5rem)}
+.lp-footer-course-pattern i{grid-row:1/-1;width:26px;height:26px;border-radius:8px;background:color-mix(in srgb,var(--lp-purple) 13%,transparent);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--lp-orange) 42%,transparent)}
+.lp-footer-course-pattern b{height:5px;align-self:center;border-radius:999px;background:color-mix(in srgb,var(--lp-muted) 16%,transparent)}.lp-footer-course-pattern b:last-child{width:62%}
+.lp-footer-course-edge{position:absolute;z-index:0;bottom:1rem;left:-50px;display:grid;gap:.55rem;width:106px;pointer-events:none;opacity:.42;transform:rotate(-4deg)}
+.lp-footer-course-edge i{height:39px;border:1px solid color-mix(in srgb,var(--lp-border-hi) 70%,transparent);border-radius:10px;background:color-mix(in srgb,var(--lp-surface) 58%,transparent);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--lp-purple) 35%,transparent)}.lp-footer-course-edge i:nth-child(2){width:82%;justify-self:end}
+.lp-footer-schedule{position:absolute;z-index:0;top:-2.5rem;left:4%;width:340px;height:170px;border:1px solid color-mix(in srgb,var(--lp-border-hi) 64%,transparent);border-radius:18px;background-color:color-mix(in srgb,var(--lp-surface) 24%,transparent);background-image:linear-gradient(to right,color-mix(in srgb,var(--lp-border-hi) 42%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--lp-border-hi) 42%,transparent) 1px,transparent 1px);background-size:25% 100%,100% 33.333%;pointer-events:none;opacity:.25;transform:rotate(-4deg)}
+.lp-footer-schedule span{position:absolute;height:10%;border-radius:999px;background:color-mix(in srgb,var(--lp-purple) 36%,transparent)}.lp-footer-schedule span:nth-child(1){top:17%;left:7%;width:31%}.lp-footer-schedule span:nth-child(2){top:48%;left:29%;width:37%;background:color-mix(in srgb,var(--lp-orange) 38%,transparent)}.lp-footer-schedule span:nth-child(3){top:78%;left:55%;width:27%}.lp-footer-schedule span:nth-child(4){top:17%;right:6%;width:18%;background:color-mix(in srgb,var(--lp-orange) 30%,transparent)}
+.lp-footer-progress{position:absolute;z-index:0;right:24%;bottom:-58px;width:150px;height:150px;border-radius:999px;background:conic-gradient(color-mix(in srgb,var(--lp-orange) 34%,transparent) 0 68%,color-mix(in srgb,var(--lp-border-hi) 38%,transparent) 68%);pointer-events:none;opacity:.28;-webkit-mask:radial-gradient(circle,transparent 57%,#000 59%);mask:radial-gradient(circle,transparent 57%,#000 59%)}
+.lp-footer-progress i,.lp-footer-progress b{position:absolute;inset:18px;border:1px solid color-mix(in srgb,var(--lp-border-hi) 58%,transparent);border-radius:inherit}.lp-footer-progress b{inset:38px}
 
 .lp-footer-grid {
   display: grid;
@@ -2174,6 +2426,31 @@ html.dark .lp-page .lp-cta-bullets li svg {
   background: var(--lp-surface-hi);
 }
 
+/* ---------- generic scroll-reveal (used across Features/Pricing/FAQ/CTA sections) ---------- */
+
+.lp-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-reveal.lp-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lp-reveal-stagger {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--reveal-index, 0) * 0.08s);
+}
+
+.lp-reveal-visible .lp-reveal-stagger {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -2215,7 +2492,7 @@ html.dark .lp-page .lp-cta-bullets li svg {
   .lp-page .lp-stack-card,
   .lp-page .lp-faq-layout,
   .lp-page .lp-eco-featured,
-  .lp-page .lp-eco-card,
+  .lp-page .lp-eco-list,
   .lp-page .lp-price-card,
   .lp-page .lp-stat {
     border-radius: 20px !important;
@@ -2235,8 +2512,7 @@ html.dark .lp-page .lp-cta-bullets li svg {
   .lp-page .lp-btn,
   .lp-page .btn-primary,
   .lp-page .btn-secondary,
-  .lp-page .lp-eco-open,
-  .lp-page .lp-playstore-button {
+  .lp-page .lp-eco-open {
     border-radius: 4px !important;
   }
 
@@ -2868,4 +3144,3 @@ html.dark .lp-page .lp-integration-check-list li svg {
   font-size: 0.92rem;
   line-height: 1.6;
 }
-

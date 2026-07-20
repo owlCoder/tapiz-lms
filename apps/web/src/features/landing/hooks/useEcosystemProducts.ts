@@ -5,6 +5,7 @@ export interface EcosystemProduct {
   key: string;
   url: string;
   logoVariant: LogoMarkVariant;
+  accent: string;
   name: string;
   description: string;
 }

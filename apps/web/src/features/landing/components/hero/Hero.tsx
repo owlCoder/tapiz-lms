@@ -15,8 +15,8 @@ type HeroCard = {
 
 // two supporting cards echo the "one ecosystem, one login" story with their own CTA
 const SIDE_CARDS = [
-  { icon: Layers, href: "#ecosystem" },
-  { icon: UserPlus, href: "#pricing" },
+  { icon: Layers, href: "#features" },
+  { icon: UserPlus, href: "/integration" },
 ] as const;
 
 export function Hero() {
@@ -25,9 +25,7 @@ export function Hero() {
 
   return (
     <section className="lp-hero">
-      {/* one interactive cosmos field spans the whole hero, sliced by the panel gaps */}
       <HeroCosmos />
-
       <div className="lp-hero-split">
         {/* panel 1 (3/5) — big headline top, description + CTA bottom */}
         <article className="lp-hero-panel lp-hero-panel-main">

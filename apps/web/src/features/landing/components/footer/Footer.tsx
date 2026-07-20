@@ -28,6 +28,10 @@ export function Footer() {
 
   return (
     <footer className="lp-footer">
+      <div className="lp-footer-course-pattern" aria-hidden="true"><span><i /><b /><b /></span><span><i /><b /><b /></span><span><i /><b /><b /></span><span><i /><b /><b /></span><span><i /><b /><b /></span></div>
+      <div className="lp-footer-schedule" aria-hidden="true"><span /><span /><span /><span /></div>
+      <div className="lp-footer-progress" aria-hidden="true"><i /><b /></div>
+      <div className="lp-footer-course-edge" aria-hidden="true"><i /><i /><i /></div>
       <div className="lp-container lp-footer-grid">
         <div className="lp-footer-brand">
           <Brand />
