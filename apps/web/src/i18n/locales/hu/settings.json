@@ -6,6 +6,7 @@
   "nav": {
     "account": "Fiók",
     "appearance": "Megjelenés",
+    "notifications": "Értesítések",
     "language": "Nyelv",
     "guide": "Útmutató",
     "about": "Infó",
@@ -14,6 +15,7 @@
   "sections": {
     "account": "Fiók",
     "appearance": "Megjelenés",
+    "notifications": "Értesítések",
     "language": "Nyelv",
     "guide": "Útmutató",
     "appInfo": "Alkalmazásinformáció",
@@ -26,6 +28,7 @@
     "themeDesc": "Válassz világos vagy sötét módot.",
     "light": "Világos",
     "dark": "Sötét",
+    "auto": "Automatikus",
     "skinTitle": "Színsémák",
     "skinDesc": "A színsémák mindkét módban átszínezik az alkalmazást. A nyitóoldal mindig az alapértelmezett megjelenést tartja meg.",
     "skins": {
@@ -37,6 +40,18 @@
       "sand": "Homok",
       "crimson": "Karmazsin",
       "aurora": "Auróra"
+    }
+  },
+  "notifications": {
+    "title": "E-mail értesítések",
+    "description": "Válaszd ki, mely automatikus e-maileket szeretnéd megkapni.",
+    "sessionSummary": {
+      "label": "Termin összefoglaló",
+      "description": "Minden általad vezetett terminó után elküldve, a jelenléti számmal."
+    },
+    "weeklyDigest": {
+      "label": "Heti összefoglaló",
+      "description": "Heti összefoglaló a jelenlétről minden tantárgyadhoz."
     }
   },
   "roles": {

@@ -82,6 +82,8 @@ export class AuthService implements IAuthService {
   getAssistantProfile(assistantId: number): Promise<Result<AssistantProfileDto>> { return this.assistantAccountService.getProfile(assistantId); }
   updateAssistantProfile(assistantId: number, dto: UpdateAssistantProfileDto): Promise<Result<void>> { return this.assistantAccountService.updateProfile(assistantId, dto); }
   deactivateAssistant(assistantId: number, password: string): Promise<Result<void>> { return this.assistantAccountService.deactivate(assistantId, password); }
+  getAssistantEmailPreferences(assistantId: number) { return this.assistantAccountService.getEmailPreferences(assistantId); }
+  updateAssistantEmailPreferences(assistantId: number, dto: Parameters<typeof this.assistantAccountService.updateEmailPreferences>[1]) { return this.assistantAccountService.updateEmailPreferences(assistantId, dto); }
 
   async requestPasswordReset(email: string): Promise<Result<void>> {
     // Unknown emails already resolve to Ok inside each service (anti-enumeration);

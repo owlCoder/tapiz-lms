@@ -25,10 +25,13 @@
   },
   "confirm": {
     "archiveTitle": "Archive Course",
-    "archiveDesc": "The course {{name}} will become inactive and removed from the course list until it is reactivated.",
+    "archiveDescBefore": "The course",
+    "archiveDescAfter": "will become inactive and removed from the course list until it is reactivated.",
     "activateTitle": "Activate Course",
-    "activateDesc": "The course {{name}} will be reactivated and visible to course participants again.",
-    "activating": "Activating"
+    "activateDescBefore": "The course",
+    "activateDescAfter": "will be reactivated and visible to course participants again.",
+    "activating": "Activating",
+    "archiving": "Archiving"
   },
   "tabs": {
     "active": "Active",
@@ -330,7 +333,20 @@
     "emptyAvailable": "No subjects available for enrollment",
     "emptyEnrolled": "You are not enrolled in any subject",
     "unenroll": "Unenroll",
-    "enroll": "Enroll"
+    "enroll": "Enroll",
+    "codeTitle": "Join with a code",
+    "codePlaceholder": "Enter enrollment code",
+    "codeSubmit": "Join",
+    "codeError": "Invalid or unknown enrollment code"
+  },
+  "enrollCode": {
+    "title": "Student invite code",
+    "description": "Share this code so students can join without waiting for approval",
+    "none": "No code generated yet",
+    "copy": "Copy",
+    "copied": "Copied",
+    "generate": "Generate code",
+    "regenerate": "Regenerate"
   },
   "detailPanel": {
     "tabStudents": "Students",

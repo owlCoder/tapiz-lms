@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { KnowledgeBankDetail200ResponseQuestionsInnerOptionsInner } from './knowledge-bank-detail200-response-questions-inner-options-inner';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { KnowledgeBankDetail200ResponseQuestionsInnerTagsInner } from './knowledge-bank-detail200-response-questions-inner-tags-inner';
 
 export interface KnowledgeBankDetail200ResponseQuestionsInner {
     'id': number;
@@ -25,6 +28,7 @@ export interface KnowledgeBankDetail200ResponseQuestionsInner {
     'position': number;
     'explanation': string | null;
     'options': Array<KnowledgeBankDetail200ResponseQuestionsInnerOptionsInner>;
+    'tags'?: Array<KnowledgeBankDetail200ResponseQuestionsInnerTagsInner>;
 }
 
 export const KnowledgeBankDetail200ResponseQuestionsInnerTypeEnum = {

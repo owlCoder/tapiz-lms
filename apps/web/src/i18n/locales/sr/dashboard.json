@@ -42,8 +42,8 @@
       "ineligible": "Izgubljeno pravo izlaska na ispit (ispod {{pct}}%)"
     },
     "sections": {
-      "enrollment": "Upis na predmete",
-      "subject": "Predmet",
+      "enrollment": "Upiši se na predmet",
+      "subject": "Izbor predmeta",
       "announcements": "Objave",
       "materials": "Materijali",
       "quizzes": "Kvizovi",
@@ -51,7 +51,7 @@
       "attendanceByType": "Prisustvo",
       "about": "O aplikaciji",
       "officeHours": "Konsultacije",
-      "overview": "Pregled predmeta",
+      "overview": "Aktivnosti predmeta",
       "forms": "Forme",
       "exams": "Ispiti",
       "team": "Moj tim",
@@ -371,6 +371,7 @@
       "modules": "Moduli",
       "healthScore": "Ocena stanja fakulteta",
       "subjectAnalytics": "Analitika po predmetima",
+      "assistantWorkload": "Opterećenje asistenata",
       "about": "O aplikaciji"
     },
     "kpi": {

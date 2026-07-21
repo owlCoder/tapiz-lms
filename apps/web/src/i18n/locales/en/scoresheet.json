@@ -249,6 +249,7 @@
     "description": "Select the columns you want to include in the PDF.",
     "titleLabel": "Title",
     "titlePlaceholder": "Document title",
+    "printFriendly": "Print-friendly (black & white, with signature line)",
     "selectAll": "All columns",
     "confirm": "Export PDF"
   },

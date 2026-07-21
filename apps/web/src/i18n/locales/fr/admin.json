@@ -471,6 +471,8 @@
       "info": "Vue d'ensemble et gestion des assistants — création de compte, édition et contrôle d'accès.",
       "toggleOpen": "Nouvel assistant",
       "toggleClose": "Fermer",
+      "viewSubjects": "Matières",
+      "noSubjects": "Cet assistant n'est affecté à aucune matière.",
       "confirm": {
         "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
         "deactivateDesc": "L'assistant ne pourra plus se connecter au système.",
@@ -627,7 +629,12 @@
       "colSubject": "Matière",
       "loading": "Chargement des analyses...",
       "subjectActivityTitle": "Activité par matière (30 derniers jours)",
-      "subjects": "Matières"
+      "subjects": "Matières",
+      "workloadTitle": "Charge de travail des assistants (30 derniers jours)",
+      "colAssistant": "Assistant",
+      "colSubjects": "Matières",
+      "colSessions": "Séances",
+      "colStudents": "Étudiants"
     },
     "healthScore": {
       "activity": "Activité",
@@ -753,6 +760,7 @@
       "name": "Nom",
       "prefix": "Préfixe",
       "scopes": "Portées",
+      "requests": "Requêtes",
       "lastUsed": "Dernière utilisation",
       "status": "Statut",
       "actions": "Actions"

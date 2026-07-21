@@ -187,3 +187,25 @@ export function useSelfUnenroll() {
     },
   });
 }
+
+export function useEnrollByCode() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (code: string) => subjectService.enrollByCode(code),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.subjectsEnrolled() });
+    },
+  });
+}
+
+export function useRegenerateEnrollCode(subjectId: number) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => subjectService.regenerateEnrollCode(subjectId),
+    onSuccess: (data) => {
+      qc.setQueryData<Subject[]>(qk.subjectsMy(), (prev) =>
+        prev?.map((s) => (s.id === subjectId ? { ...s, enrollCode: data.enrollCode } : s))
+      );
+    },
+  });
+}

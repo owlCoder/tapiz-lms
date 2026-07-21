@@ -23,6 +23,15 @@ export interface FacultyKpiSummary {
   totalActiveStudents: number;
 }
 
+export interface AssistantWorkloadKpi {
+  assistantId: number;
+  firstName: string;
+  lastName: string;
+  subjectCount: number;
+  sessionCount: number;
+  studentCount: number;
+}
+
 /** Traffic-light band for `FacultyHealthScore.band`. */
 export type HealthScoreBand = "green" | "yellow" | "red";
 

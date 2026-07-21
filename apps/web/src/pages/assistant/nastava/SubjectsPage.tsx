@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Book, Info, X, Plus } from "@tapizlabs/ui";
+import { Book, Info, WarningTriangle, Plus } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
 import { PageHeader, Button } from "@tapizlabs/ui";
@@ -45,11 +45,15 @@ export default function SubjectsPage() {
 
       {controller.confirmDeactivate && (
         <ConfirmDialog
-          icon={<X className="text-warn" size={20} />}
+          icon={<WarningTriangle size={20} />}
           title={t("confirm.archiveTitle")}
           danger
-          description={t("confirm.archiveDesc", { name: controller.confirmDeactivate.name })}
-          confirmLabel={t("confirm.activating")}
+          description={
+            <>
+              {t("confirm.archiveDescBefore")} <strong className="text-primary-300">{controller.confirmDeactivate.name}</strong> {t("confirm.archiveDescAfter")}
+            </>
+          }
+          confirmLabel={t("confirm.archiving")}
           loading={controller.deactivateSubject.isPending}
           onConfirm={controller.handleDeactivate}
           onCancel={() => controller.setConfirmDeactivate(null)}
@@ -60,7 +64,11 @@ export default function SubjectsPage() {
         <ConfirmDialog
           icon={<Info className="text-primary-300" size={20} />}
           title={t("confirm.activateTitle")}
-          description={t("confirm.activateDesc", { name: controller.confirmActivate.name })}
+          description={
+            <>
+              {t("confirm.activateDescBefore")} <strong className="text-primary-300">{controller.confirmActivate.name}</strong> {t("confirm.activateDescAfter")}
+            </>
+          }
           confirmLabel={t("confirm.activating")}
           loading={controller.activateSubject.isPending}
           onConfirm={controller.handleActivate}

@@ -25,6 +25,7 @@ import { createHealthRouter }         from "../../Presentation/routes/system/hea
 import { createMaintenanceRouter }    from "../../Presentation/routes/system/maintenanceRoutes";
 import { createRetentionRouter }      from "../../Presentation/routes/system/retentionRoutes";
 import { createStorageQuotaAlertRouter } from "../../Presentation/routes/storage/storageQuotaAlertRoutes";
+import { createWeeklyDigestCronRouter } from "../../Presentation/routes/report/weeklyDigestCronRoutes";
 import { createKnowledgeRouter }      from "../../Presentation/routes/knowledge/knowledgeRoutes";
 import { createInstitutionRouter }    from "../../Presentation/routes/institution/institutionRoutes";
 import { createAdminRouter }          from "../../Presentation/routes/admin/adminRoutes";
@@ -79,6 +80,7 @@ export interface AppRouters {
   maintenance:    Hono;
   retention:      Hono;
   storageQuotaAlert: Hono;
+  weeklyDigestCron: Hono;
   knowledge:      Hono;
   institution:    Hono;
   admin:          Hono;
@@ -141,6 +143,7 @@ export function buildContainer(db: Db): AppContainer {
     maintenance:    createMaintenanceRouter(services.maintenanceService),
     retention:      createRetentionRouter(services.retentionService),
     storageQuotaAlert: createStorageQuotaAlertRouter(services.storageQuotaAlertService),
+    weeklyDigestCron: createWeeklyDigestCronRouter(services.weeklyDigestService),
     knowledge:      createKnowledgeRouter(services.quizService, services.bankService, services.practicalService, services.submissionService, services.questionTagService),
     institution:    createInstitutionRouter(services.institutionService, repos.studyProgramRepo, services.auditService),
     admin:          createAdminRouter(services.adminService, services.institutionService, services.auditService),

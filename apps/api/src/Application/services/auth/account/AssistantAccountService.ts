@@ -10,11 +10,13 @@ import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { runInBackground } from "../../../../Infrastructure/background/backgroundTask";
 import { SALT_ROUNDS, CLIENT_URL } from "../../../../shared/config";
+import type { IFacultyRepository } from "../../../../Domain/repositories/institution/IFacultyRepository";
 
 export class AssistantAccountService implements IAssistantAccountService {
   constructor(
     private readonly assistantRepo: IAssistantRepository,
     private readonly emailService: IEmailService,
+    private readonly facultyRepo?: IFacultyRepository,
   ) {}
 
   async changePassword(assistantId: number, dto: ChangePasswordDto): Promise<Result<void>> {
@@ -56,6 +58,17 @@ export class AssistantAccountService implements IAssistantAccountService {
     return Ok(undefined);
   }
 
+  async getEmailPreferences(assistantId: number): Promise<Result<{ sessionSummaryEmailEnabled: boolean; weeklyDigestEmailEnabled: boolean }>> {
+    const result = await this.assistantRepo.getEmailPreferences(assistantId);
+    if (!result.ok) return result;
+    if (!result.value) return ErrCode(MessageCode.ASSISTANT_NOT_FOUND);
+    return Ok(result.value);
+  }
+
+  async updateEmailPreferences(assistantId: number, dto: { sessionSummaryEmailEnabled?: boolean; weeklyDigestEmailEnabled?: boolean }): Promise<Result<void>> {
+    return this.assistantRepo.updateEmailPreferences(assistantId, dto);
+  }
+
   async deactivate(assistantId: number, password: string): Promise<Result<void>> {
     const result = await this.assistantRepo.findById(assistantId);
     if (!result.ok) return result;
@@ -72,9 +85,13 @@ export class AssistantAccountService implements IAssistantAccountService {
     const valkey = getValkeyClient();
     await valkey.setex(`pwd-reset:${token}`, 1800, JSON.stringify({ email, role: "assistant" }));
     const resetLink = `${CLIENT_URL}/reset-password?token=${token}`;
+    const facultyId = assistantResult.value.facultyId;
+    const logoUrl = facultyId != null && this.facultyRepo
+      ? await this.facultyRepo.findById(facultyId).then((r) => (r.ok ? r.value?.logoUrl ?? null : null)).catch(() => null)
+      : null;
     // Non-blocking: mail-api can take up to 15s; waitUntil keeps the Vercel
     // invocation alive after the response so the send still completes.
-    runInBackground("password-reset-email", this.emailService.sendPasswordResetLink(email, resetLink));
+    runInBackground("password-reset-email", this.emailService.sendPasswordResetLink(email, resetLink, logoUrl));
     return Ok(undefined);
   }
 

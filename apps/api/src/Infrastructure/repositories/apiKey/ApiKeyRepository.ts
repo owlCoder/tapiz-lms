@@ -1,4 +1,4 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { apiKeys } from "../../db/schema";
 import type { IApiKeyRepository, ApiKeyLookupRow } from "../../../Domain/repositories/apiKey/IApiKeyRepository";
@@ -20,6 +20,7 @@ function toModel(row: typeof apiKeys.$inferSelect): ApiKey {
     createdAt: row.createdAt,
     lastUsedAt: row.lastUsedAt,
     revokedAt: row.revokedAt,
+    requestCount: row.requestCount,
   });
 }
 
@@ -104,7 +105,9 @@ export class ApiKeyRepository implements IApiKeyRepository {
 
   async touchLastUsed(id: number): Promise<Result<void>> {
     try {
-      await this.db.update(apiKeys).set({ lastUsedAt: new Date() }).where(eq(apiKeys.id, id));
+      await this.db.update(apiKeys)
+        .set({ lastUsedAt: new Date(), requestCount: sql`${apiKeys.requestCount} + 1` })
+        .where(eq(apiKeys.id, id));
       return Ok(undefined);
     } catch {
       return Err("Greška pri ažuriranju API ključa", StatusByCode[ErrorCode.INTERNAL]);

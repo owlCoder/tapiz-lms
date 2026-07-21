@@ -11,6 +11,7 @@ import { respond } from "../../contracts/respond";
 import {
   authContractManifest,
   getAdminProfileContract,
+  getAssistantEmailPreferencesContract,
   getAssistantProfileContract,
   getStudentProfileContract,
   loginContract,
@@ -133,6 +134,18 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
     authUpdateAssistantProfile: async (c, { body }) => {
       const result = await svc.updateAssistantProfile(c.get("user").sub, { firstName: body.firstName, lastName: body.lastName, email: body.email, universityId: body.universityId, facultyId: body.facultyId });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return sendSuccess(c, SuccessCode.PROFILE_UPDATED);
+    },
+
+    authGetAssistantEmailPreferences: async (c) => {
+      const result = await svc.getAssistantEmailPreferences(c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, getAssistantEmailPreferencesContract, 200, result.value);
+    },
+
+    authUpdateAssistantEmailPreferences: async (c, { body }) => {
+      const result = await svc.updateAssistantEmailPreferences(c.get("user").sub, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return sendSuccess(c, SuccessCode.PROFILE_UPDATED);
     },

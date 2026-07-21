@@ -34,6 +34,7 @@ function rowToSubject(row: typeof subjects.$inferSelect, assistant?: AssistantSa
   s.minAttendancePct    = row.minAttendancePct;
   s.isActive            = row.isActive;
   s.allowSelfEnrollment = row.allowSelfEnrollment;
+  s.enrollCode          = row.enrollCode;
   s.smer                = row.smer;
   s.createdAt           = row.createdAt;
   if (assistant) s.assistant = rowToAssistant(assistant);
@@ -93,6 +94,29 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
       return Ok(rows[0] ? rowToSubject(rows[0]) : null);
     } catch {
       return Err("Greška pri pretrazi predmeta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findByEnrollCode(enrollCode: string): Promise<Result<Subject | null>> {
+    try {
+      const rows = await this.db.select({ subject: subjects, assistant: ASSISTANT_SAFE_COLS })
+        .from(subjects).leftJoin(assistants, eq(subjects.assistant_id, assistants.id))
+        .where(eq(subjects.enrollCode, enrollCode)).limit(1);
+      if (!rows[0]) return Ok(null);
+      return Ok(rowToSubject(rows[0].subject, rows[0].assistant ?? undefined));
+    } catch {
+      return Err("Greška pri pretrazi predmeta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async setEnrollCode(subjectId: number, enrollCode: string): Promise<Result<Subject>> {
+    try {
+      const [row] = await this.db.update(subjects)
+        .set({ enrollCode })
+        .where(eq(subjects.id, subjectId)).returning();
+      return Ok(rowToSubject(row));
+    } catch {
+      return Err("Greška pri generisanju koda za upis", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

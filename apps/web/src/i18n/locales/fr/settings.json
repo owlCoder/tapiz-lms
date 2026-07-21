@@ -6,6 +6,7 @@
   "nav": {
     "account": "Compte",
     "appearance": "Apparence",
+    "notifications": "Notifications",
     "language": "Langue",
     "guide": "Guide",
     "about": "À propos",
@@ -14,6 +15,7 @@
   "sections": {
     "account": "Compte",
     "appearance": "Apparence",
+    "notifications": "Notifications",
     "language": "Langue",
     "guide": "Guide",
     "appInfo": "Informations sur l'application",
@@ -26,6 +28,7 @@
     "themeDesc": "Choisissez le mode clair ou sombre.",
     "light": "Clair",
     "dark": "Sombre",
+    "auto": "Automatique",
     "skinTitle": "Thèmes de couleurs",
     "skinDesc": "Les thèmes de couleurs recolorent l'application dans les deux modes. La page d'accueil conserve toujours l'apparence par défaut.",
     "skins": {
@@ -37,6 +40,18 @@
       "sand": "Sable",
       "crimson": "Carmin",
       "aurora": "Aurore"
+    }
+  },
+  "notifications": {
+    "title": "Notifications par e-mail",
+    "description": "Choisissez les e-mails automatiques que vous souhaitez recevoir.",
+    "sessionSummary": {
+      "label": "Résumé de séance",
+      "description": "Envoyé après chaque séance que vous animez, avec le nombre de présences."
+    },
+    "weeklyDigest": {
+      "label": "Résumé hebdomadaire",
+      "description": "Un résumé hebdomadaire de la présence pour toutes vos matières."
     }
   },
   "roles": {

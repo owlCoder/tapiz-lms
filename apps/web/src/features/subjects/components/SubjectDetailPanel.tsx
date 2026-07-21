@@ -2,6 +2,7 @@
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Users, UserCheck } from "@tapizlabs/ui";
 import { EnrollmentPanel } from "./EnrollmentPanel";
+import { EnrollCodeCard } from "./EnrollCodeCard";
 import { AssistantPanel } from "./AssistantPanel";
 import { EmptyState } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
@@ -134,7 +135,8 @@ export function SubjectDetailPanel({
       />
 
       {panelTab === "studenti" ? (
-        <div className="overflow-x-auto -mx-2 sm:mx-0 px-2 sm:px-0">
+        <div className="overflow-x-auto -mx-2 sm:mx-0 px-2 sm:px-0 space-y-3">
+          <EnrollCodeCard subject={selectedSubject} />
           <EnrollmentPanel
             availableStudents={availableStudents}
             availableTotalCount={availableTotalCount}

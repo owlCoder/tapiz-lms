@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Edit, UserCheck, UserMinus } from "@tapizlabs/ui";
+import { Edit, UserCheck, UserMinus, BookOpen } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 
@@ -17,13 +17,15 @@ interface Props {
   a: FMAssistantRow;
   onEdit: (a: FMAssistantRow) => void;
   onToggleActive: (a: FMAssistantRow) => void;
+  onViewSubjects: (a: FMAssistantRow) => void;
 }
 
-export function FMAssistantTableRow({ a, onEdit, onToggleActive }: Props) {
+export function FMAssistantTableRow({ a, onEdit, onToggleActive, onViewSubjects }: Props) {
   const { t } = useTranslation("admin");
   const active = a.isActive !== false;
   const actions = (
     <div className="flex gap-1.5">
+      <Button variant="outline-secondary" size="xs" icon={<BookOpen size={12} />} onClick={() => onViewSubjects(a)}>{t("fm.assistants.viewSubjects")}</Button>
       <Button variant="outline-secondary" size="xs" icon={<Edit size={12} />} onClick={() => onEdit(a)}>{t("shared.actions.edit")}</Button>
       <Button
         variant={active ? "outline-danger" : "outline-success"} size="xs"

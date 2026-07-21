@@ -12,6 +12,7 @@ import {
   fmAssistantContractManifest,
   fmCreateAssistantContract,
   fmGetAssistantByIdContract,
+  fmGetAssistantSubjectsContract,
   fmGetAssistantsContract,
   fmUpdateAssistantContract,
 } from "../../contracts/facultyManager/facultyManagerContracts";
@@ -34,6 +35,14 @@ export function createFmAssistantRouter(fmService: IFacultyManagerService, audit
       const result = await fmService.getAssistantById(params.id, facultyId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, fmGetAssistantByIdContract, 200, result.value);
+    },
+
+    fmGetAssistantSubjects: async (c, { params }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await fmService.getAssistantSubjects(params.id, facultyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, fmGetAssistantSubjectsContract, 200, result.value);
     },
 
     fmCreateAssistant: async (c, { body }) => {

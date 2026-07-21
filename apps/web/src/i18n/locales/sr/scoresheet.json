@@ -249,6 +249,7 @@
     "description": "Odaberite kolone koje želite da uključite u PDF.",
     "titleLabel": "Naslov",
     "titlePlaceholder": "Naslov dokumenta",
+    "printFriendly": "Za štampu (crno-belo, sa linijom za potpis)",
     "selectAll": "Sve kolone",
     "confirm": "Izvezi PDF"
   },

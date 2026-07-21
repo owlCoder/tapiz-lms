@@ -28,6 +28,7 @@ export interface SubjectGetAll200ResponseInner {
     'minAttendancePct': number | null;
     'isActive': boolean;
     'allowSelfEnrollment': boolean;
+    'enrollCode'?: string | null;
     'smer': string;
     'createdAt': string;
     'assistant'?: SubjectGetAll200ResponseInnerAssistant;

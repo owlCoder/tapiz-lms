@@ -129,7 +129,7 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
               <div className="shrink-0">
                 {term.isRegistered ? (
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-sm bg-ink-400 px-2 py-0.5 text-xs font-semibold text-primary-300">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-ink-400 px-2 py-0.5 text-xs font-semibold text-primary-300">
                       <Icon.Check size={12} /> {t("exams.student.registered")}
                     </span>
                     {registrationOpen && (
@@ -143,7 +143,7 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
                     {isFull ? t("exams.student.full") : t("exams.student.register")}
                   </Button>
                 ) : (
-                  <span className="rounded-sm bg-ink-400 px-2 py-0.5 text-xs font-semibold text-txt-4">
+                  <span className="rounded-full bg-ink-400 px-2 py-0.5 text-xs font-semibold text-txt-4">
                     {t("exams.card.closed")}
                   </span>
                 )}

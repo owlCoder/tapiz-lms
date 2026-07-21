@@ -3,14 +3,14 @@ import { defineContract, defineContractRouter } from "../defineContract";
 import { errorEnvelopeSchema, successEnvelopeSchema } from "../envelopes";
 import {
   createSubjectSchema, createSubjectFromTemplateSchema, updateSubjectSchema, reorderSchema,
-  enrollStudentSchema, enrollStudentsBulkSchema, addAssistantSchema,
+  enrollStudentSchema, enrollStudentsBulkSchema, addAssistantSchema, enrollByCodeSchema,
   subjectIdParamSchema, idParamSchema, subjectStudentParamSchema,
   subjectAssistantParamSchema, availableStudentsQuerySchema, enrolledStudentsQuerySchema,
 } from "../../schemas/subjectSchemas";
 import {
   subjectListSchema, subjectSchema, subjectStudentEnrollmentListSchema,
   availableStudentsPageSchema, enrolledStudentsPageSchema, subjectAssistantDtoListSchema, subjectMessageSchema,
-  subjectStorageUsageSchema, subjectFromTemplateResultSchema,
+  subjectStorageUsageSchema, subjectFromTemplateResultSchema, subjectEnrollCodeSchema,
 } from "./subjectResponses";
 
 export const subjectGetAllContract = defineContract({
@@ -150,6 +150,44 @@ export const subjectSelfUnenrollContract = defineContract({
   responses: {
     200: { json: subjectMessageSchema },
     400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const subjectEnrollByCodeContract = defineContract({
+  operationId: "subjectEnrollByCode",
+  tags: ["subjects"],
+  method: "post",
+  path: "/enroll-by-code",
+  security: { type: "bearer", roles: ["student"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { body: enrollByCodeSchema, contentType: "application/json" },
+  responses: {
+    200: { json: subjectMessageSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    409: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const subjectRegenerateEnrollCodeContract = defineContract({
+  operationId: "subjectRegenerateEnrollCode",
+  tags: ["subjects"],
+  method: "post",
+  path: "/:id/enroll-code",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { params: idParamSchema },
+  responses: {
+    200: { json: subjectEnrollCodeSchema },
     401: { json: errorEnvelopeSchema },
     403: { json: errorEnvelopeSchema },
     404: { json: errorEnvelopeSchema },
@@ -453,6 +491,8 @@ export const subjectContractManifest = defineContractRouter({
     subjectGetBrowsableContract,
     subjectSelfEnrollContract,
     subjectSelfUnenrollContract,
+    subjectEnrollByCodeContract,
+    subjectRegenerateEnrollCodeContract,
     subjectCreateContract,
     subjectCreateFromTemplateContract,
     subjectReorderContract,

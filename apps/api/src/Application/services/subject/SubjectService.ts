@@ -46,4 +46,6 @@ export class SubjectService implements ISubjectService {
   unenrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> { return this.enrollmentSvc.unenrollStudent(assistantId, subjectId, studentId); }
   selfEnrollStudent(studentId: number, subjectId: number): Promise<Result<void>> { return this.enrollmentSvc.selfEnrollStudent(studentId, subjectId); }
   selfUnenrollStudent(studentId: number, subjectId: number): Promise<Result<void>> { return this.enrollmentSvc.selfUnenrollStudent(studentId, subjectId); }
+  enrollByCode(studentId: number, code: string): Promise<Result<Subject>> { return this.enrollmentSvc.enrollByCode(studentId, code); }
+  regenerateEnrollCode(assistantId: number, subjectId: number): Promise<Result<string>> { return this.enrollmentSvc.regenerateEnrollCode(assistantId, subjectId); }
 }

@@ -25,7 +25,7 @@ export const DashboardBento = React.memo(function DashboardBento({
   const barColor = pct >= 80 ? "bg-primary-300" : pct >= 50 ? "bg-signal-400" : "bg-warn";
 
   return (
-    <div className="rounded-lg grid grid-cols-1 border border-border-hi bg-ink-200 shadow-[0_1px_0_rgba(0,0,0,0.03)] sm:grid-cols-3">
+    <div className="rounded-lg grid grid-cols-1 border border-border-hi bg-ink-200 shadow-sm sm:grid-cols-3">
       {/* Subject */}
       <div className="flex flex-col gap-1 border-b border-border bg-ink-300/45 p-4 sm:border-b-0 sm:border-r">
         <span className="text-[11px] font-semibold text-txt-3">{t("student.sections.subject")}</span>

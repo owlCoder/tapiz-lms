@@ -120,6 +120,9 @@ export const subjectService = {
   getBrowsable: () => apiClient.get<Subject[]>("/subjects/browsable"),
   selfEnroll: (subjectId: number) => apiClient.post(`/subjects/${subjectId}/self-enroll`, {}),
   selfUnenroll: (subjectId: number) => apiClient.delete(`/subjects/${subjectId}/self-enroll`),
+  enrollByCode: (code: string) => apiClient.post<{ message: string }>("/subjects/enroll-by-code", { code }),
+  regenerateEnrollCode: (subjectId: number) =>
+    apiClient.post<{ enrollCode: string }>(`/subjects/${subjectId}/enroll-code`, {}).then((r) => r.data),
 
   getStorageUsage: (subjectId: number) =>
     apiClient.get<SubjectStorageUsage>(`/subjects/${subjectId}/storage-usage`).then((r) => r.data),

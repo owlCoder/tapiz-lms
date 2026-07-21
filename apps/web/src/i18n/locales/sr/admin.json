@@ -465,6 +465,8 @@
       "info": "Pregled i upravljanje asistentima — kreiranje naloga, izmena podataka i kontrola pristupa.",
       "toggleOpen": "Novi asistent",
       "toggleClose": "Zatvori",
+      "viewSubjects": "Predmeti",
+      "noSubjects": "Ovaj asistent nije dodeljen nijednom predmetu.",
       "columns": {
         "name": "Ime i prezime",
         "email": "E-mail",
@@ -627,7 +629,12 @@
       "colQuizzes": "Kvizovi",
       "colPosts": "Objave",
       "atRiskStudentsTitle": "Rizični studenti",
-      "absencesSuffix": "izostanaka"
+      "absencesSuffix": "izostanaka",
+      "workloadTitle": "Opterećenje asistenata (poslednjih 30 dana)",
+      "colAssistant": "Asistent",
+      "colSubjects": "Predmeti",
+      "colSessions": "Termini",
+      "colStudents": "Studenti"
     },
     "healthScore": {
       "loading": "Izračunavanje ocene stanja...",
@@ -753,6 +760,7 @@
       "name": "Naziv",
       "prefix": "Prefiks",
       "scopes": "Ovlašćenja",
+      "requests": "Zahtevi",
       "lastUsed": "Poslednje korišćen",
       "status": "Status",
       "actions": "Akcije"

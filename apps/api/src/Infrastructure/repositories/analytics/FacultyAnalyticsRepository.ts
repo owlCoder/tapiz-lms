@@ -4,6 +4,7 @@ import { subjects, quizzes, posts, sessions, assistants, students } from "../../
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import type {
+  AssistantWorkloadKpi,
   FacultyHealthScore,
   FacultyKpiSummary,
   HealthScoreBand,
@@ -303,6 +304,56 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
       });
     } catch {
       return Err("Greška pri učitavanju ocene stanja fakulteta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  /**
+   * Per-assistant workload for a faculty manager's staff-directory view: how many subjects each
+   * active assistant covers (as owner via `subjects.assistant_id` OR as co-assistant via
+   * `subject_assistants`, deduplicated), how many sessions were created across those subjects
+   * since `sinceDate`, and how many distinct students are enrolled across them.
+   */
+  async getAssistantWorkload(facultyId: number, sinceDate: Date): Promise<Result<AssistantWorkloadKpi[]>> {
+    try {
+      const rows = await this.db.execute(sql`
+        WITH assistant_subjects AS (
+          SELECT sub.assistant_id AS assistant_id, sub.id AS subject_id
+          FROM subjects sub
+          JOIN assistants a ON a.id = sub.assistant_id
+          WHERE a."facultyId" = ${facultyId} AND a."isActive" = TRUE
+          UNION
+          SELECT sa.assistant_id, sa.subject_id
+          FROM subject_assistants sa
+          JOIN assistants a ON a.id = sa.assistant_id
+          WHERE a."facultyId" = ${facultyId} AND a."isActive" = TRUE
+        )
+        SELECT
+          a.id AS assistant_id,
+          a."firstName" AS first_name,
+          a."lastName" AS last_name,
+          COUNT(DISTINCT asub.subject_id)::int AS subject_count,
+          COUNT(DISTINCT s.id) FILTER (WHERE s."createdAt" >= ${sinceDate})::int AS session_count,
+          COUNT(DISTINCT ss.student_id)::int AS student_count
+        FROM assistants a
+        LEFT JOIN assistant_subjects asub ON asub.assistant_id = a.id
+        LEFT JOIN sessions s ON s.subject_id = asub.subject_id
+        LEFT JOIN student_subjects ss ON ss.subject_id = asub.subject_id
+        WHERE a."facultyId" = ${facultyId} AND a."isActive" = TRUE
+        GROUP BY a.id, a."firstName", a."lastName"
+        ORDER BY subject_count DESC, a."lastName" ASC
+      `);
+
+      const workload: AssistantWorkloadKpi[] = (rows.rows as Array<Record<string, unknown>>).map((row) => ({
+        assistantId: toNumberSafe(row.assistant_id),
+        firstName: String(row.first_name ?? ""),
+        lastName: String(row.last_name ?? ""),
+        subjectCount: toNumberSafe(row.subject_count),
+        sessionCount: toNumberSafe(row.session_count),
+        studentCount: toNumberSafe(row.student_count),
+      }));
+      return Ok(workload);
+    } catch {
+      return Err("Greška pri učitavanju opterećenja asistenata", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

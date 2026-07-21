@@ -16,4 +16,6 @@ export interface ISubjectEnrollmentService {
   unenrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>>;
   selfEnrollStudent(studentId: number, subjectId: number): Promise<Result<void>>;
   selfUnenrollStudent(studentId: number, subjectId: number): Promise<Result<void>>;
+  enrollByCode(studentId: number, code: string): Promise<Result<Subject>>;
+  regenerateEnrollCode(assistantId: number, subjectId: number): Promise<Result<string>>;
 }

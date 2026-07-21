@@ -16,4 +16,5 @@ export class ApiKey {
   createdAt!: Date;
   lastUsedAt!: Date | null;
   revokedAt!: Date | null;
+  requestCount!: number;
 }

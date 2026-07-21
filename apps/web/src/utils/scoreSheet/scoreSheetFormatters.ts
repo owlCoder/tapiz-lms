@@ -25,6 +25,7 @@ export async function exportScoreSheetPdf(
   PDF_API: string,
   exportColumns?: string[],
   title?: string,
+  printFriendly?: boolean,
 ): Promise<void> {
   const visCols = sheet.columns.filter(c => !c.isHidden);
 
@@ -36,6 +37,7 @@ export async function exportScoreSheetPdf(
       ...(title && title.trim() ? { title: title.trim() } : {}),
       academicYear: sheet.academicYear,
       ...(exportColumns && exportColumns.length > 0 ? { exportColumns } : {}),
+      ...(printFriendly ? { printFriendly: true } : {}),
 
       columns: visCols.map(c => ({
         id: c.id,

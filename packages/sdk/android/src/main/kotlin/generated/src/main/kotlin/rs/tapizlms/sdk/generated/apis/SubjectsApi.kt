@@ -9,12 +9,14 @@ import kotlinx.serialization.Serializable
 
 import rs.tapizlms.sdk.generated.models.AuthRegister400Response
 import rs.tapizlms.sdk.generated.models.NotificationMarkAllRead200Response
+import rs.tapizlms.sdk.generated.models.SubjectEnrollByCodeRequest
 import rs.tapizlms.sdk.generated.models.SubjectEnrollStudentRequest
 import rs.tapizlms.sdk.generated.models.SubjectEnrollStudentsBulk200Response
 import rs.tapizlms.sdk.generated.models.SubjectEnrollStudentsBulkRequest
 import rs.tapizlms.sdk.generated.models.SubjectGetAvailableStudents200Response
 import rs.tapizlms.sdk.generated.models.SubjectGetMy200ResponseInner
 import rs.tapizlms.sdk.generated.models.SubjectGetStudents200ResponseInner
+import rs.tapizlms.sdk.generated.models.SubjectRegenerateEnrollCode200Response
 import rs.tapizlms.sdk.generated.models.SubjectUpdateRequest
 
 interface SubjectsApi {
@@ -54,6 +56,25 @@ interface SubjectsApi {
      */
     @DELETE("subjects/{id}")
     suspend fun subjectDeactivate(@Path("id") id: kotlin.Int): Response<NotificationMarkAllRead200Response>
+
+    /**
+     * POST subjects/enroll-by-code
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *  - 404: Error
+     *  - 409: Error
+     *  - 500: Error
+     *
+     * @param subjectEnrollByCodeRequest 
+     * @return [NotificationMarkAllRead200Response]
+     */
+    @POST("subjects/enroll-by-code")
+    suspend fun subjectEnrollByCode(@Body subjectEnrollByCodeRequest: SubjectEnrollByCodeRequest): Response<NotificationMarkAllRead200Response>
 
     /**
      * POST subjects/{id}/enroll
@@ -192,6 +213,23 @@ interface SubjectsApi {
      */
     @GET("subjects/{id}/students")
     suspend fun subjectGetStudents(@Path("id") id: kotlin.Int): Response<kotlin.collections.List<SubjectGetStudents200ResponseInner>>
+
+    /**
+     * POST subjects/{id}/enroll-code
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 401: Error
+     *  - 403: Error
+     *  - 404: Error
+     *  - 500: Error
+     *
+     * @param id 
+     * @return [SubjectRegenerateEnrollCode200Response]
+     */
+    @POST("subjects/{id}/enroll-code")
+    suspend fun subjectRegenerateEnrollCode(@Path("id") id: kotlin.Int): Response<SubjectRegenerateEnrollCode200Response>
 
     /**
      * POST subjects/{id}/self-enroll

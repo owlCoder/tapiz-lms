@@ -15,14 +15,14 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { KnowledgeBankDrawRandom200ResponseInnerTagsInner } from './knowledge-bank-draw-random200-response-inner-tags-inner';
+import type { KnowledgeBankDetail200ResponseQuestionsInnerTagsInner } from './knowledge-bank-detail200-response-questions-inner-tags-inner';
 
 export interface KnowledgeBankDrawRandom200ResponseInner {
     'id': number;
     'text': string;
     'type': KnowledgeBankDrawRandom200ResponseInnerTypeEnum;
     'points': number;
-    'tags'?: Array<KnowledgeBankDrawRandom200ResponseInnerTagsInner>;
+    'tags'?: Array<KnowledgeBankDetail200ResponseQuestionsInnerTagsInner>;
 }
 
 export const KnowledgeBankDrawRandom200ResponseInnerTypeEnum = {

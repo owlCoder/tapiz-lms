@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **minAttendancePct** | **number** |  | [default to undefined]
 **isActive** | **boolean** |  | [default to undefined]
 **allowSelfEnrollment** | **boolean** |  | [default to undefined]
+**enrollCode** | **string** |  | [optional] [default to undefined]
 **smer** | **string** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **assistant** | [**SubjectGetAll200ResponseInnerAssistant**](SubjectGetAll200ResponseInnerAssistant.md) |  | [optional] [default to undefined]
@@ -35,6 +36,7 @@ const instance: SubjectGetAll200ResponseInner = {
     minAttendancePct,
     isActive,
     allowSelfEnrollment,
+    enrollCode,
     smer,
     createdAt,
     assistant,

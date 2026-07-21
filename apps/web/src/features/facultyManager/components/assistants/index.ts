@@ -4,3 +4,4 @@ export type { FMDeptOption, FMChairOption, FMAssistantEditForm } from "./fmAssis
 export { FMAssistantSkeletonRows } from "./FMAssistantSkeletonRows";
 export { FMAssistantTableRow } from "./FMAssistantTableRow";
 export type { FMAssistantRow } from "./FMAssistantTableRow";
+export { FMAssistantSubjectsModal } from "./FMAssistantSubjectsModal";

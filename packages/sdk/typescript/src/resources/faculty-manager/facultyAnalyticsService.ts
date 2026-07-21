@@ -46,10 +46,22 @@ export interface FacultyHealthScore {
 
 export type FmGetHealthScoreBand = FmGetHealthScore200ResponseBandEnum;
 
+export interface AssistantWorkloadKpi {
+  assistantId:  number;
+  firstName:    string;
+  lastName:     string;
+  subjectCount: number;
+  sessionCount: number;
+  studentCount: number;
+}
+
 export const facultyAnalyticsService = {
   getKpi: (days = 30) =>
     apiClient.get<FacultyKpiSummary>("/faculty-manager/analytics/kpi", { params: { days } }),
 
   getHealthScore: () =>
     facultyManagerApi.fmGetHealthScore().then((r) => r.data as unknown as FacultyHealthScore),
+
+  getAssistantWorkload: () =>
+    apiClient.get<AssistantWorkloadKpi[]>("/faculty-manager/analytics/assistant-workload"),
 };

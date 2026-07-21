@@ -25,10 +25,13 @@
   },
   "confirm": {
     "archiveTitle": "Archivage du cours",
-    "archiveDesc": "Le cours {{name}} deviendra inactif et sera retiré de la liste des cours jusqu'à sa réactivation.",
+    "archiveDescBefore": "Le cours",
+    "archiveDescAfter": "deviendra inactif et sera retiré de la liste des cours jusqu'à sa réactivation.",
     "activateTitle": "Activation du cours",
-    "activateDesc": "Le cours {{name}} sera réactivé et visible par les participants du cours.",
-    "activating": "Activation"
+    "activateDescBefore": "Le cours",
+    "activateDescAfter": "sera réactivé et visible par les participants du cours.",
+    "activating": "Activation",
+    "archiving": "Archivage"
   },
   "tabs": {
     "active": "Actives",
@@ -330,7 +333,20 @@
     "emptyAvailable": "Aucune matière disponible pour l'inscription",
     "emptyEnrolled": "Vous n'êtes inscrit à aucune matière",
     "unenroll": "Se désinscrire",
-    "enroll": "S'inscrire"
+    "enroll": "S'inscrire",
+    "codeTitle": "Rejoindre avec un code",
+    "codePlaceholder": "Entrez le code d'inscription",
+    "codeSubmit": "Rejoindre",
+    "codeError": "Code d'inscription invalide ou inconnu"
+  },
+  "enrollCode": {
+    "title": "Code d'invitation étudiant",
+    "description": "Partagez ce code pour que les étudiants puissent rejoindre sans attendre d'approbation",
+    "none": "Aucun code généré pour l'instant",
+    "copy": "Copier",
+    "copied": "Copié",
+    "generate": "Générer un code",
+    "regenerate": "Régénérer"
   },
   "detailPanel": {
     "tabStudents": "Étudiants",

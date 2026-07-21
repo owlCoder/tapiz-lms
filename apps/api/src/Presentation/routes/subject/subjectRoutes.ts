@@ -15,6 +15,8 @@ import {
   subjectGetBrowsableContract,
   subjectSelfEnrollContract,
   subjectSelfUnenrollContract,
+  subjectEnrollByCodeContract,
+  subjectRegenerateEnrollCodeContract,
   subjectCreateContract,
   subjectCreateFromTemplateContract,
   subjectReorderContract,
@@ -30,6 +32,11 @@ import {
   subjectRemoveAssistantContract,
   subjectGetStorageUsageContract,
 } from "../../contracts/subject/subjectContracts";
+import type { Subject } from "../../../Domain/models/Subject";
+
+function stripEnrollCode<T extends Subject>(subjects: T[]): T[] {
+  return subjects.map(({ enrollCode: _enrollCode, ...rest }) => rest as T);
+}
 
 export function createSubjectRouter(subjectService: ISubjectService, subjectTemplateService: ISubjectTemplateService): Hono {
   const r = new Hono();
@@ -67,13 +74,13 @@ export function createSubjectRouter(subjectService: ISubjectService, subjectTemp
     subjectGetEnrolled: async (c) => {
       const result = await svc.getStudentSubjects(c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return respond(c, subjectGetEnrolledContract, 200, result.value);
+      return respond(c, subjectGetEnrolledContract, 200, stripEnrollCode(result.value));
     },
 
     subjectGetBrowsable: async (c) => {
       const result = await svc.getBrowsableSubjects(c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return respond(c, subjectGetBrowsableContract, 200, result.value);
+      return respond(c, subjectGetBrowsableContract, 200, stripEnrollCode(result.value));
     },
 
     subjectSelfEnroll: async (c, { params }) => {
@@ -86,6 +93,18 @@ export function createSubjectRouter(subjectService: ISubjectService, subjectTemp
       const result = await svc.selfUnenrollStudent(c.get("user").sub, params.id);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, subjectSelfUnenrollContract, 200, { message: "Uspešno ste se odjavili sa predmeta" });
+    },
+
+    subjectEnrollByCode: async (c, { body }) => {
+      const result = await svc.enrollByCode(c.get("user").sub, body.code);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectEnrollByCodeContract, 200, { message: `Uspešno ste se upisali na predmet ${result.value.name}` });
+    },
+
+    subjectRegenerateEnrollCode: async (c, { params }) => {
+      const result = await svc.regenerateEnrollCode(c.get("user").sub, params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectRegenerateEnrollCodeContract, 200, { enrollCode: result.value });
     },
 
     subjectCreate: async (c, { body }) => {

@@ -9,7 +9,7 @@ interface ExportColumnsDialogProps {
   columns: Column[];
   defaultTitle: string;
   loading: boolean;
-  onConfirm: (selectedIds: string[], title: string) => void;
+  onConfirm: (selectedIds: string[], title: string, printFriendly: boolean) => void;
   onCancel: () => void;
 }
 
@@ -21,11 +21,12 @@ export function ExportColumnsDialog({ isOpen, columns, defaultTitle, loading, on
 
   const [title, setTitle] = useState(defaultTitle);
   const [selected, setSelected] = useState<Set<string>>(new Set(allIds));
+  const [printFriendly, setPrintFriendly] = useState(false);
   // Reset selection + title when the panel opens (stays mounted for the close animation).
   const [prevOpen, setPrevOpen] = useState(isOpen);
   if (isOpen !== prevOpen) {
     setPrevOpen(isOpen);
-    if (isOpen) { setTitle(defaultTitle); setSelected(new Set(allIds)); }
+    if (isOpen) { setTitle(defaultTitle); setSelected(new Set(allIds)); setPrintFriendly(false); }
   }
 
   const toggle = (id: string) =>
@@ -53,7 +54,7 @@ export function ExportColumnsDialog({ isOpen, columns, defaultTitle, loading, on
             icon={<Download size={13} />}
             loading={loading}
             disabled={selected.size === 0}
-            onClick={() => onConfirm([...selected], title)}
+            onClick={() => onConfirm([...selected], title, printFriendly)}
           >
             {t("exportDialog.confirm")}
           </Button>
@@ -77,6 +78,17 @@ export function ExportColumnsDialog({ isOpen, columns, defaultTitle, loading, on
             maxLength={200}
             className="px-3 py-1.5 text-xs rounded border border-border bg-ink-100 text-txt-1 focus:outline-none focus:ring-2 focus:ring-primary-300"
           />
+        </label>
+
+        {/* Print-friendly toggle — plain black-and-white layout with a signature line, for physical archive/signing */}
+        <label className="flex items-center gap-2 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={printFriendly}
+            onChange={(e) => setPrintFriendly(e.target.checked)}
+            className="accent-primary-400"
+          />
+          <span className="text-xs font-semibold text-txt-2">{t("exportDialog.printFriendly")}</span>
         </label>
 
         {/* Select all toggle */}

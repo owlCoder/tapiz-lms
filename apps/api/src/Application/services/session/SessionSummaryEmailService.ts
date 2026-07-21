@@ -31,6 +31,7 @@ export class SessionSummaryEmailService {
       ]);
 
       if (!assistantResult.ok || !enrolledResult.ok) return;
+      if (!assistantResult.value.sessionSummaryEmailEnabled) return;
 
       const totalEnrolled = enrolledResult.value.length;
       await this.emailService.sendSessionSummary(assistantResult.value.email, {

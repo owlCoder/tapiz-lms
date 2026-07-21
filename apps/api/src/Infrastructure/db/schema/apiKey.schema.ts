@@ -1,5 +1,5 @@
 import {
-  pgTable, serial, varchar, integer, text, timestamp, index,
+  pgTable, serial, varchar, integer, text, timestamp, index, bigint,
 } from "drizzle-orm/pg-core";
 import { universities, faculties } from "./institution.schema";
 
@@ -25,6 +25,10 @@ export const apiKeys = pgTable("api_keys", {
   createdAt:     timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   lastUsedAt:    timestamp("lastUsedAt", { withTimezone: true }),
   revokedAt:     timestamp("revokedAt", { withTimezone: true }),
+  // Lifetime count of successful `verify()` calls — purely observational usage metric for the
+  // FM/admin dashboard. Never used to throttle/limit requests (apps/api/CLAUDE.md forbids rate
+  // limiting entirely — shared university WiFi IPs make it meaningless and harmful).
+  requestCount:  bigint("requestCount", { mode: "number" }).notNull().default(0),
 }, (t) => [
   index("idx_api_keys_university").on(t.universityId),
   index("idx_api_keys_faculty").on(t.facultyId),

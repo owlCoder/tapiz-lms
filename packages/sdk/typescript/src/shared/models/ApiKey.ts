@@ -11,6 +11,7 @@ export interface ApiKey {
   createdAt: string;
   lastUsedAt: string | null;
   revokedAt: string | null;
+  requestCount: number;
 }
 
 export interface CreatedApiKey {

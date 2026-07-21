@@ -171,3 +171,13 @@ export const facultyHealthScoreSchema = z.object({
   activity: healthSubScoreSchema,
   licenseUtilization: healthSubScoreSchema,
 });
+
+/** Mirrors `Domain/dto/analytics/FacultyAnalyticsDto.ts`'s `AssistantWorkloadKpi`. */
+export const assistantWorkloadKpiSchema = z.object({
+  assistantId: z.int(),
+  firstName: z.string(),
+  lastName: z.string(),
+  subjectCount: z.int(),
+  sessionCount: z.int(),
+  studentCount: z.int(),
+});

@@ -31,6 +31,7 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/subjects", routers.subject);
   app.route("/notifications", routers.notification);
   app.route("/reports", routers.report);
+  app.route("/reports", routers.weeklyDigestCron);
   app.route("/assistants", routers.assistant);
   app.route("/score-sheets", routers.scoreSheet);
   app.route("/forms", routers.form);

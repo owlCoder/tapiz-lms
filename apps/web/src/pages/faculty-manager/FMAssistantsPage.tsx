@@ -13,6 +13,7 @@ import { AdminSearchInput, Field, adminInputClass as iS } from "../../features/a
 import { InfoBanner } from "../../features/admin";
 import { FMAssistantTableRow, type FMAssistantRow } from "../../features/facultyManager";
 import { FMAssistantSkeletonRows } from "../../features/facultyManager";
+import { FMAssistantSubjectsModal } from "../../features/facultyManager";
 import {
   EMPTY_FM_ASSISTANT_CREATE,
   EMPTY_FM_ASSISTANT_EDIT,
@@ -31,6 +32,7 @@ export default function FMAssistantsPage() {
   const [createForm, setCreateForm] = useState(EMPTY_FM_ASSISTANT_CREATE);
   const [editForm, setEditForm] = useState<FMAssistantEditForm>(EMPTY_FM_ASSISTANT_EDIT);
   const [confirmToggle, setConfirmToggle] = useState<FMAssistantRow | null>(null);
+  const [subjectsAssistant, setSubjectsAssistant] = useState<FMAssistantRow | null>(null);
 
   const closePanel = () => setPanel(null);
   const [search, setSearch] = useState("");
@@ -158,6 +160,7 @@ export default function FMAssistantsPage() {
                     key={a.id} a={a}
                     onEdit={openEdit}
                     onToggleActive={setConfirmToggle}
+                    onViewSubjects={setSubjectsAssistant}
                   />
                 ))}
               </tbody>
@@ -263,6 +266,8 @@ export default function FMAssistantsPage() {
           </div>
         ) : null}
       </SidePanel>
+
+      <FMAssistantSubjectsModal assistant={subjectsAssistant} onClose={() => setSubjectsAssistant(null)} />
 
       {confirmToggle && (
         <ConfirmDialog

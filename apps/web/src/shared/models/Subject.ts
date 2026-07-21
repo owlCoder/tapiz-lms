@@ -10,6 +10,7 @@ export interface Subject {
   minAttendancePct: number | null;
   isActive: boolean;
   allowSelfEnrollment: boolean;
+  enrollCode?: string | null;
   smer: string;
   createdAt: string;
 }

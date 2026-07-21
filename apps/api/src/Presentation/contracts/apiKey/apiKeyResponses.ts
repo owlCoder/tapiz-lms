@@ -15,6 +15,7 @@ export const apiKeySchema = z.object({
   createdAt: z.string(),
   lastUsedAt: z.string().nullable(),
   revokedAt: z.string().nullable(),
+  requestCount: z.number().int(),
 });
 
 export const apiKeyListSchema = z.array(apiKeySchema);

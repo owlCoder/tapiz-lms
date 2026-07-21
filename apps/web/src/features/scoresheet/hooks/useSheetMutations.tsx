@@ -202,11 +202,11 @@ export function useSheetMutations({
     setShowExportDialog(true);
   }, [sheet, setShowExportDialog]);
 
-  const handlePdfExportConfirm = useCallback(async (exportColumns: string[], title?: string) => {
+  const handlePdfExportConfirm = useCallback(async (exportColumns: string[], title?: string, printFriendly?: boolean) => {
     if (!sheet) return;
     setExportingPdf(true);
     try {
-      await exportScoreSheetPdf({ ...sheet, rows: sheet.rows }, PDF_API, exportColumns, title);
+      await exportScoreSheetPdf({ ...sheet, rows: sheet.rows }, PDF_API, exportColumns, title, printFriendly);
       showToast(t("toasts.pdfCreated"), true);
     } catch { showToast(t("toasts.pdfError"), false); }
     finally {

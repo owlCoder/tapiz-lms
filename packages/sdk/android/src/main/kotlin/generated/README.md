@@ -202,6 +202,7 @@ All URIs are relative to */api*
 | *StudentsApi* | [**studentList**](docs/StudentsApi.md#studentlist) | **GET** students |  |
 | *SubjectsApi* | [**subjectActivate**](docs/SubjectsApi.md#subjectactivate) | **PATCH** subjects/{id}/activate |  |
 | *SubjectsApi* | [**subjectDeactivate**](docs/SubjectsApi.md#subjectdeactivate) | **DELETE** subjects/{id} |  |
+| *SubjectsApi* | [**subjectEnrollByCode**](docs/SubjectsApi.md#subjectenrollbycode) | **POST** subjects/enroll-by-code |  |
 | *SubjectsApi* | [**subjectEnrollStudent**](docs/SubjectsApi.md#subjectenrollstudent) | **POST** subjects/{id}/enroll |  |
 | *SubjectsApi* | [**subjectEnrollStudentsBulk**](docs/SubjectsApi.md#subjectenrollstudentsbulk) | **POST** subjects/{id}/enroll-bulk |  |
 | *SubjectsApi* | [**subjectGetAvailableStudents**](docs/SubjectsApi.md#subjectgetavailablestudents) | **GET** subjects/{subjectId}/available-students |  |
@@ -210,6 +211,7 @@ All URIs are relative to */api*
 | *SubjectsApi* | [**subjectGetMy**](docs/SubjectsApi.md#subjectgetmy) | **GET** subjects/my |  |
 | *SubjectsApi* | [**subjectGetMyInactive**](docs/SubjectsApi.md#subjectgetmyinactive) | **GET** subjects/my/inactive |  |
 | *SubjectsApi* | [**subjectGetStudents**](docs/SubjectsApi.md#subjectgetstudents) | **GET** subjects/{id}/students |  |
+| *SubjectsApi* | [**subjectRegenerateEnrollCode**](docs/SubjectsApi.md#subjectregenerateenrollcode) | **POST** subjects/{id}/enroll-code |  |
 | *SubjectsApi* | [**subjectSelfEnroll**](docs/SubjectsApi.md#subjectselfenroll) | **POST** subjects/{id}/self-enroll |  |
 | *SubjectsApi* | [**subjectUnenrollStudent**](docs/SubjectsApi.md#subjectunenrollstudent) | **DELETE** subjects/{id}/enroll/{studentId} |  |
 | *SubjectsApi* | [**subjectUpdate**](docs/SubjectsApi.md#subjectupdate) | **PATCH** subjects/{id} |  |
@@ -392,6 +394,7 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.SessionStudent200ResponseInnerAssistant](docs/SessionStudent200ResponseInnerAssistant.md)
  - [rs.tapizlms.sdk.generated.models.StudentList200Response](docs/StudentList200Response.md)
  - [rs.tapizlms.sdk.generated.models.StudentList200ResponseDataInner](docs/StudentList200ResponseDataInner.md)
+ - [rs.tapizlms.sdk.generated.models.SubjectEnrollByCodeRequest](docs/SubjectEnrollByCodeRequest.md)
  - [rs.tapizlms.sdk.generated.models.SubjectEnrollStudentRequest](docs/SubjectEnrollStudentRequest.md)
  - [rs.tapizlms.sdk.generated.models.SubjectEnrollStudentRequestStudentId](docs/SubjectEnrollStudentRequestStudentId.md)
  - [rs.tapizlms.sdk.generated.models.SubjectEnrollStudentsBulk200Response](docs/SubjectEnrollStudentsBulk200Response.md)
@@ -402,6 +405,7 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.SubjectGetMy200ResponseInnerAssistant](docs/SubjectGetMy200ResponseInnerAssistant.md)
  - [rs.tapizlms.sdk.generated.models.SubjectGetStudents200ResponseInner](docs/SubjectGetStudents200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.SubjectGetStudents200ResponseInnerStudent](docs/SubjectGetStudents200ResponseInnerStudent.md)
+ - [rs.tapizlms.sdk.generated.models.SubjectRegenerateEnrollCode200Response](docs/SubjectRegenerateEnrollCode200Response.md)
  - [rs.tapizlms.sdk.generated.models.SubjectUpdateRequest](docs/SubjectUpdateRequest.md)
  - [rs.tapizlms.sdk.generated.models.TodoCreateRequest](docs/TodoCreateRequest.md)
  - [rs.tapizlms.sdk.generated.models.TodoList200ResponseInner](docs/TodoList200ResponseInner.md)

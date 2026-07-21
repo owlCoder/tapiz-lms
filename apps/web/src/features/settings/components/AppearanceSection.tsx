@@ -1,6 +1,6 @@
 // Settings section for appearance: light/dark theme mode and predefined skins.
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Check, Moon, Sun, TAPIZ_SKINS } from "@tapizlabs/ui";
+import { Check, Moon, Sun, Monitor, TAPIZ_SKINS } from "@tapizlabs/ui";
 import type { TapizSkin } from "@tapizlabs/ui";
 import { useTheme } from "../../../shared/hooks/useTheme";
 import type { Theme } from "../../../contexts/ThemeContext.types";
@@ -84,7 +84,7 @@ function SkinTile({
 
 export function AppearanceSection() {
   const { t } = useNamespace("settings");
-  const { theme, setTheme, skin, setSkin } = useTheme();
+  const { theme, themeMode, setThemeMode, skin, setSkin } = useTheme();
 
   return (
     <div className="space-y-5">
@@ -95,18 +95,24 @@ export function AppearanceSection() {
         <p className="mb-3 text-[13px] leading-snug text-txt-3">
           {t("appearance.themeDesc")}
         </p>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-3 gap-3">
           <ThemeModeTile
             label={t("appearance.light")}
             icon={<Sun size={20} />}
-            selected={theme === "light"}
-            onSelect={() => setTheme("light")}
+            selected={themeMode === "light"}
+            onSelect={() => setThemeMode("light")}
           />
           <ThemeModeTile
             label={t("appearance.dark")}
             icon={<Moon size={20} />}
-            selected={theme === "dark"}
-            onSelect={() => setTheme("dark")}
+            selected={themeMode === "dark"}
+            onSelect={() => setThemeMode("dark")}
+          />
+          <ThemeModeTile
+            label={t("appearance.auto")}
+            icon={<Monitor size={20} />}
+            selected={themeMode === "auto"}
+            onSelect={() => setThemeMode("auto")}
           />
         </div>
       </SettingsCard>

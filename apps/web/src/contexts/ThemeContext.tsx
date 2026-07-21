@@ -1,7 +1,15 @@
-import { useState, useLayoutEffect, ReactNode, useCallback } from "react";
+import { useState, useLayoutEffect, ReactNode, useCallback, useEffect } from "react";
 import { flushSync } from "react-dom";
 import { ThemeContext } from "../shared/hooks/useTheme";
-import { themeSchema, skinSchema, type Skin, type Theme } from "./ThemeContext.types";
+import { themeModeSchema, skinSchema, type Skin, type Theme, type ThemeMode } from "./ThemeContext.types";
+
+function systemPrefersDark(): boolean {
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function resolveTheme(mode: ThemeMode): Theme {
+  return mode === "auto" ? (systemPrefersDark() ? "dark" : "light") : mode;
+}
 
 // Apply class synchronously — before any paint — to avoid flash
 function applyThemeClass(t: Theme) {
@@ -11,9 +19,10 @@ function applyThemeClass(t: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    return themeSchema.catch("light").parse(localStorage.getItem("ev-theme"));
+  const [themeMode, setThemeModeState] = useState<ThemeMode>(() => {
+    return themeModeSchema.catch("light").parse(localStorage.getItem("ev-theme"));
   });
+  const [theme, setThemeState] = useState<Theme>(() => resolveTheme(themeMode));
 
   // Skin choice is only *stored* here; the `data-skin` attribute is applied by
   // useApplySkin (app shell UILayout + auth pages), so landing/public pages
@@ -40,31 +49,45 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     applyThemeClass(theme);
   }, [theme]);
 
-  const setTheme = useCallback((t: Theme) => {
+  // Disable the design-system's per-element transitions (background-color 180ms,
+  // color 120ms on `html *`) for the duration of the switch, so the theme flips
+  // in one frame instead of a "half dark, half light" per-element lag. The switch
+  // is applied synchronously — no view-transition crossfade, which snapshots the
+  // whole DOM and visibly stutters on heavy pages.
+  const applyResolvedTheme = useCallback((t: Theme) => {
     const root = document.documentElement;
     if ((t === "dark") === root.classList.contains("dark")) return;
 
-    // Disable the design-system's per-element transitions (background-color 180ms,
-    // color 120ms on `html *`) for the duration of the switch, so the theme flips
-    // in one frame instead of a "half dark, half light" per-element lag. The switch
-    // is applied synchronously — no view-transition crossfade, which snapshots the
-    // whole DOM and visibly stutters on heavy pages.
     root.classList.add("theme-switching");
-
     flushSync(() => {
       applyThemeClass(t);
-      localStorage.setItem("ev-theme", t);
       setThemeState(t);
     });
-
-    // Re-enable transitions after the swapped colors have painted.
     requestAnimationFrame(() => {
       requestAnimationFrame(() => root.classList.remove("theme-switching"));
     });
   }, []);
 
+  const setThemeMode = useCallback((mode: ThemeMode) => {
+    localStorage.setItem("ev-theme", mode);
+    setThemeModeState(mode);
+    applyResolvedTheme(resolveTheme(mode));
+  }, [applyResolvedTheme]);
+
+  // Explicit light/dark choice (toggle buttons) — also drops out of "auto" mode.
+  const setTheme = useCallback((t: Theme) => setThemeMode(t), [setThemeMode]);
+
+  // While in "auto" mode, follow the OS/browser preference live.
+  useEffect(() => {
+    if (themeMode !== "auto") return;
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => applyResolvedTheme(resolveTheme("auto"));
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, [themeMode, applyResolvedTheme]);
+
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, skin, setSkin }}>
+    <ThemeContext.Provider value={{ theme, themeMode, setTheme, setThemeMode, skin, setSkin }}>
       {children}
     </ThemeContext.Provider>
   );

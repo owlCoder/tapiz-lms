@@ -9,6 +9,7 @@ All URIs are relative to */api*
 |[**subjectCreate**](#subjectcreate) | **POST** /subjects | |
 |[**subjectCreateFromTemplate**](#subjectcreatefromtemplate) | **POST** /subjects/from-template | |
 |[**subjectDeactivate**](#subjectdeactivate) | **DELETE** /subjects/{id} | |
+|[**subjectEnrollByCode**](#subjectenrollbycode) | **POST** /subjects/enroll-by-code | |
 |[**subjectEnrollStudent**](#subjectenrollstudent) | **POST** /subjects/{id}/enroll | |
 |[**subjectEnrollStudentsBulk**](#subjectenrollstudentsbulk) | **POST** /subjects/{id}/enroll-bulk | |
 |[**subjectGetAll**](#subjectgetall) | **GET** /subjects | |
@@ -21,6 +22,7 @@ All URIs are relative to */api*
 |[**subjectGetStorageUsage**](#subjectgetstorageusage) | **GET** /subjects/{id}/storage-usage | |
 |[**subjectGetStudents**](#subjectgetstudents) | **GET** /subjects/{id}/students | |
 |[**subjectGetStudentsPaged**](#subjectgetstudentspaged) | **GET** /subjects/{id}/students/paged | |
+|[**subjectRegenerateEnrollCode**](#subjectregenerateenrollcode) | **POST** /subjects/{id}/enroll-code | |
 |[**subjectRemoveAssistant**](#subjectremoveassistant) | **DELETE** /subjects/{id}/assistants/{assistantId} | |
 |[**subjectReorder**](#subjectreorder) | **PATCH** /subjects/reorder | |
 |[**subjectSelfEnroll**](#subjectselfenroll) | **POST** /subjects/{id}/self-enroll | |
@@ -309,6 +311,63 @@ const { status, data } = await apiInstance.subjectDeactivate(
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **subjectEnrollByCode**
+> DraftDelete200Response subjectEnrollByCode(subjectEnrollByCodeRequest)
+
+
+### Example
+
+```typescript
+import {
+    SubjectsApi,
+    Configuration,
+    SubjectEnrollByCodeRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new SubjectsApi(configuration);
+
+let subjectEnrollByCodeRequest: SubjectEnrollByCodeRequest; //
+
+const { status, data } = await apiInstance.subjectEnrollByCode(
+    subjectEnrollByCodeRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **subjectEnrollByCodeRequest** | **SubjectEnrollByCodeRequest**|  | |
+
+
+### Return type
+
+**DraftDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**409** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -956,6 +1015,60 @@ const { status, data } = await apiInstance.subjectGetStudentsPaged(
 |**200** | Success |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **subjectRegenerateEnrollCode**
+> SubjectRegenerateEnrollCode200Response subjectRegenerateEnrollCode()
+
+
+### Example
+
+```typescript
+import {
+    SubjectsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new SubjectsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.subjectRegenerateEnrollCode(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**SubjectRegenerateEnrollCode200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -226,6 +226,7 @@
     "description": "Sélectionnez les colonnes à inclure dans le PDF.",
     "titleLabel": "Titre",
     "titlePlaceholder": "Titre du document",
+    "printFriendly": "Adapté à l'impression (noir et blanc, avec ligne de signature)",
     "selectAll": "Toutes les colonnes",
     "confirm": "Exporter PDF"
   },

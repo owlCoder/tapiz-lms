@@ -471,6 +471,8 @@
       "info": "Asszisztensek áttekintése és kezelése — fiók létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
       "toggleOpen": "Új asszisztens",
       "toggleClose": "Bezárás",
+      "viewSubjects": "Tantárgyak",
+      "noSubjects": "Ez az asszisztens nincs hozzárendelve egyetlen tantárgyhoz sem.",
       "confirm": {
         "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
         "deactivateDesc": "Az asszisztens nem tud majd bejelentkezni a rendszerbe.",
@@ -627,7 +629,12 @@
       "colSubject": "Tantárgy",
       "loading": "Elemzések betöltése...",
       "subjectActivityTitle": "Aktivitás tantárgyanként (elmúlt 30 nap)",
-      "subjects": "Tantárgyak"
+      "subjects": "Tantárgyak",
+      "workloadTitle": "Asszisztensek terhelése (elmúlt 30 nap)",
+      "colAssistant": "Asszisztens",
+      "colSubjects": "Tantárgyak",
+      "colSessions": "Terminók",
+      "colStudents": "Hallgatók"
     },
     "healthScore": {
       "activity": "Aktivitás",
@@ -753,6 +760,7 @@
       "name": "Név",
       "prefix": "Előtag",
       "scopes": "Jogosultságok",
+      "requests": "Kérések",
       "lastUsed": "Utolsó használat",
       "status": "Állapot",
       "actions": "Műveletek"

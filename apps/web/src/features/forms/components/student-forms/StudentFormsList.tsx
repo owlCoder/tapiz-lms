@@ -1,4 +1,4 @@
-import { Check, Clock, FileText } from "@tapizlabs/ui";
+import { Button, Check, Clock, Edit, Eye, FileText } from "@tapizlabs/ui";
 import type { StudentFormSummary } from "@tapizlabs/sdk/contracts";
 import { formatPublicFormDateTime } from "../public-form/utils";
 
@@ -47,11 +47,9 @@ export function StudentFormsList({
   return (
     <div className="space-y-2">
       {forms.map((form) => (
-        <button
+        <div
           key={form.id}
-          type="button"
-          onClick={() => onOpen(form.id)}
-          className="group flex w-full items-center justify-between gap-3 rounded-2xl border border-border bg-ink-100 px-5 py-4 text-left transition-colors hover:border-border-hi hover:bg-ink-200"
+          className="flex w-full items-center justify-between gap-3 rounded-2xl border border-border bg-ink-100 px-5 py-4 transition-colors hover:border-border-hi hover:bg-ink-200"
         >
           <div className="min-w-0 space-y-1">
             <p className="truncate text-sm font-semibold text-txt-1">{form.title}</p>
@@ -71,11 +69,16 @@ export function StudentFormsList({
             ) : (
               <span className="rounded-full bg-ink-300 px-2.5 py-1 text-xs font-medium text-txt-3">{notRespondedLabel}</span>
             )}
-            <span className="text-xs font-medium text-primary-300 opacity-0 transition-opacity group-hover:opacity-100">
-              {form.hasResponded ? viewMyAnswerLabel : fillLabel} →
-            </span>
+            <Button
+              variant="secondary"
+              size="xs"
+              icon={form.hasResponded ? <Eye size={13} /> : <Edit size={13} />}
+              onClick={() => onOpen(form.id)}
+            >
+              {form.hasResponded ? viewMyAnswerLabel : fillLabel}
+            </Button>
           </div>
-        </button>
+        </div>
       ))}
     </div>
   );

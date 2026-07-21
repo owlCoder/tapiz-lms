@@ -139,6 +139,7 @@ Authorization: Bearer &lt;api_key&gt;
                   t("apiKeys.columns.name"),
                   t("apiKeys.columns.prefix"),
                   t("apiKeys.columns.scopes"),
+                  t("apiKeys.columns.requests"),
                   t("apiKeys.columns.lastUsed"),
                   t("apiKeys.columns.status"),
                   t("apiKeys.columns.actions"),
@@ -146,12 +147,13 @@ Authorization: Bearer &lt;api_key&gt;
               </thead>
               <tbody>
                 {apiKeys.isLoading ? (
-                  <tr><td colSpan={6} className="px-3 py-8 text-center text-xs text-txt-4">{tc("common.loading")}</td></tr>
+                  <tr><td colSpan={7} className="px-3 py-8 text-center text-xs text-txt-4">{tc("common.loading")}</td></tr>
                 ) : rows.map((k) => (
                   <tr key={k.id} className="border-b border-border last:border-b-0">
                     <td className="px-3 py-3 text-xs text-txt-1">{k.name}</td>
                     <td className="px-3 py-3 font-mono text-xs text-txt-3">{k.keyPrefix}...</td>
                     <td className="px-3 py-3 text-xs text-txt-3">{k.scopes.join(", ")}</td>
+                    <td className="px-3 py-3 text-xs text-txt-3">{k.requestCount.toLocaleString()}</td>
                     <td className="px-3 py-3 text-xs text-txt-3">{formatDate(k.lastUsedAt)}</td>
                     <td className="px-3 py-3 text-xs">
                       <StatusBadge variant={k.revokedAt ? "danger" : "active"} label={t(k.revokedAt ? "apiKeys.status.revoked" : "apiKeys.status.active")} />
@@ -167,7 +169,7 @@ Authorization: Bearer &lt;api_key&gt;
                 ))}
                 {!apiKeys.isLoading && rows.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-3 py-10 text-center text-xs text-txt-4">
+                    <td colSpan={7} className="px-3 py-10 text-center text-xs text-txt-4">
                       <Key size={22} className="mx-auto mb-2 opacity-40" />
                       {t("apiKeys.empty")}
                     </td>

@@ -82,6 +82,11 @@ export const assistantProfileSchema = z.object({
   createdAt: dateLike,
 });
 
+export const assistantEmailPreferencesSchema = z.object({
+  sessionSummaryEmailEnabled: z.boolean(),
+  weeklyDigestEmailEnabled: z.boolean(),
+});
+
 /**
  * Mirrors `IAuthService.getAdminProfile`'s `AdminProfileDto` fixed fields. The DTO's TS type has
  * an open-ended `[key: string]: unknown` index signature, but `AuthService.getAdminProfile` only

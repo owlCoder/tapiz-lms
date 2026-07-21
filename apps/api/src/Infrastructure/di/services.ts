@@ -1,6 +1,7 @@
 import type { AppRepositories } from "./repositories";
 import type { Db } from "../db/index";
 import { HttpEmailService }              from "../email/HttpEmailService";
+import { WeeklyDigestService }           from "../../Application/services/report/WeeklyDigestService";
 import { HttpFileStorageService }        from "../storage/HttpFileStorageService";
 import { HttpStorageAdminClient }        from "../storage/HttpStorageAdminClient";
 import { SubjectScopeResolver }          from "../storage/SubjectScopeResolver";
@@ -117,6 +118,7 @@ export interface AppServices extends PlanningServices, ApiKeyServices {
   invoiceService:          IInvoiceService;
   mailboxClient:           IMailboxServiceClient;
   storageSettingsService:  IStorageSettingsService;
+  weeklyDigestService:     WeeklyDigestService;
 }
 
 export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger(), db: Db): AppServices {
@@ -173,6 +175,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     logger,
     storageQuotaAlertMailClient,
   );
+  const weeklyDigestService = new WeeklyDigestService(r.assistantRepo, admin.reportService, emailService, logger);
 
   return {
     logger,
@@ -191,6 +194,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     storageSettingsService,
     storageQuotaAlertService,
     retentionService,
+    weeklyDigestService,
     ...buildPlanningServices(r),
     ...buildApiKeyServices(r),
   };

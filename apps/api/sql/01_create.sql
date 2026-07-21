@@ -165,7 +165,10 @@ CREATE TABLE assistants (
   "departmentId"        INTEGER                REFERENCES departments(id) ON DELETE SET NULL,
   "chairId"             INTEGER                REFERENCES chairs(id) ON DELETE SET NULL,
   -- "Shared with me" badge sync across devices (documents feature)
-  last_shared_seen_at   TIMESTAMPTZ            DEFAULT NULL
+  last_shared_seen_at   TIMESTAMPTZ            DEFAULT NULL,
+  -- Per-assistant opt-in toggles for automatic emails (Settings > Notifications)
+  "sessionSummaryEmailEnabled" BOOLEAN NOT NULL DEFAULT FALSE,
+  "weeklyDigestEmailEnabled"   BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 -- ── subjects ─────────────────────────────────────────────────
@@ -178,11 +181,13 @@ CREATE TABLE subjects (
   "sessionTypeLimits"   JSONB         NOT NULL DEFAULT '{}',
   "isActive"            BOOLEAN       NOT NULL DEFAULT TRUE,
   "allowSelfEnrollment" BOOLEAN       NOT NULL DEFAULT FALSE,
+  "enrollCode"          VARCHAR(12),
   sort_order            INTEGER       NOT NULL DEFAULT 0,
   smer                  VARCHAR(10)   NOT NULL DEFAULT 'PR',
   "createdAt"           TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   assistant_id          INTEGER       NOT NULL REFERENCES assistants(id),
-  CONSTRAINT subjects_name_code_year_unique UNIQUE (name, code, academic_year)
+  CONSTRAINT subjects_name_code_year_unique UNIQUE (name, code, academic_year),
+  CONSTRAINT uq_subjects_enroll_code UNIQUE ("enrollCode")
 );
 
 -- ── subject_assistants ───────────────────────────────────────
@@ -947,7 +952,8 @@ CREATE TABLE IF NOT EXISTS api_keys (
   "createdBy"   INTEGER      NOT NULL, -- polymorphic actor id (faculty_manager or super_admin), not FK-enforced
   "createdAt"   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
   "lastUsedAt"  TIMESTAMPTZ,
-  "revokedAt"   TIMESTAMPTZ
+  "revokedAt"   TIMESTAMPTZ,
+  "requestCount" BIGINT      NOT NULL DEFAULT 0
 );
 
 -- ── storage_quota_alerts ──────────────────────────────────────────

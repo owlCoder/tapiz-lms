@@ -44,6 +44,7 @@ import kotlinx.serialization.Contextual
  * @param allowSelfEnrollment 
  * @param smer 
  * @param createdAt 
+ * @param enrollCode 
  * @param assistant 
  */
 @Serializable
@@ -85,6 +86,9 @@ data class SubjectGetMy200ResponseInner (
 
     @SerialName(value = "createdAt")
     val createdAt: kotlin.String,
+
+    @SerialName(value = "enrollCode")
+    val enrollCode: kotlin.String? = null,
 
     @SerialName(value = "assistant")
     val assistant: SubjectGetMy200ResponseInnerAssistant? = null

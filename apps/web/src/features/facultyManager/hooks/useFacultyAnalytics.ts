@@ -14,3 +14,10 @@ export function useFacultyHealthScore() {
     queryFn:  () => facultyAnalyticsService.getHealthScore(),
   });
 }
+
+export function useAssistantWorkload() {
+  return useQuery({
+    queryKey: ["faculty-analytics", "assistant-workload"],
+    queryFn:  () => facultyAnalyticsService.getAssistantWorkload().then((r) => r.data),
+  });
+}

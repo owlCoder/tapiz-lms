@@ -6,6 +6,7 @@ All URIs are relative to */api*
 | ------------- | ------------- | ------------- |
 | [**subjectActivate**](SubjectsApi.md#subjectActivate) | **PATCH** subjects/{id}/activate |  |
 | [**subjectDeactivate**](SubjectsApi.md#subjectDeactivate) | **DELETE** subjects/{id} |  |
+| [**subjectEnrollByCode**](SubjectsApi.md#subjectEnrollByCode) | **POST** subjects/enroll-by-code |  |
 | [**subjectEnrollStudent**](SubjectsApi.md#subjectEnrollStudent) | **POST** subjects/{id}/enroll |  |
 | [**subjectEnrollStudentsBulk**](SubjectsApi.md#subjectEnrollStudentsBulk) | **POST** subjects/{id}/enroll-bulk |  |
 | [**subjectGetAvailableStudents**](SubjectsApi.md#subjectGetAvailableStudents) | **GET** subjects/{subjectId}/available-students |  |
@@ -14,6 +15,7 @@ All URIs are relative to */api*
 | [**subjectGetMy**](SubjectsApi.md#subjectGetMy) | **GET** subjects/my |  |
 | [**subjectGetMyInactive**](SubjectsApi.md#subjectGetMyInactive) | **GET** subjects/my/inactive |  |
 | [**subjectGetStudents**](SubjectsApi.md#subjectGetStudents) | **GET** subjects/{id}/students |  |
+| [**subjectRegenerateEnrollCode**](SubjectsApi.md#subjectRegenerateEnrollCode) | **POST** subjects/{id}/enroll-code |  |
 | [**subjectSelfEnroll**](SubjectsApi.md#subjectSelfEnroll) | **POST** subjects/{id}/self-enroll |  |
 | [**subjectUnenrollStudent**](SubjectsApi.md#subjectUnenrollStudent) | **DELETE** subjects/{id}/enroll/{studentId} |  |
 | [**subjectUpdate**](SubjectsApi.md#subjectUpdate) | **PATCH** subjects/{id} |  |
@@ -97,6 +99,46 @@ Configure bearerAuth:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(SubjectsApi::class.java)
+val subjectEnrollByCodeRequest : SubjectEnrollByCodeRequest =  // SubjectEnrollByCodeRequest | 
+
+launch(Dispatchers.IO) {
+    val result : NotificationMarkAllRead200Response = webService.subjectEnrollByCode(subjectEnrollByCodeRequest)
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **subjectEnrollByCodeRequest** | [**SubjectEnrollByCodeRequest**](SubjectEnrollByCodeRequest.md)|  | |
+
+### Return type
+
+[**NotificationMarkAllRead200Response**](NotificationMarkAllRead200Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -409,6 +451,46 @@ launch(Dispatchers.IO) {
 ### Return type
 
 [**kotlin.collections.List&lt;SubjectGetStudents200ResponseInner&gt;**](SubjectGetStudents200ResponseInner.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(SubjectsApi::class.java)
+val id : kotlin.Int = 56 // kotlin.Int | 
+
+launch(Dispatchers.IO) {
+    val result : SubjectRegenerateEnrollCode200Response = webService.subjectRegenerateEnrollCode(id)
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.Int**|  | |
+
+### Return type
+
+[**SubjectRegenerateEnrollCode200Response**](SubjectRegenerateEnrollCode200Response.md)
 
 ### Authorization
 

@@ -2,6 +2,7 @@
 export { AboutSection } from "./AboutSection";
 export { AccountSection } from "./AccountSection";
 export { AppearanceSection } from "./AppearanceSection";
+export { NotificationsSection } from "./NotificationsSection";
 export { AccessibilitySection } from "./AccessibilitySection";
 export { LanguageSection } from "./LanguageSection";
 export { GuideSection } from "./GuideSection";

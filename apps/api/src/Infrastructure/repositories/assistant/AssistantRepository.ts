@@ -93,6 +93,26 @@ export class AssistantRepository implements IAssistantRepository {
     }
   }
 
+  async updateEmailPreferences(id: number, data: { sessionSummaryEmailEnabled?: boolean; weeklyDigestEmailEnabled?: boolean }): Promise<Result<void>> {
+    try {
+      await this.db.update(assistants).set(data).where(eq(assistants.id, id));
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri ažuriranju podešavanja email obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async getEmailPreferences(id: number): Promise<Result<{ sessionSummaryEmailEnabled: boolean; weeklyDigestEmailEnabled: boolean } | null>> {
+    try {
+      const rows = await this.db
+        .select({ sessionSummaryEmailEnabled: assistants.sessionSummaryEmailEnabled, weeklyDigestEmailEnabled: assistants.weeklyDigestEmailEnabled })
+        .from(assistants).where(eq(assistants.id, id)).limit(1);
+      return Ok(rows[0] ?? null);
+    } catch {
+      return Err("Greška pri učitavanju podešavanja email obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async deactivate(id: number): Promise<Result<void>> {
     try {
       await this.db.update(assistants).set({ isActive: false }).where(eq(assistants.id, id));

@@ -21,6 +21,7 @@ import {
   assistantListItemSchema,
   chairSchema,
   departmentSchema,
+  assistantWorkloadKpiSchema,
   facultyHealthScoreSchema,
   facultyKpiSummarySchema,
   facultyManagerProfileSchema,
@@ -29,6 +30,7 @@ import {
   studentSchema,
   studyProgramSchema,
 } from "./facultyManagerResponses";
+import { subjectListSchema } from "../subject/subjectResponses";
 
 const commonErrorResponses = {
   400: { json: errorEnvelopeSchema },
@@ -243,6 +245,23 @@ export const fmGetAssistantByIdContract = defineContract({
   request: { params: idParamSchema },
   responses: {
     200: { json: assistantDetailSchema },
+    404: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+/** Staff-directory reverse lookup: subjects/sections a given assistant covers. */
+export const fmGetAssistantSubjectsContract = defineContract({
+  operationId: "fmGetAssistantSubjects",
+  tags: ["faculty-manager"],
+  method: "get",
+  path: "/assistants/:id/subjects",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema },
+  responses: {
+    200: { json: subjectListSchema },
     404: { json: errorEnvelopeSchema },
     ...commonErrorResponses,
   },
@@ -464,6 +483,22 @@ export const fmGetHealthScoreContract = defineContract({
   },
 });
 
+/** Per-assistant workload breakdown (subjects/sessions/students covered) for the staff-directory view. */
+export const fmGetAssistantWorkloadContract = defineContract({
+  operationId: "fmGetAssistantWorkload",
+  tags: ["faculty-manager"],
+  method: "get",
+  path: "/analytics/assistant-workload",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: z.array(assistantWorkloadKpiSchema) },
+    ...commonErrorResponses,
+  },
+});
+
 // ── Per-sub-router manifests ─────────────────────────────────────────────────
 // The handwritten faculty-manager router was already split into 4 sub-router files
 // (department/chair, assistant, student, study-program) plus the top-level profile+analytics
@@ -475,7 +510,7 @@ export const fmGetHealthScoreContract = defineContract({
 
 export const facultyManagerCoreContractManifest = defineContractRouter({
   prefix: "/faculty-manager",
-  routes: [fmGetProfileContract, fmGetAnalyticsKpiContract, fmGetHealthScoreContract],
+  routes: [fmGetProfileContract, fmGetAnalyticsKpiContract, fmGetHealthScoreContract, fmGetAssistantWorkloadContract],
 });
 
 export const fmDepartmentContractManifest = defineContractRouter({
@@ -499,6 +534,7 @@ export const fmAssistantContractManifest = defineContractRouter({
   routes: [
     fmGetAssistantsContract,
     fmGetAssistantByIdContract,
+    fmGetAssistantSubjectsContract,
     fmCreateAssistantContract,
     fmUpdateAssistantContract,
     fmActivateAssistantContract,

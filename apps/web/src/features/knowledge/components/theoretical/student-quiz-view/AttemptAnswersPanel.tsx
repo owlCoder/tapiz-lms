@@ -36,7 +36,7 @@ export function AttemptAnswersPanel({ attempt }: AttemptAnswersPanelProps) {
                     isCorrect ? "bg-good" : "bg-warn"
                   }`}
                 >
-                  {isCorrect ? <Check size={9} className="text-black" /> : <X size={9} className="text-black" />}
+                  {isCorrect ? <Check size={9} className="text-ink-200" /> : <X size={9} className="text-ink-200" />}
                 </span>
                 <p className="text-xs text-txt-1">
                   {index + 1}. {answer.questionText}

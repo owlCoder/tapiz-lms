@@ -471,6 +471,8 @@
       "info": "Overview and management of assistants — account creation, data editing and access control.",
       "toggleOpen": "New assistant",
       "toggleClose": "Close",
+      "viewSubjects": "Subjects",
+      "noSubjects": "This assistant is not assigned to any subject.",
       "confirm": {
         "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
         "deactivateDesc": "Assistant will not be able to sign in to the system.",
@@ -627,7 +629,12 @@
       "colQuizzes": "Quizzes",
       "colPosts": "Posts",
       "atRiskStudentsTitle": "At-risk students",
-      "absencesSuffix": "absences"
+      "absencesSuffix": "absences",
+      "workloadTitle": "Assistant workload (last 30 days)",
+      "colAssistant": "Assistant",
+      "colSubjects": "Subjects",
+      "colSessions": "Sessions",
+      "colStudents": "Students"
     },
     "healthScore": {
       "loading": "Computing health score...",
@@ -753,6 +760,7 @@
       "name": "Name",
       "prefix": "Prefix",
       "scopes": "Scopes",
+      "requests": "Requests",
       "lastUsed": "Last used",
       "status": "Status",
       "actions": "Actions"

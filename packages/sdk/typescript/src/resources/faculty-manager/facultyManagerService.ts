@@ -34,6 +34,7 @@ export const facultyManagerService = {
   // Assistants
   getAssistants: () => apiClient.get(`${BASE}/assistants`),
   getAssistant: (id: number) => apiClient.get(`${BASE}/assistants/${id}`),
+  getAssistantSubjects: (id: number) => apiClient.get(`${BASE}/assistants/${id}/subjects`),
   createAssistant: (data: object) => apiClient.post(`${BASE}/assistants`, data),
   updateAssistant: (id: number, data: object) => apiClient.patch(`${BASE}/assistants/${id}`, data),
   activateAssistant: (id: number, isActive: boolean) => apiClient.patch(`${BASE}/assistants/${id}/activate`, { isActive }),

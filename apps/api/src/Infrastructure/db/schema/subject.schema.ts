@@ -15,12 +15,14 @@ export const subjects = pgTable("subjects", {
   minAttendancePct:     integer("minAttendancePct"),
   isActive:             boolean("isActive").notNull().default(true),
   allowSelfEnrollment:  boolean("allowSelfEnrollment").notNull().default(false),
+  enrollCode:           varchar("enrollCode", { length: 12 }),
   smer:                 varchar("smer", { length: 10 }).notNull().default("PR"),
   createdAt:            timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   assistant_id:         integer("assistant_id").notNull().references(() => assistants.id),
 }, (t) => [
   index("idx_subjects_assistant_active").on(t.assistant_id, t.isActive),
   index("idx_subjects_sort_order").on(t.assistant_id, t.sortOrder),
+  uniqueIndex("uq_subjects_enroll_code").on(t.enrollCode),
 ]);
 
 export const sessions = pgTable("sessions", {

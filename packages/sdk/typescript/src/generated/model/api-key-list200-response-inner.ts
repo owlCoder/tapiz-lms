@@ -25,6 +25,7 @@ export interface ApiKeyList200ResponseInner {
     'createdAt': string;
     'lastUsedAt': string | null;
     'revokedAt': string | null;
+    'requestCount': number;
 }
 
 export const ApiKeyList200ResponseInnerScopesEnum = {

@@ -63,7 +63,7 @@ export function StudentDashboardHero({
           <span className="text-signal-400">.</span>
         </h1>
       </div>
-      <div className="rounded-lg flex self-end overflow-hidden border border-border-hi bg-ink-200 shadow-[0_1px_0_rgba(0,0,0,0.03)]">
+      <div className="rounded-lg flex self-end overflow-hidden border border-border-hi bg-ink-200 shadow-sm">
         {facultyLogoUrl ? (
           <div className="flex flex-1 items-center gap-2 border-r border-border bg-ink-300/45 p-3.5 px-4">
             <img

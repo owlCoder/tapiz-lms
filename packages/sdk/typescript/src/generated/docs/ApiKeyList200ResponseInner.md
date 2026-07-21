@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **createdAt** | **string** |  | [default to undefined]
 **lastUsedAt** | **string** |  | [default to undefined]
 **revokedAt** | **string** |  | [default to undefined]
+**requestCount** | **number** |  | [default to undefined]
 
 ## Example
 
@@ -32,6 +33,7 @@ const instance: ApiKeyList200ResponseInner = {
     createdAt,
     lastUsedAt,
     revokedAt,
+    requestCount,
 };
 ```
 

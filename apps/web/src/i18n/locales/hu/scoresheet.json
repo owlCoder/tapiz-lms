@@ -226,6 +226,7 @@
     "description": "Válassza ki a PDF-be felvenni kívánt oszlopokat.",
     "titleLabel": "Cím",
     "titlePlaceholder": "Dokumentum címe",
+    "printFriendly": "Nyomtatásbarát (fekete-fehér, aláírási sorral)",
     "selectAll": "Minden oszlop",
     "confirm": "PDF exportálása"
   },

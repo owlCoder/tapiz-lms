@@ -115,6 +115,7 @@ docs/AuthChangePasswordRequest.md
 docs/AuthConfirmPasswordResetRequest.md
 docs/AuthDeactivateAccountRequest.md
 docs/AuthGetAdminProfile200Response.md
+docs/AuthGetAssistantEmailPreferences200Response.md
 docs/AuthGetAssistantProfile200Response.md
 docs/AuthGetStudentProfile200Response.md
 docs/AuthLogin200Response.md
@@ -135,6 +136,7 @@ docs/AuthResetStudentPasswordRequest.md
 docs/AuthResetStudentPasswordRequestStudentId.md
 docs/AuthToggle2faRequest.md
 docs/AuthTwoFAStatus200Response.md
+docs/AuthUpdateAssistantEmailPreferencesRequest.md
 docs/AuthUpdateAssistantProfileRequest.md
 docs/AuthUpdateAssistantProfileRequestEmail.md
 docs/AuthUpdateStudentProfileRequest.md
@@ -219,6 +221,7 @@ docs/FmCreateStudyProgramRequest.md
 docs/FmGetAnalyticsKpi200Response.md
 docs/FmGetAnalyticsKpi200ResponseAtRiskStudentsInner.md
 docs/FmGetAnalyticsKpi200ResponseSubjectActivityInner.md
+docs/FmGetAssistantWorkload200ResponseInner.md
 docs/FmGetAssistants200ResponseInner.md
 docs/FmGetHealthScore200Response.md
 docs/FmGetHealthScore200ResponseAttendance.md
@@ -273,10 +276,10 @@ docs/KnowledgeBankDeleteSummary200Response.md
 docs/KnowledgeBankDetail200Response.md
 docs/KnowledgeBankDetail200ResponseQuestionsInner.md
 docs/KnowledgeBankDetail200ResponseQuestionsInnerOptionsInner.md
+docs/KnowledgeBankDetail200ResponseQuestionsInnerTagsInner.md
 docs/KnowledgeBankDrawByDistributionRequest.md
 docs/KnowledgeBankDrawByDistributionRequestDistributionInner.md
 docs/KnowledgeBankDrawRandom200ResponseInner.md
-docs/KnowledgeBankDrawRandom200ResponseInnerTagsInner.md
 docs/KnowledgeBankImport201Response.md
 docs/KnowledgeBankImportRequest.md
 docs/KnowledgeBankImportRequestQuestionsInner.md
@@ -479,6 +482,7 @@ docs/SubjectAddAssistantRequest.md
 docs/SubjectCreateFromTemplate201Response.md
 docs/SubjectCreateFromTemplateRequest.md
 docs/SubjectCreateRequest.md
+docs/SubjectEnrollByCodeRequest.md
 docs/SubjectEnrollStudentsBulk200Response.md
 docs/SubjectEnrollStudentsBulkRequest.md
 docs/SubjectGetAll200ResponseInner.md
@@ -490,6 +494,7 @@ docs/SubjectGetStorageUsage200Response.md
 docs/SubjectGetStudents200ResponseInner.md
 docs/SubjectGetStudents200ResponseInnerStudent.md
 docs/SubjectGetStudentsPaged200Response.md
+docs/SubjectRegenerateEnrollCode200Response.md
 docs/SubjectReorderRequest.md
 docs/SubjectUpdateRequest.md
 docs/SubjectsApi.md
@@ -577,6 +582,7 @@ model/auth-change-password-request.ts
 model/auth-confirm-password-reset-request.ts
 model/auth-deactivate-account-request.ts
 model/auth-get-admin-profile200-response.ts
+model/auth-get-assistant-email-preferences200-response.ts
 model/auth-get-assistant-profile200-response.ts
 model/auth-get-student-profile200-response.ts
 model/auth-login-request.ts
@@ -597,6 +603,7 @@ model/auth-reset-student-password-request.ts
 model/auth-reset-student-password200-response.ts
 model/auth-toggle2fa-request.ts
 model/auth-two-fastatus200-response.ts
+model/auth-update-assistant-email-preferences-request.ts
 model/auth-update-assistant-profile-request-email.ts
 model/auth-update-assistant-profile-request.ts
 model/auth-update-student-profile-request.ts
@@ -675,6 +682,7 @@ model/fm-create-study-program-request.ts
 model/fm-get-analytics-kpi200-response-at-risk-students-inner.ts
 model/fm-get-analytics-kpi200-response-subject-activity-inner.ts
 model/fm-get-analytics-kpi200-response.ts
+model/fm-get-assistant-workload200-response-inner.ts
 model/fm-get-assistants200-response-inner.ts
 model/fm-get-health-score200-response-attendance.ts
 model/fm-get-health-score200-response.ts
@@ -724,11 +732,11 @@ model/knowledge-bank-create-request.ts
 model/knowledge-bank-create201-response.ts
 model/knowledge-bank-delete-summary200-response.ts
 model/knowledge-bank-detail200-response-questions-inner-options-inner.ts
+model/knowledge-bank-detail200-response-questions-inner-tags-inner.ts
 model/knowledge-bank-detail200-response-questions-inner.ts
 model/knowledge-bank-detail200-response.ts
 model/knowledge-bank-draw-by-distribution-request-distribution-inner.ts
 model/knowledge-bank-draw-by-distribution-request.ts
-model/knowledge-bank-draw-random200-response-inner-tags-inner.ts
 model/knowledge-bank-draw-random200-response-inner.ts
 model/knowledge-bank-import-request-questions-inner-tags-inner.ts
 model/knowledge-bank-import-request-questions-inner.ts
@@ -916,6 +924,7 @@ model/subject-add-assistant-request.ts
 model/subject-create-from-template-request.ts
 model/subject-create-from-template201-response.ts
 model/subject-create-request.ts
+model/subject-enroll-by-code-request.ts
 model/subject-enroll-students-bulk-request.ts
 model/subject-enroll-students-bulk200-response.ts
 model/subject-get-all200-response-inner-assistant.ts
@@ -927,6 +936,7 @@ model/subject-get-storage-usage200-response.ts
 model/subject-get-students-paged200-response.ts
 model/subject-get-students200-response-inner-student.ts
 model/subject-get-students200-response-inner.ts
+model/subject-regenerate-enroll-code200-response.ts
 model/subject-reorder-request.ts
 model/subject-update-request.ts
 model/syllabus-create-request.ts

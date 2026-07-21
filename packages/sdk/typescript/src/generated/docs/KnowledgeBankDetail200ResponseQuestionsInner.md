@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **position** | **number** |  | [default to undefined]
 **explanation** | **string** |  | [default to undefined]
 **_options** | [**Array&lt;KnowledgeBankDetail200ResponseQuestionsInnerOptionsInner&gt;**](KnowledgeBankDetail200ResponseQuestionsInnerOptionsInner.md) |  | [default to undefined]
+**tags** | [**Array&lt;KnowledgeBankDetail200ResponseQuestionsInnerTagsInner&gt;**](KnowledgeBankDetail200ResponseQuestionsInnerTagsInner.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -26,6 +27,7 @@ const instance: KnowledgeBankDetail200ResponseQuestionsInner = {
     position,
     explanation,
     _options,
+    tags,
 };
 ```
 

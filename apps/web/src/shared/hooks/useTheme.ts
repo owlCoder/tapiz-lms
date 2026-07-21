@@ -4,7 +4,9 @@ import type { ThemeContextType } from "../../contexts/ThemeContext.types";
 
 export const ThemeContext = createContext<ThemeContextType>({
   theme: "light",
+  themeMode: "light",
   setTheme: () => {},
+  setThemeMode: () => {},
   skin: "default",
   setSkin: () => {},
 });

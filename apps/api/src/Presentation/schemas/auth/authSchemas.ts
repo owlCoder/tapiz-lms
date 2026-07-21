@@ -59,6 +59,11 @@ export const updateAssistantProfileSchema = z.object({
   facultyId: z.number().int().optional(),
 });
 
+export const updateAssistantEmailPreferencesSchema = z.object({
+  sessionSummaryEmailEnabled: z.boolean().optional(),
+  weeklyDigestEmailEnabled: z.boolean().optional(),
+});
+
 export const updateStudentProfileSchema = z.object({
   firstName: z.string().min(1).max(50).optional(),
   lastName: z.string().min(1).max(50).optional(),

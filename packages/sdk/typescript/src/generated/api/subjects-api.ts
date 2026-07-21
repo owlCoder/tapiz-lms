@@ -36,6 +36,8 @@ import type { SubjectCreateFromTemplateRequest } from '../model';
 // @ts-ignore
 import type { SubjectCreateRequest } from '../model';
 // @ts-ignore
+import type { SubjectEnrollByCodeRequest } from '../model';
+// @ts-ignore
 import type { SubjectEnrollStudentsBulk200Response } from '../model';
 // @ts-ignore
 import type { SubjectEnrollStudentsBulkRequest } from '../model';
@@ -51,6 +53,8 @@ import type { SubjectGetStorageUsage200Response } from '../model';
 import type { SubjectGetStudents200ResponseInner } from '../model';
 // @ts-ignore
 import type { SubjectGetStudentsPaged200Response } from '../model';
+// @ts-ignore
+import type { SubjectRegenerateEnrollCode200Response } from '../model';
 // @ts-ignore
 import type { SubjectReorderRequest } from '../model';
 // @ts-ignore
@@ -246,6 +250,44 @@ export const SubjectsApiAxiosParamCreator = function (configuration?: Configurat
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {SubjectEnrollByCodeRequest} subjectEnrollByCodeRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        subjectEnrollByCode: async (subjectEnrollByCodeRequest: SubjectEnrollByCodeRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'subjectEnrollByCodeRequest' is not null or undefined
+            assertParamExists('subjectEnrollByCode', 'subjectEnrollByCodeRequest', subjectEnrollByCodeRequest)
+            const localVarPath = `/subjects/enroll-by-code`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(subjectEnrollByCodeRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -739,6 +781,43 @@ export const SubjectsApiAxiosParamCreator = function (configuration?: Configurat
         /**
          * 
          * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        subjectRegenerateEnrollCode: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('subjectRegenerateEnrollCode', 'id', id)
+            const localVarPath = `/subjects/{id}/enroll-code`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
          * @param {number} assistantId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1044,6 +1123,18 @@ export const SubjectsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {SubjectEnrollByCodeRequest} subjectEnrollByCodeRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async subjectEnrollByCode(subjectEnrollByCodeRequest: SubjectEnrollByCodeRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.subjectEnrollByCode(subjectEnrollByCodeRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SubjectsApi.subjectEnrollByCode']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {AuthResetStudentPasswordRequest} authResetStudentPasswordRequest 
          * @param {*} [options] Override http request option.
@@ -1196,6 +1287,18 @@ export const SubjectsApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async subjectRegenerateEnrollCode(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SubjectRegenerateEnrollCode200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.subjectRegenerateEnrollCode(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SubjectsApi.subjectRegenerateEnrollCode']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
          * @param {number} assistantId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1325,6 +1428,15 @@ export const SubjectsApiFactory = function (configuration?: Configuration, baseP
         },
         /**
          * 
+         * @param {SubjectEnrollByCodeRequest} subjectEnrollByCodeRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        subjectEnrollByCode(subjectEnrollByCodeRequest: SubjectEnrollByCodeRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
+            return localVarFp.subjectEnrollByCode(subjectEnrollByCodeRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {AuthResetStudentPasswordRequest} authResetStudentPasswordRequest 
          * @param {*} [options] Override http request option.
@@ -1441,6 +1553,15 @@ export const SubjectsApiFactory = function (configuration?: Configuration, baseP
         /**
          * 
          * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        subjectRegenerateEnrollCode(id: number, options?: RawAxiosRequestConfig): AxiosPromise<SubjectRegenerateEnrollCode200Response> {
+            return localVarFp.subjectRegenerateEnrollCode(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
          * @param {number} assistantId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1542,6 +1663,14 @@ export interface SubjectsApiInterface {
      * @throws {RequiredError}
      */
     subjectDeactivate(id: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
+
+    /**
+     * 
+     * @param {SubjectEnrollByCodeRequest} subjectEnrollByCodeRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    subjectEnrollByCode(subjectEnrollByCodeRequest: SubjectEnrollByCodeRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
 
     /**
      * 
@@ -1649,6 +1778,14 @@ export interface SubjectsApiInterface {
     /**
      * 
      * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    subjectRegenerateEnrollCode(id: number, options?: RawAxiosRequestConfig): AxiosPromise<SubjectRegenerateEnrollCode200Response>;
+
+    /**
+     * 
+     * @param {number} id 
      * @param {number} assistantId 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1752,6 +1889,16 @@ export class SubjectsApi extends BaseAPI implements SubjectsApiInterface {
      */
     public subjectDeactivate(id: number, options?: RawAxiosRequestConfig) {
         return SubjectsApiFp(this.configuration).subjectDeactivate(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {SubjectEnrollByCodeRequest} subjectEnrollByCodeRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public subjectEnrollByCode(subjectEnrollByCodeRequest: SubjectEnrollByCodeRequest, options?: RawAxiosRequestConfig) {
+        return SubjectsApiFp(this.configuration).subjectEnrollByCode(subjectEnrollByCodeRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1879,6 +2026,16 @@ export class SubjectsApi extends BaseAPI implements SubjectsApiInterface {
      */
     public subjectGetStudentsPaged(id: number, page?: number, limit?: number, smer?: string, enrollmentYear?: number, search?: string, options?: RawAxiosRequestConfig) {
         return SubjectsApiFp(this.configuration).subjectGetStudentsPaged(id, page, limit, smer, enrollmentYear, search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public subjectRegenerateEnrollCode(id: number, options?: RawAxiosRequestConfig) {
+        return SubjectsApiFp(this.configuration).subjectRegenerateEnrollCode(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Home, RefreshCw } from "@tapizlabs/ui";
+import { Button, Home, RefreshCw } from "@tapizlabs/ui";
 import { useNamespace } from "../../i18n/useNamespace";
 import { useAuth } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";
@@ -25,12 +25,12 @@ export default function ServerErrorPage() {
       tag={t("serverError.tag")}
       actions={
         <>
-          <button onClick={() => navigate(home, { replace: true })} className="btn-secondary flex-1 inline-flex items-center justify-center gap-1.5 text-xs py-2.5">
-            <Home size={13} /> {t("serverError.home")}
-          </button>
-          <button onClick={() => window.location.reload()} className="btn-primary flex-1 inline-flex items-center justify-center gap-1.5 text-xs py-2.5">
-            <RefreshCw size={13} /> {t("serverError.reload")}
-          </button>
+          <Button variant="secondary" className="flex-1" icon={<Home size={14} />} onClick={() => navigate(home, { replace: true })}>
+            {t("serverError.home")}
+          </Button>
+          <Button variant="primary" className="flex-1" icon={<RefreshCw size={14} />} onClick={() => window.location.reload()}>
+            {t("serverError.reload")}
+          </Button>
         </>
       }
     />

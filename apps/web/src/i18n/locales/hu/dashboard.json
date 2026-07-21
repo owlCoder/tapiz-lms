@@ -42,8 +42,8 @@
       "ineligible": "Vizsgajogosultság elveszett ({{pct}}% alatt)"
     },
     "sections": {
-      "enrollment": "Tárgyfelvétel",
-      "subject": "Tárgy",
+      "enrollment": "Csatlakozás tárgyhoz",
+      "subject": "Tárgy kiválasztása",
       "announcements": "Közlemények",
       "materials": "Anyagok",
       "quizzes": "Kvizek",
@@ -51,7 +51,7 @@
       "attendanceByType": "Jelenlét",
       "about": "Az alkalmazásról",
       "officeHours": "Fogadóórák",
-      "overview": "Tárgy áttekintés",
+      "overview": "Tárgy tevékenységei",
       "forms": "Űrlapok",
       "exams": "Vizsgák",
       "team": "Csapatom",
@@ -371,6 +371,7 @@
       "modules": "Modulok",
       "healthScore": "Intézményi egészségi pontszám",
       "subjectAnalytics": "Tantárgyi analitika",
+      "assistantWorkload": "Asszisztensek terhelése",
       "about": "Az alkalmazásról"
     },
     "kpi": {

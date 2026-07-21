@@ -28,6 +28,7 @@ export const subjectSchema = z.object({
   minAttendancePct: z.int().min(0).max(100).nullable(),
   isActive: z.boolean(),
   allowSelfEnrollment: z.boolean(),
+  enrollCode: z.string().nullable().optional(),
   smer: z.string(),
   createdAt: z.string(),
   assistant: subjectAssistantSummarySchema.optional(),
@@ -107,6 +108,10 @@ export const subjectAssistantDtoListSchema = z.array(subjectAssistantDtoSchema);
 /** Mirrors the legacy handlers' plain `{ message: "..." }` bodies (Serbian, developer-authored, not yet on the success-i18n catalog). */
 export const subjectMessageSchema = z.object({
   message: z.string(),
+});
+
+export const subjectEnrollCodeSchema = z.object({
+  enrollCode: z.string(),
 });
 
 /** Mirrors Tapiz Storage v2's `GET /api/v2/usage` response shape (`UsageState`, `quotaService.ts`). */

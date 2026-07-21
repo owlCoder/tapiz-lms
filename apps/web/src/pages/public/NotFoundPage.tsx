@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { Button, ArrowLeft, Home } from "@tapizlabs/ui";
 import { useNamespace } from "../../i18n/useNamespace";
 import { useAuth } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";
@@ -19,12 +20,12 @@ export default function NotFoundPage() {
       tag={t("notFound.tag")}
       actions={
         <>
-          <button onClick={() => navigate(-1)} className="btn-secondary flex-1 text-xs py-2.5">
-            ← {t("notFound.back")}
-          </button>
-          <button onClick={() => navigate(home, { replace: true })} className="btn-primary flex-1 text-xs py-2.5">
-            {t("notFound.home")} →
-          </button>
+          <Button variant="secondary" className="flex-1" icon={<ArrowLeft size={14} />} onClick={() => navigate(-1)}>
+            {t("notFound.back")}
+          </Button>
+          <Button variant="primary" className="flex-1" icon={<Home size={14} />} onClick={() => navigate(home, { replace: true })}>
+            {t("notFound.home")}
+          </Button>
         </>
       }
     />

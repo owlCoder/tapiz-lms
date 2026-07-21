@@ -25,10 +25,13 @@
   },
   "confirm": {
     "archiveTitle": "Tantárgy archiválása",
-    "archiveDesc": "A(z) {{name}} tantárgy inaktívvá válik, és el lesz távolítva a tantárgyak listájából az újbóli aktiválásig.",
+    "archiveDescBefore": "A(z)",
+    "archiveDescAfter": "tantárgy inaktívvá válik, és el lesz távolítva a tantárgyak listájából az újbóli aktiválásig.",
     "activateTitle": "Tantárgy aktiválása",
-    "activateDesc": "A(z) {{name}} tantárgy újra aktiválva lesz, és láthatóvá válik a tantárgy résztvevői számára.",
-    "activating": "Aktiválás"
+    "activateDescBefore": "A(z)",
+    "activateDescAfter": "tantárgy újra aktiválva lesz, és láthatóvá válik a tantárgy résztvevői számára.",
+    "activating": "Aktiválás",
+    "archiving": "Archiválás"
   },
   "tabs": {
     "active": "Aktív",
@@ -518,7 +521,20 @@
     "emptyAvailable": "Nincs felvehető tantárgy",
     "emptyEnrolled": "Nincs felvett tantárgya",
     "unenroll": "Leadás",
-    "enroll": "Felvétel"
+    "enroll": "Felvétel",
+    "codeTitle": "Csatlakozás kóddal",
+    "codePlaceholder": "Add meg a felvételi kódot",
+    "codeSubmit": "Csatlakozás",
+    "codeError": "Érvénytelen vagy ismeretlen felvételi kód"
+  },
+  "enrollCode": {
+    "title": "Hallgatói meghívókód",
+    "description": "Oszd meg ezt a kódot, hogy a hallgatók jóváhagyás nélkül csatlakozhassanak",
+    "none": "Még nincs generált kód",
+    "copy": "Másolás",
+    "copied": "Másolva",
+    "generate": "Kód generálása",
+    "regenerate": "Új kód generálása"
   },
   "detailPanel": {
     "tabStudents": "Hallgatók",

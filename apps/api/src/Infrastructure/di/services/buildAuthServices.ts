@@ -31,8 +31,8 @@ export function buildAuthServices(
     r.superAdminRepo,
     r.facultyManagerRepo,
   );
-  const studentAccountSvc = new StudentAccountService(r.studentRepo, emailService, r.studyProgramRepo);
-  const assistantAccountSvc = new AssistantAccountService(r.assistantRepo, emailService);
+  const studentAccountSvc = new StudentAccountService(r.studentRepo, emailService, r.studyProgramRepo, r.facultyRepo);
+  const assistantAccountSvc = new AssistantAccountService(r.assistantRepo, emailService, r.facultyRepo);
   const tokenBuilder = new TokenBuilderService(tokenService, planService, r.universityRepo, r.facultyRepo);
   const loginService = new LoginService(
     r.studentRepo,

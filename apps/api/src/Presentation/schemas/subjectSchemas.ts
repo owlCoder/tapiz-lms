@@ -50,6 +50,10 @@ export const addAssistantSchema = z.object({
   assistantId: z.union([z.number().int().positive(), z.string().regex(/^\d+$/)]),
 });
 
+export const enrollByCodeSchema = z.object({
+  code: z.string().trim().min(1).max(12),
+});
+
 export const subjectIdParamSchema = z.object({
   subjectId: id,
 });

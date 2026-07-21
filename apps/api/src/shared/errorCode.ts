@@ -135,6 +135,7 @@ export const MessageCode = {
   CANNOT_REMOVE_SELF_AS_OWNER: "CANNOT_REMOVE_SELF_AS_OWNER",
   CANNOT_ENROLL_OTHER_FACULTY: "CANNOT_ENROLL_OTHER_FACULTY",
   CANNOT_SHARE_WITH_SELF: "CANNOT_SHARE_WITH_SELF",
+  INVALID_ENROLL_CODE: "INVALID_ENROLL_CODE",
 
   // — Conflict / duplicate ——————————————————————————————————————————————
   EMAIL_ALREADY_IN_USE: "EMAIL_ALREADY_IN_USE",
@@ -401,6 +402,7 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   CANNOT_REMOVE_SELF_AS_OWNER: 403,
   CANNOT_ENROLL_OTHER_FACULTY: 403,
   CANNOT_SHARE_WITH_SELF: 400,
+  INVALID_ENROLL_CODE: 404,
   // Conflict / duplicate
   EMAIL_ALREADY_IN_USE: 409,
   TAG_ALREADY_EXISTS: 409,
@@ -648,6 +650,7 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   CANNOT_REMOVE_SELF_AS_OWNER: "Cannot remove yourself as owner",
   CANNOT_ENROLL_OTHER_FACULTY: "Cannot enroll in subjects from another faculty",
   CANNOT_SHARE_WITH_SELF: "Cannot share with yourself",
+  INVALID_ENROLL_CODE: "Invalid or unknown enrollment code",
   // Conflict / duplicate
   EMAIL_ALREADY_IN_USE: "Email is already in use",
   TAG_ALREADY_EXISTS: "A tag with this name already exists",

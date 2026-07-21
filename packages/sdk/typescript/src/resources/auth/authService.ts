@@ -78,6 +78,12 @@ export const authService = {
   getAssistantProfile: () =>
     authApi.authGetAssistantProfile(),
 
+  getAssistantEmailPreferences: () =>
+    authApi.authGetAssistantEmailPreferences(),
+
+  updateAssistantEmailPreferences: (data: { sessionSummaryEmailEnabled?: boolean; weeklyDigestEmailEnabled?: boolean }) =>
+    authApi.authUpdateAssistantEmailPreferences(data),
+
   getAdminProfile: () =>
     authApi.authGetAdminProfile(),
 

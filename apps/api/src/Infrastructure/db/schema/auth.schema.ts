@@ -20,6 +20,10 @@ export const assistants = pgTable("assistants", {
   departmentId:      integer("departmentId"),
   chairId:           integer("chairId"),
   lastSharedSeenAt:  timestamp("last_shared_seen_at", { withTimezone: true }),
+  // Default true: preserves today's always-on behavior for the existing per-session summary mail.
+  sessionSummaryEmailEnabled: boolean("sessionSummaryEmailEnabled").notNull().default(true),
+  // Default false: new feature, opt-in only.
+  weeklyDigestEmailEnabled:   boolean("weeklyDigestEmailEnabled").notNull().default(false),
 });
 
 export const students = pgTable("students", {

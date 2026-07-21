@@ -39,7 +39,7 @@ interface SheetModalsRendererProps {
   sheets: SheetSummary[];
   showExportDialog: boolean;
   exportingPdf: boolean;
-  onExportConfirm: (selectedIds: string[], title?: string) => void;
+  onExportConfirm: (selectedIds: string[], title?: string, printFriendly?: boolean) => void;
   onExportCancel: () => void;
 }
 

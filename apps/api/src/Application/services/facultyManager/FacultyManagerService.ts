@@ -5,11 +5,13 @@ import type { IDepartmentRepository } from "../../../Domain/repositories/institu
 import type { IChairRepository } from "../../../Domain/repositories/institution/IChairRepository";
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 import type { IStudyProgramRepository } from "../../../Domain/repositories/institution/IStudyProgramRepository";
+import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { Result } from "../../../shared/result";
 import type { Assistant } from "../../../Domain/models/Assistant";
 import type { Department } from "../../../Domain/models/Department";
 import type { Chair } from "../../../Domain/models/Chair";
 import type { StudyProgram } from "../../../Domain/models/StudyProgram";
+import type { Subject } from "../../../Domain/models/Subject";
 import type { IFacultyManagerService } from "../../../Domain/services/facultyManager/IFacultyManagerService";
 import type { ChairUpdateDto, CreateFacultyAssistantDto, DepartmentUpdateDto } from "../../../Domain/dto/facultyManager/FacultyManagerPayloadDto";
 import { FacultyManagerDepartmentService } from "./FacultyManagerDepartmentService";
@@ -31,9 +33,10 @@ export class FacultyManagerService implements IFacultyManagerService {
     chairRepo: IChairRepository,
     facultyRepo?: IFacultyRepository,
     studyProgramRepo?: IStudyProgramRepository,
+    subjectAssistantRepo?: ISubjectAssistantBaseRepository,
   ) {
     this.departmentService = new FacultyManagerDepartmentService(departmentRepo, chairRepo);
-    this.assistantService = new FacultyManagerAssistantService(assistantRepo, facultyRepo);
+    this.assistantService = new FacultyManagerAssistantService(assistantRepo, facultyRepo, subjectAssistantRepo);
     this.studentService = new FacultyManagerStudentService(studentRepo);
     this.studyProgramService = new FacultyManagerStudyProgramService(studyProgramRepo);
   }
@@ -104,6 +107,10 @@ export class FacultyManagerService implements IFacultyManagerService {
 
   async createAssistant(facultyId: number, data: CreateFacultyAssistantDto): Promise<Result<Assistant>> {
     return this.assistantService.createAssistant(facultyId, data);
+  }
+
+  async getAssistantSubjects(id: number, facultyId: number): Promise<Result<Subject[]>> {
+    return this.assistantService.getAssistantSubjects(id, facultyId);
   }
 
   // ── Students ────────────────────────────────────────────────────────────────

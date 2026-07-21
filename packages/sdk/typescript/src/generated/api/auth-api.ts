@@ -30,6 +30,8 @@ import type { AuthDeactivateAccountRequest } from '../model';
 // @ts-ignore
 import type { AuthGetAdminProfile200Response } from '../model';
 // @ts-ignore
+import type { AuthGetAssistantEmailPreferences200Response } from '../model';
+// @ts-ignore
 import type { AuthGetAssistantProfile200Response } from '../model';
 // @ts-ignore
 import type { AuthGetStudentProfile200Response } from '../model';
@@ -55,6 +57,8 @@ import type { AuthResetStudentPasswordRequest } from '../model';
 import type { AuthToggle2faRequest } from '../model';
 // @ts-ignore
 import type { AuthTwoFAStatus200Response } from '../model';
+// @ts-ignore
+import type { AuthUpdateAssistantEmailPreferencesRequest } from '../model';
 // @ts-ignore
 import type { AuthUpdateAssistantProfileRequest } from '../model';
 // @ts-ignore
@@ -296,6 +300,39 @@ export const AuthApiAxiosParamCreator = function (configuration?: Configuration)
          */
         authGetAdminProfile: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/auth/admin-profile`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        authGetAssistantEmailPreferences: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/auth/assistant-email-preferences`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -643,6 +680,44 @@ export const AuthApiAxiosParamCreator = function (configuration?: Configuration)
         },
         /**
          * 
+         * @param {AuthUpdateAssistantEmailPreferencesRequest} authUpdateAssistantEmailPreferencesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        authUpdateAssistantEmailPreferences: async (authUpdateAssistantEmailPreferencesRequest: AuthUpdateAssistantEmailPreferencesRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'authUpdateAssistantEmailPreferencesRequest' is not null or undefined
+            assertParamExists('authUpdateAssistantEmailPreferences', 'authUpdateAssistantEmailPreferencesRequest', authUpdateAssistantEmailPreferencesRequest)
+            const localVarPath = `/auth/assistant-email-preferences`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(authUpdateAssistantEmailPreferencesRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {AuthUpdateAssistantProfileRequest} authUpdateAssistantProfileRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -848,6 +923,17 @@ export const AuthApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        async authGetAssistantEmailPreferences(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthGetAssistantEmailPreferences200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.authGetAssistantEmailPreferences(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthApi.authGetAssistantEmailPreferences']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         async authGetAssistantProfile(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthGetAssistantProfile200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.authGetAssistantProfile(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
@@ -946,6 +1032,18 @@ export const AuthApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.authTwoFAStatus(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AuthApi.authTwoFAStatus']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {AuthUpdateAssistantEmailPreferencesRequest} authUpdateAssistantEmailPreferencesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async authUpdateAssistantEmailPreferences(authUpdateAssistantEmailPreferencesRequest: AuthUpdateAssistantEmailPreferencesRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthRegister201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.authUpdateAssistantEmailPreferences(authUpdateAssistantEmailPreferencesRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthApi.authUpdateAssistantEmailPreferences']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1060,6 +1158,14 @@ export const AuthApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
+        authGetAssistantEmailPreferences(options?: RawAxiosRequestConfig): AxiosPromise<AuthGetAssistantEmailPreferences200Response> {
+            return localVarFp.authGetAssistantEmailPreferences(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
         authGetAssistantProfile(options?: RawAxiosRequestConfig): AxiosPromise<AuthGetAssistantProfile200Response> {
             return localVarFp.authGetAssistantProfile(options).then((request) => request(axios, basePath));
         },
@@ -1132,6 +1238,15 @@ export const AuthApiFactory = function (configuration?: Configuration, basePath?
          */
         authTwoFAStatus(options?: RawAxiosRequestConfig): AxiosPromise<AuthTwoFAStatus200Response> {
             return localVarFp.authTwoFAStatus(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {AuthUpdateAssistantEmailPreferencesRequest} authUpdateAssistantEmailPreferencesRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        authUpdateAssistantEmailPreferences(authUpdateAssistantEmailPreferencesRequest: AuthUpdateAssistantEmailPreferencesRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthRegister201Response> {
+            return localVarFp.authUpdateAssistantEmailPreferences(authUpdateAssistantEmailPreferencesRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1227,6 +1342,13 @@ export interface AuthApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
+    authGetAssistantEmailPreferences(options?: RawAxiosRequestConfig): AxiosPromise<AuthGetAssistantEmailPreferences200Response>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
     authGetAssistantProfile(options?: RawAxiosRequestConfig): AxiosPromise<AuthGetAssistantProfile200Response>;
 
     /**
@@ -1290,6 +1412,14 @@ export interface AuthApiInterface {
      * @throws {RequiredError}
      */
     authTwoFAStatus(options?: RawAxiosRequestConfig): AxiosPromise<AuthTwoFAStatus200Response>;
+
+    /**
+     * 
+     * @param {AuthUpdateAssistantEmailPreferencesRequest} authUpdateAssistantEmailPreferencesRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    authUpdateAssistantEmailPreferences(authUpdateAssistantEmailPreferencesRequest: AuthUpdateAssistantEmailPreferencesRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthRegister201Response>;
 
     /**
      * 
@@ -1395,6 +1525,15 @@ export class AuthApi extends BaseAPI implements AuthApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
+    public authGetAssistantEmailPreferences(options?: RawAxiosRequestConfig) {
+        return AuthApiFp(this.configuration).authGetAssistantEmailPreferences(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
     public authGetAssistantProfile(options?: RawAxiosRequestConfig) {
         return AuthApiFp(this.configuration).authGetAssistantProfile(options).then((request) => request(this.axios, this.basePath));
     }
@@ -1475,6 +1614,16 @@ export class AuthApi extends BaseAPI implements AuthApiInterface {
      */
     public authTwoFAStatus(options?: RawAxiosRequestConfig) {
         return AuthApiFp(this.configuration).authTwoFAStatus(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {AuthUpdateAssistantEmailPreferencesRequest} authUpdateAssistantEmailPreferencesRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public authUpdateAssistantEmailPreferences(authUpdateAssistantEmailPreferencesRequest: AuthUpdateAssistantEmailPreferencesRequest, options?: RawAxiosRequestConfig) {
+        return AuthApiFp(this.configuration).authUpdateAssistantEmailPreferences(authUpdateAssistantEmailPreferencesRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

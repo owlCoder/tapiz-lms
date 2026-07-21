@@ -15,6 +15,7 @@ export class Subject {
   minAttendancePct!: number | null;
   isActive!: boolean;
   allowSelfEnrollment!: boolean;
+  enrollCode!: string | null;
   smer!: string;
   createdAt!: Date;
   assistant_id!: number;

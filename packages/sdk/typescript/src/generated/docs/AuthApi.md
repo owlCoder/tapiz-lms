@@ -11,6 +11,7 @@ All URIs are relative to */api*
 |[**authDeactivateAccount**](#authdeactivateaccount) | **POST** /auth/deactivate-account | |
 |[**authDeactivateStudentAccount**](#authdeactivatestudentaccount) | **POST** /auth/deactivate-student-account | |
 |[**authGetAdminProfile**](#authgetadminprofile) | **GET** /auth/admin-profile | |
+|[**authGetAssistantEmailPreferences**](#authgetassistantemailpreferences) | **GET** /auth/assistant-email-preferences | |
 |[**authGetAssistantProfile**](#authgetassistantprofile) | **GET** /auth/assistant-profile | |
 |[**authGetStudentProfile**](#authgetstudentprofile) | **GET** /auth/student-profile | |
 |[**authLogin**](#authlogin) | **POST** /auth/login | |
@@ -20,6 +21,7 @@ All URIs are relative to */api*
 |[**authResetStudentPassword**](#authresetstudentpassword) | **POST** /auth/reset-student-password | |
 |[**authToggle2fa**](#authtoggle2fa) | **POST** /auth/toggle-2fa | |
 |[**authTwoFAStatus**](#authtwofastatus) | **GET** /auth/2fa-status | |
+|[**authUpdateAssistantEmailPreferences**](#authupdateassistantemailpreferences) | **PATCH** /auth/assistant-email-preferences | |
 |[**authUpdateAssistantProfile**](#authupdateassistantprofile) | **PATCH** /auth/assistant-profile | |
 |[**authUpdateStudentProfile**](#authupdatestudentprofile) | **PATCH** /auth/student-profile | |
 |[**authVerify2fa**](#authverify2fa) | **POST** /auth/verify-2fa | |
@@ -370,6 +372,51 @@ This endpoint does not have any parameters.
 ### Return type
 
 **AuthGetAdminProfile200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authGetAssistantEmailPreferences**
+> AuthGetAssistantEmailPreferences200Response authGetAssistantEmailPreferences()
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+const { status, data } = await apiInstance.authGetAssistantEmailPreferences();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**AuthGetAssistantEmailPreferences200Response**
 
 ### Authorization
 
@@ -838,6 +885,60 @@ This endpoint does not have any parameters.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authUpdateAssistantEmailPreferences**
+> AuthRegister201Response authUpdateAssistantEmailPreferences(authUpdateAssistantEmailPreferencesRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthUpdateAssistantEmailPreferencesRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authUpdateAssistantEmailPreferencesRequest: AuthUpdateAssistantEmailPreferencesRequest; //
+
+const { status, data } = await apiInstance.authUpdateAssistantEmailPreferences(
+    authUpdateAssistantEmailPreferencesRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authUpdateAssistantEmailPreferencesRequest** | **AuthUpdateAssistantEmailPreferencesRequest**|  | |
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 

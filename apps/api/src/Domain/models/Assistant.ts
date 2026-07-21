@@ -15,4 +15,6 @@ export class Assistant {
   facultyId!: number | null;
   departmentId!: number | null;
   chairId!: number | null;
+  sessionSummaryEmailEnabled!: boolean;
+  weeklyDigestEmailEnabled!: boolean;
 }

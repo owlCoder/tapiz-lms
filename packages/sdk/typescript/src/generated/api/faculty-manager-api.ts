@@ -40,6 +40,8 @@ import type { FmCreateStudyProgramRequest } from '../model';
 // @ts-ignore
 import type { FmGetAnalyticsKpi200Response } from '../model';
 // @ts-ignore
+import type { FmGetAssistantWorkload200ResponseInner } from '../model';
+// @ts-ignore
 import type { FmGetAssistants200ResponseInner } from '../model';
 // @ts-ignore
 import type { FmGetHealthScore200Response } from '../model';
@@ -63,6 +65,8 @@ import type { InstitutionListStudyProgramsByFaculty200ResponseInner } from '../m
 import type { MaintenanceStop200Response } from '../model';
 // @ts-ignore
 import type { StudentUpdate200Response } from '../model';
+// @ts-ignore
+import type { SubjectGetAll200ResponseInner } from '../model';
 /**
  * FacultyManagerApi - axios parameter creator
  */
@@ -501,6 +505,76 @@ export const FacultyManagerApiAxiosParamCreator = function (configuration?: Conf
             assertParamExists('fmGetAssistantById', 'id', id)
             const localVarPath = `/faculty-manager/assistants/{id}`
                 .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fmGetAssistantSubjects: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('fmGetAssistantSubjects', 'id', id)
+            const localVarPath = `/faculty-manager/assistants/{id}/subjects`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fmGetAssistantWorkload: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/faculty-manager/analytics/assistant-workload`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1199,6 +1273,29 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async fmGetAssistantSubjects(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<SubjectGetAll200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.fmGetAssistantSubjects(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmGetAssistantSubjects']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async fmGetAssistantWorkload(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<FmGetAssistantWorkload200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.fmGetAssistantWorkload(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmGetAssistantWorkload']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -1484,6 +1581,23 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
         },
         /**
          * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fmGetAssistantSubjects(id: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<SubjectGetAll200ResponseInner>> {
+            return localVarFp.fmGetAssistantSubjects(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fmGetAssistantWorkload(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetAssistantWorkload200ResponseInner>> {
+            return localVarFp.fmGetAssistantWorkload(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -1710,6 +1824,21 @@ export interface FacultyManagerApiInterface {
      * @throws {RequiredError}
      */
     fmGetAssistantById(id: number, options?: RawAxiosRequestConfig): AxiosPromise<FmCreateAssistant201Response>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    fmGetAssistantSubjects(id: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<SubjectGetAll200ResponseInner>>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    fmGetAssistantWorkload(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetAssistantWorkload200ResponseInner>>;
 
     /**
      * 
@@ -1947,6 +2076,25 @@ export class FacultyManagerApi extends BaseAPI implements FacultyManagerApiInter
      */
     public fmGetAssistantById(id: number, options?: RawAxiosRequestConfig) {
         return FacultyManagerApiFp(this.configuration).fmGetAssistantById(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public fmGetAssistantSubjects(id: number, options?: RawAxiosRequestConfig) {
+        return FacultyManagerApiFp(this.configuration).fmGetAssistantSubjects(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public fmGetAssistantWorkload(options?: RawAxiosRequestConfig) {
+        return FacultyManagerApiFp(this.configuration).fmGetAssistantWorkload(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

@@ -1,4 +1,4 @@
-import type { IEmailService, SessionSummaryData } from "../../Domain/ports/IEmailService";
+import type { IEmailService, SessionSummaryData, WeeklyDigestData } from "../../Domain/ports/IEmailService";
 
 export interface EmailServiceConfig {
   baseUrl: string;
@@ -38,11 +38,15 @@ export class HttpEmailService implements IEmailService {
     await this.post("/api/mail/send-2fa", { to: email, code, appName: "Tapiz Labs" });
   }
 
-  async sendPasswordResetLink(email: string, resetLink: string): Promise<void> {
-    await this.post("/api/mail/send-reset-password", { to: email, link: resetLink, appName: "Tapiz Labs" });
+  async sendPasswordResetLink(email: string, resetLink: string, logoUrl?: string | null): Promise<void> {
+    await this.post("/api/mail/send-reset-password", { to: email, link: resetLink, appName: "Tapiz Labs", logoUrl });
   }
 
   async sendSessionSummary(email: string, data: SessionSummaryData): Promise<void> {
     await this.post("/api/mail/send-session-summary", { to: email, appName: "Tapiz Labs", ...data });
+  }
+
+  async sendWeeklyDigest(email: string, data: WeeklyDigestData): Promise<void> {
+    await this.post("/api/mail/send-weekly-digest", { to: email, appName: "Tapiz Labs", ...data });
   }
 }

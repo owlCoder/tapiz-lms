@@ -42,8 +42,8 @@
       "ineligible": "Exam eligibility lost (below {{pct}}%)"
     },
     "sections": {
-      "enrollment": "Course enrollment",
-      "subject": "Subject",
+      "enrollment": "Join a course",
+      "subject": "Select subject",
       "announcements": "Announcements",
       "materials": "Materials",
       "quizzes": "Quizzes",
@@ -51,7 +51,7 @@
       "attendanceByType": "Attendance",
       "about": "About app",
       "officeHours": "Office hours",
-      "overview": "Subject overview",
+      "overview": "Subject activity",
       "forms": "Forms",
       "exams": "Exams",
       "team": "My team",
@@ -371,6 +371,7 @@
       "modules": "Modules",
       "healthScore": "Institution health score",
       "subjectAnalytics": "Subject analytics",
+      "assistantWorkload": "Assistant workload",
       "about": "About app"
     },
     "kpi": {

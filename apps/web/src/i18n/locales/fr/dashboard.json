@@ -42,8 +42,8 @@
       "ineligible": "Éligibilité à l'examen perdue (sous {{pct}}%)"
     },
     "sections": {
-      "enrollment": "Inscription aux cours",
-      "subject": "Matière",
+      "enrollment": "Rejoindre un cours",
+      "subject": "Choisir la matière",
       "announcements": "Annonces",
       "materials": "Documents",
       "quizzes": "Quizzes",
@@ -51,7 +51,7 @@
       "attendanceByType": "Présence",
       "about": "À propos de l'application",
       "officeHours": "Heures de consultation",
-      "overview": "Aperçu du cours",
+      "overview": "Activité de la matière",
       "forms": "Formulaires",
       "exams": "Examens",
       "team": "Mon équipe",
@@ -371,6 +371,7 @@
       "modules": "Modules",
       "healthScore": "Score de santé de l'établissement",
       "subjectAnalytics": "Analytique par matière",
+      "assistantWorkload": "Charge de travail des assistants",
       "about": "À propos de l'application"
     },
     "kpi": {

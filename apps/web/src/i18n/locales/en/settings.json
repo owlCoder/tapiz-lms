@@ -6,6 +6,7 @@
   "nav": {
     "account": "Account",
     "appearance": "Appearance",
+    "notifications": "Notifications",
     "language": "Language",
     "guide": "Guide",
     "about": "Info",
@@ -14,6 +15,7 @@
   "sections": {
     "account": "Account",
     "appearance": "Appearance",
+    "notifications": "Notifications",
     "language": "Language",
     "guide": "Guide",
     "appInfo": "Application information",
@@ -26,6 +28,7 @@
     "themeDesc": "Choose between light and dark mode.",
     "light": "Light",
     "dark": "Dark",
+    "auto": "Auto",
     "skinTitle": "Color skins",
     "skinDesc": "Skins recolor the app in both light and dark mode. The landing page always keeps the default look.",
     "skins": {
@@ -37,6 +40,18 @@
       "sand": "Sand",
       "crimson": "Crimson",
       "aurora": "Aurora"
+    }
+  },
+  "notifications": {
+    "title": "Email notifications",
+    "description": "Choose which automatic emails you want to receive.",
+    "sessionSummary": {
+      "label": "Session summary",
+      "description": "Sent after each session you run, with attendance counts."
+    },
+    "weeklyDigest": {
+      "label": "Weekly digest",
+      "description": "A weekly summary of attendance across all your subjects."
     }
   },
   "roles": {

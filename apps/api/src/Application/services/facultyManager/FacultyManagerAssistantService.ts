@@ -2,7 +2,9 @@ import bcrypt from "bcryptjs";
 import { SALT_ROUNDS } from "../../../shared/config";
 import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
+import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { Assistant } from "../../../Domain/models/Assistant";
+import type { Subject } from "../../../Domain/models/Subject";
 import type { CreateFacultyAssistantDto } from "../../../Domain/dto/facultyManager/FacultyManagerPayloadDto";
 import type { Result } from "../../../shared/result";
 import { Ok } from "../../../shared/result";
@@ -14,10 +16,24 @@ export class FacultyManagerAssistantService {
   constructor(
     private readonly assistantRepo: IAssistantRepository,
     private readonly facultyRepo?: IFacultyRepository,
+    private readonly subjectAssistantRepo?: ISubjectAssistantBaseRepository,
   ) {}
 
   async getAssistants(facultyId: number): Promise<Result<AssistantListItem[]>> {
     return this.assistantRepo.findByFaculty(facultyId);
+  }
+
+  /** Subjects/sections an assistant covers — staff-directory reverse lookup, FM-scoped. */
+  async getAssistantSubjects(id: number, facultyId: number): Promise<Result<Subject[]>> {
+    const assistant = await ensureFacultyAssistant(
+      this.assistantRepo,
+      id,
+      facultyId,
+      "Asistent ne pripada vašem fakultetu",
+    );
+    if (!assistant.ok) return assistant;
+    if (!this.subjectAssistantRepo) return Ok([]);
+    return this.subjectAssistantRepo.findSubjectsByAssistant(id);
   }
 
   async assignAssistantToChair(assistantId: number, facultyId: number, chairId: number | null, departmentId: number | null): Promise<Result<void>> {

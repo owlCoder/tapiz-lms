@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **text** | **string** |  | [default to undefined]
 **type** | **string** |  | [default to undefined]
 **points** | **number** |  | [default to undefined]
-**tags** | [**Array&lt;KnowledgeBankDrawRandom200ResponseInnerTagsInner&gt;**](KnowledgeBankDrawRandom200ResponseInnerTagsInner.md) |  | [optional] [default to undefined]
+**tags** | [**Array&lt;KnowledgeBankDetail200ResponseQuestionsInnerTagsInner&gt;**](KnowledgeBankDetail200ResponseQuestionsInnerTagsInner.md) |  | [optional] [default to undefined]
 
 ## Example
 

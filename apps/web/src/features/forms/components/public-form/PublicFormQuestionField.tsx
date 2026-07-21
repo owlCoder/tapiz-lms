@@ -1,4 +1,4 @@
-import { Info } from "@tapizlabs/ui";
+import { Info, Input, Select, Textarea } from "@tapizlabs/ui";
 import type { FormQuestion } from "../../models";
 import type { PublicFormAnswer } from "./types";
 
@@ -36,8 +36,8 @@ export function PublicFormQuestionField({
       </label>
 
       {question.type === "text" && (
-        <input
-          className="input-field w-full"
+        <Input
+          className="w-full"
           placeholder={textPlaceholder}
           value={(answer as string) ?? ""}
           onChange={(event) => onAnswerChange(questionId, event.target.value)}
@@ -45,8 +45,8 @@ export function PublicFormQuestionField({
       )}
 
       {question.type === "textarea" && (
-        <textarea
-          className="input-field w-full resize-none"
+        <Textarea
+          className="w-full resize-none"
           rows={3}
           placeholder={textPlaceholder}
           value={(answer as string) ?? ""}
@@ -55,9 +55,9 @@ export function PublicFormQuestionField({
       )}
 
       {question.type === "number" && (
-        <input
+        <Input
           type="number"
-          className="input-field w-full"
+          className="w-full"
           placeholder={numberPlaceholder}
           value={(answer as string) ?? ""}
           onChange={(event) => onAnswerChange(questionId, event.target.value)}
@@ -65,8 +65,8 @@ export function PublicFormQuestionField({
       )}
 
       {question.type === "select" && (
-        <select
-          className="input-field w-full"
+        <Select
+          className="w-full"
           value={(answer as string) ?? ""}
           onChange={(event) => onAnswerChange(questionId, event.target.value)}
         >
@@ -74,7 +74,7 @@ export function PublicFormQuestionField({
           {question.options.map((option) => (
             <option key={option} value={option}>{option}</option>
           ))}
-        </select>
+        </Select>
       )}
 
       {error && (

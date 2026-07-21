@@ -190,6 +190,7 @@ docs/SessionStudent200ResponseInnerAssistant.md
 docs/StudentList200Response.md
 docs/StudentList200ResponseDataInner.md
 docs/StudentsApi.md
+docs/SubjectEnrollByCodeRequest.md
 docs/SubjectEnrollStudentRequest.md
 docs/SubjectEnrollStudentRequestStudentId.md
 docs/SubjectEnrollStudentsBulk200Response.md
@@ -200,6 +201,7 @@ docs/SubjectGetMy200ResponseInner.md
 docs/SubjectGetMy200ResponseInnerAssistant.md
 docs/SubjectGetStudents200ResponseInner.md
 docs/SubjectGetStudents200ResponseInnerStudent.md
+docs/SubjectRegenerateEnrollCode200Response.md
 docs/SubjectUpdateRequest.md
 docs/SubjectsApi.md
 docs/SystemApi.md
@@ -424,6 +426,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/SessionStudent200ResponseInner.
 src/main/kotlin/rs/tapizlms/sdk/generated/models/SessionStudent200ResponseInnerAssistant.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/StudentList200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/StudentList200ResponseDataInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/SubjectEnrollByCodeRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/SubjectEnrollStudentRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/SubjectEnrollStudentRequestStudentId.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/SubjectEnrollStudentsBulk200Response.kt
@@ -434,6 +437,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/SubjectGetMy200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/SubjectGetMy200ResponseInnerAssistant.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/SubjectGetStudents200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/SubjectGetStudents200ResponseInnerStudent.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/SubjectRegenerateEnrollCode200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/SubjectUpdateRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/TodoCreateRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/TodoList200ResponseInner.kt
@@ -631,6 +635,7 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/SessionStudent200ResponseInnerA
 src/test/kotlin/rs/tapizlms/sdk/generated/models/SessionStudent200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/StudentList200ResponseDataInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/StudentList200ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/SubjectEnrollByCodeRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/SubjectEnrollStudentRequestStudentIdTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/SubjectEnrollStudentRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/SubjectEnrollStudentsBulk200ResponseTest.kt
@@ -641,6 +646,7 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/SubjectGetMy200ResponseInnerAss
 src/test/kotlin/rs/tapizlms/sdk/generated/models/SubjectGetMy200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/SubjectGetStudents200ResponseInnerStudentTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/SubjectGetStudents200ResponseInnerTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/SubjectRegenerateEnrollCode200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/SubjectUpdateRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/TodoCreateRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/TodoList200ResponseInnerTest.kt

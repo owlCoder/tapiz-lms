@@ -3,6 +3,7 @@ export { AssistantPanel } from "./AssistantPanel";
 export { AvailableStudentList } from "./AvailableStudentList";
 export { EnrolledStudentList } from "./EnrolledStudentList";
 export { EnrollmentPanel } from "./EnrollmentPanel";
+export { EnrollCodeCard } from "./EnrollCodeCard";
 export { SelfEnrollmentPanel } from "./SelfEnrollmentPanel";
 export { SmerFilterBar } from "./SmerFilterBar";
 export { SubjectCard } from "./SubjectCard";

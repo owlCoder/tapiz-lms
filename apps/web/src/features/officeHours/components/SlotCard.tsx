@@ -139,12 +139,12 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
                     />
                   )}
                   {role === "student" && !isBooked && !isFull && onBook && (
-                    <Button type="button" size="xs" onClick={onBook} className="inline-flex items-center">
+                    <Button type="button" size="xs" icon={<Icon.Check size={13} />} onClick={onBook}>
                       {t("officeHours.book")}
                     </Button>
                   )}
                   {role === "student" && isBooked && onCancel && (
-                    <Button type="button" variant="ghost" size="xs" onClick={onCancel} className="inline-flex items-center">
+                    <Button type="button" variant="ghost" size="xs" icon={<Icon.Trash size={13} />} onClick={onCancel}>
                       {t("officeHours.cancelBooking")}
                     </Button>
                   )}

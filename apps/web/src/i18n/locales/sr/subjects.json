@@ -25,10 +25,13 @@
   },
   "confirm": {
     "archiveTitle": "Arhiviranje predmeta",
-    "archiveDesc": "Predmet {{name}} postaje neaktivan i uklanja se iz prikaza predmeta do njegove ponovne aktivacije.",
+    "archiveDescBefore": "Predmet",
+    "archiveDescAfter": "postaje neaktivan i uklanja se iz prikaza predmeta do njegove ponovne aktivacije.",
     "activateTitle": "Aktiviranje predmeta",
-    "activateDesc": "Predmet {{name}} će biti ponovo aktiviran i vidljiv učesnicima predmeta.",
-    "activating": "Aktiviranje"
+    "activateDescBefore": "Predmet",
+    "activateDescAfter": "će biti ponovo aktiviran i vidljiv učesnicima predmeta.",
+    "activating": "Aktiviranje",
+    "archiving": "Arhiviranje"
   },
   "tabs": {
     "active": "Aktivni",
@@ -331,7 +334,20 @@
     "emptyAvailable": "Nema dostupnih predmeta za upis",
     "emptyEnrolled": "Niste upisani ni na jedan predmet",
     "unenroll": "Ispiši se",
-    "enroll": "Upiši se"
+    "enroll": "Upiši se",
+    "codeTitle": "Upis putem koda",
+    "codePlaceholder": "Unesite kod za upis",
+    "codeSubmit": "Upiši se",
+    "codeError": "Nevažeći ili nepoznat kod za upis"
+  },
+  "enrollCode": {
+    "title": "Kod za pozivanje studenata",
+    "description": "Podeli ovaj kod da bi se studenti upisali bez čekanja odobrenja",
+    "none": "Kod još nije generisan",
+    "copy": "Kopiraj",
+    "copied": "Kopirano",
+    "generate": "Generiši kod",
+    "regenerate": "Generiši novi kod"
   },
   "detailPanel": {
     "tabStudents": "Studenti",

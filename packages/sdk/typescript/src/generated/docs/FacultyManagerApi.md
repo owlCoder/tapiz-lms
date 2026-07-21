@@ -16,6 +16,8 @@ All URIs are relative to */api*
 |[**fmDeleteDepartment**](#fmdeletedepartment) | **DELETE** /faculty-manager/departments/{id} | |
 |[**fmGetAnalyticsKpi**](#fmgetanalyticskpi) | **GET** /faculty-manager/analytics/kpi | |
 |[**fmGetAssistantById**](#fmgetassistantbyid) | **GET** /faculty-manager/assistants/{id} | |
+|[**fmGetAssistantSubjects**](#fmgetassistantsubjects) | **GET** /faculty-manager/assistants/{id}/subjects | |
+|[**fmGetAssistantWorkload**](#fmgetassistantworkload) | **GET** /faculty-manager/analytics/assistant-workload | |
 |[**fmGetAssistants**](#fmgetassistants) | **GET** /faculty-manager/assistants | |
 |[**fmGetChairs**](#fmgetchairs) | **GET** /faculty-manager/departments/{deptId}/chairs | |
 |[**fmGetDepartments**](#fmgetdepartments) | **GET** /faculty-manager/departments | |
@@ -692,6 +694,108 @@ const { status, data } = await apiInstance.fmGetAssistantById(
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **fmGetAssistantSubjects**
+> Array<SubjectGetAll200ResponseInner> fmGetAssistantSubjects()
+
+
+### Example
+
+```typescript
+import {
+    FacultyManagerApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new FacultyManagerApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.fmGetAssistantSubjects(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<SubjectGetAll200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **fmGetAssistantWorkload**
+> Array<FmGetAssistantWorkload200ResponseInner> fmGetAssistantWorkload()
+
+
+### Example
+
+```typescript
+import {
+    FacultyManagerApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new FacultyManagerApi(configuration);
+
+const { status, data } = await apiInstance.fmGetAssistantWorkload();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<FmGetAssistantWorkload200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

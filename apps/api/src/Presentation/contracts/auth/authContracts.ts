@@ -11,12 +11,13 @@ import {
   requestPasswordResetSchema,
   resetStudentPasswordSchema,
   toggle2faSchema,
+  updateAssistantEmailPreferencesSchema,
   updateAssistantProfileSchema,
   updateStudentProfileSchema,
   verify2faSchema,
 } from "../../schemas/auth/authSchemas";
 import { entityIdParamSchema } from "../../schemas/institutionSchemas";
-import { adminProfileSchema, assistantProfileSchema, loginResultSchema, studentProfileSchema, twoFAStatusSchema } from "./authResponses";
+import { adminProfileSchema, assistantEmailPreferencesSchema, assistantProfileSchema, loginResultSchema, studentProfileSchema, twoFAStatusSchema } from "./authResponses";
 
 export const registerContract = defineContract({
   operationId: "authRegister",
@@ -199,6 +200,39 @@ export const updateAssistantProfileContract = defineContract({
   },
 });
 
+export const getAssistantEmailPreferencesContract = defineContract({
+  operationId: "authGetAssistantEmailPreferences",
+  tags: ["auth"],
+  method: "get",
+  path: "/assistant-email-preferences",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: assistantEmailPreferencesSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+  },
+});
+
+export const updateAssistantEmailPreferencesContract = defineContract({
+  operationId: "authUpdateAssistantEmailPreferences",
+  tags: ["auth"],
+  method: "patch",
+  path: "/assistant-email-preferences",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: updateAssistantEmailPreferencesSchema, contentType: "application/json" },
+  responses: {
+    200: { json: successEnvelopeSchema() },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+  },
+});
+
 export const deactivateAccountContract = defineContract({
   operationId: "authDeactivateAccount",
   tags: ["auth"],
@@ -342,6 +376,8 @@ export const authContractManifest = defineContractRouter({
     changePasswordAssistantContract,
     getAssistantProfileContract,
     updateAssistantProfileContract,
+    getAssistantEmailPreferencesContract,
+    updateAssistantEmailPreferencesContract,
     deactivateAccountContract,
     getStudentProfileContract,
     updateStudentProfileContract,

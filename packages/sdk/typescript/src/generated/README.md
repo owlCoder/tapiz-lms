@@ -122,6 +122,7 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**authDeactivateAccount**](docs/AuthApi.md#authdeactivateaccount) | **POST** /auth/deactivate-account | 
 *AuthApi* | [**authDeactivateStudentAccount**](docs/AuthApi.md#authdeactivatestudentaccount) | **POST** /auth/deactivate-student-account | 
 *AuthApi* | [**authGetAdminProfile**](docs/AuthApi.md#authgetadminprofile) | **GET** /auth/admin-profile | 
+*AuthApi* | [**authGetAssistantEmailPreferences**](docs/AuthApi.md#authgetassistantemailpreferences) | **GET** /auth/assistant-email-preferences | 
 *AuthApi* | [**authGetAssistantProfile**](docs/AuthApi.md#authgetassistantprofile) | **GET** /auth/assistant-profile | 
 *AuthApi* | [**authGetStudentProfile**](docs/AuthApi.md#authgetstudentprofile) | **GET** /auth/student-profile | 
 *AuthApi* | [**authLogin**](docs/AuthApi.md#authlogin) | **POST** /auth/login | 
@@ -131,6 +132,7 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**authResetStudentPassword**](docs/AuthApi.md#authresetstudentpassword) | **POST** /auth/reset-student-password | 
 *AuthApi* | [**authToggle2fa**](docs/AuthApi.md#authtoggle2fa) | **POST** /auth/toggle-2fa | 
 *AuthApi* | [**authTwoFAStatus**](docs/AuthApi.md#authtwofastatus) | **GET** /auth/2fa-status | 
+*AuthApi* | [**authUpdateAssistantEmailPreferences**](docs/AuthApi.md#authupdateassistantemailpreferences) | **PATCH** /auth/assistant-email-preferences | 
 *AuthApi* | [**authUpdateAssistantProfile**](docs/AuthApi.md#authupdateassistantprofile) | **PATCH** /auth/assistant-profile | 
 *AuthApi* | [**authUpdateStudentProfile**](docs/AuthApi.md#authupdatestudentprofile) | **PATCH** /auth/student-profile | 
 *AuthApi* | [**authVerify2fa**](docs/AuthApi.md#authverify2fa) | **POST** /auth/verify-2fa | 
@@ -198,6 +200,8 @@ Class | Method | HTTP request | Description
 *FacultyManagerApi* | [**fmDeleteDepartment**](docs/FacultyManagerApi.md#fmdeletedepartment) | **DELETE** /faculty-manager/departments/{id} | 
 *FacultyManagerApi* | [**fmGetAnalyticsKpi**](docs/FacultyManagerApi.md#fmgetanalyticskpi) | **GET** /faculty-manager/analytics/kpi | 
 *FacultyManagerApi* | [**fmGetAssistantById**](docs/FacultyManagerApi.md#fmgetassistantbyid) | **GET** /faculty-manager/assistants/{id} | 
+*FacultyManagerApi* | [**fmGetAssistantSubjects**](docs/FacultyManagerApi.md#fmgetassistantsubjects) | **GET** /faculty-manager/assistants/{id}/subjects | 
+*FacultyManagerApi* | [**fmGetAssistantWorkload**](docs/FacultyManagerApi.md#fmgetassistantworkload) | **GET** /faculty-manager/analytics/assistant-workload | 
 *FacultyManagerApi* | [**fmGetAssistants**](docs/FacultyManagerApi.md#fmgetassistants) | **GET** /faculty-manager/assistants | 
 *FacultyManagerApi* | [**fmGetChairs**](docs/FacultyManagerApi.md#fmgetchairs) | **GET** /faculty-manager/departments/{deptId}/chairs | 
 *FacultyManagerApi* | [**fmGetDepartments**](docs/FacultyManagerApi.md#fmgetdepartments) | **GET** /faculty-manager/departments | 
@@ -428,6 +432,7 @@ Class | Method | HTTP request | Description
 *SubjectsApi* | [**subjectCreate**](docs/SubjectsApi.md#subjectcreate) | **POST** /subjects | 
 *SubjectsApi* | [**subjectCreateFromTemplate**](docs/SubjectsApi.md#subjectcreatefromtemplate) | **POST** /subjects/from-template | 
 *SubjectsApi* | [**subjectDeactivate**](docs/SubjectsApi.md#subjectdeactivate) | **DELETE** /subjects/{id} | 
+*SubjectsApi* | [**subjectEnrollByCode**](docs/SubjectsApi.md#subjectenrollbycode) | **POST** /subjects/enroll-by-code | 
 *SubjectsApi* | [**subjectEnrollStudent**](docs/SubjectsApi.md#subjectenrollstudent) | **POST** /subjects/{id}/enroll | 
 *SubjectsApi* | [**subjectEnrollStudentsBulk**](docs/SubjectsApi.md#subjectenrollstudentsbulk) | **POST** /subjects/{id}/enroll-bulk | 
 *SubjectsApi* | [**subjectGetAll**](docs/SubjectsApi.md#subjectgetall) | **GET** /subjects | 
@@ -440,6 +445,7 @@ Class | Method | HTTP request | Description
 *SubjectsApi* | [**subjectGetStorageUsage**](docs/SubjectsApi.md#subjectgetstorageusage) | **GET** /subjects/{id}/storage-usage | 
 *SubjectsApi* | [**subjectGetStudents**](docs/SubjectsApi.md#subjectgetstudents) | **GET** /subjects/{id}/students | 
 *SubjectsApi* | [**subjectGetStudentsPaged**](docs/SubjectsApi.md#subjectgetstudentspaged) | **GET** /subjects/{id}/students/paged | 
+*SubjectsApi* | [**subjectRegenerateEnrollCode**](docs/SubjectsApi.md#subjectregenerateenrollcode) | **POST** /subjects/{id}/enroll-code | 
 *SubjectsApi* | [**subjectRemoveAssistant**](docs/SubjectsApi.md#subjectremoveassistant) | **DELETE** /subjects/{id}/assistants/{assistantId} | 
 *SubjectsApi* | [**subjectReorder**](docs/SubjectsApi.md#subjectreorder) | **PATCH** /subjects/reorder | 
 *SubjectsApi* | [**subjectSelfEnroll**](docs/SubjectsApi.md#subjectselfenroll) | **POST** /subjects/{id}/self-enroll | 
@@ -535,6 +541,7 @@ Class | Method | HTTP request | Description
  - [AuthConfirmPasswordResetRequest](docs/AuthConfirmPasswordResetRequest.md)
  - [AuthDeactivateAccountRequest](docs/AuthDeactivateAccountRequest.md)
  - [AuthGetAdminProfile200Response](docs/AuthGetAdminProfile200Response.md)
+ - [AuthGetAssistantEmailPreferences200Response](docs/AuthGetAssistantEmailPreferences200Response.md)
  - [AuthGetAssistantProfile200Response](docs/AuthGetAssistantProfile200Response.md)
  - [AuthGetStudentProfile200Response](docs/AuthGetStudentProfile200Response.md)
  - [AuthLogin200Response](docs/AuthLogin200Response.md)
@@ -555,6 +562,7 @@ Class | Method | HTTP request | Description
  - [AuthResetStudentPasswordRequestStudentId](docs/AuthResetStudentPasswordRequestStudentId.md)
  - [AuthToggle2faRequest](docs/AuthToggle2faRequest.md)
  - [AuthTwoFAStatus200Response](docs/AuthTwoFAStatus200Response.md)
+ - [AuthUpdateAssistantEmailPreferencesRequest](docs/AuthUpdateAssistantEmailPreferencesRequest.md)
  - [AuthUpdateAssistantProfileRequest](docs/AuthUpdateAssistantProfileRequest.md)
  - [AuthUpdateAssistantProfileRequestEmail](docs/AuthUpdateAssistantProfileRequestEmail.md)
  - [AuthUpdateStudentProfileRequest](docs/AuthUpdateStudentProfileRequest.md)
@@ -633,6 +641,7 @@ Class | Method | HTTP request | Description
  - [FmGetAnalyticsKpi200Response](docs/FmGetAnalyticsKpi200Response.md)
  - [FmGetAnalyticsKpi200ResponseAtRiskStudentsInner](docs/FmGetAnalyticsKpi200ResponseAtRiskStudentsInner.md)
  - [FmGetAnalyticsKpi200ResponseSubjectActivityInner](docs/FmGetAnalyticsKpi200ResponseSubjectActivityInner.md)
+ - [FmGetAssistantWorkload200ResponseInner](docs/FmGetAssistantWorkload200ResponseInner.md)
  - [FmGetAssistants200ResponseInner](docs/FmGetAssistants200ResponseInner.md)
  - [FmGetHealthScore200Response](docs/FmGetHealthScore200Response.md)
  - [FmGetHealthScore200ResponseAttendance](docs/FmGetHealthScore200ResponseAttendance.md)
@@ -683,10 +692,10 @@ Class | Method | HTTP request | Description
  - [KnowledgeBankDetail200Response](docs/KnowledgeBankDetail200Response.md)
  - [KnowledgeBankDetail200ResponseQuestionsInner](docs/KnowledgeBankDetail200ResponseQuestionsInner.md)
  - [KnowledgeBankDetail200ResponseQuestionsInnerOptionsInner](docs/KnowledgeBankDetail200ResponseQuestionsInnerOptionsInner.md)
+ - [KnowledgeBankDetail200ResponseQuestionsInnerTagsInner](docs/KnowledgeBankDetail200ResponseQuestionsInnerTagsInner.md)
  - [KnowledgeBankDrawByDistributionRequest](docs/KnowledgeBankDrawByDistributionRequest.md)
  - [KnowledgeBankDrawByDistributionRequestDistributionInner](docs/KnowledgeBankDrawByDistributionRequestDistributionInner.md)
  - [KnowledgeBankDrawRandom200ResponseInner](docs/KnowledgeBankDrawRandom200ResponseInner.md)
- - [KnowledgeBankDrawRandom200ResponseInnerTagsInner](docs/KnowledgeBankDrawRandom200ResponseInnerTagsInner.md)
  - [KnowledgeBankImport201Response](docs/KnowledgeBankImport201Response.md)
  - [KnowledgeBankImportRequest](docs/KnowledgeBankImportRequest.md)
  - [KnowledgeBankImportRequestQuestionsInner](docs/KnowledgeBankImportRequestQuestionsInner.md)
@@ -873,6 +882,7 @@ Class | Method | HTTP request | Description
  - [SubjectCreateFromTemplate201Response](docs/SubjectCreateFromTemplate201Response.md)
  - [SubjectCreateFromTemplateRequest](docs/SubjectCreateFromTemplateRequest.md)
  - [SubjectCreateRequest](docs/SubjectCreateRequest.md)
+ - [SubjectEnrollByCodeRequest](docs/SubjectEnrollByCodeRequest.md)
  - [SubjectEnrollStudentsBulk200Response](docs/SubjectEnrollStudentsBulk200Response.md)
  - [SubjectEnrollStudentsBulkRequest](docs/SubjectEnrollStudentsBulkRequest.md)
  - [SubjectGetAll200ResponseInner](docs/SubjectGetAll200ResponseInner.md)
@@ -884,6 +894,7 @@ Class | Method | HTTP request | Description
  - [SubjectGetStudents200ResponseInner](docs/SubjectGetStudents200ResponseInner.md)
  - [SubjectGetStudents200ResponseInnerStudent](docs/SubjectGetStudents200ResponseInnerStudent.md)
  - [SubjectGetStudentsPaged200Response](docs/SubjectGetStudentsPaged200Response.md)
+ - [SubjectRegenerateEnrollCode200Response](docs/SubjectRegenerateEnrollCode200Response.md)
  - [SubjectReorderRequest](docs/SubjectReorderRequest.md)
  - [SubjectUpdateRequest](docs/SubjectUpdateRequest.md)
  - [SyllabusCreateRequest](docs/SyllabusCreateRequest.md)

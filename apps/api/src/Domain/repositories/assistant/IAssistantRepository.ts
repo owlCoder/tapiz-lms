@@ -13,6 +13,8 @@ export interface IAssistantRepository {
   update(assistant: Assistant): Promise<Result<Assistant>>;
   updateLastLogin(id: number, lastLoginAt: Date): Promise<Result<void>>;
   updateTwoFactor(id: number, enabled: boolean): Promise<Result<void>>;
+  updateEmailPreferences(id: number, data: { sessionSummaryEmailEnabled?: boolean; weeklyDigestEmailEnabled?: boolean }): Promise<Result<void>>;
+  getEmailPreferences(id: number): Promise<Result<{ sessionSummaryEmailEnabled: boolean; weeklyDigestEmailEnabled: boolean } | null>>;
   deactivate(id: number): Promise<Result<void>>;
   getProfile(id: number): Promise<Result<AssistantProfileDto | null>>;
   updateInstitution(id: number, data: InstitutionLinkDto): Promise<Result<void>>;

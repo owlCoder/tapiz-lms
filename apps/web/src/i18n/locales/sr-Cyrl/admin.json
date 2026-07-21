@@ -471,6 +471,8 @@
       "info": "Преглед и управљање асистентима — креирање налога, измена података и контрола приступа.",
       "toggleOpen": "Нови асистент",
       "toggleClose": "Затвори",
+      "viewSubjects": "Предмети",
+      "noSubjects": "Овај асистент није додељен ниједном предмету.",
       "confirm": {
         "deactivateTitle": "Деактивирати {{firstName}} {{lastName}}?",
         "deactivateDesc": "Асистент неће моћи да се пријави на систем.",
@@ -627,7 +629,12 @@
       "colSubject": "Предмет",
       "loading": "Учитавање аналитике...",
       "subjectActivityTitle": "Активност по предмету (последњих 30 дана)",
-      "subjects": "Предмети"
+      "subjects": "Предмети",
+      "workloadTitle": "Оптерећење асистената (последњих 30 дана)",
+      "colAssistant": "Асистент",
+      "colSubjects": "Предмети",
+      "colSessions": "Термини",
+      "colStudents": "Студенти"
     },
     "healthScore": {
       "activity": "Активност",
@@ -753,6 +760,7 @@
       "name": "Назив",
       "prefix": "Префикс",
       "scopes": "Овлашћења",
+      "requests": "Захтеви",
       "lastUsed": "Последње коришћен",
       "status": "Статус",
       "actions": "Акције"

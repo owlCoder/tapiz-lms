@@ -9,6 +9,7 @@ import { IStudentBaseRepository } from "../../../../Domain/repositories/student/
 import { IStudentAccountService } from "../../../../Domain/services/auth/account/IStudentAccountService";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import type { IStudyProgramRepository } from "../../../../Domain/repositories/institution/IStudyProgramRepository";
+import type { IFacultyRepository } from "../../../../Domain/repositories/institution/IFacultyRepository";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { runInBackground } from "../../../../Infrastructure/background/backgroundTask";
 import { randomBytes } from "crypto";
@@ -23,6 +24,7 @@ export class StudentAccountService implements IStudentAccountService {
     private readonly studentRepo: IStudentBaseRepository,
     private readonly emailService: IEmailService,
     private readonly studyProgramRepo?: IStudyProgramRepository,
+    private readonly facultyRepo?: IFacultyRepository,
   ) {}
 
   async register(dto: RegisterStudentDto): Promise<Result<void>> {
@@ -170,9 +172,13 @@ export class StudentAccountService implements IStudentAccountService {
     await valkey.setex(`pwd-reset:${token}`, 1800, JSON.stringify({ email, role: "student" }));
     // Reset always goes through the web client; the app just triggers the email.
     const resetLink = `${CLIENT_URL}/reset-password?token=${token}`;
+    const facultyId = emailResult.value.facultyId;
+    const logoUrl = facultyId != null && this.facultyRepo
+      ? await this.facultyRepo.findById(facultyId).then((r) => (r.ok ? r.value?.logoUrl ?? null : null)).catch(() => null)
+      : null;
     // Non-blocking: mail-api can take up to 15s; waitUntil keeps the Vercel
     // invocation alive after the response so the send still completes.
-    runInBackground("password-reset-email", this.emailService.sendPasswordResetLink(email, resetLink));
+    runInBackground("password-reset-email", this.emailService.sendPasswordResetLink(email, resetLink, logoUrl));
     return Ok(undefined);
   }
 

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, Check, FormError } from "@tapizlabs/ui";
+import { ArrowLeft, Button, Check, FormError, Send } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useApiError } from "../../../../shared/hooks/useApiError";
 import { useStudentFormView, useMyFormResponse, useSubmitStudentForm } from "../../hooks/useFormQueries";
@@ -132,14 +132,16 @@ export function StudentFormFill({ formId, subjectId, onBack }: StudentFormFillPr
 
         {submit.isError && <FormError message={resolveApiError(submit.error, t("student.submitError"))} />}
 
-        <button
+        <Button
           type="button"
+          variant="primary"
+          className="w-full"
+          icon={<Send size={14} />}
+          loading={submit.isPending}
           onClick={onSubmit}
-          disabled={submit.isPending}
-          className="btn-primary w-full"
         >
           {submit.isPending ? t("student.submitting") : t("student.submit")}
-        </button>
+        </Button>
       </div>
     </div>
   );

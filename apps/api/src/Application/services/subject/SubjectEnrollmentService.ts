@@ -1,3 +1,4 @@
+import { randomBytes } from "crypto";
 import { ISubjectEnrollmentService } from "../../../Domain/services/subject/ISubjectEnrollmentService";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import { Subject } from "../../../Domain/models/Subject";
@@ -17,6 +18,16 @@ import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
 
 const ENROLLED_SUBJECTS_TTL = 120;
 const enrolledSubjectsKey = (studentId: number) => cacheKey("subjects", "student", studentId);
+
+const ENROLL_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O/1/I to avoid confusion
+const ENROLL_CODE_LENGTH = 7;
+
+function generateEnrollCode(): string {
+  const bytes = randomBytes(ENROLL_CODE_LENGTH);
+  let code = "";
+  for (let i = 0; i < ENROLL_CODE_LENGTH; i++) code += ENROLL_CODE_ALPHABET[bytes[i] % ENROLL_CODE_ALPHABET.length];
+  return code;
+}
 
 export class SubjectEnrollmentService implements ISubjectEnrollmentService {
   constructor(
@@ -139,5 +150,34 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     removeEnrolledStudent(studentId, subjectId).catch(() => {});
     invalidate(enrolledSubjectsKey(studentId)).catch(() => {});
     return Ok(undefined);
+  }
+
+  async enrollByCode(studentId: number, code: string): Promise<Result<Subject>> {
+    const subjectResult = await this.subjectBaseRepo.findByEnrollCode(code.trim().toUpperCase());
+    if (!subjectResult.ok) return subjectResult;
+    if (!subjectResult.value) return ErrCode(MessageCode.INVALID_ENROLL_CODE);
+    const subject = subjectResult.value;
+    if (!subject.isActive) return ErrCode(MessageCode.SUBJECT_NOT_ACTIVE);
+
+    const enrollResult = await this.subjectEnrollmentRepo.enrollStudent(studentId, subject.id);
+    if (!enrollResult.ok) return enrollResult;
+    addEnrolledStudent(studentId, subject.id).catch(() => {});
+    invalidate(enrolledSubjectsKey(studentId)).catch(() => {});
+    return Ok(subject);
+  }
+
+  async regenerateEnrollCode(assistantId: number, subjectId: number): Promise<Result<string>> {
+    const [subjectResult, accessResult] = await Promise.all([
+      this.subjectBaseRepo.findById(subjectId),
+      this.subjectAssistantRepo.hasAccess(assistantId, subjectId),
+    ]);
+    if (!subjectResult.ok) return subjectResult;
+    if (!subjectResult.value) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
+    if (!accessResult.ok || !accessResult.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
+
+    const code = generateEnrollCode();
+    const result = await this.subjectBaseRepo.setEnrollCode(subjectId, code);
+    if (!result.ok) return result;
+    return Ok(code);
   }
 }
