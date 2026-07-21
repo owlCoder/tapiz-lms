@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Session } from "../../../../../shared/models/Session";
 import type { SessionType } from "../../../../../constants/SessionTypes";
+import { Select, FieldLabel } from "@tapizlabs/ui";
 
 interface SessionSelectorProps {
   sessions: Session[];
@@ -46,32 +47,29 @@ export function SessionSelector({ sessions, selectedSessionId, onSelect }: Sessi
 
   if (sessions.length === 0) return null;
 
-  const labelCls = "block text-xs font-medium text-txt-3 mb-1";
-  const selectCls = "w-full border border-border-hi bg-ink-400 px-2.5 py-1.5 text-sm text-txt-1 outline-none focus:border-primary-300";
-
   return (
-    <div className="flex flex-col sm:flex-row sm:items-end gap-3">
+    <div className="flex flex-col sm:flex-row gap-3">
       <div className="flex-1 min-w-0">
-        <label className={labelCls}>{t("qr.page.typeLabel")}</label>
-        <select
+        <FieldLabel htmlFor="session-type-select">{t("qr.page.typeLabel")}</FieldLabel>
+        <Select
+          id="session-type-select"
           value={selectedType}
           onChange={(e) => handleTypeChange(e.target.value)}
-          className={selectCls}
         >
           {sessionTypes.map(type => (
             <option key={type} value={type}>
               {t(`sessionTypes.${type as SessionType}`, { defaultValue: type })}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="flex-1 min-w-0">
-        <label className={labelCls}>{t("qr.page.numberLabel")}</label>
-        <select
+        <FieldLabel htmlFor="session-number-select">{t("qr.page.numberLabel")}</FieldLabel>
+        <Select
+          id="session-number-select"
           value={selectedSessionId}
           onChange={(e) => onSelect(e.target.value ? Number(e.target.value) : "")}
-          className={selectCls}
           disabled={filteredSessions.length === 0}
         >
           <option value="">{t("panel.selectSession", { defaultValue: "— Izaberite termin —" })}</option>
@@ -80,7 +78,7 @@ export function SessionSelector({ sessions, selectedSessionId, onSelect }: Sessi
               {t("filters.sessionNumber", { number: s.sessionNumber })}
             </option>
           ))}
-        </select>
+        </Select>
         {filteredSessions.length === 0 && (
           <p className="text-xs text-warn mt-1">{t("sessions.page.emptyType", { type: selectedType })}</p>
         )}

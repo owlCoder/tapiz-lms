@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **sessionType** | **string** |  | [default to undefined]
 **isActive** | **boolean** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
+**assistant** | [**SessionStudent200ResponseInnerAssistant**](SessionStudent200ResponseInnerAssistant.md) |  | [default to undefined]
 
 ## Example
 
@@ -22,6 +23,7 @@ const instance: SessionStudent200ResponseInner = {
     sessionType,
     isActive,
     createdAt,
+    assistant,
 };
 ```
 

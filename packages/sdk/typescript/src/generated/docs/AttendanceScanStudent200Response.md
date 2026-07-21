@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **message** | **string** |  | [default to undefined]
 **sessionNumber** | **number** |  | [default to undefined]
 **recordedAt** | **string** |  | [default to undefined]
-**student** | [**AttendanceScanStudent200ResponseStudent**](AttendanceScanStudent200ResponseStudent.md) |  | [default to undefined]
+**student** | [**SessionStudent200ResponseInnerAssistant**](SessionStudent200ResponseInnerAssistant.md) |  | [default to undefined]
 
 ## Example
 

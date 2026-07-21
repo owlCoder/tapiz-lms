@@ -11,6 +11,7 @@
 | **isActive** | **kotlin.Boolean** |  |  |
 | **sessionType** | [**inline**](#SessionType) |  |  |
 | **createdAt** | **kotlin.String** |  |  |
+| **assistant** | [**SessionStudent200ResponseInnerAssistant**](SessionStudent200ResponseInnerAssistant.md) |  |  [optional] |
 
 
 <a id="SessionType"></a>

@@ -52,7 +52,7 @@ export function StudentPracticalView({ subjectId }: StudentPracticalViewProps) {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="truncate text-base font-semibold text-txt-1">{activity.title}</p>
-                    <span className="rounded-full shrink-0 border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
+                    <span className="rounded-full shrink-0 border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
                       {activity.activityType}
                     </span>
                     {openUploads && (
@@ -62,13 +62,13 @@ export function StudentPracticalView({ subjectId }: StudentPracticalViewProps) {
                     )}
                   </div>
                   <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-full border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
+                    <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
                       {t("practical.uploadRange", {
                         from: formatDate(activity.uploadsOpenAt),
                         to: formatDate(activity.uploadsCloseAt),
                       })}
                     </span>
-                    <span className="rounded-full border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
+                    <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
                       {t("practical.attachments", { count: activity.attachmentCount })}
                     </span>
                   </div>

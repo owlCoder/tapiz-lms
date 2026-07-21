@@ -22,7 +22,7 @@ interface GuideEntry {
 
 function GuideRow({ icon, title, desc }: GuideEntry) {
   return (
-    <div className="flex gap-3 rounded-lg border border-border bg-ink-300 p-3.5">
+    <div className="flex gap-3 rounded-lg border border-border bg-ink-200 p-3.5">
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-hi bg-ink-400 text-primary-300">
         {icon}
       </div>

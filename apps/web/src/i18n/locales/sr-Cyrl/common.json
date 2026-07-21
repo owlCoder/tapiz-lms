@@ -283,6 +283,7 @@
     "SUBJECT_ALREADY_EXISTS": "Предмет са истим називом, шифром и академском годином већ постоји.",
     "SUBJECT_ALREADY_ACTIVE": "Предмет је већ активан.",
     "ATTENDANCE_ALREADY_RECORDED": "Присуство је већ евидентирано за овај термин.",
+    "ATTENDANCE_LOCKED_TO_ASSISTANT": "Присуство за овај тип термина је већ евидентирано код другог асистента.",
     "INDEX_ALREADY_REGISTERED": "Број индекса је већ регистрован.",
     "STUDENT_ALREADY_ENROLLED": "Студент је већ уписан на овај предмет.",
     "ASSISTANT_ALREADY_OWNER": "Асистент је већ власник предмета.",

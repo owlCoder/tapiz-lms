@@ -44,7 +44,7 @@ export function QuizListItem({
   onDelete,
 }: QuizListItemProps) {
   return (
-    <div className="rounded-lg group border border-border-hi bg-ink-300 px-4 py-3 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
+    <div className="rounded-lg group border border-border bg-ink-200 px-4 py-3 transition-colors hover:border-primary-300/30 hover:bg-primary-300/8">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender">
           <span className="text-xs font-semibold text-primary-300">
@@ -62,21 +62,21 @@ export function QuizListItem({
             </span>
           </button>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-            <span className="rounded-full border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
+            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
               {t("quiz.questions", { count: quiz.drawCount ?? quiz.questionCount })}
             </span>
-            <span className="rounded-full border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
+            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
               {t("quiz.maxAttempts", { count: quiz.maxAttempts })}
             </span>
             {quiz.durationMinutes && (
-              <span className="rounded-full border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
+              <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
                 {t("quiz.duration", { minutes: quiz.durationMinutes })}
               </span>
             )}
-            <span className="rounded-full border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
+            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
               {t("quiz.opensAt")}: {formatQuizDate(quiz.opensAt)}
             </span>
-            <span className="rounded-full border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-3">
+            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
               {t("quiz.closesAt")}: {formatQuizDate(quiz.closesAt)}
             </span>
           </div>

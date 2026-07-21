@@ -147,7 +147,7 @@ export function SubjectForm({
                 )}
               </div>
             ) : (
-              <div className="rounded-lg flex items-center gap-2 px-3 h-9.5 border border-border bg-ink-300">
+              <div className="rounded-lg flex items-center gap-2 px-3 h-9.5 border border-border bg-ink-200">
                 <span className={`px-2 py-0.5 text-xs font-semibold ${smerBadge?.bg} ${smerBadge?.text}`}>{smer}</span>
                 <span className="ml-auto text-[10px] font-medium text-warn">{t("form.majorReadonly")}</span>
               </div>

@@ -37,7 +37,7 @@ export function PostSchedulePanel({
       <Switch checked={enabled} onChange={onToggleEnabled} label={t("posts.scheduleToggle")} />
 
       {enabled && (
-        <div className="rounded-lg space-y-3 border border-border-hi bg-ink-300 p-3 text-sm">
+        <div className="rounded-lg space-y-3 border border-border-hi bg-ink-200 p-3 text-sm">
           <p className="text-xs text-txt-4">{t("posts.scheduleHint")}</p>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

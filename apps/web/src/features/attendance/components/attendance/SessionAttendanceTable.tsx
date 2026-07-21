@@ -54,7 +54,7 @@ export const AttendanceTable = memo(function AttendanceTable({
           <span className="font-medium text-txt-1">
             {a.student.lastName} {a.student.firstName}
           </span>
-          <p className="text-xs text-txt-3 mt-0.5">
+          <p className="text-xs text-txt-3 mt-1">
             <span className="mr-1 rounded border border-border-hi bg-ink-300 px-1 py-0.5 text-xs font-semibold text-primary-300">
               {a.student.smer} {a.student.indexNumber}/{a.student.enrollmentYear}
             </span>
@@ -68,32 +68,32 @@ export const AttendanceTable = memo(function AttendanceTable({
       sortable: true,
       sortAccessor: (a) => a.session.sessionNumber,
       cell: (a) => (
-        <span className="inline-flex items-center gap-1 rounded border border-border-hi bg-ink-300 px-2 py-0.5 text-xs font-medium text-primary-300">
-          #{a.session.sessionNumber}
-        </span>
+        <>
+          <TypeBadge type={a.session.sessionType as SessionType} number={a.session.sessionNumber} />
+          <p className="mt-1">
+            <span className="inline-flex items-center rounded-md bg-primary-300/10 px-1.5 py-0.5 text-[11px] font-medium text-primary-300">
+              {new Date(a.recordedAt).toLocaleDateString(dateLocale(), {
+                day: "2-digit", month: "2-digit", year: "numeric",
+              })}{" "}
+              {new Date(a.recordedAt).toLocaleTimeString(dateLocale(), {
+                hour: "2-digit", minute: "2-digit",
+              })}
+            </span>
+          </p>
+        </>
       ),
     },
     {
-      id: "type",
-      header: t("attendanceTable.colType"),
+      id: "assistant",
+      header: t("attendanceTable.colAssistant"),
       sortable: true,
-      sortAccessor: (a) => a.session.sessionType ?? "",
-      cell: (a) => <TypeBadge type={a.session.sessionType as SessionType} />,
-    },
-    {
-      id: "date",
-      header: t("attendanceTable.colRecorded"),
-      sortable: true,
-      sortAccessor: (a) => new Date(a.recordedAt),
-      cell: (a) => (
-        <span className="text-txt-3 text-xs">
-          {new Date(a.recordedAt).toLocaleDateString(dateLocale(), {
-            day: "2-digit", month: "2-digit", year: "numeric",
-          })}{" "}
-          {new Date(a.recordedAt).toLocaleTimeString(dateLocale(), {
-            hour: "2-digit", minute: "2-digit",
-          })}
+      sortAccessor: (a) => a.session.assistant ? `${a.session.assistant.lastName} ${a.session.assistant.firstName}` : "",
+      cell: (a) => a.session.assistant ? (
+        <span className="text-txt-2 text-sm">
+          {a.session.assistant.firstName} {a.session.assistant.lastName}
         </span>
+      ) : (
+        <span className="text-txt-4 text-xs">—</span>
       ),
     },
   ];
@@ -129,19 +129,16 @@ export const AttendanceTable = memo(function AttendanceTable({
                     <p className="text-sm font-semibold text-txt-1">
                       {a.student.lastName} {a.student.firstName}
                     </p>
-                    <p className="text-xs text-txt-3">
+                    <p className="text-xs text-txt-3 mt-0.5">
                       {a.student.smer} {a.student.indexNumber}/{a.student.enrollmentYear}
                     </p>
                   </div>
                 </div>
-                <TypeBadge type={a.session.sessionType as SessionType} />
+                <TypeBadge type={a.session.sessionType as SessionType} number={a.session.sessionNumber} />
               </div>
 
-              <div className="flex items-center justify-between text-xs">
-                <span className="inline-flex items-center gap-1 rounded border border-border-hi bg-ink-300 px-2 py-0.5 font-medium text-primary-300">
-                  {t("attendanceTable.colSession")}&nbsp;#{a.session.sessionNumber}
-                </span>
-                <span className="text-txt-3">
+              <div className="flex items-center justify-end text-xs">
+                <span className="inline-flex items-center rounded-md bg-primary-300/10 px-1.5 py-0.5 text-[11px] font-medium text-primary-300">
                   {new Date(a.recordedAt).toLocaleDateString(dateLocale(), {
                     day: "2-digit", month: "2-digit",
                   })}{" "}
@@ -150,6 +147,12 @@ export const AttendanceTable = memo(function AttendanceTable({
                   })}
                 </span>
               </div>
+
+              {a.session.assistant && (
+                <p className="text-xs text-txt-3">
+                  {t("attendanceTable.colAssistant")}: <span className="text-txt-2 font-medium">{a.session.assistant.firstName} {a.session.assistant.lastName}</span>
+                </p>
+              )}
 
               {deleteButton(a)}
             </div>

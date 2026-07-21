@@ -101,7 +101,7 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
         const isFull = term.maxSeats != null && term.registeredCount >= term.maxSeats && !term.isRegistered;
 
         return (
-          <div key={term.id} className="rounded-lg border border-border-hi bg-ink-300 px-4 py-3">
+          <div key={term.id} className="rounded-lg border border-border bg-ink-200 px-4 py-3">
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-ink-400 text-primary-300">
                 <Icon.Calendar size={17} />

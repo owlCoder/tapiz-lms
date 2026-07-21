@@ -12,6 +12,7 @@
 | **sessionType** | [**inline**](#SessionType) |  |  |
 | **createdAt** | **kotlin.String** |  |  |
 | **subject** | [**NotificationList200ResponseDataInnerSubject**](NotificationList200ResponseDataInnerSubject.md) |  |  |
+| **assistant** | [**SessionStudent200ResponseInnerAssistant**](SessionStudent200ResponseInnerAssistant.md) |  |  |
 
 
 <a id="SessionType"></a>

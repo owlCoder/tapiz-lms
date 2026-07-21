@@ -43,7 +43,7 @@ export function SyllabusWeekList({ subjectId, weeks, onEdit, onDelete }: Syllabu
   return (
     <ol className="space-y-2">
       {weeks.map((week) => (
-        <li key={week.id} className="flex gap-3 rounded-lg border border-border-hi bg-ink-300 px-4 py-3">
+        <li key={week.id} className="flex gap-3 rounded-lg border border-border bg-ink-200 px-4 py-3">
           <div className="flex h-9 w-9 shrink-0 flex-col items-center justify-center rounded-md bg-ink-400">
             <span className="text-sm font-bold text-primary-300">{week.weekNumber}</span>
           </div>

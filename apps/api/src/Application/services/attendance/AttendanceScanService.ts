@@ -9,6 +9,7 @@ import type { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
 import type { ScanStudentQRDto } from "../../../Domain/dto/attendance/ScanStudentQRDto";
 import type { ScannedStudent, ScanStudentResult } from "../../../Domain/dto/attendance/ScanStudentResult";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import { SessionType } from "../../../Domain/types";
 import {
   atomicAssistantScan,
   atomicScan,
@@ -35,6 +36,7 @@ import type { Result } from "../../../shared/result";
 import { Err, ErrCode, Ok } from "../../../shared/result";
 import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import {
+  attendanceLockedToOtherAssistant,
   duplicateAttendance,
   expiredQr,
   invalidQr,
@@ -72,6 +74,9 @@ export class AttendanceScanService {
           enrollmentKey: enrollmentSetKey(cachedSession.subjectId),
           enrollmentKeyPopulated: true,
           nowSeconds,
+          subjectId: cachedSession.subjectId,
+          sessionType: cachedSession.sessionType,
+          assistantId: cachedSession.assistantId,
         });
         if (result !== "no_session") {
           if (result === "ok") {
@@ -89,12 +94,16 @@ export class AttendanceScanService {
 
     let sessionNumber: number;
     let subjectId: number | undefined;
+    let sessionType: SessionType | undefined;
+    let assistantId: number | undefined;
 
     if (cachedSession) {
       if (cachedSession.token !== dto.token) return invalidQr();
       if (nowSeconds > cachedSession.expiresAtUnix) return expiredQr();
       sessionNumber = cachedSession.sessionNumber;
       subjectId = cachedSession.subjectId;
+      sessionType = cachedSession.sessionType;
+      assistantId = cachedSession.assistantId;
     } else {
       const sessionResult = await this.sessionRepo.findById(dto.sessionId);
       if (!sessionResult.ok) return sessionResult;
@@ -104,17 +113,21 @@ export class AttendanceScanService {
       if (new Date() > session.qrExpiresAt) return expiredQr();
       sessionNumber = session.sessionNumber;
       subjectId = session.subject?.id;
-      if (subjectId !== undefined) {
+      sessionType = session.sessionType;
+      assistantId = session.assistant?.id;
+      if (subjectId !== undefined && assistantId !== undefined) {
         setSessionScanCache(dto.sessionId, {
           token: session.qrToken,
           expiresAt: session.qrExpiresAt.toISOString(),
           subjectId,
           sessionNumber: session.sessionNumber,
+          sessionType,
+          assistantId,
         }).catch(() => {});
       }
     }
 
-    if (subjectId !== undefined) {
+    if (subjectId !== undefined && assistantId !== undefined && sessionType !== undefined) {
       try {
         const result = await atomicScan({
           entry,
@@ -123,6 +136,9 @@ export class AttendanceScanService {
           enrollmentKey: enrollmentSetKey(subjectId),
           enrollmentKeyPopulated: true,
           nowSeconds,
+          subjectId,
+          sessionType,
+          assistantId,
         });
         if (result !== "no_session") {
           return this.handleAtomicResult(result, sessionNumber);
@@ -159,6 +175,12 @@ export class AttendanceScanService {
     if (!sessionFallback.ok) return sessionFallback;
     if (!sessionFallback.value) return ErrCode(MessageCode.SLOT_NOT_FOUND);
 
+    const conflictResult = await this.attendanceBaseRepo.findConflictingAssistantAttendance(
+      studentId, sessionFallback.value.subject.id, sessionFallback.value.sessionType, sessionFallback.value.assistant.id,
+    );
+    if (!conflictResult.ok) return conflictResult;
+    if (conflictResult.value) return attendanceLockedToOtherAssistant();
+
     const saveResult = await this.attendanceBaseRepo.save(studentResult.value, sessionFallback.value);
     if (!saveResult.ok) return saveResult;
     return successScan(sessionFallback.value.sessionNumber, saveResult.value.recordedAt);
@@ -181,7 +203,7 @@ export class AttendanceScanService {
 
     const metaResult = await this.resolveSessionMeta(dto.sessionId);
     if (!metaResult.ok) return metaResult;
-    const { subjectId, sessionNumber } = metaResult.value;
+    const { subjectId, sessionNumber, sessionType, assistantId: sessionAssistantId } = metaResult.value;
 
     const accessResult = await this.ensureAssistantAccessCached(assistantId, subjectId);
     if (!accessResult.ok) return accessResult;
@@ -205,9 +227,13 @@ export class AttendanceScanService {
         entry,
         enrollmentKey: enrollmentSetKey(subjectId),
         enforceEnrollment: enrollmentReady,
+        subjectId,
+        sessionType,
+        assistantId: sessionAssistantId,
       });
       if (result === "not_enrolled") return notEnrolled();
       if (result === "duplicate") return duplicateAttendance();
+      if (result === "locked_to_other_assistant") return attendanceLockedToOtherAssistant();
       // Fire-and-forget launched before the response; a missed threshold flush is non-critical —
       // the external cron flush is the authoritative trigger (see attendanceFlush.ts).
       pendingCountForSession(dto.sessionId)
@@ -238,18 +264,30 @@ export class AttendanceScanService {
     if (!sessionResult.ok) return sessionResult;
     if (!sessionResult.value) return ErrCode(MessageCode.SLOT_NOT_FOUND);
 
+    const conflictResult = await this.attendanceBaseRepo.findConflictingAssistantAttendance(
+      student.id, sessionResult.value.subject.id, sessionResult.value.sessionType, sessionResult.value.assistant.id,
+    );
+    if (!conflictResult.ok) return conflictResult;
+    if (conflictResult.value) return attendanceLockedToOtherAssistant();
+
     const saveResult = await this.attendanceBaseRepo.save(studentResult.value, sessionResult.value);
     if (!saveResult.ok) return saveResult;
     return successStudentScan(sessionResult.value.sessionNumber, saveResult.value.recordedAt, student);
   }
 
   /**
-   * subjectId/sessionNumber for a session, cheap on repeat scans: the rolling-QR scan cache when
-   * the projector is live, otherwise a dedicated meta key warmed from the DB once per session.
+   * subjectId/sessionNumber/sessionType/assistantId for a session, cheap on repeat scans: the
+   * rolling-QR scan cache when the projector is live, otherwise a dedicated meta key warmed
+   * from the DB once per session.
    */
-  private async resolveSessionMeta(sessionId: number): Promise<Result<{ subjectId: number; sessionNumber: number }>> {
+  private async resolveSessionMeta(sessionId: number): Promise<Result<{ subjectId: number; sessionNumber: number; sessionType: SessionType; assistantId: number }>> {
     const cachedScan = await getSessionScanCache(sessionId).catch(() => null);
-    if (cachedScan) return Ok({ subjectId: cachedScan.subjectId, sessionNumber: cachedScan.sessionNumber });
+    if (cachedScan) {
+      return Ok({
+        subjectId: cachedScan.subjectId, sessionNumber: cachedScan.sessionNumber,
+        sessionType: cachedScan.sessionType, assistantId: cachedScan.assistantId,
+      });
+    }
 
     const cachedMeta = await getSessionMetaCache(sessionId);
     if (cachedMeta) return Ok(cachedMeta);
@@ -257,9 +295,9 @@ export class AttendanceScanService {
     const sessionResult = await this.sessionRepo.findById(sessionId);
     if (!sessionResult.ok) return sessionResult;
     const session = sessionResult.value;
-    if (!session || session.subject?.id === undefined) return ErrCode(MessageCode.SLOT_NOT_FOUND);
+    if (!session || session.subject?.id === undefined || session.assistant?.id === undefined) return ErrCode(MessageCode.SLOT_NOT_FOUND);
 
-    const meta = { subjectId: session.subject.id, sessionNumber: session.sessionNumber };
+    const meta = { subjectId: session.subject.id, sessionNumber: session.sessionNumber, sessionType: session.sessionType, assistantId: session.assistant.id };
     setSessionMetaCache(sessionId, meta).catch(() => {});
     return Ok(meta);
   }
@@ -292,6 +330,7 @@ export class AttendanceScanService {
       case "expired": return expiredQr();
       case "not_enrolled": return notEnrolled();
       case "duplicate": return duplicateAttendance();
+      case "locked_to_other_assistant": return attendanceLockedToOtherAssistant();
       case "ok": return successScan(sessionNumber, new Date());
       default:
         return Err("Greška pri evidentiranju prisustva", StatusByCode[ErrorCode.INTERNAL]);

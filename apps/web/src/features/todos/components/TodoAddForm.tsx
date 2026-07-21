@@ -30,14 +30,14 @@ export function TodoAddForm({ onCreate }: Props) {
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={t("todos.placeholder")}
-        className="rounded-sm flex-1 px-3 py-2 text-sm bg-ink-200 border border-border-hi text-txt-1 placeholder:text-txt-4 focus:outline-none focus:border-primary-400 transition-colors"
+        className="rounded-lg h-10 flex-1 px-3.5 text-sm bg-ink-200 border border-border text-txt-1 placeholder:text-txt-4 outline-none focus:border-primary-300/40 transition-colors"
       />
       <Button
         variant="primary"
         icon={<Plus size={14} />}
         onClick={submit}
         disabled={!value.trim()}
-        className="w-full sm:w-auto justify-center"
+        className="w-full sm:w-auto justify-center h-10"
       >
         {t("todos.add")}
       </Button>

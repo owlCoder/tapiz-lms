@@ -43,6 +43,8 @@ export class SessionQrService {
         expiresAt: expiresAt.toISOString(),
         subjectId,
         sessionNumber: session.sessionNumber,
+        sessionType: session.sessionType,
+        assistantId: session.assistant.id,
       }),
       getValkeyClient().setex(qrImageKey(session.id), secondsLeft, qrDataUrl).catch(() => {}),
     ]);

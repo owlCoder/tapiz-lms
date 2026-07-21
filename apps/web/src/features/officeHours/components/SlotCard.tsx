@@ -82,13 +82,13 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
                 {(slot.location || slot.notes) && (
                   <div className="mt-2 flex flex-wrap gap-2 text-xs text-txt-4">
                     {slot.location && (
-                      <span className="rounded-lg inline-flex items-center gap-1 border border-border-hi bg-ink-200 px-2 py-1">
+                      <span className="rounded-lg inline-flex items-center gap-1 border border-border bg-ink-200 px-2 py-1">
                         <Icon.OfficeHours size={11} className="shrink-0 text-primary-300" />
                         <span>{slot.location}</span>
                       </span>
                     )}
                     {slot.notes && (
-                      <span className="rounded-lg inline-flex items-center gap-1 border border-border-hi bg-ink-200 px-2 py-1">
+                      <span className="rounded-lg inline-flex items-center gap-1 border border-border bg-ink-200 px-2 py-1">
                         <Icon.Info size={11} className="shrink-0 text-primary-300" />
                         <span>{slot.notes}</span>
                       </span>
@@ -202,7 +202,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
               <>
                 <div className="space-y-2">
                   {pagedBookings.map((booking, bookingIndex) => (
-                    <div key={booking.id} className="rounded-lg border border-border-hi bg-ink-300 px-3 py-2.5">
+                    <div key={booking.id} className="rounded-lg border border-border bg-ink-200 px-3 py-2.5">
                       <div className="flex items-start gap-3">
                         <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border-hi bg-ink-400">
                           <span className="text-xs font-semibold text-primary-300">

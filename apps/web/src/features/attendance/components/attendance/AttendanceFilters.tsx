@@ -5,6 +5,12 @@ import { Button } from "@tapizlabs/ui";
 import { TypeFilterBar } from "../sessions/TypeFilterBar";
 import type { SessionType } from "../../../../constants/SessionTypes";
 
+interface AssistantOption {
+  id: number;
+  firstName: string;
+  lastName: string;
+}
+
 interface AttendanceFiltersProps {
   search: string;
   onSearchChange: (val: string) => void;
@@ -13,9 +19,12 @@ interface AttendanceFiltersProps {
   filterSessionNumber: number | null;
   onSessionNumberChange: (val: number | null) => void;
   sessionOptions: number[];
-  filterSessionType: SessionType | null;          
+  filterSessionType: SessionType | null;
   onSessionTypeChange: (val: SessionType | null) => void;
-  availableSessionTypes: Set<SessionType>;       
+  availableSessionTypes: Set<SessionType>;
+  filterAssistantId: number | null;
+  onAssistantChange: (val: number | null) => void;
+  assistantOptions: AssistantOption[];
   hasActiveFilters: boolean;
   onClearFilters: () => void;
 }
@@ -31,6 +40,9 @@ export function AttendanceFilters({
   filterSessionType,
   onSessionTypeChange,
   availableSessionTypes,
+  filterAssistantId,
+  onAssistantChange,
+  assistantOptions,
   hasActiveFilters,
   onClearFilters,
 }: AttendanceFiltersProps) {
@@ -77,6 +89,22 @@ export function AttendanceFilters({
             ))}
           </select>
         </div>
+
+        {/* Assistant select – only meaningful when the subject has more than one assistant */}
+        {assistantOptions.length > 1 && (
+          <div className="flex-1 sm:flex-initial sm:w-48">
+            <select
+              className="input-field text-sm w-full"
+              value={filterAssistantId ?? ""}
+              onChange={(e) => onAssistantChange(e.target.value ? Number(e.target.value) : null)}
+            >
+              <option value="">{t("filters.allAssistants", { defaultValue: "Svi asistenti" })}</option>
+              {assistantOptions.map(a => (
+                <option key={a.id} value={a.id}>{a.firstName} {a.lastName}</option>
+              ))}
+            </select>
+          </div>
+        )}
 
         {/* Clear filters button – pushed right on desktop, wraps on mobile */}
         {hasActiveFilters && (

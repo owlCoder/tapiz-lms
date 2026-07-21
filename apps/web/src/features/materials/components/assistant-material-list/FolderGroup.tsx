@@ -32,7 +32,7 @@ export function FolderGroup({
       <button
         type="button"
         onClick={() => setCollapsed((prev) => !prev)}
-        className="rounded-lg flex w-full items-center gap-2 border border-border-hi bg-ink-300 px-2 py-1.5 text-left"
+        className="rounded-lg flex w-full items-center gap-2 border border-border bg-ink-200 px-2 py-1.5 text-left transition-colors hover:border-primary-300/30 hover:bg-primary-300/8"
       >
         <Icon.Layers size={13} className="text-primary-300" />
         <span className="flex-1 text-xs font-semibold text-txt-2">{label}</span>

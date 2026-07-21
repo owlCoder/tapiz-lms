@@ -2,10 +2,11 @@
   "page": {
     "title": "Prisustva",
     "subtitle": "{{count}} evidentiranih prisustva",
-    "info": "Sva evidentirana prisustva za izabrani predmet.",
+    "info": "Sva evidentirana prisustva za izabrani predmet. Pojedinačni zapisi čuvaju se za tekuću i prethodnu školsku godinu; starije godine čuvaju se samo kao zbirni podaci po predmetu.",
     "empty": "Nema evidentiranih prisustva.",
     "selectSubject": "Odaberite predmet",
-    "retentionNotice": "Pojedinačni zapisi prisustva čuvaju se za tekuću i prethodnu školsku godinu; starije godine čuvaju se samo kao zbirni podaci po predmetu."
+    "tabPanel": "Po terminu",
+    "tabTable": "Sva prisustva"
   },
   "toasts": {
     "added": "Prisustvo dodato",
@@ -59,10 +60,13 @@
     "allPresent": "Svi studenti su prisutni",
     "panelTitle": "Prisustvo po terminu",
     "panelSubtitle": "Pregled i dodavanje prisustva po terminu i tipu",
-    "selectSession": "— Izaberite termin —"
+    "selectSession": "— Izaberite termin —",
+    "viewList": "Lista",
+    "viewGrid": "Mreža"
   },
   "filters": {
     "allSessions": "Svi termini",
+    "allAssistants": "Svi asistenti",
     "sessionNumber": "Termin #{{number}}",
     "searchPlaceholder": "Pretražite studente...",
     "clearFilters": "Poništi filtere"
@@ -73,6 +77,7 @@
     "colType": "Tip termina",
     "colRecorded": "Evidentirano",
     "colActions": "Akcije",
+    "colAssistant": "Realizovao",
     "markAbsent": "Odsustvo",
     "deleting": "Brisanje...",
     "empty": "Nema evidentiranih prisustava."
@@ -85,6 +90,7 @@
     "colStatus": "Status",
     "colExpires": "Ističe",
     "colCreated": "Kreiran",
+    "colAssistant": "Asistent",
     "colAttendance": "Prisustvo",
     "viewBtn": "Pregled prisustva",
     "viewBtnShort": "Pregled",

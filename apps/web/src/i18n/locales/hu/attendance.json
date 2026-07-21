@@ -2,10 +2,11 @@
   "page": {
     "title": "Jelenlét",
     "subtitle": "{{count}} rögzített jelenlét",
-    "info": "Az összes rögzített jelenlét a kiválasztott tárgyhoz.",
+    "info": "Az összes rögzített jelenlét a kiválasztott tárgyhoz. Az alkalmankénti bejegyzések a jelenlegi és az előző tanévre őrződnek meg; a régebbi évek csak tantárgyankénti összesítésként maradnak meg.",
     "empty": "Nincs rögzített jelenlét.",
     "selectSubject": "Válasszon tárgyat",
-    "retentionNotice": "Az alkalmankénti jelenléti bejegyzések a jelenlegi és az előző tanévre őrződnek meg; a régebbi évek csak tantárgyankénti összesítésként maradnak meg."
+    "tabPanel": "Foglalkozásonként",
+    "tabTable": "Összes jelenlét"
   },
   "toasts": {
     "added": "Jelenlét hozzáadva",
@@ -59,10 +60,13 @@
     "allPresent": "Minden hallgató jelen van",
     "panelTitle": "Jelenlét foglalkozásonként",
     "panelSubtitle": "Jelenlét megtekintése és rögzítése foglalkozásonként",
-    "selectSession": "— Válasszon foglalkozást —"
+    "selectSession": "— Válasszon foglalkozást —",
+    "viewList": "Lista",
+    "viewGrid": "Rács"
   },
   "filters": {
     "allSessions": "Összes foglalkozás",
+    "allAssistants": "Összes oktató",
     "sessionNumber": "#{{number}}. foglalkozás",
     "searchPlaceholder": "Hallgatók keresése...",
     "clearFilters": "Szűrők törlése"
@@ -73,6 +77,7 @@
     "colType": "Foglalkozás típusa",
     "colRecorded": "Rögzítve",
     "colActions": "Műveletek",
+    "colAssistant": "Levezette",
     "markAbsent": "Hiányzás",
     "deleting": "Törlés...",
     "empty": "Nincs rögzített jelenlét."
@@ -85,6 +90,7 @@
     "colStatus": "Státusz",
     "colExpires": "Lejár",
     "colCreated": "Létrehozva",
+    "colAssistant": "Oktató",
     "colAttendance": "Jelenlét",
     "viewBtn": "Jelenlét megtekintése",
     "viewBtnShort": "Megtekintés",

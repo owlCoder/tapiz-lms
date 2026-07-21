@@ -22,7 +22,7 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
 
   if (todos.length === 0) {
     return (
-      <div className="card flex flex-col items-center justify-center py-16 text-center gap-3">
+      <div className="rounded-lg flex flex-col items-center justify-center gap-3 border border-border bg-ink-200 py-16 text-center">
         <CheckSquare size={32} className="text-txt-4 opacity-40" />
         <p className="text-sm text-txt-3">{t("todos.empty")}</p>
       </div>
@@ -53,14 +53,14 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
       />
 
       {activeList.length === 0 ? (
-        <div className="card flex flex-col items-center justify-center py-10 text-center gap-2">
+        <div className="rounded-lg flex flex-col items-center justify-center gap-2 border border-border bg-ink-200 py-10 text-center">
           <CheckSquare size={24} className="text-txt-4 opacity-40" />
           <p className="text-sm text-txt-3">
             {tab === "pending" ? t("todos.emptyPending") : t("todos.emptyDone")}
           </p>
         </div>
       ) : (
-        <div className="border border-border overflow-hidden">
+        <div className="flex flex-col gap-2">
           {activeList.map((todo) => (
             <TodoItem key={todo.id} todo={todo} onToggle={onToggle} onUpdate={onUpdate} onDelete={onDelete} />
           ))}

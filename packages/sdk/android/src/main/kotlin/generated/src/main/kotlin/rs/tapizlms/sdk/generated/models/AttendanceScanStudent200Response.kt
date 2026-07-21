@@ -23,7 +23,7 @@
 
 package rs.tapizlms.sdk.generated.models
 
-import rs.tapizlms.sdk.generated.models.AttendanceScanStudent200ResponseStudent
+import rs.tapizlms.sdk.generated.models.SessionStudent200ResponseInnerAssistant
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -51,7 +51,7 @@ data class AttendanceScanStudent200Response (
     val recordedAt: kotlin.String,
 
     @SerialName(value = "student")
-    val student: AttendanceScanStudent200ResponseStudent
+    val student: SessionStudent200ResponseInnerAssistant
 
 ) {
 

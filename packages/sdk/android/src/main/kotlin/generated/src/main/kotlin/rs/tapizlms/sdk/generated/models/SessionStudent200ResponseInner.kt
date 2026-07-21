@@ -23,6 +23,7 @@
 
 package rs.tapizlms.sdk.generated.models
 
+import rs.tapizlms.sdk.generated.models.SessionStudent200ResponseInnerAssistant
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -36,6 +37,7 @@ import kotlinx.serialization.Contextual
  * @param sessionType 
  * @param isActive 
  * @param createdAt 
+ * @param assistant 
  */
 @Serializable
 
@@ -54,7 +56,10 @@ data class SessionStudent200ResponseInner (
     val isActive: kotlin.Boolean,
 
     @SerialName(value = "createdAt")
-    val createdAt: kotlin.String
+    val createdAt: kotlin.String,
+
+    @SerialName(value = "assistant")
+    val assistant: SessionStudent200ResponseInnerAssistant
 
 ) {
 

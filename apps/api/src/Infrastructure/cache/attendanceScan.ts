@@ -1,6 +1,8 @@
 import { getValkeyClient } from "./valkeyClient";
 import { cacheKey } from "../../shared/cacheKey";
 import { ATTENDANCE_FLUSH_THRESHOLD } from "../../shared/config";
+import { attendanceAssistantLockKey, ASSISTANT_LOCK_TTL_S } from "./scanCache";
+import { SessionType } from "../../Domain/types";
 
 export const FLUSH_THRESHOLD = ATTENDANCE_FLUSH_THRESHOLD;
 const SESSION_BUFFER_TTL_S = 72 * 3600; // 72h — must outlive external cron delay + one failed flush
@@ -24,7 +26,8 @@ export type AtomicScanResult =
   | "no_session"    // session key missing from cache — caller must fall back to DB
   | "expired"       // QR token has expired
   | "bad_token"     // token mismatch
-  | "not_enrolled"; // student not in enrollment set
+  | "not_enrolled"  // student not in enrollment set
+  | "locked_to_other_assistant"; // student already attends this (subject, sessionType) under a different assistant
 
 // Single Lua round-trip for the entire scan hot-path:
 //   KEYS[1] = session scan key           (session:scan:<sessionId>)
@@ -33,6 +36,7 @@ export type AtomicScanResult =
 //   KEYS[4] = dedup key                  (attendance:dedup:<sessionId>:<studentId>)
 //   KEYS[5] = global sessions set key    (attendance:pending:sessions)
 //   KEYS[6] = per-session pending set    (attendance:pending:keys:<sessionId>)
+//   KEYS[7] = assistant lock key         (attendance:assistant-lock:<subjectId>:<sessionType>:<studentId>)
 //   ARGV[1] = submitted token
 //   ARGV[2] = studentId (string)
 //   ARGV[3] = now (unix seconds, string)
@@ -40,6 +44,8 @@ export type AtomicScanResult =
 //   ARGV[5] = pending TTL seconds
 //   ARGV[6] = session_id (string)
 //   ARGV[7] = "1" if enrollment key is populated, "0" to skip enrollment check
+//   ARGV[8] = this session's assistantId (string)
+//   ARGV[9] = assistant lock TTL seconds
 const ATOMIC_SCAN_SCRIPT = `
 local sess_raw = redis.call('GET', KEYS[1])
 if not sess_raw then return "no_session" end
@@ -57,11 +63,17 @@ end
 
 if redis.call('EXISTS', KEYS[4], KEYS[3]) > 0 then return "duplicate" end
 
+local lockedAssistant = redis.call('GET', KEYS[7])
+if lockedAssistant and lockedAssistant ~= ARGV[8] then return "locked_to_other_assistant" end
+
 local ttl = tonumber(ARGV[5])
 redis.call('SET', KEYS[3], ARGV[4], 'EX', ttl)
 redis.call('SADD', KEYS[5], ARGV[6])
 redis.call('SADD', KEYS[6], KEYS[3])
 redis.call('EXPIRE', KEYS[6], ttl)
+if not lockedAssistant then
+  redis.call('SET', KEYS[7], ARGV[8], 'EX', ARGV[9])
+end
 return "ok"
 `;
 
@@ -72,6 +84,9 @@ export interface AtomicScanParams {
   enrollmentKey: string;
   enrollmentKeyPopulated: boolean;
   nowSeconds: number;
+  subjectId: number;
+  sessionType: SessionType;
+  assistantId: number;
 }
 
 export async function atomicScan(p: AtomicScanParams): Promise<AtomicScanResult> {
@@ -80,10 +95,11 @@ export async function atomicScan(p: AtomicScanParams): Promise<AtomicScanResult>
   const dk = dedupKey(p.entry.sessionId, p.entry.studentId);
   const sk = sessionsSetKey();
   const psk = sessionPendingSetKey(p.entry.sessionId);
+  const lk = attendanceAssistantLockKey(p.entry.studentId, p.subjectId, p.sessionType);
   const result = await valkey.eval(
     ATOMIC_SCAN_SCRIPT,
-    6,
-    p.sessionScanKey, p.enrollmentKey, pk, dk, sk, psk,
+    7,
+    p.sessionScanKey, p.enrollmentKey, pk, dk, sk, psk, lk,
     p.token,
     String(p.entry.studentId),
     String(p.nowSeconds),
@@ -91,24 +107,29 @@ export async function atomicScan(p: AtomicScanParams): Promise<AtomicScanResult>
     String(SESSION_BUFFER_TTL_S),
     String(p.entry.sessionId),
     p.enrollmentKeyPopulated ? "1" : "0",
+    String(p.assistantId),
+    String(ASSISTANT_LOCK_TTL_S),
   ) as string;
   return result as AtomicScanResult;
 }
 
 // Assistant-driven scan (assistant scans a student's personal QR). The assistant is already
 // authorized for the session's subject before this runs, so there is no session-token/expiry
-// gate — only the enrollment check (optional), dedup, and the buffered write, kept in one
-// atomic Lua round-trip like the student self-scan above.
+// gate — only the enrollment check (optional), dedup, assistant lock-in, and the buffered
+// write, kept in one atomic Lua round-trip like the student self-scan above.
 //   KEYS[1] = enrollment set key         (enrollment:<subjectId>)
 //   KEYS[2] = pending key                (attendance:pending:<sessionId>:<studentId>)
 //   KEYS[3] = dedup key                  (attendance:dedup:<sessionId>:<studentId>)
 //   KEYS[4] = global sessions set key    (attendance:pending:sessions)
 //   KEYS[5] = per-session pending set    (attendance:pending:keys:<sessionId>)
+//   KEYS[6] = assistant lock key         (attendance:assistant-lock:<subjectId>:<sessionType>:<studentId>)
 //   ARGV[1] = studentId (string)
 //   ARGV[2] = serialised PendingAttendance JSON
 //   ARGV[3] = pending TTL seconds
 //   ARGV[4] = session_id (string)
 //   ARGV[5] = "1" if the enrollment set is populated and must be enforced
+//   ARGV[6] = this session's assistantId (string)
+//   ARGV[7] = assistant lock TTL seconds
 const ASSISTANT_SCAN_SCRIPT = `
 if ARGV[5] == "1" then
   local enrolled = redis.call('SISMEMBER', KEYS[1], ARGV[1])
@@ -117,37 +138,50 @@ end
 
 if redis.call('EXISTS', KEYS[3], KEYS[2]) > 0 then return "duplicate" end
 
+local lockedAssistant = redis.call('GET', KEYS[6])
+if lockedAssistant and lockedAssistant ~= ARGV[6] then return "locked_to_other_assistant" end
+
 local ttl = tonumber(ARGV[3])
 redis.call('SET', KEYS[2], ARGV[2], 'EX', ttl)
 redis.call('SADD', KEYS[4], ARGV[4])
 redis.call('SADD', KEYS[5], KEYS[2])
 redis.call('EXPIRE', KEYS[5], ttl)
+if not lockedAssistant then
+  redis.call('SET', KEYS[6], ARGV[6], 'EX', ARGV[7])
+end
 return "ok"
 `;
 
-export type AtomicAssistantScanResult = "ok" | "duplicate" | "not_enrolled";
+export type AtomicAssistantScanResult = "ok" | "duplicate" | "not_enrolled" | "locked_to_other_assistant";
 
 export interface AtomicAssistantScanParams {
   entry: PendingAttendance;
   enrollmentKey: string;
   enforceEnrollment: boolean;
+  subjectId: number;
+  sessionType: SessionType;
+  assistantId: number;
 }
 
 export async function atomicAssistantScan(p: AtomicAssistantScanParams): Promise<AtomicAssistantScanResult> {
   const valkey = getValkeyClient();
+  const lk = attendanceAssistantLockKey(p.entry.studentId, p.subjectId, p.sessionType);
   const result = await valkey.eval(
     ASSISTANT_SCAN_SCRIPT,
-    5,
+    6,
     p.enrollmentKey,
     pendingKey(p.entry.sessionId, p.entry.studentId),
     dedupKey(p.entry.sessionId, p.entry.studentId),
     sessionsSetKey(),
     sessionPendingSetKey(p.entry.sessionId),
+    lk,
     String(p.entry.studentId),
     JSON.stringify(p.entry),
     String(SESSION_BUFFER_TTL_S),
     String(p.entry.sessionId),
     p.enforceEnrollment ? "1" : "0",
+    String(p.assistantId),
+    String(ASSISTANT_LOCK_TTL_S),
   ) as string;
   return result as AtomicAssistantScanResult;
 }

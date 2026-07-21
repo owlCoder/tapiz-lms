@@ -22,13 +22,15 @@ import { usePdfExport } from "../../../features/analytics";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiSuccess } from "../../../shared/hooks/useApiSuccess";
 import type { Attendance } from "../../../shared/models/Attendance";
-import { CheckSquare, Pdf, Trash } from "@tapizlabs/ui";
+import { CheckSquare, Pdf, Trash, Calendar, Table } from "@tapizlabs/ui";
 import { SessionType } from "../../../constants/SessionTypes";
 import { SkeletonTable } from "@tapizlabs/ui";
-import { InfoBanner } from "@tapizlabs/ui";
+import { InfoBanner, SegmentedTabs } from "@tapizlabs/ui";
 
 const PAGE_SIZE = 50;
 const FREE_PLAN_SUBJECT_LIMIT = 2;
+
+type PageTab = "panel" | "table";
 
 export default function AttendancesPage() {
   "use no memo";
@@ -43,6 +45,7 @@ export default function AttendancesPage() {
   const resolvedId = subjectId ?? subjects[0]?.id ?? null;
   const resolvedSubject = subjects.find(s => s.id === resolvedId) ?? null;
 
+  const [activeTab, setActiveTab] = useState<PageTab>("table");
   const [search, setSearch] = useState("");
   const [confirmDelete, setConfirmDelete] = useState<Attendance | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -55,6 +58,7 @@ export default function AttendancesPage() {
   const [filterDate, setFilterDate] = useState<string>("");
   const [filterSessionNumber, setFilterSessionNumber] = useState<number | null>(null);
   const [filterSessionType, setFilterSessionType] = useState<SessionType | null>(null);
+  const [filterAssistantId, setFilterAssistantId] = useState<number | null>(null);
 
   const { data: pageResult, isLoading } = useAttendances(resolvedId, serverPage, PAGE_SIZE);
   const { data: sessions = [] } = useSessions(resolvedId);
@@ -78,6 +82,7 @@ export default function AttendancesPage() {
     setFilterDate("");
     setFilterSessionNumber(null);
     setFilterSessionType(null);
+    setFilterAssistantId(null);
     setServerPage(1);
   };
 
@@ -87,12 +92,21 @@ export default function AttendancesPage() {
     setFilterDate("");
     setFilterSessionNumber(null);
     setFilterSessionType(null);
+    setFilterAssistantId(null);
   };
 
   const availableSessionTypes = useMemo(
     () => new Set(sessions.map((s) => s.sessionType as SessionType)),
     [sessions],
   );
+
+  const assistantOptions = useMemo(() => {
+    const map = new Map<number, { id: number; firstName: string; lastName: string }>();
+    for (const s of sessions) {
+      if (s.assistant) map.set(s.assistant.id, s.assistant);
+    }
+    return [...map.values()].sort((a, b) => a.lastName.localeCompare(b.lastName));
+  }, [sessions]);
 
   const handleDelete = async () => {
     if (!confirmDelete) return;
@@ -138,17 +152,18 @@ export default function AttendancesPage() {
       }
       if (filterSessionNumber !== null && a.session.sessionNumber !== filterSessionNumber) return false;
       if (filterSessionType && a.session.sessionType !== filterSessionType) return false;
+      if (filterAssistantId !== null && a.session.assistant?.id !== filterAssistantId) return false;
       return true;
     });
-  }, [attendances, deferredSearch, filterDate, filterSessionNumber, filterSessionType]);
+  }, [attendances, deferredSearch, filterDate, filterSessionNumber, filterSessionType, filterAssistantId]);
 
   const sessionOptions = useMemo(
     () => sessions.map(s => s.sessionNumber).filter((v, i, self) => self.indexOf(v) === i).sort((a, b) => a - b),
     [sessions],
   );
 
-  const hasActiveFilters = search !== "" || filterDate !== "" || filterSessionNumber !== null || filterSessionType !== null;
-  const clearFilters = () => { setSearch(""); setFilterDate(""); setFilterSessionNumber(null); setFilterSessionType(null); };
+  const hasActiveFilters = search !== "" || filterDate !== "" || filterSessionNumber !== null || filterSessionType !== null || filterAssistantId !== null;
+  const clearFilters = () => { setSearch(""); setFilterDate(""); setFilterSessionNumber(null); setFilterSessionType(null); setFilterAssistantId(null); };
 
   return (
     <>
@@ -180,13 +195,7 @@ export default function AttendancesPage() {
           icon={<CheckSquare size={18} className="text-primary-300 mt-1" />}
           title={t("page.title")}
           subtitle={isLoading ? "" : t("page.subtitle", { count: totalItems })}
-          banner={
-            <div className="flex flex-col gap-2">
-              <InfoBanner text={t("page.info")} />
-              {/* Retention transparency — policy in apps/api/RETENTION.md */}
-              <InfoBanner text={t("page.retentionNotice")} />
-            </div>
-          }
+          banner={<InfoBanner text={t("page.info")} />}
         />
 
         {/* Subject tabs */}
@@ -200,8 +209,19 @@ export default function AttendancesPage() {
           <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={handleSelectSubject} />
         )}
 
+        {resolvedId && (
+          <SegmentedTabs
+            items={[
+              { id: "table", label: t("page.tabTable"), icon: <Table size={14} /> },
+              { id: "panel", label: t("page.tabPanel"), icon: <Calendar size={14} /> },
+            ]}
+            activeId={activeTab}
+            onChange={(id) => setActiveTab(id as PageTab)}
+          />
+        )}
+
         {/* Session attendance panel */}
-        {resolvedId && !isLoading && (
+        {activeTab === "panel" && resolvedId && !isLoading && (
           <SessionAttendancePanel
             sessions={sessions}
             attendances={attendances}
@@ -213,61 +233,66 @@ export default function AttendancesPage() {
         )}
 
         {/* Table section */}
-        {isLoading ? (
-          <SkeletonTable rows={8} cols={5} />
-        ) : !resolvedId ? (
-          <EmptyState message={t("page.selectSubject")} />
-        ) : (
-          <>
-            {/* Filters + PDF button above table */}
-            <div className="flex flex-col md:flex-row md:items-start gap-3">
-              <div className="flex-1 min-w-0">
-                <AttendanceFilters
-                  search={search}
-                  onSearchChange={(v) => setSearch(v)}
-                  filterDate={filterDate}
-                  onDateChange={(v) => setFilterDate(v)}
-                  filterSessionNumber={filterSessionNumber}
-                  onSessionNumberChange={(v) => setFilterSessionNumber(v)}
-                  sessionOptions={sessionOptions}
-                  filterSessionType={filterSessionType}
-                  onSessionTypeChange={(v) => setFilterSessionType(v)}
-                  availableSessionTypes={availableSessionTypes}
-                  hasActiveFilters={hasActiveFilters}
-                  onClearFilters={clearFilters}
-                />
+        {activeTab === "table" && (
+          isLoading ? (
+            <SkeletonTable rows={8} cols={5} />
+          ) : !resolvedId ? (
+            <EmptyState message={t("page.selectSubject")} />
+          ) : (
+            <>
+              {/* Filters + PDF button above table */}
+              <div className="flex flex-col md:flex-row md:items-start gap-3">
+                <div className="flex-1 min-w-0">
+                  <AttendanceFilters
+                    search={search}
+                    onSearchChange={(v) => setSearch(v)}
+                    filterDate={filterDate}
+                    onDateChange={(v) => setFilterDate(v)}
+                    filterSessionNumber={filterSessionNumber}
+                    onSessionNumberChange={(v) => setFilterSessionNumber(v)}
+                    sessionOptions={sessionOptions}
+                    filterSessionType={filterSessionType}
+                    onSessionTypeChange={(v) => setFilterSessionType(v)}
+                    availableSessionTypes={availableSessionTypes}
+                    filterAssistantId={filterAssistantId}
+                    onAssistantChange={(v) => setFilterAssistantId(v)}
+                    assistantOptions={assistantOptions}
+                    hasActiveFilters={hasActiveFilters}
+                    onClearFilters={clearFilters}
+                  />
+                </div>
+                {totalItems > 0 && resolvedSubject && (
+                  <div className="shrink-0">
+                    <Button
+                      variant="secondary"
+                      onClick={() => setShowExportDialog(true)}
+                      loading={exporting}
+                      icon={<Pdf size={16} />}
+                    >
+                      {t("exportPdf")}
+                    </Button>
+                  </div>
+                )}
               </div>
-              {totalItems > 0 && resolvedSubject && (
-                <div className="shrink-0">
-                  <Button
-                    variant="secondary"
-                    onClick={() => setShowExportDialog(true)}
-                    loading={exporting}
-                    icon={<Pdf size={16} />}
-                  >
-                    {t("exportPdf")}
-                  </Button>
+
+              {filtered.length === 0 ? (
+                <EmptyState message={t("page.empty")} />
+              ) : (
+                <div key={serverPage} className="animate-fade-in-up">
+                  <AttendanceTable
+                    attendances={filtered}
+                    onDeleteClick={setConfirmDelete}
+                    deleting={deleting}
+                    page={serverPage}
+                    totalPages={totalPages}
+                    onPageChange={handlePageChange}
+                    totalItems={totalItems}
+                    pageSize={PAGE_SIZE}
+                  />
                 </div>
               )}
-            </div>
-
-            {filtered.length === 0 ? (
-              <EmptyState message={t("page.empty")} />
-            ) : (
-              <div key={serverPage} className="animate-fade-in-up">
-                <AttendanceTable
-                  attendances={filtered}
-                  onDeleteClick={setConfirmDelete}
-                  deleting={deleting}
-                  page={serverPage}
-                  totalPages={totalPages}
-                  onPageChange={handlePageChange}
-                  totalItems={totalItems}
-                  pageSize={PAGE_SIZE}
-                />
-              </div>
-            )}
-          </>
+            </>
+          )
         )}
       </div>
     </>

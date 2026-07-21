@@ -211,7 +211,7 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
                           {r.assignedSlotAt ? formatDateTime(r.assignedSlotAt) : t("exams.card.slotUnassigned")}
                         </p>
                       )}
-                      <div className="rounded-lg border border-border-hi bg-ink-300 px-3 py-2.5">
+                      <div className="rounded-lg group border border-border bg-ink-200 px-3 py-2.5 transition-colors hover:border-primary-300/30 hover:bg-primary-300/8">
                         <div className="flex items-start gap-3">
                           <Checkbox
                             checked={selectedIds.includes(r.id)}

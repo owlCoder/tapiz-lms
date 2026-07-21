@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **sessionId** | **number** |  | [default to undefined]
 **sessionNumber** | **number** |  | [default to undefined]
 **sessionType** | **string** |  | [default to undefined]
+**assistantId** | **number** |  | [default to undefined]
+**assistantName** | **string** |  | [default to undefined]
 **qrDataUrl** | **string** |  | [default to undefined]
 **expiresAt** | **string** |  | [default to undefined]
 **expiresInSeconds** | **number** |  | [default to undefined]
@@ -21,6 +23,8 @@ const instance: SessionRotate200Response = {
     sessionId,
     sessionNumber,
     sessionType,
+    assistantId,
+    assistantName,
     qrDataUrl,
     expiresAt,
     expiresInSeconds,

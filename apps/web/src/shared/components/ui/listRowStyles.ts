@@ -10,7 +10,7 @@
  * Rows with no nested expanding content can just use `LIST_ROW_CLASSNAME`.
  */
 export const LIST_ROW_SHELL_CLASSNAME =
-  "rounded-lg group border border-border-hi bg-ink-300 transition-colors hover:border-primary-300/40 hover:bg-ink-200";
+  "rounded-lg group border border-border bg-ink-200 transition-colors hover:border-primary-300/30 hover:bg-primary-300/8";
 
 export const LIST_ROW_PADDING_CLASSNAME = "px-4 py-3.5";
 
@@ -18,4 +18,4 @@ export const LIST_ROW_CLASSNAME = `${LIST_ROW_SHELL_CLASSNAME} ${LIST_ROW_PADDIN
 
 /** Nested/detail row inside a list row or side panel (attachments, bookings, registrations) — smaller, no hover. */
 export const LIST_NESTED_ROW_CLASSNAME =
-  "rounded-lg flex items-center justify-between border border-border-hi bg-ink-300 px-3 py-2";
+  "rounded-lg flex items-center justify-between border border-border bg-ink-100 px-3 py-2";

@@ -217,7 +217,7 @@ export function ExamTermForm({ subjectId, term, isOpen, onDone }: ExamTermFormPr
             <p className="mb-2 text-xs text-txt-4">{t("exams.form.eligibility.hint")}</p>
             <div className="space-y-1.5">
               {conditions.map((cond, index) => (
-                <div key={index} className="flex flex-wrap items-end gap-2 rounded-xl border border-border bg-ink-300 p-2.5">
+                <div key={index} className="flex flex-wrap items-end gap-2 rounded-xl border border-border bg-ink-200 p-2.5">
                   {sheets.length > 1 && (
                     <div className="min-w-32 flex-1">
                       <label className={labelCls}>{t("exams.form.eligibility.sheetLabel")}</label>

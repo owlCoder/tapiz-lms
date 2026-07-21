@@ -51,6 +51,13 @@ export const attendanceStudentSchema = z.object({
   isActive: z.boolean(),
 });
 
+/** Trimmed assistant projection — never expose the full `Assistant` domain object (passwordHash). */
+export const attendanceSessionAssistantSchema = z.object({
+  id: z.int(),
+  firstName: z.string(),
+  lastName: z.string(),
+});
+
 /**
  * Mirrors the raw `sessions` row as attached by `buildAttendance` (no nested `subject` — that's
  * only populated by `findById`, which is not used by any attendance route response). Matches the
@@ -64,6 +71,7 @@ export const attendanceSessionSchema = z.object({
   isActive: z.boolean(),
   sessionType: sessionTypeSchema,
   createdAt: z.string(),
+  assistant: attendanceSessionAssistantSchema.optional(),
 });
 
 /**

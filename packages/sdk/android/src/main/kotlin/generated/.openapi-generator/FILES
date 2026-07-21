@@ -42,7 +42,6 @@ docs/AttendanceMyQrToken200Response.md
 docs/AttendanceScan200Response.md
 docs/AttendanceScanRequest.md
 docs/AttendanceScanStudent200Response.md
-docs/AttendanceScanStudent200ResponseStudent.md
 docs/AttendanceScanStudentRequest.md
 docs/AttendanceStats200Response.md
 docs/AttendanceStats200ResponsePerSessionInner.md
@@ -187,6 +186,7 @@ docs/SessionApi.md
 docs/SessionList200ResponseInner.md
 docs/SessionRotate200Response.md
 docs/SessionStudent200ResponseInner.md
+docs/SessionStudent200ResponseInnerAssistant.md
 docs/StudentList200Response.md
 docs/StudentList200ResponseDataInner.md
 docs/StudentsApi.md
@@ -295,7 +295,6 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceMyQrToken200Response.
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScan200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScanRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScanStudent200Response.kt
-src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScanStudent200ResponseStudent.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScanStudentRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceStats200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/AttendanceStats200ResponsePerSessionInner.kt
@@ -422,6 +421,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetStudentSubjects200Res
 src/main/kotlin/rs/tapizlms/sdk/generated/models/SessionList200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/SessionRotate200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/SessionStudent200ResponseInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/SessionStudent200ResponseInnerAssistant.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/StudentList200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/StudentList200ResponseDataInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/SubjectEnrollStudentRequest.kt
@@ -501,7 +501,6 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceMy200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceMyQrToken200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScan200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScanRequestTest.kt
-src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScanStudent200ResponseStudentTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScanStudent200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceScanStudentRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceStats200ResponsePerSessionInnerTest.kt
@@ -628,6 +627,7 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetStudentSubjects200Res
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetStudentSubjects200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/SessionList200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/SessionRotate200ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/SessionStudent200ResponseInnerAssistantTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/SessionStudent200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/StudentList200ResponseDataInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/StudentList200ResponseTest.kt

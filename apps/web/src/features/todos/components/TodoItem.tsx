@@ -44,17 +44,17 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
 
   return (
     <>
-      <div className="group flex items-center gap-3 border-b border-border bg-ink-200 px-4 py-3 last:border-b-0 hover:bg-ink-300 transition-colors">
+      <div className="rounded-lg group flex items-center gap-3 border border-border bg-ink-200 px-4 py-3 transition-colors hover:border-primary-300/30 hover:bg-primary-300/8">
         <button
           onClick={() => onToggle(todo.id, !todo.is_done)}
-          className={`flex h-4 w-4 shrink-0 items-center justify-center border transition-colors ${
+          className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md border transition-colors ${
             todo.is_done
               ? "border-primary-300 bg-primary-300"
-              : "border-border-hi bg-ink-300"
+              : "border-border-hi bg-ink-100"
           }`}
           aria-label={todo.is_done ? t("todos.ariaToggleOn") : t("todos.ariaToggleOff")}
         >
-          {todo.is_done && <Check size={10} className="text-black" />}
+          {todo.is_done && <Check size={11} className="text-black" />}
         </button>
 
         <div className="min-w-0 flex-1">
@@ -66,7 +66,7 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={handleKeyDown}
-                className="min-w-0 flex-1 rounded-sm border border-primary-300 bg-ink-300 px-2 py-1 text-sm text-txt-1 outline-none"
+                className="min-w-0 flex-1 rounded-md border border-primary-300/40 bg-ink-100 px-2 py-1 text-sm text-txt-1 outline-none"
               />
               <Button variant="primary" size="sm" icon={<Check size={10} />} onClick={commitEdit} />
               <Button variant="ghost" size="sm" icon={<X size={10} />} onClick={cancelEdit} />

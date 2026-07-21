@@ -19,7 +19,11 @@ export default function CalendarPage() {
       const subjects = await subjectService.getMy();
       const arrays = await mapWithConcurrency(subjects.data, 4, (s) =>
         sessionService.getAll(s.id).then((r) =>
-          r.data.map((session) => ({ ...session, subjectName: s.name }))
+          r.data.map((session) => ({
+            ...session,
+            subjectName: s.name,
+            assistantName: `${session.assistant.firstName} ${session.assistant.lastName}`,
+          }))
         )
       );
       return arrays.flat();

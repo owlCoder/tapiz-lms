@@ -1,13 +1,13 @@
-// Desktop table for the sessions page.
+// Desktop table for the sessions page. Sessions sharing the same number+type (run by
+// different assistants) are grouped into a single row; actions become per-assistant menu items.
 import { useNamespace } from "../../../../../i18n/useNamespace";
 import { DataTable, type Column } from "@tapizlabs/ui";
 import type { Session } from "../../../../../shared/models/Session";
 import { SessionType } from "../../../../../constants/SessionTypes";
-import { StatusBadge } from "../../../../../shared/components/ui/feedback/StatusBadge";
 import { TypeBadge } from "../TypeBadge";
-import { Users, Trash } from "@tapizlabs/ui";
-import { isActive, formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
-import { Button } from "@tapizlabs/ui";
+import { Users, Trash, ActionMenu, Gear } from "@tapizlabs/ui";
+import { formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
+import { groupSessionsByNumberAndType, type SessionGroup } from "../types";
 
 interface TableProps {
   sessions: Session[];
@@ -18,85 +18,122 @@ interface TableProps {
 
 export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }: TableProps) {
   const { t } = useNamespace("attendance");
+  const groups = groupSessionsByNumberAndType(sessions);
 
-  const columns: Column<Session>[] = [
+  const columns: Column<SessionGroup<Session>>[] = [
     {
       id: "session",
       header: t("sessionTable.colSession"),
-      cell: (s) => (
-        <div className="inline-flex items-center justify-center px-2.5 py-0.5 bg-primary-300/8 border border-primary-300/20">
-          <span className="text-[12px] font-bold text-primary-300">
-            {t("sessionTable.colSession")}&nbsp;{s.sessionNumber}
-          </span>
-        </div>
-      ),
-    },
-    {
-      id: "type",
-      header: t("sessionTable.colType"),
-      cell: (s) => <TypeBadge type={s.sessionType as SessionType} />,
-    },
-    {
-      id: "status",
-      header: t("sessionTable.colStatus"),
-      cell: (s) => {
-        const active = isActive(s);
-        return <StatusBadge variant={active ? "active" : "inactive"} label={active ? t("sessionCard.active") : t("sessionCard.inactive")} />;
-      },
+      cell: (g) => <TypeBadge type={g.sessionType as SessionType} number={g.sessionNumber} />,
     },
     {
       id: "expires",
       header: t("sessionTable.colExpires"),
-      cell: (s) => (
-        <span className="text-xs text-txt-2">
-          {formatDate(s.qrExpiresAt)}&nbsp;{formatTime(s.qrExpiresAt)}
-        </span>
+      cell: (g) => (
+        <div className="flex flex-col gap-0.5">
+          {g.sessions.map((s) => (
+            <span key={s.id} className="text-xs text-txt-2">
+              {formatDate(s.qrExpiresAt)}&nbsp;{formatTime(s.qrExpiresAt)}
+            </span>
+          ))}
+        </div>
       ),
     },
     {
       id: "created",
       header: t("sessionTable.colCreated"),
-      cell: (s) => (
-        <span className="text-xs text-txt-3">{formatDateLong(s.createdAt)}</span>
+      cell: (g) => (
+        <div className="flex flex-col gap-0.5">
+          {g.sessions.map((s) => (
+            <span key={s.id} className="text-xs text-txt-3">{formatDateLong(s.createdAt)}</span>
+          ))}
+        </div>
+      ),
+    },
+    {
+      id: "assistant",
+      header: t("sessionTable.colAssistant"),
+      cell: (g) => (
+        <div className="flex flex-col gap-0.5">
+          {g.sessions.map((s) => (
+            <span key={s.id} className="text-xs text-txt-2">{s.assistant.firstName} {s.assistant.lastName}</span>
+          ))}
+        </div>
       ),
     },
   ];
 
   return (
     <div className="hidden md:block">
-      <DataTable<Session>
-        data={sessions}
+      <DataTable<SessionGroup<Session>>
+        data={groups}
         columns={columns}
-        rowKey={(s) => String(s.id)}
-        rowActions={(s) => (
-          <div className="flex justify-end gap-2 flex-nowrap">
-            <Button
-              onClick={() => onOpen(s)}
-              title={t("sessionTable.viewBtnTitle")}
-              variant="muted-primary"
-              size="sm"
-              icon={<Users size={13} />}
-              className="whitespace-nowrap"
-            >
-              <span className="hidden sm:inline">{t("sessionTable.viewBtn")}</span>
-              <span className="sm:hidden">{t("sessionTable.viewBtnShort")}</span>
-            </Button>
-            <Button
-              onClick={() => onDelete(s.id)}
-              disabled={deletingId === s.id}
-              title={t("sessionTable.deleteTitle")}
-              variant="outline-danger"
-              size="sm"
-              icon={deletingId === s.id ? undefined : <Trash size={13} />}
-              loading={deletingId === s.id}
-              className="whitespace-nowrap"
-            >
-              <span>{t("sessionCard.deleting")}</span>
-            </Button>
-          </div>
-        )}
+        rowKey={(g) => g.key}
+        rowActions={(g) =>
+          g.sessions.length === 1 ? (
+            <SingleSessionActions session={g.sessions[0]} deletingId={deletingId} onOpen={onOpen} onDelete={onDelete} t={t} />
+          ) : (
+            <ActionMenu
+              label={t("attendanceTable.colActions")}
+              icon={<Gear size={13} />}
+              buttonVariant="secondary"
+              buttonSize="sm"
+              items={g.sessions.flatMap((s) => [
+                {
+                  key: `open-${s.id}`,
+                  label: `${t("sessionTable.viewBtn")} — ${s.assistant.firstName} ${s.assistant.lastName}`,
+                  icon: <Users size={13} />,
+                  onSelect: () => onOpen(s),
+                },
+                {
+                  key: `delete-${s.id}`,
+                  label: `${t("sessionCard.deleting")} — ${s.assistant.firstName} ${s.assistant.lastName}`,
+                  icon: <Trash size={13} />,
+                  danger: true,
+                  loading: deletingId === s.id,
+                  onSelect: () => onDelete(s.id),
+                },
+              ])}
+            />
+          )
+        }
       />
     </div>
+  );
+}
+
+function SingleSessionActions({
+  session, deletingId, onOpen, onDelete, t,
+}: {
+  session: Session;
+  deletingId: number | null;
+  onOpen: (s: Session) => void;
+  onDelete: (id: number) => void;
+  t: (key: string) => string;
+}) {
+  return (
+    <ActionMenu
+      label={t("attendanceTable.colActions")}
+      icon={<Gear size={13} />}
+      buttonVariant="secondary"
+      buttonSize="sm"
+      items={[
+        {
+          key: "open",
+          label: t("sessionTable.viewBtn"),
+          icon: <Users size={13} />,
+          onSelect: () => onOpen(session),
+        },
+        {
+          key: "delete",
+          label: t("sessionCard.deleting"),
+          icon: <Trash size={13} />,
+          danger: true,
+          loading: deletingId === session.id,
+          onSelect: () => onDelete(session.id),
+        },
+      ]}
+    />
   );
 }
 

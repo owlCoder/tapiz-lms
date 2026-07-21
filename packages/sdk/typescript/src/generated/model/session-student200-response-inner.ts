@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { SessionStudent200ResponseInnerAssistant } from './session-student200-response-inner-assistant';
 
 export interface SessionStudent200ResponseInner {
     'id': number;
@@ -20,6 +23,7 @@ export interface SessionStudent200ResponseInner {
     'sessionType': SessionStudent200ResponseInnerSessionTypeEnum;
     'isActive': boolean;
     'createdAt': string;
+    'assistant': SessionStudent200ResponseInnerAssistant;
 }
 
 export const SessionStudent200ResponseInnerSessionTypeEnum = {

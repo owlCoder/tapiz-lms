@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **sessionType** | **string** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **subject** | [**NotificationList200ResponseDataInnerSubject**](NotificationList200ResponseDataInnerSubject.md) |  | [default to undefined]
+**assistant** | [**SessionStudent200ResponseInnerAssistant**](SessionStudent200ResponseInnerAssistant.md) |  | [default to undefined]
 
 ## Example
 
@@ -28,6 +29,7 @@ const instance: SessionList200ResponseInner = {
     sessionType,
     createdAt,
     subject,
+    assistant,
 };
 ```
 

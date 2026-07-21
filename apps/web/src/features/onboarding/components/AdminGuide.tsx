@@ -37,7 +37,7 @@ export function AdminGuide({ open, onClose }: Props) {
           </p>
 
           {SECTIONS.map(({ icon, key }) => (
-            <div key={key} className="rounded-lg flex gap-3 p-3.5 border border-border bg-ink-300">
+            <div key={key} className="rounded-lg flex gap-3 p-3.5 border border-border bg-ink-200">
               <div className="rounded-lg w-8 h-8 bg-ink-400 border border-border-hi flex items-center justify-center text-primary-300 shrink-0">
                 {icon}
               </div>

@@ -1,5 +1,6 @@
 import { Attendance } from "./Attendance";
 import { Subject } from "./Subject";
+import { Assistant } from "./Assistant";
 import { SessionType } from "../types";
 
 export class Session {
@@ -11,5 +12,6 @@ export class Session {
   sessionType!: SessionType;
   createdAt!: Date;
   subject!: Subject;
+  assistant!: Assistant;
   attendances?: Attendance[];
 }

@@ -1,5 +1,5 @@
 import { Button } from "@tapizlabs/ui";
-import { RefreshCw, X } from "@tapizlabs/ui";
+import { RefreshCw, X, Book } from "@tapizlabs/ui";
 import type { QuestionBankSummaryDto } from "../../../models/QuestionBank";
 
 interface ExamDrawControlsProps {
@@ -30,58 +30,64 @@ export function ExamDrawControls({
   onReset,
 }: ExamDrawControlsProps) {
   return (
-    <div className="rounded-lg flex flex-col gap-3 border border-border-hi bg-ink-300 p-4 lg:flex-row lg:items-end">
-      <div className="flex flex-col gap-1 lg:flex-1">
-        <label className="text-xs font-semibold text-txt-4">
-          {t("examDraw.bankLabel")}
-        </label>
-        <select
-          className="rounded-lg h-9 w-full border border-border-hi bg-ink-200 px-3 text-sm text-txt-1"
-          value={activeBankId ?? ""}
-          onChange={(event) => onSelectBank(Number(event.target.value))}
-        >
-          {banks.map((bank) => (
-            <option key={bank.id} value={bank.id}>
-              {bank.name} ({t("examDraw.questionsCount", { count: bank.questionCount })})
-            </option>
-          ))}
-        </select>
+    <div className="rounded-lg overflow-hidden border border-border bg-ink-200">
+      <div className="flex items-center gap-2.5 border-b border-border bg-ink-100 px-4 py-2.5">
+        <div className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-primary-300/30 bg-primary-300/8 text-primary-300">
+          <Book size={13} />
+        </div>
+        <span className="text-xs font-semibold text-txt-2">{t("examDraw.bankLabel")}</span>
       </div>
 
-      <div className="flex flex-col gap-1 lg:w-32">
-        <label className="text-xs font-semibold text-txt-4">
-          {t("examDraw.countLabel")}
-        </label>
-        <input
-          type="number"
-          min={1}
-          max={activeBankQuestionCount}
-          value={count}
-          onChange={(event) => onCountChange(Number(event.target.value))}
-          className="rounded-lg h-9 w-full border border-border-hi bg-ink-200 px-3 text-sm text-txt-1"
-        />
-      </div>
+      <div className="flex flex-col gap-3 p-4 lg:flex-row lg:items-end">
+        <div className="flex flex-col gap-1.5 lg:flex-1">
+          <select
+            className="rounded-lg h-10 w-full border border-border bg-ink-100 px-3 text-sm font-medium text-txt-1 outline-none transition-colors focus:border-primary-300/40"
+            value={activeBankId ?? ""}
+            onChange={(event) => onSelectBank(Number(event.target.value))}
+          >
+            {banks.map((bank) => (
+              <option key={bank.id} value={bank.id}>
+                {bank.name} ({t("examDraw.questionsCount", { count: bank.questionCount })})
+              </option>
+            ))}
+          </select>
+        </div>
 
-      <div className="grid grid-cols-2 gap-2 lg:flex lg:gap-2 text-nowrap">
-        <Button
-          size="sm"
-          icon={<RefreshCw size={13} className={loading ? "animate-spin" : undefined} />}
-          onClick={onDraw}
-          disabled={loading || !activeBankId || activeBankQuestionCount === 0}
-          className="w-full"
-        >
-          {hasDrawn ? t("examDraw.drawAgain") : t("examDraw.draw")}
-        </Button>
+        <div className="flex flex-col gap-1.5 lg:w-28">
+          <label className="text-[11px] font-semibold text-txt-4">
+            {t("examDraw.countLabel")}
+          </label>
+          <input
+            type="number"
+            min={1}
+            max={activeBankQuestionCount}
+            value={count}
+            onChange={(event) => onCountChange(Number(event.target.value))}
+            className="rounded-lg h-10 w-full border border-border bg-ink-100 px-3 text-sm font-medium text-txt-1 outline-none transition-colors focus:border-primary-300/40"
+          />
+        </div>
 
-        <Button
-          size="sm"
-          variant="secondary"
-          icon={<X size={13} />}
-          onClick={onReset}
-          className="w-full"
-        >
-          {t("examDraw.resetInputs")}
-        </Button>
+        <div className="grid grid-cols-2 gap-2 lg:flex lg:gap-2 text-nowrap">
+          <Button
+            size="sm"
+            icon={<RefreshCw size={13} className={loading ? "animate-spin" : undefined} />}
+            onClick={onDraw}
+            disabled={loading || !activeBankId || activeBankQuestionCount === 0}
+            className="w-full"
+          >
+            {hasDrawn ? t("examDraw.drawAgain") : t("examDraw.draw")}
+          </Button>
+
+          <Button
+            size="sm"
+            variant="secondary"
+            icon={<X size={13} />}
+            onClick={onReset}
+            className="w-full"
+          >
+            {t("examDraw.resetInputs")}
+          </Button>
+        </div>
       </div>
     </div>
   );

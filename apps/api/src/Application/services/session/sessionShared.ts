@@ -16,6 +16,8 @@ export type SessionQrPayload = {
   sessionId: number;
   sessionNumber: number;
   sessionType: SessionType;
+  assistantId: number;
+  assistantName: string;
   qrDataUrl: string;
   expiresAt: string;
   expiresInSeconds: number;
@@ -31,6 +33,8 @@ export function toSessionQrPayload(
     sessionId: session.id,
     sessionNumber: session.sessionNumber,
     sessionType: session.sessionType,
+    assistantId: session.assistant.id,
+    assistantName: `${session.assistant.firstName} ${session.assistant.lastName}`,
     qrDataUrl,
     expiresAt: expiresAt.toISOString(),
     expiresInSeconds,

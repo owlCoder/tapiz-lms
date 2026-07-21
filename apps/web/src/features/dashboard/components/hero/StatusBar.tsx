@@ -1,3 +1,4 @@
+import { Clock, Server, Database, Cpu } from "@tapizlabs/ui";
 import { useHealthReadyQuery } from "../../hooks/useHealthReadyQuery";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -17,26 +18,34 @@ export function StatusBar() {
   const dbOk = health?.database?.status === "connected";
 
   const pills = [
-    { label: t("statusBar.uptime"), value: health ? formatUptime(health.uptime) : "—" },
-    { label: t("statusBar.api"), value: health ? `v${health.version} · ${health.database?.latency_ms ?? "—"}ms` : "—" },
-    { label: t("statusBar.database"), value: health ? (dbOk ? "pg 17.9" : "—") : "—" },
-    { label: t("statusBar.infrastructure"), value: t("statusBar.operational"), cls: ok ? "text-good" : "text-warn" },
+    { icon: <Clock size={13} />, label: t("statusBar.uptime"), value: health ? formatUptime(health.uptime) : "—" },
+    { icon: <Server size={13} />, label: t("statusBar.api"), value: health ? `v${health.version} · ${health.database?.latency_ms ?? "—"}ms` : "—" },
+    { icon: <Database size={13} />, label: t("statusBar.database"), value: health ? (dbOk ? "pg 17.9" : "—") : "—" },
+    { icon: <Cpu size={13} />, label: t("statusBar.infrastructure"), value: t("statusBar.operational"), cls: ok ? "text-good" : "text-warn" },
   ];
 
   return (
-    <div className="flex flex-wrap items-center gap-0 overflow-hidden rounded-lg border border-border bg-ink-100 text-[12px]">
-      <div className="flex items-center gap-2.5 px-4 py-2.5 border-r border-border">
-        <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${ok ? "bg-good tz-pulse" : "bg-warn"}`} />
-        <span className={`font-medium ${ok ? "text-good" : "text-warn"}`}>
+    <div className="flex flex-wrap items-stretch gap-0 overflow-hidden rounded-lg border border-border bg-ink-100 text-[12px]">
+      <div className="flex items-center gap-2.5 border-r border-border px-4 py-3">
+        <span className="relative grid h-6 w-6 shrink-0 place-items-center">
+          <span className={`absolute h-2.5 w-2.5 rounded-full ${ok ? "bg-good/25" : "bg-warn/25"} ${ok ? "tz-pulse" : ""}`} />
+          <span className={`h-1.5 w-1.5 rounded-full ${ok ? "bg-good" : "bg-warn"}`} />
+        </span>
+        <span className={`font-semibold ${ok ? "text-good" : "text-warn"}`}>
           {isError || !health ? t("statusBar.unavailable") : ok ? t("statusBar.allOk") : t("statusBar.issues")}
         </span>
       </div>
       <div className="flex-1" />
       <div className="flex flex-wrap">
-        {pills.map(({ label, value, cls = "text-txt-1" }) => (
-          <div key={label} className="flex flex-col px-4 py-2.5 border-l border-border">
-            <span className="text-[11px] font-semibold text-txt-4 mb-0.5">{label}</span>
-            <span className={`font-semibold ${cls}`}>{value}</span>
+        {pills.map(({ icon, label, value, cls = "text-txt-1" }) => (
+          <div key={label} className="flex items-center gap-2.5 border-l border-border px-4 py-3">
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-border bg-ink-200 text-txt-3">
+              {icon}
+            </span>
+            <div className="flex flex-col">
+              <span className="mb-0.5 text-[11px] font-semibold text-txt-4">{label}</span>
+              <span className={`font-semibold ${cls}`}>{value}</span>
+            </div>
           </div>
         ))}
       </div>

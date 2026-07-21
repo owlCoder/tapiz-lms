@@ -6,6 +6,7 @@ export type MinimalSession = {
   sessionType: string;
   createdAt: string | Date;
   subjectName?: string;
+  assistantName?: string;
 };
 
 export type CalendarDay<TSession extends MinimalSession> = {

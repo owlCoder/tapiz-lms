@@ -15,12 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { AttendanceScanStudent200ResponseStudent } from './attendance-scan-student200-response-student';
+import type { SessionStudent200ResponseInnerAssistant } from './session-student200-response-inner-assistant';
 
 export interface AttendanceScanStudent200Response {
     'message': string;
     'sessionNumber': number;
     'recordedAt': string;
-    'student': AttendanceScanStudent200ResponseStudent;
+    'student': SessionStudent200ResponseInnerAssistant;
 }
 

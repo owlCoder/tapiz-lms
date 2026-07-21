@@ -83,7 +83,7 @@ export function QuestionCard({
       </div>
 
       {question.explanation && (
-        <div className="rounded-lg border border-border-hi bg-ink-300 px-3 py-2">
+        <div className="rounded-lg border border-border bg-ink-200 px-3 py-2">
           <p className="text-xs italic text-txt-4">
             {explanationPrefix}
             {question.explanation}

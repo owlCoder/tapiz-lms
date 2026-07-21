@@ -283,6 +283,7 @@
     "SUBJECT_ALREADY_EXISTS": "Une matière avec le même nom, code et année académique existe déjà.",
     "SUBJECT_ALREADY_ACTIVE": "La matière est déjà active.",
     "ATTENDANCE_ALREADY_RECORDED": "La présence est déjà enregistrée pour ce créneau.",
+    "ATTENDANCE_LOCKED_TO_ASSISTANT": "La présence pour ce type de séance est déjà enregistrée avec un autre assistant.",
     "INDEX_ALREADY_REGISTERED": "Ce numéro d'index est déjà enregistré.",
     "STUDENT_ALREADY_ENROLLED": "L'étudiant est déjà inscrit dans cette matière.",
     "ASSISTANT_ALREADY_OWNER": "L'assistant est déjà propriétaire de la matière.",

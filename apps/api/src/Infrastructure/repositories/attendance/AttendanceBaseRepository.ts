@@ -1,12 +1,14 @@
-import { eq, and, desc, sql, inArray, count } from "drizzle-orm";
+import { eq, and, ne, desc, sql, inArray, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { attendances, attendanceSummaries, sessions, subjects, students, studentSubjects } from "../../db/schema";
+import { attendances, attendanceSummaries, sessions, subjects, students, studentSubjects, assistants } from "../../db/schema";
 import { Attendance } from "../../../Domain/models/Attendance";
 import { Student } from "../../../Domain/models/Student";
 import { Session } from "../../../Domain/models/Session";
 import { Subject } from "../../../Domain/models/Subject";
+import { Assistant } from "../../../Domain/models/Assistant";
 import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendance/IAttendanceBaseRepository";
 import type { AttendanceSubjectSummary } from "../../../Domain/dto/attendance/AttendanceSubjectSummary";
+import { SessionType } from "../../../Domain/types";
 import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 
@@ -28,6 +30,7 @@ function buildAttendance(
   student?: Partial<typeof students.$inferSelect>,
   session?: Partial<typeof sessions.$inferSelect>,
   subject?: typeof subjects.$inferSelect,
+  assistant?: Partial<typeof assistants.$inferSelect>,
 ): Attendance {
   const a = new Attendance();
   a.id = row.id;
@@ -36,6 +39,7 @@ function buildAttendance(
   if (session) {
     const s = Object.assign(new Session(), session);
     if (subject) s.subject = Object.assign(new Subject(), subject);
+    if (assistant) s.assistant = Object.assign(new Assistant(), assistant);
     a.session = s;
   }
   return a;
@@ -63,17 +67,18 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
   async findBySession(sessionId: number, assistantId: number): Promise<Result<Attendance[]>> {
     try {
       const rows = await this.db
-        .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions })
+        .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions, assistant: assistants })
         .from(attendances)
         .innerJoin(students, eq(attendances.student_id, students.id))
         .innerJoin(sessions, eq(attendances.session_id, sessions.id))
         .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
+        .leftJoin(assistants, eq(sessions.assistant_id, assistants.id))
         .where(and(
           eq(sessions.id, sessionId),
           eq(subjects.assistant_id, assistantId),
         ))
         .orderBy(desc(attendances.recordedAt));
-      return Ok(rows.map(r => buildAttendance(r.attendance, r.student, r.session)));
+      return Ok(rows.map(r => buildAttendance(r.attendance, r.student, r.session, undefined, r.assistant ?? undefined)));
     } catch {
       return Err("Greška pri učitavanju prisustva za termin", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -82,15 +87,16 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
   async findAllBySubject(subjectId: number, limit = 2000): Promise<Result<Attendance[]>> {
     try {
       const rows = await this.db
-        .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions })
+        .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions, assistant: assistants })
         .from(attendances)
         .innerJoin(students, eq(attendances.student_id, students.id))
         .innerJoin(sessions, eq(attendances.session_id, sessions.id))
         .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
+        .leftJoin(assistants, eq(sessions.assistant_id, assistants.id))
         .where(eq(subjects.id, subjectId))
         .orderBy(desc(attendances.recordedAt))
         .limit(limit);
-      return Ok(rows.map(r => buildAttendance(r.attendance, r.student, r.session)));
+      return Ok(rows.map(r => buildAttendance(r.attendance, r.student, r.session, undefined, r.assistant ?? undefined)));
     } catch {
       return Err("Greška pri učitavanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -103,11 +109,12 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
 
       const [rows, [{ total }]] = await Promise.all([
         this.db
-          .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions })
+          .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions, assistant: assistants })
           .from(attendances)
           .innerJoin(students, eq(attendances.student_id, students.id))
           .innerJoin(sessions, eq(attendances.session_id, sessions.id))
           .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
+          .leftJoin(assistants, eq(sessions.assistant_id, assistants.id))
           .where(condition)
           .orderBy(desc(attendances.recordedAt))
           .limit(limit)
@@ -120,7 +127,7 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
           .where(condition),
       ]);
 
-      return Ok({ rows: rows.map(r => buildAttendance(r.attendance, r.student, r.session)), total });
+      return Ok({ rows: rows.map(r => buildAttendance(r.attendance, r.student, r.session, undefined, r.assistant ?? undefined)), total });
     } catch {
       return Err("Greška pri učitavanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -134,6 +141,25 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
       return Ok(buildAttendance(rows[0]));
     } catch {
       return Err("Greška pri proveri prisustva", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findConflictingAssistantAttendance(studentId: number, subjectId: number, sessionType: SessionType, excludeAssistantId: number): Promise<Result<boolean>> {
+    try {
+      const rows = await this.db
+        .select({ id: attendances.id })
+        .from(attendances)
+        .innerJoin(sessions, eq(attendances.session_id, sessions.id))
+        .where(and(
+          eq(attendances.student_id, studentId),
+          eq(sessions.subject_id, subjectId),
+          eq(sessions.sessionType, sessionType),
+          ne(sessions.assistant_id, excludeAssistantId),
+        ))
+        .limit(1);
+      return Ok(rows.length > 0);
+    } catch {
+      return Err("Greška pri proveri prisustva kod drugog asistenta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

@@ -46,8 +46,7 @@ export class SessionAccessService {
     const session = sessionResult.value;
     if (!session) return ErrCode(MessageCode.SLOT_NOT_FOUND);
 
-    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, session.subject.id);
-    if (!accessResult.ok || !accessResult.value) {
+    if (session.assistant?.id !== assistantId) {
       return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
     }
 

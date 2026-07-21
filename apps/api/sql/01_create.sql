@@ -234,7 +234,8 @@ CREATE TABLE sessions (
   "sessionType"    VARCHAR(50)   NOT NULL DEFAULT 'Računarske vežbe',
   "createdAt"      TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   subject_id       INTEGER       NOT NULL REFERENCES subjects(id),
-  CONSTRAINT uq_sessions_subject_number_type UNIQUE (subject_id, "sessionNumber", "sessionType")
+  assistant_id     INTEGER       NOT NULL REFERENCES assistants(id),
+  CONSTRAINT uq_sessions_subject_assistant_number_type UNIQUE (subject_id, assistant_id, "sessionNumber", "sessionType")
 );
 
 -- ── attendances ──────────────────────────────────────────────

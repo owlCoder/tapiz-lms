@@ -34,6 +34,8 @@ import kotlinx.serialization.Contextual
  * @param sessionId 
  * @param sessionNumber 
  * @param sessionType 
+ * @param assistantId 
+ * @param assistantName 
  * @param qrDataUrl 
  * @param expiresAt 
  * @param expiresInSeconds 
@@ -50,6 +52,12 @@ data class SessionRotate200Response (
 
     @SerialName(value = "sessionType")
     val sessionType: SessionRotate200Response.SessionType,
+
+    @SerialName(value = "assistantId")
+    val assistantId: kotlin.Int,
+
+    @SerialName(value = "assistantName")
+    val assistantName: kotlin.String,
 
     @SerialName(value = "qrDataUrl")
     val qrDataUrl: kotlin.String,

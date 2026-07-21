@@ -283,6 +283,7 @@
     "SUBJECT_ALREADY_EXISTS": "Predmet sa istim nazivom, šifrom i akademskom godinom već postoji.",
     "SUBJECT_ALREADY_ACTIVE": "Predmet je već aktivan.",
     "ATTENDANCE_ALREADY_RECORDED": "Prisustvo je već evidentirano za ovaj termin.",
+    "ATTENDANCE_LOCKED_TO_ASSISTANT": "Prisustvo za ovaj tip termina je već evidentirano kod drugog asistenta.",
     "INDEX_ALREADY_REGISTERED": "Broj indeksa je već registrovan.",
     "STUDENT_ALREADY_ENROLLED": "Student je već upisan na ovaj predmet.",
     "ASSISTANT_ALREADY_OWNER": "Asistent je već vlasnik predmeta.",

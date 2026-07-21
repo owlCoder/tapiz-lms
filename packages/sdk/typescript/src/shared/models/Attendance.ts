@@ -14,6 +14,11 @@ export interface Attendance {
     id: number;
     sessionNumber: number;
     sessionType: string;
+    assistant?: {
+      id: number;
+      firstName: string;
+      lastName: string;
+    };
   };
 }
 

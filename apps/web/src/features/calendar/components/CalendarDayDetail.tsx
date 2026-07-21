@@ -49,6 +49,9 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
                   <p className="text-xs text-txt-3 mt-0.5">
                     {new Date(session.createdAt).toLocaleTimeString(dateLocale(), { hour: "2-digit", minute: "2-digit" })}
                   </p>
+                  {session.assistantName && (
+                    <p className="text-xs text-txt-3">{session.assistantName}</p>
+                  )}
                 </div>
                 <TypeBadge type={session.sessionType as SessionType} />
               </div>

@@ -9902,6 +9902,14 @@
                         "Konsultacije"
                       ]
                     },
+                    "assistantId": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "assistantName": {
+                      "type": "string"
+                    },
                     "qrDataUrl": {
                       "type": "string"
                     },
@@ -9918,6 +9926,8 @@
                     "sessionId",
                     "sessionNumber",
                     "sessionType",
+                    "assistantId",
+                    "assistantName",
                     "qrDataUrl",
                     "expiresAt",
                     "expiresInSeconds"
@@ -10166,6 +10176,14 @@
                           "Konsultacije"
                         ]
                       },
+                      "assistantId": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "assistantName": {
+                        "type": "string"
+                      },
                       "qrDataUrl": {
                         "type": "string"
                       },
@@ -10182,6 +10200,8 @@
                       "sessionId",
                       "sessionNumber",
                       "sessionType",
+                      "assistantId",
+                      "assistantName",
                       "qrDataUrl",
                       "expiresAt",
                       "expiresInSeconds"
@@ -10436,6 +10456,28 @@
                       },
                       "createdAt": {
                         "type": "string"
+                      },
+                      "assistant": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "firstName": {
+                            "type": "string"
+                          },
+                          "lastName": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "firstName",
+                          "lastName"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "required": [
@@ -10443,7 +10485,8 @@
                       "sessionNumber",
                       "sessionType",
                       "isActive",
-                      "createdAt"
+                      "createdAt",
+                      "assistant"
                     ],
                     "additionalProperties": false
                   }
@@ -10735,6 +10778,28 @@
                           "assistant_id"
                         ],
                         "additionalProperties": false
+                      },
+                      "assistant": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "firstName": {
+                            "type": "string"
+                          },
+                          "lastName": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "firstName",
+                          "lastName"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "required": [
@@ -10745,7 +10810,8 @@
                       "isActive",
                       "sessionType",
                       "createdAt",
-                      "subject"
+                      "subject",
+                      "assistant"
                     ],
                     "additionalProperties": false
                   }
@@ -23942,6 +24008,28 @@
                               },
                               "createdAt": {
                                 "type": "string"
+                              },
+                              "assistant": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "firstName": {
+                                    "type": "string"
+                                  },
+                                  "lastName": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "firstName",
+                                  "lastName"
+                                ],
+                                "additionalProperties": false
                               }
                             },
                             "required": [
@@ -24721,6 +24809,28 @@
                           },
                           "createdAt": {
                             "type": "string"
+                          },
+                          "assistant": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "firstName": {
+                                "type": "string"
+                              },
+                              "lastName": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "firstName",
+                              "lastName"
+                            ],
+                            "additionalProperties": false
                           }
                         },
                         "required": [

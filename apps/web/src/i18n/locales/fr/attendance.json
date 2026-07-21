@@ -2,10 +2,11 @@
   "page": {
     "title": "Présences",
     "subtitle": "{{count}} présences enregistrées",
-    "info": "Toutes les présences enregistrées pour la matière sélectionnée.",
+    "info": "Toutes les présences enregistrées pour la matière sélectionnée. Les enregistrements par séance sont conservés pour l'année universitaire en cours et la précédente ; les années plus anciennes ne sont conservées que sous forme de totaux par matière.",
     "empty": "Aucune présence enregistrée.",
     "selectSubject": "Sélectionnez une matière",
-    "retentionNotice": "Les enregistrements de présence par séance sont conservés pour l'année universitaire en cours et la précédente ; les années plus anciennes ne sont conservées que sous forme de totaux par matière."
+    "tabPanel": "Par séance",
+    "tabTable": "Toutes les présences"
   },
   "toasts": {
     "added": "Présence ajoutée",
@@ -59,10 +60,13 @@
     "allPresent": "Tous les étudiants sont présents",
     "panelTitle": "Présence par séance",
     "panelSubtitle": "Consulter et enregistrer les présences par séance et type",
-    "selectSession": "— Sélectionner une séance —"
+    "selectSession": "— Sélectionner une séance —",
+    "viewList": "Liste",
+    "viewGrid": "Grille"
   },
   "filters": {
     "allSessions": "Toutes les séances",
+    "allAssistants": "Tous les assistants",
     "sessionNumber": "Séance n°{{number}}",
     "searchPlaceholder": "Rechercher des étudiants...",
     "clearFilters": "Effacer les filtres"
@@ -73,6 +77,7 @@
     "colType": "Type de séance",
     "colRecorded": "Enregistré",
     "colActions": "Actions",
+    "colAssistant": "Réalisé par",
     "markAbsent": "Absence",
     "deleting": "Suppression...",
     "empty": "Aucune présence enregistrée."
@@ -85,6 +90,7 @@
     "colStatus": "Statut",
     "colExpires": "Expire",
     "colCreated": "Créé",
+    "colAssistant": "Assistant",
     "colAttendance": "Présence",
     "viewBtn": "Voir les présences",
     "viewBtnShort": "Voir",

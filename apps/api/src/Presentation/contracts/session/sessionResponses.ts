@@ -10,6 +10,16 @@ export const sessionTypeSchema = z.enum([
 ]);
 
 /**
+ * Trimmed `Assistant` projection for session responses — never expose the full domain
+ * object (it carries `passwordHash`), mirrors `sessionSubjectSchema`'s trimming below.
+ */
+export const sessionAssistantSchema = z.object({
+  id: z.int(),
+  firstName: z.string(),
+  lastName: z.string(),
+});
+
+/**
  * Mirrors `Application/services/session/sessionShared.ts`'s `SessionQrPayload` (built by
  * `toSessionQrPayload`) — the shape returned by `generateQR`/`rotateQR`/`getActiveBySubject`.
  */
@@ -17,6 +27,8 @@ export const qrSessionSchema = z.object({
   sessionId: z.int(),
   sessionNumber: z.int(),
   sessionType: sessionTypeSchema,
+  assistantId: z.int(),
+  assistantName: z.string(),
   qrDataUrl: z.string(),
   expiresAt: z.string(),
   expiresInSeconds: z.int(),
@@ -58,13 +70,14 @@ export const sessionSchema = z.object({
   sessionType: sessionTypeSchema,
   createdAt: z.string(),
   subject: sessionSubjectSchema,
+  assistant: sessionAssistantSchema,
 });
 
 export const sessionListSchema = z.array(sessionSchema);
 
 /**
  * Mirrors the legacy `GET /sessions/student` handler's hand-mapped projection (only
- * `id`/`sessionNumber`/`sessionType`/`isActive`/`createdAt` — no `qrToken`/`qrExpiresAt`/`subject`).
+ * `id`/`sessionNumber`/`sessionType`/`isActive`/`createdAt`/`assistant` — no `qrToken`/`qrExpiresAt`/`subject`).
  */
 export const studentSessionSchema = z.object({
   id: z.int(),
@@ -72,6 +85,7 @@ export const studentSessionSchema = z.object({
   sessionType: sessionTypeSchema,
   isActive: z.boolean(),
   createdAt: z.string(),
+  assistant: sessionAssistantSchema,
 });
 
 export const studentSessionListSchema = z.array(studentSessionSchema);

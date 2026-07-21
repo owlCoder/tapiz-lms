@@ -18,6 +18,8 @@ export interface SessionRotate200Response {
     'sessionId': number;
     'sessionNumber': number;
     'sessionType': SessionRotate200ResponseSessionTypeEnum;
+    'assistantId': number;
+    'assistantName': string;
     'qrDataUrl': string;
     'expiresAt': string;
     'expiresInSeconds': number;

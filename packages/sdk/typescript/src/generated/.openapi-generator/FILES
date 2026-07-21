@@ -98,7 +98,6 @@ docs/AttendanceMyQrToken200Response.md
 docs/AttendanceScan200Response.md
 docs/AttendanceScanRequest.md
 docs/AttendanceScanStudent200Response.md
-docs/AttendanceScanStudent200ResponseStudent.md
 docs/AttendanceScanStudentRequest.md
 docs/AttendanceStats200Response.md
 docs/AttendanceStats200ResponsePerSessionInner.md
@@ -466,6 +465,7 @@ docs/SessionInvalidateRequest.md
 docs/SessionList200ResponseInner.md
 docs/SessionRotate200Response.md
 docs/SessionStudent200ResponseInner.md
+docs/SessionStudent200ResponseInnerAssistant.md
 docs/StorageSettingsApi.md
 docs/StorageSettingsCurrent200Response.md
 docs/StorageSettingsEnableByosRequest.md
@@ -561,7 +561,6 @@ model/attendance-my200-response-attendances-inner.ts
 model/attendance-my200-response.ts
 model/attendance-scan-request.ts
 model/attendance-scan-student-request.ts
-model/attendance-scan-student200-response-student.ts
 model/attendance-scan-student200-response.ts
 model/attendance-scan200-response.ts
 model/attendance-stats200-response-per-session-inner.ts
@@ -904,6 +903,7 @@ model/session-generate-request.ts
 model/session-invalidate-request.ts
 model/session-list200-response-inner.ts
 model/session-rotate200-response.ts
+model/session-student200-response-inner-assistant.ts
 model/session-student200-response-inner.ts
 model/storage-settings-current200-response.ts
 model/storage-settings-enable-byos-request.ts

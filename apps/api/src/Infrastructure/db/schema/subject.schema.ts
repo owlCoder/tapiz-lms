@@ -32,12 +32,15 @@ export const sessions = pgTable("sessions", {
   sessionType:   varchar("sessionType", { length: 50 }).notNull().default("Računarske vežbe"),
   createdAt:     timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   subject_id:    integer("subject_id").notNull().references(() => subjects.id),
+  assistant_id:  integer("assistant_id").notNull().references(() => assistants.id),
 }, (t) => [
   index("idx_sessions_qr_token").on(t.qrToken),
   index("idx_sessions_subject_number").on(t.subject_id, t.sessionNumber),
+  index("idx_sessions_subject_assistant_number").on(t.subject_id, t.assistant_id, t.sessionNumber),
+  index("idx_sessions_subject_type_assistant").on(t.subject_id, t.sessionType, t.assistant_id),
   index("idx_sessions_active_expires").on(t.subject_id, t.isActive, t.qrExpiresAt),
   index("idx_sessions_subject_created_at").on(t.subject_id, t.createdAt),
-  uniqueIndex("uq_sessions_subject_number_type").on(t.subject_id, t.sessionNumber, t.sessionType),
+  uniqueIndex("uq_sessions_subject_assistant_number_type").on(t.subject_id, t.assistant_id, t.sessionNumber, t.sessionType),
 ]);
 
 export const studentSubjects = pgTable("student_subjects", {

@@ -36,15 +36,15 @@ export function QuestionStatsTable({ questions, compact = false }: QuestionStats
               <ProgressBar value={q.correctPercentage} />
 
               <div className="grid grid-cols-3 gap-1.5 text-[11px]">
-                <div className="rounded-lg border border-border-hi bg-ink-300 px-2 py-1.5">
+                <div className="rounded-lg border border-border-hi bg-ink-200 px-2 py-1.5">
                   <p className="text-[11px] font-semibold text-txt-4">{t("quiz.qstats.colCorrect")}</p>
                   <p className="mt-0.5 text-good">{q.correctCount}</p>
                 </div>
-                <div className="rounded-lg border border-border-hi bg-ink-300 px-2 py-1.5">
+                <div className="rounded-lg border border-border-hi bg-ink-200 px-2 py-1.5">
                   <p className="text-[11px] font-semibold text-txt-4">{t("quiz.qstats.colIncorrect")}</p>
                   <p className="mt-0.5 text-warn">{q.incorrectCount}</p>
                 </div>
-                <div className="rounded-lg border border-border-hi bg-ink-300 px-2 py-1.5">
+                <div className="rounded-lg border border-border-hi bg-ink-200 px-2 py-1.5">
                   <p className="text-[11px] font-semibold text-txt-4">{t("quiz.qstats.discrimLabel")}</p>
                   <div className="mt-0.5">
                     <DiscriminationBadge value={q.discrimination} label={q.discriminationLabel} />

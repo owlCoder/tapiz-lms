@@ -128,7 +128,7 @@ export default function SessionComparisonPage() {
         />
 
         {/* Selector card */}
-        <div className="rounded-lg border border-border-hi bg-ink-300 p-5">
+        <div className="rounded-lg border border-border bg-ink-200 p-5">
           <div className="flex items-center gap-3 mb-5">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
               <Compare size={16} />
@@ -151,7 +151,7 @@ export default function SessionComparisonPage() {
             />
 
             <div className="flex sm:items-end sm:pb-2.5 justify-center">
-              <div className="rounded-lg flex h-7 w-7 shrink-0 items-center justify-center border border-border-hi bg-ink-200 text-primary-300">
+              <div className="rounded-lg flex h-7 w-7 shrink-0 items-center justify-center border border-border bg-ink-200 text-primary-300">
                 <Compare size={13} />
               </div>
             </div>
@@ -181,7 +181,7 @@ export default function SessionComparisonPage() {
         </div>
 
         {!bothSelected && (
-          <div className="rounded-lg border border-border-hi bg-ink-300">
+          <div className="rounded-lg border border-border bg-ink-200">
             <EmptyState
               icon={<Compare size={38} className="text-primary-300" />}
               message={t("session.comparisonPage.selectBoth")}

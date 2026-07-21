@@ -50,7 +50,7 @@ export function SubjectPicker({
 
   return (
     <div className={`w-full ${className}`.trim()}>
-      <div className="rounded-lg border border-border-hi bg-ink-300 px-4 py-3">
+      <div className="rounded-lg border border-border bg-ink-200 px-4 py-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
             <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/16 bg-primary-300/8 text-primary-300">
@@ -122,7 +122,7 @@ export function SubjectPicker({
                     className={`flex min-w-0 items-start justify-between gap-3 rounded-lg border px-3 py-3 text-left transition-colors ${
                       active
                         ? "border-primary-300 bg-primary-300/8"
-                        : "border-border bg-ink-300 hover:border-primary-300 hover:bg-ink-300/60"
+                        : "border-border bg-ink-200 hover:border-primary-300/30 hover:bg-primary-300/8"
                     }`}
                   >
                     <div className="min-w-0">

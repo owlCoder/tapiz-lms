@@ -104,6 +104,17 @@ CREATE UNIQUE INDEX IF NOT EXISTS unique_student_enrollment
 CREATE INDEX IF NOT EXISTS idx_sessions_subject_number
   ON sessions (subject_id, "sessionNumber");
 
+-- findByNumberSubjectAssistantAndType / deactivateByNumberSubjectAssistantAndType —
+-- per-assistant natural key lookup (supersedes idx_sessions_subject_number for that path,
+-- kept alongside it rather than dropped since other queries still order by subject+number alone).
+CREATE INDEX IF NOT EXISTS idx_sessions_subject_assistant_number
+  ON sessions (subject_id, assistant_id, "sessionNumber");
+
+-- findConflictingAssistantAttendance — cross-assistant attendance lock-in check,
+-- joins attendances -> sessions filtered by (subject_id, sessionType, assistant_id != ?)
+CREATE INDEX IF NOT EXISTS idx_sessions_subject_type_assistant
+  ON sessions (subject_id, "sessionType", assistant_id);
+
 -- findActiveBySubject — filters isActive=true + qrExpiresAt
 CREATE INDEX IF NOT EXISTS idx_sessions_active_expires
   ON sessions (subject_id, "isActive", "qrExpiresAt")

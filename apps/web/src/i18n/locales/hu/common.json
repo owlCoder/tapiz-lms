@@ -283,6 +283,7 @@
     "SUBJECT_ALREADY_EXISTS": "Azonos nevű, kódú és tanévi tantárgy már létezik.",
     "SUBJECT_ALREADY_ACTIVE": "A tantárgy már aktív.",
     "ATTENDANCE_ALREADY_RECORDED": "A jelenlét már rögzítve van ehhez az időponthoz.",
+    "ATTENDANCE_LOCKED_TO_ASSISTANT": "A jelenlét ehhez az óratípushoz már egy másik oktatónál van rögzítve.",
     "INDEX_ALREADY_REGISTERED": "Ez az indexszám már regisztrálva van.",
     "STUDENT_ALREADY_ENROLLED": "A hallgató már be van írva ebbe a tantárgyba.",
     "ASSISTANT_ALREADY_OWNER": "Az oktató már a tantárgy tulajdonosa.",

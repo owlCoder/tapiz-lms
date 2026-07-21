@@ -33,7 +33,7 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
         : "text-warn";
 
   return (
-    <div className={`overflow-hidden rounded-lg border border-border-hi border-t-2 bg-ink-300 ${accentBorderClass}`}>
+    <div className={`overflow-hidden rounded-lg border border-border-hi border-t-2 bg-ink-200 ${accentBorderClass}`}>
       <div className="p-4">
         <div className="flex items-start justify-between mb-3">
           <div>

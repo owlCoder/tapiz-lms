@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **isActive** | **boolean** |  | [default to undefined]
 **sessionType** | **string** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
+**assistant** | [**SessionStudent200ResponseInnerAssistant**](SessionStudent200ResponseInnerAssistant.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -26,6 +27,7 @@ const instance: AttendanceManualAdd201ResponseSession = {
     isActive,
     sessionType,
     createdAt,
+    assistant,
 };
 ```
 

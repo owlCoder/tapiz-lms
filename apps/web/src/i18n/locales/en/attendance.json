@@ -2,10 +2,11 @@
   "page": {
     "title": "Attendance",
     "subtitle": "{{count}} recorded attendances",
-    "info": "All recorded attendances for the selected subject.",
+    "info": "All recorded attendances for the selected subject. Per-session records are kept for the current and previous academic year; older years are stored as per-subject totals only.",
     "empty": "No recorded attendances.",
     "selectSubject": "Select a subject",
-    "retentionNotice": "Per-session attendance records are kept for the current and previous academic year; older years are stored as per-subject totals only."
+    "tabPanel": "By session",
+    "tabTable": "All attendances"
   },
   "toasts": {
     "added": "Attendance added",
@@ -59,10 +60,13 @@
     "allPresent": "All students are present",
     "panelTitle": "Attendance by session",
     "panelSubtitle": "View and record attendance by session and type",
-    "selectSession": "— Select session —"
+    "selectSession": "— Select session —",
+    "viewList": "List",
+    "viewGrid": "Grid"
   },
   "filters": {
     "allSessions": "All sessions",
+    "allAssistants": "All assistants",
     "sessionNumber": "Session #{{number}}",
     "searchPlaceholder": "Search students...",
     "clearFilters": "Clear filters"
@@ -73,6 +77,7 @@
     "colType": "Session type",
     "colRecorded": "Recorded",
     "colActions": "Actions",
+    "colAssistant": "Conducted by",
     "markAbsent": "Absence",
     "deleting": "Deleting...",
     "empty": "No recorded attendances."
@@ -85,6 +90,7 @@
     "colStatus": "Status",
     "colExpires": "Expires",
     "colCreated": "Created",
+    "colAssistant": "Assistant",
     "colAttendance": "Attendance",
     "viewBtn": "View attendance",
     "viewBtnShort": "View",

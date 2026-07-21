@@ -52,6 +52,7 @@ export function createSessionRouter(sessionService: ISessionBaseService): Hono {
         sessionType: s.sessionType,
         isActive: s.isActive,
         createdAt: s.createdAt,
+        assistant: { id: s.assistant.id, firstName: s.assistant.firstName, lastName: s.assistant.lastName },
       })));
     },
 

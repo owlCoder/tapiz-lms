@@ -7,6 +7,8 @@
 | **sessionId** | **kotlin.Int** |  |  |
 | **sessionNumber** | **kotlin.Int** |  |  |
 | **sessionType** | [**inline**](#SessionType) |  |  |
+| **assistantId** | **kotlin.Int** |  |  |
+| **assistantName** | **kotlin.String** |  |  |
 | **qrDataUrl** | **kotlin.String** |  |  |
 | **expiresAt** | **kotlin.String** |  |  |
 | **expiresInSeconds** | **kotlin.Int** |  |  |

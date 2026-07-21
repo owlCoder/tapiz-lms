@@ -24,7 +24,7 @@ export function CurrentSessionCard({ session, timeRemaining, user, t }: CurrentS
   const isExpiringSoon = timeRemaining === t("shared.timeExpired") || timeRemaining === t("shared.timeExpiringSoon");
 
   return (
-    <div className="rounded-lg border border-border-hi bg-ink-300">
+    <div className="rounded-lg border border-border bg-ink-200">
       <div className="flex items-start gap-3 border-b border-border px-3.5 py-3">
         <div className="grid h-9 w-9 shrink-0 place-items-center border border-primary-300 bg-(--color-icon-bg) text-primary-300">
           <DeviceIcon type={session.deviceType} size={17} />

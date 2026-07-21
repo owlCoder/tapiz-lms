@@ -1,5 +1,6 @@
 import { getValkeyClient } from "./valkeyClient";
 import { cacheKey } from "../../shared/cacheKey";
+import { SessionType } from "../../Domain/types";
 
 const ENROLLMENT_TTL_S = 24 * 3600;
 // Session meta (subjectId/sessionNumber) is immutable for a session's lifetime — the TTL only
@@ -7,11 +8,28 @@ const ENROLLMENT_TTL_S = 24 * 3600;
 const SESSION_META_TTL_S = 12 * 3600;
 const ASSISTANT_ACCESS_TTL_S = 6 * 3600;
 
+const ASSISTANT_LOCK_TTL_S = 200 * 24 * 3600; // ~one academic year — outlives a single semester's attendance window
+
 export const sessionScanKey = (sessionId: number) => cacheKey("session", "scan", sessionId);
 export const enrollmentSetKey = (subjectId: number) => cacheKey("enrollment", subjectId);
 export const sessionMetaKey = (sessionId: number) => cacheKey("session", "meta", sessionId);
 export const assistantAccessKey = (assistantId: number, subjectId: number) =>
   cacheKey("subject", "assistant-access", subjectId, assistantId);
+/** Tracks which assistant a student first scanned for a given (subject, sessionType) — first-scan-wins lock. */
+export const attendanceAssistantLockKey = (studentId: number, subjectId: number, sessionType: SessionType) =>
+  cacheKey("attendance", "assistant-lock", subjectId, sessionType, studentId);
+
+/** Non-atomic read of the current lock (if any) — callers needing atomicity use the Lua scripts in attendanceScan.ts instead. */
+export async function getAttendanceAssistantLock(studentId: number, subjectId: number, sessionType: SessionType): Promise<number | null> {
+  try {
+    const raw = await getValkeyClient().get(attendanceAssistantLockKey(studentId, subjectId, sessionType));
+    return raw === null ? null : Number(raw);
+  } catch {
+    return null;
+  }
+}
+
+export { ASSISTANT_LOCK_TTL_S };
 
 export interface SessionScanCache {
   token: string;
@@ -19,6 +37,8 @@ export interface SessionScanCache {
   expiresAtUnix: number; // unix seconds — used by Lua atomic scan script
   subjectId: number;
   sessionNumber: number;
+  sessionType: SessionType;
+  assistantId: number;
 }
 
 export async function setSessionScanCache(sessionId: number, data: Omit<SessionScanCache, "expiresAtUnix">): Promise<void> {
@@ -45,6 +65,8 @@ export async function deleteSessionScanCache(sessionId: number): Promise<void> {
 export interface SessionMetaCache {
   subjectId: number;
   sessionNumber: number;
+  sessionType: SessionType;
+  assistantId: number;
 }
 
 export async function setSessionMetaCache(sessionId: number, data: SessionMetaCache): Promise<void> {

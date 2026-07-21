@@ -29,7 +29,7 @@ export class SessionBaseService implements ISessionBaseService {
     subjectAssistantRepo: ISubjectAssistantBaseRepository,
     subjectEnrollmentRepo: ISubjectEnrollmentRepository,
     private readonly logger: ILogger,
-    assistantRepo?: IAssistantRepository,
+    private readonly assistantRepo?: IAssistantRepository,
     emailService?: IEmailService,
   ) {
     this.accessService = new SessionAccessService(
@@ -54,20 +54,20 @@ export class SessionBaseService implements ISessionBaseService {
     const subjectResult = await this.accessService.ensureAssistantSubjectAccess(assistantId, subjectId);
     if (!subjectResult.ok) return subjectResult;
 
-    const existingResult = await this.sessionRepo.findByNumberSubjectAndType(sessionNumber, subjectId, sessionType);
+    const existingResult = await this.sessionRepo.findByNumberSubjectAssistantAndType(sessionNumber, subjectId, assistantId, sessionType);
     if (!existingResult.ok) return existingResult;
     if (existingResult.value) {
       const oldId = existingResult.value.id;
       await this.qrService.clearSessionArtifacts(oldId, "generateQR");
     }
 
-    const deactivateResult = await this.sessionRepo.deactivateByNumberSubjectAndType(sessionNumber, subjectId, sessionType);
+    const deactivateResult = await this.sessionRepo.deactivateByNumberSubjectAssistantAndType(sessionNumber, subjectId, assistantId, sessionType);
     if (!deactivateResult.ok) return deactivateResult;
 
     const token = crypto.randomUUID();
     const expiresAt = new Date(Date.now() + QR_EXPIRY_SEC * 1000);
 
-    // Reuse the row fetched above — deactivate targets the same (number, subject, type)
+    // Reuse the row fetched above — deactivate targets the same (number, subject, assistant, type)
     // predicate, and update() below overwrites every field deactivate touched.
     let session: Session;
     const existing = existingResult.value;
@@ -77,9 +77,17 @@ export class SessionBaseService implements ISessionBaseService {
       if (!ur.ok) return ur;
       session = ur.value;
     } else {
-      const sr = await this.sessionRepo.save({ sessionNumber, qrToken: token, qrExpiresAt: expiresAt, isActive: true, sessionType, subject: subjectResult.value });
+      const sr = await this.sessionRepo.save({
+        sessionNumber, qrToken: token, qrExpiresAt: expiresAt, isActive: true, sessionType,
+        subject: subjectResult.value,
+        ...({ assistant_id: assistantId } as Partial<Session>),
+      });
       if (!sr.ok) return sr;
       session = sr.value;
+      if (!session.assistant && this.assistantRepo) {
+        const assistantResult = await this.assistantRepo.findById(assistantId);
+        if (assistantResult.ok && assistantResult.value) session.assistant = assistantResult.value;
+      }
     }
 
     const { qrDataUrl, secondsLeft } = await this.qrService.buildAndCacheQR(session, token, expiresAt, subjectId);

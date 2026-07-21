@@ -67,7 +67,7 @@ export default function TodosPage() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="rounded-lg h-12 animate-pulse border border-border bg-ink-200"
+                className="rounded-lg h-14 animate-pulse border border-border bg-ink-200"
               />
             ))}
           </div>

@@ -13,6 +13,12 @@ export const SESSION_TYPES: SessionType[] = [
   "Konsultacije",
 ];
 
+export interface SessionAssistant {
+  id: number;
+  firstName: string;
+  lastName: string;
+}
+
 export interface Session {
   id: number;
   sessionNumber: number;
@@ -21,4 +27,5 @@ export interface Session {
   qrExpiresAt: string;
   isActive: boolean;
   createdAt: string;
+  assistant: SessionAssistant;
 }

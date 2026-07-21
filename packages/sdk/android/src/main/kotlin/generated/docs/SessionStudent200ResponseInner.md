@@ -9,6 +9,7 @@
 | **sessionType** | [**inline**](#SessionType) |  |  |
 | **isActive** | **kotlin.Boolean** |  |  |
 | **createdAt** | **kotlin.String** |  |  |
+| **assistant** | [**SessionStudent200ResponseInnerAssistant**](SessionStudent200ResponseInnerAssistant.md) |  |  |
 
 
 <a id="SessionType"></a>

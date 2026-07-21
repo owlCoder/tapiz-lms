@@ -16,7 +16,7 @@ export interface SecretRowProps {
 
 export function SecretRow({ label, value, shown, copied, onToggle, onCopy, maskValue, copyLabel, copiedLabel, footer }: SecretRowProps) {
   return (
-    <div className="rounded-lg min-w-0 space-y-1.5 border border-border bg-ink-300 px-4 py-3">
+    <div className="rounded-lg min-w-0 space-y-1.5 border border-border bg-ink-200 px-4 py-3">
       <div className="text-[11px] font-semibold text-txt-4">{label}</div>
       <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center">
         <div className="rounded-lg min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap border border-border bg-ink-200 px-3 py-2 font-mono text-[11px] text-txt-2">

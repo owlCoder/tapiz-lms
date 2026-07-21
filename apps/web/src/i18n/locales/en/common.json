@@ -283,6 +283,7 @@
     "SUBJECT_ALREADY_EXISTS": "A subject with the same name, code, and academic year already exists.",
     "SUBJECT_ALREADY_ACTIVE": "Subject is already active.",
     "ATTENDANCE_ALREADY_RECORDED": "Attendance already recorded for this slot.",
+    "ATTENDANCE_LOCKED_TO_ASSISTANT": "Attendance for this session type is already recorded with a different assistant.",
     "INDEX_ALREADY_REGISTERED": "Index number is already registered.",
     "STUDENT_ALREADY_ENROLLED": "Student is already enrolled in this subject.",
     "ASSISTANT_ALREADY_OWNER": "Assistant is already the subject owner.",

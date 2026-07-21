@@ -24,7 +24,7 @@ export function MaterialSchedulePanel({
   const { t } = useTranslation("subjects");
 
   return (
-    <div className="rounded-lg space-y-3 border border-border-hi bg-ink-300 p-3 text-sm">
+    <div className="rounded-lg space-y-3 border border-border-hi bg-ink-200 p-3 text-sm">
       <div className="space-y-1 border-b border-border pb-3">
         <div className="text-xs font-semibold text-txt-2">{t("materials.scheduleTitle")}</div>
         <p className="text-xs text-txt-4">{t("materials.scheduleHint")}</p>
