@@ -63,6 +63,7 @@
     "questionPlaceholder": "Entrez le texte de la question...",
     "explanationPlaceholder": "Explication facultative...",
     "addOption": "Ajouter une option",
+    "optionPlaceholder": "Option {{index}}",
     "saveQuestion": "Enregistrer",
     "typeLabels": {
       "single": "Une seule bonne réponse",
@@ -101,6 +102,22 @@
       "updateError": "Échec de la mise à jour de l'étiquette.",
       "deleteSuccess": "Étiquette supprimée.",
       "deleteError": "Échec de la suppression de l'étiquette."
+    },
+    "link": {
+      "panelTitle": "Lier une banque existante",
+      "panelHint": "Réutilisez une banque de questions d'une autre de vos matières — pas de copie, les modifications restent synchronisées.",
+      "openButton": "Lier une banque existante",
+      "pickSubject": "Choisir une matière",
+      "backToSubjects": "Retour aux matières",
+      "loadingBanks": "Chargement des banques...",
+      "noBanks": "Cette matière n'a pas encore de banque de questions.",
+      "linkButton": "Lier",
+      "linkedBadge": "Banque liée",
+      "unlinkFromSubject": "Retirer de cette matière",
+      "success": "Banque de questions liée.",
+      "error": "Échec de la liaison de la banque de questions.",
+      "unlinkSuccess": "Banque de questions retirée de cette matière.",
+      "unlinkError": "Échec du retrait de la banque de questions de cette matière."
     },
     "deleteBank": "Supprimer la banque",
     "deleteBankTitle": "Supprimer la banque de questions ?",

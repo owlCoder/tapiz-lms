@@ -262,6 +262,7 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeBankDrawByDistribution**](docs/KnowledgeApi.md#knowledgebankdrawbydistribution) | **POST** /knowledge/banks/{bankId}/draw-by-distribution | 
 *KnowledgeApi* | [**knowledgeBankDrawRandom**](docs/KnowledgeApi.md#knowledgebankdrawrandom) | **GET** /knowledge/banks/{bankId}/random | 
 *KnowledgeApi* | [**knowledgeBankImport**](docs/KnowledgeApi.md#knowledgebankimport) | **POST** /knowledge/banks/subject/{subjectId}/import | 
+*KnowledgeApi* | [**knowledgeBankLinkSubject**](docs/KnowledgeApi.md#knowledgebanklinksubject) | **POST** /knowledge/banks/{bankId}/subjects/{subjectId} | 
 *KnowledgeApi* | [**knowledgeBankQuestionBulkCreate**](docs/KnowledgeApi.md#knowledgebankquestionbulkcreate) | **POST** /knowledge/banks/{bankId}/questions/bulk | 
 *KnowledgeApi* | [**knowledgeBankQuestionCreate**](docs/KnowledgeApi.md#knowledgebankquestioncreate) | **POST** /knowledge/banks/{bankId}/questions | 
 *KnowledgeApi* | [**knowledgeBankQuestionDelete**](docs/KnowledgeApi.md#knowledgebankquestiondelete) | **DELETE** /knowledge/banks/{bankId}/questions/{questionId} | 
@@ -269,6 +270,7 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeBankQuestionsPaged**](docs/KnowledgeApi.md#knowledgebankquestionspaged) | **GET** /knowledge/banks/{bankId}/questions | 
 *KnowledgeApi* | [**knowledgeBankTagCreate**](docs/KnowledgeApi.md#knowledgebanktagcreate) | **POST** /knowledge/banks/{bankId}/tags | 
 *KnowledgeApi* | [**knowledgeBankTagsList**](docs/KnowledgeApi.md#knowledgebanktagslist) | **GET** /knowledge/banks/{bankId}/tags | 
+*KnowledgeApi* | [**knowledgeBankUnlinkSubject**](docs/KnowledgeApi.md#knowledgebankunlinksubject) | **DELETE** /knowledge/banks/{bankId}/subjects/{subjectId} | 
 *KnowledgeApi* | [**knowledgeBankUpdate**](docs/KnowledgeApi.md#knowledgebankupdate) | **PATCH** /knowledge/banks/{bankId} | 
 *KnowledgeApi* | [**knowledgeBanksBySubject**](docs/KnowledgeApi.md#knowledgebanksbysubject) | **GET** /knowledge/banks/subject/{subjectId} | 
 *KnowledgeApi* | [**knowledgeDuplicateGroups**](docs/KnowledgeApi.md#knowledgeduplicategroups) | **GET** /knowledge/practical/{activityId}/duplicates | 

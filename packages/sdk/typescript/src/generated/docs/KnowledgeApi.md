@@ -12,6 +12,7 @@ All URIs are relative to */api*
 |[**knowledgeBankDrawByDistribution**](#knowledgebankdrawbydistribution) | **POST** /knowledge/banks/{bankId}/draw-by-distribution | |
 |[**knowledgeBankDrawRandom**](#knowledgebankdrawrandom) | **GET** /knowledge/banks/{bankId}/random | |
 |[**knowledgeBankImport**](#knowledgebankimport) | **POST** /knowledge/banks/subject/{subjectId}/import | |
+|[**knowledgeBankLinkSubject**](#knowledgebanklinksubject) | **POST** /knowledge/banks/{bankId}/subjects/{subjectId} | |
 |[**knowledgeBankQuestionBulkCreate**](#knowledgebankquestionbulkcreate) | **POST** /knowledge/banks/{bankId}/questions/bulk | |
 |[**knowledgeBankQuestionCreate**](#knowledgebankquestioncreate) | **POST** /knowledge/banks/{bankId}/questions | |
 |[**knowledgeBankQuestionDelete**](#knowledgebankquestiondelete) | **DELETE** /knowledge/banks/{bankId}/questions/{questionId} | |
@@ -19,6 +20,7 @@ All URIs are relative to */api*
 |[**knowledgeBankQuestionsPaged**](#knowledgebankquestionspaged) | **GET** /knowledge/banks/{bankId}/questions | |
 |[**knowledgeBankTagCreate**](#knowledgebanktagcreate) | **POST** /knowledge/banks/{bankId}/tags | |
 |[**knowledgeBankTagsList**](#knowledgebanktagslist) | **GET** /knowledge/banks/{bankId}/tags | |
+|[**knowledgeBankUnlinkSubject**](#knowledgebankunlinksubject) | **DELETE** /knowledge/banks/{bankId}/subjects/{subjectId} | |
 |[**knowledgeBankUpdate**](#knowledgebankupdate) | **PATCH** /knowledge/banks/{bankId} | |
 |[**knowledgeBanksBySubject**](#knowledgebanksbysubject) | **GET** /knowledge/banks/subject/{subjectId} | |
 |[**knowledgeDuplicateGroups**](#knowledgeduplicategroups) | **GET** /knowledge/practical/{activityId}/duplicates | |
@@ -500,6 +502,65 @@ const { status, data } = await apiInstance.knowledgeBankImport(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **knowledgeBankLinkSubject**
+> DraftDelete200Response knowledgeBankLinkSubject()
+
+
+### Example
+
+```typescript
+import {
+    KnowledgeApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new KnowledgeApi(configuration);
+
+let bankId: number; // (default to undefined)
+let subjectId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.knowledgeBankLinkSubject(
+    bankId,
+    subjectId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **bankId** | [**number**] |  | defaults to undefined|
+| **subjectId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**DraftDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**409** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **knowledgeBankQuestionBulkCreate**
 > Array<KnowledgeBankDetail200ResponseQuestionsInner> knowledgeBankQuestionBulkCreate(knowledgeBankQuestionBulkCreateRequest)
 
@@ -909,6 +970,63 @@ const { status, data } = await apiInstance.knowledgeBankTagsList(
 |-------------|-------------|------------------|
 |**200** | Success |  -  |
 |**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **knowledgeBankUnlinkSubject**
+> DraftDelete200Response knowledgeBankUnlinkSubject()
+
+
+### Example
+
+```typescript
+import {
+    KnowledgeApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new KnowledgeApi(configuration);
+
+let bankId: number; // (default to undefined)
+let subjectId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.knowledgeBankUnlinkSubject(
+    bankId,
+    subjectId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **bankId** | [**number**] |  | defaults to undefined|
+| **subjectId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**DraftDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**404** | Error |  -  |

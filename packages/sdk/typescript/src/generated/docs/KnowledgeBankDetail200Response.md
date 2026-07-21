@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **questionCount** | **number** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
+**isLinked** | **boolean** |  | [default to undefined]
 **questions** | [**Array&lt;KnowledgeBankDetail200ResponseQuestionsInner&gt;**](KnowledgeBankDetail200ResponseQuestionsInner.md) |  | [default to undefined]
 
 ## Example
@@ -25,6 +26,7 @@ const instance: KnowledgeBankDetail200Response = {
     questionCount,
     createdAt,
     updatedAt,
+    isLinked,
     questions,
 };
 ```

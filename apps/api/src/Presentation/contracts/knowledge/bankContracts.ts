@@ -4,6 +4,7 @@ import {
   bankIdParamSchema,
   bankNameBodySchema,
   bankQuestionIdParamSchema,
+  bankSubjectParamSchema,
   bulkQuestionsBodySchema,
   createQuestionBodySchema,
   createTagBodySchema,
@@ -223,6 +224,44 @@ export const bankDeleteContract = defineContract({
   },
 });
 
+export const bankLinkSubjectContract = defineContract({
+  operationId: "knowledgeBankLinkSubject",
+  tags: ["knowledge"],
+  method: "post",
+  path: "/:bankId/subjects/:subjectId",
+  security: assistantSecurity,
+  requiredFeatures: ["quizzes"],
+  clientTargets: ["typescript"],
+  request: { params: bankSubjectParamSchema },
+  responses: {
+    201: { json: messageResultSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    409: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const bankUnlinkSubjectContract = defineContract({
+  operationId: "knowledgeBankUnlinkSubject",
+  tags: ["knowledge"],
+  method: "delete",
+  path: "/:bankId/subjects/:subjectId",
+  security: assistantSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: bankSubjectParamSchema },
+  responses: {
+    200: { json: messageResultSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 // ── Questions ──────────────────────────────────────────────────────────────
 
 export const bankQuestionCreateContract = defineContract({
@@ -384,6 +423,8 @@ export const bankContractManifest = defineContractRouter({
     bankCreateContract,
     bankUpdateContract,
     bankDeleteContract,
+    bankLinkSubjectContract,
+    bankUnlinkSubjectContract,
     bankQuestionCreateContract,
     bankQuestionBulkCreateContract,
     bankQuestionUpdateContract,

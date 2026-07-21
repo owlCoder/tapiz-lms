@@ -22,6 +22,7 @@ interface Props {
   onExport: (bankId: number, bankName: string) => void;
   onPdfExport: (bankId: number, bankName: string) => void;
   onDelete: (bankId: number) => void;
+  onUnlink: (bankId: number) => void;
 }
 
 export function QuestionBankRow({
@@ -42,6 +43,7 @@ export function QuestionBankRow({
   onExport,
   onPdfExport,
   onDelete,
+  onUnlink,
 }: Props) {
   const { t } = useTranslation("knowledge");
 
@@ -98,6 +100,12 @@ export function QuestionBankRow({
             <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
               {bank.questionCount === 0 ? t("banks.noQuestionsEmpty") : t("banks.viewQuestions")}
             </span>
+            {bank.isLinked && (
+              <span className="flex items-center gap-1 rounded-full border border-primary-300/20 bg-primary-300/8 px-2 py-0.5 text-[11px] text-primary-300">
+                <Icon.Link2 size={10} />
+                {t("banks.link.linkedBadge")}
+              </span>
+            )}
           </div>
         </div>
 
@@ -140,13 +148,21 @@ export function QuestionBankRow({
                 disabled: loadingPdf,
                 onSelect: () => onPdfExport(bank.id, bank.name),
               },
-              {
-                key: "delete",
-                label: t("banks.deleteBank"),
-                icon: <Icon.Trash size={14} />,
-                danger: true,
-                onSelect: () => onDelete(bank.id),
-              },
+              bank.isLinked
+                ? {
+                    key: "unlink",
+                    label: t("banks.link.unlinkFromSubject"),
+                    icon: <Icon.X size={14} />,
+                    danger: true,
+                    onSelect: () => onUnlink(bank.id),
+                  }
+                : {
+                    key: "delete",
+                    label: t("banks.deleteBank"),
+                    icon: <Icon.Trash size={14} />,
+                    danger: true,
+                    onSelect: () => onDelete(bank.id),
+                  },
             ]}
           />
         </div>

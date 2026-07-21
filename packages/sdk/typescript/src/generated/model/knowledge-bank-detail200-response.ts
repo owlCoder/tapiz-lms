@@ -24,6 +24,7 @@ export interface KnowledgeBankDetail200Response {
     'questionCount': number;
     'createdAt': string;
     'updatedAt': string;
+    'isLinked': boolean;
     'questions': Array<KnowledgeBankDetail200ResponseQuestionsInner>;
 }
 

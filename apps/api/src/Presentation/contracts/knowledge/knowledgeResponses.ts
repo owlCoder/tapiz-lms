@@ -30,9 +30,16 @@ export const questionSummarySchema = z.object({
   position: z.int(),
 });
 
+const questionDetailTagSchema = z.object({
+  id: z.int(),
+  name: z.string(),
+  color: z.string(),
+});
+
 export const questionDetailSchema = questionSummarySchema.extend({
   explanation: z.string().nullable(),
   options: z.array(questionOptionWithCorrectSchema),
+  tags: z.array(questionDetailTagSchema).optional(),
 });
 
 export const questionDetailListSchema = z.array(questionDetailSchema);
@@ -44,6 +51,7 @@ export const questionBankSummarySchema = z.object({
   questionCount: z.int(),
   createdAt: z.string(),
   updatedAt: z.string(),
+  isLinked: z.boolean(),
 });
 
 export const questionBankSummaryListSchema = z.array(questionBankSummarySchema);

@@ -267,6 +267,10 @@ CREATE INDEX IF NOT EXISTS idx_material_attachments_material ON material_attachm
 CREATE INDEX IF NOT EXISTS idx_question_banks_subject   ON question_banks (subject_id);
 CREATE INDEX IF NOT EXISTS idx_question_banks_assistant ON question_banks (assistant_id);
 
+-- ── question_bank_subjects ───────────────────────────────────
+CREATE UNIQUE INDEX IF NOT EXISTS uq_question_bank_subjects_bank_subject ON question_bank_subjects (bank_id, subject_id);
+CREATE INDEX IF NOT EXISTS idx_question_bank_subjects_subject ON question_bank_subjects (subject_id);
+
 -- ── questions ────────────────────────────────────────────────
 CREATE INDEX IF NOT EXISTS idx_questions_bank            ON questions (bank_id);
 CREATE INDEX IF NOT EXISTS idx_question_options_question ON question_options (question_id);

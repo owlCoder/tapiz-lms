@@ -21,5 +21,6 @@ export interface KnowledgeBanksBySubject200ResponseDataInner {
     'questionCount': number;
     'createdAt': string;
     'updatedAt': string;
+    'isLinked': boolean;
 }
 

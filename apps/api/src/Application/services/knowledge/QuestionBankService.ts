@@ -5,6 +5,7 @@ import type { QuestionBank } from "../../../Domain/models/QuestionBank";
 import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
 import type { IQuestionBankWriteRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankWriteRepository";
 import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
+import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type {
   QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto,
   CreateQuestionBankDto, UpdateQuestionBankDto, CreateQuestionDto, UpdateQuestionDto,
@@ -17,6 +18,7 @@ export class QuestionBankService implements IQuestionBankService {
     private readonly bankReadRepo: IQuestionBankReadRepository,
     private readonly bankWriteRepo: IQuestionBankWriteRepository,
     private readonly questionRepo: IQuestionRepository,
+    private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
   ) {}
 
   getBanks(subjectId: number): Promise<Result<QuestionBankSummaryDto[]>> {
@@ -115,5 +117,27 @@ export class QuestionBankService implements IQuestionBankService {
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
     return this.bankReadRepo.getAttemptsExport(bankId);
+  }
+
+  async linkBankToSubject(assistantId: number, bankId: number, targetSubjectId: number): Promise<Result<void>> {
+    const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
+    if (!ownerResult.ok) return ownerResult;
+    if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
+
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, targetSubjectId);
+    if (!accessResult.ok) return accessResult;
+    if (!accessResult.value) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
+
+    return this.bankWriteRepo.linkSubject(bankId, targetSubjectId, assistantId);
+  }
+
+  async unlinkBankFromSubject(assistantId: number, bankId: number, targetSubjectId: number): Promise<Result<void>> {
+    // Access is checked against the TARGET subject (not isOwner on the whole bank), so an
+    // assistant who only reaches this bank via the linked subject can still remove that link.
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, targetSubjectId);
+    if (!accessResult.ok) return accessResult;
+    if (!accessResult.value) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
+
+    return this.bankWriteRepo.unlinkSubject(bankId, targetSubjectId);
   }
 }

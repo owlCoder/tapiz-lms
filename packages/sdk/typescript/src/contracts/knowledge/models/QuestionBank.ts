@@ -29,6 +29,7 @@ export interface QuestionBankSummaryDto {
   questionCount: number;
   createdAt: string;
   updatedAt: string;
+  isLinked: boolean;
 }
 
 export interface QuestionBankDetailDto extends QuestionBankSummaryDto {

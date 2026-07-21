@@ -23,4 +23,6 @@ export interface IQuestionBankService {
   importBank(assistantId: number, subjectId: number, name: string, questions: ImportBankDto["questions"]): Promise<Result<ImportBankResultDto>>;
   getDeleteSummary(assistantId: number, bankId: number): Promise<Result<BankDeleteSummaryDto>>;
   getAttemptsExport(assistantId: number, bankId: number): Promise<Result<BankAttemptExportRowDto[]>>;
+  linkBankToSubject(assistantId: number, bankId: number, targetSubjectId: number): Promise<Result<void>>;
+  unlinkBankFromSubject(assistantId: number, bankId: number, targetSubjectId: number): Promise<Result<void>>;
 }

@@ -63,6 +63,7 @@
     "questionPlaceholder": "Enter question text...",
     "explanationPlaceholder": "Optional explanation...",
     "addOption": "Add option",
+    "optionPlaceholder": "Option {{index}}",
     "saveQuestion": "Save",
     "typeLabels": {
       "single": "Single correct answer",
@@ -101,6 +102,22 @@
       "updateError": "Failed to update tag.",
       "deleteSuccess": "Tag deleted.",
       "deleteError": "Failed to delete tag."
+    },
+    "link": {
+      "panelTitle": "Link existing bank",
+      "panelHint": "Reuse a question bank from another of your subjects — no copy, edits stay in sync.",
+      "openButton": "Link existing bank",
+      "pickSubject": "Pick a subject",
+      "backToSubjects": "Back to subjects",
+      "loadingBanks": "Loading banks...",
+      "noBanks": "This subject has no question banks yet.",
+      "linkButton": "Link",
+      "linkedBadge": "Linked bank",
+      "unlinkFromSubject": "Remove from this subject",
+      "success": "Question bank linked.",
+      "error": "Failed to link question bank.",
+      "unlinkSuccess": "Question bank removed from this subject.",
+      "unlinkError": "Failed to remove question bank from this subject."
     },
     "deleteBank": "Delete bank",
     "deleteBankTitle": "Delete question bank?",

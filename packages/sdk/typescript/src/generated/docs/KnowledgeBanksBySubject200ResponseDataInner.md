@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **questionCount** | **number** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
+**isLinked** | **boolean** |  | [default to undefined]
 
 ## Example
 
@@ -24,6 +25,7 @@ const instance: KnowledgeBanksBySubject200ResponseDataInner = {
     questionCount,
     createdAt,
     updatedAt,
+    isLinked,
 };
 ```
 

@@ -18,6 +18,17 @@ export const questionBanks = pgTable("question_banks", {
   index("idx_question_banks_assistant").on(t.assistant_id),
 ]);
 
+export const questionBankSubjects = pgTable("question_bank_subjects", {
+  id:                     serial("id").primaryKey(),
+  bank_id:                integer("bank_id").notNull().references(() => questionBanks.id, { onDelete: "cascade" }),
+  subject_id:             integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
+  linked_by_assistant_id: integer("linked_by_assistant_id").references(() => assistants.id, { onDelete: "set null" }),
+  linkedAt:               timestamp("linkedAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex("uq_question_bank_subjects_bank_subject").on(t.bank_id, t.subject_id),
+  index("idx_question_bank_subjects_subject").on(t.subject_id),
+]);
+
 export const questions = pgTable("questions", {
   id:          serial("id").primaryKey(),
   bank_id:     integer("bank_id").notNull().references(() => questionBanks.id, { onDelete: "cascade" }),
@@ -185,6 +196,7 @@ export const questionTagAssignments = pgTable("question_tag_assignments", {
 ]);
 
 export type QuestionBankRow       = typeof questionBanks.$inferSelect;
+export type QuestionBankSubjectRow = typeof questionBankSubjects.$inferSelect;
 export type QuestionRow           = typeof questions.$inferSelect;
 export type QuestionOptionRow     = typeof questionOptions.$inferSelect;
 export type QuizRow               = typeof quizzes.$inferSelect;

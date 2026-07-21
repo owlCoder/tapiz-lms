@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { FileUpload, X } from "@tapizlabs/ui";
+import { FileUpload, Input } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import type { QuestionBankImportControlsProps } from "./types";
 
@@ -26,10 +26,10 @@ export function QuestionBankImportControls({
         onChange={onFileChange}
       />
       <div className="flex items-stretch gap-2">
-        <input
+        <Input
           value={bankName}
           onChange={(event) => onBankNameChange(event.target.value)}
-          className="rounded-sm h-9 min-w-0 flex-2 border border-border-hi bg-ink-400 px-3 text-sm text-txt-1 outline-none focus:border-primary-300"
+          className="h-9 min-w-0 flex-2"
           placeholder={t("banks.namePlaceholder")}
         />
         <Button
@@ -41,17 +41,16 @@ export function QuestionBankImportControls({
         >
           {t("banks.import")}
         </Button>
-        <Button
-          variant="secondary"
-          size="sm"
-          icon={<X size={14} />}
-          className="shrink-0 whitespace-nowrap"
+      </div>
+      {importedQuestionsCount > 0 && (
+        <button
+          type="button"
           onClick={onClear}
-          disabled={importedQuestionsCount === 0 && !bankName}
+          className="mt-2 text-xs font-medium text-txt-4 underline decoration-dotted underline-offset-2 hover:text-txt-2"
         >
           {t("examDraw.resetInputs")}
-        </Button>
-      </div>
+        </button>
+      )}
     </div>
   );
 }

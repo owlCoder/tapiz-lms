@@ -1,6 +1,6 @@
 import { eq, and, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { questionBanks } from "../../db/schema";
+import { questionBanks, questionBankSubjects } from "../../db/schema";
 import type { QuestionBank } from "../../../Domain/models/QuestionBank";
 import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
 import type { IQuestionBankWriteRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankWriteRepository";
@@ -63,7 +63,10 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
     }
   }
 
-  // Access = the assistant is assigned to the bank's subject (owner or co-assistant).
+  // Access = the assistant is assigned to the bank's subject (owner or co-assistant),
+  // OR assigned to any subject the bank is linked to via question_bank_subjects. Linked
+  // subjects grant full access (edit questions, rename, etc.) same as the owner subject —
+  // only bank deletion stays restricted to the true creator (see assistantOwnsBank).
   // Co-assistants must work on shared banks just like the subject owner; only private
   // resources (todos) stay per-assistant. The bank's own assistant_id (creator) is always
   // covered because the creator is assigned to the subject.
@@ -75,6 +78,16 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
           AND (
             EXISTS (SELECT 1 FROM subjects s WHERE s.id = qb.subject_id AND s.assistant_id = ${assistantId})
             OR EXISTS (SELECT 1 FROM subject_assistants sa WHERE sa.subject_id = qb.subject_id AND sa.assistant_id = ${assistantId})
+            OR EXISTS (
+              SELECT 1 FROM question_bank_subjects qbs
+              JOIN subjects s2 ON s2.id = qbs.subject_id
+              WHERE qbs.bank_id = qb.id AND s2.assistant_id = ${assistantId}
+            )
+            OR EXISTS (
+              SELECT 1 FROM question_bank_subjects qbs
+              JOIN subject_assistants sa2 ON sa2.subject_id = qbs.subject_id
+              WHERE qbs.bank_id = qb.id AND sa2.assistant_id = ${assistantId}
+            )
           )
         LIMIT 1
       `);
@@ -156,6 +169,49 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
     } catch (err) {
       this.logger.error("[QuestionBankRepository.getAttemptsExport]", err);
       return Err("Greška pri izvozu pokušaja kviza", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async linkSubject(bankId: number, subjectId: number, linkedByAssistantId: number): Promise<Result<void>> {
+    try {
+      const bankRows = await this.db
+        .select({ subjectId: questionBanks.subject_id })
+        .from(questionBanks)
+        .where(eq(questionBanks.id, bankId))
+        .limit(1);
+      if (!bankRows[0]) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND);
+      if (bankRows[0].subjectId === subjectId) return ErrCode(MessageCode.QUESTION_BANK_LINK_SAME_SUBJECT);
+
+      const existing = await this.db
+        .select({ id: questionBankSubjects.id })
+        .from(questionBankSubjects)
+        .where(and(eq(questionBankSubjects.bank_id, bankId), eq(questionBankSubjects.subject_id, subjectId)))
+        .limit(1);
+      if (existing.length > 0) return ErrCode(MessageCode.QUESTION_BANK_ALREADY_LINKED);
+
+      await this.db.insert(questionBankSubjects).values({
+        bank_id: bankId,
+        subject_id: subjectId,
+        linked_by_assistant_id: linkedByAssistantId,
+      });
+      return Ok(undefined);
+    } catch (err) {
+      this.logger.error("[QuestionBankRepository.linkSubject]", err);
+      return Err("Greška pri povezivanju banke", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async unlinkSubject(bankId: number, subjectId: number): Promise<Result<void>> {
+    try {
+      const deleted = await this.db
+        .delete(questionBankSubjects)
+        .where(and(eq(questionBankSubjects.bank_id, bankId), eq(questionBankSubjects.subject_id, subjectId)))
+        .returning({ id: questionBankSubjects.id });
+      if (deleted.length === 0) return ErrCode(MessageCode.QUESTION_BANK_LINK_NOT_FOUND);
+      return Ok(undefined);
+    } catch (err) {
+      this.logger.error("[QuestionBankRepository.unlinkSubject]", err);
+      return Err("Greška pri uklanjanju veze banke", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

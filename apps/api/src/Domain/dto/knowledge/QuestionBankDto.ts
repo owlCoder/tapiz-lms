@@ -19,6 +19,7 @@ export interface QuestionSummaryDto {
 export interface QuestionDetailDto extends QuestionSummaryDto {
   explanation: string | null;
   options: QuestionOptionWithCorrectDto[];
+  tags?: Array<{ id: number; name: string; color: string }>;
 }
 
 export interface QuestionBankSummaryDto {
@@ -28,6 +29,7 @@ export interface QuestionBankSummaryDto {
   questionCount: number;
   createdAt: Date;
   updatedAt: Date;
+  isLinked: boolean;
 }
 
 export interface QuestionBankDetailDto extends QuestionBankSummaryDto {

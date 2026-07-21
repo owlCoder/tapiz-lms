@@ -63,6 +63,7 @@
     "questionPlaceholder": "Unesite tekst pitanja...",
     "explanationPlaceholder": "Opciono objašnjenje...",
     "addOption": "Dodaj opciju",
+    "optionPlaceholder": "Opcija {{index}}",
     "saveQuestion": "Sačuvaj",
     "typeLabels": {
       "single": "Jedan tačan odgovor",
@@ -101,6 +102,22 @@
       "updateError": "Greška pri ažuriranju taga.",
       "deleteSuccess": "Tag je obrisan.",
       "deleteError": "Greška pri brisanju taga."
+    },
+    "link": {
+      "panelTitle": "Poveži postojeću banku",
+      "panelHint": "Iskoristi banku pitanja sa drugog svog predmeta — bez kopiranja, izmene ostaju sinhronizovane.",
+      "openButton": "Poveži postojeću banku",
+      "pickSubject": "Izaberi predmet",
+      "backToSubjects": "Nazad na predmete",
+      "loadingBanks": "Učitavanje banki...",
+      "noBanks": "Ovaj predmet još nema banke pitanja.",
+      "linkButton": "Poveži",
+      "linkedBadge": "Povezana banka",
+      "unlinkFromSubject": "Ukloni sa ovog predmeta",
+      "success": "Banka pitanja povezana.",
+      "error": "Povezivanje banke pitanja nije uspelo.",
+      "unlinkSuccess": "Banka pitanja uklonjena sa ovog predmeta.",
+      "unlinkError": "Uklanjanje banke pitanja sa ovog predmeta nije uspelo."
     },
     "deleteBank": "Obriši banku",
     "deleteBankTitle": "Obrisati banku pitanja?",

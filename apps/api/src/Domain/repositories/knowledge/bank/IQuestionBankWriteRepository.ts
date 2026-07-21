@@ -12,4 +12,6 @@ export interface IQuestionBankWriteRepository {
   update(id: number, assistantId: number, dto: UpdateQuestionBankDto): Promise<Result<QuestionBank>>;
   delete(id: number, assistantId: number): Promise<Result<boolean>>;
   importBank(dto: ImportBankDto): Promise<Result<ImportBankResultDto>>;
+  linkSubject(bankId: number, subjectId: number, linkedByAssistantId: number): Promise<Result<void>>;
+  unlinkSubject(bankId: number, subjectId: number): Promise<Result<void>>;
 }

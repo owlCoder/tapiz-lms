@@ -1,14 +1,13 @@
-import { Trash } from "@tapizlabs/ui";
+import { Checkbox, Input, Trash } from "@tapizlabs/ui";
 import type { ImportedOptionRowProps } from "./types";
 import { ensureValidOptions } from "./utils";
 
 export function ImportedOptionRow({ option, optionIndex, question, onQuestionChange }: ImportedOptionRowProps) {
   return (
     <div className="flex items-center gap-2">
-      <button
-        type="button"
-        className={`h-4 w-4 border ${option.is_correct ? "border-good bg-good" : "border-border-hi"}`}
-        onClick={() => {
+      <Checkbox
+        checked={option.is_correct}
+        onChange={() => {
           const nextOptions = question.options.map((currentOption, currentIndex) => {
             if (question.type === "single") {
               return { ...currentOption, is_correct: currentIndex === optionIndex };
@@ -21,7 +20,7 @@ export function ImportedOptionRow({ option, optionIndex, question, onQuestionCha
           onQuestionChange({ ...question, options: nextOptions });
         }}
       />
-      <input
+      <Input
         value={option.text}
         onChange={(event) => {
           const nextOptions = question.options.map((currentOption, currentIndex) => (
@@ -29,7 +28,7 @@ export function ImportedOptionRow({ option, optionIndex, question, onQuestionCha
           ));
           onQuestionChange({ ...question, options: nextOptions });
         }}
-        className="rounded-sm flex-1 border border-border-hi bg-ink-300 px-2 py-1.5 text-xs text-txt-1 outline-none"
+        className="flex-1"
       />
       {question.type !== "truefalse" && question.options.length > 2 && (
         <button

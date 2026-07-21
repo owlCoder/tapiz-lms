@@ -47,6 +47,8 @@ export const MessageCode = {
   SLOT_NOT_FOUND: "SLOT_NOT_FOUND",
   QUESTION_BANK_NOT_FOUND: "QUESTION_BANK_NOT_FOUND",
   QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN: "QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN",
+  QUESTION_BANK_LINK_NOT_FOUND: "QUESTION_BANK_LINK_NOT_FOUND",
+  QUESTION_BANK_LINK_SAME_SUBJECT: "QUESTION_BANK_LINK_SAME_SUBJECT",
 
   // — Resource not found ——————————————————————————————————————————————————
   STUDENT_NOT_FOUND: "STUDENT_NOT_FOUND",
@@ -145,6 +147,7 @@ export const MessageCode = {
   STUDENT_ALREADY_ENROLLED: "STUDENT_ALREADY_ENROLLED",
   ASSISTANT_ALREADY_OWNER: "ASSISTANT_ALREADY_OWNER",
   ASSISTANT_ALREADY_ASSIGNED: "ASSISTANT_ALREADY_ASSIGNED",
+  QUESTION_BANK_ALREADY_LINKED: "QUESTION_BANK_ALREADY_LINKED",
   SLOT_FULL: "SLOT_FULL",
   SLOT_ALREADY_REGISTERED: "SLOT_ALREADY_REGISTERED",
   DOCUMENT_BEING_EDITED: "DOCUMENT_BEING_EDITED",
@@ -314,6 +317,8 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   SLOT_NOT_FOUND: 404,
   QUESTION_BANK_NOT_FOUND: 404,
   QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN: 403,
+  QUESTION_BANK_LINK_NOT_FOUND: 404,
+  QUESTION_BANK_LINK_SAME_SUBJECT: 400,
   // Resource not found
   STUDENT_NOT_FOUND: 404,
   MANAGER_NOT_FOUND: 404,
@@ -407,6 +412,7 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   STUDENT_ALREADY_ENROLLED: 409,
   ASSISTANT_ALREADY_OWNER: 409,
   ASSISTANT_ALREADY_ASSIGNED: 409,
+  QUESTION_BANK_ALREADY_LINKED: 409,
   SLOT_FULL: 409,
   SLOT_ALREADY_REGISTERED: 409,
   DOCUMENT_BEING_EDITED: 409,
@@ -558,6 +564,8 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   SLOT_NOT_FOUND: "Slot not found",
   QUESTION_BANK_NOT_FOUND: "Question bank not found",
   QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN: "Question bank not found or no permission",
+  QUESTION_BANK_LINK_NOT_FOUND: "Question bank is not linked to this subject",
+  QUESTION_BANK_LINK_SAME_SUBJECT: "Cannot link a question bank to its own subject",
   // Resource not found
   STUDENT_NOT_FOUND: "Student not found",
   MANAGER_NOT_FOUND: "Manager not found",
@@ -651,6 +659,7 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   STUDENT_ALREADY_ENROLLED: "Student is already enrolled in this subject",
   ASSISTANT_ALREADY_OWNER: "Assistant is already the subject owner",
   ASSISTANT_ALREADY_ASSIGNED: "Assistant is already assigned to this subject",
+  QUESTION_BANK_ALREADY_LINKED: "Question bank is already linked to this subject",
   SLOT_FULL: "Slot is full",
   SLOT_ALREADY_REGISTERED: "Already registered for this slot",
   DOCUMENT_BEING_EDITED: "Document is currently being edited",

@@ -63,6 +63,7 @@
     "questionPlaceholder": "Kérdés szövegének megadása...",
     "explanationPlaceholder": "Opcionális magyarázat...",
     "addOption": "Lehetőség hozzáadása",
+    "optionPlaceholder": "{{index}}. lehetőség",
     "saveQuestion": "Mentés",
     "typeLabels": {
       "single": "Egyetlen helyes válasz",
@@ -101,6 +102,22 @@
       "updateError": "Nem sikerült frissíteni a címkét.",
       "deleteSuccess": "Címke törölve.",
       "deleteError": "Nem sikerült törölni a címkét."
+    },
+    "link": {
+      "panelTitle": "Meglévő bank összekapcsolása",
+      "panelHint": "Használj újra egy kérdésbankot egy másik tárgyadból — nincs másolás, a szerkesztések szinkronban maradnak.",
+      "openButton": "Meglévő bank összekapcsolása",
+      "pickSubject": "Válassz tárgyat",
+      "backToSubjects": "Vissza a tárgyakhoz",
+      "loadingBanks": "Bankok betöltése...",
+      "noBanks": "Ehhez a tárgyhoz még nincs kérdésbank.",
+      "linkButton": "Összekapcsolás",
+      "linkedBadge": "Összekapcsolt bank",
+      "unlinkFromSubject": "Eltávolítás erről a tárgyról",
+      "success": "Kérdésbank összekapcsolva.",
+      "error": "A kérdésbank összekapcsolása sikertelen.",
+      "unlinkSuccess": "Kérdésbank eltávolítva erről a tárgyról.",
+      "unlinkError": "A kérdésbank eltávolítása sikertelen erről a tárgyról."
     },
     "deleteBank": "Bank törlése",
     "deleteBankTitle": "Törlöd a kérdésbankot?",

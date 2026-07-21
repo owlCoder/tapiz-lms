@@ -49,7 +49,7 @@ export function useQuestionBankExports({ showToast }: UseQuestionBankExportsPara
             text: option.text,
             is_correct: option.is_correct,
           })),
-          tags: ((question as typeof question & { tags?: { name: string; color: string }[] }).tags ?? []).map((tag) => ({
+          tags: (question.tags ?? []).map((tag) => ({
             name: tag.name,
             color: tag.color,
           })),

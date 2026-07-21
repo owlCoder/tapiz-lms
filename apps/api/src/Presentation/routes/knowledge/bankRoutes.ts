@@ -14,6 +14,8 @@ import {
   bankDrawByDistributionContract,
   bankDrawRandomContract,
   bankImportContract,
+  bankLinkSubjectContract,
+  bankUnlinkSubjectContract,
   bankQuestionBulkCreateContract,
   bankQuestionCreateContract,
   bankQuestionDeleteContract,
@@ -95,6 +97,18 @@ export function createBankRouter(
       const result = await bankService.deleteBank(c.get("user").sub, params.bankId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, bankDeleteContract, 200, { message: "Banka pitanja obrisana" });
+    },
+
+    knowledgeBankLinkSubject: async (c, { params }) => {
+      const result = await bankService.linkBankToSubject(c.get("user").sub, params.bankId, params.subjectId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, bankLinkSubjectContract, 201, { message: "Banka povezana sa predmetom" });
+    },
+
+    knowledgeBankUnlinkSubject: async (c, { params }) => {
+      const result = await bankService.unlinkBankFromSubject(c.get("user").sub, params.bankId, params.subjectId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, bankUnlinkSubjectContract, 200, { message: "Banka uklonjena sa predmeta" });
     },
 
     knowledgeBankQuestionCreate: async (c, { params, body }) => {

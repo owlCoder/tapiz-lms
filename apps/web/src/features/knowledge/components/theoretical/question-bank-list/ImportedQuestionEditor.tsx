@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Plus, Trash } from "@tapizlabs/ui";
+import { Input, Plus, Select, Textarea, Trash } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { ImportedOptionRow } from "./ImportedOptionRow";
 import type { ImportedQuestionEditorProps, QuestionType } from "./types";
@@ -17,18 +17,18 @@ export function ImportedQuestionEditor({ question, index, onChange, onDelete }: 
         </Button>
       </div>
 
-      <textarea
+      <Textarea
         value={question.text}
         rows={2}
         onChange={(event) => onChange({ ...question, text: event.target.value })}
-        className="rounded-sm w-full resize-none border border-border-hi bg-ink-300 px-3 py-2 text-sm text-txt-1 outline-none"
+        className="w-full resize-none"
         placeholder={t("banks.questionPlaceholder")}
       />
 
       <div className="grid gap-2 md:grid-cols-3">
-        <select
+        <Select
           value={question.type}
-          className="rounded-lg border border-border-hi bg-ink-300 px-2 py-2 text-xs text-txt-1"
+          className="text-xs"
           onChange={(event) => {
             const nextType = event.target.value as QuestionType;
             onChange({ ...question, type: nextType, options: ensureValidOptions(nextType, question.options) });
@@ -37,20 +37,20 @@ export function ImportedQuestionEditor({ question, index, onChange, onDelete }: 
           <option value="single">{t("banks.typeLabels.single")}</option>
           <option value="multiple">{t("banks.typeLabels.multiple")}</option>
           <option value="truefalse">{t("banks.typeLabels.truefalse")}</option>
-        </select>
-        <input
+        </Select>
+        <Input
           type="number"
           min={0.5}
           step={0.5}
           value={question.points}
           onChange={(event) => onChange({ ...question, points: Math.max(0.5, Number(event.target.value) || 1) })}
-          className="rounded-sm border border-border-hi bg-ink-300 px-2 py-2 text-xs text-txt-1 outline-none"
+          className="text-xs"
         />
-        <input
+        <Input
           type="text"
           value={getTagsCsv(question.tags)}
           onChange={(event) => onChange({ ...question, tags: parseTagsCsv(event.target.value) })}
-          className="rounded-sm border border-border-hi bg-ink-300 px-2 py-2 text-xs text-txt-1 outline-none"
+          className="text-xs"
           placeholder={t("banks.tags.panelTitle")}
         />
       </div>

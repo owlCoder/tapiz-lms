@@ -101,4 +101,10 @@ export const bankService = {
 
   drawByDistribution: (bankId: number, distribution: { tagId: number; count: number }[]) =>
     apiClient.post<QuestionDrawDto[]>(`/knowledge/banks/${bankId}/draw-by-distribution`, { distribution }),
+
+  linkSubject: (bankId: number, subjectId: number) =>
+    apiClient.post<{ message: string }>(`/knowledge/banks/${bankId}/subjects/${subjectId}`),
+
+  unlinkSubject: (bankId: number, subjectId: number) =>
+    apiClient.delete<{ message: string }>(`/knowledge/banks/${bankId}/subjects/${subjectId}`),
 };

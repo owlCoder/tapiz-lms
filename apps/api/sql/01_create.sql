@@ -476,6 +476,15 @@ CREATE TABLE question_banks (
   "updatedAt"  TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
 
+-- ── question_bank_subjects ───────────────────────────────────
+CREATE TABLE question_bank_subjects (
+  id                      SERIAL       PRIMARY KEY,
+  bank_id                 INTEGER      NOT NULL REFERENCES question_banks(id) ON DELETE CASCADE,
+  subject_id              INTEGER      NOT NULL REFERENCES subjects(id)       ON DELETE CASCADE,
+  linked_by_assistant_id  INTEGER      REFERENCES assistants(id)              ON DELETE SET NULL,
+  "linkedAt"              TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
 -- ── questions ────────────────────────────────────────────────
 CREATE TABLE questions (
   id          SERIAL           PRIMARY KEY,

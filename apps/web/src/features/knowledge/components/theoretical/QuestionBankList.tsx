@@ -15,6 +15,7 @@ import {
   QuestionBankEmptyState,
   ExportQuestionBankPdfDialog,
   QuestionBankImportSection,
+  QuestionBankLinkPanel,
   QuestionBankListSkeleton,
   QuestionBankRows,
   useQuestionBankExports,
@@ -170,12 +171,21 @@ export function QuestionBankList({ subjectId }: Props) {
     },
   });
 
+  const unlinkMutation = useMutation({
+    mutationFn: (bankId: number) => bankService.unlinkSubject(bankId, subjectId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.questionBanks(subjectId) });
+      showToast(t("banks.link.unlinkSuccess"), true);
+    },
+    onError: () => showToast(t("banks.link.unlinkError"), false),
+  });
+
   if (isLoading) return <QuestionBankListSkeleton />;
   const selectedBank = selectedBankId ? banks.find((item) => item.id === selectedBankId) ?? null : null;
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
         <QuestionBankCreatePanel
           newName={newName}
           creating={createMutation.isPending}
@@ -189,6 +199,8 @@ export function QuestionBankList({ subjectId }: Props) {
             openBank(bankId, false);
           }}
         />
+
+        <QuestionBankLinkPanel subjectId={subjectId} />
       </div>
 
       {!hasBanks ? (
@@ -223,6 +235,7 @@ export function QuestionBankList({ subjectId }: Props) {
             void handleOpenPdfDialog(bankId, bankName);
           }}
           onDelete={setDeletingBankId}
+          onUnlink={(bankId) => unlinkMutation.mutate(bankId)}
         />
       )}
 
