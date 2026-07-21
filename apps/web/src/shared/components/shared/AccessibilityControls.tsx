@@ -1,7 +1,7 @@
 // Shared accessibility controls (font scale, reduce motion, underline links) — used by
 // both the in-app Settings panel and the landing-page navbar popover.
 import { useTranslation } from "react-i18next";
-import { Check } from "@tapizlabs/ui";
+import { Check, Switch } from "@tapizlabs/ui";
 import { useAccessibility, type A11yFontScale } from "../../hooks/useAccessibility";
 
 const FONT_OPTIONS: A11yFontScale[] = ["sm", "md", "lg", "xl"];
@@ -22,18 +22,14 @@ function ToggleRow({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-border bg-ink-300/40 p-2.5 transition-colors hover:border-primary-300/40">
-      <span>
-        <span className="block text-xs font-semibold text-txt-1">{label}</span>
-        <span className="block text-[11px] text-txt-3">{desc}</span>
-      </span>
-      <input
-        type="checkbox"
+    <div className="rounded-lg border border-border bg-ink-300/40 p-2.5 transition-colors hover:border-primary-300/40">
+      <Switch
+        label={<span className="text-sm font-semibold text-txt-1">{label}</span>}
+        description={<span className="text-xs text-txt-3">{desc}</span>}
         checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-        className="h-4 w-4 shrink-0 accent-primary-300"
+        onChange={onChange}
       />
-    </label>
+    </div>
   );
 }
 
@@ -44,7 +40,7 @@ export function AccessibilityControls() {
   return (
     <div className="space-y-4">
       <div>
-        <p className="mb-2 text-[13px] font-semibold text-txt-1">{t("accessibility.fontTitle")}</p>
+        <p className="mb-2 text-sm font-semibold text-txt-1">{t("accessibility.fontTitle")}</p>
         <div className="grid grid-cols-4 gap-1.5">
           {FONT_OPTIONS.map((opt) => (
             <button
@@ -59,10 +55,8 @@ export function AccessibilityControls() {
               }`}
             >
               <span className={`${SAMPLE_SIZE[opt]} font-bold`}>A</span>
-              <span className="flex items-center gap-0.5 text-[11px] font-semibold">
-                {t(`accessibility.font.${opt}`)}
-                {fontScale === opt && <Check size={10} />}
-              </span>
+              <span className="text-[11px] font-semibold">{t(`accessibility.font.${opt}`)}</span>
+              <Check size={10} className={fontScale === opt ? "" : "invisible"} />
             </button>
           ))}
         </div>

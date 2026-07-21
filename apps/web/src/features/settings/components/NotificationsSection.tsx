@@ -37,7 +37,7 @@ export function NotificationsSection() {
     <SettingsCard>
       <div className="mb-1 flex items-center gap-2">
         <Bell size={15} className="text-primary-300" />
-        <p className="text-[13px] font-semibold text-txt-1">{t("notifications.title")}</p>
+        <p className="font-display text-sm font-bold text-txt-1">{t("notifications.title")}</p>
       </div>
       <p className="mb-3 text-xs text-txt-3">{t("notifications.description")}</p>
 
