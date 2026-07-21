@@ -50,18 +50,16 @@ export function SettingsDialog({ onClose, onGuideOpen }: SettingsDialogProps) {
       subtitle={sectionTitle}
       icon={<Gear size={18} className="text-primary-300" />}
       closeLabel={t("close")}
-      width="lg"
+      width="xl"
     >
-      <div className="settings-dialog-content flex min-h-full flex-col gap-4 sm:flex-row sm:items-stretch sm:gap-4">
+      <div className="settings-dialog-content flex min-h-full flex-col gap-4 sm:grid sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-start sm:gap-4">
         <SettingsSidebarNav
           items={navItems}
           activeId={section}
           onChange={setSection}
         />
 
-        <div className="hidden self-stretch border-r border-border sm:block" />
-
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 rounded-2xl border border-border/55 bg-ink-100/45 p-1 sm:min-h-[calc(100vh-8.5rem)] sm:p-4">
           {section === "account" && <AccountSection />}
           {section === "appearance" && <AppearanceSection />}
           {section === "notifications" && <NotificationsSection />}

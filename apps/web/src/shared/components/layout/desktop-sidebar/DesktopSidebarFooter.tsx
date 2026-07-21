@@ -26,6 +26,9 @@ function getRoleLabel(user: AuthUser | null, t: (key: string) => string): string
   return t("roles.badge_student");
 }
 
+const toolButtonClass =
+  "flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-transparent bg-transparent text-txt-3 transition-[background-color,border-color,color] hover:border-border/50 hover:bg-ink-100/60 hover:text-primary-300";
+
 export function DesktopSidebarFooter({
   user,
   collapsed,
@@ -40,45 +43,45 @@ export function DesktopSidebarFooter({
   const institutionTooltip = getUserInstitutionTooltip(user);
 
   return (
-    <div className="shrink-0 border-t border-border p-2.5">
+    <div className="shrink-0 border-t border-border/50 p-2.5">
       {!collapsed && (
-        <div className="mb-1.5 flex items-stretch justify-between gap-2 px-1 py-2">
-          <div className="flex min-w-0 items-stretch gap-2">
-            <div className="my-auto">
-              <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
-            </div>
-            <div className="min-w-0">
-              <div className="overflow-hidden text-ellipsis whitespace-nowrap text-xs font-semibold text-txt-1">
+        <div className="mb-2 rounded-2xl border border-border/55 bg-ink-300/30 p-3 shadow-sm">
+          <div className="flex items-start gap-2.5">
+            <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="md" />
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-sm font-semibold text-txt-1">
                 {user?.firstName} {user?.lastName}
               </div>
-              <div className="mt-0.5 inline-flex items-center rounded-full border border-primary-300/40 bg-tint-lavender px-2 py-px text-[11px] font-semibold text-primary-300">
+              <span className="mt-1 inline-flex items-center rounded-full border border-primary-300/25 bg-primary-300/8 px-2 py-0.5 text-[10px] font-semibold text-primary-300">
                 {getRoleLabel(user, t)}
-              </div>
+              </span>
               {institutionLabel && (
                 <div
-                  className="mt-1 inline-flex max-w-full items-center truncate rounded-full border border-signal-400/40 bg-tint-peach px-2 py-px text-[11px] font-semibold text-signal-400"
+                  className="mt-1.5 flex max-w-full items-center gap-1.5 truncate text-[11px] font-medium text-txt-3"
                   title={institutionTooltip}
                 >
-                  {institutionLabel}
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal-400" />
+                  <span className="truncate">{institutionLabel}</span>
                 </div>
               )}
             </div>
-          </div>
-          <div className="my-auto flex shrink-0 items-center gap-0.5">
-            {isStudent && <NotificationBell className="px-1.5 py-1" />}
-            <button
-              onClick={onLogout}
-              title={t("sidebar.logout")}
-              className="flex cursor-pointer border-none bg-transparent p-1.5 text-warn"
-            >
-              <span className="inline-flex h-4 w-4 items-center justify-center">{Icons.logOut}</span>
-            </button>
+            <div className="flex shrink-0 items-center gap-0.5">
+              {isStudent && <NotificationBell className="px-1.5 py-1" />}
+              <button
+                type="button"
+                onClick={onLogout}
+                title={t("sidebar.logout")}
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-transparent bg-transparent text-warn transition-colors hover:border-warn/20 hover:bg-warn/8"
+              >
+                <span className="inline-flex h-4 w-4 items-center justify-center">{Icons.logOut}</span>
+              </button>
+            </div>
           </div>
         </div>
       )}
 
       {collapsed && (
-        <div className="flex flex-col items-center gap-2 pb-1">
+        <div className="mb-2 flex flex-col items-center gap-2 rounded-2xl border border-border/55 bg-ink-300/30 px-1.5 py-2.5 shadow-sm">
           <div
             title={[
               `${user?.firstName ?? ""} ${user?.lastName ?? ""}`.trim(),
@@ -91,11 +94,12 @@ export function DesktopSidebarFooter({
         </div>
       )}
 
-      <div className={`flex items-center ${collapsed ? "flex-col justify-center gap-1.5" : "justify-between"}`}>
+      <div className={`rounded-xl border border-border/45 bg-ink-300/20 p-1 ${collapsed ? "flex flex-col items-center gap-1" : "flex items-center justify-between"}`}>
         <button
+          type="button"
           onClick={onSettingsOpen}
           title={t("sidebar.settings")}
-          className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300 transition-colors"
+          className={toolButtonClass}
         >
           <span className="inline-flex h-4 w-4 items-center justify-center">{Icons.gear}</span>
         </button>
@@ -103,9 +107,10 @@ export function DesktopSidebarFooter({
         <LanguageSwitcher variant="compact" collapsed={collapsed} />
 
         <button
+          type="button"
           onClick={onWhatsNewOpen}
           title={t("sidebar.whatsNew")}
-          className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300 transition-colors"
+          className={toolButtonClass}
         >
           <span className="inline-flex h-4 w-4 items-center justify-center">
             <Megaphone size={14} />
@@ -113,9 +118,10 @@ export function DesktopSidebarFooter({
         </button>
 
         <button
+          type="button"
           onClick={onToggleCollapse}
           title={collapsed ? t("sidebar.expand") : t("sidebar.collapse")}
-          className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300 transition-colors"
+          className={toolButtonClass}
         >
           <span className="inline-flex h-4 w-4 items-center justify-center">
             <svg
@@ -136,9 +142,10 @@ export function DesktopSidebarFooter({
 
         {collapsed && (
           <button
+            type="button"
             onClick={onLogout}
             title={t("sidebar.logout")}
-            className="flex cursor-pointer border-none bg-transparent p-1.5 text-warn"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-transparent bg-transparent text-warn transition-colors hover:border-warn/20 hover:bg-warn/8"
           >
             <span className="inline-flex h-4 w-4 items-center justify-center">{Icons.logOut}</span>
           </button>

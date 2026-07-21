@@ -16,7 +16,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
 
   if (isLoading) {
     return (
-      <div className="card space-y-3">
+      <div className="space-y-3 rounded-2xl border border-border/55 bg-ink-200/75 p-4">
         <Skeleton className="h-4 w-48" />
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {[0, 1, 2, 3].map((i) => (
@@ -35,38 +35,40 @@ export function SheetCard({ sheetId }: SheetCardProps) {
   const { row, columns } = sheet;
 
   return (
-    <div className="card space-y-4 animate-fade-in-up">
-      {}
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm font-semibold text-txt-1">{sheet.sheetName}</p>
-          <p className="text-xs text-txt-3">{sheet.academicYear}</p>
+    <article className="space-y-4 rounded-2xl border border-border/55 bg-ink-200/75 p-4 shadow-sm animate-fade-in-up sm:p-5">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-300/9 text-primary-300">
+            <Table size={17} />
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-base font-semibold text-txt-1">{sheet.sheetName}</p>
+            <p className="mt-0.5 text-xs text-txt-3">{sheet.academicYear}</p>
+          </div>
         </div>
         {row ? (
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-primary-300 bg-tint-lavender px-3 py-1 rounded-full">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-primary-300/15 bg-primary-300/8 px-3 py-1 text-xs font-medium text-primary-300">
             {t("grades.card.evidented")}
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-txt-3 bg-ink-100 px-2.5 py-1 rounded-full">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border/55 bg-ink-100/60 px-3 py-1 text-xs font-medium text-txt-3">
             {t("grades.card.pending")}
           </span>
         )}
       </div>
 
-      {}
       {!row && (
-        <p className="text-sm text-txt-3 text-center py-4">
+        <p className="rounded-2xl border border-dashed border-border/65 bg-ink-100/30 py-8 text-center text-sm text-txt-3">
           {t("grades.card.notEntered")}
         </p>
       )}
 
-      {}
       {row && columns.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           {columns.map((col) => {
             const raw = row.computedCells[col.id] ?? "";
             const num = parseFloat(raw);
-            const hasValue = raw !== "" && raw !== "0" || col.type === "text";
+            const hasValue = (raw !== "" && raw !== "0") || col.type === "text";
             const isNumeric = col.type !== "text" && !isNaN(num);
 
             const threshold = effectivePassThreshold(col);
@@ -81,10 +83,10 @@ export function SheetCard({ sheetId }: SheetCardProps) {
                 col.type === "formula" ? FormulaIcon : Table;
 
             return (
-              <div key={col.id} className={`rounded-xl p-3 shadow-sm border transition-colors ${hasValue ? "bg-ink-100" : "bg-ink-200"}`}>
-                <div className="flex items-center gap-2 mb-1">
-                  <ColIcon size={14} className="text-txt-3" />
-                  <p className="text-[11px] font-medium text-primary-500 truncate">{col.name}</p>
+              <div key={col.id} className={`min-h-25 rounded-2xl border border-border/50 p-3.5 transition-colors ${hasValue ? "bg-ink-100/65" : "bg-ink-300/20"}`}>
+                <div className="mb-2 flex items-center gap-2">
+                  <ColIcon size={14} className="text-primary-300" />
+                  <p className="truncate text-xs font-medium text-txt-3">{col.name}</p>
                 </div>
                 <p className={`text-xl font-bold ${valueColor}`}>
                   {isNumeric && raw !== "" && (
@@ -115,9 +117,8 @@ export function SheetCard({ sheetId }: SheetCardProps) {
         </div>
       )}
 
-      {}
       {row && columns.some((c) => c.type === "formula") && (
-        <div className="border-t border-border pt-3 flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 border-t border-border/45 pt-3">
           {columns
             .filter((c) => c.type === "formula")
             .map((col) => {
@@ -141,8 +142,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
             })}
         </div>
       )}
-    </div>
+    </article>
   );
 }
-
 

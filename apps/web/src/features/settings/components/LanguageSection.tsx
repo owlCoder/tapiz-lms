@@ -24,13 +24,13 @@ function LanguageTile({
       type="button"
       onClick={onSelect}
       aria-pressed={selected}
-      className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-colors ${
+      className={`flex min-h-16 items-center gap-3 rounded-xl border p-3.5 text-left transition-all ${
         selected
-          ? "border-primary-300/60 bg-primary-300/10"
-          : "border-border bg-ink-300/40 hover:border-primary-300/40 hover:bg-ink-300"
+          ? "border-primary-300/40 bg-primary-300/10"
+          : "border-border/55 bg-ink-100/48 hover:border-primary-300/28 hover:bg-ink-300/60"
       }`}
     >
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-ink-300 text-[11px] font-semibold text-txt-2">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-ink-300/65 text-[11px] font-bold text-txt-2">
         {option.short}
       </span>
       <span className="min-w-0 flex-1 font-display text-sm font-semibold text-txt-1">
@@ -58,9 +58,9 @@ export function LanguageSection() {
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <SettingsCard>
-        <h3 className="mb-3 font-display text-sm font-bold text-txt-1">
+        <h3 className="mb-3 font-display text-[15px] font-bold text-txt-1">
           {t("language.label")}
         </h3>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

@@ -158,7 +158,7 @@
       "title": "Pontjaim",
       "subtitle": "{{count}} tantárgy · {{sheets}} táblázat",
       "noSheets": "Nincs pontozási táblázat",
-      "info": "Az összes tantárgy pontjainak áttekintése, amelyekre feliratkoztál. Minden tantárgyhoz tartoznak pontozási táblázatok az oktató által létrehozott oszlopokkal.",
+      "info": "Tekintse át a felvett tantárgyak pontjait és az oktató által létrehozott összes ponttáblát.",
       "empty": "Az oktatók még nem hoztak létre pontozási táblázatokat a tantárgyaidhoz."
     },
     "card": {

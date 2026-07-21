@@ -3,22 +3,30 @@
     "page": {
       "title": "Scan QR code",
       "subtitle": "Point your camera at the QR code on the assistant's screen",
-      "info": "Scan the QR code the assistant displays on the projector or monitor to record attendance. Point your camera at the code and wait for confirmation."
+      "info": "Scan the QR code on the assistant's screen and wait for attendance confirmation."
     },
     "camera": {
       "inactive": "Camera not active",
+      "emptyDescription": "Start the camera when you are ready. Scanning begins only after your confirmation.",
+      "start": "Start camera",
+      "stop": "Stop camera",
       "noAccess": "Unable to access camera",
       "starting": "Starting camera",
       "retry": "Try again",
       "stopping": "Stopping",
-      "scanFailed": "Scan failed. Please try again."
+      "scanFailed": "Scan failed. Please try again.",
+      "steps": {
+        "camera": "Allow access to your camera",
+        "point": "Point your device at the QR code",
+        "confirmation": "Wait for attendance confirmation"
+      }
     }
   },
   "myQr": {
     "page": {
       "title": "My QR code",
       "subtitle": "Show this code to the assistant to record your attendance",
-      "info": "This is your personal QR code. The assistant scans it with their device to record your attendance - the code refreshes automatically and cannot be reused by others.",
+      "info": "Show your personal QR code to the assistant. It refreshes automatically and cannot be reused.",
       "loadError": "Unable to load your QR code. Check your connection and try again.",
       "refreshesIn": "Refreshes in {{seconds}}s",
       "refreshing": "Refreshing…",

@@ -1,5 +1,24 @@
 import { ChevronRight } from "@tapizlabs/ui";
 
+export function SSwitchIndicator({ checked }: { checked: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`relative block h-6 w-11 shrink-0 rounded-full border transition-colors ${
+        checked
+          ? "border-primary-300/55 bg-primary-300/85"
+          : "border-border-hi bg-ink-400"
+      }`}
+    >
+      <span
+        className={`absolute top-0.5 block size-5 rounded-full bg-white shadow-sm transition-transform ${
+          checked ? "translate-x-5" : "translate-x-0.5"
+        }`}
+      />
+    </span>
+  );
+}
+
 export function SRow({
   icon,
   label,
@@ -22,16 +41,16 @@ export function SRow({
       type="button"
       onClick={disabled ? undefined : onClick}
       disabled={disabled}
-      className={`group flex w-full items-center gap-3 rounded-xl border border-border bg-ink-300/40 p-3 text-left transition-colors duration-150 ${
+      className={`group flex min-h-16 w-full items-center gap-3 rounded-xl border border-border/55 bg-ink-100/48 p-3.5 text-left transition-all duration-150 ${
         disabled
           ? "cursor-not-allowed opacity-40"
           : danger
-            ? "hover:border-warn/40 hover:bg-warn/5"
-            : "hover:border-primary-300/40 hover:bg-ink-300"
+            ? "hover:border-warn/35 hover:bg-warn/5"
+            : "hover:border-primary-300/28 hover:bg-ink-300/65"
       }`}
     >
       <div
-        className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${
+        className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${
           danger
             ? "bg-warn/10 text-warn ring-1 ring-inset ring-warn/25"
             : "bg-primary-300/10 text-primary-300 ring-1 ring-inset ring-primary-300/20"

@@ -2,11 +2,13 @@
   "page": {
     "title": "Relevé de notes",
     "subtitle": "Aperçu académique consolidé",
-    "info": "Aperçu de votre présence et de vos feuilles de notes pour toutes les matières inscrites. Exportez un résumé PDF à tout moment.",
+    "info": "Consultez votre présence et vos feuilles de notes pour chaque matière. Exportez le résumé en PDF à tout moment.",
     "empty": "Aucune matière inscrite pour le moment."
   },
   "summary": {
     "subjectsCount": "Matières",
+    "sessionsCount": "Séances",
+    "sheetsCount": "Feuilles de notes",
     "overallAttendance": "Présence globale"
   },
   "subjectCard": {

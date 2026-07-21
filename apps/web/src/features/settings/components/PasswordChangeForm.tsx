@@ -10,21 +10,13 @@ import { useNamespace } from "../../../i18n/useNamespace";
 import { passwordChangeSchema, type PasswordChangeFields } from "../schemas/settingsSchemas";
 import { useApiError } from "../../../shared/hooks/useApiError";
 
-const fieldStyle = {
-  display: "block",
-  fontSize: 12,
-  fontWeight: 600,
-  color: "var(--color-txt-4)",
-  marginBottom: 7,
-};
-
 function PasswordField({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-lg flex items-stretch border border-border-hi bg-ink-100 transition-colors focus-within:border-primary-300">
+    <div className="flex items-stretch rounded-xl border border-border/65 bg-ink-100/60 transition-colors focus-within:border-primary-300/55 focus-within:bg-ink-100">
       <span className="grid w-11 shrink-0 place-items-center text-primary-300">
         <Lock size={15} />
       </span>
@@ -64,8 +56,8 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
 
   return (
     <div style={{ animation: "var(--animate-fade-in-up)" }}>
-      <div className="rounded-lg mb-5 flex items-center gap-3 border border-border bg-ink-200 p-4">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-primary-300/15 bg-tint-lavender text-primary-300">
+      <div className="mb-4 flex items-center gap-3 rounded-2xl border border-border/55 bg-ink-200/72 p-4 sm:p-5">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300">
           <Lock size={18} />
         </div>
         <div>
@@ -80,25 +72,25 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
 
       <div className="space-y-3">
         <div>
-          <label style={fieldStyle}>{t("password.currentPassword")}</label>
+          <label className="mb-1.5 block text-xs font-semibold text-txt-3">{t("password.currentPassword")}</label>
           <PasswordField>
             <input type="password" className={passwordInputClassName} placeholder="••••••••" disabled={isSubmitting} {...register("pwCurrent")} />
           </PasswordField>
         </div>
         <div>
-          <label style={fieldStyle}>{t("password.newPassword")}</label>
+          <label className="mb-1.5 block text-xs font-semibold text-txt-3">{t("password.newPassword")}</label>
           <PasswordField>
             <input type="password" className={passwordInputClassName} placeholder={t("password.minChars")} disabled={isSubmitting} {...register("pwNew")} />
           </PasswordField>
         </div>
         <div>
-          <label style={fieldStyle}>{t("password.confirmPassword")}</label>
+          <label className="mb-1.5 block text-xs font-semibold text-txt-3">{t("password.confirmPassword")}</label>
           <PasswordField>
             <input type="password" className={passwordInputClassName} placeholder="••••••••" disabled={isSubmitting} {...register("pwConfirm")} />
           </PasswordField>
         </div>
         <FormError message={serverError ?? ""} />
-        <div className="flex gap-2 border-t border-border pt-3">
+        <div className="mt-4 flex gap-2 border-t border-border/55 pt-4">
           <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { reset(); onBack(); }}>
             {t("common.cancel")}
           </Button>

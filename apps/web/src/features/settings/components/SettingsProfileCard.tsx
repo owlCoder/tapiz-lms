@@ -25,17 +25,16 @@ export function ProfileCard({
   };
 
   return (
-    <article className="rounded-xl border border-border bg-ink-200 p-4">
-      <div className="kicker mb-3">{t("profileCard.account")}</div>
-      <div className="flex items-start gap-4">
-        {/* Avatar */}
-        <div className="shrink-0 size-12 flex items-center justify-center rounded-lg border border-primary-300/25 bg-tint-lavender text-sm font-bold text-primary-300">
+    <article className="relative overflow-hidden rounded-2xl border border-border/55 bg-ink-200/72 p-4 shadow-[0_16px_40px_rgba(0,0,0,0.06)] sm:p-5">
+      <div aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-primary-300/6 blur-3xl" />
+      <div className="kicker mb-4">{t("profileCard.account")}</div>
+      <div className="relative flex items-start gap-4">
+        <div className="grid size-14 shrink-0 place-items-center rounded-2xl border border-primary-300/25 bg-primary-300/10 text-base font-bold text-primary-300 shadow-[inset_0_0_20px_rgba(77,166,255,0.04)]">
           {initials}
         </div>
 
-        {/* Info */}
         <div className="min-w-0 flex-1">
-          <div className="font-display text-sm font-bold text-txt-1">
+          <div className="font-display text-base font-bold text-txt-1">
             {displayName}
           </div>
 
@@ -43,17 +42,17 @@ export function ProfileCard({
             <StatusBadge variant="active" label={roleLabel} />
           </div>
 
-          <div className="mt-2 flex items-center gap-2">
+          <div className="mt-3 flex items-center gap-2 rounded-xl border border-border/50 bg-ink-100/50 px-3 py-2">
             <Mail size={13} className="shrink-0 text-primary-300" />
             <span
-              className="min-w-0 truncate text-[12px] text-txt-2"
+              className="min-w-0 truncate text-[13px] text-txt-2"
               title={displayEmail}
             >
               {displayEmail}
             </span>
             <button
               onClick={copyEmail}
-              className="relative ml-auto shrink-0 cursor-pointer border-none bg-transparent p-1 text-txt-4 hover:text-primary-300 transition-colors"
+              className="relative ml-auto grid size-7 shrink-0 cursor-pointer place-items-center rounded-lg border border-transparent bg-transparent text-txt-4 transition-colors hover:border-border hover:bg-ink-300 hover:text-primary-300"
               aria-label={t("profileCard.copyEmail")}
             >
               {copied ? <Check size={13} className="text-good" /> : <Copy size={13} />}
@@ -65,16 +64,16 @@ export function ProfileCard({
             </button>
           </div>
 
-          <div className="mt-3 space-y-1.5 border-t border-border pt-2.5">
+          <div className="mt-3 grid gap-2">
             {(isAssistant || showDates) && lastLoginAt !== undefined && (
-              <div className="flex items-center gap-2 text-[12px] text-txt-3">
+              <div className="flex items-center gap-2 rounded-xl border border-border/45 bg-ink-100/35 px-3 py-2 text-xs text-txt-3">
                 <Clock size={11} className="shrink-0 text-txt-4" />
                 {t("profileCard.lastLogin")}{" "}
                 <time className="font-medium text-txt-1">{formatDateTime(lastLoginAt)}</time>
               </div>
             )}
             {createdAt && (
-              <div className="flex items-center gap-2 text-[12px] text-txt-3">
+              <div className="flex items-center gap-2 rounded-xl border border-border/45 bg-ink-100/35 px-3 py-2 text-xs text-txt-3">
                 <Calendar size={11} className="shrink-0 text-txt-4" />
                 {t("profileCard.created")}{" "}
                 <time className="font-medium text-txt-1">{formatDateTime(createdAt)}</time>

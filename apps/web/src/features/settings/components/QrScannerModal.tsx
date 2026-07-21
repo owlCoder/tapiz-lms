@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { authService } from "@tapizlabs/sdk/auth";
-import { X } from "@tapizlabs/ui";
+import { QrCode, X } from "@tapizlabs/ui";
 
 // jsQR je lightweight lib za dekodovanje QR iz canvas-a
 // Ako nije instaliran, fallback na manual URL unos nije potreban - koristimo dinamicki import
@@ -94,27 +94,32 @@ export function QrScannerModal({ onClose }: Props) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-200 flex items-end sm:items-center justify-center p-0 sm:p-4"
-      style={{ background: "color-mix(in srgb, var(--color-ink-000) 70%, transparent)", backdropFilter: "blur(3px)" }}
+      className="fixed inset-0 z-200 flex items-end justify-center p-0 sm:items-center sm:p-4"
+      style={{ background: "color-mix(in srgb, var(--color-ink-000) 74%, transparent)", backdropFilter: "blur(8px)" }}
       onClick={(e) => e.target === e.currentTarget && handleClose()}
     >
-      <div className="rounded-lg w-full sm:max-w-sm bg-ink-100 border border-border-hi overflow-hidden"
+      <div className="w-full overflow-hidden rounded-t-3xl border border-border-hi/70 bg-ink-100 shadow-[0_28px_90px_rgba(0,0,0,0.4)] sm:max-w-md sm:rounded-3xl"
         style={{ animation: "var(--animate-scale-in)" }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-border">
-          <h2 className="font-display text-sm font-bold text-txt-1">{t("account.qrScanning")}</h2>
-          <button onClick={handleClose} className="w-7 h-7 flex items-center justify-center text-txt-3 hover:text-txt-1 transition-colors">
+        <div className="flex items-center justify-between border-b border-border/60 bg-ink-200/70 px-5 py-4">
+          <div className="flex items-center gap-3">
+            <span className="grid size-10 place-items-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><QrCode size={18} /></span>
+            <div>
+              <h2 className="font-display text-[15px] font-bold text-txt-1">{t("account.qrScanning")}</h2>
+              <p className="mt-0.5 text-xs text-txt-3">{t("account.qrScanInstruction")}</p>
+            </div>
+          </div>
+          <button onClick={handleClose} className="grid size-9 place-items-center rounded-xl border border-transparent text-txt-3 transition-colors hover:border-border hover:bg-ink-300 hover:text-txt-1">
             <X size={16} />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-5 flex flex-col items-center gap-4">
+        <div className="flex flex-col items-center gap-4 p-5">
           {(status === "scanning") && (
             <>
-              <p className="text-sm text-txt-3 text-center">{t("account.qrScanInstruction")}</p>
-              <div className="relative w-full aspect-square bg-black overflow-hidden rounded-xl">
+              <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border-hi/70 bg-black shadow-inner">
                 <video ref={videoRef} className="w-full h-full object-cover" playsInline muted />
                 {/* QR viewfinder overlay */}
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -170,4 +175,3 @@ export function QrScannerModal({ onClose }: Props) {
     document.body
   );
 }
-

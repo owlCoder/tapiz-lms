@@ -17,9 +17,9 @@ interface InfoRowProps {
 
 function InfoRow({ label, value }: InfoRowProps) {
   return (
-    <div className="flex items-center justify-between py-3" style={{ borderBottom: "1px solid var(--color-border, #e5e7eb)" }}>
-      <span className="text-sm font-medium text-txt-2">{label}</span>
-      <span className="text-sm font-semibold text-txt-1">{value}</span>
+    <div className="flex min-h-11 items-center justify-between gap-4 rounded-xl border border-border/50 bg-ink-100/45 px-3.5 py-2.5">
+      <span className="text-[13px] font-medium text-txt-3">{label}</span>
+      <span className="text-right text-[13px] font-semibold text-txt-1">{value}</span>
     </div>
   );
 }
@@ -36,24 +36,27 @@ function ExternalLinkIcon() {
 export function AboutSection() {
   const { t } = useNamespace("dashboard");
   return (
-    <div style={{ animation: "var(--animate-fade-in-up, fadeInUp 0.3s ease)" }} className="max-w-lg mx-auto">
-
-      {/* App identity */}
-      <div className="flex flex-col items-center text-center mb-8 pt-2">
-        <div className="mb-4 text-txt-1">
-          <EcosystemLogoMark variant="lms" size={56} tone="mono" />
-        </div>
-        <h2 className="text-xl font-bold text-txt-1 mb-1">Tapiz LMS</h2>
-        <p className="text-sm text-txt-2 max-w-xs leading-relaxed">
+    <div style={{ animation: "var(--animate-fade-in-up, fadeInUp 0.3s ease)" }} className="space-y-4">
+      <div className="relative overflow-hidden rounded-2xl border border-primary-300/18 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-primary-300)_8%,var(--color-ink-200)),var(--color-ink-200))] p-5">
+        <div aria-hidden className="absolute -right-10 -top-10 size-32 rounded-full border border-primary-300/10" />
+        <div aria-hidden className="absolute -right-4 -top-4 size-20 rounded-full border border-primary-300/10" />
+        <div className="relative flex items-center gap-4">
+          <div className="grid size-14 shrink-0 place-items-center rounded-2xl border border-primary-300/22 bg-primary-300/9 text-txt-1">
+            <EcosystemLogoMark variant="lms" size={32} tone="mono" />
+          </div>
+          <div className="min-w-0">
+            <div className="mb-1 flex flex-wrap items-center gap-2">
+              <h2 className="font-display text-lg font-bold text-txt-1">Tapiz LMS</h2>
+              <span className="rounded-lg border border-primary-300/20 bg-primary-300/8 px-2 py-1 text-[10px] font-bold tracking-[0.1em] text-primary-300">RELEASE</span>
+            </div>
+            <p className="max-w-md text-[13px] leading-relaxed text-txt-3">
           {t("aboutSection.appDesc")}
-        </p>
-        <span className="mt-3 px-2.5 py-1 rounded-full text-xs font-bold tracking-[0.12em] text-primary-300 bg-tint-lavender border border-primary-300/20">
-          v{VERSION} · RELEASE
-        </span>
+            </p>
+          </div>
+        </div>
       </div>
 
-      {/* Info rows */}
-      <div className="mb-6">
+      <div className="grid gap-2 rounded-2xl border border-border/55 bg-ink-200/72 p-4 sm:p-5">
         <InfoRow label={t("aboutSection.version")} value={`v${VERSION}`} />
         <InfoRow label={t("aboutSection.environment")} value="Production" />
         <InfoRow label={t("aboutSection.platform")} value="Web (React + Vite)" />
@@ -64,12 +67,11 @@ export function AboutSection() {
         />
       </div>
 
-      {/* Links */}
-      <div className="flex flex-col gap-2 mb-8">
+      <div className="grid gap-2 sm:grid-cols-2">
         <Link
           to="/changelog"
           target="_blank"
-          className="rounded-lg flex items-center justify-between px-4 py-3 text-sm font-medium text-txt-1 bg-ink-100 border border-border hover:border-primary-300 hover:text-primary-300 transition-colors"
+          className="flex min-h-12 items-center justify-between rounded-xl border border-border/55 bg-ink-200/72 px-4 py-3 text-sm font-semibold text-txt-1 transition-colors hover:border-primary-300/35 hover:bg-ink-300/60 hover:text-primary-300"
         >
           <span>{t("aboutSection.changelog")}</span>
           <ExternalLinkIcon />
@@ -77,15 +79,14 @@ export function AboutSection() {
         <Link
           to="/status"
           target="_blank"
-          className="rounded-lg flex items-center justify-between px-4 py-3 text-sm font-medium text-txt-1 bg-ink-100 border border-border hover:border-primary-300 hover:text-primary-300 transition-colors"
+          className="flex min-h-12 items-center justify-between rounded-xl border border-border/55 bg-ink-200/72 px-4 py-3 text-sm font-semibold text-txt-1 transition-colors hover:border-primary-300/35 hover:bg-ink-300/60 hover:text-primary-300"
         >
           <span>{t("aboutSection.statusSystem")}</span>
           <ExternalLinkIcon />
         </Link>
       </div>
 
-      {/* Legal / footer note */}
-      <p className="text-center text-xs text-txt-3 leading-relaxed">
+      <p className="px-3 text-center text-xs leading-relaxed text-txt-4">
         {t("aboutSection.copyright", { year: new Date().getFullYear() })}<br />
         {t("aboutSection.terms") && (
           <Link target="_blank" to="/terms-of-service" className="underline hover:text-primary-300 transition-colors">{t("aboutSection.terms")}</Link>

@@ -29,32 +29,32 @@ export function CalendarHeader({
       : `${sessionCount} ${sessionCount === 1 ? t("shared.session") : t("shared.sessions")}`;
 
   return (
-    <div className="px-4 pt-4 pb-3 border-b border-border">
+    <div className="border-b border-border/50 px-4 pb-4 pt-5 sm:px-5">
       <div className="flex items-center justify-between">
         <div className="flex items-baseline gap-2">
-          <h2 className="text-base font-bold text-txt-1 tracking-tight">{MONTH_NAMES[month]}</h2>
-          <span className="text-xs font-medium text-txt-3">{year}</span>
+          <h2 className="text-lg font-semibold tracking-tight text-txt-1">{MONTH_NAMES[month]}</h2>
+          <span className="text-sm font-medium text-txt-3">{year}</span>
         </div>
         <div className="flex items-center gap-1">
           {!isCurrentMonthView && (
             <button
               onClick={onGoToday}
-              className="text-xs font-medium text-primary-300 hover:text-primary-400 px-2 py-1 rounded-lg hover:bg-primary-300/10 transition-colors mr-1"
+              className="mr-1 rounded-lg px-2 py-1 text-xs font-medium text-primary-300 transition-colors hover:bg-primary-300/10 hover:text-primary-400"
             >
               {t("shared.today")}
             </button>
           )}
-          <button onClick={onPrev} className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-ink-100 transition-colors text-txt-2 hover:text-txt-1">
-            <ChevronLeft size={13} />
+          <button onClick={onPrev} className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/55 bg-ink-100/45 text-txt-2 transition-colors hover:border-primary-300/20 hover:text-txt-1">
+            <ChevronLeft size={15} />
           </button>
-          <button onClick={onNext} className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-ink-100 transition-colors text-txt-2 hover:text-txt-1">
-            <ChevronRight size={13} />
+          <button onClick={onNext} className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/55 bg-ink-100/45 text-txt-2 transition-colors hover:border-primary-300/20 hover:text-txt-1">
+            <ChevronRight size={15} />
           </button>
         </div>
       </div>
 
-      <div className="flex items-center gap-3 mt-1.5 flex-wrap">
-        <span className="text-xs text-txt-3">{sessionLabel}</span>
+      <div className="mt-2 flex flex-wrap items-center gap-3">
+        <span className="rounded-full border border-border/50 bg-ink-100/45 px-2.5 py-1 text-xs text-txt-3">{sessionLabel}</span>
         {!loading && typesThisMonth.length > 0 && (
           <div className="flex items-center gap-2 flex-wrap">
             {typesThisMonth.map((t) => (
@@ -68,7 +68,7 @@ export function CalendarHeader({
       </div>
 
       {showAttendance && (
-        <div className="flex items-center gap-4 mt-2">
+        <div className="mt-3 flex items-center gap-4">
           <span className="flex items-center gap-1.5 text-xs text-txt-2">
             <span className="w-1.5 h-1.5 rounded-full bg-good" />
             {t("shared.present")}
@@ -82,4 +82,3 @@ export function CalendarHeader({
     </div>
   );
 }
-

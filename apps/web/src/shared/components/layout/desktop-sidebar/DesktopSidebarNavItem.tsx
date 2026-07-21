@@ -10,13 +10,13 @@ interface DesktopSidebarNavItemProps {
 }
 
 const itemClassName = (active: boolean, collapsed: boolean, locked: boolean) =>
-  `mx-2 flex items-center gap-2.5 rounded-md py-2 text-[13px] no-underline transition-[background,color] duration-100 ${
+  `group relative mx-2.5 mb-1 flex min-h-10 items-center gap-2.5 rounded-xl border py-1.5 text-sm no-underline transition-[background-color,border-color,color,box-shadow,transform] duration-150 ${
     active
-      ? "bg-primary-300/12 font-semibold text-txt-1"
+      ? "border-primary-300/18 bg-primary-300/10 font-semibold text-txt-1 shadow-sm"
       : locked
-        ? "font-medium text-txt-4 opacity-70 hover:bg-ink-300 hover:text-txt-2"
-        : "font-medium text-txt-2 hover:bg-ink-300 hover:text-txt-1"
-  } ${collapsed ? "justify-center px-0" : "px-2.5"}`;
+        ? "border-transparent font-medium text-txt-4 opacity-70 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-2"
+        : "border-transparent font-medium text-txt-2 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-1"
+  } ${collapsed ? "justify-center px-0" : "px-2"}`;
 
 export function DesktopSidebarNavItem({ item, collapsed, active }: DesktopSidebarNavItemProps) {
   const { hasFeature } = usePlan();
@@ -25,8 +25,12 @@ export function DesktopSidebarNavItem({ item, collapsed, active }: DesktopSideba
   const content = (
     <>
       <span
-        className={`inline-flex h-4 w-4 shrink-0 items-center justify-center ${
-          active ? "text-primary-300" : locked ? "text-txt-4" : "text-inherit"
+        className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${
+          active
+            ? "bg-primary-300/12 text-primary-300"
+            : locked
+              ? "text-txt-4"
+              : "text-txt-3 group-hover:bg-ink-100/60 group-hover:text-txt-1"
         }`}
       >
         {item.icon}
@@ -37,7 +41,7 @@ export function DesktopSidebarNavItem({ item, collapsed, active }: DesktopSideba
           <Lock size={12} />
         </span>
       )}
-      {!collapsed && active && !locked && <span className="ml-auto h-1.25 w-1.25 shrink-0 rounded-full bg-primary-300" />}
+      {!collapsed && active && !locked && <span className="ml-auto h-4 w-1 shrink-0 rounded-full bg-primary-300" />}
     </>
   );
 

@@ -22,13 +22,13 @@ interface GuideEntry {
 
 function GuideRow({ icon, title, desc }: GuideEntry) {
   return (
-    <div className="flex gap-3 rounded-lg border border-border bg-ink-200 p-3.5">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-hi bg-ink-400 text-primary-300">
+    <div className="flex gap-3 rounded-xl border border-border/55 bg-ink-100/48 p-3.5">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300">
         {icon}
       </div>
       <div>
         <div className="mb-0.5 font-display text-sm font-semibold text-txt-1">{title}</div>
-        <div className="text-[12px] leading-relaxed text-txt-3">{desc}</div>
+        <div className="text-[13px] leading-relaxed text-txt-3">{desc}</div>
       </div>
     </div>
   );
@@ -54,7 +54,7 @@ function AdminGuideContent() {
           desc={t(`adminGuide.sections.${key}.desc`)}
         />
       ))}
-      <div className="rounded-lg border border-signal-400/25 bg-tint-peach p-3.5">
+      <div className="rounded-xl border border-signal-400/25 bg-tint-peach p-3.5">
         <div className="mb-1 text-[11px] font-semibold text-warn">{t("adminGuide.note")}</div>
         <p className="text-[12px] leading-relaxed text-txt-3">{t("adminGuide.noteText")}</p>
       </div>
@@ -82,7 +82,7 @@ function FMGuideContent() {
           desc={t(`fmGuide.sections.${key}.desc`)}
         />
       ))}
-      <div className="rounded-lg border border-signal-400/25 bg-tint-peach p-3.5">
+      <div className="rounded-xl border border-signal-400/25 bg-tint-peach p-3.5">
         <div className="mb-1 text-[11px] font-semibold text-warn">{t("fmGuide.note")}</div>
         <p className="text-[12px] leading-relaxed text-txt-3">{t("fmGuide.noteText")}</p>
       </div>

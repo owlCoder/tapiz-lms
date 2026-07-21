@@ -45,9 +45,9 @@ export function AccountSection() {
 
   if (isLoading) {
     return (
-      <div className="space-y-5 py-4">
-        <div className="flex items-center gap-4">
-          <Skeleton className="w-16 h-16 rounded-full shrink-0" />
+      <div className="space-y-4">
+        <div className="flex items-center gap-4 rounded-2xl border border-border/55 bg-ink-200/72 p-5">
+          <Skeleton className="h-14 w-14 shrink-0 rounded-2xl" />
           <div className="space-y-2 flex-1">
             <Skeleton className="h-5 w-40" />
             <Skeleton className="h-4 w-56" />
@@ -55,11 +55,7 @@ export function AccountSection() {
           </div>
         </div>
         {[0, 1, 2, 3].map((i) => (
-          <div
-            key={i}
-            className="flex items-center justify-between py-3"
-            style={{ borderBottom: "1px solid var(--color-border)" }}
-          >
+          <div key={i} className="flex items-center justify-between rounded-xl border border-border/55 bg-ink-100/48 p-3.5">
             <div className="space-y-1.5">
               <Skeleton className="h-3.5 w-24" />
               <Skeleton className="h-4 w-40" />
@@ -116,7 +112,7 @@ export function AccountSection() {
   }
 
   return (
-    <div className="space-y-6" style={{ animation: "var(--animate-fade-in-up)" }}>
+    <div className="space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
       {}
       <ProfileCard
         initials={initials}
@@ -132,7 +128,7 @@ export function AccountSection() {
 
       {}
       <SettingsCard>
-        <h3 className="mb-3 font-display text-sm font-bold text-txt-1">
+        <h3 className="mb-3 font-display text-[15px] font-bold text-txt-1">
           {t("account.security")}
         </h3>
         <div className="space-y-3">
@@ -177,7 +173,7 @@ export function AccountSection() {
 
       {!isSuperAdmin && !isFacultyManager && (
         <SettingsCard>
-          <h3 className="mb-3 font-display text-sm font-bold text-txt-1">
+          <h3 className="mb-3 font-display text-[15px] font-bold text-txt-1">
             {t("account.personalData")}
           </h3>
           <div className="space-y-3">

@@ -22,7 +22,7 @@ function ToggleRow({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <div className="rounded-lg border border-border bg-ink-300/40 p-2.5 transition-colors hover:border-primary-300/40">
+    <div className="rounded-xl border border-border/55 bg-ink-100/48 p-3.5 transition-colors hover:border-primary-300/28">
       <Switch
         label={<span className="text-sm font-semibold text-txt-1">{label}</span>}
         description={<span className="text-xs text-txt-3">{desc}</span>}
@@ -48,10 +48,10 @@ export function AccessibilityControls() {
               type="button"
               aria-pressed={fontScale === opt}
               onClick={() => setFontScale(opt)}
-              className={`flex flex-col items-center gap-1 rounded-lg border p-2 transition-colors ${
+              className={`flex min-h-20 flex-col items-center justify-center gap-1 rounded-xl border p-2 transition-colors ${
                 fontScale === opt
-                  ? "border-primary-300/60 bg-primary-300/10 text-primary-300"
-                  : "border-border bg-ink-300/40 text-txt-3 hover:border-primary-300/40 hover:bg-ink-300"
+                  ? "border-primary-300/40 bg-primary-300/10 text-primary-300"
+                  : "border-border/55 bg-ink-100/48 text-txt-3 hover:border-primary-300/28 hover:bg-ink-300/60"
               }`}
             >
               <span className={`${SAMPLE_SIZE[opt]} font-bold`}>A</span>

@@ -138,11 +138,11 @@ export function SessionCalendar<TSession extends MinimalSession>({
   };
 
   return (
-    <div className="card overflow-hidden p-0">
-      <div className="flex flex-col md:flex-row md:divide-x md:divide-border">
+    <section className="overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm">
+      <div className="grid lg:grid-cols-[minmax(420px,0.95fr)_minmax(0,1.05fr)]">
 
         {/* Left: calendar grid */}
-        <div className="md:w-2/5 min-w-0 border-r border-border">
+        <div className="min-w-0 border-b border-border/50 lg:border-b-0 lg:border-r">
           <CalendarHeader
             year={year}
             month={month}
@@ -157,16 +157,16 @@ export function SessionCalendar<TSession extends MinimalSession>({
           />
 
           {loading ? (
-            <div className="px-3 py-10 flex items-center justify-center">
+            <div className="flex items-center justify-center px-4 py-12">
               <span className="text-xs text-txt-3">{t("shared.loading")}</span>
             </div>
           ) : (
-            <div className="px-2 pt-2 pb-1.5">
-              <div className="grid grid-cols-7 mb-0.5">
+            <div className="px-3 pb-3 pt-2 sm:px-4 sm:pb-4">
+              <div className="mb-1 grid grid-cols-7">
                 {WEEKDAYS.map((w, i) => (
                   <div
                     key={w}
-                    className={`text-center text-[10px] font-semibold py-1 ${
+                    className={`py-1.5 text-center text-[11px] font-semibold ${
                       i >= 5 ? "text-txt-3" : "text-primary-500"
                     }`}
                   >
@@ -174,7 +174,7 @@ export function SessionCalendar<TSession extends MinimalSession>({
                   </div>
                 ))}
               </div>
-              <div className="grid grid-cols-7 gap-px">
+              <div className="grid grid-cols-7 gap-1">
                 {days.map((day, idx) => (
                   <DayCell
                     key={idx}
@@ -192,7 +192,7 @@ export function SessionCalendar<TSession extends MinimalSession>({
         </div>
 
         {/* Right: detail panel */}
-        <div className="md:w-3/5 shrink-0">
+        <div className="min-w-0 bg-ink-100/18">
           <CalendarDayDetail
             selectedDate={effectiveSelected?.date ?? null}
             sessions={effectiveSelected?.sessions ?? []}
@@ -202,6 +202,6 @@ export function SessionCalendar<TSession extends MinimalSession>({
         </div>
 
       </div>
-    </div>
+    </section>
   );
 }

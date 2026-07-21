@@ -3,22 +3,30 @@
     "page": {
       "title": "Scanner le code QR",
       "subtitle": "Pointez votre caméra vers le code QR sur l'écran de l'enseignant",
-      "info": "Scannez le code QR que l'enseignant affiche sur le projecteur ou l'écran pour enregistrer votre présence. Pointez votre caméra vers le code et attendez la confirmation."
+      "info": "Scannez le code QR sur l'écran de l'enseignant et attendez la confirmation de présence."
     },
     "camera": {
       "inactive": "Caméra inactive",
+      "emptyDescription": "Démarrez la caméra lorsque vous êtes prêt. Le scan ne commence qu'après votre confirmation.",
+      "start": "Démarrer la caméra",
+      "stop": "Arrêter la caméra",
       "noAccess": "Impossible d'accéder à la caméra",
       "starting": "Démarrage de la caméra",
       "retry": "Réessayer",
       "stopping": "Arrêt",
-      "scanFailed": "Échec du scan. Veuillez réessayer."
+      "scanFailed": "Échec du scan. Veuillez réessayer.",
+      "steps": {
+        "camera": "Autorisez l'accès à votre caméra",
+        "point": "Pointez votre appareil vers le code QR",
+        "confirmation": "Attendez la confirmation de présence"
+      }
     }
   },
   "myQr": {
     "page": {
       "title": "Mon code QR",
       "subtitle": "Montrez ce code à l'assistant pour enregistrer votre présence",
-      "info": "Ceci est votre code QR personnel. L'assistant le scanne avec son appareil pour enregistrer votre présence - le code se renouvelle automatiquement et ne peut pas être réutilisé par d'autres.",
+      "info": "Montrez votre code QR personnel à l'assistant. Il se renouvelle automatiquement et ne peut pas être réutilisé.",
       "loadError": "Impossible de charger votre code QR. Vérifiez votre connexion et réessayez.",
       "refreshesIn": "Actualisation dans {{seconds}}s",
       "refreshing": "Actualisation…",

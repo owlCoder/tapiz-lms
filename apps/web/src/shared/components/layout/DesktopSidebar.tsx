@@ -53,38 +53,40 @@ export function DesktopSidebar({
       {showOnboarding && <OnboardingWizard open={showOnboarding} onClose={onOnboardingClose} />}
 
       <aside
-        className={`sticky top-0 flex h-screen shrink-0 flex-col border-r border-border bg-ink-200 transition-[width] duration-200 ease-in-out ${
-          collapsed ? "w-14" : "w-56"
+        className={`sticky top-0 z-20 isolate flex h-screen shrink-0 flex-col overflow-hidden border-r border-border/60 bg-ink-200 shadow-[6px_0_24px_rgba(0,0,0,0.035)] transition-[width,box-shadow] duration-200 ease-in-out ${
+          collapsed ? "w-16" : "w-60"
         }`}
       >
-        <DesktopSidebarBrand
-          collapsed={collapsed}
-          versionLabel={t("common.version", { version: APP_VERSION })}
-        />
+        <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-24 -z-0 h-64 w-64 rounded-full bg-primary-300/6 blur-3xl" />
+        <div className="relative z-10 flex min-h-0 flex-1 flex-col">
+          <DesktopSidebarBrand
+            collapsed={collapsed}
+            versionLabel={t("common.version", { version: APP_VERSION })}
+          />
 
-        <DesktopSidebarNavigation
-          navItems={navItems}
-          pathname={location.pathname}
-          collapsed={collapsed}
-          openGroups={openGroups}
-          onToggleGroup={toggleGroup}
-        />
+          <DesktopSidebarNavigation
+            navItems={navItems}
+            pathname={location.pathname}
+            collapsed={collapsed}
+            openGroups={openGroups}
+            onToggleGroup={toggleGroup}
+          />
 
-        <DesktopSidebarFooter
-          user={user}
-          collapsed={collapsed}
-          isStudent={isStudent}
-          onSettingsOpen={onSettingsOpen}
-          onWhatsNewOpen={onWhatsNewOpen}
-          onToggleCollapse={onToggleCollapse}
-          onLogout={onLogout}
-        />
+          <DesktopSidebarFooter
+            user={user}
+            collapsed={collapsed}
+            isStudent={isStudent}
+            onSettingsOpen={onSettingsOpen}
+            onWhatsNewOpen={onWhatsNewOpen}
+            onToggleCollapse={onToggleCollapse}
+            onLogout={onLogout}
+          />
 
-        <div className="shrink-0 px-2.5 pb-2 pt-1 text-center text-[11px] font-semibold text-txt-4">
-          {collapsed ? "TZ" : t("common.build")}
+          <div className="shrink-0 px-3 pb-2.5 pt-0.5 text-center text-[10px] font-medium tracking-wide text-txt-4">
+            {collapsed ? "TZ" : t("common.build")}
+          </div>
         </div>
       </aside>
     </>
   );
 }
-

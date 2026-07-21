@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { attendanceService } from "../../../features/attendance";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { InfoBanner, FormError, Skeleton, QrCode } from "@tapizlabs/ui";
+import { InfoBanner, FormError, Skeleton, QrCode, User, RefreshCw, Check } from "@tapizlabs/ui";
 import { qk } from "../../../shared/queryKeys";
 import { buildQrDataUrl } from "../../../utils/qrDataUrl";
 
@@ -50,18 +50,20 @@ export default function MyQrPage() {
 
         <InfoBanner text={t("myQr.page.info")} />
 
-        <section className="relative isolate mx-auto max-w-3xl overflow-hidden rounded-2xl border border-border/60 bg-ink-200 p-5 shadow-sm animate-scale-in [animation-delay:80ms] sm:p-7">
+        <section className="relative isolate w-full overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm animate-scale-in [animation-delay:80ms]">
+          <div aria-hidden="true" className="absolute -left-24 -top-28 z-0 h-80 w-80 rounded-full bg-primary-300/8 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
-            <QrCode className="absolute -right-9 -top-10 h-40 w-40 rotate-12 opacity-[0.065]" />
-            <QrCode className="absolute -bottom-10 -left-8 h-28 w-28 -rotate-12 opacity-[0.04]" />
+            <QrCode className="absolute -right-10 -top-12 h-40 w-40 rotate-12 opacity-[0.08]" />
+            <QrCode className="absolute -bottom-12 -left-10 h-40 w-40 -rotate-12 opacity-[0.07]" />
+            <QrCode className="absolute bottom-12 left-[58%] h-20 w-20 rotate-6 opacity-[0.04]" />
           </div>
 
-          <div className="relative z-10 grid min-h-90 items-center gap-8 md:grid-cols-[minmax(0,300px)_1fr]">
-            <div className="flex justify-center">
+          <div className="relative z-10 grid min-h-105 lg:grid-cols-[minmax(0,1.7fr)_minmax(340px,0.8fr)]">
+            <div className="flex items-center justify-center px-6 py-12 sm:px-10">
               {isLoading ? <Skeleton className="h-68 w-68 rounded-2xl" /> : null}
               {isError ? <FormError message={t("myQr.page.loadError")} /> : null}
               {qrDataUrl && !isError ? (
-                <div className="rounded-2xl border border-border/60 bg-white p-3 shadow-lg">
+                <div className="rounded-3xl border border-border/60 bg-white p-3.5 shadow-xl shadow-black/15">
                   <img
                     src={qrDataUrl}
                     alt={t("myQr.page.title")}
@@ -71,23 +73,33 @@ export default function MyQrPage() {
               ) : null}
             </div>
 
-            <div className="text-center md:text-left">
-              <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-primary-300/18 bg-primary-300/9 text-primary-300 md:mx-0">
-                <QrCode size={21} />
-              </span>
-              <p className="text-lg font-semibold text-txt-1">
-                {user?.firstName} {user?.lastName}
-              </p>
-              {secondsLeft !== null ? (
-                <p aria-live="polite" className="mt-2 inline-flex rounded-full border border-primary-300/18 bg-primary-300/8 px-3 py-1.5 text-xs font-medium text-primary-300">
-                  {secondsLeft > 0
+            <div className="flex flex-col justify-center gap-3 border-t border-border/50 bg-ink-300/35 p-5 sm:p-6 lg:border-l lg:border-t-0">
+              <div className="flex items-center gap-3 rounded-2xl border border-border/60 bg-ink-200/80 p-3.5 shadow-sm">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-300/8 text-primary-300">
+                  <User size={17} />
+                </span>
+                <span className="text-sm font-semibold text-txt-2">
+                  {user?.firstName} {user?.lastName}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-3 rounded-2xl border border-border/60 bg-ink-200/80 p-3.5 shadow-sm">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-300/8 text-primary-300">
+                  <RefreshCw size={17} className={secondsLeft === 0 ? "animate-spin" : undefined} />
+                </span>
+                <span aria-live="polite" className="text-sm font-semibold text-txt-2">
+                  {secondsLeft !== null && secondsLeft > 0
                     ? t("myQr.page.refreshesIn", { seconds: secondsLeft })
                     : t("myQr.page.refreshing")}
-                </p>
-              ) : null}
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-txt-3">
-                {t("myQr.page.hint")}
-              </p>
+                </span>
+              </div>
+
+              <div className="flex items-center gap-3 rounded-2xl border border-border/60 bg-ink-200/80 p-3.5 shadow-sm">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-300/8 text-primary-300">
+                  <Check size={17} />
+                </span>
+                <span className="text-sm font-semibold leading-snug text-txt-2">{t("myQr.page.hint")}</span>
+              </div>
             </div>
           </div>
         </section>

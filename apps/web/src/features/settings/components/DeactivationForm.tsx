@@ -46,12 +46,8 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
 
   return (
     <div style={{ animation: "var(--animate-fade-in-up)" }}>
-      <div className="flex items-center gap-3 mb-5">
-        <div style={{
-          width: 40, height: 40, display: "grid", placeItems: "center", flexShrink: 0,
-          background: "rgba(255,122,77,0.08)", border: "1px solid rgba(255,122,77,0.3)",
-          color: "var(--color-warn)",
-        }}>
+      <div className="mb-4 flex items-center gap-3 rounded-2xl border border-warn/20 bg-warn/5 p-4 sm:p-5">
+        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-warn/25 bg-warn/8 text-warn">
           <Ban size={18} />
         </div>
         <div>
@@ -66,14 +62,13 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
 
       <div className="space-y-3">
         <div>
-          <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "var(--color-txt-4)", marginBottom: 7 }}>
+          <label className="mb-1.5 block text-xs font-semibold text-txt-3">
             {t("deactivation.currentPassword")}
           </label>
           <input
             type="password"
             placeholder="••••••••"
-            className="input-field"
-            style={{ width: "100%", borderColor: "rgba(255,122,77,0.4)" }}
+            className="input-field h-11 w-full rounded-xl border-warn/35"
             disabled={isSubmitting}
             ref={(el) => { rhfRef(el); (inputRef as React.MutableRefObject<HTMLInputElement | null>).current = el; }}
             {...rest}
@@ -82,7 +77,7 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
 
         <FormError message={serverError ?? ""} />
 
-        <div className="flex gap-2 pt-1">
+        <div className="mt-4 flex gap-2 border-t border-border/55 pt-4">
           <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onBack}>
             {t("common.cancel")}
           </Button>

@@ -22,10 +22,10 @@ function ThemeModeTile({
       type="button"
       onClick={onSelect}
       aria-pressed={selected}
-      className={`flex flex-col items-center gap-2 rounded-xl border p-4 transition-colors ${
+      className={`relative flex min-h-24 flex-col items-center justify-center gap-2 rounded-xl border p-4 transition-all ${
         selected
-          ? "border-primary-300/60 bg-primary-300/10 text-primary-300"
-          : "border-border bg-ink-300/40 text-txt-3 hover:border-primary-300/40 hover:bg-ink-300"
+          ? "border-primary-300/40 bg-primary-300/10 text-primary-300 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-primary-300)_5%,transparent)]"
+          : "border-border/55 bg-ink-100/48 text-txt-3 hover:border-primary-300/28 hover:bg-ink-300/60"
       }`}
     >
       <span className="flex items-center justify-center">{icon}</span>
@@ -55,14 +55,14 @@ function SkinTile({
       type="button"
       onClick={onSelect}
       aria-pressed={selected}
-      className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-colors ${
+      className={`flex min-h-16 items-center gap-3 rounded-xl border p-3.5 text-left transition-all ${
         selected
-          ? "border-primary-300/60 bg-primary-300/10"
-          : "border-border bg-ink-300/40 hover:border-primary-300/40 hover:bg-ink-300"
+          ? "border-primary-300/40 bg-primary-300/10"
+          : "border-border/55 bg-ink-100/48 hover:border-primary-300/28 hover:bg-ink-300/60"
       }`}
     >
       <span
-        className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-border"
+        className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border/60"
         style={{ background: preview.surface }}
       >
         <span className="flex items-center gap-0.5">
@@ -87,15 +87,15 @@ export function AppearanceSection() {
   const { theme, themeMode, setThemeMode, skin, setSkin } = useTheme();
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <SettingsCard>
-        <h3 className="mb-1 font-display text-sm font-bold text-txt-1">
+        <h3 className="mb-1 font-display text-[15px] font-bold text-txt-1">
           {t("appearance.themeTitle")}
         </h3>
         <p className="mb-3 text-[13px] leading-snug text-txt-3">
           {t("appearance.themeDesc")}
         </p>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-2.5">
           <ThemeModeTile
             label={t("appearance.light")}
             icon={<Sun size={20} />}
@@ -118,7 +118,7 @@ export function AppearanceSection() {
       </SettingsCard>
 
       <SettingsCard>
-        <h3 className="mb-1 font-display text-sm font-bold text-txt-1">
+        <h3 className="mb-1 font-display text-[15px] font-bold text-txt-1">
           {t("appearance.skinTitle")}
         </h3>
         <p className="mb-3 text-[13px] leading-snug text-txt-3">

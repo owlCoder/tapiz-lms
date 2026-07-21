@@ -158,7 +158,7 @@
       "title": "Mes points",
       "subtitle": "{{count}} matière · {{count}} feuille",
       "noSheets": "Aucune feuille de notes",
-      "info": "Aperçu de vos points dans toutes les matières auxquelles vous êtes inscrit. Chaque matière affiche des feuilles de notes avec des colonnes créées par l'assistant.",
+      "info": "Consultez vos points par matière et toutes les feuilles de notes créées par l'assistant.",
       "empty": "Les assistants n'ont pas encore créé de feuilles de notes pour vos matières."
     },
     "card": {

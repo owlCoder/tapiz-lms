@@ -15,13 +15,7 @@ export function SInput({
 }) {
   return (
     <div>
-      <label style={{
-        display: "block",
-        fontSize: 12,
-        fontWeight: 600,
-        color: "var(--color-txt-4)",
-        marginBottom: 7,
-      }}>
+      <label className="mb-1.5 block text-xs font-semibold text-txt-3">
         {label}
       </label>
       <input
@@ -30,8 +24,7 @@ export function SInput({
         disabled={disabled}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="input-field"
-        style={{ width: "100%" }}
+        className="input-field h-10 w-full rounded-xl"
       />
     </div>
   );

@@ -42,6 +42,7 @@ export function useTranscriptData() {
     const overallTotalSessionsAllTime = rows.reduce((sum, r) => sum + r.totalSessionsAllTime, 0);
     return {
       subjectsCount: rows.length,
+      sheetsCount: rows.reduce((sum, row) => sum + row.sheetCount, 0),
       overallAttendedAllTime,
       overallTotalSessionsAllTime,
     };

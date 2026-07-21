@@ -3,9 +3,9 @@ import { useState, useEffect } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { authService } from "@tapizlabs/sdk/auth";
 import { useAuth } from "../../auth/hooks/useAuth";
-import { SRow } from "./shared/SRow";
+import { SRow, SSwitchIndicator } from "./shared/SRow";
 import { FormError } from "@tapizlabs/ui";
-import { Fingerprint, TwoFAIcon, Gear, Switch } from "@tapizlabs/ui";
+import { Fingerprint, TwoFAIcon, Gear } from "@tapizlabs/ui";
 import TotpSetupWizard from "../../auth/components/TotpSetupWizard";
 import { Button } from "@tapizlabs/ui";
 
@@ -118,7 +118,7 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
   }
 
   // Row onClick owns the toggle action - Switch is display-only here.
-  const toggleEl = <Switch checked={!!enabled} className="pointer-events-none" />;
+  const toggleEl = <SSwitchIndicator checked={!!enabled} />;
 
   const desc = (
     <>
@@ -175,4 +175,3 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
     </>
   );
 }
-

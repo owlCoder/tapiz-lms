@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Button, ChevronLeft, ConfirmDialog, EmptyState, Link2, Skeleton, X } from "@tapizlabs/ui";
+import { Button, ChevronLeft, ConfirmDialog, Link2, Skeleton, X } from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { formatDate } from "../../../utils/date";
@@ -76,7 +76,10 @@ export function ConnectedAppsSection({ onBack }: ConnectedAppsSectionProps) {
         )}
 
         {!isLoading && !isError && (connections?.length ?? 0) === 0 && (
-          <EmptyState icon={<Link2 size={20} />} message={t("connectedApps.empty")} />
+          <div className="flex min-h-40 flex-col items-center justify-center rounded-2xl border border-dashed border-border/70 bg-ink-100/38 px-6 py-8 text-center">
+            <span className="mb-3 grid size-11 place-items-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><Link2 size={19} /></span>
+            <p className="max-w-sm text-[13px] leading-relaxed text-txt-3">{t("connectedApps.empty")}</p>
+          </div>
         )}
 
         {!isLoading && !isError && (connections?.length ?? 0) > 0 && (
@@ -86,9 +89,9 @@ export function ConnectedAppsSection({ onBack }: ConnectedAppsSectionProps) {
               return (
               <div
                 key={conn.id}
-                className="flex items-center gap-3 rounded-xl border border-border bg-ink-300/40 p-3"
+                className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-100/48 p-3.5"
               >
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-300/10 text-primary-300 ring-1 ring-inset ring-primary-300/20">
+                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary-300/10 text-primary-300 ring-1 ring-inset ring-primary-300/20">
                   {logoVariant ? <EcosystemLogoMark variant={logoVariant} tone="mono" size={18} /> : <Link2 size={16} />}
                 </div>
                 <div className="min-w-0 flex-1">

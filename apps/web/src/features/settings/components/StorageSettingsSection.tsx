@@ -7,10 +7,10 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { storageSettingsService } from "@tapizlabs/sdk/storage-settings";
 import { PlanGate } from "../../plan";
-import { SRow } from "./shared/SRow";
+import { SRow, SSwitchIndicator } from "./shared/SRow";
 import { SettingsCard } from "./shared/SettingsCard";
 import { SInput } from "./shared/SInput";
-import { Button, FormError, InfoBanner, Switch, Gear, ConfirmDialog } from "@tapizlabs/ui";
+import { Button, FormError, InfoBanner, Gear, ConfirmDialog } from "@tapizlabs/ui";
 
 const STORAGE_SETTINGS_QUERY_KEY = ["storageSettings", "current"];
 
@@ -56,19 +56,19 @@ function StorageSettingsCardContent() {
 
   return (
     <SettingsCard>
-      <h3 className="mb-3 font-display text-sm font-bold text-txt-1">{t("storage.title")}</h3>
+      <h3 className="mb-3 font-display text-[15px] font-bold text-txt-1">{t("storage.title")}</h3>
       <div className="space-y-3">
         <SRow
           icon={<Gear size={18} />}
           label={t("storage.byosLabel")}
           desc={enabled ? t("storage.byosDescEnabled") : t("storage.byosDescDisabled")}
-          right={<Switch checked={enabled} className="pointer-events-none" />}
+          right={<SSwitchIndicator checked={enabled} />}
           onClick={() => (enabled ? setShowDisableConfirm(true) : setShowForm(true))}
         />
       </div>
 
       {showForm && (
-        <div className="mt-4 space-y-3 rounded-xl border border-border bg-ink-300/40 p-4">
+        <div className="mt-4 space-y-3 rounded-2xl border border-border/55 bg-ink-100/48 p-4">
           <div>
             <div className="font-display text-sm font-semibold text-txt-1">{t("storage.formTitle")}</div>
             <p className="mt-1 text-[13px] text-txt-3">{t("storage.formDesc")}</p>
@@ -88,7 +88,7 @@ function StorageSettingsCardContent() {
             icon={<Gear size={18} />}
             label={t("storage.migrateExisting")}
             desc={t("storage.migrateExistingDesc")}
-            right={<Switch checked={migrateExisting} className="pointer-events-none" />}
+            right={<SSwitchIndicator checked={migrateExisting} />}
             onClick={() => setMigrateExisting((v) => !v)}
           />
 

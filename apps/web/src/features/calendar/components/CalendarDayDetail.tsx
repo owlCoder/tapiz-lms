@@ -12,30 +12,31 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
 
   if (!selectedDate || sessions.length === 0) {
     return (
-      <div className="p-4 h-full flex items-center justify-center text-center">
-        <div className="space-y-2">
-          <div className="w-10 h-10 rounded-full bg-ink-100 flex items-center justify-center mx-auto">
-            <Calendar size={18} className="text-txt-3" />
+      <div className="relative isolate flex min-h-105 items-center justify-center overflow-hidden p-6 text-center">
+        <Calendar aria-hidden="true" className="absolute -bottom-12 -right-10 h-40 w-40 rotate-12 text-primary-300 opacity-[0.05]" />
+        <div className="relative z-10">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-primary-300/18 bg-primary-300/9 text-primary-300 shadow-sm">
+            <Calendar size={26} />
           </div>
-          <p className="text-sm text-txt-3">{t("shared.noDateSelected")}</p>
-          <p className="text-xs text-txt-3">{t("shared.clickDate")}</p>
+          <p className="text-base font-semibold text-txt-1">{t("shared.noDateSelected")}</p>
+          <p className="mt-2 text-sm text-txt-3">{t("shared.clickDate")}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="p-4 h-full">
-      <div className="mb-3">
-        <p className="text-xs font-semibold text-txt-2">
+    <div className="h-full p-5 sm:p-6">
+      <div className="mb-4 border-b border-border/45 pb-4">
+        <p className="text-base font-semibold text-txt-1">
           {selectedDate.toLocaleDateString(dateLocale(), { day: "numeric", month: "long", year: "numeric" })}
         </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
         {sessions.map((session) => {
           const attended = attendedSessionIds.has(session.id);
           return (
-            <div key={session.id} className="rounded-xl border border-border bg-ink-100 p-3 space-y-2">
+            <div key={session.id} className="space-y-3 rounded-2xl border border-border/55 bg-ink-200/70 p-4 shadow-sm">
               <div className="flex justify-between items-start gap-2">
                 <div className="min-w-0">
                   {session.subjectName && (
@@ -67,5 +68,4 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
     </div>
   );
 }
-
 

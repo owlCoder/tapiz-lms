@@ -2,7 +2,6 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { EmptyState } from "@tapizlabs/ui";
 import { Skeleton } from "@tapizlabs/ui";
 import { Table } from "@tapizlabs/ui";
 import { useStudentScoreSubjects } from "../../../features/scoresheet";
@@ -34,39 +33,42 @@ export default function GradesPage() {
 
         <InfoBanner text={t("grades.page.info")} />
 
-        {}
-        {isLoading && (
-          <div className="space-y-6">
+        {isLoading ? (
+          <div className="space-y-5">
             {[0, 1].map((i) => (
-              <div key={i} className="space-y-3">
-                <div className="flex items-center gap-2">
-                  <Skeleton className="h-5 w-12 rounded" />
-                  <Skeleton className="h-4 w-40" />
+              <div key={i} className="overflow-hidden rounded-2xl border border-border/60 bg-ink-200">
+                <div className="flex items-center gap-3 border-b border-border/45 p-4 sm:p-5">
+                  <Skeleton className="h-11 w-11 rounded-xl" />
+                  <div className="space-y-2">
+                    <Skeleton className="h-3 w-16" />
+                    <Skeleton className="h-4 w-52" />
+                  </div>
                 </div>
-                <div className="card space-y-3">
-                  <Skeleton className="h-4 w-36" />
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {[0, 1, 2].map((j) => (
-                      <div key={j} className="bg-ink-100 rounded-xl p-3 space-y-2">
-                        <Skeleton className="h-3 w-20" />
-                        <Skeleton className="h-6 w-12" />
-                      </div>
+                <div className="p-4 sm:p-5">
+                  <Skeleton className="mb-4 h-4 w-40" />
+                  <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+                    {[0, 1, 2, 3, 4, 5].map((j) => (
+                      <Skeleton key={j} className="h-24 rounded-2xl" />
                     ))}
                   </div>
                 </div>
               </div>
             ))}
           </div>
-        )}
-
-        {}
-        {!isLoading && subjectGroups.length === 0 && (
-          <EmptyState message={t("grades.page.empty")} />
-        )}
-
-        {}
-        {!isLoading && subjectGroups.length > 0 && (
-          <div className="space-y-8">
+        ) : subjectGroups.length === 0 ? (
+          <section className="relative isolate flex min-h-80 items-center justify-center overflow-hidden rounded-2xl border border-border/60 bg-ink-200 px-6 py-12 text-center shadow-sm">
+            <Table aria-hidden="true" className="absolute -bottom-12 -left-10 h-40 w-40 -rotate-12 text-primary-300 opacity-[0.06]" />
+            <Table aria-hidden="true" className="absolute -right-10 -top-12 h-40 w-40 rotate-12 text-primary-300 opacity-[0.07]" />
+            <div className="relative z-10">
+              <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-primary-300/20 bg-primary-300/10 text-primary-300 shadow-sm">
+                <Table size={27} />
+              </span>
+              <h3 className="text-lg font-semibold text-txt-1">{t("grades.page.noSheets")}</h3>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-txt-3">{t("grades.page.empty")}</p>
+            </div>
+          </section>
+        ) : (
+          <div className="space-y-5">
             {subjectGroups.map((item) => (
               <SubjectSection key={item.subject.id} item={item} />
             ))}
@@ -75,5 +77,4 @@ export default function GradesPage() {
       </div>
   );
 }
-
 

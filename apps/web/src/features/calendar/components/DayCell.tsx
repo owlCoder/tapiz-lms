@@ -55,12 +55,11 @@ export function DayCell({
       onClick={handleClick}
       disabled={disabled || !hasSessions}
       className={[
-        "relative flex flex-col items-center justify-start pt-1.5 pb-1 px-0.5",
-        "rounded-xl w-full aspect-square transition-all duration-150",
+        "relative flex aspect-square w-full flex-col items-center justify-start rounded-xl border border-transparent px-0.5 pb-1 pt-2 transition-all duration-150",
         !isCurrentMonth ? "opacity-25" : "",
-        isWeekend && isCurrentMonth && !isToday ? "bg-tint-lavender" : "",
-        hasSessions && !disabled ? "hover:bg-primary-300/15 cursor-pointer group" : "cursor-default",
-        isToday ? "bg-primary-500 shadow-lg shadow-primary-300/30" : "",
+        isWeekend && isCurrentMonth && !isToday ? "bg-ink-300/35" : "",
+        hasSessions && !disabled ? "cursor-pointer group hover:border-primary-300/20 hover:bg-primary-300/10" : "cursor-default",
+        isToday ? "border-primary-300/35 bg-primary-500 shadow-md shadow-primary-300/20" : "",
         className,
       ]
         .filter(Boolean)

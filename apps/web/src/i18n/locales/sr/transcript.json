@@ -2,11 +2,13 @@
   "page": {
     "title": "Uverenje",
     "subtitle": "Objedinjen akademski pregled",
-    "info": "Pregled prisustva i tabela ocena za sve predmete na koje ste upisani. Izvezite PDF pregled u bilo kom trenutku.",
+    "info": "Pregledajte prisustvo i tabele poena za sve upisane predmete. Izvezite PDF u bilo kom trenutku.",
     "empty": "Još uvek nema upisanih predmeta."
   },
   "summary": {
     "subjectsCount": "Predmeti",
+    "sessionsCount": "Termini",
+    "sheetsCount": "Tabele poena",
     "overallAttendance": "Ukupno prisustvo"
   },
   "subjectCard": {

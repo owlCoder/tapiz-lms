@@ -2,11 +2,13 @@
   "page": {
     "title": "Transcript",
     "subtitle": "Consolidated academic overview",
-    "info": "Overview of your attendance and score sheets across every enrolled subject. Export a PDF summary at any time.",
+    "info": "Review attendance and score sheets for every enrolled subject. Export the summary as a PDF at any time.",
     "empty": "No enrolled subjects yet."
   },
   "summary": {
     "subjectsCount": "Subjects",
+    "sessionsCount": "Sessions",
+    "sheetsCount": "Score sheets",
     "overallAttendance": "Overall attendance"
   },
   "subjectCard": {

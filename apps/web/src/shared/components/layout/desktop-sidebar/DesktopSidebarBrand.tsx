@@ -8,20 +8,26 @@ interface DesktopSidebarBrandProps {
 export function DesktopSidebarBrand({ collapsed, versionLabel }: DesktopSidebarBrandProps) {
   return (
     <div
-      className={`flex h-14 shrink-0 items-center border-b border-border1 px-3.5 ${
-        collapsed ? "justify-center" : "justify-between"
+      className={`flex h-17 shrink-0 items-center border-b border-border/50 px-3 ${
+        collapsed ? "justify-center" : "justify-start"
       }`}
     >
       {!collapsed && (
-        <div className="flex items-center gap-2.5 text-txt-1">
-          <EcosystemLogoMark variant="lms" size={32} tone="mono" />
-          <div>
-            <div className="font-display text-[17px] font-bold tracking-[-0.02em] text-txt-1">Tapiz LMS</div>
-            <div className="font-mono text-[10px] font-semibold text-primary-300">{versionLabel}</div>
+        <div className="flex min-w-0 items-center gap-3 text-txt-1">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border/55 bg-ink-100/55 shadow-sm">
+            <EcosystemLogoMark variant="lms" size={28} tone="mono" />
+          </span>
+          <div className="min-w-0">
+            <div className="truncate font-display text-[17px] font-bold tracking-[-0.02em] text-txt-1">Tapiz LMS</div>
+            <div className="mt-0.5 truncate font-mono text-[9px] font-semibold tracking-wide text-primary-300">{versionLabel}</div>
           </div>
         </div>
       )}
-      {collapsed && <EcosystemLogoMark variant="lms" tone="mono" className="text-txt-1" />}
+      {collapsed && (
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/55 bg-ink-100/55 shadow-sm">
+          <EcosystemLogoMark variant="lms" size={26} tone="mono" className="text-txt-1" />
+        </span>
+      )}
     </div>
   );
 }

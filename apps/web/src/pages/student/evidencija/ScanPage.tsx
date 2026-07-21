@@ -83,13 +83,61 @@ export default function ScanPage() {
 
         <InfoBanner text={t("scan.page.info")} />
 
-        <section className="relative isolate mx-auto max-w-4xl overflow-hidden rounded-2xl border border-border/60 bg-ink-200 p-4 shadow-sm animate-scale-in [animation-delay:80ms] sm:p-5">
+        <section className="relative isolate w-full overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm animate-scale-in [animation-delay:80ms]">
+          <div aria-hidden="true" className="absolute -left-24 -top-28 z-0 h-80 w-80 rounded-full bg-primary-300/8 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
-            <QrCode className="absolute -right-9 -top-10 h-40 w-40 rotate-12 opacity-[0.055]" />
-            <QrCode className="absolute -bottom-9 left-[58%] h-24 w-24 -rotate-6 opacity-[0.035]" />
+            <QrCode className="absolute -right-10 -top-12 h-40 w-40 rotate-12 opacity-[0.08]" />
+            <QrCode className="absolute -bottom-10 -left-10 h-40 w-40 -rotate-12 opacity-[0.07]" />
+            <QrCode className="absolute bottom-12 left-[58%] h-20 w-20 rotate-6 opacity-[0.04]" />
           </div>
 
-          <div className="relative z-10 grid items-center gap-5 lg:grid-cols-[minmax(0,1fr)_250px]">
+          {scanState === "idle" ? (
+            <div className="relative z-10 grid min-h-105 lg:grid-cols-[minmax(0,1.7fr)_minmax(340px,0.8fr)]">
+              <div className="flex flex-col items-center justify-center px-6 py-12 text-center sm:px-10">
+                <span className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-primary-300/20 bg-primary-300/10 text-primary-300 shadow-sm">
+                  <Scan size={27} />
+                </span>
+                <p className="text-lg font-semibold text-txt-1">{t("scan.camera.inactive")}</p>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-txt-3">
+                  {t("scan.camera.emptyDescription")}
+                </p>
+                <Button
+                  variant="primary"
+                  onClick={startScan}
+                  icon={<Scan size={15} />}
+                  className="mt-6 h-10 rounded-xl"
+                >
+                  {t("scan.camera.start")}
+                </Button>
+              </div>
+
+              <div className="flex flex-col justify-center gap-3 border-t border-border/50 bg-ink-300/35 p-5 sm:p-6 lg:border-l lg:border-t-0">
+                {[
+                  { icon: <Scan size={17} />, label: t("scan.camera.steps.camera") },
+                  { icon: <QrCode size={17} />, label: t("scan.camera.steps.point") },
+                  { icon: <Check size={17} />, label: t("scan.camera.steps.confirmation") },
+                ].map((step, index) => (
+                  <div key={index} className="flex items-center gap-3 rounded-2xl border border-border/60 bg-ink-200/80 p-3.5 shadow-sm">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-300/8 text-primary-300">
+                      {step.icon}
+                    </span>
+                    <span className="text-sm font-semibold leading-snug text-txt-2">{step.label}</span>
+                    <span className="ml-auto text-xs font-semibold tabular-nums text-txt-4">0{index + 1}</span>
+                  </div>
+                ))}
+                <Button
+                  variant="secondary"
+                  fullWidth
+                  onClick={() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`)}
+                  icon={<ArrowLeft size={14} />}
+                  className="mt-1 h-10 rounded-xl"
+                >
+                  {t("notFound.back")}
+                </Button>
+              </div>
+            </div>
+          ) : (
+          <div className="relative z-10 grid items-center gap-5 p-4 sm:p-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(340px,0.8fr)]">
             <div className="relative aspect-square overflow-hidden rounded-2xl border border-border/70 bg-ink-100 shadow-lg">
               <video ref={videoRef} className="h-full w-full object-cover" playsInline muted />
               <canvas ref={canvasRef} className="hidden" />
@@ -110,14 +158,6 @@ export default function ScanPage() {
                         <X size={30} />
                       </div>
                       <p className="text-base font-semibold text-txt-1">{message}</p>
-                    </div>
-                  ) : null}
-                  {scanState === "idle" ? (
-                    <div className="text-center animate-fade-in">
-                      <span className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-primary-300/20 bg-primary-300/10 text-primary-300 shadow-sm">
-                        <Scan size={28} />
-                      </span>
-                      <p className="text-sm font-medium text-txt-2">{t("scan.camera.inactive")}</p>
                     </div>
                   ) : null}
                 </div>
@@ -141,7 +181,7 @@ export default function ScanPage() {
                 <Scan size={19} />
               </span>
               <p className="mb-2 text-sm leading-relaxed text-txt-3">
-                {scanState === "scanning" ? t("scan.camera.starting") : t("scan.camera.inactive")}
+                {scanState === "scanning" ? t("scan.camera.starting") : message}
               </p>
               {scanState !== "scanning" ? (
                 <Button variant="primary" fullWidth onClick={startScan} icon={<Scan size={15} />} className="h-10 rounded-xl">
@@ -155,7 +195,7 @@ export default function ScanPage() {
                   icon={<X size={14} />}
                   className="h-10 rounded-xl"
                 >
-                  {t("scan.camera.stopping")}
+                  {t("scan.camera.stop")}
                 </Button>
               )}
               <Button
@@ -169,6 +209,7 @@ export default function ScanPage() {
               </Button>
             </div>
           </div>
+          )}
         </section>
       </div>
 
@@ -176,5 +217,3 @@ export default function ScanPage() {
     </>
   );
 }
-
-

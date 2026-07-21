@@ -158,7 +158,7 @@
       "title": "Moji poeni",
       "subtitle": "{{count}} predmeta · {{sheets}} tabela",
       "noSheets": "Nema tabela poena",
-      "info": "Pregled vaših poena po svim predmetima na kojima ste upisani. Svaki predmet prikazuje tabele poena sa kolonama koje je asistent kreirao.",
+      "info": "Pregledajte poene po upisanim predmetima i svim tabelama koje je kreirao asistent.",
       "empty": "Asistenti još nisu kreirali tabele poena za vaše predmete."
     },
     "card": {

@@ -3,22 +3,30 @@
     "page": {
       "title": "QR kód beolvasása",
       "subtitle": "Irányítsa kameráját az oktató képernyőjén lévő QR kódra",
-      "info": "Olvassa be a QR kódot, amelyet az oktató a projektoron vagy a monitoron jelenít meg, a jelenlét rögzítéséhez. Irányítsa kameráját a kódra és várja meg a megerősítést."
+      "info": "Olvassa be az oktató képernyőjén lévő QR-kódot, és várja meg a jelenlét visszaigazolását."
     },
     "camera": {
       "inactive": "Kamera nem aktív",
+      "emptyDescription": "Indítsa el a kamerát, amikor készen áll. A beolvasás csak a jóváhagyás után kezdődik.",
+      "start": "Kamera indítása",
+      "stop": "Kamera leállítása",
       "noAccess": "Nem sikerült hozzáférni a kamerához",
       "starting": "Kamera indítása",
       "retry": "Újra próbálkozás",
       "stopping": "Leállítás",
-      "scanFailed": "A beolvasás nem sikerült. Kérjük, próbálja újra."
+      "scanFailed": "A beolvasás nem sikerült. Kérjük, próbálja újra.",
+      "steps": {
+        "camera": "Engedélyezze a kamera használatát",
+        "point": "Irányítsa az eszközt a QR-kódra",
+        "confirmation": "Várja meg a jelenlét visszaigazolását"
+      }
     }
   },
   "myQr": {
     "page": {
       "title": "Saját QR-kód",
       "subtitle": "Mutassa meg ezt a kódot az asszisztensnek a jelenlét rögzítéséhez",
-      "info": "Ez az Ön személyes QR-kódja. Az asszisztens az eszközével beolvassa a jelenlét rögzítéséhez - a kód automatikusan frissül, és mások nem használhatják fel.",
+      "info": "Mutassa meg személyes QR-kódját az asszisztensnek. Automatikusan frissül, és nem használható fel újra.",
       "loadError": "A QR-kód nem tölthető be. Ellenőrizze a kapcsolatot, és próbálja újra.",
       "refreshesIn": "Frissül {{seconds}} mp múlva",
       "refreshing": "Frissítés…",

@@ -158,7 +158,7 @@
       "title": "My Points",
       "subtitle": "{{count}} subjects · {{sheets}} sheets",
       "noSheets": "No score sheets",
-      "info": "Overview of your points across all subjects you're enrolled in. Each subject shows score sheets with columns created by the assistant.",
+      "info": "Review your points across enrolled subjects and every score sheet created by the assistant.",
       "empty": "Assistants haven't created score sheets for your subjects yet."
     },
     "card": {

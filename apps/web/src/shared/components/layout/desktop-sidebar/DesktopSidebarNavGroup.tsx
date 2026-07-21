@@ -23,25 +23,27 @@ export function DesktopSidebarNavGroup({
   const hasActive = group.items.some((item) => item.to === pathname);
 
   return (
-    <div>
+    <div className="mb-1">
       {collapsed ? (
         <Link
           to={group.items[0]?.to ?? "#"}
           title={group.label}
-          className={`mx-2 flex items-center justify-center rounded-md px-0 py-2.5 no-underline transition-[background,color] duration-100 ${
-            hasActive ? "bg-primary-300/12 text-primary-300" : groupLocked ? "text-txt-4 opacity-70 hover:bg-ink-300 hover:text-txt-2" : "text-txt-2 hover:bg-ink-300 hover:text-txt-1"
+          className={`mx-2.5 flex min-h-10 items-center justify-center rounded-xl border px-0 py-1.5 no-underline transition-[background-color,border-color,color,box-shadow] duration-150 ${
+            hasActive ? "border-primary-300/18 bg-primary-300/10 text-primary-300 shadow-sm" : groupLocked ? "border-transparent text-txt-4 opacity-70 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-2" : "border-transparent text-txt-2 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-1"
           }`}
         >
-          <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center">{group.icon}</span>
+          <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${hasActive ? "bg-primary-300/12" : ""}`}>{group.icon}</span>
         </Link>
       ) : (
         <button
+          type="button"
+          aria-expanded={isOpen}
           onClick={() => onToggle(group.key)}
-          className={`mx-2 flex w-[calc(100%-1rem)] cursor-pointer items-center gap-2.5 rounded-md border-none bg-transparent px-2.5 py-2 text-[13px] font-semibold transition-[background,color] duration-100 ${
-            hasActive ? "text-primary-300" : groupLocked ? "text-txt-4 opacity-70 hover:bg-ink-300 hover:text-txt-2" : "text-txt-2 hover:bg-ink-300 hover:text-txt-1"
+          className={`group mx-2.5 flex min-h-10 w-[calc(100%-1.25rem)] cursor-pointer items-center gap-2.5 rounded-xl border px-2 py-1.5 text-sm font-semibold transition-[background-color,border-color,color] duration-150 ${
+            hasActive ? "border-border/45 bg-ink-300/40 text-primary-300" : groupLocked ? "border-transparent bg-transparent text-txt-4 opacity-70 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-2" : "border-transparent bg-transparent text-txt-2 hover:border-border/45 hover:bg-ink-300/55 hover:text-txt-1"
           }`}
         >
-          <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center">{group.icon}</span>
+          <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${hasActive ? "bg-primary-300/10" : "text-txt-3 group-hover:bg-ink-100/60 group-hover:text-txt-1"}`}>{group.icon}</span>
           <span className="flex-1 text-left tracking-[0.01em]">{group.label}</span>
           {groupLocked && (
             <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center">
@@ -71,7 +73,7 @@ export function DesktopSidebarNavGroup({
           }`}
         >
           <div className="overflow-hidden">
-            <div className="pb-0.5">
+            <div className="mb-1 ml-6 mr-2.5 mt-1 border-l border-border/50 pl-2">
               {group.items.map((item) => {
                 const active = pathname === item.to;
                 const itemLocked = groupLocked || !!(item.requiredFeature && !hasFeature(item.requiredFeature));
@@ -79,17 +81,17 @@ export function DesktopSidebarNavGroup({
                   <Link
                     key={item.to}
                     to={item.to}
-                    className={`mx-2 flex items-center gap-2 rounded-md py-2 pl-8 pr-2.5 text-[13px] no-underline transition-[background,color] duration-100 ${
+                    className={`group mb-0.5 flex min-h-9 items-center gap-2 rounded-lg border py-1.5 pl-2 pr-2 text-[13px] no-underline transition-[background-color,border-color,color] duration-150 ${
                       active
-                        ? "bg-primary-300/12 font-semibold text-txt-1"
+                        ? "border-primary-300/16 bg-primary-300/10 font-semibold text-txt-1"
                         : itemLocked
-                          ? "font-medium text-txt-4 opacity-70 hover:bg-ink-300 hover:text-txt-2"
-                          : "font-medium text-txt-3 hover:bg-ink-300 hover:text-txt-1"
+                          ? "border-transparent font-medium text-txt-4 opacity-70 hover:bg-ink-300/55 hover:text-txt-2"
+                          : "border-transparent font-medium text-txt-3 hover:bg-ink-300/55 hover:text-txt-1"
                     }`}
                   >
                     <span
                       className={`inline-flex h-4 w-4 shrink-0 items-center justify-center ${
-                        active ? "text-primary-300" : itemLocked ? "text-txt-4" : "text-txt-4"
+                        active ? "text-primary-300" : itemLocked ? "text-txt-4" : "text-txt-4 group-hover:text-txt-2"
                       }`}
                     >
                       {item.icon}
@@ -102,7 +104,7 @@ export function DesktopSidebarNavGroup({
                         <Lock size={11} />
                       </span>
                     )}
-                    {active && !itemLocked && <span className="ml-auto h-1.25 w-1.25 shrink-0 rounded-full bg-primary-300" />}
+                    {active && !itemLocked && <span className="ml-auto h-3.5 w-1 shrink-0 rounded-full bg-primary-300" />}
                   </Link>
                 );
               })}

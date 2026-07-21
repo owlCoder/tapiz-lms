@@ -2,11 +2,13 @@
   "page": {
     "title": "Leckekönyv",
     "subtitle": "Összesített tanulmányi áttekintés",
-    "info": "Áttekintés a jelenlétről és az érdemjegy táblázatokról minden felvett tantárgyra vonatkozóan. PDF összefoglalót bármikor exportálhat.",
+    "info": "Tekintse át a jelenlétet és a ponttáblákat minden felvett tantárgynál. Az összesítés bármikor PDF-be exportálható.",
     "empty": "Még nincs felvett tantárgy."
   },
   "summary": {
     "subjectsCount": "Tantárgyak",
+    "sessionsCount": "Alkalmak",
+    "sheetsCount": "Ponttáblák",
     "overallAttendance": "Összesített jelenlét"
   },
   "subjectCard": {

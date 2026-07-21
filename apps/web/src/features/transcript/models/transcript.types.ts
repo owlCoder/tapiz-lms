@@ -16,6 +16,7 @@ export interface TranscriptSubjectRow {
 
 export interface TranscriptSummary {
   subjectsCount: number;
+  sheetsCount: number;
   overallAttendedAllTime: number;
   overallTotalSessionsAllTime: number;
 }

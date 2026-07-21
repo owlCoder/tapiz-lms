@@ -3,22 +3,30 @@
     "page": {
       "title": "Skenirajte QR kod",
       "subtitle": "Usmerite kameru prema QR kodu na ekranu asistenta",
-      "info": "Skenirajte QR kod koji asistent prikazuje na projekciji ili monitoru da biste evidentirali prisustvo na terminu. Usmerite kameru prema kodu i sačekajte potvrdu."
+      "info": "Skenirajte QR kod sa ekrana asistenta i sačekajte potvrdu prisustva."
     },
     "camera": {
       "inactive": "Kamera nije aktivna",
+      "emptyDescription": "Pokrenite kameru kada budete spremni. Skeniranje počinje tek nakon vaše potvrde.",
+      "start": "Pokreni kameru",
+      "stop": "Zaustavi kameru",
       "noAccess": "Nije moguće pristupiti kameri",
       "starting": "Pokretanje kamere",
       "retry": "Pokušajte ponovo",
       "stopping": "Zaustavljanje",
-      "scanFailed": "Skeniranje nije uspelo. Pokušajte ponovo."
+      "scanFailed": "Skeniranje nije uspelo. Pokušajte ponovo.",
+      "steps": {
+        "camera": "Dozvolite pristup kameri",
+        "point": "Usmerite uređaj prema QR kodu",
+        "confirmation": "Sačekajte potvrdu prisustva"
+      }
     }
   },
   "myQr": {
     "page": {
       "title": "Moj QR kod",
       "subtitle": "Pokažite ovaj kod asistentu da evidentira vaše prisustvo",
-      "info": "Ovo je vaš lični QR kod. Asistent ga skenira svojim uređajem da evidentira vaše prisustvo - kod se automatski osvežava i drugi ne mogu da ga iskoriste.",
+      "info": "Pokažite lični QR kod asistentu. Kod se automatski osvežava i ne može se ponovo koristiti.",
       "loadError": "Nije moguće učitati QR kod. Proverite konekciju i pokušajte ponovo.",
       "refreshesIn": "Osvežava se za {{seconds}}s",
       "refreshing": "Osvežavanje…",
