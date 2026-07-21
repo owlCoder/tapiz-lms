@@ -57,7 +57,7 @@ export function MessageList({
   return (
     <div className="flex flex-col gap-3">
       {hasSelection ? (
-        <div className="flex flex-wrap items-center gap-2 rounded-md border border-primary-300/40 bg-primary-300/10 px-3 py-2">
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-primary-300/30 bg-primary-300/10 px-3 py-2 shadow-sm">
           <label className="flex shrink-0 cursor-pointer items-center gap-2">
             <Checkbox checked={allSelected} onChange={onToggleSelectAll} size="md" />
             <span className="text-xs font-medium text-txt-1">{t("messages.selectedCount", { count: selectedUids.size })}</span>
@@ -77,7 +77,7 @@ export function MessageList({
         </div>
       ) : (
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-semibold text-txt-3">{t("messages.title")}</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-txt-4">{t("messages.title")}</h3>
           <Button
             type="button"
             size="sm"
@@ -93,21 +93,21 @@ export function MessageList({
 
       {isLoading || (isSyncing && messages.length === 0) ? (
         <div className="flex flex-col gap-2">
-          {[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-14 w-full" />)}
+          {[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-18 w-full rounded-xl" />)}
         </div>
       ) : messages.length === 0 ? (
         <EmptyState title={t("messages.emptyTitle")} description={t("messages.emptyDescription")} icon={<Icon.Mail size={24} />} />
       ) : (
-        <ul className={`flex flex-col gap-1 transition-opacity ${isSyncing ? "opacity-50" : ""}`}>
+        <ul className={`flex flex-col gap-2 transition-opacity ${isSyncing ? "opacity-50" : ""}`}>
           {messages.map((message) => {
             const unread = isUnread(message);
             const checked = selectedUids.has(message.uid);
             const snippet = shortSnippet(message.snippet);
             return (
-              <li key={message.uid} className={`group/row relative flex items-stretch gap-2 rounded-md border transition-colors ${
+              <li key={message.uid} className={`group/row relative flex items-stretch gap-2 rounded-xl border shadow-sm transition-[border-color,background-color,box-shadow] [contain-intrinsic-size:auto_78px] [content-visibility:auto] ${
                 selectedUid === message.uid
-                  ? "border-primary-300 bg-primary-300/10"
-                  : "border-border bg-ink-400 hover:border-border-hi"
+                  ? "border-primary-300/35 bg-primary-300/10 shadow-md"
+                  : "border-border/55 bg-ink-100/70 hover:border-primary-300/20 hover:bg-ink-300/55"
               }`}
               >
                 <div className="relative flex w-9 shrink-0 items-center justify-center">

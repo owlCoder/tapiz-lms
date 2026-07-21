@@ -8,7 +8,7 @@ import { LicenseIcon } from "./LicenseIcon";
 import { SecretRow } from "./SecretRow";
 
 function formatDate(value?: string | null) {
-  if (!value) return "—";
+  if (!value) return "-";
   const d = new Date(value);
   return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString();
 }
@@ -73,7 +73,7 @@ export function LicenseKeyPanel() {
         </div>
         <div className="grid min-w-0 gap-4 p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-3">
           <div className="relative overflow-hidden rounded-lg border border-border bg-ink-200 px-4 py-3">
-            {/* Mini decorative doodle bleeding off the bottom-right corner — low-alpha, clipped to the card, behind the content (Android dashboard-card parity). */}
+            {/* Mini decorative doodle bleeding off the bottom-right corner - low-alpha, clipped to the card, behind the content (Android dashboard-card parity). */}
             <LicenseIcon size={84} className="pointer-events-none absolute -bottom-4 -right-4 -rotate-12 text-primary-300 opacity-10" />
             <div className="relative">
               <div className=" text-[11px] font-semibold text-txt-4 mb-2">{t("fm.license.fields.plan")}</div>
@@ -137,7 +137,7 @@ export function LicenseKeyPanel() {
             <div className="pt-1 text-[11px] font-semibold text-txt-4">{t("fm.license.fields.graceUntil")}</div>
             <div className="flex items-center gap-2 text-[11px] font-semibold text-primary-300">
               <Clock size={13} className="shrink-0" />
-              <span>{snapshot?.graceUntil ? formatDate(snapshot.graceUntil) : "—"}</span>
+              <span>{snapshot?.graceUntil ? formatDate(snapshot.graceUntil) : "-"}</span>
             </div>
           </div>
 

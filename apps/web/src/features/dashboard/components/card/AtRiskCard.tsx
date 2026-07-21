@@ -36,7 +36,7 @@ export function AtRiskCard({
   }, [filterSubject]);
 
   return (
-    <div className="animate-fade-in-up flex h-full flex-col rounded-lg border border-border bg-ink-200 overflow-hidden" style={{ animationDelay: "160ms" }}>
+    <div className="flex h-full flex-col overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm animate-fade-in-up" style={{ animationDelay: "160ms" }}>
       <div className="flex items-center justify-between gap-3 border-b border-border px-4.5 py-3.5">
         <div className="flex items-center gap-[10px]">
           <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
@@ -90,7 +90,7 @@ export function AtRiskCard({
               {paginatedStudents.map((s, i) => (
                 <div
                   key={`${s.studentId}-${s.subjectName}`}
-                  className="animate-fade-in-up flex flex-col gap-2 rounded-md border border-border bg-ink-100 px-3.5 py-3"
+                  className="flex flex-col gap-2 rounded-lg border border-border/60 bg-ink-100 px-3.5 py-3 animate-fade-in-up"
                   style={{ animationDelay: `${i * 50}ms` }}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -134,4 +134,3 @@ export function AtRiskCard({
     </div>
   );
 }
-

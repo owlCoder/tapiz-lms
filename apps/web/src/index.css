@@ -37,21 +37,77 @@
   --container-7xl: 80rem;
 }
 
-.page-header:has(+ .app-info-banner) {
-  margin-bottom: 0;
-  border-bottom: none;
-  padding-bottom: 0;
+/* Standard page intro. Dashboard routes use their own role-specific hero components. */
+.page-header {
+  margin-bottom: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+  border-radius: 1rem;
+  background: var(--color-ink-200);
+  padding: 1.25rem;
+  box-shadow: var(--tapiz-shadow-sm);
 }
 
-:where(div:has(> .page-header):has(+ .app-info-banner)) > .page-header {
-  margin-bottom: 0;
-  border-bottom: none;
-  padding-bottom: 0;
+.page-header h2 {
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
+  line-height: 1.1;
+}
+
+.app-info-banner {
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
 }
 
 .page-header + .app-info-banner,
 :where(div:has(> .page-header)) + .app-info-banner {
-  margin-top: 0.5rem;
+  margin-top: -0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 64rem) {
+  :where(div:has(> .page-header + .app-info-banner)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(20rem, 0.75fr);
+    column-gap: 0;
+    row-gap: 1.25rem;
+  }
+
+  :where(div:has(> .page-header + .app-info-banner)) > .page-header {
+    grid-column: 1;
+    position: relative;
+    overflow: visible;
+    margin: 0 !important;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  :where(div:has(> .page-header + .app-info-banner)) > .page-header::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: -1;
+    width: 160%;
+    border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+    border-radius: 1rem;
+    background: var(--color-ink-200);
+    box-shadow: var(--tapiz-shadow-sm);
+  }
+
+  :where(div:has(> .page-header + .app-info-banner)) > .app-info-banner {
+    grid-column: 2;
+    align-self: center;
+    position: relative;
+    z-index: 2;
+    margin: 1.25rem 1.25rem 1.25rem 0 !important;
+    border-color: color-mix(in srgb, var(--color-primary-300) 18%, transparent);
+    border-radius: 0.75rem;
+    padding: 1rem 1.125rem;
+    box-shadow: none;
+  }
+
+  :where(div:has(> .page-header + .app-info-banner)) > :not(.page-header):not(.app-info-banner) {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Tapiz UI framework polish overrides
@@ -78,6 +134,22 @@
 html.dark {
   --chart-grid-color: rgba(148, 163, 184, 0.12);
   --chart-axis-color: rgba(148, 163, 184, 0.62);
+}
+
+/* Shared surfaces keep the same softer visual language across every role. */
+.card,
+.form-panel {
+  border-radius: 1rem !important;
+  border-color: color-mix(in srgb, var(--color-border) 60%, transparent) !important;
+  background-color: var(--color-ink-200) !important;
+  box-shadow: var(--tapiz-shadow-sm);
+}
+
+.stat-card {
+  border-radius: 0.875rem !important;
+  border-color: color-mix(in srgb, var(--color-border) 55%, transparent) !important;
+  background-color: color-mix(in srgb, var(--color-ink-200) 82%, var(--color-ink-300)) !important;
+  box-shadow: var(--tapiz-shadow-sm);
 }
 
 

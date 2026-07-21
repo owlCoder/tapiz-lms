@@ -2,14 +2,14 @@ export type LogoMarkVariant = "lms" | "boards" | "playground" | "whiteboard" | "
 
 /**
  * Local replacement for `@tapizlabs/ui`'s `LogoMark` (being phased out of the
- * design system — each product now owns its brand glyph instead of a shared
+ * design system - each product now owns its brand glyph instead of a shared
  * component). `LogoMark` itself is still present and published in
  * `@tapizlabs/ui@2.2.1` (not yet deleted from `tapiz-design-system`) because
  * `tapiz-specsgen` and `tapiz-whiteboard` are still pinned to the pre-2.0
- * `^0.2.30` range and depend on it directly — it can only be removed from the
+ * `^0.2.30` range and depend on it directly - it can only be removed from the
  * design system once those two repos also migrate off it. LMS, Boards,
  * Cloud-status, and Sentinel have all migrated to this local-glyph pattern.
- * Paths are 1:1 copies of `newicons/mark/*.svg` (repo root `newicons/`) — do
+ * Paths are 1:1 copies of `newicons/mark/*.svg` (repo root `newicons/`) - do
  * not redraw/re-derive the geometry, only the background is adapted per
  * `tone`. LMS's accent is pinned to Ocean blue (`#5b74e8`, swapped with
  * Boards' `#7759c2`) per the ecosystem-versioning decision to make Ocean the
@@ -17,7 +17,7 @@ export type LogoMarkVariant = "lms" | "boards" | "playground" | "whiteboard" | "
  *
  * Rendering is 3 overlaid strokes (ink bar, then a halo stroke in the
  * surrounding background color, then the color thread) instead of an SVG
- * `<mask>` — the halo stroke visually punches the crossing gap. Simpler and
+ * `<mask>` - the halo stroke visually punches the crossing gap. Simpler and
  * avoids `<mask>` id-collision/hydration edge cases across repeated icons.
  */
 const GLYPHS: Record<LogoMarkVariant, { barPath: string; accentPath: string; accent: string }> = {
@@ -65,7 +65,7 @@ const GLYPHS: Record<LogoMarkVariant, { barPath: string; accentPath: string; acc
     // Padlock shackle (ink bar) sitting on top of the padlock body (accent).
     barPath: "M15 22 V16 a9 9 0 1 1 18 0 V22",
     accentPath: "M11 22 H37 V40 H11 Z",
-    // Crimson skin's light-mode accent (`--tapiz-skin-crimson-accent` in theme.css) —
+    // Crimson skin's light-mode accent (`--tapiz-skin-crimson-accent` in theme.css) -
     // Vault's default brand accent is the "crimson" TAPIZ_SKIN, unused by any other product.
     accent: "#b83b3b",
   },
@@ -86,15 +86,15 @@ export function EcosystemLogoMark({
   size?: number;
   /**
    * "solid" = newicons/icon/*.svg (tile + ink bar + accent stroke).
-   * "glyph" = newicons/mark/*.svg (ink bar + accent stroke, no tile) — halo
+   * "glyph" = newicons/mark/*.svg (ink bar + accent stroke, no tile) - halo
    *   must match whatever surface it's drawn on, see `haloVar`.
    * "mono" = newicons/mono/*.svg (single glyph colour via `currentColor` so
-   *   it inverts with the theme — white on dark, ink-black on light).
+   *   it inverts with the theme - white on dark, ink-black on light).
    */
   tone?: "solid" | "glyph" | "mono";
   /**
    * CSS variable name (with leading `--`) providing the halo color for
-   * "glyph" tone — must resolve to whatever surface the mark is drawn on, or
+   * "glyph" tone - must resolve to whatever surface the mark is drawn on, or
    * the crossing-gap effect shows as a solid unmasked bar. Defaults to the
    * app's main surface token; pass e.g. `--lp-bg` on the landing page, which
    * uses its own scoped background variable instead.

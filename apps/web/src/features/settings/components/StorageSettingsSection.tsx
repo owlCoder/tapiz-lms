@@ -1,5 +1,5 @@
 // Institution-plan-only: lets a faculty/university admin opt into Bring Your Own
-// Storage (BYOS) — new file uploads go to their own S3-compatible bucket instead
+// Storage (BYOS) - new file uploads go to their own S3-compatible bucket instead
 // of Tapiz's shared storage. Silent PlanGate: irrelevant for starter/pro admins,
 // so no upgrade prompt clutters their settings.
 import { useState } from "react";

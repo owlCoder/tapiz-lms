@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "../../shared/hooks/useToast";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { SectionHeader } from "../../features/dashboard";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";

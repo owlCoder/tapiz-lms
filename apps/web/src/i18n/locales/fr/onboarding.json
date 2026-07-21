@@ -28,7 +28,7 @@
   },
   "subject": {
     "alreadyExists": "La matière existe déjà",
-    "alreadyExistsDesc": "{{name}} — vous pouvez continuer avec elle ou en créer une nouvelle.",
+    "alreadyExistsDesc": "{{name}} - vous pouvez continuer avec elle ou en créer une nouvelle.",
     "nameLabel": "Nom de la matière",
     "namePlaceholder": "ex. Systèmes de bases de données",
     "codeLabel": "Code",
@@ -84,7 +84,7 @@
   },
   "adminGuide": {
     "badge": "Tapiz LMS · super admin",
-    "title": "Guide — Panneau d'administration",
+    "title": "Guide - Panneau d'administration",
     "intro": "En tant que super administrateur, vous avez un accès complet à tous les modules du système. Voici un bref aperçu des sections principales.",
     "note": "Remarque",
     "noteText": "La suppression d'une université ou d'une faculté peut affecter les données des enseignants et des étudiants liés à ces institutions. Vérifiez toujours avant de supprimer.",
@@ -114,7 +114,7 @@
   },
   "fmGuide": {
     "badge": "Tapiz LMS · gestionnaire de faculté",
-    "title": "Guide — Panneau du gestionnaire de faculté",
+    "title": "Guide - Panneau du gestionnaire de faculté",
     "intro": "En tant que gestionnaire de faculté, vous gérez le personnel et les étudiants de votre faculté. Voici un aperçu des fonctions principales.",
     "note": "Remarque",
     "noteText": "Les actions que vous effectuez s'appliquent exclusivement aux enseignants et aux étudiants de votre faculté. Pour les modifications au niveau institutionnel, contactez le super administrateur.",
@@ -130,7 +130,7 @@
       },
       "departments": {
         "title": "Départements et chaires",
-        "desc": "Organisez la structure de la faculté — créez des départements et des chaires auxquels les enseignants sont affectés."
+        "desc": "Organisez la structure de la faculté - créez des départements et des chaires auxquels les enseignants sont affectés."
       },
       "security": {
         "title": "Sécurité du compte",

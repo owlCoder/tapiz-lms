@@ -8,7 +8,7 @@ import { NEWS_LOCALE_MAP, extractFirstImage } from "../../features/news/utils";
 import { useNamespace } from "../../i18n/useNamespace";
 import { FileText, Search as SearchIcon } from "@tapizlabs/ui";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { matchesQuery } from "../../utils/search";
 
 export default function NewsPage() {

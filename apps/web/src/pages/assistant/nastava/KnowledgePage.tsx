@@ -1,12 +1,10 @@
 import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { InfoBanner } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { SkeletonPageHeader } from "@tapizlabs/ui";
-import { Skeleton } from "@tapizlabs/ui";
 import { SectionHeader } from "../../../features/dashboard";
 import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
@@ -63,30 +61,21 @@ export default function KnowledgePage() {
         {isLoading ? (
           <SkeletonPageHeader />
         ) : (
-          <div className="flex flex-col gap-3">
-            <PageHeader
-              title={t("page.title")}
-              subtitle={t("page.subtitle")}
-              icon={<Icon.CheckSquare size={20} />}
-            />
-            <InfoBanner text={t("page.info")} />
-          </div>
+          <PageHeader
+            title={t("page.title")}
+            subtitle={t("page.subtitle")}
+            icon={<Icon.CheckSquare size={20} />}
+            aside={subjects.length > 0 ? <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} /> : null}
+          />
         )}
 
-        {/* Subject tabs */}
-        {isLoading ? (
-          <div className="flex gap-2">
-            {[1, 2, 3].map(i => <Skeleton key={i} className="h-14 w-40" />)}
-          </div>
-        ) : subjects.length === 0 ? (
+        {!isLoading && subjects.length === 0 ? (
           <div className="rounded-lg border border-dashed border-border-hi py-12 text-center">
             <Icon.Book size={28} className="mx-auto mb-2 text-txt-4" />
             <p className="text-sm text-txt-3">{t("page.noSubjects")}</p>
           </div>
-        ) : (
+        ) : !isLoading ? (
           <>
-            <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} />
-
             {isLoading && <SkeletonKnowledgeList />}
 
             {resolvedId && resolvedSubject && (
@@ -114,10 +103,9 @@ export default function KnowledgePage() {
             )}
 
           </>
-        )}
+        ) : null}
       </div>
       </PlanGate>
   );
 }
-
 

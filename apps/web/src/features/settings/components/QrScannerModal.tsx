@@ -5,7 +5,7 @@ import { authService } from "@tapizlabs/sdk/auth";
 import { X } from "@tapizlabs/ui";
 
 // jsQR je lightweight lib za dekodovanje QR iz canvas-a
-// Ako nije instaliran, fallback na manual URL unos nije potreban — koristimo dinamicki import
+// Ako nije instaliran, fallback na manual URL unos nije potreban - koristimo dinamicki import
 let jsQR: ((data: Uint8ClampedArray, width: number, height: number) => { data: string } | null) | null = null;
 import("jsqr").then((m) => { jsQR = m.default; }).catch(() => {});
 
@@ -63,7 +63,7 @@ export function QrScannerModal({ onClose }: Props) {
     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
     const code = jsQR(imageData.data, imageData.width, imageData.height);
     if (!code) return;
-    // Proveravamo da li URL sadrži /qr-confirm?token= — zaštita od skeniranja random QR-ova
+    // Proveravamo da li URL sadrži /qr-confirm?token= - zaštita od skeniranja random QR-ova
     const url = code.data;
     const match = url.match(/[?&]token=([a-f0-9-]{36})/);
     if (!match) return;

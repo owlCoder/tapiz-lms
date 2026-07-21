@@ -21,7 +21,7 @@ export function UniversityRow({ u, onEdit, onLicense, onDelete }: Props) {
 
   const licenseCell = u.licenseActive
     ? <StatusBadge variant="active" label={t("shared.status.licenseActive")} />
-    : <span className="text-txt-4 text-xs">—</span>;
+    : <span className="text-txt-4 text-xs">-</span>;
 
   const actions = (
     <div className="flex gap-1.5 flex-wrap">
@@ -35,7 +35,7 @@ export function UniversityRow({ u, onEdit, onLicense, onDelete }: Props) {
       <tr className="hidden md:table-row border-t border-border transition-colors hover:bg-ink-300/50">
         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{u.name}</td>
         <td className="px-4 py-3 text-txt-3 text-[12px]">{u.shortName}</td>
-        <td className="px-4 py-3 text-txt-3 text-[12px]">{u.city ?? "—"}</td>
+        <td className="px-4 py-3 text-txt-3 text-[12px]">{u.city ?? "-"}</td>
         <td className="px-4 py-3"><PlanBadge plan={u.plan} /></td>
         <td className="px-4 py-3">{licenseCell}</td>
         <td className="px-4 py-3">{actions}</td>

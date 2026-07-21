@@ -40,7 +40,7 @@
     },
     "distribution": {
       "title": "Hallgatói jelenlét megoszlása",
-      "subtitle": "Hallgatók száma jelenlétarány szerint — norma ≤{{threshold}} hiányzás",
+      "subtitle": "Hallgatók száma jelenlétarány szerint - norma ≤{{threshold}} hiányzás",
       "dataset": "Hallgatók",
       "tooltip": "{{count}} hallgató",
       "noData": "Nincs elérhető megoszlási adat"
@@ -140,7 +140,7 @@
   "reportsPage": {
     "title": "Időszakos jelentések",
     "subtitle": "Heti és havi jelenléti áttekintés és veszélyeztetett hallgatók az összes tárgynál",
-    "info": "Heti vagy havi jelentések generálása az összes tárgyhoz — automatikusan kiemeli azokat a tárgyakat, amelyeknél hallgatók közel vannak a hiányzási küszöbhöz vagy meghaladták azt."
+    "info": "Heti vagy havi jelentések generálása az összes tárgyhoz - automatikusan kiemeli azokat a tárgyakat, amelyeknél hallgatók közel vannak a hiányzási küszöbhöz vagy meghaladták azt."
   },
   "compare": {
     "subjectA": "A tárgy",
@@ -161,9 +161,9 @@
     "less": "Kevesebb",
     "equal": "egyenlő",
     "vs": "VS",
-    "selectSubject": "— Válasszon tárgyat —",
-    "selectSession": "— Válasszon foglalkozást —",
-    "sessionOption": "#{{number}} — {{type}}"
+    "selectSubject": "- Válasszon tárgyat -",
+    "selectSession": "- Válasszon foglalkozást -",
+    "sessionOption": "#{{number}} - {{type}}"
   },
   "subjectAttendance": {
     "noData": "A hallgató nincs beiratkozva vagy nincs adat",
@@ -182,7 +182,7 @@
     "refresh": "Jelentés frissítése",
     "loading": "Betöltés...",
     "hint": "Kattintson a 'Jelentés generálása' gombra az elemzés megtekintéséhez",
-    "hintSub": "Heti — utolsó 7 nap · Havi — utolsó 30 nap",
+    "hintSub": "Heti - utolsó 7 nap · Havi - utolsó 30 nap",
     "weekly": "Heti",
     "monthly": "Havi",
     "sessionType": "Foglalkozás típusa:",
@@ -214,14 +214,14 @@
     "kpiExceeded": "Küszöböt túllépte",
     "kpiTotal": "Összes beiratkozott",
     "atRiskTitle": "Hallgatók a küszöb határán vagy azon túl",
-    "scopedNote": "— szűkítve erre: \"{{type}}\"",
+    "scopedNote": "- szűkítve erre: \"{{type}}\"",
     "colStudent": "Hallgató",
     "colAttendance": "Jelenlét",
     "colStatus": "Státusz",
     "exceeded": "Túllépte",
     "remaining": "Még {{count}} megengedett",
     "allOkType": "Senki nincs a küszöb határán a \"{{type}}\" típushoz.",
-    "allOkAll": "Minden hallgató rendben — senki nincs a küszöb határán.",
+    "allOkAll": "Minden hallgató rendben - senki nincs a küszöb határán.",
     "trendDataset": "Válasz (%)",
     "sessionCountAll": "{{total}} foglalkozás",
     "sessionCountFiltered": "{{filtered}} / {{total}} foglalkozás",

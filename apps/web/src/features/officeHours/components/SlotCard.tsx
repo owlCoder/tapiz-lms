@@ -66,7 +66,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
     <>
       <div className={LIST_ROW_CLASSNAME}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
+        <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/12 bg-primary-300/6">
           <span className="text-xs font-semibold text-primary-300">
             K{String(index).padStart(2, "0")}
           </span>
@@ -76,7 +76,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
             <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
               <div className="min-w-0">
                 <p className="text-base font-semibold text-txt-1 group-hover:text-primary-300">
-                  {formatTime(slot.startsAt)} — {endTime}
+                  {formatTime(slot.startsAt)} - {endTime}
                 </p>
 
                 {(slot.location || slot.notes) && (
@@ -99,7 +99,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
 
               <div className="flex shrink-0 items-center gap-2 self-start">
                 {role === "assistant" && (
-                  <span className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[12px] ${
+                  <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[12px] ${
                     isFull
                       ? "border-warn/50 bg-warn/10 text-warn"
                       : "border-primary-300/16 bg-primary-300/8 text-primary-300"

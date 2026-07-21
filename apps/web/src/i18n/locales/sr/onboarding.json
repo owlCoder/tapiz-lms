@@ -28,7 +28,7 @@
   },
   "subject": {
     "alreadyExists": "Predmet već postoji",
-    "alreadyExistsDesc": "{{name}} — možete nastaviti sa njim ili kreirati novi.",
+    "alreadyExistsDesc": "{{name}} - možete nastaviti sa njim ili kreirati novi.",
     "nameLabel": "Naziv predmeta",
     "namePlaceholder": "npr. Baze podataka",
     "codeLabel": "Šifra",
@@ -84,7 +84,7 @@
   },
   "adminGuide": {
     "badge": "Tapiz LMS · super admin",
-    "title": "eUputstvo — Administratorski panel",
+    "title": "eUputstvo - Administratorski panel",
     "intro": "Kao super administrator imate pun pristup svim modulima sistema. Ispod je kratak pregled ključnih sekcija.",
     "note": "Napomena",
     "noteText": "Brisanje univerziteta ili fakulteta može uticati na podatke asistenata i studenata koji su vezani za te institucije. Uvek proverite pre brisanja.",
@@ -114,7 +114,7 @@
   },
   "fmGuide": {
     "badge": "Tapiz LMS · faculty manager",
-    "title": "eUputstvo — Panel menadžera fakulteta",
+    "title": "eUputstvo - Panel menadžera fakulteta",
     "intro": "Kao menadžer fakulteta upravljate osobljem i studentima unutar vašeg fakulteta. Ispod je pregled ključnih funkcija.",
     "note": "Napomena",
     "noteText": "Akcije koje vršite primenjuju se isključivo na asistente i studente vašeg fakulteta. Za promene na nivou institucije obratite se super administratoru.",
@@ -130,7 +130,7 @@
       },
       "departments": {
         "title": "Departmani i katedre",
-        "desc": "Organizujte strukturu fakulteta — kreirajte departmane i katedre kojima se dodeljuju asistenti."
+        "desc": "Organizujte strukturu fakulteta - kreirajte departmane i katedre kojima se dodeljuju asistenti."
       },
       "security": {
         "title": "Bezbednost naloga",

@@ -18,7 +18,7 @@
     "page": {
       "title": "Moj QR kod",
       "subtitle": "Pokažite ovaj kod asistentu da evidentira vaše prisustvo",
-      "info": "Ovo je vaš lični QR kod. Asistent ga skenira svojim uređajem da evidentira vaše prisustvo — kod se automatski osvežava i drugi ne mogu da ga iskoriste.",
+      "info": "Ovo je vaš lični QR kod. Asistent ga skenira svojim uređajem da evidentira vaše prisustvo - kod se automatski osvežava i drugi ne mogu da ga iskoriste.",
       "loadError": "Nije moguće učitati QR kod. Proverite konekciju i pokušajte ponovo.",
       "refreshesIn": "Osvežava se za {{seconds}}s",
       "refreshing": "Osvežavanje…",
@@ -51,7 +51,7 @@
     "comparisonPage": {
       "title": "Poređenje termina",
       "subtitle": "Uporedite prisustvo studenata između dva termina",
-      "info": "Presek prisustva između dva odabrana termina — koji studenti su bili na oba, samo na jednom ili ni na jednom. Korisno za otkrivanje neravnomernog pohađanja nastave.",
+      "info": "Presek prisustva između dva odabrana termina - koji studenti su bili na oba, samo na jednom ili ni na jednom. Korisno za otkrivanje neravnomernog pohađanja nastave.",
       "selectorTitle": "Odaberite predmet i termine",
       "selectorSubtitle": "Studenti će biti grupisani prema prisustvu u odabranim terminima",
       "subjectLabel": "Predmet",
@@ -128,7 +128,7 @@
     "path": "/changelog",
     "label": "// istorija izmena",
     "title": "Istorija izmena",
-    "subtitle": "Sve promene, poboljšanja i ispravke — hronološkim redom.",
+    "subtitle": "Sve promene, poboljšanja i ispravke - hronološkim redom.",
     "badges": {
       "new": "Novo",
       "improved": "Poboljšano",
@@ -165,7 +165,7 @@
       "start": "Igrajte dok čekate",
       "retry": "Pokušaj ponovo",
       "over": "Rezultat: {{score}}",
-      "hint": "Pomerajte se i izbegavajte komete — hvatajte ljubičaste zvezde za +5"
+      "hint": "Pomerajte se i izbegavajte komete - hvatajte ljubičaste zvezde za +5"
     }
   },
   "todos": {

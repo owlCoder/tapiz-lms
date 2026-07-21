@@ -32,7 +32,7 @@ export function ActivityTimelinePanel({ mode = "my" }: ActivityTimelinePanelProp
   };
 
   return (
-    <div className="rounded-lg bg-ink-200 border border-border p-4">
+    <div className="rounded-xl border border-border/70 bg-ink-200 p-4 shadow-sm">
       <div className="mb-3 flex items-center gap-2">
         <span className="text-sm font-medium text-txt-1">{t("activity.title")}</span>
         <div className="ml-auto flex gap-1">
@@ -41,7 +41,7 @@ export function ActivityTimelinePanel({ mode = "my" }: ActivityTimelinePanelProp
               key={d}
               type="button"
               onClick={() => handleRangeChange(d)}
-              className={`px-2 py-1 text-xs transition-colors ${
+              className={`rounded-md px-2 py-1 text-xs transition-colors ${
                 days === d
                   ? "bg-primary-300 text-ink-000"
                   : "bg-ink-300 text-txt-2 hover:bg-ink-400"

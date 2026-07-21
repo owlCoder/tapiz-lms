@@ -24,7 +24,7 @@ const readBest = () => {
  * Self-contained game loop for the offline "Comet Dodge" mini-game: a ship at
  * the bottom dodges falling meteors while grabbing purple stars for bonus
  * points; score is seconds survived plus pickups. Runs entirely client-side on
- * a canvas — no network. Best score persists in localStorage; the run pauses
+ * a canvas - no network. Best score persists in localStorage; the run pauses
  * when the window loses focus so you don't die while alt-tabbed.
  */
 export function useCometDodge(canvasRef: React.RefObject<HTMLCanvasElement | null>) {
@@ -130,7 +130,7 @@ export function useCometDodge(canvasRef: React.RefObject<HTMLCanvasElement | nul
         setScore(Math.floor(state.elapsed) + state.bonus);
         if (state.flash > 0) state.flash = Math.max(0, state.flash - dt * 2.5);
 
-        // ship movement (keyboard) — pointer sets position directly above
+        // ship movement (keyboard) - pointer sets position directly above
         const dir = (state.keys.right ? 1 : 0) - (state.keys.left ? 1 : 0);
         if (dir !== 0 && width > 0) state.ship.x = Math.min(1, Math.max(0, state.ship.x + (dir * SHIP_SPEED * dt) / width));
 
@@ -262,7 +262,7 @@ export function useCometDodge(canvasRef: React.RefObject<HTMLCanvasElement | nul
         ctx.arc(m.x, m.y, m.r * 1.9, 0, Math.PI * 2);
         ctx.fill();
 
-        // rocky core — lit from top-left, darker lower-right for volume
+        // rocky core - lit from top-left, darker lower-right for volume
         ctx.save();
         ctx.translate(m.x, m.y);
         ctx.rotate(m.rot);
@@ -315,7 +315,7 @@ export function useCometDodge(canvasRef: React.RefObject<HTMLCanvasElement | nul
       ctx.closePath();
       ctx.fill();
 
-      // hull — arrow craft with a lighter cockpit face
+      // hull - arrow craft with a lighter cockpit face
       const hull = ctx.createLinearGradient(0, -SHIP_R, 0, SHIP_R);
       hull.addColorStop(0, "#c9b3ff");
       hull.addColorStop(1, "#7f5fe0");

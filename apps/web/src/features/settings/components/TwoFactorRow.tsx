@@ -117,7 +117,7 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
     );
   }
 
-  // Row onClick owns the toggle action — Switch is display-only here.
+  // Row onClick owns the toggle action - Switch is display-only here.
   const toggleEl = <Switch checked={!!enabled} className="pointer-events-none" />;
 
   const desc = (

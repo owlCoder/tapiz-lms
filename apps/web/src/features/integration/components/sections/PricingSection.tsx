@@ -51,7 +51,7 @@ export function PricingSection() {
       <ol className="lp-integration-steps">
         {procurementSteps.map((step) => (
           <li key={step.title}>
-            <strong>{step.title}</strong> — {step.body}
+            <strong>{step.title}</strong> - {step.body}
           </li>
         ))}
       </ol>

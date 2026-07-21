@@ -61,7 +61,7 @@ export default function QrLoginPanel() {
           setStatus("expired");
         }
       } catch {
-        // ignoriši mrežne greške — nastavljamo polling
+        // ignoriši mrežne greške - nastavljamo polling
       }
     }, POLL_INTERVAL);
   };
@@ -74,7 +74,7 @@ export default function QrLoginPanel() {
       const res = await authService.qrGenerate();
       const { token, expiresIn } = res.data;
       tokenRef.current = token;
-      // URL koji mobilni otvara — sadrži samo token, ne ceo JWT
+      // URL koji mobilni otvara - sadrži samo token, ne ceo JWT
       const confirmUrl = `${window.location.origin}/qr-confirm?token=${token}`;
       setQrDataUrl(buildQrDataUrl(confirmUrl));
       setStatus("ready");

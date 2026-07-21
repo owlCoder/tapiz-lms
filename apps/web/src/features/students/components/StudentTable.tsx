@@ -85,7 +85,7 @@ export const StudentTable = memo(function StudentTable({
               G{s.grupa}
             </span>
           ) : (
-            <span className="text-txt-4">—</span>
+            <span className="text-txt-4">-</span>
           ),
       },
     ],

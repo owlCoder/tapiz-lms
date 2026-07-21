@@ -44,7 +44,7 @@ export function FMChairsTable({
       header: shortNameColumnLabel,
       cell: (chair) => (
         <span className="text-[11px] font-semibold text-txt-4">
-          {chair.shortName ?? "—"}
+          {chair.shortName ?? "-"}
         </span>
       ),
     },

@@ -3,7 +3,7 @@ import type { PracticalActivityDetailDto } from "../../../models/PracticalActivi
 import type { ActivityFormState } from "./types";
 
 export function formatDate(value: string | null) {
-  if (!value) return "—";
+  if (!value) return "-";
   return new Date(value).toLocaleString(dateLocale(), {
     day: "2-digit",
     month: "2-digit",

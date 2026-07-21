@@ -103,7 +103,7 @@ describe("DataTable", () => {
     renderTable({
       rowActions: (p) => <button type="button">action-{p.id}</button>,
     });
-    // Extra <th> has no label — there should be 3 column headers (Name, Age, empty)
+    // Extra <th> has no label - there should be 3 column headers (Name, Age, empty)
     const headers = screen.getAllByRole("columnheader");
     expect(headers).toHaveLength(3);
     // Action button rendered for each row
@@ -121,7 +121,7 @@ describe("DataTable", () => {
     const nameHeaderButton = screen.getByRole("button", { name: /Name/ });
     fireEvent.click(nameHeaderButton);
     expect(onSort).toHaveBeenCalledWith("name");
-    // Data order must be unchanged (Charlie, Alice, Bob — the original order)
+    // Data order must be unchanged (Charlie, Alice, Bob - the original order)
     expect(bodyRowNames()).toEqual(["Charlie", "Alice", "Bob"]);
   });
 

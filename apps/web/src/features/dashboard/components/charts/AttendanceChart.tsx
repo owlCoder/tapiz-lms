@@ -35,7 +35,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
 
   return (
     <div
-      className="rounded-lg bg-ink-200 border border-border flex flex-col animate-fade-in-up"
+      className="flex flex-col rounded-xl border border-border/70 bg-ink-200 shadow-sm animate-fade-in-up"
       style={{ animationDelay: "80ms" }}
     >
       {/* Header */}
@@ -130,5 +130,4 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
     </div>
   );
 }
-
 

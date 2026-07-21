@@ -22,7 +22,7 @@ interface Props {
 export function FMStudentTableRow({ s, onToggleActive }: Props) {
   const { t } = useTranslation("admin");
   const active = s.isActive !== false;
-  const smerLabel = s.smer ? `${s.smer}${s.indexNumber ? ` · ${s.indexNumber}` : ""}${s.enrollmentYear ? `/${s.enrollmentYear}` : ""}` : "—";
+  const smerLabel = s.smer ? `${s.smer}${s.indexNumber ? ` · ${s.indexNumber}` : ""}${s.enrollmentYear ? `/${s.enrollmentYear}` : ""}` : "-";
   const toggleBtn = (
     <Button
       variant={active ? "outline-danger" : "outline-success"} size="xs"

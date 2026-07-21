@@ -18,7 +18,7 @@ export function DashboardKpiCard({ label, value, sub, spark, color, trend }: Das
       : {};
 
   return (
-    <div className="rounded-lg bg-ink-200 border border-border p-5 flex flex-col gap-0 animate-fade-in-up">
+    <div className="flex flex-col gap-0 rounded-xl border border-border/70 bg-ink-200 p-5 shadow-sm animate-fade-in-up">
       <div className="flex justify-between items-start gap-2">
         <div className="text-[11px] text-txt-3 font-medium">{label}</div>
         {trend && (

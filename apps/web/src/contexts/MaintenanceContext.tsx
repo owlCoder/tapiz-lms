@@ -1,4 +1,4 @@
-// Server-side maintenance mode — state is stored in Valkey (via REST API),
+// Server-side maintenance mode - state is stored in Valkey (via REST API),
 // polled every 10 s so all clients reflect the real server state.
 import { useState, useEffect, useCallback, ReactNode } from "react";
 import { Ctx } from "../features/dashboard/hooks/useMaintenance";
@@ -24,7 +24,7 @@ export function MaintenanceProvider({ children }: { children: ReactNode }) {
       const res = await systemService.getMaintenanceStatus();
       setState(res.data);
     } catch {
-      // Network/server error — leave last known state, don't crash
+      // Network/server error - leave last known state, don't crash
     }
   }, []);
 

@@ -28,7 +28,7 @@ export function DownloadArchiveButton({ subjectId }: DownloadArchiveButtonProps)
       a.remove();
       URL.revokeObjectURL(url);
     } catch (err) {
-      // Error body arrives as a Blob (responseType: "blob"), so no structured code — 404 means "no attachments".
+      // Error body arrives as a Blob (responseType: "blob"), so no structured code - 404 means "no attachments".
       const status = (err as { response?: { status?: number } }).response?.status;
       showToast(status === 404 ? t("materials.archiveEmpty") : t("materials.archiveError"), false);
     } finally {

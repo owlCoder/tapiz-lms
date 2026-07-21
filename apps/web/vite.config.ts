@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { visualizer } from "rollup-plugin-visualizer";
+import { fileURLToPath, URL } from "node:url";
 
 // Versioning scheme: fixed major "1" + build date as DDMMYY (e.g. 1.100726).
 const now = new Date();
@@ -9,6 +10,9 @@ const version = `1.${String(now.getDate()).padStart(2, "0")}${String(now.getMont
 // `npm run build:analyze` builds with mode "analyze" and emits dist/stats.html.
 export default defineConfig(({ mode }) => ({
   resolve: {
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
     dedupe: ["react", "react-dom", "@tiptap/core", "@tiptap/pm"],
   },
   server: {

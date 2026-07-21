@@ -6,7 +6,8 @@ import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { attendanceService, useSessions } from "../../../features/attendance";
 import { useMySubjects } from "../../../features/subjects";
-import { PageHeader, InfoBanner, Button, Skeleton, Check, X, Scan } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { InfoBanner, Button, Skeleton, Check, X, Scan } from "@tapizlabs/ui";
 import { qk } from "../../../shared/queryKeys";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { readQRFrame } from "../../../utils/readQRFrame";
@@ -98,7 +99,7 @@ export default function ScanStudentsPage() {
       await video.play();
 
       const tick = async () => {
-        // The stream is gone once the user stops scanning — end the loop quietly.
+        // The stream is gone once the user stops scanning - end the loop quietly.
         if (!streamRef.current) return;
         const result = await readQRFrame(video, canvasRef.current!);
         if (result) {
@@ -122,7 +123,7 @@ export default function ScanStudentsPage() {
 
   useEffect(() => () => stopCamera(), []);
 
-  // Switching subject/session mid-scan would record against the wrong session — stop first.
+  // Switching subject/session mid-scan would record against the wrong session - stop first.
   const handleSubjectChange = (next: number | null) => {
     stopCamera();
     setSubjectId(next);

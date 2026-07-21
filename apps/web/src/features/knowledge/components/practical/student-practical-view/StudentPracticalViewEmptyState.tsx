@@ -1,8 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { EmptyState } from "@tapizlabs/ui";
+import { EmptyState, FileUpload } from "@tapizlabs/ui";
 
 export function StudentPracticalViewEmptyState() {
   const { t } = useTranslation("knowledge");
-  return <EmptyState message={t("practical.studentEmpty")} />;
+  return <EmptyState icon={<FileUpload size={22} />} message={t("practical.studentEmpty")} />;
 }
-

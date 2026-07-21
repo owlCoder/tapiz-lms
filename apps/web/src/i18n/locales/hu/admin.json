@@ -1,7 +1,7 @@
 {
   "institutions": {
     "title": "Intézmények",
-    "subtitle": "Egyetemek, karok, tanszékek és szakok — egy helyen.",
+    "subtitle": "Egyetemek, karok, tanszékek és szakok - egy helyen.",
     "info": "Bontson ki egy egyetemet a karok, tanszékek és szakok kezeléséhez.",
     "section": "Egyetemek"
   },
@@ -69,10 +69,10 @@
       "facultyShort": "Pl. FTN"
     },
     "options": {
-      "noLink": "— Nincs link —",
-      "noFaculty": "— Nincs kar —",
-      "selectUniversity": "— Válasszon egyetemet —",
-      "selectFaculty": "— Válasszon kart —"
+      "noLink": "- Nincs link -",
+      "noFaculty": "- Nincs kar -",
+      "selectUniversity": "- Válasszon egyetemet -",
+      "selectFaculty": "- Válasszon kart -"
     },
     "actions": {
       "edit": "Szerkesztés",
@@ -129,7 +129,7 @@
     "subtitleEmpty": "Bontson ki egy egyetemet a karok kezeléséhez",
     "toggleOpen": "Új kar",
     "toggleClose": "Bezárás",
-    "info": "Karok kezelése egyetemenként — adatok, tervek és licencek szerkesztése.",
+    "info": "Karok kezelése egyetemenként - adatok, tervek és licencek szerkesztése.",
     "sectionUniversity": "Egyetem kiválasztása",
     "section": "Egyetemek",
     "columns": {
@@ -147,7 +147,7 @@
       "deleteLabel": "Törlés"
     },
     "logo": {
-      "section": "Branding — kar logója",
+      "section": "Branding - kar logója",
       "hint": "Kattintson a PNG vagy JPG logó kiválasztásához (max. 2 MB)",
       "save": "Logó mentése",
       "cancel": "Mégse",
@@ -172,12 +172,12 @@
     "newChair": "Új szék",
     "formNewDept": "Új tanszék",
     "formNewChair": "Új szék",
-    "formEditDept": "Szerkesztés — {{name}}",
-    "formEditChair": "Szerkesztés — {{name}}",
+    "formEditDept": "Szerkesztés - {{name}}",
+    "formEditChair": "Szerkesztés - {{name}}",
     "emptyDepts": "Nincs tanszék",
     "emptyChairs": "Kattintson egy tanszékre a székek megtekintéséhez",
     "emptyChairsNone": "Nincs szék",
-    "info": "Tanszékek és székek kezelése. Törlés nem engedélyezett — az adatkohézió megőrzéséhez használja az archiválást.",
+    "info": "Tanszékek és székek kezelése. Törlés nem engedélyezett - az adatkohézió megőrzéséhez használja az archiválást.",
     "nameLabel": "Név",
     "shortNameLabel": "Rövid név (opcionális)",
     "cancelLabel": "Mégse",
@@ -216,7 +216,7 @@
     "subtitle": "Hozzáférés-kezelés karonként · {{count}} felelős személy",
     "toggleOpen": "Új menedzser",
     "toggleClose": "Bezárás",
-    "info": "Kari menedzserek áttekintése és kezelése — fiók létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
+    "info": "Kari menedzserek áttekintése és kezelése - fiók létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
     "section": "Menedzserek listája",
     "columns": {
       "name": "NÉV",
@@ -291,7 +291,7 @@
       "discountApplied": "Korai megújítási kedvezmény alkalmazva ({{percent}}%)"
     },
     "discount": {
-      "eligibleBanner": "Ez az intézmény licence jogosult a korai megújítási kedvezményre ({{percent}}% kedvezmény) — a lejárat előtt 60+ nappal újít meg. Használd a „Kedvezmény alkalmazása” gombot az egyes tételeknél, hogy megjelenjen a számlán."
+      "eligibleBanner": "Ez az intézmény licence jogosult a korai megújítási kedvezményre ({{percent}}% kedvezmény) - a lejárat előtt 60+ nappal újít meg. Használd a „Kedvezmény alkalmazása” gombot az egyes tételeknél, hogy megjelenjen a számlán."
     },
     "errors": {
       "pickInstitution": "Válassz intézményt (kar vagy egyetem).",
@@ -331,13 +331,13 @@
       "voided": "Számla sztornózva",
       "created": "Számlapiszkozat létrehozva",
       "updated": "Számlapiszkozat frissítve",
-      "paidNoLicense": "A számla kifizetve, de nincs intézményhez kötve — a licenc NEM lett aktiválva.",
+      "paidNoLicense": "A számla kifizetve, de nincs intézményhez kötve - a licenc NEM lett aktiválva.",
       "paidLicenseFailed": "A számla kifizetve, de a licenc aktiválása sikertelen."
     }
   },
   "billingUsage": {
     "title": "Használat",
-    "subtitle": "Aktív hallgatók, tárhelyhasználat és kvóta intézményenként — a használat alapú számlázás alapja.",
+    "subtitle": "Aktív hallgatók, tárhelyhasználat és kvóta intézményenként - a használat alapú számlázás alapja.",
     "info": "Bontson ki egy egyetemet, hogy lássa a karok jelenlegi időszaki használatát.",
     "fields": {
       "activeStudents": "Aktív hallgatók",
@@ -351,10 +351,10 @@
       "generic": "A használati adatok betöltése sikertelen."
     },
     "forecast": {
-      "notEnoughData": "Még nincs elég használati előzmény a trend előrejelzéséhez — nézzen vissza néhány hónap múlva.",
+      "notEnoughData": "Még nincs elég használati előzmény a trend előrejelzéséhez - nézzen vissza néhány hónap múlva.",
       "eta": "A jelenlegi növekedési ütem mellett a tárhelykvóta körülbelül {{count}} nap múlva merül ki.",
       "alreadyExceeded": "A tárhelyhasználat már meghaladta a kvótát.",
-      "stable": "A tárhelyhasználat stabil vagy nem növekszik — nem várható kvótatúllépés.",
+      "stable": "A tárhelyhasználat stabil vagy nem növekszik - nem várható kvótatúllépés.",
       "show": "Előrejelzés megjelenítése",
       "hide": "Előrejelzés elrejtése"
     }
@@ -362,7 +362,7 @@
   "departmentUsage": {
     "title": "Tanszéki használat",
     "subtitle": "Kiosztott tárhely-/hely-kvóta és aktív hallgatók tanszékenként.",
-    "info": "Az aktív hallgatói létszám a tanszék asszisztensein keresztüli tantárgyi beiratkozásokból közelített érték — nem a tanszék közvetlen névsora.",
+    "info": "Az aktív hallgatói létszám a tanszék asszisztensein keresztüli tantárgyi beiratkozásokból közelített érték - nem a tanszék közvetlen névsora.",
     "columns": {
       "name": "Tanszék",
       "activeStudents": "Aktív hallgatók",
@@ -453,7 +453,7 @@
       "password": "Jelszó",
       "department": "Tanszék (opcionális)",
       "chair": "Szék (opcionális)",
-      "noAssigned": "— nincs hozzárendelve —",
+      "noAssigned": "- nincs hozzárendelve -",
       "createError": "Hiba a rekord létrehozásakor. Ellenőrizze az adatokat.",
       "cancel": "Mégse",
       "create": "Létrehozás"
@@ -468,7 +468,7 @@
         "actions": "Műveletek"
       },
       "subtitle": "Oktatói személyzet · {{count}} asszisztens",
-      "info": "Asszisztensek áttekintése és kezelése — fiók létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
+      "info": "Asszisztensek áttekintése és kezelése - fiók létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
       "toggleOpen": "Új asszisztens",
       "toggleClose": "Bezárás",
       "viewSubjects": "Tantárgyak",
@@ -544,11 +544,11 @@
       "activate": "Licenc aktiválása",
       "activateError": "A licenc aktiválása nem sikerült.",
       "activateSuccess": "A licenc sikeresen aktiválva.",
-      "earlyRenewalBanner": "Újíts meg most, és spórolj {{percent}}%-ot — a licenced {{date}} napon jár le, ami jogosult a korai megújítási kedvezményre.",
+      "earlyRenewalBanner": "Újíts meg most, és spórolj {{percent}}%-ot - a licenced {{date}} napon jár le, ami jogosult a korai megújítási kedvezményre.",
       "idActivationText": "Az aktiválási azonosító egy egyedi azonosító, amelyet a licenc fiókjára vagy intézményére való alkalmazásakor használnak. Szükség esetén ossza meg a támogatással."
     },
     "departments": {
-      "info": "Kezelje a tanszékeket és székeket — hozzon létre, tekintsen meg és töröljön szervezeti egységeket.",
+      "info": "Kezelje a tanszékeket és székeket - hozzon létre, tekintsen meg és töröljön szervezeti egységeket.",
       "columns": {
         "name": "NÉV",
         "short": "Rövid név",
@@ -575,7 +575,7 @@
       "quota": {
         "action": "Kvóta",
         "title": "Tanszéki kvóta",
-        "subtitle": "{{name}} — a kar teljes kvótájából a tanszéknek elkülönített tárhely és licenchely",
+        "subtitle": "{{name}} - a kar teljes kvótájából a tanszéknek elkülönített tárhely és licenchely",
         "maxStorageGb": "Max. tárhely (GB)",
         "maxStorageGbPlaceholder": "Üres = nincs tanszéki korlát",
         "maxLicenseSeats": "Max. licenchelyek száma",
@@ -592,7 +592,7 @@
       "subtitle": "Kari szakirányok kezelése",
       "toggleOpen": "Új szakirány",
       "toggleClose": "Bezárás",
-      "info": "Szakirányok hozzáadása és kezelése. A deaktiválás elrejti a szakirányt a regisztrációból — a meglévő hallgatók nem érintettek.",
+      "info": "Szakirányok hozzáadása és kezelése. A deaktiválás elrejti a szakirányt a regisztrációból - a meglévő hallgatók nem érintettek.",
       "newTitle": "Új szakirány",
       "section": "Szakirányok",
       "empty": "Nincs meghatározott szakirány",
@@ -752,7 +752,7 @@
     "info": "Az API kulcsokkal külső rendszerek (pl. egy egyetem hallgatói nyilvántartó irodája) emberi bejelentkezés nélkül olvashatnak adatokat az LMS-ből. A nyílt szöveges kulcs csak egyszer, közvetlenül a létrehozás után jelenik meg.",
     "createSection": "Új API kulcs",
     "createdSection": "API kulcs létrehozva",
-    "createdWarning": "Másolja ki most ezt a kulcsot — többé nem jelenik meg.",
+    "createdWarning": "Másolja ki most ezt a kulcsot - többé nem jelenik meg.",
     "listSection": "API kulcsok listája",
     "searchPlaceholder": "Szűrés név vagy előtag szerint...",
     "empty": "Nincs API kulcs",
@@ -790,10 +790,10 @@
     "revokeDesc": "Biztosan visszavonja a(z) \"{{name}}\" kulcsot? Az ezt használó rendszerek azonnal elveszítik a hozzáférést. Ez nem vonható vissza.",
     "usageSection": "Használat",
     "usage": {
-      "intro": "Adja át a kulcsot a külső rendszer fejlesztőjének az alábbi alap URL-lel együtt. A hitelesítés a kulcs Bearer tokenként való elküldésével történik — bejelentkezés, munkamenet vagy sütik nélkül.",
+      "intro": "Adja át a kulcsot a külső rendszer fejlesztőjének az alábbi alap URL-lel együtt. A hitelesítés a kulcs Bearer tokenként való elküldésével történik - bejelentkezés, munkamenet vagy sütik nélkül.",
       "authHeader": "Minden kérésnek tartalmaznia kell ezt a fejlécet:",
       "endpoints": "Az egyes jogosultságok által feloldott végpontok:",
-      "note": "A subjectId/studentId az LMS belső azonosítói — keresse ki egy meglévő exportból, vagy kérdezze meg egy oktatótól/kari menedzsertől az adott tantárgy azonosítóját.",
+      "note": "A subjectId/studentId az LMS belső azonosítói - keresse ki egy meglévő exportból, vagy kérdezze meg egy oktatótól/kari menedzsertől az adott tantárgy azonosítóját.",
       "tryIt": "Próbálja ki most:"
     }
   }

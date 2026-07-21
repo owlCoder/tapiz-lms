@@ -67,7 +67,7 @@ export function ExportColumnsDialog({ isOpen, columns, defaultTitle, loading, on
       <div className="flex flex-col gap-4">
         <p className="text-xs text-txt-3">{t("exportDialog.description")}</p>
 
-        {/* Title input — defaults to sheet name */}
+        {/* Title input - defaults to sheet name */}
         <label className="flex flex-col gap-1.5">
           <span className="text-xs font-semibold text-txt-2">{t("exportDialog.titleLabel")}</span>
           <input
@@ -80,7 +80,7 @@ export function ExportColumnsDialog({ isOpen, columns, defaultTitle, loading, on
           />
         </label>
 
-        {/* Print-friendly toggle — plain black-and-white layout with a signature line, for physical archive/signing */}
+        {/* Print-friendly toggle - plain black-and-white layout with a signature line, for physical archive/signing */}
         <label className="flex items-center gap-2 cursor-pointer select-none">
           <input
             type="checkbox"

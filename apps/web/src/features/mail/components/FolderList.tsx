@@ -26,7 +26,7 @@ export function FolderList({ folders, selectedFolderId, onSelect }: FolderListPr
   }
 
   return (
-    <ul className="flex flex-col gap-0.5">
+    <ul className="flex flex-col gap-1">
       {folders.map((folder) => {
         const FolderIcon = folderIcon(folder.path);
         const selected = selectedFolderId === folder.id;
@@ -35,10 +35,10 @@ export function FolderList({ folders, selectedFolderId, onSelect }: FolderListPr
             <button
               type="button"
               onClick={() => onSelect(folder.id)}
-              className={`flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm transition-colors ${
+              className={`flex w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm transition-colors ${
                 selected
-                  ? "bg-primary-300/10 font-medium text-txt-1"
-                  : "text-txt-2 hover:bg-ink-400"
+                  ? "border-primary-300/25 bg-primary-300/10 font-medium text-primary-300 shadow-sm"
+                  : "border-transparent text-txt-2 hover:border-border/60 hover:bg-ink-300/70"
               }`}
             >
               <FolderIcon size={14} className={selected ? "text-primary-300" : "text-txt-4"} />

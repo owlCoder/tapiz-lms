@@ -48,7 +48,7 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
               set("studyProgramShortName", "");
             }}
           >
-            <option value="">{t("register.institution.selectUniversity", "— Select a university —")}</option>
+            <option value="">{t("register.institution.selectUniversity", "- Select a university -")}</option>
             {universities.map((u) => (
               <option key={u.id} value={u.id}>{u.name} ({u.shortName})</option>
             ))}
@@ -69,7 +69,7 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
             }}
             disabled={!form.universityId || loadingFac}
           >
-            <option value="">{t("register.institution.selectFaculty", "— Select a faculty —")}</option>
+            <option value="">{t("register.institution.selectFaculty", "- Select a faculty -")}</option>
             {faculties.map((f) => (
               <option key={f.id} value={f.id}>{f.name} ({f.shortName})</option>
             ))}
@@ -91,10 +91,10 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
             }}
             disabled={!form.facultyId || loadingSp}
           >
-            <option value="">{t("register.institution.selectMajor", "— Select a study program —")}</option>
+            <option value="">{t("register.institution.selectMajor", "- Select a study program -")}</option>
             {studyPrograms.map((sp) => (
               <option key={sp.id} value={sp.id}>
-                {sp.shortName}{sp.name ? ` — ${sp.name}` : ""}
+                {sp.shortName}{sp.name ? ` - ${sp.name}` : ""}
               </option>
             ))}
           </select>

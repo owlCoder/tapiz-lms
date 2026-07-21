@@ -28,7 +28,7 @@ export function ExportCalendarButton({ sessions, filename, label }: ExportCalend
 
   return (
     <Button
-      variant="outline-primary"
+      variant="primary"
       size="sm"
       icon={<Download size={14} />}
       disabled={sessions.length === 0}
@@ -39,4 +39,3 @@ export function ExportCalendarButton({ sessions, filename, label }: ExportCalend
     </Button>
   );
 }
-

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { PageHeader, InfoBanner } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { InfoBanner } from "@tapizlabs/ui";
 import { ClipboardCheck } from "@tapizlabs/ui";
 import { GradingQueueList, useGradingQueue } from "../../../features/knowledge";
 import { PlanGate } from "../../../features/plan/PlanGate";

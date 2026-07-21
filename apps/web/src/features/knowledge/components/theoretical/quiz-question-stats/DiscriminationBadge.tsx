@@ -6,7 +6,7 @@ export function DiscriminationBadge({ value, label }: DiscriminationBadgeProps) 
   const { t } = useTranslation("knowledge");
 
   if (value === null || label === null) {
-    return <span className="text-[11px] text-txt-4">—</span>;
+    return <span className="text-[11px] text-txt-4">-</span>;
   }
 
   const color = DISCRIMINATION_COLORS[label];

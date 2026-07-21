@@ -55,12 +55,12 @@ export default function LoginPage() {
     if (oauthRedirect) {
       // OAuth consent povratak: NE diramo React auth state (bez login()/setUser).
       // login() bi okinuo re-render, a PublicOnlyRoute (omotač /login) bi tada
-      // uradio <Navigate to={roleHome}> i — pošto window.location.assign nije
-      // sinhron — SPA navigacija na /assistant bi se izvršila pre hard-nav-a,
+      // uradio <Navigate to={roleHome}> i - pošto window.location.assign nije
+      // sinhron - SPA navigacija na /assistant bi se izvršila pre hard-nav-a,
       // odvodeći korisnika na dashboard umesto nazad na consent → izvorni sajt.
       // Upisujemo auth direktno u localStorage; posle hard reload-a AuthProvider
       // ga pročita (initAuthState re-dekodira JWT za role/plan/itd.) i prikaže
-      // consent. Minimalni stored user — schema traži samo token+role.
+      // consent. Minimalni stored user - schema traži samo token+role.
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify({ token, role, firstName, lastName }));
       if (facultyLogoUrl) localStorage.setItem("facultyLogoUrl", facultyLogoUrl);

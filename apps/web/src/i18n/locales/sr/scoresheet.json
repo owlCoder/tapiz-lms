@@ -74,7 +74,7 @@
     "bulletAdd": "Studenti koji nisu u tabeli biće dodati kao novi redovi.",
     "bulletUpdate": "Postojećim redovima biće ažurirani podaci o studentu (ime, prezime, broj indeksa).",
     "bulletKeep": "Već uneti poeni se ne menjaju i nijedan red se ne briše.",
-    "note": "Radnja je bezbedna — može se pokrenuti više puta bez dupliranja.",
+    "note": "Radnja je bezbedna - može se pokrenuti više puta bez dupliranja.",
     "confirm": "Potvrdi uvoz",
     "cancel": "Odustani"
   },
@@ -86,7 +86,7 @@
   },
   "lock": "Zaključaj",
   "unlock": "Otključaj",
-  "lockedBanner": "Tabela je zaključana — izmene nisu dozvoljene.",
+  "lockedBanner": "Tabela je zaključana - izmene nisu dozvoljene.",
   "filter": {
     "title": "Filter tabele",
     "subtitle": "Sastavite numeričke uslove i pregledajte odgovarajuće redove",
@@ -327,7 +327,7 @@
     "sheetLabel": "Tabela",
     "sheetPlaceholder": "Izaberite tabelu",
     "noSheets": "Ovaj predmet nema drugih tabela.",
-    "dedupeHint": "Kolone čiji naziv već postoji u tekućoj tabeli se preskaču, tako da nema duplikata. Poeni se ne kopiraju — samo struktura kolona.",
+    "dedupeHint": "Kolone čiji naziv već postoji u tekućoj tabeli se preskaču, tako da nema duplikata. Poeni se ne kopiraju - samo struktura kolona.",
     "confirm": "Kopiraj",
     "cancel": "Otkaži"
   }

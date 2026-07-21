@@ -2,7 +2,7 @@
   "page": {
     "title": "Tantárgyak",
     "subtitle": "{{count}} aktív tantárgy",
-    "info": "Tantárgyak kezelése — új hozzáadása, meglévők archiválása vagy újraaktiválása.",
+    "info": "Tantárgyak kezelése - új hozzáadása, meglévők archiválása vagy újraaktiválása.",
     "newSubject": "Új tantárgy"
   },
   "toasts": {
@@ -60,10 +60,10 @@
     "majorReadonly": "nem módosítható",
     "cancel": "Mégse",
     "templateLabel": "Másolás meglévő tantárgyból (opcionális)",
-    "templatePlaceholder": "Nincs sablon — kezdés üresen",
+    "templatePlaceholder": "Nincs sablon - kezdés üresen",
     "templateHint": "Előre kitölti az alábbi mezőket, és lehetővé teszi az osztályzattáblázat oszlopainak és a társoktatóknak a másolását a kiválasztott tantárgyból.",
     "templateAssistantsLabel": "Az új tantárgyhoz hozzáadandó társoktatók",
-    "templateCloneIncomplete": "A tantárgy létrejött, de a sablonból csak {{count}} oszlop másolódott át az osztályzattáblázatba — ellenőrizze az új táblázatot.",
+    "templateCloneIncomplete": "A tantárgy létrejött, de a sablonból csak {{count}} oszlop másolódott át az osztályzattáblázatba - ellenőrizze az új táblázatot.",
     "copyMaterialsLabel": "Tananyagok másolása is (csatolt fájlok nélkül)"
   },
   "students": {
@@ -114,7 +114,7 @@
       "majorPlaceholder": "IF",
       "indexPlaceholder": "123",
       "yearPlaceholder": "2023",
-      "groupPlaceholder": "—"
+      "groupPlaceholder": "-"
     },
     "add": {
       "title": "Hallgató hozzáadása",
@@ -133,7 +133,7 @@
       "hidePassword": "Jelszó elrejtése",
       "revertEmail": "Visszaállítás automatikusra",
       "emailManual": "Az e-mail kézzel lett szerkesztve",
-      "emailAuto": "Az e-mail automatikusan generálódik — szerkesztheti",
+      "emailAuto": "Az e-mail automatikusan generálódik - szerkesztheti",
       "emailHint": "Az automatikus e-mailhez adja meg a vezetéknevet, szakot és hallgatói azonosítót",
       "confirm": "Megerősítés",
       "creating": "Létrehozás...",
@@ -363,7 +363,7 @@
   "storageUsage": {
     "usedUnlimited": "{{used}} felhasználva",
     "usedOfLimit": "{{used}} / {{limit}} · {{pct}}%",
-    "retentionNotice": "A fájlokat legfeljebb 12 hónapig őrizzük meg (tanévciklus), utána véglegesen törlődnek. A fájl törlése azonnali és végleges — nincs lomtár vagy visszaállítási lehetőség."
+    "retentionNotice": "A fájlokat legfeljebb 12 hónapig őrizzük meg (tanévciklus), utána véglegesen törlődnek. A fájl törlése azonnali és végleges - nincs lomtár vagy visszaállítási lehetőség."
   },
   "materialsPage": {
     "title": "Anyagok",
@@ -724,7 +724,7 @@
     },
     "grading": {
       "openGrading": "Csapat értékelése",
-      "info": "Írj be egy pontszámot, majd kattints a mezőn kívülre — azonnal mentésre kerül az érdemjegy táblázat oszlopába, külön mentés gomb nélkül.",
+      "info": "Írj be egy pontszámot, majd kattints a mezőn kívülre - azonnal mentésre kerül az érdemjegy táblázat oszlopába, külön mentés gomb nélkül.",
       "prepareRows": "Táblázatsorok előkészítése",
       "prepareRowsHint": "Néhány tagnak még nincs sora a(z) \"{{sheet}}\" táblázatban.",
       "prepareRowsError": "Nem sikerült előkészíteni a táblázatsorokat.",

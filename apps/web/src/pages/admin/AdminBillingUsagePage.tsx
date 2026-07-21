@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PageHeader, Progress, HardDrive, Accordion, type AccordionItem } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { Progress, HardDrive, Accordion, type AccordionItem } from "@tapizlabs/ui";
 import { InfoBanner } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
 import { useBillingUsageForecast, useBillingUsageOverview } from "../../features/billing";

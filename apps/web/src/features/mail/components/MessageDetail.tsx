@@ -69,9 +69,9 @@ export function MessageDetail({ accountId, folderId, message, onDeleted, onReply
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-start justify-between gap-3 border-b border-border pb-4">
+      <div className="flex flex-col gap-4 border-b border-border/50 pb-4 xl:flex-row xl:items-start xl:justify-between">
         <div className="flex min-w-0 items-start gap-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink-300 text-sm font-semibold text-txt-3">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-sm font-semibold text-primary-300">
             {senderInitial(message)}
           </span>
           <div className="min-w-0">
@@ -84,7 +84,7 @@ export function MessageDetail({ accountId, folderId, message, onDeleted, onReply
             ) : null}
           </div>
         </div>
-        <div className="flex shrink-0 gap-1.5">
+        <div className="flex shrink-0 flex-wrap gap-1.5">
           <Button type="button" size="sm" variant="secondary" icon={<Icon.RefreshCw size={14} className="rotate-180" />} onClick={() => onReply(message, body, "reply")}>
             {t("detail.reply")}
           </Button>
@@ -103,23 +103,25 @@ export function MessageDetail({ accountId, folderId, message, onDeleted, onReply
         </div>
       </div>
 
-      {isLoading ? (
-        <div className="flex flex-col gap-2">
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-5/6" />
-          <Skeleton className="h-4 w-2/3" />
-        </div>
-      ) : body?.html ? (
-        <div
-          className="mail-body-preview max-w-none text-sm text-txt-2"
-          dangerouslySetInnerHTML={{ __html: sanitizeMailHtml(body.html) }}
-        />
-      ) : (
-        <p
-          className="mail-body-preview whitespace-pre-wrap text-sm text-txt-2"
-          dangerouslySetInnerHTML={{ __html: linkifyPlainText(body?.text ?? "") }}
-        />
-      )}
+      <div className="min-h-64 rounded-2xl border border-border/50 bg-ink-200/70 p-4 shadow-sm sm:p-5">
+        {isLoading ? (
+          <div className="flex flex-col gap-2">
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-5/6" />
+            <Skeleton className="h-4 w-2/3" />
+          </div>
+        ) : body?.html ? (
+          <div
+            className="mail-body-preview max-w-none text-sm text-txt-2"
+            dangerouslySetInnerHTML={{ __html: sanitizeMailHtml(body.html) }}
+          />
+        ) : (
+          <p
+            className="mail-body-preview whitespace-pre-wrap text-sm text-txt-2"
+            dangerouslySetInnerHTML={{ __html: linkifyPlainText(body?.text ?? "") }}
+          />
+        )}
+      </div>
 
       {body?.attachments && body.attachments.length > 0 ? (
         <div className="border-t border-border pt-3">
@@ -132,7 +134,7 @@ export function MessageDetail({ accountId, folderId, message, onDeleted, onReply
                   <button
                     type="button"
                     disabled={isDownloading}
-                    className="flex items-center gap-2 rounded-md border border-border bg-ink-400 px-3 py-2 text-sm text-txt-2 transition-colors hover:border-primary-300 hover:text-txt-1 disabled:cursor-wait disabled:opacity-70"
+                  className="flex items-center gap-2 rounded-xl border border-border/60 bg-ink-200 px-3 py-2 text-sm text-txt-2 shadow-sm transition-colors hover:border-primary-300/40 hover:text-txt-1 disabled:cursor-wait disabled:opacity-70"
                     onClick={() => handleDownloadAttachment(attachment.index, attachment.filename)}
                   >
                     {isDownloading ? (

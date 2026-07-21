@@ -140,7 +140,7 @@
   "reportsPage": {
     "title": "Periodični izveštaji",
     "subtitle": "Nedeljni i mesečni pregled prisustva i rizičnih studenata po svim predmetima",
-    "info": "Generišite nedeljni ili mesečni izveštaj za sve predmete — automatski su istaknuti predmeti sa studentima koji su na ivici dozvoljenog broja izostanaka ili su ga prekoračili."
+    "info": "Generišite nedeljni ili mesečni izveštaj za sve predmete - automatski su istaknuti predmeti sa studentima koji su na ivici dozvoljenog broja izostanaka ili su ga prekoračili."
   },
   "compare": {
     "subjectA": "Predmet A",
@@ -161,9 +161,9 @@
     "less": "Manje",
     "equal": "izjednačeno",
     "vs": "VS",
-    "selectSubject": "— Odaberite predmet —",
-    "selectSession": "— Odaberite termin —",
-    "sessionOption": "#{{number}} — {{type}}"
+    "selectSubject": "- Odaberite predmet -",
+    "selectSession": "- Odaberite termin -",
+    "sessionOption": "#{{number}} - {{type}}"
   },
   "subjectAttendance": {
     "noData": "Student nije upisan ili nema podataka",
@@ -182,7 +182,7 @@
     "refresh": "Osvežavanje izveštaja",
     "loading": "Učitavanje...",
     "hint": "Kliknite 'Generisanje izveštaja' da vidite analizu",
-    "hintSub": "Nedeljni — poslednjih 7 dana · Mesečni — poslednjih 30 dana",
+    "hintSub": "Nedeljni - poslednjih 7 dana · Mesečni - poslednjih 30 dana",
     "weekly": "Nedeljni",
     "monthly": "Mesečni",
     "sessionType": "Tip termina:",
@@ -214,14 +214,14 @@
     "kpiExceeded": "Prekoračili prag",
     "kpiTotal": "Ukupno upisanih",
     "atRiskTitle": "Studenti na ivici praga ili prekoračili",
-    "scopedNote": "— skopovano na \"{{type}}\"",
+    "scopedNote": "- skopovano na \"{{type}}\"",
     "colStudent": "Student",
     "colAttendance": "Prisustvo",
     "colStatus": "Status",
     "exceeded": "Prekoracio",
     "remaining": "Još {{count}} dozvoljeno",
     "allOkType": "Niko nije na ivici praga za \"{{type}}\".",
-    "allOkAll": "Svi studenti su na pozitivnom putu — niko nije na ivici praga.",
+    "allOkAll": "Svi studenti su na pozitivnom putu - niko nije na ivici praga.",
     "trendDataset": "Odziv (%)",
     "sessionCountAll": "{{total}} termina",
     "sessionCountFiltered": "{{filtered}} od {{total}} termina",

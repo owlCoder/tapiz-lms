@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { SectionHeader } from "../../features/dashboard";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
@@ -92,8 +92,8 @@ export default function FMStudyProgramsPage() {
                   <tr key={sp.id} className="border-t border-border transition-colors hover:bg-ink-300/50">
                     <td className={`px-4 py-3 text-[11px] font-bold text-primary-300 ${!sp.isActive ? "opacity-50" : ""}`}>{sp.shortName}</td>
                     <td className={`px-4 py-3 font-semibold text-txt-1 text-[13px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.name}</td>
-                    <td className={`px-4 py-3 text-txt-3 text-[12px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.fullName ?? "—"}</td>
-                    <td className={`px-4 py-3 text-txt-3 text-[12px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.englishName ?? "—"}</td>
+                    <td className={`px-4 py-3 text-txt-3 text-[12px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.fullName ?? "-"}</td>
+                    <td className={`px-4 py-3 text-txt-3 text-[12px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.englishName ?? "-"}</td>
                     <td className={`px-4 py-3 ${!sp.isActive ? "opacity-50" : ""}`}>
                       <span className={`text-[11px] font-semibold px-2 py-0.5 ${sp.isActive ? "bg-good/15 text-good" : "bg-ink-400 text-txt-4"}`}>
                         {sp.isActive ? t("shared.status.active") : t("shared.status.inactive")}

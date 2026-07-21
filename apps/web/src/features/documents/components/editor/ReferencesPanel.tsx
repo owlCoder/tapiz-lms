@@ -62,7 +62,7 @@ export function ReferencesPanel({ editor }: Props) {
                       : "pl-10 text-txt-3"
                 }`}
               >
-                {h.text || "—"}
+                {h.text || "-"}
               </button>
             </li>
           ))}

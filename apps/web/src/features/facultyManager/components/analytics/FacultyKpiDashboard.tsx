@@ -12,7 +12,7 @@ export function FacultyKpiDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <KpiCard label={t("fm.kpiDashboard.activeAssistants")} value={data.totalActiveAssistants} />
         <KpiCard label={t("fm.kpiDashboard.activeStudents")}  value={data.totalActiveStudents}   />
         <KpiCard label={t("fm.kpiDashboard.subjects")}            value={data.subjectActivity.length} />
@@ -24,7 +24,7 @@ export function FacultyKpiDashboard() {
           <div className="mb-2 text-[11px] font-semibold text-txt-3">
             {t("fm.kpiDashboard.subjectActivityTitle")}
           </div>
-          <div className="rounded-lg overflow-hidden border border-border bg-ink-200">
+          <div className="overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm">
           <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
             <thead className="bg-ink-300 border-b border-border">
@@ -58,7 +58,7 @@ export function FacultyKpiDashboard() {
             {data.atRiskStudents.map((s) => (
               <div key={`${s.studentId}-${s.subjectId}`} className="flex items-center justify-between text-sm">
                 <span className="text-txt-1">{s.studentName}</span>
-                <span className="text-txt-3">{s.subjectName} — {s.absences}/{s.totalSessions} {t("fm.kpiDashboard.absencesSuffix")}</span>
+                <span className="text-txt-3">{s.subjectName} - {s.absences}/{s.totalSessions} {t("fm.kpiDashboard.absencesSuffix")}</span>
               </div>
             ))}
           </div>
@@ -70,7 +70,7 @@ export function FacultyKpiDashboard() {
 
 function KpiCard({ label, value }: { label: string; value: number }) {
   return (
-    <div className="bg-ink-200 p-4">
+    <div className="rounded-xl border border-border/70 bg-ink-200 p-4 shadow-sm">
       <div className="font-display text-2xl font-bold text-txt-1">{value}</div>
       <div className="mt-1 text-[11px] font-semibold text-txt-3">{label}</div>
     </div>

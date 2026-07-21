@@ -65,7 +65,7 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId,
     const n = numVal(value);
     return (
       <td className="border-b border-r border-border bg-ink-300 px-3 py-2 text-xs text-center">
-        <span className="font-semibold text-primary-300">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "—"}</span>
+        <span className="font-semibold text-primary-300">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "-"}</span>
       </td>
     );
   }
@@ -114,7 +114,7 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId,
           className={`px-3 py-2 cursor-default min-h-8 ${!value ? "text-txt-4" : "text-txt-2"}`}
           style={isText ? { whiteSpace: "pre-wrap", wordBreak: "break-word", minWidth: 80 } : {}}
         >
-          {value || "—"}
+          {value || "-"}
         </div>
       )}
     </td>

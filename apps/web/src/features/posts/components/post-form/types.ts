@@ -43,7 +43,7 @@ export interface PostFormManager {
   clearSchedule: () => void;
   toggleSchedule: () => void;
   handleSave: () => void;
-  /** Poll editing is only offered when creating a new post — backend has no "attach poll" update endpoint. */
+  /** Poll editing is only offered when creating a new post - backend has no "attach poll" update endpoint. */
   hasPoll: boolean;
   togglePoll: () => void;
   pollOptions: string[];

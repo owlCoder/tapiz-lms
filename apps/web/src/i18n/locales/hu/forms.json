@@ -4,7 +4,7 @@
     "subtitle": "{{count}} űrlap · Hozzon létre kérdőíveket és gyűjtsön válaszokat",
     "subtitle_one": "{{count}} űrlap · Hozzon létre kérdőíveket és gyűjtsön válaszokat",
     "subtitle_other": "{{count}} űrlap · Hozzon létre kérdőíveket és gyűjtsön válaszokat",
-    "info": "Hozzon létre kérdőíveket, amelyeket a hallgatók nyilvános linken keresztül tölthetnek ki. Az űrlapnak aktívnak kell lennie — az inaktív űrlapok nem fogadnak el új válaszokat.",
+    "info": "Hozzon létre kérdőíveket, amelyeket a hallgatók nyilvános linken keresztül tölthetnek ki. Az űrlapnak aktívnak kell lennie - az inaktív űrlapok nem fogadnak el új válaszokat.",
     "backToForms": "Vissza az űrlapokhoz",
     "close": "Bezárás",
     "newForm": "Új űrlap",
@@ -38,7 +38,7 @@
     "errorOptions": "Az opciókat használó kérdésnek legalább egy opcióval kell rendelkeznie.",
     "errorToken": "Ez a nyilvános azonosító már foglalt. Kérjük válasszon másikat.",
     "subjectLabel": "Tárgy",
-    "subjectNone": "— nincs tárgy —",
+    "subjectNone": "- nincs tárgy -",
     "subjectHint": "Válassz tárgyat, hogy megoszthasd az űrlapot az oktatóival.",
     "subjectLockedHint": "A tárgy a létrehozás után nem módosítható.",
     "subjectLabelShort": "Tantárgy"
@@ -54,8 +54,8 @@
     "tooltipResponses": "Az űrlap összes beküldött válaszának megtekintése",
     "tooltipEdit": "Kérdések és űrlapbeállítások szerkesztése",
     "tooltipEditDisabled": "Ez az űrlap csak megtekintési jogosultsággal lett megosztva",
-    "tooltipActivate": "Űrlap aktiválása — beküldések engedélyezése",
-    "tooltipDeactivate": "Űrlap deaktiválása — új válaszok leállítása",
+    "tooltipActivate": "Űrlap aktiválása - beküldések engedélyezése",
+    "tooltipDeactivate": "Űrlap deaktiválása - új válaszok leállítása",
     "tooltipDeactivateDisabled": "Csak a tulajdonos vagy szerkesztési jogosultságú oktató módosíthatja az űrlap állapotát",
     "tooltipDelete": "Az űrlap és összes válasza végleges törlése",
     "btnLink": "Link",
@@ -122,7 +122,7 @@
     "openUntil": "Az űrlap nyitva van eddig",
     "textPlaceholder": "Az Ön válasza...",
     "numberPlaceholder": "0",
-    "selectPlaceholder": "— Válasszon egy lehetőséget —",
+    "selectPlaceholder": "- Válasszon egy lehetőséget -",
     "submitError": "Hiba a válaszok elküldésekor. Kérjük, próbálja újra.",
     "unavailableTitle": "Az űrlap nem elérhető",
     "unavailableMessage": "Ez az űrlap nem létezik vagy deaktiválva lett.",
@@ -185,7 +185,7 @@
     "title": "Űrlap megosztása",
     "subtitle": "Oszd meg az űrlapot a tárgy oktatóival",
     "member": "Oktató",
-    "choose": "— válassz —",
+    "choose": "- válassz -",
     "permission": "Jogosultság",
     "view": "Megtekintés",
     "edit": "Szerkesztés",
@@ -221,6 +221,6 @@
     "textPlaceholder": "Az Ön válasza",
     "numberPlaceholder": "Adjon meg egy számot",
     "selectPlaceholder": "Válasszon egy lehetőséget",
-    "submittedThanks": "Köszönjük — válaszát rögzítettük."
+    "submittedThanks": "Köszönjük - válaszát rögzítettük."
   }
 }

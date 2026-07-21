@@ -1,6 +1,7 @@
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActionMenu, Ban, Button, CalendarMonth, CheckCircle, ConfirmDialog, Copy, Eye, Gear, Mail, PageHeader, Plus, SidePanel, Trash, X } from "@tapizlabs/ui";
+import { ActionMenu, Ban, Button, CalendarMonth, CheckCircle, ConfirmDialog, Copy, Eye, Gear, Mail, Plus, SidePanel, Trash, X } from "@tapizlabs/ui";
 import type { LicenseDto } from "../../features/license";
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
@@ -10,7 +11,7 @@ import { LicenseIcon } from "../../features/license/components/LicenseIcon";
 import { AdminLicenseStatusBadge } from "./AdminLicenseStatusBadge";
 
 function formatDate(value?: string | null) {
-  if (!value) return "—";
+  if (!value) return "-";
   const d = new Date(value);
   return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString();
 }
@@ -104,8 +105,8 @@ export default function AdminLicensesPage() {
                   <td className="px-3 py-3 text-xs text-txt-1">{l.key}</td>
                   <td className="font-semibold px-3 py-3 text-xs text-txt-2">{t(`shared.plans.${l.plan}`)}{l.isTrial ? ` · ${t("licenses.labels.trial")}` : ""}</td>
                   <td className="px-3 py-3"><AdminLicenseStatusBadge status={l.status} /></td>
-                  <td className="px-3 py-3 text-xs text-txt-3">{l.issuedToEmail ?? "—"}</td>
-                  <td className="px-3 py-3 text-xs text-txt-3">{l.boundType ? (l.boundName ?? `${t(`licenses.binding.${l.boundType}`)} #${l.boundId}`) : "—"}</td>
+                  <td className="px-3 py-3 text-xs text-txt-3">{l.issuedToEmail ?? "-"}</td>
+                  <td className="px-3 py-3 text-xs text-txt-3">{l.boundType ? (l.boundName ?? `${t(`licenses.binding.${l.boundType}`)} #${l.boundId}`) : "-"}</td>
                   <td className="px-3 py-3 text-xs text-txt-3">{formatDate(l.expiresAt)}</td>
                   <td className="px-3 py-3">
                     <ActionMenu
@@ -182,7 +183,7 @@ export default function AdminLicensesPage() {
         </section>
       </div>
 
-      {/* Izdavanje licence — SidePanel forma */}
+      {/* Izdavanje licence - SidePanel forma */}
       <SidePanel
         isOpen={panelOpen}
         onClose={() => setPanelOpen(false)}
@@ -270,7 +271,7 @@ export default function AdminLicensesPage() {
         </div>
       </SidePanel>
 
-      {/* Detalji licence — read-only pregled kome je izdata i za koju instituciju */}
+      {/* Detalji licence - read-only pregled kome je izdata i za koju instituciju */}
       <SidePanel
         isOpen={!!details}
         onClose={() => setDetails(null)}
@@ -289,12 +290,12 @@ export default function AdminLicensesPage() {
             {([
               [t("licenses.columns.key"), details.key],
               [t("licenses.columns.plan"), `${t(`shared.plans.${details.plan}`)}${details.isTrial ? ` · ${t("licenses.labels.trial")}` : ""}`],
-              [t("licenses.columns.recipient"), details.issuedToEmail ?? "—"],
-              [t("licenses.columns.binding"), details.boundType ? (details.boundName ?? `${t(`licenses.binding.${details.boundType}`)} #${details.boundId}`) : "—"],
+              [t("licenses.columns.recipient"), details.issuedToEmail ?? "-"],
+              [t("licenses.columns.binding"), details.boundType ? (details.boundName ?? `${t(`licenses.binding.${details.boundType}`)} #${details.boundId}`) : "-"],
               [t("licenses.detailLabels.issuedAt"), formatDate(details.issuedAt)],
               [t("licenses.detailLabels.activatedAt"), formatDate(details.activatedAt)],
               [t("licenses.columns.expires"), formatDate(details.expiresAt)],
-              [t("licenses.detailLabels.discountNote"), details.discountNote ?? "—"],
+              [t("licenses.detailLabels.discountNote"), details.discountNote ?? "-"],
               [t("licenses.form.maxSubjects"), details.maxSubjects != null ? String(details.maxSubjects) : t("licenses.form.unlimited")],
               [t("licenses.form.maxStorage"), formatStorageBytes(details.maxStorageBytes, t("licenses.form.unlimited"))],
             ] as const).map(([label, value]) => (

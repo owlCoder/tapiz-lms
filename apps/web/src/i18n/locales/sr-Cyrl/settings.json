@@ -114,7 +114,7 @@
     "accessKeyId": "Access key ID",
     "secretAccessKey": "Secret access key",
     "migrateExisting": "Премести постојеће фајлове на овај bucket",
-    "migrateExistingDesc": "Постојећи фајлови остају доступни у оба случаја — ово их копира на нови bucket у позадини.",
+    "migrateExistingDesc": "Постојећи фајлови остају доступни у оба случаја - ово их копира на нови bucket у позадини.",
     "connect": "Повежи",
     "cancel": "Откажи",
     "disableConfirm": "Нови upload-и ће поново ићи на дељено Tapiz складиште. Постојећи фајлови који су већ на вашем bucket-у остају тамо. Наставити?",

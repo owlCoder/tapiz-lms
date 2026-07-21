@@ -19,7 +19,7 @@ interface Props {
 }
 
 /**
- * Layout ribbon — orientation, page size, margin selects + page-break insert.
+ * Layout ribbon - orientation, page size, margin selects + page-break insert.
  * pageConfig is persisted as jsonb; does NOT yet affect PDF output (follow-up ticket).
  */
 export function LayoutRibbon({ pageConfig, editable, editor, onChange }: Props) {

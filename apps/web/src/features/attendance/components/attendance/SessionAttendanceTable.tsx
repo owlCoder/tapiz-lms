@@ -93,7 +93,7 @@ export const AttendanceTable = memo(function AttendanceTable({
           {a.session.assistant.firstName} {a.session.assistant.lastName}
         </span>
       ) : (
-        <span className="text-txt-4 text-xs">—</span>
+        <span className="text-txt-4 text-xs">-</span>
       ),
     },
   ];

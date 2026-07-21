@@ -21,7 +21,7 @@ interface ExamTermFormProps {
   onDone: (ok: boolean) => void;
 }
 
-/** Row being edited — ids/threshold stay unset/string until the assistant fills them in. */
+/** Row being edited - ids/threshold stay unset/string until the assistant fills them in. */
 interface EditableCondition {
   sheetId: number | null;
   columnId: number | null;
@@ -79,7 +79,7 @@ export function ExamTermForm({ subjectId, term, isOpen, onDone }: ExamTermFormPr
     }
   }
 
-  // Conditions load async while the panel is already open — seed once they arrive,
+  // Conditions load async while the panel is already open - seed once they arrive,
   // but never clobber rows the assistant has already started editing.
   const eligibilityData = term ? eligibilityQuery.data : undefined;
   const [prevEligibilityData, setPrevEligibilityData] = useState(eligibilityData);
@@ -229,7 +229,7 @@ export function ExamTermForm({ subjectId, term, isOpen, onDone }: ExamTermFormPr
                         })}
                         className={inputCls}
                       >
-                        <option value="">—</option>
+                        <option value="">-</option>
                         {sheets.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                       </select>
                     </div>
@@ -241,7 +241,7 @@ export function ExamTermForm({ subjectId, term, isOpen, onDone }: ExamTermFormPr
                       onChange={(e) => updateCondition(index, { columnId: e.target.value ? Number(e.target.value) : null })}
                       className={inputCls}
                     >
-                      <option value="">—</option>
+                      <option value="">-</option>
                       {columnsForSheet(cond.sheetId).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                     </select>
                   </div>

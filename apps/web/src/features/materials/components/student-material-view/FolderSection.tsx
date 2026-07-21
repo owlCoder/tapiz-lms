@@ -8,15 +8,18 @@ export function FolderSection({ folder, materials }: FolderSectionProps) {
   const label = folder || "Ostalo";
 
   return (
-    <div className="flex flex-col gap-1">
+    <section className="overflow-hidden rounded-2xl border border-border/60 bg-ink-100/45 shadow-sm">
       <button
         type="button"
+        aria-expanded={!collapsed}
         onClick={() => setCollapsed((prev) => !prev)}
-        className="rounded-lg flex w-full items-center gap-2 border border-border bg-ink-200 px-2 py-1.5 text-left transition-colors hover:border-primary-300/30 hover:bg-primary-300/8"
+        className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-primary-300/6"
       >
-        <Icon.Layers size={13} className="text-primary-300" />
-        <span className="flex-1 text-xs font-semibold text-txt-2">{label}</span>
-        <span className="text-[10px] text-txt-4">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+          <Icon.Layers size={15} />
+        </span>
+        <span className="flex-1 text-sm font-semibold text-txt-1">{label}</span>
+        <span className="rounded-full bg-ink-300/80 px-2 py-0.5 text-xs text-txt-4">
           {materials.length} {materials.length === 1 ? "stavka" : "stavki"}
         </span>
         {collapsed ? (
@@ -26,14 +29,15 @@ export function FolderSection({ folder, materials }: FolderSectionProps) {
         )}
       </button>
 
-      {!collapsed && (
-        <div className="flex flex-col gap-1 pl-3">
+      <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${collapsed ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"}`}>
+        <div className="overflow-hidden">
+          <div className="flex flex-col gap-2 border-t border-border/50 p-3">
           {materials.map((material) => (
             <MaterialCard key={material.id} material={material} />
           ))}
+          </div>
         </div>
-      )}
-    </div>
+      </div>
+    </section>
   );
 }
-

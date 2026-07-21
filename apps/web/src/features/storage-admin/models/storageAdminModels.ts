@@ -28,7 +28,7 @@ export function gbToBytes(gb: string): number | null {
 }
 
 export function formatBytes(bytes: number | null | undefined): string {
-  if (bytes == null) return "—";
+  if (bytes == null) return "-";
   const units = ["B", "KB", "MB", "GB", "TB"];
   let value = bytes;
   let unitIndex = 0;

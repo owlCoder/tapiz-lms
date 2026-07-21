@@ -75,7 +75,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
         if (r.data?.token && user) {
           login(r.data.token, user.role, user.firstName, user.lastName);
         }
-      } catch { /* non-fatal — page will work, JWT updates on next login */ }
+      } catch { /* non-fatal - page will work, JWT updates on next login */ }
       onDone();
     } catch {
       setError(t("institutionSetup.saveError"));
@@ -87,7 +87,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
   return (
     <SidePanel
       isOpen
-      onClose={() => { /* required setup — cannot be dismissed until completed */ }}
+      onClose={() => { /* required setup - cannot be dismissed until completed */ }}
       title={t("institutionSetup.title")}
       subtitle={t("institutionSetup.badge")}
       icon={<Layers size={18} className="text-primary-300" />}

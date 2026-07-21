@@ -48,15 +48,15 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
   const showFull = !isLong || expanded;
 
   return (
-    <div className="rounded-lg flex flex-col border border-border-hi bg-ink-200 [animation:var(--animate-fade-in-up)]">
-      <div className="flex flex-col gap-3 p-4">
+    <article className="flex flex-col rounded-2xl border border-border/60 bg-ink-200/90 shadow-sm transition-[border-color,box-shadow,transform] duration-200 [animation:var(--animate-fade-in-up)] [contain-intrinsic-size:auto_180px] [content-visibility:auto] hover:-translate-y-0.5 hover:border-primary-300/25 hover:shadow-md">
+      <div className="flex flex-col gap-3 p-4 sm:p-5">
         <div className="flex items-start gap-3">
-          <div className="mt-0.5 shrink-0 rounded-md border border-primary-300/12 bg-primary-300/8 p-2">
-            <Icon.FileText size={14} className="text-primary-300" />
+          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8">
+            <Icon.FileText size={16} className="text-primary-300" />
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-txt-1">{post.title}</p>
-            <p className="mt-0.5 text-[11px] text-txt-4">
+            <p className="mt-0.5 text-xs text-txt-4">
               {new Date(post.createdAt).toLocaleDateString(locale, { dateStyle: "long" })}
               {post.updatedAt !== post.createdAt && (
                 <span> · {t("posts.edited", { date: new Date(post.updatedAt).toLocaleDateString(locale) })}</span>
@@ -65,7 +65,7 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
           </div>
         </div>
 
-        <div className="pl-9">
+        <div className="pl-0 sm:pl-13">
           {showFull ? (
             <PostEditor content={post.content} onChange={() => {}} readOnly />
           ) : (
@@ -86,16 +86,14 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
         </div>
 
         {post.attachments.length > 0 && (
-          <div className="flex flex-col gap-1.5 pl-9">
-            <p className="text-[11px] font-semibold text-txt-4">
+          <div className="flex flex-col gap-1.5 pl-0 sm:pl-13">
+            <p className="text-xs font-semibold text-txt-4">
               {t("posts.attachments", { count: post.attachments.length })}
             </p>
             <PostAttachmentList attachments={post.attachments} onDownload={handleDownload} />
           </div>
         )}
       </div>
-    </div>
+    </article>
   );
 }
-
-

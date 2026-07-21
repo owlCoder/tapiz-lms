@@ -1,8 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { EmptyState } from "@tapizlabs/ui";
+import { EmptyState, Layers } from "@tapizlabs/ui";
 
 export function StudentMaterialsEmptyState() {
   const { t } = useTranslation("subjects");
-  return <EmptyState message={t("materials.studentEmpty")} />;
+  return <EmptyState icon={<Layers size={22} />} message={t("materials.studentEmpty")} />;
 }
-

@@ -1,4 +1,4 @@
-/** Prikaz minor jedinica (para) u RS formatu — mora se slagati sa backend formatMinor. */
+/** Prikaz minor jedinica (para) u RS formatu - mora se slagati sa backend formatMinor. */
 export function formatMinor(minor: number, currency = "RSD"): string {
   const negative = minor < 0;
   const abs = Math.abs(minor);

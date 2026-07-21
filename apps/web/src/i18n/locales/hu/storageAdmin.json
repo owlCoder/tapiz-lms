@@ -148,7 +148,7 @@
       "classBOpsLimit": "B osztályú műveletek korlátja (olvasás/hó)",
       "classBOpsLimitPlaceholder": "pl. 10000000",
       "softThreshold": "Blokkolási küszöb (%)",
-      "softThresholdHint": "Alapértelmezett 90% — az új műveletek 503-at adnak vissza, amint a használat eléri bármelyik korlát ekkora hányadát."
+      "softThresholdHint": "Alapértelmezett 90% - az új műveletek 503-at adnak vissza, amint a használat eléri bármelyik korlát ekkora hányadát."
     },
     "toastSaved": "Szolgáltató korlátai mentve.",
     "toastSaveError": "A szolgáltató korlátainak mentése sikertelen."

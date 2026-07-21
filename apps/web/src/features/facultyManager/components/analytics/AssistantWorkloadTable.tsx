@@ -15,7 +15,7 @@ export function AssistantWorkloadTable() {
       <div className="mb-2 text-[11px] font-semibold text-txt-3">
         {t("fm.kpiDashboard.workloadTitle")}
       </div>
-      <div className="rounded-lg overflow-hidden border border-border bg-ink-200">
+      <div className="overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
             <thead className="bg-ink-300 border-b border-border">

@@ -49,7 +49,7 @@ export function EditableQuestionField({
           onChange={(event) => onSetField(question.id, event.target.value)}
           className="rounded-sm w-full border border-border-hi bg-ink-300 px-2.5 py-1.5 text-sm text-txt-1 outline-none"
         >
-          <option value="">— odaberi —</option>
+          <option value="">- odaberi -</option>
           {(question.options ?? []).map((option) => (
             <option key={option} value={option}>
               {option}

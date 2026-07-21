@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { PageHeader, DataTable, BarChart, Database, HardDrive, Layers, SkeletonKpiCard, type Column } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { DataTable, BarChart, Database, HardDrive, Layers, SkeletonKpiCard, type Column } from "@tapizlabs/ui";
 import { SectionHeader } from "../../../features/dashboard";
 import { useStorageStatistics, formatBytes, Sparkline } from "../../../features/storage-admin";
 import { AdminKpiCard, InfoBanner } from "../../../features/admin";

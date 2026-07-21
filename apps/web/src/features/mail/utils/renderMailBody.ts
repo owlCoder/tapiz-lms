@@ -2,7 +2,7 @@ import DOMPurify from "dompurify";
 
 const URL_PATTERN = /((?:https?:\/\/|www\.)[^\s<>"']+)/gi;
 // Sentence punctuation that commonly trails a URL in prose and is never part of the URL itself
-// (e.g. "see http://example.com." or "(http://example.com)") — stripped off the greedy match's
+// (e.g. "see http://example.com." or "(http://example.com)") - stripped off the greedy match's
 // tail rather than added to the exclusion class, since a trailing paren IS valid mid-URL (e.g.
 // Wikipedia links) and should only be dropped when it's unbalanced (no matching opening paren).
 const TRAILING_PUNCTUATION = /[).,;:!?]+$/;
@@ -38,7 +38,7 @@ export function linkifyPlainText(text: string): string {
   });
 }
 
-// Every anchor DOMPurify keeps gets forced to open safely in a new tab — email HTML is
+// Every anchor DOMPurify keeps gets forced to open safely in a new tab - email HTML is
 // untrusted and can otherwise override target/rel to escape the sandboxing below.
 DOMPurify.addHook("afterSanitizeAttributes", (node) => {
   if (node.tagName === "A") {

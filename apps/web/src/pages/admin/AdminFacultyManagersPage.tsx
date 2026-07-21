@@ -1,7 +1,8 @@
 import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { PageHeader, SidePanel, FormError, Button, Plus, UserCog, Check, X } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { SidePanel, FormError, Button, Plus, UserCog, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import {
   adminService,
@@ -199,7 +200,7 @@ export default function AdminFacultyManagersPage() {
               <select className={iS} value={createForm.universityId}
                 onChange={(e) => setCreateForm({ ...createForm, universityId: e.target.value ? Number(e.target.value) : "", facultyId: "" })}>
                 <option value="">{t("shared.options.selectUniversity")}</option>
-                {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} — {u.name}</option>)}
+                {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} - {u.name}</option>)}
               </select>
             </Field>
             <Field label={t("shared.fields.faculty")}>
@@ -207,7 +208,7 @@ export default function AdminFacultyManagersPage() {
                 onChange={(e) => setCreateForm({ ...createForm, facultyId: e.target.value ? Number(e.target.value) : "" })}
                 disabled={!createForm.universityId}>
                 <option value="">{t("shared.options.selectFaculty")}</option>
-                {faculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} — {f.name}</option>)}
+                {faculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} - {f.name}</option>)}
               </select>
             </Field>
             <Field label={t("shared.fields.email")}>

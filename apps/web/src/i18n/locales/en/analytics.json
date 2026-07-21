@@ -40,7 +40,7 @@
     },
     "distribution": {
       "title": "Student attendance distribution",
-      "subtitle": "Number of students by attendance rate — norm ≤{{threshold}} absences",
+      "subtitle": "Number of students by attendance rate - norm ≤{{threshold}} absences",
       "dataset": "Students",
       "tooltip": "{{count}} students",
       "noData": "No distribution data available"
@@ -140,7 +140,7 @@
   "reportsPage": {
     "title": "Periodic Reports",
     "subtitle": "Weekly and monthly attendance overview and at-risk students across all subjects",
-    "info": "Generate weekly or monthly reports for all subjects — subjects with students near or over the absence threshold are automatically highlighted."
+    "info": "Generate weekly or monthly reports for all subjects - subjects with students near or over the absence threshold are automatically highlighted."
   },
   "compare": {
     "subjectA": "Subject A",
@@ -161,9 +161,9 @@
     "less": "Less",
     "equal": "equal",
     "vs": "VS",
-    "selectSubject": "— Select subject —",
-    "selectSession": "— Select session —",
-    "sessionOption": "#{{number}} — {{type}}"
+    "selectSubject": "- Select subject -",
+    "selectSession": "- Select session -",
+    "sessionOption": "#{{number}} - {{type}}"
   },
   "subjectAttendance": {
     "noData": "Student not enrolled or no data",
@@ -182,7 +182,7 @@
     "refresh": "Refresh report",
     "loading": "Loading...",
     "hint": "Click 'Generate report' to see the analysis",
-    "hintSub": "Weekly — last 7 days · Monthly — last 30 days",
+    "hintSub": "Weekly - last 7 days · Monthly - last 30 days",
     "weekly": "Weekly",
     "monthly": "Monthly",
     "sessionType": "Session type:",
@@ -214,14 +214,14 @@
     "kpiExceeded": "Exceeded threshold",
     "kpiTotal": "Total enrolled",
     "atRiskTitle": "Students on threshold edge or exceeded",
-    "scopedNote": "— scoped to \"{{type}}\"",
+    "scopedNote": "- scoped to \"{{type}}\"",
     "colStudent": "Student",
     "colAttendance": "Attendance",
     "colStatus": "Status",
     "exceeded": "Exceeded",
     "remaining": "{{count}} more allowed",
     "allOkType": "No one is on the threshold edge for \"{{type}}\".",
-    "allOkAll": "All students are on track — no one is on the threshold edge.",
+    "allOkAll": "All students are on track - no one is on the threshold edge.",
     "trendDataset": "Response (%)",
     "sessionCountAll": "{{total}} sessions",
     "sessionCountFiltered": "{{filtered}} of {{total}} sessions",

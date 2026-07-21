@@ -18,7 +18,7 @@ import { PracticalActivityDetailSkeleton, SubmissionRow, formatBytes, formatDate
 interface PracticalActivityDetailProps {
   activityId: number;
   subjectId: number;
-  /** Auto-opens the submissions side panel on mount — used when arriving via a grading-queue deep link. */
+  /** Auto-opens the submissions side panel on mount - used when arriving via a grading-queue deep link. */
   autoOpenSubmissions?: boolean;
 }
 
@@ -42,7 +42,7 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
   });
 
   // AntiCheat: only fetched while the submissions panel is actually open (assistant is
-  // reviewing) — no point paying the query cost while the panel is collapsed.
+  // reviewing) - no point paying the query cost while the panel is collapsed.
   const { data: duplicateGroups = [] } = useQuery({
     queryKey: qk.practicalDuplicates(activityId),
     queryFn: () => practicalService.getDuplicateGroups(activityId).then((response) => response.data),

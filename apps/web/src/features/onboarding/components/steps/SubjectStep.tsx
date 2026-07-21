@@ -40,7 +40,7 @@ export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: 
           <CheckCircle size={16} className="text-good mt-0.5 shrink-0" />
           <div>
             <p className="text-sm font-semibold text-good">{t("subject.alreadyExists")}</p>
-            <p className="text-xs text-good mt-0.5"><strong>{existingSubjectName}</strong> — {t("subject.alreadyExistsDesc", { name: existingSubjectName })}</p>
+            <p className="text-xs text-good mt-0.5"><strong>{existingSubjectName}</strong> - {t("subject.alreadyExistsDesc", { name: existingSubjectName })}</p>
           </div>
         </div>
       )}

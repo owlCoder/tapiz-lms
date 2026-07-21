@@ -43,7 +43,7 @@ export function BulkGradeImportPreviewTable({ rows }: BulkGradeImportPreviewTabl
               {t(`bulkImport.errorCodes.${row.errorCode}`, row.errorParams)}
             </span>
           ) : (
-            "—"
+            "-"
           ),
       },
     ],

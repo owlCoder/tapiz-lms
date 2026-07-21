@@ -78,7 +78,7 @@ export function HeroCosmos() {
     const seed = () => {
       meteors = [];
       // two depth bands in one array: a faint, slow "distant" majority (low z)
-      // plus a smaller "near" group (high z) that drifts/twinkles more — reads
+      // plus a smaller "near" group (high z) that drifts/twinkles more - reads
       // as actual depth rather than a single flat plane of dots.
       const count = Math.min(150, Math.round((width * height) / 12000));
       stars = Array.from({ length: count }, () => {
@@ -92,7 +92,7 @@ export function HeroCosmos() {
           hue: Math.random(), // 0 = star color, 1 = tinted (orange/purple accent)
         };
       });
-      // planets on smooth tilted orbits around two loose centers — kept low/central
+      // planets on smooth tilted orbits around two loose centers - kept low/central
       // in each cluster so orbits stay clear of the side-card header (icon + stat)
       // sitting in the top-left of the two right-most panels.
       planets = [
@@ -189,13 +189,13 @@ export function HeroCosmos() {
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, width, height);
       };
-      // one clean corner glow per accent — barely-there on both themes
+      // one clean corner glow per accent - barely-there on both themes
       const na = theme.light ? 0.012 : 0.025;
       const maxDim = Math.max(width, height);
       wash(0.03, -0.08, theme.orange, na, maxDim * 0.85);
       wash(1.0, 1.08, theme.purple, na, maxDim * 0.9);
 
-      // a third, slowly drifting aurora wash — gives the corner glows a gentle
+      // a third, slowly drifting aurora wash - gives the corner glows a gentle
       // "breathing" quality instead of feeling like a static painted backdrop
       if (!reduce) {
         const auroraT = time / 9000;
@@ -362,7 +362,7 @@ export function HeroCosmos() {
         const oy = p.orbit * minDim * p.tilt;
         const col = colorOf(p.color);
 
-        // orbit ring — smooth, faint
+        // orbit ring - smooth, faint
         ctx.beginPath();
         ctx.ellipse(cx, cy, ox, oy, 0, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(${col.r},${col.g},${col.b},${theme.light ? 0.09 : 0.11})`;
@@ -372,7 +372,7 @@ export function HeroCosmos() {
         const px = cx + Math.cos(p.angle) * ox;
         const py = cy + Math.sin(p.angle) * oy;
 
-        // glow — slightly tighter/softer on dark theme
+        // glow - slightly tighter/softer on dark theme
         const glowR = p.radius * (theme.light ? 2.6 : 2.2);
         const glowA = theme.light ? 0.28 : 0.2;
         const glow = ctx.createRadialGradient(px, py, 0, px, py, glowR);
@@ -413,7 +413,7 @@ export function HeroCosmos() {
         }
       }
 
-      // custom cursor: a comet — soft glow halo, a spinning dashed ring, and a
+      // custom cursor: a comet - soft glow halo, a spinning dashed ring, and a
       // bright accent core, only while the pointer is over the hero
       if (pointer.active) {
         const { orange: o, purple: pu } = theme;

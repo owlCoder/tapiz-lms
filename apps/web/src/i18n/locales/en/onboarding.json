@@ -28,7 +28,7 @@
   },
   "subject": {
     "alreadyExists": "Subject already exists",
-    "alreadyExistsDesc": "{{name}} — you can continue with it or create a new one.",
+    "alreadyExistsDesc": "{{name}} - you can continue with it or create a new one.",
     "nameLabel": "Subject name",
     "namePlaceholder": "e.g. Database Systems",
     "codeLabel": "Code",
@@ -84,7 +84,7 @@
   },
   "adminGuide": {
     "badge": "Tapiz LMS · super admin",
-    "title": "Guide — Admin panel",
+    "title": "Guide - Admin panel",
     "intro": "As super administrator you have full access to all system modules. Below is a brief overview of the key sections.",
     "note": "Note",
     "noteText": "Deleting a university or faculty may affect data of assistants and students linked to those institutions. Always verify before deleting.",
@@ -114,7 +114,7 @@
   },
   "fmGuide": {
     "badge": "Tapiz LMS · faculty manager",
-    "title": "Guide — Faculty manager panel",
+    "title": "Guide - Faculty manager panel",
     "intro": "As a faculty manager you manage staff and students within your faculty. Below is an overview of key functions.",
     "note": "Note",
     "noteText": "Actions you perform apply exclusively to assistants and students of your faculty. For institution-level changes, contact the super administrator.",
@@ -130,7 +130,7 @@
       },
       "departments": {
         "title": "Departments and chairs",
-        "desc": "Organize faculty structure — create departments and chairs that assistants are assigned to."
+        "desc": "Organize faculty structure - create departments and chairs that assistants are assigned to."
       },
       "security": {
         "title": "Account security",

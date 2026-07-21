@@ -51,9 +51,9 @@ export const ColHeader = memo(({
     col.type === "formula" ? "text-primary-300" :
       col.type === "text" ? "text-signal-400" : "text-good";
   const typeTooltip =
-    col.type === "formula" ? "Formula — vrednost se automatski izračunava" :
-      col.type === "text" ? "Tekst — slobodan unos teksta" :
-        "Broj — unos bodova ili ocene";
+    col.type === "formula" ? "Formula - vrednost se automatski izračunava" :
+      col.type === "text" ? "Tekst - slobodan unos teksta" :
+        "Broj - unos bodova ili ocene";
 
   return (
     <th

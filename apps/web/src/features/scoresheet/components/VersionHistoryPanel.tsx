@@ -1,4 +1,4 @@
-// VersionHistoryContent — read-only list of auto-created versions with restore and diff support.
+// VersionHistoryContent - read-only list of auto-created versions with restore and diff support.
 import { useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useNamespace } from "../../../i18n/useNamespace";
@@ -139,7 +139,7 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
           {compareBase && (
             <div className="mb-3 flex items-center justify-between gap-2 px-3 py-2 bg-violet-50 rounded-lg border border-violet-200">
               <p className="text-xs text-violet-700">
-                <span className="font-semibold">{t("versionHistory.compareBaseLabel")}</span> {compareBase.label} — {t("versionHistory.compareHint")}
+                <span className="font-semibold">{t("versionHistory.compareBaseLabel")}</span> {compareBase.label} - {t("versionHistory.compareHint")}
               </p>
               <button
                 onClick={() => setCompareBase(null)}

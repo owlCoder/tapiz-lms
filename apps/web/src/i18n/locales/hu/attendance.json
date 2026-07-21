@@ -60,7 +60,7 @@
     "allPresent": "Minden hallgató jelen van",
     "panelTitle": "Jelenlét foglalkozásonként",
     "panelSubtitle": "Jelenlét megtekintése és rögzítése foglalkozásonként",
-    "selectSession": "— Válasszon foglalkozást —",
+    "selectSession": "- Válasszon foglalkozást -",
     "viewList": "Lista",
     "viewGrid": "Rács"
   },
@@ -95,7 +95,7 @@
     "viewBtn": "Jelenlét megtekintése",
     "viewBtnShort": "Megtekintés",
     "viewBtnTitle": "Hallgatók listájának és jelenlétének megjelenítése ennél az alkalomnál",
-    "deleteTitle": "Alkalom és az összes kapcsolódó jelenlét törlése — visszavonhatatlan"
+    "deleteTitle": "Alkalom és az összes kapcsolódó jelenlét törlése - visszavonhatatlan"
   },
   "absences": {
     "noSessions": "Ehhez a tárgyhoz nincs rögzített foglalkozás.",
@@ -178,7 +178,7 @@
     "page": {
       "title": "QR kód létrehozása",
       "subtitle": "QR kód {{minutes}} percig érvényes · Token rendszeresen frissül",
-      "info": "Hozzon létre QR kódot egy adott foglalkozáshoz — a hallgatók beolvassák a kamerájukkal a jelenlét rögzítéséhez. A token biztonsági okokból automatikusan frissül.",
+      "info": "Hozzon létre QR kódot egy adott foglalkozáshoz - a hallgatók beolvassák a kamerájukkal a jelenlét rögzítéséhez. A token biztonsági okokból automatikusan frissül.",
       "subjectLabel": "Tárgy",
       "typeLabel": "Foglalkozás típusa",
       "numberLabel": "Foglalkozás száma",
@@ -197,11 +197,11 @@
     "page": {
       "title": "QR beolvasása",
       "subtitle": "Olvassa be a hallgatók személyes QR-kódjait a jelenlét rögzítéséhez",
-      "info": "Válassza ki a tantárgyat és az alkalmat, majd olvassa be a kamerával minden hallgató \"Saját QR\" kódját. A jelenlét azonnal rögzül — a már rögzített hallgatók duplikátumként jelennek meg.",
+      "info": "Válassza ki a tantárgyat és az alkalmat, majd olvassa be a kamerával minden hallgató \"Saját QR\" kódját. A jelenlét azonnal rögzül - a már rögzített hallgatók duplikátumként jelennek meg.",
       "sessionLabel": "Alkalom",
       "startBtn": "Beolvasás indítása",
       "stopBtn": "Leállítás",
-      "noSessions": "Ehhez a tantárgyhoz még nincs alkalom — először hozza létre a QR-kód oldalon.",
+      "noSessions": "Ehhez a tantárgyhoz még nincs alkalom - először hozza létre a QR-kód oldalon.",
       "cameraIdle": "A kamera nem aktív",
       "cameraError": "Nem sikerült hozzáférni a kamerához",
       "feedTitle": "Beolvasva",

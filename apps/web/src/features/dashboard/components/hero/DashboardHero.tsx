@@ -1,146 +1,120 @@
-import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
-import { latinToCyrillic, nameInitials } from "../../../../utils/latinToCyrillic";
+import { useTranslation } from "react-i18next";
+import { BookOpen, CalendarMonth } from "@tapizlabs/ui";
+import { latinToCyrillic } from "../../../../utils/latinToCyrillic";
 
-function pad(n: number) {
-  return String(n).padStart(2, "0");
+function pad(value: number) {
+  return String(value).padStart(2, "0");
 }
 
-interface PillItem {
+interface DashboardHeroMetric {
   label: string;
   value: ReactNode;
-  cls: string;
+  icon: ReactNode;
+  tone?: string;
 }
 
 interface DashboardHeroProps {
   now: Date;
   firstName: string;
-  activeSubjCount: number | null;
-  weeklyTotalSessions: number;
-  uniqueAtRiskCount: number;
-  pillData: PillItem[];
+  roleLabel: string;
+  description?: string;
+  metrics: DashboardHeroMetric[];
   facultyLogoUrl?: string | null;
   facultyName?: string | null;
-  facultyShortName?: string | null;
   universityName?: string | null;
-  universityShortName?: string | null;
 }
 
 export function DashboardHero({
   now,
   firstName,
-  activeSubjCount,
-  weeklyTotalSessions,
-  uniqueAtRiskCount,
-  pillData,
+  roleLabel,
+  description,
+  metrics,
   facultyLogoUrl,
   facultyName,
-  facultyShortName,
   universityName,
-  universityShortName,
 }: DashboardHeroProps) {
   const { t, i18n } = useTranslation("dashboard");
-  const isCyrl = i18n.language === "sr-Cyrl";
-  const label = (text: string | null | undefined) =>
-    text ? (isCyrl ? latinToCyrillic(text) : text) : null;
-  const shortLabel = (short: string | null | undefined, full: string | null | undefined) => {
-    const s = short ?? (full ? nameInitials(full) : null);
-    return label(s);
-  };
-
-  function greeting(h: number) {
-    if (h >= 6 && h < 12) return t("greetings.morning");
-    if (h >= 12 && h < 20) return t("greetings.afternoon");
-    return t("greetings.evening");
-  }
-
+  const isCyrillic = i18n.language === "sr-Cyrl";
+  const localize = (value: string | null | undefined) =>
+    value ? (isCyrillic ? latinToCyrillic(value) : value) : null;
+  const hour = now.getHours();
+  const greeting = hour >= 6 && hour < 12
+    ? t("greetings.morning")
+    : hour < 20
+      ? t("greetings.afternoon")
+      : t("greetings.evening");
   const dayName = t(`greetings.days.${now.getDay()}`);
-  const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
+  const date = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
 
   return (
-    <section className="grid grid-cols-1 gap-7 pb-7 pt-2 lg:grid-cols-2">
-      <div>
-        <div className="mb-3.5 flex items-center gap-3 text-[11px] font-semibold text-txt-3">
-          <span className="h-2 w-2 rounded-full shrink-0 bg-signal-400 tz-pulse" />
-          <span>{dayName} - {dateStr} - {pad(now.getHours())}:{pad(now.getMinutes())}</span>
-        </div>
-        <h1 className="font-display text-[clamp(32px,5vw,56px)] font-semibold leading-[1.02] tracking-tight text-txt-1">
-          {greeting(now.getHours())},{" "}
-          <span className="relative isolate inline-block px-0.5 text-primary-300">
-            {firstName}
-            <span className="absolute -bottom-1 left-0 right-0 -z-10 h-1.5 rounded-full bg-signal-400" />
-          </span>
-          <span className="text-signal-400">.</span>
-        </h1>
-        <div className="font-semibold mt-3.5 flex flex-wrap gap-5 text-sm text-txt-2">
-          <span>
-            <b className="font-semibold text-txt-1">{activeSubjCount ?? "-"}</b>{" "}
-            {t("assistant.kpi.activeSubjects").toLowerCase()}
-          </span>
-          <span className="text-txt-4">-</span>
-          <span>
-            <b className="font-semibold text-txt-1">{weeklyTotalSessions}</b> {t("assistant.kpi.weeklyAvg")}
-          </span>
-          {uniqueAtRiskCount > 0 && (
-            <>
-              <span className="text-txt-4">-</span>
-              <span>
-                <b className="font-semibold text-warn">{uniqueAtRiskCount}</b>{" "}
-                {t("assistant.shortcuts.atRisk").toLowerCase()}
-              </span>
-            </>
-          )}
-        </div>
-      </div>
+    <section className="relative isolate overflow-hidden rounded-2xl border border-border/70 bg-ink-200 shadow-sm">
+      <div aria-hidden="true" className="absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full bg-primary-300/12 blur-3xl" />
+      <div aria-hidden="true" className="absolute -bottom-28 left-1/3 -z-10 h-56 w-56 rounded-full bg-signal-400/10 blur-3xl" />
 
-      <div className="rounded-lg flex self-end border border-border bg-ink-200">
-        {facultyLogoUrl ? (
-          <div className="flex flex-1 items-center gap-2 border-r border-border p-3.5 px-4">
-            <img
-              src={facultyLogoUrl}
-              alt={facultyName ?? "Faculty logo"}
-              className="faculty-logo h-8 w-auto max-w-16 shrink-0 object-contain"
-            />
-            <div className="flex min-w-0 flex-col justify-center">
-              {(universityName || universityShortName) && (
-                <>
-                  <span className="hidden text-[11px] font-semibold leading-tight text-txt-4 sm:block">
-                    {label(universityName)}
-                  </span>
-                  <span className="text-[11px] font-semibold leading-tight text-txt-4 sm:hidden">
-                    {shortLabel(universityShortName, universityName)}
-                  </span>
-                </>
-              )}
-              {(facultyName || facultyShortName) && (
-                <>
-                  <span className="hidden text-[11px] font-semibold leading-tight text-txt-3 sm:block">
-                    {label(facultyName)}
-                  </span>
-                  <span className="text-[11px] font-semibold leading-tight text-txt-3 sm:hidden">
-                    {shortLabel(facultyShortName, facultyName)}
-                  </span>
-                </>
-              )}
-            </div>
+      <div className="grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] lg:items-end lg:p-8">
+        <div className="min-w-0">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border/70 bg-ink-100/75 px-3 py-1.5 text-[11px] font-semibold text-txt-3 shadow-sm backdrop-blur-sm">
+            <CalendarMonth size={13} className="text-primary-300" />
+            <span>{dayName} · {date} · {pad(hour)}:{pad(now.getMinutes())}</span>
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal-400 tz-pulse" />
           </div>
-        ) : (
-          pillData.slice(0, 1).map(({ label: lbl, value, cls }) => (
-            <div key={0} className={`flex flex-1 flex-col border-r border-border p-3.5 px-4 text-txt-1 ${cls}`}>
-              <div className="text-[11px] font-semibold text-txt-3">{lbl}</div>
-              <div className="mt-1.5 font-display text-[22px] font-semibold leading-none">{value}</div>
-            </div>
-          ))
-        )}
-        {pillData.slice(1).map(({ label: lbl, value, cls }, index) => (
-          <div
-            key={index + 1}
-            className={`flex flex-1 flex-col border-r border-border p-3.5 px-4 text-txt-1 last:border-r-0 ${cls}`}
-          >
-            <div className="text-[11px] font-semibold text-txt-3">{lbl}</div>
-            <div className="mt-1.5 font-display text-[22px] font-semibold leading-none">{value}</div>
+
+          <h1 className="max-w-2xl font-display text-[clamp(34px,5vw,52px)] font-semibold leading-[1.02] tracking-tight text-txt-1">
+            {greeting},{" "}
+            <span className="relative isolate inline-block text-primary-300">
+              {firstName}
+              <span className="absolute -bottom-0.5 left-0 right-0 -z-10 h-2 rounded-full bg-signal-400/45" />
+            </span>
+            <span className="text-signal-400">.</span>
+          </h1>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-border/60 pt-5">
+            <span className="rounded-full border border-primary-300/20 bg-primary-300/8 px-3 py-1 text-[11px] font-semibold capitalize text-primary-300">
+              {roleLabel}
+            </span>
+            {description ? <p className="text-xs text-txt-4">{description}</p> : null}
           </div>
-        ))}
+
+          {(facultyName || universityName) ? (
+            <div className="mt-4 flex max-w-xl items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/70 bg-ink-100/80">
+                {facultyLogoUrl ? (
+                  <img src={facultyLogoUrl} alt={facultyName ?? "Faculty logo"} className="faculty-logo h-7 w-auto max-w-8 object-contain" />
+                ) : (
+                  <BookOpen size={17} className="text-primary-300" />
+                )}
+              </span>
+              <span className="min-w-0">
+                {universityName ? <span className="block truncate text-[11px] text-txt-4">{localize(universityName)}</span> : null}
+                {facultyName ? <span className="block truncate text-xs font-semibold text-txt-2">{localize(facultyName)}</span> : null}
+              </span>
+            </div>
+          ) : null}
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          {metrics.map((metric, index) => (
+            <div
+              key={metric.label}
+              className={`rounded-xl border border-border/70 bg-ink-100/80 p-4 shadow-sm backdrop-blur-sm ${
+                metrics.length === 3 && index === 2 ? "col-span-2" : ""
+              }`}
+            >
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <span className="text-[11px] font-semibold text-txt-3">{metric.label}</span>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300">
+                  {metric.icon}
+                </span>
+              </div>
+              <div className={`font-display text-3xl font-semibold leading-none ${metric.tone ?? "text-txt-1"}`}>
+                {metric.value}
+              </div>
+              <div className="mt-2 h-1 w-10 rounded-full bg-primary-300" />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

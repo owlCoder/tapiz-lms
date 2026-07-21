@@ -64,7 +64,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
 
   if (activityLoading || submissionLoading) {
     return (
-      <div className="space-y-3 border-x border-b border-border-hi bg-ink-200 px-4 py-4 animate-pulse">
+      <div className="space-y-3 rounded-b-2xl border-x border-b border-border/60 bg-ink-200 px-4 py-4 animate-pulse">
         <Skeleton className="h-3 w-48" />
         <Skeleton className="h-8 w-full" />
       </div>
@@ -74,7 +74,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
   if (!activity) return null;
 
   return (
-    <div className="divide-y divide-border border-x border-b border-border-hi bg-ink-200 px-4">
+    <div className="divide-y divide-border/50 rounded-b-2xl border-x border-b border-border/60 bg-ink-200/90 px-4 shadow-sm">
       {activity.description && (
         <div className="py-4">
           <p className="mb-1 text-xs font-semibold text-txt-3">{t("practical.taskDescription")}</p>
@@ -93,13 +93,13 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
             {activity.attachments.map((attachment) => (
               <div
                 key={attachment.id}
-                className="rounded-md flex items-center justify-between border border-border-hi px-2.5 py-2 transition-colors hover:border-primary-300/40 hover:bg-ink-300"
+                className="flex items-center justify-between rounded-xl border border-border/60 bg-ink-100/70 px-3 py-2.5 transition-colors hover:border-primary-300/30 hover:bg-ink-300/70"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <Icon.FileText size={14} className="shrink-0 text-txt-4" />
                   <div className="min-w-0">
                     <p className="truncate text-xs font-medium text-txt-1">{attachment.fileName}</p>
-                    <p className="text-[10px] text-txt-4">{formatBytes(attachment.size)}</p>
+                    <p className="text-xs text-txt-4">{formatBytes(attachment.size)}</p>
                   </div>
                 </div>
                 <Button
@@ -146,13 +146,13 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
             {submission.files.map((file) => (
               <div
                 key={file.id}
-                className="rounded-md flex items-center justify-between border border-primary-300/20 bg-primary-300/5 px-2.5 py-2 transition-colors hover:border-primary-300/40"
+                className="flex items-center justify-between rounded-xl border border-primary-300/20 bg-primary-300/5 px-3 py-2.5 transition-colors hover:border-primary-300/40"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <Icon.FileText size={14} className="shrink-0 text-txt-4" />
                   <div className="min-w-0">
                     <p className="truncate text-xs font-medium text-txt-1">{file.fileName}</p>
-                    <p className="text-[10px] text-txt-4">{formatBytes(file.size)}</p>
+                    <p className="text-xs text-txt-4">{formatBytes(file.size)}</p>
                   </div>
                 </div>
                 <div className="flex shrink-0 gap-1.5">

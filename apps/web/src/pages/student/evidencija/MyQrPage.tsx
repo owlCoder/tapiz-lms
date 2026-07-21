@@ -5,7 +5,8 @@ import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { attendanceService } from "../../../features/attendance";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
-import { PageHeader, InfoBanner, FormError, Skeleton, QrCode } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { InfoBanner, FormError, Skeleton, QrCode } from "@tapizlabs/ui";
 import { qk } from "../../../shared/queryKeys";
 import { buildQrDataUrl } from "../../../utils/qrDataUrl";
 
@@ -41,47 +42,55 @@ export default function MyQrPage() {
 
   return (
       <div className="space-y-5">
-        <div className="animate-fade-in-up">
-          <PageHeader
-            icon={<QrCode size={18} className="text-primary-300 mt-1" />}
-            title={t("myQr.page.title")}
-            subtitle={t("myQr.page.subtitle")}
-          />
-        </div>
+        <PageHeader
+          icon={<QrCode size={18} />}
+          title={t("myQr.page.title")}
+          subtitle={t("myQr.page.subtitle")}
+        />
 
         <InfoBanner text={t("myQr.page.info")} />
 
-        <div className="md:max-w-sm md:mx-auto card flex flex-col items-center gap-4 py-8 animate-scale-in [animation-delay:80ms]">
-          {isLoading && <Skeleton className="h-64 w-64 rounded-xl" />}
+        <section className="relative isolate mx-auto max-w-3xl overflow-hidden rounded-2xl border border-border/60 bg-ink-200 p-5 shadow-sm animate-scale-in [animation-delay:80ms] sm:p-7">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
+            <QrCode className="absolute -right-9 -top-10 h-40 w-40 rotate-12 opacity-[0.065]" />
+            <QrCode className="absolute -bottom-10 -left-8 h-28 w-28 -rotate-12 opacity-[0.04]" />
+          </div>
 
-          {isError && <FormError message={t("myQr.page.loadError")} />}
+          <div className="relative z-10 grid min-h-90 items-center gap-8 md:grid-cols-[minmax(0,300px)_1fr]">
+            <div className="flex justify-center">
+              {isLoading ? <Skeleton className="h-68 w-68 rounded-2xl" /> : null}
+              {isError ? <FormError message={t("myQr.page.loadError")} /> : null}
+              {qrDataUrl && !isError ? (
+                <div className="rounded-2xl border border-border/60 bg-white p-3 shadow-lg">
+                  <img
+                    src={qrDataUrl}
+                    alt={t("myQr.page.title")}
+                    className="h-64 w-64 rounded-xl"
+                  />
+                </div>
+              ) : null}
+            </div>
 
-          {qrDataUrl && !isError && (
-            <>
-              <img
-                src={qrDataUrl}
-                alt={t("myQr.page.title")}
-                className="h-64 w-64 rounded-xl bg-white p-2"
-              />
-              <div className="text-center">
-                <p className="font-semibold text-base text-txt-1">
-                  {user?.firstName} {user?.lastName}
+            <div className="text-center md:text-left">
+              <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-primary-300/18 bg-primary-300/9 text-primary-300 md:mx-0">
+                <QrCode size={21} />
+              </span>
+              <p className="text-lg font-semibold text-txt-1">
+                {user?.firstName} {user?.lastName}
+              </p>
+              {secondsLeft !== null ? (
+                <p aria-live="polite" className="mt-2 inline-flex rounded-full border border-primary-300/18 bg-primary-300/8 px-3 py-1.5 text-xs font-medium text-primary-300">
+                  {secondsLeft > 0
+                    ? t("myQr.page.refreshesIn", { seconds: secondsLeft })
+                    : t("myQr.page.refreshing")}
                 </p>
-                {secondsLeft !== null && (
-                  <p className="text-xs text-txt-3 mt-1">
-                    {secondsLeft > 0
-                      ? t("myQr.page.refreshesIn", { seconds: secondsLeft })
-                      : t("myQr.page.refreshing")}
-                  </p>
-                )}
-              </div>
-            </>
-          )}
-        </div>
-
-        <p className="md:max-w-sm md:mx-auto text-xs text-txt-3 text-center animate-fade-in-up [animation-delay:160ms]">
-          {t("myQr.page.hint")}
-        </p>
+              ) : null}
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-txt-3">
+                {t("myQr.page.hint")}
+              </p>
+            </div>
+          </div>
+        </section>
       </div>
   );
 }

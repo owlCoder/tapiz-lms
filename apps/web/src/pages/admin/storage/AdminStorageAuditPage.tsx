@@ -1,6 +1,7 @@
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, PageHeader, History, ChevronLeft, ChevronRight } from "@tapizlabs/ui";
+import { Button, History, ChevronLeft, ChevronRight } from "@tapizlabs/ui";
 import { InfoBanner } from "../../../features/admin";
 import { useStorageAudit, StorageAuditTable } from "../../../features/storage-admin";
 

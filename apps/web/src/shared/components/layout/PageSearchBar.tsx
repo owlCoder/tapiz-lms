@@ -8,16 +8,19 @@ export function PageSearchBar() {
   const setOpen = useSetAtom(commandPaletteOpenAtom);
 
   return (
-    <div className="sticky top-0 z-20 mb-6 flex justify-center border-b border-border bg-ink-100 px-4 py-3">
+    <div className="sticky top-0 z-20 mb-6 flex justify-center border-b border-border/60 bg-ink-100/90 px-4 py-3.5 backdrop-blur-xl">
       <button
+        type="button"
         onClick={() => setOpen(true)}
-        className="flex h-9 w-full cursor-text items-center gap-3 rounded-md border border-border-hi bg-ink-300 px-4 text-left sm:max-w-xl"
+        className="group flex h-11 w-full cursor-text items-center gap-3 rounded-xl border border-border/70 bg-ink-200 px-3.5 text-left shadow-sm transition-[border-color,background-color,box-shadow] hover:border-primary-300/25 hover:bg-ink-300/70 hover:shadow-md sm:max-w-2xl"
       >
-        <Search size={14} className="shrink-0 text-primary-400" />
-        <span className="text-[13px] flex-1 text-txt-3">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary-300/8 text-primary-300 transition-colors group-hover:bg-primary-300/12">
+          <Search size={14} />
+        </span>
+        <span className="flex-1 text-sm text-txt-3">
           {t("commandPalette.placeholder")}
         </span>
-        <kbd className="shrink-0 rounded-xs border border-border-hi bg-ink-400 px-1.5 py-0.5 text-[10px] font-medium text-txt-4">
+        <kbd className="shrink-0 rounded-lg border border-border/70 bg-ink-300 px-2 py-1 text-xs font-medium text-txt-4">
           Ctrl+K
         </kbd>
       </button>

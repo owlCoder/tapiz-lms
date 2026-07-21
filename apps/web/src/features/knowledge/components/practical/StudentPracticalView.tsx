@@ -5,6 +5,7 @@ import { qk } from "../../../../shared/queryKeys";
 import { practicalService } from "@tapizlabs/sdk/knowledge";
 import * as Icon from "@tapizlabs/ui";
 import { LIST_ROW_PADDING_CLASSNAME, LIST_ROW_SHELL_CLASSNAME } from "../../../../shared/components/ui/listRowStyles";
+import { Pagination } from "../../../../shared/components/shared/Pagination";
 import {
   ActivityDetailExpanded,
   StudentPracticalViewEmptyState,
@@ -17,6 +18,8 @@ interface StudentPracticalViewProps {
   subjectId: number;
 }
 
+const PAGE_SIZE = 6;
+
 export function StudentPracticalView({ subjectId }: StudentPracticalViewProps) {
   const { t } = useTranslation("knowledge");
   const { data: activities = [], isLoading } = useQuery({
@@ -25,18 +28,23 @@ export function StudentPracticalView({ subjectId }: StudentPracticalViewProps) {
   });
 
   const [openId, setOpenId] = useState<number | null>(null);
+  const [requestedPage, setRequestedPage] = useState(1);
 
   if (isLoading) return <StudentPracticalViewLoading />;
   if (activities.length === 0) return <StudentPracticalViewEmptyState />;
 
+  const totalPages = Math.ceil(activities.length / PAGE_SIZE);
+  const page = Math.min(requestedPage, totalPages);
+  const pagedActivities = activities.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
   return (
     <div className="space-y-3">
-      {activities.map((activity) => {
+      {pagedActivities.map((activity) => {
         const expanded = openId === activity.id;
         const openUploads = isUploadOpen(activity);
 
         return (
-          <div key={activity.id}>
+          <div key={activity.id} className="[contain-intrinsic-size:auto_96px] [content-visibility:auto]">
             <button
               type="button"
               className={`${LIST_ROW_SHELL_CLASSNAME} ${LIST_ROW_PADDING_CLASSNAME} block w-full text-left ${
@@ -45,30 +53,30 @@ export function StudentPracticalView({ subjectId }: StudentPracticalViewProps) {
               onClick={() => setOpenId(expanded ? null : activity.id)}
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-tint-lavender">
                   <Icon.FileText size={16} className="text-primary-300" />
                 </div>
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate text-base font-semibold text-txt-1">{activity.title}</p>
-                    <span className="rounded-full shrink-0 border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
+                    <p className="truncate text-sm font-semibold text-txt-1">{activity.title}</p>
+                    <span className="rounded-full shrink-0 border border-border bg-ink-200 px-2 py-0.5 text-xs text-txt-3">
                       {activity.activityType}
                     </span>
-                    {openUploads && (
-                      <span className="rounded-full shrink-0 border border-good/40 bg-good/10 px-2 py-0.5 text-[11px] font-medium text-good">
+                    {openUploads ? (
+                      <span className="rounded-full shrink-0 border border-good/40 bg-good/10 px-2 py-0.5 text-xs font-medium text-good">
                         {t("practical.uploadOpenBadge")}
                       </span>
-                    )}
+                    ) : null}
                   </div>
                   <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
+                    <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-xs text-txt-3">
                       {t("practical.uploadRange", {
                         from: formatDate(activity.uploadsOpenAt),
                         to: formatDate(activity.uploadsCloseAt),
                       })}
                     </span>
-                    <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
+                    <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-xs text-txt-3">
                       {t("practical.attachments", { count: activity.attachmentCount })}
                     </span>
                   </div>
@@ -87,7 +95,18 @@ export function StudentPracticalView({ subjectId }: StudentPracticalViewProps) {
           </div>
         );
       })}
+      {totalPages > 1 ? (
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          totalItems={activities.length}
+          pageSize={PAGE_SIZE}
+          onChange={(nextPage) => {
+            setOpenId(null);
+            setRequestedPage(nextPage);
+          }}
+        />
+      ) : null}
     </div>
   );
 }
-

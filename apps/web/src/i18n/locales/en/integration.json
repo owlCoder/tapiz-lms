@@ -5,8 +5,8 @@
   },
   "hero": {
     "pill": "For faculties and universities",
-    "title": "Tapiz — the complete information kit.",
-    "description": "Everything a faculty or university needs to evaluate Tapiz — costs, savings, pricing, security and onboarding, in nine short sections.",
+    "title": "Tapiz - the complete information kit.",
+    "description": "Everything a faculty or university needs to evaluate Tapiz - costs, savings, pricing, security and onboarding, in nine short sections.",
     "contactCta": "Contact us",
     "tryFreeCta": "Try it free"
   },
@@ -25,21 +25,21 @@
     "pill": "For faculties and universities",
     "titlePrefix": "Modern teaching with no servers, no IT team, no busywork.",
     "titleHighlight": "Sign-up in minutes, not a semester.",
-    "description": "Tapiz LMS is a cloud platform for running teaching — attendance, grading, materials, quizzes and student communication in one place, with native Android apps for students and staff.",
+    "description": "Tapiz LMS is a cloud platform for running teaching - attendance, grading, materials, quizzes and student communication in one place, with native Android apps for students and staff.",
     "problem": {
       "title": "The problem we solve",
-      "body": "Records in spreadsheets, materials scattered across emails and shared drives, attendance on paper. Or Moodle — \"free\", but it needs its own server, an IT person, regular patching and backups. Either way, teaching staff spend hours on administration instead of teaching."
+      "body": "Records in spreadsheets, materials scattered across emails and shared drives, attendance on paper. Or Moodle - \"free\", but it needs its own server, an IT person, regular patching and backups. Either way, teaching staff spend hours on administration instead of teaching."
     },
     "approach": {
       "title": "The Tapiz approach",
-      "body": "A fully managed platform: the faculty gets an account and starts working. Zero servers, zero installation, zero maintenance. Upgrades, backups and security patches are our job — transparently tracked on a public status page."
+      "body": "A fully managed platform: the faculty gets an account and starts working. Zero servers, zero installation, zero maintenance. Upgrades, backups and security patches are our job - transparently tracked on a public status page."
     },
     "getTitle": "What you get",
     "get": [
       {
         "title": "Paperless records",
         "items": [
-          "QR attendance — a student scans, attendance is recorded",
+          "QR attendance - a student scans, attendance is recorded",
           "Score sheets with PDF/CSV export",
           "Grades, activities and absence reports"
         ]
@@ -55,7 +55,7 @@
       {
         "title": "Native mobile experience",
         "items": [
-          "Real Android apps for students and administration — not a web wrapper",
+          "Real Android apps for students and administration - not a web wrapper",
           "Everything also on the web, from any device",
           "One account for the entire Tapiz ecosystem"
         ]
@@ -84,7 +84,7 @@
   "costs": {
     "pill": "\"But Moodle is free?\"",
     "title": "Free software is not a free system.",
-    "description": "Moodle costs nothing — until you count the server, the person who maintains it, twice-yearly upgrades and the backups someone must be accountable for. Here is an honest comparison of the three realistic options a faculty has today.",
+    "description": "Moodle costs nothing - until you count the server, the person who maintains it, twice-yearly upgrades and the backups someone must be accountable for. Here is an honest comparison of the three realistic options a faculty has today.",
     "tableTitle": "Line-by-line comparison",
     "table": {
       "headers": {
@@ -106,23 +106,23 @@
           "item": "Server / hosting",
           "statusQuo": "none",
           "moodle": "VPS or on-prem server: ~€300–600/yr + power/space if local*",
-          "tapiz": "included — €0"
+          "tapiz": "included - €0"
         },
         {
           "item": "IT maintenance",
           "statusQuo": "hidden: every assistant is their own IT",
           "moodle": "installs, patches, upgrades 2×/yr, plugins: realistically 3–6 h/month of skilled work (~€900–1,800/yr)*",
-          "tapiz": "0 hours — we maintain it"
+          "tapiz": "0 hours - we maintain it"
         },
         {
           "item": "Backup and recovery",
-          "statusQuo": "none — one lost laptop means lost records",
+          "statusQuo": "none - one lost laptop means lost records",
           "moodle": "someone at the faculty must set it up and own it",
           "tapiz": "automatic, included"
         },
         {
           "item": "Security patches",
-          "statusQuo": "—",
+          "statusQuo": "-",
           "moodle": "the faculty's responsibility; unpatched Moodle is a common breach vector",
           "tapiz": "priority, automatic"
         },
@@ -146,7 +146,7 @@
         },
         {
           "item": "Time to launch",
-          "statusQuo": "—",
+          "statusQuo": "-",
           "moodle": "weeks (server procurement, install, configuration)",
           "tapiz": "1 day"
         },
@@ -154,11 +154,11 @@
           "item": "Realistic annual cost",
           "statusQuo": "\"€0\" + staff hours + risk of data loss",
           "moodle": "~€1,200–2,400/yr* + accountability for security and backups",
-          "tapiz": "from €490/yr — fixed and predictable",
+          "tapiz": "from €490/yr - fixed and predictable",
           "highlight": true
         }
       ],
-      "footnote": "* Estimates: VPS/hosting at regional market rates; IT work at €25/h. If the faculty already has an IT department, the cost isn't zero — those are hours that department doesn't spend elsewhere. Substitute your own figures if you wish."
+      "footnote": "* Estimates: VPS/hosting at regional market rates; IT work at €25/h. If the faculty already has an IT department, the cost isn't zero - those are hours that department doesn't spend elsewhere. Substitute your own figures if you wish."
     },
     "questionsTitle": "Three questions for internal discussion",
     "questions": [
@@ -179,9 +179,9 @@
   "savings": {
     "pill": "Numbers, not promises",
     "title": "What a faculty actually saves with Tapiz.",
-    "description": "Every projection below uses deliberately conservative assumptions, stated next to each chart — real savings are typically higher. Substitute your own figures and the math still works in your favour.",
+    "description": "Every projection below uses deliberately conservative assumptions, stated next to each chart - real savings are typically higher. Substitute your own figures and the math still works in your favour.",
     "annualChart": {
-      "title": "Annual cost of running teaching — three options",
+      "title": "Annual cost of running teaching - three options",
       "assumptions": "Assumptions: 6 assistants × 1.5 h of admin per week × 30 weeks × €10/h (status quo); Moodle = midpoint of the realistic hosting + IT range (€1,200–2,400/yr).",
       "ariaLabel": "Annual cost: status quo €2,700, Moodle €1,800, Tapiz Pro €490",
       "statusQuoLabel": "Excel + email + paper",
@@ -222,7 +222,7 @@
       },
       {
         "value": "270 h",
-        "label": "per year for a faculty with 6 assistants — almost 7 working weeks"
+        "label": "per year for a faculty with 6 assistants - almost 7 working weeks"
       },
       {
         "value": "5.5×",
@@ -279,7 +279,7 @@
   "projections": {
     "pill": "Where you'll be a year from now",
     "title": "From the first week to a habit for the whole faculty.",
-    "description": "We don't ask you to take our word for it — here's what a typical adoption curve looks like when a faculty switches to Tapiz, and what really changes over the first 12 months.",
+    "description": "We don't ask you to take our word for it - here's what a typical adoption curve looks like when a faculty switches to Tapiz, and what really changes over the first 12 months.",
     "chart": {
       "title": "Adoption through the first year",
       "assumptions": "A typical curve: a pilot department in the first semester, expansion across the whole faculty in the second, and full-scale use from the third year onward.",
@@ -289,11 +289,11 @@
       "month6": "Month 6",
       "month9": "Month 9",
       "month12": "Month 12",
-      "month1Tooltip": "Month 1: ≈ 15% — pilot department, first sign-ups",
-      "month3Tooltip": "Month 3: ≈ 40% — the whole semester running on Tapiz",
-      "month6Tooltip": "Month 6: ≈ 65% — expansion across the whole faculty",
-      "month9Tooltip": "Month 9: ≈ 80% — newly enrolled students are on the system from day one",
-      "month12Tooltip": "Month 12: ≈ 90%+ — Tapiz is the default way of working",
+      "month1Tooltip": "Month 1: ≈ 15% - pilot department, first sign-ups",
+      "month3Tooltip": "Month 3: ≈ 40% - the whole semester running on Tapiz",
+      "month6Tooltip": "Month 6: ≈ 65% - expansion across the whole faculty",
+      "month9Tooltip": "Month 9: ≈ 80% - newly enrolled students are on the system from day one",
+      "month12Tooltip": "Month 12: ≈ 90%+ - Tapiz is the default way of working",
       "peakLabel": "90%+ active",
       "footnote": "Share of active teaching staff and students at the faculty"
     },
@@ -301,19 +301,19 @@
     "monthly": [
       {
         "value": "M1",
-        "label": "The pilot department runs on Tapiz — attendance and grades go paperless"
+        "label": "The pilot department runs on Tapiz - attendance and grades go paperless"
       },
       {
         "value": "M3",
-        "label": "The whole first semester completed through the system — no more comparing with the old way"
+        "label": "The whole first semester completed through the system - no more comparing with the old way"
       },
       {
         "value": "M6",
-        "label": "The whole faculty has switched over — new teaching staff onboard in a single day"
+        "label": "The whole faculty has switched over - new teaching staff onboard in a single day"
       },
       {
         "value": "M12",
-        "label": "Tapiz is just \"how we do this\" — the question is no longer whether, but how you managed without it before"
+        "label": "Tapiz is just \"how we do this\" - the question is no longer whether, but how you managed without it before"
       }
     ],
     "comparisonTitle": "Comparison: first week versus today (typical faculty)",
@@ -327,7 +327,7 @@
         {
           "metric": "Time to record attendance per class",
           "before": "10–15 min, by hand",
-          "after": "0 min — QR scan"
+          "after": "0 min - QR scan"
         },
         {
           "metric": "Where current grades and points live",
@@ -346,31 +346,31 @@
         },
         {
           "metric": "Onboarding a new assistant onto the system",
-          "before": "—",
+          "before": "-",
           "after": "1 day, no IT involvement"
         }
       ]
     },
-    "growthTitle": "Growth across the ecosystem — you don't stop at the LMS",
+    "growthTitle": "Growth across the ecosystem - you don't stop at the LMS",
     "growthIntro": "Faculties rarely stay on just one tool. A typical path over the first year:",
     "growthTimeline": [
       {
         "when": "Month 1–2",
         "what": "Tapiz LMS for teaching",
-        "body": "Attendance, grades, materials — the core workflow."
+        "body": "Attendance, grades, materials - the core workflow."
       },
       {
         "when": "Month 3–6",
         "what": "Tapiz Boards for projects and theses",
-        "body": "Departments start tracking seminar papers and theses through kanban boards — no extra sign-up needed."
+        "body": "Departments start tracking seminar papers and theses through kanban boards - no extra sign-up needed."
       },
       {
         "when": "Month 6–12",
         "what": "Tapiz Mail and Whiteboard in everyday use",
-        "body": "Official correspondence and online office hours move into the same ecosystem — one account, everything in one place."
+        "body": "Official correspondence and online office hours move into the same ecosystem - one account, everything in one place."
       }
     ],
-    "disclaimer": "These figures are typical projections based on common adoption patterns for similar platforms in education, not a measurement of your specific faculty. Your pace depends on faculty size and the number of subjects in the pilot — in the pilot program offer we agree on metrics tailored to you."
+    "disclaimer": "These figures are typical projections based on common adoption patterns for similar platforms in education, not a measurement of your specific faculty. Your pace depends on faculty size and the number of subjects in the pilot - in the pilot program offer we agree on metrics tailored to you."
   },
   "pilot": {
     "pill": "No risk · no commitment · no card",
@@ -384,7 +384,7 @@
       },
       {
         "label": "Scope",
-        "value": "One department, one year of study, or up to 5 subjects — you choose where the effect would be most visible."
+        "value": "One department, one year of study, or up to 5 subjects - you choose where the effect would be most visible."
       },
       {
         "label": "Functionality",
@@ -399,14 +399,14 @@
         "value": "None. When the pilot ends, you decide: continue on Pro, switch to the free Starter, or export all data and part ways."
       }
     ],
-    "divisionTitle": "Division of work — we do the hard part",
+    "divisionTitle": "Division of work - we do the hard part",
     "weDo": {
       "title": "What the Tapiz team does",
       "items": [
         "We create the faculty, departments and subjects in the system",
         "We import the student roster (CSV or registrar's list)",
-        "We run staff training — 1 hour, in person or online",
-        "Direct support throughout the pilot — no ticket queue",
+        "We run staff training - 1 hour, in person or online",
+        "Direct support throughout the pilot - no ticket queue",
         "At the end: a usage report for faculty leadership"
       ]
     },
@@ -416,7 +416,7 @@
         "Appoints a contact person (vice-dean for teaching or head of department)",
         "Provides the list of subjects and students for the pilot",
         "Staff use the system in regular teaching",
-        "That's all — no installation, servers or IT work"
+        "That's all - no installation, servers or IT work"
       ]
     },
     "successTitle": "How we measure pilot success",
@@ -437,17 +437,17 @@
     ],
     "successFootnote": "If the metrics don't show clear value, we part ways without a single euro signed, and you export and keep your data.",
     "afterTitle": "After the pilot",
-    "afterBody": "Faculties that continue move to the Pro plan — from €490 per year per faculty — with the price locked on the day the pilot is signed, so there's no increase between pilot and contract. All data entered during the pilot stays: no re-entry, the semester continues uninterrupted. For universities with multiple faculties we prepare a Campus quote."
+    "afterBody": "Faculties that continue move to the Pro plan - from €490 per year per faculty - with the price locked on the day the pilot is signed, so there's no increase between pilot and contract. All data entered during the pilot stays: no re-entry, the semester continues uninterrupted. For universities with multiple faculties we prepare a Campus quote."
   },
   "pricing": {
     "pill": "Plans that scale with the institution",
     "title": "Start free. Pay only when you see the value.",
-    "description": "Start with one subject, expand to a department, then adopt Tapiz as the central system for the whole faculty — without changing how you work and with no hidden costs.",
+    "description": "Start with one subject, expand to a department, then adopt Tapiz as the central system for the whole faculty - without changing how you work and with no hidden costs.",
     "plans": {
       "starter": {
         "name": "Starter",
         "price": "Free",
-        "period": "forever — no card, no expiry",
+        "period": "forever - no card, no expiry",
         "description": "Everything needed for one subject or a system trial.",
         "features": [
           "Up to 2 subjects",
@@ -499,14 +499,14 @@
       },
       {
         "value": "~€41",
-        "label": "per month — less than one Office license for a team"
+        "label": "per month - less than one Office license for a team"
       },
       {
         "value": "2–4×",
         "label": "cheaper than the realistic annual cost of self-hosted Moodle*"
       }
     ],
-    "contextFootnote": "* See the \"True costs\" section — a Moodle server plus IT maintenance realistically costs €1,200–2,400 per year.",
+    "contextFootnote": "* See the \"True costs\" section - a Moodle server plus IT maintenance realistically costs €1,200–2,400 per year.",
     "procurementTitle": "How procurement works",
     "procurementIntro": "We know how university procurement works, so the process is built for institutions, not credit cards:",
     "procurementSteps": [
@@ -523,7 +523,7 @@
         "body": "Once payment is recorded we activate the license; subjects and students are imported the same day."
       }
     ],
-    "procurementFootnote": "Billed once a year, in advance. No automatic renewal without your confirmation — before the license expires you receive a notice and a new quote."
+    "procurementFootnote": "Billed once a year, in advance. No automatic renewal without your confirmation - before the license expires you receive a notice and a new quote."
   },
   "security": {
     "pill": "Technical FAQ",
@@ -539,7 +539,7 @@
           },
           {
             "question": "Is the data encrypted?",
-            "answer": "Yes — all traffic goes exclusively over HTTPS/TLS in transit, and databases and file storage are also encrypted at rest at the provider level."
+            "answer": "Yes - all traffic goes exclusively over HTTPS/TLS in transit, and databases and file storage are also encrypted at rest at the provider level."
           },
           {
             "question": "How are backups done?",
@@ -547,11 +547,11 @@
           },
           {
             "question": "What is the availability, and how can we verify it?",
-            "answer": "Target availability is 99.9%, and the actual availability of every component is publicly visible in real time at status.tapiz.site. We don't ask you to take our word for it — check any time."
+            "answer": "Target availability is 99.9%, and the actual availability of every component is publicly visible in real time at status.tapiz.site. We don't ask you to take our word for it - check any time."
           },
           {
             "question": "How do you track errors and performance?",
-            "answer": "An internal error, performance and alerting system (Tapiz Sentinel) monitors production 24/7 — incidents are usually detected and resolved before users report them."
+            "answer": "An internal error, performance and alerting system (Tapiz Sentinel) monitors production 24/7 - incidents are usually detected and resolved before users report them."
           }
         ]
       },
@@ -560,11 +560,11 @@
         "items": [
           {
             "question": "How is user sign-in handled?",
-            "answer": "Centralised single sign-on — one account for all Tapiz products — via the industry-standard OAuth 2.0 with PKCE. Passwords are stored only as hashes; two-factor authentication (TOTP 2FA) is available on every account."
+            "answer": "Centralised single sign-on - one account for all Tapiz products - via the industry-standard OAuth 2.0 with PKCE. Passwords are stored only as hashes; two-factor authentication (TOTP 2FA) is available on every account."
           },
           {
             "question": "Who can access our faculty's data?",
-            "answer": "Access is strictly separated by role (student, assistant, faculty manager, administrator) and by institution — staff of one faculty cannot see another's data. All administrative actions are recorded in an audit log available to faculty management."
+            "answer": "Access is strictly separated by role (student, assistant, faculty manager, administrator) and by institution - staff of one faculty cannot see another's data. All administrative actions are recorded in an audit log available to faculty management."
           },
           {
             "question": "Can Tapiz staff read our data?",
@@ -577,7 +577,7 @@
         "items": [
           {
             "question": "Is the system GDPR-compliant?",
-            "answer": "Yes — data is processed in the EU, following data minimisation, and the faculty remains the data controller while Tapiz acts as the processor. A data processing agreement (DPA) is signed alongside the commercial contract."
+            "answer": "Yes - data is processed in the EU, following data minimisation, and the faculty remains the data controller while Tapiz acts as the processor. A data processing agreement (DPA) is signed alongside the commercial contract."
           },
           {
             "question": "Whose data is it, and what happens if we terminate?",
@@ -585,22 +585,22 @@
           },
           {
             "question": "Are we locked in to Tapiz?",
-            "answer": "No. Data export is a standard feature, not a special service. The ecosystem is also deliberately loosely coupled: companion tools depend on the central system only at sign-in — one component going down does not take the others with it."
+            "answer": "No. Data export is a standard feature, not a special service. The ecosystem is also deliberately loosely coupled: companion tools depend on the central system only at sign-in - one component going down does not take the others with it."
           }
         ]
       }
     ],
     "itTitle": "What your IT department needs to do",
-    "itBody": "Nothing. No servers to procure, no installation, no ports to open, no agents on machines. Tapiz runs in the browser and through Android apps over standard HTTPS. The only \"integration\" is providing the student roster during onboarding — and we handle that part too."
+    "itBody": "Nothing. No servers to procure, no installation, no ports to open, no agents on machines. Tapiz runs in the browser and through Android apps over standard HTTPS. The only \"integration\" is providing the student roster during onboarding - and we handle that part too."
   },
   "onboarding": {
     "pill": "From decision to teaching: 2 weeks",
     "title": "Onboarding without a project, consultants or an IT department.",
-    "description": "The biggest fear with a new system isn't the price — it's the migration. So the whole process is reduced to one student roster and one hour of training. We do everything else.",
+    "description": "The biggest fear with a new system isn't the price - it's the migration. So the whole process is reduced to one student roster and one hour of training. We do everything else.",
     "timelineTitle": "Timeline",
     "timeline": [
       {
-        "when": "Day 1 — same day as confirmation",
+        "when": "Day 1 - same day as confirmation",
         "what": "Faculty and accounts created",
         "body": "We open your faculty in the system and create departments and subjects to match your schedule. The faculty manager receives an administrator account with 2FA."
       },
@@ -611,7 +611,7 @@
       },
       {
         "when": "Week 1",
-        "what": "Staff training — 1 hour",
+        "what": "Staff training - 1 hour",
         "body": "One session, in person or online, for all assistants and teachers: posting announcements, uploading materials, QR attendance in class, entering points."
       },
       {
@@ -625,7 +625,7 @@
         "body": "A short call with your contact person: what's working well, what to adjust. From then on, normal operation with priority support."
       }
     ],
-    "needTitle": "What we need from you — the complete list",
+    "needTitle": "What we need from you - the complete list",
     "needBefore": {
       "title": "Before the start (one-off)",
       "items": [
@@ -641,41 +641,41 @@
         "A server, hosting or an IT project",
         "Installing anything on faculty computers",
         "Hiring external consultants",
-        "Changing your grading approach — Tapiz adapts to your point schemes, not the other way round"
+        "Changing your grading approach - Tapiz adapts to your point schemes, not the other way round"
       ]
     },
     "midSemesterTitle": "Starting mid-semester?",
-    "midSemesterBody": "Possible. Attendance and points are recorded from the day of onboarding, and existing records are imported into score sheets — the semester doesn't have to reset. Still, the most natural start is the beginning of a semester or the autumn intake."
+    "midSemesterBody": "Possible. Attendance and points are recorded from the day of onboarding, and existing records are imported into score sheets - the semester doesn't have to reset. Still, the most natural start is the beginning of a semester or the autumn intake."
   },
   "ecosystem": {
     "pill": "Grows with you",
     "title": "You're not buying one tool. You're unlocking a platform.",
-    "description": "Tapiz LMS is the centre, but the same account opens a whole set of teaching and collaboration tools — no new registrations, passwords or contracts. Each tool also works on its own: this is not a bundle you must use in full, but a platform you unlock at your own pace.",
+    "description": "Tapiz LMS is the centre, but the same account opens a whole set of teaching and collaboration tools - no new registrations, passwords or contracts. Each tool also works on its own: this is not a bundle you must use in full, but a platform you unlock at your own pace.",
     "toolsTitle": "Tools your faculty gets with the same account",
     "tools": [
       {
-        "name": "Tapiz LMS — the centre",
+        "name": "Tapiz LMS - the centre",
         "body": "Subjects, QR attendance, score sheets, materials, quizzes, office hours, notifications, analytics. Web + native Android apps for students and administration. Accounts, roles and licenses for everything else live here."
       },
       {
-        "name": "Tapiz Boards — team organisation",
-        "body": "Kanban boards for student projects, departments and research teams — tasks, deadlines, collaboration. Ideal for tracking seminar papers and theses."
+        "name": "Tapiz Boards - team organisation",
+        "body": "Kanban boards for student projects, departments and research teams - tasks, deadlines, collaboration. Ideal for tracking seminar papers and theses."
       },
       {
-        "name": "Tapiz Whiteboard — a board for teaching",
-        "body": "A digital whiteboard for lectures, office hours and remote work — drawing and explaining in real time, no installation, in the browser."
+        "name": "Tapiz Whiteboard - a board for teaching",
+        "body": "A digital whiteboard for lectures, office hours and remote work - drawing and explaining in real time, no installation, in the browser."
       },
       {
-        "name": "Tapiz Mail — university email",
-        "body": "A university mailbox integrated into Tapiz (Pro plan) — official correspondence in the same place as the courses, instead of scattered across private addresses."
+        "name": "Tapiz Mail - university email",
+        "body": "A university mailbox integrated into Tapiz (Pro plan) - official correspondence in the same place as the courses, instead of scattered across private addresses."
       },
       {
-        "name": "Tapiz Forms and Docs — institutional work",
+        "name": "Tapiz Forms and Docs - institutional work",
         "body": "Surveys and forms across departments and teams and a shared workspace for institutional documents (Campus plan)."
       },
       {
-        "name": "Tapiz Cloud — transparency",
-        "body": "A public status page where anyone — your IT department and your students — sees the availability of every component in real time."
+        "name": "Tapiz Cloud - transparency",
+        "body": "A public status page where anyone - your IT department and your students - sees the availability of every component in real time."
       }
     ],
     "architectureTitle": "An architecture that protects the faculty, not the vendor",
@@ -695,6 +695,6 @@
       }
     ],
     "adminTitle": "One subscription, one administration",
-    "adminBody": "For faculty leadership this means one contract, one annual invoice, one user list — instead of five different tools with five registrations, five privacy policies and five places where data leaks. When a student graduates or an assistant leaves, one account is closed and access disappears everywhere."
+    "adminBody": "For faculty leadership this means one contract, one annual invoice, one user list - instead of five different tools with five registrations, five privacy policies and five places where data leaks. When a student graduates or an assistant leaves, one account is closed and access disappears everywhere."
   }
 }

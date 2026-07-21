@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { SectionHeader } from "../../features/dashboard";
 import { Button } from "@tapizlabs/ui";
 import { SidePanel, useToast } from "@tapizlabs/ui";

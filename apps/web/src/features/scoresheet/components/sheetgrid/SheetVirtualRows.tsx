@@ -54,7 +54,7 @@ function InlineTextCell({ value, isReadOnly, onSave, placeholder, mono }: Inline
       className={`px-3 py-2 min-h-8 cursor-default text-xs${mono ? " whitespace-nowrap" : ""} ${value ? "text-txt-1" : "text-txt-3 italic"}`}
       title={isReadOnly ? undefined : t("grid.editCellHint")}
     >
-      {value || (placeholder ?? "—")}
+      {value || (placeholder ?? "-")}
     </div>
   );
 }
@@ -129,7 +129,7 @@ export function SheetVirtualRows({
                   value={row.studentName}
                   isReadOnly={isReadOnly}
                   onSave={(v) => onRowInfoSave(row.id, v, row.indexNumber)}
-                  placeholder="—"
+                  placeholder="-"
                 />
               </div>
             </td>
@@ -138,7 +138,7 @@ export function SheetVirtualRows({
                 value={row.indexNumber}
                 isReadOnly={isReadOnly}
                 onSave={(v) => onRowInfoSave(row.id, row.studentName, v)}
-                placeholder="—"
+                placeholder="-"
                 mono
               />
             </td>

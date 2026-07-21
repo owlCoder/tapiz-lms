@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Bell } from "@tapizlabs/ui";
 import type { QuickLink } from "../types";
 
-/* Mini decorative doodle bleeding off the tile's bottom-right corner — low-alpha,
+/* Mini decorative doodle bleeding off the tile's bottom-right corner - low-alpha,
    clipped to the tile, behind the content (Android dashboard quick-action parity). */
 function TileDoodle({ icon }: { icon: QuickLink["icon"] }) {
   if (!isValidElement<{ size?: number }>(icon)) return null;
@@ -28,11 +28,11 @@ export function QuickActionsSection({
   onNotificationOpen,
 }: QuickActionsSectionProps) {
   return (
-    <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <button
         type="button"
         onClick={onNotificationOpen}
-        className="group relative isolate overflow-hidden flex w-full items-center gap-3.5 bg-ink-200 p-[18px_20px] text-left transition-colors hover:bg-ink-300"
+        className="group relative isolate flex w-full items-center gap-3.5 overflow-hidden rounded-xl border border-border/70 bg-ink-200 p-[18px_20px] text-left shadow-sm transition-colors hover:border-primary-300/25 hover:bg-ink-300"
       >
         <TileDoodle icon={<Bell />} />
         <span className="absolute bottom-0 left-0 top-0 w-0.75 bg-primary-300 opacity-0 transition-opacity group-hover:opacity-100" />
@@ -56,7 +56,7 @@ export function QuickActionsSection({
         <Link
           key={action.to}
           to={action.to}
-          className="group relative isolate overflow-hidden flex items-center gap-3.5 bg-ink-200 p-[18px_20px] transition-colors hover:bg-ink-300"
+          className="group relative isolate flex items-center gap-3.5 overflow-hidden rounded-xl border border-border/70 bg-ink-200 p-[18px_20px] shadow-sm transition-colors hover:border-primary-300/25 hover:bg-ink-300"
         >
           <TileDoodle icon={action.icon} />
           <span className="absolute bottom-0 left-0 top-0 w-0.75 bg-signal-400 opacity-0 transition-opacity group-hover:opacity-100" />
@@ -77,4 +77,3 @@ export function QuickActionsSection({
     </div>
   );
 }
-

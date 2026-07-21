@@ -1,4 +1,4 @@
-// Compact colored card per student — the "grid" view mode. Click toggles present/absent.
+// Compact colored card per student - the "grid" view mode. Click toggles present/absent.
 import { Avatar, CheckCircle } from "@tapizlabs/ui";
 import { Spinner } from "@tapizlabs/ui";
 import type { Student } from "../../../../../shared/models/Student";

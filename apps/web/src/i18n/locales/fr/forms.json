@@ -4,7 +4,7 @@
     "subtitle": "{{count}} formulaires · Créez des sondages et collectez des réponses",
     "subtitle_one": "{{count}} formulaire · Créez des sondages et collectez des réponses",
     "subtitle_other": "{{count}} formulaires · Créez des sondages et collectez des réponses",
-    "info": "Créez des sondages et questionnaires que les étudiants remplissent via un lien public. Le formulaire doit être actif pour que les étudiants puissent le remplir — les formulaires inactifs n'acceptent pas de nouvelles réponses.",
+    "info": "Créez des sondages et questionnaires que les étudiants remplissent via un lien public. Le formulaire doit être actif pour que les étudiants puissent le remplir - les formulaires inactifs n'acceptent pas de nouvelles réponses.",
     "backToForms": "Retour aux formulaires",
     "close": "Fermer",
     "newForm": "Nouveau formulaire",
@@ -38,7 +38,7 @@
     "errorOptions": "Une question avec options doit avoir au moins une option.",
     "errorToken": "Cet identifiant public est déjà utilisé. Veuillez en choisir un autre.",
     "subjectLabel": "Matière",
-    "subjectNone": "— aucune matière —",
+    "subjectNone": "- aucune matière -",
     "subjectHint": "Choisissez une matière pour partager le formulaire avec ses assistants.",
     "subjectLockedHint": "La matière ne peut pas être modifiée après la création.",
     "subjectLabelShort": "Matière"
@@ -54,8 +54,8 @@
     "tooltipResponses": "Voir toutes les réponses soumises pour ce formulaire",
     "tooltipEdit": "Modifier les questions et les paramètres du formulaire",
     "tooltipEditDisabled": "Ce formulaire est partagé en lecture seule",
-    "tooltipActivate": "Activer le formulaire — autoriser les soumissions",
-    "tooltipDeactivate": "Désactiver le formulaire — arrêter les nouvelles réponses",
+    "tooltipActivate": "Activer le formulaire - autoriser les soumissions",
+    "tooltipDeactivate": "Désactiver le formulaire - arrêter les nouvelles réponses",
     "tooltipDeactivateDisabled": "Seul le propriétaire ou un assistant avec droit d’édition peut changer le statut du formulaire",
     "tooltipDelete": "Supprimer définitivement le formulaire et toutes ses réponses",
     "btnLink": "Lien",
@@ -122,7 +122,7 @@
     "openUntil": "Formulaire ouvert jusqu'au",
     "textPlaceholder": "Votre réponse...",
     "numberPlaceholder": "0",
-    "selectPlaceholder": "— Sélectionnez une option —",
+    "selectPlaceholder": "- Sélectionnez une option -",
     "submitError": "Erreur lors de l'envoi des réponses. Veuillez réessayer.",
     "unavailableTitle": "Formulaire indisponible",
     "unavailableMessage": "Ce formulaire n'existe pas ou a été désactivé.",
@@ -185,7 +185,7 @@
     "title": "Partager le formulaire",
     "subtitle": "Partagez ce formulaire avec les assistants de la matière",
     "member": "Assistant",
-    "choose": "— sélectionner —",
+    "choose": "- sélectionner -",
     "permission": "Permission",
     "view": "Lecture",
     "edit": "Édition",
@@ -221,6 +221,6 @@
     "textPlaceholder": "Votre réponse",
     "numberPlaceholder": "Saisir un nombre",
     "selectPlaceholder": "Choisir une option",
-    "submittedThanks": "Merci — votre réponse a été enregistrée."
+    "submittedThanks": "Merci - votre réponse a été enregistrée."
   }
 }

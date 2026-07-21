@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { PageHeader, SidePanel, Button, ConfirmDialog, InfoBanner as DSInfoBanner, Book, UserCheck, UserMinus, Check, X } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { SidePanel, Button, ConfirmDialog, InfoBanner as DSInfoBanner, Book, UserCheck, UserMinus, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Pagination } from "../../shared/components/shared/Pagination";
 import { adminService, AdminSearchInput, FilterBar, InfoBanner, Field, adminInputClass as iS, useAllFaculties, useUniversities, useFacultiesByUniversity } from "../../features/admin";
@@ -58,7 +59,7 @@ export default function AdminStudentsPage() {
         <PageHeader
           icon={<UserCheck size={18} />}
           title={t("students.title")}
-          subtitle={t("students.subtitle", { count: data?.total ?? "—" })}
+          subtitle={t("students.subtitle", { count: data?.total ?? "-" })}
         />
 
         <InfoBanner text={t("students.info")} />
@@ -131,14 +132,14 @@ export default function AdminStudentsPage() {
           <Field label={t("shared.fields.university")}>
             <select className={iS} value={univId} onChange={(e) => { setUnivId(e.target.value ? Number(e.target.value) : ""); setFacId(""); }}>
               <option value="">{t("shared.options.noLink")}</option>
-              {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} — {u.name}</option>)}
+              {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} - {u.name}</option>)}
             </select>
           </Field>
           {univId && (
             <Field label={t("shared.fields.faculty")}>
               <select className={iS} value={facId} onChange={(e) => setFacId(e.target.value ? Number(e.target.value) : "")}>
                 <option value="">{t("shared.options.noFaculty")}</option>
-                {formFaculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} — {f.name}</option>)}
+                {formFaculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} - {f.name}</option>)}
               </select>
             </Field>
           )}

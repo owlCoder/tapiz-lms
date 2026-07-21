@@ -11,7 +11,7 @@ export function minimalSessionToExport(
   fallbackTitle: string,
 ): CalendarExportSession {
   const title = session.subjectName
-    ? `${session.subjectName} — ${fallbackTitle}`
+    ? `${session.subjectName} - ${fallbackTitle}`
     : fallbackTitle;
   return {
     id: session.id,

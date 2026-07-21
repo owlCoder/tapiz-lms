@@ -8,6 +8,9 @@ import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { formatDateTime } from "../../../utils/date";
 import { useMyExamTerms, useRegisterExam, useUnregisterExam } from "../hooks/useExams";
+import { Pagination } from "../../../shared/components/shared/Pagination";
+
+const PAGE_SIZE = 5;
 
 interface ApiErrorLike {
   response?: { data?: ApiErrorBody };
@@ -36,6 +39,7 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
   const [confirmUnregister, setConfirmUnregister] = useState<StudentExamTerm | null>(null);
   const [conflictTerm, setConflictTerm] = useState<StudentExamTerm | null>(null);
   const [conflictMessage, setConflictMessage] = useState<string | null>(null);
+  const [requestedPage, setRequestedPage] = useState(1);
 
   const terms = useMemo(
     () => (subjectId ? allTerms.filter((term) => term.subjectId === subjectId) : allTerms),
@@ -93,17 +97,21 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
     return <EmptyState icon={<Icon.Calendar size={22} />} message={t("exams.student.empty")} />;
   }
 
+  const totalPages = Math.ceil(terms.length / PAGE_SIZE);
+  const page = Math.min(requestedPage, totalPages);
+  const pagedTerms = terms.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
   return (
     <div className="space-y-3">
-      {terms.map((term) => {
+      {pagedTerms.map((term) => {
         const deadline = term.registrationDeadline ?? term.examAt;
         const registrationOpen = new Date(deadline) > new Date();
         const isFull = term.maxSeats != null && term.registeredCount >= term.maxSeats && !term.isRegistered;
 
         return (
-          <div key={term.id} className="rounded-lg border border-border bg-ink-200 px-4 py-3">
+          <article key={term.id} className="rounded-2xl border border-border/60 bg-ink-200/90 p-4 shadow-sm transition-[border-color,box-shadow,transform] duration-200 [contain-intrinsic-size:auto_128px] [content-visibility:auto] hover:-translate-y-0.5 hover:border-primary-300/25 hover:shadow-md">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-ink-400 text-primary-300">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
                 <Icon.Calendar size={17} />
               </div>
               <div className="min-w-0 flex-1">
@@ -149,10 +157,14 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
                 )}
               </div>
             </div>
-            {term.notes && <p className="mt-2 text-xs text-txt-3">{term.notes}</p>}
-          </div>
+            {term.notes ? <p className="mt-3 rounded-xl bg-ink-300/45 px-3 py-2 text-xs leading-relaxed text-txt-3">{term.notes}</p> : null}
+          </article>
         );
       })}
+
+      {totalPages > 1 ? (
+        <Pagination page={page} totalPages={totalPages} totalItems={terms.length} pageSize={PAGE_SIZE} onChange={setRequestedPage} />
+      ) : null}
 
       {confirmUnregister && (
         <ConfirmDialog

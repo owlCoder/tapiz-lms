@@ -15,7 +15,7 @@ interface AttendanceByTypePanelProps {
 
 /**
  * Attendance-by-session-type viewer: a sub-tab bar (one per session type) plus the detail
- * panel for the active type. Presentational — owns no section chrome so it can be embedded
+ * panel for the active type. Presentational - owns no section chrome so it can be embedded
  * inside the dashboard's content tabs.
  */
 export function AttendanceByTypePanel({
@@ -31,8 +31,8 @@ export function AttendanceByTypePanel({
   }
 
   return (
-    <div>
-      <div className="grid grid-cols-2 border-b border-border sm:flex">
+    <div className="space-y-3 p-3 sm:p-4.5">
+      <div className="grid grid-cols-2 gap-1 rounded-2xl border border-border/60 bg-ink-300/45 p-1.5 sm:flex sm:flex-wrap">
         {perTypeDataList.map((d, i) => {
           const isActive = d.type === resolvedTab;
           const hasWarning = !d.meetsRequirement;
@@ -43,15 +43,15 @@ export function AttendanceByTypePanel({
               key={d.type}
               onClick={() => onTabChange(d.type)}
               className={`
-                flex items-center gap-2 border-b-2 px-3 py-3 text-[12px] font-medium transition-colors sm:shrink-0 sm:whitespace-nowrap
+                flex items-center gap-2 rounded-xl border px-3 py-2.5 text-[12px] font-medium transition-colors sm:shrink-0 sm:whitespace-nowrap
                 ${isOddLast ? "col-span-2 sm:col-span-1" : ""}
                 ${isActive
-                  ? "border-primary-400 bg-ink-300 text-txt-1"
-                  : "border-transparent text-txt-3 hover:bg-ink-300 hover:text-txt-2"}
+                  ? "border-primary-300/30 bg-primary-300/10 text-primary-300 shadow-sm"
+                  : "border-transparent text-txt-3 hover:bg-ink-200 hover:text-txt-1"}
               `}
             >
               <TypeBadge type={d.type} />
-              <span className="ml-auto shrink-0 text-[11px] text-txt-4">{d.attended}/{d.totalSessions}</span>
+              <span className="ml-auto shrink-0 text-xs text-txt-4">{d.attended}/{d.totalSessions}</span>
               {hasWarning
                 ? <Info size={11} className="shrink-0 text-warn" />
                 : <Check size={11} className="shrink-0 text-good" />
@@ -60,7 +60,7 @@ export function AttendanceByTypePanel({
           );
         })}
       </div>
-      <div className="px-4.5 pb-4.5 pt-4.5">
+      <div>
         {activeData && <SessionTypePanel key={activeData.type} data={activeData} />}
       </div>
     </div>

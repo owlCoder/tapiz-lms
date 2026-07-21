@@ -18,7 +18,7 @@
     "page": {
       "title": "Saját QR-kód",
       "subtitle": "Mutassa meg ezt a kódot az asszisztensnek a jelenlét rögzítéséhez",
-      "info": "Ez az Ön személyes QR-kódja. Az asszisztens az eszközével beolvassa a jelenlét rögzítéséhez — a kód automatikusan frissül, és mások nem használhatják fel.",
+      "info": "Ez az Ön személyes QR-kódja. Az asszisztens az eszközével beolvassa a jelenlét rögzítéséhez - a kód automatikusan frissül, és mások nem használhatják fel.",
       "loadError": "A QR-kód nem tölthető be. Ellenőrizze a kapcsolatot, és próbálja újra.",
       "refreshesIn": "Frissül {{seconds}} mp múlva",
       "refreshing": "Frissítés…",
@@ -156,7 +156,7 @@
     "path": "/changelog",
     "label": "// változásnapló",
     "title": "Változásnapló",
-    "subtitle": "Minden változás, fejlesztés és hibajavítás — időrendi sorrendben.",
+    "subtitle": "Minden változás, fejlesztés és hibajavítás - időrendi sorrendben.",
     "badges": {
       "new": "ÚJ",
       "improved": "Fejlesztve",
@@ -193,7 +193,7 @@
       "start": "Játsszon várakozás közben",
       "retry": "Próbálja újra",
       "over": "Pontszám: {{score}}",
-      "hint": "Mozogjon és kerülje az üstökösöket — gyűjtsön lila csillagokat +5-ért"
+      "hint": "Mozogjon és kerülje az üstökösöket - gyűjtsön lila csillagokat +5-ért"
     }
   },
   "news": {

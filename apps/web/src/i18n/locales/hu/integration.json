@@ -5,8 +5,8 @@
   },
   "hero": {
     "pill": "Karoknak és egyetemeknek",
-    "title": "Tapiz — a teljes tájékoztató anyag.",
-    "description": "Minden, ami egy karnak vagy egyetemnek kell a Tapiz megítéléséhez — költségek, megtakarítás, árak, biztonság és bevezetés, kilenc rövid részben.",
+    "title": "Tapiz - a teljes tájékoztató anyag.",
+    "description": "Minden, ami egy karnak vagy egyetemnek kell a Tapiz megítéléséhez - költségek, megtakarítás, árak, biztonság és bevezetés, kilenc rövid részben.",
     "contactCta": "Lépjen kapcsolatba velünk",
     "tryFreeCta": "Ingyenes kipróbálás"
   },
@@ -25,21 +25,21 @@
     "pill": "Karoknak és egyetemeknek",
     "titlePrefix": "Modern oktatás, szerver, informatikai csapat és adminisztráció nélkül.",
     "titleHighlight": "Regisztráció percek alatt, nem egy szemeszter alatt.",
-    "description": "A Tapiz LMS egy felhőalapú platform az oktatás vezetésére — jelenlét, jegyek, tananyagok, kvízek és hallgatói kommunikáció egy helyen, natív Android alkalmazásokkal hallgatóknak és oktatóknak.",
+    "description": "A Tapiz LMS egy felhőalapú platform az oktatás vezetésére - jelenlét, jegyek, tananyagok, kvízek és hallgatói kommunikáció egy helyen, natív Android alkalmazásokkal hallgatóknak és oktatóknak.",
     "problem": {
       "title": "A probléma, amit megoldunk",
-      "body": "Táblázatokban vezetett nyilvántartás, e-mailekbe és megosztott tárhelyekbe szórt tananyagok, papíron vezetett jelenlét. Vagy a Moodle — „ingyenes”, de saját szervert, informatikust, rendszeres frissítést és mentést igényel. Mindkét esetben az oktatói kar órákat tölt adminisztrációval oktatás helyett."
+      "body": "Táblázatokban vezetett nyilvántartás, e-mailekbe és megosztott tárhelyekbe szórt tananyagok, papíron vezetett jelenlét. Vagy a Moodle - „ingyenes”, de saját szervert, informatikust, rendszeres frissítést és mentést igényel. Mindkét esetben az oktatói kar órákat tölt adminisztrációval oktatás helyett."
     },
     "approach": {
       "title": "A Tapiz megközelítés",
-      "body": "Teljesen felügyelt platform: a kar kap egy fiókot, és máris dolgozhat. Nulla szerver, nulla telepítés, nulla karbantartás. A frissítések, mentések és biztonsági javítások a mi feladatunk — átláthatóan nyomon követve egy nyilvános státuszoldalon."
+      "body": "Teljesen felügyelt platform: a kar kap egy fiókot, és máris dolgozhat. Nulla szerver, nulla telepítés, nulla karbantartás. A frissítések, mentések és biztonsági javítások a mi feladatunk - átláthatóan nyomon követve egy nyilvános státuszoldalon."
     },
     "getTitle": "Amit kap",
     "get": [
       {
         "title": "Papírmentes nyilvántartás",
         "items": [
-          "QR-kódos jelenlét — a hallgató beolvassa, a jelenlét rögzül",
+          "QR-kódos jelenlét - a hallgató beolvassa, a jelenlét rögzül",
           "Pontozótáblák PDF/CSV exporttal",
           "Jegyek, tevékenységek és hiányzási jelentések"
         ]
@@ -55,7 +55,7 @@
       {
         "title": "Natív mobil élmény",
         "items": [
-          "Valódi Android alkalmazások hallgatóknak és adminisztrációnak — nem web-csomagolás",
+          "Valódi Android alkalmazások hallgatóknak és adminisztrációnak - nem web-csomagolás",
           "Minden funkció elérhető weben is, bármilyen eszközről",
           "Egyetlen fiók a teljes Tapiz ökoszisztémához"
         ]
@@ -84,7 +84,7 @@
   "costs": {
     "pill": "„De hát a Moodle ingyenes?”",
     "title": "Az ingyenes szoftver nem ingyenes rendszer.",
-    "description": "A Moodle önmagában semmibe sem kerül — amíg bele nem számoljuk a szervert, a karbantartó személyt, a féléves frissítéseket és a mentéseket, amelyekért valakinek felelnie kell. Íme egy őszinte összehasonlítás a kar három reális lehetőségéről ma.",
+    "description": "A Moodle önmagában semmibe sem kerül - amíg bele nem számoljuk a szervert, a karbantartó személyt, a féléves frissítéseket és a mentéseket, amelyekért valakinek felelnie kell. Íme egy őszinte összehasonlítás a kar három reális lehetőségéről ma.",
     "tableTitle": "Tételes összehasonlítás",
     "table": {
       "headers": {
@@ -106,23 +106,23 @@
           "item": "Szerver / tárhely",
           "statusQuo": "nincs",
           "moodle": "VPS vagy kari szerver: ~300–600 EUR/év + áram/hely, ha helyben*",
-          "tapiz": "tartalmazza — 0 EUR"
+          "tapiz": "tartalmazza - 0 EUR"
         },
         {
           "item": "Informatikai karbantartás",
           "statusQuo": "rejtett: minden demonstrátor a saját informatikusa",
           "moodle": "telepítés, javítások, frissítések évi 2×, modulok: reálisan 3–6 óra/hó szakértői munka (~900–1.800 EUR/év)*",
-          "tapiz": "0 óra — mi tartjuk karban"
+          "tapiz": "0 óra - mi tartjuk karban"
         },
         {
           "item": "Mentés és helyreállítás",
-          "statusQuo": "nincs — egy elveszett laptop elveszett nyilvántartást jelent",
+          "statusQuo": "nincs - egy elveszett laptop elveszett nyilvántartást jelent",
           "moodle": "valakinek a karon be kell állítania és felelnie kell érte",
           "tapiz": "automatikus, tartalmazza"
         },
         {
           "item": "Biztonsági javítások",
-          "statusQuo": "—",
+          "statusQuo": "-",
           "moodle": "a kar felelőssége; a javítatlan Moodle gyakori támadási felület",
           "tapiz": "prioritásos, automatikus"
         },
@@ -146,7 +146,7 @@
         },
         {
           "item": "Indulási idő",
-          "statusQuo": "—",
+          "statusQuo": "-",
           "moodle": "hetek (szerverbeszerzés, telepítés, konfigurálás)",
           "tapiz": "1 nap"
         },
@@ -154,17 +154,17 @@
           "item": "Reális éves költség",
           "statusQuo": "„0 EUR” + oktatói órák + adatvesztés kockázata",
           "moodle": "~1.200–2.400 EUR/év* + felelősség a biztonságért és a mentésekért",
-          "tapiz": "490 EUR/évtől — fix és kiszámítható",
+          "tapiz": "490 EUR/évtől - fix és kiszámítható",
           "highlight": true
         }
       ],
-      "footnote": "* Becslések: VPS/tárhely regionális piaci áron; informatikai munka 25 EUR/óra. Ha a karnak már van informatikai osztálya, a költség nem nulla — ezek olyan órák, amelyeket az osztály máshol nem tud eltölteni. Cserélje saját számaira, ha kívánja."
+      "footnote": "* Becslések: VPS/tárhely regionális piaci áron; informatikai munka 25 EUR/óra. Ha a karnak már van informatikai osztálya, a költség nem nulla - ezek olyan órák, amelyeket az osztály máshol nem tud eltölteni. Cserélje saját számaira, ha kívánja."
     },
     "questionsTitle": "Három kérdés a belső egyeztetéshez",
     "questions": [
       {
         "title": "Ki a felelős?",
-        "body": "Ha egy Moodle-szerver leáll vizsgaidőszakban, vagy az adatbázis sérül — ki felel érte a karon? A Tapiznál ez szerződéses kötelezettségünk, nyilvánosan nyomon követett elérhetőséggel."
+        "body": "Ha egy Moodle-szerver leáll vizsgaidőszakban, vagy az adatbázis sérül - ki felel érte a karon? A Tapiznál ez szerződéses kötelezettségünk, nyilvánosan nyomon követett elérhetőséggel."
       },
       {
         "title": "Mennyibe kerül egy demonstrátori óra?",
@@ -179,9 +179,9 @@
   "savings": {
     "pill": "Számok, nem ígéretek",
     "title": "Amit egy kar valóban megtakarít a Tapizzal.",
-    "description": "Az alábbi minden előrejelzés szándékosan óvatos feltételezéseket használ, minden grafikon mellett feltüntetve — a valós megtakarítás jellemzően nagyobb. Cserélje ki a feltételezéseket saját számaira, a számítás továbbra is az Ön javára szól.",
+    "description": "Az alábbi minden előrejelzés szándékosan óvatos feltételezéseket használ, minden grafikon mellett feltüntetve - a valós megtakarítás jellemzően nagyobb. Cserélje ki a feltételezéseket saját számaira, a számítás továbbra is az Ön javára szól.",
     "annualChart": {
-      "title": "Éves oktatásvezetési költség — három lehetőség",
+      "title": "Éves oktatásvezetési költség - három lehetőség",
       "assumptions": "Feltételezések: 6 demonstrátor × heti 1,5 óra adminisztráció × 30 hét × 10 EUR/óra (jelenlegi állapot); Moodle = a reális tárhely + informatikai tartomány (1.200–2.400 EUR/év) középértéke.",
       "ariaLabel": "Éves költség: jelenlegi állapot 2.700 EUR, Moodle 1.800 EUR, Tapiz Pro 490 EUR",
       "statusQuoLabel": "Excel + e-mail + papír",
@@ -222,7 +222,7 @@
       },
       {
         "value": "270 óra",
-        "label": "évente egy 6 demonstrátoros karon — csaknem 7 munkahét"
+        "label": "évente egy 6 demonstrátoros karon - csaknem 7 munkahét"
       },
       {
         "value": "5,5×",
@@ -279,7 +279,7 @@
   "projections": {
     "pill": "Hol tart majd egy év múlva",
     "title": "Az első héttől a teljes kar megszokott rutinjáig.",
-    "description": "Nem kérjük, hogy csak higgyen nekünk — íme, hogyan néz ki a tipikus bevezetési görbe, amikor egy kar áttér a Tapizra, és mi változik valójában az első 12 hónapban.",
+    "description": "Nem kérjük, hogy csak higgyen nekünk - íme, hogyan néz ki a tipikus bevezetési görbe, amikor egy kar áttér a Tapizra, és mi változik valójában az első 12 hónapban.",
     "chart": {
       "title": "Bevezetés az első évben",
       "assumptions": "Tipikus görbe: pilot tanszék az első szemeszterben, terjeszkedés az egész karra a másodikban, teljes körű használat a harmadik évtől.",
@@ -289,11 +289,11 @@
       "month6": "6. hónap",
       "month9": "9. hónap",
       "month12": "12. hónap",
-      "month1Tooltip": "1. hónap: ≈ 15% — pilot tanszék, első bejelentkezések",
-      "month3Tooltip": "3. hónap: ≈ 40% — egy teljes szemeszter a Tapizon",
-      "month6Tooltip": "6. hónap: ≈ 65% — terjeszkedés az egész karra",
-      "month9Tooltip": "9. hónap: ≈ 80% — az újonnan beiratkozott hallgatók azonnal a rendszerben vannak",
-      "month12Tooltip": "12. hónap: ≈ 90%+ — a Tapiz a megszokott munkamód",
+      "month1Tooltip": "1. hónap: ≈ 15% - pilot tanszék, első bejelentkezések",
+      "month3Tooltip": "3. hónap: ≈ 40% - egy teljes szemeszter a Tapizon",
+      "month6Tooltip": "6. hónap: ≈ 65% - terjeszkedés az egész karra",
+      "month9Tooltip": "9. hónap: ≈ 80% - az újonnan beiratkozott hallgatók azonnal a rendszerben vannak",
+      "month12Tooltip": "12. hónap: ≈ 90%+ - a Tapiz a megszokott munkamód",
       "peakLabel": "90%+ aktív",
       "footnote": "Aktív oktatók és hallgatók aránya a karon"
     },
@@ -301,19 +301,19 @@
     "monthly": [
       {
         "value": "1. hó",
-        "label": "A pilot tanszék már a Tapizon él — jelenlét és pontok papír nélkül"
+        "label": "A pilot tanszék már a Tapizon él - jelenlét és pontok papír nélkül"
       },
       {
         "value": "3. hó",
-        "label": "Az első teljes szemeszter lezárva a rendszeren keresztül — nincs visszatérés a régi módszerhez"
+        "label": "Az első teljes szemeszter lezárva a rendszeren keresztül - nincs visszatérés a régi módszerhez"
       },
       {
         "value": "6. hó",
-        "label": "Az egész kar áttért — az új oktatókat egy nap alatt bevezetjük"
+        "label": "Az egész kar áttért - az új oktatókat egy nap alatt bevezetjük"
       },
       {
         "value": "12. hó",
-        "label": "A Tapiz „így csináljuk” — a kérdés már nem az, hogy vezessük-e be, hanem hogy hogyan boldogultunk nélküle korábban"
+        "label": "A Tapiz „így csináljuk” - a kérdés már nem az, hogy vezessük-e be, hanem hogy hogyan boldogultunk nélküle korábban"
       }
     ],
     "comparisonTitle": "Összehasonlítás: első hét kontra ma (tipikus kar)",
@@ -327,7 +327,7 @@
         {
           "metric": "Jelenlét rögzítésének ideje óránként",
           "before": "10–15 perc kézzel",
-          "after": "0 perc — QR-beolvasás"
+          "after": "0 perc - QR-beolvasás"
         },
         {
           "metric": "Hol vannak a folyamatos jegyek és pontok",
@@ -346,36 +346,36 @@
         },
         {
           "metric": "Új demonstrátor bevezetése a rendszerbe",
-          "before": "—",
+          "before": "-",
           "after": "1 nap, informatikai bevonás nélkül"
         }
       ]
     },
-    "growthTitle": "Növekedés az ökoszisztémában — nem áll meg az LMS-nél",
+    "growthTitle": "Növekedés az ökoszisztémában - nem áll meg az LMS-nél",
     "growthIntro": "A karok ritkán maradnak egyetlen eszköznél. A tipikus út az első évben:",
     "growthTimeline": [
       {
         "when": "1–2. hónap",
         "what": "Tapiz LMS az oktatáshoz",
-        "body": "Jelenlét, pontok, tananyagok — az alapvető munkafolyamat."
+        "body": "Jelenlét, pontok, tananyagok - az alapvető munkafolyamat."
       },
       {
         "when": "3–6. hónap",
         "what": "Tapiz Boards a projektekhez és szakdolgozatokhoz",
-        "body": "A tanszékek elkezdik kanban táblákon nyomon követni a szemináriumi és diplomamunkákat — külön bejelentkezés nélkül."
+        "body": "A tanszékek elkezdik kanban táblákon nyomon követni a szemináriumi és diplomamunkákat - külön bejelentkezés nélkül."
       },
       {
         "when": "6–12. hónap",
         "what": "Tapiz Mail és Whiteboard a napi használatban",
-        "body": "A hivatalos levelezés és az online konzultációk is ugyanabba az ökoszisztémába kerülnek — egy fiók, minden egy helyen."
+        "body": "A hivatalos levelezés és az online konzultációk is ugyanabba az ökoszisztémába kerülnek - egy fiók, minden egy helyen."
       }
     ],
-    "disclaimer": "Ezek a számok tipikus előrejelzések, amelyek hasonló oktatási platformok szokásos bevezetési mintáin alapulnak, nem az Ön konkrét karának mérése. A tényleges ütem a kar méretétől és a pilotban részt vevő tárgyak számától függ — a pilot programban az Önre szabott mutatókban állapodunk meg."
+    "disclaimer": "Ezek a számok tipikus előrejelzések, amelyek hasonló oktatási platformok szokásos bevezetési mintáin alapulnak, nem az Ön konkrét karának mérése. A tényleges ütem a kar méretétől és a pilotban részt vevő tárgyak számától függ - a pilot programban az Önre szabott mutatókban állapodunk meg."
   },
   "pilot": {
     "pill": "Kockázat nélkül · kötelezettség nélkül · kártya nélkül",
     "title": "Egy szemeszter Tapiz, teljesen ingyen.",
-    "description": "Nem kérjük, hogy vegyen meg egy kipróbálatlan szoftvert. Pilot programot ajánlunk: egy tanszék vagy egy évfolyam egy szemeszteren át használja a Tapizt, teljes Pro funkcionalitással és támogatásunkkal — díjmentesen és folytatási kötelezettség nélkül.",
+    "description": "Nem kérjük, hogy vegyen meg egy kipróbálatlan szoftvert. Pilot programot ajánlunk: egy tanszék vagy egy évfolyam egy szemeszteren át használja a Tapizt, teljes Pro funkcionalitással és támogatásunkkal - díjmentesen és folytatási kötelezettség nélkül.",
     "detailsTitle": "Hogyan néz ki a pilot",
     "details": [
       {
@@ -384,7 +384,7 @@
       },
       {
         "label": "Terjedelem",
-        "value": "Egy tanszék, egy évfolyam vagy legfeljebb 5 tárgy — Ön választja ki, hol lenne a legláthatóbb a hatás."
+        "value": "Egy tanszék, egy évfolyam vagy legfeljebb 5 tárgy - Ön választja ki, hol lenne a legláthatóbb a hatás."
       },
       {
         "label": "Funkcionalitás",
@@ -399,14 +399,14 @@
         "value": "Nincs. A pilot lejártakor Ön dönt: folytatja a Pro csomagon, átvált az ingyenes Starterre, vagy exportálja az összes adatot és lezárja az együttműködést."
       }
     ],
-    "divisionTitle": "Feladatmegosztás — mi végezzük a nehezét",
+    "divisionTitle": "Feladatmegosztás - mi végezzük a nehezét",
     "weDo": {
       "title": "Amit a Tapiz csapat csinál",
       "items": [
         "Létrehozzuk a kart, a tanszékeket és a tárgyakat a rendszerben",
         "Importáljuk a hallgatói névsort (CSV vagy tanulmányi osztály listája)",
-        "Megtartjuk az oktatói és demonstrátori képzést — 1 óra, személyesen vagy online",
-        "Közvetlen támogatás a teljes pilot alatt — nem jegyrendszer",
+        "Megtartjuk az oktatói és demonstrátori képzést - 1 óra, személyesen vagy online",
+        "Közvetlen támogatás a teljes pilot alatt - nem jegyrendszer",
         "A végén: használati jelentés a kari vezetésnek"
       ]
     },
@@ -416,7 +416,7 @@
         "Kijelöl egy kapcsolattartót (oktatási dékánhelyettes vagy tanszékvezető)",
         "Megadja a pilot tárgyainak és hallgatóinak listáját",
         "Az oktatók a rendszert a rendes oktatásban használják",
-        "Ennyi az egész — nincs telepítés, szerver vagy informatikai munka"
+        "Ennyi az egész - nincs telepítés, szerver vagy informatikai munka"
       ]
     },
     "successTitle": "Hogyan mérjük a pilot sikerét",
@@ -424,7 +424,7 @@
     "successMetrics": [
       {
         "label": "Idő",
-        "value": "hány percet tölt hetente egy demonstrátor jelenléti és pontozási adminisztrációval — előtte és utána."
+        "value": "hány percet tölt hetente egy demonstrátor jelenléti és pontozási adminisztrációval - előtte és utána."
       },
       {
         "label": "Adaptáció",
@@ -435,19 +435,19 @@
         "value": "rövid oktatói és hallgatói felmérés a szemeszter végén, a Tapiz Forms segítségével."
       }
     ],
-    "successFootnote": "Ha a mutatók nem mutatnak egyértelmű értéket — aláírt szerződés nélkül válunk el, Ön pedig exportálja és megtartja az adatait.",
+    "successFootnote": "Ha a mutatók nem mutatnak egyértelmű értéket - aláírt szerződés nélkül válunk el, Ön pedig exportálja és megtartja az adatait.",
     "afterTitle": "A pilot után",
-    "afterBody": "A folytató karok a Pro csomagra váltanak — 490 EUR-tól évente karonként — az árral a pilot aláírásának napján rögzítve, tehát nincs áremelés a pilot és a szerződés között. A pilot alatt bevitt minden adat megmarad: nincs újbóli bevitel, a szemeszter megszakítás nélkül folytatódik. Több karú egyetemeknek Campus ajánlatot készítünk megegyezés szerint."
+    "afterBody": "A folytató karok a Pro csomagra váltanak - 490 EUR-tól évente karonként - az árral a pilot aláírásának napján rögzítve, tehát nincs áremelés a pilot és a szerződés között. A pilot alatt bevitt minden adat megmarad: nincs újbóli bevitel, a szemeszter megszakítás nélkül folytatódik. Több karú egyetemeknek Campus ajánlatot készítünk megegyezés szerint."
   },
   "pricing": {
     "pill": "Csomagok, amelyek az intézménnyel skáláznak",
     "title": "Kezdje ingyen. Fizessen, ha látja az értéket.",
-    "description": "Kezdje egy tárggyal, bővítse tanszékre, majd vezesse be a Tapizt a teljes kar központi rendszereként — a munkafolyamat megváltoztatása és rejtett költségek nélkül.",
+    "description": "Kezdje egy tárggyal, bővítse tanszékre, majd vezesse be a Tapizt a teljes kar központi rendszereként - a munkafolyamat megváltoztatása és rejtett költségek nélkül.",
     "plans": {
       "starter": {
         "name": "Starter",
         "price": "Ingyenes",
-        "period": "örökre — kártya és lejárat nélkül",
+        "period": "örökre - kártya és lejárat nélkül",
         "description": "Minden, ami egy tárgyhoz vagy a rendszer kipróbálásához kell.",
         "features": [
           "Legfeljebb 2 tárgy",
@@ -499,16 +499,16 @@
       },
       {
         "value": "~41 EUR",
-        "label": "havonta — kevesebb, mint egy Office licenc csapatonként"
+        "label": "havonta - kevesebb, mint egy Office licenc csapatonként"
       },
       {
         "value": "2–4×",
         "label": "olcsóbb, mint a saját üzemeltetésű Moodle reális éves költsége*"
       }
     ],
-    "contextFootnote": "* Lásd a „Valós költségek” részt — egy Moodle-szerver és informatikai karbantartás reálisan 1.200–2.400 EUR-ba kerül évente.",
+    "contextFootnote": "* Lásd a „Valós költségek” részt - egy Moodle-szerver és informatikai karbantartás reálisan 1.200–2.400 EUR-ba kerül évente.",
     "procurementTitle": "Hogyan zajlik a beszerzés",
-    "procurementIntro": "Tudjuk, hogyan működnek az egyetemi beszerzések — a folyamat ezért intézményekre van szabva, nem bankkártyákra:",
+    "procurementIntro": "Tudjuk, hogyan működnek az egyetemi beszerzések - a folyamat ezért intézményekre van szabva, nem bankkártyákra:",
     "procurementSteps": [
       {
         "title": "Megkeresés",
@@ -523,7 +523,7 @@
         "body": "A befizetés igazolása után aktiváljuk a licencet; a tárgyak és hallgatók még aznap importálódnak."
       }
     ],
-    "procurementFootnote": "Fizetés évente egyszer, előre. Nincs automatikus megújítás az Ön megerősítése nélkül — a licenc lejárata előtt értesítést és új ajánlatot kap."
+    "procurementFootnote": "Fizetés évente egyszer, előre. Nincs automatikus megújítás az Ön megerősítése nélkül - a licenc lejárata előtt értesítést és új ajánlatot kap."
   },
   "security": {
     "pill": "Technikai GYIK",
@@ -539,7 +539,7 @@
           },
           {
             "question": "Titkosítottak az adatok?",
-            "answer": "Igen — minden forgalom kizárólag HTTPS/TLS-en megy átvitel közben, az adatbázisok és a fájltárolás pedig szolgáltatói szinten nyugalmi állapotban is titkosított."
+            "answer": "Igen - minden forgalom kizárólag HTTPS/TLS-en megy átvitel közben, az adatbázisok és a fájltárolás pedig szolgáltatói szinten nyugalmi állapotban is titkosított."
           },
           {
             "question": "Hogyan készülnek a mentések?",
@@ -547,11 +547,11 @@
           },
           {
             "question": "Mekkora az elérhetőség, és hogyan ellenőrizhető?",
-            "answer": "A célérték 99,9%, és minden komponens valós elérhetősége nyilvánosan, valós időben látható a status.tapiz.site oldalon. Nem kérjük, hogy csak higgyen nekünk — ellenőrizze bármikor."
+            "answer": "A célérték 99,9%, és minden komponens valós elérhetősége nyilvánosan, valós időben látható a status.tapiz.site oldalon. Nem kérjük, hogy csak higgyen nekünk - ellenőrizze bármikor."
           },
           {
             "question": "Hogyan követik a hibákat és a teljesítményt?",
-            "answer": "Egy belső hibakövető, teljesítmény- és riasztási rendszer (Tapiz Sentinel) 24/7 felügyeli az éles rendszert — az incidenseket többnyire még azelőtt észleljük és orvosoljuk, hogy a felhasználók jelentenék."
+            "answer": "Egy belső hibakövető, teljesítmény- és riasztási rendszer (Tapiz Sentinel) 24/7 felügyeli az éles rendszert - az incidenseket többnyire még azelőtt észleljük és orvosoljuk, hogy a felhasználók jelentenék."
           }
         ]
       },
@@ -560,11 +560,11 @@
         "items": [
           {
             "question": "Hogyan van megoldva a felhasználói bejelentkezés?",
-            "answer": "Központosított egyszeri bejelentkezés — egy fiók minden Tapiz termékhez — az iparági szabvány OAuth 2.0 PKCE-vel. A jelszavak kizárólag hash formában tárolódnak; a kétfaktoros hitelesítés (TOTP 2FA) minden fiókon elérhető."
+            "answer": "Központosított egyszeri bejelentkezés - egy fiók minden Tapiz termékhez - az iparági szabvány OAuth 2.0 PKCE-vel. A jelszavak kizárólag hash formában tárolódnak; a kétfaktoros hitelesítés (TOTP 2FA) minden fiókon elérhető."
           },
           {
             "question": "Ki fér hozzá a karunk adataihoz?",
-            "answer": "A hozzáférés szigorúan szerepkör szerint (hallgató, demonstrátor, kari menedzser, adminisztrátor) és intézményenként elkülönített — az egyik kar oktatója nem látja a másik kar adatait. Minden adminisztratív műveletet naplózunk, ez a napló a kari vezetés számára elérhető."
+            "answer": "A hozzáférés szigorúan szerepkör szerint (hallgató, demonstrátor, kari menedzser, adminisztrátor) és intézményenként elkülönített - az egyik kar oktatója nem látja a másik kar adatait. Minden adminisztratív műveletet naplózunk, ez a napló a kari vezetés számára elérhető."
           },
           {
             "question": "A Tapiz munkatársai olvashatják az adatainkat?",
@@ -577,7 +577,7 @@
         "items": [
           {
             "question": "A rendszer GDPR-kompatibilis?",
-            "answer": "Igen — az adatokat az EU-ban dolgozzuk fel, az adattakarékosság elve szerint, a kar marad az adatkezelő, míg a Tapiz az adatfeldolgozó. Adatfeldolgozási megállapodást (DPA) írunk alá a kereskedelmi szerződéssel együtt."
+            "answer": "Igen - az adatokat az EU-ban dolgozzuk fel, az adattakarékosság elve szerint, a kar marad az adatkezelő, míg a Tapiz az adatfeldolgozó. Adatfeldolgozási megállapodást (DPA) írunk alá a kereskedelmi szerződéssel együtt."
           },
           {
             "question": "Kié az adat, és mi történik szerződésbontáskor?",
@@ -585,22 +585,22 @@
           },
           {
             "question": "Be vagyunk zárva a Tapizba (vendor lock-in)?",
-            "answer": "Nem. Az adatexport szabványos funkció, nem külön szolgáltatás. Az ökoszisztéma szándékosan lazán csatolt is: a kísérő eszközök csak bejelentkezéskor függenek a központi rendszertől — egy komponens kiesése nem viszi le a többit."
+            "answer": "Nem. Az adatexport szabványos funkció, nem külön szolgáltatás. Az ökoszisztéma szándékosan lazán csatolt is: a kísérő eszközök csak bejelentkezéskor függenek a központi rendszertől - egy komponens kiesése nem viszi le a többit."
           }
         ]
       }
     ],
     "itTitle": "Amit az informatikai osztályának tennie kell",
-    "itBody": "Semmit. Nincs beszerzendő szerver, nincs telepítés, nincs megnyitandó port, nincs ügynök a gépeken. A Tapiz böngészőben és Android alkalmazásokon keresztül fut, szabványos HTTPS-en. Az egyetlen „integráció” a hallgatói névsor átadása a bevezetéskor — és ezt is mi végezzük."
+    "itBody": "Semmit. Nincs beszerzendő szerver, nincs telepítés, nincs megnyitandó port, nincs ügynök a gépeken. A Tapiz böngészőben és Android alkalmazásokon keresztül fut, szabványos HTTPS-en. Az egyetlen „integráció” a hallgatói névsor átadása a bevezetéskor - és ezt is mi végezzük."
   },
   "onboarding": {
     "pill": "A döntéstől az oktatásig: 2 hét",
     "title": "Bevezetés külön projekt, tanácsadók és informatikai osztály nélkül.",
-    "description": "Egy új rendszer bevezetésénél a legnagyobb félelem nem az ár — hanem a migráció. Ezért a teljes folyamat egyetlen hallgatói névsorra és egy óra képzésre szűkül. Mindent mást mi csinálunk.",
+    "description": "Egy új rendszer bevezetésénél a legnagyobb félelem nem az ár - hanem a migráció. Ezért a teljes folyamat egyetlen hallgatói névsorra és egy óra képzésre szűkül. Mindent mást mi csinálunk.",
     "timelineTitle": "Ütemterv",
     "timeline": [
       {
-        "when": "1. nap — a megerősítés napján",
+        "when": "1. nap - a megerősítés napján",
         "what": "A kar és a fiókok létrehozása",
         "body": "Megnyitjuk a karát a rendszerben, létrehozzuk a tanszékeket és a tárgyakat az ütemterve szerint. A kari menedzser 2FA-val védett adminisztrátori fiókot kap."
       },
@@ -611,7 +611,7 @@
       },
       {
         "when": "1. hét",
-        "what": "Oktatói képzés — 1 óra",
+        "what": "Oktatói képzés - 1 óra",
         "body": "Egy alkalom, személyesen vagy online, minden demonstrátornak és oktatónak: közlemény létrehozása, tananyag feltöltése, QR-kódos jelenlét az órán, pontok bevitele."
       },
       {
@@ -622,10 +622,10 @@
       {
         "when": "1. hónap vége",
         "what": "Áttekintés és finomhangolás",
-        "body": "Rövid hívás a kapcsolattartóval: mi működik kiválóan, mit kell finomítani. Utána — rendes működés prioritásos támogatással."
+        "body": "Rövid hívás a kapcsolattartóval: mi működik kiválóan, mit kell finomítani. Utána - rendes működés prioritásos támogatással."
       }
     ],
-    "needTitle": "Amire szükségünk van Öntől — teljes lista",
+    "needTitle": "Amire szükségünk van Öntől - teljes lista",
     "needBefore": {
       "title": "Kezdés előtt (egyszeri)",
       "items": [
@@ -641,45 +641,45 @@
         "Szerver, tárhely vagy informatikai projekt",
         "Bármi telepítése a kari számítógépekre",
         "Külső tanácsadók bevonása",
-        "A jelenlegi jegyelési módszer megváltoztatása — a Tapiz alkalmazkodik az Ön pontozási sémáihoz, nem fordítva"
+        "A jelenlegi jegyelési módszer megváltoztatása - a Tapiz alkalmazkodik az Ön pontozási sémáihoz, nem fordítva"
       ]
     },
     "midSemesterTitle": "Bevezetés a szemeszter közepén?",
-    "midSemesterBody": "Lehetséges. A jelenlét és a pontok a bevezetés napjától kerülnek rögzítésre, a meglévő nyilvántartás pedig importálható a pontozótáblákba — a szemesztert nem kell nullázni. A legtermészetesebb indulás azonban mégis a szemeszter eleje vagy az októberi felvétel."
+    "midSemesterBody": "Lehetséges. A jelenlét és a pontok a bevezetés napjától kerülnek rögzítésre, a meglévő nyilvántartás pedig importálható a pontozótáblákba - a szemesztert nem kell nullázni. A legtermészetesebb indulás azonban mégis a szemeszter eleje vagy az októberi felvétel."
   },
   "ecosystem": {
     "pill": "Önnel együtt növekszik",
     "title": "Nem egy eszközt vásárol. Egy platformot nyit meg.",
-    "description": "A Tapiz LMS a központ, de ugyanaz a fiók megnyitja az oktatási és együttműködési eszközök teljes körét — új regisztráció, új jelszó és új szerződés nélkül. Minden eszköz önmagában is működik: ez nem egy csomag, amit teljes egészében kell használnia, hanem egy platform, amelyet saját ütemében nyit meg.",
+    "description": "A Tapiz LMS a központ, de ugyanaz a fiók megnyitja az oktatási és együttműködési eszközök teljes körét - új regisztráció, új jelszó és új szerződés nélkül. Minden eszköz önmagában is működik: ez nem egy csomag, amit teljes egészében kell használnia, hanem egy platform, amelyet saját ütemében nyit meg.",
     "toolsTitle": "Eszközök, amelyeket a kar ugyanazzal a fiókkal kap",
     "tools": [
       {
-        "name": "Tapiz LMS — a központ",
+        "name": "Tapiz LMS - a központ",
         "body": "Tárgyak, QR-kódos jelenlét, pontozótáblák, tananyagok, kvízek, fogadóórák, értesítések, analitika. Web + natív Android alkalmazások hallgatóknak és adminisztrációnak. Itt élnek a fiókok, a szerepkörök és a licencek minden máshoz."
       },
       {
-        "name": "Tapiz Boards — csapatszervezés",
-        "body": "Kanban táblák hallgatói projektekhez, tanszékekhez és kutatócsoportokhoz — feladatok, határidők, együttműködés. Ideális szakdolgozatok és diplomamunkák nyomon követésére."
+        "name": "Tapiz Boards - csapatszervezés",
+        "body": "Kanban táblák hallgatói projektekhez, tanszékekhez és kutatócsoportokhoz - feladatok, határidők, együttműködés. Ideális szakdolgozatok és diplomamunkák nyomon követésére."
       },
       {
-        "name": "Tapiz Whiteboard — tábla az oktatáshoz",
-        "body": "Digitális tábla előadásokhoz, fogadóórákhoz és távoli munkához — rajzolás és magyarázat valós időben, telepítés nélkül, a böngészőben."
+        "name": "Tapiz Whiteboard - tábla az oktatáshoz",
+        "body": "Digitális tábla előadásokhoz, fogadóórákhoz és távoli munkához - rajzolás és magyarázat valós időben, telepítés nélkül, a böngészőben."
       },
       {
-        "name": "Tapiz Mail — egyetemi e-mail",
-        "body": "Egyetemi postafiók integrálva a Tapizba (Pro csomag) — hivatalos levelezés ugyanott, ahol a tárgyak, nem szétszórva magánfiókok között."
+        "name": "Tapiz Mail - egyetemi e-mail",
+        "body": "Egyetemi postafiók integrálva a Tapizba (Pro csomag) - hivatalos levelezés ugyanott, ahol a tárgyak, nem szétszórva magánfiókok között."
       },
       {
-        "name": "Tapiz Forms és Docs — intézményi munka",
+        "name": "Tapiz Forms és Docs - intézményi munka",
         "body": "Felmérések és űrlapok tanszékek és csapatok között, valamint megosztott munkatér intézményi dokumentumokhoz (Campus csomag)."
       },
       {
-        "name": "Tapiz Cloud — átláthatóság",
-        "body": "Nyilvános státuszoldal, ahol bárki — az informatikai osztálya és a hallgatói is — valós időben látja minden komponens elérhetőségét."
+        "name": "Tapiz Cloud - átláthatóság",
+        "body": "Nyilvános státuszoldal, ahol bárki - az informatikai osztálya és a hallgatói is - valós időben látja minden komponens elérhetőségét."
       }
     ],
     "architectureTitle": "Egy architektúra, amely a kart védi, nem a szolgáltatót",
-    "architectureBody": "Az ökoszisztéma a „hub és küllők” elvet követi: az LMS az identitásközpont, minden kísérő eszköz pedig önálló alkalmazás, amely csak bejelentkezéskor függ a központtól — soha munka közben. Ez a gyakorlatban azt jelenti:",
+    "architectureBody": "Az ökoszisztéma a „hub és küllők” elvet követi: az LMS az identitásközpont, minden kísérő eszköz pedig önálló alkalmazás, amely csak bejelentkezéskor függ a központtól - soha munka közben. Ez a gyakorlatban azt jelenti:",
     "architecturePoints": [
       {
         "title": "Nincs dominóhatás",
@@ -695,6 +695,6 @@
       }
     ],
     "adminTitle": "Egy előfizetés, egy adminisztráció",
-    "adminBody": "A kari vezetés számára ez egy szerződést, egy éves számlát, egy felhasználói listát jelent — öt különböző eszköz helyett öt regisztrációval, öt adatvédelmi szabályzattal és öt hellyel, ahol az adat szivároghat. Amikor egy hallgató diplomázik vagy egy demonstrátor távozik, egyetlen fiók bezárásával mindenhol megszűnik a hozzáférés."
+    "adminBody": "A kari vezetés számára ez egy szerződést, egy éves számlát, egy felhasználói listát jelent - öt különböző eszköz helyett öt regisztrációval, öt adatvédelmi szabályzattal és öt hellyel, ahol az adat szivároghat. Amikor egy hallgató diplomázik vagy egy demonstrátor távozik, egyetlen fiók bezárásával mindenhol megszűnik a hozzáférés."
   }
 }

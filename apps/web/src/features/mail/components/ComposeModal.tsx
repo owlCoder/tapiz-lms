@@ -190,7 +190,7 @@ export function ComposeModal({ state, onClose }: ComposeModalProps) {
           {attachments.length > 0 ? (
             <ul className="mt-2 flex flex-col gap-1">
               {attachments.map((attachment, index) => (
-                <li key={`${attachment.filename}-${index}`} className="flex items-center justify-between gap-2 rounded-md border border-border bg-ink-400 px-3 py-1.5 text-sm">
+                <li key={`${attachment.filename}-${index}`} className="flex items-center justify-between gap-2 rounded-xl border border-border/60 bg-ink-300/70 px-3 py-2 text-sm">
                   <span className="truncate text-txt-2">{attachment.filename}</span>
                   <button
                     type="button"

@@ -13,7 +13,7 @@ const QrLoginPanel = lazy(() => import("./QrLoginPanel"));
 
 // Mirrors QrLoginPanel's layout (instruction line + white card with a 48x48
 // slot) so the lazy-load fallback and the panel's own "loading" state look
-// identical — the chunk load and QR generation cause no layout shift.
+// identical - the chunk load and QR generation cause no layout shift.
 function QrPanelPlaceholder() {
   return (
     <div className="login-tabpanel flex flex-col items-center gap-4 py-2" aria-hidden>

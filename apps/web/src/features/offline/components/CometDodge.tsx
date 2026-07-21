@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useCometDodge } from "../hooks/useCometDodge";
 
 /**
- * "Comet Dodge" — a tiny canvas game (ship dodges falling meteors, score is
+ * "Comet Dodge" - a tiny canvas game (ship dodges falling meteors, score is
  * seconds survived) reused wherever the app blocks the user with a full-screen
  * gate and nothing else to do: offline (no connection) and maintenance (server
  * upgrade in progress). Purely client-side, no persistence beyond the session.

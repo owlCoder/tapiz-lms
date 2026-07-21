@@ -30,9 +30,9 @@ export function AccountList({ accounts, selectedAccountId, onSelect, onAddAccoun
   };
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 rounded-2xl border border-border/50 bg-ink-200/55 p-2">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-semibold text-txt-3">{t("accounts.title")}</h3>
+        <h3 className="px-1 text-xs font-semibold uppercase tracking-[0.12em] text-txt-4">{t("accounts.title")}</h3>
         <Button type="button" size="sm" variant="ghost" icon={<Icon.Plus size={14} />} onClick={onAddAccount}>
           {t("accounts.add")}
         </Button>
@@ -47,10 +47,10 @@ export function AccountList({ accounts, selectedAccountId, onSelect, onAddAccoun
             return (
               <li key={account.id}>
                 <div
-                  className={`group flex items-center gap-2.5 rounded-md border px-2.5 py-2 text-sm transition-colors ${
+                  className={`group flex items-center gap-2.5 rounded-xl border px-2.5 py-2 text-sm transition-colors ${
                     selected
-                      ? "border-primary-300 bg-primary-300/10 text-txt-1"
-                      : "border-border bg-ink-400 text-txt-2 hover:border-border-hi"
+                      ? "border-primary-300/30 bg-primary-300/10 text-txt-1 shadow-sm"
+                      : "border-transparent bg-transparent text-txt-2 hover:border-border/70 hover:bg-ink-300/70"
                   }`}
                 >
                   <button

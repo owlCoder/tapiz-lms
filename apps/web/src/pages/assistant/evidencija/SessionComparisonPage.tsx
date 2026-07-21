@@ -1,7 +1,6 @@
 import { useState, useMemo } from "react";
-import { InfoBanner } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { EmptyState } from "@tapizlabs/ui";
 import { KpiCard } from "../../../features/analytics";
 import { useSessions } from "../../../features/attendance";
@@ -113,18 +112,17 @@ export default function SessionComparisonPage() {
       <PlanGate feature="analytics">
       <div className="space-y-4">
         <PageHeader
-          icon={<Compare size={18} className="text-primary-300 mt-0.5" />}
+          icon={<Compare size={18} />}
           title={t("session.comparisonPage.title")}
           subtitle={t("session.comparisonPage.subtitle")}
-        />
-
-        <InfoBanner text={t("session.comparisonPage.info")} />
-
-        <SubjectSelector
-          value={subjectId}
-          onChange={handleSubjectChange}
-          role="assistant"
-          className="w-full"
+          aside={(
+            <SubjectSelector
+              value={subjectId}
+              onChange={handleSubjectChange}
+              role="assistant"
+              className="w-full"
+            />
+          )}
         />
 
         {/* Selector card */}
@@ -170,11 +168,11 @@ export default function SessionComparisonPage() {
           {bothSelected && sessionAMeta && sessionBMeta && (
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-4">
               <span className="rounded-md border border-primary-300/16 bg-primary-300/8 px-2.5 py-1 text-xs font-medium text-primary-300">
-                A: #{sessionAMeta.sessionNumber} — {sessionAMeta.sessionType}
+                A: #{sessionAMeta.sessionNumber} - {sessionAMeta.sessionType}
               </span>
               <span className="text-xs font-bold text-txt-4">vs</span>
               <span className="rounded-full border border-signal-400/30 bg-signal-400/10 px-2.5 py-1 text-xs font-medium text-signal-400">
-                B: #{sessionBMeta.sessionNumber} — {sessionBMeta.sessionType}
+                B: #{sessionBMeta.sessionNumber} - {sessionBMeta.sessionType}
               </span>
             </div>
           )}
@@ -264,5 +262,4 @@ export default function SessionComparisonPage() {
       </PlanGate>
   );
 }
-
 

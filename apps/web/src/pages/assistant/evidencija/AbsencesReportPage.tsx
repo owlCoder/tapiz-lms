@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { InfoBanner } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { EmptyState } from "@tapizlabs/ui";
 import { AbsencePanel } from "../../../features/attendance";
 import { PlanGate } from "../../../features/plan";
@@ -20,17 +19,16 @@ export default function AbsencesReportPage() {
           <PageHeader
             title={t("absences.title")}
             subtitle={t("absences.subtitle")}
-            icon={<UserMinus size={22} className="text-primary-300 mt-0.5" />}
-          />
-
-          <InfoBanner text={t("absences.info")} />
-
-          <SubjectSelector
-            value={subjectId}
-            onChange={setSubjectId}
-            onSubjectChange={setSubject}
-            role="assistant"
-            className="w-full"
+            icon={<UserMinus size={22} />}
+            aside={(
+              <SubjectSelector
+                value={subjectId}
+                onChange={setSubjectId}
+                onSubjectChange={setSubject}
+                role="assistant"
+                className="w-full"
+              />
+            )}
           />
 
           {!subject ? (
@@ -45,5 +43,4 @@ export default function AbsencesReportPage() {
       </PlanGate>
   );
 }
-
 

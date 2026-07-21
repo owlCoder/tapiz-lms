@@ -20,7 +20,7 @@ import { ComposeModal, type ComposeState } from "./ComposeModal";
 
 const PAGE_SIZE = 10;
 // Mailbox messages are served from the mailbox service's DB cache (see useMailMessages),
-// which only refreshes when a Sync runs — so the inbox needs its own auto-sync heartbeat
+// which only refreshes when a Sync runs - so the inbox needs its own auto-sync heartbeat
 // instead of relying on the user to click "Sync" every time.
 const AUTO_SYNC_INTERVAL_MS = 60_000;
 
@@ -51,7 +51,7 @@ export function MailWorkspace() {
   const { mutate: syncFolder, isPending: isSyncing } = useSyncMailFolder();
   const { mutate: deleteMessages, isPending: isBulkDeleting } = useDeleteMailMessages();
 
-  // Auto-sync on open and periodically thereafter — the message list is served from a DB
+  // Auto-sync on open and periodically thereafter - the message list is served from a DB
   // cache that a Sync call refreshes, so without this the inbox looks stale until the user
   // manually clicks "Sync".
   useEffect(() => {
@@ -105,7 +105,7 @@ export function MailWorkspace() {
 
   const handleConfirmBulkDelete = () => {
     if (selectedAccountId === null || selectedFolderId === null) return;
-    // Always permanent — see MessageDetail's handleConfirmDelete for why.
+    // Always permanent - see MessageDetail's handleConfirmDelete for why.
     deleteMessages(
       {
         accountId: selectedAccountId,
@@ -148,34 +148,35 @@ export function MailWorkspace() {
 
   if (!isLoadingAccounts && accounts.length === 0) {
     return (
-      <div className="flex justify-center py-14">
-        <div className="relative w-full max-w-lg overflow-hidden rounded-xl border border-border bg-ink-200 px-8 py-12 text-center">
-          {/* Soft brand glow behind the icon */}
-          <div
-            className="pointer-events-none absolute left-1/2 top-0 h-40 w-80 -translate-x-1/2"
-            style={{
-              background:
-                "radial-gradient(ellipse at center, color-mix(in srgb, var(--color-primary-300) 10%, transparent) 0%, transparent 70%)",
-            }}
-          />
-          <div className="relative flex flex-col items-center gap-4">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-tint-lavender text-primary-300">
-              <Icon.Mail size={24} />
+      <div className="relative isolate overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm">
+        <div aria-hidden="true" className="absolute -left-24 -top-28 z-0 h-80 w-80 rounded-full bg-primary-300/8 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
+          <Icon.Mail className="absolute -bottom-14 -left-12 h-44 w-44 -rotate-12 opacity-[0.07]" />
+          <Icon.Mail className="absolute -right-12 -top-12 h-40 w-40 rotate-12 opacity-[0.08]" />
+          <Icon.Mail className="absolute bottom-12 left-[58%] h-20 w-20 rotate-6 opacity-[0.04]" />
+        </div>
+        <div className="relative z-10 grid min-h-105 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="flex flex-col items-center justify-center px-6 py-12 text-center sm:px-10">
+            <span className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-primary-300/20 bg-primary-300/10 text-primary-300 shadow-sm">
+              <Icon.Mail size={27} />
             </span>
-            <div>
-              <p className="text-[15px] font-semibold text-txt-1">{t("empty.title")}</p>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-txt-3">{t("empty.description")}</p>
-            </div>
-            <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
-              {["Gmail", "Outlook", "IMAP"].map((p) => (
-                <span key={p} className="rounded-full border border-border bg-ink-300 px-2.5 py-0.5 text-[11px] font-medium text-txt-3">
-                  {p}
-                </span>
-              ))}
-            </div>
-            <Button type="button" icon={<Icon.Plus size={14} />} onClick={() => setShowAddAccount(true)}>
+            <p className="text-lg font-semibold text-txt-1">{t("empty.title")}</p>
+            <p className="mt-2 max-w-lg text-sm leading-relaxed text-txt-3">{t("empty.description")}</p>
+            <Button className="mt-6" type="button" icon={<Icon.Plus size={14} />} onClick={() => setShowAddAccount(true)}>
               {t("accounts.add")}
             </Button>
+          </div>
+
+          <div className="flex flex-col justify-center gap-3 border-t border-border/50 bg-ink-300/35 p-5 sm:p-6 lg:border-l lg:border-t-0">
+            {["Gmail", "Outlook", "IMAP"].map((provider, index) => (
+              <div key={provider} className="flex items-center gap-3 rounded-2xl border border-border/60 bg-ink-200/80 p-3.5 shadow-sm">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-300/8 text-primary-300">
+                  {index === 0 ? <Icon.Mail size={17} /> : index === 1 ? <Icon.ExternalLink size={17} /> : <Icon.Layers size={17} />}
+                </span>
+                <span className="text-sm font-semibold text-txt-2">{provider}</span>
+                <Icon.ChevronRight size={14} className="ml-auto text-txt-4" />
+              </div>
+            ))}
           </div>
         </div>
         <AddAccountForm isOpen={showAddAccount} onDone={() => setShowAddAccount(false)} />
@@ -184,9 +185,9 @@ export function MailWorkspace() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-4 xl:flex-row xl:items-start">
-        <div className="flex shrink-0 flex-col gap-4 xl:w-60">
+    <div className="overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm">
+      <div className="grid min-h-155 lg:grid-cols-[240px_360px_minmax(0,1fr)]">
+        <aside className="flex flex-col gap-4 border-b border-border/50 bg-ink-300/35 p-3 sm:p-4 lg:border-b-0 lg:border-r">
           {selectedAccountId !== null ? (
             <Button
               type="button"
@@ -204,16 +205,15 @@ export function MailWorkspace() {
             onAddAccount={() => setShowAddAccount(true)}
           />
           {selectedAccountId !== null ? (
-            <div>
-              <h3 className="mb-2 text-xs font-semibold text-txt-3">{t("folders.title")}</h3>
+            <div className="rounded-2xl border border-border/50 bg-ink-200/55 p-2">
+              <h3 className="mb-1 px-2 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-txt-4">{t("folders.title")}</h3>
               <FolderList folders={folders} selectedFolderId={selectedFolderId} onSelect={handleSelectFolder} />
             </div>
           ) : null}
-        </div>
+        </aside>
 
-        <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-ink-300 xl:flex-row">
-          <div className="min-w-0 shrink-0 border-border p-4 xl:w-96 xl:border-r">
-            {selectedAccountId !== null && selectedFolderId !== null ? (
+        <section className="min-w-0 border-b border-border/50 bg-ink-200 p-3 lg:max-h-[72vh] lg:border-b-0 lg:border-r lg:overflow-y-auto">
+          {selectedAccountId !== null && selectedFolderId !== null ? (
               <MessageList
                 messages={messages}
                 total={total}
@@ -231,13 +231,13 @@ export function MailWorkspace() {
                 onBulkDelete={() => setConfirmBulkDelete(true)}
                 isBulkDeleting={isBulkDeleting}
               />
-            ) : (
-              <p className="text-sm text-txt-3">{t("folders.selectPrompt")}</p>
-            )}
-          </div>
+          ) : (
+            <p className="rounded-xl border border-dashed border-border/70 p-5 text-center text-sm text-txt-3">{t("folders.selectPrompt")}</p>
+          )}
+        </section>
 
-          <div className="min-w-0 flex-1 p-5">
-            {selectedAccountId !== null && selectedFolderId !== null ? (
+        <section className="min-w-0 bg-ink-100/25 p-4 sm:p-5 lg:max-h-[72vh] lg:overflow-y-auto">
+          {selectedAccountId !== null && selectedFolderId !== null ? (
               <MessageDetail
                 accountId={selectedAccountId}
                 folderId={selectedFolderId}
@@ -245,9 +245,8 @@ export function MailWorkspace() {
                 onDeleted={() => setSelectedUid(null)}
                 onReply={handleReply}
               />
-            ) : null}
-          </div>
-        </div>
+          ) : null}
+        </section>
       </div>
 
       <AddAccountForm isOpen={showAddAccount} onDone={() => setShowAddAccount(false)} />

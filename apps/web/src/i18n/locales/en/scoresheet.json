@@ -74,7 +74,7 @@
     "bulletAdd": "Students not yet in the sheet will be added as new rows.",
     "bulletUpdate": "Existing rows will get updated student info (first name, last name, index number).",
     "bulletKeep": "Points already entered are not changed and no rows are deleted.",
-    "note": "This action is safe — it can be run multiple times without duplicates.",
+    "note": "This action is safe - it can be run multiple times without duplicates.",
     "confirm": "Confirm import",
     "cancel": "Cancel"
   },
@@ -327,7 +327,7 @@
     "sheetLabel": "Sheet",
     "sheetPlaceholder": "Choose a sheet",
     "noSheets": "This subject has no other sheets.",
-    "dedupeHint": "Columns whose name already exists in the current sheet are skipped, so there are no duplicates. Points are not copied — only the column structure.",
+    "dedupeHint": "Columns whose name already exists in the current sheet are skipped, so there are no duplicates. Points are not copied - only the column structure.",
     "confirm": "Copy",
     "cancel": "Cancel"
   }

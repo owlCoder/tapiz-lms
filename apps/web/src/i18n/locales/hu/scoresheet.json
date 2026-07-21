@@ -75,7 +75,7 @@
   },
   "lock": "Zárolás",
   "unlock": "Feloldás",
-  "lockedBanner": "A táblázat zárolva van — a szerkesztés nem engedélyezett.",
+  "lockedBanner": "A táblázat zárolva van - a szerkesztés nem engedélyezett.",
   "filter": {
     "title": "Táblaszűrő",
     "subtitle": "Állítson össze numerikus feltételeket, és nézze meg a megfelelő sorokat",
@@ -101,7 +101,7 @@
     "matchCountZero": "Nincs a feltételnek megfelelő hallgató",
     "showInTable": "Megjelenítés a táblában",
     "reset": "Visszaállítás",
-    "activeModeBanner": "A szűrő aktív — csak a szűrt sorok láthatók (csak olvasható)"
+    "activeModeBanner": "A szűrő aktív - csak a szűrt sorok láthatók (csak olvasható)"
   },
   "toasts": {
     "columnDeleted": "Oszlop törölve.",
@@ -139,10 +139,10 @@
     "transferredCount": "<bold>{{count}}</bold> cellaérték átvéve",
     "doneBtn": "Kész",
     "sourceLabel": "Forrástáblázat",
-    "selectSource": "— Válasszon —",
+    "selectSource": "- Válasszon -",
     "mappingLabel": "Oszlop-leképezés",
     "noNumericCols": "Nincs numerikus oszlop.",
-    "skipCol": "— Kihagyás —",
+    "skipCol": "- Kihagyás -",
     "btnLoading": "Átvitel...",
     "btnLabel": "Pontok átvitele",
     "cancelBtn": "Mégse",
@@ -315,7 +315,7 @@
     "bulletAdd": "A táblázatban még nem szereplő hallgatók új sorként kerülnek hozzáadásra.",
     "bulletUpdate": "A meglévő sorokban frissülnek a hallgatói adatok (név, indexszám).",
     "bulletKeep": "A már beírt pontok nem változnak, és egyetlen sor sem törlődik.",
-    "note": "A művelet biztonságos — többször is futtatható duplikáció nélkül.",
+    "note": "A művelet biztonságos - többször is futtatható duplikáció nélkül.",
     "confirm": "Importálás megerősítése",
     "cancel": "Mégse"
   },
@@ -327,7 +327,7 @@
     "sheetLabel": "Táblázat",
     "sheetPlaceholder": "Válasszon táblázatot",
     "noSheets": "Ennek a tantárgynak nincs másik táblázata.",
-    "dedupeHint": "Azok az oszlopok, amelyek neve már létezik a jelenlegi táblázatban, kimaradnak, így nincsenek duplikátumok. A pontok nem másolódnak — csak az oszlopszerkezet.",
+    "dedupeHint": "Azok az oszlopok, amelyek neve már létezik a jelenlegi táblázatban, kimaradnak, így nincsenek duplikátumok. A pontok nem másolódnak - csak az oszlopszerkezet.",
     "confirm": "Másolás",
     "cancel": "Mégsem"
   }

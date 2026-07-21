@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../features/auth";
-import { SectionHeader } from "../../features/dashboard";
+import { DashboardHero, SectionHeader } from "../../features/dashboard";
 import { Skeleton } from "@tapizlabs/ui";
 import { adminService, useUniversities } from "../../features/admin";
 import { MaintenanceCard } from "../../features/dashboard";
@@ -13,8 +13,6 @@ import { StatusBar } from "../../features/dashboard";
 import { AdminKpiCard } from "../../features/admin/components";
 
 interface PageResult { total: number; }
-
-function pad(n: number) { return String(n).padStart(2, "0"); }
 
 export default function AdminDashboardPage() {
   const { t } = useTranslation("dashboard");
@@ -54,48 +52,38 @@ export default function AdminDashboardPage() {
     { label: t("admin.modules.managers"),     to: "/super-admin/managers",     desc: t("admin.modules.managersDesc"),     icon: <CheckSquare size={18} />, accent: "bg-signal-400" },
   ];
 
-  const dayName = t(`greetings.days.${now.getDay()}`);
-  const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
   const activeUnivs = universities.filter((u) => u.isActive !== false).length;
 
   return (
-      <div className="flex flex-col gap-0">
+      <div className="flex flex-col gap-8 pb-4">
+        <DashboardHero
+          now={now}
+          firstName={user?.firstName ?? "Admin"}
+          roleLabel={t("admin.label")}
+          description={t("admin.description")}
+          metrics={[
+            { label: t("admin.kpi.universities"), value: loadingUnivs ? "-" : universities.length, icon: <Layers size={15} /> },
+            { label: t("admin.kpi.assistants"), value: loadingAssistants ? "-" : assistantsPage?.total ?? "-", icon: <Users size={15} /> },
+            { label: t("admin.kpi.students"), value: loadingStudents ? "-" : studentsPage?.total ?? "-", icon: <UserCheck size={15} /> },
+            { label: t("admin.kpi.managers"), value: loadingManagers ? "-" : managers.length, icon: <CheckSquare size={15} /> },
+          ]}
+        />
 
-        {/* Hero */}
-        <section className="pb-7 pt-2 border-b border-border">
-          <div className=" text-[11px] font-semibold text-txt-3 flex items-center gap-3 mb-3.5">
-            <span className="w-2 h-2 rounded-full bg-primary-300 shrink-0" />
-            <span>{dayName} · {dateStr} · {pad(now.getHours())}:{pad(now.getMinutes())}</span>
-          </div>
-          <h1 className="font-display font-semibold leading-[1.02] tracking-tight" style={{ fontSize: "clamp(32px, 5vw, 52px)" }}>
-            {now.getHours() >= 6 && now.getHours() < 12 ? t("greetings.morning") : now.getHours() < 20 ? t("greetings.afternoon") : t("greetings.evening")},{" "}
-            <span className="text-primary-300 relative inline-block px-0.5 isolate">
-              {user?.firstName ?? "Admin"}
-              <span className="absolute left-0 right-0 -bottom-1 h-1.5 rounded-full bg-signal-400 -z-10" />
-            </span>
-            <span className="text-signal-400">.</span>
-          </h1>
-          <div className="font-semibold flex gap-5 flex-wrap text-sm text-txt-2 mt-3.5">
-            <span className=" text-[11px] font-semibold text-primary-300">{t("admin.label")}</span>
-          </div>
-          <p className="text-[12px] text-txt-4 mt-2">
-            {t("admin.description")}
-          </p>
-        </section>
-
-        <div className="py-7 flex flex-col gap-7">
+        <div className="flex flex-col gap-8">
 
           {/* 00 · Status sistema */}
           <section>
             <SectionHeader num="00" title={t("admin.sections.system")} />
-            <StatusBar />
-            <MaintenanceCard userId={user?.sub ?? 0} />
+            <div className="flex flex-col gap-3">
+              <StatusBar />
+              <MaintenanceCard userId={user?.sub ?? 0} />
+            </div>
           </section>
 
           {/* 01 · KPI section */}
           <section>
             <SectionHeader num="01" title={t("admin.sections.stats")} />
-            <div className="grid grid-cols-2 lg:grid-cols-4 rounded-lg overflow-hidden border border-border bg-border gap-px">
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {isLoading ? (
                 <>
                   {[
@@ -104,7 +92,7 @@ export default function AdminDashboardPage() {
                     { label: t("admin.kpi.students"), icon: <UserCheck size={14} /> },
                     { label: t("admin.kpi.managers"), icon: <CheckSquare size={14} /> },
                   ].map(({ label, icon }) => (
-                    <div key={label} className="bg-ink-200 p-4.5 flex flex-col gap-1.5">
+                    <div key={label} className="flex flex-col gap-1.5 rounded-xl border border-border/70 bg-ink-200 p-5 shadow-sm">
                       <div className="flex items-center gap-2 mb-0.5">
                         <span className="text-primary-300">{icon}</span>
                         <div className=" text-[11px] font-semibold text-txt-3">{label}</div>
@@ -116,8 +104,8 @@ export default function AdminDashboardPage() {
               ) : (
                 <>
                   <AdminKpiCard label={t("admin.kpi.universities")} value={String(universities.length)} sub={activeUnivs > 0 ? `${activeUnivs} ${t("admin.kpi.active")}` : undefined} icon={<Layers size={14} />} />
-                  <AdminKpiCard label={t("admin.kpi.assistants")} value={assistantsPage?.total != null ? String(assistantsPage.total) : "—"} sub={t("admin.kpi.registered")} icon={<Users size={14} />} />
-                  <AdminKpiCard label={t("admin.kpi.students")} value={studentsPage?.total != null ? String(studentsPage.total) : "—"} sub={t("admin.kpi.registered")} icon={<UserCheck size={14} />} />
+                  <AdminKpiCard label={t("admin.kpi.assistants")} value={assistantsPage?.total != null ? String(assistantsPage.total) : "-"} sub={t("admin.kpi.registered")} icon={<Users size={14} />} />
+                  <AdminKpiCard label={t("admin.kpi.students")} value={studentsPage?.total != null ? String(studentsPage.total) : "-"} sub={t("admin.kpi.registered")} icon={<UserCheck size={14} />} />
                   <AdminKpiCard label={t("admin.kpi.managers")} value={String(managers.length)} sub={t("admin.kpi.facultyManagers")} icon={<CheckSquare size={14} />} />
                 </>
               )}
@@ -128,15 +116,15 @@ export default function AdminDashboardPage() {
           <section>
             <SectionHeader num="02" title={t("admin.sections.modules")} />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 rounded-lg overflow-hidden border border-border bg-border gap-px">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {SECTIONS.map(({ label, to, desc, icon, accent }) => (
                 <Link
                   key={to}
                   to={to}
-                  className="group flex items-center gap-3.5 py-4.5 px-5 bg-ink-200 relative hover:bg-ink-300 transition-colors no-underline"
+                  className="group relative flex items-center gap-3.5 rounded-xl border border-border/70 bg-ink-200 px-5 py-4.5 shadow-sm transition-colors hover:border-primary-300/25 hover:bg-ink-300 no-underline"
                 >
                   <span className={`absolute left-0 top-0 bottom-0 w-0.75 ${accent} opacity-0 group-hover:opacity-100 transition-opacity`} />
-                  <span className="rounded-lg w-9 h-9 bg-ink-300 border border-border-hi flex items-center justify-center text-primary-300 shrink-0">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-ink-300 text-primary-300">
                     {icon}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -161,7 +149,6 @@ export default function AdminDashboardPage() {
       </div>
   );
 }
-
 
 
 

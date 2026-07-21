@@ -4,7 +4,7 @@
     "subtitle": "{{count}} forms · Create surveys and collect responses",
     "subtitle_one": "{{count}} form · Create surveys and collect responses",
     "subtitle_other": "{{count}} forms · Create surveys and collect responses",
-    "info": "Create surveys and questionnaires that students fill out via a public link. A form must be active for students to be able to fill it out — inactive forms do not accept new responses.",
+    "info": "Create surveys and questionnaires that students fill out via a public link. A form must be active for students to be able to fill it out - inactive forms do not accept new responses.",
     "backToForms": "Back to forms",
     "close": "Close",
     "newForm": "New form",
@@ -38,7 +38,7 @@
     "errorOptions": "A question using options must have at least one option.",
     "errorToken": "This public identifier is already taken. Please choose another.",
     "subjectLabel": "Subject",
-    "subjectNone": "— no subject —",
+    "subjectNone": "- no subject -",
     "subjectHint": "Pick a subject so you can share the form with its assistants.",
     "subjectLockedHint": "The subject cannot be changed after creation.",
     "subjectLabelShort": "Subject"
@@ -55,8 +55,8 @@
     "tooltipResponses": "View all submitted responses for this form",
     "tooltipEdit": "Edit questions and form settings",
     "tooltipEditDisabled": "This form is shared as view-only",
-    "tooltipActivate": "Activate form — allow response submissions",
-    "tooltipDeactivate": "Deactivate form — stop accepting new responses",
+    "tooltipActivate": "Activate form - allow response submissions",
+    "tooltipDeactivate": "Deactivate form - stop accepting new responses",
     "tooltipDeactivateDisabled": "Only the owner or an assistant with edit permission can change the form's status",
     "tooltipDelete": "Permanently delete the form and all its responses",
     "btnLink": "Link",
@@ -122,7 +122,7 @@
     "openUntil": "Form is open until",
     "textPlaceholder": "Your answer...",
     "numberPlaceholder": "0",
-    "selectPlaceholder": "— Select an option —",
+    "selectPlaceholder": "- Select an option -",
     "submitError": "Error submitting answers. Please try again.",
     "unavailableTitle": "Form unavailable",
     "unavailableMessage": "This form does not exist or has been deactivated.",
@@ -185,7 +185,7 @@
     "title": "Share form",
     "subtitle": "Share this form with the subject’s assistants",
     "member": "Assistant",
-    "choose": "— select —",
+    "choose": "- select -",
     "permission": "Permission",
     "view": "View",
     "edit": "Edit",
@@ -221,6 +221,6 @@
     "textPlaceholder": "Your answer",
     "numberPlaceholder": "Enter a number",
     "selectPlaceholder": "Choose an option",
-    "submittedThanks": "Thank you — your answer has been recorded."
+    "submittedThanks": "Thank you - your answer has been recorded."
   }
 }

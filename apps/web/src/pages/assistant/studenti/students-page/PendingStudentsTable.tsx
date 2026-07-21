@@ -13,7 +13,7 @@ interface Props {
 function smerLabel(s: FMStudentRow): string {
   return s.smer
     ? `${s.smer}${s.indexNumber ? ` · ${s.indexNumber}` : ""}${s.enrollmentYear ? `/${s.enrollmentYear}` : ""}`
-    : "—";
+    : "-";
 }
 
 export function PendingStudentsTable({ students, onApprove, onDelete }: Props) {

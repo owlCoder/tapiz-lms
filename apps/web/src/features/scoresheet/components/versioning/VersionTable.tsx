@@ -10,7 +10,7 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 interface Props {
   versions: SheetVersionSummary[];
   deleting: number | null;
-  /** Optional — when not provided the delete button is hidden */
+  /** Optional - when not provided the delete button is hidden */
   onDelete?: (v: SheetVersionSummary) => void;
   formatDate: (iso: string) => string;
   /** If provided, shows a "vs Trenutna" quick-compare button per row */
@@ -61,7 +61,7 @@ export function VersionTable({
         v.createdByName ? (
           <span className="text-xs text-txt-2">{v.createdByName}</span>
         ) : (
-          <span className="text-xs text-txt-3">—</span>
+          <span className="text-xs text-txt-3">-</span>
         ),
     },
     {

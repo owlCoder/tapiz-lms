@@ -72,7 +72,7 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
             </span>
           </div>
 
-          {/* Content — TipTap read-only */}
+          {/* Content - TipTap read-only */}
           <PostEditor content={post.content} onChange={() => {}} readOnly />
 
           {/* Attachments */}

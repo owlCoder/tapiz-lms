@@ -24,7 +24,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
   const remS = Math.floor((remaining % 60_000) / 1000);
 
   return (
-    <div className={`flex flex-wrap items-center gap-0 overflow-hidden rounded-lg border border-border text-[12px] mt-2 ${isActive ? "bg-tint-peach" : "bg-ink-100"}`}>
+    <div className={`mt-2 flex flex-wrap items-center gap-0 overflow-hidden rounded-xl border border-border/70 text-[12px] shadow-sm ${isActive ? "bg-tint-peach" : "bg-ink-200"}`}>
       {/* Status label */}
       <div className="flex items-center gap-2.5 px-4 py-2.5 border-r border-border shrink-0">
         <div className={`w-7 h-7 shrink-0 flex items-center justify-center rounded-md border relative ${isActive ? "border-warn/40 bg-warn/10 text-warn" : "border-primary-300/15 bg-tint-lavender text-primary-300"}`}>
@@ -36,7 +36,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
         </span>
       </div>
 
-      {/* Active state — countdown + stop */}
+      {/* Active state - countdown + stop */}
       {isActive && (
         <>
           <div className="flex flex-col px-4 py-2.5 border-r border-border">
@@ -54,7 +54,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
         </>
       )}
 
-      {/* Inactive state — confirm flow or duration picker */}
+      {/* Inactive state - confirm flow or duration picker */}
       {!isActive && !confirm && (
         <>
           <div className="flex items-center gap-3 px-4 py-2.5 border-r border-border flex-1 min-w-50">
@@ -106,4 +106,3 @@ export function MaintenanceCard({ userId }: { userId: number }) {
     </div>
   );
 }
-

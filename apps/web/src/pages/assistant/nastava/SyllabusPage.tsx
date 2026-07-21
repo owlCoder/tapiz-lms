@@ -1,6 +1,7 @@
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { InfoBanner, PageHeader, Skeleton, SkeletonPageHeader } from "@tapizlabs/ui";
+import { SkeletonPageHeader } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { AssistantSyllabusPanel } from "../../../features/syllabus";
@@ -22,25 +23,17 @@ export default function SyllabusPage() {
       {isLoading ? (
         <SkeletonPageHeader />
       ) : (
-        <div className="flex flex-col gap-3">
-          <PageHeader
-            title={t("syllabusPage.title")}
-            subtitle={t("syllabusPage.subtitle")}
-            icon={<Icon.Book size={20} />}
-          />
-          <InfoBanner text={t("syllabusPage.info")} />
-        </div>
+        <PageHeader
+          title={t("syllabusPage.title")}
+          subtitle={t("syllabusPage.subtitle")}
+          icon={<Icon.Book size={20} />}
+          aside={subjects.length > 0 ? <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} /> : null}
+        />
       )}
 
-      {isLoading ? (
-        <div className="flex gap-2">
-          {[1, 2, 3].map((i) => <Skeleton key={i} className="h-14 w-40" />)}
-        </div>
-      ) : subjects.length === 0 ? (
+      {!isLoading && subjects.length === 0 ? (
         <p className="py-12 text-center text-sm text-txt-3">{t("syllabusPage.noSubjects")}</p>
-      ) : (
-        <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} />
-      )}
+      ) : null}
 
       {!isLoading && resolvedId && <AssistantSyllabusPanel subjectId={resolvedId} />}
     </div>

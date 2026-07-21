@@ -5,7 +5,7 @@ const REFRESH_INTERVAL_MS = 45 * 1000; // comfortably within the server's 2-min 
 
 export type LeaseState = "idle" | "acquiring" | "held" | "denied" | "lost" | "error";
 
-/** True only for a real lease conflict (409) — distinct from transport/server (5xx/network) errors. */
+/** True only for a real lease conflict (409) - distinct from transport/server (5xx/network) errors. */
 function isConflict(e: unknown): boolean {
   return (e as { response?: { status?: number } })?.response?.status === 409;
 }

@@ -32,7 +32,7 @@ export function StorageQuotasTable({ quotas, isLoading, onEdit, onRemove }: Prop
         id: "usage",
         header: t("quotas.columns.usage"),
         cell: (q) => {
-          if (!q.usage) return <span className="text-txt-4">—</span>;
+          if (!q.usage) return <span className="text-txt-4">-</span>;
           const label = `${formatBytes(q.usage.usedBytes)} / ${formatBytes(q.limitBytes)} · ${Math.round(q.usage.usedPct)}%`;
           return (
             <div className="min-w-[180px]">

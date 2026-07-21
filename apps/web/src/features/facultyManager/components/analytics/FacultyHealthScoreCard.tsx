@@ -17,8 +17,8 @@ export function FacultyHealthScoreCard() {
     return (
       <div className="space-y-4">
         <Skeleton className="h-24 w-full" />
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
-          {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-20 w-full" />)}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+          {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-20 w-full rounded-xl" />)}
         </div>
       </div>
     );
@@ -34,7 +34,7 @@ export function FacultyHealthScoreCard() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-4 rounded-lg border border-border bg-ink-200 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-xl border border-border/70 bg-ink-200 p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="text-[11px] font-semibold text-txt-3">{t("fm.healthScore.title")}</div>
           <p className="mt-1 max-w-md text-[12px] text-txt-4">{t("fm.healthScore.subtitle")}</p>
@@ -45,7 +45,7 @@ export function FacultyHealthScoreCard() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
         {subScores.map(({ label, detailLabel, sub }) => (
           <SubScoreCell key={label} label={label} detailLabel={detailLabel} sub={sub} />
         ))}
@@ -57,7 +57,7 @@ export function FacultyHealthScoreCard() {
 function SubScoreCell({ label, detailLabel, sub }: { label: string; detailLabel: string; sub: HealthSubScore }) {
   const barColor = sub.score >= 75 ? "bg-(--tapiz-success)" : sub.score >= 50 ? "bg-(--tapiz-warning)" : "bg-(--tapiz-danger)";
   return (
-    <div className="flex flex-col gap-1.5 bg-ink-200 p-4">
+    <div className="flex flex-col gap-1.5 rounded-xl border border-border/70 bg-ink-200 p-4 shadow-sm">
       <div className="text-[11px] font-semibold text-txt-3">{label}</div>
       <div className="font-display text-2xl font-bold leading-none text-txt-1">{Math.round(sub.score)}</div>
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink-300">

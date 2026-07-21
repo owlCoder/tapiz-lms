@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Activity, BookOpen, CalendarMonth } from "@tapizlabs/ui";
 import { latinToCyrillic, nameInitials } from "../../../utils/latinToCyrillic";
 
 interface StudentDashboardHeroProps {
@@ -48,77 +49,82 @@ export function StudentDashboardHero({
   };
 
   return (
-    <section className="grid grid-cols-1 gap-7 border-b border-border pb-7 pt-2 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-      <div>
-        <div className="mb-3.5 flex items-center gap-3 text-[11px] font-semibold text-txt-3">
-          <span className="h-2 w-2 shrink-0 bg-signal-400 tz-pulse" />
-          <span>{dayName} - {dateStr} - {timeStr}</span>
+    <section className="relative isolate overflow-hidden rounded-2xl border border-border/70 bg-ink-200 shadow-sm">
+      <div aria-hidden="true" className="absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full bg-primary-300/12 blur-3xl" />
+      <div aria-hidden="true" className="absolute -bottom-28 left-1/3 -z-10 h-56 w-56 rounded-full bg-signal-400/10 blur-3xl" />
+      <div aria-hidden="true" className="absolute right-8 top-8 -z-10 hidden h-24 w-24 rounded-full border border-primary-300/15 lg:block" />
+
+      <div className="grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,0.65fr)] lg:items-end lg:p-8">
+        <div className="min-w-0">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-ink-100/75 px-3 py-1.5 text-[11px] font-semibold text-txt-3 shadow-sm backdrop-blur-sm">
+            <CalendarMonth size={13} className="text-primary-300" />
+            <span>{dayName} · {dateStr} · {timeStr}</span>
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal-400 tz-pulse" />
+          </div>
+
+          <h1 className="max-w-2xl font-display text-[clamp(34px,5vw,52px)] font-semibold leading-[1.02] tracking-tight text-txt-1">
+            {greeting},{" "}
+            <span className="relative isolate inline-block text-primary-300">
+              {firstName}
+              <span className="absolute -bottom-0.5 left-0 right-0 -z-10 h-2 rounded-full bg-signal-400/45" />
+            </span>
+            <span className="text-signal-400">.</span>
+          </h1>
+
+          {(facultyName || facultyShortName || universityName || universityShortName) ? (
+            <div className="mt-7 flex max-w-xl items-center gap-3 border-t border-border/70 pt-5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-ink-100/80">
+                {facultyLogoUrl ? (
+                  <img
+                    src={facultyLogoUrl}
+                    alt={facultyName ?? "Faculty logo"}
+                    className="faculty-logo h-8 w-auto max-w-9 object-contain"
+                  />
+                ) : (
+                  <BookOpen size={18} className="text-primary-300" />
+                )}
+              </div>
+              <div className="min-w-0">
+                {(universityName || universityShortName) ? (
+                  <p className="truncate text-xs text-txt-4">
+                    {label(universityName) ?? shortLabel(universityShortName, universityName)}
+                  </p>
+                ) : null}
+                {(facultyName || facultyShortName) ? (
+                  <p className="truncate text-sm font-semibold text-txt-2">
+                    {label(facultyName) ?? shortLabel(facultyShortName, facultyName)}
+                  </p>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
         </div>
-        <h1 className="font-display text-[clamp(32px,5vw,56px)] font-semibold leading-[1.02] tracking-tight text-txt-1">
-          {greeting},{" "}
-          <span className="relative isolate inline-block px-0.5 text-primary-300">
-            {firstName}
-            <span className="absolute -bottom-1 left-0 right-0 -z-10 h-1.5 bg-signal-400" />
-          </span>
-          <span className="text-signal-400">.</span>
-        </h1>
-      </div>
-      <div className="rounded-lg flex self-end overflow-hidden border border-border-hi bg-ink-200 shadow-sm">
-        {facultyLogoUrl ? (
-          <div className="flex flex-1 items-center gap-2 border-r border-border bg-ink-300/45 p-3.5 px-4">
-            <img
-              src={facultyLogoUrl}
-              alt={facultyName ?? "Faculty logo"}
-              className="faculty-logo h-8 w-auto max-w-16 shrink-0 object-contain"
-            />
-            <div className="flex min-w-0 flex-col justify-center">
-              {(universityName || universityShortName) && (
-                <>
-                  <span className="hidden text-[11px] font-semibold leading-tight text-txt-4 sm:block">
-                    {label(universityName)}
-                  </span>
-                  <span className="text-[11px] font-semibold leading-tight text-txt-4 sm:hidden">
-                    {shortLabel(universityShortName, universityName)}
-                  </span>
-                </>
-              )}
-              {(facultyName || facultyShortName) && (
-                <>
-                  <span className="hidden text-[11px] font-semibold leading-tight text-txt-3 sm:block">
-                    {label(facultyName)}
-                  </span>
-                  <span className="text-[11px] font-semibold leading-tight text-txt-3 sm:hidden">
-                    {shortLabel(facultyShortName, facultyName)}
-                  </span>
-                </>
-              )}
+
+        <div className="grid grid-cols-2 gap-3">
+          <div className="rounded-xl border border-border bg-ink-100/80 p-4 shadow-sm backdrop-blur-sm">
+            <div className="mb-5 flex items-center justify-between gap-3">
+              <span className="text-[11px] font-semibold text-txt-3">{enrollmentLabel}</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300">
+                <BookOpen size={15} />
+              </span>
             </div>
+            <div className="text-3xl font-semibold leading-none text-txt-1">{enrolledSubjectsCount}</div>
+            <div className="mt-2 h-1 w-10 rounded-full bg-primary-300" />
           </div>
-        ) : (
-          <div className="flex flex-1 flex-col border-r border-border bg-ink-300/45 p-3.5 px-4">
-            <div className="text-[11px] font-semibold text-txt-3">{enrollmentLabel}</div>
-            <div className="mt-1.5 text-[22px] font-semibold leading-none text-primary-300">
-              {enrolledSubjectsCount}
+
+          <div className="rounded-xl border border-border bg-ink-100/80 p-4 shadow-sm backdrop-blur-sm">
+            <div className="mb-5 flex items-center justify-between gap-3">
+              <span className="text-[11px] font-semibold text-txt-3">{attendanceLabel}</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-signal-400/10 text-signal-400">
+                <Activity size={15} />
+              </span>
             </div>
+            <div className="text-3xl font-semibold leading-none text-txt-1">
+              {overallAttendancePct !== null ? `${overallAttendancePct}%` : "-"}
+            </div>
+            <div className="mt-2 text-[10px] text-txt-4">{hasSelectedSubject ? forSubjectLabel : "\u00a0"}</div>
           </div>
-        )}
-        <div className="flex flex-1 flex-col border-r border-border p-3.5 px-4">
-          <div className="text-[11px] font-semibold text-txt-3">{attendanceLabel}</div>
-          <div className="mt-1.5 text-[22px] font-semibold leading-none text-primary-300">
-            {overallAttendancePct !== null ? `${overallAttendancePct}%` : "-"}
-          </div>
-          {hasSelectedSubject && (
-            <div className="mt-0.5 text-[10px] text-txt-4">{forSubjectLabel}</div>
-          )}
         </div>
-        {facultyLogoUrl && (
-          <div className="flex flex-1 flex-col border-r border-border bg-ink-300/25 p-3.5 px-4 last:border-r-0">
-            <div className="text-[11px] font-semibold text-txt-3">{enrollmentLabel}</div>
-            <div className="mt-1.5 text-[22px] font-semibold leading-none text-primary-300">
-              {enrolledSubjectsCount}
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );

@@ -51,7 +51,7 @@ export function AuditLogTable({ entries, isLoading }: Props) {
         className: "font-mono",
         cell: (entry) => (
           <span className="text-txt-4">
-            {entry.entityType ?? "—"}
+            {entry.entityType ?? "-"}
             {entry.entityId ? ` #${entry.entityId}` : ""}
           </span>
         ),
@@ -60,7 +60,7 @@ export function AuditLogTable({ entries, isLoading }: Props) {
         id: "meta",
         header: t("columns.meta"),
         className: "max-w-[200px] truncate",
-        cell: (entry) => <span className="text-txt-4">{entry.meta ?? "—"}</span>,
+        cell: (entry) => <span className="text-txt-4">{entry.meta ?? "-"}</span>,
       },
     ],
     [t, tCommon],

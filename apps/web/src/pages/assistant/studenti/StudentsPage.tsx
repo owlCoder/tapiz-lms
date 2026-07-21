@@ -1,8 +1,9 @@
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { InfoBanner } from "@tapizlabs/ui";
-import { PageHeader } from "@tapizlabs/ui";
+
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
 import { EmptyState } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";

@@ -10,9 +10,9 @@ import type { PollDto } from "../../models/PollDto";
 interface PostPollBlockProps {
   postId: number;
   poll: PollDto;
-  /** Assistants see live results but cannot vote — only students vote. */
+  /** Assistants see live results but cannot vote - only students vote. */
   canVote: boolean;
-  /** Left padding matching the surrounding layout's icon-indent — `pl-9` (post feed) by default. */
+  /** Left padding matching the surrounding layout's icon-indent - `pl-9` (post feed) by default. */
   className?: string;
 }
 

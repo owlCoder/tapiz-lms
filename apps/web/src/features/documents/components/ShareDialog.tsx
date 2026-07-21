@@ -102,7 +102,7 @@ export function ShareDialog({ open, documentId, subjectId, ownerAssistantId, onC
       }
     >
       <div className="flex flex-col gap-4">
-        {/* existing shares — documents only */}
+        {/* existing shares - documents only */}
         {documentId != null && (
           <>
             <div>

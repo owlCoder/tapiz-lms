@@ -1,6 +1,6 @@
-// Komparacija između dva predmeta — prisustvo, at-risk studenti, trendovi.
+// Komparacija između dva predmeta - prisustvo, at-risk studenti, trendovi.
 import { useState, useMemo } from "react";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { EmptyState } from "@tapizlabs/ui";
 import { useAttendanceStats, useAttendanceMatrix } from "../../../features/attendance";
 import { useMySubjects } from "../../../features/subjects";
@@ -11,7 +11,6 @@ import type { Subject } from "../../../shared/models/Subject";
 import { SkeletonSubjectComparationPage } from "../../../shared/components/ui/skeleton/SubjectCompareSkeleton";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { InfoBanner } from "@tapizlabs/ui";
 
 export default function SubjectComparisonPage() {
   const { t } = useNamespace('analytics');
@@ -148,47 +147,30 @@ export default function SubjectComparisonPage() {
       <PlanGate feature="analytics">
       <div className="space-y-5 animate-fade-in-up">
         <PageHeader
-          icon={<Compare size={18} className="text-primary-300 mt-1" />}
+          icon={<Compare size={18} />}
           title={t("comparePage.title")}
           subtitle={t("comparePage.subtitle")}
+          aside={(
+            <div className="grid gap-3 sm:grid-cols-2">
+              <SubjectPicker
+                label={t("compare.subjectA")}
+                value={subjectA?.id ?? null}
+                onChange={(_, subject) => setSubjectA(subject)}
+                subjects={subjects}
+                exclude={subjectB?.id}
+                colorClass="text-primary-300"
+              />
+              <SubjectPicker
+                label={t("compare.subjectB")}
+                value={subjectB?.id ?? null}
+                onChange={(_, subject) => setSubjectB(subject)}
+                subjects={subjects}
+                exclude={subjectA?.id}
+                colorClass="text-signal-400"
+              />
+            </div>
+          )}
         />
-
-        <InfoBanner text={t("comparePage.info")} />
-
-        <div className="rounded-lg border border-border bg-ink-200 p-5">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
-              <Compare size={18} />
-            </div>
-            <div>
-              <h3 className="text-base font-semibold text-txt-1">{t("comparePage.selectTitle")}</h3>
-              <p className="mt-0.5 text-xs text-primary-300">{t("comparePage.selectSubtitle")}</p>
-            </div>
-          </div>
-          <div className="flex flex-col gap-5 md:flex-row md:items-end">
-            <SubjectPicker
-              label={t("compare.subjectA")}
-              value={subjectA?.id ?? null}
-              onChange={(_, s) => setSubjectA(s)}
-              subjects={subjects}
-              exclude={subjectB?.id}
-              colorClass="text-primary-300"
-            />
-            <div className="flex items-center justify-center pb-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
-                <Compare size={14} />
-              </div>
-            </div>
-            <SubjectPicker
-              label={t("compare.subjectB")}
-              value={subjectB?.id ?? null}
-              onChange={(_, s) => setSubjectB(s)}
-              subjects={subjects}
-              exclude={subjectA?.id}
-              colorClass="text-signal-400"
-            />
-          </div>
-        </div>
 
         {subjectA && subjectB && ready && kpiData && (
           <div className="rounded-lg border border-border bg-ink-200 p-4">
@@ -233,5 +215,4 @@ export default function SubjectComparisonPage() {
       </PlanGate>
   );
 }
-
 

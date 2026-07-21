@@ -114,7 +114,7 @@
     "accessKeyId": "Access key ID",
     "secretAccessKey": "Secret access key",
     "migrateExisting": "Déplacer les fichiers existants vers ce bucket",
-    "migrateExistingDesc": "Les fichiers existants restent accessibles dans les deux cas — cette option les copie vers votre nouveau bucket en arrière-plan.",
+    "migrateExistingDesc": "Les fichiers existants restent accessibles dans les deux cas - cette option les copie vers votre nouveau bucket en arrière-plan.",
     "connect": "Connecter",
     "cancel": "Annuler",
     "disableConfirm": "Les nouveaux téléversements repartiront vers le stockage partagé de Tapiz. Les fichiers déjà présents dans votre bucket y resteront. Continuer ?",

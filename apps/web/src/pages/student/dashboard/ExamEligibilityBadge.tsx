@@ -8,7 +8,7 @@ interface Props { eligibility: ExamEligibilityStats; }
 /**
  * Shows the "attendance cost" toward a subject's optional minAttendancePct exam-eligibility rule
  * (distinct from the absence-count ThresholdBadge). Only rendered when the subject has the rule
- * configured — most subjects don't, so this stays absent for them.
+ * configured - most subjects don't, so this stays absent for them.
  */
 export const ExamEligibilityBadge = React.memo(function ExamEligibilityBadge({ eligibility }: Props) {
   const { t } = useNamespace("dashboard");

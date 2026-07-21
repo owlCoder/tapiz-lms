@@ -12,7 +12,7 @@ interface Props {
   subjectId: number;
 }
 
-/** Third card next to "Nova banka pitanja" / "Uvoz banke pitanja" — links an existing bank
+/** Third card next to "Nova banka pitanja" / "Uvoz banke pitanja" - links an existing bank
  * from another of the assistant's own subjects into this one (same entity, no copy). */
 export function QuestionBankLinkPanel({ subjectId }: Props) {
   const { t } = useTranslation("knowledge");

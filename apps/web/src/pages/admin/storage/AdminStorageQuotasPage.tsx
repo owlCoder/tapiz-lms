@@ -1,6 +1,7 @@
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, ConfirmDialog, PageHeader, HardDrive, Plus, Trash } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, HardDrive, Plus, Trash } from "@tapizlabs/ui";
 import { AdminSearchInput, InfoBanner } from "../../../features/admin";
 import { SectionHeader } from "../../../features/dashboard";
 import { useStorageQuotas, StorageQuotasTable, StorageQuotaEditPanel } from "../../../features/storage-admin";

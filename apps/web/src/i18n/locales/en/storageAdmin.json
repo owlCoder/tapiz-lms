@@ -148,7 +148,7 @@
       "classBOpsLimit": "Class B ops limit (reads/mo)",
       "classBOpsLimitPlaceholder": "e.g. 10000000",
       "softThreshold": "Block threshold (%)",
-      "softThresholdHint": "Default 90% — new operations return 503 once usage reaches this share of any limit."
+      "softThresholdHint": "Default 90% - new operations return 503 once usage reaches this share of any limit."
     },
     "toastSaved": "Provider limits saved.",
     "toastSaveError": "Failed to save provider limits."

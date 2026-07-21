@@ -72,7 +72,7 @@ export function SessionSelector({ sessions, selectedSessionId, onSelect }: Sessi
           onChange={(e) => onSelect(e.target.value ? Number(e.target.value) : "")}
           disabled={filteredSessions.length === 0}
         >
-          <option value="">{t("panel.selectSession", { defaultValue: "— Izaberite termin —" })}</option>
+          <option value="">{t("panel.selectSession", { defaultValue: "- Izaberite termin -" })}</option>
           {filteredSessions.map(s => (
             <option key={s.id} value={s.id}>
               {t("filters.sessionNumber", { number: s.sessionNumber })}

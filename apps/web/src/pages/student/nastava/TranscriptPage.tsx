@@ -1,6 +1,7 @@
 // Student page consolidating grades, attendance, and exam status across every enrolled subject.
 import { useTranslation } from "react-i18next";
-import { PageHeader, EmptyState, Skeleton, FileText, Button, Download, InfoBanner } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { EmptyState, Skeleton, FileText, Button, Download, InfoBanner } from "@tapizlabs/ui";
 import { useAuth } from "../../../features/auth";
 import {
   useTranscriptData,
@@ -23,12 +24,12 @@ export default function TranscriptPage() {
   return (
     <div className="space-y-6 animate-fade-in-up">
       <PageHeader
-        icon={<FileText size={18} className="text-primary-300 mt-1" />}
+        icon={<FileText size={18} />}
         title={t("page.title")}
         subtitle={isLoading ? "" : t("page.subtitle")}
         actions={
           !isLoading && rows.length > 0 ? (
-            <Button variant="secondary" size="sm" icon={<Download size={14} />} onClick={handleExport} loading={exporting}>
+            <Button variant="primary" size="sm" icon={<Download size={14} />} onClick={handleExport} loading={exporting}>
               {t("export.button")}
             </Button>
           ) : undefined

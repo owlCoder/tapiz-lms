@@ -1,7 +1,7 @@
 // Assistant page listing all sessions for a subject with filter, search, and attendance modal.
 import { useMemo, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { EmptyState } from "@tapizlabs/ui";
 import { Session } from "../../../shared/models/Session";
 import { Calendar, Info } from "@tapizlabs/ui";
@@ -23,7 +23,6 @@ import { useDeleteSession, useSessions } from "../../../features/attendance";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePdfExport } from "../../../features/analytics";
 import { SkeletonTable, Skeleton } from "@tapizlabs/ui";
-import { InfoBanner } from "@tapizlabs/ui";
 
 const FREE_PLAN_SUBJECT_LIMIT = 2;
 const SESSIONS_PER_PAGE = 10;
@@ -138,23 +137,15 @@ export default function SessionsPage() {
 
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
-          icon={<Calendar size={18} className="text-primary-300 mt-1" />}
+          icon={<Calendar size={18} />}
           title={t("sessions.page.title")}
           subtitle={subtitle}
+          aside={subjectsLoading
+            ? <Skeleton className="h-14 w-full" />
+            : subjects.length > 0
+              ? <AssistantSubjectPicker subjects={subjects} selectedId={resolvedId} onSelect={handleSelectSubject} className="w-full" />
+              : null}
         />
-
-        <InfoBanner text={t("sessions.page.info")} />
-
-        {/* Subject tabs + actions in same row */}
-        {subjectsLoading ? (
-          <div className="flex gap-2">
-            {[1, 2, 3].map(i => <Skeleton key={i} className="h-14 w-40" />)}
-          </div>
-        ) : subjects.length === 0 ? (
-          <EmptyState icon={<Info size={24} className="text-primary-300" />} message={t("sessions.page.selectSubject")} />
-        ) : (
-          <AssistantSubjectPicker subjects={subjects} selectedId={resolvedId} onSelect={handleSelectSubject} />
-        )}
 
         {isLoading ? (
           <SkeletonTable rows={5} cols={4} />

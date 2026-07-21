@@ -4,7 +4,7 @@
     "subtitle": "{{count}} formi · Kreirajte ankete i prikupljajte odgovore",
     "subtitle_one": "{{count}} forma · Kreirajte ankete i prikupljajte odgovore",
     "subtitle_other": "{{count}} formi · Kreirajte ankete i prikupljajte odgovore",
-    "info": "Kreirajte ankete i upitnike koje studenti popunjavaju putem javnog linka. Forma mora biti aktivna da bi studenti mogli da je popune — neaktivne forme ne prihvataju nove odgovore.",
+    "info": "Kreirajte ankete i upitnike koje studenti popunjavaju putem javnog linka. Forma mora biti aktivna da bi studenti mogli da je popune - neaktivne forme ne prihvataju nove odgovore.",
     "backToForms": "Nazad na forme",
     "close": "Zatvori",
     "newForm": "Nova forma",
@@ -38,7 +38,7 @@
     "errorOptions": "Pitanje koje koristi opcije mora imati bar jednu opciju.",
     "errorToken": "Ovaj javni identifikator je već zauzet. Izaberite drugi.",
     "subjectLabel": "Predmet",
-    "subjectNone": "— bez predmeta —",
+    "subjectNone": "- bez predmeta -",
     "subjectHint": "Izaberite predmet da biste mogli da podelite formu sa njegovim asistentima.",
     "subjectLockedHint": "Predmet se ne može menjati nakon kreiranja.",
     "subjectLabelShort": "Predmet"
@@ -55,8 +55,8 @@
     "tooltipResponses": "Pregledaj sve pristigle odgovore na ovu formu",
     "tooltipEdit": "Izmeni pitanja i postavke forme",
     "tooltipEditDisabled": "Ova forma je podeljena samo za pregled",
-    "tooltipActivate": "Aktiviraj formu — dozvoli slanje odgovora",
-    "tooltipDeactivate": "Deaktiviraj formu — zatvori prijem novih odgovora",
+    "tooltipActivate": "Aktiviraj formu - dozvoli slanje odgovora",
+    "tooltipDeactivate": "Deaktiviraj formu - zatvori prijem novih odgovora",
     "tooltipDeactivateDisabled": "Samo vlasnik ili asistent sa dozvolom za izmenu može menjati status forme",
     "tooltipDelete": "Trajno obriši formu i sve njene odgovore",
     "btnLink": "Link",
@@ -122,7 +122,7 @@
     "openUntil": "Forma je otvorena do",
     "textPlaceholder": "Vaš odgovor...",
     "numberPlaceholder": "0",
-    "selectPlaceholder": "— Izaberite opciju —",
+    "selectPlaceholder": "- Izaberite opciju -",
     "submitError": "Greška pri slanju odgovora. Pokušajte ponovo.",
     "unavailableTitle": "Forma nije dostupna",
     "unavailableMessage": "Ova forma ne postoji ili je deaktivirana.",
@@ -185,7 +185,7 @@
     "title": "Deljenje forme",
     "subtitle": "Podelite formu sa asistentima predmeta",
     "member": "Asistent",
-    "choose": "— izaberite —",
+    "choose": "- izaberite -",
     "permission": "Dozvola",
     "view": "Pregled",
     "edit": "Izmena",
@@ -221,6 +221,6 @@
     "textPlaceholder": "Tvoj odgovor",
     "numberPlaceholder": "Unesi broj",
     "selectPlaceholder": "Izaberi opciju",
-    "submittedThanks": "Hvala — tvoj odgovor je sačuvan."
+    "submittedThanks": "Hvala - tvoj odgovor je sačuvan."
   }
 }

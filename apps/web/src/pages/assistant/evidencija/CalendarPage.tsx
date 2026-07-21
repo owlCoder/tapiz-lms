@@ -1,7 +1,7 @@
 // pages/assistant/CalendarPage.tsx
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { SessionCalendar } from "../../../features/calendar";
 import { EmptyState } from "@tapizlabs/ui";
 import { Calendar, Info } from "@tapizlabs/ui";

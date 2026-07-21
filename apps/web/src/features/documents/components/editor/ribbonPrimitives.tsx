@@ -10,7 +10,7 @@ export interface ToolbarButtonProps {
   children: React.ReactNode;
 }
 
-/** Square 24px ribbon button — the Word "small icon" command size. */
+/** Square 24px ribbon button - the Word "small icon" command size. */
 export function ToolbarButton({ active, disabled, onClick, title, children }: ToolbarButtonProps) {
   return (
     <button
@@ -110,7 +110,7 @@ export function ToolbarSelect<T extends string>({ value, title, onChange, option
   );
 }
 
-/** Letter glyph with an editable color swatch underneath — Word's font/highlight color split control. */
+/** Letter glyph with an editable color swatch underneath - Word's font/highlight color split control. */
 export function ColorControl({ title, value, glyph, onPick }: { title: string; value: string; glyph: React.ReactNode; onPick: (hex: string) => void }) {
   return (
     <label title={title} className="flex h-6 w-6 cursor-pointer flex-col items-center justify-center rounded-sm text-txt-2">

@@ -1,5 +1,5 @@
 import { useNamespace } from '../../../i18n/useNamespace';
-// Main app shell — sidebar on desktop, drawer on mobile.
+// Main app shell - sidebar on desktop, drawer on mobile.
 import { ReactNode, Suspense, lazy, useState, useEffect, useCallback, useRef } from "react";
 import { CommandPalette } from "../../../features/search";
 import { useCommandPalette } from "../../../features/search";

@@ -11,9 +11,8 @@ import { FormResponsesView } from "../../../features/forms";
 import { formService } from "../../../features/forms";
 import { Form } from "../../../features/forms";
 import { useToast } from "../../../shared/hooks/useToast";
-import { PageHeader } from "@tapizlabs/ui";
-import { FormIcon, Plus } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { Button, FormIcon, Plus } from "@tapizlabs/ui";
 import { FormList } from "../../../features/forms";
 import { SkeletonPageHeader } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
@@ -52,21 +51,18 @@ export default function FormsPage() {
             <SkeletonPageHeader />
           ) : (
             <PageHeader
-              icon={<FormIcon size={18} className="text-primary-300 mt-1" />}
+              icon={<FormIcon size={19} />}
               title={t("page.title")}
               subtitle={t("page.subtitle", { count: forms.length })}
+              action={(
+                <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setEditForm(null); setCreating(true); }}>
+                  {t("page.newForm")}
+                </Button>
+              )}
             />
           )}
 
           {!loading && <InfoBanner text={t("page.info")} />}
-
-          {!loading && (
-            <div className="flex justify-end">
-              <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setEditForm(null); setCreating(true); }}>
-                {t("page.newForm")}
-              </Button>
-            </div>
-          )}
 
           <FormList
             forms={forms}
@@ -101,7 +97,7 @@ export default function FormsPage() {
             }}
           />
 
-          {/* Create / edit form builder — in a SidePanel */}
+          {/* Create / edit form builder - in a SidePanel */}
           {builderOpen && (
             <FormBuilder
               key={editForm?.id ?? "new"}
@@ -125,7 +121,7 @@ export default function FormsPage() {
             />
           )}
 
-          {/* Responses — in a SidePanel */}
+          {/* Responses - in a SidePanel */}
           {responsesForm && (
             <FormResponsesView
               key={responsesForm.id}

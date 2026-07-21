@@ -50,7 +50,7 @@ function FacultyCardHeader({ f, actions }: { f: Faculty; actions: FacultyActions
   const { t } = useNamespace("admin");
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="font-semibold text-txt-1">{f.shortName} — {f.name}</span>
+      <span className="font-semibold text-txt-1">{f.shortName} - {f.name}</span>
       <PlanBadge plan={f.plan} />
       {f.licenseActive && <StatusBadge variant="active" label={t("shared.status.licenseActive")} />}
       <span className="flex gap-1.5" onClick={(e) => e.stopPropagation()}>
@@ -171,7 +171,7 @@ function UniversityCardHeader({ u, onEdit, onLicense, onDelete }: { u: Universit
   const { t } = useNamespace("admin");
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="font-semibold text-txt-1">{u.shortName} — {u.name}</span>
+      <span className="font-semibold text-txt-1">{u.shortName} - {u.name}</span>
       <PlanBadge plan={u.plan} />
       {u.licenseActive && <StatusBadge variant="active" label={t("shared.status.licenseActive")} />}
       <span className="flex gap-1.5" onClick={(e) => e.stopPropagation()}>

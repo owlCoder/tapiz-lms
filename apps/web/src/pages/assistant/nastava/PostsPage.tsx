@@ -1,12 +1,10 @@
 import { useState, useMemo } from "react";
-import { InfoBanner } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { AssistantPostList } from "../../../features/posts/components";
 import { SkeletonPostList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { SkeletonPageHeader } from "@tapizlabs/ui";
-import { Skeleton } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
 import { PlanGate } from "../../../features/plan/PlanGate";
@@ -30,27 +28,20 @@ export default function PostsPage() {
         {isLoading ? (
           <SkeletonPageHeader />
         ) : (
-          <div className="flex flex-col gap-3">
-            <PageHeader
-              title={t("postsPage.title")}
-              subtitle={t("postsPage.subtitle")}
-              icon={<Icon.Clipboard size={20} />}
-            />
-            <InfoBanner text={t("postsPage.info")} />
-          </div>
+          <PageHeader
+            title={t("postsPage.title")}
+            subtitle={t("postsPage.subtitle")}
+            icon={<Icon.Clipboard size={20} />}
+            aside={subjects.length > 0 ? <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} /> : null}
+          />
         )}
 
-        {/* Subject tabs */}
-        {isLoading ? (
-          <div className="flex gap-2">
-            {[1, 2, 3].map(i => <Skeleton key={i} className="h-14 w-40" />)}
-          </div>
-        ) : subjects.length === 0 ? (
+        {!isLoading && subjects.length === 0 ? (
           <div className="py-12 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
             <Icon.Book size={28} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
             <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("postsPage.noSubjects")}</p>
           </div>
-        ) : <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} />}
+        ) : null}
 
         {/* Post list */}
         {isLoading ? <SkeletonPostList /> : selected && <AssistantPostList subjectId={selected.id} />}
@@ -58,5 +49,4 @@ export default function PostsPage() {
       </PlanGate>
   );
 }
-
 

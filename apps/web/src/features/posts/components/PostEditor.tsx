@@ -201,7 +201,7 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
         </ToolbarButton>
       </div>
 
-      {/* Editor area — clicking anywhere in the padded area focuses the editor
+      {/* Editor area - clicking anywhere in the padded area focuses the editor
           (not just the first line). Clicks that land inside the ProseMirror
           content keep their natural caret placement. */}
       <div

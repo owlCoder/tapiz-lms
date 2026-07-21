@@ -40,13 +40,13 @@ export function QuizAttemptHistory({ quizId }: QuizAttemptHistoryProps) {
 
   return (
     <div>
-      <div className="flex items-center gap-3 border-t border-border-hi bg-ink-400 px-4 py-2.5">
+      <div className="flex items-center gap-3 border-t border-border/70 bg-ink-300/40 px-4 py-2.5">
         <Trophy size={13} className="shrink-0 text-primary-300" />
         <span className="text-xs font-semibold text-txt-3">{t("quiz.bestScore")}</span>
         <span className={`text-xs font-bold ${bestAttempt.percentage >= 50 ? "text-good" : "text-warn"}`}>
           {bestAttempt.score}/{bestAttempt.maxScore} ({formatScorePercent(bestAttempt.score, bestAttempt.maxScore)})
         </span>
-        <span className="ml-auto text-[10px] text-txt-4">{t("quiz.attempts_other", { count: attempts.length })}</span>
+        <span className="ml-auto text-xs text-txt-4">{t("quiz.attempts_other", { count: attempts.length })}</span>
       </div>
 
       {attempts.map((attempt, index) => {
@@ -56,7 +56,7 @@ export function QuizAttemptHistory({ quizId }: QuizAttemptHistoryProps) {
         return (
           <div key={attempt.attemptId}>
             <div
-              className={`flex items-center gap-3 border-t border-border-hi px-4 py-2 text-xs ${
+              className={`flex items-center gap-3 border-t border-border/70 px-4 py-2 text-xs ${
                 hasAnswers ? "cursor-pointer" : ""
               }`}
               onClick={() => hasAnswers && setExpandedAttemptId(isExpanded ? null : attempt.attemptId)}
@@ -91,4 +91,3 @@ export function QuizAttemptHistory({ quizId }: QuizAttemptHistoryProps) {
     </div>
   );
 }
-

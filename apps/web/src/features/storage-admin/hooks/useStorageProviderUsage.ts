@@ -8,7 +8,7 @@ const QUERY_KEY = (providerId: string) => ["storage-admin", "provider-usage", pr
 
 /**
  * Global per-provider usage guard (e.g. Cloudflare R2 free tier: 10 GB storage,
- * 1M Class A ops/mo, 10M Class B ops/mo) — distinct from the per-scope `quotas`
+ * 1M Class A ops/mo, 10M Class B ops/mo) - distinct from the per-scope `quotas`
  * screen, which caps individual faculty/subject/user trees, not the provider
  * account as a whole.
  */

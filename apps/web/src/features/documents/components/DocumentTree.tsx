@@ -63,7 +63,7 @@ export function DocumentTree({ bucket, selectedId, ownerActions, actions, storag
 
   const folderIds = useMemo(() => new Set(bucket.folders.map((f) => f.id)), [bucket.folders]);
 
-  // A document is shown at root if it has no folder, or if its folder is not in this bucket — e.g. a
+  // A document is shown at root if it has no folder, or if its folder is not in this bucket - e.g. a
   // document shared directly while its owner's folder was not shared (otherwise it would vanish).
   const rootDocs = useMemo(
     () => bucket.documents.filter((d) => d.folderId == null || !folderIds.has(d.folderId)),

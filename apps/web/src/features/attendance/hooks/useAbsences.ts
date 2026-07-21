@@ -1,5 +1,5 @@
 // Derives "QR no-show" student list from existing attendance + session + enrolled data.
-// No new API endpoint required — all data is already fetched on the Attendances page.
+// No new API endpoint required - all data is already fetched on the Attendances page.
 import { useMemo } from "react";
 import { useAttendancesFlat } from "./useAttendanceQueries";
 import { useSessions } from "./useSessionQueries";

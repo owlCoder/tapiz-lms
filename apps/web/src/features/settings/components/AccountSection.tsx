@@ -74,8 +74,8 @@ export function AccountSection() {
   const activeProfile = isSuperAdmin ? adminProfile : isFacultyManager ? fmProfile : profile;
   const firstName = activeProfile?.firstName ?? user?.firstName ?? "";
   const lastName  = activeProfile?.lastName  ?? user?.lastName  ?? "";
-  const displayName = `${firstName} ${lastName}`.trim() || "—";
-  const displayEmail = activeProfile?.email ?? "—";
+  const displayName = `${firstName} ${lastName}`.trim() || "-";
+  const displayEmail = activeProfile?.email ?? "-";
   const initials = `${firstName[0] ?? ""}${lastName[0] ?? ""}`.toUpperCase() || "??";
   const roleLabel = isSuperAdmin ? t("roles.superAdmin") : isFacultyManager ? t("roles.facultyManager") : isAssistant ? t("roles.assistant") : t("roles.student");
   const lastLoginAt = isSuperAdmin

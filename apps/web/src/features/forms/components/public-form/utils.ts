@@ -27,7 +27,7 @@ export function isValidPublicForm(value: unknown): value is Form {
 }
 
 /**
- * Whether a question's `condition` (if any) is satisfied by the current answers — shared by
+ * Whether a question's `condition` (if any) is satisfied by the current answers - shared by
  * both fillers (`StudentFormFill` and this public flow) so visibility rules never drift between
  * them. Mirrors the server-side `Domain/utils/formConditions.ts` (`apps/api`) evaluation exactly.
  */

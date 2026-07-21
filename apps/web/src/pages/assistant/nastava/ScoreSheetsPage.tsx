@@ -9,7 +9,7 @@ import { SheetList } from "../../../features/scoresheet";
 import { SheetModalsRenderer } from "../../../features/scoresheet";
 import { ImportStudentsConfirmPanel } from "../../../features/scoresheet";
 import { CopyColumnsDialog } from "../../../features/scoresheet";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { applyFormulas } from "../../../utils/scoreSheet";
 import { useSheets, useSheet } from "../../../features/scoresheet";
 import { useCellSaveQueue, useColumnDragDrop, useSheetFilter, useRowInfoSave } from "../../../features/scoresheet";
@@ -20,7 +20,6 @@ import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSele
 import { SidePanel } from "@tapizlabs/ui";
 import { SkeletonSheetTabs, SkeletonSheetContent } from "../../../shared/components/ui/skeleton/SheetSkeletons";
 import { VersionHistoryContent } from "../../../features/scoresheet";
-import { InfoBanner } from "@tapizlabs/ui";
 import { useQuery } from "@tanstack/react-query";
 import { quizService } from "@tapizlabs/sdk/knowledge";
 import { qk } from "../../../shared/queryKeys";
@@ -147,13 +146,11 @@ export default function ScoreSheetsPage() {
 
       <div className="space-y-5">
         <PageHeader
-          icon={<Table size={18} className="text-primary-300 mt-1" />}
+          icon={<Table size={18} />}
           title={t("page.title")}
           subtitle={t("page.subtitle")}
-          banner={<InfoBanner text={t("page.info")} />}
+          aside={<SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="w-full" />}
         />
-
-        <SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="w-full" />
 
         {subjectId && (
           <>
@@ -308,4 +305,3 @@ export default function ScoreSheetsPage() {
     </>
   );
 }
-

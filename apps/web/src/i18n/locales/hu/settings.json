@@ -114,7 +114,7 @@
     "accessKeyId": "Access key ID",
     "secretAccessKey": "Secret access key",
     "migrateExisting": "Meglévő fájlok áthelyezése erre a bucket-re",
-    "migrateExistingDesc": "A meglévő fájlok mindkét esetben elérhetők maradnak — ez a háttérben átmásolja őket az új bucket-be.",
+    "migrateExistingDesc": "A meglévő fájlok mindkét esetben elérhetők maradnak - ez a háttérben átmásolja őket az új bucket-be.",
     "connect": "Csatlakozás",
     "cancel": "Mégse",
     "disableConfirm": "Az új feltöltések visszaállnak a Tapiz megosztott tárhelyére. A bucket-jében már meglévő fájlok ott maradnak. Folytatja?",

@@ -2,7 +2,7 @@
   "page": {
     "title": "Matières",
     "subtitle": "{{count}} matière active",
-    "info": "Gérer les matières — ajouter, archiver ou réactiver des matières existantes.",
+    "info": "Gérer les matières - ajouter, archiver ou réactiver des matières existantes.",
     "newSubject": "Nouvelle matière"
   },
   "toasts": {
@@ -60,10 +60,10 @@
     "majorReadonly": "impossible de modifier",
     "cancel": "Annuler",
     "templateLabel": "Copier depuis une matière existante (optionnel)",
-    "templatePlaceholder": "Aucun modèle — partir de zéro",
+    "templatePlaceholder": "Aucun modèle - partir de zéro",
     "templateHint": "Préremplit les champs ci-dessous et permet de cloner les colonnes du tableau de notes et les co-assistants de la matière choisie.",
     "templateAssistantsLabel": "Co-assistants à ajouter à la nouvelle matière",
-    "templateCloneIncomplete": "Matière créée, mais seulement {{count}} colonne(s) du tableau de notes ont pu être copiées du modèle — vérifiez le nouveau tableau.",
+    "templateCloneIncomplete": "Matière créée, mais seulement {{count}} colonne(s) du tableau de notes ont pu être copiées du modèle - vérifiez le nouveau tableau.",
     "copyMaterialsLabel": "Copier aussi les supports (sans les fichiers joints)"
   },
   "students": {
@@ -114,7 +114,7 @@
       "majorPlaceholder": "Info",
       "indexPlaceholder": "123",
       "yearPlaceholder": "2023",
-      "groupPlaceholder": "—"
+      "groupPlaceholder": "-"
     },
     "add": {
       "title": "Ajouter un étudiant",
@@ -133,7 +133,7 @@
       "hidePassword": "Masquer le mot de passe",
       "revertEmail": "Revenir à l'auto-génération",
       "emailManual": "L'e-mail a été modifié manuellement",
-      "emailAuto": "L'e-mail est auto-généré — vous pouvez le modifier",
+      "emailAuto": "L'e-mail est auto-généré - vous pouvez le modifier",
       "emailHint": "Remplissez le nom, la filière et le numéro étudiant pour l'e-mail auto-généré",
       "confirm": "Confirmer",
       "creating": "Création...",
@@ -379,7 +379,7 @@
   "card": {
     "inactive": "inactive",
     "absenceTooltip": "Nombre maximum d'absences autorisées",
-    "selfEnrollOn": "Auto-inscription activée — cliquez pour désactiver",
+    "selfEnrollOn": "Auto-inscription activée - cliquez pour désactiver",
     "selfEnrollOff": "Cliquez pour permettre aux étudiants de s'inscrire eux-mêmes",
     "enroll": "S'inscrire",
     "editTooltip": "Modifier la matière",
@@ -404,7 +404,7 @@
   "storageUsage": {
     "usedUnlimited": "{{used}} utilisé",
     "usedOfLimit": "{{used}} / {{limit}} · {{pct}}%",
-    "retentionNotice": "Les fichiers sont conservés au maximum 12 mois (cycle de l'année académique), puis supprimés définitivement. La suppression d'un fichier est immédiate et définitive — il n'y a ni corbeille ni possibilité de récupération."
+    "retentionNotice": "Les fichiers sont conservés au maximum 12 mois (cycle de l'année académique), puis supprimés définitivement. La suppression d'un fichier est immédiate et définitive - il n'y a ni corbeille ni possibilité de récupération."
   },
   "materialsPage": {
     "title": "Documents",
@@ -524,7 +524,7 @@
   "trendPage": {
     "title": "Vue détaillée de l'étudiant",
     "subtitle": "Présence par séances, semaines et progression dans la matière",
-    "info": "Vue détaillée de la présence et de la progression par étudiant — activité hebdomadaire, points par matière et historique des présences. Sélectionnez un étudiant sur la gauche.",
+    "info": "Vue détaillée de la présence et de la progression par étudiant - activité hebdomadaire, points par matière et historique des présences. Sélectionnez un étudiant sur la gauche.",
     "panelTitle": "Étudiants",
     "panelSubtitle": "Sélectionnez un étudiant pour voir son activité",
     "filterHint": "Filtrer par filière, année d'inscription, matière ou recherche",
@@ -724,7 +724,7 @@
     },
     "grading": {
       "openGrading": "Noter l'équipe",
-      "info": "Saisissez un nombre de points puis cliquez en dehors du champ — il est enregistré immédiatement dans la colonne du carnet de notes, sans bouton de sauvegarde séparé.",
+      "info": "Saisissez un nombre de points puis cliquez en dehors du champ - il est enregistré immédiatement dans la colonne du carnet de notes, sans bouton de sauvegarde séparé.",
       "prepareRows": "Préparer les lignes du carnet",
       "prepareRowsHint": "Certains membres n'ont pas encore de ligne dans \"{{sheet}}\".",
       "prepareRowsError": "Échec de la préparation des lignes du carnet.",

@@ -75,7 +75,7 @@ export function SubjectPicker({
           <Button
             variant="primary"
             size="sm"
-            className="shrink-0 whitespace-nowrap"
+            className="shrink-0 self-center whitespace-nowrap"
             iconRight={<Repeat size={12} />}
             onClick={() => setOpen(true)}
           >

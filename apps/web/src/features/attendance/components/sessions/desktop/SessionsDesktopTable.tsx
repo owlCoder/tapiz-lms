@@ -81,13 +81,13 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
               items={g.sessions.flatMap((s) => [
                 {
                   key: `open-${s.id}`,
-                  label: `${t("sessionTable.viewBtn")} — ${s.assistant.firstName} ${s.assistant.lastName}`,
+                  label: `${t("sessionTable.viewBtn")} - ${s.assistant.firstName} ${s.assistant.lastName}`,
                   icon: <Users size={13} />,
                   onSelect: () => onOpen(s),
                 },
                 {
                   key: `delete-${s.id}`,
-                  label: `${t("sessionCard.deleting")} — ${s.assistant.firstName} ${s.assistant.lastName}`,
+                  label: `${t("sessionCard.deleting")} - ${s.assistant.firstName} ${s.assistant.lastName}`,
                   icon: <Trash size={13} />,
                   danger: true,
                   loading: deletingId === s.id,

@@ -32,7 +32,7 @@ export function StudentTableRow({ s, universities, allFaculties, onFaculty, onTo
       {facultyLabel && <span className="text-[11px] font-semibold text-txt-2">{facultyLabel}</span>}
       {univLabel && <span className="text-[10px] text-txt-4">{univLabel}</span>}
     </div>
-  ) : <span className="text-[11px] text-txt-4">—</span>;
+  ) : <span className="text-[11px] text-txt-4">-</span>;
 
   const actions = (
     <div className="flex gap-1.5 flex-wrap">

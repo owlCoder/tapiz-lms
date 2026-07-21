@@ -37,7 +37,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
   };
 
   const renderAnswerCell = (display: string | null) => {
-    if (!display) return <span style={{ color: "var(--color-txt-4)" }}>—</span>;
+    if (!display) return <span style={{ color: "var(--color-txt-4)" }}>-</span>;
     if (isUrl(display)) {
       return (
         <a
@@ -55,7 +55,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
   };
 
   const renderAnswerMobile = (display: string | null) => {
-    if (!display) return <span style={{ color: "var(--color-txt-4)" }}>—</span>;
+    if (!display) return <span style={{ color: "var(--color-txt-4)" }}>-</span>;
     if (isUrl(display)) {
       return (
         <a

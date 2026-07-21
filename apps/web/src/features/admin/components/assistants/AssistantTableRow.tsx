@@ -50,7 +50,7 @@ export function AssistantTableRow({ a, allFaculties, allUniversities, onInst, on
       {a.chairName && <span className="text-[10px] text-primary-300 truncate max-w-35" title={a.chairName}>{a.chairName}</span>}
       {univLabel && !a.departmentName && <span className="text-[10px] text-txt-4">{univLabel}</span>}
     </div>
-  ) : <span className="text-[11px] text-txt-4">—</span>;
+  ) : <span className="text-[11px] text-txt-4">-</span>;
 
   const actions = (
     <div className="flex gap-1.5 flex-wrap">

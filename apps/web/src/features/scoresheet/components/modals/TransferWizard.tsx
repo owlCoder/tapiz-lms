@@ -105,7 +105,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
     [mapping],
   );
 
-  // Full source columns (incl. text), for the per-student preview — unlike srcCols/tgtCols this
+  // Full source columns (incl. text), for the per-student preview - unlike srcCols/tgtCols this
   // is not filtered, since text columns are shown for context even though they're never mapped.
   const previewColumns = useMemo(
     () => (sourceSheet?.columns ?? []).slice().sort((a, b) => a.position - b.position),
@@ -146,7 +146,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
       });
   }, [sourceSheet, sheet.rows, activeMapping, previewColumns]);
 
-  // Selected student IDs state — default: all without existing values selected.
+  // Selected student IDs state - default: all without existing values selected.
   // Reset selection whenever studentRows reference changes (source or mapping changed).
   const [prevStudentRows, setPrevStudentRows] = useState<StudentPickerRow[]>([]);
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
@@ -330,7 +330,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
                 <option value="">{t("transfer.selectSource")}</option>
                 {allOptions.map(o => (
                   <option key={o.sheet.id} value={o.sheet.id}>
-                    [{o.subjectCode}] {o.subjectName} — {o.sheet.name} ({o.sheet.academicYear})
+                    [{o.subjectCode}] {o.subjectName} - {o.sheet.name} ({o.sheet.academicYear})
                   </option>
                 ))}
               </select>

@@ -11,7 +11,7 @@ function resolveTheme(mode: ThemeMode): Theme {
   return mode === "auto" ? (systemPrefersDark() ? "dark" : "light") : mode;
 }
 
-// Apply class synchronously — before any paint — to avoid flash
+// Apply class synchronously - before any paint - to avoid flash
 function applyThemeClass(t: Theme) {
   const root = document.documentElement;
   if (t === "dark") root.classList.add("dark");
@@ -52,7 +52,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   // Disable the design-system's per-element transitions (background-color 180ms,
   // color 120ms on `html *`) for the duration of the switch, so the theme flips
   // in one frame instead of a "half dark, half light" per-element lag. The switch
-  // is applied synchronously — no view-transition crossfade, which snapshots the
+  // is applied synchronously - no view-transition crossfade, which snapshots the
   // whole DOM and visibly stutters on heavy pages.
   const applyResolvedTheme = useCallback((t: Theme) => {
     const root = document.documentElement;
@@ -74,7 +74,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     applyResolvedTheme(resolveTheme(mode));
   }, [applyResolvedTheme]);
 
-  // Explicit light/dark choice (toggle buttons) — also drops out of "auto" mode.
+  // Explicit light/dark choice (toggle buttons) - also drops out of "auto" mode.
   const setTheme = useCallback((t: Theme) => setThemeMode(t), [setThemeMode]);
 
   // While in "auto" mode, follow the OS/browser preference live.

@@ -48,7 +48,7 @@ export function CommandPalette({ navItems }: Props) {
     });
   }, [query, navResults, extraResults]);
 
-  // Suggested items when no query — first 5 nav items
+  // Suggested items when no query - first 5 nav items
   const allFlat = useMemo<SearchResult[]>(() => {
     const out: SearchResult[] = [];
     for (const entry of navItems) {
@@ -96,54 +96,57 @@ export function CommandPalette({ navItems }: Props) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-start sm:items-start justify-center px-4 sm:px-0"
-      style={{ background: "color-mix(in srgb, var(--color-ink-000) 65%, transparent)", backdropFilter: "blur(2px)", paddingTop: "clamp(5vh, 10vh, 12vh)" }}
+      className="fixed inset-0 z-50 flex items-start justify-center px-4 sm:px-0"
+      style={{ background: "color-mix(in srgb, var(--color-ink-000) 72%, transparent)", backdropFilter: "blur(8px)", paddingTop: "clamp(5vh, 10vh, 12vh)" }}
       onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
     >
-      <div className="cmd-panel w-full max-w-130 overflow-hidden rounded-xl bg-ink-200 border border-border-hi shadow-2xl animate-scale-in">
+      <div className="cmd-panel relative w-full max-w-150 overflow-hidden rounded-2xl border border-border/70 bg-ink-200 shadow-2xl animate-scale-in">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-primary-300/8 blur-3xl" />
 
         {/* Input row */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-border bg-ink-100">
-          <Search size={15} className="shrink-0 text-txt-4" />
+        <div className="relative flex items-center gap-3 border-b border-border/50 bg-ink-100/70 p-4">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+            <Search size={16} />
+          </span>
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={t("commandPalette.placeholder")}
-            className="cmd-input input-bare flex-1 bg-transparent border-none outline-none text-[14px] text-txt-1"
+            className="cmd-input input-bare flex-1 border-none bg-transparent text-base text-txt-1 outline-none"
           />
-          {query && (
-            <button onClick={() => setQuery("")} className="shrink-0 text-txt-4 leading-none hover:text-txt-2 transition-colors">
+          {query ? (
+            <button type="button" onClick={() => setQuery("")} className="shrink-0 leading-none text-txt-4 transition-colors hover:text-txt-2">
               <X size={13} />
             </button>
-          )}
-          <kbd className="rounded-xs text-[10px] font-medium text-txt-4 bg-ink-300 border border-border px-1.5 py-0.5 shrink-0">
+          ) : null}
+          <kbd className="shrink-0 rounded-lg border border-border/70 bg-ink-300 px-2 py-1 text-xs font-medium text-txt-4">
             Esc
           </kbd>
         </div>
 
         {/* Section label */}
-        {sectionLabel && (
-          <div className="flex items-center justify-between px-4 pt-3 pb-1">
-            <span className="text-[11px] font-semibold text-txt-3">
+        {sectionLabel ? (
+          <div className="flex items-center justify-between px-4 pb-1 pt-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-txt-4">
               {sectionLabel}
             </span>
-            {showRecent && (
-              <button onClick={() => clearRecent()} className="text-txt-4 hover:text-txt-2 leading-none transition-colors">
+            {showRecent ? (
+              <button type="button" onClick={() => clearRecent()} className="leading-none text-txt-4 transition-colors hover:text-txt-2">
                 <X size={11} />
               </button>
-            )}
+            ) : null}
           </div>
-        )}
+        ) : null}
 
         {/* Results */}
-        <div className="max-h-90 overflow-y-auto p-1.5">
-          {displayItems.length === 0 && (
-            <div className="py-9 text-center text-[13px] text-txt-4">
+        <div className="max-h-100 overflow-y-auto p-2">
+          {displayItems.length === 0 ? (
+            <div className="py-10 text-center text-sm text-txt-4">
               {t("commandPalette.noResults")}
             </div>
-          )}
+          ) : null}
 
           {displayItems.map((item, i) => {
             const isActive = i === activeIdx;
@@ -153,35 +156,35 @@ export function CommandPalette({ navItems }: Props) {
                 key={item.to || item.label}
                 onMouseEnter={() => setActiveIdx(i)}
                 onClick={() => navigate_to(item)}
-                className={`flex items-center gap-3 w-full rounded-md px-3 py-2.5 text-left cursor-pointer transition-none ${isActive ? "bg-ink-300" : "bg-transparent"}`}
+                className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${isActive ? "border-primary-300/20 bg-primary-300/8 shadow-sm" : "border-transparent bg-transparent hover:bg-ink-300/50"}`}
               >
-                <span className={`shrink-0 ${isActive ? "text-primary-300" : "text-txt-4"}`}>
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${isActive ? "bg-primary-300/10 text-primary-300" : "bg-ink-300/70 text-txt-4"}`}>
                   {icon}
                 </span>
                 <span className="flex-1 flex items-baseline gap-2">
-                  <span className={`text-[13px] font-medium ${isActive ? "text-txt-1" : "text-txt-2"}`}>
+                  <span className={`text-sm font-medium ${isActive ? "text-txt-1" : "text-txt-2"}`}>
                     {item.label}
                   </span>
                   {item.group && (
-                    <span className="text-[11px] text-txt-4">
+                    <span className="text-xs text-txt-4">
                       {item.group}
                     </span>
                   )}
                 </span>
-                {isActive && <ArrowRight size={11} className="shrink-0 text-primary-300" />}
+                {isActive ? <ArrowRight size={13} className="shrink-0 text-primary-300" /> : null}
               </button>
             );
           })}
         </div>
 
         {/* Footer */}
-        <div className="flex items-center gap-4 px-4 py-2 border-t border-border bg-ink-100">
+        <div className="flex items-center gap-4 border-t border-border/50 bg-ink-100/70 px-4 py-2.5">
           {[["↑↓", t("commandPalette.navigate")], ["↵", t("commandPalette.select")]].map(([key, label]) => (
             <span key={key} className="flex items-center gap-1.5">
-              <kbd className="rounded-xs text-[10px] font-medium text-txt-4 bg-ink-300 border border-border px-1.5 py-0.5">
+              <kbd className="rounded-lg border border-border/70 bg-ink-300 px-1.5 py-0.5 text-xs font-medium text-txt-4">
                 {key}
               </kbd>
-              <span className="text-[11px] text-txt-4">{label}</span>
+              <span className="text-xs text-txt-4">{label}</span>
             </span>
           ))}
         </div>
@@ -190,4 +193,3 @@ export function CommandPalette({ navItems }: Props) {
     document.body
   );
 }
-

@@ -1,9 +1,9 @@
-// Assistant analytics page — attendance charts and student details table.
+// Assistant analytics page - attendance charts and student details table.
 import { useState, useMemo, useEffect } from "react";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { resolveTotalStudents } from "../../../utils/math";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { usePdfActions, AnalyticsKpiRow, AnalyticsOverviewTab, PerformerTable, StudentStatsTable, WeeklyTrendChart, type AnalyticsTab } from "../../../features/analytics";
 import { downloadCsv } from "../../../features/analytics/utils/exportCsv";
 import { Button } from "@tapizlabs/ui";
@@ -15,7 +15,6 @@ import type { AttendanceMatrix } from "../../../shared/models/AttendanceStats";
 import { SkeletonAnalyticsPage } from "../../../shared/components/ui/skeleton/AnalyticsSkeleton";
 import { SkeletonTable } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { InfoBanner } from "@tapizlabs/ui";
 import {
   segmentedTabButtonClass,
   segmentedTabContainerClass,
@@ -134,22 +133,19 @@ export default function AnalyticsPage() {
       <div className="space-y-5">
 
         <PageHeader
-          icon={<BarChart size={18} className="text-primary-300 mt-1" />}
+          icon={<BarChart size={18} />}
           title={t("page.title")}
           subtitle={t("page.subtitle")}
+          aside={(
+            <SubjectSelector
+              value={subjectId}
+              onChange={setSubjectId}
+              onSubjectChange={setSelectedSubject}
+              role="assistant"
+              className="w-full"
+            />
+          )}
         />
-
-        <InfoBanner text={t("page.info")} />
-
-        <div className="w-full">
-          <SubjectSelector
-            value={subjectId}
-            onChange={setSubjectId}
-            onSubjectChange={setSelectedSubject}
-            role="assistant"
-            className="w-full"
-          />
-        </div>
 
         {!subjectId && (
           <div className="text-center text-txt-3 py-16 card">
@@ -258,5 +254,4 @@ export default function AnalyticsPage() {
       </PlanGate>
   );
 }
-
 

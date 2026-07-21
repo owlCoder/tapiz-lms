@@ -14,7 +14,7 @@ export interface AllRow {
   time: string | null;
 }
 
-/** A group of sessions sharing the same (sessionNumber, sessionType) — one per assistant who ran it. */
+/** A group of sessions sharing the same (sessionNumber, sessionType) - one per assistant who ran it. */
 export interface SessionGroup<TSession extends { sessionNumber: number; sessionType: string }> {
   key: string;
   sessionNumber: number;

@@ -1,8 +1,8 @@
 {
   "institutions": {
     "title": "Ustanove",
-    "subtitle": "Univerziteti, fakulteti, departmani i katedre — sve na jednom mestu.",
-    "info": "Kompletna organizaciona struktura — od univerziteta, preko fakulteta, do departmana i katedri.",
+    "subtitle": "Univerziteti, fakulteti, departmani i katedre - sve na jednom mestu.",
+    "info": "Kompletna organizaciona struktura - od univerziteta, preko fakulteta, do departmana i katedri.",
     "section": "Univerziteti"
   },
   "universities": {
@@ -69,10 +69,10 @@
       "facultyShort": "Npr. FTN"
     },
     "options": {
-      "noLink": "— Bez veze —",
-      "noFaculty": "— Bez fakulteta —",
-      "selectUniversity": "— Odaberi univerzitet —",
-      "selectFaculty": "— Odaberi fakultet —"
+      "noLink": "- Bez veze -",
+      "noFaculty": "- Bez fakulteta -",
+      "selectUniversity": "- Odaberi univerzitet -",
+      "selectFaculty": "- Odaberi fakultet -"
     },
     "actions": {
       "edit": "Izmeni",
@@ -133,7 +133,7 @@
     "empty": "Nema fakulteta",
     "toggleOpen": "Novi fakultet",
     "toggleClose": "Zatvori",
-    "info": "Upravljanje fakultetima po univerzitetima — izmena podataka, planova i licenci.",
+    "info": "Upravljanje fakultetima po univerzitetima - izmena podataka, planova i licenci.",
     "columns": {
       "name": "Naziv",
       "short": "Kratko",
@@ -147,7 +147,7 @@
       "deleteLabel": "Obriši"
     },
     "logo": {
-      "section": "Branding — logo fakulteta",
+      "section": "Branding - logo fakulteta",
       "hint": "Kliknite za odabir PNG ili JPG loga (maks. 2 MB)",
       "save": "Sačuvaj logo",
       "cancel": "Otkaži",
@@ -172,12 +172,12 @@
     "newChair": "Nova katedra",
     "formNewDept": "Novi departman",
     "formNewChair": "Nova katedra",
-    "formEditDept": "Izmena — {{name}}",
-    "formEditChair": "Izmena — {{name}}",
+    "formEditDept": "Izmena - {{name}}",
+    "formEditChair": "Izmena - {{name}}",
     "emptyDepts": "Nema departmana",
     "emptyChairs": "Kliknite na departman za prikaz katedri",
     "emptyChairsNone": "Nema katedri",
-    "info": "Upravljanje departmanima i katedrama. Brisanje nije moguće — koristite arhiviranje kako bi se sačuvala konzistentnost podataka.",
+    "info": "Upravljanje departmanima i katedrama. Brisanje nije moguće - koristite arhiviranje kako bi se sačuvala konzistentnost podataka.",
     "nameLabel": "Naziv",
     "shortNameLabel": "Kratko ime (opciono)",
     "cancelLabel": "Odustani",
@@ -218,7 +218,7 @@
     "empty": "Nema menadžera",
     "toggleOpen": "Novi menadžer",
     "toggleClose": "Zatvori",
-    "info": "Pregled i upravljanje menadžerima fakulteta — kreiranje naloga, izmena podataka i kontrola pristupa.",
+    "info": "Pregled i upravljanje menadžerima fakulteta - kreiranje naloga, izmena podataka i kontrola pristupa.",
     "columns": {
       "name": "IME",
       "email": "E-mail",
@@ -291,7 +291,7 @@
       "discountApplied": "Popust za ranu obnovu primenjen ({{percent}}%)"
     },
     "discount": {
-      "eligibleBanner": "Licenca ove institucije ostvaruje popust za ranu obnovu ({{percent}}% popusta) — obnavlja se 60+ dana pre isteka. Koristi „Primeni popust” na svakoj stavci da se odrazi na fakturi."
+      "eligibleBanner": "Licenca ove institucije ostvaruje popust za ranu obnovu ({{percent}}% popusta) - obnavlja se 60+ dana pre isteka. Koristi „Primeni popust” na svakoj stavci da se odrazi na fakturi."
     },
     "errors": {
       "pickInstitution": "Izaberi instituciju (fakultet ili univerzitet).",
@@ -331,13 +331,13 @@
       "voided": "Faktura je stornirana",
       "created": "Nacrt fakture je kreiran",
       "updated": "Nacrt fakture je izmenjen",
-      "paidNoLicense": "Faktura plaćena, ali nije vezana za instituciju — licenca NIJE aktivirana.",
+      "paidNoLicense": "Faktura plaćena, ali nije vezana za instituciju - licenca NIJE aktivirana.",
       "paidLicenseFailed": "Faktura plaćena, ali aktivacija licence nije uspela."
     }
   },
   "billingUsage": {
     "title": "Potrošnja",
-    "subtitle": "Aktivni studenti, iskorišćen prostor za skladištenje i kvota po instituciji — osnova za obračun potrošnje.",
+    "subtitle": "Aktivni studenti, iskorišćen prostor za skladištenje i kvota po instituciji - osnova za obračun potrošnje.",
     "info": "Proširite univerzitet da vidite potrošnju njegovih fakulteta za tekući period.",
     "fields": {
       "activeStudents": "Aktivni studenti",
@@ -351,10 +351,10 @@
       "generic": "Učitavanje potrošnje nije uspelo."
     },
     "forecast": {
-      "notEnoughData": "Još uvek nema dovoljno istorijskih podataka za projekciju trenda — proverite ponovo za nekoliko meseci.",
+      "notEnoughData": "Još uvek nema dovoljno istorijskih podataka za projekciju trenda - proverite ponovo za nekoliko meseci.",
       "eta": "Pri trenutnoj stopi rasta, kvota za skladištenje će biti prekoračena za oko {{count}} dana.",
       "alreadyExceeded": "Potrošnja skladišta je već prekoračila kvotu.",
-      "stable": "Potrošnja skladišta je stabilna ili ne raste — ne očekuje se prekoračenje kvote.",
+      "stable": "Potrošnja skladišta je stabilna ili ne raste - ne očekuje se prekoračenje kvote.",
       "show": "Prikaži projekciju",
       "hide": "Sakrij projekciju"
     }
@@ -362,7 +362,7 @@
   "departmentUsage": {
     "title": "Potrošnja departmana",
     "subtitle": "Dodeljena kvota skladišta/mesta i aktivni studenti po departmanu.",
-    "info": "Broj aktivnih studenata je aproksimiran preko upisa na predmete čiji asistenti pripadaju departmanu — nije direktan spisak studenata departmana.",
+    "info": "Broj aktivnih studenata je aproksimiran preko upisa na predmete čiji asistenti pripadaju departmanu - nije direktan spisak studenata departmana.",
     "columns": {
       "name": "Departman",
       "activeStudents": "Aktivni studenti",
@@ -453,7 +453,7 @@
       "password": "Lozinka",
       "department": "Departman (opciono)",
       "chair": "Katedra (opciono)",
-      "noAssigned": "— nije dodeljen —",
+      "noAssigned": "- nije dodeljen -",
       "createError": "Greška pri kreiranju. Proverite podatke.",
       "cancel": "Odustani",
       "create": "Kreiraj"
@@ -462,7 +462,7 @@
       "title": "Asistenti fakulteta",
       "subtitle": "Nastavno osoblje · {{count}} asistenata",
       "section": "Lista asistenata",
-      "info": "Pregled i upravljanje asistentima — kreiranje naloga, izmena podataka i kontrola pristupa.",
+      "info": "Pregled i upravljanje asistentima - kreiranje naloga, izmena podataka i kontrola pristupa.",
       "toggleOpen": "Novi asistent",
       "toggleClose": "Zatvori",
       "viewSubjects": "Predmeti",
@@ -544,11 +544,11 @@
       "activate": "Aktiviraj licencu",
       "activateError": "Aktivacija licence nije uspela.",
       "activateSuccess": "Licenca je uspešno aktivirana.",
-      "earlyRenewalBanner": "Obnovi sada i uštedi {{percent}}% — licenca ističe {{date}}, što ostvaruje popust za ranu obnovu.",
+      "earlyRenewalBanner": "Obnovi sada i uštedi {{percent}}% - licenca ističe {{date}}, što ostvaruje popust za ranu obnovu.",
       "idActivationText": "ID aktivacije je jedinstveni identifikator upotrebljen u toku primene licence na Vaš nalog ili ustanovu. Activation ID priložite po potrebi korisničkoj podršci."
     },
     "departments": {
-      "info": "Upravljanje departmanima i katedrama — kreiranje, pregled i brisanje organizacionih jedinica fakulteta.",
+      "info": "Upravljanje departmanima i katedrama - kreiranje, pregled i brisanje organizacionih jedinica fakulteta.",
       "columns": {
         "name": "Naziv",
         "short": "Kratko ime",
@@ -575,7 +575,7 @@
       "quota": {
         "action": "Kvota",
         "title": "Kvota departmana",
-        "subtitle": "{{name}} — prostor za skladištenje i broj licenci izdvojeni iz ukupne kvote fakulteta",
+        "subtitle": "{{name}} - prostor za skladištenje i broj licenci izdvojeni iz ukupne kvote fakulteta",
         "maxStorageGb": "Maks. prostor (GB)",
         "maxStorageGbPlaceholder": "Prazno = nema posebnog limita za departman",
         "maxLicenseSeats": "Maks. broj licenci",
@@ -592,7 +592,7 @@
       "subtitle": "Upravljanje smerovima fakulteta",
       "toggleOpen": "Novi smer",
       "toggleClose": "Zatvori",
-      "info": "Dodajte i upravljajte smerovima. Deaktivacija smera onemogućava odabir pri registraciji — postojeći studenti ostaju nepromenjeni.",
+      "info": "Dodajte i upravljajte smerovima. Deaktivacija smera onemogućava odabir pri registraciji - postojeći studenti ostaju nepromenjeni.",
       "newTitle": "Novi smer",
       "section": "Lista smerova",
       "empty": "Nema definisanih smerova",
@@ -752,7 +752,7 @@
     "info": "API ključevi omogućavaju spoljnim sistemima (npr. studentskoj službi univerziteta) da čitaju podatke iz LMS-a bez prijave korisnika. Ključ u čistom tekstu se prikazuje samo jednom, odmah nakon kreiranja.",
     "createSection": "Novi API ključ",
     "createdSection": "API ključ kreiran",
-    "createdWarning": "Sačuvajte ovaj ključ odmah — neće biti ponovo prikazan.",
+    "createdWarning": "Sačuvajte ovaj ključ odmah - neće biti ponovo prikazan.",
     "listSection": "Lista API ključeva",
     "searchPlaceholder": "Filtriraj po nazivu ili prefiksu...",
     "empty": "Nema API ključeva",
@@ -790,10 +790,10 @@
     "revokeDesc": "Da li ste sigurni da želite da opozovete \"{{name}}\"? Sistemi koji koriste ovaj ključ odmah gube pristup. Ova akcija je nepovratna.",
     "usageSection": "Kako koristiti",
     "usage": {
-      "intro": "Prosledite ključ programeru spoljnog sistema zajedno sa base URL-om ispod. Autentifikacija se vrši slanjem ključa kao Bearer token-a — bez prijave, sesije ili kolačića.",
+      "intro": "Prosledite ključ programeru spoljnog sistema zajedno sa base URL-om ispod. Autentifikacija se vrši slanjem ključa kao Bearer token-a - bez prijave, sesije ili kolačića.",
       "authHeader": "Svaki zahtev mora imati ovaj header:",
       "endpoints": "Endpoint-i koje otključava svaki scope:",
-      "note": "subjectId/studentId su interni ID-jevi LMS-a — pronađite ih iz postojećeg izveštaja ili pitajte asistenta/menadžera fakulteta za ID odgovarajućeg predmeta.",
+      "note": "subjectId/studentId su interni ID-jevi LMS-a - pronađite ih iz postojećeg izveštaja ili pitajte asistenta/menadžera fakulteta za ID odgovarajućeg predmeta.",
       "tryIt": "Isprobaj odmah:"
     }
   }

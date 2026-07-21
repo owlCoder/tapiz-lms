@@ -48,7 +48,7 @@ export function PlanStatusCard() {
   return (
     <>
     {showUpgradeDialog && <UpgradePlanDialog onClose={() => setShowUpgradeDialog(false)} />}
-    <div className="rounded-lg border border-border bg-ink-200 flex flex-col overflow-hidden">
+    <div className="flex flex-col overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm">
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-4 border-b border-border">
         <div className="flex items-center gap-3">
@@ -72,9 +72,9 @@ export function PlanStatusCard() {
 
       {/* Body */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-0">
-        {/* Left — plan info */}
+        {/* Left - plan info */}
         <div className="relative isolate overflow-hidden px-5 py-4 border-b sm:border-b-0 sm:border-r border-border flex flex-col gap-3">
-          {/* Mini decorative doodle bleeding off the bottom-right corner — low-alpha,
+          {/* Mini decorative doodle bleeding off the bottom-right corner - low-alpha,
               clipped to the pane, behind the content (Android dashboard-card parity). */}
           <CreditCard
             size={96}
@@ -122,7 +122,7 @@ export function PlanStatusCard() {
           )}
         </div>
 
-        {/* Right — features */}
+        {/* Right - features */}
         <div className="px-5 py-4 flex flex-col gap-2">
           <div className="text-[11px] font-semibold text-txt-4 mb-1">{t("plan.featuresLabel")}</div>
           {Array.isArray(features) && features.length > 0 ? (

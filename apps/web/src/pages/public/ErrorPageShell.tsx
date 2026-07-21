@@ -10,7 +10,7 @@ interface ErrorPageShellProps {
   actions: ReactNode;
 }
 
-/** Shared full-screen shell for 403/404/500 pages — 2.0 language: soft canvas, gradient code, pastel chip. */
+/** Shared full-screen shell for 403/404/500 pages - 2.0 language: soft canvas, gradient code, pastel chip. */
 export function ErrorPageShell({ code, icon, title, subtitle, tag, actions }: ErrorPageShellProps) {
   return (
     <div className="fixed inset-0 flex flex-col items-center justify-center overflow-hidden bg-ink-100 px-6">

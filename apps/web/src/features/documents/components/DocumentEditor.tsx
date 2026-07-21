@@ -27,7 +27,7 @@ interface Props {
   documentId: number;
 }
 
-/* Top-bar command glyphs — thematic icon set (lucide-style, currentColor). */
+/* Top-bar command glyphs - thematic icon set (lucide-style, currentColor). */
 function SaveGlyph() {
   return (
     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>

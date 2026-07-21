@@ -22,7 +22,7 @@ const authorizeQuerySchema = z.object({
   code_challenge_method: z.literal("S256"),
 });
 
-/** Poznati first-party klijenti — prikazno ime na consent ekranu. */
+/** Poznati first-party klijenti - prikazno ime na consent ekranu. */
 const CLIENT_NAMES: Record<string, string> = {
   "tapiz-boards": "Tapiz Boards",
   "tapiz-whiteboard": "Tapiz Whiteboard",
@@ -46,7 +46,7 @@ export default function OAuthAuthorizePage() {
     return parsed.success ? parsed.data : null;
   }, [location.search]);
 
-  // Bez sesije: zapamti ceo authorize URL pa vodi na login — posle prijave
+  // Bez sesije: zapamti ceo authorize URL pa vodi na login - posle prijave
   // login stranica vraća korisnika ovde sa netaknutim OAuth parametrima.
   useEffect(() => {
     if (!isLoading && !isAuthenticated && params) {
@@ -87,7 +87,7 @@ export default function OAuthAuthorizePage() {
     }
   }, [params, t]);
 
-  // Svi Tapiz proizvodi su first-party klijenti (isti vlasnik oba kraja) —
+  // Svi Tapiz proizvodi su first-party klijenti (isti vlasnik oba kraja) -
   // čim postoji LMS sesija, odobri pristup odmah bez consent ekrana. Ekran
   // se i dalje renderuje (ispod) samo kao fallback ako auto-approve padne.
   // Ref (ne state) sprečava dupli poziv bez setState-a unutar samog efekta.

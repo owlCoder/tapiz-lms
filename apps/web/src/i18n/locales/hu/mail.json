@@ -2,7 +2,7 @@
   "page": {
     "title": "Levelek",
     "subtitle": "Csatlakoztassa email fiókját, és olvasson/küldjön üzeneteket közvetlenül a Tapiz-ból.",
-    "info": "Amikor megnyitja a levelek fület, a Frissítés gombra kattintva letöltődnek az új üzenetek a szerverről — nincs automatikus háttérfrissítés."
+    "info": "Az új üzenetek automatikusan szinkronizálódnak, amíg a levelező nyitva van. A Frissítés gomb azonnal ellenőrzi a szervert."
   },
   "empty": {
     "title": "Nincs csatlakoztatott fiók",
@@ -74,7 +74,7 @@
   "addAccount": {
     "title": "Email fiók hozzáadása",
     "subtitle": "Csatlakoztassa egyetemi, Gmail, Outlook vagy egyéni IMAP/SMTP fiókját.",
-    "privacyNotice": "Jelszava titkosítva és biztonságosan tárolva van, kizárólag a Tapiz LMS fiókjához kötve. Senki más — sem más felhasználók, sem a Tapiz munkatársai — nem fér hozzá a jelszavához vagy az e-mailjeihez.",
+    "privacyNotice": "Jelszava titkosítva és biztonságosan tárolva van, kizárólag a Tapiz LMS fiókjához kötve. Senki más - sem más felhasználók, sem a Tapiz munkatársai - nem fér hozzá a jelszavához vagy az e-mailjeihez.",
     "presetLabel": "Szolgáltató",
     "presetPlaceholder": "Válasszon szolgáltatót...",
     "emailLabel": "Email cím",

@@ -2,7 +2,7 @@
   "page": {
     "title": "Pošta",
     "subtitle": "Povežite svoj imejl nalog i čitajte/šaljite poruke direktno iz Tapiz-a.",
-    "info": "Kada otvorite tab pošte, klikom na Osveži se sinhronizuju nove poruke sa servera — nema automatskog osvežavanja u pozadini."
+    "info": "Nove poruke se automatski sinhronizuju dok je pošta otvorena. Dugme Osveži odmah proverava server."
   },
   "empty": {
     "title": "Nemate povezan nalog",
@@ -74,7 +74,7 @@
   "addAccount": {
     "title": "Dodaj imejl nalog",
     "subtitle": "Povežite univerzitetski, Gmail, Outlook ili proizvoljni IMAP/SMTP nalog.",
-    "privacyNotice": "Vaša lozinka je šifrovana i bezbedno čuvana, vezana isključivo za vaš Tapiz LMS nalog. Niko drugi — ni drugi korisnici, ni Tapiz osoblje — nema pristup vašoj lozinci ni vašoj pošti.",
+    "privacyNotice": "Vaša lozinka je šifrovana i bezbedno čuvana, vezana isključivo za vaš Tapiz LMS nalog. Niko drugi - ni drugi korisnici, ni Tapiz osoblje - nema pristup vašoj lozinci ni vašoj pošti.",
     "presetLabel": "Provajder",
     "presetPlaceholder": "Izaberite provajdera...",
     "emailLabel": "Imejl adresa",

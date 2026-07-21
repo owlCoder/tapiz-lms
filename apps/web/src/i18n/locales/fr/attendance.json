@@ -60,7 +60,7 @@
     "allPresent": "Tous les étudiants sont présents",
     "panelTitle": "Présence par séance",
     "panelSubtitle": "Consulter et enregistrer les présences par séance et type",
-    "selectSession": "— Sélectionner une séance —",
+    "selectSession": "- Sélectionner une séance -",
     "viewList": "Liste",
     "viewGrid": "Grille"
   },
@@ -95,7 +95,7 @@
     "viewBtn": "Voir les présences",
     "viewBtnShort": "Voir",
     "viewBtnTitle": "Afficher la liste des étudiants et leur présence pour cette séance",
-    "deleteTitle": "Supprimer la séance et toutes les présences liées — action irréversible"
+    "deleteTitle": "Supprimer la séance et toutes les présences liées - action irréversible"
   },
   "absences": {
     "noSessions": "Cette matière n'a aucune séance enregistrée.",
@@ -178,7 +178,7 @@
     "page": {
       "title": "Créer un code QR",
       "subtitle": "Code QR valable {{minutes}} minutes · Le jeton est renouvelé périodiquement",
-      "info": "Générez un code QR pour une séance spécifique — les étudiants le scannent avec leur caméra pour enregistrer leur présence. Le jeton se renouvelle automatiquement pour la sécurité.",
+      "info": "Générez un code QR pour une séance spécifique - les étudiants le scannent avec leur caméra pour enregistrer leur présence. Le jeton se renouvelle automatiquement pour la sécurité.",
       "subjectLabel": "Matière",
       "typeLabel": "Type de séance",
       "numberLabel": "Numéro de séance",
@@ -197,11 +197,11 @@
     "page": {
       "title": "Scanner le QR",
       "subtitle": "Scannez les codes QR personnels des étudiants pour enregistrer les présences",
-      "info": "Choisissez la matière et la séance, puis scannez le code \"Mon QR\" de chaque étudiant avec la caméra. La présence est enregistrée immédiatement — les étudiants déjà enregistrés sont signalés comme doublons.",
+      "info": "Choisissez la matière et la séance, puis scannez le code \"Mon QR\" de chaque étudiant avec la caméra. La présence est enregistrée immédiatement - les étudiants déjà enregistrés sont signalés comme doublons.",
       "sessionLabel": "Séance",
       "startBtn": "Démarrer le scan",
       "stopBtn": "Arrêter",
-      "noSessions": "Aucune séance pour cette matière — créez-en d'abord une sur la page Code QR.",
+      "noSessions": "Aucune séance pour cette matière - créez-en d'abord une sur la page Code QR.",
       "cameraIdle": "Caméra inactive",
       "cameraError": "Impossible d'accéder à la caméra",
       "feedTitle": "Scannés",

@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "../../shared/hooks/useToast";
-import { PageHeader, SidePanel, Button, ConfirmDialog, Users, UserCheck, UserMinus, Check, X } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { SidePanel, Button, ConfirmDialog, Users, UserCheck, UserMinus, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Pagination } from "../../shared/components/shared/Pagination";
 import { adminService, AdminSearchInput, FilterBar, InfoBanner, Field, adminInputClass as iS, useAllFaculties, useUniversities, useFacultiesByUniversity } from "../../features/admin";
@@ -62,7 +63,7 @@ export default function AdminAssistantsPage() {
         <PageHeader
           icon={<Users size={18} />}
           title={t("assistants.title")}
-          subtitle={t("assistants.subtitle", { count: data?.total ?? "—" })}
+          subtitle={t("assistants.subtitle", { count: data?.total ?? "-" })}
         />
 
         <InfoBanner text={t("assistants.info")} />
@@ -132,7 +133,7 @@ export default function AdminAssistantsPage() {
             <select className={iS} value={instForm.universityId}
               onChange={(e) => setInstForm({ universityId: e.target.value ? Number(e.target.value) : "", facultyId: "" })}>
               <option value="">{t("shared.options.noLink")}</option>
-              {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} — {u.name}</option>)}
+              {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} - {u.name}</option>)}
             </select>
           </Field>
           {instForm.universityId && (
@@ -140,7 +141,7 @@ export default function AdminAssistantsPage() {
               <select className={iS} value={instForm.facultyId}
                 onChange={(e) => setInstForm({ ...instForm, facultyId: e.target.value ? Number(e.target.value) : "" })}>
                 <option value="">{t("shared.options.noFaculty")}</option>
-                {instFaculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} — {f.name}</option>)}
+                {instFaculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} - {f.name}</option>)}
               </select>
             </Field>
           )}

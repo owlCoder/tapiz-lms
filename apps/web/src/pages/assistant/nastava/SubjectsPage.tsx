@@ -1,8 +1,9 @@
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useState } from "react";
 import { Book, Info, WarningTriangle, Plus } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
-import { PageHeader, Button } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { SkeletonSubjectCard } from "../../../shared/components/ui/skeleton/CardSkeletons";
 import { SkeletonPageHeader } from "@tapizlabs/ui";
 import {

@@ -1,6 +1,7 @@
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { InfoBanner, PageHeader, SkeletonPageHeader } from "@tapizlabs/ui";
+import { InfoBanner, SkeletonPageHeader } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
 import { PlanGate } from "../../../features/plan/PlanGate";

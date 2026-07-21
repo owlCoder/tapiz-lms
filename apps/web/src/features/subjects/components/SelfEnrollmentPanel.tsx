@@ -49,16 +49,16 @@ export function SelfEnrollmentPanel() {
           onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
           placeholder={t("selfEnrollment.codePlaceholder")}
           maxLength={12}
-          className="flex-1 font-mono uppercase tracking-wider sm:w-36"
+          className="h-8 flex-1 py-1 font-mono text-xs uppercase tracking-wider sm:w-36"
         />
         <Button
           variant="primary"
-          size="sm"
+          size="xs"
           loading={enrollByCode.isPending}
           disabled={!codeInput.trim() || atEnrollmentLimit}
           onClick={handleEnrollByCode}
           icon={<Key size={13} />}
-          className="shrink-0"
+          className="h-8 shrink-0"
         >
           {t("selfEnrollment.codeSubmit")}
         </Button>
@@ -69,7 +69,7 @@ export function SelfEnrollmentPanel() {
 
   if (!loadingBrowsable && !loadingEnrolled && !hasAnything) {
     return (
-      <div className="rounded-lg border border-border bg-ink-200 p-4">
+      <div className="rounded-xl border border-border/70 bg-ink-200 p-4">
         {codeWidget}
       </div>
     );
@@ -91,7 +91,7 @@ export function SelfEnrollmentPanel() {
   const activeList = activeTab === "dostupni" ? browsable : unenrollableOnly;
 
   return (
-    <div className="rounded-lg border border-border bg-ink-200" style={{ animation: "var(--animate-fade-in-up)" }}>
+    <div className="rounded-xl border border-border/70 bg-ink-200" style={{ animation: "var(--animate-fade-in-up)" }}>
       {/* Header */}
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <UserPlus size={14} className="text-primary-300 shrink-0" />
@@ -166,7 +166,7 @@ function SubjectEnrollCard({ subject, enrolled, loading, delay, disableEnroll, o
   const { t } = useTranslation("subjects");
   return (
     <div
-      className="rounded-lg flex items-center justify-between gap-3 border border-border bg-ink-200 px-3 py-3 transition-colors hover:border-primary-300/30 hover:bg-primary-300/8"
+      className="flex items-center justify-between gap-3 rounded-lg border border-border/70 bg-ink-200 px-3 py-3 transition-colors hover:border-primary-300/25 hover:bg-primary-300/8"
       style={{ animationDelay: `${delay}ms` }}
     >
       <div className="min-w-0 flex-1">
@@ -188,5 +188,3 @@ function SubjectEnrollCard({ subject, enrolled, loading, delay, disableEnroll, o
     </div>
   );
 }
-
-

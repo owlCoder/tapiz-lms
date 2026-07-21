@@ -15,7 +15,7 @@ export function FMPendingStudentTableRow({ s, onApprove, onDelete, approving, de
   const { t } = useTranslation("admin");
   const smerLabel = s.smer
     ? `${s.smer}${s.indexNumber ? ` · ${s.indexNumber}` : ""}${s.enrollmentYear ? `/${s.enrollmentYear}` : ""}`
-    : "—";
+    : "-";
 
   const actionBtns = (
     <div className="flex items-center gap-2">

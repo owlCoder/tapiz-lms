@@ -3,7 +3,7 @@
 // authorize URL, a login ga posle uspešne prijave pročita i vrati korisnika.
 export const POST_LOGIN_REDIRECT_KEY = "postLoginRedirect";
 
-/** Dozvoljen je isključivo interni OAuth authorize put — ništa drugo. */
+/** Dozvoljen je isključivo interni OAuth authorize put - ništa drugo. */
 const ALLOWED_PREFIX = "/oauth/authorize";
 
 export function consumePostLoginRedirect(): string | null {

@@ -23,7 +23,7 @@ export function FacultyRow({ f, onEdit, onLicense, onLogo, onDelete }: Props) {
 
   const licenseCell = f.licenseActive
     ? <StatusBadge variant="active" label={t("shared.status.licenseActive")} />
-    : <span className="text-txt-4 text-xs">—</span>;
+    : <span className="text-txt-4 text-xs">-</span>;
 
   const actions = (
     <div className="flex gap-1.5 flex-wrap">

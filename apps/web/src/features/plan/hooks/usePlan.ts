@@ -25,7 +25,7 @@ export function usePlan() {
   const activeCatalog = catalog ?? FALLBACK_PLAN_CATALOG;
 
   const hasFeature = (feature: FeatureKey): boolean => {
-    // Super-admin has no institution/plan of its own — it must never be feature-gated
+    // Super-admin has no institution/plan of its own - it must never be feature-gated
     // (same reasoning as AdminApiKeysPage.tsx's page-level bypass), otherwise every
     // requiredFeature nav item/PlanGate falls back to evaluating against "starter".
     if (user?.role === "super_admin") return true;

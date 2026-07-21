@@ -1,6 +1,6 @@
 import { useNamespace } from "../../i18n/useNamespace";
 import { useEffect, useMemo, useState } from "react";
-import { Layers, Users } from "@tapizlabs/ui";
+import { Activity, BookOpen, Clock, Layers, Users, WarningTriangle } from "@tapizlabs/ui";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../features/auth";
 import { AppInfoCard, AtRiskCard, AttendanceChart, DashboardHero, DashboardKpiCard, SectionHeader, StatusBar } from "../../features/dashboard";
@@ -13,13 +13,10 @@ import { DashboardSkeleton } from "../../shared/components/ui/skeleton/Dashboard
 import { QuickActionsSection, SubjectOverviewCard } from "./dashboard/components";
 import { useAssistantDashboardData } from "./dashboard/hooks";
 import { DASHBOARD_PAGE_SIZE, DASH_PLACEHOLDER } from "./dashboard/constants";
-import { buildHeroPills, buildKpiSparks, buildQuickLinks } from "./dashboard/view-model";
+import { buildKpiSparks, buildQuickLinks } from "./dashboard/view-model";
 import apiClient from "@tapizlabs/sdk/client";
 import { latinToCyrillic } from "../../utils/latinToCyrillic";
 
-function pad(n: number) {
-  return String(n).padStart(2, "0");
-}
 export default function AssistantDashboard() {
   const { t, i18n } = useNamespace("dashboard");
   const { user } = useAuth();
@@ -31,7 +28,6 @@ export default function AssistantDashboard() {
     inactiveSubjCount,
     weeklyReports,
     monthlyReports,
-    weeklyTotalSessions,
     weeklyAvg,
     monthlyAvg,
     uniqueAtRisk,
@@ -90,39 +86,28 @@ export default function AssistantDashboard() {
     calendarMeta: t("assistant.shortcuts.calendarMeta"),
   });
   const kpiSparks = buildKpiSparks({ totalStudents, activeSubjCount, weeklyReports, monthlyReports });
-  const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-  const pillData = buildHeroPills({
-    studentsLabel: t("assistant.kpi.registeredStudents"),
-    attendanceLabel: t("assistant.shortcuts.attendance", "Attendance"),
-    atRiskLabel: t("assistant.shortcuts.atRisk"),
-    timeLabel: t("assistant.shortcuts.time"),
-    totalStudents,
-    weeklyAvg,
-    uniqueAtRiskCount: uniqueAtRisk.length,
-    timeStr,
-    placeholder: DASH_PLACEHOLDER,
-  });
   if (isLoading) {
     return <DashboardSkeleton />;
   }
   return (
     <>
-        <div className="flex flex-col gap-0">
+        <div className="flex flex-col gap-8 pb-4">
           <DashboardHero
             now={now}
             firstName={profile?.firstName ?? user?.firstName ?? t("assistant.heroFallback")}
-            activeSubjCount={activeSubjCount}
-            weeklyTotalSessions={weeklyTotalSessions}
-            uniqueAtRiskCount={uniqueAtRisk.length}
-            pillData={pillData}
+            roleLabel={t("assistant.heroFallback")}
+            metrics={[
+              { label: t("assistant.kpi.registeredStudents"), value: totalStudents ?? DASH_PLACEHOLDER, icon: <Users size={15} /> },
+              { label: t("assistant.kpi.activeSubjects"), value: activeSubjCount ?? DASH_PLACEHOLDER, icon: <BookOpen size={15} /> },
+              { label: t("assistant.kpi.avgAttendance"), value: weeklyAvg !== null ? `${weeklyAvg}%` : DASH_PLACEHOLDER, icon: <Activity size={15} />, tone: weeklyAvg !== null && weeklyAvg < 65 ? "text-warn" : "text-txt-1" },
+              { label: t("assistant.kpi.riskStudents"), value: uniqueAtRisk.length, icon: uniqueAtRisk.length > 0 ? <WarningTriangle size={15} /> : <Clock size={15} />, tone: uniqueAtRisk.length > 0 ? "text-warn" : "text-good" },
+            ]}
             facultyLogoUrl={user?.facultyLogoUrl}
             facultyName={user?.facultyName}
-            facultyShortName={user?.facultyShortName}
             universityName={user?.universityName}
-            universityShortName={user?.universityShortName}
           />
           <StatusBar />
-          <div className="flex flex-col gap-7 py-7">
+          <div className="flex flex-col gap-8">
             <section>
               <SectionHeader num="00" title={t("assistant.sections.licenseStatus")} />
               <PlanStatusCard />
@@ -130,14 +115,14 @@ export default function AssistantDashboard() {
             {(user?.departmentId || user?.chairId) && (
               <section>
                 <SectionHeader num="01" title={t("assistant.sections.institutionContext")} />
-                <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
-                  <div className="relative isolate overflow-hidden flex flex-col p-4 bg-ink-200">
-                    {/* Mini decorative corner doodle — Android dashboard-card parity. */}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="relative isolate flex flex-col overflow-hidden rounded-xl border border-border/70 bg-ink-200 p-5 shadow-sm">
+                    {/* Mini decorative corner doodle - Android dashboard-card parity. */}
                     <Layers size={64} className="pointer-events-none absolute -bottom-3 -right-3 -z-10 -rotate-12 text-primary-300/10" />
                     <span className="text-[11px] font-semibold text-txt-4">{t("assistant.institutionCard.departmentLabel")}</span>
                     <span className="mt-1 font-semibold text-txt-1 text-[14px]">{institutionLabel(departmentName) ?? t("assistant.institutionCard.notAssigned")}</span>
                   </div>
-                  <div className="relative isolate overflow-hidden flex flex-col p-4 bg-ink-200">
+                  <div className="relative isolate flex flex-col overflow-hidden rounded-xl border border-border/70 bg-ink-200 p-5 shadow-sm">
                     <Users size={64} className="pointer-events-none absolute -bottom-3 -right-3 -z-10 -rotate-12 text-primary-300/10" />
                     <span className="text-[11px] font-semibold text-txt-4">{t("assistant.institutionCard.chairLabel")}</span>
                     <span className="mt-1 font-semibold text-txt-1 text-[14px]">{institutionLabel(chairName) ?? t("assistant.institutionCard.notAssigned")}</span>

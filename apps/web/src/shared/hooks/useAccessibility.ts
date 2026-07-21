@@ -1,6 +1,6 @@
 import { useCallback, useSyncExternalStore } from "react";
 
-/** Root font-size step — Tailwind sizes are rem-based, so this scales the whole UI. */
+/** Root font-size step - Tailwind sizes are rem-based, so this scales the whole UI. */
 export type A11yFontScale = "sm" | "md" | "lg" | "xl";
 
 export interface AccessibilityPrefs {

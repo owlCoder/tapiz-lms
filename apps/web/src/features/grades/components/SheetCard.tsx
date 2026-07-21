@@ -94,7 +94,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
                     </>
                   )}
                   {!isNumeric && raw !== "" && raw}
-                  {!isNumeric && raw === "" && "—"}
+                  {!isNumeric && raw === "" && "-"}
                 </p>
                 {passed !== null && (
                   <span className={`mt-1 inline-block text-[10px] font-semibold ${passed ? "text-primary-300" : "text-warn"}`}>
@@ -123,7 +123,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
             .map((col) => {
               const raw = row.computedCells[col.id] ?? "";
               const num = parseFloat(raw);
-              let displayValue = raw === "" ? "—" : raw;
+              let displayValue = raw === "" ? "-" : raw;
               if (!isNaN(num) && raw !== "") {
                 displayValue = Number.isInteger(num) ? num.toString() : num.toFixed(2);
               }

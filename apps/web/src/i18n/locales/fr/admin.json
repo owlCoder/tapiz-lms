@@ -1,7 +1,7 @@
 {
   "institutions": {
     "title": "Institutions",
-    "subtitle": "Universités, facultés, départements et filières — tout au même endroit.",
+    "subtitle": "Universités, facultés, départements et filières - tout au même endroit.",
     "info": "Développez une université pour gérer ses facultés, départements et filières.",
     "section": "Universités"
   },
@@ -69,10 +69,10 @@
       "facultyShort": "Ex. FTN"
     },
     "options": {
-      "noLink": "— Aucun lien —",
-      "noFaculty": "— Aucune faculté —",
-      "selectUniversity": "— Sélectionner une université —",
-      "selectFaculty": "— Sélectionner une faculté —"
+      "noLink": "- Aucun lien -",
+      "noFaculty": "- Aucune faculté -",
+      "selectUniversity": "- Sélectionner une université -",
+      "selectFaculty": "- Sélectionner une faculté -"
     },
     "actions": {
       "edit": "Modifier",
@@ -139,7 +139,7 @@
     "universityLabel": "Université",
     "toggleOpen": "Nouvelle faculté",
     "toggleClose": "Fermer",
-    "info": "Gestion des facultés par université — modification des données, des plans et des licences.",
+    "info": "Gestion des facultés par université - modification des données, des plans et des licences.",
     "empty": "Aucune faculté",
     "confirm": {
       "deleteTitle": "Supprimer \"{{name}}\" ?",
@@ -147,7 +147,7 @@
       "deleteLabel": "Supprimer"
     },
     "logo": {
-      "section": "Branding — logo de la faculté",
+      "section": "Branding - logo de la faculté",
       "hint": "Cliquez pour sélectionner un logo PNG ou JPG (max. 2 Mo)",
       "save": "Enregistrer le logo",
       "cancel": "Annuler",
@@ -172,12 +172,12 @@
     "newChair": "Nouvelle chaire",
     "formNewDept": "Nouveau département",
     "formNewChair": "Nouvelle chaire",
-    "formEditDept": "Modification — {{name}}",
-    "formEditChair": "Modification — {{name}}",
+    "formEditDept": "Modification - {{name}}",
+    "formEditChair": "Modification - {{name}}",
     "emptyDepts": "Aucun département",
     "emptyChairs": "Cliquez sur un département pour voir les chaires",
     "emptyChairsNone": "Aucune chaire",
-    "info": "Gestion des départements et des chaires. La suppression n'est pas autorisée — utilisez l'archivage pour préserver la cohérence des données.",
+    "info": "Gestion des départements et des chaires. La suppression n'est pas autorisée - utilisez l'archivage pour préserver la cohérence des données.",
     "nameLabel": "Nom",
     "shortNameLabel": "Nom abrégé (optionnel)",
     "cancelLabel": "Annuler",
@@ -225,7 +225,7 @@
     "empty": "Aucun responsable",
     "toggleOpen": "Nouveau responsable",
     "toggleClose": "Fermer",
-    "info": "Vue d'ensemble et gestion des responsables de faculté — création de compte, modification des données et contrôle d'accès.",
+    "info": "Vue d'ensemble et gestion des responsables de faculté - création de compte, modification des données et contrôle d'accès.",
     "confirm": {
       "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
       "deactivateDesc": "Le responsable ne pourra plus se connecter au système.",
@@ -291,7 +291,7 @@
       "discountApplied": "Remise de renouvellement anticipé appliquée ({{percent}} %)"
     },
     "discount": {
-      "eligibleBanner": "La licence de cette institution est éligible à une remise de renouvellement anticipé ({{percent}} % de réduction) — renouvellement 60 jours ou plus avant expiration. Utilisez « Appliquer la remise » sur chaque ligne pour la refléter dans la facture."
+      "eligibleBanner": "La licence de cette institution est éligible à une remise de renouvellement anticipé ({{percent}} % de réduction) - renouvellement 60 jours ou plus avant expiration. Utilisez « Appliquer la remise » sur chaque ligne pour la refléter dans la facture."
     },
     "errors": {
       "pickInstitution": "Sélectionnez une institution (faculté ou université).",
@@ -331,13 +331,13 @@
       "voided": "Facture annulée",
       "created": "Brouillon de facture créé",
       "updated": "Brouillon de facture modifié",
-      "paidNoLicense": "Facture payée, mais non liée à une institution — la licence n'a PAS été activée.",
+      "paidNoLicense": "Facture payée, mais non liée à une institution - la licence n'a PAS été activée.",
       "paidLicenseFailed": "Facture payée, mais l'activation de la licence a échoué."
     }
   },
   "billingUsage": {
     "title": "Utilisation",
-    "subtitle": "Étudiants actifs, utilisation du stockage et quota par institution — la base de la facturation à l'usage.",
+    "subtitle": "Étudiants actifs, utilisation du stockage et quota par institution - la base de la facturation à l'usage.",
     "info": "Développez une université pour voir l'utilisation de ses facultés pour la période en cours.",
     "fields": {
       "activeStudents": "Étudiants actifs",
@@ -351,10 +351,10 @@
       "generic": "Échec du chargement de l'utilisation."
     },
     "forecast": {
-      "notEnoughData": "Pas encore assez d'historique d'utilisation pour prévoir une tendance — revenez dans quelques mois.",
+      "notEnoughData": "Pas encore assez d'historique d'utilisation pour prévoir une tendance - revenez dans quelques mois.",
       "eta": "Au rythme de croissance actuel, le quota de stockage sera dépassé dans environ {{count}} jours.",
       "alreadyExceeded": "L'utilisation du stockage a déjà dépassé le quota.",
-      "stable": "L'utilisation du stockage est stable ou ne croît pas — aucun dépassement de quota prévu.",
+      "stable": "L'utilisation du stockage est stable ou ne croît pas - aucun dépassement de quota prévu.",
       "show": "Afficher la prévision",
       "hide": "Masquer la prévision"
     }
@@ -362,7 +362,7 @@
   "departmentUsage": {
     "title": "Utilisation des départements",
     "subtitle": "Quota de stockage/places alloué et étudiants actifs par département.",
-    "info": "Le nombre d'étudiants actifs est approximé à partir des inscriptions aux matières via les assistants du département — ce n'est pas une liste directe des étudiants du département.",
+    "info": "Le nombre d'étudiants actifs est approximé à partir des inscriptions aux matières via les assistants du département - ce n'est pas une liste directe des étudiants du département.",
     "columns": {
       "name": "Département",
       "activeStudents": "Étudiants actifs",
@@ -453,7 +453,7 @@
       "password": "Mot de passe",
       "department": "Département (facultatif)",
       "chair": "Chaire (facultatif)",
-      "noAssigned": "— non assigné —",
+      "noAssigned": "- non assigné -",
       "createError": "Erreur lors de la création. Vérifiez les données.",
       "cancel": "Annuler",
       "create": "Créer"
@@ -468,7 +468,7 @@
         "actions": "Actions"
       },
       "subtitle": "Personnel enseignant · {{count}} assistants",
-      "info": "Vue d'ensemble et gestion des assistants — création de compte, édition et contrôle d'accès.",
+      "info": "Vue d'ensemble et gestion des assistants - création de compte, édition et contrôle d'accès.",
       "toggleOpen": "Nouvel assistant",
       "toggleClose": "Fermer",
       "viewSubjects": "Matières",
@@ -544,11 +544,11 @@
       "activate": "Activer la licence",
       "activateError": "Échec de l'activation de la licence.",
       "activateSuccess": "Licence activée avec succès.",
-      "earlyRenewalBanner": "Renouvelez maintenant et économisez {{percent}} % — votre licence expire le {{date}}, ce qui est éligible à notre remise de renouvellement anticipé.",
+      "earlyRenewalBanner": "Renouvelez maintenant et économisez {{percent}} % - votre licence expire le {{date}}, ce qui est éligible à notre remise de renouvellement anticipé.",
       "idActivationText": "L'ID d'activation est un identifiant unique utilisé lors de l'application de la licence à votre compte ou établissement. Communiquez-le au support si nécessaire."
     },
     "departments": {
-      "info": "Gérez les départements et les chaires — créez, consultez et supprimez les unités organisationnelles de la faculté.",
+      "info": "Gérez les départements et les chaires - créez, consultez et supprimez les unités organisationnelles de la faculté.",
       "columns": {
         "name": "NOM",
         "short": "Abrév.",
@@ -575,7 +575,7 @@
       "quota": {
         "action": "Quota",
         "title": "Quota du département",
-        "subtitle": "{{name}} — stockage et sièges de licence réservés sur le quota global de la faculté",
+        "subtitle": "{{name}} - stockage et sièges de licence réservés sur le quota global de la faculté",
         "maxStorageGb": "Stockage max (Go)",
         "maxStorageGbPlaceholder": "Vide = pas de limite spécifique au département",
         "maxLicenseSeats": "Sièges de licence max",
@@ -592,7 +592,7 @@
       "subtitle": "Gérer les filières de la faculté",
       "toggleOpen": "Nouvelle filière",
       "toggleClose": "Fermer",
-      "info": "Ajoutez et gérez les filières. La désactivation d'une filière la masque lors de l'inscription — les étudiants existants ne sont pas affectés.",
+      "info": "Ajoutez et gérez les filières. La désactivation d'une filière la masque lors de l'inscription - les étudiants existants ne sont pas affectés.",
       "newTitle": "Nouvelle filière",
       "section": "Filières",
       "empty": "Aucune filière définie",
@@ -752,7 +752,7 @@
     "info": "Les clés API permettent aux systèmes externes (par ex. le service des dossiers étudiants d'une université) de lire les données du LMS sans connexion humaine. La clé en clair n'est affichée qu'une seule fois, juste après la création.",
     "createSection": "Nouvelle clé API",
     "createdSection": "Clé API créée",
-    "createdWarning": "Copiez cette clé maintenant — elle ne sera plus affichée.",
+    "createdWarning": "Copiez cette clé maintenant - elle ne sera plus affichée.",
     "listSection": "Liste des clés API",
     "searchPlaceholder": "Filtrer par nom ou préfixe...",
     "empty": "Aucune clé API",
@@ -790,10 +790,10 @@
     "revokeDesc": "Voulez-vous vraiment révoquer \"{{name}}\" ? Les systèmes utilisant cette clé perdront immédiatement l'accès. Cette action est irréversible.",
     "usageSection": "Comment l'utiliser",
     "usage": {
-      "intro": "Transmettez la clé au développeur du système externe avec l'URL de base ci-dessous. L'authentification se fait en envoyant la clé comme jeton Bearer — sans connexion, session ni cookies.",
+      "intro": "Transmettez la clé au développeur du système externe avec l'URL de base ci-dessous. L'authentification se fait en envoyant la clé comme jeton Bearer - sans connexion, session ni cookies.",
       "authHeader": "Chaque requête doit inclure cet en-tête :",
       "endpoints": "Points de terminaison débloqués par chaque portée :",
-      "note": "subjectId/studentId sont des identifiants internes du LMS — trouvez-les via un export existant ou demandez à un assistant/responsable de faculté l'identifiant de la matière concernée.",
+      "note": "subjectId/studentId sont des identifiants internes du LMS - trouvez-les via un export existant ou demandez à un assistant/responsable de faculté l'identifiant de la matière concernée.",
       "tryIt": "Essayer maintenant :"
     }
   }

@@ -18,7 +18,7 @@
     "page": {
       "title": "My QR code",
       "subtitle": "Show this code to the assistant to record your attendance",
-      "info": "This is your personal QR code. The assistant scans it with their device to record your attendance — the code refreshes automatically and cannot be reused by others.",
+      "info": "This is your personal QR code. The assistant scans it with their device to record your attendance - the code refreshes automatically and cannot be reused by others.",
       "loadError": "Unable to load your QR code. Check your connection and try again.",
       "refreshesIn": "Refreshes in {{seconds}}s",
       "refreshing": "Refreshing…",
@@ -51,7 +51,7 @@
     "comparisonPage": {
       "title": "Session comparison",
       "subtitle": "Compare student attendance between two sessions",
-      "info": "Attendance intersection between two selected sessions — which students attended both, only one, or neither. Useful for detecting uneven class attendance.",
+      "info": "Attendance intersection between two selected sessions - which students attended both, only one, or neither. Useful for detecting uneven class attendance.",
       "selectorTitle": "Select subject and sessions",
       "selectorSubtitle": "Students will be grouped by attendance in the selected sessions",
       "subjectLabel": "Subject",
@@ -128,7 +128,7 @@
     "path": "/changelog",
     "label": "// changelog",
     "title": "Changelog",
-    "subtitle": "All changes, improvements and fixes — in chronological order.",
+    "subtitle": "All changes, improvements and fixes - in chronological order.",
     "badges": {
       "new": "NEW",
       "improved": "Improved",
@@ -165,7 +165,7 @@
       "start": "Play while you wait",
       "retry": "Try again",
       "over": "Score: {{score}}",
-      "hint": "Move to dodge comets — grab purple stars for +5"
+      "hint": "Move to dodge comets - grab purple stars for +5"
     }
   },
   "todos": {

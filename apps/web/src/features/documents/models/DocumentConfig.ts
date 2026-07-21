@@ -26,7 +26,7 @@ export type PageMargin      = "normal" | "narrow" | "wide";
 
 /**
  * Page layout config persisted as jsonb and used for CSS preview in the editor.
- * Does NOT affect PDF output yet — that is a follow-up ticket.
+ * Does NOT affect PDF output yet - that is a follow-up ticket.
  */
 export interface PageConfig {
   orientation?: PageOrientation;

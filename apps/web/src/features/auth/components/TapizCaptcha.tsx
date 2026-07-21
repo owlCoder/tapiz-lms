@@ -112,7 +112,7 @@ export function TapizCaptcha({ onVerified }: Props) {
               const isSelected = selected === icon.id;
               const isWrong = isSelected && !verified;
               return (
-                // Recognition happens by glyph alone — no visible caption that would
+                // Recognition happens by glyph alone - no visible caption that would
                 // hand out the answer; the accessible name stays for screen readers.
                 <button
                   key={icon.id}

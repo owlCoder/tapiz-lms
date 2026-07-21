@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PageHeader, DataTable, Progress, Button, Server, Edit, Skeleton, type Column } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { DataTable, Progress, Button, Server, Edit, Skeleton, type Column } from "@tapizlabs/ui";
 import { SectionHeader } from "../../../features/dashboard";
 import { useStorageProviderUsage, StorageProviderLimitPanel, formatBytes } from "../../../features/storage-admin";
 import type { StorageProviderScopeBreakdownEntry } from "../../../features/storage-admin";
@@ -29,7 +30,7 @@ export default function AdminStorageProviderPage() {
     {
       id: "pct",
       header: t("provider.columns.pctOfTotal"),
-      cell: (s) => <span className="text-txt-3">{s.pctOfProviderStorage != null ? `${s.pctOfProviderStorage}%` : "—"}</span>,
+      cell: (s) => <span className="text-txt-3">{s.pctOfProviderStorage != null ? `${s.pctOfProviderStorage}%` : "-"}</span>,
     },
   ];
 

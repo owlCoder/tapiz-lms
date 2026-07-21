@@ -39,7 +39,7 @@ export function DashboardSkeleton() {
             </div>
           </section>
 
-          {/* KPI row — 6 cards */}
+          {/* KPI row - 6 cards */}
           <section>
             <Skeleton className="h-2 w-40 mb-3" />
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 1, background: "var(--color-border)" }}>

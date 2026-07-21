@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { useActiveSessions } from "../../../features/attendance";
 import { qk } from "../../../shared/queryKeys";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { Button } from "@tapizlabs/ui";
 import { sessionService } from "../../../features/attendance";
 import { Skeleton } from "@tapizlabs/ui";
@@ -43,7 +43,7 @@ export default function QRPage() {
   }, [activeQRs]);
 
   const handleGenerate = async () => {
-    // Creation requires an EXPLICIT subject pick — no silent fallback to the
+    // Creation requires an EXPLICIT subject pick - no silent fallback to the
     // first subject while the select still shows the placeholder.
     if (!subjectId || !subjects.some((s) => s.id === subjectId)) {
       setError(t("qr.page.errNoSubject"));

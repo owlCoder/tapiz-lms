@@ -1,4 +1,4 @@
-// Minimal trend indicator for stat cards — no axes/grid/legend/tooltip, just
+// Minimal trend indicator for stat cards - no axes/grid/legend/tooltip, just
 // a thin line + soft wash so a KPI card can show "up/down over the period"
 // at a glance. Values render oldest -> newest, left to right.
 import { Line } from "react-chartjs-2";

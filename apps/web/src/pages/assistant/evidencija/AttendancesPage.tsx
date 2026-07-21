@@ -14,7 +14,7 @@ import {
 import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
 import { usePlan } from "../../../features/plan";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { EmptyState, Skeleton } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
@@ -25,7 +25,7 @@ import type { Attendance } from "../../../shared/models/Attendance";
 import { CheckSquare, Pdf, Trash, Calendar, Table } from "@tapizlabs/ui";
 import { SessionType } from "../../../constants/SessionTypes";
 import { SkeletonTable } from "@tapizlabs/ui";
-import { InfoBanner, SegmentedTabs } from "@tapizlabs/ui";
+import { SegmentedTabs } from "@tapizlabs/ui";
 
 const PAGE_SIZE = 50;
 const FREE_PLAN_SUBJECT_LIMIT = 2;
@@ -192,22 +192,19 @@ export default function AttendancesPage() {
 
       <div className="space-y-5 animate-fade-in-up">
         <PageHeader
-          icon={<CheckSquare size={18} className="text-primary-300 mt-1" />}
+          icon={<CheckSquare size={18} />}
           title={t("page.title")}
           subtitle={isLoading ? "" : t("page.subtitle", { count: totalItems })}
-          banner={<InfoBanner text={t("page.info")} />}
+          aside={subjectsLoading
+            ? <Skeleton className="h-14 w-full" />
+            : subjects.length > 0
+              ? <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={handleSelectSubject} />
+              : null}
         />
 
-        {/* Subject tabs */}
-        {subjectsLoading ? (
-          <div className="flex gap-2">
-            {[1, 2, 3].map(i => <Skeleton key={i} className="h-14 w-40" />)}
-          </div>
-        ) : subjects.length === 0 ? (
+        {!subjectsLoading && subjects.length === 0 ? (
           <EmptyState message={t("page.selectSubject")} />
-        ) : (
-          <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={handleSelectSubject} />
-        )}
+        ) : null}
 
         {resolvedId && (
           <SegmentedTabs

@@ -37,7 +37,7 @@ export function Step1({ form, set, setEmail }: { form: RegisterForm; set: (k: st
         <p className="mt-1.5 text-xs text-txt-3 flex items-center gap-1">
           <Info size={11} />
           {form.email
-            ? t("register.fields.emailAuto", "Email is auto-generated — you can edit it")
+            ? t("register.fields.emailAuto", "Email is auto-generated - you can edit it")
             : t("register.fields.emailHint", "Use your institutional address (@ac.rs or @edu.rs)")}
         </p>
       </div>

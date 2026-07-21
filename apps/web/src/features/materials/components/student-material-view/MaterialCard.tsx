@@ -26,10 +26,10 @@ export function MaterialCard({ material }: MaterialCardProps) {
   };
 
   return (
-    <div className="rounded-lg border border-border-hi bg-ink-200">
+    <article className="rounded-xl border border-border/60 bg-ink-200/90 shadow-sm [contain-intrinsic-size:auto_140px] [content-visibility:auto]">
       <div className="flex items-start gap-3 px-4 py-3">
-        <div className="mt-0.5 shrink-0 rounded-md border border-primary-300/12 bg-primary-300/8 p-2">
-          <Icon.Layers size={14} className="text-primary-300" />
+        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary-300/12 bg-primary-300/8">
+          <Icon.Layers size={15} className="text-primary-300" />
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -37,7 +37,7 @@ export function MaterialCard({ material }: MaterialCardProps) {
 
           {material.description && <p className="text-xs text-txt-3">{material.description}</p>}
 
-          <div className="flex items-center gap-3 text-[11px] text-txt-4">
+          <div className="flex items-center gap-3 text-xs text-txt-4">
             <span>{timeAgo(material.createdAt)}</span>
             {material.attachmentCount > 0 && (
               <span className="flex items-center gap-1">
@@ -54,7 +54,6 @@ export function MaterialCard({ material }: MaterialCardProps) {
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }
-

@@ -1,6 +1,6 @@
 // Fallback for the app-level ErrorBoundary: frames a runtime crash as "a new
 // version is available" (post-deploy stale chunks are the most common cause).
-// Deliberately router/auth-free — after a crash those contexts may be gone,
+// Deliberately router/auth-free - after a crash those contexts may be gone,
 // so navigation goes through window.location.
 import { useTranslation } from "react-i18next";
 import { Home, RefreshCw } from "@tapizlabs/ui";

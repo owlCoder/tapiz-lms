@@ -1,9 +1,8 @@
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  Accordion, ActionMenu, Ban, BaseModal, Button, CheckCircle, Download, Edit, FormError, Gear,
-  Input, PageHeader, Plus, Receipt, SidePanel, Textarea, Trash, useToast,
-} from "@tapizlabs/ui";
+  Accordion, ActionMenu, Ban, BaseModal, Button, CheckCircle, Download, Edit, FormError, Gear, Input, Plus, Receipt, SidePanel, Textarea, Trash, useToast } from "@tapizlabs/ui";
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass, useUniversities, useFacultiesByUniversity } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
 import { useInvoices, formatMinor, type CreateInvoiceLinePayload } from "../../features/billing";
@@ -14,7 +13,7 @@ import { AdminBillingStatusBadge } from "./AdminBillingStatusBadge";
 interface Institution { id: number; name: string; shortName: string; city?: string | null; contactEmail?: string | null }
 
 function formatDate(value?: string | null) {
-  if (!value) return "—";
+  if (!value) return "-";
   const d = new Date(value);
   return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString();
 }
@@ -57,7 +56,7 @@ export default function AdminBillingPage() {
   const [openSections, setOpenSections] = useState<string[]>(["buyer"]);
   const toggleSection = (id: string) =>
     setOpenSections((cur) => (cur.includes(id) ? cur.filter((s) => s !== id) : [...cur, id]));
-  // Modali za radnje koje traže unos (zamena za window.prompt — dizajn sistem).
+  // Modali za radnje koje traže unos (zamena za window.prompt - dizajn sistem).
   const [payModal, setPayModal] = useState<{ id: number; ref: string } | null>(null);
   const [voidModal, setVoidModal] = useState<{ id: number; reason: string } | null>(null);
 
@@ -66,7 +65,7 @@ export default function AdminBillingPage() {
   const faculties: Institution[] = allFaculties;
   const licenses = useLicenses();
 
-  // Postojeća licenca vezana za izabranu instituciju — koristi se samo za prikaz
+  // Postojeća licenca vezana za izabranu instituciju - koristi se samo za prikaz
   // popusta za ranu obnovu; nije obavezna (nova institucija još nema licencu).
   const boundLicense = useMemo(
     () => (licenses.data ?? []).find((l) => l.boundType === form.boundType && l.boundId === form.boundId) ?? null,
@@ -145,7 +144,7 @@ export default function AdminBillingPage() {
 
   const closePanel = () => setEditTarget(null);
 
-  // Poreska polja obavezna za izdavanje — validiramo u formi, ne tek pri issue.
+  // Poreska polja obavezna za izdavanje - validiramo u formi, ne tek pri issue.
   const missingTaxFields = !form.buyerLegalName.trim() || !form.buyerAddress.trim() || !form.buyerPib.trim();
   const validLines = form.lines.filter((l) => l.description.trim() && l.unitPriceMinor >= 0);
 
@@ -187,7 +186,7 @@ export default function AdminBillingPage() {
   const institutions = form.boundType === "faculty" ? faculties : universities;
   const savePending = invoices.createDraft.isPending || invoices.updateDraft.isPending;
 
-  // Živi pregled iznosa (PDV 20% na zbir osnovica — kao backend money helper).
+  // Živi pregled iznosa (PDV 20% na zbir osnovica - kao backend money helper).
   const previewSubtotal = form.lines.reduce((s, l) => s + l.quantity * l.unitPriceMinor, 0);
   const previewVat = Math.round((previewSubtotal * 2000) / 10000);
   const previewTotal = previewSubtotal + previewVat;
@@ -234,7 +233,7 @@ export default function AdminBillingPage() {
                 ) : rows.map((inv) => (
                   <tr key={inv.id} className="border-b border-border last:border-b-0">
                     <td className="px-3 py-3 text-xs text-txt-1">{inv.number ?? `#${inv.id}`}</td>
-                    <td className="px-3 py-3 text-xs text-txt-2">{inv.buyerLegalName ?? inv.buyerName ?? "—"}</td>
+                    <td className="px-3 py-3 text-xs text-txt-2">{inv.buyerLegalName ?? inv.buyerName ?? "-"}</td>
                     <td className="px-3 py-3"><AdminBillingStatusBadge status={inv.status} /></td>
                     <td className="px-3 py-3 text-xs text-txt-1 text-right">{formatMinor(inv.totalMinor, inv.currency)}</td>
                     <td className="px-3 py-3 text-xs text-txt-3">{formatDate(inv.issueDate)}</td>
@@ -286,7 +285,7 @@ export default function AdminBillingPage() {
         </section>
       </div>
 
-      {/* Nova / izmena nacrta — SidePanel forma */}
+      {/* Nova / izmena nacrta - SidePanel forma */}
       <SidePanel
         isOpen={editTarget !== null}
         onClose={closePanel}
@@ -345,7 +344,7 @@ export default function AdminBillingPage() {
                             onChange={(e) => setForm((f) => ({ ...f, universityId: Number(e.target.value) || null, boundId: null }))}
                             className={inputClass}
                           >
-                            <option value="">—</option>
+                            <option value="">-</option>
                             {universities.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
                           </select>
                         </Field>
@@ -358,7 +357,7 @@ export default function AdminBillingPage() {
                           className={inputClass}
                           disabled={form.boundType === "faculty" && !form.universityId}
                         >
-                          <option value="">—</option>
+                          <option value="">-</option>
                           {institutions.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
                         </select>
                       </Field>
@@ -457,7 +456,7 @@ export default function AdminBillingPage() {
         </div>
       </SidePanel>
 
-      {/* Označi plaćeno — unos reference uplate (zamena za window.prompt) */}
+      {/* Označi plaćeno - unos reference uplate (zamena za window.prompt) */}
       <BaseModal
         isOpen={payModal !== null}
         onClose={() => setPayModal(null)}
@@ -487,7 +486,7 @@ export default function AdminBillingPage() {
                 invoices.markPaid.mutate({ id: payModal.id, payload: { paymentRef: payModal.ref.trim() } }, {
                   onSuccess: (res) => {
                     setPayModal(null);
-                    // Uplata je uspela, ali licenca možda NIJE primenjena — ne prikazuj
+                    // Uplata je uspela, ali licenca možda NIJE primenjena - ne prikazuj
                     // lažno "uspešno". "skipped" = faktura bez veze; "failed" = aktivacija pala.
                     if (res.licenseResult === "skipped") {
                       showToast(t("billing.toasts.paidNoLicense"), false);
@@ -507,7 +506,7 @@ export default function AdminBillingPage() {
         </div>
       </BaseModal>
 
-      {/* Storniraj — razlog storniranja (zamena za window.prompt) */}
+      {/* Storniraj - razlog storniranja (zamena za window.prompt) */}
       <BaseModal
         isOpen={voidModal !== null}
         onClose={() => setVoidModal(null)}

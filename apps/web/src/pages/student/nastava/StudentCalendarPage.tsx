@@ -1,7 +1,7 @@
 // pages/student/StudentCalendarPage.tsx
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { EmptyState } from "@tapizlabs/ui";
 import { Calendar } from "@tapizlabs/ui";
@@ -29,17 +29,18 @@ export default function StudentCalendarPage() {
   return (
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
-          icon={<Calendar size={18} className="text-primary-300 mt-1" />}
+          icon={<Calendar size={18} />}
           title={t("student.title")}
           subtitle={t("student.subtitle")}
-          action={
+          aside={
             <SubjectSelector
               value={subjectId}
               onChange={setSubjectId}
               role="student"
-              className="w-full sm:w-90"
+              className="w-full"
             />
           }
+          action={sessions.length > 0 ? <ExportCalendarButton sessions={sessions} /> : undefined}
         />
 
         {!subjectId && <EmptyState message={t("student.selectSubject")} />}
@@ -51,22 +52,14 @@ export default function StudentCalendarPage() {
         )}
 
         {subjectId && !isLoading && attendances.length > 0 && (
-          <>
-            {sessions.length > 0 && (
-              <div className="flex justify-end">
-                <ExportCalendarButton sessions={sessions} />
-              </div>
-            )}
-            <SessionCalendar
-              sessions={sessions}
-              myAttendances={attendances}
-              showAttendance={true}
-            />
-          </>
+          <SessionCalendar
+            sessions={sessions}
+            myAttendances={attendances}
+            showAttendance={true}
+          />
         )}
       </div>
   );
 }
-
 
 

@@ -60,7 +60,7 @@
     "allPresent": "Svi studenti su prisutni",
     "panelTitle": "Prisustvo po terminu",
     "panelSubtitle": "Pregled i dodavanje prisustva po terminu i tipu",
-    "selectSession": "— Izaberite termin —",
+    "selectSession": "- Izaberite termin -",
     "viewList": "Lista",
     "viewGrid": "Mreža"
   },
@@ -95,7 +95,7 @@
     "viewBtn": "Pregled prisustva",
     "viewBtnShort": "Pregled",
     "viewBtnTitle": "Prikaži listu studenata i njihovo prisustvo na ovom terminu",
-    "deleteTitle": "Obriši termin i sva prisustva vezana za njega — akcija je nepovratna"
+    "deleteTitle": "Obriši termin i sva prisustva vezana za njega - akcija je nepovratna"
   },
   "absences": {
     "noSessions": "Ovaj predmet nema evidentiranih termina.",
@@ -178,7 +178,7 @@
     "page": {
       "title": "Kreiranje QR koda",
       "subtitle": "QR kod važi {{minutes}} minuta · Token se periodično menja",
-      "info": "Generišite QR kod za određeni termin — studenti ga skeniraju kamerom da evidentiraju prisustvo. Token se automatski menja radi bezbednosti.",
+      "info": "Generišite QR kod za određeni termin - studenti ga skeniraju kamerom da evidentiraju prisustvo. Token se automatski menja radi bezbednosti.",
       "subjectLabel": "Predmet",
       "typeLabel": "Tip termina",
       "numberLabel": "Broj termina",
@@ -197,11 +197,11 @@
     "page": {
       "title": "Skeniraj QR",
       "subtitle": "Skenirajte lične QR kodove studenata za evidenciju prisustva",
-      "info": "Izaberite predmet i termin, a zatim kamerom skenirajte \"Moj QR\" kod svakog studenta. Prisustvo se evidentira odmah — već evidentirani studenti se prijavljuju kao duplikati.",
+      "info": "Izaberite predmet i termin, a zatim kamerom skenirajte \"Moj QR\" kod svakog studenta. Prisustvo se evidentira odmah - već evidentirani studenti se prijavljuju kao duplikati.",
       "sessionLabel": "Termin",
       "startBtn": "Pokreni skeniranje",
       "stopBtn": "Zaustavi",
-      "noSessions": "Još nema termina za ovaj predmet — prvo ga kreirajte na strani QR Kod.",
+      "noSessions": "Još nema termina za ovaj predmet - prvo ga kreirajte na strani QR Kod.",
       "cameraIdle": "Kamera nije aktivna",
       "cameraError": "Nije moguće pristupiti kameri",
       "feedTitle": "Skenirano",

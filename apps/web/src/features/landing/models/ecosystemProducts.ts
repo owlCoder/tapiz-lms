@@ -9,13 +9,13 @@ export interface TapizProduct {
   key: EcosystemProductKey;
   url: string;
   logoVariant: LogoMarkVariant;
-  /** Brand accent hex, mirrors `EcosystemLogoMark`'s `GLYPHS[variant].accent` — used for the card hover glow. */
+  /** Brand accent hex, mirrors `EcosystemLogoMark`'s `GLYPHS[variant].accent` - used for the card hover glow. */
   accent: string;
 }
 
 /**
  * Mirrors tapiz-cloud-status/src/config/products.ts (canonical ecosystem product list).
- * "pulse" is deliberately excluded — internal-only monitoring, not a public product.
+ * "pulse" is deliberately excluded - internal-only monitoring, not a public product.
  */
 export const TAPIZ_PRODUCTS: TapizProduct[] = [
   { key: "lms", url: "https://tapiz.site", logoVariant: "lms", accent: "#5b74e8" },

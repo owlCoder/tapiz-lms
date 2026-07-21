@@ -40,7 +40,7 @@
     },
     "distribution": {
       "title": "Répartition des présences étudiantes",
-      "subtitle": "Nombre d'étudiants par taux de présence — norme ≤{{threshold}} absences",
+      "subtitle": "Nombre d'étudiants par taux de présence - norme ≤{{threshold}} absences",
       "dataset": "Étudiants",
       "tooltip": "{{count}} étudiants",
       "noData": "Aucune donnée de répartition disponible"
@@ -140,7 +140,7 @@
   "reportsPage": {
     "title": "Rapports périodiques",
     "subtitle": "Aperçu hebdomadaire et mensuel des présences et étudiants à risque pour toutes les matières",
-    "info": "Générez des rapports hebdomadaires ou mensuels pour toutes les matières — les matières avec des étudiants proches ou au-delà du seuil d'absence sont automatiquement mises en évidence."
+    "info": "Générez des rapports hebdomadaires ou mensuels pour toutes les matières - les matières avec des étudiants proches ou au-delà du seuil d'absence sont automatiquement mises en évidence."
   },
   "compare": {
     "subjectA": "Matière A",
@@ -161,9 +161,9 @@
     "less": "Moins",
     "equal": "égal",
     "vs": "VS",
-    "selectSubject": "— Sélectionner une matière —",
-    "selectSession": "— Sélectionner une séance —",
-    "sessionOption": "n°{{number}} — {{type}}"
+    "selectSubject": "- Sélectionner une matière -",
+    "selectSession": "- Sélectionner une séance -",
+    "sessionOption": "n°{{number}} - {{type}}"
   },
   "subjectAttendance": {
     "noData": "Étudiant non inscrit ou aucune donnée",
@@ -182,7 +182,7 @@
     "refresh": "Actualiser le rapport",
     "loading": "Chargement...",
     "hint": "Cliquez sur 'Générer le rapport' pour voir l'analyse",
-    "hintSub": "Hebdomadaire — 7 derniers jours · Mensuel — 30 derniers jours",
+    "hintSub": "Hebdomadaire - 7 derniers jours · Mensuel - 30 derniers jours",
     "weekly": "Hebdomadaire",
     "monthly": "Mensuel",
     "sessionType": "Type de séance :",
@@ -214,14 +214,14 @@
     "kpiExceeded": "Seuil dépassé",
     "kpiTotal": "Total inscrits",
     "atRiskTitle": "Étudiants au seuil ou au-delà",
-    "scopedNote": "— limité à \"{{type}}\"",
+    "scopedNote": "- limité à \"{{type}}\"",
     "colStudent": "Étudiant",
     "colAttendance": "Présence",
     "colStatus": "Statut",
     "exceeded": "Dépassé",
     "remaining": "{{count}} de plus autorisées",
     "allOkType": "Personne n'est au seuil pour \"{{type}}\".",
-    "allOkAll": "Tous les étudiants sont dans la norme — personne n'est au seuil.",
+    "allOkAll": "Tous les étudiants sont dans la norme - personne n'est au seuil.",
     "trendDataset": "Réponse (%)",
     "sessionCountAll": "{{total}} séances",
     "sessionCountFiltered": "{{filtered}} sur {{total}} séances",

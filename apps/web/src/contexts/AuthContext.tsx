@@ -69,7 +69,7 @@ function initAuthState(): AuthUser | null {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(() => initAuthState());
-  // isLoading is always false — init is synchronous via lazy useState above.
+  // isLoading is always false - init is synchronous via lazy useState above.
   // It exists so consumers (HomeRedirect, ProtectedRoute) can guard
   // against future async init without further changes.
   const isLoading = false;
@@ -100,7 +100,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (resolvedLogo) localStorage.setItem(FACULTY_LOGO_STORAGE_KEY, resolvedLogo);
     else localStorage.removeItem(FACULTY_LOGO_STORAGE_KEY);
     // A stale idle-lock timestamp from a previous session (one that ended without an explicit
-    // logout, e.g. token expiry or closing the tab) must not survive into a fresh login — otherwise
+    // logout, e.g. token expiry or closing the tab) must not survive into a fresh login - otherwise
     // useIdleLock's initializer reads that old timestamp and locks the app immediately post-login.
     localStorage.removeItem(IDLE_LOCK_STORAGE_KEY);
     setUser(authUser);
@@ -110,7 +110,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     localStorage.removeItem(FACULTY_LOGO_STORAGE_KEY);
-    // Stale idle-lock timestamps must not survive a logout — otherwise the next login's
+    // Stale idle-lock timestamps must not survive a logout - otherwise the next login's
     // useIdleLock initializer reads a leftover old timestamp and locks the app immediately.
     localStorage.removeItem(IDLE_LOCK_STORAGE_KEY);
     setUser(null);

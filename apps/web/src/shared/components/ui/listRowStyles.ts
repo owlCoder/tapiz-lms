@@ -5,17 +5,17 @@
  *
  * Split in two because some rows have inline-expanding content below the header
  * (e.g. an edit form via `DeferredPanel`) that must sit flush against the card's
- * border, outside the padded area — those rows apply `LIST_ROW_SHELL_CLASSNAME`
+ * border, outside the padded area - those rows apply `LIST_ROW_SHELL_CLASSNAME`
  * on the outer wrapper and `LIST_ROW_PADDING_CLASSNAME` only on the header block.
  * Rows with no nested expanding content can just use `LIST_ROW_CLASSNAME`.
  */
 export const LIST_ROW_SHELL_CLASSNAME =
-  "rounded-lg group border border-border bg-ink-200 transition-colors hover:border-primary-300/30 hover:bg-primary-300/8";
+  "group rounded-2xl border border-border/60 bg-ink-200/90 shadow-sm transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary-300/25 hover:bg-primary-300/5 hover:shadow-md";
 
 export const LIST_ROW_PADDING_CLASSNAME = "px-4 py-3.5";
 
 export const LIST_ROW_CLASSNAME = `${LIST_ROW_SHELL_CLASSNAME} ${LIST_ROW_PADDING_CLASSNAME}`;
 
-/** Nested/detail row inside a list row or side panel (attachments, bookings, registrations) — smaller, no hover. */
+/** Nested/detail row inside a list row or side panel (attachments, bookings, registrations) - smaller, no hover. */
 export const LIST_NESTED_ROW_CLASSNAME =
-  "rounded-lg flex items-center justify-between border border-border bg-ink-100 px-3 py-2";
+  "flex items-center justify-between rounded-xl border border-border/60 bg-ink-100/80 px-3 py-2";

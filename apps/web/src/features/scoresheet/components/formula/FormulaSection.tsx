@@ -36,13 +36,13 @@ export function FormulaSection({ numCols, formula, formulaError, onChange }: For
         </summary>
         <div className="mt-1.5 bg-ink-100 rounded-lg p-2.5 text-[10px] text-txt-2 space-y-1">
           <p>
-            <span className="font-mono bg-ink-100 px-1 rounded border border-border">col7 + col8 + col9</span> — {t("formula.exampleSum")}
+            <span className="font-mono bg-ink-100 px-1 rounded border border-border">col7 + col8 + col9</span> - {t("formula.exampleSum")}
           </p>
           <p>
-            <span className="font-mono bg-ink-100 px-1 rounded border border-border">SUM(col7, col8, col9)</span> — {t("formula.exampleSumFn")}
+            <span className="font-mono bg-ink-100 px-1 rounded border border-border">SUM(col7, col8, col9)</span> - {t("formula.exampleSumFn")}
           </p>
           <p>
-            <span className="font-mono bg-ink-100 px-1 rounded border border-border">IF(col7&gt;=91, 10, IF(col7&gt;=81, 9, ""))</span> — {t("formula.exampleGrades")}
+            <span className="font-mono bg-ink-100 px-1 rounded border border-border">IF(col7&gt;=91, 10, IF(col7&gt;=81, 9, ""))</span> - {t("formula.exampleGrades")}
           </p>
         </div>
       </details>

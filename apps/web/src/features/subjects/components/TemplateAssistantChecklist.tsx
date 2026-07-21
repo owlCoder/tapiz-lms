@@ -12,7 +12,7 @@ export function TemplateAssistantChecklist({ templateSubjectId, selectedAssistan
   const { t } = useTranslation("subjects");
   const { data: rawAssistants = [], isLoading } = useSubjectAssistants(templateSubjectId);
   // The owner is always included in this list but can't be "copied" as a co-assistant onto the
-  // new subject (they're already its owner) — SubjectTemplateService drops the owner's id from
+  // new subject (they're already its owner) - SubjectTemplateService drops the owner's id from
   // copyAssistantIds server-side, so excluding it here too avoids an offerable-but-silently-dropped checkbox.
   const assistants = rawAssistants.filter((a) => !a.isOwner);
 

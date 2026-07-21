@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PageHeader, Grid, ChevronDown, ChevronRight } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { Grid, ChevronDown, ChevronRight } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { InfoBanner, useDepartmentUsage } from "../../features/admin";
 import type { DepartmentUsageRowDto } from "../../features/admin";

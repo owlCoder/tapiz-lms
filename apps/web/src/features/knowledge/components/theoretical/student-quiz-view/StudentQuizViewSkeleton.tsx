@@ -4,7 +4,7 @@ export function StudentQuizViewSkeleton() {
   return (
     <div className="animate-pulse space-y-3">
       {[0, 1].map((index) => (
-        <div key={index} className="bg-ink-300 px-4 py-3">
+        <div key={index} className="rounded-xl border border-border/70 bg-ink-300/35 px-4 py-3.5">
           <div className="flex items-center justify-between gap-3">
             <div className="flex-1 space-y-1.5">
               <Skeleton className="h-4 w-40" />

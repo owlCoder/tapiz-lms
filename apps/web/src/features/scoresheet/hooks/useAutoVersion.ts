@@ -14,7 +14,7 @@ function buildAutoLabel(): string {
 
 export function useAutoVersion(sheetId: number | null) {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // Latest snapshot queued — we always save the most recent state
+  // Latest snapshot queued - we always save the most recent state
   const pendingSnapshotRef = useRef<SheetFull | null>(null);
 
   const scheduleVersion = useCallback(
@@ -33,7 +33,7 @@ export function useAutoVersion(sheetId: number | null) {
         try {
           await sheetVersionService.save(sheetId, buildAutoLabel(), snap);
         } catch {
-          // Silently ignore — auto-versioning is best-effort
+          // Silently ignore - auto-versioning is best-effort
         }
       }, DEBOUNCE_MS);
     },

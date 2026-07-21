@@ -31,12 +31,12 @@ export function computeTableDiff(older: SheetFull, newer: SheetFull): {
     if (!or) {
       const cells: TableDiffRow["cells"] = {};
       allColIds.forEach(id => { cells[id] = { old: null, new: nr!.computedCells[id] ?? null, changed: false }; });
-      return { key, studentName: nr!.studentName ?? "—", indexNumber: nr!.indexNumber ?? null, status: "added", cells };
+      return { key, studentName: nr!.studentName ?? "-", indexNumber: nr!.indexNumber ?? null, status: "added", cells };
     }
     if (!nr) {
       const cells: TableDiffRow["cells"] = {};
       allColIds.forEach(id => { cells[id] = { old: or.computedCells[id] ?? null, new: null, changed: false }; });
-      return { key, studentName: or.studentName ?? "—", indexNumber: or.indexNumber ?? null, status: "removed", cells };
+      return { key, studentName: or.studentName ?? "-", indexNumber: or.indexNumber ?? null, status: "removed", cells };
     }
     const cells: TableDiffRow["cells"] = {};
     let hasChange = false;
@@ -48,7 +48,7 @@ export function computeTableDiff(older: SheetFull, newer: SheetFull): {
       if (changed) hasChange = true;
       cells[id] = { old: ov, new: nv, changed };
     });
-    return { key, studentName: nr.studentName ?? "—", indexNumber: nr.indexNumber ?? null, status: hasChange ? "changed" : "unchanged", cells };
+    return { key, studentName: nr.studentName ?? "-", indexNumber: nr.indexNumber ?? null, status: hasChange ? "changed" : "unchanged", cells };
   });
 
   return { columns, rows };
@@ -82,12 +82,12 @@ export function computeUnifiedChanges(older: SheetFull, newer: SheetFull): Unifi
 
   for (const [key, row] of oldRows) {
     if (!newRows.has(key)) {
-      changes.push({ type: "row", kind: "removed", studentName: row.studentName ?? "—", indexNumber: row.indexNumber });
+      changes.push({ type: "row", kind: "removed", studentName: row.studentName ?? "-", indexNumber: row.indexNumber });
     }
   }
   for (const [key, row] of newRows) {
     if (!oldRows.has(key)) {
-      changes.push({ type: "row", kind: "added", studentName: row.studentName ?? "—", indexNumber: row.indexNumber });
+      changes.push({ type: "row", kind: "added", studentName: row.studentName ?? "-", indexNumber: row.indexNumber });
     }
   }
 
@@ -103,7 +103,7 @@ export function computeUnifiedChanges(older: SheetFull, newer: SheetFull): Unifi
       const colName = newCols.get(colId)?.name ?? oldCols.get(colId)?.name ?? `Kolona ${colId}`;
       changes.push({
         type: "cell",
-        studentName: newRow.studentName ?? "—",
+        studentName: newRow.studentName ?? "-",
         indexNumber: newRow.indexNumber ?? null,
         columnName: colName,
         oldValue: norm(oldVal),

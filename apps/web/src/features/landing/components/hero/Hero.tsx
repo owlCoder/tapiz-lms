@@ -27,7 +27,7 @@ export function Hero() {
     <section className="lp-hero">
       <HeroCosmos />
       <div className="lp-hero-split">
-        {/* panel 1 (3/5) — big headline top, description + CTA bottom */}
+        {/* panel 1 (3/5) - big headline top, description + CTA bottom */}
         <article className="lp-hero-panel lp-hero-panel-main">
           <div className="lp-hero-copy-top">
             <span className="lp-hero-eyebrow">{t("hero.badge")}</span>
@@ -44,7 +44,7 @@ export function Hero() {
           </div>
         </article>
 
-        {/* panels 2 & 3 (1/5 each) — icon chip → title → body → ghost CTA at bottom */}
+        {/* panels 2 & 3 (1/5 each) - icon chip → title → body → ghost CTA at bottom */}
         {SIDE_CARDS.map(({ icon: Icon, href }, index) => {
           const card = cards?.[index];
           if (!card) return null;

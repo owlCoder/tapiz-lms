@@ -29,7 +29,7 @@ const EMPTY_BUCKET: DocumentTreeBucket = { folders: [], documents: [] };
 // Throttles the actual network fan-out across all subject document-tree
 // queries to at most 4 in flight at once, regardless of how many subjects
 // the user has (each fetch still gets its own react-query cache entry/loading
-// state — only the underlying request is throttled).
+// state - only the underlying request is throttled).
 const treeFetchLimiter = createConcurrencyLimiter(4);
 
 /** Orchestrates the documents workspace: tabs, selection, subject-grouped trees and share dialog. */

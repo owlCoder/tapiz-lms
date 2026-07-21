@@ -1,4 +1,4 @@
-// Rounded avatar — soft accent chip (accent-soft bg + accent text + inset ring)
+// Rounded avatar - soft accent chip (accent-soft bg + accent text + inset ring)
 // for balanced contrast on both themes.
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -24,7 +24,7 @@ export const UserInitialsAvatar = ({
   }
   const useSignal = Math.abs(hash) % 3 === 0;
   // Prigušena akcentna pozadina (accent-soft / signal-soft) + akcentna slova i
-  // inset akcentni ring — usklađeno sa DESIGN.md icon-chip jezikom. Izbegava
+  // inset akcentni ring - usklađeno sa DESIGN.md icon-chip jezikom. Izbegava
   // puni jaki akcenat koji je presvetao na tamnoj temi.
   const background = useSignal ? "var(--tapiz-signal-soft)" : "var(--tapiz-accent-soft)";
   const textColor = useSignal ? "var(--color-signal-400)" : "var(--color-primary-300)";

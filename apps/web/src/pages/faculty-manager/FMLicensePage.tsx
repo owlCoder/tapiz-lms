@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { InfoBanner } from "../../features/admin";
 import { LicenseKeyPanel } from "../../features/license/components/LicenseKeyPanel";
 import { LicenseIcon } from "../../features/license/components/LicenseIcon";

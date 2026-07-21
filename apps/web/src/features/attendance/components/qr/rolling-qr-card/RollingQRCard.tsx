@@ -14,10 +14,10 @@ export const RollingQRCard = memo(function RollingQRCard({
   onInvalidated,
 }: RollingQRCardProps) {
   const { t } = useTranslation("attendance");
-  // Freeze the initial value — we never want prop changes (e.g. from React Query
+  // Freeze the initial value - we never want prop changes (e.g. from React Query
   // refetch) to reset the countdown. All updates flow through `rotate()` instead.
   const initialRef = useRef(initial);
-  // subjectId and sessionType kept in Props for callers — rotation now uses sessionId directly
+  // subjectId and sessionType kept in Props for callers - rotation now uses sessionId directly
   const [current, setCurrent] = useState(initialRef.current);
   const [rotating, setRotating] = useState(false);
   const [invalidating, setInvalidating] = useState(false);
@@ -45,7 +45,7 @@ export const RollingQRCard = memo(function RollingQRCard({
   const isExpiredRef = useRef(initialExpired);
   isExpiredRef.current = isExpired;
 
-  // Session expiry is fixed at creation time — frozen in refs, never updated.
+  // Session expiry is fixed at creation time - frozen in refs, never updated.
   // Neither token rotation nor React Query refetch may change these values.
   const expiryTimeRef = useRef<number>(new Date(initialRef.current.expiresAt).getTime());
   const totalSecondsRef = useRef<number>(initialRef.current.expiresInSeconds);
@@ -57,12 +57,12 @@ export const RollingQRCard = memo(function RollingQRCard({
     setRotating(true);
     setError(null);
     try {
-      // Use the dedicated rotate endpoint — it changes only the QR token,
+      // Use the dedicated rotate endpoint - it changes only the QR token,
       // never the session expiresAt, so the countdown is unaffected.
       const res = await sessionService.rotate(current.sessionId);
-      // After the async call, re-check expiry — session may have expired while waiting
+      // After the async call, re-check expiry - session may have expired while waiting
       if (isExpiredRef.current) return;
-      // Only update the QR image — session expiry stays frozen at creation time
+      // Only update the QR image - session expiry stays frozen at creation time
       setCurrent((prev) => ({ ...prev, qrDataUrl: res.data.qrDataUrl }));
       onRotated?.(res.data);
       nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
@@ -118,7 +118,7 @@ export const RollingQRCard = memo(function RollingQRCard({
       }
 
       if (expired) {
-        // Mark expired first — this stops rotate() from running even if rolling
+        // Mark expired first - this stops rotate() from running even if rolling
         // interval fires at the same tick
         isExpiredRef.current = true;
         setIsExpired(true);
@@ -178,7 +178,7 @@ export const RollingQRCard = memo(function RollingQRCard({
 
   // NOTE: We intentionally do NOT reset nextRotationTimeRef when initial prop changes.
   // React Query's refetchInterval will push new initial props but the countdown
-  // must keep running uninterrupted — only rotate() advances it.
+  // must keep running uninterrupted - only rotate() advances it.
 
   // -----------------------------------------------------------------------------
   return (

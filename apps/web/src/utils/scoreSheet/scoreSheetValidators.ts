@@ -8,5 +8,5 @@ export function validateFormula(formula: string, colIds: number[]): string | nul
   const dummy: Record<number, number> = {};
   colIds.forEach(id => { dummy[id] = 50; });
   try { evalFormula(formula, dummy); return null; }
-  catch { return "Formula je nevažeća — proveriti sintaksu."; }
+  catch { return "Formula je nevažeća - proveriti sintaksu."; }
 }

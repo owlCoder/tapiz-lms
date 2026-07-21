@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { Pagination } from "../../shared/components/shared/Pagination";
 import { History } from "@tapizlabs/ui";
 import { AuditLogTable, AuditActionFilter, auditService } from "../../features/audit";
@@ -43,7 +43,7 @@ export default function AdminAuditPage() {
         <PageHeader
           icon={<History size={18} />}
           title={t("pageTitle")}
-          subtitle={t("subtitle", { count: data?.total ?? "—" })}
+          subtitle={t("subtitle", { count: data?.total ?? "-" })}
         />
 
         <div className="flex items-center gap-3 flex-wrap">

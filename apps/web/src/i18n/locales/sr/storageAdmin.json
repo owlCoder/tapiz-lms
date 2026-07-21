@@ -148,7 +148,7 @@
       "classBOpsLimit": "Limit Class B op. (čitanja/mes)",
       "classBOpsLimitPlaceholder": "npr. 10000000",
       "softThreshold": "Prag blokade (%)",
-      "softThresholdHint": "Default 90% — nove operacije vraćaju 503 čim potrošnja dostigne ovaj procenat bilo kog limita."
+      "softThresholdHint": "Default 90% - nove operacije vraćaju 503 čim potrošnja dostigne ovaj procenat bilo kog limita."
     },
     "toastSaved": "Limiti provajdera sačuvani.",
     "toastSaveError": "Čuvanje limita provajdera nije uspelo."

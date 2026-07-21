@@ -13,7 +13,7 @@ export function AppInfoCard() {
     : { label: t("appInfo.svcOutage"), color: "text-bad", dot: "bg-bad" };
 
   return (
-    <div className="rounded-lg border border-border bg-ink-200">
+    <div className="overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm">
       <AppInfoHeader healthy={healthy} overallConfig={overallConfig} />
       <AppIdentityPanel version={APP_VERSION} />
     </div>

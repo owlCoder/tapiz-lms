@@ -18,7 +18,7 @@ export function formatBytes(bytes: number) {
 }
 
 export function formatDate(value: string | null) {
-  if (!value) return "—";
+  if (!value) return "-";
   return new Date(value).toLocaleString(dateLocale(), {
     day: "2-digit",
     month: "2-digit",

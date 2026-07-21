@@ -1,6 +1,7 @@
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useTranslation } from "react-i18next";
 import { History } from "@tapizlabs/ui";
-import { PageHeader } from "@tapizlabs/ui";
+
 
 export function ChangelogIntro() {
   const { t } = useTranslation("misc");

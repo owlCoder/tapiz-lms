@@ -28,7 +28,7 @@
   },
   "subject": {
     "alreadyExists": "A tárgy már létezik",
-    "alreadyExistsDesc": "{{name}} — folytathat ezzel, vagy létrehozhat újat.",
+    "alreadyExistsDesc": "{{name}} - folytathat ezzel, vagy létrehozhat újat.",
     "nameLabel": "Tárgy neve",
     "namePlaceholder": "pl. Adatbázis-rendszerek",
     "codeLabel": "Kód",
@@ -84,7 +84,7 @@
   },
   "adminGuide": {
     "badge": "Tapiz LMS · szuper admin",
-    "title": "Útmutató — Adminisztrátori panel",
+    "title": "Útmutató - Adminisztrátori panel",
     "intro": "Szuper adminisztrátorként teljes hozzáférése van a rendszer összes moduljához. Az alábbiakban a főbb szakaszok rövid áttekintése látható.",
     "note": "Megjegyzés",
     "noteText": "Egy egyetem vagy kar törlése hatással lehet az érintett intézményekhez kapcsolódó oktatók és hallgatók adataira. Törlés előtt mindig ellenőrizzen.",
@@ -114,7 +114,7 @@
   },
   "fmGuide": {
     "badge": "Tapiz LMS · kari menedzser",
-    "title": "Útmutató — Kari menedzser panel",
+    "title": "Útmutató - Kari menedzser panel",
     "intro": "Kari menedzserként Ön kezeli a karon dolgozó oktatókat és hallgatókat. Az alábbiakban a főbb funkciók áttekintése látható.",
     "note": "Megjegyzés",
     "noteText": "Az Ön által végrehajtott műveletek kizárólag a kari oktatókra és hallgatókra vonatkoznak. Intézményi szintű változtatásokhoz forduljon a szuper adminisztrátorhoz.",
@@ -130,7 +130,7 @@
       },
       "departments": {
         "title": "Tanszékek és székek",
-        "desc": "Szervezze meg a kar struktúráját — hozzon létre tanszékeket és székeket, amelyekhez oktatókat rendelhet."
+        "desc": "Szervezze meg a kar struktúráját - hozzon létre tanszékeket és székeket, amelyekhez oktatókat rendelhet."
       },
       "security": {
         "title": "Fiókbiztonság",

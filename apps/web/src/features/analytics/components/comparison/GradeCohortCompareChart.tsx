@@ -32,7 +32,7 @@ export function GradeCohortCompareChart({ columnA, columnB, nameA, nameB }: Grad
   }
 
   // Buckets may differ in width between the two columns (each is derived from its own
-  // maxPoints/observed range) — labels use column A's bucket boundaries for the x-axis,
+  // maxPoints/observed range) - labels use column A's bucket boundaries for the x-axis,
   // which is a reasonable approximation when comparing sections of the same exam/column.
   const labels = columnA.buckets.map((b) => `${Math.round(b.bucketStart)}–${Math.round(b.bucketEnd)}`);
 

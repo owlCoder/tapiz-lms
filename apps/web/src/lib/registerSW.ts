@@ -1,5 +1,5 @@
 /**
- * Registers the offline service worker (public/sw.js) — production builds only,
+ * Registers the offline service worker (public/sw.js) - production builds only,
  * so dev servers and HMR never fight a cached shell.
  */
 export function registerServiceWorker(): void {

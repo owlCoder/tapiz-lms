@@ -75,7 +75,7 @@
   },
   "lock": "Verrouiller",
   "unlock": "Déverrouiller",
-  "lockedBanner": "La feuille est verrouillée — les modifications ne sont pas autorisées.",
+  "lockedBanner": "La feuille est verrouillée - les modifications ne sont pas autorisées.",
   "filter": {
     "title": "Filtre de feuille",
     "subtitle": "Composez des conditions numériques et prévisualisez les lignes correspondantes",
@@ -101,7 +101,7 @@
     "matchCountZero": "Aucun étudiant ne correspond à la condition",
     "showInTable": "Afficher dans le tableau",
     "reset": "Réinitialiser",
-    "activeModeBanner": "Filtre actif — seules les lignes filtrées sont affichées (lecture seule)"
+    "activeModeBanner": "Filtre actif - seules les lignes filtrées sont affichées (lecture seule)"
   },
   "toasts": {
     "columnDeleted": "Colonne supprimée.",
@@ -139,10 +139,10 @@
     "transferredCount": "<bold>{{count}}</bold> valeurs de cellules transférées",
     "doneBtn": "Terminé",
     "sourceLabel": "Feuille source",
-    "selectSource": "— Sélectionner —",
+    "selectSource": "- Sélectionner -",
     "mappingLabel": "Correspondance des colonnes",
     "noNumericCols": "Aucune colonne numérique.",
-    "skipCol": "— Ignorer —",
+    "skipCol": "- Ignorer -",
     "btnLoading": "Transfert...",
     "btnLabel": "Transférer les points",
     "cancelBtn": "Annuler",
@@ -315,7 +315,7 @@
     "bulletAdd": "Les étudiants absents du tableau seront ajoutés comme nouvelles lignes.",
     "bulletUpdate": "Les lignes existantes verront les informations de l’étudiant mises à jour (prénom, nom, numéro d’index).",
     "bulletKeep": "Les points déjà saisis ne changent pas et aucune ligne n’est supprimée.",
-    "note": "Cette action est sûre — elle peut être lancée plusieurs fois sans doublons.",
+    "note": "Cette action est sûre - elle peut être lancée plusieurs fois sans doublons.",
     "confirm": "Confirmer l’import",
     "cancel": "Annuler"
   },
@@ -327,7 +327,7 @@
     "sheetLabel": "Tableau",
     "sheetPlaceholder": "Choisissez un tableau",
     "noSheets": "Cette matière n'a pas d'autres tableaux.",
-    "dedupeHint": "Les colonnes dont le nom existe déjà dans le tableau actuel sont ignorées, donc pas de doublons. Les points ne sont pas copiés — uniquement la structure.",
+    "dedupeHint": "Les colonnes dont le nom existe déjà dans le tableau actuel sont ignorées, donc pas de doublons. Les points ne sont pas copiés - uniquement la structure.",
     "confirm": "Copier",
     "cancel": "Annuler"
   }

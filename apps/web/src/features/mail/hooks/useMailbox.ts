@@ -55,7 +55,7 @@ export function useTestMailConnection() {
 }
 
 /** Folders change rarely (only when a mailbox adds/removes a folder), so this is
- *  cached for a long time and never refetched on mount/focus — `useSyncMailFolder`
+ *  cached for a long time and never refetched on mount/focus - `useSyncMailFolder`
  *  is the one place that explicitly invalidates it after a sync. */
 export function useMailFolders(accountId: number | null) {
   return useQuery({
@@ -68,7 +68,7 @@ export function useMailFolders(accountId: number | null) {
   });
 }
 
-/** Reads from the mailbox service's DB cache (not live IMAP), so it's already fast —
+/** Reads from the mailbox service's DB cache (not live IMAP), so it's already fast -
  *  but still cached client-side to avoid a network round trip on every mount/tab-focus/
  *  page-change-back. Only an explicit Sync (`useSyncMailFolder`) invalidates this. */
 export function useMailMessages(
@@ -133,7 +133,7 @@ export function useDeleteMailMessage() {
   });
 }
 
-/** Deletes multiple messages in parallel — the mailbox service has no bulk endpoint,
+/** Deletes multiple messages in parallel - the mailbox service has no bulk endpoint,
  *  a handful of per-message IMAP calls is simpler than adding one. */
 export function useDeleteMailMessages() {
   const qc = useQueryClient();

@@ -1,6 +1,7 @@
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Ban, Button, ConfirmDialog, Copy, Eye, EyeOff, Key, PageHeader, Plus, SidePanel, X } from "@tapizlabs/ui";
+import { Ban, Button, ConfirmDialog, Copy, Eye, EyeOff, Key, Plus, SidePanel, X } from "@tapizlabs/ui";
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
 import { StatusBadge } from "../../shared/components/ui/feedback/StatusBadge";
@@ -11,7 +12,7 @@ import { env } from "../../lib/env";
 
 const ALL_SCOPES: ApiKeyScope[] = ["grades:read", "students:read", "attendance:read"];
 
-// Which /integrations/v1/* endpoint each scope unlocks, and the query params it needs — shown
+// Which /integrations/v1/* endpoint each scope unlocks, and the query params it needs - shown
 // to the admin right after creating a key so they know how to hand it to the external system.
 const SCOPE_ENDPOINTS: Record<ApiKeyScope, { method: string; path: string; params: string } | null> = {
   "grades:read": { method: "GET", path: "/integrations/v1/grades", params: "?subjectId=<id>&studentId=<id>" },
@@ -20,7 +21,7 @@ const SCOPE_ENDPOINTS: Record<ApiKeyScope, { method: string; path: string; param
 };
 
 function formatDate(value?: string | null) {
-  if (!value) return "—";
+  if (!value) return "-";
   const d = new Date(value);
   return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString();
 }

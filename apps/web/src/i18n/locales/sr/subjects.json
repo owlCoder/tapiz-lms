@@ -2,7 +2,7 @@
   "page": {
     "title": "Predmeti",
     "subtitle": "{{count}} aktivnih predmeta",
-    "info": "Upravljajte predmetima — dodajte nove, arhivirajte ili aktivirajte postojeće.",
+    "info": "Upravljajte predmetima - dodajte nove, arhivirajte ili aktivirajte postojeće.",
     "newSubject": "Novi predmet"
   },
   "toasts": {
@@ -60,10 +60,10 @@
     "majorReadonly": "nije moguće menjati",
     "cancel": "Odustani",
     "templateLabel": "Kopiraj iz postojećeg predmeta (opciono)",
-    "templatePlaceholder": "Bez šablona — kreni prazno",
+    "templatePlaceholder": "Bez šablona - kreni prazno",
     "templateHint": "Automatski popunjava polja ispod i omogućava kopiranje kolona tabele i koasistenata sa izabranog predmeta.",
     "templateAssistantsLabel": "Koasistenti koji se dodaju na novi predmet",
-    "templateCloneIncomplete": "Predmet je kreiran, ali je kopirano samo {{count}} kolona tabele iz šablona — proverite novu tabelu.",
+    "templateCloneIncomplete": "Predmet je kreiran, ali je kopirano samo {{count}} kolona tabele iz šablona - proverite novu tabelu.",
     "copyMaterialsLabel": "Kopiraj i materijale (bez priloženih fajlova)"
   },
   "students": {
@@ -114,7 +114,7 @@
       "majorPlaceholder": "PR",
       "indexPlaceholder": "123",
       "yearPlaceholder": "2023",
-      "groupPlaceholder": "—"
+      "groupPlaceholder": "-"
     },
     "add": {
       "title": "Dodavanje studenta",
@@ -138,7 +138,7 @@
       "emailPlaceholder": "prezime.pr55.2020@uns.ac.rs",
       "revertEmail": "Vrati na automatski",
       "emailManual": "E-mail je ručno izmenjen",
-      "emailAuto": "E-mail je automatski generisan — možete ga izmeniti",
+      "emailAuto": "E-mail je automatski generisan - možete ga izmeniti",
       "emailHint": "Popunite prezime, smer i broj indeksa za automatski e-mail",
       "confirm": "Potvrdi",
       "creating": "Kreiranje...",
@@ -380,7 +380,7 @@
   "card": {
     "inactive": "neaktivan",
     "absenceTooltip": "Maksimalan dozvoljen broj izostanaka",
-    "selfEnrollOn": "Samostalni upis je omogućen — kliknite da onemogućite",
+    "selfEnrollOn": "Samostalni upis je omogućen - kliknite da onemogućite",
     "selfEnrollOff": "Kliknite da dozvolite studentima samostalni upis",
     "enroll": "Upis",
     "editTooltip": "Izmeni podatke predmeta",
@@ -405,7 +405,7 @@
   "storageUsage": {
     "usedUnlimited": "{{used}} iskorišćeno",
     "usedOfLimit": "{{used}} / {{limit}} · {{pct}}%",
-    "retentionNotice": "Fajlovi se čuvaju najduže 12 meseci (ciklus akademske godine) i nakon toga se trajno brišu. Brisanje fajla je odmah trajno — ne postoji korpa za otpad niti mogućnost povraćaja."
+    "retentionNotice": "Fajlovi se čuvaju najduže 12 meseci (ciklus akademske godine) i nakon toga se trajno brišu. Brisanje fajla je odmah trajno - ne postoji korpa za otpad niti mogućnost povraćaja."
   },
   "materialsPage": {
     "title": "Materijali",
@@ -525,7 +525,7 @@
   "trendPage": {
     "title": "Pregled detalja o studentu",
     "subtitle": "Prisustvo po terminima, sedmicama i napredak po predmetima",
-    "info": "Detaljan pregled prisustva i napretka po studentu — sedmična aktivnost, poeni po predmetima i istorija pohađanja tokom semestra. Odaberite studenta na levoj strani.",
+    "info": "Detaljan pregled prisustva i napretka po studentu - sedmična aktivnost, poeni po predmetima i istorija pohađanja tokom semestra. Odaberite studenta na levoj strani.",
     "panelTitle": "Studenti",
     "panelSubtitle": "Odaberite studenta za prikaz aktivnosti",
     "filterHint": "Filtrirajte po smeru, godini upisa, predmetu ili pretražite",
@@ -725,7 +725,7 @@
     },
     "grading": {
       "openGrading": "Oceni tim",
-      "info": "Unesi broj poena i klikni van polja — odmah se čuva u koloni u tabeli poena, bez posebnog dugmeta za čuvanje.",
+      "info": "Unesi broj poena i klikni van polja - odmah se čuva u koloni u tabeli poena, bez posebnog dugmeta za čuvanje.",
       "prepareRows": "Pripremi redove u tabeli poena",
       "prepareRowsHint": "Neki članovi još nemaju red u tabeli \"{{sheet}}\".",
       "prepareRowsError": "Greška pri pripremi redova u tabeli poena.",

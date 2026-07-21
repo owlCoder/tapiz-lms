@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { PageHeader, InfoBanner } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { InfoBanner } from "@tapizlabs/ui";
 import { CheckSquare } from "@tapizlabs/ui";
 import { useTodos, useTodoMutations, TodoList, TodoAddForm } from "../../features/todos";
 import { useToast } from "../../shared/hooks/useToast";

@@ -105,7 +105,7 @@ export function computeStats(
 
 export interface ExamEligibilityStats {
   minAttendancePct: number;
-  /** Max total absences allowed while still meeting minAttendancePct (floor — a session missed beyond this drops below the threshold). */
+  /** Max total absences allowed while still meeting minAttendancePct (floor - a session missed beyond this drops below the threshold). */
   maxAbsencesAllowed: number;
   /** How many more sessions the student can still miss and remain eligible (0 if already ineligible). */
   remainingAbsences: number;

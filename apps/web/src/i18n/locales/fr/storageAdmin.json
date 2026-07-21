@@ -148,7 +148,7 @@
       "classBOpsLimit": "Limite Classe B (lectures/mois)",
       "classBOpsLimitPlaceholder": "ex. 10000000",
       "softThreshold": "Seuil de blocage (%)",
-      "softThresholdHint": "90% par défaut — les nouvelles opérations renvoient 503 dès que l'utilisation atteint cette part de l'une des limites."
+      "softThresholdHint": "90% par défaut - les nouvelles opérations renvoient 503 dès que l'utilisation atteint cette part de l'une des limites."
     },
     "toastSaved": "Limites du fournisseur enregistrées.",
     "toastSaveError": "Échec de l'enregistrement des limites du fournisseur."

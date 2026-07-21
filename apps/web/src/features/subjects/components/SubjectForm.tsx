@@ -12,7 +12,7 @@ import { TemplateAssistantChecklist } from "./TemplateAssistantChecklist";
 
 const YEAR_OPTIONS = getAcademicYearOptions(2, 2);
 
-// Study program codes — kept as local constants since subjects use the smer string directly
+// Study program codes - kept as local constants since subjects use the smer string directly
 const DEFAULT_SMERS = ["PR", "RN", "SI", "IT", "AR", "MR"];
 const SMER_OPTIONS = DEFAULT_SMERS.map((s) => ({ value: s, label: s }));
 
@@ -102,7 +102,7 @@ export function SubjectForm({
             ) : null}
           </>
         ) : null}
-        {/* Naziv — pun red */}
+        {/* Naziv - pun red */}
         <div>
           <label className="label">{t("form.nameLabel")}</label>
           <input className="input-field w-full" placeholder={t("form.namePlaceholder")} value={name} onChange={(e) => onNameChange(e.target.value)} />
@@ -154,7 +154,7 @@ export function SubjectForm({
             )}
           </div>
         </div>
-        {/* Min. % prisustva — pun red, izdvojeno jer nosi duz podnaslov koji lomi 2-kolonski grid */}
+        {/* Min. % prisustva - pun red, izdvojeno jer nosi duz podnaslov koji lomi 2-kolonski grid */}
         <div>
           <label className="label">{t("form.minAttendancePctLabel")}</label>
           <input className="input-field w-full" type="number" min={0} max={100} step={1} placeholder={t("form.minAttendancePctPlaceholder")}

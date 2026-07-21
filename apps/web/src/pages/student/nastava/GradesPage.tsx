@@ -1,7 +1,7 @@
 // Student page listing score sheets grouped by subject with per-column scores.
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { EmptyState } from "@tapizlabs/ui";
 import { Skeleton } from "@tapizlabs/ui";
 import { Table } from "@tapizlabs/ui";

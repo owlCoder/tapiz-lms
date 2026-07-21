@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { PageHeader } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { InfoBanner } from "@tapizlabs/ui";
 import { AssistantOfficeHoursPanel } from "../../../features/officeHours";
 import * as Icon from "@tapizlabs/ui";

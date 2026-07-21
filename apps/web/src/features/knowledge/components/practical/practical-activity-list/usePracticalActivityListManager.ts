@@ -16,7 +16,7 @@ export function usePracticalActivityListManager({ subjectId, initialActivityId }
   const queryClient = useQueryClient();
 
   // Deep-link target is applied once, from the lazy initializer, since it's only meaningful on
-  // first mount (arriving from the grading queue) — not synced via an effect.
+  // first mount (arriving from the grading queue) - not synced via an effect.
   const [selectedId, setSelectedId] = useState<number | null>(() => initialActivityId ?? null);
   // Set alongside selectedId when a row's "Grade" quick-action is clicked, so the detail view
   // skips straight to the submissions panel instead of requiring a second "Open" click.

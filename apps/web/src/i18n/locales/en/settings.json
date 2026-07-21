@@ -114,7 +114,7 @@
     "accessKeyId": "Access key ID",
     "secretAccessKey": "Secret access key",
     "migrateExisting": "Move existing files to this bucket",
-    "migrateExistingDesc": "Existing files stay accessible either way — this copies them to your new bucket in the background.",
+    "migrateExistingDesc": "Existing files stay accessible either way - this copies them to your new bucket in the background.",
     "connect": "Connect",
     "cancel": "Cancel",
     "disableConfirm": "New uploads will go back to Tapiz's shared storage. Existing files already in your bucket stay there. Continue?",

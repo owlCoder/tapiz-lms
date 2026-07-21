@@ -1,5 +1,6 @@
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 // Assistant page for periodic attendance reports across all subjects.
-import { PageHeader } from "@tapizlabs/ui";
+
 import { ReportsTab } from "../../../features/analytics";
 import { FileText } from "@tapizlabs/ui";
 import { PlanGate } from "../../../features/plan/PlanGate";

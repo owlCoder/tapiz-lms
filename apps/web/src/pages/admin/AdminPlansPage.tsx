@@ -1,6 +1,7 @@
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Badge, Button, SidePanel, PageHeader, FormError, Edit, Grid, Check, X } from "@tapizlabs/ui";
+import { Badge, Button, SidePanel, FormError, Edit, Grid, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";

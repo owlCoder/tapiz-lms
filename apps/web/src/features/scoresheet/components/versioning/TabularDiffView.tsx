@@ -120,7 +120,7 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
                                         const tdStyle = { borderBottom: "1px solid var(--color-border)" };
 
                                         if (!cell) {
-                                            return <td key={col.id} className="px-3 py-2 text-center" style={{ ...tdStyle, color: "var(--color-txt-4)" }}>—</td>;
+                                            return <td key={col.id} className="px-3 py-2 text-center" style={{ ...tdStyle, color: "var(--color-txt-4)" }}>-</td>;
                                         }
 
                                         if (isAdded) {
@@ -130,7 +130,7 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
                                                         <span className="inline-block px-1.5 py-0.5 text-[11px]" style={{ background: "rgba(77,214,163,0.15)", color: "var(--color-good)" }}>
                                                             {cell.new}
                                                         </span>
-                                                    ) : <span className="text-[10px]" style={{ color: "var(--color-txt-4)" }}>—</span>}
+                                                    ) : <span className="text-[10px]" style={{ color: "var(--color-txt-4)" }}>-</span>}
                                                 </td>
                                             );
                                         }
@@ -142,7 +142,7 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
                                                         <span className="inline-block px-1.5 py-0.5 text-[11px] line-through" style={{ background: "rgba(255,122,77,0.12)", color: "var(--color-warn)" }}>
                                                             {cell.old}
                                                         </span>
-                                                    ) : <span className="text-[10px]" style={{ color: "var(--color-txt-4)" }}>—</span>}
+                                                    ) : <span className="text-[10px]" style={{ color: "var(--color-txt-4)" }}>-</span>}
                                                 </td>
                                             );
                                         }
@@ -152,10 +152,10 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
                                                 <td key={col.id} className="px-3 py-2 text-center" style={tdStyle}>
                                                     <div className="flex flex-col items-center gap-0.5">
                                                         <span className="inline-block px-1.5 py-0.5 text-[11px] line-through whitespace-nowrap" style={{ background: "rgba(255,122,77,0.12)", color: "var(--color-warn)" }}>
-                                                            {cell.old ?? "—"}
+                                                            {cell.old ?? "-"}
                                                         </span>
                                                         <span className="inline-block px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap" style={{ background: "rgba(77,214,163,0.15)", color: "var(--color-good)" }}>
-                                                            {cell.new ?? "—"}
+                                                            {cell.new ?? "-"}
                                                         </span>
                                                     </div>
                                                 </td>
@@ -164,7 +164,7 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
 
                                         return (
                                             <td key={col.id} className="px-3 py-2 text-center text-[11px]" style={{ ...tdStyle, ...rowStyle, color: "var(--color-txt-3)" }}>
-                                                {cell.new ?? <span style={{ color: "var(--color-txt-4)" }}>—</span>}
+                                                {cell.new ?? <span style={{ color: "var(--color-txt-4)" }}>-</span>}
                                             </td>
                                         );
                                     })}

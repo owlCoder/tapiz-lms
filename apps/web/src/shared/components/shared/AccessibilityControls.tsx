@@ -1,4 +1,4 @@
-// Shared accessibility controls (font scale, reduce motion, underline links) — used by
+// Shared accessibility controls (font scale, reduce motion, underline links) - used by
 // both the in-app Settings panel and the landing-page navbar popover.
 import { useTranslation } from "react-i18next";
 import { Check, Switch } from "@tapizlabs/ui";

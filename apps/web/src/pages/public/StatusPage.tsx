@@ -1,6 +1,7 @@
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Activity, ExternalLink, PageHeader } from "@tapizlabs/ui";
+import { Activity, ExternalLink } from "@tapizlabs/ui";
 import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
 import { useNamespace } from "../../i18n/useNamespace";
 import { useLanguage } from "../../shared/hooks/useLanguage";
