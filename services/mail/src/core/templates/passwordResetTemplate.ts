@@ -13,10 +13,10 @@ import {
   emailWarning,
 } from "../emailLayout";
 
-export function passwordResetTemplate(link: string, appName = "Tapiz"): string {
+export function passwordResetTemplate(link: string, appName = "Tapiz", logoUrl?: string | null): string {
   return (
     emailDocumentOpen(`Resetovanje lozinke · ${appName}`) +
-    emailHeader(`<span style="color:${LIGHT.primary};">${appName}</span> · Resetovanje lozinke`, "Zahtev za promenu lozinke") +
+    emailHeader(`<span style="color:${LIGHT.primary};">${appName}</span> · Resetovanje lozinke`, "Zahtev za promenu lozinke", undefined, undefined, undefined, logoUrl) +
     emailContentOpen() +
     emailGreeting("Poštovani korisniče,") +
     emailInstruction("Primili smo zahtev za resetovanje lozinke na Vašem nalogu. Kliknite na dugme ispod da biste kreirali novu lozinku.") +

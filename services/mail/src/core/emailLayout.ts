@@ -27,9 +27,13 @@ export function emailDocumentClose(): string {
 </html>`;
 }
 
-export function emailHeader(titleHtml: string, badgeLabel: string, accent: string = LIGHT.primary, accentSoft: string = LIGHT.primarySoft, accentSoftBorder: string = LIGHT.primarySoftBorder): string {
+export function emailHeader(titleHtml: string, badgeLabel: string, accent: string = LIGHT.primary, accentSoft: string = LIGHT.primarySoft, accentSoftBorder: string = LIGHT.primarySoftBorder, logoUrl?: string | null): string {
+  const logo = logoUrl
+    ? /* html */ `<img src="${logoUrl}" alt="" width="40" height="40" style="display:block;margin:0 auto 12px;border-radius:8px;object-fit:contain;" />`
+    : "";
   return /* html */ `
     <div style="padding:28px;text-align:center;background:${LIGHT.bgSurfaceMuted};border-bottom:1px solid ${LIGHT.border};">
+      ${logo}
       <h2 style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.03em;color:${LIGHT.textPrimary};">${titleHtml}</h2>
       <div style="display:inline-block;background:${accentSoft};border:1px solid ${accentSoftBorder};border-radius:999px;padding:4px 14px;font-size:11px;font-weight:600;color:${accent};margin-top:12px;">${badgeLabel}</div>
     </div>`;

@@ -13,7 +13,7 @@ sendResetPasswordRouter.post("/", async (c) => {
   if (!parsed.ok) return parsed.response;
   const body = parsed.body;
 
-  const { to, link, appName } = body;
+  const { to, link, appName, logoUrl } = body;
 
   if (!to || !link) {
     return c.json(
@@ -35,7 +35,7 @@ sendResetPasswordRouter.post("/", async (c) => {
     appName: name,
     to,
     subject: `${name} — Resetovanje lozinke`,
-    html: passwordResetTemplate(link, name),
+    html: passwordResetTemplate(link, name, logoUrl),
     text: [
       "Poštovani korisniče,",
       "",

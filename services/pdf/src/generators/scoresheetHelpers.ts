@@ -165,6 +165,25 @@ export function drawStatsSummary(
   return y + panelH + 4;
 }
 
+/** Signature line for the print-friendly (physical archive) export — placed below the table on the last page. */
+export function drawSignatureBlock(doc: jsPDF, pageW: number): void {
+  const pageH = doc.internal.pageSize.getHeight();
+  const lineY = pageH - 24;
+  const lineW = 60;
+  const marginRight = 10;
+  const x2 = pageW - marginRight;
+  const x1 = x2 - lineW;
+
+  doc.setDrawColor(...C.gray400);
+  doc.setLineWidth(0.3);
+  doc.line(x1, lineY, x2, lineY);
+
+  doc.setFontSize(7);
+  doc.setFont(FONT, "normal");
+  doc.setTextColor(...C.gray600);
+  doc.text("Potpis", x1, lineY + 4);
+}
+
 export function drawStatisticsPages(
   doc: jsPDF,
   pageW: number,

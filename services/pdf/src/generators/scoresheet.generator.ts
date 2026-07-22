@@ -10,7 +10,7 @@ import type { ScoresheetBody } from "../schemas/scoresheet.schema";
 import type { ColStats } from "../services/scoresheet.service";
 type Col = ScoresheetBody["columns"][number];
 type Row = ScoresheetBody["rows"][number];
-import { componentColor, drawStatisticsPages, drawStatsSummary, formatCellValue } from "./scoresheetHelpers";
+import { componentColor, drawSignatureBlock, drawStatisticsPages, drawStatsSummary, formatCellValue } from "./scoresheetHelpers";
 
 export function generateScoresheetPdf(
   body: ScoresheetBody,
@@ -20,6 +20,7 @@ export function generateScoresheetPdf(
   const { name, academicYear, rows } = body;
   // Header title is user-chosen; defaults to the sheet name when not provided.
   const title = body.title?.trim() || name;
+  const printFriendly = body.printFriendly === true;
   const statsCols = visibleCols.slice(0, 9);
 
   const doc   = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
@@ -32,10 +33,11 @@ export function generateScoresheetPdf(
     `Akademska ${academicYear ?? ""}`,
   );
 
-  // ── Summary statistics bar (page 1) ────────────────────────────────
-  const tableStartY = drawStatsSummary(
-    doc, pageW, 26, rows.length, statsCols, statistics,
-  );
+  // ── Summary statistics bar (page 1) — skipped in print-friendly mode, which
+  // is meant for physical archive/signature, not on-screen analysis.
+  const tableStartY = printFriendly
+    ? 28
+    : drawStatsSummary(doc, pageW, 26, rows.length, statsCols, statistics);
 
   // ── Main data table ────────────────────────────────────────────────
   // Min/Max/Prosek are already shown in the STATISTIKA bar above, so the table
@@ -72,7 +74,9 @@ export function generateScoresheetPdf(
     alternateRowStyles: tableAltRowStyles,
     columnStyles: colStyles,
     didParseCell: (data) => {
-      if (data.section !== "body") return;
+      // Print-friendly mode stays plain black-and-white — no pass/fail or
+      // formula color coding, so it photocopies/scans cleanly for signing.
+      if (printFriendly || data.section !== "body") return;
       const colIdx = data.column.index;
       if (colIdx > 2) {
         const col = visibleCols[colIdx - 3];
@@ -103,14 +107,19 @@ export function generateScoresheetPdf(
     didDrawCell: (data) => {
       // Colored top accent on each component column's header cell, tying the
       // table back to the legend above. Columns 0-2 are #/Student/Indeks.
-      if (data.section !== "head" || data.column.index <= 2) return;
+      if (printFriendly || data.section !== "head" || data.column.index <= 2) return;
       const { x, y, width } = data.cell;
       fillRect(doc, x, y, width, 0.9, componentColor(data.column.index - 3));
     },
     margin: { left: marginLeft, right: marginRight },
     pageBreak: "auto",
   });
-  drawStatisticsPages(doc, pageW, title, statsCols, statistics);
+
+  if (printFriendly) {
+    drawSignatureBlock(doc, pageW);
+  } else {
+    drawStatisticsPages(doc, pageW, title, statsCols, statistics);
+  }
 
   drawFooter(doc, "Tapiz Sheets");
   return Buffer.from(doc.output("arraybuffer")) as unknown as Uint8Array;
