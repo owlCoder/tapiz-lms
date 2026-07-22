@@ -80,7 +80,7 @@ export function Footer() {
             <div className="lp-footer-strip-col lp-footer-strip-col-mid">
               <span className="lp-footer-strip-label">{t("footer.stripContactLabel")}</span>
               <p>{t("footer.stripContactBody")}</p>
-              <a href="mailto:hello@tapiz.app" className="lp-footer-strip-link">
+              <a href="mailto:admin@example.com" className="lp-footer-strip-link">
                 <Mail size={15} />
                 <span>{t("footer.stripContactCta")}</span>
               </a>
