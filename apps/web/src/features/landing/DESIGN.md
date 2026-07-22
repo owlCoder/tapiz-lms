@@ -3,112 +3,240 @@
 Visual language for the public ecosystem landing page. Lives in
 [`styles/effects.css`](./styles/effects.css), scoped under `.lp-page`.
 
-> **This page deliberately does not follow the rest of Tapiz's dark-first, cyan/lime
-> brand system** (see root `CLAUDE.md` / `DESIGN-GUIDELINES.md`). Per explicit user
-> request it mirrors the **gitlab.com homepage design** (adapted from GitLab's
-> MIT-licensed site source; all content, product names and logos are Tapiz). This is
-> a one-off choice for this page only, not a new ecosystem-wide token set. Light is
-> the default for `.lp-page`; dark stays available via the existing app-wide toggle
-> (`html.dark`). Every local token still has both variants — never hardcode colors
-> inline.
+> **Ground-up redesign (2026-07-22): "Editorial Warmth."** The previous
+> system ("Ink Console") was a dark-mode-by-default, Linear/Vercel-style
+> SaaS template running on the app's own Ink & Ember design-system tokens.
+> The product owner rejected it as generic and asked for zero resemblance
+> to that template, with full creative freedom on a brand-new palette used
+> ONLY on this page. This is that redesign: an editorial/warm-academic-trust
+> register (Arc Browser / Ghost / Anthropic.com / Notion / Khan Academy) —
+> cream canvas, black ink text, one disciplined rust/terracotta accent.
+> **Light mode ONLY** — there is no dark variant anymore, and the page still
+> ignores `data-skin` (same exemption marketing pages already had). Every
+> `--lp-*` token below is a hardcoded hex from the locked palette, not a
+> design-system alias — this page's colors never resolve through
+> `--color-*` DS tokens (contrast the old system, which explicitly aliased
+> onto Ink & Ember).
 
-## 1. Tokens (foundation, local to `.lp-page`)
+## 1. Palette (locked, hardcoded hex — never DS tokens)
 
-| Purpose | Tokens |
-|---|---|
-| Ink scale (dark fills) | `--lp-ink` (`#171321`), `--lp-ink-2` (`#1f1c2e`, dark cards), `--lp-ink-3` (`#312e3f`, dark-card hover) |
-| Accents | `--lp-orange` (`#fc6d26`, icon/number accent), `--lp-orange-deep` (`#e24329`), `--lp-purple` (`#7759c2`, link hover), `--lp-purple-soft` (`#a989f5`) |
-| Pastel tints | `--lp-tint-1` (`#f6f3fe`), `--lp-tint-2` (`#eee7fd`), `--lp-pink` (`#ffd4d8`) — CTA band + stack-card visuals |
-| Surfaces | `--lp-bg` (white / `--color-ink-000` in dark), `--lp-surface`, `--lp-surface-hi` (`#f2f1f5`), `--lp-hero-base` (`#f3f1f6` light / `--lp-ink-2` dark — hero cosmos base; the interactive starfield/planets are painted on `<canvas>` in `HeroCosmos.tsx` and themed via the `--lp-cosmos-*` tokens) |
-| Text | `--lp-text` (= ink), `--lp-muted` (`#74717a`), `--lp-muted-2`; on dark fills: `--lp-on-dark`, `--lp-on-dark-muted` (`#d1d0d3`) |
-| Borders | `--lp-border` (`#e8e7eb`), `--lp-border-hi` (`#d1d0d3`) |
-| Fonts | `--font-display` / `--font-body` — unchanged from the rest of Tapiz (stand-in for the reference's proprietary sans) |
+| Token | Hex | Usage |
+|---|---|---|
+| `--lp-canvas` | `#FBF7EE` | Base page background |
+| `--lp-canvas-alt` | `#F3ECDC` | Alternating section band (Trust, Footer, CTA) |
+| `--lp-surface` | `#FFFFFF` | Cards |
+| `--lp-text` | `#1B1712` | Primary text |
+| `--lp-muted` | `#4A443C` | Secondary text |
+| `--lp-muted-2` | `#8A8172` | Muted/caption text |
+| `--lp-rust` | `#C4501C` | The ONE primary accent (see discipline rule below) |
+| `--lp-teal` | `#2F5D50` | Secondary accent — Ecosystem spoke icon tiles ONLY |
+| `--lp-border` / `--lp-border-hi` | `#E4DCC8` / `#D2C7AC` | Hairline borders |
+| `--lp-error` | `#B3261E` | Error states only (pricing/FAQ edge cases) |
+| `--lp-focus-ring` | `#1B1712` | Focus ring color (2px offset, rust ring) |
 
-Radii: `--lp-radius-sm: 4px` (buttons), `--lp-radius: 20px` (cards), `--lp-radius-lg: 36px` (hero card).
+A handful of legacy `--lp-purple`/`--lp-orange`/`--lp-bg`/`--lp-on-dark`
+aliases are kept **only** so the `/integration` sales-page charts and any
+other stray call site don't silently break — every one of them now
+resolves into the palette above (e.g. `--lp-purple: var(--lp-rust)`), never
+into an Ink & Ember DS token. Don't add new call sites using the alias
+names; use the real `--lp-rust`/`--lp-teal`/etc. tokens directly.
 
-## 2. Scale & rhythm
+**Discipline rule (enforced everywhere):** `--lp-rust` may ONLY appear on
+primary CTA button fills, link text + underline, the active nav-item
+underline, icon-tile fills (max one per section), the hand-drawn underline
+mark under one emphasized H2 word, and the pricing "Recommended"
+ribbon/border. It is NEVER a body-text color, a large background wash, a
+gradient, or a glow/blob. `--lp-teal` is restricted ONLY to the Ecosystem
+section's spoke icon tiles (`.lp-eco-row-icon`) — nowhere else on the page.
 
-- `--lp-max: 1280px` · `--lp-pad: clamp(1.1rem, 4vw, 2rem)` · `--lp-gap: clamp(1rem, 2vw, 1.5rem)`
-- Section vertical rhythm: `--lp-section-y: clamp(3rem, 5vw, 4.75rem)` so the page stays generous without leaving empty viewport-sized gaps.
-- Container: `width: min(100% - 2*pad, max); margin-inline: auto`
+## 2. Typography
 
-## 3. Signature patterns (mirrored section anatomy)
+- **Display (Fraunces)**: H1/H2, weight ~480-550,
+  `font-variation-settings: "SOFT" 60, "opsz" 72` for a warmer, softened
+  serif at display sizes. Loaded via a Google Fonts `<link>` in
+  `index.html` (scoped to the `opsz`/`wght`/`SOFT` axes actually used) —
+  the app's other font, Inter Variable, is self-hosted via `@font-face` in
+  `@tapizlabs/ui` because it's used on every authenticated screen; shipping
+  and maintaining self-hosted woff2 files for a single-route display font
+  wasn't worth it, so Fraunces is the one deliberate exception to the
+  self-hosted-fonts pattern.
+- **Body (Inter Variable)**: unchanged, same as the rest of the app.
+- Scale: H1 `clamp(2.75rem, 5vw, 4.5rem)` / 1.05 / weight 480 (Fraunces). H2
+  `clamp(2rem, 3.2vw, 2.75rem)` / 1.1 / weight 500 (Fraunces). H3 `1.375rem`
+  / 1.25 / weight 600 (Inter). Body `1rem–1.0625rem` / 1.6 / weight 400
+  (Inter). Body-large (lede) `1.25rem` / 1.5 (Inter). Caption/meta
+  `0.8125rem` / 1.4 / weight 500 / uppercase / `letter-spacing: 0.06em`
+  (Inter).
+- **Signature motif**: every H2 (and the hero H1, and the closing CTA H2)
+  wraps its one emphasized word in `<span className="lp-h2-mark">` +
+  `<HandDrawnMark variant="underline" />` — a rust hand-drawn SVG stroke
+  positioned via `.lp-h2-mark svg` (absolute, `bottom: -0.35em`). This
+  replaces the old gradient-clipped headline word technique.
 
-- **Hero**: a two-column cosmos composition. The left panel owns the complete LMS
-  proposition and conversion actions; the right rail stacks two compact proof cards.
-  At tablet width the proof cards sit side by side, and on mobile all panels stack.
-  Keep the initial viewport useful by preventing narrow proof cards from forcing an
-  excessively tall hero.
-- **Trust band**: grayscale logo **marquee** (20s linear scroll, edge fade via
-  `mask-image`, pauses on hover/focus and under reduced motion).
-- **Features**: **sticky stacking cards** (`position: sticky`, `top: 120px + index*20px`),
-  white 16px cards with top shadow, left copy (orange icon → h3 → muted body →
-  secondary button), right pastel purple→pink gradient visual.
-- **Ecosystem**: **hub & spoke list** — a featured LMS card left (pastel
-  tint-1→tint-2 gradient, purple "flagship" pill badge, 36px logo tile,
-  vertically centered content, "Otvori" button `.lp-eco-open` inverts to an
-  ink fill on hover) beside a bordered `--lp-surface` row-list of the other
-  7 products (`.lp-eco-list`/`.lp-eco-row`) — each row is a compact
-  logo + name + description + trailing chevron, divided by `--lp-border`,
-  hover shifts padding-left and tints the name/chevron in that product's
-  brand accent (`--eco-accent`, set inline per row from `TAPIZ_PRODUCTS`).
-  Collapses to a single stacked column ≤1024px; rows wrap the description
-  to its own line ≤640px.
-- **Stats band**: full-bleed `--lp-ink` section with an 18px dot grid; `--lp-ink-2`
-  cards that scale 1.05 on hover and flip the big number to orange.
-- **Pricing**: 3 plan cards (Starter/Pro/Campus) sourced from the shared
-  `landing:pricing.plans.*` locale block (also consumed by the in-app
-  `UpgradePlanDialog`/`PlanStatusCard` via `usePlanData` — **do not delete it
-  again**); bordered surface cards, Pro highlighted with a purple ring + soft
-  purple shadow and a floating pill badge, purple check bullets, full-width CTA
-  buttons pinned to the card bottom.
-- **FAQ**: two-column — sticky intro copy left (eyebrow/title/description),
-  right a single rounded `--lp-surface` card of accordion rows separated by
-  `--lp-border` dividers; question turns purple on hover, open state rotates a
-  purple plus-circle 45°. Collapses to one column ≤900px.
-- **CTA card**: a rounded-36px inset card (bookend of the hero) with the pastel
-  gradient (`#eee7fd → #f6f3fe → #ffd4d8`), pill eyebrow, ink display heading,
-  primary + tertiary buttons, purple check bullet row, and soft orange/purple
-  radial glows clipped inside the card corners.
+## 3. Hand-drawn mark system
 
-## 4. Buttons
+`components/primitives/HandDrawnMark.tsx` renders one of 4 reusable
+bezier-path SVG marks via a `variant` prop: `"underline"` (H2/hero
+emphasis), `"circle"` (badges/emphasis, unused so far but available),
+`"check"` (checkmark-swash, available), `"swoosh"` (arrow-swoosh, used
+flanking the closing CTA). Rust by default, slight rotation baked into each
+call site. This is the page's one recurring bespoke-feeling element —
+reused across hero, every section H2, and the CTA.
 
-- Small radius (`--lp-radius-sm: 4px`), bold label, 300ms ease transitions. No
-  offset-shadow hover signature (that's the *other* Tapiz products' brand rule).
-- **Primary**: filled `--lp-ink`, white text — **inverts on hover** (white fill, ink
-  text, ink border stays).
-- **Secondary**: white fill, thin `--lp-border-hi` border; hover fills `--lp-surface-hi`.
-- **Tertiary/ghost**: plain ink text; hover slides in an underline and shifts the
-  trailing arrow 6px right.
+## 4. Section anatomy (current, ground-up rebuild)
 
-## 5. Color usage
+- **Navbar** (`Navbar.tsx`): structurally unchanged — still the DS
+  `LandingNavbarShell` (mega-menus, mobile drawer, theme toggle all DS-owned
+  per its required prop contract). Re-skinned only: cream at rest with a
+  hairline `--lp-border` bottom edge, switches to white + soft shadow on
+  scroll via a locally-owned `isScrolled` state (the shell has no built-in
+  scroll-state prop, so this app toggles it through the `className` prop it
+  already supports — `.tapiz-landing-navbar.is-scrolled` in effects.css —
+  rather than adding scroll awareness to the DS component). Nav link
+  hover/active gets a rust underline (`::after` pseudo-element), never a
+  background fill. The theme toggle stays wired (required prop on
+  `LandingNavbarShellProps`) but is effectively inert now: since the page is
+  light-only, `useLandingDefaultTheme` force-locks `theme` back to `"light"`
+  on every render where it drifts, rather than merely defaulting to light
+  for first-time visitors as before.
+- **Hero** (`Hero.tsx` + new `hero/HeroIllustration.tsx`): asymmetric
+  60/40 two-column (stacks on mobile). Left: eyebrow tag, Fraunces H1 with
+  one rust hand-underline mark, Inter body-large subhead, two-button CTA
+  row (`LandingButton` primary "Get started" + secondary "See how it
+  works", same primitive re-skinned onto the new palette, not a new
+  component). Right: `HeroIllustration.tsx` — one hand-authored flat
+  2-color SVG (ink `#1B1712` line + rust `#C4501C` fill) open
+  notebook/gradebook scene: ruled lines, checkbox marks, a small bar chart,
+  a circled grade badge, a floating pencil accent. Paths marked
+  `data-draw` get a one-time `stroke-dashoffset` draw-on transition, gated
+  behind a post-paint `.lp-hero.is-loaded` class set via
+  `requestAnimationFrame` in `Hero.tsx` (mount-once, not scroll-driven).
+  `components/primitives/GrainOverlay.tsx` renders a `feTurbulence` SVG
+  filter at ~3.5% opacity (`.lp-hero-noise`), used only here. The old
+  `HeroMockup.tsx` (dashboard-preview mock) is deleted.
+- **Trust** (`TrustSection.tsx`, fully repurposed from the old infinite
+  marquee): a manual-advance testimonial pull-quote carousel — new
+  primitive `components/primitives/QuoteCarousel.tsx` — large Fraunces
+  quote, attribution in caption style, small prev/next + dot controls, **no
+  autoplay, no marquee motion at all** (deliberately the calmest section on
+  the page). Below it, a static row of institution names as plain
+  typographic wordmarks (not logo images, not a marquee). Placeholder
+  testimonial content (`trust.quotes` in the landing i18n namespace) is
+  clearly fictional and will need real customer quotes before this reads as
+  a genuine trust signal.
+- **Stats band: removed entirely.** The old count-up gradient band
+  (`StatsSection.tsx`) and its `hooks/useCountUp.ts` are deleted outright,
+  unmounted from `LandingSectionsStack.tsx`, with no replacement — its
+  "prove the platform is real" purpose is now covered by the Trust section.
+- **Features** (`FeaturesSection.tsx`, internals rebuilt): an editorial
+  alternating-row list — new primitive `components/primitives/EditorialRow.tsx`
+  (`reverse` boolean prop). 5 rows (`01`–`05`), each: a caption-style number,
+  a rust-filled circular icon tile (ink-colored lucide glyph inside), a
+  Fraunces H3, an Inter body description, and a small flat icon rendered
+  large + faint (24% opacity rust) as the row's "media" side — no bento
+  grid, no card borders/shadows, rows separated by generous whitespace + a
+  hairline `border-top` divider (`.lp-editorial-row + .lp-editorial-row`
+  equivalent via `:first-child` exclusion).
+- **Ecosystem** (`EcosystemSection.tsx`, visuals rebuilt, `useEcosystemProducts`
+  data/link-out logic untouched): hub-and-spoke shape kept structurally
+  (one featured hub card + a bordered row-list of spokes). Hub card: white
+  surface, `border-top: 3px solid var(--lp-rust)`, LMS glyph. Spoke rows:
+  a `.lp-eco-row-icon` tile using `--lp-teal` — **the only place teal
+  appears on the whole page** — plus product name, one-line description,
+  trailing chevron. The pointer-tilt effect is fully removed:
+  `hooks/useTiltOnHover.ts` is deleted and there are no remaining call
+  sites (it previously touched both the old bento cards and this section's
+  featured card). Motion: spoke rows fade up via native CSS
+  `animation-timeline: view()`, staggered with `--row-index` feeding
+  `animation-delay: calc(var(--row-index) * 60ms)` set inline per row.
+- **Pricing** (`PricingSection.tsx`, visual-only — `usePlanData()` untouched,
+  shared live with in-app `UpgradePlanDialog`/`PlanStatusCard`): white cards
+  on cream canvas, hairline borders. The Recommended/Pro tier gets a flat
+  `2px solid var(--lp-rust)` border + a rust-filled "Recommended" ribbon
+  instead of the old animated conic-gradient rotating ring — the
+  `@property --lp-price-ring-angle` custom property and its `@keyframes
+  lpPriceRingSpin` are deleted entirely, along with the ring's box-shadow
+  treatment. No looping animation anywhere in this section now.
+- **FAQ** (`FAQSection.tsx`, visual-only): accordion mechanic unchanged
+  (sticky intro left, single-open accordion right, CSS-native
+  `grid-template-rows` height animation). Only the open item's left-border
+  accent changed, from purple to `var(--lp-rust)`.
+- **Closing CTA** (`CTASection.tsx`, rebuilt): the old ink-dark band +
+  purple/ember glow-pair treatment is deleted entirely. New treatment:
+  full-width `--lp-canvas-alt` band, centered content, Fraunces H2 with one
+  rust hand-underline mark, Inter body copy, a single large primary CTA
+  button, and one low-opacity `HandDrawnMark variant="swoosh"` flanking the
+  copy (`.lp-cta-marks`, pointer-transparent). The bullet list and secondary
+  CTA from the old version are dropped in favor of one clear action, per
+  the simplified spec.
+- **Footer** (`Footer.tsx`, visual-only): dense 5-column structural layout
+  unchanged, but the decorative course-pattern/schedule/progress SVG
+  illustrations (three absolutely-positioned decorative `<div>` blocks) are
+  **removed** rather than restyled — they didn't translate cleanly into the
+  flat ink+rust line-art language, and the footer now reads as
+  text-forward and quiet per the spec. Background is `--lp-canvas-alt`,
+  link hover is a rust underline. No teal.
 
-- Orange (`--lp-accent`) is an **icon/number accent only** — icons on dark cards, stat
-  numbers on hover. Never a text or fill color for reading content.
-- Purple appears as link hover (`--lp-purple`) and in the pastel tint surfaces.
-- Dark fills always use the ink scale with `--lp-on-dark`/`--lp-on-dark-muted` text.
+## 5. Buttons
+
+- DS `btn-primary`/`btn-secondary` (rendered by `LandingButton` for its
+  `primary`/`secondary` variants) are re-skinned in-place, not
+  reimplemented: primary = flat `--lp-rust` fill, hover darkens via
+  `color-mix(... black)`; secondary = white surface + `--lp-border-hi`
+  border, hover fills `--lp-canvas-alt`. `.lp-btn-ghost` (plain text,
+  sliding underline, arrow shift) is unchanged structurally but its
+  hover color is now rust instead of the old purple-adjacent ink.
+- Small radius (`--lp-radius-sm`), 200ms ease transitions throughout.
 
 ## 6. Section order
 
-Hero (mesh card + overlapping dark cards) → Trust marquee → Features stacking cards →
-Ecosystem hub & spokes → Pricing cards → FAQ accordion → CTA gradient band → Footer. (`StatsSection` — the dark
-dotted band — was removed from the page per user request; the component and its styles
-are kept for potential reuse.)
+Hero → Trust (quote carousel + institution wordmarks) → Features
+(editorial rows) → Ecosystem (hub & spokes) → Pricing (cards + rust ribbon)
+→ FAQ (accordion) → CTA (cream-alt band) → Footer. (No Stats band; it's
+deleted, not relocated.)
 
-The hero has a dedicated dark-theme variant: the same warm orange/coral glows at
-reduced opacity over an `--lp-ink-2` base, hero copy switches to `--lp-text`, the
-highlighted headline word uses an orange→purple gradient text clip, and the dark
-feature cards gain a subtle `rgba(255,255,255,.1)` border for separation.
+## 7. Motion
 
-## 7. Footer
-
-Dense 5-column layout (brand + Product + Ecosystem + System + Access) on plain white,
-links turn purple + underline on hover.
+- **Everything is one-shot.** Nothing loops (the old marquee/count-up/tilt
+  looping patterns are all removed, not replaced with new loops).
+- **Native CSS over JS where practical.** Features rows, Ecosystem spoke
+  rows, and the closing CTA use `animation-timeline: view()` +
+  `animation-range` wrapped in `@supports (animation-timeline: view())` —
+  this is a reasonably new API (Chromium-only as of this writing; Firefox
+  and Safari don't support it yet), so every one of those elements has a
+  static, fully-visible fallback (no `opacity: 0` outside the
+  `@supports` block) rather than depending on JS as the *only* path to
+  visibility. **Decision**: `hooks/useRevealOnView.ts` (IntersectionObserver)
+  is kept, not deleted, and Pricing/FAQ still use it via the
+  `.lp-reveal`/`.lp-reveal-stagger` utility classes — those two sections
+  weren't explicitly named for the CSS-native treatment in the approved
+  spec, and mixing both mechanisms per-section (rather than migrating every
+  section to `view()`) keeps the diff smaller while `view()` support
+  matures. Revisit once Baseline coverage improves.
+- The hero's entrance (copy fade+rise, illustration `stroke-dashoffset`
+  draw-on) is intentionally NOT scroll-driven — it's a one-time,
+  post-mount transition gated by a `requestAnimationFrame`-set `.is-loaded`
+  class, since the hero is always in view on load.
+- `hooks/useCountUp.ts` and `hooks/useTiltOnHover.ts` are deleted outright,
+  along with every call site.
+- Every animation is wrapped so `@media (prefers-reduced-motion: reduce)`
+  disables it to an instant final state — verified per rule added in this
+  rewrite (the global reduced-motion block at the bottom of
+  `effects.css` plus per-component `@supports`/`@media` guards for the
+  `view()`-timeline rules, which don't inherit the global block's
+  `animation-duration: 0.001ms` override cleanly for `animation-timeline`,
+  so they're additionally set to `animation: none !important`).
 
 ## 8. Auth / legal pages reuse
 
-`LegalPageScaffold.tsx` (privacy policy, terms of service) reuses the navbar shell
-classes directly — `.lp-header`, `.lp-container`, `.lp-nav-shell`, `.lp-nav-actions`,
-`.lp-lang`, `.lp-icon-button` — and the `Brand` primitive. These class names are a
-stable contract; keep them defined in `effects.css` even as the rest of the visual
-system evolves.
+`LegalPageScaffold.tsx` (privacy policy, terms of service) still consumes
+the same DS `LandingNavbarShell` as the homepage `Navbar.tsx`. Its inner
+content cards no longer reference DS tokens (`text-txt-1`, `border-border`,
+`bg-tint-lavender`, `text-primary-300`) — those resolve through the app's
+authenticated-theme context (light/dark, 8 skins) and would drift out of
+sync with this page's now-locked, light-only editorial palette. They're
+rewritten to read `--lp-text`/`--lp-border`/`--lp-surface`/`--lp-rust`
+directly via inline `style`, matching how the rest of the landing page is
+styled. `.lp-container` and the `Brand` primitive are still shared
+directly. Auth pages (`login-form.css`) keep their own independent
+`--lp-*` override block (unrelated to this rewrite) — not touched here.

@@ -5,6 +5,7 @@ import { usePlanData } from "../../../plan/models/planData";
 import { useRevealOnView } from "../../hooks/useRevealOnView";
 import { SectionHeader } from "../primitives/SectionHeader";
 import { LandingButton } from "../primitives/LandingButton";
+import { HandDrawnMark } from "../primitives/HandDrawnMark";
 
 export function PricingSection() {
   const { t } = useNamespace("landing");
@@ -13,6 +14,7 @@ export function PricingSection() {
 
   return (
     <section id="pricing" className="lp-section lp-pricing-section">
+      <HandDrawnMark variant="underline" className="lp-section-mark lp-pricing-mark" rotation={5} />
       <div className="lp-container">
         <SectionHeader eyebrow={t("pricing.badge")} title={t("pricing.headline")} description={t("pricing.description")} align="center" />
         <div ref={ref} className={`lp-pricing-grid${isVisible ? " lp-reveal-visible" : ""}`}>

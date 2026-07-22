@@ -13,16 +13,26 @@
     "toggleAccessibility": "Options d'accessibilité"
   },
   "hero": {
+    "eyebrow": "Pour universités et écoles",
     "badge": "Tapiz LMS pour les facultés et universités",
     "headlinePrefix": "Tout le travail quotidien de",
     "headlineHighlight": "l'enseignement au même endroit.",
     "headlineSuffix": "Moins de tableurs et d'e-mails. Plus de temps pour les étudiants.",
     "description": "Tapiz LMS réunit présence, notation, supports, annonces, quiz et analytique. Les enseignants travaillent plus simplement, les étudiants savent toujours ce qui les attend et la faculté dispose d'un suivi clair et vérifiable. L'application Android permet des actions rapides et l'accès aux cours en déplacement.",
-    "ctaIntegration": "Pour les institutions",
+    "ctaIntegration": "Voir comment ça marche",
     "goToDashboard": "Aller au tableau de bord",
-    "createAccount": "Créer un compte",
+    "createAccount": "Commencer",
     "haveAccount": "Se connecter",
     "ctaPlayStore": "Disponible sur Google Play",
+    "mockup": {
+      "kpiStudents": "Étudiants",
+      "kpiAttendance": "Présence",
+      "kpiSubjects": "Matières",
+      "chartLabel": "Présence hebdomadaire",
+      "rowBadge": "Noté",
+      "floatQr": "QR scanné",
+      "floatSynced": "Synchronisé"
+    },
     "cards": [
       {
         "stat": "6",
@@ -42,32 +52,28 @@
       }
     ]
   },
-  "stats": {
-    "items": [
-      {
-        "value": "8",
-        "label": "Produits conçus sur mesure dans un écosystème connecté"
-      },
-      {
-        "value": "1",
-        "label": "Compte pour débloquer toute la plateforme"
-      },
-      {
-        "value": "99,9%",
-        "label": "Disponibilité, suivie en toute transparence sur Tapiz Cloud"
-      },
-      {
-        "value": "2FA",
-        "label": "Protection activée sur chaque produit"
-      },
-      {
-        "value": "0",
-        "label": "Serveur, correctif ou sauvegarde à gérer par votre service informatique"
-      }
-    ]
-  },
   "trust": {
-    "label": "Tapiz LMS se connecte aux outils dont votre équipe a besoin ensuite"
+    "kicker": "adopté par les équipes pédagogiques",
+    "headline": "Ce que disent les équipes après leur transition",
+    "quotes": [
+      {
+        "quote": "Nous avons remplacé une pile de tableurs et une boîte mail partagée par un seul endroit que tout le monde consulte vraiment. La présence seule a fait gagner un après-midi entier par semaine à nos assistants.",
+        "role": "Assistante d'enseignement",
+        "institution": "Faculté des sciences techniques"
+      },
+      {
+        "quote": "L'intégration de quarante assistants a pris un après-midi, pas un semestre. Le suivi de présence par QR est le premier outil dont personne ne s'est plaint.",
+        "role": "Assistant",
+        "institution": "Faculté des sciences techniques"
+      },
+      {
+        "quote": "Notre direction a enfin une vision claire des tendances de présence sans que personne ne compile un rapport à la main. Il existe simplement, toujours à jour.",
+        "role": "Professeure titulaire",
+        "institution": "Faculté des sciences techniques"
+      }
+    ],
+    "prevLabel": "Témoignage précédent",
+    "nextLabel": "Témoignage suivant"
   },
   "ecosystem": {
     "kicker": "écosystème",
@@ -191,19 +197,30 @@
     "headline": "Moins d'administration. Un enseignement plus clair. Des données plus sûres.",
     "description": "Tapiz gère les flux quotidiens d'enseignement dans un seul système, puis les relie naturellement aux outils de documents, communication et collaboration.",
     "learnMore": "En savoir plus",
+    "prevLabel": "Fonctionnalité précédente",
+    "nextLabel": "Fonctionnalité suivante",
     "account": {
+      "number": "01",
       "title": "Des registres sans ressaisie manuelle",
       "body": "Présence QR, points et notes restent liés à la matière et à l'étudiant. Pas de tableurs parallèles ni de recherche du dernier fichier."
     },
     "billing": {
+      "number": "02",
       "title": "Un enseignement visible par les bonnes personnes",
       "body": "Annonces, supports, échéances, quiz et activités pratiques sont au bon endroit : les étudiants voient leurs obligations et l'équipe suit le même plan."
     },
     "security": {
+      "number": "03",
       "title": "Des informations qui mènent à l'action",
       "body": "L'analytique de présence et de réussite révèle les tendances à temps. Enseignants et direction obtiennent une vue fiable sans addition manuelle."
     },
+    "grading": {
+      "number": "04",
+      "title": "Une notation qui reste cohérente",
+      "body": "Les tableaux de points, grilles et résultats de quiz suivent les mêmes règles pour chaque groupe, si bien que la notation résiste à l'examen en fin de semestre."
+    },
     "sync": {
+      "number": "05",
       "title": "Un écosystème qui évolue avec vous",
       "body": "Tapiz LMS est un point de départ, pas une île. Ajoutez Docs, Forms, Mail, Tapiz Boards et Whiteboard avec le même compte et les mêmes règles de sécurité lorsque nécessaire."
     }
@@ -277,7 +294,15 @@
   },
   "footer": {
     "tagline": "Un écosystème de produits connectés pour enseigner, planifier, construire et surveiller, basé sur une identité partagée.",
-    "status": "Statut · opérationnel",
+    "moreHeadline": "Plus...",
+    "moreSub": "En savoir plus et rester informé.",
+    "railQuickLinks": "Liens rapides",
+    "railContact": "Contact",
+    "stripEcosystemLabel": "Écosystème",
+    "stripHubLabel": "Une seule identité",
+    "stripHubBody": "Connectez-vous une fois et chaque produit Tapiz connecté vous reconnaît.",
+    "stripBrandLabel": "Actualités produit",
+    "stripBrandCta": "Voir le journal des modifications",
     "columns": {
       "product": "Produit",
       "ecosystem": "Écosystème",
@@ -294,7 +319,8 @@
       "forgotPassword": "Mot de passe oublié",
       "statusPage": "État du système",
       "changelog": "Journal des modifications",
-      "forFaculties": "Pour facultés et universités"
+      "forFaculties": "Pour facultés et universités",
+      "contactMail": "Envoyez-nous un e-mail"
     },
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d'utilisation",

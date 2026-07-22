@@ -7,7 +7,26 @@ import { MegaMenuFeatureLink } from "./MegaMenuFeatureLink";
 
 export type MegaMenuVariant = "products" | "solutions";
 
-export function MegaMenu({ id, variant }: { id: string; variant: MegaMenuVariant }) {
+export function MegaMenu({
+  id,
+  variant,
+  context = "desktop",
+}: {
+  id: string;
+  variant: MegaMenuVariant;
+  /*
+   * "desktop" renders as a floating position:absolute panel (the hover
+   * dropdown under the navbar trigger). "mobile" renders inline/static —
+   * it sits inside the DS shell's `.tapiz-landing-navbar__drawer-collapse`
+   * grid-rows height animation, which measures its child's real content
+   * height to animate open/closed. An absolutely positioned child has no
+   * layout height as far as its parent grid track is concerned, so the
+   * mobile drawer's "Proizvodi"/"Rešenja" disclosures visually toggled
+   * (chevron rotated, aria-expanded flipped) but revealed nothing — this
+   * is what fixes that.
+   */
+  context?: "desktop" | "mobile";
+}) {
   const { t } = useNamespace("landing");
   const products = useEcosystemProducts();
 
@@ -19,8 +38,10 @@ export function MegaMenu({ id, variant }: { id: string; variant: MegaMenuVariant
 
   const isProducts = variant === "products";
 
+  const panelClassName = context === "mobile" ? "lp-mega-panel lp-mega-panel--mobile" : "lp-mega-panel";
+
   return (
-    <div id={id} role="region" aria-label={isProducts ? t("megaMenu.ecosystem.heading") : t("megaMenu.solutions.heading")} className="lp-mega-panel">
+    <div id={id} role="region" aria-label={isProducts ? t("megaMenu.ecosystem.heading") : t("megaMenu.solutions.heading")} className={panelClassName}>
       <div className="lp-mega-panel-inner">
         <div className="lp-mega-column-links">
           {isProducts

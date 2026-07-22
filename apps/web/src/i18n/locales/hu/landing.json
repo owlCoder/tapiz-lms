@@ -13,16 +13,26 @@
     "toggleAccessibility": "Akadálymentesítési beállítások"
   },
   "hero": {
+    "eyebrow": "Egyetemeknek és iskoláknak",
     "badge": "Tapiz LMS karoknak és egyetemeknek",
     "headlinePrefix": "Az oktatási munka minden napi eleme",
     "headlineHighlight": "egy helyen.",
     "headlineSuffix": "Kevesebb táblázat és e-mail. Több idő a hallgatókra.",
     "description": "A Tapiz LMS egyesíti a jelenlétet, pontozást, tananyagokat, közleményeket, kvízeket és analitikát. Az oktatók egyszerűbben dolgoznak, a hallgatók mindig tudják, mi következik, a kar pedig világos és ellenőrizhető nyilvántartást kap. Az Android alkalmazás gyors műveleteket és útközbeni hozzáférést biztosít az oktatáshoz.",
-    "ctaIntegration": "Intézményeknek",
+    "ctaIntegration": "Így működik",
     "goToDashboard": "Ugrás az irányítópultra",
-    "createAccount": "Fiók létrehozása",
+    "createAccount": "Kezdje el",
     "haveAccount": "Bejelentkezés",
     "ctaPlayStore": "Szerezd meg a Google Play-en",
+    "mockup": {
+      "kpiStudents": "Hallgatók",
+      "kpiAttendance": "Jelenlét",
+      "kpiSubjects": "Tantárgyak",
+      "chartLabel": "Heti jelenlét",
+      "rowBadge": "Értékelve",
+      "floatQr": "QR beolvasva",
+      "floatSynced": "Szinkronizálva"
+    },
     "cards": [
       {
         "stat": "6",
@@ -42,32 +52,28 @@
       }
     ]
   },
-  "stats": {
-    "items": [
-      {
-        "value": "8",
-        "label": "Célra szabott termék egyetlen ökoszisztémában"
-      },
-      {
-        "value": "1",
-        "label": "Fiók, amely az egész platformot feloldja"
-      },
-      {
-        "value": "99,9%",
-        "label": "Rendelkezésre állás, átláthatóan követve a Tapiz Cloudon"
-      },
-      {
-        "value": "2FA",
-        "label": "Védelem minden terméken bekapcsolva"
-      },
-      {
-        "value": "0",
-        "label": "Szerver, patch vagy mentés, amit az Ön IT csapatának kezelnie kell"
-      }
-    ]
-  },
   "trust": {
-    "label": "A Tapiz LMS kapcsolódik a csapat következő eszközeihez"
+    "kicker": "oktatói csapatok bizalma",
+    "headline": "Mit mondanak a csapatok az átállás után",
+    "quotes": [
+      {
+        "quote": "Egy halom táblázatot és egy közös postafiókot egyetlen helyre cseréltünk, amit mindenki valóban használ. Már csak a jelenlét is egy teljes délutánt spórolt meg hetente az asszisztenseinknek.",
+        "role": "Oktatási munkatárs",
+        "institution": "Műszaki Tudományok Kara"
+      },
+      {
+        "quote": "Negyven asszisztens beillesztése egy délutánt vett igénybe, nem egy szemesztert. A QR-jelenléti folyamat az első eszköz, amire senki nem panaszkodott.",
+        "role": "Asszisztens",
+        "institution": "Műszaki Tudományok Kara"
+      },
+      {
+        "quote": "A vezetésünk végre tiszta képet kap a jelenléti trendekről anélkül, hogy bárkinek kézzel kellene összeállítania egy jelentést. Egyszerűen létezik, mindig friss.",
+        "role": "Egyetemi tanár",
+        "institution": "Műszaki Tudományok Kara"
+      }
+    ],
+    "prevLabel": "Előző vélemény",
+    "nextLabel": "Következő vélemény"
   },
   "ecosystem": {
     "kicker": "ökoszisztéma",
@@ -191,19 +197,30 @@
     "headline": "Kevesebb adminisztráció. Átláthatóbb oktatás. Biztonságosabb adatok.",
     "description": "A Tapiz egy rendszerben kezeli a napi oktatási folyamatokat, majd természetesen kapcsolja őket dokumentum-, kommunikációs és együttműködési eszközökhöz.",
     "learnMore": "Tudjon meg többet",
+    "prevLabel": "Előző funkció",
+    "nextLabel": "Következő funkció",
     "account": {
+      "number": "01",
       "title": "Nyilvántartás kézi újrabevitel nélkül",
       "body": "A QR-jelenlét, pontok és jegyek a tárgyhoz és a hallgatóhoz kapcsolódnak. Nincsenek párhuzamos táblázatok vagy az utolsó fájl keresése."
     },
     "billing": {
+      "number": "02",
       "title": "Oktatás a megfelelő emberek számára láthatóan",
       "body": "Közlemények, tananyagok, határidők, kvízek és gyakorlati feladatok a megfelelő helyen vannak: a hallgatók látják kötelezettségeiket, a csapat pedig egy terv szerint dolgozik."
     },
     "security": {
+      "number": "03",
       "title": "Döntést támogató áttekintés",
       "body": "A jelenléti és teljesítményanalitika időben feltárja a trendeket. Az oktatók és a vezetés megbízható képet kap kézi összesítés nélkül."
     },
+    "grading": {
+      "number": "04",
+      "title": "Értékelés, amely következetes marad",
+      "body": "A ponttáblák, rubrikok és kvízeredmények minden csoportnál ugyanazokat a szabályokat követik, így az értékelés a félév végén is megállja a helyét."
+    },
     "sync": {
+      "number": "05",
       "title": "Ökoszisztéma, amely Önnel együtt növekszik",
       "body": "A Tapiz LMS kiindulópont, nem sziget. Amikor szükséges, ugyanazzal a fiókkal és biztonsági szabályokkal adja hozzá a Docs, Forms, Mail, Tapiz Boards és Whiteboard eszközöket."
     }
@@ -277,7 +294,15 @@
   },
   "footer": {
     "tagline": "Egy összekapcsolt termékökoszisztéma oktatáshoz, tervezéshez, építéshez és felügyelethez, egy megosztott identitásra épülve.",
-    "status": "Állapot · működik",
+    "moreHeadline": "Több...",
+    "moreSub": "Tudj meg többet, maradj naprakész.",
+    "railQuickLinks": "Gyors linkek",
+    "railContact": "Kapcsolat",
+    "stripEcosystemLabel": "Ökoszisztéma",
+    "stripHubLabel": "Egyetlen azonosító",
+    "stripHubBody": "Jelentkezz be egyszer, és minden kapcsolt Tapiz termék felismer.",
+    "stripBrandLabel": "Termékhírek",
+    "stripBrandCta": "Nézd meg a változásnaplót",
     "columns": {
       "product": "Termék",
       "ecosystem": "Ökoszisztéma",
@@ -294,7 +319,8 @@
       "forgotPassword": "Elfelejtett jelszó",
       "statusPage": "Rendszerállapot",
       "changelog": "Változásnapló",
-      "forFaculties": "Karoknak és egyetemeknek"
+      "forFaculties": "Karoknak és egyetemeknek",
+      "contactMail": "Írj nekünk emailt"
     },
     "privacy": "Adatvédelmi irányelvek",
     "terms": "Felhasználási feltételek",

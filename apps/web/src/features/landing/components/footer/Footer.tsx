@@ -1,74 +1,110 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { CreditCard, ExternalLink, FileText, HelpCircle, History, Layers, Lock, Mail, Server, Shield, University, UserCheck } from "@tapizlabs/ui";
+import { Mail } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useEcosystemProducts } from "../../hooks/useEcosystemProducts";
 import { Brand } from "../primitives/Brand";
-import { LogoMarkTile } from "../primitives/LogoMarkTile";
 import { isExternalLink } from "../primitives/landingUtils";
+import { FooterIllustration } from "./FooterIllustration";
 
-function FooterLink({ href, icon, children }: { href: string; icon: ReactNode; children: ReactNode }) {
+function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   const external = isExternalLink(href);
-  const pageLink = !href.startsWith("#");
-  const content = (
-    <>
-      <span aria-hidden="true">{icon}</span>
-      <span>{children}</span>
-      {pageLink && <ExternalLink size={12} aria-hidden="true" />}
-    </>
-  );
-
-  if (href.startsWith("#") || external) return <a href={href}>{content}</a>;
-  return <Link to={href}>{content}</Link>;
+  if (href.startsWith("#") || external) return <a href={href}>{children}</a>;
+  return <Link to={href}>{children}</Link>;
 }
 
+/*
+ * v7: 1:1 structural port of a Dribbble-referenced award-style footer
+ * (dark panel, "More..." heading, two rotated vertical rail labels flanking
+ * a two-column quick-link list, large right-side brand illustration, a
+ * three-part accent-colored bottom strip, legal row) — only the palette
+ * (Tapiz --lp-* tokens) and copy are swapped for the ecosystem's own
+ * content. The illustration is the hand-drawn hub-and-spoke motif instead
+ * of the reference's building glyph.
+ */
 export function Footer() {
   const { t } = useNamespace("landing");
   const products = useEcosystemProducts();
 
   return (
     <footer className="lp-footer">
-      <div className="lp-footer-course-pattern" aria-hidden="true"><span><i /><b /><b /></span><span><i /><b /><b /></span><span><i /><b /><b /></span><span><i /><b /><b /></span><span><i /><b /><b /></span></div>
-      <div className="lp-footer-schedule" aria-hidden="true"><span /><span /><span /><span /></div>
-      <div className="lp-footer-progress" aria-hidden="true"><i /><b /></div>
-      <div className="lp-footer-course-edge" aria-hidden="true"><i /><i /><i /></div>
-      <div className="lp-container lp-footer-grid">
-        <div className="lp-footer-brand">
+      <div className="lp-footer-panel">
+        <div className="lp-container lp-footer-top">
           <Brand />
-          <p>{t("footer.tagline")}</p>
         </div>
-        <nav aria-label={t("footer.aria.productLinks")}>
-          <strong>{t("footer.columns.product")}</strong>
-          <FooterLink href="#features" icon={<Layers size={16} />}>{t("footer.links.features")}</FooterLink>
-          <FooterLink href="#ecosystem" icon={<ExternalLink size={16} />}>{t("footer.links.ecosystem")}</FooterLink>
-          <FooterLink href="#pricing" icon={<CreditCard size={16} />}>{t("footer.links.pricing")}</FooterLink>
-          <FooterLink href="#faq" icon={<HelpCircle size={16} />}>{t("footer.links.faq")}</FooterLink>
-          <FooterLink href="/integration" icon={<University size={16} />}>{t("footer.links.forFaculties")}</FooterLink>
-        </nav>
-        <nav aria-label={t("footer.aria.ecosystemLinks")}>
-          <strong>{t("footer.columns.ecosystem")}</strong>
-          {products.map((product) => (
-            <FooterLink key={product.key} href={product.url} icon={<LogoMarkTile variant={product.logoVariant} size={14} tone="mono" />}>
-              {product.name}
-            </FooterLink>
-          ))}
-        </nav>
-        <nav aria-label={t("footer.aria.systemLinks")}>
-          <strong>{t("footer.columns.system")}</strong>
-          <FooterLink href="/status" icon={<Server size={14} />}>{t("footer.links.statusPage")}</FooterLink>
-          <FooterLink href="/changelog" icon={<History size={14} />}>{t("footer.links.changelog")}</FooterLink>
-          <FooterLink href="/privacy-policy" icon={<Shield size={14} />}>{t("footer.privacy")}</FooterLink>
-          <FooterLink href="/terms-of-service" icon={<FileText size={14} />}>{t("footer.terms")}</FooterLink>
-        </nav>
-        <nav aria-label={t("footer.aria.accessLinks")}>
-          <strong>{t("footer.columns.access")}</strong>
-          <FooterLink href="/login" icon={<Lock size={14} />}>{t("footer.links.login")}</FooterLink>
-          <FooterLink href="/register" icon={<UserCheck size={14} />}>{t("footer.links.register")}</FooterLink>
-          <FooterLink href="/forgot-password" icon={<Mail size={14} />}>{t("footer.links.forgotPassword")}</FooterLink>
-        </nav>
-      </div>
-      <div className="lp-container lp-footer-bottom">
-        <span>{t("footer.copyright")}</span>
+
+        <div className="lp-container lp-footer-main">
+          <div className="lp-footer-main-copy">
+            <h2>{t("footer.moreHeadline")}</h2>
+            <p>{t("footer.moreSub")}</p>
+
+            <div className="lp-footer-rails">
+              <span className="lp-footer-rail-label">{t("footer.railQuickLinks")}</span>
+
+              <div className="lp-footer-link-cols">
+                <nav className="lp-footer-link-col">
+                  <FooterLink href="#features">{t("footer.links.features")}</FooterLink>
+                  <FooterLink href="#pricing">{t("footer.links.pricing")}</FooterLink>
+                  <FooterLink href="#faq">{t("footer.links.faq")}</FooterLink>
+                  <FooterLink href="/integration">{t("footer.links.forFaculties")}</FooterLink>
+                  <FooterLink href="/changelog">{t("footer.links.changelog")}</FooterLink>
+                </nav>
+                <nav className="lp-footer-link-col">
+                  <FooterLink href="/status">{t("footer.links.statusPage")}</FooterLink>
+                  <FooterLink href="/login">{t("footer.links.login")}</FooterLink>
+                  <FooterLink href="/register">{t("footer.links.register")}</FooterLink>
+                  <FooterLink href="/privacy-policy">{t("footer.privacy")}</FooterLink>
+                  <FooterLink href="/terms-of-service">{t("footer.terms")}</FooterLink>
+                </nav>
+              </div>
+            </div>
+          </div>
+
+          <span className="lp-footer-rail-label lp-footer-rail-label-right">{t("footer.railContact")}</span>
+
+          <div className="lp-footer-visual">
+            <FooterIllustration />
+          </div>
+
+          <a href="mailto:hello@tapiz.app" className="lp-footer-mail-fab" aria-label={t("footer.links.contactMail")}>
+            <Mail size={18} />
+          </a>
+        </div>
+
+        <div className="lp-container lp-footer-strip">
+          <div className="lp-footer-strip-col">
+            <span className="lp-footer-strip-label">{t("footer.stripEcosystemLabel")}</span>
+            <div className="lp-footer-strip-products">
+              {products.map((product) => (
+                <a key={product.key} href={product.url} target="_blank" rel="noopener noreferrer">
+                  {product.name}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="lp-footer-strip-col lp-footer-strip-col-mid">
+            <span className="lp-footer-strip-label">{t("footer.stripHubLabel")}</span>
+            <p>{t("footer.stripHubBody")}</p>
+          </div>
+
+          <div className="lp-footer-strip-col lp-footer-strip-col-end">
+            <span className="lp-footer-strip-label">{t("footer.stripBrandLabel")}</span>
+            <Link to="/changelog">{t("footer.stripBrandCta")}</Link>
+          </div>
+        </div>
+
+        <div className="lp-container lp-footer-legal">
+          <span>{t("footer.copyright")}</span>
+          <ul className="lp-footer-legal-links">
+            <li>
+              <FooterLink href="/privacy-policy">{t("footer.privacy")}</FooterLink>
+            </li>
+            <li>
+              <FooterLink href="/terms-of-service">{t("footer.terms")}</FooterLink>
+            </li>
+          </ul>
+        </div>
       </div>
     </footer>
   );

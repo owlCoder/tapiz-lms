@@ -1,5 +1,4 @@
 import { useState, useLayoutEffect, ReactNode, useCallback, useEffect } from "react";
-import { flushSync } from "react-dom";
 import { ThemeContext } from "../shared/hooks/useTheme";
 import { themeModeSchema, skinSchema, type Skin, type Theme, type ThemeMode } from "./ThemeContext.types";
 
@@ -51,18 +50,21 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   // Disable the design-system's per-element transitions (background-color 180ms,
   // color 120ms on `html *`) for the duration of the switch, so the theme flips
-  // in one frame instead of a "half dark, half light" per-element lag. The switch
-  // is applied synchronously - no view-transition crossfade, which snapshots the
-  // whole DOM and visibly stutters on heavy pages.
+  // in one frame instead of a "half dark, half light" per-element lag. The class
+  // itself is applied by the `useLayoutEffect` below (keyed on `theme` state) —
+  // this callback only flags the transition window and updates state; it must
+  // NOT also call applyThemeClass itself, since in React 18/19 dev StrictMode
+  // this function runs twice per state update, and a second direct class write
+  // here race with the layout effect's write and could leave the class removed
+  // right after it was added (previously masked by a flushSync call that threw
+  // "flushSync was called from inside a lifecycle method" and silently no-op'd
+  // the whole toggle).
   const applyResolvedTheme = useCallback((t: Theme) => {
     const root = document.documentElement;
     if ((t === "dark") === root.classList.contains("dark")) return;
 
     root.classList.add("theme-switching");
-    flushSync(() => {
-      applyThemeClass(t);
-      setThemeState(t);
-    });
+    setThemeState(t);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => root.classList.remove("theme-switching"));
     });

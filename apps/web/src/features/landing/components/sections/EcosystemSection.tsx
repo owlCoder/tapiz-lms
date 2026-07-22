@@ -2,22 +2,28 @@ import type { CSSProperties } from "react";
 import { ChevronRight } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useEcosystemProducts } from "../../hooks/useEcosystemProducts";
-import { useRevealOnView } from "../../hooks/useRevealOnView";
 import { SectionHeader } from "../primitives/SectionHeader";
 import { LogoMarkTile } from "../primitives/LogoMarkTile";
+import { HandDrawnMark } from "../primitives/HandDrawnMark";
 
+/*
+ * Hub-and-spoke shape kept structurally; re-skinned onto the editorial
+ * palette. Teal (--lp-teal) appears ONLY on spoke icon tiles here — the one
+ * place it is allowed on the whole page. The pointer-tilt effect from the
+ * old system is fully removed (no useTiltOnHover import/usage).
+ */
 export function EcosystemSection() {
   const { t } = useNamespace("landing");
   const products = useEcosystemProducts();
   const [hub, ...spokes] = products;
-  const { ref, isVisible } = useRevealOnView<HTMLDivElement>();
 
   return (
     <section id="ecosystem" className="lp-section lp-ecosystem-section">
+      <HandDrawnMark variant="circle" className="lp-section-mark lp-ecosystem-mark" rotation={-3} />
       <div className="lp-container">
         <SectionHeader eyebrow={t("ecosystem.kicker")} title={t("ecosystem.headline")} description={t("ecosystem.description")} />
 
-        <div ref={ref} className={`lp-eco-layout${isVisible ? " lp-eco-layout-visible" : ""}`}>
+        <div className="lp-eco-layout">
           <a href={hub.url} target="_blank" rel="noopener noreferrer" className="lp-eco-featured">
             <span className="lp-eco-featured-top">
               <LogoMarkTile variant={hub.logoVariant} size={36} />
@@ -47,9 +53,11 @@ export function EcosystemSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="lp-eco-row"
-                style={{ "--eco-accent": product.accent, "--eco-row-index": index } as CSSProperties}
+                style={{ "--row-index": index } as CSSProperties}
               >
-                <LogoMarkTile variant={product.logoVariant} size={28} />
+                <span className="lp-eco-row-icon" aria-hidden="true">
+                  <LogoMarkTile variant={product.logoVariant} size={18} tone="mono" />
+                </span>
                 <span className="lp-eco-row-name">{product.name}</span>
                 <span className="lp-eco-row-desc">{product.description}</span>
                 <ChevronRight size={16} className="lp-eco-row-arrow" aria-hidden="true" />

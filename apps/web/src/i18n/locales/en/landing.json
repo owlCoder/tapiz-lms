@@ -13,16 +13,26 @@
     "toggleAccessibility": "Accessibility options"
   },
   "hero": {
+    "eyebrow": "For universities & schools",
     "badge": "Tapiz LMS for faculties and universities",
     "headlinePrefix": "Everything for the daily work of",
     "headlineHighlight": "teaching in one place.",
     "headlineSuffix": "Fewer spreadsheets and emails. More time for students.",
     "description": "Tapiz LMS brings attendance, scoring, materials, announcements, quizzes and analytics together. Teachers work with less friction, students always know what is next, and faculties gain a clear, auditable record. The Android app keeps quick actions and teaching access close at hand.",
-    "ctaIntegration": "For institutions",
+    "ctaIntegration": "See how it works",
     "goToDashboard": "Go to dashboard",
-    "createAccount": "Create account",
+    "createAccount": "Get started",
     "haveAccount": "Sign in",
     "ctaPlayStore": "Get it on Google Play",
+    "mockup": {
+      "kpiStudents": "Students",
+      "kpiAttendance": "Attendance",
+      "kpiSubjects": "Subjects",
+      "chartLabel": "Weekly attendance",
+      "rowBadge": "Graded",
+      "floatQr": "QR scanned",
+      "floatSynced": "Synced"
+    },
     "cards": [
       {
         "stat": "6",
@@ -42,32 +52,28 @@
       }
     ]
   },
-  "stats": {
-    "items": [
-      {
-        "value": "8",
-        "label": "Purpose-built products in one connected ecosystem"
-      },
-      {
-        "value": "1",
-        "label": "Account that unlocks the entire platform"
-      },
-      {
-        "value": "99.9%",
-        "label": "Uptime, monitored transparently on Tapiz Cloud"
-      },
-      {
-        "value": "2FA",
-        "label": "Protection enabled across every product"
-      },
-      {
-        "value": "0",
-        "label": "Servers, patches or backups for your IT team to manage"
-      }
-    ]
-  },
   "trust": {
-    "label": "Tapiz LMS connects to the tools your team needs next"
+    "kicker": "trusted by teaching teams",
+    "headline": "What teams say after switching",
+    "quotes": [
+      {
+        "quote": "We replaced a stack of spreadsheets and a shared inbox with one place everyone actually checks. Attendance alone saved our assistants a full afternoon a week.",
+        "role": "Teaching Assistant",
+        "institution": "Faculty of Technical Sciences"
+      },
+      {
+        "quote": "Onboarding forty teaching assistants took an afternoon, not a semester. The QR attendance flow is the first tool nobody has complained about.",
+        "role": "Assistant",
+        "institution": "Faculty of Technical Sciences"
+      },
+      {
+        "quote": "Our leadership finally gets a clear picture of attendance trends without anyone manually compiling a report. It just exists, always current.",
+        "role": "Full Professor",
+        "institution": "Faculty of Technical Sciences"
+      }
+    ],
+    "prevLabel": "Previous testimonial",
+    "nextLabel": "Next testimonial"
   },
   "ecosystem": {
     "kicker": "ecosystem",
@@ -191,19 +197,30 @@
     "headline": "Less administration. Clearer teaching. Safer data.",
     "description": "Tapiz handles daily teaching workflows in one system, then naturally connects them to tools for documents, communication and collaboration.",
     "learnMore": "Learn more",
+    "prevLabel": "Previous feature",
+    "nextLabel": "Next feature",
     "account": {
+      "number": "01",
       "title": "Records without manual re-entry",
       "body": "QR attendance, scores and grades remain attached to the subject and student. No parallel spreadsheets or hunting for the latest file."
     },
     "billing": {
+      "number": "02",
       "title": "Teaching visible to the people who need it",
       "body": "Announcements, materials, deadlines, quizzes and practical activities live in the right place: students see their obligations and the team follows one plan."
     },
     "security": {
+      "number": "03",
       "title": "Insight that leads to action",
       "body": "Attendance and achievement analytics reveal trends early. Teachers and leadership get a reliable overview without manually totaling data."
     },
+    "grading": {
+      "number": "04",
+      "title": "Grading that stays consistent",
+      "body": "Score sheets, rubrics and quiz results follow the same rules for every group, so grading holds up to scrutiny at the end of the term."
+    },
     "sync": {
+      "number": "05",
       "title": "An ecosystem that grows with you",
       "body": "Tapiz LMS is a starting point, not an island. Add Docs, Forms, Mail, Tapiz Boards and Whiteboard with the same account and security rules when you need them."
     }
@@ -277,7 +294,15 @@
   },
   "footer": {
     "tagline": "One ecosystem of connected products for teaching, planning, building and monitoring, built on one shared identity.",
-    "status": "Status · operational",
+    "moreHeadline": "More...",
+    "moreSub": "Learn more and stay up to date.",
+    "railQuickLinks": "Quick Links",
+    "railContact": "Contact",
+    "stripEcosystemLabel": "Ecosystem",
+    "stripHubLabel": "One identity",
+    "stripHubBody": "Sign in once and every connected Tapiz product recognizes you.",
+    "stripBrandLabel": "Product news",
+    "stripBrandCta": "See the changelog",
     "columns": {
       "product": "Product",
       "ecosystem": "Ecosystem",
@@ -294,7 +319,8 @@
       "forgotPassword": "Forgot password",
       "statusPage": "System status",
       "changelog": "Changelog",
-      "forFaculties": "For faculties & universities"
+      "forFaculties": "For faculties & universities",
+      "contactMail": "Email us"
     },
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",

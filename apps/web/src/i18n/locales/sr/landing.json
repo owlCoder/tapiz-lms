@@ -13,16 +13,26 @@
     "toggleAccessibility": "Opcije pristupačnosti"
   },
   "hero": {
+    "eyebrow": "Za fakultete i škole",
     "badge": "Tapiz LMS za fakultete i univerzitete",
     "headlinePrefix": "Sve za svakodnevni rad",
     "headlineHighlight": "nastave na jednom mestu.",
     "headlineSuffix": "Manje tabela i emaila. Više vremena za studente.",
     "description": "Tapiz LMS objedinjuje prisustvo, bodovanje, materijale, objave, kvizove i analitiku. Nastavnici rade jednostavnije, studenti uvek znaju šta ih čeka, a fakultet dobija jasnu i proverljivu evidenciju. Android aplikacija omogućava brze akcije i pristup nastavi u pokretu.",
-    "ctaIntegration": "Za institucije",
+    "ctaIntegration": "Kako funkcioniše",
     "goToDashboard": "Idi na kontrolnu tablu",
-    "createAccount": "Kreirajte nalog",
+    "createAccount": "Započnite",
     "haveAccount": "Imam nalog",
     "ctaPlayStore": "Preuzmi sa Google Play-a",
+    "mockup": {
+      "kpiStudents": "Studenti",
+      "kpiAttendance": "Prisustvo",
+      "kpiSubjects": "Predmeti",
+      "chartLabel": "Nedeljno prisustvo",
+      "rowBadge": "Ocenjeno",
+      "floatQr": "QR skeniran",
+      "floatSynced": "Sinhronizovano"
+    },
     "cards": [
       {
         "stat": "6",
@@ -42,32 +52,28 @@
       }
     ]
   },
-  "stats": {
-    "items": [
-      {
-        "value": "8",
-        "label": "Namenski razvijenih proizvoda u jednom ekosistemu"
-      },
-      {
-        "value": "1",
-        "label": "Nalog koji otključava celu platformu"
-      },
-      {
-        "value": "99.9%",
-        "label": "Dostupnost, transparentno praćena na Tapiz Cloud-u"
-      },
-      {
-        "value": "2FA",
-        "label": "Zaštita uključena na svakom proizvodu"
-      },
-      {
-        "value": "0",
-        "label": "Servera, zakrpa ili backup-ova za koje vaš IT tim mora da brine"
-      }
-    ]
-  },
   "trust": {
-    "label": "Tapiz LMS je povezan sa alatom koji vaš tim koristi dalje"
+    "kicker": "poverenje nastavnih timova",
+    "headline": "Šta timovi kažu nakon prelaska",
+    "quotes": [
+      {
+        "quote": "Zamenili smo gomilu Excel tabela i zajednički mejl jednim mestom koje svi zaista koriste. Samo evidencija prisustva uštedela je našim asistentima celo popodne nedeljno.",
+        "role": "Saradnik u nastavi",
+        "institution": "Fakultet tehničkih nauka"
+      },
+      {
+        "quote": "Uvođenje četrdeset asistenata trajalo je popodne, ne semestar. QR evidencija prisustva je prvi alat na koji se niko nije žalio.",
+        "role": "Asistent",
+        "institution": "Fakultet tehničkih nauka"
+      },
+      {
+        "quote": "Naša uprava napokon ima jasnu sliku trendova prisustva bez da bilo ko ručno sastavlja izveštaj. On jednostavno postoji, uvek ažuran.",
+        "role": "Redovni profesor",
+        "institution": "Fakultet tehničkih nauka"
+      }
+    ],
+    "prevLabel": "Prethodna preporuka",
+    "nextLabel": "Sledeća preporuka"
   },
   "ecosystem": {
     "kicker": "ekosistem",
@@ -191,19 +197,30 @@
     "headline": "Manje administracije. Jasnija nastava. Sigurniji podaci.",
     "description": "Tapiz rešava svakodnevne nastavne tokove u jednom sistemu, a zatim ga prirodno povezuje sa alatima za dokumente, komunikaciju i saradnju.",
     "learnMore": "Saznajte više",
+    "prevLabel": "Prethodna funkcionalnost",
+    "nextLabel": "Sledeća funkcionalnost",
     "account": {
+      "number": "01",
       "title": "Evidencija bez ručnog prepisivanja",
       "body": "Prisustvo preko QR koda, bodovi i ocene ostaju uz predmet i studenta. Nema paralelnih Excel tabela ni traženja poslednje verzije fajla."
     },
     "billing": {
+      "number": "02",
       "title": "Nastava vidljiva svima kojima treba",
       "body": "Objave, materijali, rokovi, kvizovi i praktične aktivnosti su na pravom mestu: studenti vide svoje obaveze, a tim prati isti plan."
     },
     "security": {
+      "number": "03",
       "title": "Uvid koji vodi do odluke",
       "body": "Analitika prisustva i uspeha pokazuje trendove na vreme. Nastavnici i uprava dobijaju pregled bez ručnog sabiranja podataka."
     },
+    "grading": {
+      "number": "04",
+      "title": "Ocenjivanje koje ostaje konzistentno",
+      "body": "Bodovne tabele, rubrike i rezultati kvizova prate ista pravila za svaku grupu, tako da ocenjivanje ostaje opravdano na kraju semestra."
+    },
     "sync": {
+      "number": "05",
       "title": "Ekosistem koji raste sa vama",
       "body": "Tapiz LMS je početna tačka, ne zatvoreno ostrvo. Sa istim nalogom i bezbednosnim pravilima dodajete Docs, Forms, Poštu, Tapiz Boards i Whiteboard kada su vam potrebni."
     }
@@ -277,7 +294,15 @@
   },
   "footer": {
     "tagline": "Jedan ekosistem povezanih proizvoda za nastavu, planiranje, izgradnju i monitoring, izgrađen na zajedničkom identitetu.",
-    "status": "Status · operativan",
+    "moreHeadline": "Više...",
+    "moreSub": "Saznajte više i budite u toku.",
+    "railQuickLinks": "Brzi linkovi",
+    "railContact": "Kontakt",
+    "stripEcosystemLabel": "Ekosistem",
+    "stripHubLabel": "Jedan identitet",
+    "stripHubBody": "Prijavite se jednom i svaki povezani Tapiz proizvod vas prepoznaje.",
+    "stripBrandLabel": "Novosti o proizvodu",
+    "stripBrandCta": "Pogledajte istoriju izmena",
     "columns": {
       "product": "Proizvod",
       "ecosystem": "Ekosistem",
@@ -294,7 +319,8 @@
       "forgotPassword": "Zaboravljena lozinka",
       "statusPage": "Status sistema",
       "changelog": "Istorija izmena",
-      "forFaculties": "Za fakultete i univerzitete"
+      "forFaculties": "Za fakultete i univerzitete",
+      "contactMail": "Pošaljite nam email"
     },
     "privacy": "Politika privatnosti",
     "terms": "Uslovi korišćenja",
