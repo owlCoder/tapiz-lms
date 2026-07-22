@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { SyllabusWeek } from "@tapizlabs/sdk/syllabus";
-import { Button, ConfirmDialog, EmptyState, Skeleton } from "@tapizlabs/ui";
+import { ConfirmDialog, EmptyState, Skeleton, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useDeleteSyllabusWeek, useSyllabusWeeks } from "../hooks/useSyllabus";
@@ -10,18 +10,22 @@ import { SyllabusWeekList } from "./SyllabusWeekList";
 
 interface AssistantSyllabusPanelProps {
   subjectId: number;
+  createOpen?: boolean;
+  onCreateOpenChange?: (open: boolean) => void;
 }
 
-export function AssistantSyllabusPanel({ subjectId }: AssistantSyllabusPanelProps) {
+export function AssistantSyllabusPanel({ subjectId, createOpen, onCreateOpenChange }: AssistantSyllabusPanelProps) {
   const { t } = useTranslation("subjects");
   const { showToast } = useToast();
 
-  const [showForm, setShowForm] = useState(false);
+  const [internalShowForm, setInternalShowForm] = useState(false);
   const [editWeek, setEditWeek] = useState<SyllabusWeek | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<SyllabusWeek | null>(null);
 
   const { data: weeks = [], isLoading } = useSyllabusWeeks(subjectId);
   const { mutate: deleteWeek, isPending: deleting } = useDeleteSyllabusWeek(subjectId);
+  const showForm = createOpen ?? internalShowForm;
+  const setShowForm = onCreateOpenChange ?? setInternalShowForm;
 
   const suggestedWeekNumber = useMemo(
     () => (weeks.length > 0 ? Math.max(...weeks.map((w) => w.weekNumber)) + 1 : 1),
@@ -57,12 +61,6 @@ export function AssistantSyllabusPanel({ subjectId }: AssistantSyllabusPanelProp
         }}
       />
 
-      <div className="flex justify-end">
-        <Button variant="primary" icon={<Icon.Plus size={15} />} onClick={() => { setEditWeek(null); setShowForm(true); }}>
-          {t("syllabus.newWeek")}
-        </Button>
-      </div>
-
       {isLoading && (
         <div className="space-y-2">
           {Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-16 w-full" />)}
@@ -70,7 +68,9 @@ export function AssistantSyllabusPanel({ subjectId }: AssistantSyllabusPanelProp
       )}
 
       {!isLoading && weeks.length === 0 && (
-        <EmptyState icon={<Icon.Book size={22} />} message={t("syllabus.empty")} />
+        <Surface padding="none" className="overflow-hidden">
+          <EmptyState icon={<Icon.Book size={22} />} message={t("syllabus.empty")} />
+        </Surface>
       )}
 
       {weeks.length > 0 && (

@@ -85,10 +85,14 @@ export default function SubjectsPage() {
             <PageHeader
               title={t("page.title")}
               subtitle={t("page.subtitle", { count: controller.subjects.length })}
-              icon={<Book size={18} className="mt-1 shrink-0 text-primary-300" />}
+              icon={<Book size={18} />}
+              action={(
+                <Button variant="primary" icon={<Plus size={14} />} onClick={atSubjectLimit ? () => setShowUpgradeDialog(true) : form.startCreate}>
+                  {controller.t("page.newSubject")}
+                </Button>
+              )}
+              aside={<InfoBanner text={t("page.info")} />}
             />
-
-            <InfoBanner text={t("page.info")} />
 
             <SubjectForm
                   isOpen={form.showCreateForm || form.editingSubject !== null}
@@ -130,7 +134,7 @@ export default function SubjectsPage() {
                 />
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
-              <div className="col-span-full flex flex-wrap items-center justify-between gap-2">
+              <div className="col-span-full flex flex-wrap items-center gap-2">
                 <SegmentedTabs
                   activeId={controller.subjectTab}
                   onChange={controller.handleSubjectTabChange}
@@ -158,9 +162,6 @@ export default function SubjectsPage() {
                     },
                   ]}
                 />
-                <Button variant="primary" icon={<Plus size={14} />} onClick={atSubjectLimit ? () => setShowUpgradeDialog(true) : form.startCreate}>
-                  {controller.t("page.newSubject")}
-                </Button>
               </div>
 
               <div>

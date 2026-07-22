@@ -19,8 +19,14 @@
     "emptyDescription": "All submissions across your subjects have been graded.",
     "submittedAt": "Submitted {{date}}",
     "deadline": "Deadline {{date}}",
+    "noDeadline": "No deadline",
     "overdue": "Overdue",
-    "grade": "Grade"
+    "grade": "Grade",
+    "summary": {
+      "ungraded": "Ungraded",
+      "subjects": "Subjects",
+      "overdue": "Overdue"
+    }
   },
   "examDraw": {
     "bankLabel": "Question bank",

@@ -136,7 +136,7 @@
     "sessionFallback": "Session",
     "refreshesIn": "refreshes in",
     "tokenTagline": "Unique · Time-limited · Bound to session and student",
-    "rotateError": "Error rotating QR code – please try manually.",
+    "rotateError": "Could not refresh the QR code. Try again manually.",
     "revokeError": "Error revoking QR code.",
     "qrAlt": "QR code"
   },
@@ -177,8 +177,16 @@
   "qr": {
     "page": {
       "title": "Create QR code",
-      "subtitle": "QR code valid for {{minutes}} minutes · Token rotates periodically",
-      "info": "Generate a QR code for a specific session - students scan it with their camera to record attendance. The token rotates automatically for security.",
+      "subtitle": "Create a secure code for attendance tracking",
+      "info": "Generate a QR code for a session. Students scan it to record attendance while the token rotates automatically for security.",
+      "setupTitle": "New QR code",
+      "setupDescription": "Set the subject and session details before generating the code.",
+      "stepsTitle": "Three steps to attendance",
+      "steps": {
+        "1": "Select a subject",
+        "2": "Define the session",
+        "3": "Show the code to students"
+      },
       "subjectLabel": "Subject",
       "typeLabel": "Session type",
       "numberLabel": "Session number",
@@ -189,7 +197,15 @@
       "errGenerate": "Error creating QR code",
       "activeQRs": "Active QR codes ({{count}})",
       "noActiveQRs": "No active QR codes",
-      "noActiveQRsHint": "Create a new code",
+      "noActiveQRsHint": "Created codes will appear here and refresh automatically while the session is active.",
+      "noActiveQRsAction": "Set up a new code",
+      "emptyStepsTitle": "What happens next",
+      "emptySteps": {
+        "1": "The code refreshes automatically",
+        "2": "Students scan from their device",
+        "3": "Attendance is recorded immediately"
+      },
+      "noSubjects": "You have no active subjects for creating a QR code.",
       "errNoSubject": "Select a subject before creating a QR code."
     }
   },
@@ -197,16 +213,22 @@
     "page": {
       "title": "Scan QR",
       "subtitle": "Scan students' personal QR codes to record attendance",
-      "info": "Pick the subject and session, then scan each student's \"My QR\" code with the camera. Attendance is recorded instantly - already-recorded students are reported as duplicates.",
+      "info": "Select a subject and session, then scan each student's personal QR code. Attendance is recorded immediately and duplicates are reported.",
       "sessionLabel": "Session",
       "startBtn": "Start scanning",
       "stopBtn": "Stop",
-      "noSessions": "No sessions for this subject yet - create one on the QR Code page first.",
+      "noSessions": "There are no sessions for this subject yet. Create one on the QR code page first.",
       "cameraIdle": "Camera not active",
+      "cameraHint": "Select a session and start the camera when you are ready.",
       "cameraError": "Unable to access camera",
       "feedTitle": "Scanned",
       "feedEmpty": "No scans yet.",
-      "scannedCount": "{{count}} recorded"
+      "scannedCount": "{{count}} recorded",
+      "steps": {
+        "1": "Select a subject and session",
+        "2": "Start the camera",
+        "3": "Scan the student's personal QR"
+      }
     },
     "scanFailed": "Scan failed. Please try again."
   },

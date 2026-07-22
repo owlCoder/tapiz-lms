@@ -1,4 +1,4 @@
-import { ChevronDown } from "@tapizlabs/ui";
+import { Select } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface Props {
@@ -27,10 +27,9 @@ export function SessionPicker({
 
   return (
     <div className={className}>
-      <label className={`mb-1.5 block text-[11px] font-semibold ${colorClass}`}>{label}</label>
-      <div className="relative">
-        <select
-          className="input-field w-full appearance-none pr-8 text-sm"
+      <label className={`mb-2 block text-xs font-semibold ${colorClass}`}>{label}</label>
+        <Select
+          className="w-full"
           value={value ?? ""}
           onChange={(e) => {
             const n = parseInt(e.target.value);
@@ -43,10 +42,7 @@ export function SessionPicker({
               {t("compare.sessionOption", { number: s.sessionNumber, type: s.sessionType })}
             </option>
           ))}
-        </select>
-        <ChevronDown size={14} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-txt-4" />
-      </div>
+        </Select>
     </div>
   );
 }
-

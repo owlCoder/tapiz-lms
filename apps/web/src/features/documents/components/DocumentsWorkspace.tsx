@@ -89,14 +89,18 @@ export function DocumentsWorkspace({ subjects }: Props) {
   };
 
   return (
-    <div className="flex flex-1 min-h-0 flex-col gap-4">
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
         <DocumentsTabs active={wm.tab} sharedBadge={sharedBadge} onChange={wm.setTab} />
       </div>
 
-      <div className="flex flex-1 min-h-0 gap-5">
-        <aside className="w-92 shrink-0 flex flex-col min-h-0 overflow-hidden rounded-lg border border-border bg-ink-300">
-          <div className="flex-1 min-h-0 overflow-y-auto px-2 py-3">
+      <div className="flex min-h-0 flex-1 gap-4">
+        <aside className="relative flex min-h-0 w-72 shrink-0 flex-col overflow-hidden rounded-3xl border border-border/55 bg-ink-300/70 shadow-sm 2xl:w-84">
+          <Icon.Folder size={108} className="pointer-events-none absolute -right-8 -top-7 rotate-6 text-primary-300 opacity-[0.035]" />
+          <div className="relative border-b border-border/45 px-4 py-3.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-txt-4">{t("workspace.subjectsLabel")}</p>
+          </div>
+          <div className="relative min-h-0 flex-1 overflow-y-auto px-2.5 py-3">
             {wm.isLoading && wm.sections.length === 0 ? (
               <div className="flex flex-col gap-2 px-2 py-3">
                 {Array.from({ length: 6 }).map((_, i) => (
@@ -116,11 +120,11 @@ export function DocumentsWorkspace({ subjects }: Props) {
             ) : (
               <div className="flex flex-col gap-3">
                 {sectionsByYear.map(({ year, entries }) => (
-                  <div key={year} className="flex flex-col">
+                  <div key={year} className="flex flex-col overflow-hidden rounded-2xl border border-border/35 bg-ink-200/30 p-1">
                     <button
                       type="button"
                       onClick={() => toggleYear(year)}
-                      className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-ink-200"
+                      className="flex min-h-9 w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left transition-colors hover:bg-ink-200/80"
                     >
                       <span className="text-txt-4">
                         {expandedYears.has(year) ? <Icon.ChevronDown size={14} /> : <Icon.ChevronRight size={14} />}
@@ -128,23 +132,23 @@ export function DocumentsWorkspace({ subjects }: Props) {
                       <span className="shrink-0 text-primary-300">
                         <SubjectFolderIcon open={expandedYears.has(year)} />
                       </span>
-                      <span className="text-[11px] font-semibold text-txt-3">
+                      <span className="text-xs font-semibold text-txt-2">
                         {year}
                       </span>
                     </button>
                     {expandedYears.has(year) && (
-                      <div className="flex flex-col pl-3">
+                      <div className="flex flex-col pl-2">
                         {entries.map(({ subject, bucket }) => {
                 const hasItems = bucket.folders.length > 0 || bucket.documents.length > 0;
                 const isExpanded = expandedSubjects.has(subject.id);
                 return (
-                  <div key={subject.id} className="overflow-hidden border-b border-border/80">
+                  <div key={subject.id} className="overflow-hidden border-t border-border/35 first:border-t-0">
                     <div
                       role="button"
                       tabIndex={0}
                       onClick={() => toggleSubject(subject.id)}
                       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && toggleSubject(subject.id)}
-                      className="w-full rounded-md px-2 py-2 text-left transition-colors cursor-pointer hover:bg-ink-200"
+                      className="w-full cursor-pointer rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-ink-200/80"
                     >
                       <div className="flex items-start gap-2">
                         <span className="mt-0.5 shrink-0 text-txt-4">
@@ -155,7 +159,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                         </span>
 
                         <div className="min-w-0 flex-1">
-                          <div className="truncate text-[13px] font-medium text-txt-1">
+                          <div className="truncate text-[13px] font-semibold text-txt-1">
                             {subject.name}
                           </div>
                         </div>
@@ -165,7 +169,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                               type="button"
                               title={t("actions.newDocument")}
                               onClick={() => wm.createDocument(subject.id, null)}
-                              className="text-txt-4 opacity-80 transition-opacity hover:opacity-100"
+                              className="flex h-7 w-7 items-center justify-center rounded-lg text-txt-4 transition-colors hover:bg-primary-300/10 hover:text-primary-300"
                             >
                               <AddDocumentIcon />
                             </button>
@@ -173,7 +177,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                               type="button"
                               title={t("actions.newFolder")}
                               onClick={() => wm.createFolder(subject.id, null)}
-                              className="text-txt-4 opacity-80 transition-opacity hover:opacity-100"
+                              className="flex h-7 w-7 items-center justify-center rounded-lg text-txt-4 transition-colors hover:bg-primary-300/10 hover:text-primary-300"
                             >
                               <AddFolderIcon />
                             </button>
@@ -184,7 +188,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
 
                     {isExpanded && (
                       <div className="pb-2">
-                        <div className="px-2">
+                        <div className="px-1.5">
                           {hasItems ? (
                             <DocumentTree
                               bucket={bucket}
@@ -213,16 +217,17 @@ export function DocumentsWorkspace({ subjects }: Props) {
           </div>
         </aside>
 
-        <section className="flex-1 min-h-0 flex flex-col">
+        <section className="flex min-h-0 min-w-0 flex-1 flex-col">
           {wm.selectedId ? (
             <DocumentEditor key={wm.selectedId} documentId={wm.selectedId} />
           ) : (
-            <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-border-hi bg-ink-300/40 px-6 py-12 text-center">
-              <span className="mb-2.5 flex h-12 w-12 items-center justify-center rounded-xl border border-primary-300/15 bg-tint-lavender text-primary-300">
-                <Icon.FileText size={20} />
+            <div className="relative flex flex-1 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-3xl border border-border/55 bg-ink-300/45 px-6 py-12 text-center shadow-sm">
+              <Icon.FileText size={190} className="pointer-events-none absolute -bottom-16 -right-10 rotate-12 text-primary-300 opacity-[0.035]" />
+              <span className="mb-2.5 flex h-14 w-14 items-center justify-center rounded-2xl border border-primary-300/20 bg-primary-300/8 text-primary-300 shadow-sm">
+                <Icon.FileText size={22} />
               </span>
-              <p className="text-sm font-medium text-txt-2">{t("emptySelection")}</p>
-              <p className="text-xs text-txt-4">{t("emptySelectionHint")}</p>
+              <p className="text-base font-semibold text-txt-1">{t("emptySelection")}</p>
+              <p className="mt-1 max-w-sm text-sm leading-6 text-txt-3">{t("emptySelectionHint")}</p>
             </div>
           )}
         </section>

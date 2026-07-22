@@ -6,13 +6,17 @@ import { getFolderSuggestions, groupByFolder, sortFolders } from "./utils";
 
 interface UseAssistantMaterialListManagerParams {
   subjectId: number;
+  createOpen?: boolean;
+  onCreateOpenChange?: (open: boolean) => void;
 }
 
-export function useAssistantMaterialListManager({ subjectId }: UseAssistantMaterialListManagerParams) {
+export function useAssistantMaterialListManager({ subjectId, createOpen, onCreateOpenChange }: UseAssistantMaterialListManagerParams) {
   const queryClient = useQueryClient();
-  const [showNew, setShowNew] = useState(false);
+  const [internalShowNew, setInternalShowNew] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [deleteId, setDeleteId] = useState<number | null>(null);
+  const showNew = createOpen ?? internalShowNew;
+  const setShowNew = onCreateOpenChange ?? setInternalShowNew;
 
   const invalidateKey = qk.materialsGrouped(subjectId);
 

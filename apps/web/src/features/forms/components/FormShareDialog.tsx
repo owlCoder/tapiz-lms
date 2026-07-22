@@ -81,38 +81,52 @@ export function FormShareDialog({ open, formId, subjectId, ownerAssistantId, onC
         )
       }
     >
-      <div className="flex flex-col gap-4">
+      <div className="sidepanel-theme-forms flex flex-col gap-4">
         {subjectId == null ? (
-          <p className="py-4 text-xs text-warn">{t("share.noSubject")}</p>
+          <div className="rounded-2xl border border-warn/20 bg-warn/5 px-4 py-5 text-center">
+            <span className="mx-auto mb-3 grid size-11 place-items-center rounded-xl border border-warn/22 bg-warn/8 text-warn"><Icon.Info size={18} /></span>
+            <p className="text-[13px] leading-relaxed text-warn">{t("share.noSubject")}</p>
+          </div>
         ) : (
           <>
-            <div className="flex flex-col gap-3">
-              <label className="text-xs font-medium text-txt-3">{t("share.member")}</label>
+            <div className="relative overflow-hidden rounded-2xl border border-primary-300/18 bg-primary-300/7 p-4">
+              <div aria-hidden className="absolute -right-5 -top-5 size-20 rotate-12 rounded-2xl border-2 border-primary-300/8" />
+              <div className="relative flex items-center gap-3">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-primary-300/22 bg-primary-300/10 text-primary-300"><Icon.Users size={18} /></span>
+                <div>
+                  <p className="font-display text-sm font-bold text-txt-1">{t("share.title")}</p>
+                  <p className="mt-0.5 text-[13px] leading-relaxed text-txt-3">{t("share.subtitle")}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid gap-3 rounded-2xl border border-border/55 bg-ink-100/45 p-4">
+              <label className="text-xs font-semibold text-txt-3">{t("share.member")}</label>
               <Select value={assistantId ?? ""} onChange={(e) => setAssistantId(Number(e.target.value) || null)}>
                 <option value="">{t("share.choose")}</option>
                 {candidates.map((m) => (
                   <option key={m.id} value={m.id}>{m.firstName} {m.lastName} · {m.email}</option>
                 ))}
               </Select>
-            </div>
-
-            <div className="flex flex-col gap-3">
-              <label className="text-xs font-medium text-txt-3">{t("share.permission")}</label>
+              <label className="mt-1 text-xs font-semibold text-txt-3">{t("share.permission")}</label>
               <Select value={permission} onChange={(e) => setPermission(e.target.value as FormSharePermission)}>
                 <option value="view">{t("share.view")}</option>
                 <option value="edit">{t("share.edit")}</option>
               </Select>
             </div>
 
-            <div className="flex flex-col gap-2 border-t border-border pt-3">
-              <span className="text-xs font-medium text-txt-3">{t("share.sharedWith")}</span>
+            <div className="flex flex-col gap-2.5 rounded-2xl border border-border/55 bg-ink-100/45 p-4">
+              <span className="font-display text-sm font-bold text-txt-1">{t("share.sharedWith")}</span>
               {shares.length === 0 ? (
-                <p className="text-xs text-txt-4">{t("share.empty")}</p>
+                <div className="rounded-xl border border-dashed border-border/70 bg-ink-200/40 px-4 py-7 text-center">
+                  <span className="mx-auto mb-2 grid size-9 place-items-center rounded-xl bg-ink-300/65 text-txt-4"><Icon.Users size={16} /></span>
+                  <p className="text-xs text-txt-4">{t("share.empty")}</p>
+                </div>
               ) : (
                 shares.map((s) => (
                   <div
                     key={s.assistantId}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-border bg-ink-200 px-3 py-2"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-border/55 bg-ink-200/60 px-3 py-2.5"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <UserInitialsAvatar firstName={s.firstName} lastName={s.lastName} size="sm" />

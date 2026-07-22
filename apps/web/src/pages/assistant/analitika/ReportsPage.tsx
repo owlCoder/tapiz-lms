@@ -14,18 +14,15 @@ export default function ReportsPage() {
       <PlanGate feature="analytics">
       <div className="space-y-5">
         <PageHeader
-          icon={<FileText size={18} className="text-primary-300 mt-1" />}
+          icon={<FileText size={18} />}
           title={t("reportsPage.title")}
           subtitle={t("reportsPage.subtitle")}
+          aside={<InfoBanner text={t("reportsPage.info")} />}
         />
-
-        <InfoBanner text={t("reportsPage.info")} />
 
         <ReportsTab />
       </div>
       </PlanGate>
   );
 }
-
-
 

@@ -3,12 +3,11 @@ import React, { useMemo, useState } from "react";
 import { SortConfig, sortRows } from "../../../../utils/scoreSheet";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
-import { Table, BarChart, Intersect } from "@tapizlabs/ui";
+import { BarChart, Intersect, SegmentedTabs, Surface, Table } from "@tapizlabs/ui";
 import { SheetGrid } from "../sheetgrid/SheetGrid";
 import { StatsPanel } from "../StatsPanel";
 import { InfoBanner } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
-import { SegmentedTabs } from "../../../../shared/components/ui/segmentedTabs";
 import type { FilterCondition, FilterLogic, SheetFilterState } from "../../hooks/useSheetFilter";
 import { SheetLockedBanner } from "./SheetLockedBanner";
 import { SheetFilterPanel } from "./SheetFilterPanel";
@@ -91,17 +90,17 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell, isLoc
       {isLocked && <SheetLockedBanner />}
       {filter.filterState.active && <InfoBanner text={t("filter.activeModeBanner")} />}
 
-      <div className="flex items-center justify-between gap-3 flex-wrap">
+      <Surface padding="sm" className="flex flex-wrap items-center justify-between gap-2">
         <SegmentedTabs
           activeId={layout.activeTab}
-          onChange={layout.onTabChange}
+          onChange={(id) => layout.onTabChange(id as "grid" | "stats")}
           items={[
             { id: "grid", label: t("sheetTab"), icon: <Table size={14} /> },
             { id: "stats", label: t("statsTab"), icon: <BarChart size={14} /> },
           ]}
         />
         {layout.actionBarSlot ?? null}
-      </div>
+      </Surface>
 
       {filterCols.length > 0 && (
         <SidePanel
@@ -164,5 +163,3 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell, isLoc
     </>
   );
 }
-
-

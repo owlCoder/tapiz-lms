@@ -9,7 +9,7 @@ import { SheetGridFooter } from "./SheetGridFooter";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
-import { Table } from "@tapizlabs/ui";
+import { Surface, Table } from "@tapizlabs/ui";
 
 const ROW_HEIGHT = 41;
 const OVERSCAN = 10;
@@ -186,12 +186,12 @@ export function SheetGrid({  sheet,
         onLockToggle={onLockToggle}
       />
 
-      <div className="card p-0 overflow-hidden" style={{ animation: "var(--animate-fade-in-up)" }}>
+      <Surface padding="none" className="overflow-hidden" style={{ animation: "var(--animate-fade-in-up)" }}>
         {isEmpty ? (
-          <div className="text-center text-txt-3 py-12">
-            <Table size={36} className="mx-auto mb-3 opacity-30" />
-            <p className="text-sm mb-1">{t("grid.emptyTitle")}</p>
-            <p className="text-xs">{t("grid.emptyDesc")}</p>
+          <div className="px-6 py-14 text-center text-txt-3">
+            <span className="mx-auto mb-3 grid size-12 place-items-center rounded-2xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><Table size={20} /></span>
+            <p className="mb-1 font-display text-base font-bold text-txt-1">{t("grid.emptyTitle")}</p>
+            <p className="text-[13px]">{t("grid.emptyDesc")}</p>
           </div>
         ) : (
           <div className="relative">
@@ -239,8 +239,7 @@ export function SheetGrid({  sheet,
           visibleColsCount={visibleCols.length}
           hiddenCount={hiddenCount}
         />
-      </div>
+      </Surface>
     </>
   );
 }
-

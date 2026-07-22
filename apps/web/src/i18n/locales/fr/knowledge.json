@@ -19,8 +19,14 @@
     "emptyDescription": "Tous les travaux de vos matières ont été corrigés.",
     "submittedAt": "Soumis le {{date}}",
     "deadline": "Échéance {{date}}",
+    "noDeadline": "Sans échéance",
     "overdue": "En retard",
-    "grade": "Corriger"
+    "grade": "Corriger",
+    "summary": {
+      "ungraded": "Non corrigés",
+      "subjects": "Matières",
+      "overdue": "En retard"
+    }
   },
   "examDraw": {
     "bankLabel": "Banque de questions",

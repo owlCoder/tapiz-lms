@@ -29,15 +29,16 @@ Radii: `--lp-radius-sm: 4px` (buttons), `--lp-radius: 20px` (cards), `--lp-radiu
 ## 2. Scale & rhythm
 
 - `--lp-max: 1280px` · `--lp-pad: clamp(1.1rem, 4vw, 2rem)` · `--lp-gap: clamp(1rem, 2vw, 1.5rem)`
-- Section vertical rhythm: `--lp-section-y: clamp(3rem, 6vw, 6rem)` (roomier than the rest of Tapiz)
+- Section vertical rhythm: `--lp-section-y: clamp(3rem, 5vw, 4.75rem)` so the page stays generous without leaving empty viewport-sized gaps.
 - Container: `width: min(100% - 2*pad, max); margin-inline: auto`
 
 ## 3. Signature patterns (mirrored section anatomy)
 
-- **Hero**: a rounded-32px card inset from the page edge, `#ebeaec` base with a warm
-  orange/coral radial mesh (right edge + bottom-left) and a soft vignette; centered
-  ink copy; three **dark `--lp-ink` feature cards overlap the card's bottom edge**
-  (`margin-top: -172px`), hover `--lp-ink-3`, orange icons.
+- **Hero**: a two-column cosmos composition. The left panel owns the complete LMS
+  proposition and conversion actions; the right rail stacks two compact proof cards.
+  At tablet width the proof cards sit side by side, and on mobile all panels stack.
+  Keep the initial viewport useful by preventing narrow proof cards from forcing an
+  excessively tall hero.
 - **Trust band**: grayscale logo **marquee** (20s linear scroll, edge fade via
   `mask-image`, pauses on hover/focus and under reduced motion).
 - **Features**: **sticky stacking cards** (`position: sticky`, `top: 120px + index*20px`),

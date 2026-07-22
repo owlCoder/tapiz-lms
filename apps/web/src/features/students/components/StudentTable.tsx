@@ -1,12 +1,11 @@
 // Table of registered students with edit and password-reset actions.
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Edit, RefreshCw } from "@tapizlabs/ui";
+import { Badge, Button, Edit, RefreshCw } from "@tapizlabs/ui";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../shared/components/shared/NoStudentsState";
 import { Student } from "../../../shared/models/Student";
 import { StatusBadge } from "../../../shared/components/ui/feedback/StatusBadge";
-import { Spinner } from "@tapizlabs/ui";
 import { DataTable } from "@tapizlabs/ui";
 import type { Column } from "@tapizlabs/ui";
 
@@ -24,9 +23,6 @@ interface Props {
   sortDir?: "asc" | "desc";
   onSort?: (field: string) => void;
 }
-
-const INDEX_PILL =
-  "inline-block whitespace-nowrap border border-primary-300/20 bg-primary-300/5 px-1.5 py-0.5 text-[11px] font-bold text-primary-300";
 
 export const StudentTable = memo(function StudentTable({
   students,
@@ -52,9 +48,9 @@ export const StudentTable = memo(function StudentTable({
         header: t("students.table.index"),
         sortable: true,
         cell: (s) => (
-          <span className={INDEX_PILL}>
+          <Badge variant="info" className="whitespace-nowrap">
             {s.smer} {s.indexNumber}/{s.enrollmentYear}
-          </span>
+          </Badge>
         ),
       },
       {
@@ -64,14 +60,14 @@ export const StudentTable = memo(function StudentTable({
         cell: (s) => (
           <>
             <span className="font-semibold text-txt-1">{s.lastName} {s.firstName}</span>
-            <p className="mt-0.5 break-all text-[11px] text-txt-3 lg:hidden">{s.email}</p>
+            <p className="mt-0.5 break-all text-xs text-txt-3 lg:hidden">{s.email}</p>
           </>
         ),
       },
       {
         id: "email",
         header: "Email",
-        className: "hidden lg:table-cell break-all text-[11px] text-txt-3",
+        className: "hidden lg:table-cell break-all text-xs text-txt-3",
         cell: (s) => s.email,
       },
       {
@@ -81,9 +77,9 @@ export const StudentTable = memo(function StudentTable({
         className: "hidden xl:table-cell",
         cell: (s) =>
           s.grupa != null ? (
-            <span className="border border-primary-300/20 px-1.5 py-0.5 text-[11px] font-bold text-primary-300">
+            <Badge variant="info">
               G{s.grupa}
-            </span>
+            </Badge>
           ) : (
             <span className="text-txt-4">-</span>
           ),
@@ -122,36 +118,39 @@ export const StudentTable = memo(function StudentTable({
       serverSort={serverSort}
       rowActions={(s) => (
         <div className="flex flex-wrap items-center justify-end gap-1.5">
-          <button
+          <Button
+            variant="secondary"
+            size="xs"
+            icon={<Edit size={13} />}
             onClick={() => onEditRequest(s)}
-            className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-primary-300/20 px-2.5 py-1 text-[11px] font-semibold text-primary-300 transition-colors hover:bg-primary-300/10"
           >
-            <Edit size={13} />
             {t("students.table.editData")}
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="secondary"
+            size="xs"
+            icon={<RefreshCw size={13} />}
             onClick={() => onResetRequest(s)}
             disabled={resetting === s.id}
-            className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-good/30 px-2.5 py-1 text-[11px] font-semibold text-good transition-colors hover:bg-good/10 disabled:cursor-not-allowed disabled:opacity-50"
+            loading={resetting === s.id}
           >
-            {resetting === s.id ? <Spinner color="border-current" /> : <RefreshCw size={13} />}
             {t("students.table.resetPassword")}
-          </button>
+          </Button>
         </div>
       )}
       mobileCard={(s) => (
         <div className="flex flex-col gap-2 border-b border-border p-3.5">
           <div className="flex items-start justify-between">
             <div>
-              <div className="mb-1 text-[11px]">
-                <span className={INDEX_PILL}>
+              <div className="mb-1 text-xs">
+                <Badge variant="info">
                   {s.smer} {s.indexNumber}/{s.enrollmentYear}
-                </span>
+                </Badge>
               </div>
               <div className="mb-0.5 font-semibold text-txt-1">{s.lastName} {s.firstName}</div>
-              <div className="break-all text-[11px] text-txt-3">{s.email}</div>
+              <div className="break-all text-xs text-txt-3">{s.email}</div>
               {s.grupa != null && (
-                <div className="mt-0.5 text-[11px] text-primary-300">
+                <div className="mt-0.5 text-xs text-primary-300">
                   {t("students.table.groupLabel", { number: s.grupa })}
                 </div>
               )}
@@ -164,21 +163,24 @@ export const StudentTable = memo(function StudentTable({
             </div>
           </div>
           <div className="grid w-full grid-cols-2 gap-2">
-            <button
+            <Button
+              variant="secondary"
+              size="xs"
+              icon={<Edit size={13} />}
               onClick={() => onEditRequest(s)}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-primary-300/20 px-2.5 py-1 text-[11px] font-semibold text-primary-300 transition-colors hover:bg-primary-300/10"
             >
-              <Edit size={13} />
               {t("students.table.editData")}
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="secondary"
+              size="xs"
+              icon={<RefreshCw size={13} />}
               onClick={() => onResetRequest(s)}
               disabled={resetting === s.id}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-good/30 px-2.5 py-1 text-[11px] font-semibold text-good transition-colors hover:bg-good/10 disabled:cursor-not-allowed disabled:opacity-50"
+              loading={resetting === s.id}
             >
-              {resetting === s.id ? <Spinner color="border-current" /> : <RefreshCw size={13} />}
               {t("students.table.resetPassword")}
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -186,4 +188,3 @@ export const StudentTable = memo(function StudentTable({
     />
   );
 });
-

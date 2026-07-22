@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Plus } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { Button, Input, Plus } from "@tapizlabs/ui";
 
 interface Props {
   onCreate: (content: string) => void;
@@ -23,25 +22,24 @@ export function TodoAddForm({ onCreate }: Props) {
   };
 
   return (
-    <div className="flex flex-col sm:flex-row gap-2">
-      <input
+    <div className="flex flex-col gap-2 rounded-2xl border border-border/60 bg-ink-200/80 p-3 shadow-sm sm:flex-row">
+      <Input
         type="text"
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={t("todos.placeholder")}
-        className="rounded-lg h-10 flex-1 px-3.5 text-sm bg-ink-200 border border-border text-txt-1 placeholder:text-txt-4 outline-none focus:border-primary-300/40 transition-colors"
+        className="min-w-0 flex-1"
       />
       <Button
         variant="primary"
         icon={<Plus size={14} />}
         onClick={submit}
         disabled={!value.trim()}
-        className="w-full sm:w-auto justify-center h-10"
+        className="w-full justify-center sm:w-auto"
       >
         {t("todos.add")}
       </Button>
     </div>
   );
 }
-

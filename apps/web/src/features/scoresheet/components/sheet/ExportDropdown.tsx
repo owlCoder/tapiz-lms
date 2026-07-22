@@ -28,6 +28,7 @@ export function ExportDropdown({
     <ActionMenu
       label={busy ? t("common.generating") : t("advanced")}
       icon={<Table size={14} />}
+      buttonSize="sm"
       buttonVariant="secondary"
       buttonClassName="w-full sm:w-auto"
       fullWidth

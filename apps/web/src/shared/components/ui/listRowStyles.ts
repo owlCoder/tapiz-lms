@@ -10,9 +10,9 @@
  * Rows with no nested expanding content can just use `LIST_ROW_CLASSNAME`.
  */
 export const LIST_ROW_SHELL_CLASSNAME =
-  "group rounded-2xl border border-border/60 bg-ink-200/90 shadow-sm transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary-300/25 hover:bg-primary-300/5 hover:shadow-md";
+  "group relative isolate overflow-hidden rounded-2xl border border-border/55 bg-ink-200/95 shadow-sm transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary-300/25 hover:bg-primary-300/5 hover:shadow-md";
 
-export const LIST_ROW_PADDING_CLASSNAME = "px-4 py-3.5";
+export const LIST_ROW_PADDING_CLASSNAME = "p-5";
 
 export const LIST_ROW_CLASSNAME = `${LIST_ROW_SHELL_CLASSNAME} ${LIST_ROW_PADDING_CLASSNAME}`;
 

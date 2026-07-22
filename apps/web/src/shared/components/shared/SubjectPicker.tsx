@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Button, Check, Grid, Repeat, Search, SidePanel } from "@tapizlabs/ui";
+import { Button, Check, EmptyState, Grid, Repeat, SearchInput, SidePanel, Surface } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { Subject } from "../../models/Subject";
 
@@ -50,15 +50,16 @@ export function SubjectPicker({
 
   return (
     <div className={`w-full ${className}`.trim()}>
-      <div className="rounded-lg border border-border bg-ink-200 px-4 py-3">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 items-start gap-3">
-            <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/16 bg-primary-300/8 text-primary-300">
+      <Surface padding="md" className="relative overflow-hidden">
+        <Grid aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rotate-12 text-primary-300 opacity-[0.055]" />
+        <div className="relative flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-300/16 bg-primary-300/8 text-primary-300">
               <Grid size={16} />
             </div>
 
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold text-txt-4">
+              <p className="text-xs font-semibold text-txt-4">
                 {t("selector.activeLabel")}
               </p>
               <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -75,14 +76,14 @@ export function SubjectPicker({
           <Button
             variant="primary"
             size="sm"
-            className="shrink-0 self-center whitespace-nowrap"
+            className="shrink-0 whitespace-nowrap"
             iconRight={<Repeat size={12} />}
             onClick={() => setOpen(true)}
           >
             {t("selector.change")}
           </Button>
         </div>
-      </div>
+      </Surface>
 
       <SidePanel
         isOpen={open}
@@ -92,20 +93,15 @@ export function SubjectPicker({
         closeLabel={t("selector.close")}
       >
         <div className="space-y-3">
-          <label className="relative block">
-            <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-primary-300" />
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={t("selector.searchPlaceholder")}
-              className="input-field w-full pl-9 text-sm"
-            />
-          </label>
+          <SearchInput
+            value={query}
+            onChange={setQuery}
+            placeholder={t("selector.searchPlaceholder")}
+            wrapperClassName="w-full"
+          />
 
           {filteredSubjects.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-border-hi px-4 py-8 text-center text-sm text-txt-4">
-              {t("selector.noResults")}
-            </div>
+            <EmptyState icon={<Grid size={20} />} message={t("selector.noResults")} />
           ) : (
             <div className="flex flex-col gap-2">
               {filteredSubjects.map((subject) => {

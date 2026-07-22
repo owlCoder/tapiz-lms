@@ -275,11 +275,49 @@ div[role="dialog"][aria-modal="true"]:has(> div.h-full.w-full.flex-col.overflow-
 }
 
 div[role="dialog"][aria-modal="true"] > div.h-full.w-full.flex-col.overflow-hidden {
+  position: relative;
   border-left: 1px solid color-mix(in srgb, var(--color-border-hi) 60%, transparent);
   background:
     radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--color-primary-300) 7%, transparent), transparent 30%),
     var(--color-ink-200) !important;
   box-shadow: -28px 0 72px rgba(0, 0, 0, 0.28);
+}
+
+div[role="dialog"][aria-modal="true"] > div.h-full.w-full.flex-col.overflow-hidden::before,
+div[role="dialog"][aria-modal="true"] > div.h-full.w-full.flex-col.overflow-hidden::after {
+  position: absolute;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+  border: 2px solid color-mix(in srgb, var(--color-primary-300) 9%, transparent);
+}
+
+div[role="dialog"][aria-modal="true"] > div.h-full.w-full.flex-col.overflow-hidden::before {
+  top: 7.5rem;
+  right: -2.25rem;
+  width: 7rem;
+  height: 5.25rem;
+  transform: rotate(12deg);
+  border-radius: 1.35rem;
+  box-shadow:
+    -3.5rem 2.75rem 0 -1.35rem color-mix(in srgb, var(--color-primary-300) 6%, transparent),
+    -5.5rem -1rem 0 -1.7rem color-mix(in srgb, var(--color-primary-300) 5%, transparent);
+}
+
+div[role="dialog"][aria-modal="true"] > div.h-full.w-full.flex-col.overflow-hidden::after {
+  bottom: 3.5rem;
+  left: -2.75rem;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  box-shadow:
+    2.65rem -2rem 0 -1.65rem color-mix(in srgb, var(--color-primary-300) 6%, transparent),
+    5.4rem 1.3rem 0 -2.1rem color-mix(in srgb, var(--color-primary-300) 5%, transparent);
+}
+
+div[role="dialog"][aria-modal="true"] > div.h-full.w-full.flex-col.overflow-hidden > * {
+  position: relative;
+  z-index: 1;
 }
 
 div[role="dialog"][aria-modal="true"] > div.h-full.w-full.flex-col.overflow-hidden > div:first-child {

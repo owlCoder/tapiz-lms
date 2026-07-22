@@ -7,7 +7,19 @@ import { useQueryClient } from "@tanstack/react-query";
 import { attendanceService, useSessions } from "../../../features/attendance";
 import { useMySubjects } from "../../../features/subjects";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { InfoBanner, Button, Skeleton, Check, X, Scan } from "@tapizlabs/ui";
+import {
+  Button,
+  Check,
+  CheckCircle,
+  InfoBanner,
+  QrCode,
+  Scan,
+  Select,
+  Skeleton,
+  Surface,
+  UserCheck,
+  X,
+} from "@tapizlabs/ui";
 import { qk } from "../../../shared/queryKeys";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { readQRFrame } from "../../../utils/readQRFrame";
@@ -16,6 +28,7 @@ import { readQRFrame } from "../../../utils/readQRFrame";
 const REPEAT_SCAN_COOLDOWN_MS = 4000;
 // Pause between an accepted scan and the next camera read, so the feedback is visible.
 const NEXT_SCAN_DELAY_MS = 1200;
+const SCAN_STEP_ICONS = [Scan, QrCode, CheckCircle] as const;
 
 interface ScanFeedEntry {
   id: number;
@@ -39,6 +52,7 @@ export default function ScanStudentsPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number | null>(null);
+  const resumeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastScanRef = useRef<{ text: string; at: number } | null>(null);
   const feedIdRef = useRef(0);
 
@@ -58,7 +72,9 @@ export default function ScanStudentsPage() {
 
   const stopCamera = () => {
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    if (resumeTimeoutRef.current !== null) clearTimeout(resumeTimeoutRef.current);
     rafRef.current = null;
+    resumeTimeoutRef.current = null;
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
     setScanning(false);
@@ -106,7 +122,9 @@ export default function ScanStudentsPage() {
           const accepted = await handleDecoded(result, effectiveSessionId);
           if (accepted) {
             // Brief pause so the result is readable before the next scan.
-            setTimeout(() => {
+            resumeTimeoutRef.current = setTimeout(() => {
+              resumeTimeoutRef.current = null;
+              if (!streamRef.current) return;
               rafRef.current = requestAnimationFrame(() => { void tick(); });
             }, NEXT_SCAN_DELAY_MS);
             return;
@@ -135,26 +153,26 @@ export default function ScanStudentsPage() {
   };
 
   return (
-      <div className="mx-auto space-y-5">
+      <div className="flex w-full flex-col gap-6 px-2 py-6">
         <PageHeader
-          icon={<Scan size={18} className="text-primary-300 mt-1" />}
+          icon={<Scan size={18} />}
           title={t("scanStudents.page.title")}
           subtitle={t("scanStudents.page.subtitle")}
+          aside={<InfoBanner text={t("scanStudents.page.info")} />}
         />
 
-        <InfoBanner text={t("scanStudents.page.info")} />
-
-        <div className="card space-y-4" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
-            <div>
-              <p className="text-sm mb-1">{t("qr.page.subjectLabel")}</p>
+        <Surface radius="xl" padding="md" className="relative overflow-hidden animate-fade-in-up">
+          <Scan aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-8 size-36 rotate-12 text-primary-300 opacity-[0.045]" />
+          <div className="relative grid grid-cols-1 items-end gap-4 md:grid-cols-3">
+            <label className="space-y-1.5">
+              <span className="text-xs font-semibold text-txt-2">{t("qr.page.subjectLabel")}</span>
               {loadingSubjects ? (
-                <Skeleton className="h-11 w-full" />
+                <Skeleton className="h-10 w-full rounded-xl" />
               ) : (
-                <select
-                  className="input-field w-full"
+                <Select
+                  className="w-full"
                   value={effectiveSubjectId ?? ""}
-                  onChange={(e) => handleSubjectChange(e.target.value ? Number(e.target.value) : null)}
+                  onChange={(event) => handleSubjectChange(event.target.value ? Number(event.target.value) : null)}
                 >
                   <option value="" disabled>
                     {t("qr.page.subjectLabel")}
@@ -164,18 +182,18 @@ export default function ScanStudentsPage() {
                       {subject.name} {subject.academicYear}
                     </option>
                   ))}
-                </select>
+                </Select>
               )}
-            </div>
-            <div>
-              <p className="text-sm mb-1">{t("scanStudents.page.sessionLabel")}</p>
+            </label>
+            <label className="space-y-1.5">
+              <span className="text-xs font-semibold text-txt-2">{t("scanStudents.page.sessionLabel")}</span>
               {loadingSessions ? (
-                <Skeleton className="h-11 w-full" />
+                <Skeleton className="h-10 w-full rounded-xl" />
               ) : (
-                <select
-                  className="input-field w-full"
+                <Select
+                  className="w-full"
                   value={effectiveSessionId ?? ""}
-                  onChange={(e) => handleSessionChange(e.target.value ? Number(e.target.value) : null)}
+                  onChange={(event) => handleSessionChange(event.target.value ? Number(event.target.value) : null)}
                 >
                   <option value="" disabled>
                     {t("scanStudents.page.sessionLabel")}
@@ -185,23 +203,23 @@ export default function ScanStudentsPage() {
                       {session.sessionType} #{session.sessionNumber}
                     </option>
                   ))}
-                </select>
+                </Select>
               )}
-            </div>
+            </label>
             <div>
               {!scanning ? (
                 <Button
                   variant="primary"
                   fullWidth
-                  size="lg"
-                  onClick={startScan}
+                  size="md"
+                  onClick={() => void startScan()}
                   disabled={!effectiveSessionId}
                   icon={<Scan size={15} />}
                 >
                   {t("scanStudents.page.startBtn")}
                 </Button>
               ) : (
-                <Button variant="secondary" fullWidth size="lg" onClick={stopCamera} icon={<X size={15} />}>
+                <Button variant="secondary" fullWidth size="md" onClick={stopCamera} icon={<X size={15} />}>
                   {t("scanStudents.page.stopBtn")}
                 </Button>
               )}
@@ -209,65 +227,87 @@ export default function ScanStudentsPage() {
           </div>
 
           {effectiveSubjectId && !loadingSessions && sortedSessions.length === 0 && (
-            <p className="text-sm text-txt-3">{t("scanStudents.page.noSessions")}</p>
+            <p className="relative mt-3 text-sm text-txt-3">{t("scanStudents.page.noSessions")}</p>
           )}
-        </div>
+        </Surface>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="relative aspect-square overflow-hidden rounded-2xl bg-ink-100 shadow-lg">
-            <video ref={videoRef} className="w-full h-full object-cover" playsInline muted />
-            <canvas ref={canvasRef} className="hidden" />
+        <Surface radius="xl" padding="none" className="relative isolate overflow-hidden">
+          <QrCode aria-hidden="true" className="pointer-events-none absolute -bottom-12 -left-8 size-40 -rotate-12 text-primary-300 opacity-[0.04]" />
+          <div className="relative grid min-h-[32rem] grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.75fr)]">
+            <div className="relative min-h-[28rem] overflow-hidden bg-ink-100/55 lg:min-h-[32rem]">
+              <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover" playsInline muted />
+              <canvas ref={canvasRef} className="hidden" />
 
-            {!scanning && (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center animate-fade-in px-6">
-                  <Scan size={48} className="mx-auto mb-2 text-primary-500" />
-                  <p className="text-sm text-txt-2">
-                    {cameraError ? t("scanStudents.page.cameraError") : t("scanStudents.page.cameraIdle")}
-                  </p>
+              {!scanning ? (
+                <div className="absolute inset-0 flex items-center justify-center px-6">
+                  <div className="max-w-md text-center animate-fade-in">
+                    <span className={`mx-auto mb-4 grid size-16 place-items-center rounded-2xl border ${cameraError ? "border-warn/25 bg-warn/8 text-warn" : "border-primary-300/20 bg-primary-300/8 text-primary-300"}`}>
+                      <Scan size={25} />
+                    </span>
+                    <h2 className="font-display text-lg font-semibold text-txt-1">
+                      {cameraError ? t("scanStudents.page.cameraError") : t("scanStudents.page.cameraIdle")}
+                    </h2>
+                    <p className="mt-2 text-sm leading-relaxed text-txt-3">{t("scanStudents.page.cameraHint")}</p>
+                  </div>
                 </div>
-              </div>
-            )}
+              ) : null}
 
-            {scanning && (
-              <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute inset-6 border-2 border-white/30 rounded-xl">
-                  <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-primary-400 rounded-tl-lg" />
-                  <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-primary-400 rounded-tr-lg" />
-                  <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-primary-400 rounded-bl-lg" />
-                  <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-primary-400 rounded-br-lg" />
+              {scanning ? (
+                <div className="pointer-events-none absolute inset-0 bg-black/10">
+                  <div className="absolute inset-[12%] rounded-2xl border border-white/30 shadow-[0_0_0_999px_rgba(0,0,0,0.18)]">
+                    <div className="absolute left-0 top-0 size-10 rounded-tl-xl border-l-4 border-t-4 border-primary-300" />
+                    <div className="absolute right-0 top-0 size-10 rounded-tr-xl border-r-4 border-t-4 border-primary-300" />
+                    <div className="absolute bottom-0 left-0 size-10 rounded-bl-xl border-b-4 border-l-4 border-primary-300" />
+                    <div className="absolute bottom-0 right-0 size-10 rounded-br-xl border-b-4 border-r-4 border-primary-300" />
+                    <span className="absolute left-5 right-5 top-1/2 h-0.5 bg-primary-300/75 shadow-[0_0_14px_rgba(96,165,250,0.7)]" />
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
-
-          <div className="card space-y-3">
-            <div className="flex items-center justify-between">
-              <p className="text-xs font-semibold">{t("scanStudents.page.feedTitle")}</p>
-              <span className="text-xs text-txt-3">{t("scanStudents.page.scannedCount", { count: successCount })}</span>
+              ) : null}
             </div>
-            {feed.length === 0 ? (
-              <p className="text-sm text-txt-3">{t("scanStudents.page.feedEmpty")}</p>
-            ) : (
-              <ul className="space-y-2">
-                {feed.map((entry) => (
-                  <li key={entry.id} className="flex items-center gap-2 text-sm">
-                    {entry.status === "success" ? (
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-500">
-                        <Check size={12} className="text-white" />
-                      </span>
-                    ) : (
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-warn">
-                        <X size={12} className="text-white" />
-                      </span>
-                    )}
-                    <span className={entry.status === "success" ? "text-txt-1" : "text-txt-2"}>{entry.label}</span>
-                  </li>
+
+            <aside className="flex min-w-0 flex-col border-t border-border/55 bg-ink-200/62 p-5 lg:border-l lg:border-t-0">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="grid size-10 place-items-center rounded-xl border border-primary-300/18 bg-primary-300/8 text-primary-300"><UserCheck size={17} /></span>
+                  <h2 className="font-display text-base font-semibold text-txt-1">{t("scanStudents.page.feedTitle")}</h2>
+                </div>
+                <span className="rounded-lg border border-primary-300/16 bg-primary-300/7 px-2.5 py-1 text-xs font-semibold tabular-nums text-primary-300">
+                  {t("scanStudents.page.scannedCount", { count: successCount })}
+                </span>
+              </div>
+
+              <div className="mt-4 grid gap-2">
+                {SCAN_STEP_ICONS.map((StepIcon, index) => (
+                  <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-100/38 px-3 py-2.5">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary-300/8 text-primary-300"><StepIcon size={14} /></span>
+                    <span className="text-xs font-medium text-txt-2">{t(`scanStudents.page.steps.${index + 1}`)}</span>
+                    <span className="ml-auto text-[11px] tabular-nums text-txt-4">0{index + 1}</span>
+                  </div>
                 ))}
-              </ul>
-            )}
+              </div>
+
+              <div className="mt-5 min-h-0 flex-1 overflow-y-auto">
+                {feed.length === 0 ? (
+                  <div className="flex h-full min-h-36 flex-col items-center justify-center rounded-xl border border-dashed border-border/65 bg-ink-100/25 px-5 text-center">
+                    <QrCode size={20} className="text-primary-300" />
+                    <p className="mt-2 text-sm text-txt-3">{t("scanStudents.page.feedEmpty")}</p>
+                  </div>
+                ) : (
+                  <ul className="space-y-2">
+                    {feed.map((entry) => (
+                      <li key={entry.id} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-100/38 px-3 py-2.5 text-sm">
+                        <span className={`grid size-8 shrink-0 place-items-center rounded-lg ${entry.status === "success" ? "bg-good/10 text-good" : "bg-warn/10 text-warn"}`}>
+                          {entry.status === "success" ? <Check size={14} /> : <X size={14} />}
+                        </span>
+                        <span className={entry.status === "success" ? "text-txt-1" : "text-txt-2"}>{entry.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </aside>
           </div>
-        </div>
+        </Surface>
       </div>
   );
 }

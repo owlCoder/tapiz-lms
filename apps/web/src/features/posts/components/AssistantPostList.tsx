@@ -15,19 +15,14 @@ import {
 } from "./assistant-post-list";
 import { PostsEmptyState } from "./post-list/PostsEmptyState";
 
-export function AssistantPostList({ subjectId }: AssistantPostListProps) {
+export function AssistantPostList({ subjectId, createOpen, onCreateOpenChange }: AssistantPostListProps) {
   const { t } = useTranslation("subjects");
-  const manager = useAssistantPostListManager({ subjectId });
+  const manager = useAssistantPostListManager({ subjectId, createOpen, onCreateOpenChange });
 
   return (
     <div className="flex flex-col gap-4">
       <PostsHeader
         total={manager.total}
-        showNew={manager.showNew}
-        onShowNew={() => {
-          manager.setShowNew(true);
-          manager.setEditingId(null);
-        }}
       />
 
       <SubjectStorageUsageBar subjectId={subjectId} />
@@ -98,4 +93,3 @@ export function AssistantPostList({ subjectId }: AssistantPostListProps) {
     </div>
   );
 }
-

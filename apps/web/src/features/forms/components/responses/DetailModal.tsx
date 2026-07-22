@@ -34,7 +34,12 @@ export function DetailModal({
   return createPortal(
     <div className="fixed inset-0 z-9999 flex items-end justify-center sm:items-center sm:p-4">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={manager.editing ? undefined : onClose} />
-      <div className="relative flex max-h-[92dvh] w-full max-w-lg flex-col rounded-t-2xl border border-border-hi bg-ink-200 sm:max-h-[90vh] sm:rounded-lg">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={t("modal.responseTitle", { index: index + 1 })}
+        className="relative flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl border border-border/65 bg-ink-200 shadow-(--tapiz-shadow-lg) animate-scale-in sm:max-h-[90vh] sm:rounded-2xl"
+      >
         <DetailModalHeader
           title={t("modal.responseTitle", { index: index + 1 })}
           submittedAt={formatSubmittedAt(response.submittedAt, i18n.language)}

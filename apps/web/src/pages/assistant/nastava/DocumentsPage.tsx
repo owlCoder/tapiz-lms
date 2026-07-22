@@ -26,8 +26,8 @@ export default function DocumentsPage() {
   }, []);
 
   return (
-      <PlanGate feature="documents">
-        <div className="flex flex-col gap-6 px-2 py-6 w-full h-full min-h-0">
+    <PlanGate feature="documents">
+      <div className="flex h-full min-h-0 w-full flex-col gap-5 px-2 py-6">
           {isLoading ? (
             <SkeletonPageHeader />
           ) : (
@@ -35,20 +35,22 @@ export default function DocumentsPage() {
               title={t("page.title")}
               subtitle={t("page.subtitle")}
               icon={<Icon.FileText size={20} />}
+              aside={<InfoBanner text={t("page.info")} />}
             />
           )}
 
-          {!isLoading && <InfoBanner text={t("page.info")} />}
-
           {!isLoading && !hasSubjects ? (
-            <div className="py-12 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
-              <Icon.FileText size={28} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
-              <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("page.noSubjects")}</p>
+            <div className="relative flex min-h-80 flex-col items-center justify-center overflow-hidden rounded-3xl border border-border/60 bg-ink-300/55 px-6 py-12 text-center">
+              <Icon.FileText size={150} className="pointer-events-none absolute -bottom-12 -right-8 rotate-12 text-primary-300 opacity-[0.035]" />
+              <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-primary-300/20 bg-primary-300/8 text-primary-300">
+                <Icon.FileText size={24} />
+              </span>
+              <p className="text-sm font-medium text-txt-2">{t("page.noSubjects")}</p>
             </div>
           ) : null}
 
           {!isLoading && hasSubjects && !desktopOnly && (
-            <div className="flex-1 min-h-0 flex">
+            <div className="flex min-h-0 flex-1">
               <DocumentsWorkspace subjects={subjects} />
             </div>
           )}
@@ -56,25 +58,24 @@ export default function DocumentsPage() {
           {!isLoading && hasSubjects && desktopOnly && (
             <div className="flex-1 min-h-[28rem] flex items-center justify-center">
               <div
-                className="w-full max-w-lg rounded-md border px-6 py-8 text-center"
-                style={{ borderColor: "var(--color-border-hi)", background: "var(--color-ink-300)" }}
+                className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-border/60 bg-ink-300/60 px-7 py-9 text-center shadow-sm"
               >
+                <Icon.Monitor size={140} className="pointer-events-none absolute -bottom-12 -right-8 rotate-6 text-primary-300 opacity-[0.035]" />
                 <div
-                  className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-sm border"
-                  style={{ borderColor: "var(--color-border)", color: "var(--color-primary-300)", background: "var(--color-ink-200)" }}
+                  className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-primary-300/20 bg-primary-300/8 text-primary-300"
                 >
                   <Icon.Monitor size={24} />
                 </div>
                 <div className="text-xl font-semibold" style={{ color: "var(--color-txt-1)" }}>
                   {t("desktopOnly.title")}
                 </div>
-                <p className="mt-3 text-sm leading-7" style={{ color: "var(--color-txt-3)" }}>
+                <p className="mt-3 text-sm leading-6 text-txt-3">
                   {t("desktopOnly.description")}
                 </p>
               </div>
             </div>
           )}
-        </div>
-      </PlanGate>
+      </div>
+    </PlanGate>
   );
 }

@@ -152,8 +152,8 @@ export function FormResponsesView({ isOpen, form, onBack }: Props) {
         />
       )}
 
-      <div className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="sidepanel-theme-forms space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/55 bg-ink-100/48 p-3">
           <div className={segmentedTabContainerClass}>
             {(["tabela", "statistika"] as const).map(tab => (
               <button
@@ -205,13 +205,15 @@ export function FormResponsesView({ isOpen, form, onBack }: Props) {
                   <EmptyResponses onCopyLink={copyLink} />
                 ) : (
                   <>
-                    <ResponsesTable
-                      responses={responses}
-                      questions={questions}
-                      onViewDetails={(idx) => { setDetailStartEditing(false); setDetailIdx(idx); }}
-                      onEditResponse={isOwner ? (idx) => { setDetailStartEditing(true); setDetailIdx(idx); } : undefined}
-                      onDeleteResponse={isOwner ? handleDeleteResponse : undefined}
-                    />
+                    <div className="overflow-hidden rounded-2xl border border-border/55 bg-ink-100/38 shadow-[0_18px_46px_rgba(0,0,0,0.08)]">
+                      <ResponsesTable
+                        responses={responses}
+                        questions={questions}
+                        onViewDetails={(idx) => { setDetailStartEditing(false); setDetailIdx(idx); }}
+                        onEditResponse={isOwner ? (idx) => { setDetailStartEditing(true); setDetailIdx(idx); } : undefined}
+                        onDeleteResponse={isOwner ? handleDeleteResponse : undefined}
+                      />
+                    </div>
                     <ResponsesStats responses={responses} questionsCount={questions.length} />
                   </>
                 )}
@@ -227,5 +229,4 @@ export function FormResponsesView({ isOpen, form, onBack }: Props) {
     </SidePanel>
   );
 }
-
 

@@ -11,7 +11,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
 
   if (numCols.length === 0)
     return (
-      <div className="text-center text-txt-3 py-6 text-sm">
+      <div className="rounded-2xl border border-dashed border-border/70 bg-ink-100/42 px-6 py-12 text-center text-sm text-txt-3">
         {t("stats.noNumericCols")}
       </div>
     );
@@ -29,16 +29,16 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {distribution.columns.map((col) => {
         if (col.gradedCount === 0) return null;
 
         return (
-          <div key={col.columnId} className="card p-4">
+          <div key={col.columnId} className="rounded-2xl border border-border/55 bg-ink-100/42 p-5 shadow-[0_16px_42px_rgba(0,0,0,0.05)]">
             <div className="flex items-center justify-between mb-3">
               {/* Header with icon, title, and subtitle */}
               <div className="flex items-center gap-3 mb-5">
-                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-tint-lavender text-sm">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-sm font-bold text-primary-300">
                   123
                 </div>
                 <div>
@@ -52,7 +52,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
               </div>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-              <div className="text-center p-2 bg-ink-100 rounded-lg">
+              <div className="rounded-xl border border-border/45 bg-ink-200/48 p-2.5 text-center">
                 <p className="text-lg font-bold text-primary-300">
                   {col.mean == null ? "0" : formatNumber(col.mean)}
                 </p>
@@ -60,7 +60,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                   {t("stats.avg")}
                 </p>
               </div>
-              <div className="text-center p-2 bg-ink-100 rounded-lg">
+              <div className="rounded-xl border border-border/45 bg-ink-200/48 p-2.5 text-center">
                 <p className="text-lg font-bold text-primary-300">
                   {col.median == null ? "0" : formatNumber(col.median)}
                 </p>
@@ -68,7 +68,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                   {t("stats.median")}
                 </p>
               </div>
-              <div className="text-center p-2 bg-ink-100 rounded-lg">
+              <div className="rounded-xl border border-border/45 bg-ink-200/48 p-2.5 text-center">
                 <p className="text-lg font-bold text-primary-300">
                   {col.gradedCount}
                 </p>
@@ -77,7 +77,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                 </p>
               </div>
               {col.passRate !== null && (
-                <div className="text-center p-2 bg-ink-100 rounded-lg">
+                <div className="rounded-xl border border-border/45 bg-ink-200/48 p-2.5 text-center">
                   <p className="text-lg font-bold text-primary-300">
                     {col.passRate}%
                   </p>

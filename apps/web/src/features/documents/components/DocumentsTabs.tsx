@@ -18,6 +18,8 @@ export function DocumentsTabs({ active, sharedBadge, onChange }: Props) {
     <SegmentedTabs
       activeId={active}
       onChange={onChange}
+      className="rounded-2xl border border-border/50 bg-ink-300/65 p-1 shadow-sm"
+      buttonClassName="min-h-9 rounded-xl px-3.5 text-[13px]"
       items={[
         { id: "mine", label: t("tabs.mine"), icon: <Icon.FileText size={14} /> },
         {
@@ -30,5 +32,4 @@ export function DocumentsTabs({ active, sharedBadge, onChange }: Props) {
     />
   );
 }
-
 

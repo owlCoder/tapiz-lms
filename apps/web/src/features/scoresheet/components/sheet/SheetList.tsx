@@ -1,8 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
-import { Table, Plus } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
-import { Skeleton } from "@tapizlabs/ui";
+import { Button, Plus, SegmentedTabs, Skeleton, Surface, Table } from "@tapizlabs/ui";
 
 interface SheetListProps {
   sheets: SheetSummary[];
@@ -16,27 +14,42 @@ export function SheetList({ sheets, activeSheetId, onSelectSheet, onNewSheet, lo
   const { t } = useNamespace('scoresheet');
   if (loading) {
     return (
-      <div className="flex gap-2">
-        {[0, 1, 2].map((i) => <Skeleton key={i} className="h-8 w-24 rounded-lg" />)}
-      </div>
+      <Surface padding="sm" className="flex items-center gap-2">
+        {[0, 1, 2].map((i) => <Skeleton key={i} className="h-9 w-28" />)}
+      </Surface>
     );
   }
+
+  const items = sheets.map((sheet) => ({
+    id: String(sheet.id),
+    icon: <Table size={13} />,
+    label: (
+      <span className="flex items-center gap-1.5">
+        <span>{sheet.name}</span>
+        <span className="text-[11px] font-normal text-txt-3">{sheet.academicYear}</span>
+      </span>
+    ),
+  }));
+
   return (
-    <div className="flex items-center gap-2 overflow-x-auto pb-1">
-      {sheets.map((s) => (
-        <div key={s.id}
-          className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap cursor-pointer transition-all border ${
-            activeSheetId === s.id
-              ? "bg-ink-100 border-border text-txt-1 shadow-sm"
-              : "border-transparent text-txt-2 hover:text-txt-1 hover:bg-ink-100"
-          }`}
-          onClick={() => onSelectSheet(s.id)}
-        >
-          <Table size={13} />{s.name}
-          <span className="text-[10px] text-txt-3">{s.academicYear}</span>
+    <Surface padding="sm" className="flex flex-wrap items-center justify-between gap-2">
+      {items.length > 0 ? (
+        <div className="min-w-0 overflow-x-auto">
+          <SegmentedTabs
+            items={items}
+            activeId={activeSheetId === null ? "" : String(activeSheetId)}
+            onChange={(id) => onSelectSheet(Number(id))}
+          />
         </div>
-      ))}
-      <Button variant="primary" onClick={onNewSheet}><Plus size={14} />{t("newSheet")}</Button>
-    </div>
+      ) : <span />}
+      <Button
+        variant="primary"
+        size="sm"
+        icon={<Plus size={14} />}
+        onClick={onNewSheet}
+      >
+        {t("newSheet")}
+      </Button>
+    </Surface>
   );
 }

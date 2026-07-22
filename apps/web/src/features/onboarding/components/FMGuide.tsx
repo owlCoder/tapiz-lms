@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { createPortal } from "react-dom";
-import { X, Users, ActivityMenu, Layers, Shield, Fingerprint } from "@tapizlabs/ui";
+import { ActivityMenu, BaseModal, Button, Fingerprint, Layers, Shield, Users } from "@tapizlabs/ui";
 
 interface Props { open: boolean; onClose: () => void; }
 
@@ -16,50 +15,42 @@ export function FMGuide({ open, onClose }: Props) {
     { icon: <Fingerprint size={16} />, key: "settings" },
   ];
 
-  return createPortal(
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 px-4" style={{ background: "color-mix(in srgb, var(--color-ink-000) 55%, transparent)" }}>
-      <div className="rounded-lg w-full max-w-lg bg-ink-200 border border-border flex flex-col" style={{ maxHeight: "80vh" }}>
-        <div className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0">
-          <div>
-            <div className="text-[11px] font-semibold text-primary-300 mb-0.5">{t("fmGuide.badge")}</div>
-            <div className="font-display font-bold text-sm text-txt-1">{t("fmGuide.title")}</div>
-          </div>
-          <button onClick={onClose} className="text-txt-4 hover:text-txt-1 bg-none border-none cursor-pointer p-1 transition-colors">
-            <X size={18} />
-          </button>
-        </div>
+  return (
+    <BaseModal
+      isOpen={open}
+      onClose={onClose}
+      title={t("fmGuide.title")}
+      subtitle={t("fmGuide.badge")}
+      icon={<Users size={20} />}
+      size="lg"
+      xShown
+    >
+      <div className="space-y-4">
+        <p className="rounded-xl border border-border/55 bg-ink-300/35 px-4 py-3 text-[13px] leading-relaxed text-txt-2">
+          {t("fmGuide.intro")}
+        </p>
 
-        <div className="overflow-y-auto p-5 space-y-4">
-          <p className="text-[13px] text-txt-3 leading-relaxed">
-            {t("fmGuide.intro")}
-          </p>
-
+        <div className="grid gap-2.5 sm:grid-cols-2">
           {SECTIONS.map(({ icon, key }) => (
-            <div key={key} className="rounded-lg flex gap-3 p-3.5 border border-border bg-ink-200">
-              <div className="rounded-lg w-8 h-8 bg-ink-400 border border-border-hi flex items-center justify-center text-primary-300 shrink-0">
-                {icon}
-              </div>
-              <div>
-                <div className="font-display font-semibold text-sm text-txt-1 mb-0.5">{t(`fmGuide.sections.${key}.title`)}</div>
-                <div className="text-[12px] text-txt-3 leading-relaxed">{t(`fmGuide.sections.${key}.desc`)}</div>
+            <div key={key} className="flex gap-3 rounded-xl border border-border/55 bg-ink-300/25 p-3.5 transition-colors hover:border-border-hi/75 hover:bg-ink-300/40">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary-300/18 bg-primary-300/8 text-primary-300">{icon}</div>
+              <div className="min-w-0">
+                <div className="font-display text-sm font-semibold text-txt-1">{t(`fmGuide.sections.${key}.title`)}</div>
+                <div className="mt-1 text-xs leading-relaxed text-txt-3">{t(`fmGuide.sections.${key}.desc`)}</div>
               </div>
             </div>
           ))}
-
-          <div className="rounded-lg border border-signal-400/25 bg-tint-peach p-3.5">
-            <div className="text-[11px] font-semibold text-warn mb-1">{t("fmGuide.note")}</div>
-            <p className="text-[12px] text-txt-3 leading-relaxed">
-              {t("fmGuide.noteText")}
-            </p>
-          </div>
         </div>
 
-        <div className="px-5 py-3.5 border-t border-border shrink-0">
-          <button onClick={onClose} className="btn-secondary w-full text-sm">{t("fmGuide.close")}</button>
+        <div className="rounded-xl border border-warn/20 bg-warn/7 p-3.5">
+          <div className="text-xs font-semibold text-warn">{t("fmGuide.note")}</div>
+          <p className="mt-1 text-xs leading-relaxed text-txt-3">{t("fmGuide.noteText")}</p>
+        </div>
+
+        <div className="flex justify-end border-t border-border/55 pt-4">
+          <Button variant="primary" size="sm" onClick={onClose}>{t("fmGuide.close")}</Button>
         </div>
       </div>
-    </div>,
-    document.body
+    </BaseModal>
   );
 }
-

@@ -2,7 +2,7 @@ import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPag
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
-import { InfoBanner } from "@tapizlabs/ui";
+import { InfoBanner, Surface } from "@tapizlabs/ui";
 
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
 import { EmptyState } from "@tapizlabs/ui";
@@ -101,18 +101,13 @@ export default function StudentsPage() {
           <>
             <PageHeader
               title={t("studentsPage.title")}
-              icon={<Users size={18} className="mt-1 text-primary-300" />}
+              icon={<Users size={18} />}
               subtitle={
                 search
                   ? t("studentsPage.subtitleSearch", { count: total, search })
                   : t("studentsPage.subtitleAll", { count: total })
               }
-            />
-
-            <InfoBanner text={tab === "active" ? t("studentsPage.info") : t("studentsPage.pendingInfo")} />
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <StudentsPageTabs tab={tab} activeCount={total} pendingCount={pendingRows.length} onChange={setTab} />
-              <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+              action={(
                 <Button
                   variant="primary"
                   onClick={() => actions.setAddStudentOpen(true)}
@@ -120,6 +115,14 @@ export default function StudentsPage() {
                 >
                   {t("studentsPage.newStudent")}
                 </Button>
+              )}
+              aside={<InfoBanner text={tab === "active" ? t("studentsPage.info") : t("studentsPage.pendingInfo")} />}
+            />
+
+            <Surface padding="md" className="relative flex flex-col gap-4 overflow-hidden">
+              <Users aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-8 h-32 w-32 rotate-12 text-primary-300 opacity-[0.045]" />
+              <div className="relative flex flex-wrap items-center justify-between gap-3">
+                <StudentsPageTabs tab={tab} activeCount={total} pendingCount={pendingRows.length} onChange={setTab} />
                 <Button
                   variant="secondary"
                   onClick={() => qc.invalidateQueries({ queryKey: qk.students() })}
@@ -129,27 +132,31 @@ export default function StudentsPage() {
                   {t("studentsPage.refresh")}
                 </Button>
               </div>
-            </div>
 
-            {tab === "active" && (
-              <SearchInput
-                value={search}
-                onChange={handleSearchChange}
-                placeholder={t("studentsPage.searchPlaceholder")}
-                className="w-full sm:w-96"
-              />
-            )}
+              {tab === "active" && (
+                <SearchInput
+                  value={search}
+                  onChange={handleSearchChange}
+                  placeholder={t("studentsPage.searchPlaceholder")}
+                  wrapperClassName="relative w-full sm:max-w-md"
+                />
+              )}
+            </Surface>
 
             {tab === "pending" ? (
               loadingPending ? (
                 <SkeletonTable rows={4} cols={5} />
               ) : pendingRows.length === 0 ? (
-                <EmptyState message={t("studentsPage.pendingEmpty")} />
+                <Surface padding="none" className="overflow-hidden">
+                  <EmptyState icon={<Users size={22} />} message={t("studentsPage.pendingEmpty")} />
+                </Surface>
               ) : (
                 <PendingStudentsTable students={pendingRows} onApprove={actions.setConfirmApprove} onDelete={actions.setConfirmDelete} />
               )
             ) : students.length === 0 ? (
-              <EmptyState message={t("studentsPage.empty")} />
+              <Surface padding="none" className="overflow-hidden">
+                <EmptyState icon={<Users size={22} />} message={t("studentsPage.empty")} />
+              </Surface>
             ) : (
               <div className="animate-fade-in-up">
                 <StudentTable
@@ -174,5 +181,3 @@ export default function StudentsPage() {
     </>
   );
 }
-
-

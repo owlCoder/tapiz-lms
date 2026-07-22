@@ -33,8 +33,8 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
         : "text-warn";
 
   return (
-    <div className={`overflow-hidden rounded-lg border border-border-hi border-t-2 bg-ink-200 ${accentBorderClass}`}>
-      <div className="p-4">
+    <div className={`overflow-hidden rounded-2xl border border-border/55 border-t-2 bg-ink-200/72 shadow-[0_16px_42px_rgba(0,0,0,0.05)] ${accentBorderClass}`}>
+      <div className="p-5">
         <div className="flex items-start justify-between mb-3">
           <div>
             <p className="text-[11px] font-semibold text-txt-4">
@@ -43,20 +43,20 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
             <p className="mt-1 text-base font-semibold text-txt-1">{subject.name}</p>
             <p className="text-xs text-txt-4">[{subject.code}]</p>
           </div>
-          <span className={`inline-flex items-center gap-1 border px-2 py-0.5 text-xs font-medium ${badgeColor}`}>
+          <span className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold ${badgeColor}`}>
             {t("compare.threshold", { count: subject.absenceThreshold })}
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 mt-3">
-          <div className="flex items-center gap-2">
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <div className="flex items-center gap-2 rounded-xl border border-border/45 bg-ink-100/40 p-3">
             <Users size={14} className="text-txt-4" />
             <div>
               <p className="text-[10px] text-txt-4">{t("compare.enrolled")}</p>
               <p className="text-sm font-semibold text-txt-1">{enrolled}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 rounded-xl border border-border/45 bg-ink-100/40 p-3">
             <Calendar size={14} className="text-txt-4" />
             <div>
               <p className="text-[10px] text-txt-4">{t("compare.sessions")}</p>
@@ -86,4 +86,3 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
     </div>
   );
 }
-

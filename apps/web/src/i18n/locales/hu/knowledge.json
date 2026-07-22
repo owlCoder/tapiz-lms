@@ -19,8 +19,14 @@
     "emptyDescription": "Minden beadás javítva van az összes tárgyadban.",
     "submittedAt": "Beadva {{date}}",
     "deadline": "Határidő {{date}}",
+    "noDeadline": "Nincs határidő",
     "overdue": "Lejárt",
-    "grade": "Javítás"
+    "grade": "Javítás",
+    "summary": {
+      "ungraded": "Javítatlan",
+      "subjects": "Tárgyak",
+      "overdue": "Lejárt"
+    }
   },
   "examDraw": {
     "bankLabel": "Kérdésbank",

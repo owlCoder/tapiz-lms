@@ -44,7 +44,7 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
 
   return (
     <>
-      <div className="rounded-lg group flex items-center gap-3 border border-border bg-ink-200 px-4 py-3 transition-colors hover:border-primary-300/30 hover:bg-primary-300/8">
+      <div className="group flex items-center gap-3 rounded-2xl border border-border/60 bg-ink-200/80 px-4 py-3 shadow-sm transition-colors hover:border-primary-300/25 hover:bg-primary-300/6">
         <button
           onClick={() => onToggle(todo.id, !todo.is_done)}
           className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md border transition-colors ${

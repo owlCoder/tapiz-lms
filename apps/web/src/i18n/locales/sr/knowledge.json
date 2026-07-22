@@ -19,8 +19,14 @@
     "emptyDescription": "Sve predaje na vašim predmetima su ocenjene.",
     "submittedAt": "Predato {{date}}",
     "deadline": "Rok {{date}}",
+    "noDeadline": "Bez roka",
     "overdue": "Kasni",
-    "grade": "Oceni"
+    "grade": "Oceni",
+    "summary": {
+      "ungraded": "Neocenjeno",
+      "subjects": "Predmeti",
+      "overdue": "Kasni"
+    }
   },
   "examDraw": {
     "bankLabel": "Banka pitanja",

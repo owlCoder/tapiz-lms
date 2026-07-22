@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { EmptyState } from "@tapizlabs/ui";
+import { EmptyState, SegmentedTabs, Surface } from "@tapizlabs/ui";
 import { KpiCard } from "../../../features/analytics";
 import { useSessions } from "../../../features/attendance";
 import { useAttendanceMatrix } from "../../../features/attendance";
@@ -16,20 +16,15 @@ import { AttendanceMatrixRow } from "../../../shared/models/AttendanceStats";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { PlanGate } from "../../../features/plan";
-import {
-  segmentedTabBadgeClass,
-  segmentedTabButtonClass,
-  segmentedTabContainerClass,
-} from "../../../shared/components/ui/segmentedTabStyles";
 
 type CompareGroup = "both" | "only-a" | "only-b" | "neither";
 const PAGE_SIZE = 12;
 
-const TAB_CONFIG: { id: CompareGroup; badgeActive: string; labelKey: string; tooltipKey: string }[] = [
-  { id: "both",    badgeActive: "bg-good/15 text-good", labelKey: "session.comparisonPage.tabBoth",    tooltipKey: "session.comparisonPage.tooltipBoth"    },
-  { id: "only-a",  badgeActive: "bg-primary-300/15 text-primary-300", labelKey: "session.comparisonPage.tabOnlyA",   tooltipKey: "session.comparisonPage.tooltipOnlyA"   },
-  { id: "only-b",  badgeActive: "bg-signal-400/15 text-signal-400",     labelKey: "session.comparisonPage.tabOnlyB",   tooltipKey: "session.comparisonPage.tooltipOnlyB"   },
-  { id: "neither", badgeActive: "bg-warn/15 text-warn",         labelKey: "session.comparisonPage.tabNeither", tooltipKey: "session.comparisonPage.tooltipNeither" },
+const TAB_CONFIG: { id: CompareGroup; labelKey: string; tooltipKey: string }[] = [
+  { id: "both", labelKey: "session.comparisonPage.tabBoth", tooltipKey: "session.comparisonPage.tooltipBoth" },
+  { id: "only-a", labelKey: "session.comparisonPage.tabOnlyA", tooltipKey: "session.comparisonPage.tooltipOnlyA" },
+  { id: "only-b", labelKey: "session.comparisonPage.tabOnlyB", tooltipKey: "session.comparisonPage.tooltipOnlyB" },
+  { id: "neither", labelKey: "session.comparisonPage.tabNeither", tooltipKey: "session.comparisonPage.tooltipNeither" },
 ];
 
 
@@ -125,19 +120,19 @@ export default function SessionComparisonPage() {
           )}
         />
 
-        {/* Selector card */}
-        <div className="rounded-lg border border-border bg-ink-200 p-5">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
-              <Compare size={16} />
+        <Surface padding="lg" className="relative overflow-hidden">
+          <Compare aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-8 h-40 w-40 rotate-12 text-primary-300 opacity-[0.05]" />
+          <div className="relative mb-6 flex items-center gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+              <Compare size={19} />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-txt-1">{t("session.comparisonPage.selectorTitle")}</h3>
-              <p className="mt-0.5 text-xs text-primary-300">{t("session.comparisonPage.selectorSubtitle")}</p>
+              <h3 className="text-base font-semibold text-txt-1">{t("session.comparisonPage.selectorTitle")}</h3>
+              <p className="mt-1 text-sm text-txt-3">{t("session.comparisonPage.selectorSubtitle")}</p>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 sm:items-end">
+          <div className="relative grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
             <SessionPicker
               label={t("session.comparisonPage.termA")}
               sessions={sessions}
@@ -148,8 +143,8 @@ export default function SessionComparisonPage() {
               className="sm:flex-3 min-w-0"
             />
 
-            <div className="flex sm:items-end sm:pb-2.5 justify-center">
-              <div className="rounded-lg flex h-7 w-7 shrink-0 items-center justify-center border border-border bg-ink-200 text-primary-300">
+            <div className="flex justify-center sm:items-end sm:pb-1.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
                 <Compare size={13} />
               </div>
             </div>
@@ -171,20 +166,20 @@ export default function SessionComparisonPage() {
                 A: #{sessionAMeta.sessionNumber} - {sessionAMeta.sessionType}
               </span>
               <span className="text-xs font-bold text-txt-4">vs</span>
-              <span className="rounded-full border border-signal-400/30 bg-signal-400/10 px-2.5 py-1 text-xs font-medium text-signal-400">
+              <span className="rounded-md border border-signal-400/30 bg-signal-400/10 px-2.5 py-1 text-xs font-medium text-signal-400">
                 B: #{sessionBMeta.sessionNumber} - {sessionBMeta.sessionType}
               </span>
             </div>
           )}
-        </div>
+        </Surface>
 
         {!bothSelected && (
-          <div className="rounded-lg border border-border bg-ink-200">
+          <Surface padding="none" className="overflow-hidden">
             <EmptyState
               icon={<Compare size={38} className="text-primary-300" />}
               message={t("session.comparisonPage.selectBoth")}
             />
-          </div>
+          </Surface>
         )}
 
         {bothSelected && isLoading && <ComparisonResultSkeleton />}
@@ -198,30 +193,26 @@ export default function SessionComparisonPage() {
               <KpiCard label={t("session.comparisonPage.kpiNeither")} value={counts["neither"]} color="text-warn"     delay={180} />
             </div>
 
-            {/* Student list card with tabs */}
-            <div className="card">
-              {/* Tabs */}
-              <div className={`mb-4 grid grid-cols-2 sm:flex ${segmentedTabContainerClass}`}>
-                {TAB_CONFIG.map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => handleGroupChange(tab.id)}
-                    className={`${segmentedTabButtonClass({ active: activeGroup === tab.id })} justify-center px-2 sm:flex-1`}
-                  >
-                    <span className="truncate">{t(tab.labelKey)}</span>
-                    <span className={`shrink-0 rounded-full border px-1.5 py-[2px] text-xs font-semibold ${
-                      activeGroup === tab.id ? tab.badgeActive : segmentedTabBadgeClass(false)
-                    }`}>
-                      {counts[tab.id]}
+            <Surface padding="md">
+              <SegmentedTabs
+                activeId={activeGroup}
+                onChange={(id) => handleGroupChange(id as CompareGroup)}
+                className="mb-4 grid grid-cols-2 sm:flex"
+                buttonClassName="justify-center sm:flex-1"
+                items={TAB_CONFIG.map((tab) => ({
+                  id: tab.id,
+                  label: (
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <span className="truncate">{t(tab.labelKey)}</span>
+                      <Tooltip text={t(tab.tooltipKey)} position="top" width="max-w-[220px]">
+                        <Info size={12} className="shrink-0 opacity-50" />
+                      </Tooltip>
                     </span>
-                    <Tooltip text={t(tab.tooltipKey)} position="top" width="max-w-[220px]">
-                      <Info size={12} className="shrink-0 opacity-40" />
-                    </Tooltip>
-                  </button>
-                ))}
-              </div>
+                  ),
+                  badge: counts[tab.id],
+                }))}
+              />
 
-              {/* Search */}
               <div className="mb-4">
                 <SearchInput
                   value={search}
@@ -255,11 +246,10 @@ export default function SessionComparisonPage() {
                   )}
                 </>
               )}
-            </div>
+            </Surface>
           </div>
         )}
       </div>
       </PlanGate>
   );
 }
-

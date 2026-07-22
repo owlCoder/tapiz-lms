@@ -15,18 +15,18 @@ export function ResponsesStats({ responses, questionsCount }: ResponsesStatsProp
     : "-";
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-      <div className="card text-center py-4">
-        <p className="text-2xl font-bold text-primary-300">{responses.length}</p>
-        <p className="text-xs text-txt-3 mt-0.5">{t("stats.total")}</p>
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="rounded-2xl border border-border/55 bg-ink-100/48 px-4 py-4 text-center">
+        <p className="font-display text-2xl font-bold text-primary-300">{responses.length}</p>
+        <p className="mt-1 text-xs font-medium text-txt-3">{t("stats.total")}</p>
       </div>
-      <div className="card text-center py-4">
-        <p className="text-2xl font-bold text-primary-300">{questionsCount}</p>
-        <p className="text-xs text-txt-3 mt-0.5">{t("stats.questions")}</p>
+      <div className="rounded-2xl border border-border/55 bg-ink-100/48 px-4 py-4 text-center">
+        <p className="font-display text-2xl font-bold text-primary-300">{questionsCount}</p>
+        <p className="mt-1 text-xs font-medium text-txt-3">{t("stats.questions")}</p>
       </div>
-      <div className="card text-center py-4">
-        <p className="text-sm font-semibold text-primary-300">{lastResponseDate}</p>
-        <p className="text-xs text-txt-3 mt-0.5">{t("stats.lastResponse")}</p>
+      <div className="rounded-2xl border border-border/55 bg-ink-100/48 px-4 py-4 text-center">
+        <p className="font-display text-sm font-bold text-primary-300">{lastResponseDate}</p>
+        <p className="mt-1 text-xs font-medium text-txt-3">{t("stats.lastResponse")}</p>
       </div>
     </div>
   );

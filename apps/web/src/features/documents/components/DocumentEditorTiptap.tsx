@@ -121,10 +121,10 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
   }, [editor, onReady]);
 
   return (
-    <div className="relative flex flex-col flex-1 min-h-0 border border-border-hi bg-ink-300">
+    <div className="relative flex min-h-0 flex-1 flex-col bg-ink-300">
       <div
-        className="tapiz-doc-scroll-shell flex-1 min-h-0 overflow-auto px-4 py-8"
-        style={{ background: "linear-gradient(180deg, color-mix(in srgb, var(--color-ink-200) 96%, transparent) 0%, color-mix(in srgb, var(--color-ink-100) 98%, transparent) 100%)" }}
+        className="tapiz-doc-scroll-shell min-h-0 flex-1 overflow-auto px-5 py-8"
+        style={{ background: "radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-primary-300) 5%, transparent), transparent 34%), linear-gradient(180deg, color-mix(in srgb, var(--color-ink-200) 94%, transparent) 0%, color-mix(in srgb, var(--color-ink-100) 98%, transparent) 100%)" }}
       >
         <SinglePageSheet
           editor={editor}
@@ -155,13 +155,13 @@ function ZoomControl({ zoom, onZoom }: { zoom: number; onZoom: (z: number) => vo
   const { t } = useTranslation("documents");
   const clamp = (z: number) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(z * 100) / 100));
   return (
-    <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 rounded-full border border-border bg-ink-300 px-1.5 py-1 shadow-md">
+    <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 rounded-xl border border-border/65 bg-ink-300/95 px-1.5 py-1 shadow-lg backdrop-blur-md">
       <button
         type="button"
         title={t("editor.zoomOut")}
         onClick={() => onZoom(clamp(zoom - ZOOM_STEP))}
         disabled={zoom <= ZOOM_MIN}
-        className="flex h-6 w-6 items-center justify-center rounded-full text-base leading-none text-txt-2 disabled:opacity-40"
+        className="flex h-7 w-7 items-center justify-center rounded-lg text-base leading-none text-txt-2 transition-colors hover:bg-ink-200 disabled:opacity-40"
       >
         −
       </button>
@@ -169,7 +169,7 @@ function ZoomControl({ zoom, onZoom }: { zoom: number; onZoom: (z: number) => vo
         type="button"
         title={t("editor.zoomReset")}
         onClick={() => onZoom(1)}
-        className="min-w-11 text-center text-xs font-medium tabular-nums text-txt-2"
+        className="min-w-11 rounded-lg px-1 py-1 text-center text-xs font-medium tabular-nums text-txt-2 hover:bg-ink-200"
       >
         {Math.round(zoom * 100)}%
       </button>
@@ -178,7 +178,7 @@ function ZoomControl({ zoom, onZoom }: { zoom: number; onZoom: (z: number) => vo
         title={t("editor.zoomIn")}
         onClick={() => onZoom(clamp(zoom + ZOOM_STEP))}
         disabled={zoom >= ZOOM_MAX}
-        className="flex h-6 w-6 items-center justify-center rounded-full text-base leading-none text-txt-2 disabled:opacity-40"
+        className="flex h-7 w-7 items-center justify-center rounded-lg text-base leading-none text-txt-2 transition-colors hover:bg-ink-200 disabled:opacity-40"
       >
         +
       </button>

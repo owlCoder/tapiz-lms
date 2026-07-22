@@ -1,7 +1,7 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { SkeletonPageHeader } from "@tapizlabs/ui";
+import { Button, EmptyState, Plus, SkeletonPageHeader, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { AssistantSyllabusPanel } from "../../../features/syllabus";
@@ -16,6 +16,7 @@ export default function SyllabusPage() {
 
   const defaultId = useMemo(() => subjects[0]?.id ?? null, [subjects]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [createOpen, setCreateOpen] = useState(false);
   const resolvedId = selectedId ?? defaultId;
 
   return (
@@ -27,15 +28,24 @@ export default function SyllabusPage() {
           title={t("syllabusPage.title")}
           subtitle={t("syllabusPage.subtitle")}
           icon={<Icon.Book size={20} />}
+          action={(
+            <Button variant="primary" icon={<Plus size={14} />} onClick={() => setCreateOpen(true)}>
+              {t("syllabus.newWeek")}
+            </Button>
+          )}
           aside={subjects.length > 0 ? <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} /> : null}
         />
       )}
 
       {!isLoading && subjects.length === 0 ? (
-        <p className="py-12 text-center text-sm text-txt-3">{t("syllabusPage.noSubjects")}</p>
+        <Surface padding="none" className="overflow-hidden">
+          <EmptyState icon={<Icon.Book size={24} />} message={t("syllabusPage.noSubjects")} />
+        </Surface>
       ) : null}
 
-      {!isLoading && resolvedId && <AssistantSyllabusPanel subjectId={resolvedId} />}
+      {!isLoading && resolvedId && (
+        <AssistantSyllabusPanel subjectId={resolvedId} createOpen={createOpen} onCreateOpenChange={setCreateOpen} />
+      )}
     </div>
   );
 }

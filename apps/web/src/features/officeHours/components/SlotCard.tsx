@@ -64,9 +64,10 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
 
   return (
     <>
-      <div className={LIST_ROW_CLASSNAME}>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/12 bg-primary-300/6">
+      <div className={`${LIST_ROW_CLASSNAME} min-h-48`}>
+        <Icon.OfficeHours aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-8 h-32 w-32 rotate-12 text-primary-300 opacity-[0.045]" />
+        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start">
+        <div className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary-300/15 bg-primary-300/8">
           <span className="text-xs font-semibold text-primary-300">
             K{String(index).padStart(2, "0")}
           </span>
@@ -82,13 +83,13 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
                 {(slot.location || slot.notes) && (
                   <div className="mt-2 flex flex-wrap gap-2 text-xs text-txt-4">
                     {slot.location && (
-                      <span className="rounded-lg inline-flex items-center gap-1 border border-border bg-ink-200 px-2 py-1">
+                    <span className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border/50 bg-ink-300/35 px-3 py-2">
                         <Icon.OfficeHours size={11} className="shrink-0 text-primary-300" />
                         <span>{slot.location}</span>
                       </span>
                     )}
                     {slot.notes && (
-                      <span className="rounded-lg inline-flex items-center gap-1 border border-border bg-ink-200 px-2 py-1">
+                      <span className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border/50 bg-ink-300/35 px-3 py-2">
                         <Icon.Info size={11} className="shrink-0 text-primary-300" />
                         <span>{slot.notes}</span>
                       </span>
@@ -99,7 +100,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
 
               <div className="flex shrink-0 items-center gap-2 self-start">
                 {role === "assistant" && (
-                  <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[12px] ${
+                  <span className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs ${
                     isFull
                       ? "border-warn/50 bg-warn/10 text-warn"
                       : "border-primary-300/16 bg-primary-300/8 text-primary-300"

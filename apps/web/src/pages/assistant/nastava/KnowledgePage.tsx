@@ -4,7 +4,7 @@ import { useNamespace } from "../../../i18n/useNamespace";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/page-skeletons";
-import { SkeletonPageHeader } from "@tapizlabs/ui";
+import { EmptyState, SkeletonPageHeader } from "@tapizlabs/ui";
 import { SectionHeader } from "../../../features/dashboard";
 import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
@@ -70,10 +70,10 @@ export default function KnowledgePage() {
         )}
 
         {!isLoading && subjects.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-border-hi py-12 text-center">
-            <Icon.Book size={28} className="mx-auto mb-2 text-txt-4" />
-            <p className="text-sm text-txt-3">{t("page.noSubjects")}</p>
-          </div>
+          <EmptyState
+            icon={<Icon.Book size={24} />}
+            message={t("page.noSubjects")}
+          />
         ) : !isLoading ? (
           <>
             {isLoading && <SkeletonKnowledgeList />}
@@ -108,4 +108,3 @@ export default function KnowledgePage() {
       </PlanGate>
   );
 }
-

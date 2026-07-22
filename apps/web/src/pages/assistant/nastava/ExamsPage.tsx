@@ -1,7 +1,7 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { SkeletonPageHeader } from "@tapizlabs/ui";
+import { Button, EmptyState, Plus, SkeletonPageHeader, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { AssistantExamsPanel } from "../../../features/exams";
@@ -16,6 +16,7 @@ export default function ExamsPage() {
 
   const defaultId = useMemo(() => subjects[0]?.id ?? null, [subjects]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [createOpen, setCreateOpen] = useState(false);
   const resolvedId = selectedId ?? defaultId;
 
   return (
@@ -27,18 +28,27 @@ export default function ExamsPage() {
           title={t("examsPage.title")}
           subtitle={t("examsPage.subtitle")}
           icon={<Icon.Calendar size={20} />}
+          action={(
+            <Button variant="primary" icon={<Plus size={14} />} onClick={() => setCreateOpen(true)}>
+              {t("exams.newTerm")}
+            </Button>
+          )}
           aside={subjects.length > 0 ? <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} /> : null}
         />
       )}
 
       {!isLoading && subjects.length === 0 ? (
-        <p className="py-12 text-center text-sm text-txt-3">{t("examsPage.noSubjects")}</p>
+        <Surface padding="none" className="overflow-hidden">
+          <EmptyState icon={<Icon.Calendar size={24} />} message={t("examsPage.noSubjects")} />
+        </Surface>
       ) : null}
 
       {!isLoading && resolvedId && (
         <AssistantExamsPanel
           subjectId={resolvedId}
           subjectName={subjects.find((s) => s.id === resolvedId)?.name ?? ""}
+          createOpen={createOpen}
+          onCreateOpenChange={setCreateOpen}
         />
       )}
     </div>

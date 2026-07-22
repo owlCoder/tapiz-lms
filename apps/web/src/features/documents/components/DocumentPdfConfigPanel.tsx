@@ -28,7 +28,7 @@ export function DocumentPdfConfigPanel({ section, header, footer, editable, onCh
   const note = section === "header" ? t("pdf.logoComingSoon") : t("pdf.footerNote");
 
   return (
-    <div className="flex items-stretch gap-0 overflow-x-auto border-b border-border bg-ink-200 px-1 py-1">
+    <div className="flex min-h-23 items-stretch gap-0 overflow-x-auto border-b border-border/45 bg-ink-200/55 px-2 py-1.5">
       {section === "header" ? (
         <RibbonGroup label={t("pdf.header")}>
           <Field label={t("pdf.university")}>
@@ -78,7 +78,7 @@ export function DocumentPdfConfigPanel({ section, header, footer, editable, onCh
                 disabled={!editable || !footer.showPageNumber}
                 value={footer.pageNumberFormat ?? "withTotal"}
                 onChange={(e) => setFooter({ pageNumberFormat: e.target.value as PageNumberFormat })}
-                className="h-8 rounded-sm border border-border bg-ink-400 px-2 text-xs text-txt-1 outline-none disabled:opacity-50"
+                className="h-8 rounded-lg border border-border/60 bg-ink-300 px-2 text-xs text-txt-1 outline-none transition-colors focus:border-primary-300/50 disabled:opacity-50"
               >
                 {PAGE_FORMAT_OPTIONS.map((f) => (
                   <option key={f} value={f}>{t(`pdf.pageFormat_${f}`)}</option>
@@ -106,9 +106,9 @@ export function DocumentPdfConfigPanel({ section, header, footer, editable, onCh
 
 function RibbonGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex shrink-0 flex-col justify-between border-r border-border px-2 py-1">
+    <div className="flex shrink-0 flex-col justify-between border-r border-border/60 px-2.5 py-1">
       <div className="flex flex-1 items-center gap-2">{children}</div>
-      <div className="pt-1 text-center text-[11px] font-medium text-txt-4">
+      <div className="pt-1 text-center text-[10px] font-semibold uppercase tracking-[0.08em] text-txt-4">
         {label}
       </div>
     </div>
@@ -135,7 +135,7 @@ function AlignSelect({ value, disabled, onChange, t }: {
       disabled={disabled}
       value={value}
       onChange={(e) => onChange(e.target.value as FooterAlign)}
-      className="h-8 rounded-sm border border-border bg-ink-400 px-2 text-xs text-txt-1 outline-none disabled:opacity-50"
+      className="h-8 rounded-lg border border-border/60 bg-ink-300 px-2 text-xs text-txt-1 outline-none transition-colors focus:border-primary-300/50 disabled:opacity-50"
     >
       {ALIGN_OPTIONS.map((a) => (
         <option key={a} value={a}>{t(`pdf.align_${a}`)}</option>

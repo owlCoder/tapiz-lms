@@ -45,7 +45,7 @@ export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
           return (
             <div
               key={student.indexNumber}
-              className={`space-y-1.5 rounded-xl border p-3 [animation:var(--animate-fade-in-up)] ${borderColorClass} ${bgColorClass}`}
+              className={`space-y-1.5 rounded-xl border p-3.5 [animation:var(--animate-fade-in-up)] ${borderColorClass} ${bgColorClass}`}
               style={{ animationDelay: `${idx * 50}ms` }}
             >
               <p className="truncate text-xs font-semibold text-txt-1">

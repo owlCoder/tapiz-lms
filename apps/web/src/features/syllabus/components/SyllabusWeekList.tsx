@@ -8,6 +8,7 @@ import * as Icon from "@tapizlabs/ui";
 import { qk } from "../../../shared/queryKeys";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
+import { LIST_ROW_CLASSNAME } from "../../../shared/components/ui/listRowStyles";
 
 interface SyllabusWeekListProps {
   subjectId: number;
@@ -44,13 +45,14 @@ export function SyllabusWeekList({ subjectId, weeks, onEdit, onDelete }: Syllabu
   return (
     <ol className="space-y-3">
       {weeks.map((week) => (
-        <li key={week.id} className="flex gap-3 rounded-2xl border border-border/60 bg-ink-200/90 p-4 shadow-sm [contain-intrinsic-size:auto_96px] [content-visibility:auto]">
-          <div className="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8">
+        <li key={week.id} className={`min-h-36 ${LIST_ROW_CLASSNAME} flex gap-4 [contain-intrinsic-size:auto_144px] [content-visibility:auto]`}>
+          <Icon.Book aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-8 h-32 w-32 rotate-12 text-primary-300 opacity-[0.045]" />
+          <div className="relative flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-2xl border border-primary-300/15 bg-primary-300/8">
             <span className="text-sm font-bold text-primary-300">{week.weekNumber}</span>
           </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-txt-1">{week.title}</p>
-            {week.description && <p className="mt-0.5 whitespace-pre-wrap text-xs text-txt-3">{week.description}</p>}
+          <div className="relative min-w-0 flex-1">
+            <p className="text-base font-semibold text-txt-1">{week.title}</p>
+            {week.description && <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-txt-3">{week.description}</p>}
             {week.materialIds.length > 0 && (
               <div className="mt-2 flex flex-col gap-1">
                 {week.materialIds.map((id) => {
@@ -78,7 +80,7 @@ export function SyllabusWeekList({ subjectId, weeks, onEdit, onDelete }: Syllabu
             )}
           </div>
           {(onEdit || onDelete) && (
-            <div className="flex shrink-0 items-start gap-1.5">
+            <div className="relative flex shrink-0 items-start gap-1.5">
               {onEdit && (
                 <Button variant="secondary" size="sm" icon={<Icon.Edit size={13} />} onClick={() => onEdit(week)}>
                   {t("syllabus.edit")}

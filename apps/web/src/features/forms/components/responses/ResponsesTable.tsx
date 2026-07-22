@@ -42,8 +42,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
       return (
         <a
           href={display} target="_blank" rel="noopener noreferrer"
-          className="flex items-center gap-1 hover:underline truncate max-w-40 transition-colors"
-          style={{ color: "var(--color-primary-400)" }}
+        className="flex max-w-40 items-center gap-1 truncate text-primary-300 transition-colors hover:underline"
           title={display} onClick={e => e.stopPropagation()}
         >
           <span className="truncate">{display}</span>
@@ -51,7 +50,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
         </a>
       );
     }
-    return <span className="block truncate max-w-40" title={display} style={{ color: "var(--color-txt-2)" }}>{display}</span>;
+    return <span className="block max-w-40 truncate text-txt-2" title={display}>{display}</span>;
   };
 
   const renderAnswerMobile = (display: string | null) => {
@@ -60,8 +59,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
       return (
         <a
           href={display} target="_blank" rel="noopener noreferrer"
-          className="flex items-center gap-1 hover:underline break-all transition-colors"
-          style={{ color: "var(--color-primary-400)" }}
+          className="flex items-center gap-1 break-all text-primary-300 transition-colors hover:underline"
           onClick={e => e.stopPropagation()}
         >
           <span>{display}</span>
@@ -69,7 +67,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
         </a>
       );
     }
-    return <span className="text-sm wrap-break-word" style={{ color: "var(--color-txt-2)" }}>{display}</span>;
+    return <span className="wrap-break-word text-sm text-txt-2">{display}</span>;
   };
 
   const columns = useMemo<Column<FormResponse>[]>(() => {
@@ -81,7 +79,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
         id: "rowNum",
         header: "#",
         cell: (r) => (
-          <span className="font-mono" style={{ color: "var(--color-txt-4)" }}>
+          <span className="font-mono text-txt-4">
             {responses.indexOf(r) + 1}
           </span>
         ),
@@ -90,7 +88,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
         id: "date",
         header: t("table.date"),
         cell: (r) => (
-          <span className="whitespace-nowrap" style={{ color: "var(--color-txt-4)" }}>
+          <span className="whitespace-nowrap text-txt-4">
             {formatDate(r.submittedAt)}
           </span>
         ),
@@ -130,8 +128,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
               {onViewDetails && (
                 <button
                   onClick={() => onViewDetails(i)}
-                  className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
-                  style={{ color: "var(--color-primary-400)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+                  className="flex h-8 items-center gap-1.5 rounded-lg border border-primary-300/24 bg-primary-300/8 px-2.5 text-xs font-semibold text-primary-300 transition-colors hover:bg-primary-300/14"
                 >
                   <Icon.Eye size={12} /> {t("table.details")}
                 </button>
@@ -139,8 +136,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
               {onEditResponse && (
                 <button
                   onClick={() => onEditResponse(i)}
-                  className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
-                  style={{ color: "var(--color-txt-2)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+                  className="grid size-8 place-items-center rounded-lg border border-border/70 bg-ink-300/55 text-txt-2 transition-colors hover:border-primary-300/24 hover:text-primary-300"
                 >
                   <Icon.Edit size={12} />
                 </button>
@@ -148,8 +144,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
               {onDeleteResponse && (
                 <button
                   onClick={() => onDeleteResponse(r.id)}
-                  className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
-                  style={{ color: "var(--color-warn)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+                  className="grid size-8 place-items-center rounded-lg border border-warn/22 bg-warn/6 text-warn transition-colors hover:bg-warn/12"
                 >
                   <Icon.Trash size={12} />
                 </button>
@@ -166,20 +161,18 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
           const remainingCount = questions.length - 2;
           return (
             <div
-              className="p-4"
-              style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)" }}
+              className="rounded-2xl border border-border/55 bg-ink-100/48 p-4"
             >
-              <div className="flex justify-between items-start mb-2">
+              <div className="mb-2 flex items-start justify-between">
                 <div>
-                  <span className="text-xs" style={{ color: "var(--color-txt-4)" }}>#{i + 1}</span>
-                  <p className="text-xs mt-0.5" style={{ color: "var(--color-txt-4)" }}>{formatDate(r.submittedAt)}</p>
+                  <span className="text-xs text-txt-4">#{i + 1}</span>
+                  <p className="mt-0.5 text-xs text-txt-4">{formatDate(r.submittedAt)}</p>
                 </div>
                 <div className="flex items-center gap-1.5">
                   {onViewDetails && (
                     <button
                       onClick={() => onViewDetails(i)}
-                      className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
-                      style={{ color: "var(--color-primary-400)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+                      className="flex h-8 items-center gap-1.5 rounded-lg border border-primary-300/24 bg-primary-300/8 px-2.5 text-xs font-semibold text-primary-300"
                     >
                       <Icon.Eye size={12} /> {t("table.details")}
                     </button>
@@ -187,8 +180,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
                   {onEditResponse && (
                     <button
                       onClick={() => onEditResponse(i)}
-                      className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
-                      style={{ color: "var(--color-txt-2)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+                      className="grid size-8 place-items-center rounded-lg border border-border/70 bg-ink-300/55 text-txt-2"
                     >
                       <Icon.Edit size={12} />
                     </button>
@@ -196,25 +188,24 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
                   {onDeleteResponse && (
                     <button
                       onClick={() => onDeleteResponse(r.id)}
-                      className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
-                      style={{ color: "var(--color-warn)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+                      className="grid size-8 place-items-center rounded-lg border border-warn/22 bg-warn/6 text-warn"
                     >
                       <Icon.Trash size={12} />
                     </button>
                   )}
                 </div>
               </div>
-              <div className="space-y-2 mt-2 pt-2" style={{ borderTop: "1px solid var(--color-border)" }}>
+              <div className="mt-2 space-y-2 border-t border-border/55 pt-2">
                 {previewAnswers.map((ans, idx) => (
                   <div key={idx} className="flex flex-col">
-                    <span className="text-[11px] font-medium mb-0.5" style={{ color: "var(--color-txt-4)" }}>
+                    <span className="mb-0.5 text-[11px] font-medium text-txt-4">
                       {ans.label}
                     </span>
                     {renderAnswerMobile(ans.value)}
                   </div>
                 ))}
                 {remainingCount > 0 && (
-                  <div className="text-xs pt-1" style={{ color: "var(--color-txt-4)" }}>
+                  <div className="pt-1 text-xs text-txt-4">
                     + {remainingCount} {t("table.moreFields")}
                   </div>
                 )}
@@ -225,4 +216,3 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
       />
   );
 }
-

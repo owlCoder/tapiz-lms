@@ -113,8 +113,7 @@ export default function AdminLicensesPage() {
                       label={t("licenses.columns.actions")}
                       icon={<Gear size={12} />}
                       buttonVariant="secondary"
-                      buttonSize="sm"
-                      buttonClassName="h-8 px-3 text-xs"
+                      buttonSize="xs"
                       menuStyle={{ minWidth: "12rem" }}
                       items={[
                         {

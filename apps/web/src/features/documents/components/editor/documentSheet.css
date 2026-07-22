@@ -39,8 +39,15 @@
     0 2px 6px rgba(15, 23, 42, 0.1),
     0 20px 48px rgba(15, 23, 42, 0.22);
   overflow: hidden;
+  border-radius: 5px;
   /* `zoom` (not transform) so the scaled page reflows and the scroll container reserves space. */
   zoom: var(--doc-zoom, 1);
+}
+
+@media (max-width: 1535px) {
+  .tapiz-doc-scroll-shell {
+    padding-inline: 14px;
+  }
 }
 
 .tapiz-doc-sheet-header,

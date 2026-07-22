@@ -2,6 +2,8 @@ import type { PostSummaryDto } from "../../models/PostSummaryDto";
 
 export interface AssistantPostListProps {
   subjectId: number;
+  createOpen?: boolean;
+  onCreateOpenChange?: (open: boolean) => void;
 }
 
 export interface AssistantPostRowProps {

@@ -46,19 +46,21 @@ export function SaveStatusIndicator({ status, leaseState }: Props) {
     if (savedFadePhase === "hidden") return null;
     return (
       <span
-        className="text-xs font-medium text-primary-300"
+        className="inline-flex items-center gap-1.5 rounded-lg bg-primary-300/8 px-2 py-1 text-[11px] font-semibold text-primary-300"
         style={{
           opacity: savedFadePhase === "fading" ? 0 : 1,
           transition: savedFadePhase === "fading" ? "opacity 0.4s ease" : "none",
         }}
       >
+        <span className="h-1.5 w-1.5 rounded-full bg-current" />
         {t("status.saved")}
       </span>
     );
   }
 
   return (
-    <span className={`text-xs font-medium ${colorClass}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-lg bg-ink-200/75 px-2 py-1 text-[11px] font-semibold ${colorClass}`}>
+      <span className="h-1.5 w-1.5 rounded-full bg-current" />
       {label}
     </span>
   );

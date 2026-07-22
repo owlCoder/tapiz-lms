@@ -11,20 +11,19 @@ export function QRImagePanel({ qrDataUrl, rotating, wrapperRef }: QRImagePanelPr
   const { t } = useTranslation("attendance");
 
   return (
-    <div ref={wrapperRef} className="relative flex justify-center">
+    <div ref={wrapperRef} className="relative flex min-h-96 items-center justify-center overflow-hidden bg-ink-100/42 p-6">
       {rotating && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center backdrop-blur-sm">
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-ink-100/45 backdrop-blur-sm">
           <Spinner size="w-8 h-8" color="text-primary-500" />
         </div>
       )}
-      <div className="relative bg-ink-100 p-2 shadow-md">
+      <div className="relative overflow-hidden rounded-2xl border border-white/70 bg-white p-4 shadow-[0_18px_44px_rgba(0,0,0,0.16)]">
         <img
           src={qrDataUrl}
           alt={t("qrCard.qrAlt")}
-          className={`mx-auto h-56 w-56 transition-opacity duration-300 sm:h-64 sm:w-64 ${rotating ? "opacity-30" : "opacity-100"}`}
+          className={`mx-auto size-64 transition-opacity duration-300 lg:size-72 ${rotating ? "opacity-30" : "opacity-100"}`}
         />
       </div>
     </div>
   );
 }
-

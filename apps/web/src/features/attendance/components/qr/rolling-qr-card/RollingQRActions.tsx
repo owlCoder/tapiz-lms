@@ -31,21 +31,13 @@ export function RollingQRActions({
 }: RollingQRActionsProps) {
   return (
     <>
-      <div className="flex flex-row gap-3 pt-2">
+      <div className="flex flex-col gap-2.5">
         <Button
-          onClick={onInvalidate}
-          disabled={invalidating || isExpired}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-warn/40 bg-ink-100 px-4 py-2.5 text-sm font-medium text-warn transition-all hover:border-warn/60 hover:bg-warn/10 disabled:cursor-not-allowed disabled:opacity-40"
-          loading={invalidating}
-          icon={<Ban size={16} />}
-        >
-          <span className="hidden md:block">{revokeLabel}</span>
-          <span className="md:hidden">{revokeLabelShort}</span>
-        </Button>
-        <Button
+          variant="primary"
+          size="sm"
+          fullWidth
           onClick={onRotate}
           disabled={rotating || isExpired}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-ink-100 px-4 py-2.5 text-sm font-medium text-txt-1 transition-all hover:border-border-hi hover:bg-ink-200 disabled:cursor-not-allowed disabled:opacity-40"
           title={rotateTitle}
           loading={rotating}
           icon={<ArrowRight size={16} />}
@@ -53,9 +45,20 @@ export function RollingQRActions({
           <span className="hidden md:block">{rotateLabel}</span>
           <span className="md:hidden">{rotateLabelShort}</span>
         </Button>
+        <Button
+          variant="outline-danger"
+          size="sm"
+          fullWidth
+          onClick={onInvalidate}
+          disabled={invalidating || isExpired}
+          loading={invalidating}
+          icon={<Ban size={16} />}
+        >
+          <span className="hidden md:block">{revokeLabel}</span>
+          <span className="md:hidden">{revokeLabelShort}</span>
+        </Button>
       </div>
       <FormError message={error ?? ""} />
     </>
   );
 }
-

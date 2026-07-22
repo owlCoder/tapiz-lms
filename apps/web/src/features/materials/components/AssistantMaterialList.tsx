@@ -13,19 +13,14 @@ import {
   useAssistantMaterialListManager,
 } from "./assistant-material-list";
 
-export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps) {
+export function AssistantMaterialList({ subjectId, createOpen, onCreateOpenChange }: AssistantMaterialListProps) {
   const { t } = useTranslation("subjects");
-  const manager = useAssistantMaterialListManager({ subjectId });
+  const manager = useAssistantMaterialListManager({ subjectId, createOpen, onCreateOpenChange });
 
   return (
     <div className="flex flex-col gap-4">
       <MaterialsHeader
         total={manager.allMaterials.length}
-        showNew={manager.showNew}
-        onShowNew={() => {
-          manager.setShowNew(true);
-          manager.setEditingId(null);
-        }}
       />
 
       <SubjectStorageUsageBar subjectId={subjectId} />
@@ -89,4 +84,3 @@ export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps)
     </div>
   );
 }
-

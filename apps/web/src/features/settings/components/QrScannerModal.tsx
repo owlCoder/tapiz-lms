@@ -98,7 +98,7 @@ export function QrScannerModal({ onClose }: Props) {
       style={{ background: "color-mix(in srgb, var(--color-ink-000) 74%, transparent)", backdropFilter: "blur(8px)" }}
       onClick={(e) => e.target === e.currentTarget && handleClose()}
     >
-      <div className="w-full overflow-hidden rounded-t-3xl border border-border-hi/70 bg-ink-100 shadow-[0_28px_90px_rgba(0,0,0,0.4)] sm:max-w-md sm:rounded-3xl"
+      <div role="dialog" aria-modal="true" aria-label={t("account.qrScanning")} className="w-full overflow-hidden rounded-t-2xl border border-border/65 bg-ink-200 shadow-(--tapiz-shadow-lg) sm:max-w-md sm:rounded-2xl"
         style={{ animation: "var(--animate-scale-in)" }}
       >
         {/* Header */}

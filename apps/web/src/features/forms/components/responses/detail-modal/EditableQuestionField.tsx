@@ -20,7 +20,7 @@ export function EditableQuestionField({
   if (question.type === "checkbox") {
     const selected = (value as string[] | undefined) ?? [];
     return (
-      <div>
+      <div className="rounded-xl border border-border/50 bg-ink-100/42 p-3.5">
         {label}
         <div className="space-y-1.5">
           {(question.options ?? []).map((option) => (
@@ -47,7 +47,7 @@ export function EditableQuestionField({
         <select
           value={strVal}
           onChange={(event) => onSetField(question.id, event.target.value)}
-          className="rounded-sm w-full border border-border-hi bg-ink-300 px-2.5 py-1.5 text-sm text-txt-1 outline-none"
+          className="h-10 w-full rounded-xl border border-border/70 bg-ink-200/65 px-3 text-sm text-txt-1 outline-none focus:border-primary-300/45"
         >
           <option value="">- odaberi -</option>
           {(question.options ?? []).map((option) => (
@@ -62,26 +62,26 @@ export function EditableQuestionField({
 
   if (question.type === "textarea") {
     return (
-      <div>
+      <div className="rounded-xl border border-border/50 bg-ink-100/42 p-3.5">
         {label}
         <textarea
           value={(value as string | undefined) ?? ""}
           onChange={(event) => onSetField(question.id, event.target.value)}
           rows={3}
-          className="rounded-sm w-full resize-none border border-border-hi bg-ink-300 px-2.5 py-1.5 text-sm text-txt-1 outline-none"
+          className="w-full resize-none rounded-xl border border-border/70 bg-ink-200/65 px-3 py-2.5 text-sm text-txt-1 outline-none focus:border-primary-300/45"
         />
       </div>
     );
   }
 
   return (
-    <div>
+    <div className="rounded-xl border border-border/50 bg-ink-100/42 p-3.5">
       {label}
       <input
         type={question.type === "number" ? "number" : "text"}
         value={(value as string | undefined) ?? ""}
         onChange={(event) => onSetField(question.id, event.target.value)}
-        className="rounded-sm w-full border border-border-hi bg-ink-300 px-2.5 py-1.5 text-sm text-txt-1 outline-none"
+        className="h-10 w-full rounded-xl border border-border/70 bg-ink-200/65 px-3 text-sm text-txt-1 outline-none focus:border-primary-300/45"
       />
     </div>
   );

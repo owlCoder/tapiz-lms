@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Team } from "@tapizlabs/sdk/teams";
-import { Button, InfoBanner } from "@tapizlabs/ui";
+import { Button, InfoBanner, Input } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { useToast } from "../../../shared/hooks/useToast";
 import { UserInitialsAvatar } from "../../../shared/components/layout/avatar/UserInitialsAvatar";
 import { useTeamGrading } from "../hooks/useTeamGrading";
 import { TeamMemberChip } from "./TeamMemberChip";
+import { LIST_ROW_CLASSNAME } from "../../../shared/components/ui/listRowStyles";
 
 interface TeamCardProps {
   subjectId: number;
@@ -41,25 +42,26 @@ export function TeamCard({
   const membersMissingRows = team.members.filter((m) => !grading.rowByStudentId.has(m.studentId));
 
   return (
-    <div className="rounded-lg border border-border bg-ink-200 px-4 py-4 space-y-3">
-      <div className="flex items-center gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-ink-400 text-primary-300">
-          <Icon.Users size={17} />
+    <div className={`${LIST_ROW_CLASSNAME} min-h-56 space-y-4`}>
+      <Icon.Users aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-8 h-32 w-32 rotate-12 text-primary-300 opacity-[0.045]" />
+      <div className="relative flex items-center gap-3">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+          <Icon.Users size={19} />
         </div>
         <div className="min-w-0 flex-1">
           {editingName ? (
-            <input
+            <Input
               autoFocus
               value={name}
               onChange={(e) => setName(e.target.value)}
               onBlur={commitRename}
               onKeyDown={(e) => { if (e.key === "Enter") commitRename(); if (e.key === "Escape") { setName(team.name); setEditingName(false); } }}
-              className="w-full border border-border-hi bg-ink-400 px-2 py-1 text-sm font-semibold text-txt-1 outline-none focus:border-primary-300"
+              className="w-full text-sm font-semibold"
               maxLength={100}
             />
           ) : (
             <button type="button" className="group flex items-center gap-1.5" onClick={() => setEditingName(true)}>
-              <span className="truncate text-sm font-semibold text-txt-1">{team.name}</span>
+              <span className="truncate text-base font-semibold text-txt-1">{team.name}</span>
               <Icon.Edit size={12} className="text-txt-4 opacity-0 transition-opacity group-hover:opacity-100" />
             </button>
           )}
@@ -103,7 +105,7 @@ export function TeamCard({
         }`}
       >
         <div className="overflow-hidden">
-          <div className="flex flex-wrap gap-1.5 pb-0.5">
+          <div className="relative flex flex-wrap gap-2 border-t border-border/50 pt-4">
             {team.members.map((m) => (
               <TeamMemberChip key={m.studentId} member={m} onRemove={() => onRemoveMember(m.studentId)} />
             ))}

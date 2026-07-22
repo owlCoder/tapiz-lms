@@ -101,24 +101,24 @@ export function ShareDialog({ open, documentId, subjectId, ownerAssistantId, onC
         </div>
       }
     >
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-5">
         {/* existing shares - documents only */}
         {documentId != null && (
           <>
-            <div>
-              <label className="mb-2 block text-xs font-medium text-txt-3">
+            <div className="rounded-2xl border border-border/45 bg-ink-200/35 p-3.5">
+              <label className="mb-3 block text-xs font-semibold uppercase tracking-[0.08em] text-txt-4">
                 {t("share.sharedWith")}
               </label>
               {loadingShares ? (
-                <div className="text-xs text-txt-3 py-2">{t("loading")}</div>
+                <div className="rounded-xl bg-ink-100/40 px-3 py-4 text-center text-xs text-txt-3">{t("loading")}</div>
               ) : !shares || shares.length === 0 ? (
-                <div className="text-xs text-txt-3 py-2">{t("share.noShares")}</div>
+                <div className="rounded-xl bg-ink-100/40 px-3 py-4 text-center text-xs text-txt-3">{t("share.noShares")}</div>
               ) : (
                 <ul className="flex flex-col gap-2">
                   {shares.map((s) => (
                     <li
                       key={s.assistantId}
-                      className="flex items-center justify-between gap-2 rounded-xl border border-border bg-ink-200 px-3 py-2"
+                      className="flex items-center justify-between gap-2 rounded-xl border border-border/45 bg-ink-300/70 px-3 py-2.5"
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <UserInitialsAvatar firstName={s.firstName} lastName={s.lastName} size="sm" />
@@ -129,7 +129,7 @@ export function ShareDialog({ open, documentId, subjectId, ownerAssistantId, onC
                       </div>
                       <button
                         type="button"
-                        className="shrink-0 text-txt-4 transition-colors hover:text-warn disabled:opacity-40"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-txt-4 transition-colors hover:bg-warn/10 hover:text-warn disabled:opacity-40"
                         title={t("share.removeAccess")}
                         disabled={removingId === s.assistantId}
                         onClick={() => void handleRemove(s.assistantId)}
@@ -141,13 +141,12 @@ export function ShareDialog({ open, documentId, subjectId, ownerAssistantId, onC
                 </ul>
               )}
             </div>
-            <hr className="border-border" />
           </>
         )}
 
         {/* add new share */}
-        <div className="flex flex-col gap-3">
-          <label className="text-xs font-medium text-txt-3">{t("share.newShare")}</label>
+        <div className="flex flex-col gap-3 rounded-2xl border border-border/45 bg-ink-200/35 p-3.5">
+          <label className="text-xs font-semibold uppercase tracking-[0.08em] text-txt-4">{t("share.newShare")}</label>
           <label className="text-xs text-txt-3">{t("share.member")}</label>
           <Select value={assistantId ?? ""} onChange={(e) => setAssistantId(Number(e.target.value) || null)}>
             <option value="">{t("share.choose")}</option>

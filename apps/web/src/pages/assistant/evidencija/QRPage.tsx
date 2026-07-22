@@ -1,22 +1,36 @@
 // Assistant page that generates and displays a session check-in QR code.
 import { useState, useCallback, useMemo } from "react";
-import { env } from "../../../lib/env";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { useActiveSessions } from "../../../features/attendance";
 import { qk } from "../../../shared/queryKeys";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { Button } from "@tapizlabs/ui";
+import { ThemedSplitEmptyState } from "@/shared/components/ui/ThemedSplitEmptyState";
+import {
+  Button,
+  BookOpen,
+  CheckCircle,
+  EmptyState,
+  FormError,
+  Hash,
+  InfoBanner,
+  Input,
+  QrCode,
+  RefreshCw,
+  Select,
+  Skeleton,
+  Surface,
+  Users,
+} from "@tapizlabs/ui";
 import { sessionService } from "../../../features/attendance";
-import { Skeleton } from "@tapizlabs/ui";
 import { QRGenerateResponse } from "../../../shared/models/QRGenerateResponse";
-import { QrCode } from "@tapizlabs/ui";
-import { FormError } from "@tapizlabs/ui";
 import { RollingQRCard } from "../../../features/attendance";
 import { SESSION_TYPES, type SessionType } from "../../../shared/models/Session";
-import { InfoBanner } from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
 import { useApiError } from "../../../shared/hooks/useApiError";
+
+const QR_SETUP_STEP_ICONS = [BookOpen, Hash, QrCode] as const;
+const QR_EMPTY_STEP_ICONS = [RefreshCw, Users, CheckCircle] as const;
 
 export default function QRPage() {
   const { t } = useTranslation("attendance");
@@ -43,9 +57,7 @@ export default function QRPage() {
   }, [activeQRs]);
 
   const handleGenerate = async () => {
-    // Creation requires an EXPLICIT subject pick - no silent fallback to the
-    // first subject while the select still shows the placeholder.
-    if (!subjectId || !subjects.some((s) => s.id === subjectId)) {
+    if (!effectiveSubjectId || !subjects.some((subject) => subject.id === effectiveSubjectId)) {
       setError(t("qr.page.errNoSubject"));
       return;
     }
@@ -53,13 +65,13 @@ export default function QRPage() {
     if (!sessionNumber || isNaN(num) || num < 1) { setError(t("qr.page.errInvalidNumber")); return; }
     setLoading(true); setError(null);
     try {
-      const res = await sessionService.generate(subjectId, num, sessionType);
-      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(subjectId), (prev = []) => {
+      const res = await sessionService.generate(effectiveSubjectId, num, sessionType);
+      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(effectiveSubjectId), (prev = []) => {
         const filtered = prev.filter((q) => q.sessionNumber !== num || q.sessionType !== sessionType);
         return [...filtered, res.data];
       });
-      qc.invalidateQueries({ queryKey: qk.sessions(subjectId) });
-      qc.invalidateQueries({ queryKey: qk.sessionsActive(subjectId) });
+      qc.invalidateQueries({ queryKey: qk.sessions(effectiveSubjectId) });
+      qc.invalidateQueries({ queryKey: qk.sessionsActive(effectiveSubjectId) });
     } catch (e: unknown) {
       setError(resolveApiError(e, t("qr.page.errGenerate")));
     } finally { setLoading(false); }
@@ -88,89 +100,144 @@ export default function QRPage() {
   );
 
   return (
-      <div className="mx-auto space-y-5">
+      <div className="flex w-full flex-col gap-6 px-2 py-6">
         <PageHeader
-          icon={<QrCode size={18} className="text-primary-300 mt-1" />}
+          icon={<QrCode size={18} />}
           title={t("qr.page.title")}
-          subtitle={t("qr.page.subtitle", { minutes: parseInt(env.qrExpirySeconds ?? "300") / 60 })}
+          subtitle={t("qr.page.subtitle")}
+          aside={<InfoBanner text={t("qr.page.info")} />}
         />
 
-        <InfoBanner text={t("qr.page.info")} />
+        {loadingSubjects ? (
+          <Surface radius="xl" padding="none" className="overflow-hidden">
+            <div className="grid min-h-72 grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.75fr)]">
+              <div className="space-y-6 p-6 lg:p-7">
+                <div className="flex items-center gap-3">
+                  <Skeleton className="size-12 rounded-2xl" />
+                  <div className="space-y-2"><Skeleton className="h-4 w-36" /><Skeleton className="h-3 w-56" /></div>
+                </div>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {[0, 1, 2, 3].map((index) => <Skeleton key={index} className="h-10 w-full rounded-xl" />)}
+                </div>
+              </div>
+              <div className="space-y-3 border-t border-border/55 bg-ink-200/55 p-5 lg:border-l lg:border-t-0">
+                {[0, 1, 2].map((index) => <Skeleton key={index} className="h-14 w-full rounded-xl" />)}
+              </div>
+            </div>
+          </Surface>
+        ) : subjects.length === 0 ? (
+          <EmptyState size="large" icon={<QrCode size={24} />} message={t("qr.page.noSubjects")} />
+        ) : (
+          <Surface radius="xl" padding="none" className="relative isolate overflow-hidden animate-fade-in-up">
+            <QrCode aria-hidden="true" className="pointer-events-none absolute -bottom-14 -left-10 -z-10 size-40 -rotate-12 text-primary-300 opacity-[0.045]" />
+            <div className="grid min-h-72 grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.75fr)]">
+              <div className="p-6 lg:p-7">
+                <div className="flex items-center gap-3">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-primary-300/20 bg-primary-300/8 text-primary-300">
+                    <QrCode size={20} />
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="font-display text-lg font-semibold text-txt-1">{t("qr.page.setupTitle")}</h2>
+                    <p className="mt-1 text-sm text-txt-3">{t("qr.page.setupDescription")}</p>
+                  </div>
+                </div>
 
-        <div className="card space-y-4" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "80ms" }}>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
-            <div>
-              <p className="text-sm mb-1">{t("qr.page.subjectLabel")}</p>
-              {loadingSubjects ? (
-                <Skeleton className="h-11 w-full" />
-              ) : (
-                <select
-                  className="input-field w-full"
-                  value={subjectId ?? ""}
-                  onChange={(e) => setSubjectId(e.target.value ? Number(e.target.value) : null)}
-                >
-                  <option value="" disabled>
-                    {t("qr.page.subjectLabel")}
-                  </option>
-                  {subjects.map((subject) => (
-                    <option key={subject.id} value={subject.id}>
-                      {subject.name} {subject.academicYear}
-                    </option>
+                <div className="mt-6 grid grid-cols-1 items-end gap-4 md:grid-cols-2">
+                  <label className="space-y-1.5">
+                    <span className="text-sm font-medium text-txt-2">{t("qr.page.subjectLabel")}</span>
+                    <Select
+                      className="w-full"
+                      value={effectiveSubjectId ?? ""}
+                      onChange={(event) => setSubjectId(event.target.value ? Number(event.target.value) : null)}
+                    >
+                      {subjects.map((subject) => (
+                        <option key={subject.id} value={subject.id}>
+                          {subject.name} {subject.academicYear}
+                        </option>
+                      ))}
+                    </Select>
+                  </label>
+
+                  <label className="space-y-1.5">
+                    <span className="text-sm font-medium text-txt-2">{t("qr.page.typeLabel")}</span>
+                    <Select
+                      className="w-full"
+                      value={sessionType}
+                      onChange={(event) => setSessionType(event.target.value as SessionType)}
+                    >
+                      {SESSION_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
+                    </Select>
+                  </label>
+
+                  <label className="space-y-1.5">
+                    <span className="text-sm font-medium text-txt-2">{t("qr.page.numberLabel")}</span>
+                    <Input
+                      id="qr-session-number"
+                      type="number"
+                      min="1"
+                      className="w-full"
+                      placeholder={t("qr.page.numberPlaceholder")}
+                      value={sessionNumber}
+                      onChange={(event) => setSessionNumber(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter") void handleGenerate();
+                      }}
+                    />
+                  </label>
+
+                  <Button
+                    variant="primary"
+                    fullWidth
+                    size="md"
+                    onClick={() => void handleGenerate()}
+                    loading={loading}
+                    icon={<QrCode size={15} />}
+                  >
+                    {loading ? t("qr.page.creating") : t("qr.page.createBtn")}
+                  </Button>
+                </div>
+                <div className="mt-3"><FormError message={error ?? ""} /></div>
+              </div>
+
+              <aside className="relative border-t border-border/55 bg-ink-200/58 p-5 lg:border-l lg:border-t-0">
+                <QrCode aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 size-32 rotate-12 text-primary-300 opacity-[0.045]" />
+                <h3 className="relative font-display text-sm font-semibold text-txt-1">{t("qr.page.stepsTitle")}</h3>
+                <div className="relative mt-4 grid gap-3">
+                  {QR_SETUP_STEP_ICONS.map((StepIcon, index) => (
+                    <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-100/38 px-3 py-3">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-300/8 text-primary-300">
+                        <StepIcon size={15} />
+                      </span>
+                      <span className="text-sm font-medium text-txt-2">{t(`qr.page.steps.${index + 1}`)}</span>
+                      <span className="ml-auto text-xs tabular-nums text-txt-4">0{index + 1}</span>
+                    </div>
                   ))}
-                </select>
-              )}
+                </div>
+              </aside>
             </div>
-            <div>
-              <p className="text-sm mb-1">{t("qr.page.typeLabel")}</p>
-              <select
-                className="input-field w-full"
-                value={sessionType}
-                onChange={(e) => setSessionType(e.target.value as SessionType)}
-              >
-                {SESSION_TYPES.map((t) => (
-                  <option key={t} value={t}>{t}</option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <p className="text-sm mb-1">{t("qr.page.numberLabel")}</p>
-              <input
-                type="number" min="1" className="input-field w-full" placeholder={t("qr.page.numberPlaceholder")}
-                value={sessionNumber}
-                onChange={(e) => setSessionNumber(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && handleGenerate()}
-              />
-            </div>
-            <div>
-              <Button variant="primary" fullWidth onClick={handleGenerate} disabled={subjects.length === 0} loading={loading} icon={<QrCode size={15} />} size="lg">
-                {loading ? t("qr.page.creating") : t("qr.page.createBtn")}
-              </Button>
-            </div>
-          </div>
-
-          <FormError message={error ?? ""} />
-        </div>
+          </Surface>
+        )}
 
         {effectiveSubjectId && loadingActive && (
           <div className="space-y-3" style={{ animation: "var(--animate-fade-in-up)" }}>
             <Skeleton className="h-3 w-36" />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 2xl:grid-cols-2">
               {[0, 1].map(i => (
-                <div key={i} className="card flex flex-col items-center gap-4 py-8">
+                <Surface key={i} radius="xl" padding="lg" className="flex flex-col items-center gap-4">
                   <Skeleton className="h-48 w-48 rounded-xl" />
                   <Skeleton className="h-4 w-32" /><Skeleton className="h-3 w-24" />
-                </div>
+                </Surface>
               ))}
             </div>
           </div>
         )}
 
         {!loadingActive && sortedActiveQRs.length > 0 && (
-          <div className="space-y-4">
-            <p className="text-[12px] font-semibold text-txt-3 px-1">
+          <section className="space-y-4">
+            <h2 className="px-1 text-sm font-semibold text-txt-2">
               {t("qr.page.activeQRs", { count: sortedActiveQRs.length })}
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            </h2>
+            <div className="grid grid-cols-1 gap-4 2xl:grid-cols-2">
               {sortedActiveQRs.map((q) => (
                 <RollingQRCard
                   key={q.sessionId}
@@ -182,19 +249,46 @@ export default function QRPage() {
                 />
               ))}
             </div>
-          </div>
+          </section>
         )}
 
         {effectiveSubjectId && !loadingActive && sortedActiveQRs.length === 0 && (
-          <div className="card text-center py-8">
-            <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-tint-lavender text-primary-300"><QrCode size={22} /></span>
-            <p className="text-sm">{t("qr.page.noActiveQRs")}</p>
-            <p className="text-xs mt-1">{t("qr.page.noActiveQRsHint")}</p>
-          </div>
+          <ThemedSplitEmptyState
+            icon={<QrCode size={24} />}
+            title={t("qr.page.noActiveQRs")}
+            description={t("qr.page.noActiveQRsHint")}
+            action={(
+              <Button
+                variant="primary"
+                size="md"
+                icon={<QrCode size={15} />}
+                onClick={() => {
+                  const input = document.getElementById("qr-session-number") as HTMLInputElement | null;
+                  input?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  input?.focus({ preventScroll: true });
+                }}
+              >
+                {t("qr.page.noActiveQRsAction")}
+              </Button>
+            )}
+            aside={(
+              <div>
+                <h3 className="font-display text-sm font-semibold text-txt-1">{t("qr.page.emptyStepsTitle")}</h3>
+                <div className="mt-4 grid gap-3">
+                  {QR_EMPTY_STEP_ICONS.map((StepIcon, index) => (
+                    <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-200/55 px-3 py-3">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-300/8 text-primary-300">
+                        <StepIcon size={15} />
+                      </span>
+                      <span className="text-sm font-medium text-txt-2">{t(`qr.page.emptySteps.${index + 1}`)}</span>
+                      <span className="ml-auto text-xs tabular-nums text-txt-4">0{index + 1}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          />
         )}
       </div>
   );
 }
-
-
-

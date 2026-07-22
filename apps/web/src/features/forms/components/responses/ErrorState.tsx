@@ -6,10 +6,9 @@ export function ErrorState() {
   const { t } = useNamespace("forms");
 
   return (
-    <div className="card text-center py-12 text-warn">
-      <Icon.Info size={32} className="mx-auto mb-2 opacity-50" />
-      <p className="text-sm">{t("responses.loadError")}</p>
+    <div className="rounded-2xl border border-warn/20 bg-warn/5 px-6 py-12 text-center text-warn">
+      <span className="mx-auto mb-3 grid size-12 place-items-center rounded-2xl border border-warn/22 bg-warn/8"><Icon.Info size={21} /></span>
+      <p className="text-sm font-semibold">{t("responses.loadError")}</p>
     </div>
   );
 }
-

@@ -1,10 +1,9 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { EmptyState, Skeleton } from "@tapizlabs/ui";
+import { EmptyState, Skeleton, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import type { UngradedSubmissionDto } from "../../../models";
-import { useGradingQueue } from "./useGradingQueue";
 import { GradingQueueRow } from "./GradingQueueRow";
 
 /** Sorts by urgency: overdue/soonest deadline first, then by submission date (oldest first) when no deadline. */
@@ -17,10 +16,14 @@ function sortByUrgency(items: UngradedSubmissionDto[]): UngradedSubmissionDto[] 
   });
 }
 
-export function GradingQueueList() {
+interface GradingQueueListProps {
+  items: UngradedSubmissionDto[];
+  isLoading: boolean;
+}
+
+export function GradingQueueList({ items, isLoading }: GradingQueueListProps) {
   const { t } = useTranslation("knowledge");
   const navigate = useNavigate();
-  const { data: items = [], isLoading } = useGradingQueue();
   const sorted = useMemo(() => sortByUrgency(items), [items]);
 
   const handleOpen = (item: UngradedSubmissionDto) => {
@@ -29,17 +32,25 @@ export function GradingQueueList() {
 
   if (isLoading) {
     return (
-      <div className="space-y-2">
-        {[0, 1, 2].map((index) => (
-          <div key={index} className="rounded-lg border border-border-hi bg-ink-300 px-4 py-3">
-            <div className="flex items-center justify-between">
-              <div className="space-y-1.5">
-                <Skeleton className="h-4 w-48" />
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
+        {[0, 1, 2, 3].map((index) => (
+          <Surface key={index} padding="md" className="min-h-44 space-y-4">
+            <div className="flex items-start gap-3">
+              <Skeleton className="size-11 shrink-0 rounded-xl" />
+              <div className="flex-1 space-y-2">
+                <Skeleton className="h-4 w-44" />
                 <Skeleton className="h-3 w-32" />
               </div>
-              <Skeleton className="h-8 w-20" />
+              <Skeleton className="h-6 w-16 rounded-lg" />
             </div>
-          </div>
+            <div className="grid grid-cols-2 gap-2">
+              <Skeleton className="h-10 w-full rounded-xl" />
+              <Skeleton className="h-10 w-full rounded-xl" />
+            </div>
+            <div className="flex justify-end">
+              <Skeleton className="h-8 w-24 rounded-lg" />
+            </div>
+          </Surface>
         ))}
       </div>
     );
@@ -47,16 +58,18 @@ export function GradingQueueList() {
 
   if (sorted.length === 0) {
     return (
-      <EmptyState
-        icon={<Icon.CheckCircle size={28} />}
-        title={t("gradingQueue.emptyTitle")}
-        description={t("gradingQueue.emptyDescription")}
-      />
+      <Surface padding="none" className="overflow-hidden">
+        <EmptyState
+          icon={<Icon.CheckCircle size={24} />}
+          title={t("gradingQueue.emptyTitle")}
+          description={t("gradingQueue.emptyDescription")}
+        />
+      </Surface>
     );
   }
 
   return (
-    <div className="space-y-2">
+    <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
       {sorted.map((item) => (
         <GradingQueueRow key={item.submissionId} item={item} onOpen={handleOpen} />
       ))}

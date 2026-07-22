@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ExamTerm } from "@tapizlabs/sdk/exams";
-import { Button, ConfirmDialog, EmptyState, Skeleton } from "@tapizlabs/ui";
+import { ConfirmDialog, EmptyState, Skeleton, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useDeleteExamTerm, useExamTerms } from "../hooks/useExams";
@@ -11,18 +11,22 @@ import { ExamTermCard } from "./ExamTermCard";
 interface AssistantExamsPanelProps {
   subjectId: number;
   subjectName: string;
+  createOpen?: boolean;
+  onCreateOpenChange?: (open: boolean) => void;
 }
 
-export function AssistantExamsPanel({ subjectId, subjectName }: AssistantExamsPanelProps) {
+export function AssistantExamsPanel({ subjectId, subjectName, createOpen, onCreateOpenChange }: AssistantExamsPanelProps) {
   const { t } = useTranslation("subjects");
   const { showToast } = useToast();
 
-  const [showForm, setShowForm] = useState(false);
+  const [internalShowForm, setInternalShowForm] = useState(false);
   const [editTerm, setEditTerm] = useState<ExamTerm | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<ExamTerm | null>(null);
 
   const { data: terms = [], isLoading } = useExamTerms(subjectId);
   const { mutate: deleteTerm, isPending: deleting } = useDeleteExamTerm(subjectId);
+  const showForm = createOpen ?? internalShowForm;
+  const setShowForm = onCreateOpenChange ?? setInternalShowForm;
 
   const handleDeleteConfirm = () => {
     if (!confirmDelete) return;
@@ -52,12 +56,6 @@ export function AssistantExamsPanel({ subjectId, subjectName }: AssistantExamsPa
         }}
       />
 
-      <div className="flex justify-end">
-        <Button variant="primary" icon={<Icon.Plus size={15} />} onClick={() => { setEditTerm(null); setShowForm(true); }}>
-          {t("exams.newTerm")}
-        </Button>
-      </div>
-
       {isLoading && (
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
           {Array.from({ length: 2 }).map((_, i) => (
@@ -67,7 +65,9 @@ export function AssistantExamsPanel({ subjectId, subjectName }: AssistantExamsPa
       )}
 
       {!isLoading && terms.length === 0 && (
-        <EmptyState icon={<Icon.Calendar size={22} />} message={t("exams.empty")} />
+        <Surface padding="none" className="overflow-hidden">
+          <EmptyState icon={<Icon.Calendar size={22} />} message={t("exams.empty")} />
+        </Surface>
       )}
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">

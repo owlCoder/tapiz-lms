@@ -2,6 +2,8 @@ import type { MaterialSummaryDto } from "../../models/MaterialSummaryDto";
 
 export interface AssistantMaterialListProps {
   subjectId: number;
+  createOpen?: boolean;
+  onCreateOpenChange?: (open: boolean) => void;
 }
 
 export interface MaterialRowProps {

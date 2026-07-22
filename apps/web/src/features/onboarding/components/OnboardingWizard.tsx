@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useMySubjects } from "../../../features/subjects";
@@ -49,6 +49,8 @@ function readProgress(): OnboardingProgress {
 
 export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
   const { t } = useTranslation("onboarding");
+  const titleId = useId();
+  const subtitleId = useId();
   const { data: subjects = [] } = useMySubjects();
 
   const initialProgress = readProgress();
@@ -83,15 +85,24 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
   return createPortal(
     <div
       className="fixed inset-0 z-200 flex items-end sm:items-center justify-center p-0 sm:p-4"
-      style={{ background: "color-mix(in srgb, var(--color-ink-000) 55%, transparent)", backdropFilter: "blur(5px)" }}
+      style={{ background: "color-mix(in srgb, var(--color-ink-000) 58%, transparent)", backdropFilter: "blur(8px)" }}
     >
       <div
-        className="bg-ink-100 w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl overflow-hidden shadow-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={subtitleId}
+        className="relative isolate w-full overflow-hidden rounded-t-2xl border border-border/65 bg-ink-200 shadow-(--tapiz-shadow-lg) sm:max-w-lg sm:rounded-2xl"
         style={{ animation: "var(--animate-scale-in)" }}
       >
-        <StepStrip current={stepIndex} />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
+          <StepIcon className="absolute -right-7 -top-7 h-28 w-28 rotate-12 opacity-[0.06]" strokeWidth={0.8} />
+          <StepIcon className="absolute -bottom-10 -left-8 h-24 w-24 -rotate-12 opacity-[0.04]" strokeWidth={0.8} />
+        </div>
 
-        <div className="px-6 pt-5 pb-4 flex items-start justify-between">
+        <div className="relative z-10"><StepStrip current={stepIndex} /></div>
+
+        <div className="relative z-10 flex items-start justify-between border-b border-border/55 px-6 pb-4 pt-5">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-xl bg-tint-lavender flex items-center justify-center shrink-0">
               <StepIcon size={18} className="text-primary-300" />
@@ -100,13 +111,13 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
               <p className="text-[11px] font-semibold text-primary-300 mb-0.5">
                 {t("step", { index: stepIndex + 1, total: totalSteps })}
               </p>
-              <h3 className="text-base font-semibold text-txt-1 leading-tight">{t(`steps.${step.id}.title`)}</h3>
-              <p className="text-xs text-txt-2 mt-0.5 leading-snug">{t(`steps.${step.id}.subtitle`)}</p>
+              <h3 id={titleId} className="font-display text-base font-semibold leading-tight text-txt-1">{t(`steps.${step.id}.title`)}</h3>
+              <p id={subtitleId} className="mt-0.5 text-[13px] leading-relaxed text-txt-3">{t(`steps.${step.id}.subtitle`)}</p>
             </div>
           </div>
         </div>
 
-        <div className="px-6 pb-2">
+        <div className="relative z-10 px-6 pb-2 pt-4">
           {step.id === "welcome" && <WelcomeStep onNext={() => setStepIndex(1)} />}
           {step.id === "subject" && (
             <SubjectStep
@@ -138,7 +149,7 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
           {step.id === "qr" && <QrStep onFinish={finish} />}
         </div>
 
-        <div className="px-6 pb-5 pt-3 flex items-center justify-between border-t border-border mt-2">
+        <div className="relative z-10 mt-2 flex items-center justify-between border-t border-border/55 px-6 pb-5 pt-4">
           <ProgressBar current={stepIndex} total={totalSteps} />
           <div className="flex items-center gap-3 ml-4 shrink-0">
             {!isFirst && !isLast && (
@@ -164,4 +175,3 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
     document.body,
   );
 }
-

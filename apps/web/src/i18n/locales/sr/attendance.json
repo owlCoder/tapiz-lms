@@ -136,7 +136,7 @@
     "sessionFallback": "Termin",
     "refreshesIn": "osvežava se za",
     "tokenTagline": "Jedinstven · Vremenski ograničen · Vezan za termin i studenta",
-    "rotateError": "Greška pri osvežavanju QR koda – pokušajte ručno.",
+    "rotateError": "Greška pri osvežavanju QR koda. Pokušajte ručno.",
     "revokeError": "Greška pri poništavanju QR koda.",
     "qrAlt": "QR kod"
   },
@@ -177,8 +177,16 @@
   "qr": {
     "page": {
       "title": "Kreiranje QR koda",
-      "subtitle": "QR kod važi {{minutes}} minuta · Token se periodično menja",
-      "info": "Generišite QR kod za određeni termin - studenti ga skeniraju kamerom da evidentiraju prisustvo. Token se automatski menja radi bezbednosti.",
+      "subtitle": "Kreirajte bezbedan kod za evidenciju prisustva",
+      "info": "Generišite QR kod za termin. Studenti ga skeniraju da evidentiraju prisustvo, dok se token automatski menja radi bezbednosti.",
+      "setupTitle": "Novi QR kod",
+      "setupDescription": "Podesite predmet i detalje termina pre generisanja koda.",
+      "stepsTitle": "Tri koraka do evidencije",
+      "steps": {
+        "1": "Izaberite predmet",
+        "2": "Definišite termin",
+        "3": "Prikažite kod studentima"
+      },
       "subjectLabel": "Predmet",
       "typeLabel": "Tip termina",
       "numberLabel": "Broj termina",
@@ -189,7 +197,15 @@
       "errGenerate": "Greška pri kreiranju QR koda",
       "activeQRs": "Aktivni QR kodovi ({{count}})",
       "noActiveQRs": "Nema aktivnih QR kodova",
-      "noActiveQRsHint": "Kreirajte novi kod",
+      "noActiveQRsHint": "Kreirani kodovi će se pojaviti ovde i automatski osvežavati dok je termin aktivan.",
+      "noActiveQRsAction": "Podesi novi kod",
+      "emptyStepsTitle": "Šta se dešava zatim",
+      "emptySteps": {
+        "1": "Kod se automatski osvežava",
+        "2": "Studenti skeniraju sa svog uređaja",
+        "3": "Prisustvo se beleži odmah"
+      },
+      "noSubjects": "Nemate aktivnih predmeta za kreiranje QR koda.",
       "errNoSubject": "Izaberite predmet pre kreiranja QR koda."
     }
   },
@@ -197,16 +213,22 @@
     "page": {
       "title": "Skeniraj QR",
       "subtitle": "Skenirajte lične QR kodove studenata za evidenciju prisustva",
-      "info": "Izaberite predmet i termin, a zatim kamerom skenirajte \"Moj QR\" kod svakog studenta. Prisustvo se evidentira odmah - već evidentirani studenti se prijavljuju kao duplikati.",
+      "info": "Izaberite predmet i termin, pa skenirajte lični QR studenta. Prisustvo se evidentira odmah, a duplikati se prijavljuju.",
       "sessionLabel": "Termin",
       "startBtn": "Pokreni skeniranje",
       "stopBtn": "Zaustavi",
-      "noSessions": "Još nema termina za ovaj predmet - prvo ga kreirajte na strani QR Kod.",
+      "noSessions": "Još nema termina za ovaj predmet. Prvo ga kreirajte na stranici QR kod.",
       "cameraIdle": "Kamera nije aktivna",
+      "cameraHint": "Izaberite termin i pokrenite kameru kada budete spremni.",
       "cameraError": "Nije moguće pristupiti kameri",
       "feedTitle": "Skenirano",
       "feedEmpty": "Još nema skeniranja.",
-      "scannedCount": "{{count}} evidentirano"
+      "scannedCount": "{{count}} evidentirano",
+      "steps": {
+        "1": "Izaberite predmet i termin",
+        "2": "Pokrenite kameru",
+        "3": "Skenirajte lični QR studenta"
+      }
     },
     "scanFailed": "Skeniranje nije uspelo. Pokušajte ponovo."
   },

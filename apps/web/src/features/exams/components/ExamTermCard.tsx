@@ -94,13 +94,14 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
   };
 
   return (
-    <div className={`${LIST_ROW_CLASSNAME} space-y-3`}>
-      <div className="flex items-start gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-ink-400 text-primary-300">
-          <Icon.Calendar size={17} />
+    <div className={`${LIST_ROW_CLASSNAME} min-h-48 space-y-4`}>
+      <Icon.Calendar aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-8 h-32 w-32 rotate-12 text-primary-300 opacity-[0.045]" />
+      <div className="relative flex items-start gap-3">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+          <Icon.Calendar size={19} />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-txt-1">{term.name}</p>
+          <p className="truncate text-base font-semibold text-txt-1">{term.name}</p>
           <p className="text-xs text-txt-3">
             {formatDateTime(term.examAt)}
             {term.location ? ` · ${term.location}` : ""}
@@ -114,9 +115,9 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
         </span>
       </div>
 
-      {term.notes && <p className="text-xs text-txt-3">{term.notes}</p>}
+      {term.notes && <p className="relative text-sm leading-relaxed text-txt-3">{term.notes}</p>}
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="relative flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-4">
         <Button
           variant="secondary"
           size="sm"

@@ -4,7 +4,7 @@ import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPag
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { AssistantMaterialList, DownloadArchiveButton } from "../../../features/materials/components";
 import { SkeletonMaterialList } from "../../../shared/components/ui/skeleton/page-skeletons";
-import { SkeletonPageHeader } from "@tapizlabs/ui";
+import { Button, EmptyState, Plus, SkeletonPageHeader, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
 import { PlanGate } from "../../../features/plan/PlanGate";
@@ -18,6 +18,7 @@ export default function MaterialsPage() {
 
   const defaultId = useMemo(() => subjects[0]?.id ?? null, [subjects]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [createOpen, setCreateOpen] = useState(false);
 
   const resolvedId = selectedId ?? defaultId;
   const selected = subjects.find(s => s.id === resolvedId) ?? null;
@@ -32,26 +33,28 @@ export default function MaterialsPage() {
             title={t("materialsPage.title")}
             subtitle={t("materialsPage.subtitle")}
             icon={<Icon.Layers size={20} />}
+            actions={(
+              <>
+                <Button variant="primary" icon={<Plus size={14} />} onClick={() => setCreateOpen(true)}>
+                  {t("materials.new")}
+                </Button>
+                {selected ? <DownloadArchiveButton subjectId={selected.id} /> : null}
+              </>
+            )}
             aside={subjects.length > 0 ? <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} /> : null}
           />
         )}
 
         {!isLoading && subjects.length === 0 ? (
-          <div className="py-12 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
-            <Icon.Layers size={28} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
-            <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("materialsPage.noSubjects")}</p>
-          </div>
+          <Surface padding="none" className="overflow-hidden">
+            <EmptyState icon={<Icon.Layers size={24} />} message={t("materialsPage.noSubjects")} />
+          </Surface>
         ) : null}
 
-        {/* Material list */}
-        {!isLoading && selected && (
-          <div className="flex justify-end">
-            <DownloadArchiveButton subjectId={selected.id} />
-          </div>
+        {isLoading ? <SkeletonMaterialList /> : selected && (
+          <AssistantMaterialList subjectId={selected.id} createOpen={createOpen} onCreateOpenChange={setCreateOpen} />
         )}
-        {isLoading ? <SkeletonMaterialList /> : selected && <AssistantMaterialList subjectId={selected.id} />}
       </div>
       </PlanGate>
   );
 }
-

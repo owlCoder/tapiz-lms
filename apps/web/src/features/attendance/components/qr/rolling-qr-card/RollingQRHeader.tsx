@@ -1,3 +1,5 @@
+import { Clock } from "@tapizlabs/ui";
+
 type RollingQRHeaderProps = {
   sessionType?: string;
   sessionNumberLabel: string;
@@ -7,13 +9,15 @@ type RollingQRHeaderProps = {
 
 export function RollingQRHeader({ sessionNumberLabel, sessionType, fallbackLabel, headerTimerRef }: RollingQRHeaderProps) {
   return (
-    <div className="flex items-start justify-between gap-2">
-      <div className="space-y-0.5">
-        <h3 className="text-lg font-bold text-txt-1">{sessionNumberLabel}</h3>
-        <p className="-mt-0.5 font-mono text-xs text-primary-500">{sessionType ?? fallbackLabel}</p>
+    <div className="flex items-start justify-between gap-3">
+      <div className="min-w-0">
+        <p className="text-xs font-semibold uppercase tracking-wide text-txt-4">{fallbackLabel}</p>
+        <h3 className="mt-1 truncate font-display text-lg font-semibold text-txt-1">{sessionNumberLabel}</h3>
+        <p className="mt-1 truncate text-sm font-medium text-primary-300">{sessionType ?? fallbackLabel}</p>
       </div>
-      <div className="px-3 py-1.5 text-right">
-        <p ref={headerTimerRef} className="font-mono text-2xl font-bold text-primary-300" />
+      <div className="flex shrink-0 items-center gap-2 rounded-xl border border-primary-300/18 bg-primary-300/8 px-3 py-2 text-primary-300">
+        <Clock size={15} />
+        <p ref={headerTimerRef} className="font-mono text-lg font-semibold tabular-nums" />
       </div>
     </div>
   );

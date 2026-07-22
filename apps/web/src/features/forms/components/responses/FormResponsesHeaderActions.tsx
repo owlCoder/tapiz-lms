@@ -33,7 +33,7 @@ export function FormResponsesHeaderActions({
       icon={<Icon.Gear size={13} />}
       buttonVariant="secondary"
       buttonSize="sm"
-      buttonClassName="h-10 rounded-lg px-4 text-sm whitespace-nowrap"
+      buttonClassName="whitespace-nowrap"
       menuStyle={{ minWidth: "15rem" }}
       items={[
         {
@@ -82,4 +82,3 @@ export function FormResponsesHeaderActions({
     />
   );
 }
-

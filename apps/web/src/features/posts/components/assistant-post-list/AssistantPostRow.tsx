@@ -58,18 +58,19 @@ export function AssistantPostRow({
   };
 
   return (
-    <div className={LIST_ROW_SHELL_CLASSNAME}>
+    <div className={`${LIST_ROW_SHELL_CLASSNAME} min-h-64`}>
+      <Icon.FileText aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-8 h-32 w-32 rotate-12 text-primary-300 opacity-[0.045]" />
       <div className={`flex flex-col gap-3 sm:flex-row sm:items-start ${LIST_ROW_PADDING_CLASSNAME}`}>
         <div className="flex min-w-0 flex-1 items-start gap-3">
-          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
-            <Icon.FileText size={15} className="text-primary-300" />
+          <div className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary-300/15 bg-primary-300/8 text-primary-300">
+            <Icon.FileText size={19} />
           </div>
 
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-base font-semibold text-txt-1 group-hover:text-primary-300">{post.title}</span>
               <span
-                className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
+                className={`shrink-0 rounded-md border px-2 py-0.5 text-xs font-semibold ${
                   post.isPublished
                     ? "border-good/25 bg-good/10 text-good"
                     : "border-border-hi bg-transparent text-txt-4"
@@ -79,22 +80,24 @@ export function AssistantPostRow({
               </span>
             </div>
 
-            {post.contentPreview && <p className="line-clamp-2 text-xs text-txt-3">{post.contentPreview}</p>}
+            {post.contentPreview && <p className="line-clamp-2 text-sm leading-relaxed text-txt-3">{post.contentPreview}</p>}
 
             {post.poll && (
               <PostPollBlock postId={post.id} poll={post.poll} canVote={false} className="" />
             )}
 
-            <div className="flex items-center gap-3 text-[11px] text-txt-4">
-              <span>{timeAgo(post.createdAt)}</span>
-              {post.attachmentCount > 0 && (
-                <span className="flex items-center gap-1">
-                  <Icon.FileText size={10} />
-                  {t("posts.files_other", { count: post.attachmentCount })}
-                </span>
-              )}
+            <div className="mt-1 grid grid-cols-2 gap-2 text-xs text-txt-3">
+              <span className="flex min-h-11 items-center gap-1.5 rounded-xl border border-border/50 bg-ink-300/35 px-3 py-2">
+                <Icon.Clock size={13} className="text-primary-300" />
+                {timeAgo(post.createdAt)}
+              </span>
+              <span className="flex min-h-11 items-center gap-1.5 rounded-xl border border-border/50 bg-ink-300/35 px-3 py-2">
+                <Icon.FileText size={13} className="text-primary-300" />
+                {t("posts.files_other", { count: post.attachmentCount })}
+              </span>
               {post.publishAt && new Date(post.publishAt) > new Date() && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-signal-400/30 bg-signal-400/15 px-2 py-0.5 text-[11px] font-semibold text-signal-400">
+                <span className="col-span-2 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-signal-400/25 bg-signal-400/8 px-3 py-2 text-xs font-semibold text-signal-400">
+                  <Icon.Calendar size={13} />
                   {t("posts.scheduled")} &middot;{" "}
                   {new Date(post.publishAt).toLocaleString(locale, {
                     day: "2-digit",
@@ -114,7 +117,7 @@ export function AssistantPostRow({
           </div>
         </div>
 
-        <div className="shrink-0 self-start pl-9 sm:pl-0" onClick={(event) => event.stopPropagation()}>
+        <div className="relative shrink-0 self-start pl-9 sm:pl-0" onClick={(event) => event.stopPropagation()}>
           <ActionMenu
             label={t("posts.actions")}
             icon={<Icon.Gear size={12} />}
@@ -159,4 +162,3 @@ export function AssistantPostRow({
     </div>
   );
 }
-

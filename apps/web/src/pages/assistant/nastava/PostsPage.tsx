@@ -4,7 +4,7 @@ import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPag
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { AssistantPostList } from "../../../features/posts/components";
 import { SkeletonPostList } from "../../../shared/components/ui/skeleton/page-skeletons";
-import { SkeletonPageHeader } from "@tapizlabs/ui";
+import { Button, EmptyState, Plus, SkeletonPageHeader, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
 import { PlanGate } from "../../../features/plan/PlanGate";
@@ -18,6 +18,7 @@ export default function PostsPage() {
 
   const defaultId = useMemo(() => subjects[0]?.id ?? null, [subjects]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [createOpen, setCreateOpen] = useState(false);
 
   const resolvedId = selectedId ?? defaultId;
   const selected = subjects.find(s => s.id === resolvedId) ?? null;
@@ -32,21 +33,25 @@ export default function PostsPage() {
             title={t("postsPage.title")}
             subtitle={t("postsPage.subtitle")}
             icon={<Icon.Clipboard size={20} />}
+            action={(
+              <Button variant="primary" icon={<Plus size={14} />} onClick={() => setCreateOpen(true)}>
+                {t("posts.new")}
+              </Button>
+            )}
             aside={subjects.length > 0 ? <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} /> : null}
           />
         )}
 
         {!isLoading && subjects.length === 0 ? (
-          <div className="py-12 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
-            <Icon.Book size={28} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
-            <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("postsPage.noSubjects")}</p>
-          </div>
+          <Surface padding="none" className="overflow-hidden">
+            <EmptyState icon={<Icon.Clipboard size={24} />} message={t("postsPage.noSubjects")} />
+          </Surface>
         ) : null}
 
-        {/* Post list */}
-        {isLoading ? <SkeletonPostList /> : selected && <AssistantPostList subjectId={selected.id} />}
+        {isLoading ? <SkeletonPostList /> : selected && (
+          <AssistantPostList subjectId={selected.id} createOpen={createOpen} onCreateOpenChange={setCreateOpen} />
+        )}
       </div>
       </PlanGate>
   );
 }
-

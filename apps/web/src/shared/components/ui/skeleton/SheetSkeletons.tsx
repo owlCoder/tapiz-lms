@@ -1,10 +1,12 @@
+import { Skeleton, Surface } from "@tapizlabs/ui";
+
 export function SkeletonSheetTabs() {
   return (
-    <div className="flex gap-1 bg-ink-100 p-1 rounded-xl w-fit animate-pulse mb-4">
+    <Surface padding="sm" className="flex items-center gap-2 animate-pulse">
       {[1, 2, 3].map((i) => (
-        <div key={i} className="px-4 py-1.5 rounded-lg w-24 h-8 bg-ink-200" />
+        <Skeleton key={i} className="h-9 w-28" />
       ))}
-    </div>
+    </Surface>
   );
 }
 

@@ -34,7 +34,7 @@ export function InsertRibbon({ editor, onImageClick }: Props) {
             type="button"
             title={t("editor.table")}
             onClick={openTablePicker}
-            className={`flex h-13 w-12 flex-col items-center justify-center gap-1 rounded-sm border border-border text-txt-1 transition-colors ${
+            className={`flex h-14 w-13 flex-col items-center justify-center gap-1 rounded-xl border border-border/55 text-txt-1 transition-colors ${
               tablePickerOpen ? "bg-ink-400" : "bg-ink-300 hover:bg-ink-400"
             }`}
           >
@@ -63,7 +63,7 @@ export function InsertRibbon({ editor, onImageClick }: Props) {
             type="button"
             title={t("editor.image")}
             onClick={onImageClick}
-            className="flex h-13 w-12 flex-col items-center justify-center gap-1 rounded-sm border border-border bg-ink-300 text-txt-1 transition-colors hover:bg-ink-400"
+            className="flex h-14 w-13 flex-col items-center justify-center gap-1 rounded-xl border border-border/55 bg-ink-300 text-txt-1 transition-colors hover:bg-ink-400"
           >
             <ImageIcon size={22} />
             <span className="text-[9px] leading-none">{t("editor.image")}</span>

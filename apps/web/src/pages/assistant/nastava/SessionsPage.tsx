@@ -162,7 +162,7 @@ export default function SessionsPage() {
                 icon={<Gear size={13} />}
                 buttonVariant="secondary"
                 buttonSize="sm"
-                buttonClassName="h-9 rounded-lg px-4 text-sm whitespace-nowrap"
+                buttonClassName="whitespace-nowrap"
                 menuStyle={{ minWidth: "13rem" }}
                 items={[
                   {

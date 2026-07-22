@@ -1,27 +1,20 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
+import { Layers, Surface } from "@tapizlabs/ui";
 
 interface MaterialsHeaderProps {
   total: number;
-  showNew: boolean;
-  onShowNew: () => void;
 }
 
-export function MaterialsHeader({ total, showNew, onShowNew }: MaterialsHeaderProps) {
+export function MaterialsHeader({ total }: MaterialsHeaderProps) {
   const { t } = useTranslation("subjects");
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <p className="mt-0.5 text-xs text-txt-4">
+    <Surface padding="md" className="relative overflow-hidden">
+      <Layers aria-hidden="true" className="pointer-events-none absolute -bottom-8 -right-6 h-24 w-24 rotate-12 text-primary-300 opacity-[0.05]" />
+      <p className="relative flex items-center gap-2 text-sm text-txt-3">
+        <Layers size={15} className="text-primary-300" />
         {t("materials.item_other", { count: total })}
       </p>
-      {!showNew && (
-        <Button variant="primary" icon={<Icon.Plus size={15} />} onClick={onShowNew} className="w-full sm:w-auto">
-          {t("materials.new")}
-        </Button>
-      )}
-    </div>
+    </Surface>
   );
 }
-

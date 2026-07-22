@@ -1,7 +1,6 @@
 // Komparacija između dva predmeta - prisustvo, at-risk studenti, trendovi.
 import { useState, useMemo } from "react";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { EmptyState } from "@tapizlabs/ui";
 import { useAttendanceStats, useAttendanceMatrix } from "../../../features/attendance";
 import { useMySubjects } from "../../../features/subjects";
 import { Compare, BarChart, Info, Activity } from "@tapizlabs/ui";
@@ -64,7 +63,7 @@ export default function SubjectComparisonPage() {
 
     return (
       <div className="space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <SubjectSummaryCard subject={subjectA} stats={statsA!} colorTheme="primary" />
           <SubjectSummaryCard subject={subjectB} stats={statsB!} colorTheme="amber" />
         </div>
@@ -79,9 +78,9 @@ export default function SubjectComparisonPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {matrixA && matrixB && (
-            <div className="flex flex-col rounded-lg border border-border bg-ink-200 p-5">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="flex h-8 w-8 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+            <div className="flex flex-col rounded-2xl border border-border/55 bg-ink-200/72 p-5 shadow-[0_16px_42px_rgba(0,0,0,0.06)]">
+              <div className="mb-4 flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300">
                   <BarChart size={16} />
                 </div>
                 <div>
@@ -96,9 +95,9 @@ export default function SubjectComparisonPage() {
           )}
 
           {statsA && statsB && (
-            <div className="flex flex-col rounded-lg border border-border bg-ink-200 p-5">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="flex h-8 w-8 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+            <div className="flex flex-col rounded-2xl border border-border/55 bg-ink-200/72 p-5 shadow-[0_16px_42px_rgba(0,0,0,0.06)]">
+              <div className="mb-4 flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300">
                   <Activity size={16} />
                 </div>
                 <div>
@@ -114,9 +113,9 @@ export default function SubjectComparisonPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-lg border border-border bg-ink-200 p-4">
-            <div className="flex items-center gap-2 mb-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+          <div className="rounded-2xl border border-border/55 bg-ink-200/72 p-5 shadow-[0_16px_42px_rgba(0,0,0,0.05)]">
+            <div className="mb-4 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300">
                 <Info size={16} />
               </div>
               <div>
@@ -126,9 +125,9 @@ export default function SubjectComparisonPage() {
             </div>
             <AtRiskList stats={statsA!} threshold={kpiData.threshA} colorTheme="primary" />
           </div>
-          <div className="rounded-lg border border-border bg-ink-200 p-4">
-            <div className="flex items-center gap-2 mb-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+          <div className="rounded-2xl border border-border/55 bg-ink-200/72 p-5 shadow-[0_16px_42px_rgba(0,0,0,0.05)]">
+            <div className="mb-4 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-signal-400/22 bg-signal-400/8 text-signal-400">
                 <Info size={16} />
               </div>
               <div>
@@ -173,9 +172,10 @@ export default function SubjectComparisonPage() {
         />
 
         {subjectA && subjectB && ready && kpiData && (
-          <div className="rounded-lg border border-border bg-ink-200 p-4">
-            <div className="flex gap-3">
-              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+          <div className="relative overflow-hidden rounded-2xl border border-primary-300/18 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-primary-300)_7%,var(--color-ink-200)),var(--color-ink-200))] p-5">
+            <div aria-hidden className="absolute -right-8 -top-8 size-28 rotate-12 rounded-3xl border-2 border-primary-300/7" />
+            <div className="relative flex gap-3">
+              <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300">
                 <Info size={16} />
               </div>
               <div className="flex-1">
@@ -202,11 +202,11 @@ export default function SubjectComparisonPage() {
         )}
 
         {(!subjectA || !subjectB) && (
-          <div className="rounded-lg border border-border bg-ink-200">
-            <EmptyState
-              icon={<Compare size={40} className="text-primary-300" />}
-              message={t("comparePage.selectBoth")}
-            />
+          <div className="relative min-h-72 overflow-hidden rounded-2xl border border-border/55 bg-ink-200/72 px-6 py-14 text-center">
+            <div aria-hidden className="absolute -right-10 -top-10 size-36 rotate-12 rounded-3xl border-2 border-primary-300/7" />
+            <span className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><Compare size={23} /></span>
+            <p className="font-display text-base font-bold text-txt-1">{t("comparePage.selectBoth")}</p>
+            <p className="mx-auto mt-2 max-w-md text-[13px] leading-relaxed text-txt-3">{t("comparePage.subtitle")}</p>
           </div>
         )}
 
@@ -215,4 +215,3 @@ export default function SubjectComparisonPage() {
       </PlanGate>
   );
 }
-

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { UserCheck, Trash } from "@tapizlabs/ui";
+import { Badge, UserCheck, Trash } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { DataTable, type Column } from "@tapizlabs/ui";
 import type { FMStudentRow } from "../../../../features/facultyManager";
@@ -25,7 +25,7 @@ export function PendingStudentsTable({ students, onApprove, onDelete }: Props) {
       id: "name",
       header: "IME I PREZIME",
       cell: (s) => (
-        <span className="text-[13px] font-semibold text-txt-1">
+        <span className="text-sm font-semibold text-txt-1">
           {s.firstName} {s.lastName}
         </span>
       ),
@@ -34,23 +34,23 @@ export function PendingStudentsTable({ students, onApprove, onDelete }: Props) {
       id: "email",
       header: "E-MAIL",
       cell: (s) => (
-        <span className="text-txt-3 text-[12px]">{s.email}</span>
+        <span className="text-sm text-txt-3">{s.email}</span>
       ),
     },
     {
       id: "smer",
       header: "SMER / INDEKS",
       cell: (s) => (
-        <span className="text-txt-3 text-[12px]">{smerLabel(s)}</span>
+        <span className="text-sm text-txt-3">{smerLabel(s)}</span>
       ),
     },
     {
       id: "status",
       header: "STATUS",
       cell: () => (
-        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary-300 bg-primary-300/10 px-2 py-0.5">
+        <Badge variant="info">
           {tAdmin("fm.students.pending.tab").toUpperCase()}
-        </span>
+        </Badge>
       ),
     },
   ];
@@ -84,17 +84,17 @@ export function PendingStudentsTable({ students, onApprove, onDelete }: Props) {
         <div className="flex flex-col gap-2 border-t border-border px-4 py-3 text-xs">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="font-semibold text-txt-1 text-[13px]">
+              <p className="text-sm font-semibold text-txt-1">
                 {s.firstName} {s.lastName}
               </p>
-              <p className="text-[12px] text-txt-3 truncate">{s.email}</p>
+              <p className="truncate text-xs text-txt-3">{s.email}</p>
               {s.smer && (
-                <p className="text-[11px] text-txt-4 mt-0.5">{smerLabel(s)}</p>
+                <p className="mt-0.5 text-xs text-txt-4">{smerLabel(s)}</p>
               )}
             </div>
-            <span className="text-[11px] text-primary-300 shrink-0">
+            <Badge variant="info" className="shrink-0">
               {tAdmin("fm.students.pending.tab").toUpperCase()}
-            </span>
+            </Badge>
           </div>
           <div className="flex items-center gap-2">
             <Button
@@ -119,4 +119,3 @@ export function PendingStudentsTable({ students, onApprove, onDelete }: Props) {
     />
   );
 }
-

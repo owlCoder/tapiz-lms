@@ -44,39 +44,40 @@ export function Hero() {
           </div>
         </article>
 
-        {/* panels 2 & 3 (1/5 each) - icon chip → title → body → ghost CTA at bottom */}
-        {SIDE_CARDS.map(({ icon: Icon, href }, index) => {
-          const card = cards?.[index];
-          if (!card) return null;
-          return (
-            <article key={card.title} className="lp-hero-panel lp-hero-panel-side">
-              <div className="lp-hero-side-top">
-                <div className="lp-hero-side-head">
-                  <span className="lp-hero-side-chip">
-                    <Icon size={20} aria-hidden="true" />
-                  </span>
-                  <div className="lp-hero-side-stat">
-                    <span className="lp-hero-side-stat-number">{card.stat}</span>
-                    <span className="lp-hero-side-stat-label">{card.statLabel}</span>
+        <div className="lp-hero-side-stack">
+          {SIDE_CARDS.map(({ icon: Icon, href }, index) => {
+            const card = cards?.[index];
+            if (!card) return null;
+            return (
+              <article key={card.title} className="lp-hero-panel lp-hero-panel-side">
+                <div className="lp-hero-side-top">
+                  <div className="lp-hero-side-head">
+                    <span className="lp-hero-side-chip">
+                      <Icon size={20} aria-hidden="true" />
+                    </span>
+                    <div className="lp-hero-side-stat">
+                      <span className="lp-hero-side-stat-number">{card.stat}</span>
+                      <span className="lp-hero-side-stat-label">{card.statLabel}</span>
+                    </div>
                   </div>
+                  <strong>{card.title}</strong>
+                  <span className="lp-hero-side-body">{card.body}</span>
+                  <ul className="lp-hero-side-points">
+                    {card.points.slice(0, 2).map((point) => (
+                      <li key={point}>
+                        <Check size={13} aria-hidden="true" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <strong>{card.title}</strong>
-                <span className="lp-hero-side-body">{card.body}</span>
-                <ul className="lp-hero-side-points">
-                  {card.points.map((point) => (
-                    <li key={point}>
-                      <Check size={13} aria-hidden="true" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <LandingButton href={href} variant="secondary" className="lp-hero-side-cta">
-                {card.ctaLabel}
-              </LandingButton>
-            </article>
-          );
-        })}
+                <LandingButton href={href} variant="secondary" className="lp-hero-side-cta">
+                  {card.ctaLabel}
+                </LandingButton>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

@@ -6,14 +6,18 @@ import { PAGE_SIZE } from "./utils";
 
 interface UseAssistantPostListManagerParams {
   subjectId: number;
+  createOpen?: boolean;
+  onCreateOpenChange?: (open: boolean) => void;
 }
 
-export function useAssistantPostListManager({ subjectId }: UseAssistantPostListManagerParams) {
+export function useAssistantPostListManager({ subjectId, createOpen, onCreateOpenChange }: UseAssistantPostListManagerParams) {
   const queryClient = useQueryClient();
   const [page, setPage] = useState(1);
-  const [showNew, setShowNew] = useState(false);
+  const [internalShowNew, setInternalShowNew] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [deleteId, setDeleteId] = useState<number | null>(null);
+  const showNew = createOpen ?? internalShowNew;
+  const setShowNew = onCreateOpenChange ?? setInternalShowNew;
 
   const invalidateKey = ["posts", "subject", subjectId] as const;
 

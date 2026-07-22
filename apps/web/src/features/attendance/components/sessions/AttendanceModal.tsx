@@ -80,13 +80,22 @@ export function AttendanceModal({ session, enrolledStudents, onClose }: Props) {
   const handleTabChange = (t: AttendanceTab) => { setTab(t); setSearch(""); setGrupaFilter(null); };
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4"
+    <div className="fixed inset-0 z-300 flex items-end justify-center bg-ink-000/58 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="rounded-lg bg-ink-200 border border-border w-full sm:max-w-lg flex flex-col max-h-[80vh]">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={t("filters.sessionNumber", { number: session.sessionNumber })}
+        className="relative isolate flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-border/65 bg-ink-200 shadow-(--tapiz-shadow-lg) animate-scale-in sm:max-w-lg sm:rounded-2xl"
+      >
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
+          <span className="absolute -right-8 -top-8 h-24 w-24 rotate-12 rounded-full border-2 border-current opacity-[0.05]" />
+          <span className="absolute -bottom-10 -left-8 h-24 w-24 -rotate-12 rounded-3xl border-2 border-current opacity-[0.035]" />
+        </div>
 
-        <AttendanceModalHeader session={session} onClose={onClose} />
+        <div className="relative z-10"><AttendanceModalHeader session={session} onClose={onClose} /></div>
 
-        <div className="relative flex flex-col flex-1 overflow-hidden">
+        <div className="relative z-10 flex flex-1 flex-col overflow-hidden">
           {loading ? (
             <AttendanceModalSkeleton />
           ) : (
@@ -102,12 +111,14 @@ export function AttendanceModal({ session, enrolledStudents, onClose }: Props) {
               </div>
 
               {/* Tabs */}
-              <div className="flex gap-1 px-5 pt-3 pb-0 shrink-0">
+              <div role="tablist" className="mx-5 mt-3 flex shrink-0 gap-1 rounded-xl border border-border/55 bg-ink-300/45 p-1">
                 {tabs.map((tabItem) => (
                   <button key={tabItem.id} onClick={() => handleTabChange(tabItem.id)}
+                    role="tab"
+                    aria-selected={tab === tabItem.id}
                     title={tabItem.tooltip}
-                    className={`px-3 py-1.5 text-xs font-medium transition-colors ${
-                      tab === tabItem.id ? "bg-primary-300/15 text-primary-300" : "text-txt-3 hover:text-txt-2 hover:bg-ink-400"
+                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                      tab === tabItem.id ? "border border-primary-300/30 bg-primary-300/12 text-primary-300" : "border border-transparent text-txt-3 hover:bg-ink-400/70 hover:text-txt-2"
                     }`}>
                     {tabItem.label}
                   </button>
@@ -120,7 +131,7 @@ export function AttendanceModal({ session, enrolledStudents, onClose }: Props) {
                   <select
                     value={grupaFilter ?? ""}
                     onChange={(e) => setGrupaFilter(e.target.value === "" ? null : Number(e.target.value))}
-                    className="rounded-sm w-full border border-border-hi bg-ink-400 px-2.5 py-1.5 text-xs text-txt-1 outline-none focus:border-primary-300"
+                    className="h-9 w-full rounded-lg border border-border-hi/75 bg-ink-300/55 px-3 text-[13px] text-txt-1 outline-none transition-colors focus:border-primary-300"
                   >
                     <option value="">{t("modal.allGroups")}</option>
                     {availableGroups.map(g => (
@@ -153,4 +164,3 @@ export function AttendanceModal({ session, enrolledStudents, onClose }: Props) {
     document.body
   );
 }
-

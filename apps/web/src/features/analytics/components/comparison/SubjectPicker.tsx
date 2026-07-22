@@ -16,10 +16,10 @@ export function SubjectPicker({ label, value, onChange, subjects, exclude, color
   const available = subjects.filter((s) => s.id !== exclude);
   return (
     <div className="flex-1 min-w-0">
-      <label className={`mb-1.5 block text-[11px] font-semibold ${colorClass}`}>{label}</label>
+      <label className={`mb-1.5 block text-xs font-semibold ${colorClass}`}>{label}</label>
       <div className="relative">
         <select
-          className="input-field w-full appearance-none pr-8 text-sm"
+          className="input-field h-10 w-full appearance-none rounded-xl pr-8 text-sm"
           value={value ?? ""}
           onChange={(e) => {
             const id = parseInt(e.target.value);

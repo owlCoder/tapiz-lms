@@ -175,16 +175,16 @@ export function DocumentEditor({ documentId }: Props) {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col flex-1 min-h-0 overflow-hidden rounded-lg border border-border bg-ink-300">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl border border-border/55 bg-ink-300/65 shadow-sm">
         {/* toolbar strip */}
-        <div className="flex items-center gap-2.5 border-b border-border px-3 py-2">
+        <div className="flex items-center gap-2.5 border-b border-border/45 px-4 py-3">
           <Skeleton className="h-5 w-5 rounded-md" />
           <Skeleton className="h-3 w-40" />
           <Skeleton className="ml-auto h-6 w-24 rounded-md" />
         </div>
         {/* document page */}
-        <div className="flex flex-1 justify-center overflow-hidden bg-ink-400/40 p-6">
-          <div className="w-full max-w-190 rounded-md border border-border bg-ink-200 p-10 shadow-sm">
+        <div className="flex flex-1 justify-center overflow-hidden bg-ink-400/25 p-6">
+          <div className="w-full max-w-190 rounded-xl border border-border/50 bg-ink-200 p-10 shadow-lg">
             <Skeleton className="mb-6 h-6 w-2/3" />
             <Skeleton className="mb-3 h-3 w-full" />
             <Skeleton className="mb-3 h-3 w-11/12" />
@@ -199,20 +199,20 @@ export function DocumentEditor({ documentId }: Props) {
       </div>
     );
   }
-  if (!doc) return <div className="p-6 text-sm text-txt-3">{t("notFound")}</div>;
+  if (!doc) return <div className="flex flex-1 items-center justify-center rounded-3xl border border-border/55 bg-ink-300/50 p-8 text-sm text-txt-3">{t("notFound")}</div>;
 
   return (
     <div
-      className="flex flex-col flex-1 min-h-0 overflow-hidden rounded-lg border border-border bg-ink-300"
+      className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl border border-border/55 bg-ink-300/70 shadow-sm"
     >
-      <div className="border-b border-border bg-ink-300">
-        <div className="flex items-center gap-2.5 px-3 py-1.5 text-txt-1">
+      <div className="border-b border-border/45 bg-ink-300/90">
+        <div className="flex min-h-12 items-center gap-3 px-4 py-2 text-txt-1">
           <div className="flex items-center gap-2 min-w-0">
             <span className="flex items-center gap-1.5 text-txt-1" title={t("help.appName")}>
               <DocsLogoMark size={20} />
-              <span className="hidden text-[11px] font-semibold tracking-tight text-txt-2 sm:inline">{t("help.docsBadge")}</span>
+              <span className="hidden text-xs font-semibold tracking-tight text-txt-2 sm:inline">{t("help.docsBadge")}</span>
             </span>
-            <div className="flex items-center gap-2 rounded-full border border-primary-300/25 bg-primary-300/10 px-2 py-0.5 text-[11px] font-medium text-txt-2">
+            <div className="flex items-center gap-2 rounded-lg border border-primary-300/20 bg-primary-300/8 px-2 py-1 text-[11px] font-medium text-txt-2">
               <span>{t("workspace.autosave")}</span>
               <span className="inline-flex h-4 w-8 items-center rounded-full bg-txt-4/30 px-0.5">
                 <span className="ml-auto h-3 w-3 rounded-full bg-primary-300" />
@@ -221,7 +221,7 @@ export function DocumentEditor({ documentId }: Props) {
             <button
               type="button"
               onClick={onManualSave}
-              className="flex h-6 w-6 items-center justify-center rounded-sm text-txt-2 transition-colors hover:bg-ink-200 hover:text-txt-1"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-txt-3 transition-colors hover:bg-ink-200 hover:text-txt-1"
               title={`${t("actions.saveNow")} (Ctrl+S)`}
             >
               <SaveGlyph />
@@ -230,7 +230,7 @@ export function DocumentEditor({ documentId }: Props) {
               type="button"
               onClick={() => editorInstance?.chain().focus().undo().run()}
               disabled={!editorInstance?.can().undo()}
-              className="flex h-6 w-6 items-center justify-center rounded-sm text-txt-2 transition-colors hover:bg-ink-200 hover:text-txt-1 disabled:pointer-events-none disabled:opacity-35"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-txt-3 transition-colors hover:bg-ink-200 hover:text-txt-1 disabled:pointer-events-none disabled:opacity-35"
               title={`${t("editor.undo")} (Ctrl+Z)`}
             >
               <UndoGlyph />
@@ -239,7 +239,7 @@ export function DocumentEditor({ documentId }: Props) {
               type="button"
               onClick={() => editorInstance?.chain().focus().redo().run()}
               disabled={!editorInstance?.can().redo()}
-              className="flex h-6 w-6 items-center justify-center rounded-sm text-txt-2 transition-colors hover:bg-ink-200 hover:text-txt-1 disabled:pointer-events-none disabled:opacity-35"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-txt-3 transition-colors hover:bg-ink-200 hover:text-txt-1 disabled:pointer-events-none disabled:opacity-35"
               title={`${t("editor.redo")} (Ctrl+Y)`}
             >
               <RedoGlyph />
@@ -253,18 +253,18 @@ export function DocumentEditor({ documentId }: Props) {
                 onChange={(e) => setTitleDraft(e.target.value)}
                 onBlur={() => { void commitTitleRename(); }}
                 onKeyDown={onTitleKeyDown}
-                className="min-w-0 w-full border-b border-primary-300 bg-transparent text-center text-sm text-txt-1 outline-none"
+                className="w-full min-w-0 rounded-lg border border-primary-300/35 bg-ink-200/70 px-3 py-1.5 text-center text-sm text-txt-1 outline-none"
               />
             ) : (
               <div
-                className={`min-w-0 truncate text-sm text-txt-1 ${editorEditable ? "cursor-text" : "cursor-default"}`}
+                className={`min-w-0 truncate text-sm font-medium text-txt-1 ${editorEditable ? "cursor-text" : "cursor-default"}`}
                 onDoubleClick={onTitleDoubleClick}
               >
-                {doc.title} - Tapiz Docs
+                {doc.title} · Tapiz Docs
               </div>
             )}
           </div>
-          <div className="shrink-0 text-xs font-semibold flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3 text-xs font-semibold">
             {editorInstance && wordCount > 0 && (
               <span className="text-xs text-txt-3">
                 {wordCount} {t("review.words").toLowerCase()}
@@ -278,7 +278,7 @@ export function DocumentEditor({ documentId }: Props) {
 
       <div className="flex-1 min-h-0">
         {readOnlyNotice && (
-          <div className="mx-5 mt-4 rounded-sm border border-border bg-ink-200 px-3 py-2 text-xs text-txt-3">
+          <div className="mx-5 mt-4 rounded-xl border border-border/55 bg-ink-200/80 px-3.5 py-2.5 text-xs text-txt-3">
             {readOnlyNotice}
           </div>
         )}

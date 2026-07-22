@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Team } from "@tapizlabs/sdk/teams";
-import { Button, ConfirmDialog, EmptyState, Skeleton } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, EmptyState, Skeleton, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
@@ -17,14 +17,16 @@ import { AddTeamMembersPanel } from "./AddTeamMembersPanel";
 
 interface AssistantTeamsPanelProps {
   subjectId: number;
+  createOpen?: boolean;
+  onCreateOpenChange?: (open: boolean) => void;
 }
 
-export function AssistantTeamsPanel({ subjectId }: AssistantTeamsPanelProps) {
+export function AssistantTeamsPanel({ subjectId, createOpen, onCreateOpenChange }: AssistantTeamsPanelProps) {
   const { t } = useTranslation("subjects");
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
 
-  const [showNewTeam, setShowNewTeam] = useState(false);
+  const [internalShowNewTeam, setInternalShowNewTeam] = useState(false);
   const [showRandomize, setShowRandomize] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState<Team | null>(null);
   const [addMembersTeam, setAddMembersTeam] = useState<Team | null>(null);
@@ -36,6 +38,8 @@ export function AssistantTeamsPanel({ subjectId }: AssistantTeamsPanelProps) {
   const deleteTeam = useDeleteTeam(subjectId);
   const addMembersBulk = useAddTeamMembersBulk(subjectId);
   const removeMember = useRemoveTeamMember(subjectId);
+  const showNewTeam = createOpen ?? internalShowNewTeam;
+  const setShowNewTeam = onCreateOpenChange ?? setInternalShowNewTeam;
 
   const assignedStudentIds = useMemo(
     () => new Set(teams.flatMap((team) => team.members.map((m) => m.studentId))),
@@ -62,12 +66,9 @@ export function AssistantTeamsPanel({ subjectId }: AssistantTeamsPanelProps) {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <Button variant="secondary" icon={<Icon.Plus size={15} />} onClick={() => setShowNewTeam(true)}>
-          {t("teams.newTeam")}
-        </Button>
+      <Surface padding="sm" className="flex flex-wrap items-center justify-between gap-2">
         <Button
-          variant="primary"
+          variant="secondary"
           icon={<Icon.Repeat size={15} />}
           disabled={unassignedCount === 0}
           onClick={() => setShowRandomize(true)}
@@ -75,7 +76,10 @@ export function AssistantTeamsPanel({ subjectId }: AssistantTeamsPanelProps) {
         >
           {t("teams.randomize.button", { count: unassignedCount })}
         </Button>
-      </div>
+        <span className="text-sm text-txt-3">
+          <strong className="text-primary-300">{teams.length}</strong> {t("teamsPage.title")}
+        </span>
+      </Surface>
 
       {isLoading && (
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
@@ -84,7 +88,9 @@ export function AssistantTeamsPanel({ subjectId }: AssistantTeamsPanelProps) {
       )}
 
       {!isLoading && teams.length === 0 && (
-        <EmptyState icon={<Icon.Users size={22} />} message={t("teams.empty")} />
+        <Surface padding="none" className="overflow-hidden">
+          <EmptyState icon={<Icon.Users size={22} />} message={t("teams.empty")} />
+        </Surface>
       )}
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">

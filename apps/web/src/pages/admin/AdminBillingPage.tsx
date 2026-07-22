@@ -243,8 +243,7 @@ export default function AdminBillingPage() {
                         label={t("billing.columns.actions")}
                         icon={<Gear size={12} />}
                         buttonVariant="secondary"
-                        buttonSize="sm"
-                        buttonClassName="h-8 px-3 text-xs"
+                        buttonSize="xs"
                         menuStyle={{ minWidth: "12rem" }}
                         items={[
                           ...(inv.status === "draft" ? [{

@@ -1,15 +1,15 @@
 // Istorijski trend po studentu - prisustvo po sedmicama i napredak ocena.
-import { useState, useCallback, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useStudentFilterOptions, useStudents } from "../../../features/students";
 import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
-import { User, Book, Search, X } from "@tapizlabs/ui";
+import { Book, Button, EmptyState, InfoBanner, PageSpinner, Select, Surface, User, X } from "@tapizlabs/ui";
 import { StudentPicker, SubjectDataFetcher, StudentProgressSection } from "../../../features/analytics";
 import { UserInitialsAvatar } from "../../../shared/components/layout/avatar/UserInitialsAvatar";
 import { SkeletonStudentsTrendPage } from "../../../shared/components/ui/skeleton/StudentsTrendSkeleton";
-import { InfoBanner } from "@tapizlabs/ui";
+import { SearchInput } from "../../../shared/components/shared/SearchInput";
 import { PlanGate } from "../../../features/plan";
 
 const PAGE_SIZE = 5;
@@ -64,14 +64,14 @@ export default function StudentTrendPage() {
     return subjects;
   }, [selectedSubjectObj, subjects]);
 
-  const resetFilters = useCallback(() => {
+  const resetFilters = () => {
     setSearch("");
     setSelectedSmer("");
     setSelectedYear("");
     setSelectedSubjectForStudentFilter(null);
     setPage(1);
     setSelectedStudentId(null);
-  }, []);
+  };
 
   const handleSearchChange = (value: string) => {
     setSearch(value);
@@ -98,18 +98,17 @@ export default function StudentTrendPage() {
         {loadingStudents ? <SkeletonStudentsTrendPage /> : (
           <div className="space-y-5 animate-fade-in-up">
             <PageHeader
-              icon={<User size={18} className="text-primary-300 mt-1" />}
+              icon={<User size={18} />}
               title={t("trendPage.title")}
               subtitle={t("trendPage.subtitle")}
+              aside={<InfoBanner text={t("trendPage.info")} />}
             />
-
-            <InfoBanner text={t("trendPage.info")} />
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
               <div className="lg:col-span-1">
-                <div className="rounded-lg border border-border bg-ink-200 sticky top-6 overflow-hidden">
+                <Surface padding="none" className="sticky top-6 overflow-hidden">
                   <div className="border-b border-border px-4.5 py-3.5 flex items-center gap-2.5">
-                    <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+                    <div className="grid size-9 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
                       <User size={16} />
                     </div>
                     <div>
@@ -119,64 +118,56 @@ export default function StudentTrendPage() {
                   </div>
 
                   <div className="p-4 space-y-3">
-                    <div className="kicker text-txt-4">{t("trendPage.filterHint")}</div>
+                    <p className="text-sm text-txt-3">{t("trendPage.filterHint")}</p>
 
                     <div className="space-y-2">
-                      <div className="relative">
-                        <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-txt-4" />
-                        <input
-                          type="text"
-                          placeholder={t("trendPage.searchPlaceholder")}
-                          className="w-full rounded-sm pl-8 pr-8 py-1.5 bg-ink-300 border border-border text-xs text-txt-1 placeholder:text-txt-4 focus:outline-none focus:border-primary-400"
-                          value={search}
-                          onChange={(e) => handleSearchChange(e.target.value)}
-                        />
-                        {search && (
-                          <button
-                            onClick={resetFilters}
-                            className="absolute right-2 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2 transition-colors"
-                            title={t("trendPage.clearSearch")}
-                          >
-                            <X size={13} />
-                          </button>
-                        )}
-                      </div>
+                      <SearchInput
+                        value={search}
+                        onChange={handleSearchChange}
+                        placeholder={t("trendPage.searchPlaceholder")}
+                      />
 
                       <div className="flex gap-2">
-                        <select
+                        <Select
                           value={selectedSmer}
                           onChange={(e) => handleFilterChange(() => setSelectedSmer(e.target.value))}
-                          className="flex-1 rounded-sm px-2 py-1.5 bg-ink-300 border border-border text-[11px] text-txt-2"
+                          className="min-w-0 flex-1"
                         >
                           <option value="">{t("trendPage.allMajors")}</option>
                           {smerOptions.map((s) => (<option key={s} value={s}>{s}</option>))}
-                        </select>
-                        <select
+                        </Select>
+                        <Select
                           value={selectedYear}
                           onChange={(e) => handleFilterChange(() => setSelectedYear(e.target.value))}
-                          className="flex-1 rounded-sm px-2 py-1.5 bg-ink-300 border border-border text-[11px] text-txt-2"
+                          className="min-w-0 flex-1"
                         >
                           <option value="">{t("trendPage.allYears")}</option>
                           {yearOptions.map((y) => (<option key={y} value={y}>{y}</option>))}
-                        </select>
+                        </Select>
                       </div>
 
-                      <select
+                      <Select
                         value={selectedSubjectForStudentFilter ?? ""}
                         onChange={(e) =>
                           handleFilterChange(() =>
                             setSelectedSubjectForStudentFilter(e.target.value ? Number(e.target.value) : null)
                           )
                         }
-                        className="w-full rounded-sm px-2 py-1.5 bg-ink-300 border border-border text-[11px] text-txt-2"
+                        className="w-full"
                       >
                         <option value="">{t("trendPage.allSubjects")}</option>
                         {subjectOptions.map((sub) => (<option key={sub.id} value={sub.id}>{sub.name} {sub.academicYear}</option>))}
-                      </select>
+                      </Select>
+
+                      {(search || selectedSmer || selectedYear || selectedSubjectForStudentFilter) && (
+                        <Button variant="secondary" size="sm" icon={<X size={13} />} onClick={resetFilters}>
+                          {t("trendPage.clearSearch")}
+                        </Button>
+                      )}
                     </div>
 
                     {isSubjectFilterLoading && (
-                      <div className="kicker text-txt-4">{t("trendPage.loadingSubject")}</div>
+                      <p className="text-xs font-medium text-txt-4">{t("trendPage.loadingSubject")}</p>
                     )}
 
                     <StudentPicker
@@ -192,50 +183,51 @@ export default function StudentTrendPage() {
                     />
 
                     {selectedStudent && (
-                      <div className="rounded-md border border-border bg-ink-300 p-3">
+                      <Surface variant="muted" padding="sm">
                         <div className="flex items-center gap-2.5">
                           <UserInitialsAvatar firstName={selectedStudent.firstName} lastName={selectedStudent.lastName} size="md" />
                           <div className="min-w-0">
                             <div className="font-display text-sm font-semibold text-txt-1 truncate">
                               {selectedStudent.firstName} {selectedStudent.lastName}
                             </div>
-                            <div className="text-[11px] font-medium text-primary-300 mt-0.5">
+                            <div className="mt-0.5 text-xs font-medium text-primary-300">
                               {selectedStudent.smer} {selectedStudent.indexNumber}/{selectedStudent.enrollmentYear}
                             </div>
                             <div className="text-txt-4 truncate text-xs">{selectedStudent.email}</div>
                           </div>
                         </div>
-                        <div className="mt-2 flex items-center gap-1 kicker text-txt-4">
+                        <div className="mt-2 flex items-center gap-1 text-xs font-medium text-txt-4">
                           <Book size={11} />
                           <span>{t("trendPage.subjectsCount", { count: subjects.length })}</span>
                         </div>
-                      </div>
+                      </Surface>
                     )}
                   </div>
-                </div>
+                </Surface>
               </div>
 
               <div className="lg:col-span-2">
                 {!selectedStudent && !loadingStudents && (
-                  <div className="rounded-lg border border-border bg-ink-200 flex flex-col items-center justify-center py-16 text-txt-4">
-                    <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-tint-lavender text-primary-300"><User size={22} /></span>
-                    <p className="text-sm text-txt-3">{t("trendPage.selectStudent")}</p>
-                    <p className="kicker mt-1 text-txt-4 text-center">{t("trendPage.selectStudentHint")}</p>
-                  </div>
+                  <Surface padding="none" className="overflow-hidden">
+                    <EmptyState
+                      icon={<User size={22} />}
+                      title={t("trendPage.selectStudent")}
+                      description={t("trendPage.selectStudentHint")}
+                    />
+                  </Surface>
                 )}
 
                 {selectedStudent && loadingSubjects && (
-                  <div className="rounded-lg border border-border bg-ink-200 flex flex-col items-center justify-center py-12 text-txt-4">
-                    <div className="w-5 h-5 rounded-full border-2 border-primary-400 border-t-transparent animate-spin mb-2" />
-                    <span className="kicker text-txt-4">{t("trendPage.loadingSubjects")}</span>
-                  </div>
+                  <Surface padding="lg" className="flex flex-col items-center gap-3 text-sm text-txt-3">
+                    <PageSpinner />
+                    <span>{t("trendPage.loadingSubjects")}</span>
+                  </Surface>
                 )}
 
                 {selectedStudent && !loadingSubjects && subjects.length === 0 && (
-                  <div className="rounded-lg border border-border bg-ink-200 flex flex-col items-center justify-center py-12 text-txt-4">
-                    <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-tint-lavender text-primary-300"><Book size={20} /></span>
-                    <span className="text-sm text-txt-3">{t("trendPage.noSubjects")}</span>
-                  </div>
+                  <Surface padding="none" className="overflow-hidden">
+                    <EmptyState icon={<Book size={22} />} message={t("trendPage.noSubjects")} />
+                  </Surface>
                 )}
 
                 {selectedStudent && !loadingSubjects && subjectsToRender.length > 0 && (
@@ -263,4 +255,3 @@ export default function StudentTrendPage() {
       </PlanGate>
   );
 }
-

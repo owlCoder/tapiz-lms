@@ -52,9 +52,9 @@ export function DirectComparison({
   const moreLabel = t("compare.more");
 
   return (
-    <div className="rounded-lg border border-border bg-ink-200 p-5">
+    <div className="rounded-2xl border border-border/55 bg-ink-200/72 p-5 shadow-[0_16px_42px_rgba(0,0,0,0.05)]">
       <div className="flex items-center gap-3 mb-5">
-        <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+        <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300">
           <Compare size={16} />
         </div>
         <div>
@@ -68,7 +68,7 @@ export function DirectComparison({
           const { labelA, labelB } = getComparisonLabels(metric.valueA, metric.valueB, metric.higherIsBetter);
 
           return (
-            <div key={metric.key} className="rounded-lg border border-border bg-ink-200 p-3 transition-colors hover:border-primary-300">
+            <div key={metric.key} className="rounded-xl border border-border/50 bg-ink-100/45 p-3.5 transition-colors hover:border-primary-300/28 hover:bg-ink-300/55">
               <div className="text-center mb-2">
                 <div className="text-xs font-semibold text-txt-4">{metric.label}</div>
                 {metric.subtitle && <div className="mt-0.5 text-[10px] text-txt-4">{metric.subtitle}</div>}
@@ -120,4 +120,3 @@ export function DirectComparison({
     </div>
   );
 }
-

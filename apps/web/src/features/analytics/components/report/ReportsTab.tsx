@@ -6,7 +6,7 @@ import { Skeleton } from "@tapizlabs/ui";
 import { SubjectReport } from "../../../../shared/models/SubjectReport";
 import { reportService } from "@tapizlabs/sdk/reports";
 import { startSpan } from "@tapizlabs/telemetry";
-import { CalendarWeek, CalendarMonth, Repeat, FileText, FormError, InfoBanner } from "@tapizlabs/ui";
+import { CalendarWeek, CalendarMonth, Repeat, FileText, FormError, InfoBanner, EmptyState } from "@tapizlabs/ui";
 import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../../../constants/SessionTypes";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import {
@@ -89,16 +89,16 @@ export function ReportsTab() {
 
   if (!loaded && !loading) {
     return (
-      <div className="card text-center py-16 text-txt-3">
-        <FileText size={44} className="mx-auto mb-3 opacity-30" />
-        <p className="font-medium">{t("reports.hint")}</p>
-        <p className="text-sm mt-1">{t("reports.hintSub")}</p>
-        <div className="mt-6">
+      <EmptyState
+        icon={<FileText size={24} />}
+        title={t("reports.hint")}
+        description={t("reports.hintSub")}
+        action={(
           <Button variant="primary" onClick={() => load(period)} icon={<Repeat size={14} />}>
             {t("reports.generate")}
           </Button>
-        </div>
-      </div>
+        )}
+      />
     );
   }
 
@@ -180,13 +180,13 @@ export function ReportsTab() {
       {error && <FormError message={t("reportsLoadError")} />}
 
       {filteredReports.length === 0 ? (
-        <div className="card text-center py-12 text-txt-3">
-          <p>
-            {sessionTypeFilter
-              ? t("reports.emptyType", { type: sessionTypeFilter })
-              : t("reports.emptyPeriod")}
-          </p>
-        </div>
+        <EmptyState
+          size="compact"
+          icon={<FileText size={22} />}
+          message={sessionTypeFilter
+            ? t("reports.emptyType", { type: sessionTypeFilter })
+            : t("reports.emptyPeriod")}
+        />
       ) : (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
@@ -218,5 +218,4 @@ export function ReportsTab() {
     </div>
   );
 }
-
 

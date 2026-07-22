@@ -10,14 +10,14 @@ interface VersionDiffModalHeaderProps {
 export function VersionDiffModalHeader({ title, subtitle, onClose }: VersionDiffModalHeaderProps) {
   const { t } = useNamespace("scoresheet");
   return (
-    <div className="flex shrink-0 items-center justify-between border-b border-border-hi px-5 py-3.5">
-      <div className="flex min-w-0 items-center gap-2">
-        <div className="border border-primary-300/20 bg-primary-300/10 p-1 text-primary-400">
-          <Compare size={16} />
+    <div className="flex min-h-18 shrink-0 items-center justify-between border-b border-border/60 px-5 py-4">
+      <div className="flex min-w-0 items-center gap-3">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-primary-300/20 bg-primary-300/8 text-primary-300">
+          <Compare size={18} />
         </div>
         <div>
-          <h2 className="text-sm font-semibold text-txt-1">{title}</h2>
-          <p className="text-[10px] text-txt-4">{subtitle}</p>
+          <h2 className="font-display text-base font-semibold text-txt-1">{title}</h2>
+          <p className="mt-0.5 text-[13px] text-txt-3">{subtitle}</p>
         </div>
       </div>
       <button
@@ -25,11 +25,10 @@ export function VersionDiffModalHeader({ title, subtitle, onClose }: VersionDiff
         onClick={onClose}
         title={t("close")}
         aria-label={t("close")}
-        className="border border-transparent bg-transparent p-1.5 text-txt-4 transition-colors hover:border-border-hi hover:bg-ink-400 hover:text-txt-1"
+        className="flex h-9 w-9 items-center justify-center rounded-xl border border-transparent bg-transparent text-txt-3 transition-colors hover:border-border-hi hover:bg-ink-300 hover:text-txt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/45"
       >
-        <X size={14} />
+        <X size={16} />
       </button>
     </div>
   );
 }
-

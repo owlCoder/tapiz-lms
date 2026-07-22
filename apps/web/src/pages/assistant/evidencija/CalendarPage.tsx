@@ -34,14 +34,11 @@ export default function CalendarPage() {
   return (
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
         <PageHeader
-          icon={<Calendar size={18} className="text-primary-300 mt-1" />}
+          icon={<Calendar size={18} />}
           title={t("page.title")}
           subtitle={t("page.subtitle")}
+          aside={!isLoading ? <InfoBanner text={t("page.info")} /> : null}
         />
-
-        {!isLoading && (
-          <InfoBanner text={t("page.info")} />
-        )}
 
         {isLoading && (
           <SkeletonCalendarPage />
@@ -57,5 +54,3 @@ export default function CalendarPage() {
       </div>
   );
 }
-
-

@@ -6,17 +6,21 @@ import { useToast } from "../../../shared/hooks/useToast";
 import { SlotCard } from "./SlotCard";
 import { CreateSlotForm } from "./CreateSlotForm";
 import { EditSlotForm } from "./EditSlotForm";
-import { Button, ConfirmDialog, EmptyState, Skeleton } from "@tapizlabs/ui";
+import { ConfirmDialog, EmptyState, SegmentedTabs, Skeleton, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
-import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 
 type Tab = "upcoming" | "past";
 
-export function AssistantOfficeHoursPanel() {
+interface AssistantOfficeHoursPanelProps {
+  createOpen?: boolean;
+  onCreateOpenChange?: (open: boolean) => void;
+}
+
+export function AssistantOfficeHoursPanel({ createOpen, onCreateOpenChange }: AssistantOfficeHoursPanelProps = {}) {
   const { t } = useTranslation("subjects");
   const { showToast } = useToast();
 
-  const [showForm, setShowForm]         = useState(false);
+  const [internalShowForm, setInternalShowForm] = useState(false);
   const [editSlot, setEditSlot]         = useState<SlotDto | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<SlotDto | null>(null);
   const [tab, setTab]                   = useState<Tab>("upcoming");
@@ -24,6 +28,8 @@ export function AssistantOfficeHoursPanel() {
   const { data: upcoming = [], isLoading: loadingUpcoming } = useAssistantSlots(true);
   const { data: past = [],     isLoading: loadingPast     } = useAssistantSlots(false);
   const { mutate: deleteSlot, isPending: deleting } = useDeleteSlot();
+  const showForm = createOpen ?? internalShowForm;
+  const setShowForm = onCreateOpenChange ?? setInternalShowForm;
 
   const slots    = tab === "upcoming" ? upcoming : past.filter((s) => new Date(s.startsAt) < new Date());
   const isLoading = tab === "upcoming" ? loadingUpcoming : loadingPast;
@@ -31,11 +37,6 @@ export function AssistantOfficeHoursPanel() {
   const handleEdit = (slot: SlotDto) => {
     setShowForm(false);
     setEditSlot(slot);
-  };
-
-  const handleNewSlot = () => {
-    setEditSlot(null);
-    setShowForm((v) => !v);
   };
 
   const handleDeleteConfirm = () => {
@@ -71,28 +72,25 @@ export function AssistantOfficeHoursPanel() {
         }}
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <Surface padding="sm" className="flex flex-wrap items-center justify-between gap-3">
         <SegmentedTabs
           activeId={tab}
-          onChange={setTab}
+          onChange={(id) => setTab(id as Tab)}
           items={[
             { id: "upcoming", label: t("officeHours.tab.upcoming"), icon: <Icon.Calendar size={14} /> },
             { id: "past", label: t("officeHours.tab.past"), icon: <Icon.Clock size={14} /> },
           ]}
         />
-        <Button
-          variant="primary"
-          icon={<Icon.Plus size={15} />}
-          onClick={handleNewSlot}
-        >
-          {t("officeHours.newSlot")}
-        </Button>
-      </div>
+        <div className="flex items-center gap-4 text-sm text-txt-3">
+          <span><strong className="text-primary-300">{upcoming.length}</strong> {t("officeHours.tab.upcoming")}</span>
+          <span><strong className="text-txt-1">{past.length}</strong> {t("officeHours.tab.past")}</span>
+        </div>
+      </Surface>
 
       {isLoading && (
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="rounded-lg border border-border-hi bg-ink-300 px-4 py-4 space-y-3">
+            <Surface key={i} padding="md" className="space-y-3">
               <div className="flex items-start gap-3">
                 <Skeleton className="h-9 w-9 shrink-0" />
                 <div className="flex-1 space-y-2">
@@ -102,13 +100,15 @@ export function AssistantOfficeHoursPanel() {
                 <Skeleton className="h-6 w-16 shrink-0" />
               </div>
               <Skeleton className="h-1.5 w-full" />
-            </div>
+            </Surface>
           ))}
         </div>
       )}
 
       {!isLoading && slots.length === 0 && !showForm && !editSlot && (
-        <EmptyState icon={<Icon.OfficeHours size={22} />} message={t(`officeHours.empty.${tab}`)} />
+        <Surface padding="none" className="overflow-hidden">
+          <EmptyState icon={<Icon.OfficeHours size={22} />} message={t(`officeHours.empty.${tab}`)} />
+        </Surface>
       )}
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
@@ -139,5 +139,3 @@ export function AssistantOfficeHoursPanel() {
     </div>
   );
 }
-
-

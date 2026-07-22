@@ -15,7 +15,7 @@ export function SheetGridFooter({
 }: SheetGridFooterProps) {
   const { t } = useTranslation("scoresheet");
   return (
-    <div className="px-4 py-2 border-t border-border flex items-center justify-between text-xs text-txt-3">
+    <div className="flex items-center justify-between border-t border-border/55 bg-ink-200/38 px-4 py-2.5 text-xs text-txt-3">
       <span>
         {visibleRowsCount !== totalRowsCount
           ? t("grid.footerRowsFiltered", { visible: visibleRowsCount, total: totalRowsCount })

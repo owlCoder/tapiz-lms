@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { MaterialRow } from "./MaterialRow";
 import type { FolderGroupProps } from "./types";
@@ -29,22 +30,24 @@ export function FolderGroup({
 
   return (
     <div className="flex flex-col gap-1">
-      <button
-        type="button"
-        onClick={() => setCollapsed((prev) => !prev)}
-        className="rounded-lg flex w-full items-center gap-2 border border-border bg-ink-200 px-2 py-1.5 text-left transition-colors hover:border-primary-300/30 hover:bg-primary-300/8"
-      >
-        <Icon.Layers size={13} className="text-primary-300" />
-        <span className="flex-1 text-xs font-semibold text-txt-2">{label}</span>
-        <span className="text-[10px] text-txt-4">
-          {t("materials.item_other", { count: materials.length })}
-        </span>
-        {collapsed ? (
-          <Icon.ChevronDown size={12} className="text-txt-4" />
-        ) : (
-          <Icon.ChevronUp size={12} className="text-txt-4" />
-        )}
-      </button>
+      <Surface padding="none" className="overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setCollapsed((prev) => !prev)}
+          className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-primary-300/8"
+        >
+          <Icon.Layers size={14} className="text-primary-300" />
+          <span className="flex-1 text-sm font-semibold text-txt-2">{label}</span>
+          <span className="text-xs text-txt-4">
+            {t("materials.item_other", { count: materials.length })}
+          </span>
+          {collapsed ? (
+            <Icon.ChevronDown size={13} className="text-txt-4" />
+          ) : (
+            <Icon.ChevronUp size={13} className="text-txt-4" />
+          )}
+        </button>
+      </Surface>
 
       {!collapsed && (
         <div className="flex flex-col gap-1 pl-3">
@@ -70,4 +73,3 @@ export function FolderGroup({
     </div>
   );
 }
-

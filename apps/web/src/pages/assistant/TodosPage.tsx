@@ -51,16 +51,15 @@ export default function TodosPage() {
   return (
       <div className="space-y-5">
         <PageHeader
-          icon={<CheckSquare size={18} className="text-primary-300 mt-1" />}
+          icon={<CheckSquare size={18} />}
           title={t("todos.title")}
           subtitle={
             todos.length > 0
               ? t("todos.subtitleProgress", { done: doneCount, total: todos.length })
               : t("todos.subtitle")
           }
+          aside={<InfoBanner text={t("todos.info")} />}
         />
-
-        <InfoBanner text={t("todos.info")} />
         <TodoAddForm onCreate={handleCreate} />
 
         {isLoading ? (
@@ -83,4 +82,3 @@ export default function TodosPage() {
       </div>
   );
 }
-

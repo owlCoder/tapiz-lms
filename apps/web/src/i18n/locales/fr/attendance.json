@@ -134,7 +134,7 @@
     "sessionFallback": "Séance",
     "refreshesIn": "se rafraîchit dans",
     "tokenTagline": "Unique · Limité dans le temps · Lié à la séance et à l'étudiant",
-    "rotateError": "Erreur lors de l'actualisation du code QR – veuillez réessayer manuellement.",
+    "rotateError": "Impossible d’actualiser le code QR. Réessayez manuellement.",
     "revokeError": "Erreur lors de la révocation du code QR.",
     "qrAlt": "Code QR",
     "revokeBtnShort": "Révoquer le code",
@@ -177,8 +177,16 @@
   "qr": {
     "page": {
       "title": "Créer un code QR",
-      "subtitle": "Code QR valable {{minutes}} minutes · Le jeton est renouvelé périodiquement",
-      "info": "Générez un code QR pour une séance spécifique - les étudiants le scannent avec leur caméra pour enregistrer leur présence. Le jeton se renouvelle automatiquement pour la sécurité.",
+      "subtitle": "Créez un code sécurisé pour le suivi des présences",
+      "info": "Générez un code QR pour une séance. Les étudiants le scannent pour enregistrer leur présence, tandis que le jeton change automatiquement pour plus de sécurité.",
+      "setupTitle": "Nouveau code QR",
+      "setupDescription": "Définissez la matière et les détails de la séance avant de générer le code.",
+      "stepsTitle": "Trois étapes pour la présence",
+      "steps": {
+        "1": "Sélectionnez une matière",
+        "2": "Définissez la séance",
+        "3": "Affichez le code aux étudiants"
+      },
       "subjectLabel": "Matière",
       "typeLabel": "Type de séance",
       "numberLabel": "Numéro de séance",
@@ -189,7 +197,15 @@
       "errGenerate": "Erreur lors de la création du code QR",
       "activeQRs": "Codes QR actifs ({{count}})",
       "noActiveQRs": "Aucun code QR actif",
-      "noActiveQRsHint": "Créez un nouveau code",
+      "noActiveQRsHint": "Les codes créés apparaîtront ici et seront actualisés automatiquement pendant la séance.",
+      "noActiveQRsAction": "Configurer un nouveau code",
+      "emptyStepsTitle": "Ce qui se passe ensuite",
+      "emptySteps": {
+        "1": "Le code s’actualise automatiquement",
+        "2": "Les étudiants scannent avec leur appareil",
+        "3": "La présence est enregistrée immédiatement"
+      },
+      "noSubjects": "Vous n’avez aucune matière active pour créer un code QR.",
       "errNoSubject": "Sélectionnez une matière avant de créer un code QR."
     }
   },
@@ -197,16 +213,22 @@
     "page": {
       "title": "Scanner le QR",
       "subtitle": "Scannez les codes QR personnels des étudiants pour enregistrer les présences",
-      "info": "Choisissez la matière et la séance, puis scannez le code \"Mon QR\" de chaque étudiant avec la caméra. La présence est enregistrée immédiatement - les étudiants déjà enregistrés sont signalés comme doublons.",
+      "info": "Sélectionnez une matière et une séance, puis scannez le QR personnel de chaque étudiant. La présence est enregistrée immédiatement et les doublons sont signalés.",
       "sessionLabel": "Séance",
       "startBtn": "Démarrer le scan",
       "stopBtn": "Arrêter",
-      "noSessions": "Aucune séance pour cette matière - créez-en d'abord une sur la page Code QR.",
+      "noSessions": "Aucune séance n’existe encore pour cette matière. Créez-en une sur la page Code QR.",
       "cameraIdle": "Caméra inactive",
+      "cameraHint": "Sélectionnez une séance et démarrez la caméra lorsque vous êtes prêt.",
       "cameraError": "Impossible d'accéder à la caméra",
       "feedTitle": "Scannés",
       "feedEmpty": "Aucun scan pour l'instant.",
-      "scannedCount": "{{count}} enregistré(s)"
+      "scannedCount": "{{count}} enregistré(s)",
+      "steps": {
+        "1": "Sélectionnez la matière et la séance",
+        "2": "Démarrez la caméra",
+        "3": "Scannez le QR personnel de l’étudiant"
+      }
     },
     "scanFailed": "Échec du scan. Veuillez réessayer."
   },

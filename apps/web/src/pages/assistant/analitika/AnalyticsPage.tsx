@@ -6,7 +6,7 @@ import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSele
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { usePdfActions, AnalyticsKpiRow, AnalyticsOverviewTab, PerformerTable, StudentStatsTable, WeeklyTrendChart, type AnalyticsTab } from "../../../features/analytics";
 import { downloadCsv } from "../../../features/analytics/utils/exportCsv";
-import { Button } from "@tapizlabs/ui";
+import { Button, EmptyState } from "@tapizlabs/ui";
 import { Subject } from "../../../shared/models/Subject";
 import { useAttendanceStats, useAttendanceMatrix, useAttendanceWeeklyTrend, useSessions, TypeFilterBar } from "../../../features/attendance";
 import { BarChart, Download, Eye, Table, Printer, Trophy, Compare } from "@tapizlabs/ui";
@@ -148,10 +148,10 @@ export default function AnalyticsPage() {
         />
 
         {!subjectId && (
-          <div className="text-center text-txt-3 py-16 card">
-            <BarChart size={40} className="mx-auto mb-3 opacity-30" />
-            {t("page.empty")}
-          </div>
+          <EmptyState
+            icon={<BarChart size={24} />}
+            message={t("page.empty")}
+          />
         )}
 
         {subjectId && loading && <SkeletonAnalyticsPage />}
@@ -244,9 +244,11 @@ export default function AnalyticsPage() {
         )}
 
         {subjectId && !loading && !stats && sessionTypeFilter && (
-          <div className="card text-center py-12 text-txt-3">
-            {t("page.emptyType")}
-          </div>
+          <EmptyState
+            size="compact"
+            icon={<BarChart size={22} />}
+            message={t("page.emptyType")}
+          />
         )}
 
         {subjectId && loading && <SkeletonTable rows={8} cols={5} />}
@@ -254,4 +256,3 @@ export default function AnalyticsPage() {
       </PlanGate>
   );
 }
-

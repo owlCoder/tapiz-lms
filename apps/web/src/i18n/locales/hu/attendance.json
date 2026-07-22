@@ -134,7 +134,7 @@
     "sessionFallback": "Foglalkozás",
     "refreshesIn": "frissül",
     "tokenTagline": "Egyedi · Időkorlátozott · Foglalkozáshoz és hallgatóhoz kötött",
-    "rotateError": "Hiba a QR kód frissítésekor – kérjük próbálja manuálisan.",
+    "rotateError": "A QR-kód frissítése sikertelen. Próbálja meg kézzel.",
     "revokeError": "Hiba a QR kód visszavonásakor.",
     "qrAlt": "QR-kód",
     "revokeBtnShort": "Kód visszavonása",
@@ -177,8 +177,16 @@
   "qr": {
     "page": {
       "title": "QR kód létrehozása",
-      "subtitle": "QR kód {{minutes}} percig érvényes · Token rendszeresen frissül",
-      "info": "Hozzon létre QR kódot egy adott foglalkozáshoz - a hallgatók beolvassák a kamerájukkal a jelenlét rögzítéséhez. A token biztonsági okokból automatikusan frissül.",
+      "subtitle": "Hozzon létre biztonságos kódot a jelenlét rögzítéséhez",
+      "info": "Hozzon létre QR-kódot az alkalomhoz. A hallgatók ezt beolvasva rögzítik a jelenlétet, miközben a token biztonsági okból automatikusan változik.",
+      "setupTitle": "Új QR-kód",
+      "setupDescription": "A kód létrehozása előtt állítsa be a tárgyat és az alkalom részleteit.",
+      "stepsTitle": "Három lépés a jelenléthez",
+      "steps": {
+        "1": "Válasszon tárgyat",
+        "2": "Adja meg az alkalmat",
+        "3": "Mutassa meg a kódot a hallgatóknak"
+      },
       "subjectLabel": "Tárgy",
       "typeLabel": "Foglalkozás típusa",
       "numberLabel": "Foglalkozás száma",
@@ -189,7 +197,15 @@
       "errGenerate": "Hiba a QR kód létrehozásakor",
       "activeQRs": "Aktív QR kódok ({{count}})",
       "noActiveQRs": "Nincs aktív QR kód",
-      "noActiveQRsHint": "Hozzon létre új kódot",
+      "noActiveQRsHint": "A létrehozott kódok itt jelennek meg, és az aktív alkalom alatt automatikusan frissülnek.",
+      "noActiveQRsAction": "Új kód beállítása",
+      "emptyStepsTitle": "Mi történik ezután",
+      "emptySteps": {
+        "1": "A kód automatikusan frissül",
+        "2": "A hallgatók a saját eszközükkel olvassák be",
+        "3": "A jelenlét azonnal rögzül"
+      },
+      "noSubjects": "Nincs aktív tárgya QR-kód létrehozásához.",
       "errNoSubject": "Válasszon tantárgyat a QR-kód létrehozása előtt."
     }
   },
@@ -197,16 +213,22 @@
     "page": {
       "title": "QR beolvasása",
       "subtitle": "Olvassa be a hallgatók személyes QR-kódjait a jelenlét rögzítéséhez",
-      "info": "Válassza ki a tantárgyat és az alkalmat, majd olvassa be a kamerával minden hallgató \"Saját QR\" kódját. A jelenlét azonnal rögzül - a már rögzített hallgatók duplikátumként jelennek meg.",
+      "info": "Válasszon tárgyat és alkalmat, majd olvassa be a hallgató személyes QR-kódját. A jelenlét azonnal rögzül, a duplikációkat pedig jelzi a rendszer.",
       "sessionLabel": "Alkalom",
       "startBtn": "Beolvasás indítása",
       "stopBtn": "Leállítás",
-      "noSessions": "Ehhez a tantárgyhoz még nincs alkalom - először hozza létre a QR-kód oldalon.",
+      "noSessions": "Ehhez a tárgyhoz még nincs alkalom. Először hozza létre a QR-kód oldalon.",
       "cameraIdle": "A kamera nem aktív",
+      "cameraHint": "Válasszon alkalmat, majd indítsa el a kamerát, amikor készen áll.",
       "cameraError": "Nem sikerült hozzáférni a kamerához",
       "feedTitle": "Beolvasva",
       "feedEmpty": "Még nincs beolvasás.",
-      "scannedCount": "{{count}} rögzítve"
+      "scannedCount": "{{count}} rögzítve",
+      "steps": {
+        "1": "Válasszon tárgyat és alkalmat",
+        "2": "Indítsa el a kamerát",
+        "3": "Olvassa be a hallgató személyes QR-kódját"
+      }
     },
     "scanFailed": "A beolvasás nem sikerült. Próbálja újra."
   },

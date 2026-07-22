@@ -10,7 +10,7 @@ export interface ToolbarButtonProps {
   children: React.ReactNode;
 }
 
-/** Square 24px ribbon button - the Word "small icon" command size. */
+/** Compact ribbon command with a larger interaction target than the icon itself. */
 export function ToolbarButton({ active, disabled, onClick, title, children }: ToolbarButtonProps) {
   return (
     <button
@@ -18,12 +18,12 @@ export function ToolbarButton({ active, disabled, onClick, title, children }: To
       title={title}
       onClick={onClick}
       disabled={disabled}
-      className={`flex h-6 min-w-7 w-6 items-center justify-center rounded-sm border text-xs font-medium transition-colors ${
+      className={`flex h-7 w-7 min-w-7 items-center justify-center rounded-lg border text-xs font-medium transition-colors ${
         disabled
           ? "border-transparent text-txt-4"
           : active
             ? "border-primary-300/25 bg-primary-300/12 text-primary-300"
-            : "border-transparent text-txt-2 hover:bg-ink-300"
+            : "border-transparent text-txt-2 hover:bg-ink-300/90"
       }`}
     >
       {children}
@@ -34,9 +34,9 @@ export function ToolbarButton({ active, disabled, onClick, title, children }: To
 /** A vertical group: top rows of controls + centered group label. */
 export function RibbonGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex shrink-0 flex-col justify-between px-2 py-1">
+    <div className="flex shrink-0 flex-col justify-between px-2.5 py-1">
       <div className="flex flex-1 flex-col justify-center gap-1">{children}</div>
-      <div className="pt-1 text-center text-[11px] font-medium text-txt-4">
+      <div className="pt-1 text-center text-[10px] font-semibold uppercase tracking-[0.08em] text-txt-4">
         {label}
       </div>
     </div>
@@ -44,7 +44,7 @@ export function RibbonGroup({ label, children }: { label: string; children: Reac
 }
 
 export function RibbonSeparator() {
-  return <div className="mx-1 w-px self-stretch bg-border opacity-60" />;
+  return <div className="mx-1 w-px self-stretch bg-border/60" />;
 }
 
 export function Row({ children }: { children: React.ReactNode }) {
@@ -100,7 +100,7 @@ export function ToolbarSelect<T extends string>({ value, title, onChange, option
       title={title}
       value={value}
       onChange={(e) => onChange(e.target.value as T)}
-      className="h-6 rounded-sm border border-border bg-ink-400 px-1 text-xs text-txt-1 outline-none"
+      className="h-7 rounded-lg border border-border/65 bg-ink-300 px-2 text-xs text-txt-1 outline-none transition-colors focus:border-primary-300/50"
       style={{ width }}
     >
       {options.map((o) => (
@@ -113,7 +113,7 @@ export function ToolbarSelect<T extends string>({ value, title, onChange, option
 /** Letter glyph with an editable color swatch underneath - Word's font/highlight color split control. */
 export function ColorControl({ title, value, glyph, onPick }: { title: string; value: string; glyph: React.ReactNode; onPick: (hex: string) => void }) {
   return (
-    <label title={title} className="flex h-6 w-6 cursor-pointer flex-col items-center justify-center rounded-sm text-txt-2">
+    <label title={title} className="flex h-7 w-7 cursor-pointer flex-col items-center justify-center rounded-lg text-txt-2 transition-colors hover:bg-ink-300">
       <span className="text-[13px] font-semibold leading-none">{glyph}</span>
       <span className="mt-0.5 h-1 w-4 rounded-sm" style={{ background: value }} />
       <input type="color" value={value} onChange={(e) => onPick(e.target.value)} className="sr-only" />
@@ -129,7 +129,7 @@ export function PasteButton({ label }: { label: string }) {
       type="button"
       disabled
       title={label}
-      className="flex h-13 w-12 flex-col items-center justify-center gap-1 rounded-sm border border-border bg-ink-300 text-txt-1"
+      className="flex h-14 w-13 flex-col items-center justify-center gap-1 rounded-xl border border-border/55 bg-ink-300/80 text-txt-1"
     >
       <Icon.Clipboard size={20} className="text-primary-300" />
       <span className="text-[9px] leading-none">{label}</span>
@@ -146,7 +146,7 @@ export function ClipboardActionButton({ title, label, disabled, onClick, childre
       title={title}
       disabled={disabled}
       onClick={onClick}
-      className={`flex items-center gap-1 rounded-sm px-1 py-0.5 text-[10px] leading-none transition-colors ${
+      className={`flex items-center gap-1 rounded-lg px-1.5 py-1 text-[10px] leading-none transition-colors ${
         disabled ? "text-txt-4" : "text-txt-2 hover:bg-ink-300"
       }`}
     >

@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Clock, UserCheck } from "@tapizlabs/ui";
-import { SegmentedTabs } from "../../../../shared/components/ui/segmentedTabs";
+import { Clock, SegmentedTabs, UserCheck } from "@tapizlabs/ui";
 
 interface Props {
   tab: "active" | "pending";
@@ -15,7 +14,7 @@ export function StudentsPageTabs({ tab, activeCount, pendingCount, onChange }: P
   return (
     <SegmentedTabs
       activeId={tab}
-      onChange={onChange}
+      onChange={(id) => onChange(id as "active" | "pending")}
       className="grid grid-cols-2"
       items={[
         {
@@ -34,5 +33,4 @@ export function StudentsPageTabs({ tab, activeCount, pendingCount, onChange }: P
     />
   );
 }
-
 

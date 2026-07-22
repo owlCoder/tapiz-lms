@@ -39,6 +39,23 @@ Import all UI primitives from `@tapizlabs/ui`. Do not reimplement existing compo
 - Buttons, inputs, badges, tables, etc. → from `@tapizlabs/ui`
 - Theming/skins: `contexts/ThemeContext.tsx` + `shared/hooks/useApplySkin.ts` apply light/dark + the 8 `data-skin` color skins from `@tapizlabs/ui` (installed version drifts — check `package.json` or `npm view @tapizlabs/ui version`); picker UI in `features/settings/components/AppearanceSection.tsx`. Marketing/landing pages ignore `data-skin` by design.
 
+### Mandatory authenticated-page composition
+
+- Every non-dashboard route uses the shared `PageHeader` composition. Until the matching DS release is consumed, use `shared/components/ui/ThemedPageHeader` only as the compatibility wrapper. Do not build another page-header variant.
+- PageHeader left column: vertically centered icon tile, title, subtitle/description, then an optional primary action below the text. Right column: one `InfoBanner` or `SubjectPicker`, vertically centered.
+- When a subject picker is required and the subtitle already explains the page, omit a redundant short InfoBanner.
+- PageHeader create/add/export actions use `Button variant="primary"`, 36–40px height, and the regular button radius. Do not use pill-shaped buttons.
+- Main cards use DS `Surface radius="xl"`, soft semantic borders (`border-border/50` to `/65`), semantic surfaces, and restrained elevation. Nested groups use `Surface radius="lg"` or canonical DS controls. Do not introduce sharp cards, heavy full-strength borders, or local radius overrides.
+- Large empty states use the mail-style pattern: broad rounded surface, thematic edge graphics, centered icon tile, title, short explanation, and one primary action. Use a separated side rail for optional providers/steps on wide screens.
+- Until the matching DS release is consumed by the running app, use `shared/components/ui/ThemedSplitEmptyState` as the single compatibility wrapper for broad split empty states. Do not recreate this layout inside pages.
+- PageHeader, EmptyState, and SidePanel graphics must reuse their semantic icon, remain at 4–8% opacity, use token colors, and never capture pointer events.
+- Dialogs must use DS `BaseModal` or `ConfirmDialog`. Do not create page-local backdrops or modal surface geometry. The canonical composition is a centered semantic icon tile, title/subtitle header, scrollable body, restrained thematic edge graphics, and a footer using DS `Button` sizes. Destructive confirmations use `ConfirmDialog danger`; regular confirmations use its primary hierarchy.
+- Dialog behavior is also centralized: focus trap, initial/restore focus, Escape handling, backdrop dismissal, body scroll lock, `dialog`/`alertdialog` semantics, and responsive action order must not be reimplemented at call sites.
+- Body/explanatory copy defaults to 14px. Supporting metadata stays at 12–13px and must not carry the main message.
+- Apply the same patterns for student, assistant, faculty manager, and admin roles.
+- Do not use long em dashes in user-facing copy.
+- Never override DS component geometry from a page. Do not add `rounded-*`, fixed `h-*`, internal `px/py-*`, or border-strength classes to `Button`, `SegmentedTabs`, `ActionMenu`, `Input`, `EmptyState`, `PageHeader`, or `SidePanel`. Use their `size`, `variant`, `density`, and `padding` props. If the primitives do not align, fix `tapiz-design-system` instead of adding a local exception.
+
 ## Rules
 
 - Pages should not import feature internals when feature `index.ts` exists.

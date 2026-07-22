@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TodoSummaryDto } from "../models/TodoDto";
 import { TodoItem } from "./TodoItem";
-import { CheckSquare, Check } from "@tapizlabs/ui";
+import { CheckSquare, Check, EmptyState } from "@tapizlabs/ui";
 import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 
 type TodoTab = "pending" | "done";
@@ -22,10 +22,10 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
 
   if (todos.length === 0) {
     return (
-      <div className="rounded-lg flex flex-col items-center justify-center gap-3 border border-border bg-ink-200 py-16 text-center">
-        <CheckSquare size={32} className="text-txt-4 opacity-40" />
-        <p className="text-sm text-txt-3">{t("todos.empty")}</p>
-      </div>
+      <EmptyState
+        icon={<CheckSquare size={24} />}
+        message={t("todos.empty")}
+      />
     );
   }
 
@@ -53,12 +53,11 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
       />
 
       {activeList.length === 0 ? (
-        <div className="rounded-lg flex flex-col items-center justify-center gap-2 border border-border bg-ink-200 py-10 text-center">
-          <CheckSquare size={24} className="text-txt-4 opacity-40" />
-          <p className="text-sm text-txt-3">
-            {tab === "pending" ? t("todos.emptyPending") : t("todos.emptyDone")}
-          </p>
-        </div>
+        <EmptyState
+          size="compact"
+          icon={<CheckSquare size={22} />}
+          message={tab === "pending" ? t("todos.emptyPending") : t("todos.emptyDone")}
+        />
       ) : (
         <div className="flex flex-col gap-2">
           {activeList.map((todo) => (

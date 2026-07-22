@@ -59,10 +59,9 @@ export default function FormsPage() {
                   {t("page.newForm")}
                 </Button>
               )}
+              aside={<InfoBanner text={t("page.info")} />}
             />
           )}
-
-          {!loading && <InfoBanner text={t("page.info")} />}
 
           <FormList
             forms={forms}

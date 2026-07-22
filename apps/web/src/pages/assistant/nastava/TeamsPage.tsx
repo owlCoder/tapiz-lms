@@ -1,7 +1,7 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { SkeletonPageHeader } from "@tapizlabs/ui";
+import { Button, EmptyState, Plus, SkeletonPageHeader, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { AssistantTeamsPanel } from "../../../features/teams";
@@ -16,6 +16,7 @@ export default function TeamsPage() {
 
   const defaultId = useMemo(() => subjects[0]?.id ?? null, [subjects]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [createOpen, setCreateOpen] = useState(false);
   const resolvedId = selectedId ?? defaultId;
 
   return (
@@ -27,15 +28,24 @@ export default function TeamsPage() {
           title={t("teamsPage.title")}
           subtitle={t("teamsPage.subtitle")}
           icon={<Icon.Users size={20} />}
+          action={(
+            <Button variant="primary" icon={<Plus size={14} />} onClick={() => setCreateOpen(true)}>
+              {t("teams.newTeam")}
+            </Button>
+          )}
           aside={subjects.length > 0 ? <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} /> : null}
         />
       )}
 
       {!isLoading && subjects.length === 0 ? (
-        <p className="py-12 text-center text-sm text-txt-3">{t("teamsPage.noSubjects")}</p>
+        <Surface padding="none" className="overflow-hidden">
+          <EmptyState icon={<Icon.Users size={24} />} message={t("teamsPage.noSubjects")} />
+        </Surface>
       ) : null}
 
-      {!isLoading && resolvedId && <AssistantTeamsPanel subjectId={resolvedId} />}
+      {!isLoading && resolvedId && (
+        <AssistantTeamsPanel subjectId={resolvedId} createOpen={createOpen} onCreateOpenChange={setCreateOpen} />
+      )}
     </div>
   );
 }
