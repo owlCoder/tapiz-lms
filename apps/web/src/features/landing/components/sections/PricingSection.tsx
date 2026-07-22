@@ -6,6 +6,7 @@ import { useRevealOnView } from "../../hooks/useRevealOnView";
 import { SectionHeader } from "../primitives/SectionHeader";
 import { LandingButton } from "../primitives/LandingButton";
 import { HandDrawnMark } from "../primitives/HandDrawnMark";
+import { ThematicBgGlyphs } from "../primitives/ThematicGlyphs";
 
 export function PricingSection() {
   const { t } = useNamespace("landing");
@@ -15,6 +16,7 @@ export function PricingSection() {
   return (
     <section id="pricing" className="lp-section lp-pricing-section">
       <HandDrawnMark variant="underline" className="lp-section-mark lp-pricing-mark" rotation={5} />
+      <ThematicBgGlyphs sectionClass="lp-pricing" />
       <div className="lp-container">
         <SectionHeader eyebrow={t("pricing.badge")} title={t("pricing.headline")} description={t("pricing.description")} align="center" />
         <div ref={ref} className={`lp-pricing-grid${isVisible ? " lp-reveal-visible" : ""}`}>
@@ -43,8 +45,7 @@ export function PricingSection() {
             </article>
           ))}
         </div>
-        <p className="lp-pricing-guidance">{t("pricing.calculator.description")}</p>
-        <p className="lp-pricing-note">{t("pricing.footer")}</p>
+        <p className="lp-pricing-note">* {t("pricing.footer")}</p>
       </div>
     </section>
   );

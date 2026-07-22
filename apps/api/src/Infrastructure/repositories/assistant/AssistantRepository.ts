@@ -9,10 +9,7 @@ import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 import { AssistantProfileDto } from "../../../Domain/dto/common/AssistantProfileDto";
 import { InstitutionLinkDto } from "../../../Domain/dto/common/InstitutionLinkDto";
 import { getAppLogger } from "../../logging/appLogger";
-
-function rowToAssistant(row: typeof assistants.$inferSelect): Assistant {
-  return Object.assign(new Assistant(), row);
-}
+import { rowToAssistant } from "../shared/domainRowMappers";
 
 export class AssistantRepository implements IAssistantRepository {
   constructor(private readonly db: Db) {}
@@ -37,6 +34,18 @@ export class AssistantRepository implements IAssistantRepository {
       return Ok(rows);
     } catch {
       return Err("Greška pri učitavanju asistenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findWeeklyDigestRecipients(): Promise<Result<Pick<Assistant, "id" | "email">[]>> {
+    try {
+      const rows = await this.db
+        .select({ id: assistants.id, email: assistants.email })
+        .from(assistants)
+        .where(and(eq(assistants.isActive, true), eq(assistants.weeklyDigestEmailEnabled, true)));
+      return Ok(rows);
+    } catch {
+      return Err("Greška pri učitavanju primalaca nedeljnog izveštaja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

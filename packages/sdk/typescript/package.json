@@ -99,6 +99,10 @@
       "types": "./dist/resources/exams/index.d.ts",
       "import": "./dist/resources/exams/index.js"
     },
+    "./flashcards": {
+      "types": "./dist/resources/flashcards/index.d.ts",
+      "import": "./dist/resources/flashcards/index.js"
+    },
     "./teams": {
       "types": "./dist/resources/teams/index.d.ts",
       "import": "./dist/resources/teams/index.js"

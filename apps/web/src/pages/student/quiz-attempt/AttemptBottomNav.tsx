@@ -13,7 +13,7 @@ export function AttemptBottomNav({ currentQ, totalQ, onPrevious, onNext }: Attem
   const { t } = useTranslation("knowledge");
 
   return (
-    <div className="shrink-0 flex items-center justify-between border-t border-t-border-hi bg-ink-200 px-6 py-3">
+    <div className="shrink-0 flex items-center justify-between border-t border-border/60 bg-ink-200 px-6 py-3">
       <Button
         variant="secondary"
         size="sm"

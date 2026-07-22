@@ -1,18 +1,7 @@
-import { cloneElement, isValidElement } from "react";
 import { Link } from "react-router-dom";
 import { Bell } from "@tapizlabs/ui";
+import { TileDoodle } from "../../../../features/dashboard";
 import type { QuickLink } from "../types";
-
-/* Mini decorative doodle bleeding off the tile's bottom-right corner - low-alpha,
-   clipped to the tile, behind the content (Android dashboard quick-action parity). */
-function TileDoodle({ icon }: { icon: QuickLink["icon"] }) {
-  if (!isValidElement<{ size?: number }>(icon)) return null;
-  return (
-    <span aria-hidden className="pointer-events-none absolute -bottom-3 -right-3 -z-10 -rotate-12 text-primary-300/10">
-      {cloneElement(icon, { size: 72 })}
-    </span>
-  );
-}
 
 interface QuickActionsSectionProps {
   quickLinks: QuickLink[];

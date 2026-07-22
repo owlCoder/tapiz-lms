@@ -29,9 +29,8 @@ export default function AdminStorageFileTypesPage() {
               {t("fileTypes.actions.addOverride")}
             </Button>
           }
+          aside={<InfoBanner text={t("fileTypes.info")} />}
         />
-
-        <InfoBanner text={t("fileTypes.info")} />
 
         <section>
           <SectionHeader num="01" title={t("fileTypes.listSection")} />

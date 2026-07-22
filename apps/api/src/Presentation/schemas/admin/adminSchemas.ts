@@ -40,11 +40,18 @@ export const createUniversitySchema = z.object({
   city: z.string().max(100).nullable().optional(),
 });
 
+const retentionMonths = z.int().min(1).max(120).nullable().optional();
+
 export const updateUniversitySchema = z.object({
   name: z.string().min(1).max(100).optional(),
   shortName: z.string().min(1).max(20).optional(),
   city: z.string().max(100).nullable().optional(),
   isActive: z.boolean().optional(),
+  notificationRetentionMonths: retentionMonths,
+  activityLogRetentionMonths: retentionMonths,
+  auditLogRetentionMonths: retentionMonths,
+  officeHoursRetentionMonths: retentionMonths,
+  quizAttemptPayloadRetentionMonths: retentionMonths,
 });
 
 export const uploadFacultyLogoSchema = z.object({

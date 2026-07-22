@@ -37,7 +37,7 @@ export function AdoptionCurveChart({
           <stop offset="100%" stopColor="var(--lp-purple)" stopOpacity="0.02" />
         </linearGradient>
       </defs>
-      <g fontFamily="Inter, Segoe UI, sans-serif">
+      <g fontFamily="'Inter Variable', system-ui, sans-serif">
         <line x1="60" y1="210" x2="600" y2="210" stroke="var(--lp-border-hi)" />
         <line x1="60" y1="155" x2="600" y2="155" stroke="var(--lp-border)" />
         <line x1="60" y1="100" x2="600" y2="100" stroke="var(--lp-border)" />

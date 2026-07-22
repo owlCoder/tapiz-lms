@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { Grid, ChevronDown, ChevronRight } from "@tapizlabs/ui";
+import { Grid, ChevronDown, ChevronRight, Surface } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { InfoBanner, useDepartmentUsage } from "../../features/admin";
 import type { DepartmentUsageRowDto } from "../../features/admin";
@@ -13,7 +13,7 @@ function DepartmentUsageSkeletonRows() {
   return (
     <>
       {[0, 1, 2].map((i) => (
-        <tr key={i} className="border-b border-border last:border-b-0">
+        <tr key={i} className="border-b border-border/60 last:border-b-0">
           <td className="px-3 py-3"><Skeleton className="h-4 w-32" /></td>
           <td className="px-3 py-3"><Skeleton className="h-4 w-10" /></td>
           <td className="px-3 py-3"><Skeleton className="h-4 w-20" /></td>
@@ -30,7 +30,7 @@ function DepartmentRow({ row, expanded, onToggle }: { row: DepartmentUsageRowDto
 
   return (
     <>
-      <tr className="border-b border-border last:border-b-0 hover:bg-ink-300/40 transition-colors">
+      <tr className="border-b border-border/60 last:border-b-0 hover:bg-ink-300/40 transition-colors">
         <td className="font-semibold px-3 py-3 text-xs text-txt-1 whitespace-nowrap">
           <button
             type="button"
@@ -51,7 +51,7 @@ function DepartmentRow({ row, expanded, onToggle }: { row: DepartmentUsageRowDto
         </td>
       </tr>
       {expanded && hasSmerBreakdown && row.bySmer.map((s) => (
-        <tr key={s.smer} className="border-b border-border last:border-b-0 bg-ink-300/20">
+        <tr key={s.smer} className="border-b border-border/60 last:border-b-0 bg-ink-300/20">
           <td className="px-3 py-2 pl-8 text-[11px] text-txt-4 whitespace-nowrap">{t("departmentUsage.smer")} · {s.smer}</td>
           <td className="px-3 py-2 text-[11px] text-txt-4 whitespace-nowrap">{s.activeStudentCount}</td>
           <td className="px-3 py-2" colSpan={2} />
@@ -72,24 +72,28 @@ export default function FMDepartmentUsagePage() {
 
   return (
     <div className="min-w-0 space-y-5">
-      <PageHeader icon={<Grid size={18} />} title={t("departmentUsage.title")} subtitle={t("departmentUsage.subtitle")} />
-      <InfoBanner text={t("departmentUsage.info")} />
+      <PageHeader
+        icon={<Grid size={18} />}
+        title={t("departmentUsage.title")}
+        subtitle={t("departmentUsage.subtitle")}
+        aside={<InfoBanner text={t("departmentUsage.info")} />}
+      />
 
       <section>
         <SectionHeader num="01" title={t("departmentUsage.title")} />
 
-        <div className="rounded-lg mt-4 max-w-full overflow-hidden border border-border bg-ink-200">
+        <Surface radius="xl" padding="none" className="mt-4 max-w-full overflow-hidden border-border/60">
           <div className="overflow-x-auto">
             <table className="min-w-160 w-full text-left border-collapse">
-              <thead className="bg-ink-300 border-b border-border">
-                <tr>
+              <thead>
+                <tr className="border-b border-border/60 bg-ink-300">
                   {[
                     t("departmentUsage.columns.name"),
                     t("departmentUsage.columns.activeStudents"),
                     t("departmentUsage.columns.maxStorage"),
                     t("departmentUsage.columns.maxSeats"),
                   ].map((h) => (
-                    <th key={h} className="px-3 py-2 text-[11px] font-semibold text-txt-4">{h}</th>
+                    <th key={h} className="px-3 py-2.5 text-[11px] font-semibold tracking-[.08em] text-txt-4 whitespace-nowrap">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -112,7 +116,7 @@ export default function FMDepartmentUsagePage() {
               </tbody>
             </table>
           </div>
-        </div>
+        </Surface>
 
         <p className="mt-3 text-[11px] text-txt-4">{t("departmentUsage.studentCountCaveat")}</p>
       </section>

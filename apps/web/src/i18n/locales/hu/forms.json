@@ -130,7 +130,11 @@
     "opensAt": "Az űrlap megnyílik",
     "closedMessage": "Ez az űrlap jelenleg nem fogad válaszokat.",
     "thankYou": "Köszönjük!",
-    "submitSuccess": "Válaszát sikeresen elküldtük."
+    "submitSuccess": "Válaszát sikeresen elküldtük.",
+    "stepsTitle": "Hogyan működik",
+    "step1": "Nyisd meg a veled megosztott linket.",
+    "step2": "Töltsd ki az űrlap kérdéseit.",
+    "step3": "Küldd el a válaszod a határidő előtt."
   },
   "empty": "Nincs űrlap",
   "emptyHint": "Hozza létre az első űrlapot a válaszok gyűjtésének megkezdéséhez.",

@@ -127,9 +127,8 @@ export default function AdminFacultyManagersPage() {
               {t("facultyManagers.toggleOpen")}
             </Button>
           }
+          aside={<InfoBanner text={t("facultyManagers.info")} />}
         />
-
-        <InfoBanner text={t("facultyManagers.info")} />
 
         <FilterBar
           universities={universities} faculties={filterFaculties}
@@ -183,6 +182,7 @@ export default function AdminFacultyManagersPage() {
         subtitle={t("facultyManagers.section")}
         icon={<UserCog size={18} />}
         closeLabel={tc("common.cancel")}
+        showCloseButton={false}
         footer={
           <div className="flex gap-2">
             <Button fullWidth icon={<Check size={14} />} onClick={savePanel} loading={savePending}>

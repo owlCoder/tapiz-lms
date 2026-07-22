@@ -24,6 +24,11 @@ function rowToUniversity(row: typeof universities.$inferSelect): University {
     createdAt: row.createdAt,
     byosStorageEnabled: row.byosStorageEnabled ?? false,
     byosStorageProviderId: row.byosStorageProviderId ?? null,
+    notificationRetentionMonths: row.notificationRetentionMonths ?? null,
+    activityLogRetentionMonths: row.activityLogRetentionMonths ?? null,
+    auditLogRetentionMonths: row.auditLogRetentionMonths ?? null,
+    officeHoursRetentionMonths: row.officeHoursRetentionMonths ?? null,
+    quizAttemptPayloadRetentionMonths: row.quizAttemptPayloadRetentionMonths ?? null,
   };
 }
 

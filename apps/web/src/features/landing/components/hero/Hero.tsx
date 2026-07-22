@@ -37,7 +37,7 @@ export function Hero() {
           <p className="lp-hero-description">{t("hero.description")}</p>
 
           <div className="lp-hero-actions">
-            <LandingButton href="/integration" variant="secondary">
+            <LandingButton href="/integration" variant="primary">
               {t("hero.ctaIntegration")}
             </LandingButton>
             <GooglePlayButton label={t("hero.ctaPlayStore")} />
@@ -48,7 +48,6 @@ export function Hero() {
           <HeroIllustration />
           <HandDrawnMark variant="check" className="lp-hero-visual-accent lp-hero-visual-accent-1" rotation={-6} />
           <HandDrawnMark variant="circle" className="lp-hero-visual-accent lp-hero-visual-accent-2" rotation={12} />
-          <HandDrawnMark variant="underline" className="lp-hero-visual-accent lp-hero-visual-accent-3" rotation={-3} />
         </div>
       </div>
 

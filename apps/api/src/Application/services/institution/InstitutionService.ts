@@ -9,6 +9,10 @@ import type { Chair } from "../../../Domain/models/Chair";
 import { MessageCode } from "../../../shared/errorCode";
 import { Result, ErrCode } from "../../../shared/result";
 import type { IInstitutionService } from "../../../Domain/services/institution/IInstitutionService";
+import {
+  getUniversitiesCache, setUniversitiesCache, invalidateUniversitiesCache,
+  getFacultiesCache, setFacultiesCache, invalidateFacultiesCache,
+} from "../../../Infrastructure/cache/institutionCache";
 const MAX_LOGO_BASE64_BYTES = 3 * 1024 * 1024; // ~2 MB decoded
 
 export class InstitutionService implements IInstitutionService {
@@ -22,7 +26,11 @@ export class InstitutionService implements IInstitutionService {
   // ── Universities ────────────────────────────────────────────────────────────
 
   async getAllUniversities(): Promise<Result<University[]>> {
-    return this.universityRepo.findAll();
+    const cached = await getUniversitiesCache();
+    if (cached) return { ok: true, value: cached };
+    const result = await this.universityRepo.findAll();
+    if (result.ok) void setUniversitiesCache(result.value);
+    return result;
   }
 
   async getUniversityById(id: number): Promise<Result<University | null>> {
@@ -30,30 +38,45 @@ export class InstitutionService implements IInstitutionService {
   }
 
   async createUniversity(data: Omit<University, "id" | "createdAt">): Promise<Result<University>> {
-    return this.universityRepo.create(data);
+    const result = await this.universityRepo.create(data);
+    if (result.ok) await invalidateUniversitiesCache();
+    return result;
   }
 
   async updateUniversity(id: number, data: Partial<Omit<University, "id" | "createdAt">>): Promise<Result<University>> {
-    return this.universityRepo.update(id, data);
+    const result = await this.universityRepo.update(id, data);
+    if (result.ok) await invalidateUniversitiesCache();
+    return result;
   }
 
   async deleteUniversity(id: number): Promise<Result<void>> {
-    return this.universityRepo.delete(id);
+    const result = await this.universityRepo.delete(id);
+    if (result.ok) {
+      await invalidateUniversitiesCache();
+      await invalidateFacultiesCache(id);
+    }
+    return result;
   }
 
   async setUniversityLicense(id: number, plan: University["plan"], licenseActive: boolean, licenseExpiresAt: Date | null): Promise<Result<University>> {
-    return this.universityRepo.update(id, {
+    const result = await this.universityRepo.update(id, {
       plan,
       licenseActive,
       licenseExpiresAt,
       licenseUpdatedAt: new Date(),
     });
+    if (result.ok) await invalidateUniversitiesCache();
+    return result;
   }
 
   // ── Faculties ───────────────────────────────────────────────────────────────
 
   async getFacultiesByUniversity(universityId: number): Promise<Result<Faculty[]>> {
-    return this.facultyRepo.findByUniversity(universityId);
+    const cached = await getFacultiesCache(universityId);
+    if (cached) return { ok: true, value: cached };
+    const result = await this.facultyRepo.findByUniversity(universityId);
+    if (result.ok) void setFacultiesCache(universityId, result.value);
+    return result;
   }
 
   async getFacultyById(id: number): Promise<Result<Faculty | null>> {
@@ -64,24 +87,36 @@ export class InstitutionService implements IInstitutionService {
     const univResult = await this.universityRepo.findById(data.universityId);
     if (!univResult.ok) return univResult;
     if (!univResult.value) return ErrCode(MessageCode.UNIVERSITY_NOT_FOUND);
-    return this.facultyRepo.create(data);
+    const result = await this.facultyRepo.create(data);
+    if (result.ok) await invalidateFacultiesCache(data.universityId);
+    return result;
   }
 
   async updateFaculty(id: number, data: Partial<Omit<Faculty, "id" | "createdAt">>): Promise<Result<Faculty>> {
-    return this.facultyRepo.update(id, data);
+    const result = await this.facultyRepo.update(id, data);
+    // universityId isn't guaranteed to be in a partial update — invalidate broadly rather than
+    // risk leaving a stale list cached under the wrong (or an unknown) university.
+    if (result.ok) await invalidateFacultiesCache(data.universityId);
+    return result;
   }
 
   async deleteFaculty(id: number): Promise<Result<void>> {
-    return this.facultyRepo.delete(id);
+    const existing = await this.facultyRepo.findById(id);
+    const result = await this.facultyRepo.delete(id);
+    if (result.ok) await invalidateFacultiesCache(existing.ok ? existing.value?.universityId : undefined);
+    return result;
   }
 
   async setFacultyLicense(id: number, plan: Faculty["plan"], licenseActive: boolean, licenseExpiresAt: Date | null): Promise<Result<Faculty>> {
-    return this.facultyRepo.update(id, {
+    const existing = await this.facultyRepo.findById(id);
+    const result = await this.facultyRepo.update(id, {
       plan,
       licenseActive,
       licenseExpiresAt,
       licenseUpdatedAt: new Date(),
     });
+    if (result.ok) await invalidateFacultiesCache(existing.ok ? existing.value?.universityId : undefined);
+    return result;
   }
 
   async uploadFacultyLogo(id: number, logoBase64: string): Promise<Result<Faculty>> {
@@ -94,7 +129,9 @@ export class InstitutionService implements IInstitutionService {
     if (!existing.ok) return existing;
     if (!existing.value) return ErrCode(MessageCode.FACULTY_NOT_FOUND);
 
-    return this.facultyRepo.update(id, { logoUrl: logoBase64 });
+    const result = await this.facultyRepo.update(id, { logoUrl: logoBase64 });
+    if (result.ok) await invalidateFacultiesCache(existing.value.universityId);
+    return result;
   }
 
   async deleteFacultyLogo(id: number): Promise<Result<Faculty>> {
@@ -102,7 +139,9 @@ export class InstitutionService implements IInstitutionService {
     if (!existing.ok) return existing;
     if (!existing.value) return ErrCode(MessageCode.FACULTY_NOT_FOUND);
 
-    return this.facultyRepo.update(id, { logoUrl: null });
+    const result = await this.facultyRepo.update(id, { logoUrl: null });
+    if (result.ok) await invalidateFacultiesCache(existing.value.universityId);
+    return result;
   }
 
   // ── Departments ─────────────────────────────────────────────────────────────

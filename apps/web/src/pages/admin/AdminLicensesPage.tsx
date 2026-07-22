@@ -71,9 +71,8 @@ export default function AdminLicensesPage() {
               {t("licenses.actions.issue")}
             </Button>
           }
+          aside={<InfoBanner text={t("licenses.info")} />}
         />
-
-        <InfoBanner text={t("licenses.info")} />
 
         <section>
           <SectionHeader num="01" title={t("licenses.listSection")} />
@@ -190,6 +189,7 @@ export default function AdminLicensesPage() {
         subtitle={t("licenses.subtitle", { count: licenses.data?.length ?? 0 })}
         icon={<LicenseIcon size={18} />}
         closeLabel={tc("common.cancel")}
+        showCloseButton={false}
         footer={
           <div className="flex gap-2">
             <Button fullWidth icon={<LicenseIcon size={14} />} onClick={issue} loading={licenses.issue.isPending}>

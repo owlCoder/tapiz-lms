@@ -1,0 +1,65 @@
+{
+  "page": {
+    "title": "Kartice za učenje",
+    "subtitle": "Napravi sopstvene setove kartica za ponavljanje gradiva na predmetima na kojima si upisan.",
+    "create": "Novi set"
+  },
+  "list": {
+    "cardCount": "{{count}} kartica",
+    "open": "Otvori",
+    "delete": "Obriši set",
+    "empty": "Još uvek nemaš nijedan set kartica.",
+    "deleteSuccess": "Set je obrisan.",
+    "deleteError": "Brisanje seta nije uspelo."
+  },
+  "form": {
+    "createTitle": "Novi set kartica",
+    "createSubtitle": "Kartice pitanje/odgovor za predmet koji izabereš.",
+    "nameLabel": "Naziv",
+    "namePlaceholder": "npr. Pojmovi iz 3. poglavlja",
+    "subjectLabel": "Predmet",
+    "subjectPlaceholder": "Izaberi predmet",
+    "cancel": "Otkaži",
+    "create": "Napravi",
+    "error": "Kreiranje seta nije uspelo."
+  },
+  "detail": {
+    "close": "Zatvori",
+    "addCard": "Dodaj karticu",
+    "empty": "Još nema kartica — dodaj prvu.",
+    "questionLabel": "Pitanje",
+    "answerLabel": "Odgovor",
+    "save": "Sačuvaj",
+    "cancel": "Otkaži",
+    "edit": "Izmeni",
+    "deleteCard": "Obriši karticu",
+    "studyMode": "Uči",
+    "share": "Podeli"
+  },
+  "study": {
+    "progress": "Kartica {{current}} od {{total}}",
+    "question": "Pitanje",
+    "answer": "Odgovor",
+    "flip": "Okreni",
+    "previous": "Prethodna",
+    "next": "Sledeća"
+  },
+  "share": {
+    "info": "Svako sa ovim linkom može da vidi i uči kartice, ali ne može da ih menja.",
+    "generate": "Generiši link",
+    "copy": "Kopiraj",
+    "copiedShort": "Kopirano",
+    "copied": "Link je kopiran.",
+    "revoke": "Poništi link"
+  },
+  "public": {
+    "notFoundTitle": "Link nije pronađen",
+    "notFoundMsg": "Ovaj link ka setu kartica nije validan ili je istekao.",
+    "cardCount": "{{count}} kartica",
+    "study": "Uči ovaj set",
+    "stepsTitle": "Kako funkcioniše",
+    "step1": "Otvori karticu i pročitaj pitanje.",
+    "step2": "Okreni karticu da vidiš odgovor.",
+    "step3": "Pređi na sledeću i ponovi ceo set."
+  }
+}

@@ -45,6 +45,11 @@ import kotlinx.serialization.Contextual
  * @param isActive 
  * @param createdAt 
  * @param licenseId 
+ * @param notificationRetentionMonths 
+ * @param activityLogRetentionMonths 
+ * @param auditLogRetentionMonths 
+ * @param officeHoursRetentionMonths 
+ * @param quizAttemptPayloadRetentionMonths 
  */
 @Serializable
 
@@ -90,7 +95,22 @@ data class InstitutionListUniversities200ResponseInner (
     val createdAt: kotlin.String?,
 
     @SerialName(value = "licenseId")
-    val licenseId: kotlin.Int? = null
+    val licenseId: kotlin.Int? = null,
+
+    @SerialName(value = "notificationRetentionMonths")
+    val notificationRetentionMonths: kotlin.Int? = null,
+
+    @SerialName(value = "activityLogRetentionMonths")
+    val activityLogRetentionMonths: kotlin.Int? = null,
+
+    @SerialName(value = "auditLogRetentionMonths")
+    val auditLogRetentionMonths: kotlin.Int? = null,
+
+    @SerialName(value = "officeHoursRetentionMonths")
+    val officeHoursRetentionMonths: kotlin.Int? = null,
+
+    @SerialName(value = "quizAttemptPayloadRetentionMonths")
+    val quizAttemptPayloadRetentionMonths: kotlin.Int? = null
 
 ) {
 

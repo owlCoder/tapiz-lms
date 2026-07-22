@@ -29,6 +29,11 @@ export interface AdminUserGetUniversity200Response {
     'licenseUpdatedAt': string | null;
     'isActive': boolean | null;
     'createdAt': string | null;
+    'notificationRetentionMonths'?: number | null;
+    'activityLogRetentionMonths'?: number | null;
+    'auditLogRetentionMonths'?: number | null;
+    'officeHoursRetentionMonths'?: number | null;
+    'quizAttemptPayloadRetentionMonths'?: number | null;
 }
 
 export const AdminUserGetUniversity200ResponsePlanEnum = {

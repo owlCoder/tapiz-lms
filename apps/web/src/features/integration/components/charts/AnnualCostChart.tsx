@@ -29,7 +29,7 @@ export function AnnualCostChart({
     <svg viewBox="0 0 660 210" role="img" aria-label={ariaLabel} className="lp-integration-chart">
       <line x1="170" y1="20" x2="170" y2="180" stroke="var(--lp-border)" strokeWidth="1" />
       <line x1="170" y1="180" x2="620" y2="180" stroke="var(--lp-border-hi)" strokeWidth="1" />
-      <g fontFamily="Inter, Segoe UI, sans-serif">
+      <g fontFamily="'Inter Variable', system-ui, sans-serif">
         <text x="160" y="49" textAnchor="end" fontSize="12" fill="var(--lp-muted)">{statusQuoLabel}</text>
         <rect x="170" y="34" width="420" height="22" rx="4" fill="var(--lp-muted-2)"><title>{statusQuoTooltip}</title></rect>
         <text x="598" y="49" fontSize="12.5" fontWeight="700" fill="var(--lp-text)">{statusQuoValue}</text>

@@ -203,9 +203,8 @@ export default function AdminBillingPage() {
               {t("billing.actions.createDraft")}
             </Button>
           }
+          aside={<InfoBanner text={t("billing.info")} />}
         />
-
-        <InfoBanner text={t("billing.info")} />
 
         {/* Lista */}
         <section>
@@ -293,6 +292,7 @@ export default function AdminBillingPage() {
         icon={<Gear size={18} />}
         width="lg"
         closeLabel={tc("common.cancel")}
+        showCloseButton={false}
         footer={
           <div className="flex gap-2">
             <Button fullWidth icon={<CheckCircle size={14} />} loading={savePending} disabled={!form.boundId} onClick={saveDraft}>

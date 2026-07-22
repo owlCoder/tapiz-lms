@@ -22,7 +22,17 @@ export class DocumentRepository implements IDocumentRepository {
     try {
       const [folderRows, docRows, folderShareRows, docShareRows] = await Promise.all([
         this.db.select().from(documentFolders).where(eq(documentFolders.subject_id, subjectId)),
-        this.db.select().from(documents).where(eq(documents.subject_id, subjectId)),
+        // Tree view only needs these 6 columns (see buildDocumentTree's docRows param) — the
+        // jsonb content/header/footer/page config columns are large and unused here; loading
+        // them for every document in the subject just to discard them is wasted I/O.
+        this.db.select({
+          id: documents.id,
+          title: documents.title,
+          folder_id: documents.folder_id,
+          owner_assistant_id: documents.owner_assistant_id,
+          sort_order: documents.sort_order,
+          updatedAt: documents.updatedAt,
+        }).from(documents).where(eq(documents.subject_id, subjectId)),
         this.db
           .select({
             folder_id: documentShares.folder_id,

@@ -66,6 +66,15 @@ export interface SetEligibilityConditionsPayload {
   }[];
 }
 
+/** One seat assignment row, as generated/read for a term's seating chart. */
+export interface ExamSeatAssignment {
+  studentId: number;
+  firstName: string;
+  lastName: string;
+  indexNumber: number;
+  seatNumber: number;
+}
+
 /**
  * Delegates to the generated `ExamsApi` client (`client/generatedApi.ts`). Methods return the
  * raw `AxiosResponse` promise (not unwrapped) — consumers call `.then(r => r.data)` themselves,
@@ -87,4 +96,7 @@ export const examService = {
   /** Replace-all: sends the term's full new condition list (empty array clears the gate). */
   setEligibility: (termId: number, payload: SetEligibilityConditionsPayload) =>
     examsApi.examEligibilitySet(termId, payload),
+  /** Regenerates the term's seating chart from its current registration list (409 if over capacity). */
+  generateSeating: (termId: number) => examsApi.examSeatingGenerate(termId),
+  getSeating: (termId: number) => examsApi.examSeatingList(termId),
 };

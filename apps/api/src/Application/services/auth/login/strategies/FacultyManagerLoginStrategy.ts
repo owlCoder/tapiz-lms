@@ -16,7 +16,7 @@ export class FacultyManagerLoginStrategy implements LoginRoleStrategy {
     private readonly twoFactorService: ITwoFactorService,
     private readonly tokenService: ITokenService,
     private readonly comparePasswordOrDummy: ComparePasswordFn,
-    private readonly buildFacultyManagerToken: (fm: FacultyManager) => Promise<string>,
+    private readonly buildFacultyManagerToken: (fm: FacultyManager) => Promise<{ token: string; facultyLogoUrl: string | null }>,
   ) {}
 
   async tryLogin(input: LoginAttemptInput): Promise<Result<LoginResult> | null> {
@@ -54,7 +54,7 @@ export class FacultyManagerLoginStrategy implements LoginRoleStrategy {
     const manager = result.value;
     if (!manager || !manager.isActive) return ErrCode(MessageCode.USER_NOT_FOUND);
 
-    const token = await this.buildFacultyManagerToken(manager);
-    return Ok({ token, role: this.role, firstName: manager.firstName, lastName: manager.lastName });
+    const { token, facultyLogoUrl } = await this.buildFacultyManagerToken(manager);
+    return Ok({ token, role: this.role, firstName: manager.firstName, lastName: manager.lastName, facultyLogoUrl });
   }
 }

@@ -602,7 +602,12 @@
       "slotLabel": "Időpont",
       "slotUnassigned": "Nincs kijelölt időpont",
       "selectedCount": "{{count}} kiválasztva",
-      "bulkAssign": "Időpont hozzárendelése"
+      "bulkAssign": "Időpont hozzárendelése",
+      "generateSeating": "Ültetési rend generálása",
+      "generatingSeating": "Generálás…",
+      "seatingSuccess": "Az ültetési rend elkészült.",
+      "seatingError": "Az ültetési rend generálása sikertelen.",
+      "seatLabel": "Ülőhely"
     },
     "form": {
       "title": "Új vizsgaidőpont",

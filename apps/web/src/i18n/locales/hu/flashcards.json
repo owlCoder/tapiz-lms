@@ -1,0 +1,67 @@
+{
+  "page": {
+    "title": "Tanulókártyák",
+    "subtitle": "Készíts saját kártyakészleteket bármelyik tantárgyhoz, amelyre fel vagy véve.",
+    "create": "Új készlet"
+  },
+  "list": {
+    "cardCount": "{{count}} kártya",
+    "open": "Megnyitás",
+    "delete": "Készlet törlése",
+    "empty": "Még nincs egyetlen kártyakészleted sem.",
+    "deleteSuccess": "A készlet törölve.",
+    "deleteError": "A készlet törlése sikertelen."
+  },
+  "form": {
+    "createTitle": "Új kártyakészlet",
+    "createSubtitle": "Kérdés/válasz kártyák a kiválasztott tantárgyhoz.",
+    "nameLabel": "Név",
+    "namePlaceholder": "pl. 3. fejezet szókincse",
+    "subjectLabel": "Tantárgy",
+    "subjectPlaceholder": "Válassz tantárgyat",
+    "cancel": "Mégse",
+    "create": "Létrehozás",
+    "error": "A készlet létrehozása sikertelen."
+  },
+  "detail": {
+    "close": "Bezárás",
+    "addCard": "Kártya hozzáadása",
+    "empty": "Még nincs kártya — add hozzá az elsőt.",
+    "questionLabel": "Kérdés",
+    "answerLabel": "Válasz",
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "edit": "Szerkesztés",
+    "deleteCard": "Kártya törlése",
+    "studyMode": "Tanulás",
+    "share": "Megosztás"
+  },
+  "study": {
+    "progress": "{{current}}. / {{total}} kártya",
+    "question": "Kérdés",
+    "answer": "Válasz",
+    "flip": "Megfordítás",
+    "previous": "Előző",
+    "next": "Következő"
+  },
+  "share": {
+    "title": "Készlet megosztása",
+    "info": "Ezzel a linkkel bárki megtekintheti és tanulhatja a kártyákat, de nem szerkesztheti őket.",
+    "generate": "Link generálása",
+    "copy": "Másolás",
+    "copiedShort": "Másolva",
+    "copied": "A link a vágólapra másolva.",
+    "revoke": "Link visszavonása"
+  },
+  "public": {
+    "loading": "Betöltés…",
+    "notFoundTitle": "A link nem található",
+    "notFoundMsg": "Ez a kártyakészlet-link érvénytelen vagy lejárt.",
+    "cardCount": "{{count}} kártya",
+    "study": "Készlet tanulása",
+    "stepsTitle": "Hogyan működik",
+    "step1": "Nyisd meg a kártyát, és olvasd el a kérdést.",
+    "step2": "Fordítsd meg a kártyát, hogy lásd a választ.",
+    "step3": "Lépj a következőre, és ismételd át az egész készletet."
+  }
+}

@@ -23,6 +23,11 @@ export interface AdminInstitutionUpdateUniversityRequest {
     'website'?: string | null;
     'plan'?: AdminInstitutionUpdateUniversityRequestPlanEnum;
     'isActive'?: boolean | null;
+    'notificationRetentionMonths'?: number | null;
+    'activityLogRetentionMonths'?: number | null;
+    'auditLogRetentionMonths'?: number | null;
+    'officeHoursRetentionMonths'?: number | null;
+    'quizAttemptPayloadRetentionMonths'?: number | null;
 }
 
 export const AdminInstitutionUpdateUniversityRequestPlanEnum = {

@@ -130,7 +130,11 @@
     "opensAt": "Forma se otvara",
     "closedMessage": "Ova forma trenutno ne prima odgovore.",
     "thankYou": "Hvala!",
-    "submitSuccess": "Vaš odgovor je uspešno poslat."
+    "submitSuccess": "Vaš odgovor je uspešno poslat.",
+    "stepsTitle": "Kako funkcioniše",
+    "step1": "Otvori link koji ti je podeljen.",
+    "step2": "Popuni pitanja u formi.",
+    "step3": "Pošalji odgovor pre isteka roka."
   },
   "empty": "Nema formi",
   "emptyHint": "Kreirajte prvu formu da biste počeli da prikupljate odgovore.",

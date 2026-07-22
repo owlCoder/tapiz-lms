@@ -38,6 +38,8 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/posts", routers.post);
   app.route("/materials", routers.material);
   app.route("/public/materials", routers.publicMaterial);
+  app.route("/flashcards", routers.flashcard);
+  app.route("/public/flashcard-sets", routers.publicFlashcard);
   app.route("/knowledge", routers.knowledge);
   app.route("/institutions", routers.institution);
   app.route("/admin/licenses", routers.adminLicenses);

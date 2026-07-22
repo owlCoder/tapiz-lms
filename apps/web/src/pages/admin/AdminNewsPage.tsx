@@ -26,9 +26,8 @@ export default function AdminNewsPage() {
               {t("news.openComposer")}
             </Button>
           )}
+          aside={<InfoBanner text={t("news.banner")} />}
         />
-
-        <InfoBanner text={t("news.banner")} />
 
         <section>
           <SectionHeader num="01" title={t("news.sectionKicker")} />
@@ -55,6 +54,7 @@ export default function AdminNewsPage() {
         icon={<FileText size={18} />}
         width="lg"
         closeLabel={tc("common.cancel")}
+        showCloseButton={false}
         footer={
           <div className="flex gap-2">
             <Button fullWidth icon={<Check size={14} />} onClick={() => void manager.submitPost()} loading={manager.saving}>

@@ -15,6 +15,8 @@ export interface IAssistantRepository {
   updateTwoFactor(id: number, enabled: boolean): Promise<Result<void>>;
   updateEmailPreferences(id: number, data: { sessionSummaryEmailEnabled?: boolean; weeklyDigestEmailEnabled?: boolean }): Promise<Result<void>>;
   getEmailPreferences(id: number): Promise<Result<{ sessionSummaryEmailEnabled: boolean; weeklyDigestEmailEnabled: boolean } | null>>;
+  /** Active assistants opted into the weekly digest — a single filtered query instead of findAll() + N getEmailPreferences() calls. */
+  findWeeklyDigestRecipients(): Promise<Result<Pick<Assistant, "id" | "email">[]>>;
   deactivate(id: number): Promise<Result<void>>;
   getProfile(id: number): Promise<Result<AssistantProfileDto | null>>;
   updateInstitution(id: number, data: InstitutionLinkDto): Promise<Result<void>>;

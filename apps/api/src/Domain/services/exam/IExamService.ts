@@ -3,6 +3,7 @@ import type {
   CreateExamTermDto,
   EligibilityConditionDto,
   ExamRegistrationDto,
+  ExamSeatAssignmentDto,
   ExamTermDto,
   SetEligibilityConditionsDto,
   StudentExamTermDto,
@@ -29,4 +30,7 @@ export interface IExamService {
     termId: number,
     dto: SetEligibilityConditionsDto,
   ): Promise<Result<EligibilityConditionDto[]>>;
+  /** Fails with EXAM_TERM_FULL if registeredCount exceeds maxSeats — never silently truncates. */
+  generateSeatingChart(assistantId: number, termId: number): Promise<Result<ExamSeatAssignmentDto[]>>;
+  getSeatingChart(assistantId: number, termId: number): Promise<Result<ExamSeatAssignmentDto[]>>;
 }

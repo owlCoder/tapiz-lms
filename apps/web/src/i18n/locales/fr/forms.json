@@ -130,7 +130,11 @@
     "opensAt": "Le formulaire ouvre le",
     "closedMessage": "Ce formulaire n'accepte pas de réponses pour le moment.",
     "thankYou": "Merci !",
-    "submitSuccess": "Votre réponse a été envoyée avec succès."
+    "submitSuccess": "Votre réponse a été envoyée avec succès.",
+    "stepsTitle": "Comment ça marche",
+    "step1": "Ouvrez le lien qui vous a été partagé.",
+    "step2": "Remplissez les questions du formulaire.",
+    "step3": "Envoyez votre réponse avant la date limite."
   },
   "empty": "Aucun formulaire",
   "emptyHint": "Créez votre premier formulaire pour commencer à collecter des réponses.",

@@ -28,6 +28,7 @@ export * from './api/documents-api';
 export * from './api/drafts-api';
 export * from './api/exams-api';
 export * from './api/faculty-manager-api';
+export * from './api/flashcards-api';
 export * from './api/forms-api';
 export * from './api/institutions-api';
 export * from './api/integration-api';

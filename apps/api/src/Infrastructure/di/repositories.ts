@@ -16,6 +16,7 @@ import { buildAcademicRepositories } from "./repositories/buildAcademicRepositor
 import { buildKnowledgeRepositories } from "./repositories/buildKnowledgeRepositories";
 import { buildInstitutionRepositories } from "./repositories/buildInstitutionRepositories";
 import { buildContentRepositories } from "./repositories/buildContentRepositories";
+import { buildFlashcardRepositories } from "./repositories/buildFlashcardRepositories";
 import { buildDocumentRepositories } from "./repositories/buildDocumentRepositories";
 import { DocumentRepository } from "../repositories/documents/DocumentRepository";
 import { DocumentFolderRepository } from "../repositories/documents/DocumentFolderRepository";
@@ -48,6 +49,9 @@ import { PostAttachmentRepository } from "../repositories/post/PostAttachmentRep
 import { MaterialRepository } from "../repositories/material/MaterialRepository";
 import { MaterialAttachmentRepository } from "../repositories/material/MaterialAttachmentRepository";
 import { MaterialPublicTokenRepository } from "../repositories/material/MaterialPublicTokenRepository";
+import { FlashcardSetRepository } from "../repositories/flashcard/FlashcardSetRepository";
+import { FlashcardRepository } from "../repositories/flashcard/FlashcardRepository";
+import { FlashcardPublicTokenRepository } from "../repositories/flashcard/FlashcardPublicTokenRepository";
 import { QuestionBankRepository } from "../repositories/knowledge/QuestionBankRepository";
 import { QuestionRepository } from "../repositories/knowledge/QuestionRepository";
 import { QuestionTagRepository } from "../repositories/knowledge/QuestionTagRepository";
@@ -66,19 +70,13 @@ import { StudyProgramRepository } from "../repositories/institution/StudyProgram
 import { TodoRepository } from "../repositories/todo/TodoRepository";
 import { NewsRepository } from "../repositories/news/NewsRepository";
 import { AuditRepository } from "../repositories/audit/AuditRepository";
-import { LicenseRepository } from "../repositories/license/LicenseRepository";
-import { StorageQuotaAlertRepository } from "../repositories/storage/StorageQuotaAlertRepository";
-import { PlanDefinitionRepository } from "../repositories/plan/PlanDefinitionRepository";
-import { InvoiceRepository } from "../repositories/billing/InvoiceRepository";
-import { UsageSnapshotRepository } from "../repositories/billing/UsageSnapshotRepository";
-import { RetentionRepository } from "../repositories/maintenance/RetentionRepository";
-import type { IRetentionRepository } from "../../Domain/repositories/maintenance/IRetentionRepository";
+import { buildInfraRepositories, type InfraRepositories } from "./repositories/buildInfraRepositories";
 import { buildPlanningRepositories, type PlanningRepositories } from "./repositories/buildPlanningRepositories";
 import { buildApiKeyRepositories } from "./repositories/buildApiKeyRepositories";
 import type { ApiKeyRepository } from "../repositories/apiKey/ApiKeyRepository";
 import type { IntegrationRepository } from "../repositories/integration/IntegrationRepository";
 
-export interface AppRepositories extends PlanningRepositories {
+export interface AppRepositories extends PlanningRepositories, InfraRepositories {
   attendanceQueryRepo:    AttendanceQueryService;
   assistantRepo:          AssistantRepository;
   notificationRepo:       NotificationBaseRepository;
@@ -108,6 +106,9 @@ export interface AppRepositories extends PlanningRepositories {
   materialRepo:                MaterialRepository;
   materialAttachmentRepo:      MaterialAttachmentRepository;
   materialPublicTokenRepo:     MaterialPublicTokenRepository;
+  flashcardSetRepo:            FlashcardSetRepository;
+  flashcardRepo:               FlashcardRepository;
+  flashcardPublicTokenRepo:    FlashcardPublicTokenRepository;
   questionBankRepo:       QuestionBankRepository;
   questionRepo:           QuestionRepository;
   questionTagRepo:        QuestionTagRepository;
@@ -135,12 +136,6 @@ export interface AppRepositories extends PlanningRepositories {
   activityLogRepo:        IActivityLogRepository;
   documentRepo:           DocumentRepository;
   documentFolderRepo:     DocumentFolderRepository;
-  licenseRepo:            LicenseRepository;
-  storageQuotaAlertRepo:  StorageQuotaAlertRepository;
-  planDefinitionRepo:     PlanDefinitionRepository;
-  invoiceRepo:            InvoiceRepository;
-  usageSnapshotRepo:      UsageSnapshotRepository;
-  retentionRepo:          IRetentionRepository;
   apiKeyRepo:             ApiKeyRepository;
   integrationRepo:        IntegrationRepository;
 }
@@ -156,14 +151,10 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildKnowledgeRepositories(repoDb, logger),
     ...buildInstitutionRepositories(repoDb, logger),
     ...buildContentRepositories(repoDb, logger),
+    ...buildFlashcardRepositories(repoDb),
     ...buildDocumentRepositories(repoDb),
     ...buildPlanningRepositories(repoDb),
-    licenseRepo: new LicenseRepository(repoDb("LicenseRepository"), logger),
-    storageQuotaAlertRepo: new StorageQuotaAlertRepository(repoDb("StorageQuotaAlertRepository")),
-    planDefinitionRepo: new PlanDefinitionRepository(repoDb("PlanDefinitionRepository"), logger),
-    invoiceRepo: new InvoiceRepository(repoDb("InvoiceRepository"), logger),
-    usageSnapshotRepo: new UsageSnapshotRepository(repoDb("UsageSnapshotRepository")),
-    retentionRepo: new RetentionRepository(repoDb("RetentionRepository")),
+    ...buildInfraRepositories(repoDb, logger),
     ...buildApiKeyRepositories(repoDb),
   };
 }

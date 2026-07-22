@@ -15,6 +15,7 @@ export interface ExamRegistrationsExportPayload {
     smer: string;
     registeredAt: string;
     assignedSlotAt?: string | null;
+    seatNumber?: number | null;
   }[];
 }
 

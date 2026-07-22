@@ -25,7 +25,7 @@ import { attendanceService } from "@tapizlabs/sdk/attendance";
 queryFn: () => authService.login(payload).then(r => r.data)
 ```
 
-Available subpaths: `auth`, `attendance`, `admin`, `analytics`, `audit`, `billing`, `documents`, `drafts`, `faculty-manager`, `forms`, `grades`, `knowledge`, `license`, `mailbox`, `materials`, `news`, `notifications`, `oauth`, `office-hours`, `plan`, `posts`, `reports`, `score-sheets`, `settings`, `storage`, `students`, `subjects`, `system`, `todos`, `activity-log`, `api-keys`. `storage` is admin-plane only (Tapiz Storage v2, standalone service) — see root `CLAUDE.md`. `api-keys` is admin CRUD only (issue/list/revoke machine-to-machine keys) — the actual `/integrations/*` read API those keys unlock is called by external systems directly, never through this SDK.
+Available subpaths: `auth`, `attendance`, `admin`, `analytics`, `audit`, `billing`, `documents`, `drafts`, `exams`, `faculty-manager`, `flashcards`, `forms`, `grades`, `knowledge`, `license`, `mailbox`, `materials`, `news`, `notifications`, `oauth`, `office-hours`, `plan`, `posts`, `reports`, `score-sheets`, `settings`, `storage`, `students`, `subjects`, `system`, `todos`, `activity-log`, `api-keys`. `storage` is admin-plane only (Tapiz Storage v2, standalone service) — see root `CLAUDE.md`. `api-keys` is admin CRUD only (issue/list/revoke machine-to-machine keys) — the actual `/integrations/*` read API those keys unlock is called by external systems directly, never through this SDK.
 
 Contracts/shared types: `import type { ... } from "@tapizlabs/sdk/contracts"`.
 

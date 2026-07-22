@@ -19,5 +19,10 @@ export interface AdminUserUpdateUniversityRequest {
     'shortName'?: string;
     'city'?: string | null;
     'isActive'?: boolean;
+    'notificationRetentionMonths'?: number | null;
+    'activityLogRetentionMonths'?: number | null;
+    'auditLogRetentionMonths'?: number | null;
+    'officeHoursRetentionMonths'?: number | null;
+    'quizAttemptPayloadRetentionMonths'?: number | null;
 }
 

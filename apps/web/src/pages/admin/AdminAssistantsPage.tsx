@@ -64,9 +64,8 @@ export default function AdminAssistantsPage() {
           icon={<Users size={18} />}
           title={t("assistants.title")}
           subtitle={t("assistants.subtitle", { count: data?.total ?? "-" })}
+          aside={<InfoBanner text={t("assistants.info")} />}
         />
-
-        <InfoBanner text={t("assistants.info")} />
 
         <FilterBar
           universities={universities} faculties={filterFaculties}
@@ -117,6 +116,7 @@ export default function AdminAssistantsPage() {
         subtitle={t("shared.actions.institution")}
         icon={<Users size={18} />}
         closeLabel={tc("common.cancel")}
+        showCloseButton={false}
         footer={
           <div className="flex gap-2">
             <Button fullWidth icon={<Check size={14} />} onClick={() => instTarget && instMutation.mutate(instTarget.id)} loading={instMutation.isPending}>

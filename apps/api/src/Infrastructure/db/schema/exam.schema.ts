@@ -45,6 +45,21 @@ export const examEligibilityConditions = pgTable("exam_eligibility_conditions", 
   index("idx_exam_eligibility_term").on(t.exam_term_id),
 ]);
 
+// Flat seat list per term: seatNumber runs 1..maxSeats, one row per registered student.
+// Regenerated wholesale on each "generate seating chart" call (delete-then-insert), so it
+// always reflects the term's current registration list — no separate room/layout entity.
+export const examSeatAssignments = pgTable("exam_seat_assignments", {
+  id:           serial("id").primaryKey(),
+  exam_term_id: integer("exam_term_id").notNull().references(() => examTerms.id, { onDelete: "cascade" }),
+  student_id:   integer("student_id").notNull().references(() => students.id, { onDelete: "cascade" }),
+  seatNumber:   integer("seat_number").notNull(),
+  createdAt:    timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex("uq_exam_seats_term_student").on(t.exam_term_id, t.student_id),
+  index("idx_exam_seats_term").on(t.exam_term_id),
+]);
+
 export type ExamTermRow                 = typeof examTerms.$inferSelect;
 export type ExamRegistrationRow         = typeof examRegistrations.$inferSelect;
 export type ExamEligibilityConditionRow = typeof examEligibilityConditions.$inferSelect;
+export type ExamSeatAssignmentRow       = typeof examSeatAssignments.$inferSelect;

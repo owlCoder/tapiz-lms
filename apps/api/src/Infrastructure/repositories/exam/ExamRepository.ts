@@ -1,7 +1,8 @@
 import { and, asc, eq, gte, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
-  examEligibilityConditions, examRegistrations, examTerms, scoreColumns, students, studentSubjects, subjects,
+  examEligibilityConditions, examRegistrations, examSeatAssignments, examTerms,
+  scoreColumns, students, studentSubjects, subjects,
   type ExamTermRow,
 } from "../../db/schema";
 import type { ExamRegisterOutcome, IExamRepository } from "../../../Domain/repositories/exam/IExamRepository";
@@ -9,6 +10,7 @@ import type {
   CreateExamTermDto,
   EligibilityConditionDto,
   ExamRegistrationDto,
+  ExamSeatAssignmentDto,
   ExamTermDto,
   SetEligibilityConditionsDto,
   StudentExamTermDto,
@@ -331,6 +333,49 @@ export class ExamRepository implements IExamRepository {
       return this.listEligibilityConditions(termId);
     } catch {
       return Err("Greška pri čuvanju uslova za prijavu", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async generateSeating(termId: number): Promise<Result<ExamSeatAssignmentDto[]>> {
+    try {
+      await this.db.transaction(async (tx) => {
+        const registered = await tx
+          .select({ studentId: students.id })
+          .from(examRegistrations)
+          .innerJoin(students, eq(examRegistrations.student_id, students.id))
+          .where(eq(examRegistrations.exam_term_id, termId))
+          .orderBy(asc(students.lastName), asc(students.firstName));
+
+        await tx.delete(examSeatAssignments).where(eq(examSeatAssignments.exam_term_id, termId));
+        if (registered.length > 0) {
+          await tx.insert(examSeatAssignments).values(
+            registered.map((r, i) => ({ exam_term_id: termId, student_id: r.studentId, seatNumber: i + 1 })),
+          );
+        }
+      });
+      return this.getSeating(termId);
+    } catch {
+      return Err("Greška pri generisanju rasporeda sedenja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async getSeating(termId: number): Promise<Result<ExamSeatAssignmentDto[]>> {
+    try {
+      const rows = await this.db
+        .select({
+          studentId: students.id,
+          firstName: students.firstName,
+          lastName: students.lastName,
+          indexNumber: students.indexNumber,
+          seatNumber: examSeatAssignments.seatNumber,
+        })
+        .from(examSeatAssignments)
+        .innerJoin(students, eq(examSeatAssignments.student_id, students.id))
+        .where(eq(examSeatAssignments.exam_term_id, termId))
+        .orderBy(asc(examSeatAssignments.seatNumber));
+      return Ok(rows);
+    } catch {
+      return Err("Greška pri učitavanju rasporeda sedenja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

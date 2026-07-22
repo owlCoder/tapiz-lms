@@ -7,9 +7,9 @@
 
 ## Policy at a glance
 
-| Data | Retention | Mechanism |
+| Data | Retention (default, per-university override possible) | Mechanism |
 |---|---|---|
-| `attendances` (raw QR scans) | Current + previous **academic year** (years start Oct 1; ≈15-month grace) | Rolled up into `attendance_summaries` per (student, subject), then purged per closed academic year |
+| `attendances` (raw QR scans) | Current + previous **academic year** (years start Oct 1; ≈15-month grace) — not overridable | Rolled up into `attendance_summaries` per (student, subject), then purged per closed academic year |
 | `attendance_summaries` | **Forever** | Written by the retention job before each purge; idempotent upsert |
 | `notifications` (+ `notification_reads` via cascade) | 12 months | Batched delete by `createdAt` |
 | `activity_logs` | 12 months | Batched delete by `created_at` |
@@ -22,6 +22,28 @@
 | Forms + responses | Kept. *Future candidate:* archive responses of closed forms ≥2 years — not implemented | — |
 | Documents (Tapiz Docs), materials, posts, subjects, sessions | Forever (sessions rows are small and anchor summaries' totals; material files live in the Storage service with its own lifecycle rules) | — |
 | Material public tokens | Already self-expiring (`expires_at` checked on read) | Pre-existing |
+
+## Per-university retention overrides
+
+The 5 month-counts above (notifications/activity_logs/audit_logs/office_hours_slots/quiz_attempt
+payloads) are **global defaults**, hardcoded as constants in `RetentionService.ts`. A university
+can override any of them via `PATCH /institutions/admin/universities/:id` (super_admin only):
+`notificationRetentionMonths`, `activityLogRetentionMonths`, `auditLogRetentionMonths`,
+`officeHoursRetentionMonths`, `quizAttemptPayloadRetentionMonths` (1–120, or `null` to clear the
+override and fall back to the default).
+
+Resolution happens in SQL via `COALESCE(universities.<column>, <default>)`, joined per row to its
+owning university:
+
+- `notifications`/`office_hours_slots` → `assistant_id` → `assistants.universityId`.
+- `activity_logs`/`audit_logs` → `facultyId` → `faculties.universityId`. `audit_logs.actorId` is
+  polymorphic across roles (student/assistant/faculty_manager/super_admin), so scoping goes
+  through `facultyId` (already populated on faculty-scoped audit actions), not `actorId`.
+- `quiz_attempts` → `quiz_id` → `quizzes.assistant_id` → `assistants.universityId`.
+- Rows with no resolvable owning university (e.g. super_admin-level actions with no `facultyId`,
+  or an orphaned FK) always fall back to the global default — never skipped, never scoped wrong.
+- `attendances` retention (academic-year based) is **not** overridable per university — it stays
+  a fixed global policy tied to the academic calendar, not a month-count.
 
 Why `audit_logs` dropped from 24 to 12 months: the original 24-month figure treated every
 audit action as equally compliance-sensitive, but the action list (`Domain/models/AuditLog.ts`)
@@ -80,6 +102,12 @@ CREATE INDEX IF NOT EXISTS idx_attendance_summaries_student_year
 
 CREATE INDEX IF NOT EXISTS idx_quiz_attempts_submitted_at
   ON quiz_attempts ("submittedAt");
+
+ALTER TABLE universities ADD COLUMN IF NOT EXISTS notification_retention_months INTEGER;
+ALTER TABLE universities ADD COLUMN IF NOT EXISTS activity_log_retention_months INTEGER;
+ALTER TABLE universities ADD COLUMN IF NOT EXISTS audit_log_retention_months INTEGER;
+ALTER TABLE universities ADD COLUMN IF NOT EXISTS office_hours_retention_months INTEGER;
+ALTER TABLE universities ADD COLUMN IF NOT EXISTS quiz_attempt_payload_retention_months INTEGER;
 ```
 
 ## User-facing transparency

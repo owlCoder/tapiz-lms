@@ -1,5 +1,6 @@
-import { Link, useParams } from "react-router-dom";
-import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
+import { useParams } from "react-router-dom";
+import { Button, Download, FileText, Folder } from "@tapizlabs/ui";
+import { PublicPageShell } from "../../shared/components/ui/PublicPageShell";
 import { useNamespace } from "../../i18n/useNamespace";
 import { usePublicMaterialViewManager } from "../../features/materials";
 import styles from "./PublicMaterialPage.module.css";
@@ -16,15 +17,7 @@ export default function PublicMaterialPage() {
   const { material, status, downloadState, downloadAttachment } = usePublicMaterialViewManager({ token });
 
   return (
-    <div className={styles.page}>
-      <div aria-hidden="true" className={styles.glow} />
-      <header className={styles.header}>
-        <Link to="/" className={styles.logo}>
-          <EcosystemLogoMark variant="lms" size={22} tone="mono" />
-          <span className={styles.logoText}>Tapiz LMS</span>
-        </Link>
-      </header>
-
+    <PublicPageShell>
       <main className={styles.main}>
         {status === "loading" && (
           <div className={styles.message}>{t("publicMaterial.loading")}</div>
@@ -47,7 +40,10 @@ export default function PublicMaterialPage() {
         {status === "ok" && material && (
           <div className={styles.content}>
             {material.folder && (
-              <div className={styles.folder}>{material.folder}</div>
+              <div className={styles.folder}>
+                <Folder size={12} />
+                {material.folder}
+              </div>
             )}
             <h1 className={styles.title}>{material.title}</h1>
             {material.description && (
@@ -62,6 +58,9 @@ export default function PublicMaterialPage() {
                     const state = downloadState[att.id] ?? "idle";
                     return (
                       <div key={att.id} className={styles.attachment}>
+                        <span className={styles.fileIcon} aria-hidden="true">
+                          <FileText size={16} />
+                        </span>
                         <div className={styles.attachmentInfo}>
                           <span className={styles.fileName}>{att.fileName}</span>
                           {state === "missing" ? (
@@ -73,14 +72,16 @@ export default function PublicMaterialPage() {
                           )}
                         </div>
                         {att.downloadUrl && state !== "missing" ? (
-                          <button
+                          <Button
                             type="button"
-                            className={styles.downloadBtn}
+                            variant="primary"
+                            size="sm"
+                            icon={<Download size={14} />}
                             disabled={state === "downloading"}
                             onClick={() => downloadAttachment(att.id, att.fileName)}
                           >
                             {t("publicMaterial.download")}
-                          </button>
+                          </Button>
                         ) : (
                           <span className={styles.noUrl}>{t("publicMaterial.unavailable")}</span>
                         )}
@@ -95,6 +96,6 @@ export default function PublicMaterialPage() {
           </div>
         )}
       </main>
-    </div>
+    </PublicPageShell>
   );
 }

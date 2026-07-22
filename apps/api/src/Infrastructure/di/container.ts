@@ -13,6 +13,8 @@ import { createAssistantRouter }      from "../../Presentation/routes/assistant/
 import { createFormRouter }           from "../../Presentation/routes/form/formRoutes";
 import { createMaterialRouter }       from "../../Presentation/routes/material/materialRoutes";
 import { createPublicMaterialRouter } from "../../Presentation/routes/material/materialPublicRoutes";
+import { createFlashcardRouter }      from "../../Presentation/routes/flashcard/flashcardRoutes";
+import { createPublicFlashcardRouter } from "../../Presentation/routes/flashcard/publicFlashcardRoutes";
 import { createNotificationRouter }   from "../../Presentation/routes/notification/notificationRoutes";
 import { createPostRouter }           from "../../Presentation/routes/post/postRoutes";
 import { createReportRouter }         from "../../Presentation/routes/report/reportRoutes";
@@ -68,6 +70,8 @@ export interface AppRouters {
   form:           Hono;
   material:       Hono;
   publicMaterial: Hono;
+  flashcard:       Hono;
+  publicFlashcard: Hono;
   notification:   Hono;
   post:           Hono;
   report:         Hono;
@@ -131,6 +135,8 @@ export function buildContainer(db: Db): AppContainer {
     form:           createFormRouter(services.formService, services.formStudentService),
     material:       createMaterialRouter(services.materialService, services.materialPublicTokenService, services.materialArchiveService),
     publicMaterial: createPublicMaterialRouter(services.materialPublicTokenService),
+    flashcard:       createFlashcardRouter(services.flashcardService),
+    publicFlashcard: createPublicFlashcardRouter(services.flashcardService),
     notification:   createNotificationRouter(services.notificationService),
     post:           createPostRouter(services.postService),
     report:         createReportRouter(services.reportService),

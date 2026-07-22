@@ -18,6 +18,11 @@
 | **isActive** | **kotlin.Boolean** |  |  |
 | **createdAt** | **kotlin.String** |  |  |
 | **licenseId** | **kotlin.Int** |  |  [optional] |
+| **notificationRetentionMonths** | **kotlin.Int** |  |  [optional] |
+| **activityLogRetentionMonths** | **kotlin.Int** |  |  [optional] |
+| **auditLogRetentionMonths** | **kotlin.Int** |  |  [optional] |
+| **officeHoursRetentionMonths** | **kotlin.Int** |  |  [optional] |
+| **quizAttemptPayloadRetentionMonths** | **kotlin.Int** |  |  [optional] |
 
 
 <a id="Plan"></a>

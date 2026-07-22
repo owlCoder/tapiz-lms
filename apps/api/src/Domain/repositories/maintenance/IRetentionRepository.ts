@@ -14,26 +14,37 @@ export interface RetentionCandidateCounts {
  * methods work in bounded batches (LIMIT subselects) so a single call never
  * exceeds the statement timeout — the service loops them under a time budget.
  */
+/**
+ * Global fallback retention months, used via SQL COALESCE wherever a row's owning
+ * university has no override set (including rows with no resolvable owning university —
+ * e.g. super_admin-attributed audit_logs — which always fall back to these defaults).
+ */
+export interface RetentionDefaultMonths {
+  notifications: number;
+  activityLogs: number;
+  auditLogs: number;
+  officeHours: number;
+  quizAttemptPayloads: number;
+}
+
 export interface IRetentionRepository {
   /** Academic years strictly older than `olderThan` (format YYYY/YYYY) that still have subjects. */
   listPurgeableAcademicYears(olderThan: string): Promise<string[]>;
-  countPurgeCandidates(
-    years: string[],
-    cutoffs: { notifications: Date; activityLogs: Date; auditLogs: Date; officeHours: Date; quizAttemptPayloads: Date },
-  ): Promise<RetentionCandidateCounts>;
+  countPurgeCandidates(years: string[], defaults: RetentionDefaultMonths): Promise<RetentionCandidateCounts>;
   /** Upsert per-(student, subject) rollups for the given academic years. Returns upserted row count. */
   upsertAttendanceSummaries(years: string[]): Promise<number>;
   deleteAttendancesBatch(years: string[], limit: number): Promise<number>;
-  deleteNotificationsBatch(cutoff: Date, limit: number): Promise<number>;
-  deleteActivityLogsBatch(cutoff: Date, limit: number): Promise<number>;
-  deleteAuditLogsBatch(cutoff: Date, limit: number): Promise<number>;
+  /** Cutoff per row = its owning university's override, or `defaultMonths` if unset/unresolvable. */
+  deleteNotificationsBatch(defaultMonths: number, limit: number): Promise<number>;
+  deleteActivityLogsBatch(defaultMonths: number, limit: number): Promise<number>;
+  deleteAuditLogsBatch(defaultMonths: number, limit: number): Promise<number>;
   deleteExpiredDraftsBatch(limit: number): Promise<number>;
-  /** Deletes office_hours_slots whose startsAt is before the cutoff; bookings cascade. */
-  deleteExpiredOfficeHoursSlotsBatch(cutoff: Date, limit: number): Promise<number>;
+  /** Deletes office_hours_slots whose startsAt is before the per-university cutoff; bookings cascade. */
+  deleteExpiredOfficeHoursSlotsBatch(defaultMonths: number, limit: number): Promise<number>;
   /**
    * Strips heavy in-progress JSON (draftAnswers/questionOrder/optionOrders) from
-   * submitted quiz_attempts older than the cutoff. Never touches score/maxScore
+   * submitted quiz_attempts older than the per-university cutoff. Never touches score/maxScore
    * or attempt_answers.selectedOptions (still read by the results review UI).
    */
-  stripQuizAttemptPayloadsBatch(cutoff: Date, limit: number): Promise<number>;
+  stripQuizAttemptPayloadsBatch(defaultMonths: number, limit: number): Promise<number>;
 }

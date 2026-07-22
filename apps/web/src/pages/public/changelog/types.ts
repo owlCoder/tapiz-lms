@@ -18,18 +18,12 @@ export interface Release {
   expiryDays?: number;
 }
 
-export interface BadgePaletteItem {
-  color: string;
-  bg: string;
-}
-
 export interface TypeBadgeProps {
-  type: string;
+  type: ChangeEntry["type"];
   label: string;
 }
 
 export interface TagBadgeProps {
-  tag: string;
   label: string;
 }
 

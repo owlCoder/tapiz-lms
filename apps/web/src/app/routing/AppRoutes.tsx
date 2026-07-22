@@ -40,6 +40,7 @@ import {
   FormsPage,
   GradesPage,
   TranscriptPage,
+  FlashcardsPage,
   KnowledgePage,
   GradingQueuePage,
   DocumentsPage,
@@ -62,6 +63,7 @@ import {
   PublicFormPage,
   PublicFormResultsPage,
   PublicMaterialPage,
+  PublicFlashcardSetPage,
   QrConfirmPage,
   QRPage,
   QuizAttemptPage,
@@ -136,6 +138,7 @@ export function AppRoutes() {
       <Route path="/forms/:token" element={<PublicFormPage />} />
       <Route path="/forms/:token/results" element={<PublicFormResultsPage />} />
       <Route path="/public/materials/:token" element={<PublicMaterialPage />} />
+      <Route path="/public/flashcard-sets/:token" element={<PublicFlashcardSetPage />} />
       <Route path="/status" element={<StatusPage />} />
       <Route path="/changelog" element={<ChangelogPage />} />
       <Route path="/news" element={<NewsPage />} />
@@ -147,6 +150,7 @@ export function AppRoutes() {
         <Route path="my-qr" element={<MyQrPage />} />
         <Route path="grades" element={<GradesPage />} />
         <Route path="transcript" element={<TranscriptPage />} />
+        <Route path="flashcards" element={<FlashcardsPage />} />
         <Route path="calendar" element={<StudentCalendarPage />} />
         <Route path="mail" element={<MailPage />} />
       </Route>

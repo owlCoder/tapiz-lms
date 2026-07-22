@@ -49,6 +49,8 @@ export const MessageCode = {
   QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN: "QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN",
   QUESTION_BANK_LINK_NOT_FOUND: "QUESTION_BANK_LINK_NOT_FOUND",
   QUESTION_BANK_LINK_SAME_SUBJECT: "QUESTION_BANK_LINK_SAME_SUBJECT",
+  FLASHCARD_SET_NOT_FOUND_OR_FORBIDDEN: "FLASHCARD_SET_NOT_FOUND_OR_FORBIDDEN",
+  FLASHCARD_NOT_FOUND: "FLASHCARD_NOT_FOUND",
 
   // — Resource not found ——————————————————————————————————————————————————
   STUDENT_NOT_FOUND: "STUDENT_NOT_FOUND",
@@ -320,6 +322,8 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN: 403,
   QUESTION_BANK_LINK_NOT_FOUND: 404,
   QUESTION_BANK_LINK_SAME_SUBJECT: 400,
+  FLASHCARD_SET_NOT_FOUND_OR_FORBIDDEN: 403,
+  FLASHCARD_NOT_FOUND: 404,
   // Resource not found
   STUDENT_NOT_FOUND: 404,
   MANAGER_NOT_FOUND: 404,
@@ -568,6 +572,8 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN: "Question bank not found or no permission",
   QUESTION_BANK_LINK_NOT_FOUND: "Question bank is not linked to this subject",
   QUESTION_BANK_LINK_SAME_SUBJECT: "Cannot link a question bank to its own subject",
+  FLASHCARD_SET_NOT_FOUND_OR_FORBIDDEN: "Flashcard set not found or no permission",
+  FLASHCARD_NOT_FOUND: "Flashcard not found",
   // Resource not found
   STUDENT_NOT_FOUND: "Student not found",
   MANAGER_NOT_FOUND: "Manager not found",

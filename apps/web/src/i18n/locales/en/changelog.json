@@ -1,4 +1,13 @@
 {
+  "v1_220726_flashcards": "Flashcards for studying - create sets per subject, study with an interactive flip-card mode, and share a set via a public link, no account needed.",
+  "v1_220726_landing_redesign": "Refreshed landing page look - updated Ocean color palette, better dark-mode contrast, and improved hero section animations.",
+  "v1_220726_legal_changelog_redesign": "Privacy Policy, Terms of Service, and Changelog pages redesigned to match the landing page's visual language.",
+  "v1_220726_highlight_flashcards_title": "Study with flashcards",
+  "v1_220726_highlight_flashcards_description": "Build your own flashcard sets per subject, study with an interactive flip-card mode, and share a set with others via a public link.",
+  "v1_220726_highlight_landing_title": "A refreshed landing page",
+  "v1_220726_highlight_landing_description": "A new Ocean color palette, better dark-mode contrast, and richer animations - on desktop and mobile alike.",
+  "v1_220726_highlight_knowledge_title": "Quizzes and question banks",
+  "v1_220726_highlight_knowledge_description": "Create quizzes, organize questions into banks, and add practical tasks - all in one place for checking knowledge.",
   "whats_new_intro_title": "We keep improving Tapiz",
   "whats_new_intro_description": "Take a look at what's waiting for you in this release - new design, features, and fixes.",
   "v1_110726w_highlight_design_title": "A fresh new design",

@@ -130,7 +130,11 @@
     "opensAt": "Form opens at",
     "closedMessage": "This form is not currently accepting responses.",
     "thankYou": "Thank you!",
-    "submitSuccess": "Your response has been successfully submitted."
+    "submitSuccess": "Your response has been successfully submitted.",
+    "stepsTitle": "How it works",
+    "step1": "Open the link shared with you.",
+    "step2": "Fill in the questions in the form.",
+    "step3": "Submit your response before the deadline."
   },
   "empty": "No forms",
   "emptyHint": "Create your first form to start collecting responses.",

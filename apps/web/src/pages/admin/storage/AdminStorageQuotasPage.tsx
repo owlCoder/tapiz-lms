@@ -34,9 +34,8 @@ export default function AdminStorageQuotasPage() {
               {t("quotas.actions.add")}
             </Button>
           }
+          aside={<InfoBanner text={t("quotas.info")} />}
         />
-
-        <InfoBanner text={t("quotas.info")} />
 
         <section>
           <SectionHeader num="01" title={t("quotas.listSection")} />

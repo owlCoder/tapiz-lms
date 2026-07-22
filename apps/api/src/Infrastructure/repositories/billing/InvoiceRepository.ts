@@ -72,6 +72,32 @@ function rowToLine(row: LineRow): InvoiceLine {
 
 const intern = StatusByCode[ErrorCode.INTERNAL];
 
+/** Buyer/money fields shared by createDraft/updateDraft/createCreditNoteInTx inserts&updates. */
+function buyerAndMoneyFields(data: CreateInvoiceData | CreditNoteData) {
+  return {
+    licenseId: data.licenseId ?? null,
+    boundType: data.boundType,
+    boundId: data.boundId,
+    plan: data.plan ?? null,
+    durationDays: data.durationDays ?? null,
+    buyerName: data.buyerName ?? null,
+    buyerLegalName: data.buyerLegalName ?? null,
+    buyerAddress: data.buyerAddress ?? null,
+    buyerCity: data.buyerCity ?? null,
+    buyerCountry: data.buyerCountry ?? "Serbia",
+    buyerPib: data.buyerPib ?? null,
+    buyerVatId: data.buyerVatId ?? null,
+    buyerRegistrationNo: data.buyerRegistrationNo ?? null,
+    buyerEmail: data.buyerEmail ?? null,
+    currency: data.currency,
+    vatRateBps: data.vatRateBps,
+    subtotalMinor: data.subtotalMinor,
+    vatMinor: data.vatMinor,
+    totalMinor: data.totalMinor,
+    notes: data.notes ?? null,
+  };
+}
+
 export class InvoiceRepository implements IInvoiceRepository {
   constructor(private readonly db: Db, private readonly logger: ILogger) {}
 
@@ -205,27 +231,8 @@ export class InvoiceRepository implements IInvoiceRepository {
     try {
       const result = await this.db.transaction(async (tx) => {
         const [inv] = await tx.insert(invoices).values({
-          licenseId: data.licenseId ?? null,
+          ...buyerAndMoneyFields(data),
           status: "draft",
-          boundType: data.boundType,
-          boundId: data.boundId,
-          plan: data.plan ?? null,
-          durationDays: data.durationDays ?? null,
-          buyerName: data.buyerName ?? null,
-          buyerLegalName: data.buyerLegalName ?? null,
-          buyerAddress: data.buyerAddress ?? null,
-          buyerCity: data.buyerCity ?? null,
-          buyerCountry: data.buyerCountry ?? "Serbia",
-          buyerPib: data.buyerPib ?? null,
-          buyerVatId: data.buyerVatId ?? null,
-          buyerRegistrationNo: data.buyerRegistrationNo ?? null,
-          buyerEmail: data.buyerEmail ?? null,
-          currency: data.currency,
-          vatRateBps: data.vatRateBps,
-          subtotalMinor: data.subtotalMinor,
-          vatMinor: data.vatMinor,
-          totalMinor: data.totalMinor,
-          notes: data.notes ?? null,
           issuedBy: data.issuedBy ?? null,
         }).returning();
         const lineRows = await this.insertLines(tx, inv.id, data);
@@ -243,26 +250,7 @@ export class InvoiceRepository implements IInvoiceRepository {
       const result = await this.db.transaction(async (tx) => {
         // Update polja nacrta (number/status/sellerSnapshot ostaju netaknuti).
         const [inv] = await tx.update(invoices).set({
-          licenseId: data.licenseId ?? null,
-          boundType: data.boundType,
-          boundId: data.boundId,
-          plan: data.plan ?? null,
-          durationDays: data.durationDays ?? null,
-          buyerName: data.buyerName ?? null,
-          buyerLegalName: data.buyerLegalName ?? null,
-          buyerAddress: data.buyerAddress ?? null,
-          buyerCity: data.buyerCity ?? null,
-          buyerCountry: data.buyerCountry ?? "Serbia",
-          buyerPib: data.buyerPib ?? null,
-          buyerVatId: data.buyerVatId ?? null,
-          buyerRegistrationNo: data.buyerRegistrationNo ?? null,
-          buyerEmail: data.buyerEmail ?? null,
-          currency: data.currency,
-          vatRateBps: data.vatRateBps,
-          subtotalMinor: data.subtotalMinor,
-          vatMinor: data.vatMinor,
-          totalMinor: data.totalMinor,
-          notes: data.notes ?? null,
+          ...buyerAndMoneyFields(data),
           updatedAt: new Date(),
         }).where(eq(invoices.id, id)).returning();
         if (!inv) return null;
@@ -363,32 +351,13 @@ export class InvoiceRepository implements IInvoiceRepository {
         const number = `${year}-${String(seq).padStart(6, "0")}`;
         const issueDate = new Date().toISOString().slice(0, 10);
         const [inv] = await tx.insert(invoices).values({
+          ...buyerAndMoneyFields(data),
           number,
           status: "issued",
-          licenseId: data.licenseId ?? null,
-          boundType: data.boundType,
-          boundId: data.boundId,
-          plan: data.plan ?? null,
-          durationDays: data.durationDays ?? null,
-          buyerName: data.buyerName ?? null,
-          buyerLegalName: data.buyerLegalName ?? null,
-          buyerAddress: data.buyerAddress ?? null,
-          buyerCity: data.buyerCity ?? null,
-          buyerCountry: data.buyerCountry ?? "Serbia",
-          buyerPib: data.buyerPib ?? null,
-          buyerVatId: data.buyerVatId ?? null,
-          buyerRegistrationNo: data.buyerRegistrationNo ?? null,
-          buyerEmail: data.buyerEmail ?? null,
           sellerSnapshot: data.sellerSnapshot,
-          currency: data.currency,
-          vatRateBps: data.vatRateBps,
-          subtotalMinor: data.subtotalMinor,
-          vatMinor: data.vatMinor,
-          totalMinor: data.totalMinor,
           issueDate,
           supplyDate: issueDate,
           dueDate: issueDate,
-          notes: data.notes ?? null,
           issuedBy: data.issuedBy ?? null,
           creditNoteOfId: data.creditNoteOfId,
         }).returning();

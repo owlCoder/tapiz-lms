@@ -1,7 +1,7 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Ban, Button, ConfirmDialog, Copy, Eye, EyeOff, Key, Plus, SidePanel, X } from "@tapizlabs/ui";
+import { Ban, Button, ConfirmDialog, Copy, Eye, EyeOff, Key, Plus, SidePanel, Switch, X } from "@tapizlabs/ui";
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
 import { StatusBadge } from "../../shared/components/ui/feedback/StatusBadge";
@@ -88,9 +88,8 @@ export default function AdminApiKeysPage() {
               {t("apiKeys.actions.create")}
             </Button>
           }
+          aside={<InfoBanner text={t("apiKeys.info")} />}
         />
-
-        <InfoBanner text={t("apiKeys.info")} />
 
         <section>
           <SectionHeader num="00" title={t("apiKeys.usageSection")} />
@@ -187,8 +186,10 @@ Authorization: Bearer &lt;api_key&gt;
         isOpen={panelOpen}
         onClose={() => setPanelOpen(false)}
         title={t("apiKeys.createSection")}
+        subtitle={t("apiKeys.createSectionSubtitle")}
         icon={<Key size={18} />}
         closeLabel={tc("common.cancel")}
+        showCloseButton={false}
         footer={
           <div className="flex gap-2">
             <Button
@@ -242,21 +243,17 @@ Authorization: Bearer &lt;api_key&gt;
               {ALL_SCOPES.map((scope) => {
                 const checked = form.scopes.includes(scope);
                 return (
-                  <label
+                  <div
                     key={scope}
-                    className={`flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2.5 transition-colors ${checked ? "border-primary-300 bg-primary-300/5" : "border-border bg-ink-200 hover:border-primary-300/50"}`}
+                    className={`rounded-lg border px-3 py-2.5 transition-colors ${checked ? "border-primary-300 bg-primary-300/5" : "border-border bg-ink-200"}`}
                   >
-                    <input
-                      type="checkbox"
+                    <Switch
                       checked={checked}
                       onChange={() => toggleScope(scope)}
-                      className="mt-0.5 shrink-0"
+                      label={<span className="font-mono text-[11px] font-semibold">{scope}</span>}
+                      description={t(`apiKeys.form.scopeDescriptions.${scope.replace(":", "_")}`)}
                     />
-                    <div className="min-w-0">
-                      <div className="font-mono text-[11px] font-semibold text-txt-1">{scope}</div>
-                      <div className="text-[11px] text-txt-4">{t(`apiKeys.form.scopeDescriptions.${scope.replace(":", "_")}`)}</div>
-                    </div>
-                  </label>
+                  </div>
                 );
               })}
             </div>
@@ -269,8 +266,10 @@ Authorization: Bearer &lt;api_key&gt;
           isOpen
           onClose={() => setCreated(null)}
           title={t("apiKeys.createdSection")}
+          subtitle={t("apiKeys.createdSectionSubtitle")}
           icon={<Key size={18} />}
           closeLabel={tc("common.close")}
+          showCloseButton={false}
           footer={
             <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => setCreated(null)}>
               {tc("common.close")}

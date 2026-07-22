@@ -1,0 +1,69 @@
+{
+  "page": {
+    "title": "Cartes mémoire",
+    "subtitle": "Créez vos propres jeux de cartes pour réviser les matières auxquelles vous êtes inscrit.",
+    "create": "Nouveau jeu"
+  },
+  "list": {
+    "cardCount": "{{count}} carte",
+    "cardCount_other": "{{count}} cartes",
+    "open": "Ouvrir",
+    "delete": "Supprimer le jeu",
+    "empty": "Vous n'avez encore aucun jeu de cartes.",
+    "deleteSuccess": "Jeu supprimé.",
+    "deleteError": "Échec de la suppression du jeu."
+  },
+  "form": {
+    "createTitle": "Nouveau jeu de cartes",
+    "createSubtitle": "Cartes question/réponse pour la matière choisie.",
+    "nameLabel": "Nom",
+    "namePlaceholder": "ex. Vocabulaire du chapitre 3",
+    "subjectLabel": "Matière",
+    "subjectPlaceholder": "Sélectionner une matière",
+    "cancel": "Annuler",
+    "create": "Créer",
+    "error": "Échec de la création du jeu."
+  },
+  "detail": {
+    "close": "Fermer",
+    "addCard": "Ajouter une carte",
+    "empty": "Aucune carte pour l'instant — ajoutez la première.",
+    "questionLabel": "Question",
+    "answerLabel": "Réponse",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "edit": "Modifier",
+    "deleteCard": "Supprimer la carte",
+    "studyMode": "Réviser",
+    "share": "Partager"
+  },
+  "study": {
+    "progress": "Carte {{current}} sur {{total}}",
+    "question": "Question",
+    "answer": "Réponse",
+    "flip": "Retourner",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "share": {
+    "title": "Partager ce jeu",
+    "info": "Toute personne disposant de ce lien peut consulter et réviser les cartes, mais ne peut pas les modifier.",
+    "generate": "Générer un lien",
+    "copy": "Copier",
+    "copiedShort": "Copié",
+    "copied": "Lien copié dans le presse-papiers.",
+    "revoke": "Révoquer le lien"
+  },
+  "public": {
+    "loading": "Chargement…",
+    "notFoundTitle": "Lien introuvable",
+    "notFoundMsg": "Ce lien vers un jeu de cartes est invalide ou a expiré.",
+    "cardCount": "{{count}} carte",
+    "cardCount_other": "{{count}} cartes",
+    "study": "Réviser ce jeu",
+    "stepsTitle": "Comment ça marche",
+    "step1": "Ouvrez une carte et lisez la question.",
+    "step2": "Retournez la carte pour voir la réponse.",
+    "step3": "Passez à la suivante et répétez le jeu."
+  }
+}

@@ -17,4 +17,9 @@ export interface University {
   createdAt: Date | null;
   byosStorageEnabled?: boolean | null;
   byosStorageProviderId?: string | null;
+  notificationRetentionMonths?: number | null;
+  activityLogRetentionMonths?: number | null;
+  auditLogRetentionMonths?: number | null;
+  officeHoursRetentionMonths?: number | null;
+  quizAttemptPayloadRetentionMonths?: number | null;
 }

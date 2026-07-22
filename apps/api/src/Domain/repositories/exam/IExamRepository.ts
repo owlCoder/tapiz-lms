@@ -3,6 +3,7 @@ import type {
   CreateExamTermDto,
   EligibilityConditionDto,
   ExamRegistrationDto,
+  ExamSeatAssignmentDto,
   ExamTermDto,
   SetEligibilityConditionsDto,
   StudentExamTermDto,
@@ -40,4 +41,11 @@ export interface IExamRepository {
     termId: number,
     conditions: SetEligibilityConditionsDto["conditions"],
   ): Promise<Result<EligibilityConditionDto[]>>;
+  /**
+   * Wholesale regenerate: deletes the term's existing seat assignments and inserts a fresh
+   * set for its currently-registered students (ordered by lastName/firstName, seatNumber 1..N)
+   * in one transaction — idempotent, safe to call again after new registrations.
+   */
+  generateSeating(termId: number): Promise<Result<ExamSeatAssignmentDto[]>>;
+  getSeating(termId: number): Promise<Result<ExamSeatAssignmentDto[]>>;
 }

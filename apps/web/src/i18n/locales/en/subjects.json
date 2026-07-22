@@ -602,7 +602,12 @@
       "slotLabel": "Slot",
       "slotUnassigned": "No slot assigned",
       "selectedCount": "{{count}} selected",
-      "bulkAssign": "Assign slot"
+      "bulkAssign": "Assign slot",
+      "generateSeating": "Generate seating chart",
+      "generatingSeating": "Generating…",
+      "seatingSuccess": "Seating chart generated.",
+      "seatingError": "Failed to generate the seating chart.",
+      "seatLabel": "Seat"
     },
     "form": {
       "title": "New exam term",

@@ -26,6 +26,7 @@ export type Namespace =
   | 'storageAdmin'
   | 'integration'
   | 'transcript'
+  | 'flashcards'
 
 type NsLoaders = Record<Namespace, () => Promise<unknown>>
 
@@ -54,6 +55,7 @@ const loaders: Record<Lang, NsLoaders> = {
     storageAdmin:  () => import('./locales/sr/storageAdmin.json'),
     integration:   () => import('./locales/sr/integration.json'),
     transcript:    () => import('./locales/sr/transcript.json'),
+    flashcards:    () => import('./locales/sr/flashcards.json'),
   },
   'sr-Cyrl': {
     common:        () => import('./locales/sr-Cyrl/common.json'),
@@ -79,6 +81,7 @@ const loaders: Record<Lang, NsLoaders> = {
     storageAdmin:  () => import('./locales/sr-Cyrl/storageAdmin.json'),
     integration:   () => import('./locales/sr-Cyrl/integration.json'),
     transcript:    () => import('./locales/sr-Cyrl/transcript.json'),
+    flashcards:    () => import('./locales/sr-Cyrl/flashcards.json'),
   },
   en: {
     common:        () => import('./locales/en/common.json'),
@@ -104,6 +107,7 @@ const loaders: Record<Lang, NsLoaders> = {
     storageAdmin:  () => import('./locales/en/storageAdmin.json'),
     integration:   () => import('./locales/en/integration.json'),
     transcript:    () => import('./locales/en/transcript.json'),
+    flashcards:    () => import('./locales/en/flashcards.json'),
   },
   hu: {
   common:        () => import('./locales/hu/common.json'),
@@ -129,6 +133,7 @@ const loaders: Record<Lang, NsLoaders> = {
   storageAdmin:  () => import('./locales/hu/storageAdmin.json'),
   integration:   () => import('./locales/hu/integration.json'),
   transcript:    () => import('./locales/hu/transcript.json'),
+  flashcards:    () => import('./locales/hu/flashcards.json'),
 },
 fr: {
   common:        () => import('./locales/fr/common.json'),
@@ -154,6 +159,7 @@ fr: {
   storageAdmin:  () => import('./locales/fr/storageAdmin.json'),
   integration:   () => import('./locales/fr/integration.json'),
   transcript:    () => import('./locales/fr/transcript.json'),
+  flashcards:    () => import('./locales/fr/flashcards.json'),
 },
 }
 

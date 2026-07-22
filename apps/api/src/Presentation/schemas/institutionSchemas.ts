@@ -19,6 +19,8 @@ export const createUniversityBodySchema = z.object({
   plan: planSchema.optional(),
 });
 
+const retentionMonths = z.int().min(1).max(120).nullable().optional();
+
 export const updateUniversityBodySchema = z.object({
   name: nonEmpty.max(200).optional(),
   shortName: nonEmpty.max(50).optional(),
@@ -28,6 +30,11 @@ export const updateUniversityBodySchema = z.object({
   website: z.string().url().nullable().optional(),
   plan: planSchema.optional(),
   isActive: z.boolean().nullable().optional(),
+  notificationRetentionMonths: retentionMonths,
+  activityLogRetentionMonths: retentionMonths,
+  auditLogRetentionMonths: retentionMonths,
+  officeHoursRetentionMonths: retentionMonths,
+  quizAttemptPayloadRetentionMonths: retentionMonths,
 }).refine((v) => Object.keys(v).length > 0, { message: "Body ne sme biti prazan" });
 
 export const setUniversityLicenseBodySchema = z.object({

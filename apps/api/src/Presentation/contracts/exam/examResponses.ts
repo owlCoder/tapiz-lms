@@ -54,3 +54,13 @@ export const eligibilityConditionResponseSchema = z.object({
 });
 
 export const eligibilityConditionListSchema = z.array(eligibilityConditionResponseSchema);
+
+export const examSeatAssignmentSchema = z.object({
+  studentId: z.int(),
+  firstName: z.string(),
+  lastName: z.string(),
+  indexNumber: z.int(),
+  seatNumber: z.int(),
+});
+
+export const examSeatingChartSchema = z.array(examSeatAssignmentSchema);

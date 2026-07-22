@@ -59,12 +59,13 @@
       html:not(.dark)[data-skin="crimson"] { background: #f9f6f6; }
       html:not(.dark)[data-skin="aurora"] { background: #f4f8f8; }
 
-      /* "/" marketing landing: locked Tapiz Ocean palette, ignores skin (see
-         script below) — must mirror --lp-bg/--lp-ink from features/landing/
-         styles/effects.css or the pre-React frame flashes the generic Ink
-         brand background before the landing's own CSS repaints it. */
-      html[data-landing] { background: #ffffff; }
-      html.dark[data-landing] { background: #0a0d15; }
+      /* "/" marketing landing: locked Ocean palette regardless of the user's
+         chosen app skin, but DOES support the light/dark toggle — must
+         mirror --lp-canvas (light) / html.dark --lp-canvas (dark) from
+         features/landing/styles/effects.css or the pre-React frame flashes
+         the wrong background before the landing's own CSS repaints it. */
+      html[data-landing] { background: #f5f7fa; }
+      html.dark[data-landing] { background: #0d111c; }
 
       body,
       #root {
@@ -141,6 +142,22 @@
     <!-- Icons -->
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon.svg" />
+
+    <!-- Fraunces (display serif, landing page only): the app's other font,
+         "Inter Variable", is self-hosted via @font-face in the
+         @tapizlabs/ui design-system package (see tapiz-design-system/src/fonts.css)
+         because it is used on every authenticated screen. Fraunces is used
+         ONLY on the public marketing landing (features/landing) for H1/H2 —
+         shipping and maintaining self-hosted woff2 files for a single-route
+         display font isn't worth it, so it's loaded from Google Fonts
+         instead, scoped to the variation axes actually used
+         (opsz 72, SOFT 0-100, wght 300-600). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div id="root"></div>

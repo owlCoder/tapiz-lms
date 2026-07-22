@@ -35,6 +35,11 @@ import kotlinx.serialization.Contextual
  * @param shortName 
  * @param city 
  * @param isActive 
+ * @param notificationRetentionMonths 
+ * @param activityLogRetentionMonths 
+ * @param auditLogRetentionMonths 
+ * @param officeHoursRetentionMonths 
+ * @param quizAttemptPayloadRetentionMonths 
  */
 @Serializable
 
@@ -50,7 +55,22 @@ data class AdminUserUpdateUniversityRequest (
     val city: kotlin.String? = null,
 
     @SerialName(value = "isActive")
-    val isActive: kotlin.Boolean? = null
+    val isActive: kotlin.Boolean? = null,
+
+    @SerialName(value = "notificationRetentionMonths")
+    val notificationRetentionMonths: kotlin.Int? = null,
+
+    @SerialName(value = "activityLogRetentionMonths")
+    val activityLogRetentionMonths: kotlin.Int? = null,
+
+    @SerialName(value = "auditLogRetentionMonths")
+    val auditLogRetentionMonths: kotlin.Int? = null,
+
+    @SerialName(value = "officeHoursRetentionMonths")
+    val officeHoursRetentionMonths: kotlin.Int? = null,
+
+    @SerialName(value = "quizAttemptPayloadRetentionMonths")
+    val quizAttemptPayloadRetentionMonths: kotlin.Int? = null
 
 ) {
 

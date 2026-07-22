@@ -1,5 +1,42 @@
 [
   {
+    "version": "1.220726-w",
+    "date": "2026-07-22",
+    "tag": "release",
+    "expiryDays": 14,
+    "changes": [
+      {
+        "key": "v1_220726_flashcards",
+        "type": "new"
+      },
+      {
+        "key": "v1_220726_landing_redesign",
+        "type": "improved"
+      },
+      {
+        "key": "v1_220726_legal_changelog_redesign",
+        "type": "improved"
+      }
+    ],
+    "highlights": [
+      {
+        "image": "flashcards",
+        "titleKey": "v1_220726_highlight_flashcards_title",
+        "descriptionKey": "v1_220726_highlight_flashcards_description"
+      },
+      {
+        "image": "landingRedesign",
+        "titleKey": "v1_220726_highlight_landing_title",
+        "descriptionKey": "v1_220726_highlight_landing_description"
+      },
+      {
+        "image": "knowledgeQuiz",
+        "titleKey": "v1_220726_highlight_knowledge_title",
+        "descriptionKey": "v1_220726_highlight_knowledge_description"
+      }
+    ]
+  },
+  {
     "version": "1.160726-w",
     "date": "2026-07-16",
     "tag": "release",

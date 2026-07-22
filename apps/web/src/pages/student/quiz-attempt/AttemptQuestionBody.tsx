@@ -31,7 +31,7 @@ export function AttemptQuestionBody({
               label: question.points === 1 ? t("attempt.pointSingular") : t("attempt.pointPlural"),
             })}
           </p>
-          <p className="font-[var(--font-display)] text-base leading-[1.6] text-txt-1">
+          <p className="font-display text-base leading-relaxed text-txt-1">
             {question.text}
           </p>
           <p className="mt-1 text-xs text-txt-4">
@@ -53,10 +53,10 @@ export function AttemptQuestionBody({
                 key={option.id}
                 type="button"
                 onClick={() => onToggleOption(question.id, option.id, question.type)}
-                className={`flex w-full items-center gap-3 border px-4 py-3 text-left transition-colors duration-150 ${
+                className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors duration-150 ${
                   selected
-                    ? "border-primary-300 bg-primary-300/8"
-                    : "border-border-hi bg-ink-300"
+                    ? "border-primary-300/60 bg-primary-300/8"
+                    : "border-border/60 bg-ink-300"
                 }`}
               >
                 <span
@@ -65,7 +65,7 @@ export function AttemptQuestionBody({
                   } ${
                     selected
                       ? "border-primary-300 bg-primary-300"
-                      : "border-border-hi bg-transparent"
+                      : "border-border/60 bg-transparent"
                   }`}
                 >
                   {selected && <Icon.Check size={10} className="text-black" />}

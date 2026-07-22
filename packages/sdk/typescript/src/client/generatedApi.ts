@@ -23,6 +23,7 @@ import { StorageSettingsApi } from "../generated/api/storage-settings-api";
 import { SystemApi } from "../generated/api/system-api";
 import { TodosApi } from "../generated/api/todos-api";
 import { ExamsApi } from "../generated/api/exams-api";
+import { FlashcardsApi } from "../generated/api/flashcards-api";
 import { FacultyManagerApi } from "../generated/api/faculty-manager-api";
 import { TeamsApi } from "../generated/api/teams-api";
 import { SyllabusApi } from "../generated/api/syllabus-api";
@@ -63,6 +64,7 @@ export const systemApi = /* @__PURE__ */ new SystemApi(undefined, "", apiClient)
 export const mailboxApi = /* @__PURE__ */ new MailboxApi(undefined, "", apiClient);
 export const storageSettingsApi = /* @__PURE__ */ new StorageSettingsApi(undefined, "", apiClient);
 export const examsApi = /* @__PURE__ */ new ExamsApi(undefined, "", apiClient);
+export const flashcardsApi = /* @__PURE__ */ new FlashcardsApi(undefined, "", apiClient);
 export const teamsApi = /* @__PURE__ */ new TeamsApi(undefined, "", apiClient);
 export const syllabusApi = /* @__PURE__ */ new SyllabusApi(undefined, "", apiClient);
 export const apiKeyApi = /* @__PURE__ */ new ApiKeyApi(undefined, "", apiClient);

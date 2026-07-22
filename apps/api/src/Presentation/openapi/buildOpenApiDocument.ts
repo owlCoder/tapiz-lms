@@ -21,6 +21,8 @@ import { healthContractManifest, maintenanceContractManifest } from "../contract
 import { billingContractManifest } from "../contracts/billing/billingContracts";
 import { postContractManifest } from "../contracts/post/postContracts";
 import { materialContractManifest, publicMaterialContractManifest } from "../contracts/material/materialContracts";
+import { flashcardContractManifest } from "../contracts/flashcard/flashcardContracts";
+import { publicFlashcardContractManifest } from "../contracts/flashcard/publicFlashcardContracts";
 import { formContractManifest } from "../contracts/form/formContracts";
 import { subjectContractManifest } from "../contracts/subject/subjectContracts";
 import { attendanceContractManifest } from "../contracts/attendance/attendanceContracts";
@@ -88,6 +90,8 @@ const MANIFESTS: readonly ContractManifest[] = [
   postContractManifest,
   materialContractManifest,
   publicMaterialContractManifest,
+  flashcardContractManifest,
+  publicFlashcardContractManifest,
   formContractManifest,
   subjectContractManifest,
   attendanceContractManifest,

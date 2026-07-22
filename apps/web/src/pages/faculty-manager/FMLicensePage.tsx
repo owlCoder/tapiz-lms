@@ -13,8 +13,8 @@ export default function FMLicensePage() {
           icon={<LicenseIcon size={18} />}
           title={t("fm.license.title")}
           subtitle={t("fm.license.subtitle")}
+          aside={<InfoBanner text={t("fm.license.info")} />}
         />
-        <InfoBanner text={t("fm.license.info")} />
         <LicenseKeyPanel />
       </div>
   );

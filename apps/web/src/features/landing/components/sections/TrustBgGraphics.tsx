@@ -7,7 +7,7 @@ function QuoteMarkGlyph() {
     <svg viewBox="0 0 48 48" fill="none">
       <path
         d="M6 28c0-9 6-15 14-17l2 5c-6 2-9 6-9 11h9v13H6V28Zm22 0c0-9 6-15 14-17l2 5c-6 2-9 6-9 11h9v13H28V28Z"
-        fill="#C4501C"
+        fill="var(--lp-rust)"
       />
     </svg>
   );
@@ -18,12 +18,12 @@ function StarGlyph() {
     <svg viewBox="0 0 48 48" fill="none">
       <path
         d="M24 5l5.4 12.2L42 19l-9 9.4L35 42l-11-6.6L13 42l2-13.6L6 19l12.6-1.8L24 5Z"
-        stroke="#1B1712"
+        stroke="var(--lp-text)"
         strokeWidth={3}
         strokeLinejoin="round"
-        fill="#FFFFFF"
+        fill="var(--lp-surface)"
       />
-      <circle cx="24" cy="24" r="4" fill="#C4501C" />
+      <circle cx="24" cy="24" r="4" fill="var(--lp-rust)" />
     </svg>
   );
 }

@@ -26,6 +26,8 @@ const sampleQrSession = {
   sessionId: 1,
   sessionNumber: 1,
   sessionType: "Računarske vežbe" as const,
+  assistantId: 7,
+  assistantName: "Ana Anić",
   qrDataUrl: "data:image/png;base64,abc",
   expiresAt: new Date("2026-01-01T10:00:00.000Z").toISOString(),
   expiresInSeconds: 120,
@@ -55,6 +57,7 @@ const sampleSession = {
   sessionType: "Računarske vežbe" as const,
   createdAt: new Date("2025-12-01T00:00:00.000Z"),
   subject: sampleSubject,
+  assistant: { id: 7, firstName: "Ana", lastName: "Anić" },
 };
 
 // ── sessionRotate (POST /sessions/rotate/:id) ─────────────────────────────────

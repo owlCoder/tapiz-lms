@@ -6,6 +6,9 @@ import { BugfixesIllustration } from "./BugfixesIllustration";
 import { MailIllustration } from "./MailIllustration";
 import { ExamsIllustration } from "./ExamsIllustration";
 import { TeamsIllustration } from "./TeamsIllustration";
+import { FlashcardsIllustration } from "./FlashcardsIllustration";
+import { LandingRedesignIllustration } from "./LandingRedesignIllustration";
+import { KnowledgeQuizIllustration } from "./KnowledgeQuizIllustration";
 
 export const illustrationMap: Record<string, ComponentType> = {
   intro: IntroIllustration,
@@ -15,4 +18,7 @@ export const illustrationMap: Record<string, ComponentType> = {
   mail: MailIllustration,
   exams: ExamsIllustration,
   teams: TeamsIllustration,
+  flashcards: FlashcardsIllustration,
+  landingRedesign: LandingRedesignIllustration,
+  knowledgeQuiz: KnowledgeQuizIllustration,
 };

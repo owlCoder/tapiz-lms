@@ -8,20 +8,13 @@ import { ISessionBaseRepository } from "../../../Domain/repositories/session/ISe
 import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 import { SessionType } from "../../../Domain/types";
+import { rowToSubject, rowToAssistant } from "../shared/domainRowMappers";
 
 function rowToSession(row: typeof sessions.$inferSelect, subject?: Subject, assistant?: Assistant): Session {
   const s = Object.assign(new Session(), row);
   if (subject) s.subject = subject;
   if (assistant) s.assistant = assistant;
   return s;
-}
-
-function rowToSubject(row: typeof subjects.$inferSelect): Subject {
-  return Object.assign(new Subject(), row);
-}
-
-function rowToAssistant(row: typeof assistants.$inferSelect): Assistant {
-  return Object.assign(new Assistant(), row);
 }
 
 export class SessionBaseRepository implements ISessionBaseRepository {

@@ -131,9 +131,8 @@ export default function FMAssistantsPage() {
               {t("fm.assistants.toggleOpen")}
             </Button>
           }
+          aside={<InfoBanner text={t("fm.assistants.info")} />}
         />
-
-        <InfoBanner text={t("fm.assistants.info")} />
 
         <AdminSearchInput
           value={search}
@@ -173,8 +172,10 @@ export default function FMAssistantsPage() {
         isOpen={panel !== null}
         onClose={closePanel}
         title={panelTitle}
+        subtitle={t("fm.assistantForm.subtitle")}
         icon={<Users size={18} className="text-primary-300" />}
         closeLabel={t("fm.assistantForm.cancel")}
+        showCloseButton={false}
         footer={
           <div className="flex gap-2">
             <Button variant="primary" fullWidth icon={<Check size={14} />} onClick={savePanel} loading={savePending}>

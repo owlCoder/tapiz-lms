@@ -60,9 +60,8 @@ export default function AdminStudentsPage() {
           icon={<UserCheck size={18} />}
           title={t("students.title")}
           subtitle={t("students.subtitle", { count: data?.total ?? "-" })}
+          aside={<InfoBanner text={t("students.info")} />}
         />
-
-        <InfoBanner text={t("students.info")} />
 
         <FilterBar
           universities={universities} faculties={filterFaculties}
@@ -116,6 +115,7 @@ export default function AdminStudentsPage() {
         subtitle={t("shared.actions.faculty")}
         icon={<Book size={18} />}
         closeLabel={tc("common.cancel")}
+        showCloseButton={false}
         footer={
           <div className="flex gap-2">
             <Button variant="warning" fullWidth icon={<Check size={14} />} onClick={() => facultyMutation.mutate()} loading={facultyMutation.isPending}>

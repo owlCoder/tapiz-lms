@@ -7,8 +7,9 @@ import { DetailModal } from "../../features/forms";
 import { ResponsesTable } from "../../features/forms";
 import { ResponsesStats } from "../../features/forms";
 import { PublicFormLoading, PublicFormUnavailable } from "../../features/forms";
-import { Table, BarChart } from "@tapizlabs/ui";
+import { Table, BarChart, Surface, EmptyState } from "@tapizlabs/ui";
 import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
+import { PublicPageShell } from "../../shared/components/ui/PublicPageShell";
 import {
   segmentedTabButtonClass,
   segmentedTabContainerClass,
@@ -37,7 +38,8 @@ export default function PublicFormResultsPage() {
   const questions = data?.questions ?? [];
 
   return (
-    <div className="min-h-screen px-4 py-10" style={{ background: "var(--color-ink-100, #f9fafb)" }}>
+    <PublicPageShell>
+      <div className="px-4 py-10">
       {detailIdx !== null && (
         <DetailModal
           response={responses[detailIdx]}
@@ -51,21 +53,14 @@ export default function PublicFormResultsPage() {
 
       <div className="mx-auto max-w-4xl space-y-6">
 
-        <div
-          className="p-6"
-          style={{
-            background: "var(--color-ink-200)",
-            border: "1px solid var(--color-border-hi)",
-            borderTop: "3px solid var(--color-primary-300)",
-          }}
-        >
-          <h1 className="text-xl font-bold mb-1" style={{ color: "var(--color-txt-1)" }}>
+        <Surface radius="xl" padding="lg" className="border-t-2 border-t-primary-300 bg-ink-200/80 border-border-hi">
+          <h1 className="text-xl font-bold mb-1 text-txt-1">
             {t("publicResults.title")}
           </h1>
-          <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>
+          <p className="text-sm text-txt-3">
             {t("publicResults.subtitle")}
           </p>
-        </div>
+        </Surface>
 
         <div className={segmentedTabContainerClass}>
           {(["tabela", "statistika"] as const).map((tab) => (
@@ -99,9 +94,7 @@ export default function PublicFormResultsPage() {
                 <ResponsesTable responses={responses} questions={questions} onViewDetails={setDetailIdx} />
                 <ResponsesStats responses={responses} questionsCount={questions.length} />
               </>
-            : <p className="text-sm text-center py-10" style={{ color: "var(--color-txt-3)" }}>
-                {t("publicResults.noResponses")}
-              </p>
+            : <EmptyState icon={<Table size={22} />} message={t("publicResults.noResponses")} />
         )}
 
         {activeTab === "statistika" && (
@@ -109,18 +102,16 @@ export default function PublicFormResultsPage() {
         )}
 
         <div className="flex items-center justify-center gap-2 py-6">
-          <span className="text-xs" style={{ color: "var(--color-txt-3)" }}>{t("publicResults.generatedBy")}</span>
-          <div
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded"
-            style={{ background: "var(--color-primary-900, #0a4f60)" }}
-          >
-            <EcosystemLogoMark variant="lms" size={14} />
-            <span className="text-xs font-bold tracking-tight text-white">Tapiz LMS</span>
+          <span className="text-xs text-txt-3">{t("publicResults.generatedBy")}</span>
+          <div className="flex items-center gap-1.5 rounded-lg border border-primary-300/20 bg-primary-300/8 px-2.5 py-1">
+            <EcosystemLogoMark variant="lms" size={14} tone="mono" />
+            <span className="text-xs font-bold tracking-tight text-txt-1">Tapiz LMS</span>
           </div>
         </div>
 
       </div>
-    </div>
+      </div>
+    </PublicPageShell>
   );
 }
 

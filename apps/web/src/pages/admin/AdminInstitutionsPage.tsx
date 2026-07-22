@@ -354,9 +354,8 @@ export default function AdminInstitutionsPage() {
               {t("universities.toggleOpen")}
             </Button>
           }
+          aside={<InfoBanner text={t("institutions.info")} />}
         />
-
-        <InfoBanner text={t("institutions.info")} />
 
         <section>
           <SectionHeader num="01" title={t("institutions.section")} />
@@ -383,6 +382,7 @@ export default function AdminInstitutionsPage() {
         subtitle={t("institutions.section")}
         icon={<Layers size={18} />}
         closeLabel={tc("common.cancel")}
+        showCloseButton={isFacultyLogo}
         footer={
           isFacultyLogo ? undefined : (
             <div className="flex gap-2">

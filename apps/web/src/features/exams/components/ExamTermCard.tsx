@@ -9,7 +9,7 @@ import { LIST_ROW_CLASSNAME } from "../../../shared/components/ui/listRowStyles"
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { formatDateTime, isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date";
-import { useAssignExamSlot, useExamRegistrations } from "../hooks/useExams";
+import { useAssignExamSlot, useExamRegistrations, useGenerateSeatingChart, useSeatingChart } from "../hooks/useExams";
 
 const PAGE_SIZE = 5;
 
@@ -31,6 +31,9 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
   const [bulkSlot, setBulkSlot] = useState("");
   const { data: registrations = [], isLoading } = useExamRegistrations(showPanel ? term.id : null);
   const { mutate: assignSlot, isPending: assigningSlot } = useAssignExamSlot(term.id);
+  const { data: seating = [] } = useSeatingChart(showPanel ? term.id : null);
+  const { mutate: generateSeating, isPending: generatingSeating } = useGenerateSeatingChart(term.id);
+  const seatByStudentId = new Map(seating.map((s) => [s.studentId, s.seatNumber]));
   // The terms list carries a registeredCount snapshot from whenever it was last fetched, which
   // goes stale the moment a student (a different session) registers/unregisters. The panel's own
   // query is always fresh once loaded, so prefer it for the card badge whenever it's available.
@@ -81,6 +84,7 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
             smer: r.smer,
             registeredAt: r.registeredAt,
             assignedSlotAt: r.assignedSlotAt,
+            seatNumber: seatByStudentId.get(r.studentId) ?? null,
           })),
         },
         `prijavljeni_studenti_${term.name}.xlsx`,
@@ -91,6 +95,13 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
     } finally {
       setIsExporting(false);
     }
+  };
+
+  const handleGenerateSeating = () => {
+    generateSeating(undefined, {
+      onSuccess: () => showToast(t("exams.card.seatingSuccess"), true),
+      onError: (e) => showToast(resolveApiError(e, t("exams.card.seatingError")), false),
+    });
   };
 
   return (
@@ -147,7 +158,18 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
         width="md"
         closeLabel={t("exams.card.close")}
         footer={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              variant="secondary"
+              fullWidth
+              icon={<Icon.Grid size={14} />}
+              loading={generatingSeating}
+              disabled={registrations.length === 0}
+              onClick={handleGenerateSeating}
+            >
+              {generatingSeating ? t("exams.card.generatingSeating") : t("exams.card.generateSeating")}
+            </Button>
             <Button
               type="button"
               variant="secondary"
@@ -229,6 +251,9 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
                             <p className="text-sm font-semibold text-txt-1">{r.lastName} {r.firstName}</p>
                             <p className="mt-0.5 text-xs text-txt-4">
                               {r.smer} {r.indexNumber}/{r.enrollmentYear} · {formatDateTime(r.registeredAt)}
+                              {seatByStudentId.has(r.studentId) && (
+                                <> · {t("exams.card.seatLabel")} {seatByStudentId.get(r.studentId)}</>
+                              )}
                             </p>
                             <label className="mt-2 flex items-center gap-2 text-xs text-txt-3">
                               <Icon.Clock size={12} className="shrink-0 text-primary-300" />

@@ -22,15 +22,15 @@ export class WeeklyDigestService {
 
   async sendDigests(): Promise<Result<number>> {
     try {
-      const assistantsResult = await this.assistantRepo.findAll();
+      // Filtered at the query level (isActive + weeklyDigestEmailEnabled) instead of
+      // findAll() + one getEmailPreferences() round-trip per assistant — the expensive
+      // buildReport() below now only runs for actual recipients, not every assistant.
+      const assistantsResult = await this.assistantRepo.findWeeklyDigestRecipients();
       if (!assistantsResult.ok) return assistantsResult;
 
       let sent = 0;
       for (const assistant of assistantsResult.value) {
         try {
-          const prefs = await this.assistantRepo.getEmailPreferences(assistant.id);
-          if (!prefs.ok || !prefs.value?.weeklyDigestEmailEnabled) continue;
-
           const reportResult = await this.reportService.buildReport(assistant.id, DIGEST_PERIOD_DAYS);
           if (!reportResult.ok || reportResult.value.length === 0) continue;
 

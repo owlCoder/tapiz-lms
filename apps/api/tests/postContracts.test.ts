@@ -61,6 +61,7 @@ const samplePostSummary = {
   lockAfter: null,
   notifyOnPublish: false,
   publishToAllGroups: false,
+  poll: null,
   createdAt: "2026-01-01T00:00:00.000Z",
   updatedAt: "2026-01-01T00:00:00.000Z",
 };
@@ -80,6 +81,7 @@ const samplePostDetail = {
   lockAfter: null,
   notifyOnPublish: false,
   publishToAllGroups: false,
+  poll: null,
   createdAt: "2026-01-01T00:00:00.000Z",
   updatedAt: "2026-01-01T00:00:00.000Z",
 };
@@ -96,6 +98,7 @@ const samplePostModel = {
   lockAfter: null,
   notifyOnPublish: false,
   publishToAllGroups: false,
+  poll: null,
   createdAt: "2026-01-01T00:00:00.000Z",
   updatedAt: "2026-01-01T00:00:00.000Z",
 };
@@ -280,6 +283,8 @@ test("postCreate: a schema-valid body from an assistant with the feature is crea
     expiresAt: null,
     notifyOnPublish: false,
     publishToAllGroups: false,
+    pollClosesAt: null,
+    pollOptions: undefined,
   });
 });
 

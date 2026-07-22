@@ -6,7 +6,7 @@ import { useAuth } from "../../features/auth";
 import { DashboardHero, SectionHeader } from "../../features/dashboard";
 import { ArrowRight, Book, Grid, Skeleton, UserCheck, Users } from "@tapizlabs/ui";
 import { facultyManagerService, FacultyKpiDashboard, FacultyHealthScoreCard, AssistantWorkloadTable } from "../../features/facultyManager";
-import { AppInfoCard } from "../../features/dashboard";
+import { AppInfoCard, TileDoodle } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
 import { FMDashboardKpiCard } from "./FMDashboardKpiCard";
@@ -113,8 +113,9 @@ export default function FMDashboardPage() {
                 <Link
                   key={to}
                   to={to}
-                  className="group relative flex items-center gap-3.5 rounded-xl border border-border/70 bg-ink-200 px-5 py-4.5 shadow-sm transition-colors hover:border-primary-300/25 hover:bg-ink-300 no-underline"
+                  className="group relative isolate flex items-center gap-3.5 overflow-hidden rounded-xl border border-border/70 bg-ink-200 px-5 py-4.5 shadow-sm transition-colors hover:border-primary-300/25 hover:bg-ink-300 no-underline"
                 >
+                  <TileDoodle icon={icon} />
                   <span className={`absolute left-0 top-0 bottom-0 w-0.75 ${accent} opacity-0 group-hover:opacity-100 transition-opacity`} />
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-ink-300 text-primary-300">
                     {icon}

@@ -6,16 +6,22 @@ import type { IRetentionService, RetentionRunReport } from "../../../Domain/serv
  * Data-retention policy (documented in apps/api/RETENTION.md — keep both in sync):
  * - attendances: rolled up into attendance_summaries per (student, subject), then raw
  *   rows purged for academic years OLDER than current + previous (≈15-month grace).
- * - notifications: purged after 12 months (reads cascade).
- * - activity_logs: purged after 12 months.
- * - audit_logs: purged after 12 months (aligned with the other operational logs).
+ * - notifications: purged after 12 months by default (reads cascade).
+ * - activity_logs: purged after 12 months by default.
+ * - audit_logs: purged after 12 months by default (aligned with the other operational logs).
  * - content_drafts: purged past their own expires_at (7-day TTL set on write).
- * - office_hours_slots: purged 12 months after the slot's start time (bookings cascade).
+ * - office_hours_slots: purged 12 months after the slot's start time by default (bookings cascade).
  * - quiz_attempts: in-progress JSON (draftAnswers/questionOrder/optionOrders) is cleared
- *   12 months after submission — score/maxScore and attempt_answers.selectedOptions
+ *   12 months after submission by default — score/maxScore and attempt_answers.selectedOptions
  *   (still shown in results review) are never touched.
  * - Grades/scoresheets, knowledge results (scores + selected answers), forms, documents,
  *   materials: NEVER purged.
+ *
+ * The 5 month-counts above are global defaults. A university can override any of them
+ * (`universities.notification_retention_months` etc., see institution.schema.ts) — the
+ * repository resolves the per-row cutoff via SQL COALESCE(override, default), so a row
+ * with no resolvable owning university (or a university with no override) always falls
+ * back to these constants.
  */
 const NOTIFICATION_RETENTION_MONTHS = 12;
 const ACTIVITY_LOG_RETENTION_MONTHS = 12;
@@ -39,12 +45,6 @@ function previousAcademicYearLabel(current: string): string {
   return `${start}/${start + 1}`;
 }
 
-function monthsAgo(now: Date, months: number): Date {
-  const d = new Date(now);
-  d.setMonth(d.getMonth() - months);
-  return d;
-}
-
 export class RetentionService implements IRetentionService {
   constructor(
     private readonly repo: IRetentionRepository,
@@ -56,12 +56,12 @@ export class RetentionService implements IRetentionService {
     const now = new Date();
     const currentYear = academicYearLabel(now);
     const previousYear = previousAcademicYearLabel(currentYear);
-    const cutoffs = {
-      notifications: monthsAgo(now, NOTIFICATION_RETENTION_MONTHS),
-      activityLogs: monthsAgo(now, ACTIVITY_LOG_RETENTION_MONTHS),
-      auditLogs: monthsAgo(now, AUDIT_LOG_RETENTION_MONTHS),
-      officeHours: monthsAgo(now, OFFICE_HOURS_RETENTION_MONTHS),
-      quizAttemptPayloads: monthsAgo(now, QUIZ_ATTEMPT_PAYLOAD_RETENTION_MONTHS),
+    const defaults = {
+      notifications: NOTIFICATION_RETENTION_MONTHS,
+      activityLogs: ACTIVITY_LOG_RETENTION_MONTHS,
+      auditLogs: AUDIT_LOG_RETENTION_MONTHS,
+      officeHours: OFFICE_HOURS_RETENTION_MONTHS,
+      quizAttemptPayloads: QUIZ_ATTEMPT_PAYLOAD_RETENTION_MONTHS,
     };
 
     // Everything strictly older than the previous academic year is purgeable;
@@ -84,7 +84,7 @@ export class RetentionService implements IRetentionService {
     };
 
     if (dryRun) {
-      const counts = await this.repo.countPurgeCandidates(purgeableYears, cutoffs);
+      const counts = await this.repo.countPurgeCandidates(purgeableYears, defaults);
       report.attendancesDeleted = counts.attendances;
       report.notificationsDeleted = counts.notifications;
       report.activityLogsDeleted = counts.activityLogs;
@@ -111,12 +111,12 @@ export class RetentionService implements IRetentionService {
 
     const drained =
       (await drain(() => this.repo.deleteAttendancesBatch(purgeableYears, BATCH_SIZE), (n) => { report.attendancesDeleted += n; }))
-      && (await drain(() => this.repo.deleteNotificationsBatch(cutoffs.notifications, BATCH_SIZE), (n) => { report.notificationsDeleted += n; }))
-      && (await drain(() => this.repo.deleteActivityLogsBatch(cutoffs.activityLogs, BATCH_SIZE), (n) => { report.activityLogsDeleted += n; }))
-      && (await drain(() => this.repo.deleteAuditLogsBatch(cutoffs.auditLogs, BATCH_SIZE), (n) => { report.auditLogsDeleted += n; }))
+      && (await drain(() => this.repo.deleteNotificationsBatch(defaults.notifications, BATCH_SIZE), (n) => { report.notificationsDeleted += n; }))
+      && (await drain(() => this.repo.deleteActivityLogsBatch(defaults.activityLogs, BATCH_SIZE), (n) => { report.activityLogsDeleted += n; }))
+      && (await drain(() => this.repo.deleteAuditLogsBatch(defaults.auditLogs, BATCH_SIZE), (n) => { report.auditLogsDeleted += n; }))
       && (await drain(() => this.repo.deleteExpiredDraftsBatch(BATCH_SIZE), (n) => { report.draftsDeleted += n; }))
-      && (await drain(() => this.repo.deleteExpiredOfficeHoursSlotsBatch(cutoffs.officeHours, BATCH_SIZE), (n) => { report.officeHoursSlotsDeleted += n; }))
-      && (await drain(() => this.repo.stripQuizAttemptPayloadsBatch(cutoffs.quizAttemptPayloads, BATCH_SIZE), (n) => { report.quizAttemptPayloadsStripped += n; }));
+      && (await drain(() => this.repo.deleteExpiredOfficeHoursSlotsBatch(defaults.officeHours, BATCH_SIZE), (n) => { report.officeHoursSlotsDeleted += n; }))
+      && (await drain(() => this.repo.stripQuizAttemptPayloadsBatch(defaults.quizAttemptPayloads, BATCH_SIZE), (n) => { report.quizAttemptPayloadsStripped += n; }));
 
     report.done = drained;
     this.logger.info("Retention run finished", report);

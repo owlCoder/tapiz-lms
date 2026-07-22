@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapizlabs/ui";
+import { Button, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import type { QuizAttemptResultProps } from "./types";
 
@@ -10,13 +10,9 @@ export function AttemptResultView({ title, result, onClose }: QuizAttemptResultP
   return (
     <div className="fixed inset-0 overflow-y-auto bg-ink-100">
       <div className="mx-auto max-w-2xl space-y-6 px-4 py-10">
-        <div
-          className={`space-y-3 border border-border-hi bg-ink-200 p-6 text-center ${
-            "rounded-lg"
-          }`}
-        >
+        <Surface radius="xl" padding="lg" className="space-y-3 text-center">
           <div
-            className={`mx-auto inline-flex h-20 w-20 items-center justify-center border-2 text-3xl font-bold font-[var(--font-display)] ${
+            className={`mx-auto inline-flex h-20 w-20 items-center justify-center rounded-full border-2 text-2xl font-bold font-display ${
               passed
                 ? "border-good text-good"
                 : "border-warn text-warn"
@@ -25,14 +21,14 @@ export function AttemptResultView({ title, result, onClose }: QuizAttemptResultP
             {result.percentage}%
           </div>
           <div>
-            <h2 className="text-xl font-bold font-[var(--font-display)] text-txt-1">
+            <h2 className="font-display text-xl font-bold text-txt-1">
               {title ?? t("attempt.quizResult")}
             </h2>
             <p className="mt-1 text-sm text-txt-3">
               {t("attempt.scoreDesc", { score: result.score, max: result.maxScore })}
             </p>
           </div>
-        </div>
+        </Surface>
 
         {result.answers && result.answers.length > 0 && (
           <div className="space-y-3">
@@ -42,12 +38,12 @@ export function AttemptResultView({ title, result, onClose }: QuizAttemptResultP
             {result.answers.map((answer, index) => {
               const correct = answer.isCorrect;
               return (
-                <div
+                <Surface
                   key={answer.questionId}
-                  className={`space-y-2 border px-4 py-3 bg-ink-200 ${
-                    correct
-                      ? "border-good border-l-[3px]"
-                      : "border-warn border-l-[3px]"
+                  radius="lg"
+                  padding="none"
+                  className={`space-y-2 border-l-2 px-4 py-3 ${
+                    correct ? "border-l-good" : "border-l-warn"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -64,10 +60,10 @@ export function AttemptResultView({ title, result, onClose }: QuizAttemptResultP
                       </p>
                     </div>
                     <span
-                      className={`shrink-0 border px-2 py-0.5 text-xs ${
+                      className={`shrink-0 rounded-lg border px-2 py-0.5 text-xs ${
                         correct
-                          ? "border-good bg-[rgba(77,214,163,0.08)] text-good"
-                          : "border-warn bg-[rgba(255,122,77,0.08)] text-warn"
+                          ? "border-good/25 bg-good/8 text-good"
+                          : "border-warn/25 bg-warn/8 text-warn"
                       }`}
                     >
                       {correct ? t("quiz.pointsEarned", { points: answer.earnedPoints }) : t("quiz.pointsMissed", { points: answer.points })}
@@ -76,7 +72,7 @@ export function AttemptResultView({ title, result, onClose }: QuizAttemptResultP
                   {answer.explanation && (
                     <p className="pl-6 text-xs italic text-txt-3">{answer.explanation}</p>
                   )}
-                </div>
+                </Surface>
               );
             })}
           </div>

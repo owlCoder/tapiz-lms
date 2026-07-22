@@ -75,3 +75,12 @@ export interface SetEligibilityConditionsDto {
     thresholdValue: number;
   }[];
 }
+
+/** One seat assignment row, as generated/read for a term's seating chart. */
+export interface ExamSeatAssignmentDto {
+  studentId: number;
+  firstName: string;
+  lastName: string;
+  indexNumber: number;
+  seatNumber: number;
+}

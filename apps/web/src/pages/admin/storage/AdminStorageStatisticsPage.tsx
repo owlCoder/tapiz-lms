@@ -30,9 +30,12 @@ export default function AdminStorageStatisticsPage() {
 
   return (
     <div className="min-w-0 space-y-5">
-      <PageHeader icon={<BarChart size={18} />} title={t("statistics.title")} subtitle={t("statistics.subtitle")} />
-
-      <InfoBanner text={t("statistics.purgeNote")} />
+      <PageHeader
+        icon={<BarChart size={18} />}
+        title={t("statistics.title")}
+        subtitle={t("statistics.subtitle")}
+        aside={<InfoBanner text={t("statistics.purgeNote")} />}
+      />
 
       <section>
         <SectionHeader num="01" title={t("statistics.overviewSection")} />

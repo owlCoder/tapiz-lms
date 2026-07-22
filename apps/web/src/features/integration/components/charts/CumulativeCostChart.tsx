@@ -35,7 +35,7 @@ export function CumulativeCostChart({
 }: CumulativeCostChartProps) {
   return (
     <svg viewBox="0 0 640 250" role="img" aria-label={ariaLabel} className="lp-integration-chart">
-      <g fontFamily="Inter, Segoe UI, sans-serif">
+      <g fontFamily="'Inter Variable', system-ui, sans-serif">
         <line x1="70" y1="210" x2="560" y2="210" stroke="var(--lp-border-hi)" />
         <line x1="70" y1="143" x2="560" y2="143" stroke="var(--lp-border)" />
         <line x1="70" y1="76" x2="560" y2="76" stroke="var(--lp-border)" />

@@ -1,4 +1,4 @@
-import { Button } from "@tapizlabs/ui";
+import { Button, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
 
@@ -13,16 +13,16 @@ export function AttemptErrorState({ error, onBack }: AttemptErrorStateProps) {
 
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-ink-100 p-4">
-      <div
-        className={`w-full max-w-sm space-y-4 border bg-ink-200 p-6 text-center border-border-hi ${
-          "rounded-lg"
-        }`}
-      >
-        {isAttemptsExceeded ? (
-          <Icon.CheckSquare size={28} className="mx-auto text-primary-300" />
-        ) : (
-          <Icon.Info size={28} className="mx-auto text-warn" />
-        )}
+      <Surface radius="xl" padding="lg" className="w-full max-w-sm space-y-4 text-center">
+        <span
+          className={`mx-auto flex size-12 items-center justify-center rounded-xl border ${
+            isAttemptsExceeded
+              ? "border-primary-300/20 bg-primary-300/10 text-primary-300"
+              : "border-warn/25 bg-warn/8 text-warn"
+          }`}
+        >
+          {isAttemptsExceeded ? <Icon.CheckSquare size={22} /> : <Icon.Info size={22} />}
+        </span>
         <p className="text-sm font-semibold text-txt-1">
           {isAttemptsExceeded ? t("attempt.attemptsExceeded") : t("attempt.errorTitle")}
         </p>
@@ -30,7 +30,7 @@ export function AttemptErrorState({ error, onBack }: AttemptErrorStateProps) {
         <Button variant="secondary" icon={<Icon.ChevronLeft size={13} />} onClick={onBack}>
           {t("attempt.back")}
         </Button>
-      </div>
+      </Surface>
     </div>
   );
 }

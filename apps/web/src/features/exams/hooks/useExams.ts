@@ -7,6 +7,7 @@ export const examKeys = {
   registrations: (termId: number) => ["exams", "registrations", termId] as const,
   myTerms: () => ["exams", "my-terms"] as const,
   eligibility: (termId: number) => ["exams", "eligibility", termId] as const,
+  seating: (termId: number) => ["exams", "seating", termId] as const,
 };
 
 export function useExamTerms(subjectId: number | null) {
@@ -96,5 +97,21 @@ export function useSetEligibilityConditions(termId: number) {
   return useMutation({
     mutationFn: (payload: SetEligibilityConditionsPayload) => examService.setEligibility(termId, payload),
     onSuccess: () => qc.invalidateQueries({ queryKey: examKeys.eligibility(termId) }),
+  });
+}
+
+export function useSeatingChart(termId: number | null) {
+  return useQuery({
+    queryKey: examKeys.seating(termId!),
+    queryFn: () => examService.getSeating(termId!).then((r) => r.data),
+    enabled: termId !== null,
+  });
+}
+
+export function useGenerateSeatingChart(termId: number) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => examService.generateSeating(termId).then((r) => r.data),
+    onSuccess: (data) => qc.setQueryData(examKeys.seating(termId), data),
   });
 }

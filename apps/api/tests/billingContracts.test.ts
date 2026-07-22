@@ -446,13 +446,19 @@ test("billingPdf: without a bearer token is rejected with 401", async () => {
   assert.equal(res.status, 401);
 });
 
-test("billingContractManifest: all 10 routes are super_admin-only; only billingPdf stays typescript-only", async () => {
+test("billingContractManifest: 11 of 13 routes are super_admin-only (billingUsage/billingUsageForecast also allow faculty_manager); billingPdf/billingUsageOverview stay typescript-only", async () => {
   const { billingContractManifest } = await import("../src/Presentation/contracts/billing/billingContracts");
 
-  assert.equal(billingContractManifest.routes.length, 10);
+  assert.equal(billingContractManifest.routes.length, 13);
+  const typescriptOnly = new Set(["billingPdf", "billingUsageOverview"]);
+  const facultyManagerAllowed = new Set(["billingUsage", "billingUsageForecast"]);
   for (const route of billingContractManifest.routes) {
-    assert.deepEqual(route.security, { type: "bearer", roles: ["super_admin"] });
-    if (route.operationId === "billingPdf") {
+    if (facultyManagerAllowed.has(route.operationId)) {
+      assert.deepEqual(route.security, { type: "bearer", roles: ["faculty_manager", "super_admin"] });
+    } else {
+      assert.deepEqual(route.security, { type: "bearer", roles: ["super_admin"] });
+    }
+    if (typescriptOnly.has(route.operationId)) {
       assert.deepEqual(route.clientTargets, ["typescript"]);
     } else {
       assert.deepEqual(route.clientTargets, ["typescript", "android"]);

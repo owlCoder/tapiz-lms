@@ -1,4 +1,13 @@
 {
+  "v1_220726_flashcards": "Tanulókártyák - hozz létre kártyacsomagokat tantárgyanként, tanulj interaktív, megfordítható kártyás módban, és oszd meg a csomagot nyilvános linkkel, fiók nélkül is.",
+  "v1_220726_landing_redesign": "Megújult kezdőlap megjelenés - frissített Ocean színpaletta, jobb kontraszt sötét módban és fejlesztett animációk a hero szekcióban.",
+  "v1_220726_legal_changelog_redesign": "Az Adatvédelmi szabályzat, Felhasználási feltételek és Verziótörténet oldalak megújultak, hogy illeszkedjenek a kezdőlap vizuális stílusához.",
+  "v1_220726_highlight_flashcards_title": "Tanulj tanulókártyákkal",
+  "v1_220726_highlight_flashcards_description": "Hozz létre saját tanulókártya-csomagokat tantárgyanként, tanulj interaktív, megfordítható kártyás módban, és oszd meg a csomagot másokkal nyilvános linkkel.",
+  "v1_220726_highlight_landing_title": "Megújult kezdőlap",
+  "v1_220726_highlight_landing_description": "Új Ocean színpaletta, jobb kontraszt sötét módban és gazdagabb animációk - asztali gépen és mobilon egyaránt.",
+  "v1_220726_highlight_knowledge_title": "Kvízek és kérdésbankok",
+  "v1_220726_highlight_knowledge_description": "Hozz létre kvízeket, rendszerezd a kérdéseket bankokba, és adj hozzá gyakorlati feladatokat - minden egy helyen a tudás ellenőrzéséhez.",
   "whats_new_intro_title": "Folyamatosan fejlesztjük a Tapizt",
   "whats_new_intro_description": "Nézd meg, mi vár rád ebben a kiadásban - új dizájn, funkciók és javítások.",
   "v1_110726w_highlight_design_title": "Vadonatúj dizájn",

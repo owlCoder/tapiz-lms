@@ -10,6 +10,8 @@ import {
   examMyTermsContract,
   examRegisterContract,
   examRegistrationListContract,
+  examSeatingGenerateContract,
+  examSeatingListContract,
   examTermCreateContract,
   examTermDeleteContract,
   examTermListContract,
@@ -107,6 +109,18 @@ export function createExamRouter(examService: IExamService): Hono {
       const result = await examService.setEligibilityConditions(c.get("user").sub, params.id, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, examEligibilitySetContract, 200, result.value);
+    },
+
+    examSeatingGenerate: async (c, { params }) => {
+      const result = await examService.generateSeatingChart(c.get("user").sub, params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, examSeatingGenerateContract, 200, result.value);
+    },
+
+    examSeatingList: async (c, { params }) => {
+      const result = await examService.getSeatingChart(c.get("user").sub, params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, examSeatingListContract, 200, result.value);
     },
   });
 

@@ -25,8 +25,6 @@ import type { BillingUsageForecastDto } from "../../../Domain/dto/billing/billin
 import type { IUsageSnapshotRepository } from "../../../Domain/repositories/billing/IUsageSnapshotRepository";
 import { Ok, ErrCode, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Err } from "../../../shared/result";
 import {
   computeInvoiceTotals, computeLineSubtotalMinor, lineVatMinor, totalsAreConsistent, negateTotals,
 } from "../../../shared/money";
@@ -35,10 +33,7 @@ import { buildIpsQrString } from "../../../shared/ipsQr";
 import { InvoicePdfClient, type InvoiceDocType } from "./InvoicePdfClient";
 import { InvoiceMailClient } from "./InvoiceMailClient";
 import { BillingAuditLogger } from "./BillingAuditLogger";
-import { bestLicense, resolveStorageQuotaBytes } from "../license/licenseShared";
-import { daysUntilQuotaExceeded } from "./usageForecastMath";
-
-const FORECAST_SNAPSHOT_LIMIT = 6;
+import { BillingUsageService } from "./BillingUsageService";
 
 const DEFAULT_VAT_BPS = 2000; // 20%
 const DEFAULT_DUE_DAYS = 15;
@@ -51,6 +46,7 @@ function addDaysISO(base: Date, days: number): string {
 
 export class InvoiceService implements IInvoiceService {
   private readonly audit: BillingAuditLogger;
+  private readonly usage: BillingUsageService;
 
   constructor(
     private readonly invoiceRepo: IInvoiceRepository,
@@ -59,15 +55,25 @@ export class InvoiceService implements IInvoiceService {
     private readonly mailClient: InvoiceMailClient,
     private readonly seller: SellerSnapshot,
     auditService: IAuditService | undefined,
-    private readonly licenseRepo: ILicenseRepository,
-    private readonly planDefinitionRepo: IPlanDefinitionRepository,
-    private readonly facultyRepo: IFacultyRepository,
-    private readonly universityRepo: IUniversityRepository,
-    private readonly studentRepo: IStudentBaseRepository,
-    private readonly storageUsageClient: HttpStorageUsageClient,
-    private readonly usageSnapshotRepo: IUsageSnapshotRepository,
+    licenseRepo: ILicenseRepository,
+    planDefinitionRepo: IPlanDefinitionRepository,
+    facultyRepo: IFacultyRepository,
+    universityRepo: IUniversityRepository,
+    studentRepo: IStudentBaseRepository,
+    storageUsageClient: HttpStorageUsageClient,
+    usageSnapshotRepo: IUsageSnapshotRepository,
   ) {
     this.audit = new BillingAuditLogger(auditService);
+    this.usage = new BillingUsageService(
+      invoiceRepo,
+      licenseRepo,
+      planDefinitionRepo,
+      facultyRepo,
+      universityRepo,
+      studentRepo,
+      storageUsageClient,
+      usageSnapshotRepo,
+    );
   }
 
   /** Izvuci čitljivu poruku iz greške (StructuredError ili string). */
@@ -423,200 +429,23 @@ export class InvoiceService implements IInvoiceService {
     return Ok(found.value);
   }
 
-  async getBillingAnalytics(months: number): Promise<Result<BillingAnalyticsDto>> {
-    const now = new Date();
-    const from = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - (months - 1), 1));
-    const fromMonth = from.toISOString().slice(0, 10);
-    const yearStart = `${now.getUTCFullYear()}-01-01`;
-
-    const raw = await this.invoiceRepo.getRevenueAnalytics(fromMonth, 10);
-    if (!raw.ok) return raw;
-    const { months: buckets, byPlan, byBoundType, outstandingTotalMinor, outstandingCount, overdueTotalMinor, allTimePaidTotalMinor, recentPaid } = raw.value;
-
-    const currentMonthPaidMinor = buckets.at(-1)?.paidTotalMinor ?? 0;
-    const previousMonthPaidMinor = buckets.at(-2)?.paidTotalMinor ?? 0;
-    const momGrowthBps = previousMonthPaidMinor > 0
-      ? Math.round(((currentMonthPaidMinor - previousMonthPaidMinor) * 10000) / previousMonthPaidMinor)
-      : null;
-
-    const ytdBuckets = buckets.filter((b) => `${b.month}-01` >= yearStart);
-    const ytdPaidTotalMinor = ytdBuckets.reduce((sum, b) => sum + b.paidTotalMinor, 0);
-    const ytdPaidCount = ytdBuckets.reduce((sum, b) => sum + b.paidCount, 0);
-
-    return Ok({
-      currency: "RSD",
-      months: buckets,
-      byPlan: byPlan.map((r) => ({ plan: r.key, paidTotalMinor: r.paidTotalMinor, paidCount: r.paidCount })),
-      byBoundType: byBoundType.map((r) => ({
-        boundType: r.key as "faculty" | "university" | null,
-        paidTotalMinor: r.paidTotalMinor,
-        paidCount: r.paidCount,
-      })),
-      kpis: {
-        currentMonthPaidMinor,
-        previousMonthPaidMinor,
-        momGrowthBps,
-        ytdPaidTotalMinor,
-        ytdPaidCount,
-        outstandingTotalMinor,
-        outstandingCount,
-        overdueTotalMinor,
-        allTimePaidTotalMinor,
-      },
-      recentPaid: recentPaid.map((inv) => ({
-        id: inv.id,
-        number: inv.number,
-        buyerName: inv.buyerName,
-        plan: inv.plan,
-        boundType: inv.boundType,
-        totalMinor: inv.totalMinor,
-        currency: inv.currency,
-        paidAt: inv.paidAt ? new Date(inv.paidAt).toISOString() : "",
-      })),
-    });
+  getBillingAnalytics(months: number): Promise<Result<BillingAnalyticsDto>> {
+    return this.usage.getBillingAnalytics(months);
   }
 
-  /** Faculty ids under a binding: the faculty itself, or every faculty of a university (best-effort sum, not a hard cross-tenant JOIN). */
-  private async facultyIdsForBinding(boundType: LicenseBoundType, boundId: number): Promise<Result<number[]>> {
-    if (boundType === "faculty") return Ok([boundId]);
-    const faculties = await this.facultyRepo.findByUniversity(boundId);
-    if (!faculties.ok) return faculties;
-    return Ok(faculties.value.map((f) => f.id));
+  getUsageSnapshot(boundType: LicenseBoundType, boundId: number): Promise<Result<BillingUsageSnapshotDto>> {
+    return this.usage.getUsageSnapshot(boundType, boundId);
   }
 
-  async getUsageSnapshot(boundType: LicenseBoundType, boundId: number): Promise<Result<BillingUsageSnapshotDto>> {
-    const binding = boundType === "faculty" ? await this.facultyRepo.findById(boundId) : await this.universityRepo.findById(boundId);
-    if (!binding.ok) return binding as Result<BillingUsageSnapshotDto>;
-    if (!binding.value) return Err(boundType === "faculty" ? "Fakultet nije pronađen" : "Univerzitet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-
-    const facultyIds = await this.facultyIdsForBinding(boundType, boundId);
-    if (!facultyIds.ok) return facultyIds as Result<BillingUsageSnapshotDto>;
-    const counts = await Promise.all(facultyIds.value.map((id) => this.studentRepo.countActiveByFaculty(id)));
-    const failedCount = counts.find((c) => !c.ok);
-    if (failedCount && !failedCount.ok) return failedCount as Result<BillingUsageSnapshotDto>;
-    const activeStudentCount = counts.reduce((sum, c) => sum + (c.ok ? c.value : 0), 0);
-
-    const activeLicenses = await this.licenseRepo.findActiveForBinding(boundType, boundId);
-    if (!activeLicenses.ok) return activeLicenses as Result<BillingUsageSnapshotDto>;
-    const license = bestLicense(activeLicenses.value);
-    const planName = license?.plan ?? "starter";
-    const planDef = await this.planDefinitionRepo.findByName(planName);
-    const planDefaultBytes = planDef.ok ? planDef.value?.maxStorageBytes ?? null : null;
-    const storageBytesQuota = resolveStorageQuotaBytes(license, planDefaultBytes);
-
-    // For a university binding, storage may be tracked per-faculty scope (`lms/faculty:<id>`)
-    // rather than under the university's own scope — sum both so the snapshot doesn't silently
-    // report 0 for a university whose faculties actually hold the usage.
-    const scopes = boundType === "faculty"
-      ? [`lms/faculty:${boundId}`]
-      : [`lms/university:${boundId}`, ...facultyIds.value.map((id) => `lms/faculty:${id}`)];
-    const usages = await Promise.allSettled(scopes.map((scope) => this.storageUsageClient.getUsage(scope)));
-    // Storage service outage must not block a usage read; a failed scope contributes 0 rather than failing the whole snapshot.
-    const storageBytesUsed = usages.reduce((sum, r) => sum + (r.status === "fulfilled" ? r.value.usedBytes : 0), 0);
-
-    const now = new Date();
-    const periodStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-    const periodEnd = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0, 23, 59, 59, 999));
-
-    return Ok({
-      boundType,
-      boundId,
-      activeStudentCount,
-      storageBytesUsed,
-      storageBytesQuota,
-      periodStart: periodStart.toISOString(),
-      periodEnd: periodEnd.toISOString(),
-    });
+  getUsageForecast(boundType: LicenseBoundType, boundId: number): Promise<Result<BillingUsageForecastDto>> {
+    return this.usage.getUsageForecast(boundType, boundId);
   }
 
-  async getUsageForecast(boundType: LicenseBoundType, boundId: number): Promise<Result<BillingUsageForecastDto>> {
-    const history = await this.usageSnapshotRepo.findRecent(boundType, boundId, FORECAST_SNAPSHOT_LIMIT);
-    if (!history.ok) return history as Result<BillingUsageForecastDto>;
-
-    const points = history.value.map((s) => ({ capturedAt: s.capturedAt, value: s.storageBytesUsed }));
-    // Quota can drift between snapshots (plan/license change) — the most recent captured quota
-    // is the right one to forecast against, not an average across history.
-    const latestQuota = history.value.at(-1)?.storageBytesQuota ?? null;
-    const { slopePerDay, daysUntilExceeded } = daysUntilQuotaExceeded(points, latestQuota);
-
-    return Ok({
-      boundType,
-      boundId,
-      sampleSize: history.value.length,
-      storageBytesPerDayTrend: slopePerDay,
-      daysUntilStorageQuotaExceeded: daysUntilExceeded,
-    });
+  getUsageOverview(): Promise<Result<UniversityUsageOverviewDto[]>> {
+    return this.usage.getUsageOverview();
   }
 
-  /**
-   * The university row already aggregates all of its faculties (`getUsageSnapshot("university", ...)`
-   * sums every faculty's students/storage into the university total — same rollup billing uses).
-   * The nested faculty rows are that same total's breakdown, not a separate/independent number —
-   * the UI must present them as "university total, broken down by faculty," not as two unrelated figures.
-   */
-  async getUsageOverview(): Promise<Result<UniversityUsageOverviewDto[]>> {
-    const universities = await this.universityRepo.findAll();
-    if (!universities.ok) return universities as unknown as Result<UniversityUsageOverviewDto[]>;
-
-    const rows = await Promise.all(universities.value.map(async (u) => {
-      const [uniSnapshot, faculties] = await Promise.all([
-        this.getUsageSnapshot("university", u.id),
-        this.facultyRepo.findByUniversity(u.id),
-      ]);
-      const facultyRows = faculties.ok ? await Promise.all(faculties.value.map(async (f) => {
-        const snapshot = await this.getUsageSnapshot("faculty", f.id);
-        return {
-          facultyId: f.id,
-          facultyName: f.name,
-          activeStudentCount: snapshot.ok ? snapshot.value.activeStudentCount : 0,
-          storageBytesUsed: snapshot.ok ? snapshot.value.storageBytesUsed : 0,
-          storageBytesQuota: snapshot.ok ? snapshot.value.storageBytesQuota : null,
-        };
-      })) : [];
-
-      return {
-        universityId: u.id,
-        universityName: u.name,
-        activeStudentCount: uniSnapshot.ok ? uniSnapshot.value.activeStudentCount : 0,
-        storageBytesUsed: uniSnapshot.ok ? uniSnapshot.value.storageBytesUsed : 0,
-        storageBytesQuota: uniSnapshot.ok ? uniSnapshot.value.storageBytesQuota : null,
-        faculties: facultyRows,
-      };
-    }));
-
-    return Ok(rows);
-  }
-
-  async captureUsageSnapshots(): Promise<Result<number>> {
-    const activeLicenses = await this.licenseRepo.list({ status: "active" });
-    if (!activeLicenses.ok) return activeLicenses as Result<number>;
-
-    const bindings = activeLicenses.value
-      .filter((l): l is typeof l & { boundType: LicenseBoundType; boundId: number } => l.boundType != null && l.boundId != null)
-      .map((l) => ({ boundType: l.boundType, boundId: l.boundId }));
-    // Dedupe: a faculty/university could theoretically show up twice if licenses were ever
-    // double-activated for the same binding (shouldn't happen, but the cron must stay idempotent-safe).
-    const seen = new Set<string>();
-    const uniqueBindings = bindings.filter((b) => {
-      const key = `${b.boundType}:${b.boundId}`;
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
-
-    let captured = 0;
-    for (const b of uniqueBindings) {
-      const snapshot = await this.getUsageSnapshot(b.boundType, b.boundId);
-      if (!snapshot.ok) continue;
-      const saved = await this.usageSnapshotRepo.create({
-        boundType: snapshot.value.boundType,
-        boundId: snapshot.value.boundId,
-        activeStudentCount: snapshot.value.activeStudentCount,
-        storageBytesUsed: snapshot.value.storageBytesUsed,
-        storageBytesQuota: snapshot.value.storageBytesQuota,
-      });
-      if (saved.ok) captured += 1;
-    }
-    return Ok(captured);
+  captureUsageSnapshots(): Promise<Result<number>> {
+    return this.usage.captureUsageSnapshots();
   }
 }

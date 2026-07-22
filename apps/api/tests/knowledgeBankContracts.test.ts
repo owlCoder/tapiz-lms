@@ -62,6 +62,7 @@ const sampleBankDetail = {
   name: "Bank 1",
   subject_id: 3,
   questionCount: 1,
+  isLinked: false,
   createdAt: "2026-01-01T00:00:00.000Z",
   updatedAt: "2026-01-01T00:00:00.000Z",
   questions: [
@@ -105,7 +106,7 @@ test("knowledgeBanksBySubject: an assistant gets a schema-valid paged list as 20
   const app = await buildApp({
     getBanksPaged: async () => ({
       ok: true,
-      value: { data: [{ id: 1, name: "Bank 1", subject_id: 3, questionCount: 2, createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-01-01T00:00:00.000Z" }], total: 1, page: 1, limit: 10, totalPages: 1 },
+      value: { data: [{ id: 1, name: "Bank 1", subject_id: 3, questionCount: 2, isLinked: false, createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-01-01T00:00:00.000Z" }], total: 1, page: 1, limit: 10, totalPages: 1 },
     }),
   });
 

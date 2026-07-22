@@ -1,11 +1,10 @@
 import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useNamespace } from "../../i18n/useNamespace";
-import { BackToTop, Footer, Navbar, useLandingDefaultTheme } from "../../features/landing";
+import { BackToTop, Footer, Navbar } from "../../features/landing";
 import { IntegrationHero, IntegrationSectionsSwitcher, IntegrationTabsNav, useIntegrationTabs } from "../../features/integration";
 
 export default function IntegrationPage() {
   const { t } = useNamespace("integration");
-  useLandingDefaultTheme();
   const { activeId, setActiveSection } = useIntegrationTabs();
 
   return (

@@ -1,0 +1,69 @@
+{
+  "page": {
+    "title": "Flashcards",
+    "subtitle": "Create your own study sets for any subject you're enrolled in.",
+    "create": "New set"
+  },
+  "list": {
+    "cardCount": "{{count}} card",
+    "cardCount_other": "{{count}} cards",
+    "open": "Open",
+    "delete": "Delete set",
+    "empty": "You don't have any flashcard sets yet.",
+    "deleteSuccess": "Set deleted.",
+    "deleteError": "Failed to delete the set."
+  },
+  "form": {
+    "createTitle": "New flashcard set",
+    "createSubtitle": "Question/answer cards for the subject you pick.",
+    "nameLabel": "Name",
+    "namePlaceholder": "e.g. Chapter 3 vocabulary",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "Select a subject",
+    "cancel": "Cancel",
+    "create": "Create",
+    "error": "Failed to create the set."
+  },
+  "detail": {
+    "close": "Close",
+    "addCard": "Add card",
+    "empty": "No cards yet — add your first one.",
+    "questionLabel": "Question",
+    "answerLabel": "Answer",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "deleteCard": "Delete card",
+    "studyMode": "Study",
+    "share": "Share"
+  },
+  "study": {
+    "progress": "Card {{current}} of {{total}}",
+    "question": "Question",
+    "answer": "Answer",
+    "flip": "Flip",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "share": {
+    "title": "Share this set",
+    "info": "Anyone with this link can view and study the cards, but cannot edit them.",
+    "generate": "Generate link",
+    "copy": "Copy",
+    "copiedShort": "Copied",
+    "copied": "Link copied to clipboard.",
+    "revoke": "Revoke link"
+  },
+  "public": {
+    "loading": "Loading…",
+    "notFoundTitle": "Link not found",
+    "notFoundMsg": "This flashcard set link is invalid or has expired.",
+    "cardCount": "{{count}} card",
+    "cardCount_other": "{{count}} cards",
+    "study": "Study this set",
+    "stepsTitle": "How it works",
+    "step1": "Open a card and read the question.",
+    "step2": "Flip the card to see the answer.",
+    "step3": "Move to the next one and repeat the set."
+  }
+}

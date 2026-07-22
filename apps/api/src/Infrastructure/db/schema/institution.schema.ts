@@ -26,6 +26,13 @@ export const universities = pgTable("universities", {
   // every page load.
   byosStorageEnabled:  boolean("byos_storage_enabled").default(false),
   byosStorageProviderId: text("byos_storage_provider_id"),
+  // Per-university retention overrides (months). NULL = use the global default constant
+  // in RetentionService.ts. Keep in sync with RETENTION.md.
+  notificationRetentionMonths:          integer("notification_retention_months"),
+  activityLogRetentionMonths:           integer("activity_log_retention_months"),
+  auditLogRetentionMonths:              integer("audit_log_retention_months"),
+  officeHoursRetentionMonths:           integer("office_hours_retention_months"),
+  quizAttemptPayloadRetentionMonths:    integer("quiz_attempt_payload_retention_months"),
 });
 
 export const faculties = pgTable("faculties", {

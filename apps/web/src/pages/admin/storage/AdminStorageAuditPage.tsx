@@ -26,9 +26,12 @@ export default function AdminStorageAuditPage() {
 
   return (
     <div className="min-w-0 space-y-5">
-      <PageHeader icon={<History size={18} />} title={t("audit.title")} subtitle={t("audit.subtitle")} />
-
-      <InfoBanner text={t("audit.retentionNote")} />
+      <PageHeader
+        icon={<History size={18} />}
+        title={t("audit.title")}
+        subtitle={t("audit.subtitle")}
+        aside={<InfoBanner text={t("audit.retentionNote")} />}
+      />
 
       <div className="flex items-center gap-3 flex-wrap">
         <input className={inputClass} placeholder={t("audit.filter.scopePlaceholder")} value={scope} onChange={(e) => applyFilter(setScope)(e.target.value)} />

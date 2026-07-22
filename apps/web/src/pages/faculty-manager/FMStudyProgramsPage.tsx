@@ -61,9 +61,8 @@ export default function FMStudyProgramsPage() {
               {t("fm.studyPrograms.toggleOpen")}
             </Button>
           }
+          aside={<InfoBanner text={t("fm.studyPrograms.info")} />}
         />
-
-        <InfoBanner text={t("fm.studyPrograms.info")} />
 
         <section>
           <SectionHeader num="01" title={t("fm.studyPrograms.section")} />
@@ -121,8 +120,10 @@ export default function FMStudyProgramsPage() {
         isOpen={showCreate}
         onClose={() => { setShowCreate(false); setForm(EMPTY_FORM); }}
         title={t("fm.studyPrograms.newTitle")}
+        subtitle={t("fm.studyPrograms.newSubtitle")}
         icon={<Plus size={18} className="text-primary-300" />}
         closeLabel={t("departments.cancelLabel")}
+        showCloseButton={false}
         footer={
           <div className="flex gap-2">
             <Button

@@ -1,4 +1,7 @@
+import type { ReactElement } from "react";
 import { useTranslation } from "react-i18next";
+import { Users, UserCheck, Book, WarningTriangle } from "@tapizlabs/ui";
+import { TileDoodle } from "../../../dashboard";
 import { useFacultyKpi } from "../../hooks/useFacultyAnalytics";
 
 export function FacultyKpiDashboard() {
@@ -13,10 +16,10 @@ export function FacultyKpiDashboard() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <KpiCard label={t("fm.kpiDashboard.activeAssistants")} value={data.totalActiveAssistants} />
-        <KpiCard label={t("fm.kpiDashboard.activeStudents")}  value={data.totalActiveStudents}   />
-        <KpiCard label={t("fm.kpiDashboard.subjects")}            value={data.subjectActivity.length} />
-        <KpiCard label={t("fm.kpiDashboard.atRiskStudents")}  value={data.atRiskStudents.length}  />
+        <KpiCard label={t("fm.kpiDashboard.activeAssistants")} value={data.totalActiveAssistants} icon={<Users />} />
+        <KpiCard label={t("fm.kpiDashboard.activeStudents")}  value={data.totalActiveStudents}   icon={<UserCheck />} />
+        <KpiCard label={t("fm.kpiDashboard.subjects")}            value={data.subjectActivity.length} icon={<Book />} />
+        <KpiCard label={t("fm.kpiDashboard.atRiskStudents")}  value={data.atRiskStudents.length}  icon={<WarningTriangle />} />
       </div>
 
       {data.subjectActivity.length > 0 && (
@@ -68,9 +71,10 @@ export function FacultyKpiDashboard() {
   );
 }
 
-function KpiCard({ label, value }: { label: string; value: number }) {
+function KpiCard({ label, value, icon }: { label: string; value: number; icon: ReactElement<{ size?: number }> }) {
   return (
-    <div className="rounded-xl border border-border/70 bg-ink-200 p-4 shadow-sm">
+    <div className="relative isolate overflow-hidden rounded-xl border border-border/70 bg-ink-200 p-4 shadow-sm">
+      <TileDoodle icon={icon} />
       <div className="font-display text-2xl font-bold text-txt-1">{value}</div>
       <div className="mt-1 text-[11px] font-semibold text-txt-3">{label}</div>
     </div>

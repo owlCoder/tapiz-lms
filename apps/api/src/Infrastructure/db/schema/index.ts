@@ -19,6 +19,7 @@ export * from "./document.schema";
 export * from "./exam.schema";
 export * from "./team.schema";
 export * from "./syllabus.schema";
+export * from "./flashcard.schema";
 
 export * from "./license.schema";
 export * from "./planDefinition.schema";

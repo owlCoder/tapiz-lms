@@ -10,6 +10,8 @@ All URIs are relative to */api*
 |[**examMyTerms**](#exammyterms) | **GET** /exams/my | |
 |[**examRegister**](#examregister) | **POST** /exams/terms/{id}/register | |
 |[**examRegistrationList**](#examregistrationlist) | **GET** /exams/terms/{id}/registrations | |
+|[**examSeatingGenerate**](#examseatinggenerate) | **POST** /exams/terms/{id}/seating | |
+|[**examSeatingList**](#examseatinglist) | **GET** /exams/terms/{id}/seating | |
 |[**examTermCreate**](#examtermcreate) | **POST** /exams/subjects/{subjectId}/terms | |
 |[**examTermDelete**](#examtermdelete) | **DELETE** /exams/terms/{id} | |
 |[**examTermList**](#examtermlist) | **GET** /exams/subjects/{subjectId}/terms | |
@@ -330,6 +332,117 @@ const { status, data } = await apiInstance.examRegistrationList(
 ### Return type
 
 **Array<ExamRegistrationList200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **examSeatingGenerate**
+> Array<ExamSeatingList200ResponseInner> examSeatingGenerate()
+
+
+### Example
+
+```typescript
+import {
+    ExamsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ExamsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.examSeatingGenerate(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<ExamSeatingList200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**409** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **examSeatingList**
+> Array<ExamSeatingList200ResponseInner> examSeatingList()
+
+
+### Example
+
+```typescript
+import {
+    ExamsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ExamsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.examSeatingList(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<ExamSeatingList200ResponseInner>**
 
 ### Authorization
 

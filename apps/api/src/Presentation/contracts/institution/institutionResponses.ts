@@ -18,6 +18,11 @@ export const universitySchema = z.object({
   licenseUpdatedAt: z.string().nullable(),
   isActive: z.boolean().nullable(),
   createdAt: z.string().nullable(),
+  notificationRetentionMonths: z.int().nullable().optional(),
+  activityLogRetentionMonths: z.int().nullable().optional(),
+  auditLogRetentionMonths: z.int().nullable().optional(),
+  officeHoursRetentionMonths: z.int().nullable().optional(),
+  quizAttemptPayloadRetentionMonths: z.int().nullable().optional(),
 });
 
 /** Mirrors `Domain/models/Faculty.ts`. */

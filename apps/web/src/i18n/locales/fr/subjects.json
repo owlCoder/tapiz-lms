@@ -602,7 +602,12 @@
       "slotLabel": "Créneau",
       "slotUnassigned": "Aucun créneau assigné",
       "selectedCount": "{{count}} sélectionnés",
-      "bulkAssign": "Assigner le créneau"
+      "bulkAssign": "Assigner le créneau",
+      "generateSeating": "Générer le plan de placement",
+      "generatingSeating": "Génération…",
+      "seatingSuccess": "Plan de placement généré.",
+      "seatingError": "Échec de la génération du plan de placement.",
+      "seatLabel": "Place"
     },
     "form": {
       "title": "Nouvelle session",

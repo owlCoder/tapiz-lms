@@ -321,8 +321,7 @@ div[role="dialog"][aria-modal="true"] > div.h-full.w-full.flex-col.overflow-hidd
 }
 
 div[role="dialog"][aria-modal="true"] > div.h-full.w-full.flex-col.overflow-hidden > div:first-child {
-  min-height: 4.5rem;
-  padding: 0.875rem 1.25rem;
+  padding: 0 1.25rem;
   border-bottom-color: color-mix(in srgb, var(--color-border) 65%, transparent);
   background: color-mix(in srgb, var(--color-ink-200) 88%, transparent);
   backdrop-filter: blur(16px);

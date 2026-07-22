@@ -603,7 +603,12 @@
       "slotLabel": "Termin",
       "slotUnassigned": "Bez dodeljenog termina",
       "selectedCount": "Izabrano: {{count}}",
-      "bulkAssign": "Dodeli termin"
+      "bulkAssign": "Dodeli termin",
+      "generateSeating": "Generiši raspored sedenja",
+      "generatingSeating": "Generisanje…",
+      "seatingSuccess": "Raspored sedenja je generisan.",
+      "seatingError": "Generisanje rasporeda sedenja nije uspelo.",
+      "seatLabel": "Sedište"
     },
     "form": {
       "title": "Novi ispitni rok",

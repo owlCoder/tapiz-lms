@@ -13,6 +13,11 @@ Name | Type | Description | Notes
 **website** | **string** |  | [optional] [default to undefined]
 **plan** | **string** |  | [optional] [default to undefined]
 **isActive** | **boolean** |  | [optional] [default to undefined]
+**notificationRetentionMonths** | **number** |  | [optional] [default to undefined]
+**activityLogRetentionMonths** | **number** |  | [optional] [default to undefined]
+**auditLogRetentionMonths** | **number** |  | [optional] [default to undefined]
+**officeHoursRetentionMonths** | **number** |  | [optional] [default to undefined]
+**quizAttemptPayloadRetentionMonths** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -28,6 +33,11 @@ const instance: AdminInstitutionUpdateUniversityRequest = {
     website,
     plan,
     isActive,
+    notificationRetentionMonths,
+    activityLogRetentionMonths,
+    auditLogRetentionMonths,
+    officeHoursRetentionMonths,
+    quizAttemptPayloadRetentionMonths,
 };
 ```
 

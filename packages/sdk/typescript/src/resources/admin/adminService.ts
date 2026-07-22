@@ -20,8 +20,15 @@ export const adminService = {
   getUniversity: (id: number) => adminUserApi.adminUserGetUniversity(id),
   createUniversity: (data: { name: string; shortName: string; city?: string | null }) =>
     adminUserApi.adminUserCreateUniversity(data),
-  updateUniversity: (id: number, data: { name?: string; shortName?: string; city?: string | null; plan?: string; licenseActive?: boolean; licenseExpiresAt?: string | null }) =>
-    adminUserApi.adminUserUpdateUniversity(id, data),
+  updateUniversity: (id: number, data: {
+    name?: string; shortName?: string; city?: string | null; plan?: string;
+    licenseActive?: boolean; licenseExpiresAt?: string | null;
+    notificationRetentionMonths?: number | null;
+    activityLogRetentionMonths?: number | null;
+    auditLogRetentionMonths?: number | null;
+    officeHoursRetentionMonths?: number | null;
+    quizAttemptPayloadRetentionMonths?: number | null;
+  }) => adminUserApi.adminUserUpdateUniversity(id, data),
   deleteUniversity: (id: number) => adminUserApi.adminUserDeleteUniversity(id),
   getFaculties: (universityId: number) => adminUserApi.adminUserListFaculties(universityId),
 

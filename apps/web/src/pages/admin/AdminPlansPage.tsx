@@ -106,9 +106,8 @@ export default function AdminPlansPage() {
           icon={<Grid size={18} />}
           title={t("plans.title")}
           subtitle={t("plans.subtitle")}
+          aside={<InfoBanner text={t("plans.info")} />}
         />
-
-        <InfoBanner text={t("plans.info")} />
 
         <section>
           <SectionHeader num="01" title={t("plans.title")} />
@@ -180,6 +179,7 @@ export default function AdminPlansPage() {
             subtitle={t("plans.subtitle")}
             icon={<Grid size={18} />}
             closeLabel={t("plans.cancel")}
+            showCloseButton={false}
             footer={
               <div className="flex gap-2">
                 <Button fullWidth onClick={handleSave} loading={update.isPending} icon={<Check size={14} />}>

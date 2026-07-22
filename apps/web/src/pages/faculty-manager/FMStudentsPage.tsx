@@ -95,9 +95,8 @@ export default function FMStudentsPage() {
               ? t("fm.students.subtitle", { count: students.length })
               : t("fm.students.pending.subtitle", { count: pendingStudents.length })
           }
+          aside={<InfoBanner text={tab === "active" ? t("fm.students.info") : t("fm.students.pending.info")} />}
         />
-
-        <InfoBanner text={tab === "active" ? t("fm.students.info") : t("fm.students.pending.info")} />
 
         {/* Tabs */}
         <SegmentedTabs

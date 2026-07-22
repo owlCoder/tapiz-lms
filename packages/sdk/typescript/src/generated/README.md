@@ -183,6 +183,8 @@ Class | Method | HTTP request | Description
 *ExamsApi* | [**examMyTerms**](docs/ExamsApi.md#exammyterms) | **GET** /exams/my | 
 *ExamsApi* | [**examRegister**](docs/ExamsApi.md#examregister) | **POST** /exams/terms/{id}/register | 
 *ExamsApi* | [**examRegistrationList**](docs/ExamsApi.md#examregistrationlist) | **GET** /exams/terms/{id}/registrations | 
+*ExamsApi* | [**examSeatingGenerate**](docs/ExamsApi.md#examseatinggenerate) | **POST** /exams/terms/{id}/seating | 
+*ExamsApi* | [**examSeatingList**](docs/ExamsApi.md#examseatinglist) | **GET** /exams/terms/{id}/seating | 
 *ExamsApi* | [**examTermCreate**](docs/ExamsApi.md#examtermcreate) | **POST** /exams/subjects/{subjectId}/terms | 
 *ExamsApi* | [**examTermDelete**](docs/ExamsApi.md#examtermdelete) | **DELETE** /exams/terms/{id} | 
 *ExamsApi* | [**examTermList**](docs/ExamsApi.md#examtermlist) | **GET** /exams/subjects/{subjectId}/terms | 
@@ -216,6 +218,18 @@ Class | Method | HTTP request | Description
 *FacultyManagerApi* | [**fmUpdateAssistant**](docs/FacultyManagerApi.md#fmupdateassistant) | **PATCH** /faculty-manager/assistants/{id} | 
 *FacultyManagerApi* | [**fmUpdateChair**](docs/FacultyManagerApi.md#fmupdatechair) | **PATCH** /faculty-manager/chairs/{id} | 
 *FacultyManagerApi* | [**fmUpdateDepartment**](docs/FacultyManagerApi.md#fmupdatedepartment) | **PATCH** /faculty-manager/departments/{id} | 
+*FlashcardsApi* | [**flashcardCreate**](docs/FlashcardsApi.md#flashcardcreate) | **POST** /flashcards/sets/{id}/cards | 
+*FlashcardsApi* | [**flashcardDelete**](docs/FlashcardsApi.md#flashcarddelete) | **DELETE** /flashcards/sets/{id}/cards/{cardId} | 
+*FlashcardsApi* | [**flashcardList**](docs/FlashcardsApi.md#flashcardlist) | **GET** /flashcards/sets/{id}/cards | 
+*FlashcardsApi* | [**flashcardSetCreate**](docs/FlashcardsApi.md#flashcardsetcreate) | **POST** /flashcards/sets | 
+*FlashcardsApi* | [**flashcardSetDelete**](docs/FlashcardsApi.md#flashcardsetdelete) | **DELETE** /flashcards/sets/{id} | 
+*FlashcardsApi* | [**flashcardSetList**](docs/FlashcardsApi.md#flashcardsetlist) | **GET** /flashcards/sets | 
+*FlashcardsApi* | [**flashcardSetUpdate**](docs/FlashcardsApi.md#flashcardsetupdate) | **PATCH** /flashcards/sets/{id} | 
+*FlashcardsApi* | [**flashcardShareLinkCreate**](docs/FlashcardsApi.md#flashcardsharelinkcreate) | **POST** /flashcards/sets/{id}/share | 
+*FlashcardsApi* | [**flashcardShareLinkGet**](docs/FlashcardsApi.md#flashcardsharelinkget) | **GET** /flashcards/sets/{id}/share | 
+*FlashcardsApi* | [**flashcardShareLinkRevoke**](docs/FlashcardsApi.md#flashcardsharelinkrevoke) | **DELETE** /flashcards/sets/{id}/share | 
+*FlashcardsApi* | [**flashcardUpdate**](docs/FlashcardsApi.md#flashcardupdate) | **PATCH** /flashcards/sets/{id}/cards/{cardId} | 
+*FlashcardsApi* | [**publicFlashcardSetGet**](docs/FlashcardsApi.md#publicflashcardsetget) | **GET** /public/flashcard-sets/{token} | 
 *FormsApi* | [**formCreate**](docs/FormsApi.md#formcreate) | **POST** /forms | 
 *FormsApi* | [**formDelete**](docs/FormsApi.md#formdelete) | **DELETE** /forms/{id} | 
 *FormsApi* | [**formDeleteResponse**](docs/FormsApi.md#formdeleteresponse) | **DELETE** /forms/{id}/responses/{responseId} | 
@@ -632,9 +646,16 @@ Class | Method | HTTP request | Description
  - [ExamMyTerms200ResponseInner](docs/ExamMyTerms200ResponseInner.md)
  - [ExamRegisterRequest](docs/ExamRegisterRequest.md)
  - [ExamRegistrationList200ResponseInner](docs/ExamRegistrationList200ResponseInner.md)
+ - [ExamSeatingList200ResponseInner](docs/ExamSeatingList200ResponseInner.md)
  - [ExamTermCreateRequest](docs/ExamTermCreateRequest.md)
  - [ExamTermList200ResponseInner](docs/ExamTermList200ResponseInner.md)
  - [ExamTermUpdateRequest](docs/ExamTermUpdateRequest.md)
+ - [FlashcardCreateRequest](docs/FlashcardCreateRequest.md)
+ - [FlashcardList200ResponseInner](docs/FlashcardList200ResponseInner.md)
+ - [FlashcardSetCreateRequest](docs/FlashcardSetCreateRequest.md)
+ - [FlashcardSetList200ResponseInner](docs/FlashcardSetList200ResponseInner.md)
+ - [FlashcardSetUpdateRequest](docs/FlashcardSetUpdateRequest.md)
+ - [FlashcardUpdateRequest](docs/FlashcardUpdateRequest.md)
  - [FmAssignAssistantToChairRequest](docs/FmAssignAssistantToChairRequest.md)
  - [FmCreateAssistant201Response](docs/FmCreateAssistant201Response.md)
  - [FmCreateAssistantRequest](docs/FmCreateAssistantRequest.md)
@@ -827,6 +848,8 @@ Class | Method | HTTP request | Description
  - [PostUpdateRequest](docs/PostUpdateRequest.md)
  - [PostVotePoll200Response](docs/PostVotePoll200Response.md)
  - [PostVotePollRequest](docs/PostVotePollRequest.md)
+ - [PublicFlashcardSetGet200Response](docs/PublicFlashcardSetGet200Response.md)
+ - [PublicFlashcardSetGet200ResponseCardsInner](docs/PublicFlashcardSetGet200ResponseCardsInner.md)
  - [PublicMaterialGet200Response](docs/PublicMaterialGet200Response.md)
  - [PublicMaterialGet200ResponseAttachmentsInner](docs/PublicMaterialGet200ResponseAttachmentsInner.md)
  - [ReportMonthly200Response](docs/ReportMonthly200Response.md)

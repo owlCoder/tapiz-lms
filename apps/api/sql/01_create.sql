@@ -22,7 +22,14 @@ CREATE TABLE universities (
   -- Opt-in BYOS (Bring Your Own Storage, institution plan only) — status mirror
   -- of the storage service's provider_scope_bindings (HttpStorageAdminClient.ts).
   byos_storage_enabled     BOOLEAN                  DEFAULT FALSE,
-  byos_storage_provider_id TEXT
+  byos_storage_provider_id TEXT,
+  -- Per-university retention overrides (months). NULL = use the global default constant
+  -- in RetentionService.ts. Keep in sync with RETENTION.md.
+  notification_retention_months          INTEGER,
+  activity_log_retention_months          INTEGER,
+  audit_log_retention_months             INTEGER,
+  office_hours_retention_months          INTEGER,
+  quiz_attempt_payload_retention_months  INTEGER
 );
 
 -- ── faculties ────────────────────────────────────────────────
@@ -875,6 +882,50 @@ CREATE TABLE exam_eligibility_conditions (
   threshold_value DOUBLE PRECISION NOT NULL
 );
 CREATE INDEX idx_exam_eligibility_term ON exam_eligibility_conditions(exam_term_id);
+
+-- Flat seat list per term: seat_number runs 1..max_seats, one row per registered student.
+-- Regenerated wholesale on each "generate seating chart" call — no separate room/layout entity.
+CREATE TABLE exam_seat_assignments (
+  id            SERIAL      PRIMARY KEY,
+  exam_term_id  INTEGER     NOT NULL REFERENCES exam_terms(id) ON DELETE CASCADE,
+  student_id    INTEGER     NOT NULL REFERENCES students(id)   ON DELETE CASCADE,
+  seat_number   INTEGER     NOT NULL,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE UNIQUE INDEX uq_exam_seats_term_student ON exam_seat_assignments (exam_term_id, student_id);
+CREATE INDEX idx_exam_seats_term ON exam_seat_assignments (exam_term_id);
+
+-- ── flashcard study sets (student-owned) ────────────────────────
+CREATE TABLE flashcard_sets (
+  id         SERIAL       PRIMARY KEY,
+  name       VARCHAR(200) NOT NULL,
+  subject_id INTEGER      NOT NULL REFERENCES subjects(id) ON DELETE CASCADE,
+  student_id INTEGER      NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+  "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  "updatedAt" TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX idx_flashcard_sets_subject ON flashcard_sets (subject_id);
+CREATE INDEX idx_flashcard_sets_student ON flashcard_sets (student_id);
+
+CREATE TABLE flashcards (
+  id         SERIAL      PRIMARY KEY,
+  set_id     INTEGER     NOT NULL REFERENCES flashcard_sets(id) ON DELETE CASCADE,
+  question   TEXT        NOT NULL,
+  answer     TEXT        NOT NULL,
+  position   INTEGER     NOT NULL DEFAULT 0,
+  "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX idx_flashcards_set ON flashcards (set_id);
+
+-- Public share link (read-only) — same opaque-token pattern as material_public_tokens.
+CREATE TABLE flashcard_set_public_tokens (
+  id         SERIAL      PRIMARY KEY,
+  token      UUID        NOT NULL UNIQUE DEFAULT gen_random_uuid(),
+  set_id     INTEGER     NOT NULL REFERENCES flashcard_sets(id) ON DELETE CASCADE,
+  expires_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX idx_flashcard_set_tokens_set ON flashcard_set_public_tokens (set_id);
 
 -- ── team projects ─────────────────────────────────────────────
 CREATE TABLE project_teams (

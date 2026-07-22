@@ -7,6 +7,7 @@ import type {
   CreateExamTermDto,
   EligibilityConditionDto,
   ExamRegistrationDto,
+  ExamSeatAssignmentDto,
   ExamTermDto,
   SetEligibilityConditionsDto,
   StudentExamTermDto,
@@ -175,6 +176,29 @@ export class ExamService implements IExamService {
     const access = await this.assertAssistantAccess(assistantId, term.value.subjectId);
     if (!access.ok) return access;
     return this.repo.replaceEligibilityConditions(termId, dto.conditions);
+  }
+
+  async generateSeatingChart(assistantId: number, termId: number): Promise<Result<ExamSeatAssignmentDto[]>> {
+    const term = await this.repo.getTermById(termId);
+    if (!term.ok) return term;
+    const access = await this.assertAssistantAccess(assistantId, term.value.subjectId);
+    if (!access.ok) return access;
+
+    // Never silently truncate: if capacity was lowered after students registered, the assistant
+    // must resolve the overbooking (raise maxSeats or drop registrations) before a chart exists.
+    if (term.value.maxSeats != null && term.value.registeredCount > term.value.maxSeats) {
+      return ErrCode(MessageCode.EXAM_TERM_FULL);
+    }
+
+    return this.repo.generateSeating(termId);
+  }
+
+  async getSeatingChart(assistantId: number, termId: number): Promise<Result<ExamSeatAssignmentDto[]>> {
+    const term = await this.repo.getTermById(termId);
+    if (!term.ok) return term;
+    const access = await this.assertAssistantAccess(assistantId, term.value.subjectId);
+    if (!access.ok) return access;
+    return this.repo.getSeating(termId);
   }
 
   /**

@@ -1,47 +1,7 @@
-.page {
-  position: relative;
-  min-height: 100vh;
-  overflow-x: clip;
-  background: var(--color-ink-000);
-  color: var(--color-txt-1);
-}
-
-.glow {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.8;
-  background:
-    radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--color-signal-400) 12%, transparent), transparent 32rem),
-    linear-gradient(180deg, var(--color-ink-200), var(--color-ink-000) 18rem);
-}
-
-.header {
-  border-bottom: 1px solid var(--color-border);
-  padding: 0 1.5rem;
-  height: 3.5rem;
-  display: flex;
-  align-items: center;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-}
-
-.logoText {
-  font-weight: 700;
-  font-size: 0.875rem;
-  color: var(--color-txt-1);
-}
-
 .main {
   max-width: 700px;
   margin: 0 auto;
-  padding: 2.5rem 1.5rem;
+  padding: 2.5rem 1.5rem 4rem;
 }
 
 .message {
@@ -51,11 +11,12 @@
 }
 
 .errorCard {
-  border-radius: 1rem;
+  border-radius: var(--radius-2xl, 20px);
   border: 1px solid var(--color-border);
   background: color-mix(in srgb, var(--color-ink-200) 86%, transparent);
-  padding: 2rem 1.5rem;
+  padding: 2.5rem 1.75rem;
   text-align: center;
+  box-shadow: var(--tapiz-shadow-sm, 0 1px 2px rgb(0 0 0 / 0.06));
 }
 
 .errorTitle {
@@ -74,18 +35,25 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  border-radius: 1rem;
+  border-radius: var(--radius-2xl, 20px);
   border: 1px solid var(--color-border);
   background: color-mix(in srgb, var(--color-ink-200) 86%, transparent);
-  padding: 1.75rem;
+  padding: 2rem;
+  box-shadow: var(--tapiz-shadow-sm, 0 1px 2px rgb(0 0 0 / 0.06));
 }
 
 .folder {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  width: fit-content;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-primary-300) 20%, transparent);
+  background: var(--color-tint-lavender);
+  padding: 0.25rem 0.625rem;
   font-size: 0.6875rem;
   font-weight: 600;
-  color: var(--color-txt-4);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  color: var(--color-primary-300);
 }
 
 .title {
@@ -116,9 +84,7 @@
 .attachmentList {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md, 8px);
-  overflow: hidden;
+  gap: 0.5rem;
 }
 
 .attachment {
@@ -126,13 +92,22 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1rem;
-  gap: 1rem;
-  background: color-mix(in srgb, var(--color-ink-200) 70%, transparent);
-  border-bottom: 1px solid var(--color-border);
+  gap: 0.75rem;
+  background: color-mix(in srgb, var(--color-ink-300) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border) 65%, transparent);
+  border-radius: var(--radius-lg, 12px);
 }
 
-.attachment:last-child {
-  border-bottom: none;
+.fileIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-md, 8px);
+  background: color-mix(in srgb, var(--color-primary-300) 12%, transparent);
+  color: var(--color-primary-300);
 }
 
 .attachmentInfo {
@@ -140,6 +115,7 @@
   flex-direction: column;
   gap: 0.125rem;
   min-width: 0;
+  flex: 1;
 }
 
 .fileName {
@@ -158,35 +134,13 @@
 
 .fileMissing {
   font-size: 0.6875rem;
-  color: var(--color-warn-300, var(--color-signal-400));
-}
-
-.downloadBtn {
-  padding: 0.375rem 0.875rem;
-  background: var(--color-primary-300);
-  color: var(--btn-primary-color);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  white-space: nowrap;
-  flex-shrink: 0;
-  border: none;
-  border-radius: var(--radius-sm, 4px);
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.downloadBtn:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--color-primary-300) 85%, var(--color-ink-100));
-}
-
-.downloadBtn:disabled {
-  opacity: 0.6;
-  cursor: default;
+  color: var(--color-signal-400);
 }
 
 .noUrl {
   font-size: 0.75rem;
   color: var(--color-txt-4);
+  flex-shrink: 0;
 }
 
 .noAttachments {

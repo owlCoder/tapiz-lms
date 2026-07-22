@@ -1,6 +1,8 @@
 import { sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import type { IRetentionRepository, RetentionCandidateCounts } from "../../../Domain/repositories/maintenance/IRetentionRepository";
+import type {
+  IRetentionRepository, RetentionCandidateCounts, RetentionDefaultMonths,
+} from "../../../Domain/repositories/maintenance/IRetentionRepository";
 
 const ACADEMIC_YEAR_RE = "^[0-9]{4}/[0-9]{4}$";
 
@@ -24,10 +26,7 @@ export class RetentionRepository implements IRetentionRepository {
     return result.rows.map((r) => String((r as { academic_year: string }).academic_year));
   }
 
-  async countPurgeCandidates(
-    years: string[],
-    cutoffs: { notifications: Date; activityLogs: Date; auditLogs: Date; officeHours: Date; quizAttemptPayloads: Date },
-  ): Promise<RetentionCandidateCounts> {
+  async countPurgeCandidates(years: string[], defaults: RetentionDefaultMonths): Promise<RetentionCandidateCounts> {
     const [attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, quizAttemptPayloadsToStrip] = await Promise.all([
       years.length === 0
         ? Promise.resolve(0)
@@ -37,15 +36,39 @@ export class RetentionRepository implements IRetentionRepository {
             JOIN subjects s  ON s.id = se.subject_id
             WHERE s.academic_year = ANY(${years})
           `),
-      this.count(sql`SELECT COUNT(*)::int AS n FROM notifications WHERE "createdAt" < ${cutoffs.notifications}`),
-      this.count(sql`SELECT COUNT(*)::int AS n FROM activity_logs WHERE created_at < ${cutoffs.activityLogs}`),
-      this.count(sql`SELECT COUNT(*)::int AS n FROM audit_logs WHERE created_at < ${cutoffs.auditLogs}`),
-      this.count(sql`SELECT COUNT(*)::int AS n FROM content_drafts WHERE expires_at < NOW()`),
-      this.count(sql`SELECT COUNT(*)::int AS n FROM office_hours_slots WHERE starts_at < ${cutoffs.officeHours}`),
       this.count(sql`
-        SELECT COUNT(*)::int AS n FROM quiz_attempts
-        WHERE "submittedAt" IS NOT NULL AND "submittedAt" < ${cutoffs.quizAttemptPayloads}
-          AND ("draftAnswers" != '{}'::jsonb OR "questionOrder" != '[]'::jsonb OR "optionOrders" != '{}'::jsonb)
+        SELECT COUNT(*)::int AS n FROM notifications n
+        LEFT JOIN assistants asn ON asn.id = n.assistant_id
+        LEFT JOIN universities un ON un.id = asn."universityId"
+        WHERE n."createdAt" < NOW() - (COALESCE(un.notification_retention_months, ${defaults.notifications}) || ' months')::interval
+      `),
+      this.count(sql`
+        SELECT COUNT(*)::int AS n FROM activity_logs al
+        LEFT JOIN faculties fa ON fa.id = al."facultyId"
+        LEFT JOIN universities ua ON ua.id = fa."universityId"
+        WHERE al.created_at < NOW() - (COALESCE(ua.activity_log_retention_months, ${defaults.activityLogs}) || ' months')::interval
+      `),
+      this.count(sql`
+        SELECT COUNT(*)::int AS n FROM audit_logs adl
+        LEFT JOIN faculties fd ON fd.id = adl."facultyId"
+        LEFT JOIN universities ud ON ud.id = fd."universityId"
+        WHERE adl.created_at < NOW() - (COALESCE(ud.audit_log_retention_months, ${defaults.auditLogs}) || ' months')::interval
+      `),
+      this.count(sql`SELECT COUNT(*)::int AS n FROM content_drafts WHERE expires_at < NOW()`),
+      this.count(sql`
+        SELECT COUNT(*)::int AS n FROM office_hours_slots ohs
+        LEFT JOIN assistants aso ON aso.id = ohs.assistant_id
+        LEFT JOIN universities uo ON uo.id = aso."universityId"
+        WHERE ohs.starts_at < NOW() - (COALESCE(uo.office_hours_retention_months, ${defaults.officeHours}) || ' months')::interval
+      `),
+      this.count(sql`
+        SELECT COUNT(*)::int AS n FROM quiz_attempts qa
+        LEFT JOIN quizzes qz ON qz.id = qa.quiz_id
+        LEFT JOIN assistants qas ON qas.id = qz.assistant_id
+        LEFT JOIN universities uq ON uq.id = qas."universityId"
+        WHERE qa."submittedAt" IS NOT NULL
+          AND qa."submittedAt" < NOW() - (COALESCE(uq.quiz_attempt_payload_retention_months, ${defaults.quizAttemptPayloads}) || ' months')::interval
+          AND (qa."draftAnswers" != '{}'::jsonb OR qa."questionOrder" != '[]'::jsonb OR qa."optionOrders" != '{}'::jsonb)
       `),
     ]);
     return { attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, quizAttemptPayloadsToStrip };
@@ -90,29 +113,48 @@ export class RetentionRepository implements IRetentionRepository {
     return result.rowCount ?? 0;
   }
 
-  async deleteNotificationsBatch(cutoff: Date, limit: number): Promise<number> {
+  async deleteNotificationsBatch(defaultMonths: number, limit: number): Promise<number> {
     // notification_reads rows go with them via ON DELETE CASCADE.
+    // Per-row cutoff = owning university's override (via assistant_id), falling back to
+    // defaultMonths when the university has no override or the notification has no
+    // resolvable owning assistant/university.
     const result = await this.db.execute(sql`
       DELETE FROM notifications WHERE id IN (
-        SELECT id FROM notifications WHERE "createdAt" < ${cutoff} LIMIT ${limit}
+        SELECT n.id FROM notifications n
+        LEFT JOIN assistants asn ON asn.id = n.assistant_id
+        LEFT JOIN universities un ON un.id = asn."universityId"
+        WHERE n."createdAt" < NOW() - (COALESCE(un.notification_retention_months, ${defaultMonths}) || ' months')::interval
+        LIMIT ${limit}
       )
     `);
     return result.rowCount ?? 0;
   }
 
-  async deleteActivityLogsBatch(cutoff: Date, limit: number): Promise<number> {
+  async deleteActivityLogsBatch(defaultMonths: number, limit: number): Promise<number> {
     const result = await this.db.execute(sql`
       DELETE FROM activity_logs WHERE id IN (
-        SELECT id FROM activity_logs WHERE created_at < ${cutoff} LIMIT ${limit}
+        SELECT al.id FROM activity_logs al
+        LEFT JOIN faculties fa ON fa.id = al."facultyId"
+        LEFT JOIN universities ua ON ua.id = fa."universityId"
+        WHERE al.created_at < NOW() - (COALESCE(ua.activity_log_retention_months, ${defaultMonths}) || ' months')::interval
+        LIMIT ${limit}
       )
     `);
     return result.rowCount ?? 0;
   }
 
-  async deleteAuditLogsBatch(cutoff: Date, limit: number): Promise<number> {
+  async deleteAuditLogsBatch(defaultMonths: number, limit: number): Promise<number> {
+    // actorId is polymorphic across roles (student/assistant/faculty_manager/super_admin),
+    // so scoping goes through facultyId (already populated on faculty-scoped actions) rather
+    // than actorId — rows with no facultyId (e.g. super_admin university-level actions) fall
+    // back to defaultMonths, same as any university with no override.
     const result = await this.db.execute(sql`
       DELETE FROM audit_logs WHERE id IN (
-        SELECT id FROM audit_logs WHERE created_at < ${cutoff} LIMIT ${limit}
+        SELECT adl.id FROM audit_logs adl
+        LEFT JOIN faculties fd ON fd.id = adl."facultyId"
+        LEFT JOIN universities ud ON ud.id = fd."universityId"
+        WHERE adl.created_at < NOW() - (COALESCE(ud.audit_log_retention_months, ${defaultMonths}) || ' months')::interval
+        LIMIT ${limit}
       )
     `);
     return result.rowCount ?? 0;
@@ -127,25 +169,33 @@ export class RetentionRepository implements IRetentionRepository {
     return result.rowCount ?? 0;
   }
 
-  async deleteExpiredOfficeHoursSlotsBatch(cutoff: Date, limit: number): Promise<number> {
+  async deleteExpiredOfficeHoursSlotsBatch(defaultMonths: number, limit: number): Promise<number> {
     // office_hours_bookings cascade with the slot.
     const result = await this.db.execute(sql`
       DELETE FROM office_hours_slots WHERE id IN (
-        SELECT id FROM office_hours_slots WHERE starts_at < ${cutoff} LIMIT ${limit}
+        SELECT ohs.id FROM office_hours_slots ohs
+        LEFT JOIN assistants aso ON aso.id = ohs.assistant_id
+        LEFT JOIN universities uo ON uo.id = aso."universityId"
+        WHERE ohs.starts_at < NOW() - (COALESCE(uo.office_hours_retention_months, ${defaultMonths}) || ' months')::interval
+        LIMIT ${limit}
       )
     `);
     return result.rowCount ?? 0;
   }
 
-  async stripQuizAttemptPayloadsBatch(cutoff: Date, limit: number): Promise<number> {
+  async stripQuizAttemptPayloadsBatch(defaultMonths: number, limit: number): Promise<number> {
     // Only clears in-progress working state; score/maxScore and attempt_answers.selectedOptions
     // (still read by the results review UI) are never touched.
     const result = await this.db.execute(sql`
       UPDATE quiz_attempts SET "draftAnswers" = '{}'::jsonb, "questionOrder" = '[]'::jsonb, "optionOrders" = '{}'::jsonb
       WHERE id IN (
-        SELECT id FROM quiz_attempts
-        WHERE "submittedAt" IS NOT NULL AND "submittedAt" < ${cutoff}
-          AND ("draftAnswers" != '{}'::jsonb OR "questionOrder" != '[]'::jsonb OR "optionOrders" != '{}'::jsonb)
+        SELECT qa.id FROM quiz_attempts qa
+        LEFT JOIN quizzes qz ON qz.id = qa.quiz_id
+        LEFT JOIN assistants qas ON qas.id = qz.assistant_id
+        LEFT JOIN universities uq ON uq.id = qas."universityId"
+        WHERE qa."submittedAt" IS NOT NULL
+          AND qa."submittedAt" < NOW() - (COALESCE(uq.quiz_attempt_payload_retention_months, ${defaultMonths}) || ' months')::interval
+          AND (qa."draftAnswers" != '{}'::jsonb OR qa."questionOrder" != '[]'::jsonb OR qa."optionOrders" != '{}'::jsonb)
         LIMIT ${limit}
       )
     `);

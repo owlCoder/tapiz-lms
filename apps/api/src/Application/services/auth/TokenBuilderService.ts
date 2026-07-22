@@ -121,7 +121,7 @@ export class TokenBuilderService {
     );
   }
 
-  async buildFacultyManagerToken(manager: FacultyManager): Promise<string> {
+  async buildFacultyManagerToken(manager: FacultyManager): Promise<{ token: string; facultyLogoUrl: string | null }> {
     const facRes = await this.facultyRepo.findById(manager.facultyId);
     const faculty = facRes?.ok ? facRes.value : null;
     const univId = faculty?.universityId ?? null;
@@ -133,7 +133,7 @@ export class TokenBuilderService {
     const university = univRes?.ok ? univRes.value : null;
     const planExpiresAt = this.resolvePlanExpiry(faculty, university);
 
-    return this.tokenService.generateToken(
+    const token = this.tokenService.generateToken(
       manager.id,
       manager.email,
       "faculty_manager",
@@ -152,5 +152,6 @@ export class TokenBuilderService {
         planExpiresAt,
       },
     );
+    return { token, facultyLogoUrl: faculty?.logoUrl ?? null };
   }
 }

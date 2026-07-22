@@ -15,6 +15,7 @@ import {
   examOkResultSchema,
   examRegistrationListSchema,
   examRegistrationSchema,
+  examSeatingChartSchema,
   examTermListSchema,
   examTermSchema,
   studentExamTermListSchema,
@@ -232,6 +233,45 @@ export const examEligibilitySetContract = defineContract({
   },
 });
 
+export const examSeatingGenerateContract = defineContract({
+  operationId: "examSeatingGenerate",
+  tags: ["exams"],
+  method: "post",
+  path: "/terms/:id/seating",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: examTermIdParamSchema },
+  responses: {
+    200: { json: examSeatingChartSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    409: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const examSeatingListContract = defineContract({
+  operationId: "examSeatingList",
+  tags: ["exams"],
+  method: "get",
+  path: "/terms/:id/seating",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: examTermIdParamSchema },
+  responses: {
+    200: { json: examSeatingChartSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const examContractManifest = defineContractRouter({
   prefix: "/exams",
   routes: [
@@ -246,5 +286,7 @@ export const examContractManifest = defineContractRouter({
     examAssignSlotContract,
     examEligibilityListContract,
     examEligibilitySetContract,
+    examSeatingGenerateContract,
+    examSeatingListContract,
   ],
 });

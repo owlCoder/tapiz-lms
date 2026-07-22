@@ -70,9 +70,8 @@ export default function FMDepartmentsPage() {
               {t("fm.departments.toggleOpenDept")}
             </Button>
           }
+          aside={<InfoBanner text={t("fm.departments.info")} />}
         />
-
-        <InfoBanner text={t("fm.departments.info")} />
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <section>
@@ -141,8 +140,10 @@ export default function FMDepartmentsPage() {
         isOpen={actions.showDeptCreate}
         onClose={() => { actions.setShowDeptCreate(false); actions.setDeptForm(EMPTY_NAME_FORM); }}
         title={t("departments.newDept")}
+        subtitle={t("departments.newDeptSubtitle")}
         icon={<Plus size={18} className="text-primary-300" />}
         closeLabel={t("departments.cancelLabel")}
+        showCloseButton={false}
         footer={
           <div className="flex gap-2">
             <Button
@@ -173,8 +174,10 @@ export default function FMDepartmentsPage() {
         isOpen={actions.showChairCreate}
         onClose={() => { actions.setShowChairCreate(false); actions.setChairForm(EMPTY_NAME_FORM); }}
         title={t("departments.newChair")}
+        subtitle={t("departments.newChairSubtitle")}
         icon={<Plus size={18} className="text-primary-300" />}
         closeLabel={t("departments.cancelLabel")}
+        showCloseButton={false}
         footer={
           <div className="flex gap-2">
             <Button

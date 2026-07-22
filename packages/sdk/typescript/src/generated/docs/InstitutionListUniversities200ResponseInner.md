@@ -19,6 +19,11 @@ Name | Type | Description | Notes
 **licenseUpdatedAt** | **string** |  | [default to undefined]
 **isActive** | **boolean** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
+**notificationRetentionMonths** | **number** |  | [optional] [default to undefined]
+**activityLogRetentionMonths** | **number** |  | [optional] [default to undefined]
+**auditLogRetentionMonths** | **number** |  | [optional] [default to undefined]
+**officeHoursRetentionMonths** | **number** |  | [optional] [default to undefined]
+**quizAttemptPayloadRetentionMonths** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -40,6 +45,11 @@ const instance: InstitutionListUniversities200ResponseInner = {
     licenseUpdatedAt,
     isActive,
     createdAt,
+    notificationRetentionMonths,
+    activityLogRetentionMonths,
+    auditLogRetentionMonths,
+    officeHoursRetentionMonths,
+    quizAttemptPayloadRetentionMonths,
 };
 ```
 

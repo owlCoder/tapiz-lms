@@ -12,6 +12,11 @@
 | **website** | [**java.net.URI**](java.net.URI.md) |  |  [optional] |
 | **plan** | [**inline**](#Plan) |  |  [optional] |
 | **isActive** | **kotlin.Boolean** |  |  [optional] |
+| **notificationRetentionMonths** | **kotlin.Int** |  |  [optional] |
+| **activityLogRetentionMonths** | **kotlin.Int** |  |  [optional] |
+| **auditLogRetentionMonths** | **kotlin.Int** |  |  [optional] |
+| **officeHoursRetentionMonths** | **kotlin.Int** |  |  [optional] |
+| **quizAttemptPayloadRetentionMonths** | **kotlin.Int** |  |  [optional] |
 
 
 <a id="Plan"></a>
