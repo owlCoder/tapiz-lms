@@ -24,7 +24,10 @@ export async function generateExamRegistrationsExcel(
     views: [{ state: "frozen", ySplit: 2 }],
   });
 
-  const columns = ["Termin", "Broj indeksa", "Ime", "Prezime"];
+  const hasSeats = registrations.some((r) => r.seatNumber != null);
+  const columns = hasSeats
+    ? ["Termin", "Broj indeksa", "Ime", "Prezime", "Sedište"]
+    : ["Termin", "Broj indeksa", "Ime", "Prezime"];
 
   const titleRow = ws.addRow([`${termName} · ${subjectName} · ${formatDateTime(examAt)}`]);
   titleRow.height = 28;
@@ -71,7 +74,11 @@ export async function generateExamRegistrationsExcel(
       ws.mergeCells(groupRow.number, 1, groupRow.number, columns.length);
     }
 
-    const dataRow = ws.addRow(["", r.indexNumber, r.firstName, r.lastName]);
+    const dataRow = ws.addRow(
+      hasSeats
+        ? ["", r.indexNumber, r.firstName, r.lastName, r.seatNumber ?? ""]
+        : ["", r.indexNumber, r.firstName, r.lastName],
+    );
     dataRow.height = 18;
     dataRow.eachCell((cell) => {
       cell.font = { name: "Calibri", size: 10 };
@@ -90,6 +97,7 @@ export async function generateExamRegistrationsExcel(
   ws.getColumn(2).width = 16;
   ws.getColumn(3).width = 18;
   ws.getColumn(4).width = 22;
+  if (hasSeats) ws.getColumn(5).width = 12;
 
   return workbook.xlsx.writeBuffer();
 }

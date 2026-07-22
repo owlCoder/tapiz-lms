@@ -12,6 +12,7 @@ export const ExamRegistrationsBodySchema = z.object({
     smer:           z.string().max(100),
     registeredAt:   z.string().max(50),
     assignedSlotAt: z.string().max(50).nullable().optional(),
+    seatNumber:     z.number().nullable().optional(),
   })).max(5000),
 });
 
