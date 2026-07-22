@@ -79,3 +79,14 @@ export function parseCsv(input: string): string[][] {
 
   return records;
 }
+
+/**
+ * Minimal RFC4180-ish CSV serializer — the inverse of parseCsv(). Quotes a field
+ * only if it contains a comma, quote, or newline; escapes embedded quotes as `""`.
+ */
+export function stringifyCsv(rows: string[][]): string {
+  const quoteField = (value: string): string =>
+    /["\n\r,]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+
+  return rows.map((row) => row.map(quoteField).join(",")).join("\r\n") + "\r\n";
+}

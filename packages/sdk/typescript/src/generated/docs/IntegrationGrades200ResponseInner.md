@@ -6,6 +6,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **studentId** | **number** |  | [default to undefined]
+**studentIndexNumber** | **number** |  | [default to undefined]
+**studentFirstName** | **string** |  | [default to undefined]
+**studentLastName** | **string** |  | [default to undefined]
 **subjectId** | **number** |  | [default to undefined]
 **subjectName** | **string** |  | [default to undefined]
 **columnId** | **number** |  | [default to undefined]
@@ -19,6 +22,9 @@ import { IntegrationGrades200ResponseInner } from '@tapizlabs/sdk-generated-ts';
 
 const instance: IntegrationGrades200ResponseInner = {
     studentId,
+    studentIndexNumber,
+    studentFirstName,
+    studentLastName,
     subjectId,
     subjectName,
     columnId,

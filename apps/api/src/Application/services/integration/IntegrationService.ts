@@ -7,7 +7,7 @@ import type { Student } from "../../../Domain/models/Student";
 export class IntegrationService implements IIntegrationService {
   constructor(private readonly repo: IIntegrationRepository) {}
 
-  getGrades(scope: IntegrationScope, subjectId: number, studentId: number): Promise<Result<IntegrationGradeDto[]>> {
+  getGrades(scope: IntegrationScope, subjectId: number, studentId?: number): Promise<Result<IntegrationGradeDto[]>> {
     return this.repo.getGrades(scope, subjectId, studentId);
   }
 

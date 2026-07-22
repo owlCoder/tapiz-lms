@@ -247,7 +247,17 @@
     "confirm": "Потврди одржавање",
     "confirmQuestion": "Покренути одржавање у трајању од {{duration}} мин? Сви студенти биће одјављени.",
     "confirmBtn": "Потврди",
-    "cancelBtn": "Одустани"
+    "cancelBtn": "Одустани",
+    "scheduleTab": "Покрени одмах",
+    "scheduleForLaterTab": "Закажи за касније",
+    "scheduledFor": "Заказан почетак",
+    "scheduledMessageLabel": "Порука (опционо)",
+    "scheduledMessagePlaceholder": "Приказује се у најави",
+    "scheduleBtn": "Закажи",
+    "cancelScheduleBtn": "Откажи најаву",
+    "scheduledCountdown": "Почиње за",
+    "bannerText": "Заказано одржавање {{date}}, у трајању од {{duration}} мин.",
+    "bannerDismiss": "Затвори"
   },
   "attendanceChart": {
     "title": "Присуство по терминима",

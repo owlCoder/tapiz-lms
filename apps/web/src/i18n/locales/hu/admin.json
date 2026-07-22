@@ -156,7 +156,11 @@
       "errorDelete": "Hiba a logó törlésekor.",
       "errorFormat": "Engedélyezett formátumok: PNG és JPG/JPEG.",
       "errorSize": "Maximális méret: 2 MB.",
-      "toggleClose": "Bezárás"
+      "toggleClose": "Bezárás",
+      "preview": "Előnézet",
+      "previewTitle": "Logó előnézete",
+      "previewNavbarLabel": "Felső navigációs sáv",
+      "previewSidebarLabel": "Oldalsáv"
     }
   },
   "departments": {
@@ -170,6 +174,8 @@
     "facultyLabel": "Kar",
     "newDept": "Új tanszék",
     "newChair": "Új szék",
+    "newDeptSubtitle": "Tanszék hozzáadása a kar szervezeti struktúrájához",
+    "newChairSubtitle": "Szék hozzáadása a kiválasztott tanszékhez",
     "formNewDept": "Új tanszék",
     "formNewChair": "Új szék",
     "formEditDept": "Szerkesztés - {{name}}",
@@ -447,6 +453,7 @@
   "fm": {
     "assistantForm": {
       "sectionTitle": "Új asszisztens",
+      "subtitle": "Asszisztensi fiók és tanszéki besorolás",
       "firstName": "Keresztnév",
       "lastName": "Vezetéknév",
       "email": "E-mail",
@@ -594,6 +601,7 @@
       "toggleClose": "Bezárás",
       "info": "Szakirányok hozzáadása és kezelése. A deaktiválás elrejti a szakirányt a regisztrációból - a meglévő hallgatók nem érintettek.",
       "newTitle": "Új szakirány",
+      "newSubtitle": "Adja meg a szakirány adatait a kari felvételéhez.",
       "section": "Szakirányok",
       "empty": "Nincs meghatározott szakirány",
       "fields": {
@@ -751,7 +759,9 @@
     "subtitle": "Gép-gép hozzáférési kulcsok kezelése · {{count}} rekord",
     "info": "Az API kulcsokkal külső rendszerek (pl. egy egyetem hallgatói nyilvántartó irodája) emberi bejelentkezés nélkül olvashatnak adatokat az LMS-ből. A nyílt szöveges kulcs csak egyszer, közvetlenül a létrehozás után jelenik meg.",
     "createSection": "Új API kulcs",
+    "createSectionSubtitle": "Nevezze el a kulcsot és válassza ki az elérhető hatásköröket.",
     "createdSection": "API kulcs létrehozva",
+    "createdSectionSubtitle": "Az új kulcsa és egy használatra kész kérés-példa.",
     "createdWarning": "Másolja ki most ezt a kulcsot - többé nem jelenik meg.",
     "listSection": "API kulcsok listája",
     "searchPlaceholder": "Szűrés név vagy előtag szerint...",

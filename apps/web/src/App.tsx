@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { AppRoutes, MaintenanceGate, OfflineGate } from "./app/routing";
 import { DevEnvironmentBadge } from "./app/DevEnvironmentBadge";
 import { AppErrorFallback } from "./app/AppErrorFallback";
+import { MaintenanceScheduleBanner } from "./shared/components/layout/MaintenanceScheduleBanner";
 import { ErrorBoundary, setConfirmDialogDefaults } from "@tapizlabs/ui";
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
       <Suspense fallback={null}>
         <DevEnvironmentBadge />
         <OfflineGate>
+          <MaintenanceScheduleBanner />
           <MaintenanceGate>
             <AppRoutes />
           </MaintenanceGate>

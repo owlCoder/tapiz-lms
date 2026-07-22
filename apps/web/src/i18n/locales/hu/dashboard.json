@@ -247,7 +247,17 @@
     "confirm": "Karbantartás megerősítése",
     "confirmQuestion": "Elindítja a karbantartást {{duration}} percre? Minden hallgató ki lesz jelentkeztetve.",
     "confirmBtn": "Megerősítés",
-    "cancelBtn": "Mégse"
+    "cancelBtn": "Mégse",
+    "scheduleTab": "Indítás most",
+    "scheduleForLaterTab": "Ütemezés későbbre",
+    "scheduledFor": "Ütemezett kezdés",
+    "scheduledMessageLabel": "Üzenet (opcionális)",
+    "scheduledMessagePlaceholder": "A hirdetési sávban jelenik meg",
+    "scheduleBtn": "Ütemezés",
+    "cancelScheduleBtn": "Ütemezés törlése",
+    "scheduledCountdown": "Kezdés eddig",
+    "bannerText": "Tervezett karbantartás: {{date}}, időtartam {{duration}} perc.",
+    "bannerDismiss": "Bezárás"
   },
   "attendanceChart": {
     "title": "Jelenlét alkalmanként",

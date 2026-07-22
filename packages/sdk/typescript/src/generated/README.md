@@ -257,6 +257,7 @@ Class | Method | HTTP request | Description
 *InstitutionsApi* | [**institutionListStudyProgramsByFaculty**](docs/InstitutionsApi.md#institutionliststudyprogramsbyfaculty) | **GET** /institutions/faculties/{facId}/study-programs | 
 *InstitutionsApi* | [**institutionListUniversities**](docs/InstitutionsApi.md#institutionlistuniversities) | **GET** /institutions/universities | 
 *IntegrationApi* | [**integrationGrades**](docs/IntegrationApi.md#integrationgrades) | **GET** /integrations/v1/grades | 
+*IntegrationApi* | [**integrationGradesExport**](docs/IntegrationApi.md#integrationgradesexport) | **GET** /integrations/v1/grades/export | 
 *IntegrationApi* | [**integrationStudents**](docs/IntegrationApi.md#integrationstudents) | **GET** /integrations/v1/students | 
 *KnowledgeApi* | [**knowledgeBankAttemptsExport**](docs/KnowledgeApi.md#knowledgebankattemptsexport) | **GET** /knowledge/banks/{bankId}/attempts-export | 
 *KnowledgeApi* | [**knowledgeBankCreate**](docs/KnowledgeApi.md#knowledgebankcreate) | **POST** /knowledge/banks/subject/{subjectId} | 
@@ -458,6 +459,8 @@ Class | Method | HTTP request | Description
 *SyllabusApi* | [**syllabusUpdate**](docs/SyllabusApi.md#syllabusupdate) | **PATCH** /syllabus/{id} | 
 *SystemApi* | [**healthLive**](docs/SystemApi.md#healthlive) | **GET** /health/live | 
 *SystemApi* | [**healthReady**](docs/SystemApi.md#healthready) | **GET** /health/ready | 
+*SystemApi* | [**maintenanceCancelSchedule**](docs/SystemApi.md#maintenancecancelschedule) | **POST** /maintenance/schedule/cancel | 
+*SystemApi* | [**maintenanceSchedule**](docs/SystemApi.md#maintenanceschedule) | **POST** /maintenance/schedule | 
 *SystemApi* | [**maintenanceStart**](docs/SystemApi.md#maintenancestart) | **POST** /maintenance/start | 
 *SystemApi* | [**maintenanceStatus**](docs/SystemApi.md#maintenancestatus) | **GET** /maintenance/status | 
 *SystemApi* | [**maintenanceStop**](docs/SystemApi.md#maintenancestop) | **POST** /maintenance/stop | 
@@ -767,6 +770,9 @@ Class | Method | HTTP request | Description
  - [MailboxTestConnectionRequest](docs/MailboxTestConnectionRequest.md)
  - [MailboxTestConnectionRequestOneOf](docs/MailboxTestConnectionRequestOneOf.md)
  - [MailboxTestConnectionRequestOneOf1](docs/MailboxTestConnectionRequestOneOf1.md)
+ - [MaintenanceCancelSchedule200Response](docs/MaintenanceCancelSchedule200Response.md)
+ - [MaintenanceSchedule201Response](docs/MaintenanceSchedule201Response.md)
+ - [MaintenanceScheduleRequest](docs/MaintenanceScheduleRequest.md)
  - [MaintenanceStartRequest](docs/MaintenanceStartRequest.md)
  - [MaintenanceStatus200Response](docs/MaintenanceStatus200Response.md)
  - [MaintenanceStop200Response](docs/MaintenanceStop200Response.md)

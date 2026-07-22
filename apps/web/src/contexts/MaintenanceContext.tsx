@@ -10,14 +10,22 @@ interface StatusResponse {
   isActive: boolean;
   expiresAt: number | null;
   activatedBy: number | null;
+  scheduledStartAt: number | null;
+  scheduledDurationMinutes: number | null;
+  scheduledMessage: string | null;
 }
 
+const emptyState: StatusResponse = {
+  isActive: false,
+  expiresAt: null,
+  activatedBy: null,
+  scheduledStartAt: null,
+  scheduledDurationMinutes: null,
+  scheduledMessage: null,
+};
+
 export function MaintenanceProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<StatusResponse>({
-    isActive: false,
-    expiresAt: null,
-    activatedBy: null,
-  });
+  const [state, setState] = useState<StatusResponse>(emptyState);
 
   const poll = useCallback(async () => {
     try {
@@ -50,7 +58,30 @@ export function MaintenanceProvider({ children }: { children: ReactNode }) {
   const stop = useCallback(async () => {
     try {
       await systemService.stopMaintenance();
-      setState({ isActive: false, expiresAt: null, activatedBy: null });
+      setState(emptyState);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const schedule = useCallback(async (scheduledStartAt: number, durationMinutes: number, message: string | null) => {
+    try {
+      const res = await systemService.scheduleMaintenance(scheduledStartAt, durationMinutes, message);
+      setState((prev) => ({
+        ...prev,
+        scheduledStartAt: res.data.scheduledStartAt,
+        scheduledDurationMinutes: res.data.scheduledDurationMinutes,
+        scheduledMessage: res.data.scheduledMessage,
+      }));
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const cancelSchedule = useCallback(async () => {
+    try {
+      await systemService.cancelScheduledMaintenance();
+      setState((prev) => ({ ...prev, scheduledStartAt: null, scheduledDurationMinutes: null, scheduledMessage: null }));
     } catch {
       // ignore
     }
@@ -62,8 +93,13 @@ export function MaintenanceProvider({ children }: { children: ReactNode }) {
         isActive: state.isActive,
         expiresAt: state.expiresAt,
         activatedBy: state.activatedBy,
+        scheduledStartAt: state.scheduledStartAt,
+        scheduledDurationMinutes: state.scheduledDurationMinutes,
+        scheduledMessage: state.scheduledMessage,
         start,
         stop,
+        schedule,
+        cancelSchedule,
       }}
     >
       {children}

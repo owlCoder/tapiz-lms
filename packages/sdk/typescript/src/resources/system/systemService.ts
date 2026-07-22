@@ -12,4 +12,7 @@ export const systemService = {
   getMaintenanceStatus: () => systemApi.maintenanceStatus(),
   startMaintenance: (durationMinutes: number) => systemApi.maintenanceStart({ durationMinutes }),
   stopMaintenance: () => systemApi.maintenanceStop(),
+  scheduleMaintenance: (scheduledStartAt: number, scheduledDurationMinutes: number, message?: string | null) =>
+    systemApi.maintenanceSchedule({ scheduledStartAt, scheduledDurationMinutes, message }),
+  cancelScheduledMaintenance: () => systemApi.maintenanceCancelSchedule(),
 };

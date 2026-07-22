@@ -28,6 +28,12 @@ import type { HealthLive200Response } from '../model';
 // @ts-ignore
 import type { HealthReady200Response } from '../model';
 // @ts-ignore
+import type { MaintenanceCancelSchedule200Response } from '../model';
+// @ts-ignore
+import type { MaintenanceSchedule201Response } from '../model';
+// @ts-ignore
+import type { MaintenanceScheduleRequest } from '../model';
+// @ts-ignore
 import type { MaintenanceStartRequest } from '../model';
 // @ts-ignore
 import type { MaintenanceStatus200Response } from '../model';
@@ -90,6 +96,77 @@ export const SystemApiAxiosParamCreator = function (configuration?: Configuratio
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        maintenanceCancelSchedule: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/maintenance/schedule/cancel`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {MaintenanceScheduleRequest} maintenanceScheduleRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        maintenanceSchedule: async (maintenanceScheduleRequest: MaintenanceScheduleRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'maintenanceScheduleRequest' is not null or undefined
+            assertParamExists('maintenanceSchedule', 'maintenanceScheduleRequest', maintenanceScheduleRequest)
+            const localVarPath = `/maintenance/schedule`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(maintenanceScheduleRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -229,6 +306,29 @@ export const SystemApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async maintenanceCancelSchedule(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MaintenanceCancelSchedule200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.maintenanceCancelSchedule(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SystemApi.maintenanceCancelSchedule']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {MaintenanceScheduleRequest} maintenanceScheduleRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async maintenanceSchedule(maintenanceScheduleRequest: MaintenanceScheduleRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MaintenanceSchedule201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.maintenanceSchedule(maintenanceScheduleRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SystemApi.maintenanceSchedule']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {MaintenanceStartRequest} maintenanceStartRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -288,6 +388,23 @@ export const SystemApiFactory = function (configuration?: Configuration, basePat
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        maintenanceCancelSchedule(options?: RawAxiosRequestConfig): AxiosPromise<MaintenanceCancelSchedule200Response> {
+            return localVarFp.maintenanceCancelSchedule(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {MaintenanceScheduleRequest} maintenanceScheduleRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        maintenanceSchedule(maintenanceScheduleRequest: MaintenanceScheduleRequest, options?: RawAxiosRequestConfig): AxiosPromise<MaintenanceSchedule201Response> {
+            return localVarFp.maintenanceSchedule(maintenanceScheduleRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {MaintenanceStartRequest} maintenanceStartRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -334,6 +451,21 @@ export interface SystemApiInterface {
 
     /**
      * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    maintenanceCancelSchedule(options?: RawAxiosRequestConfig): AxiosPromise<MaintenanceCancelSchedule200Response>;
+
+    /**
+     * 
+     * @param {MaintenanceScheduleRequest} maintenanceScheduleRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    maintenanceSchedule(maintenanceScheduleRequest: MaintenanceScheduleRequest, options?: RawAxiosRequestConfig): AxiosPromise<MaintenanceSchedule201Response>;
+
+    /**
+     * 
      * @param {MaintenanceStartRequest} maintenanceStartRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -376,6 +508,25 @@ export class SystemApi extends BaseAPI implements SystemApiInterface {
      */
     public healthReady(options?: RawAxiosRequestConfig) {
         return SystemApiFp(this.configuration).healthReady(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public maintenanceCancelSchedule(options?: RawAxiosRequestConfig) {
+        return SystemApiFp(this.configuration).maintenanceCancelSchedule(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {MaintenanceScheduleRequest} maintenanceScheduleRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public maintenanceSchedule(maintenanceScheduleRequest: MaintenanceScheduleRequest, options?: RawAxiosRequestConfig) {
+        return SystemApiFp(this.configuration).maintenanceSchedule(maintenanceScheduleRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

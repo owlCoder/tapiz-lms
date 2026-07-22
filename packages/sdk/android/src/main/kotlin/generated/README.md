@@ -215,6 +215,8 @@ All URIs are relative to */api*
 | *SubjectsApi* | [**subjectSelfEnroll**](docs/SubjectsApi.md#subjectselfenroll) | **POST** subjects/{id}/self-enroll |  |
 | *SubjectsApi* | [**subjectUnenrollStudent**](docs/SubjectsApi.md#subjectunenrollstudent) | **DELETE** subjects/{id}/enroll/{studentId} |  |
 | *SubjectsApi* | [**subjectUpdate**](docs/SubjectsApi.md#subjectupdate) | **PATCH** subjects/{id} |  |
+| *SystemApi* | [**maintenanceCancelSchedule**](docs/SystemApi.md#maintenancecancelschedule) | **POST** maintenance/schedule/cancel |  |
+| *SystemApi* | [**maintenanceSchedule**](docs/SystemApi.md#maintenanceschedule) | **POST** maintenance/schedule |  |
 | *SystemApi* | [**maintenanceStart**](docs/SystemApi.md#maintenancestart) | **POST** maintenance/start |  |
 | *SystemApi* | [**maintenanceStatus**](docs/SystemApi.md#maintenancestatus) | **GET** maintenance/status |  |
 | *SystemApi* | [**maintenanceStop**](docs/SystemApi.md#maintenancestop) | **POST** maintenance/stop |  |
@@ -339,6 +341,9 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.LicenseAdminRevokeRequest](docs/LicenseAdminRevokeRequest.md)
  - [rs.tapizlms.sdk.generated.models.LicenseAdminSendRequest](docs/LicenseAdminSendRequest.md)
  - [rs.tapizlms.sdk.generated.models.LicenseCurrent200Response](docs/LicenseCurrent200Response.md)
+ - [rs.tapizlms.sdk.generated.models.MaintenanceCancelSchedule200Response](docs/MaintenanceCancelSchedule200Response.md)
+ - [rs.tapizlms.sdk.generated.models.MaintenanceSchedule201Response](docs/MaintenanceSchedule201Response.md)
+ - [rs.tapizlms.sdk.generated.models.MaintenanceScheduleRequest](docs/MaintenanceScheduleRequest.md)
  - [rs.tapizlms.sdk.generated.models.MaintenanceStartRequest](docs/MaintenanceStartRequest.md)
  - [rs.tapizlms.sdk.generated.models.MaintenanceStatus200Response](docs/MaintenanceStatus200Response.md)
  - [rs.tapizlms.sdk.generated.models.MaintenanceStop200Response](docs/MaintenanceStop200Response.md)

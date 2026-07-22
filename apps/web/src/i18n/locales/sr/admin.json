@@ -156,7 +156,11 @@
       "errorDelete": "Greška pri brisanju loga.",
       "errorFormat": "Dozvoljeni formati: PNG i JPG/JPEG.",
       "errorSize": "Maksimalna veličina: 2 MB.",
-      "toggleClose": "Zatvori"
+      "toggleClose": "Zatvori",
+      "preview": "Pregled",
+      "previewTitle": "Pregled loga",
+      "previewNavbarLabel": "Gornja traka",
+      "previewSidebarLabel": "Bočna traka"
     }
   },
   "departments": {
@@ -170,6 +174,8 @@
     "facultyLabel": "Fakultet",
     "newDept": "Novi departman",
     "newChair": "Nova katedra",
+    "newDeptSubtitle": "Dodajte departman u strukturu fakulteta",
+    "newChairSubtitle": "Dodajte katedru u odabrani departman",
     "formNewDept": "Novi departman",
     "formNewChair": "Nova katedra",
     "formEditDept": "Izmena - {{name}}",
@@ -447,6 +453,7 @@
   "fm": {
     "assistantForm": {
       "sectionTitle": "Novi asistent",
+      "subtitle": "Nalog asistenta i raspoređivanje po departmanu",
       "firstName": "Ime",
       "lastName": "Prezime",
       "email": "E-mail",
@@ -594,6 +601,7 @@
       "toggleClose": "Zatvori",
       "info": "Dodajte i upravljajte smerovima. Deaktivacija smera onemogućava odabir pri registraciji - postojeći studenti ostaju nepromenjeni.",
       "newTitle": "Novi smer",
+      "newSubtitle": "Unesite podatke o smeru da biste ga dodali fakultetu.",
       "section": "Lista smerova",
       "empty": "Nema definisanih smerova",
       "fields": {
@@ -751,7 +759,9 @@
     "subtitle": "Upravljanje pristupnim ključevima za mašina-do-mašina integracije · {{count}} zapis(a)",
     "info": "API ključevi omogućavaju spoljnim sistemima (npr. studentskoj službi univerziteta) da čitaju podatke iz LMS-a bez prijave korisnika. Ključ u čistom tekstu se prikazuje samo jednom, odmah nakon kreiranja.",
     "createSection": "Novi API ključ",
+    "createSectionSubtitle": "Imenujte ključ i izaberite kojim opsezima može da pristupi.",
     "createdSection": "API ključ kreiran",
+    "createdSectionSubtitle": "Vaš novi ključ i primer zahteva spreman za korišćenje.",
     "createdWarning": "Sačuvajte ovaj ključ odmah - neće biti ponovo prikazan.",
     "listSection": "Lista API ključeva",
     "searchPlaceholder": "Filtriraj po nazivu ili prefiksu...",

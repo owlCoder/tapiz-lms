@@ -80,14 +80,29 @@ export const healthReadyResultSchema = z.object({
   cache: healthCacheSchema,
 });
 
-/** Mirrors `maintenanceRoutes.ts`'s shared `{isActive, expiresAt, activatedBy}` shape across `/status` (both branches), `/start`, `/stop`. */
+/** Mirrors `maintenanceRoutes.ts`'s shared `{isActive, expiresAt, activatedBy, scheduled*}` shape across `/status` (both branches), `/start`, `/stop`. */
 export const maintenanceStateResultSchema = z.object({
   isActive: z.boolean(),
   expiresAt: z.int().nullable(),
   activatedBy: z.int().nullable(),
+  scheduledStartAt: z.int().nullable(),
+  scheduledDurationMinutes: z.int().nullable(),
+  scheduledMessage: z.string().nullable(),
 });
 
 /** Mirrors `maintenanceRoutes.ts`'s `POST /stop` body exactly — narrower than `/status`/`/start`, no `expiresAt`/`activatedBy`. */
 export const maintenanceStoppedResultSchema = z.object({
   isActive: z.literal(false),
+});
+
+/** Mirrors `maintenanceRoutes.ts`'s `POST /schedule` body exactly. */
+export const maintenanceScheduledResultSchema = z.object({
+  scheduledStartAt: z.int(),
+  scheduledDurationMinutes: z.int(),
+  scheduledMessage: z.string().nullable(),
+});
+
+/** Mirrors `maintenanceRoutes.ts`'s `POST /schedule/cancel` body exactly. */
+export const maintenanceScheduleCancelledResultSchema = z.object({
+  scheduled: z.literal(false),
 });

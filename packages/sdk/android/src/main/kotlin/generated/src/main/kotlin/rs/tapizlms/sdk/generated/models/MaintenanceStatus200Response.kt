@@ -34,6 +34,9 @@ import kotlinx.serialization.Contextual
  * @param isActive 
  * @param expiresAt 
  * @param activatedBy 
+ * @param scheduledStartAt 
+ * @param scheduledDurationMinutes 
+ * @param scheduledMessage 
  */
 @Serializable
 
@@ -46,7 +49,16 @@ data class MaintenanceStatus200Response (
     val expiresAt: kotlin.Int?,
 
     @SerialName(value = "activatedBy")
-    val activatedBy: kotlin.Int?
+    val activatedBy: kotlin.Int?,
+
+    @SerialName(value = "scheduledStartAt")
+    val scheduledStartAt: kotlin.Int?,
+
+    @SerialName(value = "scheduledDurationMinutes")
+    val scheduledDurationMinutes: kotlin.Int?,
+
+    @SerialName(value = "scheduledMessage")
+    val scheduledMessage: kotlin.String?
 
 ) {
 

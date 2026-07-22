@@ -4,8 +4,13 @@ export interface MaintenanceCtx {
   isActive: boolean;
   expiresAt: number | null;   // epoch ms
   activatedBy: number | null; // user sub who activated
+  scheduledStartAt: number | null;
+  scheduledDurationMinutes: number | null;
+  scheduledMessage: string | null;
   start: (durationMinutes: number, byUserId: number) => void;
   stop: () => void;
+  schedule: (scheduledStartAt: number, durationMinutes: number, message: string | null) => void;
+  cancelSchedule: () => void;
 }
 
 export const Ctx = createContext<MaintenanceCtx | null>(null);

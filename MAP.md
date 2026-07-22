@@ -20,7 +20,7 @@ One contract manifest per domain (`apps/api/src/Presentation/contracts/<domain>/
 
 **Deliberate non-contract exceptions** (the only route surface not on `mountContractRouter`):
 * `auth/authTotpRoutes.ts` (TOTP/QR sub-router).
-* CRON-secret routes (`attendance` `/flush`, `knowledge` `/flush`, license `/expire-due`) — `timingSafeEqual`-against-env-secret fits no `ContractSecurity` variant.
+* CRON-secret routes (`attendance` `/flush`, `knowledge` `/flush`, license `/expire-due`, `retention` `/run`, `billing` usage-snapshot, `report` weekly-digest, `storage` quota-alerts) — `timingSafeEqual`-against-env-secret fits no `ContractSecurity` variant.
 * Multipart-upload routes (post/material attachments, scoresheet bulk-grade preview, practical submissions) — manual `c.req.formData()`, legacy logic needs raw `File` pre-buffering. (Admin faculty-logo upload was instead switched to a base64 JSON body so it *could* be contracted.)
 * Binary/stream routes needing per-request `Content-Disposition`/`Content-Length` (material public attachment download) — `respond()`'s binary descriptor only manages a static `Content-Type`. (`billingPdf` *is* contracted: static `application/pdf` works.)
 * `healthFull` (`GET /` on the health router) is permanently shadowed by the public `app.get("/health")` alias registered earlier in `app.ts`; its contract exists but is excluded from the manifest/SDKs, with a test proving the alias wins.

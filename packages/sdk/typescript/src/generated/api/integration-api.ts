@@ -35,15 +35,13 @@ export const IntegrationApiAxiosParamCreator = function (configuration?: Configu
         /**
          * 
          * @param {number} subjectId 
-         * @param {number} studentId 
+         * @param {number} [studentId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        integrationGrades: async (subjectId: number, studentId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        integrationGrades: async (subjectId: number, studentId?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'subjectId' is not null or undefined
             assertParamExists('integrationGrades', 'subjectId', subjectId)
-            // verify required parameter 'studentId' is not null or undefined
-            assertParamExists('integrationGrades', 'studentId', studentId)
             const localVarPath = `/integrations/v1/grades`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -69,6 +67,51 @@ export const IntegrationApiAxiosParamCreator = function (configuration?: Configu
             }
 
             localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {number} [studentId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        integrationGradesExport: async (subjectId: number, studentId?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'subjectId' is not null or undefined
+            assertParamExists('integrationGradesExport', 'subjectId', subjectId)
+            const localVarPath = `/integrations/v1/grades/export`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication apiKeyAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (subjectId !== undefined) {
+                localVarQueryParameter['subjectId'] = subjectId;
+            }
+
+            if (studentId !== undefined) {
+                localVarQueryParameter['studentId'] = studentId;
+            }
+
+            localVarHeaderParameter['Accept'] = 'text/csv; charset=utf-8,application/json';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -131,14 +174,27 @@ export const IntegrationApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} subjectId 
-         * @param {number} studentId 
+         * @param {number} [studentId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async integrationGrades(subjectId: number, studentId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<IntegrationGrades200ResponseInner>>> {
+        async integrationGrades(subjectId: number, studentId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<IntegrationGrades200ResponseInner>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.integrationGrades(subjectId, studentId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['IntegrationApi.integrationGrades']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {number} [studentId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async integrationGradesExport(subjectId: number, studentId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.integrationGradesExport(subjectId, studentId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['IntegrationApi.integrationGradesExport']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -165,12 +221,22 @@ export const IntegrationApiFactory = function (configuration?: Configuration, ba
         /**
          * 
          * @param {number} subjectId 
-         * @param {number} studentId 
+         * @param {number} [studentId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        integrationGrades(subjectId: number, studentId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<IntegrationGrades200ResponseInner>> {
+        integrationGrades(subjectId: number, studentId?: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<IntegrationGrades200ResponseInner>> {
             return localVarFp.integrationGrades(subjectId, studentId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {number} [studentId] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        integrationGradesExport(subjectId: number, studentId?: number, options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.integrationGradesExport(subjectId, studentId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -191,11 +257,20 @@ export interface IntegrationApiInterface {
     /**
      * 
      * @param {number} subjectId 
-     * @param {number} studentId 
+     * @param {number} [studentId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    integrationGrades(subjectId: number, studentId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<IntegrationGrades200ResponseInner>>;
+    integrationGrades(subjectId: number, studentId?: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<IntegrationGrades200ResponseInner>>;
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {number} [studentId] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    integrationGradesExport(subjectId: number, studentId?: number, options?: RawAxiosRequestConfig): AxiosPromise<File>;
 
     /**
      * 
@@ -214,12 +289,23 @@ export class IntegrationApi extends BaseAPI implements IntegrationApiInterface {
     /**
      * 
      * @param {number} subjectId 
-     * @param {number} studentId 
+     * @param {number} [studentId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public integrationGrades(subjectId: number, studentId: number, options?: RawAxiosRequestConfig) {
+    public integrationGrades(subjectId: number, studentId?: number, options?: RawAxiosRequestConfig) {
         return IntegrationApiFp(this.configuration).integrationGrades(subjectId, studentId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {number} [studentId] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public integrationGradesExport(subjectId: number, studentId?: number, options?: RawAxiosRequestConfig) {
+        return IntegrationApiFp(this.configuration).integrationGradesExport(subjectId, studentId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

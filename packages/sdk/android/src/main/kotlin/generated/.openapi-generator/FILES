@@ -124,6 +124,9 @@ docs/LicenseAdminRevokeRequest.md
 docs/LicenseAdminSendRequest.md
 docs/LicenseApi.md
 docs/LicenseCurrent200Response.md
+docs/MaintenanceCancelSchedule200Response.md
+docs/MaintenanceSchedule201Response.md
+docs/MaintenanceScheduleRequest.md
 docs/MaintenanceStartRequest.md
 docs/MaintenanceStatus200Response.md
 docs/MaintenanceStop200Response.md
@@ -371,6 +374,9 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/LicenseAdminList200ResponseInne
 src/main/kotlin/rs/tapizlms/sdk/generated/models/LicenseAdminRevokeRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/LicenseAdminSendRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/LicenseCurrent200Response.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceCancelSchedule200Response.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceSchedule201Response.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceScheduleRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceStartRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceStatus200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceStop200Response.kt
@@ -580,6 +586,9 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/LicenseAdminList200ResponseInne
 src/test/kotlin/rs/tapizlms/sdk/generated/models/LicenseAdminRevokeRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/LicenseAdminSendRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/LicenseCurrent200ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceCancelSchedule200ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceSchedule201ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceScheduleRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceStartRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceStatus200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/MaintenanceStop200ResponseTest.kt

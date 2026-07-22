@@ -17,22 +17,28 @@ function scopeCondition(scope: IntegrationScope) {
 export class IntegrationRepository implements IIntegrationRepository {
   constructor(private readonly db: Db) {}
 
-  async getGrades(scope: IntegrationScope, subjectId: number, studentId: number): Promise<Result<IntegrationGradeDto[]>> {
+  async getGrades(scope: IntegrationScope, subjectId: number, studentId?: number): Promise<Result<IntegrationGradeDto[]>> {
     try {
+      const studentFilter = studentId ? sql`AND sr."studentId" = ${studentId}` : sql``;
       const result = await this.db.execute(sql`
-        SELECT s.id AS subject_id, s.name AS subject_name, sc.id AS column_id, sc.name AS column_name, cell.value AS value
+        SELECT st.id AS student_id, st."indexNumber" AS student_index, st."firstName" AS student_first_name, st."lastName" AS student_last_name,
+               s.id AS subject_id, s.name AS subject_name, sc.id AS column_id, sc.name AS column_name, cell.value AS value
         FROM subjects s
         JOIN assistants a ON a.id = s.assistant_id
         JOIN score_sheets sh ON sh.subject_id = s.id
-        JOIN score_rows sr ON sr.sheet_id = sh.id AND sr."studentId" = ${studentId}
+        JOIN score_rows sr ON sr.sheet_id = sh.id ${studentFilter}
+        JOIN students st ON st.id = sr."studentId"
         JOIN score_columns sc ON sc.sheet_id = sh.id
         LEFT JOIN score_cells cell ON cell.row_id = sr.id AND cell.column_id = sc.id
         WHERE s.id = ${subjectId} AND ${scopeCondition(scope)}
-        ORDER BY sc.position
+        ORDER BY st."lastName", st."firstName", sc.position
       `);
       const rows = result.rows as Array<Record<string, unknown>>;
       return Ok(rows.map((row) => ({
-        studentId,
+        studentId: Number(row.student_id),
+        studentIndexNumber: Number(row.student_index),
+        studentFirstName: String(row.student_first_name),
+        studentLastName: String(row.student_last_name),
         subjectId: Number(row.subject_id),
         subjectName: String(row.subject_name),
         columnId: Number(row.column_id),

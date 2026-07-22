@@ -47,7 +47,7 @@ The legacy `Presentation/routes/<domain>/*Routes.ts` files are still what DI cal
 ## Remaining non-contract surface (deliberate exceptions, not a migration backlog)
 
 - `auth`'s `authTotpRoutes.ts` (TOTP/QR sub-router) — the only route file not on `mountContractRouter`.
-- CRON-secret routes (`attendance` `/flush`, `knowledge` `/flush`, admin license `/expire-due`) — `timingSafeEqual`-against-env-secret fits no `ContractSecurity` variant; directly registered next to their domain's contract mount.
+- CRON-secret routes (`attendance` `/flush`, `knowledge` `/flush`, admin license `/expire-due`, `system` `/retention/run`, `billing` usage-snapshot capture, `report` weekly-digest send, `storage` quota-alerts run) — `timingSafeEqual`-against-env-secret fits no `ContractSecurity` variant; directly registered next to their domain's contract mount.
 - Multipart-upload routes (post/material attachments, scoresheet bulk-grade preview, practical submissions) — manual `c.req.formData()` parsing, need the raw `File` pre-buffering.
 - `system`'s shadowed `healthFull` (see the quirks list above). Binary/file *downloads* (e.g. `material`'s public attachment download, `billingPdf`) are contract-first — `respond()`'s binary descriptor accepts a per-request `{ body, contentType?, contentDisposition?, contentLength?, cacheControl? }` payload.
 

@@ -247,7 +247,17 @@
     "confirm": "Confirmer la maintenance",
     "confirmQuestion": "Démarrer la maintenance pour {{duration}} min ? Tous les étudiants seront déconnectés.",
     "confirmBtn": "Confirmer",
-    "cancelBtn": "Annuler"
+    "cancelBtn": "Annuler",
+    "scheduleTab": "Démarrer maintenant",
+    "scheduleForLaterTab": "Planifier pour plus tard",
+    "scheduledFor": "Début planifié",
+    "scheduledMessageLabel": "Message (facultatif)",
+    "scheduledMessagePlaceholder": "Affiché dans la bannière d'annonce",
+    "scheduleBtn": "Planifier",
+    "cancelScheduleBtn": "Annuler la planification",
+    "scheduledCountdown": "Commence dans",
+    "bannerText": "Maintenance planifiée le {{date}}, d'une durée de {{duration}} min.",
+    "bannerDismiss": "Fermer"
   },
   "attendanceChart": {
     "title": "Présence par séance",

@@ -18,5 +18,8 @@ export interface MaintenanceStatus200Response {
     'isActive': boolean;
     'expiresAt': number | null;
     'activatedBy': number | null;
+    'scheduledStartAt': number | null;
+    'scheduledDurationMinutes': number | null;
+    'scheduledMessage': string | null;
 }
 

@@ -2,6 +2,9 @@ import { z } from "zod";
 
 export const integrationGradeSchema = z.object({
   studentId: z.number().int(),
+  studentIndexNumber: z.number().int(),
+  studentFirstName: z.string(),
+  studentLastName: z.string(),
   subjectId: z.number().int(),
   subjectName: z.string(),
   columnId: z.number().int(),

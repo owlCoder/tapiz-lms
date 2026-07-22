@@ -156,7 +156,11 @@
       "errorDelete": "Error deleting logo.",
       "errorFormat": "Allowed formats: PNG and JPG/JPEG.",
       "errorSize": "Maximum size: 2 MB.",
-      "toggleClose": "Close"
+      "toggleClose": "Close",
+      "preview": "Preview",
+      "previewTitle": "Logo preview",
+      "previewNavbarLabel": "Top navbar",
+      "previewSidebarLabel": "Sidebar"
     }
   },
   "departments": {
@@ -170,6 +174,8 @@
     "facultyLabel": "Faculty",
     "newDept": "New department",
     "newChair": "New chair",
+    "newDeptSubtitle": "Add a department to the faculty's structure",
+    "newChairSubtitle": "Add a chair to the selected department",
     "formNewDept": "New department",
     "formNewChair": "New chair",
     "formEditDept": "Edit - {{name}}",
@@ -447,6 +453,7 @@
   "fm": {
     "assistantForm": {
       "sectionTitle": "New assistant",
+      "subtitle": "Assistant account and department assignment",
       "firstName": "First name",
       "lastName": "Last name",
       "email": "Email",
@@ -594,6 +601,7 @@
       "toggleClose": "Close",
       "info": "Add and manage study programs. Deactivating a program hides it from registration - existing students remain unaffected.",
       "newTitle": "New study program",
+      "newSubtitle": "Enter the program details to add it to the faculty.",
       "section": "Study programs",
       "empty": "No study programs defined",
       "fields": {
@@ -751,7 +759,9 @@
     "subtitle": "Manage machine-to-machine access keys · {{count}} record(s)",
     "info": "API keys let external systems (e.g. a university student-records office) read data from LMS without a human login. The plaintext key is shown only once, right after creation.",
     "createSection": "New API key",
+    "createSectionSubtitle": "Name the key and choose which scopes it can access.",
     "createdSection": "API key created",
+    "createdSectionSubtitle": "Your new key and a ready-to-use request example.",
     "createdWarning": "Copy this key now - it will not be shown again.",
     "listSection": "API key list",
     "searchPlaceholder": "Filter by name or prefix...",

@@ -6,6 +6,8 @@ All URIs are relative to */api*
 |------------- | ------------- | -------------|
 |[**healthLive**](#healthlive) | **GET** /health/live | |
 |[**healthReady**](#healthready) | **GET** /health/ready | |
+|[**maintenanceCancelSchedule**](#maintenancecancelschedule) | **POST** /maintenance/schedule/cancel | |
+|[**maintenanceSchedule**](#maintenanceschedule) | **POST** /maintenance/schedule | |
 |[**maintenanceStart**](#maintenancestart) | **POST** /maintenance/start | |
 |[**maintenanceStatus**](#maintenancestatus) | **GET** /maintenance/status | |
 |[**maintenanceStop**](#maintenancestop) | **POST** /maintenance/stop | |
@@ -94,6 +96,107 @@ No authorization required
 |-------------|-------------|------------------|
 |**200** | Success |  -  |
 |**503** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **maintenanceCancelSchedule**
+> MaintenanceCancelSchedule200Response maintenanceCancelSchedule()
+
+
+### Example
+
+```typescript
+import {
+    SystemApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new SystemApi(configuration);
+
+const { status, data } = await apiInstance.maintenanceCancelSchedule();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**MaintenanceCancelSchedule200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **maintenanceSchedule**
+> MaintenanceSchedule201Response maintenanceSchedule(maintenanceScheduleRequest)
+
+
+### Example
+
+```typescript
+import {
+    SystemApi,
+    Configuration,
+    MaintenanceScheduleRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new SystemApi(configuration);
+
+let maintenanceScheduleRequest: MaintenanceScheduleRequest; //
+
+const { status, data } = await apiInstance.maintenanceSchedule(
+    maintenanceScheduleRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **maintenanceScheduleRequest** | **MaintenanceScheduleRequest**|  | |
+
+
+### Return type
+
+**MaintenanceSchedule201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

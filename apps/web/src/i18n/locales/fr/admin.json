@@ -156,7 +156,11 @@
       "errorDelete": "Erreur lors de la suppression du logo.",
       "errorFormat": "Formats autorisés : PNG et JPG/JPEG.",
       "errorSize": "Taille maximale : 2 Mo.",
-      "toggleClose": "Fermer"
+      "toggleClose": "Fermer",
+      "preview": "Aperçu",
+      "previewTitle": "Aperçu du logo",
+      "previewNavbarLabel": "Barre de navigation supérieure",
+      "previewSidebarLabel": "Barre latérale"
     }
   },
   "departments": {
@@ -170,6 +174,8 @@
     "facultyLabel": "Faculté",
     "newDept": "Nouveau département",
     "newChair": "Nouvelle chaire",
+    "newDeptSubtitle": "Ajouter un département à la structure de la faculté",
+    "newChairSubtitle": "Ajouter une chaire au département sélectionné",
     "formNewDept": "Nouveau département",
     "formNewChair": "Nouvelle chaire",
     "formEditDept": "Modification - {{name}}",
@@ -447,6 +453,7 @@
   "fm": {
     "assistantForm": {
       "sectionTitle": "Nouvel assistant",
+      "subtitle": "Compte de l'assistant et affectation au département",
       "firstName": "Prénom",
       "lastName": "Nom",
       "email": "E-mail",
@@ -594,6 +601,7 @@
       "toggleClose": "Fermer",
       "info": "Ajoutez et gérez les filières. La désactivation d'une filière la masque lors de l'inscription - les étudiants existants ne sont pas affectés.",
       "newTitle": "Nouvelle filière",
+      "newSubtitle": "Saisissez les informations de la filière pour l'ajouter à la faculté.",
       "section": "Filières",
       "empty": "Aucune filière définie",
       "fields": {
@@ -751,7 +759,9 @@
     "subtitle": "Gérer les clés d'accès machine-à-machine · {{count}} enregistrement(s)",
     "info": "Les clés API permettent aux systèmes externes (par ex. le service des dossiers étudiants d'une université) de lire les données du LMS sans connexion humaine. La clé en clair n'est affichée qu'une seule fois, juste après la création.",
     "createSection": "Nouvelle clé API",
+    "createSectionSubtitle": "Nommez la clé et choisissez les portées auxquelles elle peut accéder.",
     "createdSection": "Clé API créée",
+    "createdSectionSubtitle": "Votre nouvelle clé et un exemple de requête prêt à l'emploi.",
     "createdWarning": "Copiez cette clé maintenant - elle ne sera plus affichée.",
     "listSection": "Liste des clés API",
     "searchPlaceholder": "Filtrer par nom ou préfixe...",

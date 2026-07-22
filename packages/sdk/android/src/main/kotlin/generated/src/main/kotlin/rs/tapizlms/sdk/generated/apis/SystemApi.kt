@@ -8,11 +8,46 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 import rs.tapizlms.sdk.generated.models.AuthRegister400Response
+import rs.tapizlms.sdk.generated.models.MaintenanceCancelSchedule200Response
+import rs.tapizlms.sdk.generated.models.MaintenanceSchedule201Response
+import rs.tapizlms.sdk.generated.models.MaintenanceScheduleRequest
 import rs.tapizlms.sdk.generated.models.MaintenanceStartRequest
 import rs.tapizlms.sdk.generated.models.MaintenanceStatus200Response
 import rs.tapizlms.sdk.generated.models.MaintenanceStop200Response
 
 interface SystemApi {
+    /**
+     * POST maintenance/schedule/cancel
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 401: Error
+     *  - 403: Error
+     *  - 500: Error
+     *
+     * @return [MaintenanceCancelSchedule200Response]
+     */
+    @POST("maintenance/schedule/cancel")
+    suspend fun maintenanceCancelSchedule(): Response<MaintenanceCancelSchedule200Response>
+
+    /**
+     * POST maintenance/schedule
+     * 
+     * 
+     * Responses:
+     *  - 201: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *  - 500: Error
+     *
+     * @param maintenanceScheduleRequest 
+     * @return [MaintenanceSchedule201Response]
+     */
+    @POST("maintenance/schedule")
+    suspend fun maintenanceSchedule(@Body maintenanceScheduleRequest: MaintenanceScheduleRequest): Response<MaintenanceSchedule201Response>
+
     /**
      * POST maintenance/start
      * 

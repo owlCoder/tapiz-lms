@@ -2,9 +2,10 @@ import { useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { adminService } from "@tapizlabs/sdk/admin";
-import { Button } from "@tapizlabs/ui";
+import { Button, BaseModal, Eye } from "@tapizlabs/ui";
 import { Trash, Image } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
+import { FacultyLogoBrandPreview } from "./FacultyLogoBrandPreview";
 
 interface Props {
   facultyId: number;
@@ -45,6 +46,7 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
   const [preview, setPreview] = useState<string | null>(currentLogoUrl);
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [showBrandPreview, setShowBrandPreview] = useState(false);
 
   const fileToBase64 = (f: File): Promise<string> =>
     new Promise((resolve, reject) => {
@@ -157,6 +159,9 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
               >
                 {t("faculties.logo.save")}
               </Button>
+              <Button size="xs" variant="secondary" icon={<Eye />} onClick={() => setShowBrandPreview(true)}>
+                {t("faculties.logo.preview")}
+              </Button>
               <Button
                 size="xs"
                 variant="secondary"
@@ -177,6 +182,17 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
           )}
         </div>
       </div>
+
+      {preview && file && (
+        <BaseModal
+          isOpen={showBrandPreview}
+          onClose={() => setShowBrandPreview(false)}
+          title={t("faculties.logo.previewTitle")}
+          size="sm"
+        >
+          <FacultyLogoBrandPreview logoSrc={preview} />
+        </BaseModal>
+      )}
     </div>
   );
 }

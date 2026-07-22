@@ -8,6 +8,9 @@ Name | Type | Description | Notes
 **isActive** | **boolean** |  | [default to undefined]
 **expiresAt** | **number** |  | [default to undefined]
 **activatedBy** | **number** |  | [default to undefined]
+**scheduledStartAt** | **number** |  | [default to undefined]
+**scheduledDurationMinutes** | **number** |  | [default to undefined]
+**scheduledMessage** | **string** |  | [default to undefined]
 
 ## Example
 
@@ -18,6 +21,9 @@ const instance: MaintenanceStatus200Response = {
     isActive,
     expiresAt,
     activatedBy,
+    scheduledStartAt,
+    scheduledDurationMinutes,
+    scheduledMessage,
 };
 ```
 

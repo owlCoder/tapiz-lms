@@ -4,6 +4,6 @@ import type { IntegrationScope } from "../../repositories/integration/IIntegrati
 import type { Student } from "../../models/Student";
 
 export interface IIntegrationService {
-  getGrades(scope: IntegrationScope, subjectId: number, studentId: number): Promise<Result<IntegrationGradeDto[]>>;
+  getGrades(scope: IntegrationScope, subjectId: number, studentId?: number): Promise<Result<IntegrationGradeDto[]>>;
   getStudents(scope: IntegrationScope, subjectId: number): Promise<Result<Student[]>>;
 }

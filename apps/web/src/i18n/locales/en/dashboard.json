@@ -247,7 +247,17 @@
     "confirm": "Confirm maintenance",
     "confirmQuestion": "Start maintenance for {{duration}} min? All students will be logged out.",
     "confirmBtn": "Confirm",
-    "cancelBtn": "Cancel"
+    "cancelBtn": "Cancel",
+    "scheduleTab": "Start now",
+    "scheduleForLaterTab": "Schedule for later",
+    "scheduledFor": "Scheduled start",
+    "scheduledMessageLabel": "Message (optional)",
+    "scheduledMessagePlaceholder": "Shown in the announcement banner",
+    "scheduleBtn": "Schedule",
+    "cancelScheduleBtn": "Cancel schedule",
+    "scheduledCountdown": "Starts in",
+    "bannerText": "Scheduled maintenance on {{date}}, lasting {{duration}} min.",
+    "bannerDismiss": "Dismiss"
   },
   "attendanceChart": {
     "title": "Attendance by sessions",
