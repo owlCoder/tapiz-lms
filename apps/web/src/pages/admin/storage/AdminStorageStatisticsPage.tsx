@@ -50,7 +50,9 @@ export default function AdminStorageStatisticsPage() {
                   value={String(data?.totalFiles ?? 0)}
                   icon={<Layers size={16} />}
                 />
-                {filesTrend.length > 1 && <Sparkline values={filesTrend} className="h-6 px-4.5 pb-3 -mt-1" />}
+                <div className="h-6 px-4.5 pb-3 -mt-1">
+                  {filesTrend.length > 1 && <Sparkline values={filesTrend} className="h-6" />}
+                </div>
               </div>
               <div className="bg-ink-200">
                 <AdminKpiCard
@@ -58,20 +60,28 @@ export default function AdminStorageStatisticsPage() {
                   value={formatBytes(data?.totalBytes)}
                   icon={<HardDrive size={16} />}
                 />
-                {bytesTrend.length > 1 && <Sparkline values={bytesTrend} className="h-6 px-4.5 pb-3 -mt-1" />}
+                <div className="h-6 px-4.5 pb-3 -mt-1">
+                  {bytesTrend.length > 1 && <Sparkline values={bytesTrend} className="h-6" />}
+                </div>
               </div>
-              <AdminKpiCard
-                label={t("statistics.kpi.totalObjects")}
-                value={String(data?.totalObjects ?? 0)}
-                sub={t("statistics.kpi.totalObjectsSub")}
-                icon={<Database size={16} />}
-              />
-              <AdminKpiCard
-                label={t("statistics.kpi.dedupRatio")}
-                value={`${(data?.dedupRatio ?? 0).toFixed(2)}×`}
-                sub={t("statistics.kpi.dedupRatioSub")}
-                icon={<BarChart size={16} />}
-              />
+              <div className="bg-ink-200">
+                <AdminKpiCard
+                  label={t("statistics.kpi.totalObjects")}
+                  value={String(data?.totalObjects ?? 0)}
+                  sub={t("statistics.kpi.totalObjectsSub")}
+                  icon={<Database size={16} />}
+                />
+                <div className="h-6 px-4.5 pb-3 -mt-1" />
+              </div>
+              <div className="bg-ink-200">
+                <AdminKpiCard
+                  label={t("statistics.kpi.dedupRatio")}
+                  value={`${(data?.dedupRatio ?? 0).toFixed(2)}×`}
+                  sub={t("statistics.kpi.dedupRatioSub")}
+                  icon={<BarChart size={16} />}
+                />
+                <div className="h-6 px-4.5 pb-3 -mt-1" />
+              </div>
             </>
           )}
         </div>

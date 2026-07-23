@@ -96,11 +96,11 @@ export function CommandPalette({ navItems }: Props) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center px-4 sm:px-0"
+      className="fixed inset-0 z-90 flex items-start justify-center overflow-y-auto px-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-0 sm:pb-[12vh]"
       style={{ background: "color-mix(in srgb, var(--color-ink-000) 72%, transparent)", backdropFilter: "blur(8px)", paddingTop: "clamp(5vh, 10vh, 12vh)" }}
       onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
     >
-      <div className="cmd-panel relative w-full max-w-150 overflow-hidden rounded-2xl border border-border/70 bg-ink-200 shadow-2xl animate-scale-in">
+      <div className="cmd-panel relative flex w-full max-w-150 flex-col overflow-hidden rounded-2xl border border-border/70 bg-ink-200 shadow-2xl animate-scale-in">
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-primary-300/8 blur-3xl" />
 
         {/* Input row */}

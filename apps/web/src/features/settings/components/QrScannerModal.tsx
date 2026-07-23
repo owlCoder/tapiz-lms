@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { authService } from "@tapizlabs/sdk/auth";
-import { QrCode, X } from "@tapizlabs/ui";
+import { Check, QrCode, X } from "@tapizlabs/ui";
 
 // jsQR je lightweight lib za dekodovanje QR iz canvas-a
 // Ako nije instaliran, fallback na manual URL unos nije potreban - koristimo dinamicki import
@@ -92,6 +92,18 @@ export function QrScannerModal({ onClose }: Props) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (e: KeyboardEvent) => { if (e.key === "Escape") handleClose(); };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return createPortal(
     <div
       className="fixed inset-0 z-200 flex items-end justify-center p-0 sm:items-center sm:p-4"
@@ -139,27 +151,27 @@ export function QrScannerModal({ onClose }: Props) {
 
           {status === "camera-denied" && (
             <div className="flex flex-col items-center gap-3 py-6 text-center">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-error, #dc2626)" strokeWidth="2">
-                <circle cx="12" cy="12" r="10" /><path d="M15 9l-6 6M9 9l6 6" />
-              </svg>
+              <span className="grid size-11 place-items-center rounded-full border border-warn/25 bg-warn/10 text-warn">
+                <X size={22} />
+              </span>
               <p className="text-sm text-txt-2">{t("account.qrScanError")}</p>
             </div>
           )}
 
           {status === "success" && (
             <div className="flex flex-col items-center gap-3 py-6 text-center">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-success, #16a34a)" strokeWidth="2.5">
-                <path d="M5 13l4 4L19 7" />
-              </svg>
+              <span className="grid size-11 place-items-center rounded-full border border-good/25 bg-good/10 text-good">
+                <Check size={22} />
+              </span>
               <p className="text-sm text-txt-2">{message}</p>
             </div>
           )}
 
           {status === "error" && (
             <div className="flex flex-col items-center gap-3 py-6 text-center">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-error, #dc2626)" strokeWidth="2">
-                <circle cx="12" cy="12" r="10" /><path d="M15 9l-6 6M9 9l6 6" />
-              </svg>
+              <span className="grid size-11 place-items-center rounded-full border border-warn/25 bg-warn/10 text-warn">
+                <X size={22} />
+              </span>
               <p className="text-sm text-txt-2">{message}</p>
               <button
                 onClick={() => { setStatus("scanning"); window.location.reload(); }}

@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import QRCode from "qrcode-generator";
-import { Check, Shield, X, ArrowRight } from "@tapizlabs/ui";
+import { Check, Copy, Shield, X, ArrowRight } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -58,7 +58,7 @@ export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
         <p className="text-sm text-txt-2">{tAuth("login.totpSetup.scanInstructionsPre")} <strong>Google Authenticator</strong>, <strong>Authy</strong> {tAuth("login.totpSetup.scanInstructionsPost")}</p>
       </div>
       <div className="flex justify-center">
-        <div className="p-4 bg-white rounded-2xl shadow-md border border-gray-100">
+        <div className="p-4 bg-white rounded-2xl shadow-md border border-border/60">
           {qrDataUrl && !qrError
             ? <img src={qrDataUrl} alt={tAuth("login.totpSetup.scanAlt")} className="w-48 h-48 rounded-lg" />
             : <div className="w-48 h-48 bg-ink-100 rounded-xl animate-pulse" />}
@@ -69,11 +69,7 @@ export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
         <div className="mt-3 p-3 bg-ink-100 rounded-xl flex items-center gap-2">
           <code className="flex-1 font-mono text-xs text-txt-1 break-all">{secret}</code>
           <button onClick={copySecret} className="shrink-0 p-1.5 rounded-lg hover:bg-ink-200 transition-colors" title={t("common.copy")}>
-            {copied ? <Check size={14} className="text-good" /> : (
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
-              </svg>
-            )}
+            {copied ? <Check size={14} className="text-good" /> : <Copy size={14} />}
           </button>
         </div>
         <p className="text-xs text-good pl-1 mt-2">{tAuth("login.totpSetup.manualEntryTip")}</p>

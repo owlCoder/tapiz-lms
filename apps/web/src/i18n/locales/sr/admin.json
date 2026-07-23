@@ -149,6 +149,7 @@
     "logo": {
       "section": "Branding - logo fakulteta",
       "hint": "Kliknite za odabir PNG ili JPG loga (maks. 2 MB)",
+      "selectFile": "Odaberi fajl",
       "save": "Sačuvaj logo",
       "cancel": "Otkaži",
       "remove": "Ukloni",
@@ -565,6 +566,9 @@
       "toggleCloseDept": "Zatvori",
       "toggleOpenChair": "Nova katedra",
       "toggleCloseChair": "Zatvori",
+      "editLabel": "Izmeni",
+      "editDeptSubtitle": "Izmenite naziv departmana",
+      "editChairSubtitle": "Izmenite naziv katedre",
       "confirm": {
         "deleteDesc_dept": "Ova akcija je nepovratna. Svi podaci vezani za ovaj departman biće izgubljeni.",
         "deleteDesc_chair": "Ova akcija je nepovratna. Svi podaci vezani za ovu katedru biće izgubljeni.",

@@ -76,12 +76,11 @@ function CheckGlyph() {
   );
 }
 
-export const THEMATIC_GLYPHS = [QrGlyph, ChecklistGlyph, GradeBadgeGlyph, TrendGlyph, PencilGlyph, CheckGlyph];
-
 export function ThematicBgGlyphs({ sectionClass }: { sectionClass: string }) {
+  const glyphs = [QrGlyph, ChecklistGlyph, GradeBadgeGlyph, TrendGlyph, PencilGlyph, CheckGlyph];
   return (
     <>
-      {THEMATIC_GLYPHS.map((Glyph, index) => (
+      {glyphs.map((Glyph, index) => (
         <span key={index} className={`${sectionClass}-bg-glyph ${sectionClass}-bg-glyph-${index + 1}`} aria-hidden="true">
           <Glyph />
         </span>

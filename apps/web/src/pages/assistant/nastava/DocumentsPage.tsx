@@ -1,7 +1,7 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { InfoBanner, SkeletonPageHeader } from "@tapizlabs/ui";
+import { EmptyState, InfoBanner, SkeletonPageHeader, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
 import { PlanGate } from "../../../features/plan/PlanGate";
@@ -40,13 +40,9 @@ export default function DocumentsPage() {
           )}
 
           {!isLoading && !hasSubjects ? (
-            <div className="relative flex min-h-80 flex-col items-center justify-center overflow-hidden rounded-3xl border border-border/60 bg-ink-300/55 px-6 py-12 text-center">
-              <Icon.FileText size={150} className="pointer-events-none absolute -bottom-12 -right-8 rotate-12 text-primary-300 opacity-[0.035]" />
-              <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-primary-300/20 bg-primary-300/8 text-primary-300">
-                <Icon.FileText size={24} />
-              </span>
-              <p className="text-sm font-medium text-txt-2">{t("page.noSubjects")}</p>
-            </div>
+            <Surface padding="none" className="overflow-hidden">
+              <EmptyState icon={<Icon.FileText size={24} />} message={t("page.noSubjects")} />
+            </Surface>
           ) : null}
 
           {!isLoading && hasSubjects && !desktopOnly && (

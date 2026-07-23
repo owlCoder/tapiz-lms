@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { bankService } from "@tapizlabs/sdk/knowledge";
 import { env } from "../../../../../lib/env";
+import { fetchAndDownloadExport } from "../../../../../lib/exportApi";
 import type { QuestionDetailDto } from "../../../models/QuestionBank";
 
 interface UseQuestionBankExportsParams {
@@ -92,10 +93,9 @@ export function useQuestionBankExports({ showToast }: UseQuestionBankExportsPara
 
     try {
       const selectedQuestions = pdfDialogBank.questions.filter((question) => selectedIds.includes(question.id));
-      const response = await fetch(`${env.pdfApiUrl}/api/pdf/question-bank`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      await fetchAndDownloadExport(
+        `${env.pdfApiUrl}/api/pdf/question-bank`,
+        {
           title,
           exportedAt: new Date().toISOString(),
           includeAnswers,
@@ -107,20 +107,9 @@ export function useQuestionBankExports({ showToast }: UseQuestionBankExportsPara
             explanation: question.explanation,
             options: question.options.map((option) => ({ text: option.text, is_correct: option.is_correct })),
           })),
-        }),
-      });
-
-      if (!response.ok) throw new Error("PDF generation failed");
-
-      const blob = await response.blob();
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement("a");
-      anchor.href = url;
-      anchor.download = `${toSafeFileName(title || pdfDialogBank.name)}.pdf`;
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      URL.revokeObjectURL(url);
+        },
+        `${toSafeFileName(title || pdfDialogBank.name)}.pdf`,
+      );
 
       showToast(t("banks.pdfExportSuccess"), true);
       setPdfDialogBank(null);

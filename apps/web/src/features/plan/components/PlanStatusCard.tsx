@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CreditCard } from "@tapizlabs/ui";
+import { ArrowRight, Button, CreditCard } from "@tapizlabs/ui";
 import { usePlan } from "../hooks/usePlan";
 import { PLAN_ACCENTS } from "../models/planConfig";
 import { usePlanData } from "../models/planData";
@@ -94,15 +94,15 @@ export function PlanStatusCard() {
           </div>
           <p className="text-[12px] text-txt-3 leading-relaxed">{desc}</p>
           {isStarter && (
-            <button
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={<ArrowRight size={13} />}
               onClick={() => setShowUpgradeDialog(true)}
-              className="inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 border border-border text-txt-3 hover:text-txt-1 hover:border-primary-300 transition-colors text-[11px] font-semibold self-start"
+              className="self-start"
             >
               {t("plan.upgradeBtn")}
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
-              </svg>
-            </button>
+            </Button>
           )}
           {!isStarter && (
             <div className="flex flex-col gap-2">

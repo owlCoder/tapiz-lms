@@ -123,7 +123,7 @@ export function ComposeModal({ state, onClose }: ComposeModalProps) {
       <SidePanel isOpen onClose={onClose} title={t("compose.sentTitle")} icon={<Icon.Check size={18} className="text-primary-300" />}>
         <div className="flex flex-col items-center gap-4 py-8 text-center">
           <p className="text-sm text-txt-2">{t("compose.sentDescription")}</p>
-          <Button type="button" onClick={onClose}>{t("compose.close")}</Button>
+          <Button type="button" icon={<Icon.Check size={14} />} onClick={onClose}>{t("compose.close")}</Button>
         </div>
       </SidePanel>
     );
@@ -138,10 +138,10 @@ export function ComposeModal({ state, onClose }: ComposeModalProps) {
       closeLabel={t("compose.cancel")}
       footer={
         <div className="flex gap-2">
-          <Button type="button" fullWidth loading={isPending} onClick={handleSubmit}>
+          <Button type="button" icon={<Icon.Send size={14} />} fullWidth loading={isPending} onClick={handleSubmit}>
             {isPending ? t("compose.sending") : t("compose.send")}
           </Button>
-          <Button type="button" variant="secondary" fullWidth onClick={onClose}>
+          <Button type="button" variant="secondary" icon={<Icon.X size={14} />} fullWidth onClick={onClose}>
             {t("compose.cancel")}
           </Button>
         </div>

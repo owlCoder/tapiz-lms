@@ -25,16 +25,16 @@ function ActionButton({ label, icon, onClick, warn = false }: ActionButtonProps)
   return (
     <button
       onClick={onClick}
-      className={`flex flex-col items-center gap-2 rounded-xl border p-3 transition-all active:scale-95 ${
+      className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 shadow-sm transition-[background-color,border-color] active:scale-[0.98] ${
         warn
-          ? "border-warn/30 bg-warn/10 text-warn hover:bg-warn/20"
-          : "border-border bg-ink-200 text-txt-2 hover:bg-ink-300"
+          ? "border-warn/25 bg-warn/8 text-warn hover:bg-warn/15"
+          : "border-border/55 bg-ink-300/30 text-txt-2 hover:bg-ink-300/60"
       }`}
     >
-      <span className={`flex items-center justify-center [&_svg]:h-8 [&_svg]:w-8 ${warn ? "text-warn" : "text-txt-3"}`}>
+      <span className={`flex items-center justify-center [&_svg]:h-4.5 [&_svg]:w-4.5 ${warn ? "text-warn" : "text-txt-3"}`}>
         {icon}
       </span>
-      <span className={`text-center text-[12px] font-medium ${warn ? "text-warn" : "text-txt-2"}`}>
+      <span className={`text-[13px] font-medium ${warn ? "text-warn" : "text-txt-2"}`}>
         {label}
       </span>
     </button>
@@ -58,32 +58,30 @@ export function MobileDrawerAccountActions({
   );
 
   return (
-    <>
-      <div className="grid grid-cols-3 gap-3 px-4">
+    <div className="grid grid-cols-2 gap-2 px-4">
+      <ActionButton
+        label={settingsLabel}
+        icon={Icons.gear}
+        onClick={onSettings}
+      />
+      <ActionButton
+        label={appearanceLabel}
+        icon={<Palette />}
+        onClick={onAppearance}
+      />
+      {canShowGuide && onGuide && (
         <ActionButton
-          label={settingsLabel}
-          icon={Icons.gear}
-          onClick={onSettings}
+          label={guideLabel}
+          icon={Icons.info}
+          onClick={onGuide}
         />
-        <ActionButton
-          label={appearanceLabel}
-          icon={<Palette />}
-          onClick={onAppearance}
-        />
-        {canShowGuide && onGuide && (
-          <ActionButton
-            label={guideLabel}
-            icon={Icons.info}
-            onClick={onGuide}
-          />
-        )}
-        <ActionButton
-          warn
-          label={logoutLabel}
-          icon={Icons.logOut}
-          onClick={onLogout}
-        />
-      </div>
-    </>
+      )}
+      <ActionButton
+        warn
+        label={logoutLabel}
+        icon={Icons.logOut}
+        onClick={onLogout}
+      />
+    </div>
   );
 }

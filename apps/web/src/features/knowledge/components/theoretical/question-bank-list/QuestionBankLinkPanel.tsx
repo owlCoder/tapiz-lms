@@ -114,7 +114,7 @@ export function QuestionBankLinkPanel({ subjectId }: Props) {
                 sourceBanks.map((bank) => (
                   <div
                     key={bank.id}
-                    className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-border bg-ink-200 px-3 py-3"
+                    className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-border/60 bg-ink-200 px-3 py-3"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-txt-1">{bank.name}</p>
@@ -122,6 +122,7 @@ export function QuestionBankLinkPanel({ subjectId }: Props) {
                     </div>
                     <Button
                       size="sm"
+                      icon={<Icon.Link2 size={13} />}
                       className="shrink-0 whitespace-nowrap"
                       loading={linkMutation.isPending && linkMutation.variables === bank.id}
                       onClick={() => linkMutation.mutate(bank.id)}

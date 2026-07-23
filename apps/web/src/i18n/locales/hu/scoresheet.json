@@ -4,6 +4,7 @@
     "subtitle": "Táblázatos vizuális szerkesztő pontok rögzítéséhez és elemzéséhez",
     "info": "Táblázatos szerkesztő hallgatói pontok tárgyankénti beviteléhez és nyomon követéséhez. Adjon hozzá oszlopokat, vigyen be cellaértékeket és kövesse a változástörténetet verzió szerint.",
     "empty": "Nincs lap ehhez a tárgyhoz",
+    "emptyDesc": "Hozza létre az első pontlapot, hogy elkezdhesse az oszlopok hozzáadását és a hallgatók osztályozását.",
     "createFirst": "Első lap létrehozása",
     "transferDone": "Átvitel kész"
   },

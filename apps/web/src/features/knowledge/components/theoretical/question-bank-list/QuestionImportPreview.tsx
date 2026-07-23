@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Plus } from "@tapizlabs/ui";
+import { Download, Plus } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { Pagination } from "../../../../../shared/components/shared/Pagination";
 import { ImportedQuestionEditor } from "./ImportedQuestionEditor";
@@ -65,8 +65,8 @@ export function QuestionImportPreview({
         onChange={setPage}
       />
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
-        <Button size="sm" loading={isImporting} onClick={onImport} className="w-full sm:w-1/2 lg:w-auto">
+      <div className="flex flex-wrap items-center gap-2 border-t border-border/60 pt-3">
+        <Button size="sm" icon={<Download size={13} />} loading={isImporting} onClick={onImport} className="w-full sm:w-1/2 lg:w-auto">
           {t("banks.importCreate")}
         </Button>
       </div>

@@ -1,5 +1,6 @@
-// Toolbar inside the sheet grid with search, hide-columns, and import controls.
-import { Button, ChevronDown, ChevronUp, Eye, Info, InlineStatus, Intersect, Lock, Plus, SearchInput, Surface, UserPlus } from "@tapizlabs/ui";
+// Toolbar inside the sheet grid with search, hide-columns, and quick actions.
+import type { ReactNode } from "react";
+import { Button, Eye, Funnel, InlineStatus, Lock, Plus, SearchInput, Surface } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface SheetToolbarProps {
@@ -12,9 +13,10 @@ interface SheetToolbarProps {
   isFilterOpen: boolean;
   onUnhideAll: () => void;
   onToggleFilter: () => void;
-  onImportStudents: () => void;
   onAddCol: () => void;
   onLockToggle: () => void;
+  statsSlot?: ReactNode;
+  advancedSlot?: ReactNode;
 }
 
 export function SheetToolbar({
@@ -27,34 +29,25 @@ export function SheetToolbar({
   isFilterOpen,
   onUnhideAll,
   onToggleFilter,
-  onImportStudents,
   onAddCol,
   onLockToggle,
+  statsSlot,
+  advancedSlot,
 }: SheetToolbarProps) {
   const { t } = useNamespace("scoresheet");
   return (
-    <Surface padding="sm" className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+    <Surface radius="xl" padding="sm" className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
       <SearchInput
         value={searchQuery}
         onChange={onSearchChange}
         placeholder={t("toolbar.searchPlaceholder")}
         clearTitle={t("toolbar.clearSearch")}
-        wrapperClassName="w-full sm:w-56"
+        wrapperClassName="w-full sm:w-64"
       />
 
-      <div
-        className="flex w-fit items-center gap-1.5 text-xs text-txt-3"
-        title={t("toolbar.shiftEnterHint")}
-      >
-        <Info size={12} className="shrink-0" />
-        <span className="sm:inline whitespace-nowrap">{t("toolbar.shiftEnterHint")}</span>
-      </div>
-      <InlineStatus tone="success" className="whitespace-nowrap">
-        {t("toolbar.transferredPoints")}
-      </InlineStatus>
-      <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
+      <div className="flex w-full flex-wrap items-center gap-2 sm:ml-auto sm:w-auto">
         {savingCell && (
-          <InlineStatus tone="info" pulse>{t("toolbar.saving")}</InlineStatus>
+          <InlineStatus tone="info" pulse className="whitespace-nowrap">{t("toolbar.saving")}</InlineStatus>
         )}
         {hiddenCount > 0 && (
           <Button
@@ -68,41 +61,33 @@ export function SheetToolbar({
         )}
         {hasFilter && (
           <Button
-            variant={isFilterOpen ? "muted-primary" : "outline-primary"}
+            variant={isFilterOpen ? "primary" : "outline-primary"}
             onClick={onToggleFilter}
             size="sm"
-            icon={<Intersect size={14} />}
-            iconRight={isFilterOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-          >
-            {t("toolbar.filter")}
-          </Button>
+            iconOnly
+            icon={<Funnel size={14} />}
+            title={t("toolbar.filter")}
+          />
         )}
+        {statsSlot}
+        {advancedSlot}
         <Button
-          variant="secondary"
-          onClick={onImportStudents}
-          disabled={isLocked}
-          size="sm"
-          icon={<UserPlus size={14} />}
-        >
-          {t("toolbar.importStudents")}
-        </Button>
-        <Button
-          variant={isLocked ? "warning" : "secondary"}
+          variant={isLocked ? "outline-danger" : "outline-success"}
           onClick={onLockToggle}
           size="sm"
+          iconOnly
           icon={<Lock size={14} />}
-        >
-          {isLocked ? t("unlock") : t("lock")}
-        </Button>
+          title={isLocked ? t("unlock") : t("lock")}
+        />
         <Button
           variant="outline-primary"
           size="sm"
           onClick={onAddCol}
           disabled={isLocked}
+          iconOnly
           icon={<Plus size={14} />}
-        >
-          {t("toolbar.addCol")}
-        </Button>
+          title={t("toolbar.addCol")}
+        />
       </div>
     </Surface>
   );

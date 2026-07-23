@@ -3,7 +3,7 @@ import React, { useMemo, useState } from "react";
 import { SortConfig, sortRows } from "../../../../utils/scoreSheet";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
-import { BarChart, Intersect, SegmentedTabs, Surface, Table } from "@tapizlabs/ui";
+import { BarChart, Button, Intersect } from "@tapizlabs/ui";
 import { SheetGrid } from "../sheetgrid/SheetGrid";
 import { StatsPanel } from "../StatsPanel";
 import { InfoBanner } from "@tapizlabs/ui";
@@ -13,8 +13,6 @@ import { SheetLockedBanner } from "./SheetLockedBanner";
 import { SheetFilterPanel } from "./SheetFilterPanel";
 
 interface SheetLayoutProps {
-  activeTab: "grid" | "stats";
-  onTabChange: (tab: "grid" | "stats") => void;
   hiddenCount: number;
   actionBarSlot?: React.ReactNode;
 }
@@ -32,7 +30,6 @@ interface SheetRowActions {
   onCellSave: (rowId: number, colId: number, value: string) => void;
   onDeleteRow: (id: number) => void;
   onRowInfoSave: (rowId: number, studentName: string | null, indexNumber: string | null) => void;
-  onImportStudents: () => void;
 }
 
 interface SheetDragHandlers {
@@ -74,6 +71,7 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell, isLoc
   const [searchQuery, setSearchQuery] = useState("");
   const [sortConfig, setSortConfig] = useState<SortConfig>({ colId: "indexNumber", dir: "asc" });
   const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [isStatsOpen, setIsStatsOpen] = useState(false);
   const baseRows = filter.filterState.active ? filter.matchingRows : sheet.rows;
   const isReadOnly = isLocked || filter.filterState.active;
 
@@ -89,18 +87,6 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell, isLoc
     <>
       {isLocked && <SheetLockedBanner />}
       {filter.filterState.active && <InfoBanner text={t("filter.activeModeBanner")} />}
-
-      <Surface padding="sm" className="flex flex-wrap items-center justify-between gap-2">
-        <SegmentedTabs
-          activeId={layout.activeTab}
-          onChange={(id) => layout.onTabChange(id as "grid" | "stats")}
-          items={[
-            { id: "grid", label: t("sheetTab"), icon: <Table size={14} /> },
-            { id: "stats", label: t("statsTab"), icon: <BarChart size={14} /> },
-          ]}
-        />
-        {layout.actionBarSlot ?? null}
-      </Surface>
 
       {filterCols.length > 0 && (
         <SidePanel
@@ -126,40 +112,52 @@ export function SheetContent({ sheet, visibleCols, filterCols, savingCell, isLoc
         </SidePanel>
       )}
 
-      {layout.activeTab === "grid" && (
-        <div className="space-y-4">
-          <SheetGrid
-            sheet={sheet} visibleCols={visibleCols} hiddenCount={layout.hiddenCount} savingCell={savingCell}
-            hasFilter={filterCols.length > 0}
-            isFilterOpen={isFilterOpen}
-            dragOverColId={dragHandlers.dragOverColId}
-            onCellSave={isReadOnly ? noop : rowActions.onCellSave}
-            onRenameCol={columnActions.onRenameCol}
-            onDeleteCol={columnActions.onDeleteCol} onToggleHide={columnActions.onToggleHide}
-            onEditCol={columnActions.onEditCol} onDragStart={dragHandlers.onDragStart}
-            onDragOver={dragHandlers.onDragOver} onDrop={dragHandlers.onDrop}
-            onDeleteRow={isReadOnly ? noop : rowActions.onDeleteRow}
-            onRowInfoSave={isReadOnly ? () => {} : rowActions.onRowInfoSave}
-            onUnhideAll={columnActions.onUnhideAll}
-            onImportStudents={isReadOnly ? noop : rowActions.onImportStudents}
-            onAddCol={isReadOnly ? noop : columnActions.onAddCol}
-            rows={processedRows}
-            searchQuery={searchQuery} onSearchChange={setSearchQuery}
-            sortConfig={sortConfig} onSort={setSortConfig}
-            isLocked={isLocked}
-            isReadOnly={isReadOnly}
-            onLockToggle={onLockToggle}
-            onToggleFilter={handleToggleFilter}
-            deleteEnabled={deleteEnabled}
-          />
-        </div>
-      )}
+      <div className="space-y-4">
+        <SheetGrid
+          sheet={sheet} visibleCols={visibleCols} hiddenCount={layout.hiddenCount} savingCell={savingCell}
+          hasFilter={filterCols.length > 0}
+          isFilterOpen={isFilterOpen}
+          dragOverColId={dragHandlers.dragOverColId}
+          onCellSave={isReadOnly ? noop : rowActions.onCellSave}
+          onRenameCol={columnActions.onRenameCol}
+          onDeleteCol={columnActions.onDeleteCol} onToggleHide={columnActions.onToggleHide}
+          onEditCol={columnActions.onEditCol} onDragStart={dragHandlers.onDragStart}
+          onDragOver={dragHandlers.onDragOver} onDrop={dragHandlers.onDrop}
+          onDeleteRow={isReadOnly ? noop : rowActions.onDeleteRow}
+          onRowInfoSave={isReadOnly ? () => {} : rowActions.onRowInfoSave}
+          onUnhideAll={columnActions.onUnhideAll}
+          onAddCol={isReadOnly ? noop : columnActions.onAddCol}
+          rows={processedRows}
+          searchQuery={searchQuery} onSearchChange={setSearchQuery}
+          sortConfig={sortConfig} onSort={setSortConfig}
+          isLocked={isLocked}
+          isReadOnly={isReadOnly}
+          onLockToggle={onLockToggle}
+          onToggleFilter={handleToggleFilter}
+          deleteEnabled={deleteEnabled}
+          statsSlot={
+            <Button
+              variant={isStatsOpen ? "primary" : "outline-primary"}
+              size="sm"
+              iconOnly
+              icon={<BarChart size={14} />}
+              title={t("statsTab")}
+              onClick={() => setIsStatsOpen((open) => !open)}
+            />
+          }
+          advancedSlot={layout.actionBarSlot ?? null}
+        />
+      </div>
 
-      {layout.activeTab === "stats" && (
-        <div style={{ animation: "var(--animate-fade-in-up)" }}>
-          <StatsPanel sheet={sheet} />
-        </div>
-      )}
+      <SidePanel
+        isOpen={isStatsOpen}
+        onClose={() => setIsStatsOpen(false)}
+        title={t("statsTab")}
+        width="xl"
+        icon={<BarChart size={18} className="text-primary-300" />}
+      >
+        <StatsPanel sheet={sheet} />
+      </SidePanel>
     </>
   );
 }

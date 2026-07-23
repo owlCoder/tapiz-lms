@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { Progress, HardDrive, Accordion, type AccordionItem } from "@tapizlabs/ui";
+import { Progress, HardDrive, Accordion, ChevronDown, ChevronUp, type AccordionItem } from "@tapizlabs/ui";
 import { InfoBanner } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
 import { useBillingUsageForecast, useBillingUsageOverview } from "../../features/billing";
@@ -52,7 +52,7 @@ function FacultyUsageRow({ faculty, expanded, onToggle }: { faculty: FacultyUsag
   const { t } = useTranslation("admin");
   const pct = usedPctOf(faculty.storageBytesUsed, faculty.storageBytesQuota);
   return (
-    <div className="border-b border-border last:border-b-0 py-3">
+    <div className="border-b border-border/60 last:border-b-0 py-3">
       <button type="button" onClick={onToggle} className="flex w-full items-center justify-between gap-4 text-left">
         <span className="text-sm font-medium text-txt-1">{faculty.facultyName}</span>
         <UsageMeta activeStudentCount={faculty.activeStudentCount} storageBytesUsed={faculty.storageBytesUsed} storageBytesQuota={faculty.storageBytesQuota} />
@@ -65,7 +65,8 @@ function FacultyUsageRow({ faculty, expanded, onToggle }: { faculty: FacultyUsag
           <ForecastBanner facultyId={faculty.facultyId} />
         </div>
       )}
-      <button type="button" onClick={onToggle} className="mt-2 text-[11px] font-semibold text-primary-300 hover:underline">
+      <button type="button" onClick={onToggle} className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-primary-300 hover:underline">
+        {expanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
         {expanded ? t("billingUsage.forecast.hide") : t("billingUsage.forecast.show")}
       </button>
     </div>
@@ -116,8 +117,12 @@ export default function AdminBillingUsagePage() {
 
   return (
     <div className="min-w-0 space-y-5">
-      <PageHeader icon={<HardDrive size={18} />} title={t("billingUsage.title")} subtitle={t("billingUsage.subtitle")} />
-      <InfoBanner text={t("billingUsage.info")} />
+      <PageHeader
+        icon={<HardDrive size={18} />}
+        title={t("billingUsage.title")}
+        subtitle={t("billingUsage.subtitle")}
+        aside={<InfoBanner text={t("billingUsage.info")} />}
+      />
 
       <section>
         <SectionHeader num="01" title={t("billingUsage.title")} />

@@ -81,7 +81,7 @@ export function AddTeamMembersPanel({ team, unassigned, isOpen, isPending, onClo
           >
             {t("teams.addMembers.confirm", { count: selectedIds.length })}
           </Button>
-          <Button variant="secondary" fullWidth onClick={handleClose}>
+          <Button variant="secondary" icon={<Icon.X size={14} />} fullWidth onClick={handleClose}>
             {t("teams.randomize.cancel")}
           </Button>
         </div>

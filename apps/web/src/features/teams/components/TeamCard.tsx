@@ -159,6 +159,7 @@ export function TeamCard({
                 <Button
                   variant="secondary"
                   size="xs"
+                  icon={<Icon.Plus size={12} />}
                   loading={grading.prepareRows.isPending}
                   onClick={() =>
                     grading.prepareRows.mutate(undefined, {

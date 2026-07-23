@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Button, CheckCircle, Clock, Eye, EyeOff, Info, InfoBanner } from "@tapizlabs/ui";
+import { Button, CheckCircle, Clock, Eye, EyeOff, Info, InfoBanner, Surface } from "@tapizlabs/ui";
 import { adminInputClass as inputClass } from "../../admin";
 import { licenseService, useCurrentLicense } from "..";
 import { LicenseIcon } from "./LicenseIcon";
@@ -33,7 +33,7 @@ export function LicenseKeyPanel() {
   const snapshot = current.data;
   const status = snapshot?.status ?? "none";
   const isActive = status === "active";
-  const statusTone = isActive ? "text-good border-good/40 bg-good/10" : "text-txt-3 border-border bg-transparent";
+  const statusTone = isActive ? "text-good border-good/40 bg-good/10" : "text-txt-3 border-border/60 bg-transparent";
   const statusLabel = status === "active"
     ? t("shared.status.licenseActive")
     : t(`licenses.statuses.${status}`, { defaultValue: status });
@@ -58,10 +58,10 @@ export function LicenseKeyPanel() {
         />
       )}
 
-      <div className="rounded-lg min-w-0 border border-border bg-ink-200 animate-fade-in-up">
-        <div className="flex flex-col gap-3 border-b border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+      <Surface radius="xl" padding="none" className="min-w-0 border-border/60 animate-fade-in-up">
+        <div className="flex flex-col gap-3 border-b border-border/60 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div className="flex min-w-0 items-start gap-3">
-            <div className="mt-0.5 shrink-0 border border-primary-300/30 bg-primary-300/10 p-2">
+            <div className="mt-0.5 shrink-0 rounded-xl border border-primary-300/30 bg-primary-300/10 p-2">
               <LicenseIcon size={16} />
             </div>
             <div className="min-w-0">
@@ -69,10 +69,10 @@ export function LicenseKeyPanel() {
               <div className="mt-1 text-[12px] leading-relaxed text-txt-3">{t("fm.license.panelSubtitle")}</div>
             </div>
           </div>
-          {snapshot?.isTrial && <span className="rounded-full text-[11px] font-semibold text-signal-400 border border-signal-400/40 px-2 py-1">{t("licenses.labels.trial")}</span>}
+          {snapshot?.isTrial && <span className="rounded-full text-[11px] font-semibold text-signal-400 border border-signal-400/40 px-2 py-0.5">{t("licenses.labels.trial")}</span>}
         </div>
         <div className="grid min-w-0 gap-4 p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-3">
-          <div className="relative overflow-hidden rounded-lg border border-border bg-ink-200 px-4 py-3">
+          <div className="relative overflow-hidden rounded-xl border border-border/60 bg-ink-200 px-4 py-3">
             {/* Mini decorative doodle bleeding off the bottom-right corner - low-alpha, clipped to the card, behind the content (Android dashboard-card parity). */}
             <LicenseIcon size={84} className="pointer-events-none absolute -bottom-4 -right-4 -rotate-12 text-primary-300 opacity-10" />
             <div className="relative">
@@ -81,10 +81,10 @@ export function LicenseKeyPanel() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-border bg-ink-200 px-4 py-3">
+          <div className="rounded-xl border border-border/60 bg-ink-200 px-4 py-3">
             <div>
               <div className=" text-[11px] font-semibold text-txt-4 mb-2">{t("fm.license.fields.status")}</div>
-              <div className={`inline-flex items-center gap-2 px-2.5 py-1 text-[11px] font-semibold border ${statusTone}`}>
+              <div className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-[11px] font-semibold border ${statusTone}`}>
                 {isActive ? <CheckCircle size={12} /> : <Info size={12} />}
                 {statusLabel}
               </div>
@@ -104,7 +104,7 @@ export function LicenseKeyPanel() {
               copiedLabel={tc("common.copied")}
             />
           ) : (
-            <div className="rounded-lg border border-border bg-ink-200 px-4 py-3" />
+            <div className="rounded-xl border border-border/60 bg-ink-200 px-4 py-3" />
           )}
 
           {activationId ? (
@@ -125,10 +125,10 @@ export function LicenseKeyPanel() {
               )}
             />
           ) : (
-            <div className="rounded-lg border border-border bg-ink-200 px-4 py-3" />
+            <div className="rounded-xl border border-border/60 bg-ink-200 px-4 py-3" />
           )}
 
-          <div className="rounded-lg border border-border bg-ink-200 px-4 py-3 space-y-2">
+          <div className="rounded-xl border border-border/60 bg-ink-200 px-4 py-3 space-y-2">
             <div className=" text-[11px] font-semibold text-txt-4">{t("fm.license.fields.expires")}</div>
             <div className="flex items-center gap-2 text-[11px] font-semibold text-txt-2">
               <Clock size={13} className="text-signal-400 shrink-0" />
@@ -142,7 +142,7 @@ export function LicenseKeyPanel() {
           </div>
 
           <form
-            className="rounded-lg min-w-0 space-y-2 border border-border bg-ink-200 px-4 py-4 md:col-span-2 xl:col-span-1"
+            className="rounded-xl min-w-0 space-y-2 border border-border/60 bg-ink-200 px-4 py-4 md:col-span-2 xl:col-span-1"
             onSubmit={(e) => { e.preventDefault(); activate.mutate(); }}
           >
             <div className=" text-[11px] font-semibold text-txt-4">{t("fm.license.fields.key")}</div>
@@ -172,7 +172,7 @@ export function LicenseKeyPanel() {
             </div>
           </form>
         </div>
-      </div>
+      </Surface>
     </div>
   );
 }

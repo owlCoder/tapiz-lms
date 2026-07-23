@@ -1,6 +1,6 @@
 // Desktop table showing saved sheet versions with diff-select and vs-current support.
 import React from "react";
-import { Trash, Compare } from "@tapizlabs/ui";
+import { Trash, Compare, GitCompare } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { DataTable, type Column } from "@tapizlabs/ui";
 import type { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
@@ -45,7 +45,7 @@ export function VersionTable({
         return (
           <>
             {isCompareBase && (
-              <span className="inline-block text-[11px] font-bold text-violet-600 bg-violet-100 rounded-full px-1.5 py-0.5 mr-1.5">
+              <span className="inline-block text-[11px] font-bold text-primary-300 bg-primary-300/12 rounded-full px-1.5 py-0.5 mr-1.5">
                 {t("versionTable.baseLabel")}
               </span>
             )}
@@ -95,10 +95,10 @@ export function VersionTable({
                   className={[
                     "p-1.5 rounded-md transition-colors disabled:opacity-40",
                     compareBase && !isCompareBase
-                      ? "text-violet-600 hover:bg-violet-50 font-semibold"
+                      ? "text-primary-300 hover:bg-primary-300/8 font-semibold"
                       : isCompareBase
-                        ? "text-violet-600 bg-violet-100"
-                        : "text-violet-400 hover:bg-violet-50",
+                        ? "text-primary-300 bg-primary-300/15"
+                        : "text-primary-300/60 hover:bg-primary-300/8",
                   ].join(" ")}
                   title={
                     isCompareBase
@@ -109,7 +109,7 @@ export function VersionTable({
                   }
                 >
                   {isCompareLoading
-                    ? <Spinner color="border-violet-700" />
+                    ? <Spinner color="border-primary-300" />
                     : <Compare size={12} />}
                 </button>
               )}
@@ -123,7 +123,7 @@ export function VersionTable({
                 >
                   {isVsCurrentLoading
                     ? <Spinner color="border-signal-400" />
-                    : <Compare size={12} />}
+                    : <GitCompare size={12} />}
                 </button>
               )}
               {onDelete && (

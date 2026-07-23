@@ -3,7 +3,7 @@ import { useState, useMemo } from "react";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useAttendanceStats, useAttendanceMatrix } from "../../../features/attendance";
 import { useMySubjects } from "../../../features/subjects";
-import { Compare, BarChart, Info, Activity } from "@tapizlabs/ui";
+import { Compare, BarChart, Info, Activity, EmptyState, Surface } from "@tapizlabs/ui";
 import { calcAvgAttendance, calcAtRiskCount } from "../../../utils/comparisonHelpers";
 import { SubjectPicker, SubjectSummaryCard, TrendCompareChart, DistCompareChart, AtRiskList, DirectComparison } from "../../../features/analytics";
 import type { Subject } from "../../../shared/models/Subject";
@@ -202,12 +202,9 @@ export default function SubjectComparisonPage() {
         )}
 
         {(!subjectA || !subjectB) && (
-          <div className="relative min-h-72 overflow-hidden rounded-2xl border border-border/55 bg-ink-200/72 px-6 py-14 text-center">
-            <div aria-hidden className="absolute -right-10 -top-10 size-36 rotate-12 rounded-3xl border-2 border-primary-300/7" />
-            <span className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><Compare size={23} /></span>
-            <p className="font-display text-base font-bold text-txt-1">{t("comparePage.selectBoth")}</p>
-            <p className="mx-auto mt-2 max-w-md text-[13px] leading-relaxed text-txt-3">{t("comparePage.subtitle")}</p>
-          </div>
+          <Surface padding="none" className="overflow-hidden">
+            <EmptyState icon={<Compare size={24} />} message={t("comparePage.subtitle")} />
+          </Surface>
         )}
 
         {renderComparison()}

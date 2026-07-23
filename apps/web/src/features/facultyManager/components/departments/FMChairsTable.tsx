@@ -1,5 +1,4 @@
-import { Eye, Trash } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { ActionMenu, Edit, Eye, Trash, Gear } from "@tapizlabs/ui";
 import { DataTable, type Column } from "@tapizlabs/ui";
 import type { FMChair } from "./types";
 
@@ -13,8 +12,10 @@ interface FMChairsTableProps {
   shortNameColumnLabel: string;
   actionsColumnLabel: string;
   viewLabel: string;
+  editLabel: string;
   deleteLabel: string;
   onSelectChair: (chairId: number) => void;
+  onEditChair: (chair: FMChair) => void;
   onDeleteChair: (chair: FMChair) => void;
 }
 
@@ -26,9 +27,12 @@ export function FMChairsTable({
   emptyLabel,
   nameColumnLabel,
   shortNameColumnLabel,
+  actionsColumnLabel,
   viewLabel,
+  editLabel,
   deleteLabel,
   onSelectChair,
+  onEditChair,
   onDeleteChair,
 }: FMChairsTableProps) {
   const columns: Column<FMChair>[] = [
@@ -61,26 +65,19 @@ export function FMChairsTable({
       emptyState={emptyState}
       onRowClick={(chair) => onSelectChair(chair.id)}
       rowActions={(chair) => (
-        <div
-          className="flex gap-1.5"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <Button
-            variant="outline-secondary"
-            size="xs"
-            icon={<Eye size={12} />}
-            onClick={() => onSelectChair(chair.id)}
-          >
-            {viewLabel}
-          </Button>
-          <Button
-            variant="outline-danger"
-            size="xs"
-            icon={<Trash size={12} />}
-            onClick={() => onDeleteChair(chair)}
-          >
-            {deleteLabel}
-          </Button>
+        <div className="flex justify-end" onClick={(e) => e.stopPropagation()}>
+          <ActionMenu
+            label={actionsColumnLabel}
+            icon={<Gear size={12} />}
+            buttonVariant="secondary"
+            buttonSize="xs"
+            menuStyle={{ minWidth: "12rem" }}
+            items={[
+              { key: "view", label: viewLabel, icon: <Eye size={14} />, onSelect: () => onSelectChair(chair.id) },
+              { key: "edit", label: editLabel, icon: <Edit size={14} />, onSelect: () => onEditChair(chair) },
+              { key: "delete", label: deleteLabel, icon: <Trash size={14} />, danger: true, onSelect: () => onDeleteChair(chair) },
+            ]}
+          />
         </div>
       )}
       mobileCard={(chair) => (
@@ -101,23 +98,19 @@ export function FMChairsTable({
                 </p>
               )}
             </div>
-            <div className="flex gap-1.5" onClick={(e) => e.stopPropagation()}>
-              <Button
-                variant="outline-secondary"
-                size="xs"
-                icon={<Eye size={12} />}
-                onClick={() => onSelectChair(chair.id)}
-              >
-                {viewLabel}
-              </Button>
-              <Button
-                variant="outline-danger"
-                size="xs"
-                icon={<Trash size={12} />}
-                onClick={() => onDeleteChair(chair)}
-              >
-                {deleteLabel}
-              </Button>
+            <div onClick={(e) => e.stopPropagation()}>
+              <ActionMenu
+                label={actionsColumnLabel}
+                icon={<Gear size={12} />}
+                buttonVariant="secondary"
+                buttonSize="xs"
+                menuStyle={{ minWidth: "12rem" }}
+                items={[
+                  { key: "view", label: viewLabel, icon: <Eye size={14} />, onSelect: () => onSelectChair(chair.id) },
+                  { key: "edit", label: editLabel, icon: <Edit size={14} />, onSelect: () => onEditChair(chair) },
+                  { key: "delete", label: deleteLabel, icon: <Trash size={14} />, danger: true, onSelect: () => onDeleteChair(chair) },
+                ]}
+              />
             </div>
           </div>
         </div>

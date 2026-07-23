@@ -2,7 +2,6 @@
 import { useTranslation } from "react-i18next";
 import { Plus } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
-import { Spinner } from "@tapizlabs/ui";
 import { Tooltip } from "@tapizlabs/ui";
 
 interface BulkAddButtonProps {
@@ -18,12 +17,12 @@ export function BulkAddButton({ count, onAddAll, isLoading }: BulkAddButtonProps
     <Tooltip text={t("panel.bulkAddTooltip", { count })} position="top">
       <Button
         variant="primary"
+        size="sm"
+        icon={<Plus size={16} />}
         onClick={onAddAll}
-        disabled={isLoading}
-        className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+        loading={isLoading}
       >
-        {isLoading ? <Spinner color="border-black" /> : <Plus size={16} />}
-        <span>{t("panel.bulkAdd", { count })}</span>
+        {t("panel.bulkAdd", { count })}
       </Button>
     </Tooltip>
   );

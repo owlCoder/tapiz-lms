@@ -6,7 +6,7 @@ import { Pagination } from "../../shared/components/shared/Pagination";
 import { History } from "@tapizlabs/ui";
 import { AuditLogTable, AuditActionFilter, auditService } from "../../features/audit";
 import type { AuditPageResult } from "../../features/audit";
-import { useUniversities, useFacultiesByUniversity } from "../../features/admin";
+import { adminInputClass, useUniversities, useFacultiesByUniversity } from "../../features/admin";
 
 export default function AdminAuditPage() {
   const { t } = useTranslation("audit");
@@ -36,7 +36,7 @@ export default function AdminAuditPage() {
     placeholderData: (prev) => prev,
   });
 
-  const selectClass = "h-8 px-2 text-xs bg-ink-200 border border-border text-txt-2 rounded focus:outline-none";
+  const selectClass = `${adminInputClass} h-8 py-0 text-xs`;
 
   return (
       <div className="space-y-5">

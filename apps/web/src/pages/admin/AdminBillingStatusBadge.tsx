@@ -9,10 +9,10 @@ export function AdminBillingStatusBadge({ status }: { status: InvoiceStatus }) {
       ? "border-primary-300/40 bg-primary-300/10 text-primary-300"
       : status === "void"
         ? "border-danger/40 bg-danger/10 text-danger"
-        : "border-border text-txt-3";
+        : "border-border/60 text-txt-3";
 
   return (
-    <span className={`inline-flex items-center border px-2 py-1 text-[11px] font-semibold ${tone}`}>
+    <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold ${tone}`}>
       {t(`billing.statuses.${status}`, { defaultValue: status })}
     </span>
   );

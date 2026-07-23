@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { BaseModal } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
-import { RefreshCw, Trash, UserCheck, UserMinus } from "@tapizlabs/ui";
+import { RefreshCw, Trash, UserCheck, UserMinus, Copy, Check } from "@tapizlabs/ui";
 import type { FacultyManager } from "../../../features/admin";
 
 type ResetResult = {
@@ -102,14 +102,14 @@ export function AdminFacultyManagersDialogs({
                 lastName: resetResult.manager.lastName,
               })}
             </p>
-            <div className="flex items-center gap-2 rounded-md border border-border bg-ink-100 px-3 py-2">
+            <div className="flex items-center gap-2 rounded-md border border-border/60 bg-ink-100 px-3 py-2">
               <code className="flex-1 select-all break-all text-sm text-primary-400">{resetResult.temporaryPassword}</code>
-              <Button variant="secondary" onClick={onCopyPassword} className="shrink-0">
+              <Button variant="secondary" icon={<Copy size={13} />} onClick={onCopyPassword} className="shrink-0">
                 {copied ? t("facultyManagers.confirm.resetPasswordCopied") : t("facultyManagers.confirm.resetPasswordCopy")}
               </Button>
             </div>
             <div className="flex justify-end">
-              <Button variant="primary" onClick={onCloseResetResult}>
+              <Button variant="primary" icon={<Check size={13} />} onClick={onCloseResetResult}>
                 {t("facultyManagers.confirm.resetPasswordClose")}
               </Button>
             </div>

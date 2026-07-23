@@ -1,5 +1,4 @@
-import { Trash, HardDrive } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { ActionMenu, Edit, Trash, HardDrive, Gear } from "@tapizlabs/ui";
 import { DataTable, type Column } from "@tapizlabs/ui";
 import type { FMDepartment } from "./types";
 
@@ -12,9 +11,11 @@ interface FMDepartmentsTableProps {
   nameColumnLabel: string;
   shortNameColumnLabel: string;
   actionsColumnLabel: string;
+  editLabel: string;
   deleteLabel: string;
   quotaLabel: string;
   onSelectDepartment: (departmentId: number) => void;
+  onEditDepartment: (department: FMDepartment) => void;
   onDeleteDepartment: (department: FMDepartment) => void;
   onQuotaDepartment: (department: FMDepartment) => void;
 }
@@ -26,9 +27,12 @@ export function FMDepartmentsTable({
   emptyLabel,
   nameColumnLabel,
   shortNameColumnLabel,
+  actionsColumnLabel,
+  editLabel,
   deleteLabel,
   quotaLabel,
   onSelectDepartment,
+  onEditDepartment,
   onDeleteDepartment,
   onQuotaDepartment,
 }: FMDepartmentsTableProps) {
@@ -61,23 +65,19 @@ export function FMDepartmentsTable({
       emptyState={emptyLabel}
       onRowClick={(dept) => onSelectDepartment(dept.id)}
       rowActions={(dept) => (
-        <div className="flex justify-end gap-2" onClick={(e) => e.stopPropagation()}>
-          <Button
-            variant="secondary"
-            size="xs"
-            icon={<HardDrive size={12} />}
-            onClick={() => onQuotaDepartment(dept)}
-          >
-            {quotaLabel}
-          </Button>
-          <Button
-            variant="outline-danger"
-            size="xs"
-            icon={<Trash size={12} />}
-            onClick={() => onDeleteDepartment(dept)}
-          >
-            {deleteLabel}
-          </Button>
+        <div className="flex justify-end" onClick={(e) => e.stopPropagation()}>
+          <ActionMenu
+            label={actionsColumnLabel}
+            icon={<Gear size={12} />}
+            buttonVariant="secondary"
+            buttonSize="xs"
+            menuStyle={{ minWidth: "12rem" }}
+            items={[
+              { key: "edit", label: editLabel, icon: <Edit size={14} />, onSelect: () => onEditDepartment(dept) },
+              { key: "quota", label: quotaLabel, icon: <HardDrive size={14} />, onSelect: () => onQuotaDepartment(dept) },
+              { key: "delete", label: deleteLabel, icon: <Trash size={14} />, danger: true, onSelect: () => onDeleteDepartment(dept) },
+            ]}
+          />
         </div>
       )}
       mobileCard={(dept) => (
@@ -98,23 +98,19 @@ export function FMDepartmentsTable({
                 </p>
               )}
             </div>
-            <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
-              <Button
-                variant="secondary"
-                size="xs"
-                icon={<HardDrive size={12} />}
-                onClick={() => onQuotaDepartment(dept)}
-              >
-                {quotaLabel}
-              </Button>
-              <Button
-                variant="outline-danger"
-                size="xs"
-                icon={<Trash size={12} />}
-                onClick={() => onDeleteDepartment(dept)}
-              >
-                {deleteLabel}
-              </Button>
+            <div onClick={(e) => e.stopPropagation()}>
+              <ActionMenu
+                label={actionsColumnLabel}
+                icon={<Gear size={12} />}
+                buttonVariant="secondary"
+                buttonSize="xs"
+                menuStyle={{ minWidth: "12rem" }}
+                items={[
+                  { key: "edit", label: editLabel, icon: <Edit size={14} />, onSelect: () => onEditDepartment(dept) },
+                  { key: "quota", label: quotaLabel, icon: <HardDrive size={14} />, onSelect: () => onQuotaDepartment(dept) },
+                  { key: "delete", label: deleteLabel, icon: <Trash size={14} />, danger: true, onSelect: () => onDeleteDepartment(dept) },
+                ]}
+              />
             </div>
           </div>
         </div>

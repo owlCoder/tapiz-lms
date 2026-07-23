@@ -14,10 +14,10 @@ function DepartmentUsageSkeletonRows() {
     <>
       {[0, 1, 2].map((i) => (
         <tr key={i} className="border-b border-border/60 last:border-b-0">
-          <td className="px-3 py-3"><Skeleton className="h-4 w-32" /></td>
-          <td className="px-3 py-3"><Skeleton className="h-4 w-10" /></td>
-          <td className="px-3 py-3"><Skeleton className="h-4 w-20" /></td>
-          <td className="px-3 py-3"><Skeleton className="h-4 w-14" /></td>
+          <td className="px-4 py-3"><Skeleton className="h-4 w-32" /></td>
+          <td className="px-4 py-3"><Skeleton className="h-4 w-10" /></td>
+          <td className="px-4 py-3"><Skeleton className="h-4 w-20" /></td>
+          <td className="px-4 py-3"><Skeleton className="h-4 w-14" /></td>
         </tr>
       ))}
     </>
@@ -31,7 +31,7 @@ function DepartmentRow({ row, expanded, onToggle }: { row: DepartmentUsageRowDto
   return (
     <>
       <tr className="border-b border-border/60 last:border-b-0 hover:bg-ink-300/40 transition-colors">
-        <td className="font-semibold px-3 py-3 text-xs text-txt-1 whitespace-nowrap">
+        <td className="font-semibold px-4 py-3 text-sm text-txt-1 whitespace-nowrap">
           <button
             type="button"
             onClick={onToggle}
@@ -42,19 +42,19 @@ function DepartmentRow({ row, expanded, onToggle }: { row: DepartmentUsageRowDto
             {row.departmentName}
           </button>
         </td>
-        <td className="px-3 py-3 text-xs text-txt-3 whitespace-nowrap">{row.activeStudentCount}</td>
-        <td className="px-3 py-3 text-xs text-txt-3 whitespace-nowrap">
+        <td className="px-4 py-3 text-sm text-txt-3 whitespace-nowrap">{row.activeStudentCount}</td>
+        <td className="px-4 py-3 text-sm text-txt-3 whitespace-nowrap">
           {row.maxStorageBytes != null ? formatBytes(row.maxStorageBytes) : t("departmentUsage.noQuota")}
         </td>
-        <td className="px-3 py-3 text-xs text-txt-3 whitespace-nowrap">
+        <td className="px-4 py-3 text-sm text-txt-3 whitespace-nowrap">
           {row.maxLicenseSeats ?? t("departmentUsage.noQuota")}
         </td>
       </tr>
       {expanded && hasSmerBreakdown && row.bySmer.map((s) => (
         <tr key={s.smer} className="border-b border-border/60 last:border-b-0 bg-ink-300/20">
-          <td className="px-3 py-2 pl-8 text-[11px] text-txt-4 whitespace-nowrap">{t("departmentUsage.smer")} · {s.smer}</td>
-          <td className="px-3 py-2 text-[11px] text-txt-4 whitespace-nowrap">{s.activeStudentCount}</td>
-          <td className="px-3 py-2" colSpan={2} />
+          <td className="px-4 py-2.5 pl-9 text-xs text-txt-4 whitespace-nowrap">{t("departmentUsage.smer")} · {s.smer}</td>
+          <td className="px-4 py-2.5 text-xs text-txt-4 whitespace-nowrap">{s.activeStudentCount}</td>
+          <td className="px-4 py-2.5" colSpan={2} />
         </tr>
       ))}
     </>
@@ -93,14 +93,14 @@ export default function FMDepartmentUsagePage() {
                     t("departmentUsage.columns.maxStorage"),
                     t("departmentUsage.columns.maxSeats"),
                   ].map((h) => (
-                    <th key={h} className="px-3 py-2.5 text-[11px] font-semibold tracking-[.08em] text-txt-4 whitespace-nowrap">{h}</th>
+                    <th key={h} className="px-4 py-2.5 text-left text-[11px] font-semibold text-txt-4 whitespace-nowrap">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {usage.isLoading && <DepartmentUsageSkeletonRows />}
                 {usage.isError && (
-                  <tr><td colSpan={4} className="px-3 py-8 text-center text-xs text-signal-400">{t("departmentUsage.errors.generic")}</td></tr>
+                  <tr><td colSpan={4} className="px-4 py-10 text-center text-sm text-signal-400">{t("departmentUsage.errors.generic")}</td></tr>
                 )}
                 {!usage.isLoading && !usage.isError && rows.map((row) => (
                   <DepartmentRow
@@ -111,7 +111,7 @@ export default function FMDepartmentUsagePage() {
                   />
                 ))}
                 {!usage.isLoading && !usage.isError && rows.length === 0 && (
-                  <tr><td colSpan={4} className="px-3 py-8 text-center text-xs text-txt-4">{t("departmentUsage.empty")}</td></tr>
+                  <tr><td colSpan={4} className="px-4 py-10 text-center text-sm text-txt-4">{t("departmentUsage.empty")}</td></tr>
                 )}
               </tbody>
             </table>

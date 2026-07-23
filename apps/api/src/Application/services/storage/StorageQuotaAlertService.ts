@@ -38,35 +38,40 @@ export class StorageQuotaAlertService {
       return Ok(0);
     }
 
-    let sent = 0;
-    for (const quota of quotas) {
-      if (!quota.usage || quota.usage.state === "ok") {
-        // Back under threshold — reset so a future re-crossing alerts again.
-        if (quota.usage?.state === "ok") await this.alertRepo.setLastState(quota.scope, "ok");
-        continue;
-      }
-
-      const match = FACULTY_SCOPE_RE.exec(quota.scope);
-      if (!match) continue; // university-bound or unrecognized scope shape — no known contact
-
-      const previous = await this.alertRepo.getLastState(quota.scope);
-      if (!previous.ok) continue;
-      if (previous.value === quota.usage.state) continue; // already alerted at this state
-
-      const facultyId = Number(match[1]);
-      const to = await this.resolveContactEmail(facultyId);
-      if (!to) continue;
-
-      try {
-        await this.mailClient.sendQuotaAlert(to, quota.scope, quota.usage.usedPct, quota.usage.state);
-        await this.alertRepo.setLastState(quota.scope, quota.usage.state);
-        sent += 1;
-      } catch (err) {
-        this.logger.error(`Slanje upozorenja o skladištu nije uspelo za ${quota.scope}`, err);
-        // Leave lastState unset for this transition so the next run retries.
-      }
-    }
+    // Each scope's alert check/send is independent — Promise.allSettled instead of a
+    // sequential for-await so one slow/failing scope doesn't serialize the rest.
+    const results = await Promise.allSettled(quotas.map((quota) => this.processQuota(quota)));
+    const sent = results.filter((r) => r.status === "fulfilled" && r.value).length;
     return Ok(sent);
+  }
+
+  private async processQuota(quota: StorageQuotaRow): Promise<boolean> {
+    if (!quota.usage || quota.usage.state === "ok") {
+      // Back under threshold — reset so a future re-crossing alerts again.
+      if (quota.usage?.state === "ok") await this.alertRepo.setLastState(quota.scope, "ok");
+      return false;
+    }
+
+    const match = FACULTY_SCOPE_RE.exec(quota.scope);
+    if (!match) return false; // university-bound or unrecognized scope shape — no known contact
+
+    const previous = await this.alertRepo.getLastState(quota.scope);
+    if (!previous.ok) return false;
+    if (previous.value === quota.usage.state) return false; // already alerted at this state
+
+    const facultyId = Number(match[1]);
+    const to = await this.resolveContactEmail(facultyId);
+    if (!to) return false;
+
+    try {
+      await this.mailClient!.sendQuotaAlert(to, quota.scope, quota.usage.usedPct, quota.usage.state);
+      await this.alertRepo.setLastState(quota.scope, quota.usage.state);
+      return true;
+    } catch (err) {
+      this.logger.error(`Slanje upozorenja o skladištu nije uspelo za ${quota.scope}`, err);
+      // Leave lastState unset for this transition so the next run retries.
+      return false;
+    }
   }
 
   private async resolveContactEmail(facultyId: number): Promise<string | null> {

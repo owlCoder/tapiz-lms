@@ -137,13 +137,13 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
 
           {/* Compare-base banner */}
           {compareBase && (
-            <div className="mb-3 flex items-center justify-between gap-2 px-3 py-2 bg-violet-50 rounded-lg border border-violet-200">
-              <p className="text-xs text-violet-700">
+            <div className="mb-3 flex items-center justify-between gap-2 px-3 py-2 bg-primary-300/8 rounded-lg border border-primary-300/25">
+              <p className="text-xs text-primary-300">
                 <span className="font-semibold">{t("versionHistory.compareBaseLabel")}</span> {compareBase.label} - {t("versionHistory.compareHint")}
               </p>
               <button
                 onClick={() => setCompareBase(null)}
-                className="text-[10px] text-violet-500 hover:text-violet-700 font-medium whitespace-nowrap transition-colors"
+                className="text-[10px] text-primary-300/70 hover:text-primary-300 font-medium whitespace-nowrap transition-colors"
               >
                 {tc("common.cancel")}
               </button>

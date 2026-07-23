@@ -149,6 +149,7 @@
     "logo": {
       "section": "Branding - logo de la faculté",
       "hint": "Cliquez pour sélectionner un logo PNG ou JPG (max. 2 Mo)",
+      "selectFile": "Sélectionner un fichier",
       "save": "Enregistrer le logo",
       "cancel": "Annuler",
       "remove": "Supprimer",
@@ -565,6 +566,9 @@
       "toggleCloseDept": "Fermer",
       "toggleOpenChair": "Nouvelle chaire",
       "toggleCloseChair": "Fermer",
+      "editLabel": "Modifier",
+      "editDeptSubtitle": "Modifier le nom du département",
+      "editChairSubtitle": "Modifier le nom de la chaire",
       "confirm": {
         "deleteDesc_dept": "Cette action est irréversible. Toutes les données associées à ce département seront perdues.",
         "deleteDesc_chair": "Cette action est irréversible. Toutes les données associées à cette chaire seront perdues.",

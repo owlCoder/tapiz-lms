@@ -2,8 +2,8 @@ import { useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { adminService } from "@tapizlabs/sdk/admin";
-import { Button, BaseModal, Eye } from "@tapizlabs/ui";
-import { Trash, Image } from "@tapizlabs/ui";
+import { Button, BaseModal, Eye, Check, X } from "@tapizlabs/ui";
+import { Trash, Image, FileUpload } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { FacultyLogoBrandPreview } from "./FacultyLogoBrandPreview";
 
@@ -145,8 +145,8 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
 
         <div className="flex gap-2 flex-wrap">
           {!preview && (
-            <Button size="xs" variant="secondary" onClick={() => inputRef.current?.click()}>
-              {t("faculties.logo.hint")}
+            <Button size="xs" variant="secondary" icon={<FileUpload size={13} />} onClick={() => inputRef.current?.click()}>
+              {t("faculties.logo.selectFile")}
             </Button>
           )}
           {preview && file && (
@@ -154,6 +154,7 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
               <Button
                 size="xs"
                 variant="primary"
+                icon={<Check size={13} />}
                 loading={uploadMutation.isPending}
                 onClick={() => uploadMutation.mutate(file)}
               >
@@ -165,6 +166,7 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
               <Button
                 size="xs"
                 variant="secondary"
+                icon={<X size={13} />}
                 onClick={() => {
                   setFile(null);
                   setPreview(currentLogoUrl);
@@ -176,7 +178,7 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
             </>
           )}
           {!file && (
-            <Button size="xs" variant="ghost" onClick={onClose}>
+            <Button size="xs" variant="ghost" icon={<X size={13} />} onClick={onClose}>
               {t("faculties.logo.toggleClose")}
             </Button>
           )}

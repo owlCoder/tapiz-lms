@@ -5,7 +5,7 @@ import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPag
 import { SectionHeader } from "../../features/dashboard";
 import { Button } from "@tapizlabs/ui";
 import { SidePanel, useToast } from "@tapizlabs/ui";
-import { Grid, Plus, Check, X, Icons } from "@tapizlabs/ui";
+import { Grid, Plus, Check, X, Edit, Icons } from "@tapizlabs/ui";
 import { InfoBanner, Field, adminInputClass as iS } from "../../features/admin";
 import {
   FMChairAssistantsPanel,
@@ -85,9 +85,11 @@ export default function FMDepartmentsPage() {
               nameColumnLabel={t("fm.departments.columns.name")}
               shortNameColumnLabel={t("fm.departments.columns.short")}
               actionsColumnLabel={t("fm.departments.columns.actions")}
+              editLabel={t("fm.departments.editLabel")}
               deleteLabel={t("fm.departments.confirm.deleteLabel")}
               quotaLabel={t("fm.departments.quota.action")}
               onSelectDepartment={actions.handleSelectDepartment}
+              onEditDepartment={actions.openEditDept}
               onDeleteDepartment={(department) => actions.setDeleteTarget({ type: "dept", item: department })}
               onQuotaDepartment={setQuotaTarget}
             />
@@ -128,8 +130,10 @@ export default function FMDepartmentsPage() {
               shortNameColumnLabel={t("fm.departments.columns.short")}
               actionsColumnLabel={t("fm.departments.columns.actions")}
               viewLabel={t("fm.departments.chairAssistants.viewAll")}
+              editLabel={t("fm.departments.editLabel")}
               deleteLabel={t("fm.departments.confirm.deleteLabel")}
               onSelectChair={actions.handleSelectChair}
+              onEditChair={actions.openEditChair}
               onDeleteChair={(chair) => actions.setDeleteTarget({ type: "chair", item: chair })}
             />
           </section>
@@ -171,6 +175,40 @@ export default function FMDepartmentsPage() {
       </SidePanel>
 
       <SidePanel
+        isOpen={actions.editDeptTarget != null}
+        onClose={() => { actions.setEditDeptTarget(null); actions.setDeptForm(EMPTY_NAME_FORM); }}
+        title={t("departments.formEditDept", { name: actions.editDeptTarget?.name ?? "" })}
+        subtitle={t("fm.departments.editDeptSubtitle")}
+        icon={<Edit size={18} className="text-primary-300" />}
+        closeLabel={t("departments.cancelLabel")}
+        showCloseButton={false}
+        footer={
+          <div className="flex gap-2">
+            <Button
+              variant="primary" fullWidth icon={<Check size={14} />}
+              onClick={() => actions.updateDeptMutation.mutate()}
+              loading={actions.updateDeptMutation.isPending}
+              disabled={!actions.deptForm.name.trim()}
+            >
+              {t("departments.saveLabel")}
+            </Button>
+            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { actions.setEditDeptTarget(null); actions.setDeptForm(EMPTY_NAME_FORM); }}>
+              {t("departments.cancelLabel")}
+            </Button>
+          </div>
+        }
+      >
+        <div className="grid grid-cols-1 gap-4">
+          <Field label={t("departments.nameLabel")}>
+            <input className={iS} value={actions.deptForm.name} onChange={(e) => actions.setDeptForm({ ...actions.deptForm, name: e.target.value })} placeholder={t("departments.nameLabel")} />
+          </Field>
+          <Field label={t("departments.shortNameLabel")}>
+            <input className={iS} value={actions.deptForm.shortName} onChange={(e) => actions.setDeptForm({ ...actions.deptForm, shortName: e.target.value })} placeholder={t("departments.shortNameLabel")} />
+          </Field>
+        </div>
+      </SidePanel>
+
+      <SidePanel
         isOpen={actions.showChairCreate}
         onClose={() => { actions.setShowChairCreate(false); actions.setChairForm(EMPTY_NAME_FORM); }}
         title={t("departments.newChair")}
@@ -189,6 +227,40 @@ export default function FMDepartmentsPage() {
               {t("departments.saveLabel")}
             </Button>
             <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { actions.setShowChairCreate(false); actions.setChairForm(EMPTY_NAME_FORM); }}>
+              {t("departments.cancelLabel")}
+            </Button>
+          </div>
+        }
+      >
+        <div className="grid grid-cols-1 gap-4">
+          <Field label={t("departments.nameLabel")}>
+            <input className={iS} value={actions.chairForm.name} onChange={(e) => actions.setChairForm({ ...actions.chairForm, name: e.target.value })} placeholder={t("departments.nameLabel")} />
+          </Field>
+          <Field label={t("departments.shortNameLabel")}>
+            <input className={iS} value={actions.chairForm.shortName} onChange={(e) => actions.setChairForm({ ...actions.chairForm, shortName: e.target.value })} placeholder={t("departments.shortNameLabel")} />
+          </Field>
+        </div>
+      </SidePanel>
+
+      <SidePanel
+        isOpen={actions.editChairTarget != null}
+        onClose={() => { actions.setEditChairTarget(null); actions.setChairForm(EMPTY_NAME_FORM); }}
+        title={t("departments.formEditChair", { name: actions.editChairTarget?.name ?? "" })}
+        subtitle={t("fm.departments.editChairSubtitle")}
+        icon={<Edit size={18} className="text-primary-300" />}
+        closeLabel={t("departments.cancelLabel")}
+        showCloseButton={false}
+        footer={
+          <div className="flex gap-2">
+            <Button
+              variant="primary" fullWidth icon={<Check size={14} />}
+              onClick={() => actions.updateChairMutation.mutate()}
+              loading={actions.updateChairMutation.isPending}
+              disabled={!actions.chairForm.name.trim()}
+            >
+              {t("departments.saveLabel")}
+            </Button>
+            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { actions.setEditChairTarget(null); actions.setChairForm(EMPTY_NAME_FORM); }}>
               {t("departments.cancelLabel")}
             </Button>
           </div>

@@ -28,14 +28,16 @@ export class WeeklyDigestService {
       const assistantsResult = await this.assistantRepo.findWeeklyDigestRecipients();
       if (!assistantsResult.ok) return assistantsResult;
 
-      let sent = 0;
-      for (const assistant of assistantsResult.value) {
-        try {
+      // Promise.allSettled instead of a sequential for-await: each assistant's digest is
+      // independent (own report build + own email), so isolating one failure no longer has
+      // to serialize every other assistant behind it.
+      const results = await Promise.allSettled(
+        assistantsResult.value.map(async (assistant) => {
           const reportResult = await this.reportService.buildReport(assistant.id, DIGEST_PERIOD_DAYS);
-          if (!reportResult.ok || reportResult.value.length === 0) continue;
+          if (!reportResult.ok || reportResult.value.length === 0) return false;
 
           const subjects = reportResult.value.filter((r) => r.totalSessions > 0);
-          if (subjects.length === 0) continue;
+          if (subjects.length === 0) return false;
 
           await this.emailService.sendWeeklyDigest(assistant.email, {
             subjects: subjects.map((s) => ({
@@ -45,11 +47,21 @@ export class WeeklyDigestService {
               studentsAtRiskCount: s.studentsAtRisk.length,
             })),
           });
-          sent++;
-        } catch (e) {
-          this.logger.warn("[WeeklyDigestService.sendDigests] failed for one assistant", { assistantId: assistant.id, error: e });
+          return true;
+        }),
+      );
+
+      let sent = 0;
+      results.forEach((result, i) => {
+        if (result.status === "fulfilled") {
+          if (result.value) sent++;
+        } else {
+          this.logger.warn("[WeeklyDigestService.sendDigests] failed for one assistant", {
+            assistantId: assistantsResult.value[i].id,
+            error: result.reason,
+          });
         }
-      }
+      });
       return Ok(sent);
     } catch (e) {
       this.logger.error("[WeeklyDigestService.sendDigests] failed", { error: e });

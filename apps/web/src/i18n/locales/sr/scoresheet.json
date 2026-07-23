@@ -4,6 +4,7 @@
     "subtitle": "Tabelarni vizuelni editor za evidenciju i analizu poena",
     "info": "Tabelarni editor za unos i praćenje poena studenata po predmetu. Dodajte kolone, unosite vrednosti u ćelije i pratite istoriju izmena po verzijama.",
     "empty": "Nema tabela za ovaj predmet",
+    "emptyDesc": "Kreirajte prvu tabelu poena da biste dodali kolone i ocenjivali studente.",
     "createFirst": "Kreirajte prvu tabelu",
     "transferDone": "Prenos završen"
   },

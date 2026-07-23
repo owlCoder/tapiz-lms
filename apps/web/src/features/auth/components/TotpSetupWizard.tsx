@@ -1,6 +1,7 @@
 // Multi-step TOTP setup wizard: scan ? verify ? recovery codes.
 import { useState, useEffect } from "react";
 import { Check } from "@tapizlabs/ui";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { TotpStepScan } from "./totp/TotpStepScan";
 import { TotpStepVerify } from "./totp/TotpStepVerify";
 import { TotpStepRecovery } from "./totp/TotpStepRecovery";
@@ -19,16 +20,16 @@ interface Props {
   onCancel: () => void;
 }
 
-const STEPS: { id: Step; label: string }[] = [
-  { id: "scan", label: "Skeniranje" },
-  { id: "verify", label: "Verifikacija" },
-  { id: "recovery", label: "Recovery kodovi" },
-];
-
 export default function TotpSetupWizard({
   otpauthUrl, secret, recoveryCodes, loading, error,
   onConfirm, onErrorClear, onDone, onCancel,
 }: Props) {
+  const { t } = useNamespace("auth");
+  const STEPS: { id: Step; label: string }[] = [
+    { id: "scan", label: t("login.totpSetup.stepScan") },
+    { id: "verify", label: t("login.totpSetup.stepVerify") },
+    { id: "recovery", label: t("login.totpSetup.stepRecovery") },
+  ];
   const [step, setStep] = useState<Step>("scan");
   const [digits, setDigits] = useState<string[]>(Array(6).fill(""));
 

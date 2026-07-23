@@ -56,7 +56,7 @@ export function IdleLockGuard() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="idle-lock-title"
-        className="relative isolate w-full max-w-md overflow-hidden rounded-3xl border border-border/65 bg-ink-200/96 p-7 shadow-[0_28px_90px_rgba(0,0,0,0.38)] sm:p-8"
+        className="relative isolate w-full max-w-md overflow-hidden rounded-3xl border border-border/65 bg-ink-200/96 p-6 shadow-[0_28px_90px_rgba(0,0,0,0.38)] sm:p-7"
         style={{ animation: "var(--animate-fade-in-up)" }}
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
@@ -67,13 +67,13 @@ export function IdleLockGuard() {
 
         <div className="relative z-10">
           <header className="flex flex-col items-center text-center">
-            <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-primary-300/20 bg-primary-300/10 text-primary-300 shadow-sm">
-              <Lock size={27} />
+            <span className="mb-3.5 flex h-14 w-14 items-center justify-center rounded-2xl border border-primary-300/20 bg-primary-300/10 text-primary-300 shadow-sm">
+              <Lock size={24} />
             </span>
-            <h2 id="idle-lock-title" className="font-display text-xl font-semibold tracking-tight text-txt-1">
+            <h2 id="idle-lock-title" className="font-display text-lg font-semibold tracking-tight text-txt-1">
               {t("idleLock.title")}
             </h2>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-txt-3">
+            <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-txt-3">
             {t("idleLock.subtitle", { name: `${user.firstName} ${user.lastName}` })}
             </p>
           </header>
@@ -86,27 +86,31 @@ export function IdleLockGuard() {
               onChange={(e) => setPassword(e.target.value)}
               placeholder={t("idleLock.passwordPlaceholder")}
               revealLabel={t("idleLock.passwordPlaceholder")}
-              className="h-12 overflow-hidden rounded-xl border-border-hi/70 bg-ink-100/65 shadow-sm"
             />
             <FormError message={error ?? undefined} />
-            <Button
-              type="submit"
-              variant="primary"
-              disabled={!password || busy}
-              icon={<NavSecurity size={14} />}
-              className="h-11 w-full rounded-xl"
-            >
-              {busy ? t("idleLock.unlocking") : t("idleLock.unlock")}
-            </Button>
+            <div className="flex gap-3">
+              <Button
+                type="submit"
+                variant="primary"
+                size="lg"
+                className="w-1/2"
+                disabled={!password || busy}
+                icon={<NavSecurity size={14} />}
+              >
+                {busy ? t("idleLock.unlocking") : t("idleLock.unlock")}
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                size="lg"
+                className="w-1/2"
+                onClick={handleLogout}
+                icon={<LogOut size={14} />}
+              >
+                {t("idleLock.logout")}
+              </Button>
+            </div>
           </form>
-
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-xl text-center text-xs font-semibold text-txt-3 transition-colors hover:bg-ink-300/60 hover:text-txt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/50"
-          >
-            <LogOut size={14} /> {t("idleLock.logout")}
-          </button>
         </div>
       </section>
     </div>,

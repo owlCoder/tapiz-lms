@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useApplySkin } from "../../shared/hooks/useApplySkin";
 
 interface ErrorPageShellProps {
   /** Large status code rendered with the brand gradient; omit for icon-led pages (e.g. update prompt). */
@@ -10,8 +11,12 @@ interface ErrorPageShellProps {
   actions: ReactNode;
 }
 
-/** Shared full-screen shell for 403/404/500 pages - 2.0 language: soft canvas, gradient code, pastel chip. */
+/** Shared full-screen shell for 403/404/500 pages - 2.0 language: soft canvas, gradient code, pastel chip.
+ *  Applies the user's chosen skin (not just the default Ink brand) since these
+ *  screens interrupt an already-logged-in, already-themed session. */
 export function ErrorPageShell({ code, icon, title, subtitle, tag, actions }: ErrorPageShellProps) {
+  useApplySkin();
+
   return (
     <div className="fixed inset-0 flex flex-col items-center justify-center overflow-hidden bg-ink-100 px-6">
       {/* Soft brand glow behind the content */}
@@ -22,6 +27,15 @@ export function ErrorPageShell({ code, icon, title, subtitle, tag, actions }: Er
             "radial-gradient(ellipse at center, color-mix(in srgb, var(--color-primary-300) 8%, transparent) 0%, transparent 70%)",
         }}
       />
+
+      {/* Thematic edge graphics derived from the page icon - subtle outline copies
+          near the corners, never behind the text, token-colored so every skin stays valid. */}
+      {icon && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden text-primary-300">
+          <span className="absolute -left-10 top-[12%] h-32 w-32 -rotate-12 opacity-[0.06] [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.6]">{icon}</span>
+          <span className="absolute -right-12 bottom-[14%] h-40 w-40 rotate-12 opacity-[0.05] [&_svg]:h-full [&_svg]:w-full [&_svg]:stroke-[0.6]">{icon}</span>
+        </div>
+      )}
 
       <div className="relative z-10 flex w-full max-w-sm animate-fade-in-up flex-col items-center gap-6 text-center">
         {code ? (
@@ -35,7 +49,7 @@ export function ErrorPageShell({ code, icon, title, subtitle, tag, actions }: Er
             {code}
           </div>
         ) : (
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-tint-lavender text-primary-300">
+          <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-primary-300/20 bg-tint-lavender text-primary-300 shadow-[0_16px_42px_rgba(0,0,0,0.06)]">
             {icon}
           </span>
         )}

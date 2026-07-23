@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Skeleton } from "@tapizlabs/ui";
+import { Skeleton, SidePanel } from "@tapizlabs/ui";
 import { DocsLogoMark } from "./DocsLogoMark";
 import type { Editor } from "@tiptap/react";
 import { useDocument } from "../hooks/useDocument";
@@ -58,7 +58,7 @@ function RedoGlyph() {
 
 /** Container: loads a document, manages the edit lease + autosave, and exposes title/PDF actions. */
 export function DocumentEditor({ documentId }: Props) {
-  const { t } = useTranslation("documents");
+  const { t } = useTranslation(["documents", "common"]);
   const { showToast } = useToast();
   const { data: doc, isLoading } = useDocument(documentId);
 
@@ -73,6 +73,7 @@ export function DocumentEditor({ documentId }: Props) {
   const [footerConfig, setFooterConfig] = useState<DocumentDraft["footerConfig"]>({});
   const [pageConfig, setPageConfig] = useState<PageConfig>({});
   const [activeTab, setActiveTab] = useState<RibbonTab>("home");
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
   const [editorInstance, setEditorInstance] = useState<Editor | null>(null);
   const [wordCount, setWordCount] = useState(0);
   const [, setEditorTick] = useState(0);
@@ -273,7 +274,7 @@ export function DocumentEditor({ documentId }: Props) {
             <SaveStatusIndicator status={status} leaseState={leaseState} />
           </div>
         </div>
-        <RibbonTabs activeTab={activeTab} onTabChange={setActiveTab} />
+        <RibbonTabs activeTab={activeTab} onTabChange={setActiveTab} onHelpClick={() => setIsHelpOpen(true)} />
       </div>
 
       <div className="flex-1 min-h-0">
@@ -286,7 +287,6 @@ export function DocumentEditor({ documentId }: Props) {
             The editor is always mounted (key={documentId} remounts only on doc
             change, not on tab change). Panels render above the editor. */}
         <div className="flex flex-col flex-1 min-h-0">
-          {activeTab === "help" && <HelpPanel />}
           {activeTab === "review" && <ReviewPanel editor={editorInstance} />}
           {activeTab === "references" && <ReferencesPanel editor={editorInstance} />}
           {(activeTab === "home" || activeTab === "insert") && editorEditable && editorInstance && (
@@ -321,6 +321,17 @@ export function DocumentEditor({ documentId }: Props) {
           />
         </div>
       </div>
+
+      <SidePanel
+        isOpen={isHelpOpen}
+        onClose={() => setIsHelpOpen(false)}
+        title={t("help.appName")}
+        subtitle={t("help.docsBadge")}
+        icon={<DocsLogoMark size={20} tone="mono" />}
+        closeLabel={t("common:close")}
+      >
+        <HelpPanel />
+      </SidePanel>
     </div>
   );
 }

@@ -64,12 +64,11 @@ export function TotpStepVerify({ digits, loading, error, onDigit, onKeyDown, onC
               onChange={(e) => handleInputChange(i, e.target.value)}
               onKeyDown={(e) => handleKeyDown(i, e)}
               onFocus={(e) => e.target.select()}
-              className="w-full text-center text-xl font-bold rounded-xl outline-none transition-all duration-200"
+              className="w-full text-center text-xl font-bold rounded-xl font-mono outline-none transition-all duration-200"
               style={{
                 height: "54px",
-                fontFamily: "'Courier New', monospace",
-                background: digit ? "hsl(var(--primary-50))" : "#f9fafb",
-                border: digit ? "2px solid hsl(var(--primary-400))" : "2px solid #e5e7eb",
+                background: digit ? "color-mix(in srgb, var(--color-primary-300) 8%, transparent)" : "var(--color-ink-200)",
+                border: digit ? "2px solid var(--color-primary-300)" : "2px solid var(--color-border)",
                 color: digit ? "var(--color-primary-300)" : "var(--color-txt-4)",
               }}
             />

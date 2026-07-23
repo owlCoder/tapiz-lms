@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Trash, Compare } from "@tapizlabs/ui";
+import { Trash, Compare, GitCompare } from "@tapizlabs/ui";
 import type { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -48,14 +48,14 @@ export function VersionMobileCards({
             key={v.id}
             className={[
               "p-4 rounded-xl border transition-all duration-150",
-              isCompareBase ? "border-violet-300 bg-violet-50 ring-1 ring-violet-200" : "border-border",
+              isCompareBase ? "border-primary-300/50 bg-primary-300/8 ring-1 ring-primary-300/25" : "border-border/60",
             ].join(" ")}
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="min-w-0">
                   {isCompareBase && (
-                    <span className="inline-block text-[11px] font-bold text-violet-600 bg-violet-100 rounded-full px-1.5 py-0.5 mb-1">{t("versionTable.baseLabel")}</span>
+                    <span className="inline-block text-[11px] font-bold text-primary-300 bg-primary-300/12 rounded-full px-1.5 py-0.5 mb-1">{t("versionTable.baseLabel")}</span>
                   )}
                   <p className="font-semibold text-txt-1 text-sm truncate">{v.label}</p>
                   <p className="text-xs text-primary-300 mt-0.5">{formatDate(v.createdAt)}</p>
@@ -73,15 +73,15 @@ export function VersionMobileCards({
                     className={[
                       "p-2 rounded-lg transition-colors disabled:opacity-50",
                       isCompareBase
-                        ? "bg-violet-100 text-violet-600"
+                        ? "bg-primary-300/15 text-primary-300"
                         : compareBase
-                          ? "bg-violet-50 hover:bg-violet-100 text-violet-500"
-                          : "bg-violet-50 hover:bg-violet-100 text-violet-400",
+                          ? "bg-primary-300/8 hover:bg-primary-300/15 text-primary-300/80"
+                          : "bg-primary-300/8 hover:bg-primary-300/15 text-primary-300/60",
                     ].join(" ")}
                     title={isCompareBase ? t("versionTable.cancelCompareBase") : compareBase ? t("versionTable.compareWith") : t("versionTable.compareBase")}
                   >
                     {isCompareLoading
-                      ? <span className="w-3.5 h-3.5 rounded-full border-2 border-violet-500 border-t-transparent animate-spin block" />
+                      ? <span className="w-3.5 h-3.5 rounded-full border-2 border-primary-300 border-t-transparent animate-spin block" />
                       : <Compare size={14} />}
                   </button>
                 )}
@@ -94,7 +94,7 @@ export function VersionMobileCards({
                   >
                     {isVsCurrentLoading
                       ? <span className="w-3.5 h-3.5 rounded-full border-2 border-signal-400 border-t-transparent animate-spin block" />
-                      : <Compare size={14} />}
+                      : <GitCompare size={14} />}
                   </button>
                 )}
                 {onDelete && (

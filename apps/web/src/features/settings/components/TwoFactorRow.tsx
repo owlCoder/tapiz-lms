@@ -134,10 +134,11 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
             variant="secondary"
             onClick={() => { startTotpSetup(); }}
             disabled={loading}
-            className="inline-flex items-center text-nowrap gap-1 mt-2 text-xs hover:cursor-pointer transition-colors py-2 px-3"
+            icon={<TwoFAIcon size={16} />}
+            className="mt-2"
             size="xs"
           >
-            <TwoFAIcon size={16} /> {t("twoFactor.setupAuthenticator")}
+            {t("twoFactor.setupAuthenticator")}
           </Button>
         </>
       )}
@@ -148,10 +149,9 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
               variant="secondary"
               onClick={startTotpSetup}
               disabled={loading}
-              className="text-xs py-2 px-3"
+              icon={<Gear size={14} />}
               size="xs"
             >
-              <Gear size={14} className="shrink-0" />
               {t("twoFactor.settings")}
             </Button>
           </span>

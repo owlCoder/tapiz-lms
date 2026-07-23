@@ -105,7 +105,7 @@ export default function ScanPage() {
                   variant="primary"
                   onClick={startScan}
                   icon={<Scan size={15} />}
-                  className="mt-6 h-10 rounded-xl"
+                  className="mt-6 rounded-xl"
                 >
                   {t("scan.camera.start")}
                 </Button>
@@ -130,7 +130,7 @@ export default function ScanPage() {
                   fullWidth
                   onClick={() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`)}
                   icon={<ArrowLeft size={14} />}
-                  className="mt-1 h-10 rounded-xl"
+                  className="mt-1 rounded-xl"
                 >
                   {t("notFound.back")}
                 </Button>
@@ -184,7 +184,7 @@ export default function ScanPage() {
                 {scanState === "scanning" ? t("scan.camera.starting") : message}
               </p>
               {scanState !== "scanning" ? (
-                <Button variant="primary" fullWidth onClick={startScan} icon={<Scan size={15} />} className="h-10 rounded-xl">
+                <Button variant="primary" fullWidth onClick={startScan} icon={<Scan size={15} />} className="rounded-xl">
                   {scanState === "error" ? t("scan.camera.retry") : t("scan.camera.starting")}
                 </Button>
               ) : (
@@ -193,7 +193,7 @@ export default function ScanPage() {
                   fullWidth
                   onClick={() => { stopCamera(); setScanState("idle"); }}
                   icon={<X size={14} />}
-                  className="h-10 rounded-xl"
+                  className="rounded-xl"
                 >
                   {t("scan.camera.stop")}
                 </Button>
@@ -203,7 +203,7 @@ export default function ScanPage() {
                 fullWidth
                 onClick={() => navigate(`/dashboard${subjectId ? `?subjectId=${subjectId}` : ""}`)}
                 icon={<ArrowLeft size={14} />}
-                className="h-10 rounded-xl"
+                className="rounded-xl"
               >
                 {t("notFound.back")}
               </Button>

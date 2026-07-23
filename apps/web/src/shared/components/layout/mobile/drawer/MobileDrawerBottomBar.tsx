@@ -20,8 +20,8 @@ export function MobileDrawerBottomBar({
 }: MobileDrawerBottomBarProps) {
   const { hasFeature } = usePlan();
   return (
-    <div className="mobile-nav-bar pointer-events-none fixed bottom-0 left-0 right-0 z-40 px-3 sm:hidden pb-safe">
-      <div className="pointer-events-auto mb-3 flex items-center justify-around rounded-2xl border border-border px-3 py-1 shadow-lg backdrop-blur-lg">
+    <div className="mobile-nav-bar pointer-events-none fixed bottom-0 left-0 right-0 z-40 px-3 pb-[env(safe-area-inset-bottom)] sm:hidden">
+      <div className="pointer-events-auto mb-3 flex items-center justify-around rounded-2xl border border-border/60 px-3 py-1 shadow-lg backdrop-blur-lg">
         {primaryItems.map((item) => {
           const active = pathname === item.to;
           const locked = !!(item.requiredFeature && !hasFeature(item.requiredFeature));

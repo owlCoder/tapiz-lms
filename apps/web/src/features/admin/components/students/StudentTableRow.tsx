@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { Book, UserCheck, UserMinus } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
@@ -22,7 +23,7 @@ interface Props {
   onToggleActive: (s: StudentRow) => void;
 }
 
-export function StudentTableRow({ s, universities, allFaculties, onFaculty, onToggleActive }: Props) {
+export const StudentTableRow = memo(function StudentTableRow({ s, universities, allFaculties, onFaculty, onToggleActive }: Props) {
   const { t } = useNamespace('admin');
   const facultyLabel = s.facultyShortName ?? (s.facultyId ? (allFaculties.find((f) => f.id === s.facultyId)?.shortName ?? `F${s.facultyId}`) : null);
   const univLabel = s.universityShortName ?? (s.universityId ? (universities.find((u) => u.id === s.universityId)?.shortName ?? null) : null);
@@ -73,4 +74,4 @@ export function StudentTableRow({ s, universities, allFaculties, onFaculty, onTo
       </tr>
     </>
   );
-}
+});

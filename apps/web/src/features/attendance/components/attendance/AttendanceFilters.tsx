@@ -108,8 +108,7 @@ export function AttendanceFilters({
 
         {/* Clear filters button – pushed right on desktop, wraps on mobile */}
         {hasActiveFilters && (
-          <Button variant="ghost" onClick={onClearFilters} className="text-sm sm:ml-auto">
-            <X size={14} className="mr-1" />
+          <Button variant="ghost" icon={<X size={14} />} onClick={onClearFilters} className="text-sm sm:ml-auto">
             {t("filters.clearFilters")}
           </Button>
         )}

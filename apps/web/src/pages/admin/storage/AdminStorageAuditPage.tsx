@@ -2,7 +2,7 @@ import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPag
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, History, ChevronLeft, ChevronRight } from "@tapizlabs/ui";
-import { InfoBanner } from "../../../features/admin";
+import { adminInputClass, InfoBanner } from "../../../features/admin";
 import { useStorageAudit, StorageAuditTable } from "../../../features/storage-admin";
 
 export default function AdminStorageAuditPage() {
@@ -17,7 +17,7 @@ export default function AdminStorageAuditPage() {
     action: action || undefined,
   });
 
-  const inputClass = "h-8 px-2 text-xs bg-ink-200 border border-border text-txt-2 rounded focus:outline-none w-40";
+  const inputClass = `${adminInputClass} h-8 w-40 py-0 text-xs`;
 
   const applyFilter = (setter: (v: string) => void) => (value: string) => {
     setter(value);

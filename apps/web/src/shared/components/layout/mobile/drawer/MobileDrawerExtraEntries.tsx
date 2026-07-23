@@ -21,22 +21,22 @@ export function MobileDrawerExtraEntries({
   }
 
   return (
-    <div className="mt-2 border-t border-border pt-4">
+    <div className="mt-1 border-t border-border/60 pt-3">
       {extraEntries.map((entry) => {
         if (entry.kind === "item") {
           const active = pathname === entry.item.to;
           const locked = !!(entry.item.requiredFeature && !hasFeature(entry.item.requiredFeature));
           return (
-            <div key={entry.item.to} className="mb-5 px-4">
+            <div key={entry.item.to} className="mb-3 px-4">
               <Link
                 to={entry.item.to}
                 onClick={onSelect}
-                className={`flex items-center gap-3 rounded-xl border p-3 transition-all active:scale-95 ${
+                className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 shadow-sm transition-[background-color,border-color] active:scale-95 ${
                   active
-                    ? "border-primary-300 bg-tint-lavender text-primary-300"
+                    ? "border-primary-300/40 bg-tint-lavender text-primary-300"
                     : locked
-                      ? "border-border bg-ink-200 text-txt-4 opacity-70 hover:bg-ink-300"
-                      : "border-border bg-ink-200 text-txt-3 hover:bg-ink-300 hover:text-txt-1"
+                      ? "border-border/55 bg-ink-300/30 text-txt-4 opacity-70 hover:bg-ink-300/60"
+                      : "border-border/55 bg-ink-300/30 text-txt-3 hover:bg-ink-300/60 hover:text-txt-1"
                 }`}
               >
                 <MobileNavIcon
@@ -53,15 +53,15 @@ export function MobileDrawerExtraEntries({
 
         const groupLocked = !!(entry.group.requiredFeature && !hasFeature(entry.group.requiredFeature));
         return (
-          <div key={entry.group.key} className="mb-5">
-            <div className="flex items-center gap-2 px-4 pb-2 pt-2">
+          <div key={entry.group.key} className="mb-3">
+            <div className="flex items-center gap-2 px-4 pb-1.5 pt-1">
               {entry.group.icon && <span className="text-txt-3">{entry.group.icon}</span>}
               <p className="text-[11px] font-semibold text-txt-3">
                 {entry.group.label}
               </p>
               {groupLocked && <span className="ml-auto text-txt-4"><Lock size={11} /></span>}
             </div>
-            <div className="grid grid-cols-3 gap-x-2 gap-y-2 px-4">
+            <div className="grid grid-cols-2 gap-1.5 px-4">
               {entry.group.items.map((item) => {
                 const active = pathname === item.to;
                 const locked = groupLocked || !!(item.requiredFeature && !hasFeature(item.requiredFeature));
@@ -70,21 +70,21 @@ export function MobileDrawerExtraEntries({
                     key={item.to}
                     to={item.to}
                     onClick={onSelect}
-                    className={`flex flex-col items-center gap-2 rounded-xl border p-3 transition-all active:scale-95 ${
+                    className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 shadow-sm transition-[background-color,border-color] active:scale-95 ${
                       active
-                        ? "border-primary-300 bg-tint-lavender text-primary-300"
+                        ? "border-primary-300/40 bg-tint-lavender text-primary-300"
                         : locked
-                          ? "border-border bg-ink-200 text-txt-4 opacity-70 hover:bg-ink-300"
-                          : "border-border bg-ink-200 text-txt-3 hover:bg-ink-300 hover:text-txt-1"
+                          ? "border-border/55 bg-ink-300/30 text-txt-4 opacity-70 hover:bg-ink-300/60"
+                          : "border-border/55 bg-ink-300/30 text-txt-3 hover:bg-ink-300/60 hover:text-txt-1"
                     }`}
                   >
                     <MobileNavIcon
                       icon={item.icon}
                       locked={locked}
-                      sizeClassName="h-9 w-9 [&_svg]:h-9 [&_svg]:w-9"
+                      sizeClassName="h-4.5 w-4.5 shrink-0 [&_svg]:h-4.5 [&_svg]:w-4.5"
                       active={active}
                     />
-                    <span className="text-center text-[12px] font-medium leading-tight">
+                    <span className="truncate text-[12px] font-medium leading-tight">
                       {item.label}
                     </span>
                   </Link>

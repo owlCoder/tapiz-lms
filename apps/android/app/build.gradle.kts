@@ -16,12 +16,12 @@ val keystoreProps = Properties().also { props ->
 
 android {
     namespace = "rs.tapizlabs.lms"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "rs.tapizlabs.lms"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 37
         // Versioning scheme: major is always 1, followed by build date DDMMYY,
         // plus a platform suffix — "-a" for Android, "-w" for web — e.g.

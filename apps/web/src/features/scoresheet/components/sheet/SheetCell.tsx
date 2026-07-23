@@ -64,7 +64,7 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId,
   if (isFormula) {
     const n = numVal(value);
     return (
-      <td className="border-b border-r border-border bg-ink-300 px-3 py-2 text-xs text-center">
+      <td className="border-b border-r border-border/55 bg-primary-300/5 px-3 py-2.5 text-xs text-center">
         <span className="font-semibold text-primary-300">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "-"}</span>
       </td>
     );
@@ -72,7 +72,7 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId,
 
   return (
     <td
-      className="border-b border-r border-border px-0 py-0 text-xs"
+      className={`border-b border-r border-border/55 px-0 py-0 text-xs transition-colors ${isEditing ? "bg-primary-300/8" : ""}`}
       onDoubleClick={() => {
         if (!isReadOnly) onStartEdit(rowId, colId);
       }}
@@ -90,7 +90,7 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId,
               if (e.key === "Tab") commitAndNavigate(e, e.shiftKey ? "left" : "right");
               if (e.key === "Escape") cancel();
             }}
-            className="w-full px-3 py-2 bg-ink-200 border-2 border-primary-300 outline-none text-txt-1 resize-none overflow-hidden"
+            className="w-full px-3 py-2.5 bg-ink-200 border-2 border-primary-300 rounded-sm outline-none text-txt-1 resize-none overflow-hidden"
             style={{ minWidth: 80, minHeight: 32 }}
             rows={1}
           />
@@ -106,12 +106,12 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId,
               if (e.key === "Tab") commitAndNavigate(e, e.shiftKey ? "left" : "right");
               if (e.key === "Escape") cancel();
             }}
-            className="w-full h-full px-3 py-2 bg-ink-200 border-2 border-primary-300 outline-none text-txt-1" style={{ minWidth: 80 }}
+            className="w-full h-full px-3 py-2.5 bg-ink-200 border-2 border-primary-300 rounded-sm outline-none text-txt-1" style={{ minWidth: 80 }}
           />
         )
       ) : (
         <div
-          className={`px-3 py-2 cursor-default min-h-8 ${!value ? "text-txt-4" : "text-txt-2"}`}
+          className={`px-3 py-2.5 cursor-default min-h-9 ${!value ? "text-txt-4" : "text-txt-2"}`}
           style={isText ? { whiteSpace: "pre-wrap", wordBreak: "break-word", minWidth: 80 } : {}}
         >
           {value || "-"}

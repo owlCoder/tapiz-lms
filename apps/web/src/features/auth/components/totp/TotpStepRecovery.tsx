@@ -1,7 +1,7 @@
 // Step 3: Show and copy one-time recovery codes.
 import { useState } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Check } from "@tapizlabs/ui";
+import { Check, Copy } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 
@@ -25,20 +25,16 @@ export function TotpStepRecovery({ recoveryCodes, onDone }: Props) {
         <h2 className="text-lg font-bold text-txt-1 mb-1">{t("login.totpSetup.recoveryTitle")}</h2>
         <p className="text-sm text-txt-2">{t("login.totpSetup.recoveryDescPre")}<strong>{t("login.totpSetup.recoveryDescOnce")}</strong>{t("login.totpSetup.recoveryDescPost")}</p>
       </div>
-      <div className="bg-ink-300 border border-ink-500 rounded-2xl p-4">
+      <div className="bg-ink-300 border border-border/60 rounded-2xl p-4">
         <div className="grid grid-cols-2 gap-2">
           {recoveryCodes.map((code) => (
-            <code key={code} className="font-semibold text-sm text-txt-1 bg-ink-400 px-3 py-2 rounded-lg border border-ink-500 text-center">{code}</code>
+            <code key={code} className="font-semibold text-sm text-txt-1 bg-ink-400 px-3 py-2 rounded-lg border border-border/60 text-center">{code}</code>
           ))}
         </div>
       </div>
       <button onClick={copyRecoveryCodes}
         className="flex items-center justify-center gap-2 w-full text-sm text-primary-300 hover:text-primary-400 py-2 rounded-xl hover:bg-primary-300/10 transition-colors">
-        {copied ? <Check size={14} className="text-good" /> : (
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
-          </svg>
-        )}
+        {copied ? <Check size={14} className="text-good" /> : <Copy size={14} />}
         {copied ? t("login.totpSetup.copied") : t("login.totpSetup.copyRecoveryCodes")}
       </button>
       <InfoBanner variant="warn" text={t("login.totpSetup.recoveryWarn")} />

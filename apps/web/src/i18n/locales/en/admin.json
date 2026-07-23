@@ -149,6 +149,7 @@
     "logo": {
       "section": "Branding - faculty logo",
       "hint": "Click to select a PNG or JPG logo (max. 2 MB)",
+      "selectFile": "Select file",
       "save": "Save logo",
       "cancel": "Cancel",
       "remove": "Remove",
@@ -565,6 +566,9 @@
       "toggleCloseDept": "Close",
       "toggleOpenChair": "New chair",
       "toggleCloseChair": "Close",
+      "editLabel": "Edit",
+      "editDeptSubtitle": "Edit the department name",
+      "editChairSubtitle": "Edit the chair name",
       "confirm": {
         "deleteDesc_dept": "This action is irreversible. All data associated with this department will be lost.",
         "deleteDesc_chair": "This action is irreversible. All data associated with this chair will be lost.",

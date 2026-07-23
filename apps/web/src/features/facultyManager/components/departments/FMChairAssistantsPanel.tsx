@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { UserMinus, X } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { adminInputClass as inputClassName } from "../../../admin";
+import { UserInitialsAvatar } from "../../../../shared/components/layout/avatar/UserInitialsAvatar";
 import type { FMAssistantRow } from "./types";
 
 interface FMChairAssistantsPanelProps {
@@ -98,7 +99,7 @@ export function FMChairAssistantsPanel({
             </button>
           )}
           {searchOpen && searchFiltered.length > 0 && (
-            <ul className="rounded-lg absolute z-50 mt-1 max-h-52 w-full overflow-y-auto border border-border bg-ink-100 shadow-lg">
+            <ul className="rounded-lg absolute z-50 mt-1 max-h-52 w-full overflow-y-auto border border-border/60 bg-ink-100 shadow-lg">
               {searchFiltered.map((assistant) => (
                 <li
                   key={assistant.id}
@@ -108,11 +109,9 @@ export function FMChairAssistantsPanel({
                     onSearchInputChange("");
                     onAssignAssistant(assistant.id);
                   }}
-                  className="flex cursor-pointer items-center gap-3 border-b border-border px-3 py-2.5 hover:bg-ink-300 last:border-b-0"
+                  className="flex cursor-pointer items-center gap-3 border-b border-border/60 px-3 py-2.5 hover:bg-ink-300 last:border-b-0"
                 >
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center bg-primary-300/15 text-[11px] font-bold text-primary-300">
-                    {assistant.firstName[0]}{assistant.lastName[0]}
-                  </div>
+                  <UserInitialsAvatar firstName={assistant.firstName} lastName={assistant.lastName} size="sm" />
                   <div className="min-w-0">
                     <p className="truncate text-[13px] font-semibold text-txt-1">
                       {assistant.firstName} {assistant.lastName}
@@ -130,11 +129,9 @@ export function FMChairAssistantsPanel({
         ) : (
           <div className="space-y-1">
             {chairAssistants.map((assistant) => (
-              <div key={assistant.id} className="rounded-lg flex items-center justify-between gap-2 border border-border bg-ink-100 px-3 py-2.5">
+              <div key={assistant.id} className="rounded-lg flex items-center justify-between gap-2 border border-border/60 bg-ink-100 px-3 py-2.5">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center bg-primary-300/15 text-[11px] font-bold text-primary-300">
-                    {assistant.firstName[0]}{assistant.lastName[0]}
-                  </div>
+                  <UserInitialsAvatar firstName={assistant.firstName} lastName={assistant.lastName} size="sm" />
                   <div className="min-w-0">
                     <p className="truncate text-[13px] font-semibold text-txt-1">
                       {assistant.firstName} {assistant.lastName}

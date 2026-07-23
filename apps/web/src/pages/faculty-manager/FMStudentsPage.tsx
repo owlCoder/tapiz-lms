@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
+import { Surface } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { UserCheck, UserMinus, Clock, Trash } from "@tapizlabs/ui";
@@ -119,10 +120,10 @@ export default function FMStudentsPage() {
 
         <section>
           <SectionHeader num="01" title={t("students.section")} />
-          <div className="rounded-lg overflow-hidden border border-border">
+          <Surface radius="xl" padding="none" className="mt-4 max-w-full overflow-hidden border-border/60">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
-                <tr className="border-b border-border bg-ink-300">
+                <tr className="border-b border-border/60 bg-ink-300">
                   {[
                     t("fm.students.columns.name"),
                     t("fm.students.columns.email"),
@@ -164,7 +165,7 @@ export default function FMStudentsPage() {
                 )}
               </tbody>
             </table>
-          </div>
+          </Surface>
         </section>
       </div>
 

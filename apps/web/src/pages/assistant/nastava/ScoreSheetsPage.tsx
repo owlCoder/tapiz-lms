@@ -1,7 +1,7 @@
 // Assistant page for building and editing score sheets with columns, formulas, and versioning.
 import React, { useState, useMemo, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Book, Table, Plus, History } from "@tapizlabs/ui";
+import { Book, Table, Plus, History, EmptyState, Surface } from "@tapizlabs/ui";
 import { SheetActionBar } from "../../../features/scoresheet";
 import { BulkGradeImportDialog } from "../../../features/grades";
 import { SheetContent } from "../../../features/scoresheet";
@@ -31,7 +31,6 @@ export default function ScoreSheetsPage() {
   const { t: tCommon } = useTranslation("common");
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [activeSheetId, setActiveSheetId] = useState<number | null>(null);
-  const [activeTab, setActiveTab] = useState<"grid" | "stats">("grid");
   const [showBulkImport, setShowBulkImport] = useState(false);
   const [showImportStudentsConfirm, setShowImportStudentsConfirm] = useState(false);
   const [showCopyColumns, setShowCopyColumns] = useState(false);
@@ -153,13 +152,9 @@ export default function ScoreSheetsPage() {
         />
 
         {!subjectId && (
-          <div className="relative min-h-72 overflow-hidden rounded-2xl border border-border/55 bg-ink-200/72 px-6 py-14 text-center shadow-[0_20px_55px_rgba(0,0,0,0.08)]">
-            <div aria-hidden className="absolute -right-10 -top-10 size-36 rotate-12 rounded-3xl border-2 border-primary-300/7" />
-            <div aria-hidden className="absolute -bottom-12 -left-12 size-32 rounded-full border-2 border-primary-300/6" />
-            <span className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><Book size={22} /></span>
-            <h2 className="font-display text-lg font-bold text-txt-1">{t("page.title")}</h2>
-            <p className="mx-auto mt-2 max-w-lg text-[13px] leading-relaxed text-txt-3">{t("page.info")}</p>
-          </div>
+          <Surface padding="none" className="overflow-hidden">
+            <EmptyState icon={<Book size={24} />} message={t("page.info")} />
+          </Surface>
         )}
 
         {subjectId && (
@@ -184,13 +179,17 @@ export default function ScoreSheetsPage() {
 
             {/* Empty state when no sheets exist (already handled) */}
             {!loadingSheets && !loadingSheet && !sheet && sheets.length === 0 && (
-              <div className="rounded-2xl border border-dashed border-border/70 bg-ink-100/42 px-6 py-14 text-center text-txt-3">
-                <span className="mx-auto mb-4 grid size-13 place-items-center rounded-2xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><Table size={21} /></span>
-                <p className="mb-4 font-display text-base font-bold text-txt-1">{t("page.empty")}</p>
-                <Button variant="primary" onClick={() => actions.setShowNewSheet(true)} icon={<Plus size={14} />}>
-                  {t("page.createFirst")}
-                </Button>
-              </div>
+              <EmptyState
+                size="large"
+                icon={<Table size={24} />}
+                title={t("page.empty")}
+                description={t("page.emptyDesc")}
+                action={
+                  <Button variant="primary" onClick={() => actions.setShowNewSheet(true)} icon={<Plus size={14} />}>
+                    {t("page.createFirst")}
+                  </Button>
+                }
+              />
             )}
 
             {/* Actual sheet content when loaded */}
@@ -204,20 +203,20 @@ export default function ScoreSheetsPage() {
                 isLocked={sheet.isLocked}
                 onLockToggle={() => actions.handleLockToggle(sheet.isLocked)}
                 layout={{
-                  activeTab,
-                  onTabChange: setActiveTab,
                   hiddenCount,
                   actionBarSlot: (
                     <SheetActionBar
                       onExcelExport={actions.handleExcelExport}
                       onPdfExport={actions.handlePdfExport}
                       onBulkImport={() => setShowBulkImport(true)}
+                      onImportStudents={() => setShowImportStudentsConfirm(true)}
                       onCopyColumns={() => setShowCopyColumns(true)}
                       onTransfer={() => actions.setShowTransfer(true)}
                       onHistory={() => actions.setShowHistory(true)}
                       exportingExcel={actions.exportingExcel}
                       exportingPdf={actions.exportingPdf}
                       bulkImportDisabled={sheet.isLocked || numberCols.length === 0}
+                      importStudentsDisabled={sheet.isLocked}
                       copyColumnsDisabled={sheet.isLocked}
                       deleteEnabled={deleteEnabled}
                       onToggleDeleteEnabled={() => setDeleteEnabled((v) => !v)}
@@ -248,7 +247,6 @@ export default function ScoreSheetsPage() {
                   onCellSave: handleCellSave,
                   onDeleteRow: actions.handleDeleteRow,
                   onRowInfoSave: handleRowInfoSave,
-                  onImportStudents: () => setShowImportStudentsConfirm(true),
                 }}
                 dragHandlers={{
                   dragOverColId,

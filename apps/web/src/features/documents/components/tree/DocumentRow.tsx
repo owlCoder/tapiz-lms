@@ -26,7 +26,7 @@ export function DocumentRow({ doc, selected, ownerActions, actions }: Props) {
   const canEdit = doc.permission === "owner" || doc.permission === "edit";
   return (
     <div
-      className={`group flex min-h-9 cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 transition-colors ${
+      className={`group flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 transition-colors ${
         selected ? "bg-primary-300/12 text-primary-300" : "hover:bg-ink-200/80"
       }`}
       draggable={ownerActions}

@@ -120,14 +120,14 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
                   onKeyDown={(e) => handleKeyDown(i, e)}
                   onPaste={i === 0 ? handlePaste : undefined}
                   onFocus={(e) => e.target.select()}
-                  className="w-full text-center text-xl font-bold rounded-xl outline-none transition-all duration-200"
+                  className="w-full text-center text-xl font-bold rounded-xl font-mono outline-none transition-all duration-200"
                   style={{
-                    height: "56px", fontFamily: "'Courier New', monospace", letterSpacing: "0.05em",
-                    background: digit ? "hsl(var(--primary-50))" : "#f9fafb",
-                    border: digit ? "2px solid hsl(var(--primary-400))" : "2px solid #e5e7eb",
+                    height: "56px", letterSpacing: "0.05em",
+                    background: digit ? "color-mix(in srgb, var(--color-primary-300) 8%, transparent)" : "var(--color-ink-200)",
+                    border: digit ? "2px solid var(--color-primary-300)" : "2px solid var(--color-border)",
                     color: digit ? "var(--color-primary-300)" : "var(--color-txt-4)",
-                    boxShadow: digit ? "0 0 0 4px hsla(var(--primary-400), 0.1)" : "none",
-                    caretColor: "hsl(var(--primary-500))",
+                    boxShadow: digit ? "0 0 0 4px color-mix(in srgb, var(--color-primary-300) 12%, transparent)" : "none",
+                    caretColor: "var(--color-primary-300)",
                   }}
                 />
               </div>

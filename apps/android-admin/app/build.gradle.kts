@@ -21,12 +21,12 @@ val keystoreProperties = Properties().apply {
 
 android {
     namespace = "rs.tapizlabs.lms.admin"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "rs.tapizlabs.lms.admin"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 8
         versionName = "1.120726.1-a"
 

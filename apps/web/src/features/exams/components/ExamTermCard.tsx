@@ -121,7 +121,7 @@ export function ExamTermCard({ term, subjectName, onEdit, onDelete }: ExamTermCa
             {t("exams.card.deadline")}: {formatDateTime(deadline)}
           </p>
         </div>
-        <span className={`shrink-0 rounded-sm px-2 py-0.5 text-xs font-semibold ${registrationOpen ? "bg-ink-400 text-primary-300" : "bg-ink-400 text-txt-4"}`}>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${registrationOpen ? "bg-ink-400 text-primary-300" : "bg-ink-400 text-txt-4"}`}>
           {registrationOpen ? t("exams.card.open") : t("exams.card.closed")}
         </span>
       </div>

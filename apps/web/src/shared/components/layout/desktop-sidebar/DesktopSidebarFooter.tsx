@@ -52,7 +52,7 @@ export function DesktopSidebarFooter({
               <div className="truncate text-sm font-semibold text-txt-1">
                 {user?.firstName} {user?.lastName}
               </div>
-              <span className="mt-1 inline-flex items-center rounded-full border border-primary-300/25 bg-primary-300/8 px-2 py-0.5 text-[10px] font-semibold text-primary-300">
+              <span className="mt-1 inline-flex items-center whitespace-nowrap rounded-full border border-primary-300/25 bg-primary-300/8 px-2 py-0.5 text-[10px] font-semibold text-primary-300">
                 {getRoleLabel(user, t)}
               </span>
               {institutionLabel && (

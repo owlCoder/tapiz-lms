@@ -21,6 +21,7 @@ import {
   useQuestionBankExports,
 } from "./question-bank-list";
 import { env } from "../../../../lib/env";
+import { fetchAndDownloadExport } from "../../../../lib/exportApi";
 import type { QuestionBankSummaryDto, BankAttemptExportRowDto } from "../../models/QuestionBank";
 
 interface Props {
@@ -125,10 +126,9 @@ export function QuestionBankList({ subjectId }: Props) {
     setExportingScores(true);
     try {
       const rows: BankAttemptExportRowDto[] = (await bankService.getAttemptsExport(bankId)).data;
-      const response = await fetch(`${env.pdfApiUrl}/api/pdf/quiz-scores`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      await fetchAndDownloadExport(
+        `${env.pdfApiUrl}/api/pdf/quiz-scores`,
+        {
           bankName,
           rows: rows.map((r) => ({
             quizTitle:    r.quizTitle,
@@ -139,18 +139,9 @@ export function QuestionBankList({ subjectId }: Props) {
             maxScore:     r.maxScore,
             submittedAt:  r.submittedAt,
           })),
-        }),
-      });
-      if (!response.ok) throw new Error("PDF generation failed");
-      const blob = await response.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `poeni-banka-${bankId}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+        },
+        `poeni-banka-${bankId}.pdf`,
+      );
     } catch {
       showToast(t("banks.exportScoresError"), false);
     } finally {

@@ -154,6 +154,7 @@ export function AddAccountForm({ isOpen, onDone }: AddAccountFormProps) {
           <Button
             type="button"
             variant="secondary"
+            icon={<Icon.Zap size={14} />}
             fullWidth
             loading={isTesting}
             onClick={handleTestConnection}
@@ -161,10 +162,10 @@ export function AddAccountForm({ isOpen, onDone }: AddAccountFormProps) {
             {isTesting ? t("addAccount.testing") : t("addAccount.testConnection")}
           </Button>
           <div className="flex gap-2">
-            <Button type="button" fullWidth loading={isCreating} onClick={handleSubmit}>
+            <Button type="button" icon={<Icon.Check size={14} />} fullWidth loading={isCreating} onClick={handleSubmit}>
               {isCreating ? t("addAccount.saving") : t("addAccount.save")}
             </Button>
-            <Button type="button" variant="secondary" fullWidth onClick={() => onDone(false)}>
+            <Button type="button" variant="secondary" icon={<Icon.X size={14} />} fullWidth onClick={() => onDone(false)}>
               {t("addAccount.cancel")}
             </Button>
           </div>

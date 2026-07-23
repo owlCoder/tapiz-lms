@@ -149,6 +149,7 @@
     "logo": {
       "section": "Branding - kar logója",
       "hint": "Kattintson a PNG vagy JPG logó kiválasztásához (max. 2 MB)",
+      "selectFile": "Fájl kiválasztása",
       "save": "Logó mentése",
       "cancel": "Mégse",
       "remove": "Eltávolítás",
@@ -565,6 +566,9 @@
       "toggleCloseDept": "Bezárás",
       "toggleOpenChair": "Új szék",
       "toggleCloseChair": "Bezárás",
+      "editLabel": "Szerkesztés",
+      "editDeptSubtitle": "Tanszék nevének szerkesztése",
+      "editChairSubtitle": "Szék nevének szerkesztése",
       "confirm": {
         "deleteDesc_dept": "Ez a művelet visszafordíthatatlan. Az ehhez a tanszékhez tartozó összes adat elvész.",
         "deleteDesc_chair": "Ez a művelet visszafordíthatatlan. Az ehhez a székhez tartozó összes adat elvész.",

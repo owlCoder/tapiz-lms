@@ -7,6 +7,7 @@ import { SectionHeader } from "../../features/dashboard";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
+import { Surface } from "@tapizlabs/ui";
 import { Users, Plus, Check, X, UserCheck, UserMinus, FormError } from "@tapizlabs/ui";
 import { facultyManagerService } from "../../features/facultyManager";
 import { AdminSearchInput, Field, adminInputClass as iS } from "../../features/admin";
@@ -142,10 +143,10 @@ export default function FMAssistantsPage() {
 
         <section>
           <SectionHeader num="01" title={t("fm.assistants.section")} />
-          <div className="rounded-lg overflow-hidden border border-border">
+          <Surface radius="xl" padding="none" className="mt-4 max-w-full overflow-hidden border-border/60">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
-                <tr className="border-b border-border bg-ink-300">
+                <tr className="border-b border-border/60 bg-ink-300">
                   {[t("fm.assistants.columns.name"), t("fm.assistants.columns.email"), t("fm.assistants.columns.status"), t("fm.assistants.columns.actions")].map((h) => (
                     <th key={h} className="px-4 py-2.5 text-left text-[11px] text-txt-4 font-semibold">{h}</th>
                   ))}
@@ -164,7 +165,7 @@ export default function FMAssistantsPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </Surface>
         </section>
       </div>
 

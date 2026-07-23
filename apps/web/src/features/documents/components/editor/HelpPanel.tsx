@@ -2,76 +2,59 @@ import { useTranslation } from "react-i18next";
 import { DocsLogoMark } from "../DocsLogoMark";
 import { APP_VERSION } from "../../../dashboard/components/app-info-card/constants";
 
-function InfoRow({ label, value, last = false }: { label: string; value: string; last?: boolean }) {
+interface InfoRowProps {
+  label: string;
+  value: string;
+}
+
+function InfoRow({ label, value }: InfoRowProps) {
   return (
-    <div className={`flex items-center justify-between py-3 ${last ? "" : "border-b border-border"}`}>
-      <span className="text-xs text-txt-3">{label}</span>
-      <span className="text-sm font-semibold text-txt-1">{value}</span>
+    <div className="flex min-h-11 items-center justify-between gap-4 rounded-xl border border-border/50 bg-ink-100/45 px-3.5 py-2.5">
+      <span className="text-[13px] font-medium text-txt-3">{label}</span>
+      <span className="text-right text-[13px] font-semibold text-txt-1">{value}</span>
     </div>
   );
 }
 
 export function HelpPanel() {
   const { t } = useTranslation("documents");
+
   return (
-    <div className="h-full overflow-auto bg-ink-200 px-6 py-8">
-      <div className="mx-auto w-full max-w-5xl">
-        {/* Hero */}
-        <div
-          className="relative overflow-hidden rounded-md border border-border-hi px-8 py-8"
-          style={{
-            background: "linear-gradient(135deg, color-mix(in srgb, var(--color-primary-300) 10%, var(--color-ink-100)) 0%, var(--color-ink-100) 60%)",
-          }}
-        >
-          <div
-            className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full"
-            style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--color-primary-300) 22%, transparent) 0%, transparent 70%)" }}
-          />
-          <div className="relative flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md border border-border-hi bg-ink-000 text-txt-1">
-              <DocsLogoMark size={36} />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-3">
-                <h2 className="text-2xl font-bold text-txt-1">{t("help.appName")}</h2>
-                <span className="inline-flex items-center rounded-full border border-primary-500 px-2 py-0.5 text-[11px] font-bold text-primary-500">
-                  {t("help.docsBadge")}
-                </span>
-              </div>
-              <p className="mt-2 max-w-2xl text-sm leading-7 text-txt-2">
-                {t("help.description")}
-              </p>
-              <span className="mt-3 inline-flex rounded-md border border-border-hi bg-ink-000 px-3 py-1 text-xs font-bold text-primary-500">
+    <div className="flex flex-col gap-4">
+      <div className="relative overflow-hidden rounded-2xl border border-primary-300/18 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-primary-300)_8%,var(--color-ink-200)),var(--color-ink-200))] p-5">
+        <div aria-hidden className="absolute -right-10 -top-10 size-32 rounded-full border border-primary-300/10" />
+        <div aria-hidden className="absolute -right-4 -top-4 size-20 rounded-full border border-primary-300/10" />
+        <div className="relative flex items-center gap-4">
+          <div className="grid size-14 shrink-0 place-items-center rounded-2xl border border-primary-300/22 bg-primary-300/9 text-txt-1">
+            <DocsLogoMark size={28} tone="mono" />
+          </div>
+          <div className="min-w-0">
+            <div className="mb-1 flex flex-wrap items-center gap-2">
+              <h2 className="font-display text-lg font-bold text-txt-1">{t("help.appName")}</h2>
+              <span className="rounded-lg border border-primary-300/20 bg-primary-300/8 px-2 py-1 text-[10px] font-bold tracking-widest text-primary-300">
                 {t("help.release", { version: "1.0.2", core: APP_VERSION })}
               </span>
             </div>
+            <p className="max-w-md text-[13px] leading-relaxed text-txt-3">{t("help.description")}</p>
           </div>
         </div>
+      </div>
 
-        {/* Details + narrative */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-          <div className="rounded-md border border-border-hi bg-ink-100 p-5">
-            <div className="mb-3 text-[11px] font-semibold text-txt-3">
-              {t("help.detailsTitle")}
-            </div>
-            <InfoRow label={t("help.versionLabel")} value="v1.0.2" />
-            <InfoRow label={t("help.environmentLabel")} value={t("help.environmentValue")} />
-            <InfoRow label={t("help.platformLabel")} value={t("help.platformValue")} />
-            <InfoRow label={t("help.authorLabel")} value="Tapiz Labs" />
-            <InfoRow label={t("help.updatedLabel")} value={t("help.updatedValue")} last />
-          </div>
+      <div className="grid gap-2 rounded-2xl border border-border/55 bg-ink-200/72 p-4 sm:p-5">
+        <InfoRow label={t("help.versionLabel")} value="v1.0.2" />
+        <InfoRow label={t("help.environmentLabel")} value={t("help.environmentValue")} />
+        <InfoRow label={t("help.platformLabel")} value={t("help.platformValue")} />
+        <InfoRow label={t("help.authorLabel")} value="Tapiz Labs" />
+        <InfoRow label={t("help.updatedLabel")} value={t("help.updatedValue")} />
+      </div>
 
-          <div className="flex flex-col gap-6">
-            <div className="rounded-md border border-border-hi bg-ink-100 p-5">
-              <div className="mb-1.5 text-sm font-semibold text-txt-1">{t("help.aboutTitle")}</div>
-              <div className="text-sm leading-7 text-txt-2">{t("help.aboutBody")}</div>
-            </div>
-            <div className="rounded-md border border-border-hi bg-ink-100 p-5">
-              <div className="mb-1.5 text-sm font-semibold text-txt-1">{t("help.releaseTitle")}</div>
-              <div className="text-sm leading-7 text-txt-2">{t("help.releaseBody")}</div>
-            </div>
-          </div>
-        </div>
+      <div className="rounded-xl border border-border/55 bg-ink-200/72 p-4">
+        <div className="mb-1.5 text-sm font-semibold text-txt-1">{t("help.aboutTitle")}</div>
+        <div className="text-[13px] leading-6 text-txt-3">{t("help.aboutBody")}</div>
+      </div>
+      <div className="rounded-xl border border-border/55 bg-ink-200/72 p-4">
+        <div className="mb-1.5 text-sm font-semibold text-txt-1">{t("help.releaseTitle")}</div>
+        <div className="text-[13px] leading-6 text-txt-3">{t("help.releaseBody")}</div>
       </div>
     </div>
   );

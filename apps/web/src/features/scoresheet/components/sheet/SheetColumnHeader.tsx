@@ -62,10 +62,10 @@ export const ColHeader = memo(({
       onDragStart={onDragStart}
       onDragOver={onDragOver}
       onDrop={onDrop}
-      className={`select-none border-b border-r border-border bg-ink-100 px-0 py-0 text-left font-medium text-txt-1 text-xs whitespace-nowrap transition-all ${dragging ? "opacity-40 bg-tint-lavender" : ""}`}
+      className={`select-none border-b border-r border-border/55 bg-ink-100/80 px-0 py-0 text-left font-medium text-txt-2 text-xs whitespace-nowrap transition-all backdrop-blur-sm ${dragging ? "opacity-40 bg-tint-lavender" : ""}`}
       style={{ minWidth: 120, maxWidth: 200, position: "relative" }}
     >
-      <div className="flex items-center gap-1 px-3 py-2">
+      <div className="flex items-center gap-1 px-3 py-2.5">
         {}
         {isSorted
           ? (sortDir === "asc"

@@ -2,10 +2,11 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
-  PageHeader, SidePanel, FormError, Button, ConfirmDialog, Skeleton,
+  SidePanel, FormError, Button, ConfirmDialog, Skeleton,
   Layers, Plus, Trash, Check, X, Ban, RefreshCw, Edit, Gear, Image,
   Accordion, type AccordionItem,
 } from "@tapizlabs/ui";
+import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { SectionHeader } from "../../features/dashboard";
 import { useNamespace } from "../../i18n/useNamespace";
 import { StatusBadge } from "../../shared/components/ui/feedback/StatusBadge";

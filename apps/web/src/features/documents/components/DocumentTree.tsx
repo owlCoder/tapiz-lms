@@ -147,7 +147,7 @@ export function DocumentTree({ bucket, selectedId, ownerActions, actions, storag
     return (
       <div key={folder.id} className="mb-1 flex flex-col last:mb-0">
         <div
-          className={`group flex min-h-9 items-center gap-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-ink-200/70 ${
+          className={`group flex min-h-9 items-center gap-2 rounded-md px-2 py-1.5 transition-colors hover:bg-ink-200/70 ${
             dropTarget === `folder:${folder.id}` ? "bg-primary-300/14" : ""
           }`}
           style={{ marginLeft: `${depth * 14}px` }}

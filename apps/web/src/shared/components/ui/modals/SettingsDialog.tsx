@@ -59,7 +59,7 @@ export function SettingsDialog({ onClose, onGuideOpen }: SettingsDialogProps) {
           onChange={setSection}
         />
 
-        <div className="min-w-0 rounded-2xl border border-border/55 bg-ink-100/45 p-1 sm:min-h-[calc(100vh-8.5rem)] sm:p-4">
+        <div className="min-w-0 sm:min-h-[calc(100vh-8.5rem)]">
           {section === "account" && <AccountSection />}
           {section === "appearance" && <AppearanceSection />}
           {section === "notifications" && <NotificationsSection />}

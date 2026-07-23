@@ -216,11 +216,11 @@ export default function AssistantDashboard() {
               </div>
             </section>
             <section>
-              <SectionHeader num="07" title={t("activity.title")} />
+              <SectionHeader num="06" title={t("activity.title")} />
               <ActivityTimelinePanel />
             </section>
             <section>
-              <SectionHeader num="08" title={t("assistant.sections.about")} />
+              <SectionHeader num="07" title={t("assistant.sections.about")} />
               <AppInfoCard />
             </section>
           </div>

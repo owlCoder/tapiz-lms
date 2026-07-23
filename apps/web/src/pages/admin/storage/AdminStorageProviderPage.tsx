@@ -53,7 +53,7 @@ export default function AdminStorageProviderPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
             {usage.isLoading ? (
               [0, 1, 2].map((i) => (
-                <div key={i} className="bg-ink-200 p-4.5 space-y-2">
+                <div key={i} className="rounded-xl border border-border/70 bg-ink-200 p-4.5 space-y-2">
                   <Skeleton className="h-3 w-24" />
                   <Skeleton className="h-2 w-full" />
                   <Skeleton className="h-3 w-32" />
@@ -61,7 +61,7 @@ export default function AdminStorageProviderPage() {
               ))
             ) : (
               <>
-                <div className="bg-ink-200 p-4.5 space-y-2">
+                <div className="rounded-xl border border-border/70 bg-ink-200 p-4.5 space-y-2">
                   <div className="text-[11px] font-semibold text-txt-3">{t("provider.metrics.storage")}</div>
                   <Progress value={data?.storage.usedPct ?? 0} max={100} tone={meterTone(data?.storage.usedPct ?? null, softThresholdPct)} />
                   <div className="text-[11px] text-txt-4">
@@ -69,7 +69,7 @@ export default function AdminStorageProviderPage() {
                     {data?.storage.usedPct != null ? ` · ${data.storage.usedPct}%` : ""}
                   </div>
                 </div>
-                <div className="bg-ink-200 p-4.5 space-y-2">
+                <div className="rounded-xl border border-border/70 bg-ink-200 p-4.5 space-y-2">
                   <div className="text-[11px] font-semibold text-txt-3">{t("provider.metrics.classAOps")}</div>
                   <Progress value={data?.classAOps.usedPct ?? 0} max={100} tone={meterTone(data?.classAOps.usedPct ?? null, softThresholdPct)} />
                   <div className="text-[11px] text-txt-4">
@@ -77,7 +77,7 @@ export default function AdminStorageProviderPage() {
                     {data?.classAOps.usedPct != null ? ` · ${data.classAOps.usedPct}%` : ""}
                   </div>
                 </div>
-                <div className="bg-ink-200 p-4.5 space-y-2">
+                <div className="rounded-xl border border-border/70 bg-ink-200 p-4.5 space-y-2">
                   <div className="text-[11px] font-semibold text-txt-3">{t("provider.metrics.classBOps")}</div>
                   <Progress value={data?.classBOps.usedPct ?? 0} max={100} tone={meterTone(data?.classBOps.usedPct ?? null, softThresholdPct)} />
                   <div className="text-[11px] text-txt-4">

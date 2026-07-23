@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, type QueryClient } from "@tanstack/react-query";
-import { facultyManagerService } from "../../../features/facultyManager";
+import { facultyManagerService, type FMChair, type FMDepartment } from "../../../features/facultyManager";
 import { EMPTY_NAME_FORM, type DeleteTarget } from "./types";
 
 interface Params {
@@ -14,6 +14,8 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
   const [showChairCreate, setShowChairCreate] = useState(false);
   const [deptForm, setDeptForm] = useState(EMPTY_NAME_FORM);
   const [chairForm, setChairForm] = useState(EMPTY_NAME_FORM);
+  const [editDeptTarget, setEditDeptTarget] = useState<FMDepartment | null>(null);
+  const [editChairTarget, setEditChairTarget] = useState<FMChair | null>(null);
   const [searchInput, setSearchInput] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget>(null);
@@ -41,6 +43,32 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["fm", "chairs", selectedDept] });
       setShowChairCreate(false);
+      setChairForm(EMPTY_NAME_FORM);
+    },
+  });
+
+  const updateDeptMutation = useMutation({
+    mutationFn: () =>
+      facultyManagerService.updateDepartment(editDeptTarget!.id, {
+        name: deptForm.name,
+        shortName: deptForm.shortName || undefined,
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["fm", "departments"] });
+      setEditDeptTarget(null);
+      setDeptForm(EMPTY_NAME_FORM);
+    },
+  });
+
+  const updateChairMutation = useMutation({
+    mutationFn: () =>
+      facultyManagerService.updateChair(editChairTarget!.id, {
+        name: chairForm.name,
+        shortName: chairForm.shortName || undefined,
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["fm", "chairs", selectedDept] });
+      setEditChairTarget(null);
       setChairForm(EMPTY_NAME_FORM);
     },
   });
@@ -99,6 +127,16 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
     setSearchOpen(false);
   };
 
+  const openEditDept = (department: FMDepartment) => {
+    setEditDeptTarget(department);
+    setDeptForm({ name: department.name, shortName: department.shortName ?? "" });
+  };
+
+  const openEditChair = (chair: FMChair) => {
+    setEditChairTarget(chair);
+    setChairForm({ name: chair.name, shortName: chair.shortName ?? "" });
+  };
+
   const handleDelete = () => {
     if (!deleteTarget) return;
 
@@ -123,6 +161,10 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
     setDeptForm,
     chairForm,
     setChairForm,
+    editDeptTarget,
+    setEditDeptTarget,
+    editChairTarget,
+    setEditChairTarget,
     searchInput,
     setSearchInput,
     searchOpen,
@@ -131,6 +173,8 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
     setDeleteTarget,
     createDeptMutation,
     createChairMutation,
+    updateDeptMutation,
+    updateChairMutation,
     deleteDeptMutation,
     deleteChairMutation,
     assignMutation,
@@ -138,5 +182,7 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
     handleSelectDepartment,
     handleSelectChair,
     handleDelete,
+    openEditDept,
+    openEditChair,
   };
 }

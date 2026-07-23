@@ -43,19 +43,19 @@ export function FMPendingStudentTableRow({ s, onApprove, onDelete, approving, de
   return (
     <>
       {/* Desktop row */}
-      <tr className="hidden md:table-row border-t border-border transition-colors hover:bg-ink-300/50">
+      <tr className="hidden md:table-row border-t border-border/60 transition-colors hover:bg-ink-300/50">
         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{s.firstName} {s.lastName}</td>
         <td className="px-4 py-3 text-txt-3 text-[12px]">{s.email}</td>
         <td className="px-4 py-3 text-txt-3 text-[12px]">{smerLabel}</td>
         <td className="px-4 py-3">
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary-300 bg-primary-300/10 px-2 py-0.5">
+          <span className="inline-flex items-center gap-1 rounded-full text-[11px] font-semibold text-primary-300 bg-primary-300/10 px-2 py-0.5">
             {t("fm.students.pending.tab").toUpperCase()}
           </span>
         </td>
         <td className="px-4 py-3">{actionBtns}</td>
       </tr>
       {/* Mobile card */}
-      <tr className="md:hidden border-t border-border">
+      <tr className="md:hidden border-t border-border/60">
         <td colSpan={5} className="px-4 py-3">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
@@ -63,7 +63,7 @@ export function FMPendingStudentTableRow({ s, onApprove, onDelete, approving, de
               <p className="text-[12px] text-txt-3 truncate">{s.email}</p>
               {s.smer && <p className="text-[11px] text-txt-4 mt-0.5">{smerLabel}</p>}
             </div>
-            <span className="text-[11px] text-primary-300 shrink-0">{t("fm.students.pending.tab").toUpperCase()}</span>
+            <span className="inline-flex items-center gap-1 shrink-0 rounded-full text-[11px] font-semibold text-primary-300 bg-primary-300/10 px-2 py-0.5">{t("fm.students.pending.tab").toUpperCase()}</span>
           </div>
           <div className="mt-2">{actionBtns}</div>
         </td>

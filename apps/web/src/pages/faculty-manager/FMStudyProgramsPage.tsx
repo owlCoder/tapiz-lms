@@ -6,6 +6,7 @@ import { SectionHeader } from "../../features/dashboard";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
+import { Surface } from "@tapizlabs/ui";
 import { Book, Plus, Check, X, Ban, CheckCircle } from "@tapizlabs/ui";
 import { facultyManagerService, type StudyProgram } from "../../features/facultyManager";
 import { Field } from "../../features/admin";
@@ -66,10 +67,10 @@ export default function FMStudyProgramsPage() {
 
         <section>
           <SectionHeader num="01" title={t("fm.studyPrograms.section")} />
-          <div className="rounded-lg overflow-hidden border border-border">
+          <Surface radius="xl" padding="none" className="mt-4 max-w-full overflow-hidden border-border/60">
             <table className="w-full text-sm table-collapse">
               <thead className="hidden md:table-header-group">
-                <tr className="border-b border-border bg-ink-300">
+                <tr className="border-b border-border/60 bg-ink-300">
                   {[
                     t("fm.studyPrograms.columns.short"),
                     t("fm.studyPrograms.columns.name"),
@@ -94,7 +95,7 @@ export default function FMStudyProgramsPage() {
                     <td className={`px-4 py-3 text-txt-3 text-[12px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.fullName ?? "-"}</td>
                     <td className={`px-4 py-3 text-txt-3 text-[12px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.englishName ?? "-"}</td>
                     <td className={`px-4 py-3 ${!sp.isActive ? "opacity-50" : ""}`}>
-                      <span className={`text-[11px] font-semibold px-2 py-0.5 ${sp.isActive ? "bg-good/15 text-good" : "bg-ink-400 text-txt-4"}`}>
+                      <span className={`inline-flex items-center rounded-full text-[11px] font-semibold px-2 py-0.5 ${sp.isActive ? "bg-good/15 text-good" : "bg-ink-400 text-txt-4"}`}>
                         {sp.isActive ? t("shared.status.active") : t("shared.status.inactive")}
                       </span>
                     </td>
@@ -112,7 +113,7 @@ export default function FMStudyProgramsPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </Surface>
         </section>
       </div>
 

@@ -5,35 +5,17 @@ import { AttendanceStats, AttendanceMatrix } from "../../../shared/models/Attend
 import { Subject } from "../../../shared/models/Subject";
 import { SessionExportRow } from "../../../shared/models/SessionExportRow";
 import { env } from "../../../lib/env";
-import { startSpan } from "@tapizlabs/telemetry";
+import { fetchExportBlob, downloadBlob } from "../../../lib/exportApi";
 
 const PDF_API = env.pdfApiUrl;
 
 async function callPdfApiBlob(endpoint: string, payload: unknown): Promise<Blob> {
-  return startSpan(`pdf-export:${endpoint}`, async () => {
-    const response = await fetch(`${PDF_API}/api/pdf/${endpoint}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-
-    if (!response.ok) {
-      const err = await response.json().catch(() => ({}));
-      throw new Error((err as { error?: string }).error ?? `HTTP ${response.status}`);
-    }
-
-    return await response.blob();
-  });
+  return fetchExportBlob(`${PDF_API}/api/pdf/${endpoint}`, payload, `pdf-export:${endpoint}`);
 }
 
 async function callPdfApi(endpoint: string, payload: unknown, filename: string) {
   const blob = await callPdfApiBlob(endpoint, payload);
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
+  downloadBlob(blob, filename);
 }
 
 export function usePdfExport() {

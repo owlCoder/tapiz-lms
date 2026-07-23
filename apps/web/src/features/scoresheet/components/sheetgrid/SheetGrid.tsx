@@ -1,4 +1,5 @@
 // Virtualised scrollable grid rendering rows and columns of a score sheet.
+import type { ReactNode } from "react";
 import { useRef, useDeferredValue, useState, useEffect, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { SheetToolbar } from "./SheetToolbar";
@@ -9,7 +10,7 @@ import { SheetGridFooter } from "./SheetGridFooter";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
-import { Surface, Table } from "@tapizlabs/ui";
+import { EmptyState, Surface, Table } from "@tapizlabs/ui";
 
 const ROW_HEIGHT = 41;
 const OVERSCAN = 10;
@@ -35,11 +36,12 @@ interface Props {
   onDeleteRow: (id: number) => void;
   onRowInfoSave: (rowId: number, studentName: string | null, indexNumber: string | null) => void;
   onUnhideAll: () => void;
-  onImportStudents: () => void;
   onAddCol: () => void;
   onLockToggle: () => void;
   onToggleFilter: () => void;
   deleteEnabled: boolean;
+  statsSlot?: ReactNode;
+  advancedSlot?: ReactNode;
   rows: SheetFull["rows"];
   searchQuery: string;
   onSearchChange: (v: string) => void;
@@ -72,11 +74,12 @@ export function SheetGrid({  sheet,
   onDeleteRow,
   onRowInfoSave,
   onUnhideAll,
-  onImportStudents,
   onAddCol,
   onLockToggle,
   onToggleFilter,
   deleteEnabled,
+  statsSlot,
+  advancedSlot,
 }: Props) {
   "use no memo";
   const { t } = useTranslation("scoresheet");
@@ -181,24 +184,26 @@ export function SheetGrid({  sheet,
         isFilterOpen={isFilterOpen}
         onUnhideAll={onUnhideAll}
         onToggleFilter={onToggleFilter}
-        onImportStudents={onImportStudents}
         onAddCol={onAddCol}
         onLockToggle={onLockToggle}
+        statsSlot={statsSlot}
+        advancedSlot={advancedSlot}
       />
 
-      <Surface padding="none" className="overflow-hidden" style={{ animation: "var(--animate-fade-in-up)" }}>
+      <Surface radius="xl" padding="none" className="overflow-hidden" style={{ animation: "var(--animate-fade-in-up)" }}>
         {isEmpty ? (
-          <div className="px-6 py-14 text-center text-txt-3">
-            <span className="mx-auto mb-3 grid size-12 place-items-center rounded-2xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><Table size={20} /></span>
-            <p className="mb-1 font-display text-base font-bold text-txt-1">{t("grid.emptyTitle")}</p>
-            <p className="text-[13px]">{t("grid.emptyDesc")}</p>
-          </div>
+          <EmptyState
+            size="compact"
+            icon={<Table size={20} />}
+            title={t("grid.emptyTitle")}
+            description={t("grid.emptyDesc")}
+          />
         ) : (
           <div className="relative">
             <div
               ref={scrollRef}
               className="overflow-auto sheet-scroll"
-              style={{ maxHeight: "70vh", opacity: isFiltering ? 0.6 : 1, transition: "opacity 150ms ease" }}
+              style={{ maxHeight: "50vh", opacity: isFiltering ? 0.6 : 1, transition: "opacity 150ms ease" }}
             >
               <table className="w-full text-sm border-collapse" style={{ minWidth: Math.max(600, 200 + visibleCols.length * 140) }}>
                 <SheetTableHeader

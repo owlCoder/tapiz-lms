@@ -20,7 +20,7 @@ export default function AdminNewsPage() {
         <PageHeader
           title={t("news.pageTitle")}
           subtitle={t("news.subtitle")}
-          icon={<FileText size={20} />}
+          icon={<FileText size={18} />}
           actions={(
             <Button variant="primary" size="md" icon={<Plus size={14} />} onClick={manager.openCreate}>
               {t("news.openComposer")}

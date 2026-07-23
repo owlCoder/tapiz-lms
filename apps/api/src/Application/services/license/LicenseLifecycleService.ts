@@ -109,14 +109,18 @@ export class LicenseLifecycleService {
     const expired = await this.licenseRepo.markExpired(subtractLicenseGracePeriod(now));
     if (!expired.ok) return expired;
     const touched = new Set<string>();
-    for (const license of expired.value) {
-      await this.auditLogger.log(license.issuedBy, "license_expired", license);
-      if (license.boundType && license.boundId) touched.add(`${license.boundType}:${license.boundId}`);
-    }
-    for (const item of touched) {
-      const [type, id] = item.split(":");
-      await this.snapshotService.syncBindingSnapshot(type as LicenseBoundType, Number(id));
-    }
+    await Promise.all(
+      expired.value.map(async (license) => {
+        await this.auditLogger.log(license.issuedBy, "license_expired", license);
+        if (license.boundType && license.boundId) touched.add(`${license.boundType}:${license.boundId}`);
+      }),
+    );
+    await Promise.all(
+      [...touched].map((item) => {
+        const [type, id] = item.split(":");
+        return this.snapshotService.syncBindingSnapshot(type as LicenseBoundType, Number(id));
+      }),
+    );
     return expired;
   }
 

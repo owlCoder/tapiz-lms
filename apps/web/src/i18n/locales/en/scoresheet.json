@@ -4,6 +4,7 @@
     "subtitle": "Tabular visual editor for recording and analyzing scores",
     "info": "Tabular editor for entering and tracking student scores by subject. Add columns, enter cell values and track change history by version.",
     "empty": "No sheets for this subject",
+    "emptyDesc": "Create your first score sheet to start entering columns and grading students.",
     "createFirst": "Create first sheet",
     "transferDone": "Transfer complete"
   },

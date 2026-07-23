@@ -25,9 +25,9 @@ export function ProfileCard({
   };
 
   return (
-    <article className="relative overflow-hidden rounded-2xl border border-border/55 bg-ink-200/72 p-4 shadow-[0_16px_40px_rgba(0,0,0,0.06)] sm:p-5">
+    <article className="relative overflow-hidden rounded-2xl border border-border/40 bg-ink-200/12 p-4">
       <div aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-primary-300/6 blur-3xl" />
-      <div className="kicker mb-4">{t("profileCard.account")}</div>
+      <h3 className="mb-4 font-display text-[15px] font-bold text-txt-1">{t("profileCard.account")}</h3>
       <div className="relative flex items-start gap-4">
         <div className="grid size-14 shrink-0 place-items-center rounded-2xl border border-primary-300/25 bg-primary-300/10 text-base font-bold text-primary-300 shadow-[inset_0_0_20px_rgba(77,166,255,0.04)]">
           {initials}

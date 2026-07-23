@@ -42,7 +42,7 @@ function InlineTextCell({ value, isReadOnly, onSave, placeholder, mono }: Inline
           if (e.key === "Enter") commit();
           if (e.key === "Escape") { setDraft(value ?? ""); setEditing(false); }
         }}
-        className={`w-full px-3 py-2 bg-ink-200 border-2 border-primary-300 outline-none text-txt-1 text-xs${mono ? "" : ""}`}
+        className={`w-full px-3 py-2.5 bg-ink-200 border-2 border-primary-300 rounded-sm outline-none text-txt-1 text-xs${mono ? "" : ""}`}
         style={{ minWidth: 80 }}
       />
     );
@@ -51,7 +51,7 @@ function InlineTextCell({ value, isReadOnly, onSave, placeholder, mono }: Inline
   return (
     <div
       onDoubleClick={() => { if (!isReadOnly) setEditing(true); }}
-      className={`px-3 py-2 min-h-8 cursor-default text-xs${mono ? " whitespace-nowrap" : ""} ${value ? "text-txt-1" : "text-txt-3 italic"}`}
+      className={`px-3 py-2.5 min-h-9 cursor-default text-xs${mono ? " whitespace-nowrap" : ""} ${value ? "text-txt-1" : "text-txt-3 italic"}`}
       title={isReadOnly ? undefined : t("grid.editCellHint")}
     >
       {value || (placeholder ?? "-")}
@@ -110,14 +110,15 @@ export function SheetVirtualRows({
 
       {virtualItems.map((virtualRow) => {
         const row = rows[virtualRow.index];
+        const isOdd = virtualRow.index % 2 === 1;
         return (
           <tr
             key={row.id}
             data-index={virtualRow.index}
             ref={virtualizer.measureElement}
-            className="group hover:bg-ink-100/60 transition-colors"
+            className={`group transition-colors hover:bg-primary-300/6 ${isOdd ? "bg-ink-200/25" : ""}`}
           >
-            <td className="border-b border-r border-border px-0 py-0">
+            <td className="border-b border-r border-border/55 px-0 py-0">
               <div className="flex items-center gap-1.5">
                 {row.transferredFromYear && (
                   <span
@@ -133,7 +134,7 @@ export function SheetVirtualRows({
                 />
               </div>
             </td>
-            <td className="border-b border-r border-border px-0 py-0">
+            <td className="border-b border-r border-border/55 px-0 py-0">
               <InlineTextCell
                 value={row.indexNumber}
                 isReadOnly={isReadOnly}
@@ -159,14 +160,14 @@ export function SheetVirtualRows({
               />
             ))}
             {deleteEnabled && (
-              <td className="border-b border-border px-2 py-2 flex items-center justify-center">
+              <td className="border-b border-border/55 px-2 py-2 flex items-center justify-center">
                 <button
                   type="button"
                   onClick={() => onDeleteRow(row.id)}
                   disabled={isReadOnly}
                   title={t("confirm.deleteRowTitle")}
                   aria-label={t("confirm.deleteRowTitle")}
-                  className="group-hover:opacity-100 w-5 h-5 flex text-center items-center justify-center rounded text-warn hover:bg-warn/10 transition-all disabled:cursor-not-allowed disabled:opacity-40"
+                  className="group-hover:opacity-100 w-5 h-5 flex text-center items-center justify-center rounded-md text-warn hover:bg-warn/10 transition-all disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <X size={14} />
                 </button>

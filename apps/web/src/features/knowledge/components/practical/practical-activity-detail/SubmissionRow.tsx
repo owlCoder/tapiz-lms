@@ -76,7 +76,7 @@ export function SubmissionRow({
               </span>
             )}
             {!isGrading && (
-              <Button size="xs" variant="outline-primary" onClick={handleStartGrade}>
+              <Button size="xs" variant="outline-primary" icon={<Icon.Edit size={12} />} onClick={handleStartGrade}>
                 {t("practical.gradeButton")}
               </Button>
             )}

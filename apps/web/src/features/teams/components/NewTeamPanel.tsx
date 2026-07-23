@@ -50,7 +50,7 @@ export function NewTeamPanel({ subjectId, isOpen, onDone }: NewTeamPanelProps) {
           <Button fullWidth icon={<Icon.Check size={14} />} disabled={!name.trim()} loading={isPending} onClick={handleSubmit}>
             {t("teams.createPanel.confirm")}
           </Button>
-          <Button variant="secondary" fullWidth onClick={() => onDone(false)}>
+          <Button variant="secondary" icon={<Icon.X size={14} />} fullWidth onClick={() => onDone(false)}>
             {t("teams.createPanel.cancel")}
           </Button>
         </div>

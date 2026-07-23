@@ -4,6 +4,7 @@
     "subtitle": "Éditeur visuel tabulaire pour enregistrer et analyser les notes",
     "info": "Éditeur tabulaire pour saisir et suivre les notes des étudiants par matière. Ajoutez des colonnes, saisissez les valeurs et suivez l'historique des modifications par version.",
     "empty": "Aucune feuille pour cette matière",
+    "emptyDesc": "Créez votre première feuille de notes pour commencer à ajouter des colonnes et noter les étudiants.",
     "createFirst": "Créer la première feuille",
     "transferDone": "Transfert terminé"
   },

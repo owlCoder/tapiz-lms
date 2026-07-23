@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
@@ -49,7 +49,7 @@ export default function AdminStudentsPage() {
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "students"] }); setFacultyTarget(null); },
   });
 
-  const openFaculty = (s: StudentRow) => { setUnivId(s.universityId ?? ""); setFacId(s.facultyId ?? ""); setFacultyTarget(s); };
+  const openFaculty = useCallback((s: StudentRow) => { setUnivId(s.universityId ?? ""); setFacId(s.facultyId ?? ""); setFacultyTarget(s); }, []);
 
   const students = data?.data ?? [];
 
