@@ -9,6 +9,11 @@ Name | Type | Description | Notes
 **startTime** | **string** |  | [default to undefined]
 **endTime** | **string** |  | [default to undefined]
 **purpose** | **string** |  | [default to '']
+**departmentId** | **number** |  | [optional] [default to undefined]
+**chairId** | **number** |  | [optional] [default to undefined]
+**studyProgramId** | **number** |  | [optional] [default to undefined]
+**guestName** | **string** |  | [optional] [default to undefined]
+**guestEmail** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -20,6 +25,11 @@ const instance: ResourceBookingCreateRequest = {
     startTime,
     endTime,
     purpose,
+    departmentId,
+    chairId,
+    studyProgramId,
+    guestName,
+    guestEmail,
 };
 ```
 

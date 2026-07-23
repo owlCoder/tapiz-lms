@@ -1,9 +1,12 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { errorEnvelopeSchema } from "../envelopes";
 import {
+  approveBookingBodySchema,
   bookingIdParamSchema,
+  bookingsForDateQuerySchema,
   createBookingBodySchema,
   createResourceBodySchema,
+  requestBookingBodySchema,
   resourceIdParamSchema,
   updateResourceBodySchema,
 } from "../../schemas/resourceBookingSchemas";
@@ -17,8 +20,10 @@ import {
 
 /** Faculty manager owns the resource inventory for its own faculty. */
 const resourceManageSecurity = { type: "bearer" as const, roles: ["faculty_manager" as const] };
-/** Assistants and faculty managers can both create/view/cancel bookings. */
+/** Assistants and faculty managers can both view bookings / the timeline. */
 const bookingSecurity = { type: "bearer" as const, roles: ["assistant" as const, "faculty_manager" as const] };
+/** Assistant-only: submitting a request and cancelling/viewing their own bookings. */
+const assistantSecurity = { type: "bearer" as const, roles: ["assistant" as const] };
 
 // ── Resource inventory (faculty manager) ──────────────────────────────────────
 
@@ -133,12 +138,33 @@ export const getResourceBookingsContract = defineContract({
   },
 });
 
+/** Day-scoped occupancy for the timeline view: same resource, filtered to `?date=YYYY-MM-DD`. */
+export const getResourceBookingsForDateContract = defineContract({
+  operationId: "resourceBookingListForResourceOnDate",
+  tags: ["resourceBooking"],
+  method: "get",
+  path: "/resources/:resourceId/bookings/day",
+  security: bookingSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { params: resourceIdParamSchema, query: bookingsForDateQuerySchema },
+  responses: {
+    200: { json: resourceBookingListSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/** FM-only: direct booking, confirmed immediately. Guest fields make it a guest booking. */
 export const createBookingContract = defineContract({
   operationId: "resourceBookingCreate",
   tags: ["resourceBooking"],
   method: "post",
   path: "/bookings",
-  security: bookingSecurity,
+  security: resourceManageSecurity,
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createBookingBodySchema, contentType: "application/json" },
@@ -153,6 +179,70 @@ export const createBookingContract = defineContract({
   },
 });
 
+/** Assistant-only: submits a pending request, rejected outright (409) if it overlaps a confirmed booking. */
+export const requestBookingContract = defineContract({
+  operationId: "resourceBookingRequest",
+  tags: ["resourceBooking"],
+  method: "post",
+  path: "/booking-requests",
+  security: assistantSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { body: requestBookingBodySchema, contentType: "application/json" },
+  responses: {
+    201: { json: resourceBookingSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    409: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/** FM-only: pending -> confirmed, optionally overriding org-context. Emails the requesting assistant. */
+export const approveBookingContract = defineContract({
+  operationId: "resourceBookingApprove",
+  tags: ["resourceBooking"],
+  method: "post",
+  path: "/bookings/:bookingId/approve",
+  security: resourceManageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { body: approveBookingBodySchema, contentType: "application/json", params: bookingIdParamSchema },
+  responses: {
+    200: { json: resourceBookingSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    409: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/** FM-only: pending -> rejected. Emails the booking's contact. */
+export const rejectBookingContract = defineContract({
+  operationId: "resourceBookingReject",
+  tags: ["resourceBooking"],
+  method: "post",
+  path: "/bookings/:bookingId/reject",
+  security: resourceManageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { params: bookingIdParamSchema },
+  responses: {
+    200: { json: resourceBookingSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    409: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/** Assistant cancels their own confirmed booking, or FM cancels any booking on their faculty's resource. */
 export const cancelBookingContract = defineContract({
   operationId: "resourceBookingCancel",
   tags: ["resourceBooking"],
@@ -177,7 +267,25 @@ export const myBookingsContract = defineContract({
   tags: ["resourceBooking"],
   method: "get",
   path: "/my-bookings",
-  security: bookingSecurity,
+  security: assistantSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: {},
+  responses: {
+    200: { json: resourceBookingListSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/** FM approval tab: pending assistant requests across the faculty's resources. */
+export const listPendingBookingsContract = defineContract({
+  operationId: "resourceBookingListPending",
+  tags: ["resourceBooking"],
+  method: "get",
+  path: "/pending-bookings",
+  security: resourceManageSecurity,
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
@@ -198,8 +306,13 @@ export const resourceBookingContractManifest = defineContractRouter({
     deleteResourceContract,
     listBookableResourcesContract,
     getResourceBookingsContract,
+    getResourceBookingsForDateContract,
     createBookingContract,
+    requestBookingContract,
+    approveBookingContract,
+    rejectBookingContract,
     cancelBookingContract,
     myBookingsContract,
+    listPendingBookingsContract,
   ],
 });

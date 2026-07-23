@@ -73,7 +73,10 @@
     "gradesAnalytics": "Ocene i analitika",
     "apiKeys": "API ključevi",
     "resourceBooking": "Rezervacija resursa",
-    "resources": "Resursi"
+    "resources": "Resursi",
+    "academicStructure": "Akademska struktura",
+    "resourcesAndFacilities": "Resursi i prostorije",
+    "financeAndLicense": "Finansije i licenca"
   },
   "roles": {
     "student": "Student",
@@ -390,7 +393,9 @@
     "RESOURCE_NOT_ACTIVE": "Ovaj resurs nije aktivan.",
     "RESOURCE_BOOKING_NOT_FOUND": "Rezervacija nije pronađena.",
     "RESOURCE_BOOKING_CONFLICT": "Ovaj resurs je već rezervisan za termin koji se preklapa.",
-    "RESOURCE_BOOKING_ALREADY_PAST": "Vreme početka je već prošlo."
+    "RESOURCE_BOOKING_ALREADY_PAST": "Vreme početka je već prošlo.",
+    "RESOURCE_BOOKING_NOT_PENDING": "Ova rezervacija više nije na čekanju odobrenja.",
+    "RESOURCE_BOOKING_GUEST_INCOMPLETE": "Za gostujuću rezervaciju su potrebni i ime i email gosta."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Registracija uspešna.",

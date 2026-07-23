@@ -17,14 +17,21 @@
 export interface ResourceBookingListForResource200ResponseInner {
     'id': number;
     'resourceId': number;
-    'bookedByUserId': number;
+    'bookedByUserId': number | null;
     'bookedByRole': ResourceBookingListForResource200ResponseInnerBookedByRoleEnum;
     'startTime': string;
     'endTime': string;
     'status': ResourceBookingListForResource200ResponseInnerStatusEnum;
     'purpose': string;
+    'guestName': string | null;
+    'guestEmail': string | null;
+    'departmentId': number | null;
+    'chairId': number | null;
+    'studyProgramId': number | null;
+    'contactEmail': string;
     'createdAt': string;
     'cancelledAt': string | null;
+    'decidedAt': string | null;
 }
 
 export const ResourceBookingListForResource200ResponseInnerBookedByRoleEnum = {
@@ -34,7 +41,9 @@ export const ResourceBookingListForResource200ResponseInnerBookedByRoleEnum = {
 
 export type ResourceBookingListForResource200ResponseInnerBookedByRoleEnum = typeof ResourceBookingListForResource200ResponseInnerBookedByRoleEnum[keyof typeof ResourceBookingListForResource200ResponseInnerBookedByRoleEnum];
 export const ResourceBookingListForResource200ResponseInnerStatusEnum = {
+    pending: 'pending',
     confirmed: 'confirmed',
+    rejected: 'rejected',
     cancelled: 'cancelled',
 } as const;
 

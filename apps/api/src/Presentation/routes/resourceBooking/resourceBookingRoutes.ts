@@ -6,14 +6,19 @@ import { MessageCode } from "../../../shared/errorCode";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
 import {
+  approveBookingContract,
   cancelBookingContract,
   createBookingContract,
   createResourceContract,
   deleteResourceContract,
   getResourceBookingsContract,
+  getResourceBookingsForDateContract,
   listBookableResourcesContract,
+  listPendingBookingsContract,
   listResourcesContract,
   myBookingsContract,
+  rejectBookingContract,
+  requestBookingContract,
   resourceBookingContractManifest,
   updateResourceContract,
 } from "../../contracts/resourceBooking/resourceBookingContracts";
@@ -82,22 +87,73 @@ export function createResourceBookingRouter(service: IResourceBookingService): H
       return respond(c, getResourceBookingsContract, 200, result.value);
     },
 
+    resourceBookingListForResourceOnDate: async (c, { params, query }) => {
+      const user = c.get("user");
+      if (!user.facultyId) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
+      const result = await service.listBookingsForResourceOnDate(user.facultyId, params.resourceId, query.date);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, getResourceBookingsForDateContract, 200, result.value);
+    },
+
     resourceBookingCreate: async (c, { body }) => {
       const user = c.get("user");
       if (!user.facultyId) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
-      const role = user.role === "faculty_manager" ? "faculty_manager" : "assistant";
-      const result = await service.createBooking(user.sub, role, user.facultyId, {
+      const result = await service.createManagedBooking(user.facultyId, {
         resourceId: body.resourceId,
         startTime: new Date(body.startTime),
         endTime: new Date(body.endTime),
         purpose: body.purpose,
+        guestName: body.guestName,
+        guestEmail: body.guestEmail,
+        departmentId: body.departmentId,
+        chairId: body.chairId,
+        studyProgramId: body.studyProgramId,
       });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, createBookingContract, 201, result.value);
     },
 
+    resourceBookingRequest: async (c, { body }) => {
+      const user = c.get("user");
+      if (!user.facultyId) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
+      const result = await service.requestBooking(user.sub, user.facultyId, {
+        resourceId: body.resourceId,
+        startTime: new Date(body.startTime),
+        endTime: new Date(body.endTime),
+        purpose: body.purpose,
+        departmentId: body.departmentId,
+        chairId: body.chairId,
+        studyProgramId: body.studyProgramId,
+      });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, requestBookingContract, 201, result.value);
+    },
+
+    resourceBookingApprove: async (c, { body, params }) => {
+      const user = c.get("user");
+      if (!user.facultyId) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
+      const result = await service.approveBooking(user.facultyId, params.bookingId, {
+        departmentId: body.departmentId,
+        chairId: body.chairId,
+        studyProgramId: body.studyProgramId,
+      });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, approveBookingContract, 200, result.value);
+    },
+
+    resourceBookingReject: async (c, { params }) => {
+      const user = c.get("user");
+      if (!user.facultyId) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
+      const result = await service.rejectBooking(user.facultyId, params.bookingId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, rejectBookingContract, 200, result.value);
+    },
+
     resourceBookingCancel: async (c, { params }) => {
-      const result = await service.cancelBooking(c.get("user").sub, params.bookingId);
+      const user = c.get("user");
+      const role = user.role === "faculty_manager" ? "faculty_manager" : "assistant";
+      if (role === "faculty_manager" && !user.facultyId) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
+      const result = await service.cancelBooking(user.sub, role, user.facultyId ?? 0, params.bookingId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, cancelBookingContract, 200, { message: "Rezervacija otkazana" });
     },
@@ -106,6 +162,14 @@ export function createResourceBookingRouter(service: IResourceBookingService): H
       const result = await service.listMyBookings(c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, myBookingsContract, 200, result.value);
+    },
+
+    resourceBookingListPending: async (c) => {
+      const user = c.get("user");
+      if (!user.facultyId) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
+      const result = await service.listPendingBookings(user.facultyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, listPendingBookingsContract, 200, result.value);
     },
   });
 

@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
-import { Icons, Mail, HardDrive, Server, Key, ClipboardCheck, CreditCard, Monitor, SectionIcons } from "@tapizlabs/ui";
+import { Icons, Mail, HardDrive, Server, Key, ClipboardCheck, CreditCard, CalendarMonth, SectionIcons } from "@tapizlabs/ui";
 import { LicenseIcon } from "../features/license/components/LicenseIcon";
 
 export function getStudentNav(t: TFunction): NavEntry[] {
@@ -81,18 +81,50 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
 
 export function getFacultyManagerNav(t: TFunction): NavEntry[] {
   return [
-    { kind: "item", item: { label: t("nav.home"),          to: "/faculty-manager",               icon: Icons.home } },
-    { kind: "item", item: { label: t("nav.assistants"),    to: "/faculty-manager/assistants",    icon: Icons.users } },
-    { kind: "item", item: { label: t("nav.students"),      to: "/faculty-manager/students",      icon: Icons.userCheck } },
-    { kind: "item", item: { label: t("nav.departments"),   to: "/faculty-manager/departments",   icon: Icons.grid } },
-    { kind: "item", item: { label: t("nav.departmentUsage"), to: "/faculty-manager/department-usage", icon: createElement(HardDrive, { size: 16 }) } },
-    { kind: "item", item: { label: t("nav.costDashboard"), to: "/faculty-manager/cost-dashboard", icon: createElement(CreditCard, { size: 16 }) } },
-    { kind: "item", item: { label: t("nav.studyPrograms"), to: "/faculty-manager/study-programs", icon: Icons.book } },
-    { kind: "item", item: { label: t("nav.resourceBooking"), to: "/faculty-manager/resource-booking", icon: createElement(Monitor, { size: 16 }) } },
-    { kind: "item", item: { label: t("nav.resources"), to: "/faculty-manager/resources", icon: createElement(Monitor, { size: 16 }) } },
-    { kind: "item", item: { label: t("nav.license", { defaultValue: "Licenca" }), to: "/faculty-manager/license", icon: LicenseIcon({ size: 16 }) } },
+    { kind: "item", item: { label: t("nav.home"), to: "/faculty-manager", icon: Icons.home } },
+    {
+      kind: "group",
+      group: {
+        key: "korisnici", label: t("nav.users"), icon: SectionIcons.studenti,
+        items: [
+          { label: t("nav.assistants"), to: "/faculty-manager/assistants", icon: Icons.users },
+          { label: t("nav.students"),   to: "/faculty-manager/students",   icon: Icons.userCheck },
+        ],
+      },
+    },
+    {
+      kind: "group",
+      group: {
+        key: "struktura", label: t("nav.academicStructure"), icon: SectionIcons.nastava,
+        items: [
+          { label: t("nav.departments"),   to: "/faculty-manager/departments",     icon: Icons.grid },
+          { label: t("nav.studyPrograms"), to: "/faculty-manager/study-programs",  icon: Icons.book },
+        ],
+      },
+    },
+    {
+      kind: "group",
+      group: {
+        key: "resursi", label: t("nav.resourcesAndFacilities"), icon: createElement(Server, { size: 13 }),
+        items: [
+          { label: t("nav.resourceBooking"),  to: "/faculty-manager/resource-booking",  icon: createElement(CalendarMonth, { size: 16 }) },
+          { label: t("nav.resources"),        to: "/faculty-manager/resources",         icon: createElement(Server, { size: 16 }) },
+          { label: t("nav.departmentUsage"),  to: "/faculty-manager/department-usage",  icon: createElement(HardDrive, { size: 16 }) },
+        ],
+      },
+    },
+    {
+      kind: "group",
+      group: {
+        key: "finansije", label: t("nav.financeAndLicense"), icon: createElement(CreditCard, { size: 13 }),
+        items: [
+          { label: t("nav.costDashboard"), to: "/faculty-manager/cost-dashboard", icon: createElement(CreditCard, { size: 16 }) },
+          { label: t("nav.license", { defaultValue: "Licenca" }), to: "/faculty-manager/license", icon: LicenseIcon({ size: 16 }) },
+        ],
+      },
+    },
     { kind: "item", item: { label: t("nav.apiKeys"), to: "/faculty-manager/api-keys", icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" } },
-    { kind: "item", item: { label: t("nav.audit"),         to: "/faculty-manager/audit",         icon: Icons.history } },
+    { kind: "item", item: { label: t("nav.audit"),   to: "/faculty-manager/audit",    icon: Icons.history } },
   ];
 }
 
@@ -100,7 +132,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
   return [
     { kind: "item", item: { label: t("nav.home"),  to: "/assistant",       icon: Icons.home } },
     { kind: "item", item: { label: t("nav.todos"), to: "/assistant/todos", icon: Icons.todos } },
-    { kind: "item", item: { label: t("nav.resourceBooking"), to: "/assistant/resource-booking", icon: createElement(Monitor, { size: 16 }) } },
+    { kind: "item", item: { label: t("nav.resourceBooking"), to: "/assistant/resource-booking", icon: createElement(CalendarMonth, { size: 16 }) } },
 
     {
       kind: "group",

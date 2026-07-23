@@ -39,8 +39,15 @@ import kotlinx.serialization.Contextual
  * @param endTime 
  * @param status 
  * @param purpose 
+ * @param guestName 
+ * @param guestEmail 
+ * @param departmentId 
+ * @param chairId 
+ * @param studyProgramId 
+ * @param contactEmail 
  * @param createdAt 
  * @param cancelledAt 
+ * @param decidedAt 
  */
 @Serializable
 
@@ -53,7 +60,7 @@ data class ResourceBookingListForResource200ResponseInner (
     val resourceId: kotlin.Int,
 
     @SerialName(value = "bookedByUserId")
-    val bookedByUserId: kotlin.Int,
+    val bookedByUserId: kotlin.Int?,
 
     @SerialName(value = "bookedByRole")
     val bookedByRole: ResourceBookingListForResource200ResponseInner.BookedByRole,
@@ -70,11 +77,32 @@ data class ResourceBookingListForResource200ResponseInner (
     @SerialName(value = "purpose")
     val purpose: kotlin.String,
 
+    @SerialName(value = "guestName")
+    val guestName: kotlin.String?,
+
+    @SerialName(value = "guestEmail")
+    val guestEmail: kotlin.String?,
+
+    @SerialName(value = "departmentId")
+    val departmentId: kotlin.Int?,
+
+    @SerialName(value = "chairId")
+    val chairId: kotlin.Int?,
+
+    @SerialName(value = "studyProgramId")
+    val studyProgramId: kotlin.Int?,
+
+    @SerialName(value = "contactEmail")
+    val contactEmail: kotlin.String,
+
     @SerialName(value = "createdAt")
     val createdAt: kotlin.String,
 
     @SerialName(value = "cancelledAt")
-    val cancelledAt: kotlin.String?
+    val cancelledAt: kotlin.String?,
+
+    @SerialName(value = "decidedAt")
+    val decidedAt: kotlin.String?
 
 ) {
 
@@ -91,11 +119,13 @@ data class ResourceBookingListForResource200ResponseInner (
     /**
      * 
      *
-     * Values: confirmed,cancelled
+     * Values: pending,confirmed,rejected,cancelled
      */
     @Serializable
     enum class Status(val value: kotlin.String) {
+        @SerialName(value = "pending") pending("pending"),
         @SerialName(value = "confirmed") confirmed("confirmed"),
+        @SerialName(value = "rejected") rejected("rejected"),
         @SerialName(value = "cancelled") cancelled("cancelled");
     }
 

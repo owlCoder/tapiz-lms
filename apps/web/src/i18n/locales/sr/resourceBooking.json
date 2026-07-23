@@ -9,7 +9,8 @@
     "title": "Resursi",
     "subtitle": "Upravljajte inventarom učionica, opreme i laboratorija fakulteta.",
     "info": "Resurse koje kreirate ovde mogu rezervisati asistenti i menadžeri fakulteta.",
-    "newResource": "Novi resurs"
+    "newResource": "Novi resurs",
+    "tabInventory": "Inventar"
   },
   "type": {
     "room": "Učionica",
@@ -79,5 +80,45 @@
   "nav": {
     "resourceBooking": "Rezervacija resursa",
     "resources": "Resursi"
+  },
+  "timeline": {
+    "selectResource": "Izaberite resurs da vidite raspored",
+    "prevDay": "Prethodni dan",
+    "nextDay": "Sledeći dan",
+    "today": "Danas",
+    "empty": "Nema rezervacija za ovaj dan",
+    "free": "Slobodno",
+    "requestSlot": "Zatraži ovaj termin",
+    "statusPending": "Na čekanju",
+    "statusConfirmed": "Potvrđeno",
+    "guestBadge": "Gost",
+    "unknownRequester": "Nepoznato",
+    "assistantInfo": "Ovo je raspored samo za pregled. Kliknite na slobodan termin da zatražite rezervaciju."
+  },
+  "request": {
+    "title": "Zahtev za rezervaciju",
+    "save": "Pošalji zahtev",
+    "createSuccess": "Zahtev je poslat na odobrenje",
+    "createError": "Greška pri slanju zahteva",
+    "orgContextHint": "Vaš odsek i katedra (ako su podešeni na profilu) će biti automatski dodati. Menadžer fakulteta to može promeniti prilikom odobravanja."
+  },
+  "guest": {
+    "toggleLabel": "Gostujuća rezervacija",
+    "toggleDescription": "Rezervišite u ime osobe koja nema asistentski nalog.",
+    "nameLabel": "Ime gosta",
+    "emailLabel": "Email gosta",
+    "incomplete": "Unesite ime i email gosta"
+  },
+  "approval": {
+    "title": "Zahtevi na čekanju",
+    "empty": "Nema zahteva na čekanju",
+    "approve": "Odobri",
+    "reject": "Odbij",
+    "approveSuccess": "Rezervacija je odobrena",
+    "approveError": "Greška pri odobravanju rezervacije",
+    "rejectSuccess": "Rezervacija je odbijena",
+    "rejectError": "Greška pri odbijanju rezervacije",
+    "rejectTitle": "Odbiti ovaj zahtev?",
+    "rejectDescription": "Asistent koji je poslao zahtev biće obavešten emailom."
   }
 }

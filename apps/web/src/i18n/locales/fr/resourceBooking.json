@@ -9,7 +9,8 @@
     "title": "Ressources",
     "subtitle": "Gérez l'inventaire des salles, du matériel et des laboratoires de la faculté.",
     "info": "Les ressources créées ici peuvent être réservées par les assistants et les gestionnaires de faculté.",
-    "newResource": "Nouvelle ressource"
+    "newResource": "Nouvelle ressource",
+    "tabInventory": "Inventaire"
   },
   "type": {
     "room": "Salle",
@@ -79,5 +80,45 @@
   "nav": {
     "resourceBooking": "Réservation de ressources",
     "resources": "Ressources"
+  },
+  "timeline": {
+    "selectResource": "Sélectionnez une ressource pour voir son planning",
+    "prevDay": "Jour précédent",
+    "nextDay": "Jour suivant",
+    "today": "Aujourd'hui",
+    "empty": "Aucune réservation pour ce jour",
+    "free": "Libre",
+    "requestSlot": "Demander ce créneau",
+    "statusPending": "En attente",
+    "statusConfirmed": "Confirmée",
+    "guestBadge": "Invité",
+    "unknownRequester": "Inconnu",
+    "assistantInfo": "Ce planning est en lecture seule. Cliquez sur un créneau libre pour demander une réservation."
+  },
+  "request": {
+    "title": "Demande de réservation",
+    "save": "Envoyer la demande",
+    "createSuccess": "Demande envoyée pour approbation",
+    "createError": "Échec de l'envoi de la demande",
+    "orgContextHint": "Votre département et votre chaire (si renseignés sur votre profil) seront ajoutés automatiquement. Le gestionnaire de faculté peut les modifier lors de l'approbation."
+  },
+  "guest": {
+    "toggleLabel": "Réservation invité",
+    "toggleDescription": "Réservez pour une personne sans compte assistant.",
+    "nameLabel": "Nom de l'invité",
+    "emailLabel": "Email de l'invité",
+    "incomplete": "Renseignez le nom et l'email de l'invité"
+  },
+  "approval": {
+    "title": "Demandes en attente",
+    "empty": "Aucune demande en attente",
+    "approve": "Approuver",
+    "reject": "Refuser",
+    "approveSuccess": "Réservation approuvée",
+    "approveError": "Échec de l'approbation de la réservation",
+    "rejectSuccess": "Réservation refusée",
+    "rejectError": "Échec du refus de la réservation",
+    "rejectTitle": "Refuser cette demande ?",
+    "rejectDescription": "L'assistant à l'origine de la demande sera notifié par email."
   }
 }

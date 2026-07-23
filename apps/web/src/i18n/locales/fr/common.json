@@ -73,7 +73,10 @@
     "gradesAnalytics": "Notes et analytique",
     "apiKeys": "Clés API",
     "resourceBooking": "Réservation de ressources",
-    "resources": "Ressources"
+    "resources": "Ressources",
+    "academicStructure": "Structure académique",
+    "resourcesAndFacilities": "Ressources et locaux",
+    "financeAndLicense": "Finances et licence"
   },
   "roles": {
     "student": "Étudiant",
@@ -390,7 +393,9 @@
     "RESOURCE_NOT_ACTIVE": "Cette ressource n'est pas active.",
     "RESOURCE_BOOKING_NOT_FOUND": "Réservation introuvable.",
     "RESOURCE_BOOKING_CONFLICT": "Cette ressource est déjà réservée pour une période qui se chevauche.",
-    "RESOURCE_BOOKING_ALREADY_PAST": "L'heure de début est déjà passée."
+    "RESOURCE_BOOKING_ALREADY_PAST": "L'heure de début est déjà passée.",
+    "RESOURCE_BOOKING_NOT_PENDING": "Cette réservation n'est plus en attente d'approbation.",
+    "RESOURCE_BOOKING_GUEST_INCOMPLETE": "Une réservation invité nécessite un nom et un email."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Inscription réussie.",

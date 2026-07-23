@@ -18,14 +18,21 @@ export const resourceListSchema = z.array(resourceSchema);
 export const resourceBookingSchema = z.object({
   id: z.number().int(),
   resourceId: z.number().int(),
-  bookedByUserId: z.number().int(),
+  bookedByUserId: z.number().int().nullable(),
   bookedByRole: z.enum(["assistant", "faculty_manager"]),
   startTime: z.string(),
   endTime: z.string(),
-  status: z.enum(["confirmed", "cancelled"]),
+  status: z.enum(["pending", "confirmed", "rejected", "cancelled"]),
   purpose: z.string(),
+  guestName: z.string().nullable(),
+  guestEmail: z.string().nullable(),
+  departmentId: z.number().int().nullable(),
+  chairId: z.number().int().nullable(),
+  studyProgramId: z.number().int().nullable(),
+  contactEmail: z.string(),
   createdAt: z.string(),
   cancelledAt: z.string().nullable(),
+  decidedAt: z.string().nullable(),
 });
 
 export const resourceBookingListSchema = z.array(resourceBookingSchema);

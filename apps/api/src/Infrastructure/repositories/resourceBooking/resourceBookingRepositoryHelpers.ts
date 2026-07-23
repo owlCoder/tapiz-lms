@@ -26,8 +26,15 @@ export function toBookingDto(row: typeof resourceBookings.$inferSelect): Resourc
     endTime: row.endTime,
     status: row.status as ResourceBookingDto["status"],
     purpose: row.purpose,
+    guestName: row.guestName,
+    guestEmail: row.guestEmail,
+    departmentId: row.departmentId,
+    chairId: row.chairId,
+    studyProgramId: row.studyProgramId,
+    contactEmail: row.contactEmail,
     createdAt: row.createdAt,
     cancelledAt: row.cancelledAt,
+    decidedAt: row.decidedAt,
   };
 }
 

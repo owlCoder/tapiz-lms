@@ -9,7 +9,8 @@
     "title": "Erőforrások",
     "subtitle": "Kezelje a kar termeinek, eszközeinek és laborjainak nyilvántartását.",
     "info": "Az itt létrehozott erőforrásokat az asszisztensek és a kari menedzserek foglalhatják le.",
-    "newResource": "Új erőforrás"
+    "newResource": "Új erőforrás",
+    "tabInventory": "Nyilvántartás"
   },
   "type": {
     "room": "Terem",
@@ -79,5 +80,45 @@
   "nav": {
     "resourceBooking": "Erőforrás-foglalás",
     "resources": "Erőforrások"
+  },
+  "timeline": {
+    "selectResource": "Válasszon erőforrást az ütemterv megtekintéséhez",
+    "prevDay": "Előző nap",
+    "nextDay": "Következő nap",
+    "today": "Ma",
+    "empty": "Nincs foglalás erre a napra",
+    "free": "Szabad",
+    "requestSlot": "Időpont igénylése",
+    "statusPending": "Elbírálás alatt",
+    "statusConfirmed": "Megerősítve",
+    "guestBadge": "Vendég",
+    "unknownRequester": "Ismeretlen",
+    "assistantInfo": "Ez az ütemterv csak megtekinthető. Kattintson egy szabad időpontra a foglalás igényléséhez."
+  },
+  "request": {
+    "title": "Foglalás igénylése",
+    "save": "Kérés elküldése",
+    "createSuccess": "A kérés jóváhagyásra elküldve",
+    "createError": "Nem sikerült elküldeni a kérést",
+    "orgContextHint": "Az Ön tanszéke és intézete (ha meg van adva a profilján) automatikusan hozzáadódik. A kari menedzser jóváhagyáskor módosíthatja."
+  },
+  "guest": {
+    "toggleLabel": "Vendégfoglalás",
+    "toggleDescription": "Foglaljon olyan személy nevében, akinek nincs asszisztensi fiókja.",
+    "nameLabel": "Vendég neve",
+    "emailLabel": "Vendég email címe",
+    "incomplete": "Adja meg a vendég nevét és email címét"
+  },
+  "approval": {
+    "title": "Elbírálásra váró kérések",
+    "empty": "Nincs elbírálásra váró kérés",
+    "approve": "Jóváhagyás",
+    "reject": "Elutasítás",
+    "approveSuccess": "A foglalás jóváhagyva",
+    "approveError": "Nem sikerült jóváhagyni a foglalást",
+    "rejectSuccess": "A foglalás elutasítva",
+    "rejectError": "Nem sikerült elutasítani a foglalást",
+    "rejectTitle": "Elutasítja ezt a kérést?",
+    "rejectDescription": "A kérelmező asszisztens email értesítést kap."
   }
 }

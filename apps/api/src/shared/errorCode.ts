@@ -308,6 +308,8 @@ export const MessageCode = {
   RESOURCE_BOOKING_NOT_FOUND: "RESOURCE_BOOKING_NOT_FOUND",
   RESOURCE_BOOKING_CONFLICT: "RESOURCE_BOOKING_CONFLICT",
   RESOURCE_BOOKING_ALREADY_PAST: "RESOURCE_BOOKING_ALREADY_PAST",
+  RESOURCE_BOOKING_NOT_PENDING: "RESOURCE_BOOKING_NOT_PENDING",
+  RESOURCE_BOOKING_GUEST_INCOMPLETE: "RESOURCE_BOOKING_GUEST_INCOMPLETE",
 } as const;
 
 export type MessageCode = (typeof MessageCode)[keyof typeof MessageCode];
@@ -566,6 +568,8 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   RESOURCE_BOOKING_NOT_FOUND: 404,
   RESOURCE_BOOKING_CONFLICT: 409,
   RESOURCE_BOOKING_ALREADY_PAST: 400,
+  RESOURCE_BOOKING_NOT_PENDING: 409,
+  RESOURCE_BOOKING_GUEST_INCOMPLETE: 400,
 };
 
 /** English developer hint per MessageCode — for logs/Swagger only, never shown to users. */
@@ -822,4 +826,6 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   RESOURCE_BOOKING_NOT_FOUND: "Booking not found",
   RESOURCE_BOOKING_CONFLICT: "Resource is already booked for an overlapping time range",
   RESOURCE_BOOKING_ALREADY_PAST: "Booking start time has already passed",
+  RESOURCE_BOOKING_NOT_PENDING: "Booking is not pending approval",
+  RESOURCE_BOOKING_GUEST_INCOMPLETE: "Guest bookings require both a guest name and email",
 };

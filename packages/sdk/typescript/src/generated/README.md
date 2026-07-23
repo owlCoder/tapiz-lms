@@ -404,14 +404,19 @@ Class | Method | HTTP request | Description
 *PostsApi* | [**postVotePoll**](docs/PostsApi.md#postvotepoll) | **POST** /posts/{id}/poll/vote | 
 *ReportsApi* | [**reportMonthly**](docs/ReportsApi.md#reportmonthly) | **GET** /reports/monthly | 
 *ReportsApi* | [**reportWeekly**](docs/ReportsApi.md#reportweekly) | **GET** /reports/weekly | 
+*ResourceBookingApi* | [**resourceBookingApprove**](docs/ResourceBookingApi.md#resourcebookingapprove) | **POST** /resource-booking/bookings/{bookingId}/approve | 
 *ResourceBookingApi* | [**resourceBookingCancel**](docs/ResourceBookingApi.md#resourcebookingcancel) | **DELETE** /resource-booking/bookings/{bookingId} | 
 *ResourceBookingApi* | [**resourceBookingCreate**](docs/ResourceBookingApi.md#resourcebookingcreate) | **POST** /resource-booking/bookings | 
 *ResourceBookingApi* | [**resourceBookingCreateResource**](docs/ResourceBookingApi.md#resourcebookingcreateresource) | **POST** /resource-booking/resources | 
 *ResourceBookingApi* | [**resourceBookingDeleteResource**](docs/ResourceBookingApi.md#resourcebookingdeleteresource) | **DELETE** /resource-booking/resources/{resourceId} | 
 *ResourceBookingApi* | [**resourceBookingListBookable**](docs/ResourceBookingApi.md#resourcebookinglistbookable) | **GET** /resource-booking/bookable-resources | 
 *ResourceBookingApi* | [**resourceBookingListForResource**](docs/ResourceBookingApi.md#resourcebookinglistforresource) | **GET** /resource-booking/resources/{resourceId}/bookings | 
+*ResourceBookingApi* | [**resourceBookingListForResourceOnDate**](docs/ResourceBookingApi.md#resourcebookinglistforresourceondate) | **GET** /resource-booking/resources/{resourceId}/bookings/day | 
+*ResourceBookingApi* | [**resourceBookingListPending**](docs/ResourceBookingApi.md#resourcebookinglistpending) | **GET** /resource-booking/pending-bookings | 
 *ResourceBookingApi* | [**resourceBookingListResources**](docs/ResourceBookingApi.md#resourcebookinglistresources) | **GET** /resource-booking/resources | 
 *ResourceBookingApi* | [**resourceBookingMyBookings**](docs/ResourceBookingApi.md#resourcebookingmybookings) | **GET** /resource-booking/my-bookings | 
+*ResourceBookingApi* | [**resourceBookingReject**](docs/ResourceBookingApi.md#resourcebookingreject) | **POST** /resource-booking/bookings/{bookingId}/reject | 
+*ResourceBookingApi* | [**resourceBookingRequest**](docs/ResourceBookingApi.md#resourcebookingrequest) | **POST** /resource-booking/booking-requests | 
 *ResourceBookingApi* | [**resourceBookingUpdateResource**](docs/ResourceBookingApi.md#resourcebookingupdateresource) | **PATCH** /resource-booking/resources/{resourceId} | 
 *ScoresheetApi* | [**bulkGradeImportCommit**](docs/ScoresheetApi.md#bulkgradeimportcommit) | **POST** /score-sheets/bulk-grade-import/commit | 
 *ScoresheetApi* | [**bulkGradeImportPreview**](docs/ScoresheetApi.md#bulkgradeimportpreview) | **POST** /score-sheets/bulk-grade-import/preview | 
@@ -876,10 +881,12 @@ Class | Method | HTTP request | Description
  - [ReportWeekly200ResponseReportsInnerLowestSessionsInner](docs/ReportWeekly200ResponseReportsInnerLowestSessionsInner.md)
  - [ReportWeekly200ResponseReportsInnerSessionAttendanceInner](docs/ReportWeekly200ResponseReportsInnerSessionAttendanceInner.md)
  - [ReportWeekly200ResponseReportsInnerStudentsAtRiskInner](docs/ReportWeekly200ResponseReportsInnerStudentsAtRiskInner.md)
+ - [ResourceBookingApproveRequest](docs/ResourceBookingApproveRequest.md)
  - [ResourceBookingCreateRequest](docs/ResourceBookingCreateRequest.md)
  - [ResourceBookingCreateResourceRequest](docs/ResourceBookingCreateResourceRequest.md)
  - [ResourceBookingListForResource200ResponseInner](docs/ResourceBookingListForResource200ResponseInner.md)
  - [ResourceBookingListResources200ResponseInner](docs/ResourceBookingListResources200ResponseInner.md)
+ - [ResourceBookingRequestRequest](docs/ResourceBookingRequestRequest.md)
  - [ResourceBookingUpdateResourceRequest](docs/ResourceBookingUpdateResourceRequest.md)
  - [ScoreSheetAddColumnRequest](docs/ScoreSheetAddColumnRequest.md)
  - [ScoreSheetAddRow201Response](docs/ScoreSheetAddRow201Response.md)

@@ -381,3 +381,5 @@ CREATE INDEX IF NOT EXISTS idx_resources_faculty_active  ON resources (faculty_i
 CREATE INDEX IF NOT EXISTS idx_rb_resource               ON resource_bookings (resource_id);
 CREATE INDEX IF NOT EXISTS idx_rb_resource_status_time    ON resource_bookings (resource_id, status, start_time);
 CREATE INDEX IF NOT EXISTS idx_rb_booked_by               ON resource_bookings (booked_by_user_id, booked_by_role);
+-- FM approval-tab query: pending requests across the faculty's resources.
+CREATE INDEX IF NOT EXISTS idx_rb_status                  ON resource_bookings (status);

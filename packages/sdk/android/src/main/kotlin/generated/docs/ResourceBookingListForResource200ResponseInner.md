@@ -12,8 +12,15 @@
 | **endTime** | **kotlin.String** |  |  |
 | **status** | [**inline**](#Status) |  |  |
 | **purpose** | **kotlin.String** |  |  |
+| **guestName** | **kotlin.String** |  |  |
+| **guestEmail** | **kotlin.String** |  |  |
+| **departmentId** | **kotlin.Int** |  |  |
+| **chairId** | **kotlin.Int** |  |  |
+| **studyProgramId** | **kotlin.Int** |  |  |
+| **contactEmail** | **kotlin.String** |  |  |
 | **createdAt** | **kotlin.String** |  |  |
 | **cancelledAt** | **kotlin.String** |  |  |
+| **decidedAt** | **kotlin.String** |  |  |
 
 
 <a id="BookedByRole"></a>
@@ -27,7 +34,7 @@
 ## Enum: status
 | Name | Value |
 | ---- | ----- |
-| status | confirmed, cancelled |
+| status | pending, confirmed, rejected, cancelled |
 
 
 

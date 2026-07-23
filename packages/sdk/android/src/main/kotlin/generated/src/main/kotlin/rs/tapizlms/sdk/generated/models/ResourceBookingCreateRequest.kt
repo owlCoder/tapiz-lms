@@ -35,6 +35,11 @@ import kotlinx.serialization.Contextual
  * @param startTime 
  * @param endTime 
  * @param purpose 
+ * @param departmentId 
+ * @param chairId 
+ * @param studyProgramId 
+ * @param guestName 
+ * @param guestEmail 
  */
 @Serializable
 
@@ -50,7 +55,22 @@ data class ResourceBookingCreateRequest (
     val endTime: java.time.OffsetDateTime,
 
     @SerialName(value = "purpose")
-    val purpose: kotlin.String = ""
+    val purpose: kotlin.String = "",
+
+    @SerialName(value = "departmentId")
+    val departmentId: kotlin.Int? = null,
+
+    @SerialName(value = "chairId")
+    val chairId: kotlin.Int? = null,
+
+    @SerialName(value = "studyProgramId")
+    val studyProgramId: kotlin.Int? = null,
+
+    @SerialName(value = "guestName")
+    val guestName: kotlin.String? = null,
+
+    @SerialName(value = "guestEmail")
+    val guestEmail: kotlin.String? = null
 
 ) {
 

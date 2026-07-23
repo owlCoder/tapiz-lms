@@ -150,6 +150,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     mailboxClient,
     ...buildPlanningServices(r),
     ...buildApiKeyServices(r),
-    ...buildResourceBookingServices(r),
+    ...buildResourceBookingServices(r, logger),
   };
 }

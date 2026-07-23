@@ -73,7 +73,10 @@
     "gradesAnalytics": "Érdemjegyek és analitika",
     "apiKeys": "API kulcsok",
     "resourceBooking": "Erőforrás-foglalás",
-    "resources": "Erőforrások"
+    "resources": "Erőforrások",
+    "academicStructure": "Akadémiai struktúra",
+    "resourcesAndFacilities": "Erőforrások és helyiségek",
+    "financeAndLicense": "Pénzügy és licenc"
   },
   "roles": {
     "student": "Hallgató",
@@ -390,7 +393,9 @@
     "RESOURCE_NOT_ACTIVE": "Ez az erőforrás nem aktív.",
     "RESOURCE_BOOKING_NOT_FOUND": "A foglalás nem található.",
     "RESOURCE_BOOKING_CONFLICT": "Ez az erőforrás már foglalt az átfedő időszakra.",
-    "RESOURCE_BOOKING_ALREADY_PAST": "A kezdési időpont már elmúlt."
+    "RESOURCE_BOOKING_ALREADY_PAST": "A kezdési időpont már elmúlt.",
+    "RESOURCE_BOOKING_NOT_PENDING": "Ez a foglalás már nem vár jóváhagyásra.",
+    "RESOURCE_BOOKING_GUEST_INCOMPLETE": "A vendégfoglaláshoz név és email cím is szükséges."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Sikeres regisztráció.",

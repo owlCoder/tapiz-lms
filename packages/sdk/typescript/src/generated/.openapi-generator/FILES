@@ -446,10 +446,12 @@ docs/ReportWeekly200ResponseReportsInnerSessionAttendanceInner.md
 docs/ReportWeekly200ResponseReportsInnerStudentsAtRiskInner.md
 docs/ReportsApi.md
 docs/ResourceBookingApi.md
+docs/ResourceBookingApproveRequest.md
 docs/ResourceBookingCreateRequest.md
 docs/ResourceBookingCreateResourceRequest.md
 docs/ResourceBookingListForResource200ResponseInner.md
 docs/ResourceBookingListResources200ResponseInner.md
+docs/ResourceBookingRequestRequest.md
 docs/ResourceBookingUpdateResourceRequest.md
 docs/ScoreSheetAddColumnRequest.md
 docs/ScoreSheetAddRow201Response.md
@@ -914,10 +916,12 @@ model/report-weekly200-response-reports-inner-session-attendance-inner.ts
 model/report-weekly200-response-reports-inner-students-at-risk-inner.ts
 model/report-weekly200-response-reports-inner.ts
 model/report-weekly200-response.ts
+model/resource-booking-approve-request.ts
 model/resource-booking-create-request.ts
 model/resource-booking-create-resource-request.ts
 model/resource-booking-list-for-resource200-response-inner.ts
 model/resource-booking-list-resources200-response-inner.ts
+model/resource-booking-request-request.ts
 model/resource-booking-update-resource-request.ts
 model/score-sheet-add-column-request.ts
 model/score-sheet-add-row-request.ts

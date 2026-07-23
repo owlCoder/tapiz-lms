@@ -9,7 +9,8 @@
     "title": "Resources",
     "subtitle": "Manage the faculty's inventory of classrooms, equipment, and labs.",
     "info": "Resources you create here can be booked by assistants and faculty managers.",
-    "newResource": "New resource"
+    "newResource": "New resource",
+    "tabInventory": "Inventory"
   },
   "type": {
     "room": "Room",
@@ -79,5 +80,45 @@
   "nav": {
     "resourceBooking": "Resource Booking",
     "resources": "Resources"
+  },
+  "timeline": {
+    "selectResource": "Select a resource to see its schedule",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "today": "Today",
+    "empty": "No bookings for this day",
+    "free": "Free",
+    "requestSlot": "Request this slot",
+    "statusPending": "Pending",
+    "statusConfirmed": "Confirmed",
+    "guestBadge": "Guest",
+    "unknownRequester": "Unknown",
+    "assistantInfo": "This is a read-only schedule. Click an empty slot to request a booking."
+  },
+  "request": {
+    "title": "Request booking",
+    "save": "Send request",
+    "createSuccess": "Request sent for approval",
+    "createError": "Failed to send the request",
+    "orgContextHint": "Your department and chair (if set on your profile) will be attached automatically. The faculty manager can adjust this when approving."
+  },
+  "guest": {
+    "toggleLabel": "Guest booking",
+    "toggleDescription": "Book on behalf of someone without an assistant account.",
+    "nameLabel": "Guest name",
+    "emailLabel": "Guest email",
+    "incomplete": "Enter both a guest name and email"
+  },
+  "approval": {
+    "title": "Pending requests",
+    "empty": "No pending requests",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approveSuccess": "Booking approved",
+    "approveError": "Failed to approve the booking",
+    "rejectSuccess": "Booking rejected",
+    "rejectError": "Failed to reject the booking",
+    "rejectTitle": "Reject this request?",
+    "rejectDescription": "The requesting assistant will be notified by email."
   }
 }

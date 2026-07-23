@@ -1,22 +1,26 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { Button, InfoBanner, Plus } from "@tapizlabs/ui";
+import { Button, InfoBanner, Plus, SegmentedTabs } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useToast } from "../../shared/hooks/useToast";
 import {
   ResourceForm,
   ResourcesTable,
   DeleteResourceDialog,
+  PendingApprovalsPanel,
   useResources,
   useDeleteResource,
 } from "../../features/resourceBooking";
 import type { ResourceDto } from "@tapizlabs/sdk/resource-booking";
 
+type Tab = "inventory" | "approvals";
+
 export default function FMResourcesPage() {
   const { t } = useTranslation("resourceBooking");
   const { showToast } = useToast();
 
+  const [tab, setTab] = useState<Tab>("inventory");
   const [showCreate, setShowCreate] = useState(false);
   const [editTarget, setEditTarget] = useState<ResourceDto | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<ResourceDto | null>(null);
@@ -43,21 +47,34 @@ export default function FMResourcesPage() {
       <PageHeader
         title={t("inventoryPage.title")}
         subtitle={t("inventoryPage.subtitle")}
-        icon={<Icon.Monitor size={20} />}
-        action={(
+        icon={<Icon.Server size={20} />}
+        action={tab === "inventory" ? (
           <Button variant="primary" icon={<Plus size={14} />} onClick={() => setShowCreate(true)}>
             {t("inventoryPage.newResource")}
           </Button>
-        )}
+        ) : undefined}
         aside={<InfoBanner text={t("inventoryPage.info")} />}
       />
 
-      <ResourcesTable
-        resources={resources}
-        isLoading={isLoading}
-        onEdit={setEditTarget}
-        onDelete={setDeleteTarget}
+      <SegmentedTabs
+        items={[
+          { id: "inventory", label: t("inventoryPage.tabInventory") },
+          { id: "approvals", label: t("approval.title") },
+        ]}
+        activeId={tab}
+        onChange={(id) => setTab(id as Tab)}
       />
+
+      {tab === "inventory" && (
+        <ResourcesTable
+          resources={resources}
+          isLoading={isLoading}
+          onEdit={setEditTarget}
+          onDelete={setDeleteTarget}
+        />
+      )}
+
+      {tab === "approvals" && <PendingApprovalsPanel />}
 
       <ResourceForm
         resource={null}

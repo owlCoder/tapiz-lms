@@ -19,5 +19,10 @@ export interface ResourceBookingCreateRequest {
     'startTime': string;
     'endTime': string;
     'purpose': string;
+    'departmentId'?: number | null;
+    'chairId'?: number | null;
+    'studyProgramId'?: number | null;
+    'guestName'?: string;
+    'guestEmail'?: string;
 }
 

@@ -73,7 +73,10 @@
     "gradesAnalytics": "Grades & Analytics",
     "apiKeys": "API Keys",
     "resourceBooking": "Resource Booking",
-    "resources": "Resources"
+    "resources": "Resources",
+    "academicStructure": "Academic Structure",
+    "resourcesAndFacilities": "Resources & Facilities",
+    "financeAndLicense": "Finance & License"
   },
   "roles": {
     "student": "Student",
@@ -390,7 +393,9 @@
     "RESOURCE_NOT_ACTIVE": "This resource is not active.",
     "RESOURCE_BOOKING_NOT_FOUND": "Booking not found.",
     "RESOURCE_BOOKING_CONFLICT": "This resource is already booked for an overlapping time.",
-    "RESOURCE_BOOKING_ALREADY_PAST": "The start time has already passed."
+    "RESOURCE_BOOKING_ALREADY_PAST": "The start time has already passed.",
+    "RESOURCE_BOOKING_NOT_PENDING": "This booking is no longer pending approval.",
+    "RESOURCE_BOOKING_GUEST_INCOMPLETE": "Guest bookings require both a guest name and email."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Registration successful.",

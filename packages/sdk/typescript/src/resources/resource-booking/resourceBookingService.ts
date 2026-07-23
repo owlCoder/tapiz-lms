@@ -1,7 +1,7 @@
 import { resourceBookingApi } from "../../client/generatedApi";
 
 export type ResourceType = "room" | "equipment" | "lab";
-export type BookingStatus = "confirmed" | "cancelled";
+export type BookingStatus = "pending" | "confirmed" | "rejected" | "cancelled";
 export type BookedByRole = "assistant" | "faculty_manager";
 
 export interface ResourceDto {
@@ -18,14 +18,27 @@ export interface ResourceDto {
 export interface ResourceBookingDto {
   id:             number;
   resourceId:     number;
-  bookedByUserId: number;
+  bookedByUserId: number | null;
   bookedByRole:   BookedByRole;
   startTime:      string;
   endTime:        string;
   status:         BookingStatus;
   purpose:        string;
+  guestName:      string | null;
+  guestEmail:     string | null;
+  departmentId:   number | null;
+  chairId:        number | null;
+  studyProgramId: number | null;
+  contactEmail:   string;
   createdAt:      string;
   cancelledAt:    string | null;
+  decidedAt:      string | null;
+}
+
+export interface BookingOrgContext {
+  departmentId?:   number | null;
+  chairId?:        number | null;
+  studyProgramId?: number | null;
 }
 
 /**
@@ -71,18 +84,47 @@ export const resourceBookingService = {
 
   getResourceBookings: (resourceId: number) => resourceBookingApi.resourceBookingListForResource(resourceId),
 
-  createBooking: (data: {
-    resourceId: number;
-    startTime:  string;
-    endTime:    string;
-    purpose?:   string;
+  /** Day-scoped occupancy for the timeline view. `date` is `YYYY-MM-DD`. */
+  getResourceBookingsForDate: (resourceId: number, date: string) =>
+    resourceBookingApi.resourceBookingListForResourceOnDate(resourceId, date),
+
+  /** FM-only: direct booking, confirmed immediately. Guest fields (set together) make it a guest booking. */
+  createBooking: (data: BookingOrgContext & {
+    resourceId:  number;
+    startTime:   string;
+    endTime:     string;
+    purpose?:    string;
+    guestName?:  string;
+    guestEmail?: string;
   }) =>
     resourceBookingApi.resourceBookingCreate({
       ...data,
       purpose: data.purpose ?? "",
     }),
 
+  /** Assistant-only: submits a pending request. */
+  requestBooking: (data: BookingOrgContext & {
+    resourceId: number;
+    startTime:  string;
+    endTime:    string;
+    purpose?:   string;
+  }) =>
+    resourceBookingApi.resourceBookingRequest({
+      ...data,
+      purpose: data.purpose ?? "",
+    }),
+
+  /** FM-only: pending -> confirmed, optionally overriding org-context. */
+  approveBooking: (bookingId: number, orgContext: BookingOrgContext = {}) =>
+    resourceBookingApi.resourceBookingApprove(bookingId, orgContext),
+
+  /** FM-only: pending -> rejected. */
+  rejectBooking: (bookingId: number) => resourceBookingApi.resourceBookingReject(bookingId),
+
   cancelBooking: (bookingId: number) => resourceBookingApi.resourceBookingCancel(bookingId),
 
   getMyBookings: () => resourceBookingApi.resourceBookingMyBookings(),
+
+  /** FM approval tab: pending assistant requests across the faculty's resources. */
+  listPendingBookings: () => resourceBookingApi.resourceBookingListPending(),
 };

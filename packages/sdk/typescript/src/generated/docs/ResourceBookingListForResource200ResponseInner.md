@@ -13,8 +13,15 @@ Name | Type | Description | Notes
 **endTime** | **string** |  | [default to undefined]
 **status** | **string** |  | [default to undefined]
 **purpose** | **string** |  | [default to undefined]
+**guestName** | **string** |  | [default to undefined]
+**guestEmail** | **string** |  | [default to undefined]
+**departmentId** | **number** |  | [default to undefined]
+**chairId** | **number** |  | [default to undefined]
+**studyProgramId** | **number** |  | [default to undefined]
+**contactEmail** | **string** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **cancelledAt** | **string** |  | [default to undefined]
+**decidedAt** | **string** |  | [default to undefined]
 
 ## Example
 
@@ -30,8 +37,15 @@ const instance: ResourceBookingListForResource200ResponseInner = {
     endTime,
     status,
     purpose,
+    guestName,
+    guestEmail,
+    departmentId,
+    chairId,
+    studyProgramId,
+    contactEmail,
     createdAt,
     cancelledAt,
+    decidedAt,
 };
 ```
 

@@ -1127,3 +1127,17 @@ CREATE TABLE IF NOT EXISTS resource_bookings (
   created_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
   cancelled_at       TIMESTAMPTZ  NULL
 );
+
+-- 2026-07-23: approval workflow (pending/rejected), guest bookings, org-context snapshot,
+-- contactEmail for cancellation/rejection notices. `booked_by_user_id` becomes nullable for
+-- guest bookings (FM types a free-text guest name/email instead of picking an assistant).
+ALTER TABLE resource_bookings ALTER COLUMN booked_by_user_id DROP NOT NULL;
+ALTER TABLE resource_bookings ADD COLUMN IF NOT EXISTS guest_name       VARCHAR(200);
+ALTER TABLE resource_bookings ADD COLUMN IF NOT EXISTS guest_email      VARCHAR(150);
+ALTER TABLE resource_bookings ADD COLUMN IF NOT EXISTS department_id    INTEGER;
+ALTER TABLE resource_bookings ADD COLUMN IF NOT EXISTS chair_id         INTEGER;
+ALTER TABLE resource_bookings ADD COLUMN IF NOT EXISTS study_program_id INTEGER;
+ALTER TABLE resource_bookings ADD COLUMN IF NOT EXISTS contact_email    VARCHAR(150) NOT NULL DEFAULT '';
+ALTER TABLE resource_bookings ADD COLUMN IF NOT EXISTS decided_at       TIMESTAMPTZ;
+-- status now also takes 'pending' | 'rejected' alongside 'confirmed' | 'cancelled' — no CHECK
+-- constraint exists on this VARCHAR column, so no migration is needed for the new enum values.

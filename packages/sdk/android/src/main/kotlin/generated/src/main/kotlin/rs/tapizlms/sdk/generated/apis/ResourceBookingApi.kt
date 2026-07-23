@@ -9,13 +9,35 @@ import kotlinx.serialization.Serializable
 
 import rs.tapizlms.sdk.generated.models.AuthRegister400Response
 import rs.tapizlms.sdk.generated.models.NotificationMarkAllRead200Response
+import rs.tapizlms.sdk.generated.models.ResourceBookingApproveRequest
 import rs.tapizlms.sdk.generated.models.ResourceBookingCreateRequest
 import rs.tapizlms.sdk.generated.models.ResourceBookingCreateResourceRequest
 import rs.tapizlms.sdk.generated.models.ResourceBookingListForResource200ResponseInner
 import rs.tapizlms.sdk.generated.models.ResourceBookingListResources200ResponseInner
+import rs.tapizlms.sdk.generated.models.ResourceBookingRequestRequest
 import rs.tapizlms.sdk.generated.models.ResourceBookingUpdateResourceRequest
 
 interface ResourceBookingApi {
+    /**
+     * POST resource-booking/bookings/{bookingId}/approve
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *  - 404: Error
+     *  - 409: Error
+     *  - 500: Error
+     *
+     * @param bookingId 
+     * @param resourceBookingApproveRequest 
+     * @return [ResourceBookingListForResource200ResponseInner]
+     */
+    @POST("resource-booking/bookings/{bookingId}/approve")
+    suspend fun resourceBookingApprove(@Path("bookingId") bookingId: kotlin.Int, @Body resourceBookingApproveRequest: ResourceBookingApproveRequest): Response<ResourceBookingListForResource200ResponseInner>
+
     /**
      * DELETE resource-booking/bookings/{bookingId}
      * 
@@ -122,6 +144,40 @@ interface ResourceBookingApi {
     suspend fun resourceBookingListForResource(@Path("resourceId") resourceId: kotlin.Int): Response<kotlin.collections.List<ResourceBookingListForResource200ResponseInner>>
 
     /**
+     * GET resource-booking/resources/{resourceId}/bookings/day
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *  - 404: Error
+     *  - 500: Error
+     *
+     * @param resourceId 
+     * @param date 
+     * @return [kotlin.collections.List<ResourceBookingListForResource200ResponseInner>]
+     */
+    @GET("resource-booking/resources/{resourceId}/bookings/day")
+    suspend fun resourceBookingListForResourceOnDate(@Path("resourceId") resourceId: kotlin.Int, @Query("date") date: kotlin.String): Response<kotlin.collections.List<ResourceBookingListForResource200ResponseInner>>
+
+    /**
+     * GET resource-booking/pending-bookings
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 401: Error
+     *  - 403: Error
+     *  - 500: Error
+     *
+     * @return [kotlin.collections.List<ResourceBookingListForResource200ResponseInner>]
+     */
+    @GET("resource-booking/pending-bookings")
+    suspend fun resourceBookingListPending(): Response<kotlin.collections.List<ResourceBookingListForResource200ResponseInner>>
+
+    /**
      * GET resource-booking/resources
      * 
      * 
@@ -150,6 +206,44 @@ interface ResourceBookingApi {
      */
     @GET("resource-booking/my-bookings")
     suspend fun resourceBookingMyBookings(): Response<kotlin.collections.List<ResourceBookingListForResource200ResponseInner>>
+
+    /**
+     * POST resource-booking/bookings/{bookingId}/reject
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *  - 404: Error
+     *  - 409: Error
+     *  - 500: Error
+     *
+     * @param bookingId 
+     * @return [ResourceBookingListForResource200ResponseInner]
+     */
+    @POST("resource-booking/bookings/{bookingId}/reject")
+    suspend fun resourceBookingReject(@Path("bookingId") bookingId: kotlin.Int): Response<ResourceBookingListForResource200ResponseInner>
+
+    /**
+     * POST resource-booking/booking-requests
+     * 
+     * 
+     * Responses:
+     *  - 201: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *  - 404: Error
+     *  - 409: Error
+     *  - 500: Error
+     *
+     * @param resourceBookingRequestRequest 
+     * @return [ResourceBookingListForResource200ResponseInner]
+     */
+    @POST("resource-booking/booking-requests")
+    suspend fun resourceBookingRequest(@Body resourceBookingRequestRequest: ResourceBookingRequestRequest): Response<ResourceBookingListForResource200ResponseInner>
 
     /**
      * PATCH resource-booking/resources/{resourceId}

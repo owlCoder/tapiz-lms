@@ -1,0 +1,192 @@
+import { useTranslation } from "react-i18next";
+import type { ResourceBookingDto } from "@tapizlabs/sdk/resource-booking";
+import { Button, EmptyState, Skeleton, StatusBadge, Surface } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
+import { dateLocale } from "../../../utils/date";
+
+/** Timeline spans the full calendar day so no booking (however early/late) is ever hidden. */
+const DAY_START_HOUR = 0;
+const DAY_END_HOUR = 24;
+
+interface EmptySlot {
+  startTime: Date;
+  endTime: Date;
+}
+
+interface ResourceDayTimelineProps {
+  date: Date;
+  bookings: ResourceBookingDto[];
+  isLoading: boolean;
+  onPrevDay: () => void;
+  onNextDay: () => void;
+  onToday: () => void;
+  onSelectEmptySlot: (slot: EmptySlot) => void;
+  /** FM can also cancel a confirmed booking directly from the timeline. */
+  onCancelBooking?: (booking: ResourceBookingDto) => void;
+  canRequestOrBook: boolean;
+  resolveOrgContext?: OrgContextResolver;
+}
+
+function formatTime(d: Date, locale: string): string {
+  return d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+}
+
+/** Resolves department/chair/study-program ids to display names; falls back to `#id` when unresolved. */
+export interface OrgContextResolver {
+  departmentName: (id: number) => string | null;
+  chairName: (id: number) => string | null;
+  studyProgramName: (id: number) => string | null;
+}
+
+function orgContextLabel(booking: ResourceBookingDto, resolve?: OrgContextResolver): string | null {
+  const parts: string[] = [];
+  if (booking.departmentId) parts.push(resolve?.departmentName(booking.departmentId) ?? `#${booking.departmentId}`);
+  if (booking.chairId) parts.push(resolve?.chairName(booking.chairId) ?? `#${booking.chairId}`);
+  if (booking.studyProgramId) parts.push(resolve?.studyProgramName(booking.studyProgramId) ?? `#${booking.studyProgramId}`);
+  return parts.length > 0 ? parts.join(" · ") : null;
+}
+
+export function ResourceDayTimeline({
+  date,
+  bookings,
+  isLoading,
+  onPrevDay,
+  onNextDay,
+  onToday,
+  onSelectEmptySlot,
+  onCancelBooking,
+  canRequestOrBook,
+  resolveOrgContext,
+}: ResourceDayTimelineProps) {
+  const { t } = useTranslation("resourceBooking");
+  const locale = dateLocale();
+
+  const dayStart = new Date(date);
+  dayStart.setHours(DAY_START_HOUR, 0, 0, 0);
+  const dayEnd = new Date(date);
+  dayEnd.setHours(DAY_END_HOUR, 0, 0, 0);
+
+  const sorted = [...bookings].sort((a, b) => new Date(a.startTime).getTime() - new Date(b.startTime).getTime());
+
+  // Build the list of segments (booking or empty gap) spanning [dayStart, dayEnd).
+  type Segment = { kind: "booking"; booking: ResourceBookingDto } | { kind: "empty"; start: Date; end: Date };
+  const segments: Segment[] = [];
+  let cursor = dayStart;
+  for (const booking of sorted) {
+    const start = new Date(booking.startTime);
+    const end = new Date(booking.endTime);
+    if (start > dayEnd || end < dayStart) continue;
+    const clampedStart = start < dayStart ? dayStart : start;
+    const clampedEnd = end > dayEnd ? dayEnd : end;
+    if (clampedStart > cursor) segments.push({ kind: "empty", start: cursor, end: clampedStart });
+    segments.push({ kind: "booking", booking });
+    if (clampedEnd > cursor) cursor = clampedEnd;
+  }
+  if (cursor < dayEnd) segments.push({ kind: "empty", start: cursor, end: dayEnd });
+
+  const isToday = new Date().toDateString() === date.toDateString();
+  const dateLabel = date.toLocaleDateString(locale, { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
+
+  return (
+    <Surface padding="md" className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <Button type="button" variant="ghost" size="xs" icon={<Icon.ChevronLeft size={14} />} onClick={onPrevDay} aria-label={t("timeline.prevDay")} />
+          <div className="min-w-40 text-center text-sm font-semibold text-txt-1">{dateLabel}</div>
+          <Button type="button" variant="ghost" size="xs" icon={<Icon.ChevronRight size={14} />} onClick={onNextDay} aria-label={t("timeline.nextDay")} />
+        </div>
+        {!isToday && (
+          <Button type="button" variant="outline-secondary" size="xs" onClick={onToday}>
+            {t("timeline.today")}
+          </Button>
+        )}
+      </div>
+
+      {isLoading && (
+        <div className="space-y-2">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-14" />
+          ))}
+        </div>
+      )}
+
+      {!isLoading && segments.length === 0 && (
+        <EmptyState icon={<Icon.CalendarMonth size={22} />} message={t("timeline.empty")} />
+      )}
+
+      {!isLoading && segments.length > 0 && (
+        <ul className="space-y-2">
+          {segments.map((seg, idx) => {
+            if (seg.kind === "empty") {
+              const durationMin = (seg.end.getTime() - seg.start.getTime()) / 60000;
+              if (durationMin < 15) return null;
+              return (
+                <li key={`empty-${idx}`}>
+                  {canRequestOrBook ? (
+                    <button
+                      type="button"
+                      onClick={() => onSelectEmptySlot({ startTime: seg.start, endTime: seg.end })}
+                      className="flex w-full items-center justify-between gap-3 rounded-xl border border-dashed border-border/60 bg-transparent px-4 py-3 text-left transition-colors hover:border-primary-300/50 hover:bg-primary-300/5"
+                    >
+                      <span className="text-sm text-txt-4">
+                        {formatTime(seg.start, locale)} – {formatTime(seg.end, locale)}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-300">
+                        <Icon.Plus size={12} />
+                        {t("timeline.requestSlot")}
+                      </span>
+                    </button>
+                  ) : (
+                    <div className="rounded-xl border border-dashed border-border/40 px-4 py-3 text-sm text-txt-4">
+                      {formatTime(seg.start, locale)} – {formatTime(seg.end, locale)} · {t("timeline.free")}
+                    </div>
+                  )}
+                </li>
+              );
+            }
+
+            const { booking } = seg;
+            const isPending = booking.status === "pending";
+            const who = booking.guestName ?? (booking.bookedByUserId != null ? `#${booking.bookedByUserId}` : t("timeline.unknownRequester"));
+            const context = orgContextLabel(booking, resolveOrgContext);
+
+            return (
+              <li key={booking.id}>
+                <div
+                  className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 ${
+                    isPending
+                      ? "border-dashed border-warning/40 bg-warning/5"
+                      : "border-border/60 bg-ink-300/35"
+                  }`}
+                >
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-semibold text-txt-1">
+                        {formatTime(new Date(booking.startTime), locale)} – {formatTime(new Date(booking.endTime), locale)}
+                      </span>
+                      <StatusBadge
+                        label={isPending ? t("timeline.statusPending") : t("timeline.statusConfirmed")}
+                        variant={isPending ? "pending" : "success"}
+                      />
+                      {booking.guestName && <StatusBadge label={t("timeline.guestBadge")} variant="info" />}
+                    </div>
+                    <p className="truncate text-xs text-txt-3">
+                      {who}
+                      {context ? ` · ${context}` : ""}
+                      {booking.purpose ? ` · ${booking.purpose}` : ""}
+                    </p>
+                  </div>
+                  {onCancelBooking && booking.status === "confirmed" && (
+                    <Button type="button" variant="ghost" size="xs" icon={<Icon.Trash size={13} />} onClick={() => onCancelBooking(booking)}>
+                      {t("booking.cancelBooking")}
+                    </Button>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Surface>
+  );
+}
