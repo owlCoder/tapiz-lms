@@ -555,6 +555,24 @@
       "earlyRenewalBanner": "Renouvelez maintenant et économisez {{percent}} % - votre licence expire le {{date}}, ce qui est éligible à notre remise de renouvellement anticipé.",
       "idActivationText": "L'ID d'activation est un identifiant unique utilisé lors de l'application de la licence à votre compte ou établissement. Communiquez-le au support si nécessaire."
     },
+    "costDashboard": {
+      "title": "Tableau de bord des coûts",
+      "subtitle": "Prix du plan, utilisation du stockage et sièges de licence pour votre faculté en un seul endroit.",
+      "info": "Les coûts sont agrégés à partir du plan actif, de l'utilisation du stockage et des limites de sièges de licence.",
+      "overviewTitle": "Tableau de bord des coûts",
+      "loading": "Chargement du résumé des coûts...",
+      "planPrice": "Prix du plan",
+      "perMonth": "mois",
+      "storageUsed": "Stockage utilisé",
+      "seatsUsed": "Sièges utilisés",
+      "storageMeter": "Stockage",
+      "seatsMeter": "Sièges de licence",
+      "unlimited": "Illimité",
+      "caveat": "Les sièges de licence reflètent les matières créées par rapport à la limite de sièges de la licence active. Aucun coût de dépassement n'est calculé - l'utilisation est affichée uniquement à côté de son quota.",
+      "errors": {
+        "generic": "Échec du chargement du résumé des coûts."
+      }
+    },
     "departments": {
       "info": "Gérez les départements et les chaires - créez, consultez et supprimez les unités organisationnelles de la faculté.",
       "columns": {
@@ -596,6 +614,17 @@
         "toastSaved": "Quota du département enregistré",
         "toastError": "Échec de l'enregistrement du quota du département",
         "errorExceedsFaculty": "La somme des quotas des départements dépasserait le quota propre de la faculté (plan/licence)."
+      },
+      "subjectAssignment": {
+        "action": "Matières",
+        "title": "Attribution des matières",
+        "subtitle": "{{name}} - attribuer des matières à ce département",
+        "assign": "Attribuer une matière",
+        "unassign": "Retirer",
+        "empty": "Aucune matière attribuée",
+        "searchPlaceholder": "Rechercher des matières...",
+        "toastSaved": "Département de la matière mis à jour",
+        "toastError": "Échec de la mise à jour du département de la matière"
       }
     },
     "studyPrograms": {
@@ -646,7 +675,14 @@
       "colAssistant": "Assistant",
       "colSubjects": "Matières",
       "colSessions": "Séances",
-      "colStudents": "Étudiants"
+      "colStudents": "Étudiants",
+      "departmentComparisonTitle": "Départements (30 derniers jours)",
+      "colDepartment": "Département",
+      "colAssistants": "Assistants",
+      "colAvgAttendance": "Présence moy.",
+      "colAvgGrade": "Taux de réussite moy.",
+      "unassigned": "Non assigné",
+      "noData": "-"
     },
     "healthScore": {
       "activity": "Activité",

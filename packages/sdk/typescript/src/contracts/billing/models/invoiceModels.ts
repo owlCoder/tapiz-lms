@@ -154,3 +154,26 @@ export interface UniversityUsageOverviewDto {
   storageBytesQuota: number | null;
   faculties: FacultyUsageRowDto[];
 }
+
+/** Mirrors `apps/api`'s `Domain/plan/planCatalog.ts` `PlanPrice`. */
+export interface PlanPriceDto {
+  amountMinor: number;
+  currency: "RSD";
+  period: "month";
+}
+
+/**
+ * Faculty-manager "budget/cost" dashboard: current plan + its list price, storage usage vs.
+ * quota, and license seats (subjects created vs. the license's seat limit). Faculty-scoped only
+ * (`boundType` is always `"faculty"` here) — the caller's own faculty is resolved server-side.
+ */
+export interface BillingCostSummaryDto {
+  boundType: InvoiceBoundType;
+  boundId: number;
+  plan: "starter" | "pro" | "institution";
+  planPrice: PlanPriceDto;
+  storageBytesUsed: number;
+  storageBytesQuota: number | null;
+  seatsUsed: number;
+  seatsQuota: number | null;
+}

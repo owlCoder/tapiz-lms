@@ -27,6 +27,7 @@ export type Namespace =
   | 'integration'
   | 'transcript'
   | 'flashcards'
+  | 'resourceBooking'
 
 type NsLoaders = Record<Namespace, () => Promise<unknown>>
 
@@ -56,6 +57,7 @@ const loaders: Record<Lang, NsLoaders> = {
     integration:   () => import('./locales/sr/integration.json'),
     transcript:    () => import('./locales/sr/transcript.json'),
     flashcards:    () => import('./locales/sr/flashcards.json'),
+    resourceBooking: () => import('./locales/sr/resourceBooking.json'),
   },
   'sr-Cyrl': {
     common:        () => import('./locales/sr-Cyrl/common.json'),
@@ -82,6 +84,7 @@ const loaders: Record<Lang, NsLoaders> = {
     integration:   () => import('./locales/sr-Cyrl/integration.json'),
     transcript:    () => import('./locales/sr-Cyrl/transcript.json'),
     flashcards:    () => import('./locales/sr-Cyrl/flashcards.json'),
+    resourceBooking: () => import('./locales/sr-Cyrl/resourceBooking.json'),
   },
   en: {
     common:        () => import('./locales/en/common.json'),
@@ -108,6 +111,7 @@ const loaders: Record<Lang, NsLoaders> = {
     integration:   () => import('./locales/en/integration.json'),
     transcript:    () => import('./locales/en/transcript.json'),
     flashcards:    () => import('./locales/en/flashcards.json'),
+    resourceBooking: () => import('./locales/en/resourceBooking.json'),
   },
   hu: {
   common:        () => import('./locales/hu/common.json'),
@@ -134,6 +138,7 @@ const loaders: Record<Lang, NsLoaders> = {
   integration:   () => import('./locales/hu/integration.json'),
   transcript:    () => import('./locales/hu/transcript.json'),
   flashcards:    () => import('./locales/hu/flashcards.json'),
+  resourceBooking: () => import('./locales/hu/resourceBooking.json'),
 },
 fr: {
   common:        () => import('./locales/fr/common.json'),
@@ -160,6 +165,7 @@ fr: {
   integration:   () => import('./locales/fr/integration.json'),
   transcript:    () => import('./locales/fr/transcript.json'),
   flashcards:    () => import('./locales/fr/flashcards.json'),
+  resourceBooking: () => import('./locales/fr/resourceBooking.json'),
 },
 }
 

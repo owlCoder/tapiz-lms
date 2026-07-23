@@ -374,3 +374,10 @@ CREATE UNIQUE INDEX IF NOT EXISTS department_quota_allocations_department_id_uni
 
 -- ── usage_snapshots ────────────────────────────────────────────
 CREATE INDEX IF NOT EXISTS idx_usage_snapshots_bound_captured ON usage_snapshots (bound_type, bound_id, captured_at);
+
+-- ── resources / resource_bookings ─────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_resources_faculty        ON resources (faculty_id);
+CREATE INDEX IF NOT EXISTS idx_resources_faculty_active  ON resources (faculty_id, is_active);
+CREATE INDEX IF NOT EXISTS idx_rb_resource               ON resource_bookings (resource_id);
+CREATE INDEX IF NOT EXISTS idx_rb_resource_status_time    ON resource_bookings (resource_id, status, start_time);
+CREATE INDEX IF NOT EXISTS idx_rb_booked_by               ON resource_bookings (booked_by_user_id, booked_by_role);

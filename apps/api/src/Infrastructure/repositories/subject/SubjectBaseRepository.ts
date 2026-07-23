@@ -37,6 +37,7 @@ function rowToSubject(row: typeof subjects.$inferSelect, assistant?: AssistantSa
   s.enrollCode          = row.enrollCode;
   s.smer                = row.smer;
   s.createdAt           = row.createdAt;
+  s.departmentId        = row.departmentId;
   if (assistant) s.assistant = rowToAssistant(assistant);
   return s;
 }
@@ -136,6 +137,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         allowSelfEnrollment: data.allowSelfEnrollment ?? false,
         smer: data.smer ?? "PR",
         assistant_id: assistantId,
+        departmentId: data.departmentId ?? null,
       };
       const [row] = await this.db.insert(subjects).values(insert).returning();
       const result = rowToSubject(row);
@@ -156,11 +158,39 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         minAttendancePct: subject.minAttendancePct,
         isActive: subject.isActive,
         allowSelfEnrollment: subject.allowSelfEnrollment,
+        departmentId: subject.departmentId,
         // smer intentionally excluded — immutable after creation
       }).where(eq(subjects.id, subject.id)).returning();
       const result = rowToSubject(row);
       result.assistant = subject.assistant;
       return Ok(result);
+    } catch {
+      return Err("Greška pri ažuriranju predmeta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findByFaculty(facultyId: number): Promise<Result<Pick<Subject, "id" | "name" | "code" | "isActive" | "departmentId" | "assistant_id">[]>> {
+    try {
+      const rows = await this.db
+        .select({
+          id: subjects.id, name: subjects.name, code: subjects.code,
+          isActive: subjects.isActive, departmentId: subjects.departmentId,
+          assistant_id: subjects.assistant_id,
+        })
+        .from(subjects)
+        .innerJoin(assistants, eq(subjects.assistant_id, assistants.id))
+        .where(eq(assistants.facultyId, facultyId))
+        .orderBy(asc(subjects.name));
+      return Ok(rows);
+    } catch {
+      return Err("Greška pri učitavanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async updateDepartment(subjectId: number, departmentId: number | null): Promise<Result<void>> {
+    try {
+      await this.db.update(subjects).set({ departmentId }).where(eq(subjects.id, subjectId));
+      return Ok(undefined);
     } catch {
       return Err("Greška pri ažuriranju predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }

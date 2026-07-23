@@ -73,6 +73,8 @@ import { AuditRepository } from "../repositories/audit/AuditRepository";
 import { buildInfraRepositories, type InfraRepositories } from "./repositories/buildInfraRepositories";
 import { buildPlanningRepositories, type PlanningRepositories } from "./repositories/buildPlanningRepositories";
 import { buildApiKeyRepositories } from "./repositories/buildApiKeyRepositories";
+import { buildResourceBookingRepositories } from "./repositories/buildResourceBookingRepositories";
+import type { IResourceBookingRepository } from "../../Domain/repositories/resourceBooking/IResourceBookingRepository";
 import type { ApiKeyRepository } from "../repositories/apiKey/ApiKeyRepository";
 import type { IntegrationRepository } from "../repositories/integration/IntegrationRepository";
 
@@ -138,6 +140,7 @@ export interface AppRepositories extends PlanningRepositories, InfraRepositories
   documentFolderRepo:     DocumentFolderRepository;
   apiKeyRepo:             ApiKeyRepository;
   integrationRepo:        IntegrationRepository;
+  resourceBookingRepo:    IResourceBookingRepository;
 }
 
 export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): AppRepositories {
@@ -156,5 +159,6 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildPlanningRepositories(repoDb),
     ...buildInfraRepositories(repoDb, logger),
     ...buildApiKeyRepositories(repoDb),
+    ...buildResourceBookingRepositories(repoDb),
   };
 }

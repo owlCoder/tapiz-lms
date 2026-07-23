@@ -74,10 +74,22 @@ export interface RevenueAnalyticsRaw {
   recentPaid: Invoice[];
 }
 
+/** Seats used (subjects created) vs. the binding's license seat limit (`max_subjects`), one faculty at a time. */
+export interface SeatUsageRow {
+  subjectsUsed: number;
+  maxSubjects: number | null;
+}
+
 export interface IInvoiceRepository {
   list(query?: InvoiceListQueryDto): Promise<Result<Invoice[]>>;
   /** Raw grouped aggregates for the `billingAnalytics` route — `fromMonth` is inclusive, `"YYYY-MM-01"`. */
   getRevenueAnalytics(fromMonth: string, recentLimit: number): Promise<Result<RevenueAnalyticsRaw>>;
+  /**
+   * Subjects created for a faculty vs. its active license's seat (`maxSubjects`) limit — same
+   * query `FacultyAnalyticsRepository.getKpiSummary` uses for its health-score "license
+   * utilization" input, reused here for the faculty-manager cost dashboard.
+   */
+  getFacultySeatUsage(facultyId: number): Promise<Result<SeatUsageRow>>;
   findById(id: number): Promise<Result<Invoice | null>>;
   findByIdWithLines(id: number): Promise<Result<InvoiceWithLines | null>>;
   createDraft(data: CreateInvoiceData): Promise<Result<InvoiceWithLines>>;

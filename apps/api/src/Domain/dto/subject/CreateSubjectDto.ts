@@ -7,4 +7,5 @@ export interface CreateSubjectDto {
   minAttendancePct?: number | null;
   allowSelfEnrollment?: boolean;
   smer?: string;
+  departmentId?: number | null;
 }

@@ -29,3 +29,4 @@ export * from "./storageQuotaAlert.schema";
 export * from "./oauth.schema";
 export * from "./departmentQuota.schema";
 export * from "./usageSnapshot.schema";
+export * from "./resourceBooking.schema";

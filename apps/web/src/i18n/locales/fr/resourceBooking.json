@@ -1,0 +1,83 @@
+{
+  "page": {
+    "title": "Réservation de ressources",
+    "subtitle": "Réservez des salles, du matériel et des laboratoires pour l'enseignement.",
+    "info": "Vérifiez la disponibilité des ressources et créez une réservation pour le créneau souhaité.",
+    "newBooking": "Nouvelle réservation"
+  },
+  "inventoryPage": {
+    "title": "Ressources",
+    "subtitle": "Gérez l'inventaire des salles, du matériel et des laboratoires de la faculté.",
+    "info": "Les ressources créées ici peuvent être réservées par les assistants et les gestionnaires de faculté.",
+    "newResource": "Nouvelle ressource"
+  },
+  "type": {
+    "room": "Salle",
+    "equipment": "Matériel",
+    "lab": "Laboratoire"
+  },
+  "table": {
+    "name": "Nom",
+    "type": "Type",
+    "capacity": "Capacité",
+    "status": "Statut",
+    "active": "Actif",
+    "inactive": "Inactif",
+    "actions": "Actions",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "empty": "Aucune ressource définie"
+  },
+  "form": {
+    "createTitle": "Nouvelle ressource",
+    "editTitle": "Modifier la ressource",
+    "subtitle": "Renseignez les informations de la ressource",
+    "nameLabel": "Nom",
+    "typeLabel": "Type",
+    "capacityLabel": "Capacité",
+    "capacityPlaceholder": "Facultatif",
+    "descriptionLabel": "Description",
+    "nameRequired": "Le nom est obligatoire",
+    "save": "Enregistrer",
+    "saving": "Enregistrement...",
+    "cancel": "Annuler",
+    "createError": "Échec de la création de la ressource",
+    "updateError": "Échec de la modification de la ressource"
+  },
+  "delete": {
+    "title": "Supprimer la ressource \"{{name}}\" ?",
+    "description": "Cette action est définitive. Les réservations existantes de cette ressource restent dans l'historique, mais la ressource ne sera plus disponible pour de nouvelles réservations.",
+    "confirm": "Supprimer"
+  },
+  "booking": {
+    "resourceLabel": "Ressource",
+    "resourcePlaceholder": "Sélectionnez une ressource",
+    "startLabel": "Début",
+    "endLabel": "Fin",
+    "purposeLabel": "Objet",
+    "purposePlaceholder": "Facultatif - ex. permanence, cours...",
+    "resourceRequired": "Sélectionnez une ressource",
+    "dateRequired": "Renseignez une heure de début et de fin",
+    "startInFuture": "Le début doit être dans le futur",
+    "endAfterStart": "La fin doit être après le début",
+    "save": "Réserver",
+    "saving": "Réservation...",
+    "cancel": "Annuler",
+    "createSuccess": "Réservation créée",
+    "createError": "Échec de la création de la réservation",
+    "cancelBooking": "Annuler la réservation",
+    "cancelSuccess": "Réservation annulée",
+    "cancelError": "Échec de l'annulation de la réservation",
+    "cancelTitle": "Annuler la réservation ?",
+    "cancelDescription": "Le créneau redeviendra disponible pour d'autres réservations.",
+    "cancelConfirm": "Annuler la réservation",
+    "myBookings": "Mes réservations",
+    "empty": "Aucune réservation active",
+    "emptyAction": "Créez votre première réservation de ressource",
+    "capacity": "Capacité : {{capacity}}"
+  },
+  "nav": {
+    "resourceBooking": "Réservation de ressources",
+    "resources": "Ressources"
+  }
+}

@@ -9,12 +9,14 @@ import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
 import {
   fmAssignAssistantToChairContract,
+  fmAssignSubjectDepartmentContract,
   fmCreateChairContract,
   fmCreateDepartmentContract,
   fmDeleteChairContract,
   fmDeleteDepartmentContract,
   fmDepartmentContractManifest,
   fmGetChairsContract,
+  fmGetDepartmentSubjectsContract,
   fmGetDepartmentsContract,
   fmUnassignAssistantFromChairContract,
   fmUpdateChairContract,
@@ -104,6 +106,22 @@ export function createFmDepartmentRouter(fmService: IFacultyManagerService, audi
       const result = await fmService.assignAssistantToChair(body.assistantId, facultyId, null, null);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, fmUnassignAssistantFromChairContract, 200, { message: "Asistent uklonjen sa katedre" });
+    },
+
+    fmGetDepartmentSubjects: async (c) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await fmService.getDepartmentSubjects(facultyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, fmGetDepartmentSubjectsContract, 200, result.value);
+    },
+
+    fmAssignSubjectDepartment: async (c, { params, body }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await fmService.assignSubjectDepartment(params.id, facultyId, body.departmentId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, fmAssignSubjectDepartmentContract, 200, { message: "Predmet dodeljen departmanu" });
     },
   });
 

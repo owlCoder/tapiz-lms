@@ -66,7 +66,7 @@ export const departments = pgTable("departments", {
 
 export const chairs = pgTable("chairs", {
   id:           serial("id").primaryKey(),
-  departmentId: integer("department_id").notNull().references(() => departments.id),
+  departmentId: integer("department_id").notNull().references(() => departments.id, { onDelete: "cascade" }),
   name:         text("name").notNull(),
   shortName:    text("short_name"),
   isActive:     boolean("is_active").default(true),

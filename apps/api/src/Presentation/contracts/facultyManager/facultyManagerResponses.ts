@@ -181,3 +181,24 @@ export const assistantWorkloadKpiSchema = z.object({
   sessionCount: z.int(),
   studentCount: z.int(),
 });
+
+/** Mirrors `FacultyManagerDepartmentService.getSubjects`'s `SubjectListItem` projection — FM-scoped subject listing for department assignment. */
+export const departmentSubjectItemSchema = z.object({
+  id: z.int(),
+  name: z.string(),
+  code: z.string(),
+  isActive: z.boolean(),
+  departmentId: z.int().nullable(),
+  assistant_id: z.int(),
+});
+
+/** Mirrors `Domain/dto/analytics/FacultyAnalyticsDto.ts`'s `DepartmentComparisonRow` — one row per department, plus a synthetic "unassigned" row (`departmentId: null`) for subjects/assistants with no department link. */
+export const departmentComparisonRowSchema = z.object({
+  departmentId: z.int().nullable(),
+  departmentName: z.string(),
+  subjectCount: z.int(),
+  assistantCount: z.int(),
+  studentCount: z.int(),
+  avgAttendanceRate: z.number().nullable(),
+  avgGrade: z.number().nullable(),
+});

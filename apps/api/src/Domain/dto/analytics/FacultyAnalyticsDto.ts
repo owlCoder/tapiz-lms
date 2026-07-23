@@ -32,6 +32,21 @@ export interface AssistantWorkloadKpi {
   studentCount: number;
 }
 
+/**
+ * One row in the faculty manager's cross-department analytics comparison. `departmentId: null` /
+ * `departmentName: "Unassigned"` (i18n-resolved on the frontend) rolls up every subject/assistant
+ * with no department link — never dropped from the breakdown.
+ */
+export interface DepartmentComparisonRow {
+  departmentId: number | null;
+  departmentName: string;
+  subjectCount: number;
+  assistantCount: number;
+  studentCount: number;
+  avgAttendanceRate: number | null;
+  avgGrade: number | null;
+}
+
 /** Traffic-light band for `FacultyHealthScore.band`. */
 export type HealthScoreBand = "green" | "yellow" | "red";
 

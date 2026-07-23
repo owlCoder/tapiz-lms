@@ -1,16 +1,51 @@
 import type { IDepartmentRepository } from "../../../Domain/repositories/institution/IDepartmentRepository";
 import type { IChairRepository } from "../../../Domain/repositories/institution/IChairRepository";
+import type { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import type { Chair } from "../../../Domain/models/Chair";
 import type { Department } from "../../../Domain/models/Department";
+import type { Subject } from "../../../Domain/models/Subject";
 import type { ChairUpdateDto, DepartmentUpdateDto } from "../../../Domain/dto/facultyManager/FacultyManagerPayloadDto";
-import type { Result } from "../../../shared/result";
+import { Err, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { ensureFacultyChair, ensureFacultyDepartment } from "./facultyManagerShared";
+
+type SubjectListItem = Pick<Subject, "id" | "name" | "code" | "isActive" | "departmentId" | "assistant_id">;
 
 export class FacultyManagerDepartmentService {
   constructor(
     private readonly departmentRepo: IDepartmentRepository,
     private readonly chairRepo: IChairRepository,
+    private readonly subjectRepo?: ISubjectBaseRepository,
   ) {}
+
+  /** Subjects owned by this faculty, with their current department (or null = "Unassigned"). */
+  async getSubjects(facultyId: number): Promise<Result<SubjectListItem[]>> {
+    if (!this.subjectRepo) return Err("Repozitorijum predmeta nije dostupan", StatusByCode[ErrorCode.INTERNAL]);
+    return this.subjectRepo.findByFaculty(facultyId);
+  }
+
+  /** Assigns (or clears, when `departmentId` is null) a subject's department link. */
+  async assignSubjectDepartment(subjectId: number, facultyId: number, departmentId: number | null): Promise<Result<void>> {
+    if (!this.subjectRepo) return Err("Repozitorijum predmeta nije dostupan", StatusByCode[ErrorCode.INTERNAL]);
+
+    const subjects = await this.subjectRepo.findByFaculty(facultyId);
+    if (!subjects.ok) return subjects;
+    if (!subjects.value.some((s) => s.id === subjectId)) {
+      return Err("Predmet ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+
+    if (departmentId != null) {
+      const department = await ensureFacultyDepartment(
+        this.departmentRepo,
+        departmentId,
+        facultyId,
+        "Departman ne pripada vašem fakultetu",
+      );
+      if (!department.ok) return department;
+    }
+
+    return this.subjectRepo.updateDepartment(subjectId, departmentId);
+  }
 
   async getDepartments(facultyId: number): Promise<Result<Department[]>> {
     return this.departmentRepo.findByFaculty(facultyId);

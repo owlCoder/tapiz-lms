@@ -8,6 +8,7 @@ All URIs are relative to */api*
 |[**fmActivateStudent**](#fmactivatestudent) | **PATCH** /faculty-manager/students/{id}/activate | |
 |[**fmApproveStudent**](#fmapprovestudent) | **PATCH** /faculty-manager/students/{id}/approve | |
 |[**fmAssignAssistantToChair**](#fmassignassistanttochair) | **POST** /faculty-manager/chairs/{id}/assign-assistant | |
+|[**fmAssignSubjectDepartment**](#fmassignsubjectdepartment) | **PATCH** /faculty-manager/subjects/{id}/department | |
 |[**fmCreateAssistant**](#fmcreateassistant) | **POST** /faculty-manager/assistants | |
 |[**fmCreateChair**](#fmcreatechair) | **POST** /faculty-manager/chairs | |
 |[**fmCreateDepartment**](#fmcreatedepartment) | **POST** /faculty-manager/departments | |
@@ -20,6 +21,8 @@ All URIs are relative to */api*
 |[**fmGetAssistantWorkload**](#fmgetassistantworkload) | **GET** /faculty-manager/analytics/assistant-workload | |
 |[**fmGetAssistants**](#fmgetassistants) | **GET** /faculty-manager/assistants | |
 |[**fmGetChairs**](#fmgetchairs) | **GET** /faculty-manager/departments/{deptId}/chairs | |
+|[**fmGetDepartmentAnalytics**](#fmgetdepartmentanalytics) | **GET** /faculty-manager/analytics/departments | |
+|[**fmGetDepartmentSubjects**](#fmgetdepartmentsubjects) | **GET** /faculty-manager/subjects | |
 |[**fmGetDepartments**](#fmgetdepartments) | **GET** /faculty-manager/departments | |
 |[**fmGetHealthScore**](#fmgethealthscore) | **GET** /faculty-manager/analytics/health-score | |
 |[**fmGetPendingStudents**](#fmgetpendingstudents) | **GET** /faculty-manager/students/pending | |
@@ -261,6 +264,64 @@ const { status, data } = await apiInstance.fmAssignAssistantToChair(
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **fmAssignSubjectDepartment**
+> DraftDelete200Response fmAssignSubjectDepartment(fmAssignSubjectDepartmentRequest)
+
+
+### Example
+
+```typescript
+import {
+    FacultyManagerApi,
+    Configuration,
+    FmAssignSubjectDepartmentRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new FacultyManagerApi(configuration);
+
+let id: number; // (default to undefined)
+let fmAssignSubjectDepartmentRequest: FmAssignSubjectDepartmentRequest; //
+
+const { status, data } = await apiInstance.fmAssignSubjectDepartment(
+    id,
+    fmAssignSubjectDepartmentRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **fmAssignSubjectDepartmentRequest** | **FmAssignSubjectDepartmentRequest**|  | |
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**DraftDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -879,6 +940,100 @@ const { status, data } = await apiInstance.fmGetChairs(
 ### Return type
 
 **Array<InstitutionListChairsByDepartment200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **fmGetDepartmentAnalytics**
+> Array<FmGetDepartmentAnalytics200ResponseInner> fmGetDepartmentAnalytics()
+
+
+### Example
+
+```typescript
+import {
+    FacultyManagerApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new FacultyManagerApi(configuration);
+
+const { status, data } = await apiInstance.fmGetDepartmentAnalytics();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<FmGetDepartmentAnalytics200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **fmGetDepartmentSubjects**
+> Array<FmGetDepartmentSubjects200ResponseInner> fmGetDepartmentSubjects()
+
+
+### Example
+
+```typescript
+import {
+    FacultyManagerApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new FacultyManagerApi(configuration);
+
+const { status, data } = await apiInstance.fmGetDepartmentSubjects();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<FmGetDepartmentSubjects200ResponseInner>**
 
 ### Authorization
 

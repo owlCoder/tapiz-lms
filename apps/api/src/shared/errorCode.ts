@@ -301,6 +301,13 @@ export const MessageCode = {
 
   // — OAuth (connected apps) ————————————————————————————————————————————
   OAUTH_CONNECTION_NOT_FOUND: "OAUTH_CONNECTION_NOT_FOUND",
+
+  // — Resource booking ——————————————————————————————————————————————————
+  RESOURCE_NOT_FOUND: "RESOURCE_NOT_FOUND",
+  RESOURCE_NOT_ACTIVE: "RESOURCE_NOT_ACTIVE",
+  RESOURCE_BOOKING_NOT_FOUND: "RESOURCE_BOOKING_NOT_FOUND",
+  RESOURCE_BOOKING_CONFLICT: "RESOURCE_BOOKING_CONFLICT",
+  RESOURCE_BOOKING_ALREADY_PAST: "RESOURCE_BOOKING_ALREADY_PAST",
 } as const;
 
 export type MessageCode = (typeof MessageCode)[keyof typeof MessageCode];
@@ -553,6 +560,12 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   API_KEY_REVOKED: 401,
   API_KEY_SCOPE_DENIED: 403,
   OAUTH_CONNECTION_NOT_FOUND: 404,
+
+  RESOURCE_NOT_FOUND: 404,
+  RESOURCE_NOT_ACTIVE: 400,
+  RESOURCE_BOOKING_NOT_FOUND: 404,
+  RESOURCE_BOOKING_CONFLICT: 409,
+  RESOURCE_BOOKING_ALREADY_PAST: 400,
 };
 
 /** English developer hint per MessageCode — for logs/Swagger only, never shown to users. */
@@ -803,4 +816,10 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   API_KEY_REVOKED: "API key has been revoked",
   API_KEY_SCOPE_DENIED: "API key does not have the required scope",
   OAUTH_CONNECTION_NOT_FOUND: "No active OAuth connection with this id for the current user",
+
+  RESOURCE_NOT_FOUND: "Resource not found",
+  RESOURCE_NOT_ACTIVE: "Resource is not active",
+  RESOURCE_BOOKING_NOT_FOUND: "Booking not found",
+  RESOURCE_BOOKING_CONFLICT: "Resource is already booked for an overlapping time range",
+  RESOURCE_BOOKING_ALREADY_PAST: "Booking start time has already passed",
 };

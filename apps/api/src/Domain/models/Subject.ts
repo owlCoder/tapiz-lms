@@ -20,6 +20,8 @@ export class Subject {
   createdAt!: Date;
   assistant_id!: number;
   assistant!: Assistant;
+  /** Optional department link (nullable) for cross-department analytics comparison. */
+  departmentId!: number | null;
   sessions?: Session[];
   studentSubjects?: StudentSubject[];
   subjectAssistants?: SubjectAssistant[];

@@ -65,6 +65,10 @@ export const unassignAssistantSchema = z.object({
   assistantId: z.number().int().positive(),
 });
 
+export const assignSubjectDepartmentSchema = z.object({
+  departmentId: z.number().int().positive().nullable(),
+});
+
 export const idParamSchema = z.object({
   id,
 });

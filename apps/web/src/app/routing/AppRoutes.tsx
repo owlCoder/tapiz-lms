@@ -30,6 +30,7 @@ import {
   ChangelogPage,
   FMDepartmentsPage,
   FMDepartmentUsagePage,
+  FMCostDashboardPage,
   FMAssistantsPage,
   FMDashboardPage,
   FMStudentsPage,
@@ -53,6 +54,8 @@ import {
   MaterialsPage,
   MyQrPage,
   OfficeHoursPage,
+  ResourceBookingPage,
+  FMResourcesPage,
   ExamsPage,
   TeamsPage,
   SyllabusPage,
@@ -177,6 +180,7 @@ export function AppRoutes() {
         <Route path="materials" element={<MaterialsPage />} />
         <Route path="documents" element={<DocumentsPage />} />
         <Route path="office-hours" element={<OfficeHoursPage />} />
+        <Route path="resource-booking" element={<ResourceBookingPage />} />
         <Route path="exams" element={<ExamsPage />} />
         <Route path="teams" element={<TeamsPage />} />
         <Route path="syllabus" element={<SyllabusPage />} />
@@ -212,7 +216,10 @@ export function AppRoutes() {
         <Route path="students" element={<FMStudentsPage />} />
         <Route path="departments" element={<FMDepartmentsPage />} />
         <Route path="department-usage" element={<FMDepartmentUsagePage />} />
+        <Route path="cost-dashboard" element={<FMCostDashboardPage />} />
         <Route path="study-programs" element={<FMStudyProgramsPage />} />
+        <Route path="resources" element={<FMResourcesPage />} />
+        <Route path="resource-booking" element={<ResourceBookingPage />} />
         <Route path="audit" element={<FMAuditPage />} />
         <Route path="license" element={<FMLicensePage />} />
         <Route path="api-keys" element={<AdminApiKeysPage />} />

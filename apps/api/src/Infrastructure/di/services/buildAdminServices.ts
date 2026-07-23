@@ -28,6 +28,7 @@ export function buildAdminServices(
     r.facultyRepo,
     r.studyProgramRepo,
     r.subjectAssistantRepo,
+    r.subjectBaseRepo,
   );
   const departmentQuotaService = new DepartmentQuotaService(r.departmentQuotaRepo, r.departmentRepo, r.licenseRepo, r.planDefinitionRepo, r.studentRepo);
 

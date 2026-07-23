@@ -34,6 +34,7 @@
     "otpauth": "^9.5.1",
     "pg": "^8.22.0",
     "pino": "^10.3.1",
+    "playwright": "^1.61.1",
     "qrcode": "^1.5.4",
     "zod": "^4.4.3"
   },
@@ -55,5 +56,13 @@
   },
   "overrides": {
     "esbuild": "^0.25.0"
-  }
+  },
+  "description": "Hono REST API running on Vercel Serverless. PostgreSQL via Aiven, Valkey (Redis) via Aiven.",
+  "directories": {
+    "test": "tests"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
 }

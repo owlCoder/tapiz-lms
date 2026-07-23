@@ -3,6 +3,7 @@ import {
   index, uniqueIndex,
 } from "drizzle-orm/pg-core";
 import { assistants, students } from "./auth.schema";
+import { departments } from "./institution.schema";
 
 export const subjects = pgTable("subjects", {
   id:                   serial("id").primaryKey(),
@@ -19,6 +20,9 @@ export const subjects = pgTable("subjects", {
   smer:                 varchar("smer", { length: 10 }).notNull().default("PR"),
   createdAt:            timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   assistant_id:         integer("assistant_id").notNull().references(() => assistants.id),
+  // Optional department (katedra-parent) link for cross-department analytics comparison.
+  // Nullable — most subjects predate departments; NULL rolls up as "Unassigned" in reports.
+  departmentId:         integer("department_id").references(() => departments.id, { onDelete: "set null" }),
 }, (t) => [
   index("idx_subjects_assistant_active").on(t.assistant_id, t.isActive),
   index("idx_subjects_sort_order").on(t.assistant_id, t.sortOrder),

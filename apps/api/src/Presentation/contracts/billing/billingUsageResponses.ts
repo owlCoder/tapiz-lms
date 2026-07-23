@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { PLAN_TYPES } from "../../../Domain/types";
 
 export const billingUsageSnapshotSchema = z.object({
   boundType: z.enum(["faculty", "university"]),
@@ -36,3 +37,22 @@ export const universityUsageOverviewSchema = z.object({
 });
 
 export const billingUsageOverviewListSchema = z.array(universityUsageOverviewSchema);
+
+/** Mirrors `Domain/plan/planCatalog.ts`'s `PlanPrice`. */
+export const planPriceSchema = z.object({
+  amountMinor: z.int(),
+  currency: z.literal("RSD"),
+  period: z.literal("month"),
+});
+
+/** Mirrors `Domain/dto/billing/billingCostSummaryDto.ts`'s `BillingCostSummaryDto`. */
+export const billingCostSummarySchema = z.object({
+  boundType: z.enum(["faculty", "university"]),
+  boundId: z.int(),
+  plan: z.enum(PLAN_TYPES),
+  planPrice: planPriceSchema,
+  storageBytesUsed: z.int(),
+  storageBytesQuota: z.int().nullable(),
+  seatsUsed: z.int(),
+  seatsQuota: z.int().nullable(),
+});

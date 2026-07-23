@@ -4,7 +4,7 @@ import { invoices, invoiceLines, invoiceNumberSeq } from "../../db/schema";
 import type { Invoice, InvoiceLine, InvoiceWithLines, SellerSnapshot } from "../../../Domain/models/Invoice";
 import type {
   IInvoiceRepository, CreateInvoiceData, IssueInvoiceData, CreditNoteData,
-  RevenueAnalyticsRaw, MonthlyRevenueBucket, RevenueBreakdownRow,
+  RevenueAnalyticsRaw, MonthlyRevenueBucket, RevenueBreakdownRow, SeatUsageRow,
 } from "../../../Domain/repositories/billing/IInvoiceRepository";
 import type { InvoiceListQueryDto } from "../../../Domain/dto/billing/invoiceDtos";
 import { Err, Ok, ErrCode, type Result } from "../../../shared/result";
@@ -201,6 +201,30 @@ export class InvoiceRepository implements IInvoiceRepository {
     } catch (err) {
       this.logger.error("Greška pri učitavanju analitike prihoda", err);
       return Err("Greška pri učitavanju analitike prihoda", intern);
+    }
+  }
+
+  /**
+   * Mirrors `FacultyAnalyticsRepository.getKpiSummary`'s "license utilization" sub-query
+   * (subjects created vs. the faculty's active license seat limit) — kept as a small raw
+   * query here too rather than a cross-domain call, same precedent as that repository's
+   * comment about `licenses` using plain snake_case DB columns.
+   */
+  async getFacultySeatUsage(facultyId: number): Promise<Result<SeatUsageRow>> {
+    try {
+      const result = await this.db.execute<{ subjects_used: number; max_subjects: number | null }>(sql`
+        select
+          (select count(*)::int from subjects sub join assistants a on a.id = sub.assistant_id
+            where a."facultyId" = ${facultyId}) as subjects_used,
+          (select max_subjects from licenses
+            where bound_type = 'faculty' and bound_id = ${facultyId} and status = 'active'
+            order by activated_at desc nulls last limit 1) as max_subjects
+      `);
+      const row = result.rows[0];
+      return Ok({ subjectsUsed: row?.subjects_used ?? 0, maxSubjects: row?.max_subjects ?? null });
+    } catch (err) {
+      this.logger.error("Greška pri učitavanju iskorišćenosti licence", err);
+      return Err("Greška pri učitavanju iskorišćenosti licence", intern);
     }
   }
 

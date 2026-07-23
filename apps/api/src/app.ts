@@ -79,6 +79,7 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/audit", routers.audit);
   app.route("/drafts", routers.draft);
   app.route("/office-hours", routers.officeHours);
+  app.route("/resource-booking", routers.resourceBooking);
   app.route("/activity-log", routers.activityLog);
   app.route("/documents", routers.documents);
   app.route("/document-folders", routers.documentFolders);

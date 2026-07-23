@@ -6,6 +6,7 @@ import type { IChairRepository } from "../../../Domain/repositories/institution/
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
 import type { IStudyProgramRepository } from "../../../Domain/repositories/institution/IStudyProgramRepository";
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+import type { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import type { Result } from "../../../shared/result";
 import type { Assistant } from "../../../Domain/models/Assistant";
 import type { Department } from "../../../Domain/models/Department";
@@ -34,8 +35,9 @@ export class FacultyManagerService implements IFacultyManagerService {
     facultyRepo?: IFacultyRepository,
     studyProgramRepo?: IStudyProgramRepository,
     subjectAssistantRepo?: ISubjectAssistantBaseRepository,
+    subjectRepo?: ISubjectBaseRepository,
   ) {
-    this.departmentService = new FacultyManagerDepartmentService(departmentRepo, chairRepo);
+    this.departmentService = new FacultyManagerDepartmentService(departmentRepo, chairRepo, subjectRepo);
     this.assistantService = new FacultyManagerAssistantService(assistantRepo, facultyRepo, subjectAssistantRepo);
     this.studentService = new FacultyManagerStudentService(studentRepo);
     this.studyProgramService = new FacultyManagerStudyProgramService(studyProgramRepo);
@@ -81,6 +83,14 @@ export class FacultyManagerService implements IFacultyManagerService {
 
   async deleteChair(id: number, facultyId: number): Promise<Result<void>> {
     return this.departmentService.deleteChair(id, facultyId);
+  }
+
+  async getDepartmentSubjects(facultyId: number) {
+    return this.departmentService.getSubjects(facultyId);
+  }
+
+  async assignSubjectDepartment(subjectId: number, facultyId: number, departmentId: number | null): Promise<Result<void>> {
+    return this.departmentService.assignSubjectDepartment(subjectId, facultyId, departmentId);
   }
 
   // ── Assistants ──────────────────────────────────────────────────────────────

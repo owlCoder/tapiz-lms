@@ -1,0 +1,83 @@
+{
+  "page": {
+    "title": "Rezervacija resursa",
+    "subtitle": "Rezervišite učionice, opremu i laboratorije za nastavu.",
+    "info": "Proverite dostupnost resursa i napravite rezervaciju za željeni termin.",
+    "newBooking": "Nova rezervacija"
+  },
+  "inventoryPage": {
+    "title": "Resursi",
+    "subtitle": "Upravljajte inventarom učionica, opreme i laboratorija fakulteta.",
+    "info": "Resurse koje kreirate ovde mogu rezervisati asistenti i menadžeri fakulteta.",
+    "newResource": "Novi resurs"
+  },
+  "type": {
+    "room": "Učionica",
+    "equipment": "Oprema",
+    "lab": "Laboratorija"
+  },
+  "table": {
+    "name": "Naziv",
+    "type": "Tip",
+    "capacity": "Kapacitet",
+    "status": "Status",
+    "active": "Aktivan",
+    "inactive": "Neaktivan",
+    "actions": "Akcije",
+    "edit": "Izmeni",
+    "delete": "Obriši",
+    "empty": "Nema definisanih resursa"
+  },
+  "form": {
+    "createTitle": "Novi resurs",
+    "editTitle": "Izmena resursa",
+    "subtitle": "Unesite podatke o resursu",
+    "nameLabel": "Naziv",
+    "typeLabel": "Tip",
+    "capacityLabel": "Kapacitet",
+    "capacityPlaceholder": "Opciono",
+    "descriptionLabel": "Opis",
+    "nameRequired": "Naziv je obavezan",
+    "save": "Sačuvaj",
+    "saving": "Čuvanje...",
+    "cancel": "Otkaži",
+    "createError": "Greška pri kreiranju resursa",
+    "updateError": "Greška pri izmeni resursa"
+  },
+  "delete": {
+    "title": "Obriši resurs \"{{name}}\"?",
+    "description": "Ova radnja je trajna. Sve postojeće rezervacije ovog resursa ostaju u istoriji, ali resurs više neće biti dostupan za nove rezervacije.",
+    "confirm": "Obriši"
+  },
+  "booking": {
+    "resourceLabel": "Resurs",
+    "resourcePlaceholder": "Izaberite resurs",
+    "startLabel": "Početak",
+    "endLabel": "Kraj",
+    "purposeLabel": "Svrha",
+    "purposePlaceholder": "Opciono - npr. konsultacije, predavanje...",
+    "resourceRequired": "Izaberite resurs",
+    "dateRequired": "Unesite početak i kraj termina",
+    "startInFuture": "Početak mora biti u budućnosti",
+    "endAfterStart": "Kraj mora biti posle početka",
+    "save": "Rezerviši",
+    "saving": "Rezervisanje...",
+    "cancel": "Otkaži",
+    "createSuccess": "Rezervacija je kreirana",
+    "createError": "Greška pri kreiranju rezervacije",
+    "cancelBooking": "Otkaži rezervaciju",
+    "cancelSuccess": "Rezervacija je otkazana",
+    "cancelError": "Greška pri otkazivanju rezervacije",
+    "cancelTitle": "Otkaži rezervaciju?",
+    "cancelDescription": "Termin će ponovo postati dostupan za druge rezervacije.",
+    "cancelConfirm": "Otkaži",
+    "myBookings": "Moje rezervacije",
+    "empty": "Nema aktivnih rezervacija",
+    "emptyAction": "Napravite prvu rezervaciju resursa",
+    "capacity": "Kapacitet: {{capacity}}"
+  },
+  "nav": {
+    "resourceBooking": "Rezervacija resursa",
+    "resources": "Resursi"
+  }
+}

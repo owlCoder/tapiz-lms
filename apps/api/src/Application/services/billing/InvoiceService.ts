@@ -22,6 +22,7 @@ import type { IssueLicenseDto } from "../../../Domain/dto/license/licenseDtos";
 import type { BillingAnalyticsDto } from "../../../Domain/dto/billing/billingAnalyticsDtos";
 import type { BillingUsageSnapshotDto, UniversityUsageOverviewDto } from "../../../Domain/dto/billing/billingUsageDtos";
 import type { BillingUsageForecastDto } from "../../../Domain/dto/billing/billingForecastDtos";
+import type { BillingCostSummaryDto } from "../../../Domain/dto/billing/billingCostSummaryDto";
 import type { IUsageSnapshotRepository } from "../../../Domain/repositories/billing/IUsageSnapshotRepository";
 import { Ok, ErrCode, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
@@ -443,6 +444,10 @@ export class InvoiceService implements IInvoiceService {
 
   getUsageOverview(): Promise<Result<UniversityUsageOverviewDto[]>> {
     return this.usage.getUsageOverview();
+  }
+
+  getCostSummary(facultyId: number): Promise<Result<BillingCostSummaryDto>> {
+    return this.usage.getCostSummary(facultyId);
   }
 
   captureUsageSnapshots(): Promise<Result<number>> {

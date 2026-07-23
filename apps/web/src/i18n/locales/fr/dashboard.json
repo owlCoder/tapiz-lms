@@ -382,6 +382,7 @@
       "healthScore": "Score de santé de l'établissement",
       "subjectAnalytics": "Analytique par matière",
       "assistantWorkload": "Charge de travail des assistants",
+      "departmentComparison": "Comparaison des départements",
       "about": "À propos de l'application"
     },
     "kpi": {

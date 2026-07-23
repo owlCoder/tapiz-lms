@@ -1,4 +1,4 @@
-import { ActionMenu, Edit, Trash, HardDrive, Gear } from "@tapizlabs/ui";
+import { ActionMenu, Edit, Trash, HardDrive, Gear, Book } from "@tapizlabs/ui";
 import { DataTable, type Column } from "@tapizlabs/ui";
 import type { FMDepartment } from "./types";
 
@@ -14,10 +14,12 @@ interface FMDepartmentsTableProps {
   editLabel: string;
   deleteLabel: string;
   quotaLabel: string;
+  subjectsLabel: string;
   onSelectDepartment: (departmentId: number) => void;
   onEditDepartment: (department: FMDepartment) => void;
   onDeleteDepartment: (department: FMDepartment) => void;
   onQuotaDepartment: (department: FMDepartment) => void;
+  onSubjectsDepartment: (department: FMDepartment) => void;
 }
 
 export function FMDepartmentsTable({
@@ -31,10 +33,12 @@ export function FMDepartmentsTable({
   editLabel,
   deleteLabel,
   quotaLabel,
+  subjectsLabel,
   onSelectDepartment,
   onEditDepartment,
   onDeleteDepartment,
   onQuotaDepartment,
+  onSubjectsDepartment,
 }: FMDepartmentsTableProps) {
   const columns: Column<FMDepartment>[] = [
     {
@@ -74,6 +78,7 @@ export function FMDepartmentsTable({
             menuStyle={{ minWidth: "12rem" }}
             items={[
               { key: "edit", label: editLabel, icon: <Edit size={14} />, onSelect: () => onEditDepartment(dept) },
+              { key: "subjects", label: subjectsLabel, icon: <Book size={14} />, onSelect: () => onSubjectsDepartment(dept) },
               { key: "quota", label: quotaLabel, icon: <HardDrive size={14} />, onSelect: () => onQuotaDepartment(dept) },
               { key: "delete", label: deleteLabel, icon: <Trash size={14} />, danger: true, onSelect: () => onDeleteDepartment(dept) },
             ]}

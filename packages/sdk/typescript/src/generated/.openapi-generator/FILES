@@ -33,6 +33,7 @@ api/plan-admin-api.ts
 api/plan-api.ts
 api/posts-api.ts
 api/reports-api.ts
+api/resource-booking-api.ts
 api/scoresheet-api.ts
 api/session-api.ts
 api/storage-settings-api.ts
@@ -149,6 +150,8 @@ docs/BillingAnalytics200ResponseKpis.md
 docs/BillingAnalytics200ResponseMonthsInner.md
 docs/BillingAnalytics200ResponseRecentPaidInner.md
 docs/BillingApi.md
+docs/BillingCostSummary200Response.md
+docs/BillingCostSummary200ResponsePlanPrice.md
 docs/BillingCreateDraft201Response.md
 docs/BillingCreateDraftRequest.md
 docs/BillingCreateDraftRequestLinesInner.md
@@ -222,6 +225,7 @@ docs/FlashcardSetUpdateRequest.md
 docs/FlashcardUpdateRequest.md
 docs/FlashcardsApi.md
 docs/FmAssignAssistantToChairRequest.md
+docs/FmAssignSubjectDepartmentRequest.md
 docs/FmCreateAssistant201Response.md
 docs/FmCreateAssistantRequest.md
 docs/FmCreateChairRequest.md
@@ -232,6 +236,8 @@ docs/FmGetAnalyticsKpi200ResponseAtRiskStudentsInner.md
 docs/FmGetAnalyticsKpi200ResponseSubjectActivityInner.md
 docs/FmGetAssistantWorkload200ResponseInner.md
 docs/FmGetAssistants200ResponseInner.md
+docs/FmGetDepartmentAnalytics200ResponseInner.md
+docs/FmGetDepartmentSubjects200ResponseInner.md
 docs/FmGetHealthScore200Response.md
 docs/FmGetHealthScore200ResponseAttendance.md
 docs/FmGetProfile200Response.md
@@ -439,6 +445,12 @@ docs/ReportWeekly200ResponseReportsInnerLowestSessionsInner.md
 docs/ReportWeekly200ResponseReportsInnerSessionAttendanceInner.md
 docs/ReportWeekly200ResponseReportsInnerStudentsAtRiskInner.md
 docs/ReportsApi.md
+docs/ResourceBookingApi.md
+docs/ResourceBookingCreateRequest.md
+docs/ResourceBookingCreateResourceRequest.md
+docs/ResourceBookingListForResource200ResponseInner.md
+docs/ResourceBookingListResources200ResponseInner.md
+docs/ResourceBookingUpdateResourceRequest.md
 docs/ScoreSheetAddColumnRequest.md
 docs/ScoreSheetAddRow201Response.md
 docs/ScoreSheetAddRowRequest.md
@@ -628,6 +640,8 @@ model/billing-analytics200-response-kpis.ts
 model/billing-analytics200-response-months-inner.ts
 model/billing-analytics200-response-recent-paid-inner.ts
 model/billing-analytics200-response.ts
+model/billing-cost-summary200-response-plan-price.ts
+model/billing-cost-summary200-response.ts
 model/billing-create-draft-request-lines-inner.ts
 model/billing-create-draft-request.ts
 model/billing-create-draft201-response.ts
@@ -695,6 +709,7 @@ model/flashcard-set-list200-response-inner.ts
 model/flashcard-set-update-request.ts
 model/flashcard-update-request.ts
 model/fm-assign-assistant-to-chair-request.ts
+model/fm-assign-subject-department-request.ts
 model/fm-create-assistant-request.ts
 model/fm-create-assistant201-response.ts
 model/fm-create-chair-request.ts
@@ -705,6 +720,8 @@ model/fm-get-analytics-kpi200-response-subject-activity-inner.ts
 model/fm-get-analytics-kpi200-response.ts
 model/fm-get-assistant-workload200-response-inner.ts
 model/fm-get-assistants200-response-inner.ts
+model/fm-get-department-analytics200-response-inner.ts
+model/fm-get-department-subjects200-response-inner.ts
 model/fm-get-health-score200-response-attendance.ts
 model/fm-get-health-score200-response.ts
 model/fm-get-profile200-response.ts
@@ -897,6 +914,11 @@ model/report-weekly200-response-reports-inner-session-attendance-inner.ts
 model/report-weekly200-response-reports-inner-students-at-risk-inner.ts
 model/report-weekly200-response-reports-inner.ts
 model/report-weekly200-response.ts
+model/resource-booking-create-request.ts
+model/resource-booking-create-resource-request.ts
+model/resource-booking-list-for-resource200-response-inner.ts
+model/resource-booking-list-resources200-response-inner.ts
+model/resource-booking-update-resource-request.ts
 model/score-sheet-add-column-request.ts
 model/score-sheet-add-row-request.ts
 model/score-sheet-add-row201-response.ts

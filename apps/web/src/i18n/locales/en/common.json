@@ -18,6 +18,7 @@
     "license": "License",
     "departments": "Departments",
     "departmentUsage": "Department Usage",
+    "costDashboard": "Cost Dashboard",
     "users": "Users",
     "assistants": "Assistants",
     "students": "Students",
@@ -70,7 +71,9 @@
     "syllabus": "Work plan",
     "subject": "Subject",
     "gradesAnalytics": "Grades & Analytics",
-    "apiKeys": "API Keys"
+    "apiKeys": "API Keys",
+    "resourceBooking": "Resource Booking",
+    "resources": "Resources"
   },
   "roles": {
     "student": "Student",
@@ -382,7 +385,12 @@
     "SYLLABUS_WEEK_NOT_FOUND": "Syllabus week not found.",
     "SYLLABUS_WEEK_EXISTS": "A week with this number already exists.",
     "ARCHIVE_EMPTY": "There are no files to download.",
-    "ARCHIVE_TOO_LARGE": "The combined file size exceeds the archive limit."
+    "ARCHIVE_TOO_LARGE": "The combined file size exceeds the archive limit.",
+    "RESOURCE_NOT_FOUND": "Resource not found.",
+    "RESOURCE_NOT_ACTIVE": "This resource is not active.",
+    "RESOURCE_BOOKING_NOT_FOUND": "Booking not found.",
+    "RESOURCE_BOOKING_CONFLICT": "This resource is already booked for an overlapping time.",
+    "RESOURCE_BOOKING_ALREADY_PAST": "The start time has already passed."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Registration successful.",

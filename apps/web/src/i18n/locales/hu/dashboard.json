@@ -382,6 +382,7 @@
       "healthScore": "Intézményi egészségi pontszám",
       "subjectAnalytics": "Tantárgyi analitika",
       "assistantWorkload": "Asszisztensek terhelése",
+      "departmentComparison": "Tanszékek összehasonlítása",
       "about": "Az alkalmazásról"
     },
     "kpi": {

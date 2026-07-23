@@ -18,6 +18,7 @@
     "license": "Licenc",
     "departments": "Tanszékek",
     "departmentUsage": "Tanszéki használat",
+    "costDashboard": "Költség irányítópult",
     "users": "Felhasználók",
     "assistants": "Oktatók",
     "students": "Hallgatók",
@@ -70,7 +71,9 @@
     "syllabus": "Munkaterv",
     "subject": "Tárgy",
     "gradesAnalytics": "Érdemjegyek és analitika",
-    "apiKeys": "API kulcsok"
+    "apiKeys": "API kulcsok",
+    "resourceBooking": "Erőforrás-foglalás",
+    "resources": "Erőforrások"
   },
   "roles": {
     "student": "Hallgató",
@@ -382,7 +385,12 @@
     "SYLLABUS_WEEK_NOT_FOUND": "A munkaterv hete nem található.",
     "SYLLABUS_WEEK_EXISTS": "Ilyen sorszámú hét már létezik.",
     "ARCHIVE_EMPTY": "Nincs letölthető fájl.",
-    "ARCHIVE_TOO_LARGE": "A fájlok együttes mérete meghaladja az archívum korlátját."
+    "ARCHIVE_TOO_LARGE": "A fájlok együttes mérete meghaladja az archívum korlátját.",
+    "RESOURCE_NOT_FOUND": "Az erőforrás nem található.",
+    "RESOURCE_NOT_ACTIVE": "Ez az erőforrás nem aktív.",
+    "RESOURCE_BOOKING_NOT_FOUND": "A foglalás nem található.",
+    "RESOURCE_BOOKING_CONFLICT": "Ez az erőforrás már foglalt az átfedő időszakra.",
+    "RESOURCE_BOOKING_ALREADY_PAST": "A kezdési időpont már elmúlt."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Sikeres regisztráció.",

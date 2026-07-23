@@ -5,7 +5,7 @@ import { MessageCode } from "../../../shared/errorCode";
 import type { IInvoiceService } from "../../../Domain/services/billing/IInvoiceService";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import {
-  billingAnalyticsContract, billingContractManifest, billingCreateDraftContract, billingGetContract, billingIssueContract,
+  billingAnalyticsContract, billingContractManifest, billingCostSummaryContract, billingCreateDraftContract, billingGetContract, billingIssueContract,
   billingListContract, billingMarkPaidContract, billingPdfContract, billingRegeneratePdfContract,
   billingUpdateDraftContract, billingUsageContract, billingUsageForecastContract, billingUsageOverviewContract, billingVoidContract,
 } from "../../contracts/billing/billingContracts";
@@ -53,6 +53,14 @@ export function createBillingRouter(invoiceService: IInvoiceService): Hono {
       const result = await invoiceService.getUsageForecast(params.boundType, params.boundId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, billingUsageForecastContract, 200, result.value);
+    },
+
+    billingCostSummary: async (c) => {
+      const user = c.get("user");
+      if (!user.facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await invoiceService.getCostSummary(user.facultyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, billingCostSummaryContract, 200, result.value);
     },
 
     billingCreateDraft: async (c, { body }) => {

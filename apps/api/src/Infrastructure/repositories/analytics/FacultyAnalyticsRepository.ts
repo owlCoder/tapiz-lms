@@ -5,6 +5,7 @@ import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import type {
   AssistantWorkloadKpi,
+  DepartmentComparisonRow,
   FacultyHealthScore,
   FacultyKpiSummary,
   SubjectActivityKpi,
@@ -243,6 +244,111 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
       return Ok(workload);
     } catch {
       return Err("Greška pri učitavanju opterećenja asistenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  /**
+   * Cross-department comparison: for every department in the faculty (plus a synthetic
+   * "unassigned" bucket for `departmentId IS NULL`), breaks down subject/assistant/student
+   * counts, average attendance rate, and average grade pass-rate — the same KPIs
+   * `getKpiSummary`/`getHealthScore` compute at faculty level, grouped by department instead.
+   * A subject's department comes from `subjects.department_id` directly (not via its assistant) —
+   * a subject and its assistant can belong to different departments.
+   */
+  async getDepartmentComparison(facultyId: number, sinceDate: Date): Promise<Result<DepartmentComparisonRow[]>> {
+    try {
+      const rows = await this.db.execute(sql`
+        WITH faculty_departments AS (
+          SELECT id, name FROM departments WHERE faculty_id = ${facultyId}
+        ),
+        faculty_subjects AS (
+          SELECT sub.id, sub.department_id
+          FROM subjects sub
+          JOIN assistants a ON a.id = sub.assistant_id
+          WHERE a."facultyId" = ${facultyId}
+        ),
+        subject_counts AS (
+          SELECT department_id, COUNT(*)::int AS cnt FROM faculty_subjects GROUP BY department_id
+        ),
+        assistant_counts AS (
+          SELECT "departmentId" AS department_id, COUNT(*)::int AS cnt
+          FROM assistants
+          WHERE "facultyId" = ${facultyId} AND "isActive" = TRUE
+          GROUP BY "departmentId"
+        ),
+        student_counts AS (
+          SELECT fs.department_id, COUNT(DISTINCT ss.student_id)::int AS cnt
+          FROM faculty_subjects fs
+          JOIN student_subjects ss ON ss.subject_id = fs.id
+          GROUP BY fs.department_id
+        ),
+        attendance_stats AS (
+          SELECT
+            fs.department_id,
+            COALESCE(SUM(sess.att_count), 0)::float AS attended,
+            COALESCE(SUM(sess.session_count), 0)::float AS possible
+          FROM faculty_subjects fs
+          LEFT JOIN (
+            SELECT s.subject_id,
+                   COUNT(DISTINCT s.id)::int AS session_count,
+                   COUNT(att.id)::int        AS att_count
+            FROM sessions s
+            LEFT JOIN attendances att ON att.session_id = s.id
+            WHERE s."createdAt" >= ${sinceDate}
+            GROUP BY s.subject_id
+          ) sess ON sess.subject_id = fs.id
+          GROUP BY fs.department_id
+        ),
+        grade_stats AS (
+          SELECT
+            fs.department_id,
+            COUNT(*) FILTER (
+              WHERE sc.value ~ '^-?[0-9]+(\\.[0-9]+)?$'
+                AND sc.value::float >= COALESCE(col."passThreshold", col."maxPoints" * 0.51, 0)
+            )::float AS passed,
+            COUNT(*) FILTER (WHERE sc.value ~ '^-?[0-9]+(\\.[0-9]+)?$')::float AS graded
+          FROM faculty_subjects fs
+          JOIN score_sheets sh ON sh.subject_id = fs.id
+          JOIN score_columns col ON col.sheet_id = sh.id AND col.type IN ('number', 'formula')
+          JOIN score_rows sr ON sr.sheet_id = sh.id
+          JOIN score_cells sc ON sc.row_id = sr.id AND sc.column_id = col.id
+          GROUP BY fs.department_id
+        ),
+        buckets AS (
+          SELECT id, name FROM faculty_departments
+          UNION ALL
+          SELECT NULL::int, 'Unassigned'
+        )
+        SELECT
+          b.id AS department_id,
+          b.name AS department_name,
+          COALESCE(sc.cnt, 0) AS subject_count,
+          COALESCE(ac.cnt, 0) AS assistant_count,
+          COALESCE(stc.cnt, 0) AS student_count,
+          CASE WHEN COALESCE(att.possible, 0) > 0 THEN att.attended / att.possible * 100 ELSE NULL END AS avg_attendance_rate,
+          CASE WHEN COALESCE(gr.graded, 0) > 0 THEN gr.passed / gr.graded * 100 ELSE NULL END AS avg_grade
+        FROM buckets b
+        LEFT JOIN subject_counts    sc  ON sc.department_id  IS NOT DISTINCT FROM b.id
+        LEFT JOIN assistant_counts  ac  ON ac.department_id  IS NOT DISTINCT FROM b.id
+        LEFT JOIN student_counts    stc ON stc.department_id IS NOT DISTINCT FROM b.id
+        LEFT JOIN attendance_stats  att ON att.department_id IS NOT DISTINCT FROM b.id
+        LEFT JOIN grade_stats       gr  ON gr.department_id  IS NOT DISTINCT FROM b.id
+        ORDER BY b.id ASC NULLS LAST
+      `);
+
+      const comparison: DepartmentComparisonRow[] = (rows.rows as Array<Record<string, unknown>>).map((row) => ({
+        departmentId: row.department_id == null ? null : toNumberSafe(row.department_id),
+        departmentName: String(row.department_name ?? ""),
+        subjectCount: toNumberSafe(row.subject_count),
+        assistantCount: toNumberSafe(row.assistant_count),
+        studentCount: toNumberSafe(row.student_count),
+        avgAttendanceRate: row.avg_attendance_rate == null ? null : Number(row.avg_attendance_rate),
+        avgGrade: row.avg_grade == null ? null : Number(row.avg_grade),
+      }));
+
+      return Ok(comparison);
+    } catch {
+      return Err("Greška pri učitavanju poređenja odseka", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

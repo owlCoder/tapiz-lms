@@ -5,17 +5,19 @@ import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPag
 import { SectionHeader } from "../../features/dashboard";
 import { Button } from "@tapizlabs/ui";
 import { SidePanel, useToast } from "@tapizlabs/ui";
-import { Grid, Plus, Check, X, Edit, Icons } from "@tapizlabs/ui";
+import { Grid, Plus, Check, X, Edit, Icons, Book } from "@tapizlabs/ui";
 import { InfoBanner, Field, adminInputClass as iS } from "../../features/admin";
 import {
   FMChairAssistantsPanel,
   FMChairsTable,
   FMDepartmentsTable,
   FMDepartmentQuotaPanel,
+  FMSubjectDepartmentPanel,
   facultyManagerService,
   type FMChair,
   type FMDepartment,
   type FMDepartmentAssistantRow,
+  type FMDepartmentSubject,
 } from "../../features/facultyManager";
 import {
   FMDepartmentsDeleteDialog,
@@ -46,6 +48,11 @@ export default function FMDepartmentsPage() {
   const { data: allAssistants = [] } = useQuery<FMDepartmentAssistantRow[]>({
     queryKey: ["fm", "assistants"],
     queryFn: () => facultyManagerService.getAssistants().then((response) => response.data),
+  });
+
+  const { data: allSubjects = [] } = useQuery<FMDepartmentSubject[]>({
+    queryKey: ["fm", "subjects"],
+    queryFn: () => facultyManagerService.getDepartmentSubjects().then((response) => response.data),
   });
 
   const selectedDeptObj = departments.find((department) => department.id === actions.selectedDept);
@@ -88,10 +95,12 @@ export default function FMDepartmentsPage() {
               editLabel={t("fm.departments.editLabel")}
               deleteLabel={t("fm.departments.confirm.deleteLabel")}
               quotaLabel={t("fm.departments.quota.action")}
+              subjectsLabel={t("fm.departments.subjectAssignment.action")}
               onSelectDepartment={actions.handleSelectDepartment}
               onEditDepartment={actions.openEditDept}
               onDeleteDepartment={(department) => actions.setDeleteTarget({ type: "dept", item: department })}
               onQuotaDepartment={setQuotaTarget}
+              onSubjectsDepartment={actions.setSubjectsDeptTarget}
             />
           </section>
 
@@ -289,6 +298,46 @@ export default function FMDepartmentsPage() {
         onClose={() => setQuotaTarget(null)}
         onSaved={() => { setQuotaTarget(null); showToast(t("fm.departments.quota.toastSaved"), true); }}
       />
+
+      <SidePanel
+        isOpen={actions.subjectsDeptTarget != null}
+        onClose={() => {
+          actions.setSubjectsDeptTarget(null);
+          actions.setSubjectSearchInput("");
+          actions.setSubjectSearchOpen(false);
+        }}
+        title={t("fm.departments.subjectAssignment.title")}
+        subtitle={t("fm.departments.subjectAssignment.subtitle", {
+          name: actions.subjectsDeptTarget?.shortName ?? actions.subjectsDeptTarget?.name ?? "",
+        })}
+        icon={<Book size={18} className="text-primary-300" />}
+        closeLabel={tc("common.close")}
+      >
+        {actions.subjectsDeptTarget && (
+          <FMSubjectDepartmentPanel
+            selectedDepartmentId={actions.subjectsDeptTarget.id}
+            searchPlaceholder={t("fm.departments.subjectAssignment.searchPlaceholder")}
+            emptyLabel={t("fm.departments.subjectAssignment.empty")}
+            unassignLabel={t("fm.departments.subjectAssignment.unassign")}
+            subjects={allSubjects}
+            searchInput={actions.subjectSearchInput}
+            searchOpen={actions.subjectSearchOpen}
+            assigning={actions.assignSubjectMutation.isPending}
+            onSearchInputChange={actions.setSubjectSearchInput}
+            onSearchOpenChange={actions.setSubjectSearchOpen}
+            onClearSearch={() => {
+              actions.setSubjectSearchInput("");
+              actions.setSubjectSearchOpen(false);
+            }}
+            onAssignSubject={(subjectId) =>
+              actions.assignSubjectMutation.mutate({ subjectId, departmentId: actions.subjectsDeptTarget!.id })
+            }
+            onUnassignSubject={(subjectId) =>
+              actions.assignSubjectMutation.mutate({ subjectId, departmentId: null })
+            }
+          />
+        )}
+      </SidePanel>
 
       <SidePanel
         isOpen={actions.selectedChair != null && actions.selectedDept != null}

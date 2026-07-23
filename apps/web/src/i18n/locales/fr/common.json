@@ -18,6 +18,7 @@
     "license": "Licence",
     "departments": "Départements",
     "departmentUsage": "Utilisation des départements",
+    "costDashboard": "Tableau de bord des coûts",
     "users": "Utilisateurs",
     "assistants": "Enseignants",
     "students": "Étudiants",
@@ -70,7 +71,9 @@
     "syllabus": "Plan de travail",
     "subject": "Matière",
     "gradesAnalytics": "Notes et analytique",
-    "apiKeys": "Clés API"
+    "apiKeys": "Clés API",
+    "resourceBooking": "Réservation de ressources",
+    "resources": "Ressources"
   },
   "roles": {
     "student": "Étudiant",
@@ -382,7 +385,12 @@
     "SYLLABUS_WEEK_NOT_FOUND": "Semaine du plan introuvable.",
     "SYLLABUS_WEEK_EXISTS": "Une semaine avec ce numéro existe déjà.",
     "ARCHIVE_EMPTY": "Aucun fichier à télécharger.",
-    "ARCHIVE_TOO_LARGE": "La taille totale des fichiers dépasse la limite de l'archive."
+    "ARCHIVE_TOO_LARGE": "La taille totale des fichiers dépasse la limite de l'archive.",
+    "RESOURCE_NOT_FOUND": "Ressource introuvable.",
+    "RESOURCE_NOT_ACTIVE": "Cette ressource n'est pas active.",
+    "RESOURCE_BOOKING_NOT_FOUND": "Réservation introuvable.",
+    "RESOURCE_BOOKING_CONFLICT": "Cette ressource est déjà réservée pour une période qui se chevauche.",
+    "RESOURCE_BOOKING_ALREADY_PAST": "L'heure de début est déjà passée."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Inscription réussie.",

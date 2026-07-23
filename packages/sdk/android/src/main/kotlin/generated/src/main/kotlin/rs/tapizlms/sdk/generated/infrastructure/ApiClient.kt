@@ -2,6 +2,7 @@ package rs.tapizlms.sdk.generated.infrastructure
 
 import rs.tapizlms.sdk.generated.auth.HttpBearerAuth
 import rs.tapizlms.sdk.generated.auth.HttpBasicAuth
+import rs.tapizlms.sdk.generated.auth.HttpBearerAuth
 
 import okhttp3.Call
 import okhttp3.Interceptor
@@ -96,12 +97,29 @@ class ApiClient(
     constructor(
         baseUrl: String = defaultBasePath,
         okHttpClientBuilder: OkHttpClient.Builder? = null,
-
+        
         authName: String,
         username: String,
         password: String
     ) : this(baseUrl, okHttpClientBuilder, arrayOf(authName)) {
         setCredentials(username, password)
+    }
+
+    constructor(
+        baseUrl: String = defaultBasePath,
+        okHttpClientBuilder: OkHttpClient.Builder? = null,
+        
+        authName: String,
+        bearerToken: String
+    ) : this(baseUrl, okHttpClientBuilder, arrayOf(authName)) {
+        setBearerToken(bearerToken)
+    }
+
+    fun setBearerToken(bearerToken: String): ApiClient {
+        apiAuthorizations.values.runOnFirst<Interceptor, HttpBearerAuth> {
+            this.bearerToken = bearerToken
+        }
+        return this
     }
 
     fun setCredentials(username: String, password: String): ApiClient {

@@ -11,6 +11,7 @@ import type { DownloadResult } from "../../ports/IFileStorageProvider";
 import type { BillingAnalyticsDto } from "../../dto/billing/billingAnalyticsDtos";
 import type { BillingUsageSnapshotDto, UniversityUsageOverviewDto } from "../../dto/billing/billingUsageDtos";
 import type { BillingUsageForecastDto } from "../../dto/billing/billingForecastDtos";
+import type { BillingCostSummaryDto } from "../../dto/billing/billingCostSummaryDto";
 import type { LicenseBoundType } from "../../models/License";
 
 export interface IInvoiceService {
@@ -18,6 +19,8 @@ export interface IInvoiceService {
   getBillingAnalytics(months: number): Promise<Result<BillingAnalyticsDto>>;
   getUsageSnapshot(boundType: LicenseBoundType, boundId: number): Promise<Result<BillingUsageSnapshotDto>>;
   getUsageForecast(boundType: LicenseBoundType, boundId: number): Promise<Result<BillingUsageForecastDto>>;
+  /** Faculty-manager cost dashboard: plan price + storage usage + license seats, one faculty at a time. */
+  getCostSummary(facultyId: number): Promise<Result<BillingCostSummaryDto>>;
   /** All universities with their faculties nested, each carrying its own usage snapshot — drives the super-admin expand/collapse usage cards. */
   getUsageOverview(): Promise<Result<UniversityUsageOverviewDto[]>>;
   /** Captures the current usage snapshot for every faculty/university with an active license, for forecast history. Cron-only. */

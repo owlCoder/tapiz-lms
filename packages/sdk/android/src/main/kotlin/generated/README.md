@@ -190,6 +190,15 @@ All URIs are relative to */api*
 | *PostsApi* | [**postVotePoll**](docs/PostsApi.md#postvotepoll) | **POST** posts/{id}/poll/vote |  |
 | *ReportsApi* | [**reportMonthly**](docs/ReportsApi.md#reportmonthly) | **GET** reports/monthly |  |
 | *ReportsApi* | [**reportWeekly**](docs/ReportsApi.md#reportweekly) | **GET** reports/weekly |  |
+| *ResourceBookingApi* | [**resourceBookingCancel**](docs/ResourceBookingApi.md#resourcebookingcancel) | **DELETE** resource-booking/bookings/{bookingId} |  |
+| *ResourceBookingApi* | [**resourceBookingCreate**](docs/ResourceBookingApi.md#resourcebookingcreate) | **POST** resource-booking/bookings |  |
+| *ResourceBookingApi* | [**resourceBookingCreateResource**](docs/ResourceBookingApi.md#resourcebookingcreateresource) | **POST** resource-booking/resources |  |
+| *ResourceBookingApi* | [**resourceBookingDeleteResource**](docs/ResourceBookingApi.md#resourcebookingdeleteresource) | **DELETE** resource-booking/resources/{resourceId} |  |
+| *ResourceBookingApi* | [**resourceBookingListBookable**](docs/ResourceBookingApi.md#resourcebookinglistbookable) | **GET** resource-booking/bookable-resources |  |
+| *ResourceBookingApi* | [**resourceBookingListForResource**](docs/ResourceBookingApi.md#resourcebookinglistforresource) | **GET** resource-booking/resources/{resourceId}/bookings |  |
+| *ResourceBookingApi* | [**resourceBookingListResources**](docs/ResourceBookingApi.md#resourcebookinglistresources) | **GET** resource-booking/resources |  |
+| *ResourceBookingApi* | [**resourceBookingMyBookings**](docs/ResourceBookingApi.md#resourcebookingmybookings) | **GET** resource-booking/my-bookings |  |
+| *ResourceBookingApi* | [**resourceBookingUpdateResource**](docs/ResourceBookingApi.md#resourcebookingupdateresource) | **PATCH** resource-booking/resources/{resourceId} |  |
 | *ScoresheetApi* | [**scoreSheetGet**](docs/ScoresheetApi.md#scoresheetget) | **GET** score-sheets/{id} |  |
 | *ScoresheetApi* | [**scoreSheetList**](docs/ScoresheetApi.md#scoresheetlist) | **GET** score-sheets |  |
 | *ScoresheetApi* | [**scoreSheetSetCell**](docs/ScoresheetApi.md#scoresheetsetcell) | **PUT** score-sheets/cells |  |
@@ -381,6 +390,11 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.ReportWeekly200ResponseReportsInnerLowestSessionsInner](docs/ReportWeekly200ResponseReportsInnerLowestSessionsInner.md)
  - [rs.tapizlms.sdk.generated.models.ReportWeekly200ResponseReportsInnerSessionAttendanceInner](docs/ReportWeekly200ResponseReportsInnerSessionAttendanceInner.md)
  - [rs.tapizlms.sdk.generated.models.ReportWeekly200ResponseReportsInnerStudentsAtRiskInner](docs/ReportWeekly200ResponseReportsInnerStudentsAtRiskInner.md)
+ - [rs.tapizlms.sdk.generated.models.ResourceBookingCreateRequest](docs/ResourceBookingCreateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.ResourceBookingCreateResourceRequest](docs/ResourceBookingCreateResourceRequest.md)
+ - [rs.tapizlms.sdk.generated.models.ResourceBookingListForResource200ResponseInner](docs/ResourceBookingListForResource200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.ResourceBookingListResources200ResponseInner](docs/ResourceBookingListResources200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.ResourceBookingUpdateResourceRequest](docs/ResourceBookingUpdateResourceRequest.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200Response](docs/ScoreSheetGet200Response.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseRowsInner](docs/ScoreSheetGet200ResponseRowsInner.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseSubject](docs/ScoreSheetGet200ResponseSubject.md)

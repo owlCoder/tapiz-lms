@@ -137,6 +137,7 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**authUpdateStudentProfile**](docs/AuthApi.md#authupdatestudentprofile) | **PATCH** /auth/student-profile | 
 *AuthApi* | [**authVerify2fa**](docs/AuthApi.md#authverify2fa) | **POST** /auth/verify-2fa | 
 *BillingApi* | [**billingAnalytics**](docs/BillingApi.md#billinganalytics) | **GET** /admin/billing/analytics | 
+*BillingApi* | [**billingCostSummary**](docs/BillingApi.md#billingcostsummary) | **GET** /admin/billing/cost-summary | 
 *BillingApi* | [**billingCreateDraft**](docs/BillingApi.md#billingcreatedraft) | **POST** /admin/billing | 
 *BillingApi* | [**billingGet**](docs/BillingApi.md#billingget) | **GET** /admin/billing/{id} | 
 *BillingApi* | [**billingIssue**](docs/BillingApi.md#billingissue) | **POST** /admin/billing/{id}/issue | 
@@ -194,6 +195,7 @@ Class | Method | HTTP request | Description
 *FacultyManagerApi* | [**fmActivateStudent**](docs/FacultyManagerApi.md#fmactivatestudent) | **PATCH** /faculty-manager/students/{id}/activate | 
 *FacultyManagerApi* | [**fmApproveStudent**](docs/FacultyManagerApi.md#fmapprovestudent) | **PATCH** /faculty-manager/students/{id}/approve | 
 *FacultyManagerApi* | [**fmAssignAssistantToChair**](docs/FacultyManagerApi.md#fmassignassistanttochair) | **POST** /faculty-manager/chairs/{id}/assign-assistant | 
+*FacultyManagerApi* | [**fmAssignSubjectDepartment**](docs/FacultyManagerApi.md#fmassignsubjectdepartment) | **PATCH** /faculty-manager/subjects/{id}/department | 
 *FacultyManagerApi* | [**fmCreateAssistant**](docs/FacultyManagerApi.md#fmcreateassistant) | **POST** /faculty-manager/assistants | 
 *FacultyManagerApi* | [**fmCreateChair**](docs/FacultyManagerApi.md#fmcreatechair) | **POST** /faculty-manager/chairs | 
 *FacultyManagerApi* | [**fmCreateDepartment**](docs/FacultyManagerApi.md#fmcreatedepartment) | **POST** /faculty-manager/departments | 
@@ -206,6 +208,8 @@ Class | Method | HTTP request | Description
 *FacultyManagerApi* | [**fmGetAssistantWorkload**](docs/FacultyManagerApi.md#fmgetassistantworkload) | **GET** /faculty-manager/analytics/assistant-workload | 
 *FacultyManagerApi* | [**fmGetAssistants**](docs/FacultyManagerApi.md#fmgetassistants) | **GET** /faculty-manager/assistants | 
 *FacultyManagerApi* | [**fmGetChairs**](docs/FacultyManagerApi.md#fmgetchairs) | **GET** /faculty-manager/departments/{deptId}/chairs | 
+*FacultyManagerApi* | [**fmGetDepartmentAnalytics**](docs/FacultyManagerApi.md#fmgetdepartmentanalytics) | **GET** /faculty-manager/analytics/departments | 
+*FacultyManagerApi* | [**fmGetDepartmentSubjects**](docs/FacultyManagerApi.md#fmgetdepartmentsubjects) | **GET** /faculty-manager/subjects | 
 *FacultyManagerApi* | [**fmGetDepartments**](docs/FacultyManagerApi.md#fmgetdepartments) | **GET** /faculty-manager/departments | 
 *FacultyManagerApi* | [**fmGetHealthScore**](docs/FacultyManagerApi.md#fmgethealthscore) | **GET** /faculty-manager/analytics/health-score | 
 *FacultyManagerApi* | [**fmGetPendingStudents**](docs/FacultyManagerApi.md#fmgetpendingstudents) | **GET** /faculty-manager/students/pending | 
@@ -400,6 +404,15 @@ Class | Method | HTTP request | Description
 *PostsApi* | [**postVotePoll**](docs/PostsApi.md#postvotepoll) | **POST** /posts/{id}/poll/vote | 
 *ReportsApi* | [**reportMonthly**](docs/ReportsApi.md#reportmonthly) | **GET** /reports/monthly | 
 *ReportsApi* | [**reportWeekly**](docs/ReportsApi.md#reportweekly) | **GET** /reports/weekly | 
+*ResourceBookingApi* | [**resourceBookingCancel**](docs/ResourceBookingApi.md#resourcebookingcancel) | **DELETE** /resource-booking/bookings/{bookingId} | 
+*ResourceBookingApi* | [**resourceBookingCreate**](docs/ResourceBookingApi.md#resourcebookingcreate) | **POST** /resource-booking/bookings | 
+*ResourceBookingApi* | [**resourceBookingCreateResource**](docs/ResourceBookingApi.md#resourcebookingcreateresource) | **POST** /resource-booking/resources | 
+*ResourceBookingApi* | [**resourceBookingDeleteResource**](docs/ResourceBookingApi.md#resourcebookingdeleteresource) | **DELETE** /resource-booking/resources/{resourceId} | 
+*ResourceBookingApi* | [**resourceBookingListBookable**](docs/ResourceBookingApi.md#resourcebookinglistbookable) | **GET** /resource-booking/bookable-resources | 
+*ResourceBookingApi* | [**resourceBookingListForResource**](docs/ResourceBookingApi.md#resourcebookinglistforresource) | **GET** /resource-booking/resources/{resourceId}/bookings | 
+*ResourceBookingApi* | [**resourceBookingListResources**](docs/ResourceBookingApi.md#resourcebookinglistresources) | **GET** /resource-booking/resources | 
+*ResourceBookingApi* | [**resourceBookingMyBookings**](docs/ResourceBookingApi.md#resourcebookingmybookings) | **GET** /resource-booking/my-bookings | 
+*ResourceBookingApi* | [**resourceBookingUpdateResource**](docs/ResourceBookingApi.md#resourcebookingupdateresource) | **PATCH** /resource-booking/resources/{resourceId} | 
 *ScoresheetApi* | [**bulkGradeImportCommit**](docs/ScoresheetApi.md#bulkgradeimportcommit) | **POST** /score-sheets/bulk-grade-import/commit | 
 *ScoresheetApi* | [**bulkGradeImportPreview**](docs/ScoresheetApi.md#bulkgradeimportpreview) | **POST** /score-sheets/bulk-grade-import/preview | 
 *ScoresheetApi* | [**scoreSheetAddColumn**](docs/ScoresheetApi.md#scoresheetaddcolumn) | **POST** /score-sheets/{id}/columns | 
@@ -590,6 +603,8 @@ Class | Method | HTTP request | Description
  - [BillingAnalytics200ResponseKpis](docs/BillingAnalytics200ResponseKpis.md)
  - [BillingAnalytics200ResponseMonthsInner](docs/BillingAnalytics200ResponseMonthsInner.md)
  - [BillingAnalytics200ResponseRecentPaidInner](docs/BillingAnalytics200ResponseRecentPaidInner.md)
+ - [BillingCostSummary200Response](docs/BillingCostSummary200Response.md)
+ - [BillingCostSummary200ResponsePlanPrice](docs/BillingCostSummary200ResponsePlanPrice.md)
  - [BillingCreateDraft201Response](docs/BillingCreateDraft201Response.md)
  - [BillingCreateDraftRequest](docs/BillingCreateDraftRequest.md)
  - [BillingCreateDraftRequestLinesInner](docs/BillingCreateDraftRequestLinesInner.md)
@@ -657,6 +672,7 @@ Class | Method | HTTP request | Description
  - [FlashcardSetUpdateRequest](docs/FlashcardSetUpdateRequest.md)
  - [FlashcardUpdateRequest](docs/FlashcardUpdateRequest.md)
  - [FmAssignAssistantToChairRequest](docs/FmAssignAssistantToChairRequest.md)
+ - [FmAssignSubjectDepartmentRequest](docs/FmAssignSubjectDepartmentRequest.md)
  - [FmCreateAssistant201Response](docs/FmCreateAssistant201Response.md)
  - [FmCreateAssistantRequest](docs/FmCreateAssistantRequest.md)
  - [FmCreateChairRequest](docs/FmCreateChairRequest.md)
@@ -667,6 +683,8 @@ Class | Method | HTTP request | Description
  - [FmGetAnalyticsKpi200ResponseSubjectActivityInner](docs/FmGetAnalyticsKpi200ResponseSubjectActivityInner.md)
  - [FmGetAssistantWorkload200ResponseInner](docs/FmGetAssistantWorkload200ResponseInner.md)
  - [FmGetAssistants200ResponseInner](docs/FmGetAssistants200ResponseInner.md)
+ - [FmGetDepartmentAnalytics200ResponseInner](docs/FmGetDepartmentAnalytics200ResponseInner.md)
+ - [FmGetDepartmentSubjects200ResponseInner](docs/FmGetDepartmentSubjects200ResponseInner.md)
  - [FmGetHealthScore200Response](docs/FmGetHealthScore200Response.md)
  - [FmGetHealthScore200ResponseAttendance](docs/FmGetHealthScore200ResponseAttendance.md)
  - [FmGetProfile200Response](docs/FmGetProfile200Response.md)
@@ -858,6 +876,11 @@ Class | Method | HTTP request | Description
  - [ReportWeekly200ResponseReportsInnerLowestSessionsInner](docs/ReportWeekly200ResponseReportsInnerLowestSessionsInner.md)
  - [ReportWeekly200ResponseReportsInnerSessionAttendanceInner](docs/ReportWeekly200ResponseReportsInnerSessionAttendanceInner.md)
  - [ReportWeekly200ResponseReportsInnerStudentsAtRiskInner](docs/ReportWeekly200ResponseReportsInnerStudentsAtRiskInner.md)
+ - [ResourceBookingCreateRequest](docs/ResourceBookingCreateRequest.md)
+ - [ResourceBookingCreateResourceRequest](docs/ResourceBookingCreateResourceRequest.md)
+ - [ResourceBookingListForResource200ResponseInner](docs/ResourceBookingListForResource200ResponseInner.md)
+ - [ResourceBookingListResources200ResponseInner](docs/ResourceBookingListResources200ResponseInner.md)
+ - [ResourceBookingUpdateResourceRequest](docs/ResourceBookingUpdateResourceRequest.md)
  - [ScoreSheetAddColumnRequest](docs/ScoreSheetAddColumnRequest.md)
  - [ScoreSheetAddRow201Response](docs/ScoreSheetAddRow201Response.md)
  - [ScoreSheetAddRowRequest](docs/ScoreSheetAddRowRequest.md)

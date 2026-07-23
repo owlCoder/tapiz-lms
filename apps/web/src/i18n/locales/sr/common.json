@@ -18,6 +18,7 @@
     "license": "Licenca",
     "departments": "Departmani",
     "departmentUsage": "Potrošnja departmana",
+    "costDashboard": "Kontrolna tabla troškova",
     "users": "Korisnici",
     "assistants": "Asistenti",
     "students": "Studenti",
@@ -70,7 +71,9 @@
     "syllabus": "Plan rada",
     "subject": "Predmet",
     "gradesAnalytics": "Ocene i analitika",
-    "apiKeys": "API ključevi"
+    "apiKeys": "API ključevi",
+    "resourceBooking": "Rezervacija resursa",
+    "resources": "Resursi"
   },
   "roles": {
     "student": "Student",
@@ -382,7 +385,12 @@
     "SYLLABUS_WEEK_NOT_FOUND": "Nedelja plana nije pronađena.",
     "SYLLABUS_WEEK_EXISTS": "Nedelja sa ovim brojem već postoji.",
     "ARCHIVE_EMPTY": "Nema fajlova za preuzimanje.",
-    "ARCHIVE_TOO_LARGE": "Ukupna veličina fajlova premašuje limit arhive."
+    "ARCHIVE_TOO_LARGE": "Ukupna veličina fajlova premašuje limit arhive.",
+    "RESOURCE_NOT_FOUND": "Resurs nije pronađen.",
+    "RESOURCE_NOT_ACTIVE": "Ovaj resurs nije aktivan.",
+    "RESOURCE_BOOKING_NOT_FOUND": "Rezervacija nije pronađena.",
+    "RESOURCE_BOOKING_CONFLICT": "Ovaj resurs je već rezervisan za termin koji se preklapa.",
+    "RESOURCE_BOOKING_ALREADY_PAST": "Vreme početka je već prošlo."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Registracija uspešna.",

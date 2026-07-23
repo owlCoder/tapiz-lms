@@ -9,9 +9,11 @@ import type { LicenseBoundType } from "../../../Domain/models/License";
 import type { BillingAnalyticsDto } from "../../../Domain/dto/billing/billingAnalyticsDtos";
 import type { BillingUsageSnapshotDto, UniversityUsageOverviewDto } from "../../../Domain/dto/billing/billingUsageDtos";
 import type { BillingUsageForecastDto } from "../../../Domain/dto/billing/billingForecastDtos";
+import type { BillingCostSummaryDto } from "../../../Domain/dto/billing/billingCostSummaryDto";
 import type { IInvoiceRepository } from "../../../Domain/repositories/billing/IInvoiceRepository";
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { PLAN_LIMITS } from "../../../Domain/plan/planCatalog";
 import { bestLicense, resolveStorageQuotaBytes } from "../license/licenseShared";
 import { daysUntilQuotaExceeded } from "./usageForecastMath";
 
@@ -137,6 +139,40 @@ export class BillingUsageService {
       storageBytesQuota,
       periodStart: periodStart.toISOString(),
       periodEnd: periodEnd.toISOString(),
+    });
+  }
+
+  /**
+   * Faculty-manager "budget/cost" dashboard: current plan + its static list price, storage usage
+   * vs. quota (same resolver as `getUsageSnapshot`), and license seats (subjects created vs. the
+   * license's `maxSubjects`). University bindings aren't supported here — seats are a per-faculty
+   * concept (`InvoiceRepository.getFacultySeatUsage` is faculty-scoped, same as the health-score
+   * "license utilization" input it mirrors); the cost dashboard is a faculty_manager-only view.
+   */
+  async getCostSummary(facultyId: number): Promise<Result<BillingCostSummaryDto>> {
+    const snapshot = await this.getUsageSnapshot("faculty", facultyId);
+    if (!snapshot.ok) return snapshot as Result<BillingCostSummaryDto>;
+
+    const activeLicenses = await this.licenseRepo.findActiveForBinding("faculty", facultyId);
+    if (!activeLicenses.ok) return activeLicenses as Result<BillingCostSummaryDto>;
+    const license = bestLicense(activeLicenses.value);
+    const plan = license?.plan ?? "starter";
+
+    const seatUsage = await this.invoiceRepo.getFacultySeatUsage(facultyId);
+    if (!seatUsage.ok) return seatUsage as Result<BillingCostSummaryDto>;
+    // License's own `maxSubjects` override wins if set, else the plan default — same
+    // override-then-plan-default precedent `resolveStorageQuotaBytes` uses for storage.
+    const seatsQuota = seatUsage.value.maxSubjects ?? (Number.isFinite(PLAN_LIMITS[plan].maxSubjects) ? PLAN_LIMITS[plan].maxSubjects : null);
+
+    return Ok({
+      boundType: "faculty",
+      boundId: facultyId,
+      plan,
+      planPrice: PLAN_LIMITS[plan].price,
+      storageBytesUsed: snapshot.value.storageBytesUsed,
+      storageBytesQuota: snapshot.value.storageBytesQuota,
+      seatsUsed: seatUsage.value.subjectsUsed,
+      seatsQuota,
     });
   }
 

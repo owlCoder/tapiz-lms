@@ -45,6 +45,7 @@ export * from './api/plan-api';
 export * from './api/plan-admin-api';
 export * from './api/posts-api';
 export * from './api/reports-api';
+export * from './api/resource-booking-api';
 export * from './api/scoresheet-api';
 export * from './api/session-api';
 export * from './api/storage-settings-api';

@@ -28,6 +28,7 @@ export const PostsPage = lazyWithNs(() => import("../../pages/assistant/nastava/
 export const MaterialsPage = lazyWithNs(() => import("../../pages/assistant/nastava/MaterialsPage"), ["subjects"]);
 export const DocumentsPage = lazyWithNs(() => import("../../pages/assistant/nastava/DocumentsPage"), ["documents"]);
 export const OfficeHoursPage = lazyWithNs(() => import("../../pages/assistant/nastava/OfficeHoursPage"), ["subjects"]);
+export const ResourceBookingPage = lazyWithNs(() => import("../../pages/assistant/nastava/ResourceBookingPage"), ["resourceBooking"]);
 export const ExamsPage = lazyWithNs(() => import("../../pages/assistant/nastava/ExamsPage"), ["subjects"]);
 export const TeamsPage = lazyWithNs(() => import("../../pages/assistant/nastava/TeamsPage"), ["subjects"]);
 export const SyllabusPage = lazyWithNs(() => import("../../pages/assistant/nastava/SyllabusPage"), ["subjects"]);
@@ -84,4 +85,6 @@ export const FMAssistantsPage = lazyWithNs(() => import("../../pages/faculty-man
 export const FMStudentsPage = lazyWithNs(() => import("../../pages/faculty-manager/FMStudentsPage"), ["admin"]);
 export const FMDepartmentsPage = lazyWithNs(() => import("../../pages/faculty-manager/FMDepartmentsPage"), ["admin"]);
 export const FMDepartmentUsagePage = lazyWithNs(() => import("../../pages/faculty-manager/FMDepartmentUsagePage"), ["admin", "common", "storageAdmin"]);
+export const FMCostDashboardPage = lazyWithNs(() => import("../../pages/faculty-manager/FMCostDashboardPage"), ["admin", "common", "storageAdmin"]);
 export const FMStudyProgramsPage = lazyWithNs(() => import("../../pages/faculty-manager/FMStudyProgramsPage"), ["admin"]);
+export const FMResourcesPage = lazyWithNs(() => import("../../pages/faculty-manager/FMResourcesPage"), ["resourceBooking"]);

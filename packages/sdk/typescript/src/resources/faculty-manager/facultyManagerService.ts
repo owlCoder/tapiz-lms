@@ -10,6 +10,16 @@ export interface StudyProgram {
   isActive: boolean | null;
 }
 
+/** FM-scoped subject listing row, used for department assignment (see `getDepartmentSubjects`). */
+export interface FMDepartmentSubject {
+  id: number;
+  name: string;
+  code: string;
+  isActive: boolean;
+  departmentId: number | null;
+  assistant_id: number;
+}
+
 const BASE = "/faculty-manager";
 
 export const facultyManagerService = {
@@ -30,6 +40,11 @@ export const facultyManagerService = {
     apiClient.post(`${BASE}/chairs/${chairId}/assign-assistant`, { assistantId, departmentId }),
   unassignAssistantFromChair: (chairId: number, assistantId: number) =>
     apiClient.post(`${BASE}/chairs/${chairId}/unassign-assistant`, { assistantId }),
+
+  // Subjects (department assignment only — subject CRUD stays assistant-owned)
+  getDepartmentSubjects: () => apiClient.get<FMDepartmentSubject[]>(`${BASE}/subjects`),
+  assignSubjectDepartment: (subjectId: number, departmentId: number | null) =>
+    apiClient.patch(`${BASE}/subjects/${subjectId}/department`, { departmentId }),
 
   // Assistants
   getAssistants: () => apiClient.get(`${BASE}/assistants`),

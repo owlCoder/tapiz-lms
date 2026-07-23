@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
-import { Icons, Mail, HardDrive, Server, Key, ClipboardCheck, SectionIcons } from "@tapizlabs/ui";
+import { Icons, Mail, HardDrive, Server, Key, ClipboardCheck, CreditCard, Monitor, SectionIcons } from "@tapizlabs/ui";
 import { LicenseIcon } from "../features/license/components/LicenseIcon";
 
 export function getStudentNav(t: TFunction): NavEntry[] {
@@ -86,7 +86,10 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
     { kind: "item", item: { label: t("nav.students"),      to: "/faculty-manager/students",      icon: Icons.userCheck } },
     { kind: "item", item: { label: t("nav.departments"),   to: "/faculty-manager/departments",   icon: Icons.grid } },
     { kind: "item", item: { label: t("nav.departmentUsage"), to: "/faculty-manager/department-usage", icon: createElement(HardDrive, { size: 16 }) } },
+    { kind: "item", item: { label: t("nav.costDashboard"), to: "/faculty-manager/cost-dashboard", icon: createElement(CreditCard, { size: 16 }) } },
     { kind: "item", item: { label: t("nav.studyPrograms"), to: "/faculty-manager/study-programs", icon: Icons.book } },
+    { kind: "item", item: { label: t("nav.resourceBooking"), to: "/faculty-manager/resource-booking", icon: createElement(Monitor, { size: 16 }) } },
+    { kind: "item", item: { label: t("nav.resources"), to: "/faculty-manager/resources", icon: createElement(Monitor, { size: 16 }) } },
     { kind: "item", item: { label: t("nav.license", { defaultValue: "Licenca" }), to: "/faculty-manager/license", icon: LicenseIcon({ size: 16 }) } },
     { kind: "item", item: { label: t("nav.apiKeys"), to: "/faculty-manager/api-keys", icon: createElement(Key, { size: 16 }), requiredFeature: "api_keys" } },
     { kind: "item", item: { label: t("nav.audit"),         to: "/faculty-manager/audit",         icon: Icons.history } },
@@ -97,6 +100,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
   return [
     { kind: "item", item: { label: t("nav.home"),  to: "/assistant",       icon: Icons.home } },
     { kind: "item", item: { label: t("nav.todos"), to: "/assistant/todos", icon: Icons.todos } },
+    { kind: "item", item: { label: t("nav.resourceBooking"), to: "/assistant/resource-booking", icon: createElement(Monitor, { size: 16 }) } },
 
     {
       kind: "group",

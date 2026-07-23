@@ -172,6 +172,12 @@ docs/ReportWeekly200ResponseReportsInnerLowestSessionsInner.md
 docs/ReportWeekly200ResponseReportsInnerSessionAttendanceInner.md
 docs/ReportWeekly200ResponseReportsInnerStudentsAtRiskInner.md
 docs/ReportsApi.md
+docs/ResourceBookingApi.md
+docs/ResourceBookingCreateRequest.md
+docs/ResourceBookingCreateResourceRequest.md
+docs/ResourceBookingListForResource200ResponseInner.md
+docs/ResourceBookingListResources200ResponseInner.md
+docs/ResourceBookingUpdateResourceRequest.md
 docs/ScoreSheetGet200Response.md
 docs/ScoreSheetGet200ResponseRowsInner.md
 docs/ScoreSheetGet200ResponseSubject.md
@@ -238,6 +244,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/apis/PlanAdminApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/PlanApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/PostsApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/ReportsApi.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/apis/ResourceBookingApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/ScoresheetApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/SessionApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/StudentsApi.kt
@@ -414,6 +421,11 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/ReportWeekly200ResponseReportsI
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ReportWeekly200ResponseReportsInnerLowestSessionsInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ReportWeekly200ResponseReportsInnerSessionAttendanceInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ReportWeekly200ResponseReportsInnerStudentsAtRiskInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingCreateRequest.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingCreateResourceRequest.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingListForResource200ResponseInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingListResources200ResponseInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingUpdateResourceRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseRowsInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseSubject.kt
@@ -468,6 +480,7 @@ src/test/kotlin/rs/tapizlms/sdk/generated/apis/PlanAdminApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/PlanApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/PostsApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/ReportsApiTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/apis/ResourceBookingApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/ScoresheetApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/SessionApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/StudentsApiTest.kt
@@ -626,6 +639,11 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/ReportWeekly200ResponseReportsI
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ReportWeekly200ResponseReportsInnerStudentsAtRiskInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ReportWeekly200ResponseReportsInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ReportWeekly200ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingCreateRequestTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingCreateResourceRequestTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingListForResource200ResponseInnerTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingListResources200ResponseInnerTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingUpdateResourceRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseRowsInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseSubjectTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseTest.kt

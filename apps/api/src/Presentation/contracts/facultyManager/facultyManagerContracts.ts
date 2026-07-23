@@ -4,6 +4,7 @@ import { errorEnvelopeSchema } from "../envelopes";
 import {
   activateSchema,
   assignAssistantSchema,
+  assignSubjectDepartmentSchema,
   createAssistantSchema,
   createChairSchema,
   createDepartmentSchema,
@@ -21,6 +22,8 @@ import {
   assistantListItemSchema,
   chairSchema,
   departmentSchema,
+  departmentComparisonRowSchema,
+  departmentSubjectItemSchema,
   assistantWorkloadKpiSchema,
   facultyHealthScoreSchema,
   facultyKpiSummarySchema,
@@ -213,6 +216,40 @@ export const fmUnassignAssistantFromChairContract = defineContract({
   responses: {
     200: { json: messageOnlyResultSchema },
     404: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+// ── Subjects (department assignment) ─────────────────────────────────────────
+// Subject CRUD itself stays assistant-owned (`subject` domain) — these two routes only let
+// the FM view/assign a subject's department link, for the cross-department analytics feature.
+
+export const fmGetDepartmentSubjectsContract = defineContract({
+  operationId: "fmGetDepartmentSubjects",
+  tags: ["faculty-manager"],
+  method: "get",
+  path: "/subjects",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: z.array(departmentSubjectItemSchema) },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmAssignSubjectDepartmentContract = defineContract({
+  operationId: "fmAssignSubjectDepartment",
+  tags: ["faculty-manager"],
+  method: "patch",
+  path: "/subjects/:id/department",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema, body: assignSubjectDepartmentSchema, contentType: "application/json" },
+  responses: {
+    200: { json: messageOnlyResultSchema },
     ...commonErrorResponses,
   },
 });
@@ -499,6 +536,26 @@ export const fmGetAssistantWorkloadContract = defineContract({
   },
 });
 
+/**
+ * Cross-department analytics comparison: one row per department in the faculty plus a synthetic
+ * "Unassigned" row, each with subject/assistant/student counts and avg attendance/grade KPIs.
+ * See `FacultyAnalyticsRepository.getDepartmentComparison` for the exact grouping/SQL.
+ */
+export const fmGetDepartmentAnalyticsContract = defineContract({
+  operationId: "fmGetDepartmentAnalytics",
+  tags: ["faculty-manager"],
+  method: "get",
+  path: "/analytics/departments",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: z.array(departmentComparisonRowSchema) },
+    ...commonErrorResponses,
+  },
+});
+
 // ── Per-sub-router manifests ─────────────────────────────────────────────────
 // The handwritten faculty-manager router was already split into 4 sub-router files
 // (department/chair, assistant, student, study-program) plus the top-level profile+analytics
@@ -510,7 +567,13 @@ export const fmGetAssistantWorkloadContract = defineContract({
 
 export const facultyManagerCoreContractManifest = defineContractRouter({
   prefix: "/faculty-manager",
-  routes: [fmGetProfileContract, fmGetAnalyticsKpiContract, fmGetHealthScoreContract, fmGetAssistantWorkloadContract],
+  routes: [
+    fmGetProfileContract,
+    fmGetAnalyticsKpiContract,
+    fmGetHealthScoreContract,
+    fmGetAssistantWorkloadContract,
+    fmGetDepartmentAnalyticsContract,
+  ],
 });
 
 export const fmDepartmentContractManifest = defineContractRouter({
@@ -526,6 +589,8 @@ export const fmDepartmentContractManifest = defineContractRouter({
     fmDeleteChairContract,
     fmAssignAssistantToChairContract,
     fmUnassignAssistantFromChairContract,
+    fmGetDepartmentSubjectsContract,
+    fmAssignSubjectDepartmentContract,
   ],
 });
 

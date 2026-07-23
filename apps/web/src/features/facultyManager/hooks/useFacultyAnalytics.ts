@@ -21,3 +21,10 @@ export function useAssistantWorkload() {
     queryFn:  () => facultyAnalyticsService.getAssistantWorkload().then((r) => r.data),
   });
 }
+
+export function useDepartmentComparison() {
+  return useQuery({
+    queryKey: ["faculty-analytics", "department-comparison"],
+    queryFn:  () => facultyAnalyticsService.getDepartmentComparison().then((r) => r.data),
+  });
+}

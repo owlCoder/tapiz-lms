@@ -39,6 +39,7 @@ import { createNewsRouter }           from "../../Presentation/routes/news/newsR
 import { createAuditRouter }          from "../../Presentation/routes/audit/auditRoutes";
 import { createDraftRouter }          from "../../Presentation/routes/draft/draftRoutes";
 import { createOfficeHoursRouter }    from "../../Presentation/routes/officeHours/officeHoursRoutes";
+import { createResourceBookingRouter } from "../../Presentation/routes/resourceBooking/resourceBookingRoutes";
 import { createActivityLogRouter }    from "../../Presentation/routes/activityLog/activityLogRoutes";
 import { createDocumentRouter }       from "../../Presentation/routes/documents/documentRoutes";
 import { createDocumentFolderRouter } from "../../Presentation/routes/documents/documentFolderRoutes";
@@ -96,6 +97,7 @@ export interface AppRouters {
   audit:          Hono;
   draft:          Hono;
   officeHours:    Hono;
+  resourceBooking: Hono;
   activityLog:    Hono;
   documents:      Hono;
   documentFolders: Hono;
@@ -161,6 +163,7 @@ export function buildContainer(db: Db): AppContainer {
     audit:          createAuditRouter(services.auditService),
     draft:          createDraftRouter(services.draftService),
     officeHours:    createOfficeHoursRouter(services.officeHoursService),
+    resourceBooking: createResourceBookingRouter(services.resourceBookingService),
     activityLog:    createActivityLogRouter(services.activityLogService),
     documents:      createDocumentRouter(services.documentService),
     documentFolders: createDocumentFolderRouter(services.documentFolderService),

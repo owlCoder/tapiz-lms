@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../features/auth";
 import { DashboardHero, SectionHeader } from "../../features/dashboard";
 import { ArrowRight, Book, Grid, Skeleton, UserCheck, Users } from "@tapizlabs/ui";
-import { facultyManagerService, FacultyKpiDashboard, FacultyHealthScoreCard, AssistantWorkloadTable } from "../../features/facultyManager";
+import { facultyManagerService, FacultyKpiDashboard, FacultyHealthScoreCard, AssistantWorkloadTable, DepartmentComparisonTable } from "../../features/facultyManager";
 import { AppInfoCard, TileDoodle } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
@@ -150,15 +150,21 @@ export default function FMDashboardPage() {
             <AssistantWorkloadTable />
           </section>
 
-          {/* 06 · Activity timeline */}
+          {/* 06 · Department comparison */}
           <section>
-            <SectionHeader num="06" title={t("activity.title")} />
+            <SectionHeader num="06" title={t("fm.sections.departmentComparison")} />
+            <DepartmentComparisonTable />
+          </section>
+
+          {/* 07 · Activity timeline */}
+          <section>
+            <SectionHeader num="07" title={t("activity.title")} />
             <ActivityTimelinePanel mode="faculty" />
           </section>
 
-          {/* 07 · O aplikaciji */}
+          {/* 08 · O aplikaciji */}
           <section>
-            <SectionHeader num="07" title={t("fm.sections.about")} />
+            <SectionHeader num="08" title={t("fm.sections.about")} />
             <AppInfoCard />
           </section>
 

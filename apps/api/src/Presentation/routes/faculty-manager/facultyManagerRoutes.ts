@@ -11,7 +11,7 @@ import { createFmStudentRouter } from "./fmStudentRoutes";
 import { createFmStudyProgramRouter } from "./fmStudyProgramRoutes";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
-import { facultyManagerCoreContractManifest, fmGetAnalyticsKpiContract, fmGetAssistantWorkloadContract, fmGetHealthScoreContract, fmGetProfileContract } from "../../contracts/facultyManager/facultyManagerContracts";
+import { facultyManagerCoreContractManifest, fmGetAnalyticsKpiContract, fmGetAssistantWorkloadContract, fmGetDepartmentAnalyticsContract, fmGetHealthScoreContract, fmGetProfileContract } from "../../contracts/facultyManager/facultyManagerContracts";
 
 export function createFacultyManagerRouter(
   fmService: IFacultyManagerService,
@@ -79,6 +79,18 @@ export function createFacultyManagerRouter(
       const result = await facultyAnalyticsService.getAssistantWorkload(facultyId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, fmGetAssistantWorkloadContract, 200, result.value);
+    },
+
+    fmGetDepartmentAnalytics: async (c) => {
+      if (!facultyAnalyticsService) {
+        return c.notFound();
+      }
+      const user = c.get("user");
+      const facultyId = user.facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await facultyAnalyticsService.getDepartmentComparison(facultyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, fmGetDepartmentAnalyticsContract, 200, result.value);
     },
   });
 

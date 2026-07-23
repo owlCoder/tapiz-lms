@@ -26,6 +26,8 @@ import type { AuthRegister400Response } from '../model';
 // @ts-ignore
 import type { BillingAnalytics200Response } from '../model';
 // @ts-ignore
+import type { BillingCostSummary200Response } from '../model';
+// @ts-ignore
 import type { BillingCreateDraft201Response } from '../model';
 // @ts-ignore
 import type { BillingCreateDraftRequest } from '../model';
@@ -74,6 +76,39 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
             if (months !== undefined) {
                 localVarQueryParameter['months'] = months;
             }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        billingCostSummary: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/admin/billing/cost-summary`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
             localVarHeaderParameter['Accept'] = 'application/json';
 
@@ -599,6 +634,17 @@ export const BillingApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async billingCostSummary(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BillingCostSummary200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.billingCostSummary(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BillingApi.billingCostSummary']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {BillingCreateDraftRequest} billingCreateDraftRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -770,6 +816,14 @@ export const BillingApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        billingCostSummary(options?: RawAxiosRequestConfig): AxiosPromise<BillingCostSummary200Response> {
+            return localVarFp.billingCostSummary(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {BillingCreateDraftRequest} billingCreateDraftRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -902,6 +956,13 @@ export interface BillingApiInterface {
 
     /**
      * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    billingCostSummary(options?: RawAxiosRequestConfig): AxiosPromise<BillingCostSummary200Response>;
+
+    /**
+     * 
      * @param {BillingCreateDraftRequest} billingCreateDraftRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1019,6 +1080,15 @@ export class BillingApi extends BaseAPI implements BillingApiInterface {
      */
     public billingAnalytics(months?: number, options?: RawAxiosRequestConfig) {
         return BillingApiFp(this.configuration).billingAnalytics(months, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public billingCostSummary(options?: RawAxiosRequestConfig) {
+        return BillingApiFp(this.configuration).billingCostSummary(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

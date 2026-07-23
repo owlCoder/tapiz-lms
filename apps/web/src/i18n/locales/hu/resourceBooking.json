@@ -1,0 +1,83 @@
+{
+  "page": {
+    "title": "Erőforrás-foglalás",
+    "subtitle": "Foglaljon termeket, eszközöket és laborokat az oktatáshoz.",
+    "info": "Ellenőrizze az erőforrások elérhetőségét, és hozzon létre foglalást a kívánt időpontra.",
+    "newBooking": "Új foglalás"
+  },
+  "inventoryPage": {
+    "title": "Erőforrások",
+    "subtitle": "Kezelje a kar termeinek, eszközeinek és laborjainak nyilvántartását.",
+    "info": "Az itt létrehozott erőforrásokat az asszisztensek és a kari menedzserek foglalhatják le.",
+    "newResource": "Új erőforrás"
+  },
+  "type": {
+    "room": "Terem",
+    "equipment": "Eszköz",
+    "lab": "Labor"
+  },
+  "table": {
+    "name": "Név",
+    "type": "Típus",
+    "capacity": "Kapacitás",
+    "status": "Állapot",
+    "active": "Aktív",
+    "inactive": "Inaktív",
+    "actions": "Műveletek",
+    "edit": "Szerkesztés",
+    "delete": "Törlés",
+    "empty": "Nincs megadott erőforrás"
+  },
+  "form": {
+    "createTitle": "Új erőforrás",
+    "editTitle": "Erőforrás szerkesztése",
+    "subtitle": "Adja meg az erőforrás adatait",
+    "nameLabel": "Név",
+    "typeLabel": "Típus",
+    "capacityLabel": "Kapacitás",
+    "capacityPlaceholder": "Opcionális",
+    "descriptionLabel": "Leírás",
+    "nameRequired": "A név megadása kötelező",
+    "save": "Mentés",
+    "saving": "Mentés...",
+    "cancel": "Mégse",
+    "createError": "Nem sikerült létrehozni az erőforrást",
+    "updateError": "Nem sikerült módosítani az erőforrást"
+  },
+  "delete": {
+    "title": "Törli a(z) \"{{name}}\" erőforrást?",
+    "description": "Ez a művelet végleges. Az erőforráshoz tartozó meglévő foglalások megmaradnak az előzményekben, de az erőforrás új foglalásra többé nem lesz elérhető.",
+    "confirm": "Törlés"
+  },
+  "booking": {
+    "resourceLabel": "Erőforrás",
+    "resourcePlaceholder": "Válasszon erőforrást",
+    "startLabel": "Kezdés",
+    "endLabel": "Vége",
+    "purposeLabel": "Cél",
+    "purposePlaceholder": "Opcionális - pl. konzultáció, előadás...",
+    "resourceRequired": "Válasszon erőforrást",
+    "dateRequired": "Adja meg a kezdési és befejezési időt",
+    "startInFuture": "A kezdésnek a jövőben kell lennie",
+    "endAfterStart": "A végnek a kezdés után kell lennie",
+    "save": "Foglalás",
+    "saving": "Foglalás...",
+    "cancel": "Mégse",
+    "createSuccess": "A foglalás létrejött",
+    "createError": "Nem sikerült létrehozni a foglalást",
+    "cancelBooking": "Foglalás lemondása",
+    "cancelSuccess": "A foglalás lemondva",
+    "cancelError": "Nem sikerült lemondani a foglalást",
+    "cancelTitle": "Lemondja a foglalást?",
+    "cancelDescription": "Az időpont ismét elérhető lesz más foglalások számára.",
+    "cancelConfirm": "Foglalás lemondása",
+    "myBookings": "Foglalásaim",
+    "empty": "Nincs aktív foglalás",
+    "emptyAction": "Hozza létre az első erőforrás-foglalást",
+    "capacity": "Kapacitás: {{capacity}}"
+  },
+  "nav": {
+    "resourceBooking": "Erőforrás-foglalás",
+    "resources": "Erőforrások"
+  }
+}

@@ -55,6 +55,17 @@ export interface AssistantWorkloadKpi {
   studentCount: number;
 }
 
+/** One row in the cross-department analytics comparison — `departmentId: null` is the "Unassigned" bucket. */
+export interface DepartmentComparisonRow {
+  departmentId:      number | null;
+  departmentName:    string;
+  subjectCount:      number;
+  assistantCount:    number;
+  studentCount:      number;
+  avgAttendanceRate: number | null;
+  avgGrade:          number | null;
+}
+
 export const facultyAnalyticsService = {
   getKpi: (days = 30) =>
     apiClient.get<FacultyKpiSummary>("/faculty-manager/analytics/kpi", { params: { days } }),
@@ -64,4 +75,7 @@ export const facultyAnalyticsService = {
 
   getAssistantWorkload: () =>
     apiClient.get<AssistantWorkloadKpi[]>("/faculty-manager/analytics/assistant-workload"),
+
+  getDepartmentComparison: () =>
+    apiClient.get<DepartmentComparisonRow[]>("/faculty-manager/analytics/departments"),
 };

@@ -1071,6 +1071,20 @@ ALTER TABLE billing.invoices DROP CONSTRAINT IF EXISTS invoices_number_when_issu
 ALTER TABLE billing.invoices ADD CONSTRAINT invoices_number_when_issued
   CHECK ((number IS NOT NULL) OR (status IN ('draft', 'void')));
 
+-- ── subjects.department_id ────────────────────────────────────
+-- Faculty manager cross-department analytics comparison: lets a subject (like an assistant)
+-- optionally belong to a department. Nullable — existing subjects get NULL ("Unassigned" in
+-- the analytics breakdown), no forced backfill.
+ALTER TABLE subjects ADD COLUMN IF NOT EXISTS department_id INTEGER REFERENCES departments(id) ON DELETE SET NULL;
+
+-- ── chairs.department_id fix ──────────────────────────────────
+-- Original FK had no ON DELETE clause (defaulted to RESTRICT), so deleting a department
+-- with existing chairs would DB-error. A chair without its department is meaningless
+-- (unlike subjects/assistants, which may legitimately have no department), so CASCADE.
+ALTER TABLE chairs DROP CONSTRAINT IF EXISTS chairs_department_id_fkey;
+ALTER TABLE chairs ADD CONSTRAINT chairs_department_id_fkey
+  FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE;
+
 -- ── usage_snapshots ─────────────────────────────────────────────
 -- Monthly point-in-time capture (`POST /billing/usage-snapshots/run`, CRON_SECRET) of
 -- InvoiceService.getUsageSnapshot() output — the persistence layer that makes usage
@@ -1083,4 +1097,33 @@ CREATE TABLE IF NOT EXISTS usage_snapshots (
   storage_bytes_used     BIGINT      NOT NULL,
   storage_bytes_quota    BIGINT,
   captured_at            TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- ── resources / resource_bookings ────────────────────────────────
+-- Resource Booking feature: generalizes the office-hours slot/booking pattern to bookable
+-- physical inventory (rooms/equipment/labs) owned by a faculty. Unlike office-hours slots
+-- (multiple simultaneous bookings up to maxBookings), a resource is exclusive-use per time
+-- window — conflict checking is real interval overlap, enforced in ResourceBookingRepository.
+CREATE TABLE IF NOT EXISTS resources (
+  id           SERIAL       PRIMARY KEY,
+  faculty_id   INTEGER      NOT NULL REFERENCES faculties(id) ON DELETE CASCADE,
+  name         VARCHAR(200) NOT NULL,
+  type         VARCHAR(20)  NOT NULL DEFAULT 'room', -- room | equipment | lab
+  capacity     INTEGER,
+  description  TEXT         NOT NULL DEFAULT '',
+  is_active    BOOLEAN      NOT NULL DEFAULT TRUE,
+  created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS resource_bookings (
+  id                 SERIAL       PRIMARY KEY,
+  resource_id        INTEGER      NOT NULL REFERENCES resources(id) ON DELETE CASCADE,
+  booked_by_user_id  INTEGER      NOT NULL,
+  booked_by_role     VARCHAR(20)  NOT NULL, -- assistant | faculty_manager
+  start_time         TIMESTAMPTZ  NOT NULL,
+  end_time           TIMESTAMPTZ  NOT NULL,
+  status             VARCHAR(20)  NOT NULL DEFAULT 'confirmed', -- confirmed | cancelled
+  purpose            TEXT         NOT NULL DEFAULT '',
+  created_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  cancelled_at       TIMESTAMPTZ  NULL
 );

@@ -1,0 +1,83 @@
+{
+  "page": {
+    "title": "Resource Booking",
+    "subtitle": "Book classrooms, equipment, and labs for teaching.",
+    "info": "Check resource availability and create a booking for the time you need.",
+    "newBooking": "New booking"
+  },
+  "inventoryPage": {
+    "title": "Resources",
+    "subtitle": "Manage the faculty's inventory of classrooms, equipment, and labs.",
+    "info": "Resources you create here can be booked by assistants and faculty managers.",
+    "newResource": "New resource"
+  },
+  "type": {
+    "room": "Room",
+    "equipment": "Equipment",
+    "lab": "Lab"
+  },
+  "table": {
+    "name": "Name",
+    "type": "Type",
+    "capacity": "Capacity",
+    "status": "Status",
+    "active": "Active",
+    "inactive": "Inactive",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "empty": "No resources defined"
+  },
+  "form": {
+    "createTitle": "New resource",
+    "editTitle": "Edit resource",
+    "subtitle": "Enter the resource details",
+    "nameLabel": "Name",
+    "typeLabel": "Type",
+    "capacityLabel": "Capacity",
+    "capacityPlaceholder": "Optional",
+    "descriptionLabel": "Description",
+    "nameRequired": "Name is required",
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "createError": "Failed to create resource",
+    "updateError": "Failed to update resource"
+  },
+  "delete": {
+    "title": "Delete resource \"{{name}}\"?",
+    "description": "This action is permanent. Existing bookings for this resource stay in history, but the resource will no longer be available for new bookings.",
+    "confirm": "Delete"
+  },
+  "booking": {
+    "resourceLabel": "Resource",
+    "resourcePlaceholder": "Select a resource",
+    "startLabel": "Start",
+    "endLabel": "End",
+    "purposeLabel": "Purpose",
+    "purposePlaceholder": "Optional - e.g. office hours, lecture...",
+    "resourceRequired": "Select a resource",
+    "dateRequired": "Enter a start and end time",
+    "startInFuture": "Start must be in the future",
+    "endAfterStart": "End must be after start",
+    "save": "Book",
+    "saving": "Booking...",
+    "cancel": "Cancel",
+    "createSuccess": "Booking created",
+    "createError": "Failed to create booking",
+    "cancelBooking": "Cancel booking",
+    "cancelSuccess": "Booking cancelled",
+    "cancelError": "Failed to cancel booking",
+    "cancelTitle": "Cancel booking?",
+    "cancelDescription": "The time slot will become available for other bookings again.",
+    "cancelConfirm": "Cancel booking",
+    "myBookings": "My bookings",
+    "empty": "No active bookings",
+    "emptyAction": "Create your first resource booking",
+    "capacity": "Capacity: {{capacity}}"
+  },
+  "nav": {
+    "resourceBooking": "Resource Booking",
+    "resources": "Resources"
+  }
+}

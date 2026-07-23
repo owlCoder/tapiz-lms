@@ -555,6 +555,24 @@
       "earlyRenewalBanner": "Obnovi sada i uštedi {{percent}}% - licenca ističe {{date}}, što ostvaruje popust za ranu obnovu.",
       "idActivationText": "ID aktivacije je jedinstveni identifikator upotrebljen u toku primene licence na Vaš nalog ili ustanovu. Activation ID priložite po potrebi korisničkoj podršci."
     },
+    "costDashboard": {
+      "title": "Kontrolna tabla troškova",
+      "subtitle": "Cena plana, potrošnja skladišta i mesta u licenci za vaš fakultet na jednom mestu.",
+      "info": "Troškovi se agregiraju iz aktivnog plana, potrošnje skladišta i limita mesta u licenci.",
+      "overviewTitle": "Kontrolna tabla troškova",
+      "loading": "Učitavanje pregleda troškova...",
+      "planPrice": "Cena plana",
+      "perMonth": "mesec",
+      "storageUsed": "Iskorišćeno skladište",
+      "seatsUsed": "Iskorišćena mesta",
+      "storageMeter": "Skladište",
+      "seatsMeter": "Mesta u licenci",
+      "unlimited": "Neograničeno",
+      "caveat": "Mesta u licenci prikazuju broj kreiranih predmeta u odnosu na limit mesta aktivne licence. Trošak prekoračenja se ne računa - potrošnja se prikazuje samo uz svoj limit.",
+      "errors": {
+        "generic": "Učitavanje pregleda troškova nije uspelo."
+      }
+    },
     "departments": {
       "info": "Upravljanje departmanima i katedrama - kreiranje, pregled i brisanje organizacionih jedinica fakulteta.",
       "columns": {
@@ -596,6 +614,17 @@
         "toastSaved": "Kvota departmana sačuvana",
         "toastError": "Čuvanje kvote departmana nije uspelo",
         "errorExceedsFaculty": "Zbir kvota departmana bi prevazišao sopstvenu kvotu fakulteta (plan/licenca)."
+      },
+      "subjectAssignment": {
+        "action": "Predmeti",
+        "title": "Dodela predmeta",
+        "subtitle": "{{name}} - dodelite predmete ovom departmanu",
+        "assign": "Dodeli predmet",
+        "unassign": "Ukloni",
+        "empty": "Nema dodeljenih predmeta",
+        "searchPlaceholder": "Pretraži predmete...",
+        "toastSaved": "Departman predmeta ažuriran",
+        "toastError": "Ažuriranje departmana predmeta nije uspelo"
       }
     },
     "studyPrograms": {
@@ -646,7 +675,14 @@
       "colAssistant": "Asistent",
       "colSubjects": "Predmeti",
       "colSessions": "Termini",
-      "colStudents": "Studenti"
+      "colStudents": "Studenti",
+      "departmentComparisonTitle": "Departmani (poslednjih 30 dana)",
+      "colDepartment": "Departman",
+      "colAssistants": "Asistenti",
+      "colAvgAttendance": "Prosečno prisustvo",
+      "colAvgGrade": "Prosečna prolaznost",
+      "unassigned": "Nedodeljeno",
+      "noData": "-"
     },
     "healthScore": {
       "loading": "Izračunavanje ocene stanja...",

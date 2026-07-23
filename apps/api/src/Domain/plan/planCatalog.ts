@@ -31,11 +31,26 @@ export type PlanFeature = FeatureKey | "*";
 export interface PlanLimits {
   maxSubjects: number;
   features: readonly PlanFeature[];
+  /** Monthly list price in minor currency units (matches `billing` domain's `z.int()` minor-unit convention). */
+  price: PlanPrice;
 }
 
 export interface PublicPlanLimits {
   maxSubjects: number | null;
   features: readonly PlanFeature[];
+  price: PlanPrice;
+}
+
+/**
+ * Static list price per plan — separate from the DB-backed `PlanDefinition` (super_admin-editable
+ * feature/limit overrides via `/admin/plans`). No queryable per-faculty real price exists yet
+ * (see `InvoiceService`, where unit prices are entered manually at invoice time); this is the
+ * reference price the faculty-manager cost dashboard (`billingCostSummary`) reads against.
+ */
+export interface PlanPrice {
+  amountMinor: number;
+  currency: "RSD";
+  period: "month";
 }
 
 export const PLAN_LIMITS = {
@@ -49,6 +64,8 @@ export const PLAN_LIMITS = {
       "materials",
       "posts",
     ],
+    // Free tier: no subjects/attendance costs to recover at this scale.
+    price: { amountMinor: 0, currency: "RSD", period: "month" },
   },
   pro: {
     // Capped (not unlimited): hosting costs scale with subjects; only the
@@ -67,10 +84,14 @@ export const PLAN_LIMITS = {
       "mail",
       "boards_unlimited",
     ],
+    // 4,990.00 RSD/month - mid-tier SaaS pricing for a department-sized faculty.
+    price: { amountMinor: 499000, currency: "RSD", period: "month" },
   },
   institution: {
     maxSubjects: Number.POSITIVE_INFINITY,
     features: ["*"],
+    // 19,990.00 RSD/month - uncapped subjects/features, priced for a whole institution.
+    price: { amountMinor: 1999000, currency: "RSD", period: "month" },
   },
 } as const satisfies Record<PlanType, PlanLimits>;
 
@@ -101,6 +122,7 @@ export function toPublicPlanCatalog(): Record<PlanType, PublicPlanLimits> {
         {
           maxSubjects: Number.isFinite(limits.maxSubjects) ? limits.maxSubjects : null,
           features: limits.features,
+          price: limits.price,
         },
       ];
     }),

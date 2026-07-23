@@ -555,6 +555,24 @@
       "idActivationText": "The Activation ID is a unique identifier used when applying the license to your account or institution. Share the Activation ID with support if needed.",
       "earlyRenewalBanner": "Renew now and save {{percent}}% - your license expires on {{date}}, which qualifies for our early-renewal discount."
     },
+    "costDashboard": {
+      "title": "Cost Dashboard",
+      "subtitle": "Plan price, storage usage and license seats for your faculty in one place.",
+      "info": "Costs are aggregated from the active plan, storage usage and license seat limits.",
+      "overviewTitle": "Cost Dashboard",
+      "loading": "Loading cost summary...",
+      "planPrice": "Plan price",
+      "perMonth": "month",
+      "storageUsed": "Storage used",
+      "seatsUsed": "Seats used",
+      "storageMeter": "Storage",
+      "seatsMeter": "License seats",
+      "unlimited": "Unlimited",
+      "caveat": "License seats reflect subjects created against the active license's seat limit. No overage cost is calculated - usage is shown alongside its quota only.",
+      "errors": {
+        "generic": "Failed to load cost summary."
+      }
+    },
     "departments": {
       "info": "Manage departments and chairs - create, view and delete organizational units of the faculty.",
       "columns": {
@@ -596,6 +614,17 @@
         "toastSaved": "Department quota saved",
         "toastError": "Failed to save department quota",
         "errorExceedsFaculty": "Sum of department quotas would exceed the faculty's own plan/license quota."
+      },
+      "subjectAssignment": {
+        "action": "Subjects",
+        "title": "Subject assignment",
+        "subtitle": "{{name}} - assign subjects to this department",
+        "assign": "Assign subject",
+        "unassign": "Remove",
+        "empty": "No subjects assigned",
+        "searchPlaceholder": "Search subjects...",
+        "toastSaved": "Subject department updated",
+        "toastError": "Failed to update subject department"
       }
     },
     "studyPrograms": {
@@ -646,7 +675,14 @@
       "colAssistant": "Assistant",
       "colSubjects": "Subjects",
       "colSessions": "Sessions",
-      "colStudents": "Students"
+      "colStudents": "Students",
+      "departmentComparisonTitle": "Departments (last 30 days)",
+      "colDepartment": "Department",
+      "colAssistants": "Assistants",
+      "colAvgAttendance": "Avg. attendance",
+      "colAvgGrade": "Avg. pass rate",
+      "unassigned": "Unassigned",
+      "noData": "-"
     },
     "healthScore": {
       "loading": "Computing health score...",

@@ -8,7 +8,9 @@ import {
 import {
   billingAnalyticsResultSchema, invoiceActionResultSchema, invoiceListResultSchema, invoiceSchema, invoiceWithLinesSchema,
 } from "./billingResponses";
-import { billingUsageSnapshotSchema, billingUsageForecastSchema, billingUsageOverviewListSchema } from "./billingUsageResponses";
+import {
+  billingUsageSnapshotSchema, billingUsageForecastSchema, billingUsageOverviewListSchema, billingCostSummarySchema,
+} from "./billingUsageResponses";
 
 /** All billing routes are `super_admin`-only — mirrors the legacy router's `r.use("*", authorize("super_admin"))`. */
 const billingSecurity = { type: "bearer" as const, roles: ["super_admin" as const] };
@@ -130,6 +132,32 @@ export const billingUsageForecastContract = defineContract({
   request: { params: billingUsageParamSchema },
   responses: {
     200: { json: billingUsageForecastSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/**
+ * Faculty-manager "budget/cost" dashboard: current plan + its list price, storage usage vs.
+ * quota, and license seats — the caller's own faculty is resolved from `user.facultyId` in the
+ * handler (same as `licenseActivate`), no `boundType`/`boundId` param needed. Registered before
+ * `billingGetContract` for the same literal-segment-vs-param-route reason as the other literal
+ * routes above.
+ */
+export const billingCostSummaryContract = defineContract({
+  operationId: "billingCostSummary",
+  tags: ["billing"],
+  method: "get",
+  path: "/cost-summary",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: billingCostSummarySchema },
     400: { json: errorEnvelopeSchema },
     401: { json: errorEnvelopeSchema },
     403: { json: errorEnvelopeSchema },
@@ -294,6 +322,7 @@ export const billingContractManifest = defineContractRouter({
     billingUsageOverviewContract,
     billingUsageContract,
     billingUsageForecastContract,
+    billingCostSummaryContract,
     billingGetContract,
     billingUpdateDraftContract,
     billingIssueContract,

@@ -60,6 +60,8 @@ import type { IMailboxServiceClient } from "../../Domain/ports/IMailboxServiceCl
 import { HttpMailboxServiceClient } from "../mailbox/HttpMailboxServiceClient";
 import { buildPlanningServices, type PlanningServices } from "./services/buildPlanningServices";
 import { buildApiKeyServices, type ApiKeyServices } from "./services/buildApiKeyServices";
+import type { IResourceBookingService } from "../../Domain/services/resourceBooking/IResourceBookingService";
+import { buildResourceBookingServices } from "./services/buildResourceBookingServices";
 
 export interface AppServices extends PlanningServices, ApiKeyServices, InfraServices {
   logger:                  ILogger;
@@ -104,6 +106,7 @@ export interface AppServices extends PlanningServices, ApiKeyServices, InfraServ
   documentFolderService:   IDocumentFolderService;
   planDefinitionService:   IPlanDefinitionService;
   mailboxClient:           IMailboxServiceClient;
+  resourceBookingService:  IResourceBookingService;
 }
 
 export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger(), db: Db): AppServices {
@@ -147,5 +150,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     mailboxClient,
     ...buildPlanningServices(r),
     ...buildApiKeyServices(r),
+    ...buildResourceBookingServices(r),
   };
 }

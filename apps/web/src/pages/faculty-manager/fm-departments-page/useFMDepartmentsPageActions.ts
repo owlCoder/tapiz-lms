@@ -19,6 +19,9 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
   const [searchInput, setSearchInput] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget>(null);
+  const [subjectsDeptTarget, setSubjectsDeptTarget] = useState<FMDepartment | null>(null);
+  const [subjectSearchInput, setSubjectSearchInput] = useState("");
+  const [subjectSearchOpen, setSubjectSearchOpen] = useState(false);
 
   const createDeptMutation = useMutation({
     mutationFn: () =>
@@ -114,6 +117,17 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
     },
   });
 
+  const assignSubjectMutation = useMutation({
+    mutationFn: ({ subjectId, departmentId }: { subjectId: number; departmentId: number | null }) =>
+      facultyManagerService.assignSubjectDepartment(subjectId, departmentId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["fm", "subjects"] });
+      queryClient.invalidateQueries({ queryKey: ["faculty-analytics", "department-comparison"] });
+      setSubjectSearchInput("");
+      setSubjectSearchOpen(false);
+    },
+  });
+
   const handleSelectDepartment = (departmentId: number) => {
     setSelectedDept((current) => (current === departmentId ? null : departmentId));
     setSelectedChair(null);
@@ -179,6 +193,13 @@ export function useFMDepartmentsPageActions({ queryClient }: Params) {
     deleteChairMutation,
     assignMutation,
     unassignMutation,
+    subjectsDeptTarget,
+    setSubjectsDeptTarget,
+    subjectSearchInput,
+    setSubjectSearchInput,
+    subjectSearchOpen,
+    setSubjectSearchOpen,
+    assignSubjectMutation,
     handleSelectDepartment,
     handleSelectChair,
     handleDelete,

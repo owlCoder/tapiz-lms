@@ -28,6 +28,8 @@ import type { DraftDelete200Response } from '../model';
 // @ts-ignore
 import type { FmAssignAssistantToChairRequest } from '../model';
 // @ts-ignore
+import type { FmAssignSubjectDepartmentRequest } from '../model';
+// @ts-ignore
 import type { FmCreateAssistant201Response } from '../model';
 // @ts-ignore
 import type { FmCreateAssistantRequest } from '../model';
@@ -43,6 +45,10 @@ import type { FmGetAnalyticsKpi200Response } from '../model';
 import type { FmGetAssistantWorkload200ResponseInner } from '../model';
 // @ts-ignore
 import type { FmGetAssistants200ResponseInner } from '../model';
+// @ts-ignore
+import type { FmGetDepartmentAnalytics200ResponseInner } from '../model';
+// @ts-ignore
+import type { FmGetDepartmentSubjects200ResponseInner } from '../model';
 // @ts-ignore
 import type { FmGetHealthScore200Response } from '../model';
 // @ts-ignore
@@ -229,6 +235,48 @@ export const FacultyManagerApiAxiosParamCreator = function (configuration?: Conf
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(fmAssignAssistantToChairRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {FmAssignSubjectDepartmentRequest} fmAssignSubjectDepartmentRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fmAssignSubjectDepartment: async (id: number, fmAssignSubjectDepartmentRequest: FmAssignSubjectDepartmentRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('fmAssignSubjectDepartment', 'id', id)
+            // verify required parameter 'fmAssignSubjectDepartmentRequest' is not null or undefined
+            assertParamExists('fmAssignSubjectDepartment', 'fmAssignSubjectDepartmentRequest', fmAssignSubjectDepartmentRequest)
+            const localVarPath = `/faculty-manager/subjects/{id}/department`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(fmAssignSubjectDepartmentRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -645,6 +693,72 @@ export const FacultyManagerApiAxiosParamCreator = function (configuration?: Conf
             assertParamExists('fmGetChairs', 'deptId', deptId)
             const localVarPath = `/faculty-manager/departments/{deptId}/chairs`
                 .replace('{deptId}', encodeURIComponent(String(deptId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fmGetDepartmentAnalytics: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/faculty-manager/analytics/departments`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fmGetDepartmentSubjects: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/faculty-manager/subjects`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1178,6 +1292,19 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {number} id 
+         * @param {FmAssignSubjectDepartmentRequest} fmAssignSubjectDepartmentRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async fmAssignSubjectDepartment(id: number, fmAssignSubjectDepartmentRequest: FmAssignSubjectDepartmentRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.fmAssignSubjectDepartment(id, fmAssignSubjectDepartmentRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmAssignSubjectDepartment']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {FmCreateAssistantRequest} fmCreateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1315,6 +1442,28 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fmGetChairs(deptId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmGetChairs']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async fmGetDepartmentAnalytics(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<FmGetDepartmentAnalytics200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.fmGetDepartmentAnalytics(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmGetDepartmentAnalytics']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async fmGetDepartmentSubjects(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<FmGetDepartmentSubjects200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.fmGetDepartmentSubjects(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmGetDepartmentSubjects']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1510,6 +1659,16 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
         },
         /**
          * 
+         * @param {number} id 
+         * @param {FmAssignSubjectDepartmentRequest} fmAssignSubjectDepartmentRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fmAssignSubjectDepartment(id: number, fmAssignSubjectDepartmentRequest: FmAssignSubjectDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
+            return localVarFp.fmAssignSubjectDepartment(id, fmAssignSubjectDepartmentRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {FmCreateAssistantRequest} fmCreateAssistantRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1612,6 +1771,22 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
          */
         fmGetChairs(deptId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<InstitutionListChairsByDepartment200ResponseInner>> {
             return localVarFp.fmGetChairs(deptId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fmGetDepartmentAnalytics(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetDepartmentAnalytics200ResponseInner>> {
+            return localVarFp.fmGetDepartmentAnalytics(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fmGetDepartmentSubjects(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetDepartmentSubjects200ResponseInner>> {
+            return localVarFp.fmGetDepartmentSubjects(options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1764,6 +1939,15 @@ export interface FacultyManagerApiInterface {
 
     /**
      * 
+     * @param {number} id 
+     * @param {FmAssignSubjectDepartmentRequest} fmAssignSubjectDepartmentRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    fmAssignSubjectDepartment(id: number, fmAssignSubjectDepartmentRequest: FmAssignSubjectDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
+
+    /**
+     * 
      * @param {FmCreateAssistantRequest} fmCreateAssistantRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1854,6 +2038,20 @@ export interface FacultyManagerApiInterface {
      * @throws {RequiredError}
      */
     fmGetChairs(deptId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<InstitutionListChairsByDepartment200ResponseInner>>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    fmGetDepartmentAnalytics(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetDepartmentAnalytics200ResponseInner>>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    fmGetDepartmentSubjects(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetDepartmentSubjects200ResponseInner>>;
 
     /**
      * 
@@ -2001,6 +2199,17 @@ export class FacultyManagerApi extends BaseAPI implements FacultyManagerApiInter
 
     /**
      * 
+     * @param {number} id 
+     * @param {FmAssignSubjectDepartmentRequest} fmAssignSubjectDepartmentRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public fmAssignSubjectDepartment(id: number, fmAssignSubjectDepartmentRequest: FmAssignSubjectDepartmentRequest, options?: RawAxiosRequestConfig) {
+        return FacultyManagerApiFp(this.configuration).fmAssignSubjectDepartment(id, fmAssignSubjectDepartmentRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {FmCreateAssistantRequest} fmCreateAssistantRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2114,6 +2323,24 @@ export class FacultyManagerApi extends BaseAPI implements FacultyManagerApiInter
      */
     public fmGetChairs(deptId: number, options?: RawAxiosRequestConfig) {
         return FacultyManagerApiFp(this.configuration).fmGetChairs(deptId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public fmGetDepartmentAnalytics(options?: RawAxiosRequestConfig) {
+        return FacultyManagerApiFp(this.configuration).fmGetDepartmentAnalytics(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public fmGetDepartmentSubjects(options?: RawAxiosRequestConfig) {
+        return FacultyManagerApiFp(this.configuration).fmGetDepartmentSubjects(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

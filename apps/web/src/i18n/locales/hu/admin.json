@@ -555,6 +555,24 @@
       "earlyRenewalBanner": "Újíts meg most, és spórolj {{percent}}%-ot - a licenced {{date}} napon jár le, ami jogosult a korai megújítási kedvezményre.",
       "idActivationText": "Az aktiválási azonosító egy egyedi azonosító, amelyet a licenc fiókjára vagy intézményére való alkalmazásakor használnak. Szükség esetén ossza meg a támogatással."
     },
+    "costDashboard": {
+      "title": "Költség irányítópult",
+      "subtitle": "A csomag ára, a tárhelyhasználat és a licencférőhelyek egy helyen a kara számára.",
+      "info": "A költségek az aktív csomagból, a tárhelyhasználatból és a licencférőhely-korlátokból származnak.",
+      "overviewTitle": "Költség irányítópult",
+      "loading": "Költségösszesítő betöltése...",
+      "planPrice": "Csomag ára",
+      "perMonth": "hónap",
+      "storageUsed": "Felhasznált tárhely",
+      "seatsUsed": "Felhasznált férőhelyek",
+      "storageMeter": "Tárhely",
+      "seatsMeter": "Licencférőhelyek",
+      "unlimited": "Korlátlan",
+      "caveat": "A licencférőhelyek a létrehozott tantárgyakat mutatják az aktív licenc férőhely-korlátjához viszonyítva. Túllépési költség nincs kiszámítva - a használat csak a kvótája mellett jelenik meg.",
+      "errors": {
+        "generic": "A költségösszesítő betöltése sikertelen."
+      }
+    },
     "departments": {
       "info": "Kezelje a tanszékeket és székeket - hozzon létre, tekintsen meg és töröljön szervezeti egységeket.",
       "columns": {
@@ -596,6 +614,17 @@
         "toastSaved": "Tanszéki kvóta mentve",
         "toastError": "A tanszéki kvóta mentése sikertelen",
         "errorExceedsFaculty": "A tanszéki kvóták összege meghaladná a kar saját (terv/licenc) kvótáját."
+      },
+      "subjectAssignment": {
+        "action": "Tantárgyak",
+        "title": "Tantárgy hozzárendelés",
+        "subtitle": "{{name}} - tantárgyak hozzárendelése ehhez a tanszékhez",
+        "assign": "Tantárgy hozzárendelése",
+        "unassign": "Eltávolítás",
+        "empty": "Nincs hozzárendelt tantárgy",
+        "searchPlaceholder": "Tantárgyak keresése...",
+        "toastSaved": "Tantárgy tanszéke frissítve",
+        "toastError": "A tantárgy tanszékének frissítése sikertelen"
       }
     },
     "studyPrograms": {
@@ -646,7 +675,14 @@
       "colAssistant": "Asszisztens",
       "colSubjects": "Tantárgyak",
       "colSessions": "Terminók",
-      "colStudents": "Hallgatók"
+      "colStudents": "Hallgatók",
+      "departmentComparisonTitle": "Tanszékek (elmúlt 30 nap)",
+      "colDepartment": "Tanszék",
+      "colAssistants": "Asszisztensek",
+      "colAvgAttendance": "Átl. részvétel",
+      "colAvgGrade": "Átl. sikeres arány",
+      "unassigned": "Nincs hozzárendelve",
+      "noData": "-"
     },
     "healthScore": {
       "activity": "Aktivitás",
