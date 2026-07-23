@@ -1,25 +1,39 @@
 {
   "page": {
     "title": "Resource Booking",
-    "subtitle": "Book classrooms, equipment, and labs for teaching.",
-    "info": "Check resource availability and create a booking for the time you need.",
+    "subtitle": "Book rooms and equipment for teaching.",
+    "info": "Check availability and create a booking for the time you need.",
     "newBooking": "New booking"
   },
   "inventoryPage": {
     "title": "Resources",
-    "subtitle": "Manage the faculty's inventory of classrooms, equipment, and labs.",
-    "info": "Resources you create here can be booked by assistants and faculty managers.",
-    "newResource": "New resource",
-    "tabInventory": "Inventory"
+    "subtitle": "Manage the faculty's rooms and bookable equipment.",
+    "info": "Rooms and equipment you create here can be booked by assistants and faculty managers.",
+    "newResource": "New equipment",
+    "tabRooms": "Rooms",
+    "tabEquipment": "Equipment"
   },
   "type": {
-    "room": "Room",
-    "equipment": "Equipment",
-    "lab": "Lab"
+    "equipment": "Equipment"
+  },
+  "roomType": {
+    "classroom": "Classroom",
+    "lecture_hall": "Lecture hall",
+    "lab": "Lab",
+    "office": "Office",
+    "defense_hall": "Defense hall"
+  },
+  "bookingType": {
+    "lecture": "Lecture",
+    "exercise": "Exercise",
+    "meeting": "Meeting",
+    "defense": "Thesis defense",
+    "other": "Other"
   },
   "table": {
     "name": "Name",
     "type": "Type",
+    "equipmentType": "Category",
     "capacity": "Capacity",
     "status": "Status",
     "active": "Active",
@@ -27,14 +41,16 @@
     "actions": "Actions",
     "edit": "Edit",
     "delete": "Delete",
-    "empty": "No resources defined"
+    "empty": "Nothing defined yet"
   },
   "form": {
-    "createTitle": "New resource",
-    "editTitle": "Edit resource",
-    "subtitle": "Enter the resource details",
+    "createTitle": "New equipment",
+    "editTitle": "Edit equipment",
+    "subtitle": "Enter the equipment details",
     "nameLabel": "Name",
     "typeLabel": "Type",
+    "equipmentTypeLabel": "Category",
+    "equipmentTypePlaceholder": "e.g. VR, camera, AV",
     "capacityLabel": "Capacity",
     "capacityPlaceholder": "Optional",
     "descriptionLabel": "Description",
@@ -42,22 +58,40 @@
     "save": "Save",
     "saving": "Saving...",
     "cancel": "Cancel",
-    "createError": "Failed to create resource",
-    "updateError": "Failed to update resource"
+    "createError": "Failed to create",
+    "updateError": "Failed to update"
+  },
+  "room": {
+    "newRoom": "New room",
+    "createTitle": "New room",
+    "editTitle": "Edit room",
+    "formSubtitle": "Enter the room details",
+    "typeLabel": "Room type",
+    "manageEquipment": "Manage equipment",
+    "equipmentEditorTitle": "Fixed equipment inventory",
+    "equipmentNameLabel": "Item name",
+    "equipmentQuantityLabel": "Quantity",
+    "equipmentNoteLabel": "Note",
+    "equipmentNotePlaceholder": "Optional",
+    "addEquipment": "Add item",
+    "equipmentEmpty": "No fixed equipment listed for this room",
+    "fixedEquipmentLabel": "Room's fixed equipment",
+    "extraEquipmentLabel": "Request extra portable equipment"
   },
   "delete": {
-    "title": "Delete resource \"{{name}}\"?",
-    "description": "This action is permanent. Existing bookings for this resource stay in history, but the resource will no longer be available for new bookings.",
+    "title": "Delete \"{{name}}\"?",
+    "description": "This action is permanent. Existing bookings stay in history, but this item will no longer be available for new bookings.",
     "confirm": "Delete"
   },
   "booking": {
     "resourceLabel": "Resource",
-    "resourcePlaceholder": "Select a resource",
+    "resourcePlaceholder": "Select a room or equipment",
     "startLabel": "Start",
     "endLabel": "End",
+    "typeLabel": "Booking type",
     "purposeLabel": "Purpose",
     "purposePlaceholder": "Optional - e.g. office hours, lecture...",
-    "resourceRequired": "Select a resource",
+    "resourceRequired": "Select a room or equipment",
     "dateRequired": "Enter a start and end time",
     "startInFuture": "Start must be in the future",
     "endAfterStart": "End must be after start",
@@ -74,15 +108,21 @@
     "cancelConfirm": "Cancel booking",
     "myBookings": "My bookings",
     "empty": "No active bookings",
-    "emptyAction": "Create your first resource booking",
+    "emptyAction": "Create your first booking",
     "capacity": "Capacity: {{capacity}}"
+  },
+  "defense": {
+    "candidateLabel": "Candidate name",
+    "mentorLabel": "Mentor name",
+    "thesisTitleLabel": "Thesis title",
+    "incomplete": "Enter the candidate name, mentor name, and thesis title"
   },
   "nav": {
     "resourceBooking": "Resource Booking",
     "resources": "Resources"
   },
   "timeline": {
-    "selectResource": "Select a resource to see its schedule",
+    "selectResource": "Select a room or equipment to see its schedule",
     "prevDay": "Previous day",
     "nextDay": "Next day",
     "today": "Today",

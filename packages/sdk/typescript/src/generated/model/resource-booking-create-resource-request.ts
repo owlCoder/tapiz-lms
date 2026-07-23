@@ -16,17 +16,8 @@
 
 export interface ResourceBookingCreateResourceRequest {
     'name': string;
-    'type': ResourceBookingCreateResourceRequestTypeEnum;
+    'equipmentType': string;
     'capacity'?: number;
     'description': string;
 }
-
-export const ResourceBookingCreateResourceRequestTypeEnum = {
-    room: 'room',
-    equipment: 'equipment',
-    lab: 'lab',
-} as const;
-
-export type ResourceBookingCreateResourceRequestTypeEnum = typeof ResourceBookingCreateResourceRequestTypeEnum[keyof typeof ResourceBookingCreateResourceRequestTypeEnum];
-
 

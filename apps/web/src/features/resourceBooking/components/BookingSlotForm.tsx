@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { ResourceDto } from "@tapizlabs/sdk/resource-booking";
-import { useCreateBooking, useRequestBooking } from "../hooks/useResourceBooking";
+import type { BookingType, ResourceDto } from "@tapizlabs/sdk/resource-booking";
+import type { BookingTarget } from "./ResourcePicker";
+import { RoomEquipmentPicker } from "./RoomEquipmentPicker";
+import { useCreateBooking, useRequestBooking, useRoomEquipmentForBooking } from "../hooks/useResourceBooking";
 import { localDatetimeToIso, isoToLocalDatetimeInput } from "../../../utils/date";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { Button, FormError, SidePanel, Switch } from "@tapizlabs/ui";
@@ -16,23 +18,35 @@ interface SlotRange {
 interface BookingSlotFormProps {
   /** "fm" creates a confirmed booking (optionally guest); "assistant" submits a pending request. */
   mode: "fm" | "assistant";
-  resource: ResourceDto | null;
+  target: BookingTarget | null;
+  /** Standalone-bookable equipment catalog, offered as extras on top of a room booking. */
+  bookableResources: ResourceDto[];
   initialSlot: SlotRange | null;
   isOpen: boolean;
   onDone: (ok: boolean) => void;
 }
 
-export function BookingSlotForm({ mode, resource, initialSlot, isOpen, onDone }: BookingSlotFormProps) {
+const BOOKING_TYPES: BookingType[] = ["lecture", "exercise", "meeting", "defense", "other"];
+
+export function BookingSlotForm({ mode, target, bookableResources, initialSlot, isOpen, onDone }: BookingSlotFormProps) {
   const { t } = useTranslation("resourceBooking");
   const { resolveApiError } = useApiError();
 
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");
+  const [bookingType, setBookingType] = useState<BookingType>("lecture");
   const [purpose, setPurpose] = useState("");
+  const [candidateName, setCandidateName] = useState("");
+  const [mentorName, setMentorName] = useState("");
+  const [thesisTitle, setThesisTitle] = useState("");
+  const [extraEquipmentIds, setExtraEquipmentIds] = useState<number[]>([]);
   const [isGuest, setIsGuest] = useState(false);
   const [guestName, setGuestName] = useState("");
   const [guestEmail, setGuestEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
+
+  const roomId = target?.kind === "room" ? target.room.id : 0;
+  const { data: fixedEquipment = [] } = useRoomEquipmentForBooking(roomId);
 
   // Reset/prefill the form when the panel opens (it stays mounted for the close animation).
   const [prevOpen, setPrevOpen] = useState(isOpen);
@@ -41,7 +55,12 @@ export function BookingSlotForm({ mode, resource, initialSlot, isOpen, onDone }:
     if (isOpen) {
       setStartTime(initialSlot ? isoToLocalDatetimeInput(initialSlot.startTime.toISOString()) : "");
       setEndTime(initialSlot ? isoToLocalDatetimeInput(initialSlot.endTime.toISOString()) : "");
+      setBookingType("lecture");
       setPurpose("");
+      setCandidateName("");
+      setMentorName("");
+      setThesisTitle("");
+      setExtraEquipmentIds([]);
       setIsGuest(false);
       setGuestName("");
       setGuestEmail("");
@@ -53,21 +72,35 @@ export function BookingSlotForm({ mode, resource, initialSlot, isOpen, onDone }:
   const { mutate: requestBooking, isPending: requesting } = useRequestBooking();
   const isPending = creating || requesting;
 
+  const toggleExtraEquipment = (resourceId: number) => {
+    setExtraEquipmentIds((prev) => (prev.includes(resourceId) ? prev.filter((id) => id !== resourceId) : [...prev, resourceId]));
+  };
+
   const handleSubmit = () => {
     setError(null);
-    if (!resource) return;
+    if (!target) return;
     if (!startTime || !endTime) { setError(t("booking.dateRequired")); return; }
     if (new Date(endTime) <= new Date(startTime)) { setError(t("booking.endAfterStart")); return; }
     if (mode === "fm" && isGuest && (!guestName.trim() || !guestEmail.trim())) {
       setError(t("guest.incomplete"));
       return;
     }
+    if (bookingType === "defense" && (!candidateName.trim() || !mentorName.trim() || !thesisTitle.trim())) {
+      setError(t("defense.incomplete"));
+      return;
+    }
 
     const base = {
-      resourceId: resource.id,
+      roomId: target.kind === "room" ? target.room.id : undefined,
+      resourceId: target.kind === "resource" ? target.resource.id : undefined,
       startTime: localDatetimeToIso(startTime) ?? startTime,
       endTime: localDatetimeToIso(endTime) ?? endTime,
-      purpose,
+      bookingType,
+      purpose: bookingType === "defense" ? "" : purpose,
+      candidateName: bookingType === "defense" ? candidateName.trim() : undefined,
+      mentorName: bookingType === "defense" ? mentorName.trim() : undefined,
+      thesisTitle: bookingType === "defense" ? thesisTitle.trim() : undefined,
+      extraEquipment: target.kind === "room" ? extraEquipmentIds.map((resourceId) => ({ resourceId, quantity: 1 })) : undefined,
     };
 
     if (mode === "fm") {
@@ -91,7 +124,7 @@ export function BookingSlotForm({ mode, resource, initialSlot, isOpen, onDone }:
   };
 
   const title = mode === "fm" ? t("page.newBooking") : t("request.title");
-  const subtitle = resource?.name ?? "";
+  const subtitle = target ? (target.kind === "room" ? target.room.name : target.resource.name) : "";
 
   return (
     <SidePanel
@@ -122,9 +155,42 @@ export function BookingSlotForm({ mode, resource, initialSlot, isOpen, onDone }:
           </Field>
         </div>
 
-        <Field label={t("booking.purposeLabel")}>
-          <textarea value={purpose} onChange={(e) => setPurpose(e.target.value)} rows={2} className={iS} maxLength={500} placeholder={t("booking.purposePlaceholder")} />
+        <Field label={t("booking.typeLabel")}>
+          <select value={bookingType} onChange={(e) => setBookingType(e.target.value as BookingType)} className={iS}>
+            {BOOKING_TYPES.map((bt) => (
+              <option key={bt} value={bt}>{t(`bookingType.${bt}`)}</option>
+            ))}
+          </select>
         </Field>
+
+        {bookingType === "defense" ? (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <Field label={t("defense.candidateLabel")}>
+              <input type="text" value={candidateName} onChange={(e) => setCandidateName(e.target.value)} className={iS} maxLength={200} required />
+            </Field>
+            <Field label={t("defense.mentorLabel")}>
+              <input type="text" value={mentorName} onChange={(e) => setMentorName(e.target.value)} className={iS} maxLength={200} required />
+            </Field>
+            <div className="sm:col-span-2">
+              <Field label={t("defense.thesisTitleLabel")}>
+                <input type="text" value={thesisTitle} onChange={(e) => setThesisTitle(e.target.value)} className={iS} maxLength={300} required />
+              </Field>
+            </div>
+          </div>
+        ) : (
+          <Field label={t("booking.purposeLabel")}>
+            <textarea value={purpose} onChange={(e) => setPurpose(e.target.value)} rows={2} className={iS} maxLength={500} placeholder={t("booking.purposePlaceholder")} />
+          </Field>
+        )}
+
+        {target?.kind === "room" && (
+          <RoomEquipmentPicker
+            fixedEquipment={fixedEquipment}
+            bookableResources={bookableResources}
+            selectedResourceIds={extraEquipmentIds}
+            onToggle={toggleExtraEquipment}
+          />
+        )}
 
         {mode === "fm" && (
           <>

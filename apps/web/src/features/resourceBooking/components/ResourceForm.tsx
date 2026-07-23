@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { ResourceDto, ResourceType } from "@tapizlabs/sdk/resource-booking";
+import type { ResourceDto } from "@tapizlabs/sdk/resource-booking";
 import { useCreateResource, useUpdateResource } from "../hooks/useResourceBooking";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { Button, FormError, SidePanel } from "@tapizlabs/ui";
@@ -14,14 +14,12 @@ interface ResourceFormProps {
   onDone: (ok: boolean) => void;
 }
 
-const RESOURCE_TYPES: ResourceType[] = ["room", "equipment", "lab"];
-
 export function ResourceForm({ resource, isOpen, onDone }: ResourceFormProps) {
   const { t } = useTranslation("resourceBooking");
   const { resolveApiError } = useApiError();
 
   const [name, setName] = useState("");
-  const [type, setType] = useState<ResourceType>("room");
+  const [equipmentType, setEquipmentType] = useState("");
   const [capacity, setCapacity] = useState("");
   const [description, setDescription] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -34,7 +32,7 @@ export function ResourceForm({ resource, isOpen, onDone }: ResourceFormProps) {
     setPrevOpen(isOpen);
     if (isOpen) {
       setName(resource?.name ?? "");
-      setType(resource?.type ?? "room");
+      setEquipmentType(resource?.equipmentType ?? "");
       setCapacity(resource?.capacity != null ? String(resource.capacity) : "");
       setDescription(resource?.description ?? "");
       setError(null);
@@ -51,7 +49,7 @@ export function ResourceForm({ resource, isOpen, onDone }: ResourceFormProps) {
 
     const data = {
       name: name.trim(),
-      type,
+      equipmentType: equipmentType.trim(),
       capacity: capacity ? Number(capacity) : undefined,
       description,
     };
@@ -93,12 +91,8 @@ export function ResourceForm({ resource, isOpen, onDone }: ResourceFormProps) {
           <input type="text" value={name} onChange={(e) => setName(e.target.value)} className={iS} maxLength={200} required />
         </Field>
 
-        <Field label={t("form.typeLabel")}>
-          <select value={type} onChange={(e) => setType(e.target.value as ResourceType)} className={iS}>
-            {RESOURCE_TYPES.map((rt) => (
-              <option key={rt} value={rt}>{t(`type.${rt}`)}</option>
-            ))}
-          </select>
+        <Field label={t("form.equipmentTypeLabel")}>
+          <input type="text" value={equipmentType} onChange={(e) => setEquipmentType(e.target.value)} className={iS} maxLength={50} placeholder={t("form.equipmentTypePlaceholder")} />
         </Field>
 
         <Field label={t("form.capacityLabel")}>

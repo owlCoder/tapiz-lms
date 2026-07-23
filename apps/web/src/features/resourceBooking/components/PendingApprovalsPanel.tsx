@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { ResourceBookingDto, ResourceDto } from "@tapizlabs/sdk/resource-booking";
-import { useApproveBooking, useBookableResources, usePendingBookings, useRejectBooking } from "../hooks/useResourceBooking";
+import type { ResourceBookingDto, ResourceDto, RoomDto } from "@tapizlabs/sdk/resource-booking";
+import { useApproveBooking, useBookableResources, useBookableRooms, usePendingBookings, useRejectBooking } from "../hooks/useResourceBooking";
 import { useToast } from "../../../shared/hooks/useToast";
 import { Button, ConfirmDialog, EmptyState, Skeleton, StatusBadge, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
@@ -22,7 +22,14 @@ export function PendingApprovalsPanel() {
 
   const { data: pending = [], isLoading } = usePendingBookings();
   const { data: resources = [] } = useBookableResources();
+  const { data: rooms = [] } = useBookableRooms();
   const resourceById = new Map<number, ResourceDto>(resources.map((r) => [r.id, r]));
+  const roomById = new Map<number, RoomDto>(rooms.map((r) => [r.id, r]));
+
+  const targetName = (booking: ResourceBookingDto): string => {
+    if (booking.roomId != null) return roomById.get(booking.roomId)?.name ?? `#${booking.roomId}`;
+    return resourceById.get(booking.resourceId!)?.name ?? `#${booking.resourceId}`;
+  };
 
   const { mutate: approve, isPending: approving } = useApproveBooking();
   const { mutate: reject, isPending: rejecting } = useRejectBooking();
@@ -70,16 +77,22 @@ export function PendingApprovalsPanel() {
 
       <div className="space-y-2">
         {pending.map((booking) => {
-          const resource = resourceById.get(booking.resourceId);
           return (
             <Surface key={booking.id} padding="sm" className="flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-semibold text-txt-1">{resource?.name ?? `#${booking.resourceId}`}</span>
+                  <span className="text-sm font-semibold text-txt-1">{targetName(booking)}</span>
                   <StatusBadge label={t("timeline.statusPending")} variant="pending" />
                 </div>
                 <p className="text-xs text-txt-3">{formatRange(booking.startTime, booking.endTime, locale)}</p>
-                {booking.purpose && <p className="text-xs text-txt-4">{booking.purpose}</p>}
+                {booking.bookingType === "defense" ? (
+                  <p className="text-xs text-txt-4">
+                    {booking.candidateName} — {booking.thesisTitle}
+                    {booking.mentorName ? ` (${t("defense.mentorLabel")}: ${booking.mentorName})` : ""}
+                  </p>
+                ) : (
+                  booking.purpose && <p className="text-xs text-txt-4">{booking.purpose}</p>
+                )}
               </div>
               <div className="flex shrink-0 items-center gap-2">
                 <Button

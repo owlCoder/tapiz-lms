@@ -1,9 +1,13 @@
-import type { ResourceBookingDto, ResourceDto } from "../../../Domain/dto/resourceBooking/ResourceBookingDto";
+import type { ResourceBookingDto, ResourceDto, RoomDto, RoomEquipmentDto } from "../../../Domain/dto/resourceBooking/ResourceBookingDto";
 import type {
   BookingOrgContext,
   IResourceBookingRepository,
   ResourceInput,
   ResourceUpdate,
+  RoomEquipmentInput,
+  RoomEquipmentUpdate,
+  RoomInput,
+  RoomUpdate,
 } from "../../../Domain/repositories/resourceBooking/IResourceBookingRepository";
 import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import type {
@@ -11,7 +15,7 @@ import type {
   IResourceBookingService,
   RequestBookingInput,
 } from "../../../Domain/services/resourceBooking/IResourceBookingService";
-import { ErrCode, type Result } from "../../../shared/result";
+import { Err, ErrCode, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { ResourceBookingMailClient } from "./ResourceBookingMailClient";
@@ -23,6 +27,57 @@ export class ResourceBookingService implements IResourceBookingService {
     private readonly mailClient: ResourceBookingMailClient,
     private readonly logger: ILogger,
   ) {}
+
+  // ── Rooms ──────────────────────────────────────────────────────────────────
+
+  createRoom(facultyId: number, data: Omit<RoomInput, "facultyId">): Promise<Result<RoomDto>> {
+    return this.repo.createRoom({ facultyId, ...data });
+  }
+
+  listRooms(facultyId: number): Promise<Result<RoomDto[]>> {
+    return this.repo.findRoomsByFaculty(facultyId);
+  }
+
+  updateRoom(facultyId: number, id: number, data: RoomUpdate): Promise<Result<RoomDto>> {
+    return this.repo.updateRoom(id, facultyId, data);
+  }
+
+  deleteRoom(facultyId: number, id: number): Promise<Result<boolean>> {
+    return this.repo.deleteRoom(id, facultyId);
+  }
+
+  private async assertRoomInFaculty(roomId: number, facultyId: number): Promise<Result<RoomDto>> {
+    const roomResult = await this.repo.findRoomById(roomId);
+    if (!roomResult.ok) return roomResult;
+    if (roomResult.value.facultyId !== facultyId) return ErrCode(MessageCode.ROOM_NOT_FOUND);
+    return roomResult;
+  }
+
+  async listRoomEquipment(facultyId: number, roomId: number): Promise<Result<RoomEquipmentDto[]>> {
+    const roomResult = await this.assertRoomInFaculty(roomId, facultyId);
+    if (!roomResult.ok) return roomResult;
+    return this.repo.listRoomEquipment(roomId);
+  }
+
+  async addRoomEquipment(facultyId: number, roomId: number, data: Omit<RoomEquipmentInput, "roomId">): Promise<Result<RoomEquipmentDto>> {
+    const roomResult = await this.assertRoomInFaculty(roomId, facultyId);
+    if (!roomResult.ok) return roomResult;
+    return this.repo.addRoomEquipment({ roomId, ...data });
+  }
+
+  async updateRoomEquipment(facultyId: number, roomId: number, itemId: number, data: RoomEquipmentUpdate): Promise<Result<RoomEquipmentDto>> {
+    const roomResult = await this.assertRoomInFaculty(roomId, facultyId);
+    if (!roomResult.ok) return roomResult;
+    return this.repo.updateRoomEquipment(itemId, roomId, data);
+  }
+
+  async removeRoomEquipment(facultyId: number, roomId: number, itemId: number): Promise<Result<boolean>> {
+    const roomResult = await this.assertRoomInFaculty(roomId, facultyId);
+    if (!roomResult.ok) return roomResult;
+    return this.repo.removeRoomEquipment(itemId, roomId);
+  }
+
+  // ── Standalone-bookable equipment ───────────────────────────────────────────
 
   createResource(facultyId: number, data: Omit<ResourceInput, "facultyId">): Promise<Result<ResourceDto>> {
     return this.repo.createResource({ facultyId, ...data });
@@ -40,6 +95,12 @@ export class ResourceBookingService implements IResourceBookingService {
     return this.repo.deleteResource(id, facultyId);
   }
 
+  async listRoomsForBooking(facultyId: number): Promise<Result<RoomDto[]>> {
+    const result = await this.repo.findRoomsByFaculty(facultyId);
+    if (!result.ok) return result;
+    return { ok: true, value: result.value.filter((r) => r.isActive) };
+  }
+
   async listResourcesForBooking(facultyId: number): Promise<Result<ResourceDto[]>> {
     const result = await this.repo.findResourcesByFaculty(facultyId);
     if (!result.ok) return result;
@@ -54,11 +115,37 @@ export class ResourceBookingService implements IResourceBookingService {
     return resourceResult;
   }
 
+  /** Validates the exactly-one-of-{room,resource} invariant and faculty ownership/active state of the primary target. */
+  private async assertTargetInFaculty(data: { roomId?: number; resourceId?: number }, facultyId: number): Promise<Result<{ roomId: number | null; resourceId: number | null }>> {
+    const hasRoom = data.roomId != null;
+    const hasResource = data.resourceId != null;
+    if (hasRoom === hasResource) return ErrCode(MessageCode.RESOURCE_BOOKING_INVALID_TARGET);
+
+    if (hasRoom) {
+      const roomResult = await this.repo.findRoomById(data.roomId!);
+      if (!roomResult.ok) return roomResult;
+      if (roomResult.value.facultyId !== facultyId) return ErrCode(MessageCode.ROOM_NOT_FOUND);
+      if (!roomResult.value.isActive) return ErrCode(MessageCode.ROOM_NOT_ACTIVE);
+      return { ok: true, value: { roomId: data.roomId!, resourceId: null } };
+    }
+
+    const resourceResult = await this.assertResourceInFaculty(data.resourceId!, facultyId);
+    if (!resourceResult.ok) return resourceResult;
+    return { ok: true, value: { roomId: null, resourceId: data.resourceId! } };
+  }
+
+  private defenseFieldsMissing(bookingType: string | undefined, fields: { candidateName?: string; mentorName?: string; thesisTitle?: string }): boolean {
+    if (bookingType !== "defense") return false;
+    return !fields.candidateName?.trim() || !fields.mentorName?.trim() || !fields.thesisTitle?.trim();
+  }
+
   async createManagedBooking(facultyId: number, data: CreateManagedBookingInput): Promise<Result<ResourceBookingDto>> {
     if (data.startTime < new Date()) return ErrCode(MessageCode.RESOURCE_BOOKING_ALREADY_PAST);
 
-    const resourceResult = await this.assertResourceInFaculty(data.resourceId, facultyId);
-    if (!resourceResult.ok) return resourceResult;
+    const targetResult = await this.assertTargetInFaculty(data, facultyId);
+    if (!targetResult.ok) return targetResult;
+
+    if (this.defenseFieldsMissing(data.bookingType, data)) return ErrCode(MessageCode.RESOURCE_BOOKING_DEFENSE_FIELDS_REQUIRED);
 
     const isGuest = Boolean(data.guestName || data.guestEmail);
     if (isGuest && (!data.guestName?.trim() || !data.guestEmail?.trim())) {
@@ -66,12 +153,17 @@ export class ResourceBookingService implements IResourceBookingService {
     }
 
     return this.repo.createConfirmedBooking({
-      resourceId: data.resourceId,
+      roomId: targetResult.value.roomId,
+      resourceId: targetResult.value.resourceId,
       bookedByUserId: null,
       bookedByRole: "faculty_manager",
       startTime: data.startTime,
       endTime: data.endTime,
+      bookingType: data.bookingType ?? "lecture",
       purpose: data.purpose,
+      candidateName: data.candidateName,
+      mentorName: data.mentorName,
+      thesisTitle: data.thesisTitle,
       status: "confirmed",
       guestName: isGuest ? data.guestName!.trim() : null,
       guestEmail: isGuest ? data.guestEmail!.trim() : null,
@@ -79,14 +171,17 @@ export class ResourceBookingService implements IResourceBookingService {
       chairId: data.chairId ?? null,
       studyProgramId: data.studyProgramId ?? null,
       contactEmail: isGuest ? data.guestEmail!.trim() : "",
+      extraEquipment: targetResult.value.roomId != null ? data.extraEquipment : undefined,
     });
   }
 
   async requestBooking(userId: number, facultyId: number, data: RequestBookingInput): Promise<Result<ResourceBookingDto>> {
     if (data.startTime < new Date()) return ErrCode(MessageCode.RESOURCE_BOOKING_ALREADY_PAST);
 
-    const resourceResult = await this.assertResourceInFaculty(data.resourceId, facultyId);
-    if (!resourceResult.ok) return resourceResult;
+    const targetResult = await this.assertTargetInFaculty(data, facultyId);
+    if (!targetResult.ok) return targetResult;
+
+    if (this.defenseFieldsMissing(data.bookingType, data)) return ErrCode(MessageCode.RESOURCE_BOOKING_DEFENSE_FIELDS_REQUIRED);
 
     const assistantResult = await this.assistantRepo.findById(userId);
     if (!assistantResult.ok) return assistantResult;
@@ -99,24 +194,47 @@ export class ResourceBookingService implements IResourceBookingService {
     };
 
     return this.repo.createPendingBooking({
-      resourceId: data.resourceId,
+      roomId: targetResult.value.roomId,
+      resourceId: targetResult.value.resourceId,
       bookedByUserId: userId,
       bookedByRole: "assistant",
       startTime: data.startTime,
       endTime: data.endTime,
+      bookingType: data.bookingType ?? "lecture",
       purpose: data.purpose,
+      candidateName: data.candidateName,
+      mentorName: data.mentorName,
+      thesisTitle: data.thesisTitle,
       status: "pending",
       ...orgContext,
       contactEmail: assistant.email,
+      extraEquipment: targetResult.value.roomId != null ? data.extraEquipment : undefined,
     });
+  }
+
+  /** Resolves and validates the booking's primary target (room xor resource) against the FM's faculty. */
+  private async assertBookingTargetInFaculty(booking: ResourceBookingDto, facultyId: number): Promise<Result<void>> {
+    if (booking.roomId != null) {
+      const roomResult = await this.assertRoomInFaculty(booking.roomId, facultyId);
+      if (!roomResult.ok) return roomResult;
+      return { ok: true, value: undefined };
+    }
+    const resourceResult = await this.repo.findResourceById(booking.resourceId!);
+    if (!resourceResult.ok) return resourceResult;
+    if (resourceResult.value.facultyId !== facultyId) return ErrCode(MessageCode.RESOURCE_NOT_FOUND);
+    return { ok: true, value: undefined };
+  }
+
+  private bookingTargetLabel(booking: ResourceBookingDto): string {
+    return booking.roomId != null ? `#${booking.roomId}` : `#${booking.resourceId}`;
   }
 
   async approveBooking(facultyId: number, bookingId: number, orgContext?: BookingOrgContext): Promise<Result<ResourceBookingDto>> {
     const bookingResult = await this.repo.findBookingById(bookingId);
     if (!bookingResult.ok) return bookingResult;
 
-    const resourceResult = await this.assertResourceInFaculty(bookingResult.value.resourceId, facultyId);
-    if (!resourceResult.ok) return resourceResult;
+    const targetResult = await this.assertBookingTargetInFaculty(bookingResult.value, facultyId);
+    if (!targetResult.ok) return Err(targetResult.error, targetResult.statusCode);
 
     const result = await this.repo.approveBooking(bookingId, orgContext ?? {});
     if (!result.ok) return result;
@@ -126,7 +244,7 @@ export class ResourceBookingService implements IResourceBookingService {
     // must not fail the approval itself.
     if (result.value.contactEmail) {
       await this.mailClient
-        .sendNotice(result.value.contactEmail, "approved", `#${result.value.resourceId}`, result.value.startTime, result.value.endTime)
+        .sendNotice(result.value.contactEmail, "approved", this.bookingTargetLabel(result.value), result.value.startTime, result.value.endTime)
         .catch((err) => this.logger.error("Failed to send resource booking approval notice", { err }));
     }
 
@@ -137,15 +255,15 @@ export class ResourceBookingService implements IResourceBookingService {
     const bookingResult = await this.repo.findBookingById(bookingId);
     if (!bookingResult.ok) return bookingResult;
 
-    const resourceResult = await this.assertResourceInFaculty(bookingResult.value.resourceId, facultyId);
-    if (!resourceResult.ok) return resourceResult;
+    const targetResult = await this.assertBookingTargetInFaculty(bookingResult.value, facultyId);
+    if (!targetResult.ok) return Err(targetResult.error, targetResult.statusCode);
 
     const result = await this.repo.rejectBooking(bookingId);
     if (!result.ok) return result;
 
     if (result.value.contactEmail) {
       await this.mailClient
-        .sendNotice(result.value.contactEmail, "rejected", `#${result.value.resourceId}`, result.value.startTime, result.value.endTime)
+        .sendNotice(result.value.contactEmail, "rejected", this.bookingTargetLabel(result.value), result.value.startTime, result.value.endTime)
         .catch((err) => this.logger.error("Failed to send resource booking rejection notice", { err }));
     }
 
@@ -163,8 +281,8 @@ export class ResourceBookingService implements IResourceBookingService {
 
     let result: Result<ResourceBookingDto>;
     if (role === "faculty_manager") {
-      const resourceResult = await this.assertResourceInFaculty(bookingResult.value.resourceId, facultyId);
-      if (!resourceResult.ok) return resourceResult;
+      const targetResult = await this.assertBookingTargetInFaculty(bookingResult.value, facultyId);
+      if (!targetResult.ok) return targetResult;
       result = await this.repo.cancelBookingAsManager(bookingId);
     } else {
       result = await this.repo.cancelBooking(bookingId, userId);
@@ -173,28 +291,43 @@ export class ResourceBookingService implements IResourceBookingService {
 
     if (result.value.contactEmail) {
       await this.mailClient
-        .sendNotice(result.value.contactEmail, "cancelled", `#${result.value.resourceId}`, result.value.startTime, result.value.endTime)
+        .sendNotice(result.value.contactEmail, "cancelled", this.bookingTargetLabel(result.value), result.value.startTime, result.value.endTime)
         .catch((err) => this.logger.error("Failed to send resource booking cancellation notice", { err }));
     }
 
     return { ok: true, value: undefined };
   }
 
+  async listBookingsForRoom(facultyId: number, roomId: number): Promise<Result<ResourceBookingDto[]>> {
+    const roomResult = await this.assertRoomInFaculty(roomId, facultyId);
+    if (!roomResult.ok) return roomResult;
+    return this.repo.findBookingsForTarget({ roomId });
+  }
+
   async listBookingsForResource(facultyId: number, resourceId: number): Promise<Result<ResourceBookingDto[]>> {
     const resourceResult = await this.repo.findResourceById(resourceId);
     if (!resourceResult.ok) return resourceResult;
     if (resourceResult.value.facultyId !== facultyId) return ErrCode(MessageCode.RESOURCE_NOT_FOUND);
-    return this.repo.findBookingsForResource(resourceId);
+    return this.repo.findBookingsForTarget({ resourceId });
+  }
+
+  private dayRange(date: string): { dayStart: Date; dayEnd: Date } {
+    return { dayStart: new Date(`${date}T00:00:00.000Z`), dayEnd: new Date(`${date}T23:59:59.999Z`) };
+  }
+
+  async listBookingsForRoomOnDate(facultyId: number, roomId: number, date: string): Promise<Result<ResourceBookingDto[]>> {
+    const roomResult = await this.assertRoomInFaculty(roomId, facultyId);
+    if (!roomResult.ok) return roomResult;
+    const { dayStart, dayEnd } = this.dayRange(date);
+    return this.repo.findBookingsForTargetOnDate({ roomId }, dayStart, dayEnd);
   }
 
   async listBookingsForResourceOnDate(facultyId: number, resourceId: number, date: string): Promise<Result<ResourceBookingDto[]>> {
     const resourceResult = await this.repo.findResourceById(resourceId);
     if (!resourceResult.ok) return resourceResult;
     if (resourceResult.value.facultyId !== facultyId) return ErrCode(MessageCode.RESOURCE_NOT_FOUND);
-
-    const dayStart = new Date(`${date}T00:00:00.000Z`);
-    const dayEnd = new Date(`${date}T23:59:59.999Z`);
-    return this.repo.findBookingsForResourceOnDate(resourceId, dayStart, dayEnd);
+    const { dayStart, dayEnd } = this.dayRange(date);
+    return this.repo.findBookingsForTargetOnDate({ resourceId }, dayStart, dayEnd);
   }
 
   listMyBookings(userId: number): Promise<Result<ResourceBookingDto[]>> {

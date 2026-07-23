@@ -149,6 +149,10 @@ export function ResourceDayTimeline({
             const isPending = booking.status === "pending";
             const who = booking.guestName ?? (booking.bookedByUserId != null ? `#${booking.bookedByUserId}` : t("timeline.unknownRequester"));
             const context = orgContextLabel(booking, resolveOrgContext);
+            // Defense bookings carry structured fields instead of free-text purpose.
+            const detail = booking.bookingType === "defense"
+              ? [booking.candidateName, booking.thesisTitle].filter(Boolean).join(" — ")
+              : booking.purpose;
 
             return (
               <li key={booking.id}>
@@ -169,12 +173,16 @@ export function ResourceDayTimeline({
                         variant={isPending ? "pending" : "success"}
                       />
                       {booking.guestName && <StatusBadge label={t("timeline.guestBadge")} variant="info" />}
+                      {booking.bookingType === "defense" && <StatusBadge label={t("bookingType.defense")} variant="info" />}
                     </div>
                     <p className="truncate text-xs text-txt-3">
                       {who}
                       {context ? ` · ${context}` : ""}
-                      {booking.purpose ? ` · ${booking.purpose}` : ""}
+                      {detail ? ` · ${detail}` : ""}
                     </p>
+                    {booking.bookingType === "defense" && booking.mentorName && (
+                      <p className="truncate text-xs text-txt-4">{t("defense.mentorLabel")}: {booking.mentorName}</p>
+                    )}
                   </div>
                   {onCancelBooking && booking.status === "confirmed" && (
                     <Button type="button" variant="ghost" size="xs" icon={<Icon.Trash size={13} />} onClick={() => onCancelBooking(booking)}>

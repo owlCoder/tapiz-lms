@@ -16,18 +16,9 @@
 
 export interface ResourceBookingUpdateResourceRequest {
     'name': string;
-    'type': ResourceBookingUpdateResourceRequestTypeEnum;
+    'equipmentType': string;
     'capacity'?: number;
     'description': string;
     'isActive'?: boolean;
 }
-
-export const ResourceBookingUpdateResourceRequestTypeEnum = {
-    room: 'room',
-    equipment: 'equipment',
-    lab: 'lab',
-} as const;
-
-export type ResourceBookingUpdateResourceRequestTypeEnum = typeof ResourceBookingUpdateResourceRequestTypeEnum[keyof typeof ResourceBookingUpdateResourceRequestTypeEnum];
-
 

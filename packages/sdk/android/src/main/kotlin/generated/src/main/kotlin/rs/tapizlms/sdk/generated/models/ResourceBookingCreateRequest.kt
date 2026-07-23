@@ -23,6 +23,7 @@
 
 package rs.tapizlms.sdk.generated.models
 
+import rs.tapizlms.sdk.generated.models.ResourceBookingCreateRequestExtraEquipmentInner
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -31,10 +32,16 @@ import kotlinx.serialization.Contextual
 /**
  * 
  *
- * @param resourceId 
  * @param startTime 
  * @param endTime 
+ * @param bookingType 
  * @param purpose 
+ * @param extraEquipment 
+ * @param roomId 
+ * @param resourceId 
+ * @param candidateName 
+ * @param mentorName 
+ * @param thesisTitle 
  * @param departmentId 
  * @param chairId 
  * @param studyProgramId 
@@ -45,17 +52,35 @@ import kotlinx.serialization.Contextual
 
 data class ResourceBookingCreateRequest (
 
-    @SerialName(value = "resourceId")
-    val resourceId: kotlin.Int,
-
     @Contextual @SerialName(value = "startTime")
     val startTime: java.time.OffsetDateTime,
 
     @Contextual @SerialName(value = "endTime")
     val endTime: java.time.OffsetDateTime,
 
+    @SerialName(value = "bookingType")
+    val bookingType: ResourceBookingCreateRequest.BookingType = BookingType.lecture,
+
     @SerialName(value = "purpose")
     val purpose: kotlin.String = "",
+
+    @SerialName(value = "extraEquipment")
+    val extraEquipment: kotlin.collections.List<ResourceBookingCreateRequestExtraEquipmentInner> = arrayListOf(),
+
+    @SerialName(value = "roomId")
+    val roomId: kotlin.Int? = null,
+
+    @SerialName(value = "resourceId")
+    val resourceId: kotlin.Int? = null,
+
+    @SerialName(value = "candidateName")
+    val candidateName: kotlin.String? = null,
+
+    @SerialName(value = "mentorName")
+    val mentorName: kotlin.String? = null,
+
+    @SerialName(value = "thesisTitle")
+    val thesisTitle: kotlin.String? = null,
 
     @SerialName(value = "departmentId")
     val departmentId: kotlin.Int? = null,
@@ -74,6 +99,19 @@ data class ResourceBookingCreateRequest (
 
 ) {
 
+    /**
+     * 
+     *
+     * Values: lecture,exercise,meeting,defense,other
+     */
+    @Serializable
+    enum class BookingType(val value: kotlin.String) {
+        @SerialName(value = "lecture") lecture("lecture"),
+        @SerialName(value = "exercise") exercise("exercise"),
+        @SerialName(value = "meeting") meeting("meeting"),
+        @SerialName(value = "defense") defense("defense"),
+        @SerialName(value = "other") other("other");
+    }
 
 }
 

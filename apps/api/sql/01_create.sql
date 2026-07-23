@@ -1099,45 +1099,80 @@ CREATE TABLE IF NOT EXISTS usage_snapshots (
   captured_at            TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- ── resources / resource_bookings ────────────────────────────────
+-- ── rooms / room_equipment / resources / resource_bookings ────────────────────────────────
 -- Resource Booking feature: generalizes the office-hours slot/booking pattern to bookable
--- physical inventory (rooms/equipment/labs) owned by a faculty. Unlike office-hours slots
--- (multiple simultaneous bookings up to maxBookings), a resource is exclusive-use per time
--- window — conflict checking is real interval overlap, enforced in ResourceBookingRepository.
-CREATE TABLE IF NOT EXISTS resources (
+-- physical inventory owned by a faculty. Unlike office-hours slots (multiple simultaneous
+-- bookings up to maxBookings), a room/resource is exclusive-use per time window — conflict
+-- checking is real interval overlap, enforced in ResourceBookingRepository.
+--
+-- 2026-07-23: rooms and standalone-bookable equipment are distinct concepts. A room
+-- (učionica/amfiteatar/kabinet/lab/sala za odbranu) has its own fixed equipment inventory
+-- (`room_equipment` — descriptive only, not separately bookable, no FK to `resources`).
+-- Independently-bookable equipment (VR headsets, portable camera, laptop cart) stays in
+-- `resources`. A booking targets exactly one of `rooms` / `resources` (app-level invariant),
+-- and a room booking may additionally pull in extra portable equipment via
+-- `resource_booking_equipment`.
+CREATE TABLE IF NOT EXISTS rooms (
   id           SERIAL       PRIMARY KEY,
   faculty_id   INTEGER      NOT NULL REFERENCES faculties(id) ON DELETE CASCADE,
   name         VARCHAR(200) NOT NULL,
-  type         VARCHAR(20)  NOT NULL DEFAULT 'room', -- room | equipment | lab
+  room_type    VARCHAR(20)  NOT NULL DEFAULT 'classroom', -- classroom | lecture_hall | lab | office | defense_hall
   capacity     INTEGER,
   description  TEXT         NOT NULL DEFAULT '',
   is_active    BOOLEAN      NOT NULL DEFAULT TRUE,
   created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS room_equipment (
+  id        SERIAL       PRIMARY KEY,
+  room_id   INTEGER      NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+  name      VARCHAR(200) NOT NULL,
+  quantity  INTEGER      NOT NULL DEFAULT 1,
+  note      TEXT         NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS resources (
+  id             SERIAL       PRIMARY KEY,
+  faculty_id     INTEGER      NOT NULL REFERENCES faculties(id) ON DELETE CASCADE,
+  name           VARCHAR(200) NOT NULL,
+  equipment_type VARCHAR(50)  NOT NULL DEFAULT '', -- free-text category, e.g. "VR", "camera", "AV"
+  capacity       INTEGER,
+  description    TEXT         NOT NULL DEFAULT '',
+  is_active      BOOLEAN      NOT NULL DEFAULT TRUE,
+  created_at     TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
 CREATE TABLE IF NOT EXISTS resource_bookings (
   id                 SERIAL       PRIMARY KEY,
-  resource_id        INTEGER      NOT NULL REFERENCES resources(id) ON DELETE CASCADE,
-  booked_by_user_id  INTEGER      NOT NULL,
+  room_id            INTEGER      REFERENCES rooms(id) ON DELETE CASCADE,
+  resource_id        INTEGER      REFERENCES resources(id) ON DELETE CASCADE,
+  booked_by_user_id  INTEGER,
   booked_by_role     VARCHAR(20)  NOT NULL, -- assistant | faculty_manager
   start_time         TIMESTAMPTZ  NOT NULL,
   end_time           TIMESTAMPTZ  NOT NULL,
-  status             VARCHAR(20)  NOT NULL DEFAULT 'confirmed', -- confirmed | cancelled
+  status             VARCHAR(20)  NOT NULL DEFAULT 'confirmed', -- pending | confirmed | rejected | cancelled
+  booking_type       VARCHAR(20)  NOT NULL DEFAULT 'lecture', -- lecture | exercise | meeting | defense | other
   purpose            TEXT         NOT NULL DEFAULT '',
+  candidate_name     VARCHAR(200),
+  mentor_name        VARCHAR(200),
+  thesis_title       VARCHAR(300),
+  guest_name         VARCHAR(200),
+  guest_email        VARCHAR(150),
+  department_id      INTEGER,
+  chair_id           INTEGER,
+  study_program_id   INTEGER,
+  contact_email      VARCHAR(150) NOT NULL DEFAULT '',
   created_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
-  cancelled_at       TIMESTAMPTZ  NULL
+  cancelled_at       TIMESTAMPTZ,
+  decided_at         TIMESTAMPTZ,
+  CONSTRAINT chk_rb_exactly_one_target CHECK (
+    (room_id IS NOT NULL AND resource_id IS NULL) OR (room_id IS NULL AND resource_id IS NOT NULL)
+  )
 );
 
--- 2026-07-23: approval workflow (pending/rejected), guest bookings, org-context snapshot,
--- contactEmail for cancellation/rejection notices. `booked_by_user_id` becomes nullable for
--- guest bookings (FM types a free-text guest name/email instead of picking an assistant).
-ALTER TABLE resource_bookings ALTER COLUMN booked_by_user_id DROP NOT NULL;
-ALTER TABLE resource_bookings ADD COLUMN IF NOT EXISTS guest_name       VARCHAR(200);
-ALTER TABLE resource_bookings ADD COLUMN IF NOT EXISTS guest_email      VARCHAR(150);
-ALTER TABLE resource_bookings ADD COLUMN IF NOT EXISTS department_id    INTEGER;
-ALTER TABLE resource_bookings ADD COLUMN IF NOT EXISTS chair_id         INTEGER;
-ALTER TABLE resource_bookings ADD COLUMN IF NOT EXISTS study_program_id INTEGER;
-ALTER TABLE resource_bookings ADD COLUMN IF NOT EXISTS contact_email    VARCHAR(150) NOT NULL DEFAULT '';
-ALTER TABLE resource_bookings ADD COLUMN IF NOT EXISTS decided_at       TIMESTAMPTZ;
--- status now also takes 'pending' | 'rejected' alongside 'confirmed' | 'cancelled' — no CHECK
--- constraint exists on this VARCHAR column, so no migration is needed for the new enum values.
+CREATE TABLE IF NOT EXISTS resource_booking_equipment (
+  id          SERIAL  PRIMARY KEY,
+  booking_id  INTEGER NOT NULL REFERENCES resource_bookings(id) ON DELETE CASCADE,
+  resource_id INTEGER NOT NULL REFERENCES resources(id) ON DELETE CASCADE,
+  quantity    INTEGER NOT NULL DEFAULT 1
+);

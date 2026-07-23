@@ -4,23 +4,94 @@ All URIs are relative to */api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**resourceBookingAddRoomEquipment**](#resourcebookingaddroomequipment) | **POST** /resource-booking/rooms/{roomId}/equipment | |
 |[**resourceBookingApprove**](#resourcebookingapprove) | **POST** /resource-booking/bookings/{bookingId}/approve | |
 |[**resourceBookingCancel**](#resourcebookingcancel) | **DELETE** /resource-booking/bookings/{bookingId} | |
 |[**resourceBookingCreate**](#resourcebookingcreate) | **POST** /resource-booking/bookings | |
 |[**resourceBookingCreateResource**](#resourcebookingcreateresource) | **POST** /resource-booking/resources | |
+|[**resourceBookingCreateRoom**](#resourcebookingcreateroom) | **POST** /resource-booking/rooms | |
 |[**resourceBookingDeleteResource**](#resourcebookingdeleteresource) | **DELETE** /resource-booking/resources/{resourceId} | |
+|[**resourceBookingDeleteRoom**](#resourcebookingdeleteroom) | **DELETE** /resource-booking/rooms/{roomId} | |
+|[**resourceBookingGetRoomEquipmentForBooking**](#resourcebookinggetroomequipmentforbooking) | **GET** /resource-booking/bookable-rooms/{roomId}/equipment | |
 |[**resourceBookingListBookable**](#resourcebookinglistbookable) | **GET** /resource-booking/bookable-resources | |
+|[**resourceBookingListBookableRooms**](#resourcebookinglistbookablerooms) | **GET** /resource-booking/bookable-rooms | |
 |[**resourceBookingListForResource**](#resourcebookinglistforresource) | **GET** /resource-booking/resources/{resourceId}/bookings | |
 |[**resourceBookingListForResourceOnDate**](#resourcebookinglistforresourceondate) | **GET** /resource-booking/resources/{resourceId}/bookings/day | |
+|[**resourceBookingListForRoom**](#resourcebookinglistforroom) | **GET** /resource-booking/rooms/{roomId}/bookings | |
+|[**resourceBookingListForRoomOnDate**](#resourcebookinglistforroomondate) | **GET** /resource-booking/rooms/{roomId}/bookings/day | |
 |[**resourceBookingListPending**](#resourcebookinglistpending) | **GET** /resource-booking/pending-bookings | |
 |[**resourceBookingListResources**](#resourcebookinglistresources) | **GET** /resource-booking/resources | |
+|[**resourceBookingListRoomEquipment**](#resourcebookinglistroomequipment) | **GET** /resource-booking/rooms/{roomId}/equipment | |
+|[**resourceBookingListRooms**](#resourcebookinglistrooms) | **GET** /resource-booking/rooms | |
 |[**resourceBookingMyBookings**](#resourcebookingmybookings) | **GET** /resource-booking/my-bookings | |
 |[**resourceBookingReject**](#resourcebookingreject) | **POST** /resource-booking/bookings/{bookingId}/reject | |
+|[**resourceBookingRemoveRoomEquipment**](#resourcebookingremoveroomequipment) | **DELETE** /resource-booking/rooms/{roomId}/equipment/{equipmentId} | |
 |[**resourceBookingRequest**](#resourcebookingrequest) | **POST** /resource-booking/booking-requests | |
 |[**resourceBookingUpdateResource**](#resourcebookingupdateresource) | **PATCH** /resource-booking/resources/{resourceId} | |
+|[**resourceBookingUpdateRoom**](#resourcebookingupdateroom) | **PATCH** /resource-booking/rooms/{roomId} | |
+|[**resourceBookingUpdateRoomEquipment**](#resourcebookingupdateroomequipment) | **PATCH** /resource-booking/rooms/{roomId}/equipment/{equipmentId} | |
+
+# **resourceBookingAddRoomEquipment**
+> ResourceBookingListRoomEquipment200ResponseInner resourceBookingAddRoomEquipment(resourceBookingAddRoomEquipmentRequest)
+
+
+### Example
+
+```typescript
+import {
+    ResourceBookingApi,
+    Configuration,
+    ResourceBookingAddRoomEquipmentRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ResourceBookingApi(configuration);
+
+let roomId: number; // (default to undefined)
+let resourceBookingAddRoomEquipmentRequest: ResourceBookingAddRoomEquipmentRequest; //
+
+const { status, data } = await apiInstance.resourceBookingAddRoomEquipment(
+    roomId,
+    resourceBookingAddRoomEquipmentRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **resourceBookingAddRoomEquipmentRequest** | **ResourceBookingAddRoomEquipmentRequest**|  | |
+| **roomId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**ResourceBookingListRoomEquipment200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **resourceBookingApprove**
-> ResourceBookingListForResource200ResponseInner resourceBookingApprove(resourceBookingApproveRequest)
+> ResourceBookingListForRoom200ResponseInner resourceBookingApprove(resourceBookingApproveRequest)
 
 
 ### Example
@@ -54,7 +125,7 @@ const { status, data } = await apiInstance.resourceBookingApprove(
 
 ### Return type
 
-**ResourceBookingListForResource200ResponseInner**
+**ResourceBookingListForRoom200ResponseInner**
 
 ### Authorization
 
@@ -135,7 +206,7 @@ const { status, data } = await apiInstance.resourceBookingCancel(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **resourceBookingCreate**
-> ResourceBookingListForResource200ResponseInner resourceBookingCreate(resourceBookingCreateRequest)
+> ResourceBookingListForRoom200ResponseInner resourceBookingCreate(resourceBookingCreateRequest)
 
 
 ### Example
@@ -166,7 +237,7 @@ const { status, data } = await apiInstance.resourceBookingCreate(
 
 ### Return type
 
-**ResourceBookingListForResource200ResponseInner**
+**ResourceBookingListForRoom200ResponseInner**
 
 ### Authorization
 
@@ -246,6 +317,61 @@ const { status, data } = await apiInstance.resourceBookingCreateResource(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **resourceBookingCreateRoom**
+> ResourceBookingListRooms200ResponseInner resourceBookingCreateRoom(resourceBookingCreateRoomRequest)
+
+
+### Example
+
+```typescript
+import {
+    ResourceBookingApi,
+    Configuration,
+    ResourceBookingCreateRoomRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ResourceBookingApi(configuration);
+
+let resourceBookingCreateRoomRequest: ResourceBookingCreateRoomRequest; //
+
+const { status, data } = await apiInstance.resourceBookingCreateRoom(
+    resourceBookingCreateRoomRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **resourceBookingCreateRoomRequest** | **ResourceBookingCreateRoomRequest**|  | |
+
+
+### Return type
+
+**ResourceBookingListRooms200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **resourceBookingDeleteResource**
 > DraftDelete200Response resourceBookingDeleteResource()
 
@@ -301,6 +427,115 @@ const { status, data } = await apiInstance.resourceBookingDeleteResource(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **resourceBookingDeleteRoom**
+> DraftDelete200Response resourceBookingDeleteRoom()
+
+
+### Example
+
+```typescript
+import {
+    ResourceBookingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ResourceBookingApi(configuration);
+
+let roomId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.resourceBookingDeleteRoom(
+    roomId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **roomId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**DraftDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **resourceBookingGetRoomEquipmentForBooking**
+> Array<ResourceBookingListRoomEquipment200ResponseInner> resourceBookingGetRoomEquipmentForBooking()
+
+
+### Example
+
+```typescript
+import {
+    ResourceBookingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ResourceBookingApi(configuration);
+
+let roomId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.resourceBookingGetRoomEquipmentForBooking(
+    roomId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **roomId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<ResourceBookingListRoomEquipment200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **resourceBookingListBookable**
 > Array<ResourceBookingListResources200ResponseInner> resourceBookingListBookable()
 
@@ -347,8 +582,54 @@ This endpoint does not have any parameters.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **resourceBookingListBookableRooms**
+> Array<ResourceBookingListRooms200ResponseInner> resourceBookingListBookableRooms()
+
+
+### Example
+
+```typescript
+import {
+    ResourceBookingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ResourceBookingApi(configuration);
+
+const { status, data } = await apiInstance.resourceBookingListBookableRooms();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<ResourceBookingListRooms200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **resourceBookingListForResource**
-> Array<ResourceBookingListForResource200ResponseInner> resourceBookingListForResource()
+> Array<ResourceBookingListForRoom200ResponseInner> resourceBookingListForResource()
 
 
 ### Example
@@ -378,7 +659,7 @@ const { status, data } = await apiInstance.resourceBookingListForResource(
 
 ### Return type
 
-**Array<ResourceBookingListForResource200ResponseInner>**
+**Array<ResourceBookingListForRoom200ResponseInner>**
 
 ### Authorization
 
@@ -403,7 +684,7 @@ const { status, data } = await apiInstance.resourceBookingListForResource(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **resourceBookingListForResourceOnDate**
-> Array<ResourceBookingListForResource200ResponseInner> resourceBookingListForResourceOnDate()
+> Array<ResourceBookingListForRoom200ResponseInner> resourceBookingListForResourceOnDate()
 
 
 ### Example
@@ -436,7 +717,120 @@ const { status, data } = await apiInstance.resourceBookingListForResourceOnDate(
 
 ### Return type
 
-**Array<ResourceBookingListForResource200ResponseInner>**
+**Array<ResourceBookingListForRoom200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **resourceBookingListForRoom**
+> Array<ResourceBookingListForRoom200ResponseInner> resourceBookingListForRoom()
+
+
+### Example
+
+```typescript
+import {
+    ResourceBookingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ResourceBookingApi(configuration);
+
+let roomId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.resourceBookingListForRoom(
+    roomId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **roomId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<ResourceBookingListForRoom200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **resourceBookingListForRoomOnDate**
+> Array<ResourceBookingListForRoom200ResponseInner> resourceBookingListForRoomOnDate()
+
+
+### Example
+
+```typescript
+import {
+    ResourceBookingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ResourceBookingApi(configuration);
+
+let roomId: number; // (default to undefined)
+let date: string; // (default to undefined)
+
+const { status, data } = await apiInstance.resourceBookingListForRoomOnDate(
+    roomId,
+    date
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **roomId** | [**number**] |  | defaults to undefined|
+| **date** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<ResourceBookingListForRoom200ResponseInner>**
 
 ### Authorization
 
@@ -461,7 +855,7 @@ const { status, data } = await apiInstance.resourceBookingListForResourceOnDate(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **resourceBookingListPending**
-> Array<ResourceBookingListForResource200ResponseInner> resourceBookingListPending()
+> Array<ResourceBookingListForRoom200ResponseInner> resourceBookingListPending()
 
 
 ### Example
@@ -484,7 +878,7 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-**Array<ResourceBookingListForResource200ResponseInner>**
+**Array<ResourceBookingListForRoom200ResponseInner>**
 
 ### Authorization
 
@@ -552,8 +946,108 @@ This endpoint does not have any parameters.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **resourceBookingListRoomEquipment**
+> Array<ResourceBookingListRoomEquipment200ResponseInner> resourceBookingListRoomEquipment()
+
+
+### Example
+
+```typescript
+import {
+    ResourceBookingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ResourceBookingApi(configuration);
+
+let roomId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.resourceBookingListRoomEquipment(
+    roomId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **roomId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<ResourceBookingListRoomEquipment200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **resourceBookingListRooms**
+> Array<ResourceBookingListRooms200ResponseInner> resourceBookingListRooms()
+
+
+### Example
+
+```typescript
+import {
+    ResourceBookingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ResourceBookingApi(configuration);
+
+const { status, data } = await apiInstance.resourceBookingListRooms();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<ResourceBookingListRooms200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **resourceBookingMyBookings**
-> Array<ResourceBookingListForResource200ResponseInner> resourceBookingMyBookings()
+> Array<ResourceBookingListForRoom200ResponseInner> resourceBookingMyBookings()
 
 
 ### Example
@@ -576,7 +1070,7 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-**Array<ResourceBookingListForResource200ResponseInner>**
+**Array<ResourceBookingListForRoom200ResponseInner>**
 
 ### Authorization
 
@@ -599,7 +1093,7 @@ This endpoint does not have any parameters.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **resourceBookingReject**
-> ResourceBookingListForResource200ResponseInner resourceBookingReject()
+> ResourceBookingListForRoom200ResponseInner resourceBookingReject()
 
 
 ### Example
@@ -629,7 +1123,7 @@ const { status, data } = await apiInstance.resourceBookingReject(
 
 ### Return type
 
-**ResourceBookingListForResource200ResponseInner**
+**ResourceBookingListForRoom200ResponseInner**
 
 ### Authorization
 
@@ -654,8 +1148,66 @@ const { status, data } = await apiInstance.resourceBookingReject(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **resourceBookingRemoveRoomEquipment**
+> DraftDelete200Response resourceBookingRemoveRoomEquipment()
+
+
+### Example
+
+```typescript
+import {
+    ResourceBookingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ResourceBookingApi(configuration);
+
+let roomId: number; // (default to undefined)
+let equipmentId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.resourceBookingRemoveRoomEquipment(
+    roomId,
+    equipmentId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **roomId** | [**number**] |  | defaults to undefined|
+| **equipmentId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**DraftDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **resourceBookingRequest**
-> ResourceBookingListForResource200ResponseInner resourceBookingRequest(resourceBookingRequestRequest)
+> ResourceBookingListForRoom200ResponseInner resourceBookingRequest(resourceBookingRequestRequest)
 
 
 ### Example
@@ -686,7 +1238,7 @@ const { status, data } = await apiInstance.resourceBookingRequest(
 
 ### Return type
 
-**ResourceBookingListForResource200ResponseInner**
+**ResourceBookingListForRoom200ResponseInner**
 
 ### Authorization
 
@@ -747,6 +1299,127 @@ const { status, data } = await apiInstance.resourceBookingUpdateResource(
 ### Return type
 
 **ResourceBookingListResources200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **resourceBookingUpdateRoom**
+> ResourceBookingListRooms200ResponseInner resourceBookingUpdateRoom(resourceBookingUpdateRoomRequest)
+
+
+### Example
+
+```typescript
+import {
+    ResourceBookingApi,
+    Configuration,
+    ResourceBookingUpdateRoomRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ResourceBookingApi(configuration);
+
+let roomId: number; // (default to undefined)
+let resourceBookingUpdateRoomRequest: ResourceBookingUpdateRoomRequest; //
+
+const { status, data } = await apiInstance.resourceBookingUpdateRoom(
+    roomId,
+    resourceBookingUpdateRoomRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **resourceBookingUpdateRoomRequest** | **ResourceBookingUpdateRoomRequest**|  | |
+| **roomId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**ResourceBookingListRooms200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **resourceBookingUpdateRoomEquipment**
+> ResourceBookingListRoomEquipment200ResponseInner resourceBookingUpdateRoomEquipment(resourceBookingAddRoomEquipmentRequest)
+
+
+### Example
+
+```typescript
+import {
+    ResourceBookingApi,
+    Configuration,
+    ResourceBookingAddRoomEquipmentRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new ResourceBookingApi(configuration);
+
+let roomId: number; // (default to undefined)
+let equipmentId: number; // (default to undefined)
+let resourceBookingAddRoomEquipmentRequest: ResourceBookingAddRoomEquipmentRequest; //
+
+const { status, data } = await apiInstance.resourceBookingUpdateRoomEquipment(
+    roomId,
+    equipmentId,
+    resourceBookingAddRoomEquipmentRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **resourceBookingAddRoomEquipmentRequest** | **ResourceBookingAddRoomEquipmentRequest**|  | |
+| **roomId** | [**number**] |  | defaults to undefined|
+| **equipmentId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**ResourceBookingListRoomEquipment200ResponseInner**
 
 ### Authorization
 

@@ -305,11 +305,16 @@ export const MessageCode = {
   // — Resource booking ——————————————————————————————————————————————————
   RESOURCE_NOT_FOUND: "RESOURCE_NOT_FOUND",
   RESOURCE_NOT_ACTIVE: "RESOURCE_NOT_ACTIVE",
+  ROOM_NOT_FOUND: "ROOM_NOT_FOUND",
+  ROOM_NOT_ACTIVE: "ROOM_NOT_ACTIVE",
+  ROOM_EQUIPMENT_NOT_FOUND: "ROOM_EQUIPMENT_NOT_FOUND",
   RESOURCE_BOOKING_NOT_FOUND: "RESOURCE_BOOKING_NOT_FOUND",
   RESOURCE_BOOKING_CONFLICT: "RESOURCE_BOOKING_CONFLICT",
   RESOURCE_BOOKING_ALREADY_PAST: "RESOURCE_BOOKING_ALREADY_PAST",
   RESOURCE_BOOKING_NOT_PENDING: "RESOURCE_BOOKING_NOT_PENDING",
   RESOURCE_BOOKING_GUEST_INCOMPLETE: "RESOURCE_BOOKING_GUEST_INCOMPLETE",
+  RESOURCE_BOOKING_INVALID_TARGET: "RESOURCE_BOOKING_INVALID_TARGET",
+  RESOURCE_BOOKING_DEFENSE_FIELDS_REQUIRED: "RESOURCE_BOOKING_DEFENSE_FIELDS_REQUIRED",
 } as const;
 
 export type MessageCode = (typeof MessageCode)[keyof typeof MessageCode];
@@ -565,11 +570,16 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
 
   RESOURCE_NOT_FOUND: 404,
   RESOURCE_NOT_ACTIVE: 400,
+  ROOM_NOT_FOUND: 404,
+  ROOM_NOT_ACTIVE: 400,
+  ROOM_EQUIPMENT_NOT_FOUND: 404,
   RESOURCE_BOOKING_NOT_FOUND: 404,
   RESOURCE_BOOKING_CONFLICT: 409,
   RESOURCE_BOOKING_ALREADY_PAST: 400,
   RESOURCE_BOOKING_NOT_PENDING: 409,
   RESOURCE_BOOKING_GUEST_INCOMPLETE: 400,
+  RESOURCE_BOOKING_INVALID_TARGET: 400,
+  RESOURCE_BOOKING_DEFENSE_FIELDS_REQUIRED: 400,
 };
 
 /** English developer hint per MessageCode — for logs/Swagger only, never shown to users. */
@@ -823,9 +833,14 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
 
   RESOURCE_NOT_FOUND: "Resource not found",
   RESOURCE_NOT_ACTIVE: "Resource is not active",
+  ROOM_NOT_FOUND: "Room not found",
+  ROOM_NOT_ACTIVE: "Room is not active",
+  ROOM_EQUIPMENT_NOT_FOUND: "Room equipment item not found",
   RESOURCE_BOOKING_NOT_FOUND: "Booking not found",
-  RESOURCE_BOOKING_CONFLICT: "Resource is already booked for an overlapping time range",
+  RESOURCE_BOOKING_CONFLICT: "The room or resource is already booked for an overlapping time range",
   RESOURCE_BOOKING_ALREADY_PAST: "Booking start time has already passed",
   RESOURCE_BOOKING_NOT_PENDING: "Booking is not pending approval",
   RESOURCE_BOOKING_GUEST_INCOMPLETE: "Guest bookings require both a guest name and email",
+  RESOURCE_BOOKING_INVALID_TARGET: "Exactly one of roomId/resourceId must be set",
+  RESOURCE_BOOKING_DEFENSE_FIELDS_REQUIRED: "Defense bookings require candidateName, mentorName, and thesisTitle",
 };

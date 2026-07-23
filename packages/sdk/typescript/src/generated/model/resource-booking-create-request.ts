@@ -13,16 +13,36 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { ResourceBookingCreateRequestExtraEquipmentInner } from './resource-booking-create-request-extra-equipment-inner';
 
 export interface ResourceBookingCreateRequest {
-    'resourceId': number;
+    'roomId'?: number;
+    'resourceId'?: number;
     'startTime': string;
     'endTime': string;
+    'bookingType': ResourceBookingCreateRequestBookingTypeEnum;
     'purpose': string;
+    'candidateName'?: string;
+    'mentorName'?: string;
+    'thesisTitle'?: string;
+    'extraEquipment': Array<ResourceBookingCreateRequestExtraEquipmentInner>;
     'departmentId'?: number | null;
     'chairId'?: number | null;
     'studyProgramId'?: number | null;
     'guestName'?: string;
     'guestEmail'?: string;
 }
+
+export const ResourceBookingCreateRequestBookingTypeEnum = {
+    lecture: 'lecture',
+    exercise: 'exercise',
+    meeting: 'meeting',
+    defense: 'defense',
+    other: 'other',
+} as const;
+
+export type ResourceBookingCreateRequestBookingTypeEnum = typeof ResourceBookingCreateRequestBookingTypeEnum[keyof typeof ResourceBookingCreateRequestBookingTypeEnum];
+
 

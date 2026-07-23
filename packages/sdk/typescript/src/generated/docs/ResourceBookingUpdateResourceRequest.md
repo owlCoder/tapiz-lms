@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **string** |  | [default to undefined]
-**type** | **string** |  | [default to undefined]
+**equipmentType** | **string** |  | [default to '']
 **capacity** | **number** |  | [optional] [default to undefined]
 **description** | **string** |  | [default to '']
 **isActive** | **boolean** |  | [optional] [default to undefined]
@@ -18,7 +18,7 @@ import { ResourceBookingUpdateResourceRequest } from '@tapizlabs/sdk-generated-t
 
 const instance: ResourceBookingUpdateResourceRequest = {
     name,
-    type,
+    equipmentType,
     capacity,
     description,
     isActive,

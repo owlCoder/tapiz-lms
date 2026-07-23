@@ -1,25 +1,39 @@
 {
   "page": {
     "title": "Réservation de ressources",
-    "subtitle": "Réservez des salles, du matériel et des laboratoires pour l'enseignement.",
-    "info": "Vérifiez la disponibilité des ressources et créez une réservation pour le créneau souhaité.",
+    "subtitle": "Réservez des salles et du matériel pour l'enseignement.",
+    "info": "Vérifiez la disponibilité et créez une réservation pour le créneau souhaité.",
     "newBooking": "Nouvelle réservation"
   },
   "inventoryPage": {
     "title": "Ressources",
-    "subtitle": "Gérez l'inventaire des salles, du matériel et des laboratoires de la faculté.",
-    "info": "Les ressources créées ici peuvent être réservées par les assistants et les gestionnaires de faculté.",
-    "newResource": "Nouvelle ressource",
-    "tabInventory": "Inventaire"
+    "subtitle": "Gérez les salles et le matériel réservable de la faculté.",
+    "info": "Les salles et le matériel créés ici peuvent être réservés par les assistants et les gestionnaires de faculté.",
+    "newResource": "Nouveau matériel",
+    "tabRooms": "Salles",
+    "tabEquipment": "Matériel"
   },
   "type": {
-    "room": "Salle",
-    "equipment": "Matériel",
-    "lab": "Laboratoire"
+    "equipment": "Matériel"
+  },
+  "roomType": {
+    "classroom": "Salle de classe",
+    "lecture_hall": "Amphithéâtre",
+    "lab": "Laboratoire",
+    "office": "Bureau",
+    "defense_hall": "Salle de soutenance"
+  },
+  "bookingType": {
+    "lecture": "Cours",
+    "exercise": "Travaux dirigés",
+    "meeting": "Réunion",
+    "defense": "Soutenance de thèse",
+    "other": "Autre"
   },
   "table": {
     "name": "Nom",
     "type": "Type",
+    "equipmentType": "Catégorie",
     "capacity": "Capacité",
     "status": "Statut",
     "active": "Actif",
@@ -27,14 +41,16 @@
     "actions": "Actions",
     "edit": "Modifier",
     "delete": "Supprimer",
-    "empty": "Aucune ressource définie"
+    "empty": "Rien n'est défini pour le moment"
   },
   "form": {
-    "createTitle": "Nouvelle ressource",
-    "editTitle": "Modifier la ressource",
-    "subtitle": "Renseignez les informations de la ressource",
+    "createTitle": "Nouveau matériel",
+    "editTitle": "Modifier le matériel",
+    "subtitle": "Renseignez les informations du matériel",
     "nameLabel": "Nom",
     "typeLabel": "Type",
+    "equipmentTypeLabel": "Catégorie",
+    "equipmentTypePlaceholder": "ex. VR, caméra, AV",
     "capacityLabel": "Capacité",
     "capacityPlaceholder": "Facultatif",
     "descriptionLabel": "Description",
@@ -42,22 +58,40 @@
     "save": "Enregistrer",
     "saving": "Enregistrement...",
     "cancel": "Annuler",
-    "createError": "Échec de la création de la ressource",
-    "updateError": "Échec de la modification de la ressource"
+    "createError": "Échec de la création",
+    "updateError": "Échec de la modification"
+  },
+  "room": {
+    "newRoom": "Nouvelle salle",
+    "createTitle": "Nouvelle salle",
+    "editTitle": "Modifier la salle",
+    "formSubtitle": "Renseignez les informations de la salle",
+    "typeLabel": "Type de salle",
+    "manageEquipment": "Gérer le matériel",
+    "equipmentEditorTitle": "Inventaire fixe du matériel",
+    "equipmentNameLabel": "Nom de l'élément",
+    "equipmentQuantityLabel": "Quantité",
+    "equipmentNoteLabel": "Remarque",
+    "equipmentNotePlaceholder": "Facultatif",
+    "addEquipment": "Ajouter un élément",
+    "equipmentEmpty": "Aucun matériel fixe listé pour cette salle",
+    "fixedEquipmentLabel": "Matériel fixe de la salle",
+    "extraEquipmentLabel": "Demander du matériel portable supplémentaire"
   },
   "delete": {
-    "title": "Supprimer la ressource \"{{name}}\" ?",
-    "description": "Cette action est définitive. Les réservations existantes de cette ressource restent dans l'historique, mais la ressource ne sera plus disponible pour de nouvelles réservations.",
+    "title": "Supprimer \"{{name}}\" ?",
+    "description": "Cette action est définitive. Les réservations existantes restent dans l'historique, mais cet élément ne sera plus disponible pour de nouvelles réservations.",
     "confirm": "Supprimer"
   },
   "booking": {
     "resourceLabel": "Ressource",
-    "resourcePlaceholder": "Sélectionnez une ressource",
+    "resourcePlaceholder": "Sélectionnez une salle ou du matériel",
     "startLabel": "Début",
     "endLabel": "Fin",
+    "typeLabel": "Type de réservation",
     "purposeLabel": "Objet",
     "purposePlaceholder": "Facultatif - ex. permanence, cours...",
-    "resourceRequired": "Sélectionnez une ressource",
+    "resourceRequired": "Sélectionnez une salle ou du matériel",
     "dateRequired": "Renseignez une heure de début et de fin",
     "startInFuture": "Le début doit être dans le futur",
     "endAfterStart": "La fin doit être après le début",
@@ -74,15 +108,21 @@
     "cancelConfirm": "Annuler la réservation",
     "myBookings": "Mes réservations",
     "empty": "Aucune réservation active",
-    "emptyAction": "Créez votre première réservation de ressource",
+    "emptyAction": "Créez votre première réservation",
     "capacity": "Capacité : {{capacity}}"
+  },
+  "defense": {
+    "candidateLabel": "Nom du candidat",
+    "mentorLabel": "Nom du directeur",
+    "thesisTitleLabel": "Titre du mémoire",
+    "incomplete": "Renseignez le nom du candidat, le nom du directeur et le titre du mémoire"
   },
   "nav": {
     "resourceBooking": "Réservation de ressources",
     "resources": "Ressources"
   },
   "timeline": {
-    "selectResource": "Sélectionnez une ressource pour voir son planning",
+    "selectResource": "Sélectionnez une salle ou du matériel pour voir son planning",
     "prevDay": "Jour précédent",
     "nextDay": "Jour suivant",
     "today": "Aujourd'hui",

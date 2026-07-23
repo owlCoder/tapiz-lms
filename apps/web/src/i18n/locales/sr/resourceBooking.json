@@ -1,25 +1,39 @@
 {
   "page": {
     "title": "Rezervacija resursa",
-    "subtitle": "Rezervišite učionice, opremu i laboratorije za nastavu.",
-    "info": "Proverite dostupnost resursa i napravite rezervaciju za željeni termin.",
+    "subtitle": "Rezervišite učionice i opremu za nastavu.",
+    "info": "Proverite dostupnost i napravite rezervaciju za željeni termin.",
     "newBooking": "Nova rezervacija"
   },
   "inventoryPage": {
     "title": "Resursi",
-    "subtitle": "Upravljajte inventarom učionica, opreme i laboratorija fakulteta.",
-    "info": "Resurse koje kreirate ovde mogu rezervisati asistenti i menadžeri fakulteta.",
-    "newResource": "Novi resurs",
-    "tabInventory": "Inventar"
+    "subtitle": "Upravljajte učionicama i opremom fakulteta za rezervaciju.",
+    "info": "Učionice i opremu koje kreirate ovde mogu rezervisati asistenti i menadžeri fakulteta.",
+    "newResource": "Nova oprema",
+    "tabRooms": "Učionice",
+    "tabEquipment": "Oprema"
   },
   "type": {
-    "room": "Učionica",
-    "equipment": "Oprema",
-    "lab": "Laboratorija"
+    "equipment": "Oprema"
+  },
+  "roomType": {
+    "classroom": "Učionica",
+    "lecture_hall": "Amfiteatar",
+    "lab": "Laboratorija",
+    "office": "Kabinet",
+    "defense_hall": "Sala za odbranu"
+  },
+  "bookingType": {
+    "lecture": "Predavanje",
+    "exercise": "Vežbe",
+    "meeting": "Sastanak",
+    "defense": "Odbrana rada",
+    "other": "Ostalo"
   },
   "table": {
     "name": "Naziv",
     "type": "Tip",
+    "equipmentType": "Kategorija",
     "capacity": "Kapacitet",
     "status": "Status",
     "active": "Aktivan",
@@ -27,14 +41,16 @@
     "actions": "Akcije",
     "edit": "Izmeni",
     "delete": "Obriši",
-    "empty": "Nema definisanih resursa"
+    "empty": "Ništa nije definisano"
   },
   "form": {
-    "createTitle": "Novi resurs",
-    "editTitle": "Izmena resursa",
-    "subtitle": "Unesite podatke o resursu",
+    "createTitle": "Nova oprema",
+    "editTitle": "Izmena opreme",
+    "subtitle": "Unesite podatke o opremi",
     "nameLabel": "Naziv",
     "typeLabel": "Tip",
+    "equipmentTypeLabel": "Kategorija",
+    "equipmentTypePlaceholder": "npr. VR, kamera, AV",
     "capacityLabel": "Kapacitet",
     "capacityPlaceholder": "Opciono",
     "descriptionLabel": "Opis",
@@ -42,22 +58,40 @@
     "save": "Sačuvaj",
     "saving": "Čuvanje...",
     "cancel": "Otkaži",
-    "createError": "Greška pri kreiranju resursa",
-    "updateError": "Greška pri izmeni resursa"
+    "createError": "Greška pri kreiranju",
+    "updateError": "Greška pri izmeni"
+  },
+  "room": {
+    "newRoom": "Nova učionica",
+    "createTitle": "Nova učionica",
+    "editTitle": "Izmena učionice",
+    "formSubtitle": "Unesite podatke o učionici",
+    "typeLabel": "Tip prostorije",
+    "manageEquipment": "Upravljaj opremom",
+    "equipmentEditorTitle": "Fiksni inventar opreme",
+    "equipmentNameLabel": "Naziv stavke",
+    "equipmentQuantityLabel": "Količina",
+    "equipmentNoteLabel": "Napomena",
+    "equipmentNotePlaceholder": "Opciono",
+    "addEquipment": "Dodaj stavku",
+    "equipmentEmpty": "Nema navedene fiksne opreme za ovu prostoriju",
+    "fixedEquipmentLabel": "Fiksna oprema prostorije",
+    "extraEquipmentLabel": "Zatraži dodatnu prenosivu opremu"
   },
   "delete": {
-    "title": "Obriši resurs \"{{name}}\"?",
-    "description": "Ova radnja je trajna. Sve postojeće rezervacije ovog resursa ostaju u istoriji, ali resurs više neće biti dostupan za nove rezervacije.",
+    "title": "Obriši \"{{name}}\"?",
+    "description": "Ova radnja je trajna. Postojeće rezervacije ostaju u istoriji, ali ova stavka više neće biti dostupna za nove rezervacije.",
     "confirm": "Obriši"
   },
   "booking": {
     "resourceLabel": "Resurs",
-    "resourcePlaceholder": "Izaberite resurs",
+    "resourcePlaceholder": "Izaberite učionicu ili opremu",
     "startLabel": "Početak",
     "endLabel": "Kraj",
+    "typeLabel": "Tip rezervacije",
     "purposeLabel": "Svrha",
     "purposePlaceholder": "Opciono - npr. konsultacije, predavanje...",
-    "resourceRequired": "Izaberite resurs",
+    "resourceRequired": "Izaberite učionicu ili opremu",
     "dateRequired": "Unesite početak i kraj termina",
     "startInFuture": "Početak mora biti u budućnosti",
     "endAfterStart": "Kraj mora biti posle početka",
@@ -74,15 +108,21 @@
     "cancelConfirm": "Otkaži",
     "myBookings": "Moje rezervacije",
     "empty": "Nema aktivnih rezervacija",
-    "emptyAction": "Napravite prvu rezervaciju resursa",
+    "emptyAction": "Napravite prvu rezervaciju",
     "capacity": "Kapacitet: {{capacity}}"
+  },
+  "defense": {
+    "candidateLabel": "Ime kandidata",
+    "mentorLabel": "Ime mentora",
+    "thesisTitleLabel": "Naziv rada",
+    "incomplete": "Unesite ime kandidata, ime mentora i naziv rada"
   },
   "nav": {
     "resourceBooking": "Rezervacija resursa",
     "resources": "Resursi"
   },
   "timeline": {
-    "selectResource": "Izaberite resurs da vidite raspored",
+    "selectResource": "Izaberite učionicu ili opremu da vidite raspored",
     "prevDay": "Prethodni dan",
     "nextDay": "Sledeći dan",
     "today": "Danas",

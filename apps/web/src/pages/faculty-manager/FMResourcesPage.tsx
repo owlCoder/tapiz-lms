@@ -7,38 +7,54 @@ import { useToast } from "../../shared/hooks/useToast";
 import {
   ResourceForm,
   ResourcesTable,
-  DeleteResourceDialog,
+  RoomForm,
+  RoomsTable,
+  RoomEquipmentEditor,
   PendingApprovalsPanel,
+  DeleteResourceDialog,
   useResources,
   useDeleteResource,
+  useRooms,
+  useDeleteRoom,
 } from "../../features/resourceBooking";
-import type { ResourceDto } from "@tapizlabs/sdk/resource-booking";
+import type { ResourceDto, RoomDto } from "@tapizlabs/sdk/resource-booking";
 
-type Tab = "inventory" | "approvals";
+type Tab = "rooms" | "equipment" | "approvals";
 
 export default function FMResourcesPage() {
   const { t } = useTranslation("resourceBooking");
   const { showToast } = useToast();
 
-  const [tab, setTab] = useState<Tab>("inventory");
-  const [showCreate, setShowCreate] = useState(false);
-  const [editTarget, setEditTarget] = useState<ResourceDto | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<ResourceDto | null>(null);
+  const [tab, setTab] = useState<Tab>("rooms");
 
-  const { data: resources = [], isLoading } = useResources();
-  const { mutate: deleteResource, isPending: deleting } = useDeleteResource();
+  const [showCreateRoom, setShowCreateRoom] = useState(false);
+  const [editRoomTarget, setEditRoomTarget] = useState<RoomDto | null>(null);
+  const [equipmentRoomTarget, setEquipmentRoomTarget] = useState<RoomDto | null>(null);
+  const [deleteRoomTarget, setDeleteRoomTarget] = useState<RoomDto | null>(null);
 
-  const handleDeleteConfirm = () => {
-    if (!deleteTarget) return;
-    deleteResource(deleteTarget.id, {
-      onSuccess: () => {
-        showToast(t("delete.confirm"), true);
-        setDeleteTarget(null);
-      },
-      onError: () => {
-        showToast(t("form.updateError"), false);
-        setDeleteTarget(null);
-      },
+  const [showCreateResource, setShowCreateResource] = useState(false);
+  const [editResourceTarget, setEditResourceTarget] = useState<ResourceDto | null>(null);
+  const [deleteResourceTarget, setDeleteResourceTarget] = useState<ResourceDto | null>(null);
+
+  const { data: rooms = [], isLoading: loadingRooms } = useRooms();
+  const { mutate: deleteRoom, isPending: deletingRoom } = useDeleteRoom();
+
+  const { data: resources = [], isLoading: loadingResources } = useResources();
+  const { mutate: deleteResource, isPending: deletingResource } = useDeleteResource();
+
+  const handleDeleteRoomConfirm = () => {
+    if (!deleteRoomTarget) return;
+    deleteRoom(deleteRoomTarget.id, {
+      onSuccess: () => { showToast(t("delete.confirm"), true); setDeleteRoomTarget(null); },
+      onError: () => { showToast(t("form.updateError"), false); setDeleteRoomTarget(null); },
+    });
+  };
+
+  const handleDeleteResourceConfirm = () => {
+    if (!deleteResourceTarget) return;
+    deleteResource(deleteResourceTarget.id, {
+      onSuccess: () => { showToast(t("delete.confirm"), true); setDeleteResourceTarget(null); },
+      onError: () => { showToast(t("form.updateError"), false); setDeleteResourceTarget(null); },
     });
   };
 
@@ -48,57 +64,88 @@ export default function FMResourcesPage() {
         title={t("inventoryPage.title")}
         subtitle={t("inventoryPage.subtitle")}
         icon={<Icon.Server size={20} />}
-        action={tab === "inventory" ? (
-          <Button variant="primary" icon={<Plus size={14} />} onClick={() => setShowCreate(true)}>
-            {t("inventoryPage.newResource")}
-          </Button>
-        ) : undefined}
+        action={
+          tab === "rooms" ? (
+            <Button variant="primary" icon={<Plus size={14} />} onClick={() => setShowCreateRoom(true)}>
+              {t("room.newRoom")}
+            </Button>
+          ) : tab === "equipment" ? (
+            <Button variant="primary" icon={<Plus size={14} />} onClick={() => setShowCreateResource(true)}>
+              {t("inventoryPage.newResource")}
+            </Button>
+          ) : undefined
+        }
         aside={<InfoBanner text={t("inventoryPage.info")} />}
       />
 
       <SegmentedTabs
         items={[
-          { id: "inventory", label: t("inventoryPage.tabInventory") },
+          { id: "rooms", label: t("inventoryPage.tabRooms") },
+          { id: "equipment", label: t("inventoryPage.tabEquipment") },
           { id: "approvals", label: t("approval.title") },
         ]}
         activeId={tab}
         onChange={(id) => setTab(id as Tab)}
       />
 
-      {tab === "inventory" && (
+      {tab === "rooms" && (
+        <RoomsTable
+          rooms={rooms}
+          isLoading={loadingRooms}
+          onEdit={setEditRoomTarget}
+          onManageEquipment={setEquipmentRoomTarget}
+          onDelete={setDeleteRoomTarget}
+        />
+      )}
+
+      {tab === "equipment" && (
         <ResourcesTable
           resources={resources}
-          isLoading={isLoading}
-          onEdit={setEditTarget}
-          onDelete={setDeleteTarget}
+          isLoading={loadingResources}
+          onEdit={setEditResourceTarget}
+          onDelete={setDeleteResourceTarget}
         />
       )}
 
       {tab === "approvals" && <PendingApprovalsPanel />}
 
+      <RoomForm
+        room={null}
+        isOpen={showCreateRoom}
+        onDone={(ok) => { setShowCreateRoom(false); if (ok) showToast(t("form.save"), true); }}
+      />
+      <RoomForm
+        room={editRoomTarget}
+        isOpen={editRoomTarget != null}
+        onDone={(ok) => { setEditRoomTarget(null); if (ok) showToast(t("form.save"), true); }}
+      />
+      <RoomEquipmentEditor
+        room={equipmentRoomTarget}
+        isOpen={equipmentRoomTarget != null}
+        onClose={() => setEquipmentRoomTarget(null)}
+      />
+      <DeleteResourceDialog
+        target={deleteRoomTarget}
+        loading={deletingRoom}
+        onConfirm={handleDeleteRoomConfirm}
+        onCancel={() => setDeleteRoomTarget(null)}
+      />
+
       <ResourceForm
         resource={null}
-        isOpen={showCreate}
-        onDone={(ok) => {
-          setShowCreate(false);
-          if (ok) showToast(t("form.save"), true);
-        }}
+        isOpen={showCreateResource}
+        onDone={(ok) => { setShowCreateResource(false); if (ok) showToast(t("form.save"), true); }}
       />
-
       <ResourceForm
-        resource={editTarget}
-        isOpen={editTarget != null}
-        onDone={(ok) => {
-          setEditTarget(null);
-          if (ok) showToast(t("form.save"), true);
-        }}
+        resource={editResourceTarget}
+        isOpen={editResourceTarget != null}
+        onDone={(ok) => { setEditResourceTarget(null); if (ok) showToast(t("form.save"), true); }}
       />
-
       <DeleteResourceDialog
-        target={deleteTarget}
-        loading={deleting}
-        onConfirm={handleDeleteConfirm}
-        onCancel={() => setDeleteTarget(null)}
+        target={deleteResourceTarget}
+        loading={deletingResource}
+        onConfirm={handleDeleteResourceConfirm}
+        onCancel={() => setDeleteResourceTarget(null)}
       />
     </div>
   );

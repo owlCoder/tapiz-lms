@@ -22,10 +22,10 @@ export function ResourcesTable({ resources, isLoading, onEdit, onDelete }: Resou
       ),
     },
     {
-      id: "type",
-      header: t("table.type"),
+      id: "equipmentType",
+      header: t("table.equipmentType"),
       cell: (resource) => (
-        <span className="text-[11px] font-semibold text-txt-4">{t(`type.${resource.type}`)}</span>
+        <span className="text-[11px] font-semibold text-txt-4">{resource.equipmentType || "-"}</span>
       ),
     },
     {
@@ -75,7 +75,7 @@ export function ResourcesTable({ resources, isLoading, onEdit, onDelete }: Resou
             <div>
               <p className="text-[13px] font-semibold text-txt-1">{resource.name}</p>
               <p className="mt-0.5 text-[11px] font-semibold text-txt-4">
-                {t(`type.${resource.type}`)}{resource.capacity != null ? ` · ${resource.capacity}` : ""}
+                {resource.equipmentType || "-"}{resource.capacity != null ? ` · ${resource.capacity}` : ""}
               </p>
             </div>
             <div onClick={(e) => e.stopPropagation()}>

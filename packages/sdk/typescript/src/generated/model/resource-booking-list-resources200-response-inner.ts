@@ -18,19 +18,10 @@ export interface ResourceBookingListResources200ResponseInner {
     'id': number;
     'facultyId': number;
     'name': string;
-    'type': ResourceBookingListResources200ResponseInnerTypeEnum;
+    'equipmentType': string;
     'capacity': number | null;
     'description': string;
     'isActive': boolean;
     'createdAt': string;
 }
-
-export const ResourceBookingListResources200ResponseInnerTypeEnum = {
-    room: 'room',
-    equipment: 'equipment',
-    lab: 'lab',
-} as const;
-
-export type ResourceBookingListResources200ResponseInnerTypeEnum = typeof ResourceBookingListResources200ResponseInnerTypeEnum[keyof typeof ResourceBookingListResources200ResponseInnerTypeEnum];
-
 

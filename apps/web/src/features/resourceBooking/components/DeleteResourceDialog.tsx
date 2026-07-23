@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
-import type { ResourceDto } from "@tapizlabs/sdk/resource-booking";
 import { ConfirmDialog, Trash } from "@tapizlabs/ui";
 
 interface DeleteResourceDialogProps {
-  target: ResourceDto | null;
+  /** Works for both `ResourceDto` (equipment) and `RoomDto` (rooms) — only `name` is needed. */
+  target: { name: string } | null;
   loading: boolean;
   onConfirm: () => void;
   onCancel: () => void;

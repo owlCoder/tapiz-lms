@@ -1,25 +1,39 @@
 {
   "page": {
     "title": "Erőforrás-foglalás",
-    "subtitle": "Foglaljon termeket, eszközöket és laborokat az oktatáshoz.",
-    "info": "Ellenőrizze az erőforrások elérhetőségét, és hozzon létre foglalást a kívánt időpontra.",
+    "subtitle": "Foglaljon termeket és eszközöket az oktatáshoz.",
+    "info": "Ellenőrizze az elérhetőséget, és hozzon létre foglalást a kívánt időpontra.",
     "newBooking": "Új foglalás"
   },
   "inventoryPage": {
     "title": "Erőforrások",
-    "subtitle": "Kezelje a kar termeinek, eszközeinek és laborjainak nyilvántartását.",
-    "info": "Az itt létrehozott erőforrásokat az asszisztensek és a kari menedzserek foglalhatják le.",
-    "newResource": "Új erőforrás",
-    "tabInventory": "Nyilvántartás"
+    "subtitle": "Kezelje a kar termeit és foglalható eszközeit.",
+    "info": "Az itt létrehozott termeket és eszközöket az asszisztensek és a kari menedzserek foglalhatják le.",
+    "newResource": "Új eszköz",
+    "tabRooms": "Termek",
+    "tabEquipment": "Eszközök"
   },
   "type": {
-    "room": "Terem",
-    "equipment": "Eszköz",
-    "lab": "Labor"
+    "equipment": "Eszköz"
+  },
+  "roomType": {
+    "classroom": "Tanterem",
+    "lecture_hall": "Előadóterem",
+    "lab": "Labor",
+    "office": "Iroda",
+    "defense_hall": "Védési terem"
+  },
+  "bookingType": {
+    "lecture": "Előadás",
+    "exercise": "Gyakorlat",
+    "meeting": "Megbeszélés",
+    "defense": "Szakdolgozat-védés",
+    "other": "Egyéb"
   },
   "table": {
     "name": "Név",
     "type": "Típus",
+    "equipmentType": "Kategória",
     "capacity": "Kapacitás",
     "status": "Állapot",
     "active": "Aktív",
@@ -27,14 +41,16 @@
     "actions": "Műveletek",
     "edit": "Szerkesztés",
     "delete": "Törlés",
-    "empty": "Nincs megadott erőforrás"
+    "empty": "Még nincs megadva semmi"
   },
   "form": {
-    "createTitle": "Új erőforrás",
-    "editTitle": "Erőforrás szerkesztése",
-    "subtitle": "Adja meg az erőforrás adatait",
+    "createTitle": "Új eszköz",
+    "editTitle": "Eszköz szerkesztése",
+    "subtitle": "Adja meg az eszköz adatait",
     "nameLabel": "Név",
     "typeLabel": "Típus",
+    "equipmentTypeLabel": "Kategória",
+    "equipmentTypePlaceholder": "pl. VR, kamera, AV",
     "capacityLabel": "Kapacitás",
     "capacityPlaceholder": "Opcionális",
     "descriptionLabel": "Leírás",
@@ -42,22 +58,40 @@
     "save": "Mentés",
     "saving": "Mentés...",
     "cancel": "Mégse",
-    "createError": "Nem sikerült létrehozni az erőforrást",
-    "updateError": "Nem sikerült módosítani az erőforrást"
+    "createError": "Nem sikerült létrehozni",
+    "updateError": "Nem sikerült módosítani"
+  },
+  "room": {
+    "newRoom": "Új terem",
+    "createTitle": "Új terem",
+    "editTitle": "Terem szerkesztése",
+    "formSubtitle": "Adja meg a terem adatait",
+    "typeLabel": "Terem típusa",
+    "manageEquipment": "Eszközök kezelése",
+    "equipmentEditorTitle": "Rögzített eszközlista",
+    "equipmentNameLabel": "Tétel neve",
+    "equipmentQuantityLabel": "Mennyiség",
+    "equipmentNoteLabel": "Megjegyzés",
+    "equipmentNotePlaceholder": "Opcionális",
+    "addEquipment": "Tétel hozzáadása",
+    "equipmentEmpty": "Ehhez a teremhez nincs rögzített eszköz felsorolva",
+    "fixedEquipmentLabel": "A terem rögzített eszközei",
+    "extraEquipmentLabel": "További hordozható eszköz igénylése"
   },
   "delete": {
-    "title": "Törli a(z) \"{{name}}\" erőforrást?",
-    "description": "Ez a művelet végleges. Az erőforráshoz tartozó meglévő foglalások megmaradnak az előzményekben, de az erőforrás új foglalásra többé nem lesz elérhető.",
+    "title": "Törli: \"{{name}}\"?",
+    "description": "Ez a művelet végleges. A meglévő foglalások megmaradnak az előzményekben, de ez a tétel új foglalásra többé nem lesz elérhető.",
     "confirm": "Törlés"
   },
   "booking": {
     "resourceLabel": "Erőforrás",
-    "resourcePlaceholder": "Válasszon erőforrást",
+    "resourcePlaceholder": "Válasszon termet vagy eszközt",
     "startLabel": "Kezdés",
     "endLabel": "Vége",
+    "typeLabel": "Foglalás típusa",
     "purposeLabel": "Cél",
     "purposePlaceholder": "Opcionális - pl. konzultáció, előadás...",
-    "resourceRequired": "Válasszon erőforrást",
+    "resourceRequired": "Válasszon termet vagy eszközt",
     "dateRequired": "Adja meg a kezdési és befejezési időt",
     "startInFuture": "A kezdésnek a jövőben kell lennie",
     "endAfterStart": "A végnek a kezdés után kell lennie",
@@ -74,15 +108,21 @@
     "cancelConfirm": "Foglalás lemondása",
     "myBookings": "Foglalásaim",
     "empty": "Nincs aktív foglalás",
-    "emptyAction": "Hozza létre az első erőforrás-foglalást",
+    "emptyAction": "Hozza létre az első foglalást",
     "capacity": "Kapacitás: {{capacity}}"
+  },
+  "defense": {
+    "candidateLabel": "Jelölt neve",
+    "mentorLabel": "Témavezető neve",
+    "thesisTitleLabel": "Szakdolgozat címe",
+    "incomplete": "Adja meg a jelölt nevét, a témavezető nevét és a szakdolgozat címét"
   },
   "nav": {
     "resourceBooking": "Erőforrás-foglalás",
     "resources": "Erőforrások"
   },
   "timeline": {
-    "selectResource": "Válasszon erőforrást az ütemterv megtekintéséhez",
+    "selectResource": "Válasszon termet vagy eszközt az ütemterv megtekintéséhez",
     "prevDay": "Előző nap",
     "nextDay": "Következő nap",
     "today": "Ma",

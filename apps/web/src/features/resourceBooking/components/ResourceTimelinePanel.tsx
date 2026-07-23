@@ -1,9 +1,15 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { ResourceBookingDto, ResourceDto } from "@tapizlabs/sdk/resource-booking";
-import { useBookableResources, useCancelResourceBooking, useResourceBookingsForDate } from "../hooks/useResourceBooking";
+import type { ResourceBookingDto } from "@tapizlabs/sdk/resource-booking";
+import {
+  useBookableResources,
+  useBookableRooms,
+  useCancelResourceBooking,
+  useResourceBookingsForDate,
+  useRoomBookingsForDate,
+} from "../hooks/useResourceBooking";
 import { useToast } from "../../../shared/hooks/useToast";
-import { ResourcePicker } from "./ResourcePicker";
+import { ResourcePicker, type BookingTarget } from "./ResourcePicker";
 import { ResourceDayTimeline } from "./ResourceDayTimeline";
 import { BookingSlotForm } from "./BookingSlotForm";
 import { ConfirmDialog, EmptyState, Surface } from "@tapizlabs/ui";
@@ -25,12 +31,18 @@ export function ResourceTimelinePanel({ mode }: ResourceTimelinePanelProps) {
   const { t } = useTranslation("resourceBooking");
   const { showToast } = useToast();
 
+  const { data: rooms = [], isLoading: loadingRooms } = useBookableRooms();
   const { data: resources = [], isLoading: loadingResources } = useBookableResources();
-  const [selectedResource, setSelectedResource] = useState<ResourceDto | null>(null);
+  const [selected, setSelected] = useState<BookingTarget | null>(null);
   const [date, setDate] = useState(() => new Date());
 
   const dateKey = toDateKey(date);
-  const { data: bookings = [], isLoading: loadingBookings } = useResourceBookingsForDate(selectedResource?.id ?? 0, dateKey);
+  const roomId = selected?.kind === "room" ? selected.room.id : 0;
+  const resourceId = selected?.kind === "resource" ? selected.resource.id : 0;
+  const { data: roomBookings = [], isLoading: loadingRoomBookings } = useRoomBookingsForDate(roomId, dateKey);
+  const { data: resourceBookings = [], isLoading: loadingResourceBookings } = useResourceBookingsForDate(resourceId, dateKey);
+  const bookings = selected?.kind === "room" ? roomBookings : resourceBookings;
+  const loadingBookings = selected?.kind === "room" ? loadingRoomBookings : loadingResourceBookings;
 
   const [slotForm, setSlotForm] = useState<{ startTime: Date; endTime: Date } | null>(null);
   const [cancelTarget, setCancelTarget] = useState<ResourceBookingDto | null>(null);
@@ -49,19 +61,20 @@ export function ResourceTimelinePanel({ mode }: ResourceTimelinePanelProps) {
   return (
     <div className="space-y-5">
       <ResourcePicker
+        rooms={rooms}
         resources={resources}
-        isLoading={loadingResources}
-        selectedId={selectedResource?.id ?? null}
-        onSelect={(r) => setSelectedResource(r)}
+        isLoading={loadingRooms || loadingResources}
+        selected={selected}
+        onSelect={(target) => setSelected(target)}
       />
 
-      {!selectedResource && (
+      {!selected && (
         <Surface padding="none" className="overflow-hidden">
           <EmptyState icon={<Icon.CalendarMonth size={22} />} message={t("timeline.selectResource")} />
         </Surface>
       )}
 
-      {selectedResource && (
+      {selected && (
         <ResourceDayTimeline
           date={date}
           bookings={bookings}
@@ -77,7 +90,8 @@ export function ResourceTimelinePanel({ mode }: ResourceTimelinePanelProps) {
 
       <BookingSlotForm
         mode={mode}
-        resource={selectedResource}
+        target={selected}
+        bookableResources={resources}
         initialSlot={slotForm}
         isOpen={slotForm != null}
         onDone={(ok) => {

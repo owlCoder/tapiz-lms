@@ -26,24 +26,76 @@ import type { AuthRegister400Response } from '../model';
 // @ts-ignore
 import type { DraftDelete200Response } from '../model';
 // @ts-ignore
+import type { ResourceBookingAddRoomEquipmentRequest } from '../model';
+// @ts-ignore
 import type { ResourceBookingApproveRequest } from '../model';
 // @ts-ignore
 import type { ResourceBookingCreateRequest } from '../model';
 // @ts-ignore
 import type { ResourceBookingCreateResourceRequest } from '../model';
 // @ts-ignore
-import type { ResourceBookingListForResource200ResponseInner } from '../model';
+import type { ResourceBookingCreateRoomRequest } from '../model';
+// @ts-ignore
+import type { ResourceBookingListForRoom200ResponseInner } from '../model';
 // @ts-ignore
 import type { ResourceBookingListResources200ResponseInner } from '../model';
+// @ts-ignore
+import type { ResourceBookingListRoomEquipment200ResponseInner } from '../model';
+// @ts-ignore
+import type { ResourceBookingListRooms200ResponseInner } from '../model';
 // @ts-ignore
 import type { ResourceBookingRequestRequest } from '../model';
 // @ts-ignore
 import type { ResourceBookingUpdateResourceRequest } from '../model';
+// @ts-ignore
+import type { ResourceBookingUpdateRoomRequest } from '../model';
 /**
  * ResourceBookingApi - axios parameter creator
  */
 export const ResourceBookingApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {ResourceBookingAddRoomEquipmentRequest} resourceBookingAddRoomEquipmentRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingAddRoomEquipment: async (roomId: number, resourceBookingAddRoomEquipmentRequest: ResourceBookingAddRoomEquipmentRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'roomId' is not null or undefined
+            assertParamExists('resourceBookingAddRoomEquipment', 'roomId', roomId)
+            // verify required parameter 'resourceBookingAddRoomEquipmentRequest' is not null or undefined
+            assertParamExists('resourceBookingAddRoomEquipment', 'resourceBookingAddRoomEquipmentRequest', resourceBookingAddRoomEquipmentRequest)
+            const localVarPath = `/resource-booking/rooms/{roomId}/equipment`
+                .replace('{roomId}', encodeURIComponent(String(roomId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(resourceBookingAddRoomEquipmentRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * 
          * @param {number} bookingId 
@@ -201,6 +253,44 @@ export const ResourceBookingApiAxiosParamCreator = function (configuration?: Con
         },
         /**
          * 
+         * @param {ResourceBookingCreateRoomRequest} resourceBookingCreateRoomRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingCreateRoom: async (resourceBookingCreateRoomRequest: ResourceBookingCreateRoomRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'resourceBookingCreateRoomRequest' is not null or undefined
+            assertParamExists('resourceBookingCreateRoom', 'resourceBookingCreateRoomRequest', resourceBookingCreateRoomRequest)
+            const localVarPath = `/resource-booking/rooms`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(resourceBookingCreateRoomRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {number} resourceId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -238,11 +328,118 @@ export const ResourceBookingApiAxiosParamCreator = function (configuration?: Con
         },
         /**
          * 
+         * @param {number} roomId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingDeleteRoom: async (roomId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'roomId' is not null or undefined
+            assertParamExists('resourceBookingDeleteRoom', 'roomId', roomId)
+            const localVarPath = `/resource-booking/rooms/{roomId}`
+                .replace('{roomId}', encodeURIComponent(String(roomId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingGetRoomEquipmentForBooking: async (roomId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'roomId' is not null or undefined
+            assertParamExists('resourceBookingGetRoomEquipmentForBooking', 'roomId', roomId)
+            const localVarPath = `/resource-booking/bookable-rooms/{roomId}/equipment`
+                .replace('{roomId}', encodeURIComponent(String(roomId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         resourceBookingListBookable: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/resource-booking/bookable-resources`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingListBookableRooms: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/resource-booking/bookable-rooms`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -352,6 +549,87 @@ export const ResourceBookingApiAxiosParamCreator = function (configuration?: Con
         },
         /**
          * 
+         * @param {number} roomId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingListForRoom: async (roomId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'roomId' is not null or undefined
+            assertParamExists('resourceBookingListForRoom', 'roomId', roomId)
+            const localVarPath = `/resource-booking/rooms/{roomId}/bookings`
+                .replace('{roomId}', encodeURIComponent(String(roomId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {string} date 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingListForRoomOnDate: async (roomId: number, date: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'roomId' is not null or undefined
+            assertParamExists('resourceBookingListForRoomOnDate', 'roomId', roomId)
+            // verify required parameter 'date' is not null or undefined
+            assertParamExists('resourceBookingListForRoomOnDate', 'date', date)
+            const localVarPath = `/resource-booking/rooms/{roomId}/bookings/day`
+                .replace('{roomId}', encodeURIComponent(String(roomId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (date !== undefined) {
+                localVarQueryParameter['date'] = date;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -390,6 +668,76 @@ export const ResourceBookingApiAxiosParamCreator = function (configuration?: Con
          */
         resourceBookingListResources: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/resource-booking/resources`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingListRoomEquipment: async (roomId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'roomId' is not null or undefined
+            assertParamExists('resourceBookingListRoomEquipment', 'roomId', roomId)
+            const localVarPath = `/resource-booking/rooms/{roomId}/equipment`
+                .replace('{roomId}', encodeURIComponent(String(roomId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingListRooms: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/resource-booking/rooms`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -488,6 +836,47 @@ export const ResourceBookingApiAxiosParamCreator = function (configuration?: Con
         },
         /**
          * 
+         * @param {number} roomId 
+         * @param {number} equipmentId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingRemoveRoomEquipment: async (roomId: number, equipmentId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'roomId' is not null or undefined
+            assertParamExists('resourceBookingRemoveRoomEquipment', 'roomId', roomId)
+            // verify required parameter 'equipmentId' is not null or undefined
+            assertParamExists('resourceBookingRemoveRoomEquipment', 'equipmentId', equipmentId)
+            const localVarPath = `/resource-booking/rooms/{roomId}/equipment/{equipmentId}`
+                .replace('{roomId}', encodeURIComponent(String(roomId)))
+                .replace('{equipmentId}', encodeURIComponent(String(equipmentId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {ResourceBookingRequestRequest} resourceBookingRequestRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -566,6 +955,94 @@ export const ResourceBookingApiAxiosParamCreator = function (configuration?: Con
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {ResourceBookingUpdateRoomRequest} resourceBookingUpdateRoomRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingUpdateRoom: async (roomId: number, resourceBookingUpdateRoomRequest: ResourceBookingUpdateRoomRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'roomId' is not null or undefined
+            assertParamExists('resourceBookingUpdateRoom', 'roomId', roomId)
+            // verify required parameter 'resourceBookingUpdateRoomRequest' is not null or undefined
+            assertParamExists('resourceBookingUpdateRoom', 'resourceBookingUpdateRoomRequest', resourceBookingUpdateRoomRequest)
+            const localVarPath = `/resource-booking/rooms/{roomId}`
+                .replace('{roomId}', encodeURIComponent(String(roomId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(resourceBookingUpdateRoomRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {number} equipmentId 
+         * @param {ResourceBookingAddRoomEquipmentRequest} resourceBookingAddRoomEquipmentRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingUpdateRoomEquipment: async (roomId: number, equipmentId: number, resourceBookingAddRoomEquipmentRequest: ResourceBookingAddRoomEquipmentRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'roomId' is not null or undefined
+            assertParamExists('resourceBookingUpdateRoomEquipment', 'roomId', roomId)
+            // verify required parameter 'equipmentId' is not null or undefined
+            assertParamExists('resourceBookingUpdateRoomEquipment', 'equipmentId', equipmentId)
+            // verify required parameter 'resourceBookingAddRoomEquipmentRequest' is not null or undefined
+            assertParamExists('resourceBookingUpdateRoomEquipment', 'resourceBookingAddRoomEquipmentRequest', resourceBookingAddRoomEquipmentRequest)
+            const localVarPath = `/resource-booking/rooms/{roomId}/equipment/{equipmentId}`
+                .replace('{roomId}', encodeURIComponent(String(roomId)))
+                .replace('{equipmentId}', encodeURIComponent(String(equipmentId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(resourceBookingAddRoomEquipmentRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -577,12 +1054,25 @@ export const ResourceBookingApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
+         * @param {number} roomId 
+         * @param {ResourceBookingAddRoomEquipmentRequest} resourceBookingAddRoomEquipmentRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resourceBookingAddRoomEquipment(roomId: number, resourceBookingAddRoomEquipmentRequest: ResourceBookingAddRoomEquipmentRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResourceBookingListRoomEquipment200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingAddRoomEquipment(roomId, resourceBookingAddRoomEquipmentRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingAddRoomEquipment']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} bookingId 
          * @param {ResourceBookingApproveRequest} resourceBookingApproveRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async resourceBookingApprove(bookingId: number, resourceBookingApproveRequest: ResourceBookingApproveRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResourceBookingListForResource200ResponseInner>> {
+        async resourceBookingApprove(bookingId: number, resourceBookingApproveRequest: ResourceBookingApproveRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResourceBookingListForRoom200ResponseInner>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingApprove(bookingId, resourceBookingApproveRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingApprove']?.[localVarOperationServerIndex]?.url;
@@ -606,7 +1096,7 @@ export const ResourceBookingApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async resourceBookingCreate(resourceBookingCreateRequest: ResourceBookingCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResourceBookingListForResource200ResponseInner>> {
+        async resourceBookingCreate(resourceBookingCreateRequest: ResourceBookingCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResourceBookingListForRoom200ResponseInner>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingCreate(resourceBookingCreateRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingCreate']?.[localVarOperationServerIndex]?.url;
@@ -626,6 +1116,18 @@ export const ResourceBookingApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {ResourceBookingCreateRoomRequest} resourceBookingCreateRoomRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resourceBookingCreateRoom(resourceBookingCreateRoomRequest: ResourceBookingCreateRoomRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResourceBookingListRooms200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingCreateRoom(resourceBookingCreateRoomRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingCreateRoom']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} resourceId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -634,6 +1136,30 @@ export const ResourceBookingApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingDeleteResource(resourceId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingDeleteResource']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resourceBookingDeleteRoom(roomId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingDeleteRoom(roomId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingDeleteRoom']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resourceBookingGetRoomEquipmentForBooking(roomId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListRoomEquipment200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingGetRoomEquipmentForBooking(roomId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingGetRoomEquipmentForBooking']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -649,11 +1175,22 @@ export const ResourceBookingApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resourceBookingListBookableRooms(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListRooms200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingListBookableRooms(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingListBookableRooms']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} resourceId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async resourceBookingListForResource(resourceId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListForResource200ResponseInner>>> {
+        async resourceBookingListForResource(resourceId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingListForResource(resourceId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingListForResource']?.[localVarOperationServerIndex]?.url;
@@ -666,7 +1203,7 @@ export const ResourceBookingApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async resourceBookingListForResourceOnDate(resourceId: number, date: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListForResource200ResponseInner>>> {
+        async resourceBookingListForResourceOnDate(resourceId: number, date: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingListForResourceOnDate(resourceId, date, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingListForResourceOnDate']?.[localVarOperationServerIndex]?.url;
@@ -674,10 +1211,35 @@ export const ResourceBookingApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {number} roomId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async resourceBookingListPending(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListForResource200ResponseInner>>> {
+        async resourceBookingListForRoom(roomId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingListForRoom(roomId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingListForRoom']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {string} date 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resourceBookingListForRoomOnDate(roomId: number, date: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingListForRoomOnDate(roomId, date, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingListForRoomOnDate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resourceBookingListPending(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingListPending(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingListPending']?.[localVarOperationServerIndex]?.url;
@@ -696,10 +1258,33 @@ export const ResourceBookingApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {number} roomId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async resourceBookingMyBookings(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListForResource200ResponseInner>>> {
+        async resourceBookingListRoomEquipment(roomId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListRoomEquipment200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingListRoomEquipment(roomId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingListRoomEquipment']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resourceBookingListRooms(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListRooms200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingListRooms(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingListRooms']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resourceBookingMyBookings(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingMyBookings(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingMyBookings']?.[localVarOperationServerIndex]?.url;
@@ -711,10 +1296,23 @@ export const ResourceBookingApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async resourceBookingReject(bookingId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResourceBookingListForResource200ResponseInner>> {
+        async resourceBookingReject(bookingId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResourceBookingListForRoom200ResponseInner>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingReject(bookingId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingReject']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {number} equipmentId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resourceBookingRemoveRoomEquipment(roomId: number, equipmentId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingRemoveRoomEquipment(roomId, equipmentId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingRemoveRoomEquipment']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -723,7 +1321,7 @@ export const ResourceBookingApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async resourceBookingRequest(resourceBookingRequestRequest: ResourceBookingRequestRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResourceBookingListForResource200ResponseInner>> {
+        async resourceBookingRequest(resourceBookingRequestRequest: ResourceBookingRequestRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResourceBookingListForRoom200ResponseInner>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingRequest(resourceBookingRequestRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingRequest']?.[localVarOperationServerIndex]?.url;
@@ -742,6 +1340,33 @@ export const ResourceBookingApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingUpdateResource']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {ResourceBookingUpdateRoomRequest} resourceBookingUpdateRoomRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resourceBookingUpdateRoom(roomId: number, resourceBookingUpdateRoomRequest: ResourceBookingUpdateRoomRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResourceBookingListRooms200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingUpdateRoom(roomId, resourceBookingUpdateRoomRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingUpdateRoom']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {number} equipmentId 
+         * @param {ResourceBookingAddRoomEquipmentRequest} resourceBookingAddRoomEquipmentRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resourceBookingUpdateRoomEquipment(roomId: number, equipmentId: number, resourceBookingAddRoomEquipmentRequest: ResourceBookingAddRoomEquipmentRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResourceBookingListRoomEquipment200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingUpdateRoomEquipment(roomId, equipmentId, resourceBookingAddRoomEquipmentRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingUpdateRoomEquipment']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -753,12 +1378,22 @@ export const ResourceBookingApiFactory = function (configuration?: Configuration
     return {
         /**
          * 
+         * @param {number} roomId 
+         * @param {ResourceBookingAddRoomEquipmentRequest} resourceBookingAddRoomEquipmentRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingAddRoomEquipment(roomId: number, resourceBookingAddRoomEquipmentRequest: ResourceBookingAddRoomEquipmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListRoomEquipment200ResponseInner> {
+            return localVarFp.resourceBookingAddRoomEquipment(roomId, resourceBookingAddRoomEquipmentRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} bookingId 
          * @param {ResourceBookingApproveRequest} resourceBookingApproveRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        resourceBookingApprove(bookingId: number, resourceBookingApproveRequest: ResourceBookingApproveRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForResource200ResponseInner> {
+        resourceBookingApprove(bookingId: number, resourceBookingApproveRequest: ResourceBookingApproveRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForRoom200ResponseInner> {
             return localVarFp.resourceBookingApprove(bookingId, resourceBookingApproveRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -776,7 +1411,7 @@ export const ResourceBookingApiFactory = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        resourceBookingCreate(resourceBookingCreateRequest: ResourceBookingCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForResource200ResponseInner> {
+        resourceBookingCreate(resourceBookingCreateRequest: ResourceBookingCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForRoom200ResponseInner> {
             return localVarFp.resourceBookingCreate(resourceBookingCreateRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -790,12 +1425,39 @@ export const ResourceBookingApiFactory = function (configuration?: Configuration
         },
         /**
          * 
+         * @param {ResourceBookingCreateRoomRequest} resourceBookingCreateRoomRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingCreateRoom(resourceBookingCreateRoomRequest: ResourceBookingCreateRoomRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListRooms200ResponseInner> {
+            return localVarFp.resourceBookingCreateRoom(resourceBookingCreateRoomRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} resourceId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         resourceBookingDeleteResource(resourceId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
             return localVarFp.resourceBookingDeleteResource(resourceId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingDeleteRoom(roomId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
+            return localVarFp.resourceBookingDeleteRoom(roomId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingGetRoomEquipmentForBooking(roomId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListRoomEquipment200ResponseInner>> {
+            return localVarFp.resourceBookingGetRoomEquipmentForBooking(roomId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -807,11 +1469,19 @@ export const ResourceBookingApiFactory = function (configuration?: Configuration
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingListBookableRooms(options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListRooms200ResponseInner>> {
+            return localVarFp.resourceBookingListBookableRooms(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} resourceId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        resourceBookingListForResource(resourceId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForResource200ResponseInner>> {
+        resourceBookingListForResource(resourceId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>> {
             return localVarFp.resourceBookingListForResource(resourceId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -821,15 +1491,34 @@ export const ResourceBookingApiFactory = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        resourceBookingListForResourceOnDate(resourceId: number, date: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForResource200ResponseInner>> {
+        resourceBookingListForResourceOnDate(resourceId: number, date: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>> {
             return localVarFp.resourceBookingListForResourceOnDate(resourceId, date, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingListForRoom(roomId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>> {
+            return localVarFp.resourceBookingListForRoom(roomId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {string} date 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingListForRoomOnDate(roomId: number, date: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>> {
+            return localVarFp.resourceBookingListForRoomOnDate(roomId, date, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        resourceBookingListPending(options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForResource200ResponseInner>> {
+        resourceBookingListPending(options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>> {
             return localVarFp.resourceBookingListPending(options).then((request) => request(axios, basePath));
         },
         /**
@@ -842,10 +1531,27 @@ export const ResourceBookingApiFactory = function (configuration?: Configuration
         },
         /**
          * 
+         * @param {number} roomId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        resourceBookingMyBookings(options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForResource200ResponseInner>> {
+        resourceBookingListRoomEquipment(roomId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListRoomEquipment200ResponseInner>> {
+            return localVarFp.resourceBookingListRoomEquipment(roomId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingListRooms(options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListRooms200ResponseInner>> {
+            return localVarFp.resourceBookingListRooms(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingMyBookings(options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>> {
             return localVarFp.resourceBookingMyBookings(options).then((request) => request(axios, basePath));
         },
         /**
@@ -854,8 +1560,18 @@ export const ResourceBookingApiFactory = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        resourceBookingReject(bookingId: number, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForResource200ResponseInner> {
+        resourceBookingReject(bookingId: number, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForRoom200ResponseInner> {
             return localVarFp.resourceBookingReject(bookingId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {number} equipmentId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingRemoveRoomEquipment(roomId: number, equipmentId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
+            return localVarFp.resourceBookingRemoveRoomEquipment(roomId, equipmentId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -863,7 +1579,7 @@ export const ResourceBookingApiFactory = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        resourceBookingRequest(resourceBookingRequestRequest: ResourceBookingRequestRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForResource200ResponseInner> {
+        resourceBookingRequest(resourceBookingRequestRequest: ResourceBookingRequestRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForRoom200ResponseInner> {
             return localVarFp.resourceBookingRequest(resourceBookingRequestRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -876,6 +1592,27 @@ export const ResourceBookingApiFactory = function (configuration?: Configuration
         resourceBookingUpdateResource(resourceId: number, resourceBookingUpdateResourceRequest: ResourceBookingUpdateResourceRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListResources200ResponseInner> {
             return localVarFp.resourceBookingUpdateResource(resourceId, resourceBookingUpdateResourceRequest, options).then((request) => request(axios, basePath));
         },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {ResourceBookingUpdateRoomRequest} resourceBookingUpdateRoomRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingUpdateRoom(roomId: number, resourceBookingUpdateRoomRequest: ResourceBookingUpdateRoomRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListRooms200ResponseInner> {
+            return localVarFp.resourceBookingUpdateRoom(roomId, resourceBookingUpdateRoomRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {number} equipmentId 
+         * @param {ResourceBookingAddRoomEquipmentRequest} resourceBookingAddRoomEquipmentRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resourceBookingUpdateRoomEquipment(roomId: number, equipmentId: number, resourceBookingAddRoomEquipmentRequest: ResourceBookingAddRoomEquipmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListRoomEquipment200ResponseInner> {
+            return localVarFp.resourceBookingUpdateRoomEquipment(roomId, equipmentId, resourceBookingAddRoomEquipmentRequest, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -885,12 +1622,21 @@ export const ResourceBookingApiFactory = function (configuration?: Configuration
 export interface ResourceBookingApiInterface {
     /**
      * 
+     * @param {number} roomId 
+     * @param {ResourceBookingAddRoomEquipmentRequest} resourceBookingAddRoomEquipmentRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    resourceBookingAddRoomEquipment(roomId: number, resourceBookingAddRoomEquipmentRequest: ResourceBookingAddRoomEquipmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListRoomEquipment200ResponseInner>;
+
+    /**
+     * 
      * @param {number} bookingId 
      * @param {ResourceBookingApproveRequest} resourceBookingApproveRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    resourceBookingApprove(bookingId: number, resourceBookingApproveRequest: ResourceBookingApproveRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForResource200ResponseInner>;
+    resourceBookingApprove(bookingId: number, resourceBookingApproveRequest: ResourceBookingApproveRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForRoom200ResponseInner>;
 
     /**
      * 
@@ -906,7 +1652,7 @@ export interface ResourceBookingApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    resourceBookingCreate(resourceBookingCreateRequest: ResourceBookingCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForResource200ResponseInner>;
+    resourceBookingCreate(resourceBookingCreateRequest: ResourceBookingCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForRoom200ResponseInner>;
 
     /**
      * 
@@ -918,11 +1664,35 @@ export interface ResourceBookingApiInterface {
 
     /**
      * 
+     * @param {ResourceBookingCreateRoomRequest} resourceBookingCreateRoomRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    resourceBookingCreateRoom(resourceBookingCreateRoomRequest: ResourceBookingCreateRoomRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListRooms200ResponseInner>;
+
+    /**
+     * 
      * @param {number} resourceId 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     resourceBookingDeleteResource(resourceId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
+
+    /**
+     * 
+     * @param {number} roomId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    resourceBookingDeleteRoom(roomId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
+
+    /**
+     * 
+     * @param {number} roomId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    resourceBookingGetRoomEquipmentForBooking(roomId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListRoomEquipment200ResponseInner>>;
 
     /**
      * 
@@ -933,11 +1703,18 @@ export interface ResourceBookingApiInterface {
 
     /**
      * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    resourceBookingListBookableRooms(options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListRooms200ResponseInner>>;
+
+    /**
+     * 
      * @param {number} resourceId 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    resourceBookingListForResource(resourceId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForResource200ResponseInner>>;
+    resourceBookingListForResource(resourceId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>;
 
     /**
      * 
@@ -946,14 +1723,31 @@ export interface ResourceBookingApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    resourceBookingListForResourceOnDate(resourceId: number, date: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForResource200ResponseInner>>;
+    resourceBookingListForResourceOnDate(resourceId: number, date: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>;
+
+    /**
+     * 
+     * @param {number} roomId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    resourceBookingListForRoom(roomId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>;
+
+    /**
+     * 
+     * @param {number} roomId 
+     * @param {string} date 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    resourceBookingListForRoomOnDate(roomId: number, date: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>;
 
     /**
      * 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    resourceBookingListPending(options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForResource200ResponseInner>>;
+    resourceBookingListPending(options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>;
 
     /**
      * 
@@ -964,10 +1758,25 @@ export interface ResourceBookingApiInterface {
 
     /**
      * 
+     * @param {number} roomId 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    resourceBookingMyBookings(options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForResource200ResponseInner>>;
+    resourceBookingListRoomEquipment(roomId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListRoomEquipment200ResponseInner>>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    resourceBookingListRooms(options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListRooms200ResponseInner>>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    resourceBookingMyBookings(options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>;
 
     /**
      * 
@@ -975,7 +1784,16 @@ export interface ResourceBookingApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    resourceBookingReject(bookingId: number, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForResource200ResponseInner>;
+    resourceBookingReject(bookingId: number, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForRoom200ResponseInner>;
+
+    /**
+     * 
+     * @param {number} roomId 
+     * @param {number} equipmentId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    resourceBookingRemoveRoomEquipment(roomId: number, equipmentId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
 
     /**
      * 
@@ -983,7 +1801,7 @@ export interface ResourceBookingApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    resourceBookingRequest(resourceBookingRequestRequest: ResourceBookingRequestRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForResource200ResponseInner>;
+    resourceBookingRequest(resourceBookingRequestRequest: ResourceBookingRequestRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListForRoom200ResponseInner>;
 
     /**
      * 
@@ -994,12 +1812,42 @@ export interface ResourceBookingApiInterface {
      */
     resourceBookingUpdateResource(resourceId: number, resourceBookingUpdateResourceRequest: ResourceBookingUpdateResourceRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListResources200ResponseInner>;
 
+    /**
+     * 
+     * @param {number} roomId 
+     * @param {ResourceBookingUpdateRoomRequest} resourceBookingUpdateRoomRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    resourceBookingUpdateRoom(roomId: number, resourceBookingUpdateRoomRequest: ResourceBookingUpdateRoomRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListRooms200ResponseInner>;
+
+    /**
+     * 
+     * @param {number} roomId 
+     * @param {number} equipmentId 
+     * @param {ResourceBookingAddRoomEquipmentRequest} resourceBookingAddRoomEquipmentRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    resourceBookingUpdateRoomEquipment(roomId: number, equipmentId: number, resourceBookingAddRoomEquipmentRequest: ResourceBookingAddRoomEquipmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<ResourceBookingListRoomEquipment200ResponseInner>;
+
 }
 
 /**
  * ResourceBookingApi - object-oriented interface
  */
 export class ResourceBookingApi extends BaseAPI implements ResourceBookingApiInterface {
+    /**
+     * 
+     * @param {number} roomId 
+     * @param {ResourceBookingAddRoomEquipmentRequest} resourceBookingAddRoomEquipmentRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public resourceBookingAddRoomEquipment(roomId: number, resourceBookingAddRoomEquipmentRequest: ResourceBookingAddRoomEquipmentRequest, options?: RawAxiosRequestConfig) {
+        return ResourceBookingApiFp(this.configuration).resourceBookingAddRoomEquipment(roomId, resourceBookingAddRoomEquipmentRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @param {number} bookingId 
@@ -1043,6 +1891,16 @@ export class ResourceBookingApi extends BaseAPI implements ResourceBookingApiInt
 
     /**
      * 
+     * @param {ResourceBookingCreateRoomRequest} resourceBookingCreateRoomRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public resourceBookingCreateRoom(resourceBookingCreateRoomRequest: ResourceBookingCreateRoomRequest, options?: RawAxiosRequestConfig) {
+        return ResourceBookingApiFp(this.configuration).resourceBookingCreateRoom(resourceBookingCreateRoomRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {number} resourceId 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1053,11 +1911,40 @@ export class ResourceBookingApi extends BaseAPI implements ResourceBookingApiInt
 
     /**
      * 
+     * @param {number} roomId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public resourceBookingDeleteRoom(roomId: number, options?: RawAxiosRequestConfig) {
+        return ResourceBookingApiFp(this.configuration).resourceBookingDeleteRoom(roomId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} roomId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public resourceBookingGetRoomEquipmentForBooking(roomId: number, options?: RawAxiosRequestConfig) {
+        return ResourceBookingApiFp(this.configuration).resourceBookingGetRoomEquipmentForBooking(roomId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public resourceBookingListBookable(options?: RawAxiosRequestConfig) {
         return ResourceBookingApiFp(this.configuration).resourceBookingListBookable(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public resourceBookingListBookableRooms(options?: RawAxiosRequestConfig) {
+        return ResourceBookingApiFp(this.configuration).resourceBookingListBookableRooms(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1083,6 +1970,27 @@ export class ResourceBookingApi extends BaseAPI implements ResourceBookingApiInt
 
     /**
      * 
+     * @param {number} roomId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public resourceBookingListForRoom(roomId: number, options?: RawAxiosRequestConfig) {
+        return ResourceBookingApiFp(this.configuration).resourceBookingListForRoom(roomId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} roomId 
+     * @param {string} date 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public resourceBookingListForRoomOnDate(roomId: number, date: string, options?: RawAxiosRequestConfig) {
+        return ResourceBookingApiFp(this.configuration).resourceBookingListForRoomOnDate(roomId, date, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -1097,6 +2005,25 @@ export class ResourceBookingApi extends BaseAPI implements ResourceBookingApiInt
      */
     public resourceBookingListResources(options?: RawAxiosRequestConfig) {
         return ResourceBookingApiFp(this.configuration).resourceBookingListResources(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} roomId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public resourceBookingListRoomEquipment(roomId: number, options?: RawAxiosRequestConfig) {
+        return ResourceBookingApiFp(this.configuration).resourceBookingListRoomEquipment(roomId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public resourceBookingListRooms(options?: RawAxiosRequestConfig) {
+        return ResourceBookingApiFp(this.configuration).resourceBookingListRooms(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1120,6 +2047,17 @@ export class ResourceBookingApi extends BaseAPI implements ResourceBookingApiInt
 
     /**
      * 
+     * @param {number} roomId 
+     * @param {number} equipmentId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public resourceBookingRemoveRoomEquipment(roomId: number, equipmentId: number, options?: RawAxiosRequestConfig) {
+        return ResourceBookingApiFp(this.configuration).resourceBookingRemoveRoomEquipment(roomId, equipmentId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {ResourceBookingRequestRequest} resourceBookingRequestRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1137,6 +2075,29 @@ export class ResourceBookingApi extends BaseAPI implements ResourceBookingApiInt
      */
     public resourceBookingUpdateResource(resourceId: number, resourceBookingUpdateResourceRequest: ResourceBookingUpdateResourceRequest, options?: RawAxiosRequestConfig) {
         return ResourceBookingApiFp(this.configuration).resourceBookingUpdateResource(resourceId, resourceBookingUpdateResourceRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} roomId 
+     * @param {ResourceBookingUpdateRoomRequest} resourceBookingUpdateRoomRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public resourceBookingUpdateRoom(roomId: number, resourceBookingUpdateRoomRequest: ResourceBookingUpdateRoomRequest, options?: RawAxiosRequestConfig) {
+        return ResourceBookingApiFp(this.configuration).resourceBookingUpdateRoom(roomId, resourceBookingUpdateRoomRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} roomId 
+     * @param {number} equipmentId 
+     * @param {ResourceBookingAddRoomEquipmentRequest} resourceBookingAddRoomEquipmentRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public resourceBookingUpdateRoomEquipment(roomId: number, equipmentId: number, resourceBookingAddRoomEquipmentRequest: ResourceBookingAddRoomEquipmentRequest, options?: RawAxiosRequestConfig) {
+        return ResourceBookingApiFp(this.configuration).resourceBookingUpdateRoomEquipment(roomId, equipmentId, resourceBookingAddRoomEquipmentRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

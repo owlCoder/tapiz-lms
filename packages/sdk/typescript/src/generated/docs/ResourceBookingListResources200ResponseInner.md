@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **id** | **number** |  | [default to undefined]
 **facultyId** | **number** |  | [default to undefined]
 **name** | **string** |  | [default to undefined]
-**type** | **string** |  | [default to undefined]
+**equipmentType** | **string** |  | [default to undefined]
 **capacity** | **number** |  | [default to undefined]
 **description** | **string** |  | [default to undefined]
 **isActive** | **boolean** |  | [default to undefined]
@@ -23,7 +23,7 @@ const instance: ResourceBookingListResources200ResponseInner = {
     id,
     facultyId,
     name,
-    type,
+    equipmentType,
     capacity,
     description,
     isActive,

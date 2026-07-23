@@ -32,7 +32,7 @@ import kotlinx.serialization.Contextual
  * 
  *
  * @param name 
- * @param type 
+ * @param equipmentType 
  * @param description 
  * @param capacity 
  * @param isActive 
@@ -44,8 +44,8 @@ data class ResourceBookingUpdateResourceRequest (
     @SerialName(value = "name")
     val name: kotlin.String,
 
-    @SerialName(value = "type")
-    val type: ResourceBookingUpdateResourceRequest.Type,
+    @SerialName(value = "equipmentType")
+    val equipmentType: kotlin.String = "",
 
     @SerialName(value = "description")
     val description: kotlin.String = "",
@@ -58,17 +58,6 @@ data class ResourceBookingUpdateResourceRequest (
 
 ) {
 
-    /**
-     * 
-     *
-     * Values: room,equipment,lab
-     */
-    @Serializable
-    enum class Type(val value: kotlin.String) {
-        @SerialName(value = "room") room("room"),
-        @SerialName(value = "equipment") equipment("equipment"),
-        @SerialName(value = "lab") lab("lab");
-    }
 
 }
 
