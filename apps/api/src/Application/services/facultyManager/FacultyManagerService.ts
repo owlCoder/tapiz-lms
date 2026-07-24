@@ -85,8 +85,8 @@ export class FacultyManagerService implements IFacultyManagerService {
     return this.departmentService.deleteChair(id, facultyId);
   }
 
-  async getDepartmentSubjects(facultyId: number) {
-    return this.departmentService.getSubjects(facultyId);
+  async getDepartmentSubjects(facultyId: number, studyProgramId?: number) {
+    return this.departmentService.getSubjects(facultyId, studyProgramId);
   }
 
   async assignSubjectDepartment(subjectId: number, facultyId: number, departmentId: number | null): Promise<Result<void>> {
@@ -153,6 +153,10 @@ export class FacultyManagerService implements IFacultyManagerService {
 
   async createStudyProgram(facultyId: number, name: string, shortName: string, fullName?: string, englishName?: string): Promise<Result<StudyProgram>> {
     return this.studyProgramService.createStudyProgram(facultyId, name, shortName, fullName, englishName);
+  }
+
+  async updateStudyProgram(id: number, facultyId: number, data: { name?: string; shortName?: string; fullName?: string | null; englishName?: string | null }): Promise<Result<StudyProgram>> {
+    return this.studyProgramService.updateStudyProgram(id, facultyId, data);
   }
 
   async setStudyProgramActive(id: number, facultyId: number, isActive: boolean): Promise<Result<StudyProgram>> {

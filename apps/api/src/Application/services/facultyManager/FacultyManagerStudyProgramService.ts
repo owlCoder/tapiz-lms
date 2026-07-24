@@ -33,6 +33,23 @@ export class FacultyManagerStudyProgramService {
     });
   }
 
+  async updateStudyProgram(
+    id: number,
+    facultyId: number,
+    data: { name?: string; shortName?: string; fullName?: string | null; englishName?: string | null },
+  ): Promise<Result<StudyProgram>> {
+    const repo = requireStudyProgramRepo(this.studyProgramRepo);
+    if (!repo.ok) return repo;
+
+    const studyProgram = await repo.value.findById(id);
+    if (!studyProgram.ok) return studyProgram;
+    if (!studyProgram.value || studyProgram.value.facultyId !== facultyId) {
+      return ErrCode(MessageCode.PROGRAM_NOT_FOUND_OR_NOT_IN_FACULTY);
+    }
+
+    return repo.value.update(id, data);
+  }
+
   async setStudyProgramActive(id: number, facultyId: number, isActive: boolean): Promise<Result<StudyProgram>> {
     const repo = requireStudyProgramRepo(this.studyProgramRepo);
     if (!repo.ok) return repo;

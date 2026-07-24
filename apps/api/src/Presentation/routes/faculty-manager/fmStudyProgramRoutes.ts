@@ -9,6 +9,7 @@ import {
   fmCreateStudyProgramContract,
   fmGetStudyProgramsContract,
   fmSetStudyProgramActiveContract,
+  fmUpdateStudyProgramContract,
   fmStudyProgramContractManifest,
 } from "../../contracts/facultyManager/facultyManagerContracts";
 
@@ -30,6 +31,14 @@ export function createFmStudyProgramRouter(fmService: IFacultyManagerService): H
       const result = await fmService.createStudyProgram(facultyId, body.name, body.shortName, body.fullName, body.englishName);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, fmCreateStudyProgramContract, 201, result.value);
+    },
+
+    fmUpdateStudyProgram: async (c, { params, body }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await fmService.updateStudyProgram(params.id, facultyId, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, fmUpdateStudyProgramContract, 200, result.value);
     },
 
     fmSetStudyProgramActive: async (c, { params, body }) => {

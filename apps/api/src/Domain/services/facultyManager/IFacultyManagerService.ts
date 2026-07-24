@@ -21,7 +21,7 @@ export interface IFacultyManagerService {
   updateChair(id: number, facultyId: number, data: ChairUpdateDto): Promise<Result<Chair>>;
   deleteChair(id: number, facultyId: number): Promise<Result<void>>;
 
-  getDepartmentSubjects(facultyId: number): Promise<Result<Pick<Subject, "id" | "name" | "code" | "isActive" | "departmentId" | "assistant_id">[]>>;
+  getDepartmentSubjects(facultyId: number, studyProgramId?: number): Promise<Result<Pick<Subject, "id" | "name" | "code" | "isActive" | "departmentId" | "assistant_id" | "weeklyHours" | "studyProgramId">[]>>;
   assignSubjectDepartment(subjectId: number, facultyId: number, departmentId: number | null): Promise<Result<void>>;
 
   getAssistants(facultyId: number): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "departmentId" | "chairId">[]>>;
@@ -40,5 +40,6 @@ export interface IFacultyManagerService {
 
   getStudyPrograms(facultyId: number): Promise<Result<StudyProgram[]>>;
   createStudyProgram(facultyId: number, name: string, shortName: string, fullName?: string, englishName?: string): Promise<Result<StudyProgram>>;
+  updateStudyProgram(id: number, facultyId: number, data: { name?: string; shortName?: string; fullName?: string | null; englishName?: string | null }): Promise<Result<StudyProgram>>;
   setStudyProgramActive(id: number, facultyId: number, isActive: boolean): Promise<Result<StudyProgram>>;
 }

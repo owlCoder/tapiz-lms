@@ -82,6 +82,23 @@ export class StudyProgramRepository implements IStudyProgramRepository {
     }
   }
 
+  async update(
+    id: number,
+    data: Partial<Pick<StudyProgram, "name" | "shortName" | "fullName" | "englishName">>,
+  ): Promise<Result<StudyProgram>> {
+    try {
+      const [row] = await this.db.update(studyPrograms)
+        .set(data)
+        .where(eq(studyPrograms.id, id))
+        .returning();
+      if (!row) return ErrCode(MessageCode.PROGRAM_NOT_FOUND);
+      await valkeyInvalidate(studyProgramsKey(row.facultyId));
+      return Ok(rowToModel(row));
+    } catch {
+      return Err("Greška pri ažuriranju smera", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async setActive(id: number, isActive: boolean): Promise<Result<StudyProgram>> {
     try {
       const [row] = await this.db.update(studyPrograms)

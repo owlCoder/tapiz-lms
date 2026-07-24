@@ -52,6 +52,14 @@ export const createStudyProgramSchema = z.object({
   englishName: z.string().max(200).optional(),
 });
 
+/** Edit form sends the whole set; `fullName`/`englishName` are nullable so they can be cleared. */
+export const updateStudyProgramSchema = z.object({
+  name: z.string().min(1).max(100).optional(),
+  shortName: z.string().min(1).max(20).optional(),
+  fullName: z.string().max(200).nullable().optional(),
+  englishName: z.string().max(200).nullable().optional(),
+});
+
 export const studyProgramActivateSchema = z.object({
   isActive: z.boolean(),
 });
@@ -75,4 +83,9 @@ export const idParamSchema = z.object({
 
 export const departmentIdParamSchema = z.object({
   deptId: id,
+});
+
+/** Optional study-program scope for `fmGetDepartmentSubjects` — used by the timetable generate-version form's auto-populate. */
+export const getDepartmentSubjectsQuerySchema = z.object({
+  studyProgramId: z.coerce.number().int().positive().optional(),
 });

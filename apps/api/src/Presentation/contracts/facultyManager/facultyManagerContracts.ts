@@ -9,7 +9,9 @@ import {
   createChairSchema,
   createDepartmentSchema,
   createStudyProgramSchema,
+  updateStudyProgramSchema,
   departmentIdParamSchema,
+  getDepartmentSubjectsQuerySchema,
   idParamSchema,
   studyProgramActivateSchema,
   unassignAssistantSchema,
@@ -232,7 +234,7 @@ export const fmGetDepartmentSubjectsContract = defineContract({
   security: { type: "bearer", roles: ["faculty_manager"] },
   requiredFeatures: [],
   clientTargets: ["typescript"],
-  request: {},
+  request: { query: getDepartmentSubjectsQuerySchema },
   responses: {
     200: { json: z.array(departmentSubjectItemSchema) },
     ...commonErrorResponses,
@@ -440,7 +442,9 @@ export const fmGetStudyProgramsContract = defineContract({
   tags: ["faculty-manager"],
   method: "get",
   path: "/study-programs",
-  security: { type: "bearer", roles: ["faculty_manager"] },
+  // Read-only, non-sensitive reference data (name/shortName) — assistants need this to pick a
+  // subject's study program (SubjectForm.tsx) even though they can't create/edit programs.
+  security: { type: "bearer", roles: ["faculty_manager", "assistant"] },
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
@@ -461,6 +465,22 @@ export const fmCreateStudyProgramContract = defineContract({
   request: { body: createStudyProgramSchema, contentType: "application/json" },
   responses: {
     201: { json: studyProgramSchema },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmUpdateStudyProgramContract = defineContract({
+  operationId: "fmUpdateStudyProgram",
+  tags: ["faculty-manager"],
+  method: "patch",
+  path: "/study-programs/:id",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema, body: updateStudyProgramSchema, contentType: "application/json" },
+  responses: {
+    200: { json: studyProgramSchema },
+    404: { json: errorEnvelopeSchema },
     ...commonErrorResponses,
   },
 });
@@ -619,7 +639,14 @@ export const fmStudentContractManifest = defineContractRouter({
 
 export const fmStudyProgramContractManifest = defineContractRouter({
   prefix: "/faculty-manager",
-  routes: [fmGetStudyProgramsContract, fmCreateStudyProgramContract, fmSetStudyProgramActiveContract],
+  // `/study-programs/:id/activate` is registered before the broader `/study-programs/:id`
+  // so the literal `activate` segment always wins the match.
+  routes: [
+    fmGetStudyProgramsContract,
+    fmCreateStudyProgramContract,
+    fmSetStudyProgramActiveContract,
+    fmUpdateStudyProgramContract,
+  ],
 });
 
 /** Convenience aggregate (test-only / introspection) — NOT mounted as a single router; see the 5 manifests above for actual mounting. */

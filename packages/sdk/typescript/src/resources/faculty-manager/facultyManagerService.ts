@@ -18,6 +18,9 @@ export interface FMDepartmentSubject {
   isActive: boolean;
   departmentId: number | null;
   assistant_id: number;
+  /** Weekly teaching-load fond ("fond časova", e.g. { lecture: 2, exercise_auditory: 2 }). */
+  weeklyHours: Record<string, number>;
+  studyProgramId: number | null;
 }
 
 const BASE = "/faculty-manager";
@@ -42,7 +45,8 @@ export const facultyManagerService = {
     apiClient.post(`${BASE}/chairs/${chairId}/unassign-assistant`, { assistantId }),
 
   // Subjects (department assignment only — subject CRUD stays assistant-owned)
-  getDepartmentSubjects: () => apiClient.get<FMDepartmentSubject[]>(`${BASE}/subjects`),
+  getDepartmentSubjects: (studyProgramId?: number) =>
+    apiClient.get<FMDepartmentSubject[]>(`${BASE}/subjects`, { params: studyProgramId != null ? { studyProgramId } : undefined }),
   assignSubjectDepartment: (subjectId: number, departmentId: number | null) =>
     apiClient.patch(`${BASE}/subjects/${subjectId}/department`, { departmentId }),
 
@@ -66,6 +70,10 @@ export const facultyManagerService = {
   getStudyPrograms: () => apiClient.get<StudyProgram[]>(`${BASE}/study-programs`),
   createStudyProgram: (data: { name: string; shortName: string; fullName?: string; englishName?: string }) =>
     apiClient.post<StudyProgram>(`${BASE}/study-programs`, data),
+  updateStudyProgram: (
+    id: number,
+    data: { name?: string; shortName?: string; fullName?: string | null; englishName?: string | null },
+  ) => apiClient.patch<StudyProgram>(`${BASE}/study-programs/${id}`, data),
   setStudyProgramActive: (id: number, isActive: boolean) =>
     apiClient.patch<StudyProgram>(`${BASE}/study-programs/${id}/activate`, { isActive }),
 };
