@@ -14,6 +14,7 @@
 | **parityWeek** | [**inline**](#ParityWeek) |  |  [optional] |
 | **note** | **kotlin.String** |  |  [optional] |
 | **instructorIds** | **kotlin.collections.List&lt;kotlin.Int&gt;** |  |  [optional] |
+| **studentGroupId** | **kotlin.Int** |  |  [optional] |
 
 
 <a id="SessionType"></a>

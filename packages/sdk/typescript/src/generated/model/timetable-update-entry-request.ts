@@ -25,6 +25,7 @@ export interface TimetableUpdateEntryRequest {
     'parityWeek'?: TimetableUpdateEntryRequestParityWeekEnum;
     'note'?: string;
     'instructorIds'?: Array<number>;
+    'studentGroupId'?: number | null;
 }
 
 export const TimetableUpdateEntryRequestSessionTypeEnum = {

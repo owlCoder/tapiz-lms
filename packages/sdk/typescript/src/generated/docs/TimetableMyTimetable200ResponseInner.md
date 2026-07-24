@@ -17,6 +17,10 @@ Name | Type | Description | Notes
 **parityWeek** | **string** |  | [default to undefined]
 **note** | **string** |  | [default to undefined]
 **instructorIds** | **Array&lt;number&gt;** |  | [default to undefined]
+**isLocked** | **boolean** |  | [default to undefined]
+**lockedByUserId** | **number** |  | [default to undefined]
+**lockedAt** | **string** |  | [default to undefined]
+**studentGroupId** | **number** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
 **subjectName** | **string** |  | [default to undefined]
@@ -41,6 +45,10 @@ const instance: TimetableMyTimetable200ResponseInner = {
     parityWeek,
     note,
     instructorIds,
+    isLocked,
+    lockedByUserId,
+    lockedAt,
+    studentGroupId,
     createdAt,
     updatedAt,
     subjectName,

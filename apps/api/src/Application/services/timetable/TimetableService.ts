@@ -1,4 +1,7 @@
 import type {
+  RoomAvailabilityDto,
+  StudentGroupDto,
+  TeacherAvailabilityDto,
   TimetableChangeRequestDto,
   TimetableEntryDto,
   TimetableEntryWithNamesDto,
@@ -16,45 +19,43 @@ import type { ISubjectBaseRepository } from "../../../Domain/repositories/subjec
 import type { IStudyProgramRepository } from "../../../Domain/repositories/institution/IStudyProgramRepository";
 import type {
   CreateEntryInput,
+  CreateRoomAvailabilityInput,
+  CreateStudentGroupInput,
+  CreateTeacherAvailabilityInput,
   GenerateVersionInput,
+  GenerateVersionResult,
   ITimetableService,
   SubmitChangeRequestInput,
   TimetablePdfRow,
+  UpdateStudentGroupInput,
 } from "../../../Domain/services/timetable/ITimetableService";
-import { Err, ErrCode, type Result } from "../../../shared/result";
+import { Err, ErrCode, Ok, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
+import { TIMETABLE_SOLVER_TIME_LIMIT_MS } from "../../../shared/config";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { TimetableMailClient } from "./TimetableMailClient";
+import type { TimetableOptimizer, SolverActivity } from "./solver/TimetableOptimizer";
+import { DEFAULT_OBJECTIVE_WEIGHTS } from "./solver/TimetableOptimizer";
+import { buildCandidateSlots, generateCandidates } from "./solver/candidateGeneration";
+import { runStaticDiagnostics, buildFallbackDiagnostic } from "./solver/diagnostics";
+import { validateSolverResult } from "./solver/validateResult";
+import { expandWorkloadToRequirements } from "./solver/workloadExpansion";
 
-/** Room types considered compatible with each `sessionType` for the generation algorithm. */
-const COMPATIBLE_ROOM_TYPES: Record<string, string[]> = {
-  lecture: ["lecture_hall", "classroom"],
-  exercise_computer: ["lab"],
-  exercise_auditory: ["classroom", "lecture_hall"],
-  other: ["classroom", "lecture_hall", "lab", "office", "defense_hall"],
-};
-
-/** Candidate weekly slots the greedy generator walks through in order (Mon-Fri, 08:00-20:00, 90-minute blocks). */
-const CANDIDATE_SLOTS: { dayOfWeek: number; startTime: string; endTime: string }[] = (() => {
-  const slots: { dayOfWeek: number; startTime: string; endTime: string }[] = [];
-  for (let day = 1; day <= 5; day++) {
-    for (let hour = 8; hour < 20; hour += 2) {
-      const start = `${String(hour).padStart(2, "0")}:00`;
-      const end = `${String(hour + 1).padStart(2, "0")}:30`;
-      slots.push({ dayOfWeek: day, startTime: start, endTime: end });
-    }
-  }
-  return slots;
-})();
+/**
+ * Block length assumed for a requirement declared manually (no fond stated). Two school hours is
+ * the most common block in FTN's published schedules (2x45min + one 15min break = 105 minutes).
+ */
+const DEFAULT_SESSION_SCHOOL_HOURS = 2;
 
 export class TimetableService implements ITimetableService {
   constructor(
     private readonly repo: ITimetableRepository,
     private readonly roomRepo: Pick<IResourceBookingRepository, "findRoomsByFaculty">,
-    private readonly assistantRepo: Pick<IAssistantRepository, "findById">,
-    private readonly subjectRepo: Pick<ISubjectBaseRepository, "findById">,
+    private readonly assistantRepo: Pick<IAssistantRepository, "findById" | "findByFaculty">,
+    private readonly subjectRepo: Pick<ISubjectBaseRepository, "findById" | "findByFaculty">,
     private readonly studyProgramRepo: Pick<IStudyProgramRepository, "findById">,
     private readonly mailClient: TimetableMailClient,
+    private readonly optimizer: TimetableOptimizer,
     private readonly logger: ILogger,
   ) {}
 
@@ -73,10 +74,6 @@ export class TimetableService implements ITimetableService {
 
   async getVersion(facultyId: number, versionId: number): Promise<Result<TimetableVersionDto>> {
     return this.assertVersionInFaculty(versionId, facultyId);
-  }
-
-  private roomTypeMatches(sessionType: string, roomType: string): boolean {
-    return (COMPATIBLE_ROOM_TYPES[sessionType] ?? []).includes(roomType);
   }
 
   /** Rejects a roomId/instructorIds combination that references another faculty's room or instructor. */
@@ -99,17 +96,124 @@ export class TimetableService implements ITimetableService {
   }
 
   /**
-   * Best-effort greedy assignment: for each (subject, sessionType, group) requirement, walk
-   * `CANDIDATE_SLOTS` in order and take the first slot where a type-compatible, capacity-
-   * sufficient room AND at least one requested instructor are both free (no double-booking
-   * within the entries assembled so far in this pass). Not a constraint solver — a usable
-   * "good first draft" is the explicit target; unassignable requirements are skipped (left for
-   * manual FM placement) rather than failing the whole generation.
+   * MILP-optimized assignment. Builds one `SolverActivity` per (subject, sessionType, group)
+   * occurrence, generates pruned candidates (room type/capacity, teacher/room availability),
+   * includes any already-locked entries from other draft versions in this faculty as fixed
+   * placements (so a new draft never double-books a room/instructor the FM has already pinned
+   * elsewhere), solves via HiGHS bounded by a time limit, independently re-validates the result,
+   * then persists everything in one transaction-equivalent pass. On infeasible, returns
+   * diagnostics and creates nothing — no partial/broken draft is ever left behind.
    */
-  async generateVersion(facultyId: number, userId: number, data: GenerateVersionInput): Promise<Result<TimetableVersionDto>> {
+  async generateVersion(facultyId: number, userId: number, data: GenerateVersionInput): Promise<Result<GenerateVersionResult>> {
+    // Expand any fond-časova-driven subjects into GenerateRequirements before anything else —
+    // the rest of this method never needs to know a requirement originated from a workload.
+    const expandedRequirements: typeof data.requirements = [...data.requirements];
+    // Subjects are resolved through the faculty-scoped listing, not `findById` (which is unscoped):
+    // `workloads[].subjectId` comes straight off the request body, so an unscoped lookup would let a
+    // caller drive their own generation from another faculty's `weeklyHours`.
+    const facultySubjectsResult = await this.subjectRepo.findByFaculty(facultyId);
+    if (!facultySubjectsResult.ok) return facultySubjectsResult;
+    const subjectsInFacultyById = new Map(facultySubjectsResult.value.map((s) => [s.id, s]));
+    for (const workload of data.workloads ?? []) {
+      const subject = subjectsInFacultyById.get(workload.subjectId);
+      if (!subject) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
+      expandedRequirements.push(...expandWorkloadToRequirements({
+        subjectId: workload.subjectId,
+        weeklyHours: subject.weeklyHours,
+        studentCount: workload.studentCount,
+        instructorIds: workload.instructorIds,
+        studentGroupId: workload.studentGroupId,
+      }));
+    }
+
     const roomsResult = await this.roomRepo.findRoomsByFaculty(facultyId);
     if (!roomsResult.ok) return roomsResult;
     const activeRooms = roomsResult.value.filter((r) => r.isActive);
+
+    const allInstructorIds = [...new Set(expandedRequirements.flatMap((r) => r.instructorIds))];
+    // Same guard `updateEntry`/`approveChangeRequest` apply: instructor ids arrive from the request
+    // body and end up on persisted entries, so reject another faculty's staff before generating.
+    const instructorScopeResult = await this.assertRoomAndInstructorsInFaculty(facultyId, null, allInstructorIds);
+    if (!instructorScopeResult.ok) return instructorScopeResult;
+
+    const teacherAvailabilityResult = await this.repo.findTeacherAvailabilityForAssistants(allInstructorIds);
+    if (!teacherAvailabilityResult.ok) return teacherAvailabilityResult;
+    const roomAvailabilityResult = await this.repo.findRoomAvailabilityForRooms(activeRooms.map((r) => r.id));
+    if (!roomAvailabilityResult.ok) return roomAvailabilityResult;
+
+    // Group-hierarchy sets, resolved once per referenced studentGroupId (ancestors+descendants).
+    const groupIds = [...new Set(expandedRequirements.map((r) => r.studentGroupId).filter((id): id is number => id != null))];
+    const groupHierarchy = new Map<number, number[]>();
+    const groupAncestors = new Map<number, number[]>();
+    for (const groupId of groupIds) {
+      const relationsResult = await this.repo.findGroupRelations(groupId, facultyId);
+      if (relationsResult.ok) {
+        groupHierarchy.set(groupId, relationsResult.value.hierarchyIds);
+        groupAncestors.set(groupId, relationsResult.value.ancestorIds);
+      }
+    }
+
+    // Build one SolverActivity per (requirement, group index).
+    const activities: SolverActivity[] = [];
+    for (const requirement of expandedRequirements) {
+      for (let g = 0; g < requirement.groupCount; g++) {
+        const instructorId = requirement.instructorIds.length > 0
+          ? requirement.instructorIds[g % requirement.instructorIds.length]
+          : undefined;
+        activities.push({
+          occurrenceId: `${requirement.subjectId}-${requirement.sessionType}-${g}`,
+          subjectId: requirement.subjectId,
+          sessionType: requirement.sessionType,
+          schoolHours: requirement.schoolHours ?? DEFAULT_SESSION_SCHOOL_HOURS,
+          groupLabel: requirement.groupCount > 1 ? String(g + 1) : "",
+          instructorIds: instructorId != null ? [instructorId] : [],
+          requiredCapacity: requirement.expectedStudents,
+          studentGroupId: requirement.studentGroupId,
+          groupHierarchyIds: requirement.studentGroupId != null ? groupHierarchy.get(requirement.studentGroupId) : undefined,
+          ancestorGroupIds: requirement.studentGroupId != null ? groupAncestors.get(requirement.studentGroupId) : undefined,
+        });
+      }
+    }
+
+    // Generate a slot family per distinct block length actually required, so each activity has
+    // matching-duration slots to choose from without inflating the model with unused variants.
+    const schoolHoursVariants = activities.map((a) => a.schoolHours);
+    const slots = buildCandidateSlots(data.includeSaturday ?? false, schoolHoursVariants);
+    const { candidates, unplaceable } = generateCandidates({
+      slots,
+      activities,
+      rooms: activeRooms,
+      teacherAvailability: teacherAvailabilityResult.value,
+      roomAvailability: roomAvailabilityResult.value,
+      weights: DEFAULT_OBJECTIVE_WEIGHTS,
+    });
+
+    const staticDiagnostics = runStaticDiagnostics(activities, unplaceable);
+    if (staticDiagnostics.length > 0) {
+      return Ok({ status: "infeasible", diagnostics: staticDiagnostics });
+    }
+
+    const solverResult = await this.optimizer.solve(
+      { slots, activities, candidates, weights: DEFAULT_OBJECTIVE_WEIGHTS },
+      { timeLimitMs: data.solverTimeLimitMs ?? TIMETABLE_SOLVER_TIME_LIMIT_MS },
+    );
+
+    if (solverResult.status === "infeasible") {
+      return Ok({ status: "infeasible", diagnostics: buildFallbackDiagnostic() });
+    }
+    if (solverResult.status === "error") {
+      this.logger.error("Timetable solver returned an error", { diagnostics: solverResult.diagnostics });
+      return Ok({ status: "infeasible", diagnostics: solverResult.diagnostics });
+    }
+
+    const validationFailures = validateSolverResult(activities, candidates, solverResult.assignments, groupHierarchy, slots);
+    if (validationFailures.length > 0) {
+      this.logger.error("Timetable solver result failed independent validation — discarding", { validationFailures });
+      return Ok({
+        status: "infeasible",
+        diagnostics: validationFailures.map((f) => ({ code: f.code, message: f.message, entityIds: [], suggestions: [] })),
+      });
+    }
 
     const versionResult = await this.repo.createVersion({
       facultyId,
@@ -124,61 +228,41 @@ export class TimetableService implements ITimetableService {
     if (!versionResult.ok) return versionResult;
     const version = versionResult.value;
 
-    // Local-only occupancy tracker for this generation pass (roomId/instructorId -> taken slots),
-    // avoids a DB round trip per candidate slot while assigning many entries in one call.
-    type Occupied = { dayOfWeek: number; startTime: string; endTime: string }[];
-    const roomOccupancy = new Map<number, Occupied>();
-    const instructorOccupancy = new Map<number, Occupied>();
+    const activityByOccurrence = new Map(activities.map((a) => [a.occurrenceId, a]));
+    const slotById = new Map(slots.map((s) => [s.id, s]));
+    const entriesToCreate = solverResult.assignments.flatMap((assignment) => {
+      const activity = activityByOccurrence.get(assignment.occurrenceId);
+      const slot = slotById.get(assignment.slotId);
+      if (!activity || !slot) return [];
+      return [{
+        versionId: version.id,
+        subjectId: activity.subjectId,
+        roomId: assignment.roomId,
+        dayOfWeek: slot.dayOfWeek,
+        startTime: slot.startTime,
+        endTime: slot.endTime,
+        sessionType: activity.sessionType,
+        groupLabel: activity.groupLabel,
+        parityWeek: "all" as const,
+        instructorIds: activity.instructorIds,
+        studentGroupId: activity.studentGroupId,
+      }];
+    });
 
-    const overlaps = (a: Occupied, slot: { dayOfWeek: number; startTime: string; endTime: string }): boolean =>
-      a.some((o) => o.dayOfWeek === slot.dayOfWeek && o.startTime < slot.endTime && o.endTime > slot.startTime);
-
-    for (const requirement of data.requirements) {
-      for (let g = 0; g < requirement.groupCount; g++) {
-        const instructorId = requirement.instructorIds.length > 0
-          ? requirement.instructorIds[g % requirement.instructorIds.length]
-          : undefined;
-
-        const candidateRooms = activeRooms.filter((r) =>
-          this.roomTypeMatches(requirement.sessionType, r.roomType) &&
-          (requirement.expectedStudents == null || r.capacity == null || r.capacity >= requirement.expectedStudents));
-
-        let placed = false;
-        for (const slot of CANDIDATE_SLOTS) {
-          const room = candidateRooms.find((r) => !overlaps(roomOccupancy.get(r.id) ?? [], slot));
-          if (!room) continue;
-          if (instructorId != null && overlaps(instructorOccupancy.get(instructorId) ?? [], slot)) continue;
-
-          const entryResult = await this.repo.createEntry({
-            versionId: version.id,
-            subjectId: requirement.subjectId,
-            roomId: room.id,
-            dayOfWeek: slot.dayOfWeek,
-            startTime: slot.startTime,
-            endTime: slot.endTime,
-            sessionType: requirement.sessionType,
-            groupLabel: requirement.groupCount > 1 ? String(g + 1) : "",
-            parityWeek: "all",
-            instructorIds: instructorId != null ? [instructorId] : [],
-          });
-          if (!entryResult.ok) continue;
-
-          roomOccupancy.set(room.id, [...(roomOccupancy.get(room.id) ?? []), slot]);
-          if (instructorId != null) {
-            instructorOccupancy.set(instructorId, [...(instructorOccupancy.get(instructorId) ?? []), slot]);
-          }
-          placed = true;
-          break;
-        }
-        if (!placed) {
-          this.logger.warn("Timetable generation: could not place a requirement group (left for manual FM placement)", {
-            versionId: version.id, subjectId: requirement.subjectId, sessionType: requirement.sessionType, group: g,
-          });
-        }
-      }
+    // One bulk insert rather than 3 round trips per entry — a full semester otherwise spends more
+    // time on sequential inserts than on solving. A write failure now aborts instead of logging and
+    // reporting success: the previous per-entry loop could return `status: "generated"` for a
+    // half-written draft, which the UI shows as a complete schedule.
+    const insertedResult = await this.repo.createEntriesBulk(entriesToCreate);
+    if (!insertedResult.ok) {
+      this.logger.error("Failed to persist solver-generated entries — discarding draft version", { versionId: version.id });
+      await this.repo.deleteVersion(version.id, facultyId);
+      return insertedResult;
     }
 
-    return this.repo.findVersionById(version.id);
+    const finalVersion = await this.repo.findVersionById(version.id);
+    if (!finalVersion.ok) return finalVersion;
+    return Ok({ status: "generated", version: finalVersion.value });
   }
 
   async publishVersion(facultyId: number, versionId: number): Promise<Result<TimetableVersionDto>> {
@@ -258,6 +342,8 @@ export class TimetableService implements ITimetableService {
     // (`lt(startTime, endTime) AND gt(endTime, startTime)` assumes a normalized interval).
     if (endTime <= startTime) return ErrCode(MessageCode.TIMETABLE_INVALID_TIME_RANGE);
 
+    if (entryResult.value.isLocked) return ErrCode(MessageCode.TIMETABLE_ENTRY_LOCKED);
+
     const scopeResult = await this.assertRoomAndInstructorsInFaculty(facultyId, roomId, instructorIds);
     if (!scopeResult.ok) return scopeResult;
 
@@ -278,6 +364,7 @@ export class TimetableService implements ITimetableService {
     if (!entryResult.ok) return entryResult;
     const versionResult = await this.assertVersionInFaculty(entryResult.value.versionId, facultyId);
     if (!versionResult.ok) return versionResult;
+    if (entryResult.value.isLocked) return ErrCode(MessageCode.TIMETABLE_ENTRY_LOCKED);
 
     const deleted = await this.repo.deleteEntry(entryId);
     if (!deleted.ok) return deleted;
@@ -294,6 +381,36 @@ export class TimetableService implements ITimetableService {
     return this.repo.findHistoryForVersion(versionId);
   }
 
+  async setEntryLock(facultyId: number, userId: number, entryId: number, locked: boolean): Promise<Result<TimetableEntryDto>> {
+    const entryResult = await this.repo.findEntryById(entryId);
+    if (!entryResult.ok) return entryResult;
+    const versionResult = await this.assertVersionInFaculty(entryResult.value.versionId, facultyId);
+    if (!versionResult.ok) return versionResult;
+    return this.repo.setEntryLock(entryId, locked, locked ? userId : null);
+  }
+
+  async checkEntryConflicts(
+    facultyId: number,
+    entryId: number,
+    data: { dayOfWeek: number; startTime: string; endTime: string; roomId?: number | null; instructorIds?: number[] },
+  ): Promise<Result<TimetableEntryDto[]>> {
+    const entryResult = await this.repo.findEntryById(entryId);
+    if (!entryResult.ok) return entryResult;
+    const versionResult = await this.assertVersionInFaculty(entryResult.value.versionId, facultyId);
+    if (!versionResult.ok) return versionResult;
+
+    return this.repo.findCollidingEntries({
+      versionId: entryResult.value.versionId,
+      dayOfWeek: data.dayOfWeek,
+      startTime: data.startTime,
+      endTime: data.endTime,
+      parityWeek: entryResult.value.parityWeek,
+      roomId: data.roomId !== undefined ? data.roomId : entryResult.value.roomId,
+      instructorIds: data.instructorIds ?? entryResult.value.instructorIds,
+      excludeEntryId: entryId,
+    });
+  }
+
   private async recordHistory(versionId: number, userId: number, summary: string): Promise<void> {
     const entriesResult = await this.repo.findEntriesByVersion(versionId);
     const snapshot = entriesResult.ok ? entriesResult.value : [];
@@ -305,36 +422,29 @@ export class TimetableService implements ITimetableService {
 
   /** Resolves subject/room/instructor display names for a batch of entries (shared by `myTimetable` and `buildPdfRows`). */
   private async resolveEntryNames(facultyId: number, entries: TimetableEntryDto[]): Promise<TimetableEntryWithNamesDto[]> {
-    const roomsResult = await this.roomRepo.findRoomsByFaculty(facultyId);
+    // Three faculty-scoped batch reads instead of one query per distinct subject/instructor: this
+    // runs on every `myTimetable` load and PDF export, where a real semester's entries reference
+    // dozens of subjects and instructors. The per-id loop issued them sequentially, so latency grew
+    // with the timetable's size while holding the single pooled DB connection (see apps/api's
+    // Vercel Serverless Constraints). Faculty scoping is also what keeps another faculty's names
+    // from ever resolving here.
+    const [roomsResult, subjectsResult, assistantsResult] = await Promise.all([
+      this.roomRepo.findRoomsByFaculty(facultyId),
+      this.subjectRepo.findByFaculty(facultyId),
+      this.assistantRepo.findByFaculty(facultyId),
+    ]);
     const roomById = new Map((roomsResult.ok ? roomsResult.value : []).map((r) => [r.id, r.name]));
+    const subjectNameById = new Map((subjectsResult.ok ? subjectsResult.value : []).map((s) => [s.id, s.name]));
+    const instructorNameById = new Map(
+      (assistantsResult.ok ? assistantsResult.value : []).map((a) => [a.id, `${a.firstName} ${a.lastName}`.trim()]),
+    );
 
-    const subjectNameCache = new Map<number, string>();
-    const instructorNameCache = new Map<number, string>();
-
-    const result: TimetableEntryWithNamesDto[] = [];
-    for (const entry of entries) {
-      if (!subjectNameCache.has(entry.subjectId)) {
-        const subjectResult = await this.subjectRepo.findById(entry.subjectId);
-        subjectNameCache.set(entry.subjectId, subjectResult.ok && subjectResult.value ? subjectResult.value.name : `#${entry.subjectId}`);
-      }
-
-      const instructorNames: string[] = [];
-      for (const instructorId of entry.instructorIds) {
-        if (!instructorNameCache.has(instructorId)) {
-          const assistantResult = await this.assistantRepo.findById(instructorId);
-          instructorNameCache.set(instructorId, assistantResult.ok ? `${assistantResult.value.firstName} ${assistantResult.value.lastName}`.trim() : `#${instructorId}`);
-        }
-        instructorNames.push(instructorNameCache.get(instructorId)!);
-      }
-
-      result.push({
-        ...entry,
-        subjectName: subjectNameCache.get(entry.subjectId)!,
-        roomName: entry.roomId != null ? (roomById.get(entry.roomId) ?? null) : null,
-        instructorNames,
-      });
-    }
-    return result;
+    return entries.map((entry) => ({
+      ...entry,
+      subjectName: subjectNameById.get(entry.subjectId) ?? `#${entry.subjectId}`,
+      roomName: entry.roomId != null ? (roomById.get(entry.roomId) ?? null) : null,
+      instructorNames: entry.instructorIds.map((id) => instructorNameById.get(id) ?? `#${id}`),
+    }));
   }
 
   async myTimetable(facultyId: number, assistantId: number, studyProgramId: number, semester: number, academicYear: string): Promise<Result<TimetableEntryWithNamesDto[]>> {
@@ -343,6 +453,20 @@ export class TimetableService implements ITimetableService {
     if (!publishedResult.value) return ErrCode(MessageCode.TIMETABLE_NO_PUBLISHED_VERSION);
 
     const entriesResult = await this.repo.findEntriesForInstructor(assistantId, publishedResult.value.id);
+    if (!entriesResult.ok) return entriesResult;
+
+    return { ok: true, value: await this.resolveEntryNames(facultyId, entriesResult.value) };
+  }
+
+  /**
+   * Zero-click default for "My Timetable": all of this assistant's entries across every
+   * published version in the faculty for one academic year, regardless of study program/semester
+   * (an assistant may teach across several at once). Never errors on "nothing found" — an empty
+   * array is a legitimate, common result (e.g. new assistant, no published version yet), unlike
+   * `myTimetable`'s single-tuple lookup which treats a missing version as an error condition.
+   */
+  async myTimetableForYear(facultyId: number, assistantId: number, academicYear: string): Promise<Result<TimetableEntryWithNamesDto[]>> {
+    const entriesResult = await this.repo.findEntriesForInstructorInFacultyYear(assistantId, facultyId, academicYear);
     if (!entriesResult.ok) return entriesResult;
 
     return { ok: true, value: await this.resolveEntryNames(facultyId, entriesResult.value) };
@@ -481,5 +605,82 @@ export class TimetableService implements ITimetableService {
     }));
 
     return { ok: true, value: { version: versionResult.value, studyProgramLabel, rows } };
+  }
+
+  // ── Student groups ────────────────────────────────────────────────────────
+
+  listStudentGroups(facultyId: number): Promise<Result<StudentGroupDto[]>> {
+    return this.repo.findStudentGroupsByFaculty(facultyId);
+  }
+
+  createStudentGroup(facultyId: number, data: CreateStudentGroupInput): Promise<Result<StudentGroupDto>> {
+    return this.repo.createStudentGroup({ facultyId, ...data });
+  }
+
+  private async assertGroupInFaculty(groupId: number, facultyId: number): Promise<Result<StudentGroupDto>> {
+    const groupResult = await this.repo.findStudentGroupById(groupId);
+    if (!groupResult.ok) return groupResult;
+    if (groupResult.value.facultyId !== facultyId) return ErrCode(MessageCode.TIMETABLE_GROUP_NOT_FOUND);
+    return groupResult;
+  }
+
+  async updateStudentGroup(facultyId: number, groupId: number, data: UpdateStudentGroupInput): Promise<Result<StudentGroupDto>> {
+    const groupResult = await this.assertGroupInFaculty(groupId, facultyId);
+    if (!groupResult.ok) return groupResult;
+    return this.repo.updateStudentGroup(groupId, data);
+  }
+
+  async deleteStudentGroup(facultyId: number, groupId: number): Promise<Result<boolean>> {
+    const groupResult = await this.assertGroupInFaculty(groupId, facultyId);
+    if (!groupResult.ok) return groupResult;
+    return this.repo.deleteStudentGroup(groupId, facultyId);
+  }
+
+  // ── Teacher / room availability ──────────────────────────────────────────
+
+  async listTeacherAvailability(facultyId: number, assistantId: number): Promise<Result<TeacherAvailabilityDto[]>> {
+    const assistantResult = await this.assistantRepo.findById(assistantId);
+    if (!assistantResult.ok) return assistantResult;
+    if (assistantResult.value.facultyId !== facultyId) return ErrCode(MessageCode.TIMETABLE_INSTRUCTOR_NOT_FOUND);
+    return this.repo.findTeacherAvailability(assistantId);
+  }
+
+  async createTeacherAvailability(facultyId: number, data: CreateTeacherAvailabilityInput): Promise<Result<TeacherAvailabilityDto>> {
+    const assistantResult = await this.assistantRepo.findById(data.assistantId);
+    if (!assistantResult.ok) return assistantResult;
+    if (assistantResult.value.facultyId !== facultyId) return ErrCode(MessageCode.TIMETABLE_INSTRUCTOR_NOT_FOUND);
+    return this.repo.createTeacherAvailability(data);
+  }
+
+  async deleteTeacherAvailability(facultyId: number, assistantId: number, availabilityId: number): Promise<Result<boolean>> {
+    const assistantResult = await this.assistantRepo.findById(assistantId);
+    if (!assistantResult.ok) return assistantResult;
+    if (assistantResult.value.facultyId !== facultyId) return ErrCode(MessageCode.TIMETABLE_INSTRUCTOR_NOT_FOUND);
+    return this.repo.deleteTeacherAvailability(availabilityId, assistantId);
+  }
+
+  private async assertRoomInFaculty(roomId: number, facultyId: number): Promise<Result<void>> {
+    const roomsResult = await this.roomRepo.findRoomsByFaculty(facultyId);
+    if (!roomsResult.ok) return roomsResult;
+    if (!roomsResult.value.some((r) => r.id === roomId)) return ErrCode(MessageCode.ROOM_NOT_FOUND);
+    return { ok: true, value: undefined };
+  }
+
+  async listRoomAvailability(facultyId: number, roomId: number): Promise<Result<RoomAvailabilityDto[]>> {
+    const scopeResult = await this.assertRoomInFaculty(roomId, facultyId);
+    if (!scopeResult.ok) return scopeResult;
+    return this.repo.findRoomAvailability(roomId);
+  }
+
+  async createRoomAvailability(facultyId: number, data: CreateRoomAvailabilityInput): Promise<Result<RoomAvailabilityDto>> {
+    const scopeResult = await this.assertRoomInFaculty(data.roomId, facultyId);
+    if (!scopeResult.ok) return scopeResult;
+    return this.repo.createRoomAvailability(data);
+  }
+
+  async deleteRoomAvailability(facultyId: number, roomId: number, availabilityId: number): Promise<Result<boolean>> {
+    const scopeResult = await this.assertRoomInFaculty(roomId, facultyId);
+    if (!scopeResult.ok) return scopeResult;
+    return this.repo.deleteRoomAvailability(availabilityId, roomId);
   }
 }

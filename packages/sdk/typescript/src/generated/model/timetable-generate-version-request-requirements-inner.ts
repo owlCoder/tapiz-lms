@@ -18,8 +18,10 @@ export interface TimetableGenerateVersionRequestRequirementsInner {
     'subjectId': number;
     'sessionType': TimetableGenerateVersionRequestRequirementsInnerSessionTypeEnum;
     'groupCount': number;
+    'schoolHours'?: number;
     'instructorIds': Array<number>;
     'expectedStudents'?: number;
+    'studentGroupId'?: number;
 }
 
 export const TimetableGenerateVersionRequestRequirementsInnerSessionTypeEnum = {

@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **parityWeek** | **string** |  | [default to ParityWeekEnum_all]
 **note** | **string** |  | [default to '']
 **instructorIds** | **Array&lt;number&gt;** |  | [default to undefined]
+**studentGroupId** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -32,6 +33,7 @@ const instance: TimetableCreateEntryRequest = {
     parityWeek,
     note,
     instructorIds,
+    studentGroupId,
 };
 ```
 

@@ -24,6 +24,7 @@
 package rs.tapizlms.sdk.generated.models
 
 import rs.tapizlms.sdk.generated.models.TimetableGenerateVersionRequestRequirementsInner
+import rs.tapizlms.sdk.generated.models.TimetableGenerateVersionRequestWorkloadsInner
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -37,6 +38,9 @@ import kotlinx.serialization.Contextual
  * @param academicYear 
  * @param label 
  * @param requirements 
+ * @param workloads 
+ * @param includeSaturday 
+ * @param solverTimeLimitMs 
  */
 @Serializable
 
@@ -55,7 +59,16 @@ data class TimetableGenerateVersionRequest (
     val label: kotlin.String = "",
 
     @SerialName(value = "requirements")
-    val requirements: kotlin.collections.List<TimetableGenerateVersionRequestRequirementsInner>
+    val requirements: kotlin.collections.List<TimetableGenerateVersionRequestRequirementsInner> = arrayListOf(),
+
+    @SerialName(value = "workloads")
+    val workloads: kotlin.collections.List<TimetableGenerateVersionRequestWorkloadsInner> = arrayListOf(),
+
+    @SerialName(value = "includeSaturday")
+    val includeSaturday: kotlin.Boolean = false,
+
+    @SerialName(value = "solverTimeLimitMs")
+    val solverTimeLimitMs: kotlin.Int? = null
 
 ) {
 

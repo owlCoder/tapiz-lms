@@ -1,10 +1,15 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { timetableService } from "@tapizlabs/sdk/timetable";
 import type {
+  ConflictCheckInput,
   CreateEntryInput,
+  CreateRoomAvailabilityInput,
+  CreateStudentGroupInput,
+  CreateTeacherAvailabilityInput,
   GenerateVersionInput,
   SubmitChangeRequestInput,
   UpdateEntryInput,
+  UpdateStudentGroupInput,
 } from "@tapizlabs/sdk/timetable";
 
 export const ttKeys = {
@@ -13,8 +18,12 @@ export const ttKeys = {
   history:         (versionId: number) => ["timetable", "history", versionId] as const,
   myTimetable:     (studyProgramId: number, semester: number, academicYear: string) =>
     ["timetable", "my-timetable", studyProgramId, semester, academicYear] as const,
+  myTimetableForYear: (academicYear: string) => ["timetable", "my-timetable-current-year", academicYear] as const,
   myChangeRequests: ()               => ["timetable", "my-change-requests"] as const,
   pendingChangeRequests: ()          => ["timetable", "pending-change-requests"] as const,
+  studentGroups:   ()               => ["timetable", "student-groups"] as const,
+  teacherAvailability: (assistantId: number) => ["timetable", "teacher-availability", assistantId] as const,
+  roomAvailability: (roomId: number) => ["timetable", "room-availability", roomId] as const,
 };
 
 // ── Versions (faculty manager) ──────────────────────────────────────────────
@@ -104,6 +113,15 @@ export function useMyTimetable(studyProgramId: number, semester: number, academi
   });
 }
 
+/** Zero-click default: this assistant's entries across every published version in the faculty for one academic year, no program/semester picking needed. */
+export function useMyTimetableForYear(academicYear: string) {
+  return useQuery({
+    queryKey: ttKeys.myTimetableForYear(academicYear),
+    queryFn:  () => timetableService.myTimetableForYear(academicYear),
+    enabled:  academicYear.length > 0,
+  });
+}
+
 // ── Change requests ──────────────────────────────────────────────────────────
 
 export function useSubmitChangeRequest() {
@@ -146,5 +164,116 @@ export function useRejectChangeRequest() {
     mutationFn: ({ requestId, decisionNote }: { requestId: number; decisionNote?: string }) =>
       timetableService.rejectChangeRequest(requestId, decisionNote),
     onSuccess: () => qc.invalidateQueries({ queryKey: ttKeys.pendingChangeRequests() }),
+  });
+}
+
+// ── Locking ────────────────────────────────────────────────────────────────
+
+export function useLockTimetableEntry() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (entryId: number) => timetableService.lockEntry(entryId),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["timetable", "entries"] }),
+  });
+}
+
+export function useUnlockTimetableEntry() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (entryId: number) => timetableService.unlockEntry(entryId),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["timetable", "entries"] }),
+  });
+}
+
+export function useCheckEntryConflicts() {
+  return useMutation({
+    mutationFn: ({ entryId, data }: { entryId: number; data: ConflictCheckInput }) =>
+      timetableService.checkEntryConflicts(entryId, data),
+  });
+}
+
+// ── Student groups ───────────────────────────────────────────────────────────
+
+export function useStudentGroups() {
+  return useQuery({
+    queryKey: ttKeys.studentGroups(),
+    queryFn:  () => timetableService.listStudentGroups(),
+  });
+}
+
+export function useCreateStudentGroup() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (data: CreateStudentGroupInput) => timetableService.createStudentGroup(data),
+    onSuccess:  () => qc.invalidateQueries({ queryKey: ttKeys.studentGroups() }),
+  });
+}
+
+export function useUpdateStudentGroup() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ groupId, data }: { groupId: number; data: UpdateStudentGroupInput }) =>
+      timetableService.updateStudentGroup(groupId, data),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ttKeys.studentGroups() }),
+  });
+}
+
+export function useDeleteStudentGroup() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (groupId: number) => timetableService.deleteStudentGroup(groupId),
+    onSuccess:  () => qc.invalidateQueries({ queryKey: ttKeys.studentGroups() }),
+  });
+}
+
+// ── Teacher / room availability ──────────────────────────────────────────────
+
+export function useTeacherAvailability(assistantId: number) {
+  return useQuery({
+    queryKey: ttKeys.teacherAvailability(assistantId),
+    queryFn:  () => timetableService.listTeacherAvailability(assistantId),
+    enabled:  assistantId > 0,
+  });
+}
+
+export function useCreateTeacherAvailability() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (data: CreateTeacherAvailabilityInput) => timetableService.createTeacherAvailability(data),
+    onSuccess: (_res, variables) => qc.invalidateQueries({ queryKey: ttKeys.teacherAvailability(variables.assistantId) }),
+  });
+}
+
+export function useDeleteTeacherAvailability() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ assistantId, availabilityId }: { assistantId: number; availabilityId: number }) =>
+      timetableService.deleteTeacherAvailability(assistantId, availabilityId),
+    onSuccess: (_res, variables) => qc.invalidateQueries({ queryKey: ttKeys.teacherAvailability(variables.assistantId) }),
+  });
+}
+
+export function useRoomAvailability(roomId: number) {
+  return useQuery({
+    queryKey: ttKeys.roomAvailability(roomId),
+    queryFn:  () => timetableService.listRoomAvailability(roomId),
+    enabled:  roomId > 0,
+  });
+}
+
+export function useCreateRoomAvailability() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (data: CreateRoomAvailabilityInput) => timetableService.createRoomAvailability(data),
+    onSuccess: (_res, variables) => qc.invalidateQueries({ queryKey: ttKeys.roomAvailability(variables.roomId) }),
+  });
+}
+
+export function useDeleteRoomAvailability() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ roomId, availabilityId }: { roomId: number; availabilityId: number }) =>
+      timetableService.deleteRoomAvailability(roomId, availabilityId),
+    onSuccess: (_res, variables) => qc.invalidateQueries({ queryKey: ttKeys.roomAvailability(variables.roomId) }),
   });
 }

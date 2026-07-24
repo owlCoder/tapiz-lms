@@ -7,6 +7,8 @@ export { DeleteTimetableVersionDialog } from "./components/DeleteTimetableVersio
 export { DeleteTimetableEntryDialog } from "./components/DeleteTimetableEntryDialog";
 export { WeeklyTimetableGrid } from "./components/WeeklyTimetableGrid";
 export { ChangeRequestForm } from "./components/ChangeRequestForm";
+export { StudentGroupsPanel } from "./components/StudentGroupsPanel";
+export { AvailabilityPanel } from "./components/AvailabilityPanel";
 export {
   useTimetableVersions,
   useGenerateTimetableVersion,
@@ -18,9 +20,23 @@ export {
   useUpdateTimetableEntry,
   useDeleteTimetableEntry,
   useMyTimetable,
+  useMyTimetableForYear,
   useSubmitChangeRequest,
   useMyChangeRequests,
   usePendingChangeRequests,
   useApproveChangeRequest,
   useRejectChangeRequest,
+  useLockTimetableEntry,
+  useUnlockTimetableEntry,
+  useCheckEntryConflicts,
+  useStudentGroups,
+  useCreateStudentGroup,
+  useUpdateStudentGroup,
+  useDeleteStudentGroup,
+  useTeacherAvailability,
+  useCreateTeacherAvailability,
+  useDeleteTeacherAvailability,
+  useRoomAvailability,
+  useCreateRoomAvailability,
+  useDeleteRoomAvailability,
 } from "./hooks/useTimetable";

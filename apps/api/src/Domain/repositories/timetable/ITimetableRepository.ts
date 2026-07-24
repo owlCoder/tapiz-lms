@@ -1,5 +1,9 @@
 import type { Result } from "../../../shared/result";
 import type {
+  RoomAvailabilityDto,
+  StudentGroupDto,
+  TeacherAvailabilityDto,
+  TeacherAvailabilityKind,
   TimetableChangeRequestDto,
   TimetableChangeStatus,
   TimetableChangeType,
@@ -34,6 +38,7 @@ export interface TimetableEntryInput {
   parityWeek?: TimetableParityWeek;
   note?: string;
   instructorIds: number[];
+  studentGroupId?: number | null;
 }
 
 export interface TimetableEntryUpdate {
@@ -47,6 +52,36 @@ export interface TimetableEntryUpdate {
   parityWeek?: TimetableParityWeek;
   note?: string;
   instructorIds?: number[];
+  studentGroupId?: number | null;
+}
+
+export interface StudentGroupInput {
+  facultyId: number;
+  studyProgramId: number;
+  name: string;
+  parentGroupId?: number | null;
+  studentCount?: number | null;
+}
+
+export interface StudentGroupUpdate {
+  name?: string;
+  parentGroupId?: number | null;
+  studentCount?: number | null;
+}
+
+export interface TeacherAvailabilityInput {
+  assistantId: number;
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+  kind?: TeacherAvailabilityKind;
+}
+
+export interface RoomAvailabilityInput {
+  roomId: number;
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
 }
 
 export interface TimetableChangeRequestInput {
@@ -91,13 +126,42 @@ export interface ITimetableRepository {
 
   // ── Entries ──────────────────────────────────────────────────────────────
   createEntry(data: TimetableEntryInput): Promise<Result<TimetableEntryDto>>;
+  /** Bulk-inserts generated entries in one transaction — see the implementation for why generation cannot use per-entry `createEntry`. Resolves to the number of rows written. */
+  createEntriesBulk(entries: TimetableEntryInput[]): Promise<Result<number>>;
   findEntryById(id: number): Promise<Result<TimetableEntryDto>>;
   findEntriesByVersion(versionId: number): Promise<Result<TimetableEntryDto[]>>;
   findEntriesForInstructor(assistantId: number, versionId: number): Promise<Result<TimetableEntryDto[]>>;
+  /** All of an instructor's entries across every published version in this faculty for one academic year, regardless of study program/semester. */
+  findEntriesForInstructorInFacultyYear(assistantId: number, facultyId: number, academicYear: string): Promise<Result<TimetableEntryDto[]>>;
   updateEntry(id: number, data: TimetableEntryUpdate): Promise<Result<TimetableEntryDto>>;
   deleteEntry(id: number): Promise<Result<boolean>>;
   /** Real collision check: same dayOfWeek + (same roomId OR shared instructor) + overlapping [startTime,endTime), parity-compatible. */
   findCollidingEntries(query: TimetableCollisionQuery): Promise<Result<TimetableEntryDto[]>>;
+  /** Sets/clears `isLocked`+`lockedByUserId`+`lockedAt` — the MILP solver fixes a locked entry's candidate during regeneration. */
+  setEntryLock(id: number, locked: boolean, userId: number | null): Promise<Result<TimetableEntryDto>>;
+
+  // ── Student groups (hierarchy for MILP group-conflict constraints) ───────
+  createStudentGroup(data: StudentGroupInput): Promise<Result<StudentGroupDto>>;
+  findStudentGroupById(id: number): Promise<Result<StudentGroupDto>>;
+  findStudentGroupsByFaculty(facultyId: number): Promise<Result<StudentGroupDto[]>>;
+  updateStudentGroup(id: number, data: StudentGroupUpdate): Promise<Result<StudentGroupDto>>;
+  deleteStudentGroup(id: number, facultyId: number): Promise<Result<boolean>>;
+  /** Ancestors + descendants of a group, inclusive — the mutual-exclusivity set for slot conflicts. */
+  findGroupHierarchyIds(groupId: number, facultyId: number): Promise<Result<number[]>>;
+  /** Full hierarchy (ancestors + descendants) and the ancestors-only chain, in one lookup. */
+  findGroupRelations(groupId: number, facultyId: number): Promise<Result<{ hierarchyIds: number[]; ancestorIds: number[] }>>;
+
+  // ── Teacher / room availability (MILP candidate pruning) ─────────────────
+  createTeacherAvailability(data: TeacherAvailabilityInput): Promise<Result<TeacherAvailabilityDto>>;
+  findTeacherAvailability(assistantId: number): Promise<Result<TeacherAvailabilityDto[]>>;
+  /** Batch variant for solver candidate generation — avoids one query per instructor in a requirement set. */
+  findTeacherAvailabilityForAssistants(assistantIds: number[]): Promise<Result<TeacherAvailabilityDto[]>>;
+  deleteTeacherAvailability(id: number, assistantId: number): Promise<Result<boolean>>;
+  createRoomAvailability(data: RoomAvailabilityInput): Promise<Result<RoomAvailabilityDto>>;
+  findRoomAvailability(roomId: number): Promise<Result<RoomAvailabilityDto[]>>;
+  /** Batch variant for solver candidate generation — avoids one query per candidate room. */
+  findRoomAvailabilityForRooms(roomIds: number[]): Promise<Result<RoomAvailabilityDto[]>>;
+  deleteRoomAvailability(id: number, roomId: number): Promise<Result<boolean>>;
 
   // ── Change requests ──────────────────────────────────────────────────────
   createChangeRequest(data: TimetableChangeRequestInput): Promise<Result<TimetableChangeRequestDto>>;

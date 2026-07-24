@@ -3,7 +3,8 @@
     "title": "Raspored nastave",
     "subtitle": "Upravljanje sedmičnim rasporedom časova po studijskim programima",
     "info": "Kreirajte verziju rasporeda, uredite termine i objavite je asistentima.",
-    "tabEntries": "Termini"
+    "tabEntries": "Termini",
+    "selectVersionFirst": "Izaberite verziju rasporeda iznad da biste videli ili izmenili termine."
   },
   "form": {
     "cancel": "Otkaži",
@@ -25,7 +26,10 @@
     "actions": "Akcije",
     "edit": "Izmeni",
     "delete": "Obriši",
-    "empty": "Nema termina u ovoj verziji rasporeda."
+    "empty": "Nema termina u ovoj verziji rasporeda.",
+    "locked": "Zaključano",
+    "lock": "Zaključaj",
+    "unlock": "Otključaj"
   },
   "status": {
     "draft": "Nacrt",
@@ -81,17 +85,29 @@
     "studyProgramRequired": "Studijski program je obavezan",
     "semesterLabel": "Semestar",
     "academicYearLabel": "Školska godina",
+    "academicYearHint": "Format: GGGG/GG (npr. 2026/27)",
     "academicYearRequired": "Školska godina je obavezna",
     "labelLabel": "Naziv verzije",
     "labelPlaceholder": "npr. Zimski semestar 2026/27 - v1",
-    "requirementsLabel": "Predmeti i grupe",
+    "workloadsLabel": "Predmeti (nedeljni fond časova)",
+    "addWorkload": "Dodaj predmet",
+    "workloadsAutoHint": "Predmeti ovog studijskog programa su automatski dodati — po potrebi uklonite ili dodajte predmet ručno.",
+    "studentCountLabel": "Broj studenata",
+    "noWeeklyHours": "Ovaj predmet nema podešen nedeljni fond časova — podesite ga na predmetu ili koristite ručni unos ispod.",
+    "showManual": "Dodaj predmet ručno",
+    "hideManual": "Sakrij ručni unos",
+    "requirementsLabel": "Predmeti i grupe (ručno)",
     "requirementsRequired": "Dodajte bar jedan predmet",
     "addRequirement": "Dodaj predmet",
     "groupCountLabel": "Broj grupa",
     "generate": "Generiši",
     "generating": "Generisanje...",
     "success": "Predlog rasporeda generisan",
-    "error": "Greška pri generisanju rasporeda"
+    "error": "Greška pri generisanju rasporeda",
+    "infeasibleTitle": "Raspored nije moguće generisati",
+    "infeasibleSubtitle": "Sledeći konflikti su sprečili generisanje validnog rasporeda:",
+    "suggestionsLabel": "Predlozi",
+    "backToForm": "Nazad na formu"
   },
   "entryForm": {
     "createTitle": "Novi termin",
@@ -136,6 +152,8 @@
     "info": "Ovo je vaš lični nedeljni raspored, odvojen od konkretnih termina/prisustva.",
     "empty": "Nemate termina u trenutno objavljenom rasporedu za izabrani program/semestar.",
     "selectFilters": "Izaberite studijski program, semestar i školsku godinu da vidite raspored.",
+    "showFilters": "Prikaži raspored za drugi semestar/godinu",
+    "hideFilters": "Sakrij filtere",
     "requestChange": "Pošalji prigovor",
     "noEntriesForExport": "Nema termina za izvoz"
   },
@@ -149,5 +167,39 @@
     "sending": "Slanje...",
     "sent": "Zahtev za izmenu poslat",
     "error": "Greška pri slanju zahteva"
+  },
+  "groups": {
+    "tabLabel": "Grupe studenata",
+    "name": "Naziv grupe",
+    "parent": "Roditeljska grupa",
+    "noParent": "Bez roditeljske grupe",
+    "studentCount": "Broj studenata",
+    "create": "Nova grupa",
+    "createTitle": "Nova grupa studenata",
+    "editTitle": "Izmena grupe studenata",
+    "nameRequired": "Naziv grupe je obavezan",
+    "empty": "Nema kreiranih grupa studenata.",
+    "saveError": "Greška pri čuvanju grupe studenata",
+    "deleteTitle": "Obrisati grupu?",
+    "deleteDescription": "Obrisati grupu studenata \"{{name}}\"? Termini koji je referenciraju zadržavaju svoju tekstualnu oznaku.",
+    "deleteError": "Greška pri brisanju grupe studenata"
+  },
+  "availability": {
+    "tabLabel": "Dostupnost",
+    "teacherMode": "Nastavnici",
+    "roomMode": "Sale",
+    "selectTeacher": "Nastavnik",
+    "selectTeacherPlaceholder": "Izaberite nastavnika",
+    "teacherRequired": "Prvo izaberite nastavnika",
+    "selectRoom": "Sala",
+    "selectRoomPlaceholder": "Izaberite salu",
+    "roomRequired": "Prvo izaberite salu",
+    "kind": "Vrsta",
+    "kindUnavailable": "Nedostupno",
+    "kindPreferred": "Preferirano",
+    "kindAvoid": "Izbegavati",
+    "addWindow": "Dodaj period",
+    "empty": "Nema podešenih perioda dostupnosti.",
+    "saveError": "Greška pri čuvanju perioda dostupnosti"
   }
 }

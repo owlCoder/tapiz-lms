@@ -29,6 +29,10 @@ export const timetableEntrySchema = z.object({
   parityWeek: z.enum(["all", "odd", "even"]),
   note: z.string(),
   instructorIds: z.array(z.number().int()),
+  isLocked: z.boolean(),
+  lockedByUserId: z.number().int().nullable(),
+  lockedAt: z.string().nullable(),
+  studentGroupId: z.number().int().nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -79,3 +83,53 @@ export const timetableVersionHistoryListSchema = z.array(timetableVersionHistory
 export const messageResultSchema = z.object({
   message: z.string(),
 });
+
+const solverDiagnosticSchema = z.object({
+  code: z.string(),
+  message: z.string(),
+  entityIds: z.array(z.string()),
+  suggestions: z.array(z.string()),
+});
+
+/** `generateVersion`'s result — either a persisted draft version, or an infeasible report with no version created. */
+export const generateVersionResultSchema = z.discriminatedUnion("status", [
+  z.object({ status: z.literal("generated"), version: timetableVersionSchema }),
+  z.object({ status: z.literal("infeasible"), diagnostics: z.array(solverDiagnosticSchema) }),
+]);
+
+export const conflictCheckResultSchema = z.array(timetableEntrySchema);
+
+export const studentGroupSchema = z.object({
+  id: z.number().int(),
+  facultyId: z.number().int(),
+  studyProgramId: z.number().int(),
+  name: z.string(),
+  parentGroupId: z.number().int().nullable(),
+  studentCount: z.number().int().nullable(),
+  createdAt: z.string(),
+});
+
+export const studentGroupListSchema = z.array(studentGroupSchema);
+
+export const teacherAvailabilitySchema = z.object({
+  id: z.number().int(),
+  assistantId: z.number().int(),
+  dayOfWeek: z.number().int(),
+  startTime: z.string(),
+  endTime: z.string(),
+  kind: z.enum(["unavailable", "preferred", "avoid"]),
+  createdAt: z.string(),
+});
+
+export const teacherAvailabilityListSchema = z.array(teacherAvailabilitySchema);
+
+export const roomAvailabilitySchema = z.object({
+  id: z.number().int(),
+  roomId: z.number().int(),
+  dayOfWeek: z.number().int(),
+  startTime: z.string(),
+  endTime: z.string(),
+  createdAt: z.string(),
+});
+
+export const roomAvailabilityListSchema = z.array(roomAvailabilitySchema);

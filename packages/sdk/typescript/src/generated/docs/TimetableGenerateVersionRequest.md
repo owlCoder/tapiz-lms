@@ -10,6 +10,9 @@ Name | Type | Description | Notes
 **academicYear** | **string** |  | [default to undefined]
 **label** | **string** |  | [default to '']
 **requirements** | [**Array&lt;TimetableGenerateVersionRequestRequirementsInner&gt;**](TimetableGenerateVersionRequestRequirementsInner.md) |  | [default to undefined]
+**workloads** | [**Array&lt;TimetableGenerateVersionRequestWorkloadsInner&gt;**](TimetableGenerateVersionRequestWorkloadsInner.md) |  | [default to undefined]
+**solverTimeLimitMs** | **number** |  | [optional] [default to undefined]
+**includeSaturday** | **boolean** |  | [default to false]
 
 ## Example
 
@@ -22,6 +25,9 @@ const instance: TimetableGenerateVersionRequest = {
     academicYear,
     label,
     requirements,
+    workloads,
+    solverTimeLimitMs,
+    includeSaturday,
 };
 ```
 

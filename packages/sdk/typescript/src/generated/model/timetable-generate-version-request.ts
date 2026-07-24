@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { TimetableGenerateVersionRequestRequirementsInner } from './timetable-generate-version-request-requirements-inner';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { TimetableGenerateVersionRequestWorkloadsInner } from './timetable-generate-version-request-workloads-inner';
 
 export interface TimetableGenerateVersionRequest {
     'studyProgramId': number;
@@ -23,5 +26,8 @@ export interface TimetableGenerateVersionRequest {
     'academicYear': string;
     'label': string;
     'requirements': Array<TimetableGenerateVersionRequestRequirementsInner>;
+    'workloads': Array<TimetableGenerateVersionRequestWorkloadsInner>;
+    'solverTimeLimitMs'?: number;
+    'includeSaturday': boolean;
 }
 

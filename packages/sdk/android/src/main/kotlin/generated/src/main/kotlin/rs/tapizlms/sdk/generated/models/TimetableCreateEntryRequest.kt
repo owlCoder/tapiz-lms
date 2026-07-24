@@ -41,6 +41,7 @@ import kotlinx.serialization.Contextual
  * @param note 
  * @param instructorIds 
  * @param roomId 
+ * @param studentGroupId 
  */
 @Serializable
 
@@ -74,7 +75,10 @@ data class TimetableCreateEntryRequest (
     val instructorIds: kotlin.collections.List<kotlin.Int> = arrayListOf(),
 
     @SerialName(value = "roomId")
-    val roomId: kotlin.Int? = null
+    val roomId: kotlin.Int? = null,
+
+    @SerialName(value = "studentGroupId")
+    val studentGroupId: kotlin.Int? = null
 
 ) {
 

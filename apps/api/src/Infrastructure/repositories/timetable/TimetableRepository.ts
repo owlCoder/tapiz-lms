@@ -1,9 +1,21 @@
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { timetableChangeRequests, timetableEntries, timetableVersionHistory, timetableVersions } from "../../db/schema";
+import {
+  roomAvailability,
+  studentGroups,
+  teacherAvailability,
+  timetableChangeRequests,
+  timetableEntries,
+  timetableEntryInstructors,
+  timetableVersionHistory,
+  timetableVersions,
+} from "../../db/schema";
 import { Ok, Err, ErrCode, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import type {
+  RoomAvailabilityDto,
+  StudentGroupDto,
+  TeacherAvailabilityDto,
   TimetableChangeRequestDto,
   TimetableChangeStatus,
   TimetableEntryDto,
@@ -12,6 +24,10 @@ import type {
 } from "../../../Domain/dto/timetable/TimetableDto";
 import type {
   ITimetableRepository,
+  RoomAvailabilityInput,
+  StudentGroupInput,
+  StudentGroupUpdate,
+  TeacherAvailabilityInput,
   TimetableChangeRequestInput,
   TimetableCollisionQuery,
   TimetableEntryInput,
@@ -27,6 +43,9 @@ import {
   toChangeRequestDto,
   toEntryDto,
   toHistoryDto,
+  toRoomAvailabilityDto,
+  toStudentGroupDto,
+  toTeacherAvailabilityDto,
   toVersionDto,
 } from "./timetableRepositoryHelpers";
 
@@ -172,10 +191,58 @@ export class TimetableRepository implements ITimetableRepository {
           groupLabel: data.groupLabel ?? "",
           parityWeek: data.parityWeek ?? "all",
           note: data.note ?? "",
+          studentGroupId: data.studentGroupId ?? null,
         })
         .returning();
       await replaceEntryInstructors(this.db, row.id, data.instructorIds);
       return Ok(toEntryDto(row, data.instructorIds));
+    } catch {
+      return Err("Greška pri kreiranju termina rasporeda", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  /**
+   * Bulk-inserts a whole generated timetable in 2 round trips instead of 3 per entry.
+   *
+   * Generation is the one path that writes hundreds of entries at once, and `createEntry` costs
+   * three sequential round trips each (insert + delete instructors + insert instructors). At the
+   * 300-group request ceiling that is ~900 round trips — at ~113ms each to Aiven that alone blows
+   * past `vercel.json`'s 60s `maxDuration` while holding the single pooled connection open (see
+   * apps/api/CLAUDE.md's Vercel Serverless Constraints).
+   *
+   * Runs in one transaction: a generated version is all-or-nothing, so a failure part-way can never
+   * leave a half-written draft that the UI would present as a complete schedule.
+   */
+  async createEntriesBulk(entries: TimetableEntryInput[]): Promise<Result<number>> {
+    if (entries.length === 0) return Ok(0);
+    try {
+      return await this.db.transaction(async (tx): Promise<Result<number>> => {
+        const rows = await tx
+          .insert(timetableEntries)
+          .values(entries.map((data) => ({
+            versionId: data.versionId,
+            subjectId: data.subjectId,
+            roomId: data.roomId ?? null,
+            dayOfWeek: data.dayOfWeek,
+            startTime: data.startTime,
+            endTime: data.endTime,
+            sessionType: data.sessionType,
+            groupLabel: data.groupLabel ?? "",
+            parityWeek: data.parityWeek ?? "all",
+            note: data.note ?? "",
+            studentGroupId: data.studentGroupId ?? null,
+          })))
+          .returning({ id: timetableEntries.id });
+
+        // `.returning()` preserves the order of the supplied VALUES rows, so index i of `rows`
+        // is the entry built from `entries[i]` — that pairing is what maps instructors correctly.
+        const instructorRows = entries.flatMap((data, i) =>
+          data.instructorIds.map((assistantId) => ({ entryId: rows[i].id, assistantId })));
+        if (instructorRows.length > 0) {
+          await tx.insert(timetableEntryInstructors).values(instructorRows);
+        }
+        return Ok(rows.length);
+      });
     } catch {
       return Err("Greška pri kreiranju termina rasporeda", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -209,6 +276,35 @@ export class TimetableRepository implements ITimetableRepository {
     }
   }
 
+  /**
+   * All of an instructor's entries across every *published* version in this faculty for one
+   * academic year — regardless of study program/semester. Powers "My Timetable"'s zero-click
+   * default (an assistant may teach across several programs/semesters at once; this finds all of
+   * them in one pass instead of requiring the FM's exact (program, semester, year) tuple upfront).
+   * One join query, not a per-version loop, to avoid N+1 round trips (apps/api/CLAUDE.md).
+   */
+  async findEntriesForInstructorInFacultyYear(assistantId: number, facultyId: number, academicYear: string): Promise<Result<TimetableEntryDto[]>> {
+    try {
+      const rows = await this.db
+        .select({ entry: timetableEntries })
+        .from(timetableEntries)
+        .innerJoin(timetableEntryInstructors, eq(timetableEntryInstructors.entryId, timetableEntries.id))
+        .innerJoin(timetableVersions, eq(timetableVersions.id, timetableEntries.versionId))
+        .where(and(
+          eq(timetableEntryInstructors.assistantId, assistantId),
+          eq(timetableVersions.facultyId, facultyId),
+          eq(timetableVersions.academicYear, academicYear),
+          eq(timetableVersions.status, "published"),
+        ))
+        .orderBy(asc(timetableEntries.dayOfWeek), asc(timetableEntries.startTime));
+      const entryIds = rows.map((r) => r.entry.id);
+      const instructorsByEntry = await loadInstructorsForEntries(this.db, entryIds);
+      return Ok(rows.map((r) => toEntryDto(r.entry, instructorsByEntry.get(r.entry.id) ?? [])));
+    } catch {
+      return Err("Greška pri učitavanju ličnog rasporeda", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async updateEntry(id: number, data: TimetableEntryUpdate): Promise<Result<TimetableEntryDto>> {
     try {
       const updates: Partial<typeof timetableEntries.$inferInsert> = { updatedAt: new Date() };
@@ -221,6 +317,7 @@ export class TimetableRepository implements ITimetableRepository {
       if (data.groupLabel !== undefined) updates.groupLabel = data.groupLabel;
       if (data.parityWeek !== undefined) updates.parityWeek = data.parityWeek;
       if (data.note !== undefined) updates.note = data.note;
+      if (data.studentGroupId !== undefined) updates.studentGroupId = data.studentGroupId;
 
       const [row] = await this.db
         .update(timetableEntries)
@@ -253,6 +350,255 @@ export class TimetableRepository implements ITimetableRepository {
       return Ok(await loadCollidingEntries(this.db, query));
     } catch {
       return Err("Greška pri proveri kolizije termina", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async setEntryLock(id: number, locked: boolean, userId: number | null): Promise<Result<TimetableEntryDto>> {
+    try {
+      const [row] = await this.db
+        .update(timetableEntries)
+        .set({
+          isLocked: locked,
+          lockedByUserId: locked ? userId : null,
+          lockedAt: locked ? new Date() : null,
+          updatedAt: new Date(),
+        })
+        .where(eq(timetableEntries.id, id))
+        .returning();
+      if (!row) return ErrCode(MessageCode.TIMETABLE_ENTRY_NOT_FOUND);
+      const instructorIds = await loadInstructorsForEntry(this.db, id);
+      return Ok(toEntryDto(row, instructorIds));
+    } catch {
+      return Err("Greška pri zaključavanju termina", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  // ── Student groups ────────────────────────────────────────────────────────
+
+  async createStudentGroup(data: StudentGroupInput): Promise<Result<StudentGroupDto>> {
+    try {
+      const [row] = await this.db
+        .insert(studentGroups)
+        .values({
+          facultyId: data.facultyId,
+          studyProgramId: data.studyProgramId,
+          name: data.name,
+          parentGroupId: data.parentGroupId ?? null,
+          studentCount: data.studentCount ?? null,
+        })
+        .returning();
+      return Ok(toStudentGroupDto(row));
+    } catch {
+      return Err("Greška pri kreiranju grupe studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findStudentGroupById(id: number): Promise<Result<StudentGroupDto>> {
+    try {
+      const [row] = await this.db.select().from(studentGroups).where(eq(studentGroups.id, id)).limit(1);
+      if (!row) return ErrCode(MessageCode.TIMETABLE_GROUP_NOT_FOUND);
+      return Ok(toStudentGroupDto(row));
+    } catch {
+      return Err("Greška pri učitavanju grupe studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findStudentGroupsByFaculty(facultyId: number): Promise<Result<StudentGroupDto[]>> {
+    try {
+      const rows = await this.db
+        .select()
+        .from(studentGroups)
+        .where(eq(studentGroups.facultyId, facultyId))
+        .orderBy(asc(studentGroups.name));
+      return Ok(rows.map(toStudentGroupDto));
+    } catch {
+      return Err("Greška pri učitavanju grupa studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async updateStudentGroup(id: number, data: StudentGroupUpdate): Promise<Result<StudentGroupDto>> {
+    try {
+      const updates: Partial<typeof studentGroups.$inferInsert> = {};
+      if (data.name !== undefined) updates.name = data.name;
+      if (data.parentGroupId !== undefined) updates.parentGroupId = data.parentGroupId;
+      if (data.studentCount !== undefined) updates.studentCount = data.studentCount;
+
+      const [row] = await this.db.update(studentGroups).set(updates).where(eq(studentGroups.id, id)).returning();
+      if (!row) return ErrCode(MessageCode.TIMETABLE_GROUP_NOT_FOUND);
+      return Ok(toStudentGroupDto(row));
+    } catch {
+      return Err("Greška pri izmeni grupe studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async deleteStudentGroup(id: number, facultyId: number): Promise<Result<boolean>> {
+    try {
+      const result = await this.db
+        .delete(studentGroups)
+        .where(and(eq(studentGroups.id, id), eq(studentGroups.facultyId, facultyId)));
+      return Ok((result.rowCount ?? 0) > 0);
+    } catch {
+      return Err("Greška pri brisanju grupe studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findGroupHierarchyIds(groupId: number, facultyId: number): Promise<Result<number[]>> {
+    const result = await this.findGroupRelations(groupId, facultyId);
+    if (!result.ok) return result;
+    return Ok(result.value.hierarchyIds);
+  }
+
+  /**
+   * Both group sets the solver needs, resolved in one query: the full hierarchy (ancestors +
+   * descendants, for "do these two placements share students?") and the ancestors-only chain
+   * (for slot exclusivity — see the group-constraint comment in `HighsTimetableOptimizer`).
+   */
+  async findGroupRelations(
+    groupId: number,
+    facultyId: number,
+  ): Promise<Result<{ hierarchyIds: number[]; ancestorIds: number[] }>> {
+    try {
+      const all = await this.db.select().from(studentGroups).where(eq(studentGroups.facultyId, facultyId));
+      const byId = new Map(all.map((g) => [g.id, g]));
+      const root = byId.get(groupId);
+      if (!root) return ErrCode(MessageCode.TIMETABLE_GROUP_NOT_FOUND);
+
+      const ancestorIds = new Set<number>([groupId]);
+      // Ancestors: walk parentGroupId up.
+      let current = root;
+      while (current.parentGroupId != null) {
+        const parent = byId.get(current.parentGroupId);
+        if (!parent) break;
+        ancestorIds.add(parent.id);
+        current = parent;
+      }
+
+      const ids = new Set<number>(ancestorIds);
+      // Descendants: BFS down via parentGroupId.
+      const queue = [groupId];
+      while (queue.length > 0) {
+        const parentId = queue.shift()!;
+        for (const g of all) {
+          if (g.parentGroupId === parentId && !ids.has(g.id)) {
+            ids.add(g.id);
+            queue.push(g.id);
+          }
+        }
+      }
+      return Ok({ hierarchyIds: [...ids], ancestorIds: [...ancestorIds] });
+    } catch {
+      return Err("Greška pri učitavanju hijerarhije grupa", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  // ── Teacher / room availability ──────────────────────────────────────────
+
+  async createTeacherAvailability(data: TeacherAvailabilityInput): Promise<Result<TeacherAvailabilityDto>> {
+    try {
+      const [row] = await this.db
+        .insert(teacherAvailability)
+        .values({
+          assistantId: data.assistantId,
+          dayOfWeek: data.dayOfWeek,
+          startTime: data.startTime,
+          endTime: data.endTime,
+          kind: data.kind ?? "unavailable",
+        })
+        .returning();
+      return Ok(toTeacherAvailabilityDto(row));
+    } catch {
+      return Err("Greška pri kreiranju dostupnosti nastavnika", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findTeacherAvailability(assistantId: number): Promise<Result<TeacherAvailabilityDto[]>> {
+    try {
+      const rows = await this.db
+        .select()
+        .from(teacherAvailability)
+        .where(eq(teacherAvailability.assistantId, assistantId))
+        .orderBy(asc(teacherAvailability.dayOfWeek), asc(teacherAvailability.startTime));
+      return Ok(rows.map(toTeacherAvailabilityDto));
+    } catch {
+      return Err("Greška pri učitavanju dostupnosti nastavnika", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findTeacherAvailabilityForAssistants(assistantIds: number[]): Promise<Result<TeacherAvailabilityDto[]>> {
+    try {
+      if (assistantIds.length === 0) return Ok([]);
+      const rows = await this.db
+        .select()
+        .from(teacherAvailability)
+        .where(inArray(teacherAvailability.assistantId, assistantIds));
+      return Ok(rows.map(toTeacherAvailabilityDto));
+    } catch {
+      return Err("Greška pri učitavanju dostupnosti nastavnika", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async deleteTeacherAvailability(id: number, assistantId: number): Promise<Result<boolean>> {
+    try {
+      const result = await this.db
+        .delete(teacherAvailability)
+        .where(and(eq(teacherAvailability.id, id), eq(teacherAvailability.assistantId, assistantId)));
+      return Ok((result.rowCount ?? 0) > 0);
+    } catch {
+      return Err("Greška pri brisanju dostupnosti nastavnika", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async createRoomAvailability(data: RoomAvailabilityInput): Promise<Result<RoomAvailabilityDto>> {
+    try {
+      const [row] = await this.db
+        .insert(roomAvailability)
+        .values({
+          roomId: data.roomId,
+          dayOfWeek: data.dayOfWeek,
+          startTime: data.startTime,
+          endTime: data.endTime,
+        })
+        .returning();
+      return Ok(toRoomAvailabilityDto(row));
+    } catch {
+      return Err("Greška pri kreiranju dostupnosti sale", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findRoomAvailability(roomId: number): Promise<Result<RoomAvailabilityDto[]>> {
+    try {
+      const rows = await this.db
+        .select()
+        .from(roomAvailability)
+        .where(eq(roomAvailability.roomId, roomId))
+        .orderBy(asc(roomAvailability.dayOfWeek), asc(roomAvailability.startTime));
+      return Ok(rows.map(toRoomAvailabilityDto));
+    } catch {
+      return Err("Greška pri učitavanju dostupnosti sale", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findRoomAvailabilityForRooms(roomIds: number[]): Promise<Result<RoomAvailabilityDto[]>> {
+    try {
+      if (roomIds.length === 0) return Ok([]);
+      const rows = await this.db
+        .select()
+        .from(roomAvailability)
+        .where(inArray(roomAvailability.roomId, roomIds));
+      return Ok(rows.map(toRoomAvailabilityDto));
+    } catch {
+      return Err("Greška pri učitavanju dostupnosti sale", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async deleteRoomAvailability(id: number, roomId: number): Promise<Result<boolean>> {
+    try {
+      const result = await this.db
+        .delete(roomAvailability)
+        .where(and(eq(roomAvailability.id, id), eq(roomAvailability.roomId, roomId)));
+      return Ok((result.rowCount ?? 0) > 0);
+    } catch {
+      return Err("Greška pri brisanju dostupnosti sale", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

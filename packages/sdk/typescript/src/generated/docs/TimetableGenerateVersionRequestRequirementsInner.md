@@ -8,8 +8,10 @@ Name | Type | Description | Notes
 **subjectId** | **number** |  | [default to undefined]
 **sessionType** | **string** |  | [default to undefined]
 **groupCount** | **number** |  | [default to undefined]
+**schoolHours** | **number** |  | [optional] [default to undefined]
 **instructorIds** | **Array&lt;number&gt;** |  | [default to undefined]
 **expectedStudents** | **number** |  | [optional] [default to undefined]
+**studentGroupId** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -20,8 +22,10 @@ const instance: TimetableGenerateVersionRequestRequirementsInner = {
     subjectId,
     sessionType,
     groupCount,
+    schoolHours,
     instructorIds,
     expectedStudents,
+    studentGroupId,
 };
 ```
 

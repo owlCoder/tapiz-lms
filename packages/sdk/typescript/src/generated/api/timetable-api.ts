@@ -30,11 +30,25 @@ import type { TimetableApproveChangeRequestRequest } from '../model';
 // @ts-ignore
 import type { TimetableCreateEntryRequest } from '../model';
 // @ts-ignore
+import type { TimetableCreateRoomAvailabilityRequest } from '../model';
+// @ts-ignore
+import type { TimetableCreateStudentGroupRequest } from '../model';
+// @ts-ignore
+import type { TimetableCreateTeacherAvailabilityRequest } from '../model';
+// @ts-ignore
+import type { TimetableGenerateVersion200Response } from '../model';
+// @ts-ignore
 import type { TimetableGenerateVersionRequest } from '../model';
 // @ts-ignore
 import type { TimetableGetVersionHistory200ResponseInner } from '../model';
 // @ts-ignore
 import type { TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner } from '../model';
+// @ts-ignore
+import type { TimetableListRoomAvailability200ResponseInner } from '../model';
+// @ts-ignore
+import type { TimetableListStudentGroups200ResponseInner } from '../model';
+// @ts-ignore
+import type { TimetableListTeacherAvailability200ResponseInner } from '../model';
 // @ts-ignore
 import type { TimetableListVersions200ResponseInner } from '../model';
 // @ts-ignore
@@ -45,6 +59,8 @@ import type { TimetableSubmitChangeRequest201Response } from '../model';
 import type { TimetableSubmitChangeRequestRequest } from '../model';
 // @ts-ignore
 import type { TimetableUpdateEntryRequest } from '../model';
+// @ts-ignore
+import type { TimetableUpdateStudentGroupRequest } from '../model';
 /**
  * TimetableApi - axios parameter creator
  */
@@ -86,6 +102,74 @@ export const TimetableApiAxiosParamCreator = function (configuration?: Configura
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(timetableApproveChangeRequestRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} entryId 
+         * @param {number} dayOfWeek 
+         * @param {string} startTime 
+         * @param {string} endTime 
+         * @param {number} [roomId] 
+         * @param {string} [instructorIds] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableCheckEntryConflicts: async (entryId: number, dayOfWeek: number, startTime: string, endTime: string, roomId?: number, instructorIds?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'entryId' is not null or undefined
+            assertParamExists('timetableCheckEntryConflicts', 'entryId', entryId)
+            // verify required parameter 'dayOfWeek' is not null or undefined
+            assertParamExists('timetableCheckEntryConflicts', 'dayOfWeek', dayOfWeek)
+            // verify required parameter 'startTime' is not null or undefined
+            assertParamExists('timetableCheckEntryConflicts', 'startTime', startTime)
+            // verify required parameter 'endTime' is not null or undefined
+            assertParamExists('timetableCheckEntryConflicts', 'endTime', endTime)
+            const localVarPath = `/timetable/entries/{entryId}/conflicts`
+                .replace('{entryId}', encodeURIComponent(String(entryId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (dayOfWeek !== undefined) {
+                localVarQueryParameter['dayOfWeek'] = dayOfWeek;
+            }
+
+            if (startTime !== undefined) {
+                localVarQueryParameter['startTime'] = startTime;
+            }
+
+            if (endTime !== undefined) {
+                localVarQueryParameter['endTime'] = endTime;
+            }
+
+            if (roomId !== undefined) {
+                localVarQueryParameter['roomId'] = roomId;
+            }
+
+            if (instructorIds !== undefined) {
+                localVarQueryParameter['instructorIds'] = instructorIds;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -136,6 +220,120 @@ export const TimetableApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
+         * @param {TimetableCreateRoomAvailabilityRequest} timetableCreateRoomAvailabilityRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableCreateRoomAvailability: async (timetableCreateRoomAvailabilityRequest: TimetableCreateRoomAvailabilityRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'timetableCreateRoomAvailabilityRequest' is not null or undefined
+            assertParamExists('timetableCreateRoomAvailability', 'timetableCreateRoomAvailabilityRequest', timetableCreateRoomAvailabilityRequest)
+            const localVarPath = `/timetable/room-availability`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(timetableCreateRoomAvailabilityRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {TimetableCreateStudentGroupRequest} timetableCreateStudentGroupRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableCreateStudentGroup: async (timetableCreateStudentGroupRequest: TimetableCreateStudentGroupRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'timetableCreateStudentGroupRequest' is not null or undefined
+            assertParamExists('timetableCreateStudentGroup', 'timetableCreateStudentGroupRequest', timetableCreateStudentGroupRequest)
+            const localVarPath = `/timetable/student-groups`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(timetableCreateStudentGroupRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {TimetableCreateTeacherAvailabilityRequest} timetableCreateTeacherAvailabilityRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableCreateTeacherAvailability: async (timetableCreateTeacherAvailabilityRequest: TimetableCreateTeacherAvailabilityRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'timetableCreateTeacherAvailabilityRequest' is not null or undefined
+            assertParamExists('timetableCreateTeacherAvailability', 'timetableCreateTeacherAvailabilityRequest', timetableCreateTeacherAvailabilityRequest)
+            const localVarPath = `/timetable/teacher-availability`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(timetableCreateTeacherAvailabilityRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {number} entryId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -145,6 +343,125 @@ export const TimetableApiAxiosParamCreator = function (configuration?: Configura
             assertParamExists('timetableDeleteEntry', 'entryId', entryId)
             const localVarPath = `/timetable/entries/{entryId}`
                 .replace('{entryId}', encodeURIComponent(String(entryId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {number} availabilityId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableDeleteRoomAvailability: async (roomId: number, availabilityId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'roomId' is not null or undefined
+            assertParamExists('timetableDeleteRoomAvailability', 'roomId', roomId)
+            // verify required parameter 'availabilityId' is not null or undefined
+            assertParamExists('timetableDeleteRoomAvailability', 'availabilityId', availabilityId)
+            const localVarPath = `/timetable/room-availability/{roomId}/{availabilityId}`
+                .replace('{roomId}', encodeURIComponent(String(roomId)))
+                .replace('{availabilityId}', encodeURIComponent(String(availabilityId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} groupId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableDeleteStudentGroup: async (groupId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'groupId' is not null or undefined
+            assertParamExists('timetableDeleteStudentGroup', 'groupId', groupId)
+            const localVarPath = `/timetable/student-groups/{groupId}`
+                .replace('{groupId}', encodeURIComponent(String(groupId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} assistantId 
+         * @param {number} availabilityId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableDeleteTeacherAvailability: async (assistantId: number, availabilityId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'assistantId' is not null or undefined
+            assertParamExists('timetableDeleteTeacherAvailability', 'assistantId', assistantId)
+            // verify required parameter 'availabilityId' is not null or undefined
+            assertParamExists('timetableDeleteTeacherAvailability', 'availabilityId', availabilityId)
+            const localVarPath = `/timetable/teacher-availability/{assistantId}/{availabilityId}`
+                .replace('{assistantId}', encodeURIComponent(String(assistantId)))
+                .replace('{availabilityId}', encodeURIComponent(String(availabilityId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -392,6 +709,113 @@ export const TimetableApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
+         * @param {number} roomId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableListRoomAvailability: async (roomId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'roomId' is not null or undefined
+            assertParamExists('timetableListRoomAvailability', 'roomId', roomId)
+            const localVarPath = `/timetable/room-availability/{roomId}`
+                .replace('{roomId}', encodeURIComponent(String(roomId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableListStudentGroups: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/timetable/student-groups`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} assistantId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableListTeacherAvailability: async (assistantId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'assistantId' is not null or undefined
+            assertParamExists('timetableListTeacherAvailability', 'assistantId', assistantId)
+            const localVarPath = `/timetable/teacher-availability/{assistantId}`
+                .replace('{assistantId}', encodeURIComponent(String(assistantId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -405,6 +829,43 @@ export const TimetableApiAxiosParamCreator = function (configuration?: Configura
             }
 
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} entryId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableLockEntry: async (entryId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'entryId' is not null or undefined
+            assertParamExists('timetableLockEntry', 'entryId', entryId)
+            const localVarPath = `/timetable/entries/{entryId}/lock`
+                .replace('{entryId}', encodeURIComponent(String(entryId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -494,6 +955,46 @@ export const TimetableApiAxiosParamCreator = function (configuration?: Configura
             if (semester !== undefined) {
                 localVarQueryParameter['semester'] = semester;
             }
+
+            if (academicYear !== undefined) {
+                localVarQueryParameter['academicYear'] = academicYear;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} academicYear 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableMyTimetableForYear: async (academicYear: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'academicYear' is not null or undefined
+            assertParamExists('timetableMyTimetableForYear', 'academicYear', academicYear)
+            const localVarPath = `/timetable/my-timetable/current`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
             if (academicYear !== undefined) {
                 localVarQueryParameter['academicYear'] = academicYear;
@@ -630,6 +1131,43 @@ export const TimetableApiAxiosParamCreator = function (configuration?: Configura
         /**
          * 
          * @param {number} entryId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableUnlockEntry: async (entryId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'entryId' is not null or undefined
+            assertParamExists('timetableUnlockEntry', 'entryId', entryId)
+            const localVarPath = `/timetable/entries/{entryId}/lock`
+                .replace('{entryId}', encodeURIComponent(String(entryId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} entryId 
          * @param {TimetableUpdateEntryRequest} timetableUpdateEntryRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -669,6 +1207,48 @@ export const TimetableApiAxiosParamCreator = function (configuration?: Configura
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @param {number} groupId 
+         * @param {TimetableUpdateStudentGroupRequest} timetableUpdateStudentGroupRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableUpdateStudentGroup: async (groupId: number, timetableUpdateStudentGroupRequest: TimetableUpdateStudentGroupRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'groupId' is not null or undefined
+            assertParamExists('timetableUpdateStudentGroup', 'groupId', groupId)
+            // verify required parameter 'timetableUpdateStudentGroupRequest' is not null or undefined
+            assertParamExists('timetableUpdateStudentGroup', 'timetableUpdateStudentGroupRequest', timetableUpdateStudentGroupRequest)
+            const localVarPath = `/timetable/student-groups/{groupId}`
+                .replace('{groupId}', encodeURIComponent(String(groupId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(timetableUpdateStudentGroupRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -693,6 +1273,23 @@ export const TimetableApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {number} entryId 
+         * @param {number} dayOfWeek 
+         * @param {string} startTime 
+         * @param {string} endTime 
+         * @param {number} [roomId] 
+         * @param {string} [instructorIds] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async timetableCheckEntryConflicts(entryId: number, dayOfWeek: number, startTime: string, endTime: string, roomId?: number, instructorIds?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableCheckEntryConflicts(entryId, dayOfWeek, startTime, endTime, roomId, instructorIds, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableCheckEntryConflicts']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} versionId 
          * @param {TimetableCreateEntryRequest} timetableCreateEntryRequest 
          * @param {*} [options] Override http request option.
@@ -706,6 +1303,42 @@ export const TimetableApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {TimetableCreateRoomAvailabilityRequest} timetableCreateRoomAvailabilityRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async timetableCreateRoomAvailability(timetableCreateRoomAvailabilityRequest: TimetableCreateRoomAvailabilityRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TimetableListRoomAvailability200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableCreateRoomAvailability(timetableCreateRoomAvailabilityRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableCreateRoomAvailability']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {TimetableCreateStudentGroupRequest} timetableCreateStudentGroupRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async timetableCreateStudentGroup(timetableCreateStudentGroupRequest: TimetableCreateStudentGroupRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TimetableListStudentGroups200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableCreateStudentGroup(timetableCreateStudentGroupRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableCreateStudentGroup']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {TimetableCreateTeacherAvailabilityRequest} timetableCreateTeacherAvailabilityRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async timetableCreateTeacherAvailability(timetableCreateTeacherAvailabilityRequest: TimetableCreateTeacherAvailabilityRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TimetableListTeacherAvailability200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableCreateTeacherAvailability(timetableCreateTeacherAvailabilityRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableCreateTeacherAvailability']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} entryId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -714,6 +1347,44 @@ export const TimetableApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.timetableDeleteEntry(entryId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableDeleteEntry']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {number} availabilityId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async timetableDeleteRoomAvailability(roomId: number, availabilityId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableDeleteRoomAvailability(roomId, availabilityId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableDeleteRoomAvailability']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} groupId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async timetableDeleteStudentGroup(groupId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableDeleteStudentGroup(groupId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableDeleteStudentGroup']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} assistantId 
+         * @param {number} availabilityId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async timetableDeleteTeacherAvailability(assistantId: number, availabilityId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableDeleteTeacherAvailability(assistantId, availabilityId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableDeleteTeacherAvailability']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -734,7 +1405,7 @@ export const TimetableApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async timetableGenerateVersion(timetableGenerateVersionRequest: TimetableGenerateVersionRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TimetableListVersions200ResponseInner>> {
+        async timetableGenerateVersion(timetableGenerateVersionRequest: TimetableGenerateVersionRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TimetableGenerateVersion200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.timetableGenerateVersion(timetableGenerateVersionRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableGenerateVersion']?.[localVarOperationServerIndex]?.url;
@@ -789,6 +1460,41 @@ export const TimetableApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {number} roomId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async timetableListRoomAvailability(roomId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<TimetableListRoomAvailability200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableListRoomAvailability(roomId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableListRoomAvailability']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async timetableListStudentGroups(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<TimetableListStudentGroups200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableListStudentGroups(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableListStudentGroups']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} assistantId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async timetableListTeacherAvailability(assistantId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<TimetableListTeacherAvailability200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableListTeacherAvailability(assistantId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableListTeacherAvailability']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -796,6 +1502,18 @@ export const TimetableApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.timetableListVersions(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableListVersions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} entryId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async timetableLockEntry(entryId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableLockEntry(entryId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableLockEntry']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -821,6 +1539,18 @@ export const TimetableApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.timetableMyTimetable(studyProgramId, semester, academicYear, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableMyTimetable']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {string} academicYear 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async timetableMyTimetableForYear(academicYear: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<TimetableMyTimetable200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableMyTimetableForYear(academicYear, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableMyTimetableForYear']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -863,6 +1593,18 @@ export const TimetableApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} entryId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async timetableUnlockEntry(entryId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableUnlockEntry(entryId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableUnlockEntry']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} entryId 
          * @param {TimetableUpdateEntryRequest} timetableUpdateEntryRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -871,6 +1613,19 @@ export const TimetableApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.timetableUpdateEntry(entryId, timetableUpdateEntryRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableUpdateEntry']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} groupId 
+         * @param {TimetableUpdateStudentGroupRequest} timetableUpdateStudentGroupRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async timetableUpdateStudentGroup(groupId: number, timetableUpdateStudentGroupRequest: TimetableUpdateStudentGroupRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TimetableListStudentGroups200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.timetableUpdateStudentGroup(groupId, timetableUpdateStudentGroupRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TimetableApi.timetableUpdateStudentGroup']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -894,6 +1649,20 @@ export const TimetableApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
+         * @param {number} entryId 
+         * @param {number} dayOfWeek 
+         * @param {string} startTime 
+         * @param {string} endTime 
+         * @param {number} [roomId] 
+         * @param {string} [instructorIds] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableCheckEntryConflicts(entryId: number, dayOfWeek: number, startTime: string, endTime: string, roomId?: number, instructorIds?: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner>> {
+            return localVarFp.timetableCheckEntryConflicts(entryId, dayOfWeek, startTime, endTime, roomId, instructorIds, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} versionId 
          * @param {TimetableCreateEntryRequest} timetableCreateEntryRequest 
          * @param {*} [options] Override http request option.
@@ -904,12 +1673,68 @@ export const TimetableApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
+         * @param {TimetableCreateRoomAvailabilityRequest} timetableCreateRoomAvailabilityRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableCreateRoomAvailability(timetableCreateRoomAvailabilityRequest: TimetableCreateRoomAvailabilityRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableListRoomAvailability200ResponseInner> {
+            return localVarFp.timetableCreateRoomAvailability(timetableCreateRoomAvailabilityRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {TimetableCreateStudentGroupRequest} timetableCreateStudentGroupRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableCreateStudentGroup(timetableCreateStudentGroupRequest: TimetableCreateStudentGroupRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableListStudentGroups200ResponseInner> {
+            return localVarFp.timetableCreateStudentGroup(timetableCreateStudentGroupRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {TimetableCreateTeacherAvailabilityRequest} timetableCreateTeacherAvailabilityRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableCreateTeacherAvailability(timetableCreateTeacherAvailabilityRequest: TimetableCreateTeacherAvailabilityRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableListTeacherAvailability200ResponseInner> {
+            return localVarFp.timetableCreateTeacherAvailability(timetableCreateTeacherAvailabilityRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} entryId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         timetableDeleteEntry(entryId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
             return localVarFp.timetableDeleteEntry(entryId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} roomId 
+         * @param {number} availabilityId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableDeleteRoomAvailability(roomId: number, availabilityId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
+            return localVarFp.timetableDeleteRoomAvailability(roomId, availabilityId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} groupId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableDeleteStudentGroup(groupId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
+            return localVarFp.timetableDeleteStudentGroup(groupId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} assistantId 
+         * @param {number} availabilityId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableDeleteTeacherAvailability(assistantId: number, availabilityId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
+            return localVarFp.timetableDeleteTeacherAvailability(assistantId, availabilityId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -926,7 +1751,7 @@ export const TimetableApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        timetableGenerateVersion(timetableGenerateVersionRequest: TimetableGenerateVersionRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableListVersions200ResponseInner> {
+        timetableGenerateVersion(timetableGenerateVersionRequest: TimetableGenerateVersionRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableGenerateVersion200Response> {
             return localVarFp.timetableGenerateVersion(timetableGenerateVersionRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -966,11 +1791,46 @@ export const TimetableApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
+         * @param {number} roomId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableListRoomAvailability(roomId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<TimetableListRoomAvailability200ResponseInner>> {
+            return localVarFp.timetableListRoomAvailability(roomId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableListStudentGroups(options?: RawAxiosRequestConfig): AxiosPromise<Array<TimetableListStudentGroups200ResponseInner>> {
+            return localVarFp.timetableListStudentGroups(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} assistantId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableListTeacherAvailability(assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<TimetableListTeacherAvailability200ResponseInner>> {
+            return localVarFp.timetableListTeacherAvailability(assistantId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         timetableListVersions(options?: RawAxiosRequestConfig): AxiosPromise<Array<TimetableListVersions200ResponseInner>> {
             return localVarFp.timetableListVersions(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} entryId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableLockEntry(entryId: number, options?: RawAxiosRequestConfig): AxiosPromise<TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner> {
+            return localVarFp.timetableLockEntry(entryId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -990,6 +1850,15 @@ export const TimetableApiFactory = function (configuration?: Configuration, base
          */
         timetableMyTimetable(studyProgramId: number, semester: number, academicYear: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<TimetableMyTimetable200ResponseInner>> {
             return localVarFp.timetableMyTimetable(studyProgramId, semester, academicYear, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} academicYear 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableMyTimetableForYear(academicYear: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<TimetableMyTimetable200ResponseInner>> {
+            return localVarFp.timetableMyTimetableForYear(academicYear, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1022,12 +1891,31 @@ export const TimetableApiFactory = function (configuration?: Configuration, base
         /**
          * 
          * @param {number} entryId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableUnlockEntry(entryId: number, options?: RawAxiosRequestConfig): AxiosPromise<TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner> {
+            return localVarFp.timetableUnlockEntry(entryId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} entryId 
          * @param {TimetableUpdateEntryRequest} timetableUpdateEntryRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         timetableUpdateEntry(entryId: number, timetableUpdateEntryRequest: TimetableUpdateEntryRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner> {
             return localVarFp.timetableUpdateEntry(entryId, timetableUpdateEntryRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} groupId 
+         * @param {TimetableUpdateStudentGroupRequest} timetableUpdateStudentGroupRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        timetableUpdateStudentGroup(groupId: number, timetableUpdateStudentGroupRequest: TimetableUpdateStudentGroupRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableListStudentGroups200ResponseInner> {
+            return localVarFp.timetableUpdateStudentGroup(groupId, timetableUpdateStudentGroupRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -1047,6 +1935,19 @@ export interface TimetableApiInterface {
 
     /**
      * 
+     * @param {number} entryId 
+     * @param {number} dayOfWeek 
+     * @param {string} startTime 
+     * @param {string} endTime 
+     * @param {number} [roomId] 
+     * @param {string} [instructorIds] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableCheckEntryConflicts(entryId: number, dayOfWeek: number, startTime: string, endTime: string, roomId?: number, instructorIds?: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner>>;
+
+    /**
+     * 
      * @param {number} versionId 
      * @param {TimetableCreateEntryRequest} timetableCreateEntryRequest 
      * @param {*} [options] Override http request option.
@@ -1056,11 +1957,61 @@ export interface TimetableApiInterface {
 
     /**
      * 
+     * @param {TimetableCreateRoomAvailabilityRequest} timetableCreateRoomAvailabilityRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableCreateRoomAvailability(timetableCreateRoomAvailabilityRequest: TimetableCreateRoomAvailabilityRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableListRoomAvailability200ResponseInner>;
+
+    /**
+     * 
+     * @param {TimetableCreateStudentGroupRequest} timetableCreateStudentGroupRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableCreateStudentGroup(timetableCreateStudentGroupRequest: TimetableCreateStudentGroupRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableListStudentGroups200ResponseInner>;
+
+    /**
+     * 
+     * @param {TimetableCreateTeacherAvailabilityRequest} timetableCreateTeacherAvailabilityRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableCreateTeacherAvailability(timetableCreateTeacherAvailabilityRequest: TimetableCreateTeacherAvailabilityRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableListTeacherAvailability200ResponseInner>;
+
+    /**
+     * 
      * @param {number} entryId 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     timetableDeleteEntry(entryId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
+
+    /**
+     * 
+     * @param {number} roomId 
+     * @param {number} availabilityId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableDeleteRoomAvailability(roomId: number, availabilityId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
+
+    /**
+     * 
+     * @param {number} groupId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableDeleteStudentGroup(groupId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
+
+    /**
+     * 
+     * @param {number} assistantId 
+     * @param {number} availabilityId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableDeleteTeacherAvailability(assistantId: number, availabilityId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
 
     /**
      * 
@@ -1076,7 +2027,7 @@ export interface TimetableApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    timetableGenerateVersion(timetableGenerateVersionRequest: TimetableGenerateVersionRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableListVersions200ResponseInner>;
+    timetableGenerateVersion(timetableGenerateVersionRequest: TimetableGenerateVersionRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableGenerateVersion200Response>;
 
     /**
      * 
@@ -1111,10 +2062,41 @@ export interface TimetableApiInterface {
 
     /**
      * 
+     * @param {number} roomId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableListRoomAvailability(roomId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<TimetableListRoomAvailability200ResponseInner>>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableListStudentGroups(options?: RawAxiosRequestConfig): AxiosPromise<Array<TimetableListStudentGroups200ResponseInner>>;
+
+    /**
+     * 
+     * @param {number} assistantId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableListTeacherAvailability(assistantId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<TimetableListTeacherAvailability200ResponseInner>>;
+
+    /**
+     * 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     timetableListVersions(options?: RawAxiosRequestConfig): AxiosPromise<Array<TimetableListVersions200ResponseInner>>;
+
+    /**
+     * 
+     * @param {number} entryId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableLockEntry(entryId: number, options?: RawAxiosRequestConfig): AxiosPromise<TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner>;
 
     /**
      * 
@@ -1132,6 +2114,14 @@ export interface TimetableApiInterface {
      * @throws {RequiredError}
      */
     timetableMyTimetable(studyProgramId: number, semester: number, academicYear: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<TimetableMyTimetable200ResponseInner>>;
+
+    /**
+     * 
+     * @param {string} academicYear 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableMyTimetableForYear(academicYear: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<TimetableMyTimetable200ResponseInner>>;
 
     /**
      * 
@@ -1161,11 +2151,28 @@ export interface TimetableApiInterface {
     /**
      * 
      * @param {number} entryId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableUnlockEntry(entryId: number, options?: RawAxiosRequestConfig): AxiosPromise<TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner>;
+
+    /**
+     * 
+     * @param {number} entryId 
      * @param {TimetableUpdateEntryRequest} timetableUpdateEntryRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     timetableUpdateEntry(entryId: number, timetableUpdateEntryRequest: TimetableUpdateEntryRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner>;
+
+    /**
+     * 
+     * @param {number} groupId 
+     * @param {TimetableUpdateStudentGroupRequest} timetableUpdateStudentGroupRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    timetableUpdateStudentGroup(groupId: number, timetableUpdateStudentGroupRequest: TimetableUpdateStudentGroupRequest, options?: RawAxiosRequestConfig): AxiosPromise<TimetableListStudentGroups200ResponseInner>;
 
 }
 
@@ -1186,6 +2193,21 @@ export class TimetableApi extends BaseAPI implements TimetableApiInterface {
 
     /**
      * 
+     * @param {number} entryId 
+     * @param {number} dayOfWeek 
+     * @param {string} startTime 
+     * @param {string} endTime 
+     * @param {number} [roomId] 
+     * @param {string} [instructorIds] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableCheckEntryConflicts(entryId: number, dayOfWeek: number, startTime: string, endTime: string, roomId?: number, instructorIds?: string, options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableCheckEntryConflicts(entryId, dayOfWeek, startTime, endTime, roomId, instructorIds, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {number} versionId 
      * @param {TimetableCreateEntryRequest} timetableCreateEntryRequest 
      * @param {*} [options] Override http request option.
@@ -1197,12 +2219,74 @@ export class TimetableApi extends BaseAPI implements TimetableApiInterface {
 
     /**
      * 
+     * @param {TimetableCreateRoomAvailabilityRequest} timetableCreateRoomAvailabilityRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableCreateRoomAvailability(timetableCreateRoomAvailabilityRequest: TimetableCreateRoomAvailabilityRequest, options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableCreateRoomAvailability(timetableCreateRoomAvailabilityRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {TimetableCreateStudentGroupRequest} timetableCreateStudentGroupRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableCreateStudentGroup(timetableCreateStudentGroupRequest: TimetableCreateStudentGroupRequest, options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableCreateStudentGroup(timetableCreateStudentGroupRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {TimetableCreateTeacherAvailabilityRequest} timetableCreateTeacherAvailabilityRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableCreateTeacherAvailability(timetableCreateTeacherAvailabilityRequest: TimetableCreateTeacherAvailabilityRequest, options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableCreateTeacherAvailability(timetableCreateTeacherAvailabilityRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {number} entryId 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public timetableDeleteEntry(entryId: number, options?: RawAxiosRequestConfig) {
         return TimetableApiFp(this.configuration).timetableDeleteEntry(entryId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} roomId 
+     * @param {number} availabilityId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableDeleteRoomAvailability(roomId: number, availabilityId: number, options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableDeleteRoomAvailability(roomId, availabilityId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} groupId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableDeleteStudentGroup(groupId: number, options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableDeleteStudentGroup(groupId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} assistantId 
+     * @param {number} availabilityId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableDeleteTeacherAvailability(assistantId: number, availabilityId: number, options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableDeleteTeacherAvailability(assistantId, availabilityId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1266,11 +2350,50 @@ export class TimetableApi extends BaseAPI implements TimetableApiInterface {
 
     /**
      * 
+     * @param {number} roomId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableListRoomAvailability(roomId: number, options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableListRoomAvailability(roomId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableListStudentGroups(options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableListStudentGroups(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} assistantId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableListTeacherAvailability(assistantId: number, options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableListTeacherAvailability(assistantId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public timetableListVersions(options?: RawAxiosRequestConfig) {
         return TimetableApiFp(this.configuration).timetableListVersions(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} entryId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableLockEntry(entryId: number, options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableLockEntry(entryId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1292,6 +2415,16 @@ export class TimetableApi extends BaseAPI implements TimetableApiInterface {
      */
     public timetableMyTimetable(studyProgramId: number, semester: number, academicYear: string, options?: RawAxiosRequestConfig) {
         return TimetableApiFp(this.configuration).timetableMyTimetable(studyProgramId, semester, academicYear, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} academicYear 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableMyTimetableForYear(academicYear: string, options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableMyTimetableForYear(academicYear, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1328,12 +2461,33 @@ export class TimetableApi extends BaseAPI implements TimetableApiInterface {
     /**
      * 
      * @param {number} entryId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableUnlockEntry(entryId: number, options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableUnlockEntry(entryId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} entryId 
      * @param {TimetableUpdateEntryRequest} timetableUpdateEntryRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public timetableUpdateEntry(entryId: number, timetableUpdateEntryRequest: TimetableUpdateEntryRequest, options?: RawAxiosRequestConfig) {
         return TimetableApiFp(this.configuration).timetableUpdateEntry(entryId, timetableUpdateEntryRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} groupId 
+     * @param {TimetableUpdateStudentGroupRequest} timetableUpdateStudentGroupRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public timetableUpdateStudentGroup(groupId: number, timetableUpdateStudentGroupRequest: TimetableUpdateStudentGroupRequest, options?: RawAxiosRequestConfig) {
+        return TimetableApiFp(this.configuration).timetableUpdateStudentGroup(groupId, timetableUpdateStudentGroupRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

@@ -3,7 +3,8 @@
     "title": "Órarend",
     "subtitle": "Heti órarend kezelése szakonként",
     "info": "Hozzon létre egy órarend verziót, szerkessze az órákat, majd tegye közzé az oktatóknak.",
-    "tabEntries": "Órák"
+    "tabEntries": "Órák",
+    "selectVersionFirst": "Válasszon ki egy órarend verziót fent az órák megtekintéséhez vagy szerkesztéséhez."
   },
   "form": {
     "cancel": "Mégse",
@@ -25,7 +26,10 @@
     "actions": "Műveletek",
     "edit": "Szerkesztés",
     "delete": "Törlés",
-    "empty": "Nincs óra ebben az órarend verzióban."
+    "empty": "Nincs óra ebben az órarend verzióban.",
+    "locked": "Zárolva",
+    "lock": "Zárolás",
+    "unlock": "Zárolás feloldása"
   },
   "status": {
     "draft": "Piszkozat",
@@ -81,17 +85,29 @@
     "studyProgramRequired": "A szak megadása kötelező",
     "semesterLabel": "Félév",
     "academicYearLabel": "Tanév",
+    "academicYearHint": "Formátum: ÉÉÉÉ/ÉÉ (pl. 2026/27)",
     "academicYearRequired": "A tanév megadása kötelező",
     "labelLabel": "Verzió neve",
     "labelPlaceholder": "pl. 2026/27 téli félév - v1",
-    "requirementsLabel": "Tantárgyak és csoportok",
+    "workloadsLabel": "Tantárgyak (heti óraszám)",
+    "addWorkload": "Tantárgy hozzáadása",
+    "workloadsAutoHint": "Ennek a szaknak a tantárgyai automatikusan hozzáadásra kerültek — szükség esetén manuálisan távolítson el vagy adjon hozzá tantárgyat.",
+    "studentCountLabel": "Hallgatók száma",
+    "noWeeklyHours": "Ehhez a tantárgyhoz nincs beállítva heti óraszám — állítsa be a tantárgynál, vagy használja a lenti manuális bevitelt.",
+    "showManual": "Tantárgy hozzáadása manuálisan",
+    "hideManual": "Manuális bevitel elrejtése",
+    "requirementsLabel": "Tantárgyak és csoportok (manuális)",
     "requirementsRequired": "Adjon hozzá legalább egy tantárgyat",
     "addRequirement": "Tantárgy hozzáadása",
     "groupCountLabel": "Csoportok száma",
     "generate": "Generálás",
     "generating": "Generálás...",
     "success": "Órarend javaslat elkészült",
-    "error": "Hiba az órarend generálásakor"
+    "error": "Hiba az órarend generálásakor",
+    "infeasibleTitle": "Az órarendet nem sikerült legenerálni",
+    "infeasibleSubtitle": "A következő ütközések akadályozták meg egy érvényes órarend létrehozását:",
+    "suggestionsLabel": "Javaslatok",
+    "backToForm": "Vissza az űrlaphoz"
   },
   "entryForm": {
     "createTitle": "Új óra",
@@ -136,6 +152,8 @@
     "info": "Ez a személyes heti órarendje, elkülönítve a konkrét óráktól/jelenléttől.",
     "empty": "Nincs órája a jelenleg közzétett órarendben a kiválasztott szakon/félévben.",
     "selectFilters": "Válasszon szakot, félévet és tanévet az órarend megtekintéséhez.",
+    "showFilters": "Órarend megtekintése másik félévre/tanévre",
+    "hideFilters": "Szűrők elrejtése",
     "requestChange": "Kifogás küldése",
     "noEntriesForExport": "Nincs exportálható óra"
   },
@@ -149,5 +167,39 @@
     "sending": "Küldés...",
     "sent": "Módosítási kérelem elküldve",
     "error": "Hiba a kérelem küldésekor"
+  },
+  "groups": {
+    "tabLabel": "Hallgatói csoportok",
+    "name": "Csoport neve",
+    "parent": "Szülő csoport",
+    "noParent": "Nincs szülő csoport",
+    "studentCount": "Hallgatók száma",
+    "create": "Új csoport",
+    "createTitle": "Új hallgatói csoport",
+    "editTitle": "Hallgatói csoport szerkesztése",
+    "nameRequired": "A csoport neve kötelező",
+    "empty": "Még nincs létrehozott hallgatói csoport.",
+    "saveError": "Hiba a csoport mentésekor",
+    "deleteTitle": "Törli a csoportot?",
+    "deleteDescription": "Törli a(z) \"{{name}}\" hallgatói csoportot? Az erre hivatkozó órák megtartják szöveges címkéjüket.",
+    "deleteError": "Hiba a csoport törlésekor"
+  },
+  "availability": {
+    "tabLabel": "Elérhetőség",
+    "teacherMode": "Oktatók",
+    "roomMode": "Termek",
+    "selectTeacher": "Oktató",
+    "selectTeacherPlaceholder": "Válasszon oktatót",
+    "teacherRequired": "Először válasszon oktatót",
+    "selectRoom": "Terem",
+    "selectRoomPlaceholder": "Válasszon termet",
+    "roomRequired": "Először válasszon termet",
+    "kind": "Típus",
+    "kindUnavailable": "Nem elérhető",
+    "kindPreferred": "Preferált",
+    "kindAvoid": "Kerülendő",
+    "addWindow": "Időszak hozzáadása",
+    "empty": "Nincs beállított elérhetőségi időszak.",
+    "saveError": "Hiba az elérhetőségi időszak mentésekor"
   }
 }

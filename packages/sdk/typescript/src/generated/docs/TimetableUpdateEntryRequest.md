@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **parityWeek** | **string** |  | [optional] [default to undefined]
 **note** | **string** |  | [optional] [default to undefined]
 **instructorIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
+**studentGroupId** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -32,6 +33,7 @@ const instance: TimetableUpdateEntryRequest = {
     parityWeek,
     note,
     instructorIds,
+    studentGroupId,
 };
 ```
 

@@ -14,6 +14,7 @@
 | **note** | **kotlin.String** |  |  |
 | **instructorIds** | **kotlin.collections.List&lt;kotlin.Int&gt;** |  |  |
 | **roomId** | **kotlin.Int** |  |  [optional] |
+| **studentGroupId** | **kotlin.Int** |  |  [optional] |
 
 
 <a id="SessionType"></a>

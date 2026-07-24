@@ -1,7 +1,8 @@
 import {
-  pgTable, serial, integer, varchar, text, time, timestamp, jsonb,
+  pgTable, serial, integer, varchar, text, time, timestamp, jsonb, boolean,
   index, uniqueIndex,
 } from "drizzle-orm/pg-core";
+import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import { faculties, studyPrograms } from "./institution.schema";
 import { assistants } from "./auth.schema";
 import { subjects } from "./subject.schema";
@@ -55,12 +56,22 @@ export const timetableEntries = pgTable("timetable_entries", {
   // (dayOfWeek, room/instructor, time) slot with opposite odd/even parity are NOT a collision.
   parityWeek:   varchar("parity_week", { length: 10 }).notNull().default("all"),
   note:         text("note").notNull().default(""),
+  // MILP locking: a locked entry's candidate is fixed during regeneration — the solver never
+  // moves it. `lockedByUserId`/`lockedAt` are audit metadata, not enforced by the DB.
+  isLocked:       boolean("is_locked").notNull().default(false),
+  lockedByUserId: integer("locked_by_user_id"),
+  lockedAt:       timestamp("locked_at", { withTimezone: true }),
+  // Nullable — coexists with the free-text `groupLabel` above as a fallback for entries not yet
+  // migrated to a structured `studentGroups` row.
+  studentGroupId: integer("student_group_id").references((): AnyPgColumn => studentGroups.id, { onDelete: "set null" }),
   createdAt:    timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt:    timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
   index("idx_timetable_entries_version_day").on(t.versionId, t.dayOfWeek),
   index("idx_timetable_entries_room_day").on(t.roomId, t.dayOfWeek),
   index("idx_timetable_entries_version_subject").on(t.versionId, t.subjectId),
+  index("idx_timetable_entries_student_group").on(t.studentGroupId),
+  index("idx_timetable_entries_locked").on(t.versionId, t.isLocked),
 ]);
 
 /** Join table: an entry can have 2+ instructors (per the source PDF's multi-instructor rows). */
@@ -115,8 +126,56 @@ export const timetableVersionHistory = pgTable("timetable_version_history", {
   index("idx_timetable_version_history_version").on(t.versionId, t.createdAt),
 ]);
 
+/**
+ * Structured student-group hierarchy for MILP scheduling. A session assigned to a parent group
+ * blocks all descendant groups at that slot (and vice versa) — enforced in the solver's
+ * candidate/constraint generation, not a DB constraint (mirrors how "one published version" is
+ * enforced at the service level, not here).
+ */
+export const studentGroups = pgTable("student_groups", {
+  id:             serial("id").primaryKey(),
+  facultyId:      integer("faculty_id").notNull().references(() => faculties.id, { onDelete: "cascade" }),
+  studyProgramId: integer("study_program_id").notNull().references(() => studyPrograms.id, { onDelete: "cascade" }),
+  name:           varchar("name", { length: 100 }).notNull(),
+  parentGroupId:  integer("parent_group_id").references((): AnyPgColumn => studentGroups.id, { onDelete: "set null" }),
+  studentCount:   integer("student_count"),
+  createdAt:      timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_student_groups_faculty_program").on(t.facultyId, t.studyProgramId),
+  index("idx_student_groups_parent").on(t.parentGroupId),
+]);
+
+/** Per-teacher weekly availability window the solver prunes candidates against pre-solve. */
+export const teacherAvailability = pgTable("teacher_availability", {
+  id:           serial("id").primaryKey(),
+  assistantId:  integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
+  dayOfWeek:    integer("day_of_week").notNull(), // 1 (Monday) - 7 (Sunday)
+  startTime:    time("start_time").notNull(),
+  endTime:      time("end_time").notNull(),
+  // unavailable | preferred | avoid
+  kind:         varchar("kind", { length: 20 }).notNull().default("unavailable"),
+  createdAt:    timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_teacher_availability_assistant_day").on(t.assistantId, t.dayOfWeek),
+]);
+
+/** Per-room weekly unavailability window (rooms have no "preferred" concept, unlike teachers). */
+export const roomAvailability = pgTable("room_availability", {
+  id:         serial("id").primaryKey(),
+  roomId:     integer("room_id").notNull().references(() => rooms.id, { onDelete: "cascade" }),
+  dayOfWeek:  integer("day_of_week").notNull(), // 1 (Monday) - 7 (Sunday)
+  startTime:  time("start_time").notNull(),
+  endTime:    time("end_time").notNull(),
+  createdAt:  timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_room_availability_room_day").on(t.roomId, t.dayOfWeek),
+]);
+
 export type TimetableVersionRow          = typeof timetableVersions.$inferSelect;
 export type TimetableEntryRow            = typeof timetableEntries.$inferSelect;
 export type TimetableEntryInstructorRow  = typeof timetableEntryInstructors.$inferSelect;
 export type TimetableChangeRequestRow    = typeof timetableChangeRequests.$inferSelect;
 export type TimetableVersionHistoryRow   = typeof timetableVersionHistory.$inferSelect;
+export type StudentGroupRow              = typeof studentGroups.$inferSelect;
+export type TeacherAvailabilityRow       = typeof teacherAvailability.$inferSelect;
+export type RoomAvailabilityRow          = typeof roomAvailability.$inferSelect;

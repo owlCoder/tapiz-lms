@@ -5,10 +5,12 @@ import { Button, ConfirmDialog, InfoBanner, Plus, SegmentedTabs } from "@tapizla
 import * as Icon from "@tapizlabs/ui";
 import { useToast } from "../../shared/hooks/useToast";
 import {
+  AvailabilityPanel,
   ChangeRequestApprovalsPanel,
   DeleteTimetableEntryDialog,
   DeleteTimetableVersionDialog,
   GenerateVersionForm,
+  StudentGroupsPanel,
   TimetableEntriesTable,
   TimetableEntryForm,
   TimetableVersionsList,
@@ -21,7 +23,7 @@ import {
 import { timetableService } from "@tapizlabs/sdk/timetable";
 import type { TimetableEntryDto, TimetableVersionDto } from "@tapizlabs/sdk/timetable";
 
-type Tab = "entries" | "approvals";
+type Tab = "entries" | "approvals" | "groups" | "availability";
 
 export default function FMTimetablePage() {
   const { t } = useTranslation("timetable");
@@ -104,18 +106,22 @@ export default function FMTimetablePage() {
         onExportPdf={handleExportPdf}
       />
 
-      {selectedVersionId != null && (
-        <div className="space-y-5">
-          <SegmentedTabs
-            items={[
-              { id: "entries", label: t("page.tabEntries"), icon: <Icon.Table size={14} /> },
-              { id: "approvals", label: t("approval.title"), icon: <Icon.ClipboardCheck size={14} /> },
-            ]}
-            activeId={tab}
-            onChange={(id) => setTab(id as Tab)}
-          />
+      <div className="space-y-5">
+        <SegmentedTabs
+          items={[
+            { id: "entries", label: t("page.tabEntries"), icon: <Icon.Table size={14} /> },
+            { id: "approvals", label: t("approval.title"), icon: <Icon.ClipboardCheck size={14} /> },
+            { id: "groups", label: t("groups.tabLabel"), icon: <Icon.Users size={14} /> },
+            { id: "availability", label: t("availability.tabLabel"), icon: <Icon.Clock size={14} /> },
+          ]}
+          activeId={tab}
+          onChange={(id) => setTab(id as Tab)}
+        />
 
-          {tab === "entries" && (
+        {tab === "entries" && (
+          selectedVersionId == null ? (
+            <InfoBanner text={t("page.selectVersionFirst")} />
+          ) : (
             <div className="space-y-5">
               <div className="flex justify-end">
                 <Button variant="secondary" size="sm" icon={<Plus size={13} />} onClick={() => setShowCreateEntry(true)}>
@@ -129,24 +135,30 @@ export default function FMTimetablePage() {
                 onDelete={setDeleteEntryTarget}
               />
             </div>
-          )}
+          )
+        )}
 
-          {tab === "approvals" && <ChangeRequestApprovalsPanel />}
+        {tab === "approvals" && <ChangeRequestApprovalsPanel />}
+        {tab === "groups" && <StudentGroupsPanel />}
+        {tab === "availability" && <AvailabilityPanel />}
 
-          <TimetableEntryForm
-            versionId={selectedVersionId}
-            entry={null}
-            isOpen={showCreateEntry}
-            onDone={(ok) => { setShowCreateEntry(false); if (ok) showToast(t("form.save"), true); }}
-          />
-          <TimetableEntryForm
-            versionId={selectedVersionId}
-            entry={editEntryTarget}
-            isOpen={editEntryTarget != null}
-            onDone={(ok) => { setEditEntryTarget(null); if (ok) showToast(t("form.save"), true); }}
-          />
-        </div>
-      )}
+        {selectedVersionId != null && (
+          <>
+            <TimetableEntryForm
+              versionId={selectedVersionId}
+              entry={null}
+              isOpen={showCreateEntry}
+              onDone={(ok) => { setShowCreateEntry(false); if (ok) showToast(t("form.save"), true); }}
+            />
+            <TimetableEntryForm
+              versionId={selectedVersionId}
+              entry={editEntryTarget}
+              isOpen={editEntryTarget != null}
+              onDone={(ok) => { setEditEntryTarget(null); if (ok) showToast(t("form.save"), true); }}
+            />
+          </>
+        )}
+      </div>
 
       <GenerateVersionForm
         isOpen={showGenerate}

@@ -3,7 +3,8 @@
     "title": "Timetable",
     "subtitle": "Manage the weekly class schedule per study program",
     "info": "Create a schedule version, edit entries, and publish it to assistants.",
-    "tabEntries": "Entries"
+    "tabEntries": "Entries",
+    "selectVersionFirst": "Select a schedule version above to view or edit its entries."
   },
   "form": {
     "cancel": "Cancel",
@@ -25,7 +26,10 @@
     "actions": "Actions",
     "edit": "Edit",
     "delete": "Delete",
-    "empty": "No entries in this timetable version."
+    "empty": "No entries in this timetable version.",
+    "locked": "Locked",
+    "lock": "Lock",
+    "unlock": "Unlock"
   },
   "status": {
     "draft": "Draft",
@@ -81,17 +85,29 @@
     "studyProgramRequired": "Study program is required",
     "semesterLabel": "Semester",
     "academicYearLabel": "Academic year",
+    "academicYearHint": "Format: YYYY/YY (e.g. 2026/27)",
     "academicYearRequired": "Academic year is required",
     "labelLabel": "Version label",
     "labelPlaceholder": "e.g. Winter semester 2026/27 - v1",
-    "requirementsLabel": "Subjects and groups",
+    "workloadsLabel": "Subjects (weekly teaching load)",
+    "addWorkload": "Add subject",
+    "workloadsAutoHint": "Subjects for this study program were added automatically — remove or add a subject manually if needed.",
+    "studentCountLabel": "Number of students",
+    "noWeeklyHours": "This subject has no weekly teaching load set — set it on the subject first, or use manual entry below.",
+    "showManual": "Add a subject manually instead",
+    "hideManual": "Hide manual entry",
+    "requirementsLabel": "Subjects and groups (manual)",
     "requirementsRequired": "Add at least one subject",
     "addRequirement": "Add subject",
     "groupCountLabel": "Group count",
     "generate": "Generate",
     "generating": "Generating...",
     "success": "Schedule proposal generated",
-    "error": "Error generating schedule"
+    "error": "Error generating schedule",
+    "infeasibleTitle": "Schedule could not be generated",
+    "infeasibleSubtitle": "The following conflicts prevented a valid schedule from being created:",
+    "suggestionsLabel": "Suggestions",
+    "backToForm": "Back to form"
   },
   "entryForm": {
     "createTitle": "New entry",
@@ -136,6 +152,8 @@
     "info": "This is your personal weekly timetable, separate from specific sessions/attendance.",
     "empty": "You have no entries in the currently published timetable for the selected program/semester.",
     "selectFilters": "Select a study program, semester and academic year to view the timetable.",
+    "showFilters": "View timetable for a different semester/year",
+    "hideFilters": "Hide filters",
     "requestChange": "Send change request",
     "noEntriesForExport": "No entries to export"
   },
@@ -149,5 +167,39 @@
     "sending": "Sending...",
     "sent": "Change request sent",
     "error": "Error sending request"
+  },
+  "groups": {
+    "tabLabel": "Student groups",
+    "name": "Group name",
+    "parent": "Parent group",
+    "noParent": "No parent group",
+    "studentCount": "Student count",
+    "create": "New group",
+    "createTitle": "New student group",
+    "editTitle": "Edit student group",
+    "nameRequired": "Group name is required",
+    "empty": "No student groups created yet.",
+    "saveError": "Error saving student group",
+    "deleteTitle": "Delete group?",
+    "deleteDescription": "Delete the student group \"{{name}}\"? Entries referencing it keep their free-text label.",
+    "deleteError": "Error deleting student group"
+  },
+  "availability": {
+    "tabLabel": "Availability",
+    "teacherMode": "Instructors",
+    "roomMode": "Rooms",
+    "selectTeacher": "Instructor",
+    "selectTeacherPlaceholder": "Select an instructor",
+    "teacherRequired": "Select an instructor first",
+    "selectRoom": "Room",
+    "selectRoomPlaceholder": "Select a room",
+    "roomRequired": "Select a room first",
+    "kind": "Type",
+    "kindUnavailable": "Unavailable",
+    "kindPreferred": "Preferred",
+    "kindAvoid": "Avoid",
+    "addWindow": "Add window",
+    "empty": "No availability windows set.",
+    "saveError": "Error saving availability window"
   }
 }

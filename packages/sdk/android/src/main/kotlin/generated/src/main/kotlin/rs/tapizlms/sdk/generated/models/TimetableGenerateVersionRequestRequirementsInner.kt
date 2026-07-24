@@ -35,7 +35,9 @@ import kotlinx.serialization.Contextual
  * @param sessionType 
  * @param groupCount 
  * @param instructorIds 
+ * @param schoolHours 
  * @param expectedStudents 
+ * @param studentGroupId 
  */
 @Serializable
 
@@ -53,8 +55,14 @@ data class TimetableGenerateVersionRequestRequirementsInner (
     @SerialName(value = "instructorIds")
     val instructorIds: kotlin.collections.List<kotlin.Int> = arrayListOf(),
 
+    @SerialName(value = "schoolHours")
+    val schoolHours: kotlin.Int? = null,
+
     @SerialName(value = "expectedStudents")
-    val expectedStudents: kotlin.Int? = null
+    val expectedStudents: kotlin.Int? = null,
+
+    @SerialName(value = "studentGroupId")
+    val studentGroupId: kotlin.Int? = null
 
 ) {
 

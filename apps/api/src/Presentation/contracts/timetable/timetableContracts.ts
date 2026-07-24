@@ -1,18 +1,37 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { errorEnvelopeSchema } from "../envelopes";
 import {
+  assistantIdParamSchema,
   changeRequestIdParamSchema,
+  conflictCheckQuerySchema,
   createEntryBodySchema,
+  createRoomAvailabilityBodySchema,
+  createStudentGroupBodySchema,
+  createTeacherAvailabilityBodySchema,
   decideChangeRequestBodySchema,
   entryIdParamSchema,
   generateVersionBodySchema,
+  groupIdParamSchema,
+  myTimetableForYearQuerySchema,
   myTimetableQuerySchema,
+  roomAvailabilityIdParamSchema,
+  roomIdParamSchema,
   submitChangeRequestBodySchema,
+  teacherAvailabilityIdParamSchema,
   updateEntryBodySchema,
+  updateStudentGroupBodySchema,
   versionIdParamSchema,
 } from "../../schemas/timetableSchemas";
 import {
+  conflictCheckResultSchema,
+  generateVersionResultSchema,
   messageResultSchema,
+  roomAvailabilityListSchema,
+  roomAvailabilitySchema,
+  studentGroupListSchema,
+  studentGroupSchema,
+  teacherAvailabilityListSchema,
+  teacherAvailabilitySchema,
   timetableChangeRequestListSchema,
   timetableChangeRequestSchema,
   timetableEntryListSchema,
@@ -59,7 +78,9 @@ export const generateVersionContract = defineContract({
   clientTargets: ["typescript", "android"],
   request: { body: generateVersionBodySchema, contentType: "application/json" },
   responses: {
-    201: { json: timetableVersionSchema },
+    // 200 (not 201) even on the "generated" branch — the union covers both outcomes and neither
+    // is a sub-resource creation failure; "infeasible" is a normal, successful response shape.
+    200: { json: generateVersionResultSchema },
     400: { json: errorEnvelopeSchema },
     401: { json: errorEnvelopeSchema },
     403: { json: errorEnvelopeSchema },
@@ -223,6 +244,246 @@ export const deleteEntryContract = defineContract({
   },
 });
 
+export const lockEntryContract = defineContract({
+  operationId: "timetableLockEntry",
+  tags: ["timetable"],
+  method: "post",
+  path: "/entries/:entryId/lock",
+  security: manageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { params: entryIdParamSchema },
+  responses: {
+    200: { json: timetableEntrySchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const unlockEntryContract = defineContract({
+  operationId: "timetableUnlockEntry",
+  tags: ["timetable"],
+  method: "delete",
+  path: "/entries/:entryId/lock",
+  security: manageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { params: entryIdParamSchema },
+  responses: {
+    200: { json: timetableEntrySchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/** Pre-save conflict check for the manual-edit UI — same rule as updateEntry's collision check, exposed read-only. */
+export const checkEntryConflictsContract = defineContract({
+  operationId: "timetableCheckEntryConflicts",
+  tags: ["timetable"],
+  method: "get",
+  path: "/entries/:entryId/conflicts",
+  security: manageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { params: entryIdParamSchema, query: conflictCheckQuerySchema },
+  responses: {
+    200: { json: conflictCheckResultSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+// ── Student groups (hierarchy for MILP group-conflict constraints) ─────────
+
+export const listStudentGroupsContract = defineContract({
+  operationId: "timetableListStudentGroups",
+  tags: ["timetable"],
+  method: "get",
+  path: "/student-groups",
+  security: manageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: {},
+  responses: {
+    200: { json: studentGroupListSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const createStudentGroupContract = defineContract({
+  operationId: "timetableCreateStudentGroup",
+  tags: ["timetable"],
+  method: "post",
+  path: "/student-groups",
+  security: manageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { body: createStudentGroupBodySchema, contentType: "application/json" },
+  responses: {
+    201: { json: studentGroupSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const updateStudentGroupContract = defineContract({
+  operationId: "timetableUpdateStudentGroup",
+  tags: ["timetable"],
+  method: "patch",
+  path: "/student-groups/:groupId",
+  security: manageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { body: updateStudentGroupBodySchema, contentType: "application/json", params: groupIdParamSchema },
+  responses: {
+    200: { json: studentGroupSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const deleteStudentGroupContract = defineContract({
+  operationId: "timetableDeleteStudentGroup",
+  tags: ["timetable"],
+  method: "delete",
+  path: "/student-groups/:groupId",
+  security: manageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { params: groupIdParamSchema },
+  responses: {
+    200: { json: messageResultSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+// ── Teacher availability (MILP candidate pruning) ───────────────────────────
+
+export const listTeacherAvailabilityContract = defineContract({
+  operationId: "timetableListTeacherAvailability",
+  tags: ["timetable"],
+  method: "get",
+  path: "/teacher-availability/:assistantId",
+  security: manageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { params: assistantIdParamSchema },
+  responses: {
+    200: { json: teacherAvailabilityListSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const createTeacherAvailabilityContract = defineContract({
+  operationId: "timetableCreateTeacherAvailability",
+  tags: ["timetable"],
+  method: "post",
+  path: "/teacher-availability",
+  security: manageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { body: createTeacherAvailabilityBodySchema, contentType: "application/json" },
+  responses: {
+    201: { json: teacherAvailabilitySchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const deleteTeacherAvailabilityContract = defineContract({
+  operationId: "timetableDeleteTeacherAvailability",
+  tags: ["timetable"],
+  method: "delete",
+  path: "/teacher-availability/:assistantId/:availabilityId",
+  security: manageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { params: teacherAvailabilityIdParamSchema.extend({ assistantId: assistantIdParamSchema.shape.assistantId }) },
+  responses: {
+    200: { json: messageResultSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+// ── Room availability (MILP candidate pruning) ──────────────────────────────
+
+export const listRoomAvailabilityContract = defineContract({
+  operationId: "timetableListRoomAvailability",
+  tags: ["timetable"],
+  method: "get",
+  path: "/room-availability/:roomId",
+  security: manageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { params: roomIdParamSchema },
+  responses: {
+    200: { json: roomAvailabilityListSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const createRoomAvailabilityContract = defineContract({
+  operationId: "timetableCreateRoomAvailability",
+  tags: ["timetable"],
+  method: "post",
+  path: "/room-availability",
+  security: manageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { body: createRoomAvailabilityBodySchema, contentType: "application/json" },
+  responses: {
+    201: { json: roomAvailabilitySchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const deleteRoomAvailabilityContract = defineContract({
+  operationId: "timetableDeleteRoomAvailability",
+  tags: ["timetable"],
+  method: "delete",
+  path: "/room-availability/:roomId/:availabilityId",
+  security: manageSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { params: roomAvailabilityIdParamSchema.extend({ roomId: roomIdParamSchema.shape.roomId }) },
+  responses: {
+    200: { json: messageResultSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 // ── Personal (assistant) view ───────────────────────────────────────────────
 
 export const myTimetableContract = defineContract({
@@ -236,10 +497,35 @@ export const myTimetableContract = defineContract({
   request: { query: myTimetableQuerySchema },
   responses: {
     200: { json: timetableEntryWithNamesListSchema },
+    /** Conditional GET: the caller's `If-None-Match` still matches, so the body is not re-sent. */
+    304: { empty: true },
     400: { json: errorEnvelopeSchema },
     401: { json: errorEnvelopeSchema },
     403: { json: errorEnvelopeSchema },
     404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/** Zero-click default for "My Timetable" — entries across every published version in the
+ *  faculty for one academic year, no program/semester picking needed. Never 404s on empty
+ *  results (unlike `myTimetableContract`'s single-tuple lookup). */
+export const myTimetableForYearContract = defineContract({
+  operationId: "timetableMyTimetableForYear",
+  tags: ["timetable"],
+  method: "get",
+  path: "/my-timetable/current",
+  security: assistantSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { query: myTimetableForYearQuerySchema },
+  responses: {
+    200: { json: timetableEntryWithNamesListSchema },
+    /** Conditional GET: the caller's `If-None-Match` still matches, so the body is not re-sent. */
+    304: { empty: true },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
     500: { json: errorEnvelopeSchema },
   },
 });
@@ -356,7 +642,21 @@ export const timetableContractManifest = defineContractRouter({
     createEntryContract,
     updateEntryContract,
     deleteEntryContract,
+    lockEntryContract,
+    unlockEntryContract,
+    checkEntryConflictsContract,
+    listStudentGroupsContract,
+    createStudentGroupContract,
+    updateStudentGroupContract,
+    deleteStudentGroupContract,
+    listTeacherAvailabilityContract,
+    createTeacherAvailabilityContract,
+    deleteTeacherAvailabilityContract,
+    listRoomAvailabilityContract,
+    createRoomAvailabilityContract,
+    deleteRoomAvailabilityContract,
     myTimetableContract,
+    myTimetableForYearContract,
     submitChangeRequestContract,
     myChangeRequestsContract,
     listPendingChangeRequestsContract,

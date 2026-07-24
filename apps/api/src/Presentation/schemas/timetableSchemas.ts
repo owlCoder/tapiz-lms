@@ -18,15 +18,55 @@ export const generateVersionBodySchema = z.object({
     subjectId: z.number().int().positive(),
     sessionType: sessionTypeSchema,
     groupCount: z.number().int().min(1).max(50),
+    // Block length in school hours (45min each, +15min break between them). Capped at 6 — the
+    // longest blocks in the official schedules are 4-5 hours (e.g. 15:15-19:00 master lectures).
+    schoolHours: z.number().int().min(1).max(6).optional(),
     instructorIds: z.array(z.number().int().positive()).max(20).optional().default([]),
     expectedStudents: z.number().int().min(1).max(2000).optional(),
-  })).min(1).max(200),
+    studentGroupId: z.number().int().positive().optional(),
+  })).max(200).optional().default([]),
+  // Fond-časova-driven subjects (e.g. 2+2+0) — expanded server-side into `requirements`-shaped
+  // occurrences using the subject's own weeklyHours, instead of the FM declaring each session type.
+  workloads: z.array(z.object({
+    subjectId: z.number().int().positive(),
+    studentCount: z.number().int().min(1).max(2000),
+    instructorIds: z.array(z.number().int().positive()).max(20).optional().default([]),
+    studentGroupId: z.number().int().positive().optional(),
+  })).max(100).optional().default([]),
+  solverTimeLimitMs: z.number().int().min(500).max(60000).optional(),
+  includeSaturday: z.boolean().optional().default(false),
 }).superRefine((d, ctx) => {
+  if (d.requirements.length === 0 && d.workloads.length === 0) {
+    ctx.addIssue({ code: "custom", message: "Dodajte bar jedan predmet (ručno ili preko fonda časova)", path: ["requirements"] });
+  }
+  // An empty instructorIds list silently generates unstaffed sessions (no diagnostic, no error) —
+  // require at least one instructor per row so a forgotten multi-select fails loudly instead.
+  d.requirements.forEach((r, i) => {
+    if (r.instructorIds.length === 0) {
+      ctx.addIssue({ code: "custom", message: "Potreban je bar jedan izvođač", path: ["requirements", i, "instructorIds"] });
+    }
+  });
+  d.workloads.forEach((w, i) => {
+    if (w.instructorIds.length === 0) {
+      ctx.addIssue({ code: "custom", message: "Potreban je bar jedan izvođač", path: ["workloads", i, "instructorIds"] });
+    }
+  });
   // Generation does one sequential DB round trip per placed requirement-group (not batched); the
-  // per-field bounds above (200 requirements x 50 groups) allow up to 10,000 groups, which risks
-  // running past Vercel's function time limit while holding the sole pooled DB connection open
-  // (see apps/api/CLAUDE.md's Vercel Serverless Constraints). Cap the total.
-  const totalGroups = d.requirements.reduce((sum, r) => sum + r.groupCount, 0);
+  // per-field bounds above allow far more groups than the solver can handle in one bounded pass,
+  // which risks running past Vercel's function time limit while holding the sole pooled DB
+  // connection open (see apps/api/CLAUDE.md's Vercel Serverless Constraints). Cap the total.
+  //
+  // A workload's exact group count needs the DB-read `weeklyHours`, which the request body can't
+  // see, so it's bounded per workload from `studentCount` — which the body DOES carry. Session
+  // types cap at 32 (auditorne) and 16 (računarske/laboratorijske) students, and lectures are never
+  // split (Član 4.9/4.10), so the most groups one subject can yield is
+  // 1 lecture + ceil(n/32) + ceil(n/16) (see workloadExpansion.ts's MAX_GROUP_SIZE — keep in sync).
+  // Charging every workload the studentCount=2000 worst case (125) instead rejected any request
+  // with 3+ workloads, including a 3-subject/30-student semester that really expands to ~12 groups.
+  const worstCaseGroupsFor = (studentCount: number): number =>
+    1 + Math.ceil(studentCount / 32) + Math.ceil(studentCount / 16);
+  const totalGroups = d.requirements.reduce((sum, r) => sum + r.groupCount, 0)
+    + d.workloads.reduce((sum, w) => sum + worstCaseGroupsFor(w.studentCount), 0);
   if (totalGroups > 300) {
     ctx.addIssue({ code: "custom", message: "Previše grupa za jedno generisanje (maksimum 300 ukupno)", path: ["requirements"] });
   }
@@ -53,6 +93,7 @@ export const createEntryBodySchema = z.object({
   parityWeek: parityWeekSchema.optional().default("all"),
   note: z.string().max(1000).optional().default(""),
   instructorIds: z.array(z.number().int().positive()).max(20).optional().default([]),
+  studentGroupId: z.number().int().positive().nullable().optional(),
 }).superRefine(entryTimeSuperRefine);
 
 export const updateEntryBodySchema = z.object({
@@ -66,17 +107,76 @@ export const updateEntryBodySchema = z.object({
   parityWeek: parityWeekSchema.optional(),
   note: z.string().max(1000).optional(),
   instructorIds: z.array(z.number().int().positive()).max(20).optional(),
+  studentGroupId: z.number().int().positive().nullable().optional(),
 }).superRefine((d, ctx) => {
   if (d.startTime && d.endTime) entryTimeSuperRefine({ startTime: d.startTime, endTime: d.endTime }, ctx);
 });
 
 export const entryIdParamSchema = z.object({ entryId: id });
 
+// ── Locking ──────────────────────────────────────────────────────────────
+
+/** `instructorIds` is a raw comma-separated string (e.g. "3,7,12") — split in the route handler, not here (schemas stay transform-free so `buildOpenApiDocument.ts`'s zod-to-JSON-Schema conversion doesn't choke on `.transform()`). */
+export const conflictCheckQuerySchema = z.object({
+  dayOfWeek: z.coerce.number().int().min(1).max(7),
+  startTime: timeString,
+  endTime: timeString,
+  roomId: z.coerce.number().int().positive().optional(),
+  instructorIds: z.string().optional(),
+}).superRefine(entryTimeSuperRefine);
+
+// ── Student groups ───────────────────────────────────────────────────────
+
+export const createStudentGroupBodySchema = z.object({
+  studyProgramId: z.number().int().positive(),
+  name: z.string().min(1).max(100),
+  parentGroupId: z.number().int().positive().nullable().optional(),
+  studentCount: z.number().int().min(0).max(2000).nullable().optional(),
+});
+
+export const updateStudentGroupBodySchema = z.object({
+  name: z.string().min(1).max(100).optional(),
+  parentGroupId: z.number().int().positive().nullable().optional(),
+  studentCount: z.number().int().min(0).max(2000).nullable().optional(),
+});
+
+export const groupIdParamSchema = z.object({ groupId: id });
+
+// ── Teacher / room availability ──────────────────────────────────────────
+
+const availabilityKindSchema = z.enum(["unavailable", "preferred", "avoid"]);
+
+export const createTeacherAvailabilityBodySchema = z.object({
+  assistantId: z.number().int().positive(),
+  dayOfWeek: z.number().int().min(1).max(7),
+  startTime: timeString,
+  endTime: timeString,
+  kind: availabilityKindSchema.optional().default("unavailable"),
+}).superRefine(entryTimeSuperRefine);
+
+export const teacherAvailabilityIdParamSchema = z.object({ availabilityId: id });
+export const assistantIdParamSchema = z.object({ assistantId: id });
+
+export const createRoomAvailabilityBodySchema = z.object({
+  roomId: z.number().int().positive(),
+  dayOfWeek: z.number().int().min(1).max(7),
+  startTime: timeString,
+  endTime: timeString,
+}).superRefine(entryTimeSuperRefine);
+
+export const roomAvailabilityIdParamSchema = z.object({ availabilityId: id });
+export const roomIdParamSchema = z.object({ roomId: id });
+
 // ── My timetable (assistant) ────────────────────────────────────────────
 
 export const myTimetableQuerySchema = z.object({
   studyProgramId: z.coerce.number().int().positive(),
   semester: z.coerce.number().int().min(1).max(8),
+  academicYear: z.string().min(4).max(9),
+});
+
+/** Zero-click "My Timetable" default — no program/semester picking needed, just the year. */
+export const myTimetableForYearQuerySchema = z.object({
   academicYear: z.string().min(4).max(9),
 });
 

@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import type { TimetableEntryDto } from "@tapizlabs/sdk/timetable";
 import { resourceBookingService } from "@tapizlabs/sdk/resource-booking";
 import { facultyManagerService, type FMAssistantRow, type FMDepartmentSubject } from "../../facultyManager";
+import { useLockTimetableEntry, useUnlockTimetableEntry } from "../hooks/useTimetable";
 import { ActionMenu, DataTable, type Column } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
@@ -15,6 +16,8 @@ interface TimetableEntriesTableProps {
 
 export function TimetableEntriesTable({ entries, isLoading, onEdit, onDelete }: TimetableEntriesTableProps) {
   const { t } = useTranslation("timetable");
+  const { mutate: lockEntry } = useLockTimetableEntry();
+  const { mutate: unlockEntry } = useUnlockTimetableEntry();
 
   const { data: subjects = [] } = useQuery<FMDepartmentSubject[]>({
     queryKey: ["facultyManager", "departmentSubjects"],
@@ -70,11 +73,24 @@ export function TimetableEntriesTable({ entries, isLoading, onEdit, onDelete }: 
       header: t("table.instructors"),
       cell: (entry) => <span className="text-[11px] text-txt-4">{instructorNames(entry.instructorIds)}</span>,
     },
+    {
+      id: "locked",
+      header: "",
+      cell: (entry) => entry.isLocked && (
+        <span className="inline-flex items-center gap-1 rounded-full bg-primary-300/10 px-2 py-0.5 text-[11px] font-semibold text-primary-300">
+          <Icon.Lock size={11} />
+          {t("table.locked")}
+        </span>
+      ),
+    },
   ];
 
   const rowActionItems = (entry: TimetableEntryDto) => [
-    { key: "edit", label: t("table.edit"), icon: <Icon.Edit size={14} />, onSelect: () => onEdit(entry) },
-    { key: "delete", label: t("table.delete"), icon: <Icon.Trash size={14} />, danger: true, onSelect: () => onDelete(entry) },
+    { key: "edit", label: t("table.edit"), icon: <Icon.Edit size={14} />, disabled: entry.isLocked, onSelect: () => onEdit(entry) },
+    entry.isLocked
+      ? { key: "unlock", label: t("table.unlock"), icon: <Icon.Lock size={14} />, onSelect: () => unlockEntry(entry.id) }
+      : { key: "lock", label: t("table.lock"), icon: <Icon.Lock size={14} />, onSelect: () => lockEntry(entry.id) },
+    { key: "delete", label: t("table.delete"), icon: <Icon.Trash size={14} />, danger: true, disabled: entry.isLocked, onSelect: () => onDelete(entry) },
   ];
 
   return (

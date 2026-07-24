@@ -27,6 +27,10 @@ export interface TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner {
     'parityWeek': TimetableGetVersionHistory200ResponseInnerSnapshotJsonInnerParityWeekEnum;
     'note': string;
     'instructorIds': Array<number>;
+    'isLocked': boolean;
+    'lockedByUserId': number | null;
+    'lockedAt': string | null;
+    'studentGroupId': number | null;
     'createdAt': string;
     'updatedAt': string;
 }

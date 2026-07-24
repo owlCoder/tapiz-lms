@@ -5,21 +5,35 @@ All URIs are relative to */api*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**timetableApproveChangeRequest**](#timetableapprovechangerequest) | **POST** /timetable/change-requests/{requestId}/approve | |
+|[**timetableCheckEntryConflicts**](#timetablecheckentryconflicts) | **GET** /timetable/entries/{entryId}/conflicts | |
 |[**timetableCreateEntry**](#timetablecreateentry) | **POST** /timetable/versions/{versionId}/entries | |
+|[**timetableCreateRoomAvailability**](#timetablecreateroomavailability) | **POST** /timetable/room-availability | |
+|[**timetableCreateStudentGroup**](#timetablecreatestudentgroup) | **POST** /timetable/student-groups | |
+|[**timetableCreateTeacherAvailability**](#timetablecreateteacheravailability) | **POST** /timetable/teacher-availability | |
 |[**timetableDeleteEntry**](#timetabledeleteentry) | **DELETE** /timetable/entries/{entryId} | |
+|[**timetableDeleteRoomAvailability**](#timetabledeleteroomavailability) | **DELETE** /timetable/room-availability/{roomId}/{availabilityId} | |
+|[**timetableDeleteStudentGroup**](#timetabledeletestudentgroup) | **DELETE** /timetable/student-groups/{groupId} | |
+|[**timetableDeleteTeacherAvailability**](#timetabledeleteteacheravailability) | **DELETE** /timetable/teacher-availability/{assistantId}/{availabilityId} | |
 |[**timetableDeleteVersion**](#timetabledeleteversion) | **DELETE** /timetable/versions/{versionId} | |
 |[**timetableGenerateVersion**](#timetablegenerateversion) | **POST** /timetable/versions/generate | |
 |[**timetableGetVersionHistory**](#timetablegetversionhistory) | **GET** /timetable/versions/{versionId}/history | |
 |[**timetableGetVersionPdf**](#timetablegetversionpdf) | **GET** /timetable/versions/{versionId}/pdf | |
 |[**timetableListEntries**](#timetablelistentries) | **GET** /timetable/versions/{versionId}/entries | |
 |[**timetableListPendingChangeRequests**](#timetablelistpendingchangerequests) | **GET** /timetable/pending-change-requests | |
+|[**timetableListRoomAvailability**](#timetablelistroomavailability) | **GET** /timetable/room-availability/{roomId} | |
+|[**timetableListStudentGroups**](#timetableliststudentgroups) | **GET** /timetable/student-groups | |
+|[**timetableListTeacherAvailability**](#timetablelistteacheravailability) | **GET** /timetable/teacher-availability/{assistantId} | |
 |[**timetableListVersions**](#timetablelistversions) | **GET** /timetable/versions | |
+|[**timetableLockEntry**](#timetablelockentry) | **POST** /timetable/entries/{entryId}/lock | |
 |[**timetableMyChangeRequests**](#timetablemychangerequests) | **GET** /timetable/my-change-requests | |
 |[**timetableMyTimetable**](#timetablemytimetable) | **GET** /timetable/my-timetable | |
+|[**timetableMyTimetableForYear**](#timetablemytimetableforyear) | **GET** /timetable/my-timetable/current | |
 |[**timetablePublishVersion**](#timetablepublishversion) | **POST** /timetable/versions/{versionId}/publish | |
 |[**timetableRejectChangeRequest**](#timetablerejectchangerequest) | **POST** /timetable/change-requests/{requestId}/reject | |
 |[**timetableSubmitChangeRequest**](#timetablesubmitchangerequest) | **POST** /timetable/change-requests | |
+|[**timetableUnlockEntry**](#timetableunlockentry) | **DELETE** /timetable/entries/{entryId}/lock | |
 |[**timetableUpdateEntry**](#timetableupdateentry) | **PATCH** /timetable/entries/{entryId} | |
+|[**timetableUpdateStudentGroup**](#timetableupdatestudentgroup) | **PATCH** /timetable/student-groups/{groupId} | |
 
 # **timetableApproveChangeRequest**
 > TimetableSubmitChangeRequest201Response timetableApproveChangeRequest(timetableApproveChangeRequestRequest)
@@ -77,6 +91,76 @@ const { status, data } = await apiInstance.timetableApproveChangeRequest(
 |**403** | Error |  -  |
 |**404** | Error |  -  |
 |**409** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **timetableCheckEntryConflicts**
+> Array<TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner> timetableCheckEntryConflicts()
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+let entryId: number; // (default to undefined)
+let dayOfWeek: number; // (default to undefined)
+let startTime: string; // (default to undefined)
+let endTime: string; // (default to undefined)
+let roomId: number; // (optional) (default to undefined)
+let instructorIds: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.timetableCheckEntryConflicts(
+    entryId,
+    dayOfWeek,
+    startTime,
+    endTime,
+    roomId,
+    instructorIds
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **entryId** | [**number**] |  | defaults to undefined|
+| **dayOfWeek** | [**number**] |  | defaults to undefined|
+| **startTime** | [**string**] |  | defaults to undefined|
+| **endTime** | [**string**] |  | defaults to undefined|
+| **roomId** | [**number**] |  | (optional) defaults to undefined|
+| **instructorIds** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**Array<TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -141,6 +225,171 @@ const { status, data } = await apiInstance.timetableCreateEntry(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **timetableCreateRoomAvailability**
+> TimetableListRoomAvailability200ResponseInner timetableCreateRoomAvailability(timetableCreateRoomAvailabilityRequest)
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration,
+    TimetableCreateRoomAvailabilityRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+let timetableCreateRoomAvailabilityRequest: TimetableCreateRoomAvailabilityRequest; //
+
+const { status, data } = await apiInstance.timetableCreateRoomAvailability(
+    timetableCreateRoomAvailabilityRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **timetableCreateRoomAvailabilityRequest** | **TimetableCreateRoomAvailabilityRequest**|  | |
+
+
+### Return type
+
+**TimetableListRoomAvailability200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **timetableCreateStudentGroup**
+> TimetableListStudentGroups200ResponseInner timetableCreateStudentGroup(timetableCreateStudentGroupRequest)
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration,
+    TimetableCreateStudentGroupRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+let timetableCreateStudentGroupRequest: TimetableCreateStudentGroupRequest; //
+
+const { status, data } = await apiInstance.timetableCreateStudentGroup(
+    timetableCreateStudentGroupRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **timetableCreateStudentGroupRequest** | **TimetableCreateStudentGroupRequest**|  | |
+
+
+### Return type
+
+**TimetableListStudentGroups200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **timetableCreateTeacherAvailability**
+> TimetableListTeacherAvailability200ResponseInner timetableCreateTeacherAvailability(timetableCreateTeacherAvailabilityRequest)
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration,
+    TimetableCreateTeacherAvailabilityRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+let timetableCreateTeacherAvailabilityRequest: TimetableCreateTeacherAvailabilityRequest; //
+
+const { status, data } = await apiInstance.timetableCreateTeacherAvailability(
+    timetableCreateTeacherAvailabilityRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **timetableCreateTeacherAvailabilityRequest** | **TimetableCreateTeacherAvailabilityRequest**|  | |
+
+
+### Return type
+
+**TimetableListTeacherAvailability200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **timetableDeleteEntry**
 > DraftDelete200Response timetableDeleteEntry()
 
@@ -168,6 +417,174 @@ const { status, data } = await apiInstance.timetableDeleteEntry(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **entryId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**DraftDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **timetableDeleteRoomAvailability**
+> DraftDelete200Response timetableDeleteRoomAvailability()
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+let roomId: number; // (default to undefined)
+let availabilityId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.timetableDeleteRoomAvailability(
+    roomId,
+    availabilityId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **roomId** | [**number**] |  | defaults to undefined|
+| **availabilityId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**DraftDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **timetableDeleteStudentGroup**
+> DraftDelete200Response timetableDeleteStudentGroup()
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+let groupId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.timetableDeleteStudentGroup(
+    groupId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **groupId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**DraftDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **timetableDeleteTeacherAvailability**
+> DraftDelete200Response timetableDeleteTeacherAvailability()
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+let assistantId: number; // (default to undefined)
+let availabilityId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.timetableDeleteTeacherAvailability(
+    assistantId,
+    availabilityId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **assistantId** | [**number**] |  | defaults to undefined|
+| **availabilityId** | [**number**] |  | defaults to undefined|
 
 
 ### Return type
@@ -251,7 +668,7 @@ const { status, data } = await apiInstance.timetableDeleteVersion(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **timetableGenerateVersion**
-> TimetableListVersions200ResponseInner timetableGenerateVersion(timetableGenerateVersionRequest)
+> TimetableGenerateVersion200Response timetableGenerateVersion(timetableGenerateVersionRequest)
 
 
 ### Example
@@ -282,7 +699,7 @@ const { status, data } = await apiInstance.timetableGenerateVersion(
 
 ### Return type
 
-**TimetableListVersions200ResponseInner**
+**TimetableGenerateVersion200Response**
 
 ### Authorization
 
@@ -297,7 +714,7 @@ const { status, data } = await apiInstance.timetableGenerateVersion(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**201** | Success |  -  |
+|**200** | Success |  -  |
 |**400** | Error |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |
@@ -513,6 +930,158 @@ This endpoint does not have any parameters.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **timetableListRoomAvailability**
+> Array<TimetableListRoomAvailability200ResponseInner> timetableListRoomAvailability()
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+let roomId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.timetableListRoomAvailability(
+    roomId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **roomId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<TimetableListRoomAvailability200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **timetableListStudentGroups**
+> Array<TimetableListStudentGroups200ResponseInner> timetableListStudentGroups()
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+const { status, data } = await apiInstance.timetableListStudentGroups();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<TimetableListStudentGroups200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **timetableListTeacherAvailability**
+> Array<TimetableListTeacherAvailability200ResponseInner> timetableListTeacherAvailability()
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+let assistantId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.timetableListTeacherAvailability(
+    assistantId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **assistantId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<TimetableListTeacherAvailability200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **timetableListVersions**
 > Array<TimetableListVersions200ResponseInner> timetableListVersions()
 
@@ -555,6 +1124,60 @@ This endpoint does not have any parameters.
 |**200** | Success |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **timetableLockEntry**
+> TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner timetableLockEntry()
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+let entryId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.timetableLockEntry(
+    entryId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **entryId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -658,10 +1281,66 @@ const { status, data } = await apiInstance.timetableMyTimetable(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Success |  -  |
+|**304** | No content |  -  |
 |**400** | Error |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **timetableMyTimetableForYear**
+> Array<TimetableMyTimetable200ResponseInner> timetableMyTimetableForYear()
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+let academicYear: string; // (default to undefined)
+
+const { status, data } = await apiInstance.timetableMyTimetableForYear(
+    academicYear
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **academicYear** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<TimetableMyTimetable200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**304** | No content |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -838,6 +1517,60 @@ const { status, data } = await apiInstance.timetableSubmitChangeRequest(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **timetableUnlockEntry**
+> TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner timetableUnlockEntry()
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+let entryId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.timetableUnlockEntry(
+    entryId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **entryId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **timetableUpdateEntry**
 > TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner timetableUpdateEntry(timetableUpdateEntryRequest)
 
@@ -894,6 +1627,65 @@ const { status, data } = await apiInstance.timetableUpdateEntry(
 |**403** | Error |  -  |
 |**404** | Error |  -  |
 |**409** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **timetableUpdateStudentGroup**
+> TimetableListStudentGroups200ResponseInner timetableUpdateStudentGroup(timetableUpdateStudentGroupRequest)
+
+
+### Example
+
+```typescript
+import {
+    TimetableApi,
+    Configuration,
+    TimetableUpdateStudentGroupRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new TimetableApi(configuration);
+
+let groupId: number; // (default to undefined)
+let timetableUpdateStudentGroupRequest: TimetableUpdateStudentGroupRequest; //
+
+const { status, data } = await apiInstance.timetableUpdateStudentGroup(
+    groupId,
+    timetableUpdateStudentGroupRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **timetableUpdateStudentGroupRequest** | **TimetableUpdateStudentGroupRequest**|  | |
+| **groupId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**TimetableListStudentGroups200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

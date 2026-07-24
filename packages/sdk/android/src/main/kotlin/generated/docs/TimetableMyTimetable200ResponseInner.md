@@ -16,6 +16,10 @@
 | **parityWeek** | [**inline**](#ParityWeek) |  |  |
 | **note** | **kotlin.String** |  |  |
 | **instructorIds** | **kotlin.collections.List&lt;kotlin.Int&gt;** |  |  |
+| **isLocked** | **kotlin.Boolean** |  |  |
+| **lockedByUserId** | **kotlin.Int** |  |  |
+| **lockedAt** | **kotlin.String** |  |  |
+| **studentGroupId** | **kotlin.Int** |  |  |
 | **createdAt** | **kotlin.String** |  |  |
 | **updatedAt** | **kotlin.String** |  |  |
 | **subjectName** | **kotlin.String** |  |  |

@@ -3,7 +3,8 @@
     "title": "Emploi du temps",
     "subtitle": "Gérer l'emploi du temps hebdomadaire par filière",
     "info": "Créez une version de l'emploi du temps, modifiez les créneaux et publiez-la aux enseignants.",
-    "tabEntries": "Créneaux"
+    "tabEntries": "Créneaux",
+    "selectVersionFirst": "Sélectionnez une version de l'emploi du temps ci-dessus pour voir ou modifier ses créneaux."
   },
   "form": {
     "cancel": "Annuler",
@@ -25,7 +26,10 @@
     "actions": "Actions",
     "edit": "Modifier",
     "delete": "Supprimer",
-    "empty": "Aucun créneau dans cette version de l'emploi du temps."
+    "empty": "Aucun créneau dans cette version de l'emploi du temps.",
+    "locked": "Verrouillé",
+    "lock": "Verrouiller",
+    "unlock": "Déverrouiller"
   },
   "status": {
     "draft": "Brouillon",
@@ -81,17 +85,29 @@
     "studyProgramRequired": "La filière est requise",
     "semesterLabel": "Semestre",
     "academicYearLabel": "Année académique",
+    "academicYearHint": "Format : AAAA/AA (ex. 2026/27)",
     "academicYearRequired": "L'année académique est requise",
     "labelLabel": "Nom de la version",
     "labelPlaceholder": "ex. Semestre d'hiver 2026/27 - v1",
-    "requirementsLabel": "Matières et groupes",
+    "workloadsLabel": "Matières (charge hebdomadaire)",
+    "addWorkload": "Ajouter une matière",
+    "workloadsAutoHint": "Les matières de cette filière ont été ajoutées automatiquement — retirez ou ajoutez une matière manuellement si besoin.",
+    "studentCountLabel": "Nombre d'étudiants",
+    "noWeeklyHours": "Cette matière n'a pas de charge hebdomadaire définie — définissez-la sur la matière ou utilisez la saisie manuelle ci-dessous.",
+    "showManual": "Ajouter une matière manuellement",
+    "hideManual": "Masquer la saisie manuelle",
+    "requirementsLabel": "Matières et groupes (manuel)",
     "requirementsRequired": "Ajoutez au moins une matière",
     "addRequirement": "Ajouter une matière",
     "groupCountLabel": "Nombre de groupes",
     "generate": "Générer",
     "generating": "Génération...",
     "success": "Proposition d'emploi du temps générée",
-    "error": "Erreur lors de la génération de l'emploi du temps"
+    "error": "Erreur lors de la génération de l'emploi du temps",
+    "infeasibleTitle": "Impossible de générer l'emploi du temps",
+    "infeasibleSubtitle": "Les conflits suivants ont empêché la génération d'un emploi du temps valide :",
+    "suggestionsLabel": "Suggestions",
+    "backToForm": "Retour au formulaire"
   },
   "entryForm": {
     "createTitle": "Nouveau créneau",
@@ -136,6 +152,8 @@
     "info": "Ceci est votre emploi du temps hebdomadaire personnel, distinct des séances/présences concrètes.",
     "empty": "Vous n'avez aucun créneau dans l'emploi du temps actuellement publié pour la filière/semestre sélectionné.",
     "selectFilters": "Sélectionnez une filière, un semestre et une année académique pour voir l'emploi du temps.",
+    "showFilters": "Voir l'emploi du temps d'un autre semestre/année",
+    "hideFilters": "Masquer les filtres",
     "requestChange": "Envoyer une réclamation",
     "noEntriesForExport": "Aucun créneau à exporter"
   },
@@ -149,5 +167,39 @@
     "sending": "Envoi...",
     "sent": "Demande de modification envoyée",
     "error": "Erreur lors de l'envoi de la demande"
+  },
+  "groups": {
+    "tabLabel": "Groupes d'étudiants",
+    "name": "Nom du groupe",
+    "parent": "Groupe parent",
+    "noParent": "Aucun groupe parent",
+    "studentCount": "Nombre d'étudiants",
+    "create": "Nouveau groupe",
+    "createTitle": "Nouveau groupe d'étudiants",
+    "editTitle": "Modifier le groupe d'étudiants",
+    "nameRequired": "Le nom du groupe est requis",
+    "empty": "Aucun groupe d'étudiants créé.",
+    "saveError": "Erreur lors de l'enregistrement du groupe",
+    "deleteTitle": "Supprimer le groupe ?",
+    "deleteDescription": "Supprimer le groupe d'étudiants \"{{name}}\" ? Les créneaux qui le référencent conservent leur étiquette libre.",
+    "deleteError": "Erreur lors de la suppression du groupe"
+  },
+  "availability": {
+    "tabLabel": "Disponibilité",
+    "teacherMode": "Enseignants",
+    "roomMode": "Salles",
+    "selectTeacher": "Enseignant",
+    "selectTeacherPlaceholder": "Sélectionner un enseignant",
+    "teacherRequired": "Sélectionnez d'abord un enseignant",
+    "selectRoom": "Salle",
+    "selectRoomPlaceholder": "Sélectionner une salle",
+    "roomRequired": "Sélectionnez d'abord une salle",
+    "kind": "Type",
+    "kindUnavailable": "Indisponible",
+    "kindPreferred": "Préféré",
+    "kindAvoid": "À éviter",
+    "addWindow": "Ajouter une période",
+    "empty": "Aucune période de disponibilité définie.",
+    "saveError": "Erreur lors de l'enregistrement de la période de disponibilité"
   }
 }

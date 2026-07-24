@@ -35,9 +35,56 @@ export interface TimetableEntryDto {
   parityWeek: TimetableParityWeek;
   note: string;
   instructorIds: number[];
+  isLocked: boolean;
+  lockedByUserId: number | null;
+  lockedAt: string | null;
+  studentGroupId: number | null;
   createdAt: string;
   updatedAt: string;
 }
+
+export interface StudentGroupDto {
+  id: number;
+  facultyId: number;
+  studyProgramId: number;
+  name: string;
+  parentGroupId: number | null;
+  studentCount: number | null;
+  createdAt: string;
+}
+
+export type TeacherAvailabilityKind = "unavailable" | "preferred" | "avoid";
+
+export interface TeacherAvailabilityDto {
+  id: number;
+  assistantId: number;
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+  kind: TeacherAvailabilityKind;
+  createdAt: string;
+}
+
+export interface RoomAvailabilityDto {
+  id: number;
+  roomId: number;
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+  createdAt: string;
+}
+
+export interface SolverDiagnostic {
+  code: string;
+  message: string;
+  entityIds: string[];
+  suggestions: string[];
+}
+
+/** `generateVersion`'s result — either a persisted draft version, or an infeasible report with no version created. */
+export type GenerateVersionResult =
+  | { status: "generated"; version: TimetableVersionDto }
+  | { status: "infeasible"; diagnostics: SolverDiagnostic[] };
 
 export interface TimetableChangeRequestDto {
   id: number;
@@ -80,6 +127,15 @@ export interface GenerateRequirementInput {
   groupCount: number;
   instructorIds?: number[];
   expectedStudents?: number;
+  studentGroupId?: number;
+}
+
+/** Fond-časova-driven subject (e.g. 2+2+0) — expanded server-side using the subject's own weeklyHours. */
+export interface GenerateWorkloadInput {
+  subjectId: number;
+  studentCount: number;
+  instructorIds?: number[];
+  studentGroupId?: number;
 }
 
 export interface GenerateVersionInput {
@@ -87,7 +143,10 @@ export interface GenerateVersionInput {
   semester: number;
   academicYear: string;
   label?: string;
-  requirements: GenerateRequirementInput[];
+  requirements?: GenerateRequirementInput[];
+  workloads?: GenerateWorkloadInput[];
+  solverTimeLimitMs?: number;
+  includeSaturday?: boolean;
 }
 
 export interface CreateEntryInput {
@@ -101,6 +160,7 @@ export interface CreateEntryInput {
   parityWeek?: TimetableParityWeek;
   note?: string;
   instructorIds?: number[];
+  studentGroupId?: number | null;
 }
 
 export interface UpdateEntryInput {
@@ -114,6 +174,43 @@ export interface UpdateEntryInput {
   parityWeek?: TimetableParityWeek;
   note?: string;
   instructorIds?: number[];
+  studentGroupId?: number | null;
+}
+
+export interface ConflictCheckInput {
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+  roomId?: number | null;
+  instructorIds?: number[];
+}
+
+export interface CreateStudentGroupInput {
+  studyProgramId: number;
+  name: string;
+  parentGroupId?: number | null;
+  studentCount?: number | null;
+}
+
+export interface UpdateStudentGroupInput {
+  name?: string;
+  parentGroupId?: number | null;
+  studentCount?: number | null;
+}
+
+export interface CreateTeacherAvailabilityInput {
+  assistantId: number;
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+  kind?: TeacherAvailabilityKind;
+}
+
+export interface CreateRoomAvailabilityInput {
+  roomId: number;
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
 }
 
 export interface SubmitChangeRequestInput {
@@ -141,8 +238,9 @@ export const timetableService = {
     timetableApi.timetableGenerateVersion({
       ...data,
       label: data.label ?? "",
-      requirements: data.requirements.map((req) => ({ ...req, instructorIds: req.instructorIds ?? [] })),
-    } as Parameters<typeof timetableApi.timetableGenerateVersion>[0]).then((r) => r.data as unknown as TimetableVersionDto),
+      requirements: (data.requirements ?? []).map((req) => ({ ...req, instructorIds: req.instructorIds ?? [] })),
+      workloads: (data.workloads ?? []).map((w) => ({ ...w, instructorIds: w.instructorIds ?? [] })),
+    } as Parameters<typeof timetableApi.timetableGenerateVersion>[0]).then((r) => r.data as unknown as GenerateVersionResult),
 
   publishVersion: (versionId: number) =>
     timetableApi.timetablePublishVersion(versionId).then((r) => r.data as unknown as TimetableVersionDto),
@@ -183,6 +281,9 @@ export const timetableService = {
   // ── Personal (assistant) view ────────────────────────────────────────────
   myTimetable: (studyProgramId: number, semester: number, academicYear: string) =>
     timetableApi.timetableMyTimetable(studyProgramId, semester, academicYear).then((r) => r.data as unknown as TimetableEntryWithNamesDto[]),
+  /** Zero-click default: entries across every published version in the faculty for one academic year, no program/semester picking needed. */
+  myTimetableForYear: (academicYear: string) =>
+    timetableApi.timetableMyTimetableForYear(academicYear).then((r) => r.data as unknown as TimetableEntryWithNamesDto[]),
 
   // ── Change requests ──────────────────────────────────────────────────────
   submitChangeRequest: (data: SubmitChangeRequestInput) =>
@@ -203,4 +304,50 @@ export const timetableService = {
   rejectChangeRequest: (requestId: number, decisionNote?: string) =>
     timetableApi.timetableRejectChangeRequest(requestId, { decisionNote: decisionNote ?? "" })
       .then((r) => r.data as unknown as TimetableChangeRequestDto),
+
+  // ── Locking ────────────────────────────────────────────────────────────
+  lockEntry: (entryId: number) => timetableApi.timetableLockEntry(entryId).then((r) => r.data as unknown as TimetableEntryDto),
+  unlockEntry: (entryId: number) => timetableApi.timetableUnlockEntry(entryId).then((r) => r.data as unknown as TimetableEntryDto),
+
+  checkEntryConflicts: (entryId: number, data: ConflictCheckInput) =>
+    timetableApi.timetableCheckEntryConflicts(
+      entryId, data.dayOfWeek, data.startTime, data.endTime,
+      data.roomId ?? undefined,
+      data.instructorIds && data.instructorIds.length > 0 ? data.instructorIds.join(",") : undefined,
+    ).then((r) => r.data as unknown as TimetableEntryDto[]),
+
+  // ── Student groups ─────────────────────────────────────────────────────
+  listStudentGroups: () => timetableApi.timetableListStudentGroups().then((r) => r.data as unknown as StudentGroupDto[]),
+
+  createStudentGroup: (data: CreateStudentGroupInput) =>
+    timetableApi.timetableCreateStudentGroup(data as Parameters<typeof timetableApi.timetableCreateStudentGroup>[0])
+      .then((r) => r.data as unknown as StudentGroupDto),
+
+  updateStudentGroup: (groupId: number, data: UpdateStudentGroupInput) =>
+    timetableApi.timetableUpdateStudentGroup(groupId, data as Parameters<typeof timetableApi.timetableUpdateStudentGroup>[1])
+      .then((r) => r.data as unknown as StudentGroupDto),
+
+  deleteStudentGroup: (groupId: number) => timetableApi.timetableDeleteStudentGroup(groupId),
+
+  // ── Teacher / room availability ────────────────────────────────────────
+  listTeacherAvailability: (assistantId: number) =>
+    timetableApi.timetableListTeacherAvailability(assistantId).then((r) => r.data as unknown as TeacherAvailabilityDto[]),
+
+  createTeacherAvailability: (data: CreateTeacherAvailabilityInput) =>
+    timetableApi.timetableCreateTeacherAvailability({
+      ...data, kind: data.kind ?? "unavailable",
+    } as Parameters<typeof timetableApi.timetableCreateTeacherAvailability>[0]).then((r) => r.data as unknown as TeacherAvailabilityDto),
+
+  deleteTeacherAvailability: (assistantId: number, availabilityId: number) =>
+    timetableApi.timetableDeleteTeacherAvailability(assistantId, availabilityId),
+
+  listRoomAvailability: (roomId: number) =>
+    timetableApi.timetableListRoomAvailability(roomId).then((r) => r.data as unknown as RoomAvailabilityDto[]),
+
+  createRoomAvailability: (data: CreateRoomAvailabilityInput) =>
+    timetableApi.timetableCreateRoomAvailability(data as Parameters<typeof timetableApi.timetableCreateRoomAvailability>[0])
+      .then((r) => r.data as unknown as RoomAvailabilityDto),
+
+  deleteRoomAvailability: (roomId: number, availabilityId: number) =>
+    timetableApi.timetableDeleteRoomAvailability(roomId, availabilityId),
 };

@@ -1,6 +1,9 @@
 import { and, eq, inArray, lt, gt, ne, or, asc } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
+  roomAvailability,
+  studentGroups,
+  teacherAvailability,
   timetableChangeRequests,
   timetableEntries,
   timetableEntryInstructors,
@@ -8,6 +11,10 @@ import {
   timetableVersions,
 } from "../../db/schema";
 import type {
+  RoomAvailabilityDto,
+  StudentGroupDto,
+  TeacherAvailabilityDto,
+  TeacherAvailabilityKind,
   TimetableChangeRequestDto,
   TimetableChangeStatus,
   TimetableChangeType,
@@ -50,8 +57,47 @@ export function toEntryDto(row: typeof timetableEntries.$inferSelect, instructor
     parityWeek: row.parityWeek as TimetableParityWeek,
     note: row.note,
     instructorIds,
+    isLocked: row.isLocked,
+    lockedByUserId: row.lockedByUserId,
+    lockedAt: row.lockedAt,
+    studentGroupId: row.studentGroupId,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
+  };
+}
+
+export function toStudentGroupDto(row: typeof studentGroups.$inferSelect): StudentGroupDto {
+  return {
+    id: row.id,
+    facultyId: row.facultyId,
+    studyProgramId: row.studyProgramId,
+    name: row.name,
+    parentGroupId: row.parentGroupId,
+    studentCount: row.studentCount,
+    createdAt: row.createdAt,
+  };
+}
+
+export function toTeacherAvailabilityDto(row: typeof teacherAvailability.$inferSelect): TeacherAvailabilityDto {
+  return {
+    id: row.id,
+    assistantId: row.assistantId,
+    dayOfWeek: row.dayOfWeek,
+    startTime: row.startTime,
+    endTime: row.endTime,
+    kind: row.kind as TeacherAvailabilityKind,
+    createdAt: row.createdAt,
+  };
+}
+
+export function toRoomAvailabilityDto(row: typeof roomAvailability.$inferSelect): RoomAvailabilityDto {
+  return {
+    id: row.id,
+    roomId: row.roomId,
+    dayOfWeek: row.dayOfWeek,
+    startTime: row.startTime,
+    endTime: row.endTime,
+    createdAt: row.createdAt,
   };
 }
 

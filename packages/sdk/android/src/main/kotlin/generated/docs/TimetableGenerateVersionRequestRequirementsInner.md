@@ -8,7 +8,9 @@
 | **sessionType** | [**inline**](#SessionType) |  |  |
 | **groupCount** | **kotlin.Int** |  |  |
 | **instructorIds** | **kotlin.collections.List&lt;kotlin.Int&gt;** |  |  |
+| **schoolHours** | **kotlin.Int** |  |  [optional] |
 | **expectedStudents** | **kotlin.Int** |  |  [optional] |
+| **studentGroupId** | **kotlin.Int** |  |  [optional] |
 
 
 <a id="SessionType"></a>

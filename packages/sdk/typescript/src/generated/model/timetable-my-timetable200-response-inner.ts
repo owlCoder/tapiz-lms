@@ -27,6 +27,10 @@ export interface TimetableMyTimetable200ResponseInner {
     'parityWeek': TimetableMyTimetable200ResponseInnerParityWeekEnum;
     'note': string;
     'instructorIds': Array<number>;
+    'isLocked': boolean;
+    'lockedByUserId': number | null;
+    'lockedAt': string | null;
+    'studentGroupId': number | null;
     'createdAt': string;
     'updatedAt': string;
     'subjectName': string;

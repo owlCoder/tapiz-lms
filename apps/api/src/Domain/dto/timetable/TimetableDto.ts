@@ -32,8 +32,45 @@ export interface TimetableEntryDto {
   parityWeek: TimetableParityWeek;
   note: string;
   instructorIds: number[];
+  /** MILP locking — a locked entry's slot/room is fixed during regeneration. */
+  isLocked: boolean;
+  lockedByUserId: number | null;
+  lockedAt: Date | null;
+  /** Nullable — coexists with the free-text `groupLabel` fallback above. */
+  studentGroupId: number | null;
   createdAt: Date;
   updatedAt: Date;
+}
+
+export interface StudentGroupDto {
+  id: number;
+  facultyId: number;
+  studyProgramId: number;
+  name: string;
+  parentGroupId: number | null;
+  studentCount: number | null;
+  createdAt: Date;
+}
+
+export type TeacherAvailabilityKind = "unavailable" | "preferred" | "avoid";
+
+export interface TeacherAvailabilityDto {
+  id: number;
+  assistantId: number;
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+  kind: TeacherAvailabilityKind;
+  createdAt: Date;
+}
+
+export interface RoomAvailabilityDto {
+  id: number;
+  roomId: number;
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+  createdAt: Date;
 }
 
 export interface TimetableChangeRequestDto {
