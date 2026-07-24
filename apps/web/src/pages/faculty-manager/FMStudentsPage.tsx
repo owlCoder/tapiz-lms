@@ -6,6 +6,7 @@ import { Surface } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { UserCheck, UserMinus, Clock, Trash } from "@tapizlabs/ui";
+import { TableEmptyState } from "../../shared/components/shared/TableEmptyState";
 import { facultyManagerService } from "../../features/facultyManager";
 import { AdminSearchInput } from "../../features/admin";
 import { InfoBanner } from "../../features/admin";
@@ -145,8 +146,11 @@ export default function FMStudentsPage() {
                   <FMStudentSkeletonRows />
                 ) : filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm">
-                      {tab === "pending" ? t("fm.students.pending.empty") : t("students.empty")}
+                    <td colSpan={5}>
+                      <TableEmptyState
+                        icon={<UserCheck size={28} className="text-txt-3" />}
+                        message={tab === "pending" ? t("fm.students.pending.empty") : t("students.empty")}
+                      />
                     </td>
                   </tr>
                 ) : tab === "active" ? (

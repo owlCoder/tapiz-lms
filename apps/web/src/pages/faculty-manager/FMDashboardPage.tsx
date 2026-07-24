@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../features/auth";
 import { DashboardHero, SectionHeader } from "../../features/dashboard";
-import { ArrowRight, Book, Grid, Skeleton, UserCheck, Users } from "@tapizlabs/ui";
+import { ArrowRight, Book, Grid, Skeleton, Surface, UserCheck, Users } from "@tapizlabs/ui";
 import { facultyManagerService, FacultyKpiDashboard, FacultyHealthScoreCard, AssistantWorkloadTable, DepartmentComparisonTable } from "../../features/facultyManager";
 import { AppInfoCard, TileDoodle } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard";
@@ -86,13 +86,13 @@ export default function FMDashboardPage() {
                     { label: t("fm.kpi.students"),   icon: <UserCheck size={14} /> },
                     { label: t("fm.kpi.departments"), icon: <Grid size={14} /> },
                   ].map(({ label, icon }) => (
-                    <div key={label} className="flex flex-col gap-1.5 rounded-xl border border-border/70 bg-ink-200 p-5 shadow-sm">
+                    <Surface key={label} radius="xl" className="flex flex-col gap-1.5 border-border/60 shadow-sm">
                       <div className="flex items-center gap-2 mb-0.5">
                         <span className="text-primary-300">{icon}</span>
-                        <div className=" text-[11px] font-semibold text-txt-3">{label}</div>
+                        <div className="text-xs font-semibold text-txt-3">{label}</div>
                       </div>
                       <Skeleton className="h-8 w-16 mt-1" />
-                    </div>
+                    </Surface>
                   ))}
                 </>
               ) : (
@@ -113,7 +113,7 @@ export default function FMDashboardPage() {
                 <Link
                   key={to}
                   to={to}
-                  className="group relative isolate flex items-center gap-3.5 overflow-hidden rounded-xl border border-border/70 bg-ink-200 px-5 py-4.5 shadow-sm transition-colors hover:border-primary-300/25 hover:bg-ink-300 no-underline"
+                  className="group relative isolate flex items-center gap-3.5 overflow-hidden rounded-2xl border border-border/60 bg-(--tapiz-bg-surface) px-5 py-4.5 shadow-sm transition-colors hover:border-primary-300/25 hover:bg-ink-300 no-underline"
                 >
                   <TileDoodle icon={icon} />
                   <span className={`absolute left-0 top-0 bottom-0 w-0.75 ${accent} opacity-0 group-hover:opacity-100 transition-opacity`} />
@@ -122,7 +122,7 @@ export default function FMDashboardPage() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-display font-semibold text-sm text-txt-1">{label}</span>
-                    <span className="block mt-0.5 text-[11px] font-semibold text-txt-3 truncate">{desc}</span>
+                    <span className="block mt-0.5 text-xs font-semibold text-txt-3 truncate">{desc}</span>
                   </span>
                   <span className="ml-auto text-txt-4 group-hover:text-primary-300 group-hover:translate-x-0.5 transition-all">
                     <ArrowRight size={16} />

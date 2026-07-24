@@ -62,7 +62,15 @@ export function TimetableVersionsList({ versions, isLoading, selectedVersionId, 
                   {t("versions.publish")}
                 </Button>
               )}
-              <Button type="button" variant="secondary" size="xs" icon={<Icon.Trash size={13} />} onClick={() => onDelete(version)} />
+              <Button
+                type="button"
+                variant="outline-danger"
+                size="xs"
+                iconOnly
+                title={t("table.delete")}
+                icon={<Icon.Trash size={13} />}
+                onClick={() => onDelete(version)}
+              />
             </div>
           </Surface>
         </div>

@@ -5,7 +5,7 @@ import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPag
 import { SectionHeader } from "../../features/dashboard";
 import { Button } from "@tapizlabs/ui";
 import { SidePanel, useToast } from "@tapizlabs/ui";
-import { Grid, Plus, Check, X, Edit, Icons, Book } from "@tapizlabs/ui";
+import { Grid, Plus, Check, X, Edit, Book, Users } from "@tapizlabs/ui";
 import { InfoBanner, Field, adminInputClass as iS } from "../../features/admin";
 import {
   FMChairAssistantsPanel,
@@ -344,7 +344,7 @@ export default function FMDepartmentsPage() {
         onClose={() => actions.setSelectedChair(null)}
         title={t("fm.departments.chairAssistants.title")}
         subtitle={selectedChairObj?.shortName ?? selectedChairObj?.name ?? ""}
-        icon={Icons.users}
+        icon={<Users size={18} className="text-primary-300" />}
         closeLabel={tc("common.close")}
       >
         {actions.selectedChair && actions.selectedDept && (

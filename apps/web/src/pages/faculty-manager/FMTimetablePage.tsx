@@ -81,7 +81,7 @@ export default function FMTimetablePage() {
   };
 
   return (
-    <div className="flex w-full flex-col gap-6 px-2 py-6">
+    <div className="space-y-5">
       <PageHeader
         title={t("page.title")}
         subtitle={t("page.subtitle")}
@@ -105,7 +105,7 @@ export default function FMTimetablePage() {
       />
 
       {selectedVersionId != null && (
-        <>
+        <div className="space-y-5">
           <SegmentedTabs
             items={[
               { id: "entries", label: t("page.tabEntries"), icon: <Icon.Table size={14} /> },
@@ -116,7 +116,7 @@ export default function FMTimetablePage() {
           />
 
           {tab === "entries" && (
-            <>
+            <div className="space-y-5">
               <div className="flex justify-end">
                 <Button variant="secondary" size="sm" icon={<Plus size={13} />} onClick={() => setShowCreateEntry(true)}>
                   {t("entryForm.createTitle")}
@@ -128,7 +128,7 @@ export default function FMTimetablePage() {
                 onEdit={setEditEntryTarget}
                 onDelete={setDeleteEntryTarget}
               />
-            </>
+            </div>
           )}
 
           {tab === "approvals" && <ChangeRequestApprovalsPanel />}
@@ -145,7 +145,7 @@ export default function FMTimetablePage() {
             isOpen={editEntryTarget != null}
             onDone={(ok) => { setEditEntryTarget(null); if (ok) showToast(t("form.save"), true); }}
           />
-        </>
+        </div>
       )}
 
       <GenerateVersionForm

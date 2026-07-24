@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { CreditCard, HardDrive, Book, Progress } from "@tapizlabs/ui";
+import { CreditCard, HardDrive, Book, Progress, Surface } from "@tapizlabs/ui";
 import { InfoBanner } from "../../features/admin";
 import { SectionHeader, TileDoodle } from "../../features/dashboard";
 import { useBillingCostSummary, formatMinor } from "../../features/billing";
@@ -21,11 +21,11 @@ function usedPctOf(used: number, quota: number | null): number {
 
 function StatCard({ label, value, icon }: { label: string; value: string; icon: ReactElement<{ size?: number }> }) {
   return (
-    <div className="relative isolate overflow-hidden rounded-xl border border-border/70 bg-ink-200 p-4 shadow-sm">
+    <Surface radius="xl" padding="md" className="relative isolate overflow-hidden border-border/60 shadow-sm">
       <TileDoodle icon={icon} />
       <div className="font-display text-2xl font-bold text-txt-1">{value}</div>
-      <div className="mt-1 text-[11px] font-semibold text-txt-3">{label}</div>
-    </div>
+      <div className="mt-1 text-xs font-semibold text-txt-3">{label}</div>
+    </Surface>
   );
 }
 
@@ -44,7 +44,7 @@ function UsageMeter({
     <div className="border-b border-border/60 last:border-b-0 py-3">
       <div className="flex items-center justify-between gap-4">
         <span className="text-sm font-medium text-txt-1">{label}</span>
-        <span className="text-[11px] text-txt-4">
+        <span className="text-xs text-txt-4">
           {usedLabel} / {quota != null ? quotaLabel : t("fm.costDashboard.unlimited")}
         </span>
       </div>
@@ -94,7 +94,7 @@ export default function FMCostDashboardPage() {
               />
             </div>
 
-            <div className="mt-4 rounded-xl border border-border/70 bg-ink-200 px-4 shadow-sm">
+            <Surface radius="xl" padding="none" className="mt-4 px-4 border-border/60 shadow-sm">
               <UsageMeter
                 label={t("fm.costDashboard.storageMeter")}
                 used={data.storageBytesUsed}
@@ -109,9 +109,9 @@ export default function FMCostDashboardPage() {
                 usedLabel={String(data.seatsUsed)}
                 quotaLabel={data.seatsQuota != null ? String(data.seatsQuota) : ""}
               />
-            </div>
+            </Surface>
 
-            <p className="mt-3 text-[11px] text-txt-4">{t("fm.costDashboard.caveat")}</p>
+            <p className="mt-3 text-xs text-txt-4">{t("fm.costDashboard.caveat")}</p>
           </>
         )}
       </section>

@@ -145,7 +145,15 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
                     <option key={s.id} value={s.id}>{s.name}</option>
                   ))}
                 </select>
-                <Button type="button" variant="secondary" size="xs" icon={<Icon.Trash size={12} />} onClick={() => removeRequirement(i)} />
+                <Button
+                  type="button"
+                  variant="outline-danger"
+                  size="xs"
+                  iconOnly
+                  title={t("table.delete")}
+                  icon={<Icon.Trash size={12} />}
+                  onClick={() => removeRequirement(i)}
+                />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <select value={req.sessionType} onChange={(e) => updateRequirement(i, { sessionType: e.target.value as TimetableSessionType })} className={iS}>

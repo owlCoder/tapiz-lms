@@ -84,7 +84,7 @@ export function RoomEquipmentEditor({ room, isOpen, onClose }: RoomEquipmentEdit
                 </div>
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="outline-danger"
                   size="xs"
                   icon={<Icon.Trash size={13} />}
                   onClick={() => removeItem({ roomId, equipmentId: item.id })}

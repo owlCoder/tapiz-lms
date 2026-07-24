@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { useTranslation } from "react-i18next";
-import { Users, UserCheck, Book, WarningTriangle } from "@tapizlabs/ui";
+import { Users, UserCheck, Book, WarningTriangle, Surface } from "@tapizlabs/ui";
 import { TileDoodle } from "../../../dashboard";
 import { useFacultyKpi } from "../../hooks/useFacultyAnalytics";
 
@@ -24,10 +24,10 @@ export function FacultyKpiDashboard() {
 
       {data.subjectActivity.length > 0 && (
         <div>
-          <div className="mb-2 text-[11px] font-semibold text-txt-3">
+          <div className="mb-2 text-xs font-semibold text-txt-3">
             {t("fm.kpiDashboard.subjectActivityTitle")}
           </div>
-          <div className="overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm">
+          <Surface radius="xl" padding="none" className="overflow-hidden border-border/60 shadow-sm">
           <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
             <thead className="bg-ink-300 border-b border-border">
@@ -48,13 +48,13 @@ export function FacultyKpiDashboard() {
             </tbody>
           </table>
           </div>
-          </div>
+          </Surface>
         </div>
       )}
 
       {data.atRiskStudents.length > 0 && (
         <div>
-          <div className="mb-2 text-[11px] font-semibold text-txt-3">
+          <div className="mb-2 text-xs font-semibold text-txt-3">
             {t("fm.kpiDashboard.atRiskStudentsTitle")}
           </div>
           <div className="space-y-1">
@@ -73,10 +73,10 @@ export function FacultyKpiDashboard() {
 
 function KpiCard({ label, value, icon }: { label: string; value: number; icon: ReactElement<{ size?: number }> }) {
   return (
-    <div className="relative isolate overflow-hidden rounded-xl border border-border/70 bg-ink-200 p-4 shadow-sm">
+    <Surface radius="xl" padding="md" className="relative isolate overflow-hidden border-border/60 shadow-sm">
       <TileDoodle icon={icon} />
       <div className="font-display text-2xl font-bold text-txt-1">{value}</div>
-      <div className="mt-1 text-[11px] font-semibold text-txt-3">{label}</div>
-    </div>
+      <div className="mt-1 text-xs font-semibold text-txt-3">{label}</div>
+    </Surface>
   );
 }

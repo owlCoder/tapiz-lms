@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Surface } from "@tapizlabs/ui";
 import { useAssistantWorkload } from "../../hooks/useFacultyAnalytics";
 
 export function AssistantWorkloadTable() {
@@ -12,10 +13,10 @@ export function AssistantWorkloadTable() {
 
   return (
     <div>
-      <div className="mb-2 text-[11px] font-semibold text-txt-3">
+      <div className="mb-2 text-xs font-semibold text-txt-3">
         {t("fm.kpiDashboard.workloadTitle")}
       </div>
-      <div className="overflow-hidden rounded-xl border border-border/70 bg-ink-200 shadow-sm">
+      <Surface radius="xl" padding="none" className="overflow-hidden border-border/60 shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
             <thead className="bg-ink-300 border-b border-border">
@@ -38,7 +39,7 @@ export function AssistantWorkloadTable() {
             </tbody>
           </table>
         </div>
-      </div>
+      </Surface>
     </div>
   );
 }

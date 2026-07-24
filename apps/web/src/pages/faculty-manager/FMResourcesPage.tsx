@@ -59,7 +59,7 @@ export default function FMResourcesPage() {
   };
 
   return (
-    <div className="flex w-full flex-col gap-6 px-2 py-6">
+    <div className="space-y-5">
       <PageHeader
         title={t("inventoryPage.title")}
         subtitle={t("inventoryPage.subtitle")}

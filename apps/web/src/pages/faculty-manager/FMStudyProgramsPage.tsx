@@ -8,6 +8,7 @@ import { ConfirmDialog } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import { Surface } from "@tapizlabs/ui";
 import { Book, Plus, Check, X, Ban, CheckCircle } from "@tapizlabs/ui";
+import { TableEmptyState } from "../../shared/components/shared/TableEmptyState";
 import { facultyManagerService, type StudyProgram } from "../../features/facultyManager";
 import { Field } from "../../features/admin";
 import { InfoBanner } from "../../features/admin";
@@ -87,7 +88,7 @@ export default function FMStudyProgramsPage() {
                 {isLoading ? (
                   <tr><td colSpan={6} className="px-4 py-6 text-center text-txt-4 text-sm">{tc("common.loading")}</td></tr>
                 ) : programs.length === 0 ? (
-                  <tr><td colSpan={6} className="px-4 py-10 text-center text-txt-4 text-sm">{t("fm.studyPrograms.empty")}</td></tr>
+                  <tr><td colSpan={6}><TableEmptyState icon={<Book size={28} className="text-txt-3" />} message={t("fm.studyPrograms.empty")} /></td></tr>
                 ) : programs.map((sp) => (
                   <tr key={sp.id} className="border-t border-border transition-colors hover:bg-ink-300/50">
                     <td className={`px-4 py-3 text-[11px] font-bold text-primary-300 ${!sp.isActive ? "opacity-50" : ""}`}>{sp.shortName}</td>

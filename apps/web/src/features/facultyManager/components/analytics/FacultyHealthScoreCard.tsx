@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Skeleton, StatusBadge, type StatusBadgeVariant } from "@tapizlabs/ui";
+import { Skeleton, StatusBadge, Surface, type StatusBadgeVariant } from "@tapizlabs/ui";
 import { useFacultyHealthScore } from "../../hooks/useFacultyAnalytics";
 import type { FacultyHealthScore, HealthSubScore } from "@tapizlabs/sdk/faculty-manager";
 
@@ -34,16 +34,16 @@ export function FacultyHealthScoreCard() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-4 rounded-xl border border-border/70 bg-ink-200 p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <Surface radius="xl" className="flex flex-col gap-4 border-border/60 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="text-[11px] font-semibold text-txt-3">{t("fm.healthScore.title")}</div>
-          <p className="mt-1 max-w-md text-[12px] text-txt-4">{t("fm.healthScore.subtitle")}</p>
+          <div className="text-xs font-semibold text-txt-3">{t("fm.healthScore.title")}</div>
+          <p className="mt-1 max-w-md text-sm text-txt-4">{t("fm.healthScore.subtitle")}</p>
         </div>
         <div className="flex items-center gap-4">
-          <div className="font-display text-[40px] font-bold leading-none text-txt-1">{data.score}</div>
+          <div className="font-display text-4xl font-bold leading-none text-txt-1">{data.score}</div>
           <StatusBadge variant={BAND_VARIANT[data.band]} label={t(`fm.healthScore.band${capitalize(data.band)}`)} />
         </div>
-      </div>
+      </Surface>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
         {subScores.map(({ label, detailLabel, sub }) => (
@@ -55,16 +55,16 @@ export function FacultyHealthScoreCard() {
 }
 
 function SubScoreCell({ label, detailLabel, sub }: { label: string; detailLabel: string; sub: HealthSubScore }) {
-  const barColor = sub.score >= 75 ? "bg-(--tapiz-success)" : sub.score >= 50 ? "bg-(--tapiz-warning)" : "bg-(--tapiz-danger)";
+  const barColor = sub.score >= 75 ? "bg-good" : sub.score >= 50 ? "bg-signal-300" : "bg-warn";
   return (
-    <div className="flex flex-col gap-1.5 rounded-xl border border-border/70 bg-ink-200 p-4 shadow-sm">
-      <div className="text-[11px] font-semibold text-txt-3">{label}</div>
+    <Surface radius="xl" padding="md" className="flex flex-col gap-1.5 border-border/60 shadow-sm">
+      <div className="text-xs font-semibold text-txt-3">{label}</div>
       <div className="font-display text-2xl font-bold leading-none text-txt-1">{Math.round(sub.score)}</div>
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink-300">
         <div className={`h-full rounded-full ${barColor}`} style={{ width: `${Math.min(100, Math.max(0, sub.score))}%` }} />
       </div>
-      <div className="text-[11px] text-txt-4">{detailLabel}</div>
-    </div>
+      <div className="text-xs text-txt-4">{detailLabel}</div>
+    </Surface>
   );
 }
 

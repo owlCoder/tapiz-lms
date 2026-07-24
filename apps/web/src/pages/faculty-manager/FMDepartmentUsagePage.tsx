@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { Grid, ChevronDown, ChevronRight, Surface } from "@tapizlabs/ui";
+import { TableEmptyState } from "../../shared/components/shared/TableEmptyState";
 import { SectionHeader } from "../../features/dashboard";
 import { InfoBanner, useDepartmentUsage } from "../../features/admin";
 import type { DepartmentUsageRowDto } from "../../features/admin";
@@ -111,7 +112,7 @@ export default function FMDepartmentUsagePage() {
                   />
                 ))}
                 {!usage.isLoading && !usage.isError && rows.length === 0 && (
-                  <tr><td colSpan={4} className="px-4 py-10 text-center text-sm text-txt-4">{t("departmentUsage.empty")}</td></tr>
+                  <tr><td colSpan={4}><TableEmptyState icon={<Grid size={28} className="text-txt-3" />} message={t("departmentUsage.empty")} /></td></tr>
                 )}
               </tbody>
             </table>

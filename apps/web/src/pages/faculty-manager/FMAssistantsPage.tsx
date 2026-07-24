@@ -9,6 +9,7 @@ import { ConfirmDialog } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import { Surface } from "@tapizlabs/ui";
 import { Users, Plus, Check, X, UserCheck, UserMinus, FormError } from "@tapizlabs/ui";
+import { TableEmptyState } from "../../shared/components/shared/TableEmptyState";
 import { facultyManagerService } from "../../features/facultyManager";
 import { AdminSearchInput, Field, adminInputClass as iS } from "../../features/admin";
 import { InfoBanner } from "../../features/admin";
@@ -154,7 +155,7 @@ export default function FMAssistantsPage() {
               </thead>
               <tbody>
                 {isLoading ? <FMAssistantSkeletonRows /> : filtered.length === 0 ? (
-                  <tr><td colSpan={4} className="px-4 py-10 text-center text-txt-4 text-sm">{t("assistants.empty")}</td></tr>
+                  <tr><td colSpan={4}><TableEmptyState icon={<Users size={28} className="text-txt-3" />} message={t("assistants.empty")} /></td></tr>
                 ) : filtered.map((a) => (
                   <FMAssistantTableRow
                     key={a.id} a={a}
