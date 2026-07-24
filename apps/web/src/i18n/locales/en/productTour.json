@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "title": "Product tour",
+    "description": "Try Tapiz LMS as a student, assistant, faculty manager or admin. A live, click-around demo, no account needed."
+  },
+  "navLabel": "Product tour",
+  "hero": {
+    "pill": "Product tour",
+    "title": "Stop reading about it. Start clicking it.",
+    "description": "This is not a video or a screenshot gallery. It is the real Tapiz LMS running right here, loaded with a full sample semester. Edit a grade, mark a session, filter an audit trail, and see exactly how your week would feel.",
+    "note": "No sign-up, no card, no sales call. Nothing you do here is saved or sent anywhere.",
+    "stats": {
+      "roles": {
+        "value": "4",
+        "label": "Roles to explore"
+      },
+      "screens": {
+        "value": "14",
+        "label": "Live screens"
+      },
+      "setup": {
+        "value": "0",
+        "label": "Minutes of setup"
+      }
+    }
+  },
+  "demoLabels": {
+    "demoNavAria": "Choose a screen to explore",
+    "passThreshold": "Pass at {{points}} pts",
+    "rosterTitle": "Session 7, Computer lab",
+    "rosterPresent": "{{present}} of {{total}} present ({{pct}}%)",
+    "markAllPresent": "Mark all present",
+    "clearAll": "Clear all",
+    "present": "Present",
+    "absent": "Absent",
+    "sortBy": "Sort by",
+    "workloadSubjects": "Subjects",
+    "workloadStudents": "Students",
+    "workloadSessions": "Sessions this week",
+    "workloadLoad": "Teaching load",
+    "trendTitle": "Attendance over the semester",
+    "trendRange": "Last {{weeks}} weeks",
+    "trendSinceStart": "since week 1",
+    "trendWeek": "W{{week}}",
+    "trendChartAria": "Attendance trend for {{subject}}",
+    "filterByRole": "Filter by role",
+    "roleFilters": {
+      "all": "Everyone",
+      "superAdmin": "Administrators",
+      "facultyManager": "Faculty managers",
+      "assistant": "Assistants"
+    },
+    "searchInstitutions": "Search faculties or universities",
+    "noInstitutions": "No institutions match that search.",
+    "institutionDepartments": "Departments",
+    "institutionManagers": "Managers",
+    "institutionStudents": "Students",
+    "statusActive": "Active",
+    "statusPaused": "Paused",
+    "storageTitle": "Institution storage",
+    "storageUsed": "{{used}} GB of {{quota}} GB used ({{pct}}%)",
+    "storageShare": "{{pct}}% of everything stored"
+  },
+  "roles": {
+    "student": {
+      "label": "Student",
+      "tabTitle": "What a student sees",
+      "description": "A clear picture of every subject: what is due, how they are graded, and what happened in the last session.",
+      "groups": [
+        "All subjects, materials and syllabus in one place",
+        "Grades that always match what the assistant sees",
+        "QR check-in and a full attendance history",
+        "Quizzes and practice tests with instant results",
+        "Office hours booked in a few taps"
+      ],
+      "demos": {
+        "grades": {
+          "tab": "Grades",
+          "frameTitle": "My grades",
+          "caption": "Every point, broken down per assessment, with the pass mark drawn right on the bar. Open a subject to see where you stand."
+        },
+        "attendance": {
+          "tab": "Attendance",
+          "frameTitle": "Attendance history, Web Development",
+          "caption": "A complete record of every lecture and lab you attended, with who ran the session and when it was recorded."
+        },
+        "officeHours": {
+          "tab": "Office hours",
+          "frameTitle": "Book office hours",
+          "caption": "See who is available, how many places are left, and book a slot in one click. Change your mind and cancel just as fast."
+        },
+        "todos": {
+          "tab": "To-dos",
+          "frameTitle": "My to-dos",
+          "caption": "A personal checklist that lives beside your studies. Add a task, tick it off, keep the week under control."
+        }
+      }
+    },
+    "assistant": {
+      "label": "Assistant",
+      "tabTitle": "What an assistant sees",
+      "description": "The daily teaching toolkit: mark attendance, grade quickly, and post an announcement in the same place.",
+      "groups": [
+        "Mark a whole session's attendance in seconds",
+        "One gradebook with formulas, not five spreadsheets",
+        "Bulk grade import, shared with the roster instantly",
+        "Posts, materials and quizzes, scheduled or instant",
+        "Office-hour slots students can book themselves"
+      ],
+      "demos": {
+        "scoreSheet": {
+          "tab": "Score sheet",
+          "frameTitle": "Score sheet, Web Development",
+          "caption": "A real gradebook with formula columns, filters and live statistics. Edit a cell and watch the totals recalculate."
+        },
+        "roster": {
+          "tab": "Attendance",
+          "frameTitle": "Mark attendance",
+          "caption": "Tap a name to flip it between present and absent, or mark the whole group at once. The count updates as you go."
+        },
+        "officeHours": {
+          "tab": "Office hours",
+          "frameTitle": "My office-hour slots",
+          "caption": "Publish the times you are available and let students fill them. You see how full every slot is at a glance."
+        }
+      }
+    },
+    "facultyManager": {
+      "label": "Faculty manager",
+      "tabTitle": "What a faculty manager sees",
+      "description": "A department-wide view: who is teaching what, how the workload is distributed, and where attention is needed.",
+      "groups": [
+        "The full faculty structure in one hierarchy",
+        "Department usage and cost dashboards",
+        "Weekly and monthly reports, generated automatically",
+        "Assistant and study-program management",
+        "Absence reports without compiling anything by hand"
+      ],
+      "demos": {
+        "departments": {
+          "tab": "Departments",
+          "frameTitle": "Department overview",
+          "caption": "Switch between departments to compare staff, subjects, enrolment and attendance side by side."
+        },
+        "workload": {
+          "tab": "Teaching load",
+          "frameTitle": "Staff workload",
+          "caption": "See who is carrying the heaviest term at a glance. Sort by subjects, students or overall load to rebalance early."
+        },
+        "trend": {
+          "tab": "Trends",
+          "frameTitle": "Attendance trends",
+          "caption": "Follow attendance week by week and catch a subject slipping long before the exam period."
+        }
+      }
+    },
+    "admin": {
+      "label": "Admin",
+      "tabTitle": "What an administrator sees",
+      "description": "Institution-wide control: licenses, plans, storage and every sensitive action, logged and auditable.",
+      "groups": [
+        "Universities, faculties and departments in one place",
+        "License and plan status per institution, at a glance",
+        "A full audit trail for every sensitive action",
+        "Storage quotas and file-type policies",
+        "Faculty manager and assistant account management"
+      ],
+      "demos": {
+        "institutions": {
+          "tab": "Institutions",
+          "frameTitle": "Faculties and universities",
+          "caption": "Every institution on the platform with its plan, structure and status. Start typing to find one instantly."
+        },
+        "license": {
+          "tab": "Licenses",
+          "frameTitle": "License status",
+          "caption": "Seats in use, plan tier and renewal date per institution, so nothing lapses without warning."
+        },
+        "audit": {
+          "tab": "Audit trail",
+          "frameTitle": "Audit log",
+          "caption": "Every sensitive action, who performed it and when. Filter by role to answer the question that matters."
+        },
+        "storage": {
+          "tab": "Storage",
+          "frameTitle": "Storage and quotas",
+          "caption": "Watch how the institution's quota is spent across materials, submissions and documents before it runs out."
+        }
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "Your turn",
+    "title": "Now do it with your own subject.",
+    "description": "You have seen the sample semester. The next one can be yours: your students, your grading formula, your first session marked before the day is out.",
+    "primary": "Start free",
+    "secondary": "Talk to us",
+    "points": [
+      "Free with your first subject",
+      "No card required",
+      "Ready in minutes, not a term"
+    ]
+  }
+}

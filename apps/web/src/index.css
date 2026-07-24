@@ -531,8 +531,8 @@ html.dark [class*="text-gray-300"] {
 
 html.dark .bg-primary-50,
 html.dark .bg-primary-100,
-html.dark [class*="bg-primary-50"],
-html.dark [class*="bg-primary-100"] {
+html.dark [class~="bg-primary-50"],
+html.dark [class~="bg-primary-100"] {
   background-color: color-mix(in srgb, var(--color-primary-300) 10%, var(--color-ink-100)) !important;
 }
 
@@ -553,12 +553,12 @@ html.dark [class*="text-primary-500"] {
 }
 
 html:not(.dark) .bg-primary-50,
-html:not(.dark) [class*="bg-primary-50"] {
+html:not(.dark) [class~="bg-primary-50"] {
   background-color: color-mix(in srgb, var(--color-primary-300) 8%, white) !important;
 }
 
 html:not(.dark) .bg-primary-100,
-html:not(.dark) [class*="bg-primary-100"] {
+html:not(.dark) [class~="bg-primary-100"] {
   background-color: color-mix(in srgb, var(--color-primary-300) 14%, white) !important;
 }
 

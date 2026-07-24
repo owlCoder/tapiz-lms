@@ -1,0 +1,225 @@
+{
+  "meta": {
+    "title": "Visite du produit",
+    "description": "Essayez Tapiz LMS en tant qu'étudiant, assistant, responsable de faculté ou administrateur. Une démo en direct, sans compte."
+  },
+  "navLabel": "Visite du produit",
+  "hero": {
+    "pill": "Visite du produit",
+    "title": "Arrêtez de lire. Commencez à cliquer.",
+    "description": "Ce n'est ni une vidéo ni une galerie de captures. C'est le vrai Tapiz LMS qui tourne ici même, rempli d'un semestre complet. Modifiez une note, marquez une séance, filtrez un journal d'audit, et voyez exactement à quoi ressemblerait votre semaine.",
+    "note": "Sans inscription, sans carte, sans appel commercial. Rien de ce que vous faites ici n'est enregistré ni envoyé où que ce soit.",
+    "stats": {
+      "roles": {
+        "value": "4",
+        "label": "Rôles à explorer"
+      },
+      "screens": {
+        "value": "14",
+        "label": "Écrans en direct"
+      },
+      "setup": {
+        "value": "0",
+        "label": "Minute de configuration"
+      }
+    }
+  },
+  "demoLabels": {
+    "demoNavAria": "Choisissez un écran à explorer",
+    "passThreshold": "Seuil de réussite : {{points}} pts",
+    "rosterTitle": "Séance 7, salle informatique",
+    "rosterPresent": "{{present}} présents sur {{total}} ({{pct}} %)",
+    "markAllPresent": "Tous présents",
+    "clearAll": "Tout effacer",
+    "present": "Présent",
+    "absent": "Absent",
+    "sortBy": "Trier par",
+    "workloadSubjects": "Cours",
+    "workloadStudents": "Étudiants",
+    "workloadSessions": "Séances cette semaine",
+    "workloadLoad": "Charge d'enseignement",
+    "trendTitle": "Présence sur le semestre",
+    "trendRange": "{{weeks}} dernières semaines",
+    "trendSinceStart": "depuis la semaine 1",
+    "trendWeek": "S{{week}}",
+    "trendChartAria": "Évolution de la présence pour {{subject}}",
+    "filterByRole": "Filtrer par rôle",
+    "roleFilters": {
+      "all": "Tout le monde",
+      "superAdmin": "Administrateurs",
+      "facultyManager": "Responsables de faculté",
+      "assistant": "Assistants"
+    },
+    "searchInstitutions": "Rechercher une faculté ou une université",
+    "noInstitutions": "Aucun établissement ne correspond à cette recherche.",
+    "institutionDepartments": "Départements",
+    "institutionManagers": "Responsables",
+    "institutionStudents": "Étudiants",
+    "statusActive": "Actif",
+    "statusPaused": "En pause",
+    "storageTitle": "Stockage de l'établissement",
+    "storageUsed": "{{used}} Go utilisés sur {{quota}} Go ({{pct}} %)",
+    "storageShare": "{{pct}} % du total stocké"
+  },
+  "roles": {
+    "student": {
+      "label": "Étudiant",
+      "tabTitle": "Ce que voit un étudiant",
+      "description": "Une vue claire de chaque cours : ce qui est à rendre, comment il est noté, et ce qui s'est passé lors de la dernière séance.",
+      "groups": [
+        "Tous les cours, supports et syllabus au même endroit",
+        "Des notes toujours identiques à celles de l'assistant",
+        "Enregistrement par QR code et historique complet",
+        "Quiz et tests d'entraînement avec résultats immédiats",
+        "Un créneau de permanence réservé en quelques clics"
+      ],
+      "preview": {
+        "title": "Historique de présence, Développement web"
+      },
+      "demos": {
+        "grades": {
+          "tab": "Notes",
+          "frameTitle": "Mes notes",
+          "caption": "Chaque point, détaillé par évaluation, avec le seuil de réussite tracé sur la barre. Ouvrez un cours pour voir où vous en êtes."
+        },
+        "attendance": {
+          "tab": "Présence",
+          "frameTitle": "Historique de présence, Développement web",
+          "caption": "Le relevé complet de chaque cours et TP suivi, avec l'enseignant de la séance et la date d'enregistrement."
+        },
+        "officeHours": {
+          "tab": "Permanences",
+          "frameTitle": "Réserver une permanence",
+          "caption": "Voyez qui est disponible, combien de places restent, et réservez en un clic. L'annulation est tout aussi rapide."
+        },
+        "todos": {
+          "tab": "Tâches",
+          "frameTitle": "Mes tâches",
+          "caption": "Une liste personnelle à côté de vos cours. Ajoutez une tâche, cochez-la, gardez la semaine sous contrôle."
+        }
+      }
+    },
+    "assistant": {
+      "label": "Assistant",
+      "tabTitle": "Ce que voit un assistant",
+      "description": "L'outil quotidien d'enseignement : marquer la présence, noter rapidement et publier une annonce au même endroit.",
+      "groups": [
+        "La présence de toute une séance marquée en secondes",
+        "Un seul cahier de notes avec formules, pas cinq tableurs",
+        "Import de notes en masse, visible aussitôt par la classe",
+        "Annonces, supports et quiz, planifiés ou immédiats",
+        "Des créneaux de permanence que les étudiants réservent seuls"
+      ],
+      "preview": {
+        "title": "Feuille de notes, Développement web"
+      },
+      "demos": {
+        "scoreSheet": {
+          "tab": "Feuille de notes",
+          "frameTitle": "Feuille de notes, Développement web",
+          "caption": "Un vrai cahier de notes avec colonnes de formules, filtres et statistiques en direct. Modifiez une cellule, les totaux se recalculent."
+        },
+        "roster": {
+          "tab": "Présence",
+          "frameTitle": "Marquer la présence",
+          "caption": "Touchez un nom pour basculer entre présent et absent, ou marquez tout le groupe d'un coup. Le compteur suit."
+        },
+        "officeHours": {
+          "tab": "Permanences",
+          "frameTitle": "Mes créneaux de permanence",
+          "caption": "Publiez vos disponibilités et laissez les étudiants les remplir. Vous voyez le taux de remplissage en un coup d'œil."
+        }
+      }
+    },
+    "facultyManager": {
+      "label": "Responsable de faculté",
+      "tabTitle": "Ce que voit un responsable de faculté",
+      "description": "Une vue à l'échelle de la faculté : qui enseigne quoi, comment la charge est répartie, et où l'attention est nécessaire.",
+      "groups": [
+        "Toute la structure de la faculté dans une hiérarchie claire",
+        "Tableaux de bord d'utilisation et de coûts par département",
+        "Résumés hebdomadaires et mensuels générés automatiquement",
+        "Gestion des assistants et des programmes d'études",
+        "Rapports d'absences sans compilation manuelle"
+      ],
+      "demo": {
+        "frameTitle": "Aperçu du département",
+        "assistants": "Assistants",
+        "subjects": "Cours actifs",
+        "students": "Étudiants",
+        "attendance": "Présence moyenne",
+        "chartLabel": "Étudiants par département"
+      },
+      "demos": {
+        "departments": {
+          "tab": "Départements",
+          "frameTitle": "Aperçu des départements",
+          "caption": "Passez d'un département à l'autre pour comparer effectifs, cours, inscriptions et présence côte à côte."
+        },
+        "workload": {
+          "tab": "Charge",
+          "frameTitle": "Charge des enseignants",
+          "caption": "Voyez d'un coup d'œil qui porte le semestre le plus lourd. Triez par cours, étudiants ou charge globale pour rééquilibrer tôt."
+        },
+        "trend": {
+          "tab": "Tendances",
+          "frameTitle": "Tendances de présence",
+          "caption": "Suivez la présence semaine après semaine et repérez un cours qui décroche bien avant les examens."
+        }
+      }
+    },
+    "admin": {
+      "label": "Administrateur",
+      "tabTitle": "Ce que voit un administrateur",
+      "description": "Un contrôle à l'échelle de l'établissement : licences, forfaits, stockage et chaque action sensible, journalisée et auditable.",
+      "groups": [
+        "Universités, facultés et départements au même endroit",
+        "Statut de licence et de forfait par établissement, en un coup d'œil",
+        "Un historique d'audit complet pour chaque action sensible",
+        "Quotas de stockage et règles de types de fichiers",
+        "Gestion des comptes responsables de faculté et assistants"
+      ],
+      "demo": {
+        "frameTitle": "Statut de licence",
+        "renewalSoon": "Renouvellement bientôt",
+        "seatsUsed": "{{used}} / {{total}} licences utilisées",
+        "renewsIn": "Renouvellement dans {{days}} jours",
+        "renewsToday": "Renouvellement aujourd'hui"
+      },
+      "demos": {
+        "institutions": {
+          "tab": "Établissements",
+          "frameTitle": "Facultés et universités",
+          "caption": "Tous les établissements de la plateforme avec forfait, structure et statut. Commencez à taper pour en trouver un."
+        },
+        "license": {
+          "tab": "Licences",
+          "frameTitle": "Statut de licence",
+          "caption": "Licences utilisées, niveau de forfait et date de renouvellement par établissement, pour que rien n'expire sans prévenir."
+        },
+        "audit": {
+          "tab": "Journal d'audit",
+          "frameTitle": "Journal d'audit",
+          "caption": "Chaque action sensible, son auteur et sa date. Filtrez par rôle pour répondre à la question qui compte."
+        },
+        "storage": {
+          "tab": "Stockage",
+          "frameTitle": "Stockage et quotas",
+          "caption": "Suivez la répartition du quota entre supports, rendus et documents avant d'arriver à saturation."
+        }
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "À vous de jouer",
+    "title": "Faites-le maintenant avec votre propre cours.",
+    "description": "Vous avez vu le semestre d'exemple. Le prochain peut être le vôtre : vos étudiants, votre formule de notation, votre première séance marquée avant la fin de la journée.",
+    "primary": "Commencer gratuitement",
+    "secondary": "Contactez-nous",
+    "points": [
+      "Gratuit avec votre premier cours",
+      "Sans carte bancaire",
+      "Prêt en quelques minutes, pas en un semestre"
+    ]
+  }
+}

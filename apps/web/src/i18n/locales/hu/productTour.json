@@ -1,0 +1,225 @@
+{
+  "meta": {
+    "title": "Termékbemutató",
+    "description": "Próbálja ki a Tapiz LMS-t diákként, gyakornokként, kari menedzserként vagy adminként. Élő demó, fiók nélkül."
+  },
+  "navLabel": "Termékbemutató",
+  "hero": {
+    "pill": "Termékbemutató",
+    "title": "Ne olvasson róla. Kattintson bele.",
+    "description": "Ez nem videó és nem képernyőkép-galéria. Ez a valódi Tapiz LMS fut itt helyben, egy teljes minta félévvel feltöltve. Írjon át egy jegyet, rögzítsen egy órát, szűrje a naplót, és pontosan látni fogja, milyen lenne a hete.",
+    "note": "Regisztráció, bankkártya és értékesítői hívás nélkül. Semmi, amit itt csinál, nincs elmentve vagy elküldve.",
+    "stats": {
+      "roles": {
+        "value": "4",
+        "label": "Felfedezhető szerepkör"
+      },
+      "screens": {
+        "value": "14",
+        "label": "Élő képernyő"
+      },
+      "setup": {
+        "value": "0",
+        "label": "Perc beállítás"
+      }
+    }
+  },
+  "demoLabels": {
+    "demoNavAria": "Válasszon képernyőt a felfedezéshez",
+    "passThreshold": "Ponthatár: {{points}} pont",
+    "rosterTitle": "7. óra, számítógépes labor",
+    "rosterPresent": "{{present}} jelen a(z) {{total}} főből ({{pct}}%)",
+    "markAllPresent": "Mindenki jelen",
+    "clearAll": "Összes törlése",
+    "present": "Jelen",
+    "absent": "Hiányzik",
+    "sortBy": "Rendezés",
+    "workloadSubjects": "Tantárgy",
+    "workloadStudents": "Diák",
+    "workloadSessions": "Óra ezen a héten",
+    "workloadLoad": "Oktatási terhelés",
+    "trendTitle": "Jelenlét a félév során",
+    "trendRange": "Utolsó {{weeks}} hét",
+    "trendSinceStart": "az 1. héthez képest",
+    "trendWeek": "{{week}}. hét",
+    "trendChartAria": "Jelenléti trend, {{subject}}",
+    "filterByRole": "Szűrés szerepkör szerint",
+    "roleFilters": {
+      "all": "Mindenki",
+      "superAdmin": "Adminisztrátorok",
+      "facultyManager": "Kari menedzserek",
+      "assistant": "Gyakornokok"
+    },
+    "searchInstitutions": "Kar vagy egyetem keresése",
+    "noInstitutions": "Nincs a keresésnek megfelelő intézmény.",
+    "institutionDepartments": "Tanszék",
+    "institutionManagers": "Menedzser",
+    "institutionStudents": "Diák",
+    "statusActive": "Aktív",
+    "statusPaused": "Szüneteltetve",
+    "storageTitle": "Intézményi tárhely",
+    "storageUsed": "{{used}} GB felhasználva a(z) {{quota}} GB-ból ({{pct}}%)",
+    "storageShare": "A tárolt tartalom {{pct}}%-a"
+  },
+  "roles": {
+    "student": {
+      "label": "Diák",
+      "tabTitle": "Amit egy diák lát",
+      "description": "Áttekinthető kép minden tantárgyról: mi van soron, hogyan osztályozzák, és mi történt a legutóbbi órán.",
+      "groups": [
+        "Minden tantárgy, anyag és tanmenet egy helyen",
+        "Jegyek, amik mindig megegyeznek a gyakornokéval",
+        "QR bejelentkezés és teljes jelenléti előzmény",
+        "Kvízek és gyakorlótesztek azonnali eredménnyel",
+        "Konzultációs időpont pár kattintással lefoglalva"
+      ],
+      "preview": {
+        "title": "Jelenléti előzmény, Webfejlesztés"
+      },
+      "demos": {
+        "grades": {
+          "tab": "Jegyek",
+          "frameTitle": "Jegyeim",
+          "caption": "Minden pont értékelésenként lebontva, a ponthatárral egyenesen a sávra rajzolva. Nyisson meg egy tantárgyat, és látja, hol tart."
+        },
+        "attendance": {
+          "tab": "Jelenlét",
+          "frameTitle": "Jelenléti előzmény, Webfejlesztés",
+          "caption": "Teljes kimutatás minden látogatott előadásról és gyakorlatról, az óra oktatójával és a rögzítés időpontjával."
+        },
+        "officeHours": {
+          "tab": "Konzultáció",
+          "frameTitle": "Konzultáció foglalása",
+          "caption": "Látja, ki elérhető és hány hely maradt, és egy kattintással foglal. A lemondás ugyanilyen gyors."
+        },
+        "todos": {
+          "tab": "Teendők",
+          "frameTitle": "Teendőim",
+          "caption": "Személyes lista a tanulmányai mellett. Vegyen fel egy feladatot, pipálja ki, és tartsa kézben a hetet."
+        }
+      }
+    },
+    "assistant": {
+      "label": "Gyakornok",
+      "tabTitle": "Amit egy gyakornok lát",
+      "description": "A napi oktatási eszköztár: jelenlét rögzítése, gyors értékelés és közlemény közzététele egy helyen.",
+      "groups": [
+        "Egy egész óra jelenléte másodpercek alatt rögzítve",
+        "Egy pontszámtábla képletekkel, nem öt táblázat",
+        "Tömeges jegyimport, azonnal látható a csoportnak",
+        "Közlemények, anyagok és kvízek, ütemezve vagy azonnal",
+        "Konzultációs időpontok, amiket a diákok maguk foglalnak"
+      ],
+      "preview": {
+        "title": "Pontszámtábla, Webfejlesztés"
+      },
+      "demos": {
+        "scoreSheet": {
+          "tab": "Pontszámtábla",
+          "frameTitle": "Pontszámtábla, Webfejlesztés",
+          "caption": "Valódi pontszámtábla képletoszlopokkal, szűrőkkel és élő statisztikával. Írjon át egy cellát, és az összegek újraszámolódnak."
+        },
+        "roster": {
+          "tab": "Jelenlét",
+          "frameTitle": "Jelenlét rögzítése",
+          "caption": "Koppintson egy névre a jelen és hiányzik között váltáshoz, vagy jelölje az egész csoportot egyszerre. A számláló követi."
+        },
+        "officeHours": {
+          "tab": "Konzultáció",
+          "frameTitle": "Konzultációs időpontjaim",
+          "caption": "Tegye közzé, mikor elérhető, és hagyja, hogy a diákok feltöltsék. A telítettséget egy pillantással látja."
+        }
+      }
+    },
+    "facultyManager": {
+      "label": "Kari menedzser",
+      "tabTitle": "Amit egy kari menedzser lát",
+      "description": "Kar-szintű áttekintés: ki mit tanít, hogyan oszlik meg a terhelés, és hol van szükség figyelemre.",
+      "groups": [
+        "A teljes kari struktúra egy hierarchiában",
+        "Tanszéki kihasználtsági és költség áttekintések",
+        "Heti és havi jelentések, automatikusan generálva",
+        "Gyakornok- és tanulmányiprogram-kezelés",
+        "Hiányzási jelentések kézi összeállítás nélkül"
+      ],
+      "demo": {
+        "frameTitle": "Tanszéki áttekintés",
+        "assistants": "Gyakornok",
+        "subjects": "Aktív tantárgy",
+        "students": "Diák",
+        "attendance": "Átlagos jelenlét",
+        "chartLabel": "Diákok tanszékenként"
+      },
+      "demos": {
+        "departments": {
+          "tab": "Tanszékek",
+          "frameTitle": "Tanszéki áttekintés",
+          "caption": "Váltson a tanszékek között, és hasonlítsa össze az oktatókat, tantárgyakat, létszámot és jelenlétet egymás mellett."
+        },
+        "workload": {
+          "tab": "Terhelés",
+          "frameTitle": "Oktatói terhelés",
+          "caption": "Egy pillantással látja, kire jut a legnehezebb félév. Rendezze tantárgy, diákszám vagy teljes terhelés szerint, és időben egyensúlyozzon."
+        },
+        "trend": {
+          "tab": "Trendek",
+          "frameTitle": "Jelenléti trendek",
+          "caption": "Kövesse a jelenlétet hétről hétre, és vegye észre a lemaradó tantárgyat jóval a vizsgaidőszak előtt."
+        }
+      }
+    },
+    "admin": {
+      "label": "Adminisztrátor",
+      "tabTitle": "Amit egy adminisztrátor lát",
+      "description": "Intézményszintű irányítás: licencek, csomagok, tárhely és minden érzékeny művelet naplózva és ellenőrizhető módon.",
+      "groups": [
+        "Egyetemek, karok és tanszékek egy helyen",
+        "Licenc- és csomagállapot intézményenként, egy pillantással",
+        "Teljes naplózás minden érzékeny művelethez",
+        "Tárhelykvóták és fájltípus-szabályzatok",
+        "Kari menedzser- és gyakornokfiók-kezelés"
+      ],
+      "demo": {
+        "frameTitle": "Licencállapot",
+        "renewalSoon": "Hamarosan megújul",
+        "seatsUsed": "{{used}} / {{total}} hely felhasználva",
+        "renewsIn": "Megújul {{days}} nap múlva",
+        "renewsToday": "Ma megújul"
+      },
+      "demos": {
+        "institutions": {
+          "tab": "Intézmények",
+          "frameTitle": "Karok és egyetemek",
+          "caption": "A platform összes intézménye csomaggal, struktúrával és állapottal. Kezdjen gépelni, és azonnal megtalálja."
+        },
+        "license": {
+          "tab": "Licencek",
+          "frameTitle": "Licencállapot",
+          "caption": "Felhasznált helyek, csomagszint és megújulási dátum intézményenként, hogy semmi ne járjon le előzetes jelzés nélkül."
+        },
+        "audit": {
+          "tab": "Napló",
+          "frameTitle": "Műveleti napló",
+          "caption": "Minden érzékeny művelet, ki végezte és mikor. Szűrjön szerepkörre, és megkapja a lényeges választ."
+        },
+        "storage": {
+          "tab": "Tárhely",
+          "frameTitle": "Tárhely és kvóták",
+          "caption": "Kövesse, mire megy el az intézmény kvótája az anyagok, beadandók és dokumentumok között, mielőtt elfogyna."
+        }
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "Most Ön jön",
+    "title": "Most csinálja végig a saját tantárgyával.",
+    "description": "Látta a minta félévet. A következő már az Öné lehet: az Ön diákjai, az Ön értékelési képlete, az Ön első órája még ma rögzítve.",
+    "primary": "Kezdés ingyen",
+    "secondary": "Lépjen kapcsolatba velünk",
+    "points": [
+      "Ingyenes az első tantárggyal",
+      "Bankkártya nélkül",
+      "Percek alatt kész, nem egy félév alatt"
+    ]
+  }
+}

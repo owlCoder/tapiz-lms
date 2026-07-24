@@ -1,0 +1,41 @@
+import { useMemo, useState } from "react";
+import { AuditLogTable } from "../../../audit/components/AuditLogTable";
+import { useNamespace } from "../../../../i18n/useNamespace";
+import { buildMockAuditEntries } from "../../models/mockAuditEntries";
+
+const ROLE_FILTERS = ["all", "superAdmin", "facultyManager", "assistant"] as const;
+
+export function AuditTrailDemo() {
+  const { t } = useNamespace(["productTour", "audit", "common"]);
+  const [entries] = useState(buildMockAuditEntries);
+  const [role, setRole] = useState<(typeof ROLE_FILTERS)[number]>("all");
+
+  const filtered = useMemo(
+    () => (role === "all" ? entries : entries.filter((entry) => entry.actorRole === role)),
+    [entries, role],
+  );
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-xs font-semibold text-txt-3">{t("demoLabels.filterByRole")}</span>
+        {ROLE_FILTERS.map((id) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setRole(id)}
+            className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+              role === id
+                ? "border-primary-300/30 bg-primary-300/10 text-primary-300"
+                : "border-border/55 bg-ink-200/70 text-txt-3 hover:bg-ink-100/40"
+            }`}
+          >
+            {t(`demoLabels.roleFilters.${id}`)}
+          </button>
+        ))}
+      </div>
+
+      <AuditLogTable entries={filtered} isLoading={false} />
+    </div>
+  );
+}

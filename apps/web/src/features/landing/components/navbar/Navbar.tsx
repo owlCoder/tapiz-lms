@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, LandingNavbarShell, type LandingNavbarItem } from "@tapizlabs/ui";
 import { useAuth } from "../../../auth";
 import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
@@ -21,6 +21,8 @@ export function Navbar() {
   const authTarget = useAuthTarget();
   const { theme, setTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
+  const location = useLocation();
+  const anchorPrefix = location.pathname === "/" ? "" : "/";
 
   // LandingNavbarShell has no built-in scroll-state prop, so this app
   // toggles it locally via `className` (a prop the shell already supports)
@@ -34,19 +36,19 @@ export function Navbar() {
 
   const dropdowns: DropdownItem[] = [
     { id: "products", label: t("navbar.products"), variant: "products" },
-    { id: "solutions", label: t("navbar.solutions"), variant: "solutions" },
+    { id: "solutions", label: t("navbar.features"), variant: "solutions" },
   ];
 
   const items: LandingNavbarItem[] = [
     ...dropdowns.map(({ id, label, variant }) => ({
-      href: `#${id}`,
+      href: `${anchorPrefix}#${id}`,
       label,
       dropdown: (panelId: string) => <MegaMenu id={panelId} variant={variant} />,
       dropdownMobile: <MegaMenu id={`${id}-mobile`} variant={variant} context="mobile" />,
     })),
-    { href: "#features", label: t("navbar.features") },
-    { href: "#pricing", label: t("navbar.pricing") },
-    { href: "#faq", label: t("navbar.faq") },
+    { href: `${anchorPrefix}#pricing`, label: t("navbar.pricing") },
+    { href: `${anchorPrefix}#faq`, label: t("navbar.faq") },
+    { href: "/product-tour", label: t("navbar.productTour") },
   ];
 
   return (

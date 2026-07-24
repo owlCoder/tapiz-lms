@@ -227,14 +227,18 @@ html:has(main.lp-page) ::-webkit-scrollbar-thumb:active {
 
 /* ---------- focus ring (binding: ink ring, 2px offset, rust ring color) ---------- */
 
+/* No `border-radius` here: the outline already follows each element's own
+   shape, and forcing a value squared off rounded controls while they were
+   focused (e.g. the 2FA code inputs, which are `rounded-xl`). Only elements
+   with no radius of their own get the small default. */
 .lp-page a:focus-visible,
 .lp-page button:focus-visible,
 .lp-page input:focus-visible,
 .lp-page [tabindex]:focus-visible {
   outline: 2px solid var(--lp-rust);
   outline-offset: 2px;
-  border-radius: 2px;
 }
+
 
 /* ---------- section header (Fraunces H2 + one hand-drawn underline mark) ---------- */
 
@@ -303,15 +307,19 @@ html:has(main.lp-page) ::-webkit-scrollbar-thumb:active {
    loses sticky-on-scroll, and the button stops floating over the viewport
    and instead sits in normal document flow, adding its own height to the
    page (visible as extra blank space below the footer). */
-.lp-page > *:not(.tapiz-landing-navbar):not(.lp-back-to-top) {
+.lp-page > *:not(.tapiz-landing-navbar):not(.lp-back-to-top):not(.lp-tour-page-aurora):not(.lp-tour-page-grid) {
   position: relative;
   z-index: 1;
 }
 
 /* ---------- buttons: rust primary fill, ink ghost/secondary ---------- */
 
-.lp-page:not(.auth-page) .btn-primary,
-.lp-page:not(.auth-page) .btn-secondary {
+/* `:not(.tapiz-app-scope *)` keeps these marketing overrides out of the
+   product-tour demo frame: the real DS buttons mounted in there must stay
+   theme-aware (they follow .tapiz-app-scope's light/dark ocean tokens),
+   not get repainted with the landing page's flat accent fill. */
+.lp-page:not(.auth-page) .btn-primary:not(.tapiz-app-scope *),
+.lp-page:not(.auth-page) .btn-secondary:not(.tapiz-app-scope *) {
   border-radius: var(--lp-radius-sm);
   font-family: var(--lp-font);
   font-weight: 600;
@@ -321,31 +329,31 @@ html:has(main.lp-page) ::-webkit-scrollbar-thumb:active {
   transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out !important;
 }
 
-.lp-page:not(.auth-page) .btn-primary {
+.lp-page:not(.auth-page) .btn-primary:not(.tapiz-app-scope *) {
   background: var(--lp-rust-strong) !important;
   color: #ffffff !important;
   border: 1px solid var(--lp-rust-strong) !important;
 }
 
-.lp-page:not(.auth-page) .btn-primary:hover {
+.lp-page:not(.auth-page) .btn-primary:not(.tapiz-app-scope *):hover {
   background: color-mix(in srgb, var(--lp-rust-strong) 88%, black) !important;
   color: #ffffff !important;
   border-color: color-mix(in srgb, var(--lp-rust-strong) 88%, black) !important;
 }
 
-.lp-page:not(.auth-page) .btn-secondary {
+.lp-page:not(.auth-page) .btn-secondary:not(.tapiz-app-scope *) {
   background: var(--lp-surface) !important;
   color: var(--lp-text) !important;
   border: 1px solid var(--lp-border-hi) !important;
 }
 
-.lp-page:not(.auth-page) .btn-secondary:hover {
+.lp-page:not(.auth-page) .btn-secondary:not(.tapiz-app-scope *):hover {
   background: var(--lp-canvas-alt) !important;
   border-color: var(--lp-text) !important;
 }
 
-.lp-page:not(.auth-page) .btn-primary:active,
-.lp-page:not(.auth-page) .btn-secondary:active {
+.lp-page:not(.auth-page) .btn-primary:not(.tapiz-app-scope *):active,
+.lp-page:not(.auth-page) .btn-secondary:not(.tapiz-app-scope *):active {
   opacity: 0.85;
 }
 
@@ -478,6 +486,27 @@ html:has(main.lp-page) ::-webkit-scrollbar-thumb:active {
 .lp-page .tapiz-landing-navbar__link:hover::after,
 .lp-page .tapiz-landing-navbar__link.is-active::after {
   transform: scaleX(1);
+}
+
+/* Product tour nav link: the one deliberately "loud" nav item, styled as a
+   filled pill so it reads as its own call-to-action rather than another
+   plain text link — no sliding underline (it doesn't need one). */
+.lp-page .tapiz-landing-navbar__link[href="/product-tour"] {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  color: var(--lp-rust);
+  background: color-mix(in srgb, var(--lp-rust) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lp-rust) 30%, transparent);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.lp-page .tapiz-landing-navbar__link[href="/product-tour"]:hover {
+  color: var(--lp-canvas);
+  background: var(--lp-rust);
+}
+
+.lp-page .tapiz-landing-navbar__link[href="/product-tour"]::after {
+  content: none;
 }
 
 /* scroll state: cream -> white + hairline shadow. Base --tapiz-navbar-bg is
@@ -4239,4 +4268,877 @@ html.dark .lp-footer-strip {
   color: var(--lp-muted);
   background: color-mix(in srgb, var(--lp-muted) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--lp-muted) 30%, transparent);
+}
+
+/* Product tour page (/product-tour): reuses .lp-integration-* primitives
+   (hero, tabs, panel, card grids, stat grid) and only adds the mock-preview
+   card layout + closing CTA below. */
+/* Reassurance line, set apart from the stats as a quiet chip so the hero
+   reads title -> promise -> proof -> "there's no catch". */
+.lp-tour-hero-note {
+  display: inline-block;
+  margin-top: 0;
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--lp-radius-pill);
+  border: 1px solid var(--lp-border);
+  background: color-mix(in srgb, var(--lp-surface) 70%, transparent);
+  font-size: 0.83rem;
+  color: var(--lp-muted-2);
+}
+
+.lp-tour-progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-ink-300);
+  overflow: hidden;
+}
+
+.lp-tour-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-primary-300);
+  transition: width 0.4s ease;
+}
+
+.lp-tour-cta-section {
+  position: relative;
+  overflow: hidden;
+  /* Translucent, not the opaque canvas-alt: the page-wide aurora/grid runs
+     behind this band so the closing section stays part of the same surface. */
+  background: color-mix(in srgb, var(--lp-canvas-alt) 72%, transparent);
+  text-align: center;
+  padding-top: clamp(3.5rem, 7vw, 5rem);
+  padding-bottom: clamp(3.5rem, 7vw, 5rem);
+}
+
+/* Hairline top edge in the ocean pair, so the closing band reads as a
+   deliberate destination rather than another grey section. */
+.lp-tour-cta-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--lp-tour-accent) 28%,
+    var(--lp-tour-accent-2) 72%,
+    transparent
+  );
+  opacity: 0.55;
+}
+
+.lp-tour-cta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.lp-tour-cta-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: var(--lp-radius-pill);
+  border: 1px solid color-mix(in srgb, var(--lp-tour-accent) 30%, transparent);
+  background: color-mix(in srgb, var(--lp-tour-accent) 9%, transparent);
+  color: var(--lp-tour-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Reassurance row directly under the buttons: removes the last objections
+   at the exact moment the reader decides. */
+.lp-tour-cta-points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-tour-cta-points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--lp-muted-2);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.lp-tour-cta-points svg {
+  flex: none;
+  color: var(--lp-tour-accent-2);
+}
+
+.lp-tour-cta-bg-glyph {
+  position: absolute;
+  z-index: 0;
+  color: var(--lp-tour-accent);
+  opacity: 0.055;
+  pointer-events: none;
+}
+
+.lp-tour-cta-bg-glyph-2,
+.lp-tour-cta-bg-glyph-4,
+.lp-tour-cta-bg-glyph-6 {
+  color: var(--lp-tour-accent-2);
+  opacity: 0.07;
+}
+
+.lp-tour-cta-bg-glyph-1 { top: 12%; left: 6%; width: 44px; transform: rotate(-10deg); }
+.lp-tour-cta-bg-glyph-2 { bottom: 14%; left: 12%; width: 36px; transform: rotate(8deg); }
+.lp-tour-cta-bg-glyph-3 { top: 18%; right: 8%; width: 40px; transform: rotate(12deg); }
+.lp-tour-cta-bg-glyph-4 { bottom: 12%; right: 13%; width: 34px; transform: rotate(-7deg); }
+.lp-tour-cta-bg-glyph-5,
+.lp-tour-cta-bg-glyph-6 { display: none; }
+
+@media (max-width: 860px) {
+  .lp-tour-cta-bg-glyph {
+    display: none;
+  }
+}
+
+.lp-tour-cta-inner h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--lp-font-display);
+  font-variation-settings: "SOFT" 60, "opsz" 72;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 500;
+  color: var(--lp-text);
+}
+
+.lp-tour-cta-inner p {
+  margin: 0 0 1.75rem;
+  color: var(--lp-muted);
+  font-size: 1.02rem;
+}
+
+.lp-tour-cta-inner .lp-integration-hero-actions {
+  margin-top: 0;
+  justify-content: center;
+}
+
+
+/* Demo frame: hosts REAL authenticated-app components (scoresheet,
+   attendance table, ...) inside the cream/rust marketing page. The app's
+   DS tokens (--color-*, --tapiz-*) are normally only ever set on <html>
+   (light/dark + 8 data-skin variants) — mounting the real theme classes
+   here would leak the app palette onto the rest of the locked landing
+   page. Instead this locally re-declares the same custom properties (light
+   theme / default skin values, copied from tapiz-design-system's
+   `html:not(.dark)` block) scoped to `.tapiz-app-scope`, so every Tailwind
+   utility class the real components use (`text-txt-1`, `border-border`,
+   `bg-tint-lavender`, ...) resolves correctly without ever touching
+   <html> or affecting anything outside this container. */
+.tapiz-app-scope {
+  color-scheme: light;
+
+  /* Ocean skin, light values (mirrors tapiz-design-system's
+     `html:not(.dark)[data-skin="ocean"]`). The demos previously copied the
+     default purple skin, which is why real components rendered indigo
+     badges/icons against the ocean marketing page. */
+  --color-ink-000: #ffffff;
+  --color-ink-100: #f5f7fa;
+  --color-ink-200: #ffffff;
+  --color-ink-300: #eef2f7;
+  --color-ink-400: #e2e8f0;
+  --color-ink-500: #cbd5e1;
+  --color-border: #e2e8f0;
+  --color-border-hi: #cbd5e1;
+  --color-txt-1: #101725;
+  --color-txt-2: #414d61;
+  --color-txt-3: #6b7789;
+  --color-txt-4: #9aa4b5;
+
+  --color-primary-300: #2f6ab6;
+  --color-primary-400: #265593;
+  --color-primary-500: #1e4271;
+  --color-signal-300: #17b3a3;
+  --color-signal-400: #0f9184;
+  --color-signal-500: #0b7568;
+  --color-warn: #cb3446;
+  --color-good: #327338;
+
+  --color-tint-lavender: color-mix(in srgb, var(--color-primary-300) 8%, var(--color-ink-200));
+  --color-tint-peach: color-mix(in srgb, var(--color-signal-400) 8%, var(--color-ink-200));
+
+  --tapiz-bg-canvas: var(--color-ink-100);
+  --tapiz-bg-page: var(--color-ink-100);
+  --tapiz-bg-surface: var(--color-ink-200);
+  --tapiz-bg-surface-muted: var(--color-ink-300);
+  --tapiz-bg-surface-raised: var(--color-ink-200);
+  --tapiz-bg-overlay: color-mix(in srgb, var(--color-txt-1) 45%, transparent);
+
+  --tapiz-border-subtle: var(--color-border);
+  --tapiz-border-strong: var(--color-border-hi);
+  --tapiz-border-focus: var(--color-primary-300);
+
+  --tapiz-text-primary: var(--color-txt-1);
+  --tapiz-text-secondary: var(--color-txt-2);
+  --tapiz-text-muted: var(--color-txt-3);
+  --tapiz-text-disabled: var(--color-txt-4);
+
+  --tapiz-accent: var(--color-primary-300);
+  --tapiz-accent-hover: var(--color-primary-400);
+  --tapiz-accent-soft: color-mix(in srgb, var(--color-primary-300) 10%, transparent);
+  --tapiz-signal: var(--color-signal-400);
+  --tapiz-signal-soft: color-mix(in srgb, var(--color-signal-400) 12%, transparent);
+
+  --tapiz-success: var(--color-good);
+  --tapiz-success-soft: rgba(50, 115, 56, 0.10);
+  --tapiz-warning: #b45309;
+  --tapiz-warning-soft: rgba(180, 83, 9, 0.10);
+  --tapiz-danger: var(--color-warn);
+  --tapiz-danger-soft: rgba(203, 52, 70, 0.10);
+  --tapiz-info: var(--color-primary-300);
+  --tapiz-info-soft: color-mix(in srgb, var(--color-primary-300) 10%, transparent);
+
+  --tapiz-shadow-sm: 0 1px 2px rgba(23,19,33,0.06);
+  --tapiz-shadow-md: 0 18px 42px rgba(23,19,33,0.08);
+  --tapiz-shadow-lg: 0 26px 80px rgba(23,19,33,0.12);
+  --tapiz-shadow-brutal: 0 6px 16px rgba(23,19,33,0.1);
+  --tapiz-shadow-brutal-lg: 0 12px 28px rgba(23,19,33,0.14);
+
+  background: var(--tapiz-bg-canvas);
+  color: var(--color-txt-1);
+  font-family: var(--font-body, 'Inter Variable', system-ui, sans-serif);
+  text-align: left;
+  isolation: isolate;
+}
+
+/* Dark ocean: only the raw ramp values need overriding — every --tapiz-*
+   alias above is declared in terms of these, so they re-resolve for free.
+   Without this the demo frame stayed a white panel punched into the dark
+   page. */
+html.dark .tapiz-app-scope {
+  color-scheme: dark;
+
+  --color-ink-000: #0a0d15;
+  --color-ink-100: #0d111c;
+  --color-ink-200: #121724;
+  --color-ink-300: #1a2030;
+  --color-ink-400: #242b3c;
+  --color-ink-500: #2c3446;
+  --color-border: #242b3c;
+  --color-border-hi: #3a4256;
+  --color-txt-1: #eef1f5;
+  --color-txt-2: #d0d3da;
+  --color-txt-3: #a0a6b2;
+  --color-txt-4: #707786;
+
+  --color-primary-300: #7fb5f2;
+  --color-primary-400: #5d9be6;
+  --color-primary-500: #3b7fd4;
+  --color-signal-300: #38cfc0;
+  --color-signal-400: #17b3a3;
+  --color-signal-500: #0f9184;
+  --color-warn: #f2637a;
+  --color-good: #5cbf68;
+
+  --tapiz-success-soft: rgba(92, 191, 104, 0.14);
+  --tapiz-warning: #f0a03c;
+  --tapiz-warning-soft: rgba(240, 160, 60, 0.14);
+  --tapiz-danger-soft: rgba(242, 99, 122, 0.14);
+
+  --tapiz-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --tapiz-shadow-md: 0 18px 42px rgba(0, 0, 0, 0.5);
+  --tapiz-shadow-lg: 0 26px 80px rgba(0, 0, 0, 0.6);
+  --tapiz-shadow-brutal: 0 6px 16px rgba(0, 0, 0, 0.45);
+  --tapiz-shadow-brutal-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* Compact 5-item feature checklist under each demo frame — replaces the
+   earlier heavier 3-card grid so the demo stays the visual centerpiece. */
+.lp-tour-feature-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem 1.5rem;
+  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 720px) {
+  .lp-tour-feature-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lp-tour-feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: var(--lp-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.lp-tour-feature-list svg {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--lp-teal);
+}
+
+/* Per-role demo switcher: chips pick which real LMS screen is mounted inside
+   the frame, so each role shows several features instead of a single preview. */
+.lp-tour-demo-switcher {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.lp-tour-demo-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.lp-tour-demo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--lp-border);
+  background: var(--lp-surface);
+  color: var(--lp-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.lp-tour-demo-chip:hover {
+  color: var(--lp-text);
+  border-color: var(--lp-border-hi);
+}
+
+.lp-tour-demo-chip.is-active {
+  color: var(--lp-surface);
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--lp-tour-accent), var(--lp-tour-accent-2));
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--lp-tour-accent) 70%, transparent);
+}
+
+.lp-tour-demo-chip.is-active .lp-tour-demo-chip-icon {
+  color: inherit;
+}
+
+.lp-tour-demo-chip-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.lp-tour-demo-caption {
+  max-width: 62ch;
+  margin: clamp(0.9rem, 2vw, 1.15rem) auto 0;
+  color: var(--lp-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.lp-tour-demo-switcher .lp-tour-frame {
+  margin-top: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.lp-tour-frame {
+  position: relative;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--lp-radius-lg);
+  border: 1px solid var(--lp-border);
+  background: var(--lp-surface);
+  overflow: hidden;
+  /* Lifted well off the canvas so the demo reads as a real app window the
+     visitor is invited into, not a flat inline screenshot. */
+  box-shadow:
+    0 1px 2px rgba(16, 23, 37, 0.04),
+    0 12px 28px -12px rgba(16, 23, 37, 0.14),
+    0 32px 64px -32px color-mix(in srgb, var(--lp-tour-accent) 42%, transparent);
+}
+
+/* Ocean-pair hairline along the window's top edge. */
+.lp-tour-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 2px;
+  background: linear-gradient(to right, var(--lp-tour-accent), var(--lp-tour-accent-2));
+  opacity: 0.7;
+}
+
+.lp-tour-frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--lp-canvas-alt);
+  border-bottom: 1px solid var(--lp-border);
+}
+
+.lp-tour-frame-dots {
+  display: inline-flex;
+  gap: 0.3rem;
+  flex: none;
+}
+
+.lp-tour-frame-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lp-border-hi);
+  font-style: normal;
+}
+
+.lp-tour-frame-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--lp-muted);
+}
+
+.lp-tour-frame-body {
+  padding: 1.25rem;
+  max-height: 640px;
+  overflow: auto;
+}
+
+/* Hero background decoration: same shared glyph set/technique as the
+   homepage sections (ThematicBgGlyphs), scoped to this page's hero only. */
+.lp-tour-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ocean accent pair: the skin's identity is blue primary + teal signal, so
+   the tour leans on both instead of tinting everything with the one blue
+   (which read as flat indigo). Scoped to the tour so other landing sections
+   keep their existing single-accent treatment. */
+.lp-tour-hero,
+.lp-tour-cta-section,
+.lp-tour-panel {
+  --lp-tour-accent: var(--lp-rust);
+  --lp-tour-accent-2: var(--lp-teal);
+}
+
+/* The tour's ambient background runs the full page rather than stopping at
+   the hero, so the whole route reads as one continuous surface down to the
+   footer. Both layers are fixed to the viewport and sit behind every
+   section (sections keep their own opaque/tinted backgrounds where they
+   need contrast). */
+.lp-tour-page {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    to bottom,
+    var(--lp-canvas) 0%,
+    color-mix(in srgb, var(--lp-tour-accent) 4%, var(--lp-canvas)) 45%,
+    var(--lp-canvas) 100%
+  );
+}
+
+/* Excluded from `.lp-page > *`'s blanket `position: relative` above, same as
+   the navbar and back-to-top button, so these stay viewport-fixed. */
+.lp-tour-page-aurora,
+.lp-tour-page-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Soft aurora wash: offset blue + teal glows that give the flat canvas
+   depth without competing with the demo frame. */
+.lp-tour-page-aurora,
+.lp-tour-cta-aurora {
+  background:
+    radial-gradient(58% 42% at 18% 8%, color-mix(in srgb, var(--lp-tour-accent) 22%, transparent) 0%, transparent 68%),
+    radial-gradient(46% 38% at 84% 16%, color-mix(in srgb, var(--lp-tour-accent-2) 20%, transparent) 0%, transparent 70%),
+    radial-gradient(70% 50% at 50% 108%, color-mix(in srgb, var(--lp-tour-accent) 14%, transparent) 0%, transparent 72%);
+}
+
+.lp-tour-cta-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Faint engineering grid, masked so it fades toward the edges. */
+.lp-tour-page-grid {
+  opacity: 0.5;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--lp-text) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--lp-text) 7%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(90% 70% at 50% 30%, #000 0%, transparent 82%);
+  mask-image: radial-gradient(90% 70% at 50% 30%, #000 0%, transparent 82%);
+}
+
+@media (max-width: 900px) {
+  .lp-tour-page-grid {
+    background-size: 32px 32px;
+  }
+}
+
+.lp-tour-hero-bg-glyph {
+  position: absolute;
+  z-index: 0;
+  color: var(--lp-tour-accent);
+  opacity: 0.09;
+  pointer-events: none;
+  animation: lpTourGlyphDrift 14s ease-in-out infinite;
+}
+
+/* Alternate glyphs onto the teal so the decoration carries the full ocean
+   pair, and stagger the drift so they never move in lockstep. */
+.lp-tour-hero-bg-glyph-2,
+.lp-tour-hero-bg-glyph-4,
+.lp-tour-hero-bg-glyph-6 {
+  color: var(--lp-tour-accent-2);
+  opacity: 0.1;
+}
+
+.lp-tour-hero-bg-glyph-2 { animation-delay: -2.5s; }
+.lp-tour-hero-bg-glyph-3 { animation-delay: -5s; }
+.lp-tour-hero-bg-glyph-4 { animation-delay: -7.5s; }
+.lp-tour-hero-bg-glyph-5 { animation-delay: -10s; }
+.lp-tour-hero-bg-glyph-6 { animation-delay: -12s; }
+
+@keyframes lpTourGlyphDrift {
+  0%, 100% { transform: translateY(0) rotate(var(--lp-tour-glyph-rot, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--lp-tour-glyph-rot, 0deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-tour-hero-bg-glyph {
+    animation: none;
+  }
+}
+
+.lp-tour-hero-bg-glyph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lp-tour-hero-bg-glyph-1 {
+  --lp-tour-glyph-rot: -8deg;
+  top: 1.5rem;
+  left: 4%;
+  width: 52px;
+}
+
+.lp-tour-hero-bg-glyph-2 {
+  --lp-tour-glyph-rot: 10deg;
+  top: 3rem;
+  right: 6%;
+  width: 44px;
+}
+
+.lp-tour-hero-bg-glyph-3 {
+  --lp-tour-glyph-rot: 6deg;
+  bottom: 2.5rem;
+  left: 9%;
+  width: 38px;
+}
+
+.lp-tour-hero-bg-glyph-4 {
+  --lp-tour-glyph-rot: -12deg;
+  bottom: 3.5rem;
+  right: 11%;
+  width: 42px;
+}
+
+.lp-tour-hero-bg-glyph-5 {
+  --lp-tour-glyph-rot: 14deg;
+  top: 46%;
+  left: 2%;
+  width: 30px;
+}
+
+.lp-tour-hero-bg-glyph-6 {
+  --lp-tour-glyph-rot: -6deg;
+  top: 40%;
+  right: 2.5%;
+  width: 34px;
+}
+
+/* Below the wide breakpoint the glyphs would crowd the headline; keep only
+   the outermost pair, then drop them entirely on phones. */
+@media (max-width: 1100px) {
+  .lp-tour-hero-bg-glyph-5,
+  .lp-tour-hero-bg-glyph-6 {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .lp-tour-hero-bg-glyph {
+    display: none;
+  }
+
+  .lp-tour-hero-grid {
+    background-size: 32px 32px;
+  }
+}
+
+.lp-tour-hero .lp-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hero proof strip: three at-a-glance numbers that answer "is this worth my
+   next five minutes" before the reader scrolls to the demos. */
+.lp-tour-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.75rem, 3vw, 2.25rem);
+  /* Explicit bottom margin: the hero's shared paragraph rule has no top
+     margin, so without it the note collides with the stat labels. */
+  margin: clamp(1.75rem, 3.5vw, 2.5rem) auto clamp(1.5rem, 3vw, 2rem);
+  padding: 0;
+}
+
+.lp-tour-hero-stat {
+  position: relative;
+  min-width: 7.5rem;
+  padding: 0 clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.lp-tour-hero-stat + .lp-tour-hero-stat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12%;
+  height: 76%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--lp-border-hi), transparent);
+}
+
+.lp-tour-hero-stat dt {
+  font-family: var(--lp-font-display);
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--lp-tour-accent), var(--lp-tour-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lp-tour-hero-stat dd {
+  margin: 0.3rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--lp-muted-2);
+}
+
+/* Narrow screens wrap the three stats 2+1; the dividers only make sense on a
+   single row, so drop them and let the stats sit as an even three-up grid. */
+@media (max-width: 620px) {
+  .lp-tour-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .lp-tour-hero-stat {
+    min-width: 0;
+    padding: 0;
+  }
+
+  .lp-tour-hero-stat + .lp-tour-hero-stat::before {
+    display: none;
+  }
+
+  .lp-tour-hero-stat dd {
+    font-size: 0.72rem;
+  }
+}
+
+/* Role-switch entrance: retriggered by the `key={activeRole}` prop on
+   ProductTourSectionsSwitcher, so every tab change plays a small settle-in
+   instead of an abrupt content swap. */
+@keyframes lpTourFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.lp-tour-fade {
+  animation: lpTourFadeIn 0.35s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-tour-fade {
+    animation: none;
+  }
+}
+
+/* Faculty manager: department analytics demo */
+.lp-tour-analytics {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lp-tour-analytics-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .lp-tour-analytics-kpis {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.lp-tour-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.lp-tour-kpi span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-txt-3);
+}
+
+.lp-tour-kpi strong {
+  font-size: 1.5rem;
+  color: var(--color-txt-1);
+}
+
+.lp-tour-analytics-chart p {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-txt-2);
+}
+
+.lp-tour-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.25rem;
+  height: 140px;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.lp-tour-bar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.lp-tour-bar-track {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 56px;
+  height: 100%;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--color-ink-300);
+  overflow: hidden;
+}
+
+.lp-tour-bar-fill {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--color-primary-300);
+  transition: height 0.4s ease, background-color 0.2s ease;
+}
+
+.lp-tour-bar.is-active .lp-tour-bar-fill {
+  background: var(--color-signal-400);
+}
+
+.lp-tour-bar-label {
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-txt-3);
+}
+
+.lp-tour-bar.is-active .lp-tour-bar-label {
+  color: var(--color-txt-1);
+}
+
+/* Admin: license status demo */
+.lp-tour-license {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lp-tour-license-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lp-tour-license-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.lp-tour-license-plan {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-primary-300);
+  background: color-mix(in srgb, var(--color-primary-300) 12%, transparent);
+}
+
+.lp-tour-license-warn {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-signal-400);
+  background: color-mix(in srgb, var(--color-signal-400) 12%, transparent);
+}
+
+.lp-tour-license-seats-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-txt-2);
+}
+
+.lp-tour-license-renews {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-txt-3);
 }

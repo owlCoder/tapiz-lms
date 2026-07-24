@@ -1,4 +1,5 @@
 import { ArrowRight, BarChart, Lock, QrCode } from "@tapizlabs/ui";
+import { Link, useLocation } from "react-router-dom";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useEcosystemProducts } from "../../hooks/useEcosystemProducts";
 import type { MegaMenuLink } from "../../models/navigation.types";
@@ -29,11 +30,13 @@ export function MegaMenu({
 }) {
   const { t } = useNamespace("landing");
   const products = useEcosystemProducts();
+  const location = useLocation();
+  const anchorPrefix = location.pathname === "/" ? "" : "/";
 
   const featureLinks: MegaMenuLink[] = [
-    { href: "#features", icon: <QrCode size={16} />, title: t("megaMenu.solutions.oneAccount.title"), description: t("megaMenu.solutions.oneAccount.description") },
-    { href: "#features", icon: <BarChart size={16} />, title: t("megaMenu.solutions.insights.title"), description: t("megaMenu.solutions.insights.description") },
-    { href: "#features", icon: <Lock size={16} />, title: t("megaMenu.solutions.security.title"), description: t("megaMenu.solutions.security.description") },
+    { href: `${anchorPrefix}#features`, icon: <QrCode size={16} />, title: t("megaMenu.solutions.oneAccount.title"), description: t("megaMenu.solutions.oneAccount.description") },
+    { href: `${anchorPrefix}#features`, icon: <BarChart size={16} />, title: t("megaMenu.solutions.insights.title"), description: t("megaMenu.solutions.insights.description") },
+    { href: `${anchorPrefix}#features`, icon: <Lock size={16} />, title: t("megaMenu.solutions.security.title"), description: t("megaMenu.solutions.security.description") },
   ];
 
   const isProducts = variant === "products";
@@ -50,10 +53,17 @@ export function MegaMenu({
         </div>
 
         <div className="lp-mega-viewall-row">
-          <a href={isProducts ? "#ecosystem" : "#features"} className="lp-mega-viewall">
-            <span>{isProducts ? t("megaMenu.ecosystem.viewAllLabel") : t("megaMenu.solutions.viewAllLabel")}</span>
-            <ArrowRight size={14} />
-          </a>
+          {isProducts ? (
+            <a href={`${anchorPrefix}#ecosystem`} className="lp-mega-viewall">
+              <span>{t("megaMenu.ecosystem.viewAllLabel")}</span>
+              <ArrowRight size={14} />
+            </a>
+          ) : (
+            <Link to="/product-tour" className="lp-mega-viewall">
+              <span>{t("megaMenu.solutions.viewAllLabel")}</span>
+              <ArrowRight size={14} />
+            </Link>
+          )}
         </div>
       </div>
     </div>
