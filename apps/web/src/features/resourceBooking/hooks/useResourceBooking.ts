@@ -194,11 +194,11 @@ export function useRoomBookings(roomId: number) {
   });
 }
 
-/** Day-scoped occupancy for the timeline view. `date` is `YYYY-MM-DD`. */
+/** Day-scoped occupancy for the timeline view. `date` is `YYYY-MM-DD` in the browser's local calendar. */
 export function useRoomBookingsForDate(roomId: number, date: string) {
   return useQuery({
     queryKey: rbKeys.roomBookingsForDate(roomId, date),
-    queryFn:  () => resourceBookingService.getRoomBookingsForDate(roomId, date).then((r) => r.data),
+    queryFn:  () => resourceBookingService.getRoomBookingsForDate(roomId, date, new Date().getTimezoneOffset()).then((r) => r.data),
     enabled:  roomId > 0 && date.length > 0,
   });
 }
@@ -211,11 +211,11 @@ export function useResourceBookings(resourceId: number) {
   });
 }
 
-/** Day-scoped occupancy for the timeline view. `date` is `YYYY-MM-DD`. */
+/** Day-scoped occupancy for the timeline view. `date` is `YYYY-MM-DD` in the browser's local calendar. */
 export function useResourceBookingsForDate(resourceId: number, date: string) {
   return useQuery({
     queryKey: rbKeys.bookingsForDate(resourceId, date),
-    queryFn:  () => resourceBookingService.getResourceBookingsForDate(resourceId, date).then((r) => r.data),
+    queryFn:  () => resourceBookingService.getResourceBookingsForDate(resourceId, date, new Date().getTimezoneOffset()).then((r) => r.data),
     enabled:  resourceId > 0 && date.length > 0,
   });
 }

@@ -80,8 +80,8 @@ export interface IResourceBookingService {
   listBookingsForRoom(facultyId: number, roomId: number): Promise<Result<ResourceBookingDto[]>>;
   listBookingsForResource(facultyId: number, resourceId: number): Promise<Result<ResourceBookingDto[]>>;
   /** Day-scoped occupancy for the timeline view (`date` is a `YYYY-MM-DD` local day, resolved server-side to a UTC range). */
-  listBookingsForRoomOnDate(facultyId: number, roomId: number, date: string): Promise<Result<ResourceBookingDto[]>>;
-  listBookingsForResourceOnDate(facultyId: number, resourceId: number, date: string): Promise<Result<ResourceBookingDto[]>>;
+  listBookingsForRoomOnDate(facultyId: number, roomId: number, date: string, tzOffsetMinutes?: number): Promise<Result<ResourceBookingDto[]>>;
+  listBookingsForResourceOnDate(facultyId: number, resourceId: number, date: string, tzOffsetMinutes?: number): Promise<Result<ResourceBookingDto[]>>;
   listMyBookings(userId: number): Promise<Result<ResourceBookingDto[]>>;
   /** FM approval tab. */
   listPendingBookings(facultyId: number): Promise<Result<ResourceBookingDto[]>>;

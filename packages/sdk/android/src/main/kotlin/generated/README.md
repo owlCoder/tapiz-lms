@@ -246,6 +246,21 @@ All URIs are relative to */api*
 | *SystemApi* | [**maintenanceStart**](docs/SystemApi.md#maintenancestart) | **POST** maintenance/start |  |
 | *SystemApi* | [**maintenanceStatus**](docs/SystemApi.md#maintenancestatus) | **GET** maintenance/status |  |
 | *SystemApi* | [**maintenanceStop**](docs/SystemApi.md#maintenancestop) | **POST** maintenance/stop |  |
+| *TimetableApi* | [**timetableApproveChangeRequest**](docs/TimetableApi.md#timetableapprovechangerequest) | **POST** timetable/change-requests/{requestId}/approve |  |
+| *TimetableApi* | [**timetableCreateEntry**](docs/TimetableApi.md#timetablecreateentry) | **POST** timetable/versions/{versionId}/entries |  |
+| *TimetableApi* | [**timetableDeleteEntry**](docs/TimetableApi.md#timetabledeleteentry) | **DELETE** timetable/entries/{entryId} |  |
+| *TimetableApi* | [**timetableDeleteVersion**](docs/TimetableApi.md#timetabledeleteversion) | **DELETE** timetable/versions/{versionId} |  |
+| *TimetableApi* | [**timetableGenerateVersion**](docs/TimetableApi.md#timetablegenerateversion) | **POST** timetable/versions/generate |  |
+| *TimetableApi* | [**timetableGetVersionHistory**](docs/TimetableApi.md#timetablegetversionhistory) | **GET** timetable/versions/{versionId}/history |  |
+| *TimetableApi* | [**timetableListEntries**](docs/TimetableApi.md#timetablelistentries) | **GET** timetable/versions/{versionId}/entries |  |
+| *TimetableApi* | [**timetableListPendingChangeRequests**](docs/TimetableApi.md#timetablelistpendingchangerequests) | **GET** timetable/pending-change-requests |  |
+| *TimetableApi* | [**timetableListVersions**](docs/TimetableApi.md#timetablelistversions) | **GET** timetable/versions |  |
+| *TimetableApi* | [**timetableMyChangeRequests**](docs/TimetableApi.md#timetablemychangerequests) | **GET** timetable/my-change-requests |  |
+| *TimetableApi* | [**timetableMyTimetable**](docs/TimetableApi.md#timetablemytimetable) | **GET** timetable/my-timetable |  |
+| *TimetableApi* | [**timetablePublishVersion**](docs/TimetableApi.md#timetablepublishversion) | **POST** timetable/versions/{versionId}/publish |  |
+| *TimetableApi* | [**timetableRejectChangeRequest**](docs/TimetableApi.md#timetablerejectchangerequest) | **POST** timetable/change-requests/{requestId}/reject |  |
+| *TimetableApi* | [**timetableSubmitChangeRequest**](docs/TimetableApi.md#timetablesubmitchangerequest) | **POST** timetable/change-requests |  |
+| *TimetableApi* | [**timetableUpdateEntry**](docs/TimetableApi.md#timetableupdateentry) | **PATCH** timetable/entries/{entryId} |  |
 | *TodosApi* | [**todoCreate**](docs/TodosApi.md#todocreate) | **POST** todos |  |
 | *TodosApi* | [**todoDelete**](docs/TodosApi.md#tododelete) | **DELETE** todos/{id} |  |
 | *TodosApi* | [**todoList**](docs/TodosApi.md#todolist) | **GET** todos |  |
@@ -452,6 +467,17 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.SubjectGetStudents200ResponseInnerStudent](docs/SubjectGetStudents200ResponseInnerStudent.md)
  - [rs.tapizlms.sdk.generated.models.SubjectRegenerateEnrollCode200Response](docs/SubjectRegenerateEnrollCode200Response.md)
  - [rs.tapizlms.sdk.generated.models.SubjectUpdateRequest](docs/SubjectUpdateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.TimetableApproveChangeRequestRequest](docs/TimetableApproveChangeRequestRequest.md)
+ - [rs.tapizlms.sdk.generated.models.TimetableCreateEntryRequest](docs/TimetableCreateEntryRequest.md)
+ - [rs.tapizlms.sdk.generated.models.TimetableGenerateVersionRequest](docs/TimetableGenerateVersionRequest.md)
+ - [rs.tapizlms.sdk.generated.models.TimetableGenerateVersionRequestRequirementsInner](docs/TimetableGenerateVersionRequestRequirementsInner.md)
+ - [rs.tapizlms.sdk.generated.models.TimetableGetVersionHistory200ResponseInner](docs/TimetableGetVersionHistory200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner](docs/TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner.md)
+ - [rs.tapizlms.sdk.generated.models.TimetableListVersions200ResponseInner](docs/TimetableListVersions200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.TimetableMyTimetable200ResponseInner](docs/TimetableMyTimetable200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.TimetableSubmitChangeRequest201Response](docs/TimetableSubmitChangeRequest201Response.md)
+ - [rs.tapizlms.sdk.generated.models.TimetableSubmitChangeRequestRequest](docs/TimetableSubmitChangeRequestRequest.md)
+ - [rs.tapizlms.sdk.generated.models.TimetableUpdateEntryRequest](docs/TimetableUpdateEntryRequest.md)
  - [rs.tapizlms.sdk.generated.models.TodoCreateRequest](docs/TodoCreateRequest.md)
  - [rs.tapizlms.sdk.generated.models.TodoList200ResponseInner](docs/TodoList200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.TodoUpdateRequest](docs/TodoUpdateRequest.md)

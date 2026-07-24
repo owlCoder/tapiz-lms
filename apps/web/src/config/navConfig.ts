@@ -99,6 +99,7 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
         items: [
           { label: t("nav.departments"),   to: "/faculty-manager/departments",     icon: Icons.grid },
           { label: t("nav.studyPrograms"), to: "/faculty-manager/study-programs",  icon: Icons.book },
+          { label: t("nav.timetable"),     to: "/faculty-manager/timetable",       icon: createElement(CalendarMonth, { size: 16 }) },
         ],
       },
     },
@@ -165,6 +166,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
         key: "nastavaUzivo", label: t("nav.teaching"), icon: SectionIcons.nastavaS,
         items: [
           { label: t("nav.sessions"),    to: "/assistant/sessions",     icon: Icons.calendar },
+          { label: t("nav.myTimetable"), to: "/assistant/my-timetable", icon: createElement(CalendarMonth, { size: 16 }) },
           { label: t("nav.officeHours"), to: "/assistant/office-hours", icon: Icons.officeHours },
           { label: t("nav.exams"),       to: "/assistant/exams",        icon: Icons.calendarAlt },
           { label: t("nav.teams"),       to: "/assistant/teams",        icon: Icons.users },

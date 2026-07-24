@@ -1,0 +1,124 @@
+import { useTranslation } from "react-i18next";
+import { useQuery } from "@tanstack/react-query";
+import type { TimetableEntryDto } from "@tapizlabs/sdk/timetable";
+import { resourceBookingService } from "@tapizlabs/sdk/resource-booking";
+import { facultyManagerService, type FMAssistantRow, type FMDepartmentSubject } from "../../facultyManager";
+import { ActionMenu, DataTable, type Column } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
+
+interface TimetableEntriesTableProps {
+  entries: TimetableEntryDto[];
+  isLoading: boolean;
+  onEdit: (entry: TimetableEntryDto) => void;
+  onDelete: (entry: TimetableEntryDto) => void;
+}
+
+export function TimetableEntriesTable({ entries, isLoading, onEdit, onDelete }: TimetableEntriesTableProps) {
+  const { t } = useTranslation("timetable");
+
+  const { data: subjects = [] } = useQuery<FMDepartmentSubject[]>({
+    queryKey: ["facultyManager", "departmentSubjects"],
+    queryFn: () => facultyManagerService.getDepartmentSubjects().then((r) => r.data),
+  });
+  const { data: assistants = [] } = useQuery<FMAssistantRow[]>({
+    queryKey: ["facultyManager", "assistants"],
+    queryFn: () => facultyManagerService.getAssistants().then((r) => r.data),
+  });
+  const { data: rooms = [] } = useQuery({
+    queryKey: ["resource-booking", "rooms"],
+    queryFn: () => resourceBookingService.listRooms().then((r) => r.data),
+  });
+
+  const subjectName = (id: number) => subjects.find((s) => s.id === id)?.name ?? `#${id}`;
+  const roomName = (id: number | null) => (id != null ? (rooms.find((r) => r.id === id)?.name ?? `#${id}`) : t("table.noRoom"));
+  const instructorNames = (ids: number[]) =>
+    ids.map((id) => assistants.find((a) => a.id === id)).filter(Boolean).map((a) => `${a!.firstName} ${a!.lastName}`).join(", ") || "—";
+
+  const columns: Column<TimetableEntryDto>[] = [
+    {
+      id: "day",
+      header: t("table.day"),
+      cell: (entry) => <span className="text-[12px] font-semibold text-txt-2">{t(`day.${entry.dayOfWeek}`)}</span>,
+    },
+    {
+      id: "time",
+      header: t("table.time"),
+      cell: (entry) => <span className="text-[12px] text-txt-3">{entry.startTime.slice(0, 5)}–{entry.endTime.slice(0, 5)}</span>,
+    },
+    {
+      id: "subject",
+      header: t("table.subject"),
+      cell: (entry) => <span className="text-[13px] font-semibold text-txt-1">{subjectName(entry.subjectId)}</span>,
+    },
+    {
+      id: "sessionType",
+      header: t("table.sessionType"),
+      cell: (entry) => <span className="text-[11px] font-semibold text-txt-4">{t(`sessionType.${entry.sessionType}`)}</span>,
+    },
+    {
+      id: "group",
+      header: t("table.group"),
+      cell: (entry) => <span className="text-[11px] text-txt-4">{entry.groupLabel || "—"}</span>,
+    },
+    {
+      id: "room",
+      header: t("table.room"),
+      cell: (entry) => <span className="text-[11px] text-txt-4">{roomName(entry.roomId)}</span>,
+    },
+    {
+      id: "instructors",
+      header: t("table.instructors"),
+      cell: (entry) => <span className="text-[11px] text-txt-4">{instructorNames(entry.instructorIds)}</span>,
+    },
+  ];
+
+  const rowActionItems = (entry: TimetableEntryDto) => [
+    { key: "edit", label: t("table.edit"), icon: <Icon.Edit size={14} />, onSelect: () => onEdit(entry) },
+    { key: "delete", label: t("table.delete"), icon: <Icon.Trash size={14} />, danger: true, onSelect: () => onDelete(entry) },
+  ];
+
+  return (
+    <DataTable<TimetableEntryDto>
+      data={entries}
+      columns={columns}
+      rowKey={(entry) => String(entry.id)}
+      isLoading={isLoading}
+      loadingRows={4}
+      emptyState={t("table.empty")}
+      rowActions={(entry) => (
+        <div className="flex justify-end" onClick={(e) => e.stopPropagation()}>
+          <ActionMenu
+            label={t("table.actions")}
+            icon={<Icon.Gear size={12} />}
+            buttonVariant="secondary"
+            buttonSize="xs"
+            menuStyle={{ minWidth: "10rem" }}
+            items={rowActionItems(entry)}
+          />
+        </div>
+      )}
+      mobileCard={(entry) => (
+        <div className="border-t border-border px-4 py-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <p className="text-[13px] font-semibold text-txt-1">{subjectName(entry.subjectId)}</p>
+              <p className="mt-0.5 text-[11px] font-semibold text-txt-4">
+                {t(`day.${entry.dayOfWeek}`)} · {entry.startTime.slice(0, 5)}–{entry.endTime.slice(0, 5)} · {roomName(entry.roomId)}
+              </p>
+            </div>
+            <div onClick={(e) => e.stopPropagation()}>
+              <ActionMenu
+                label={t("table.actions")}
+                icon={<Icon.Gear size={12} />}
+                buttonVariant="secondary"
+                buttonSize="xs"
+                menuStyle={{ minWidth: "10rem" }}
+                items={rowActionItems(entry)}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    />
+  );
+}

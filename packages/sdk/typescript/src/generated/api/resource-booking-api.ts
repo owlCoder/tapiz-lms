@@ -507,10 +507,11 @@ export const ResourceBookingApiAxiosParamCreator = function (configuration?: Con
          * 
          * @param {number} resourceId 
          * @param {string} date 
+         * @param {number} [tzOffsetMinutes] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        resourceBookingListForResourceOnDate: async (resourceId: number, date: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        resourceBookingListForResourceOnDate: async (resourceId: number, date: string, tzOffsetMinutes?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'resourceId' is not null or undefined
             assertParamExists('resourceBookingListForResourceOnDate', 'resourceId', resourceId)
             // verify required parameter 'date' is not null or undefined
@@ -534,6 +535,10 @@ export const ResourceBookingApiAxiosParamCreator = function (configuration?: Con
 
             if (date !== undefined) {
                 localVarQueryParameter['date'] = date;
+            }
+
+            if (tzOffsetMinutes !== undefined) {
+                localVarQueryParameter['tzOffsetMinutes'] = tzOffsetMinutes;
             }
 
             localVarHeaderParameter['Accept'] = 'application/json';
@@ -588,10 +593,11 @@ export const ResourceBookingApiAxiosParamCreator = function (configuration?: Con
          * 
          * @param {number} roomId 
          * @param {string} date 
+         * @param {number} [tzOffsetMinutes] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        resourceBookingListForRoomOnDate: async (roomId: number, date: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        resourceBookingListForRoomOnDate: async (roomId: number, date: string, tzOffsetMinutes?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'roomId' is not null or undefined
             assertParamExists('resourceBookingListForRoomOnDate', 'roomId', roomId)
             // verify required parameter 'date' is not null or undefined
@@ -615,6 +621,10 @@ export const ResourceBookingApiAxiosParamCreator = function (configuration?: Con
 
             if (date !== undefined) {
                 localVarQueryParameter['date'] = date;
+            }
+
+            if (tzOffsetMinutes !== undefined) {
+                localVarQueryParameter['tzOffsetMinutes'] = tzOffsetMinutes;
             }
 
             localVarHeaderParameter['Accept'] = 'application/json';
@@ -1200,11 +1210,12 @@ export const ResourceBookingApiFp = function(configuration?: Configuration) {
          * 
          * @param {number} resourceId 
          * @param {string} date 
+         * @param {number} [tzOffsetMinutes] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async resourceBookingListForResourceOnDate(resourceId: number, date: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingListForResourceOnDate(resourceId, date, options);
+        async resourceBookingListForResourceOnDate(resourceId: number, date: string, tzOffsetMinutes?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingListForResourceOnDate(resourceId, date, tzOffsetMinutes, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingListForResourceOnDate']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1225,11 +1236,12 @@ export const ResourceBookingApiFp = function(configuration?: Configuration) {
          * 
          * @param {number} roomId 
          * @param {string} date 
+         * @param {number} [tzOffsetMinutes] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async resourceBookingListForRoomOnDate(roomId: number, date: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingListForRoomOnDate(roomId, date, options);
+        async resourceBookingListForRoomOnDate(roomId: number, date: string, tzOffsetMinutes?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resourceBookingListForRoomOnDate(roomId, date, tzOffsetMinutes, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ResourceBookingApi.resourceBookingListForRoomOnDate']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1488,11 +1500,12 @@ export const ResourceBookingApiFactory = function (configuration?: Configuration
          * 
          * @param {number} resourceId 
          * @param {string} date 
+         * @param {number} [tzOffsetMinutes] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        resourceBookingListForResourceOnDate(resourceId: number, date: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>> {
-            return localVarFp.resourceBookingListForResourceOnDate(resourceId, date, options).then((request) => request(axios, basePath));
+        resourceBookingListForResourceOnDate(resourceId: number, date: string, tzOffsetMinutes?: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>> {
+            return localVarFp.resourceBookingListForResourceOnDate(resourceId, date, tzOffsetMinutes, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1507,11 +1520,12 @@ export const ResourceBookingApiFactory = function (configuration?: Configuration
          * 
          * @param {number} roomId 
          * @param {string} date 
+         * @param {number} [tzOffsetMinutes] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        resourceBookingListForRoomOnDate(roomId: number, date: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>> {
-            return localVarFp.resourceBookingListForRoomOnDate(roomId, date, options).then((request) => request(axios, basePath));
+        resourceBookingListForRoomOnDate(roomId: number, date: string, tzOffsetMinutes?: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>> {
+            return localVarFp.resourceBookingListForRoomOnDate(roomId, date, tzOffsetMinutes, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1720,10 +1734,11 @@ export interface ResourceBookingApiInterface {
      * 
      * @param {number} resourceId 
      * @param {string} date 
+     * @param {number} [tzOffsetMinutes] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    resourceBookingListForResourceOnDate(resourceId: number, date: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>;
+    resourceBookingListForResourceOnDate(resourceId: number, date: string, tzOffsetMinutes?: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>;
 
     /**
      * 
@@ -1737,10 +1752,11 @@ export interface ResourceBookingApiInterface {
      * 
      * @param {number} roomId 
      * @param {string} date 
+     * @param {number} [tzOffsetMinutes] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    resourceBookingListForRoomOnDate(roomId: number, date: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>;
+    resourceBookingListForRoomOnDate(roomId: number, date: string, tzOffsetMinutes?: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ResourceBookingListForRoom200ResponseInner>>;
 
     /**
      * 
@@ -1961,11 +1977,12 @@ export class ResourceBookingApi extends BaseAPI implements ResourceBookingApiInt
      * 
      * @param {number} resourceId 
      * @param {string} date 
+     * @param {number} [tzOffsetMinutes] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public resourceBookingListForResourceOnDate(resourceId: number, date: string, options?: RawAxiosRequestConfig) {
-        return ResourceBookingApiFp(this.configuration).resourceBookingListForResourceOnDate(resourceId, date, options).then((request) => request(this.axios, this.basePath));
+    public resourceBookingListForResourceOnDate(resourceId: number, date: string, tzOffsetMinutes?: number, options?: RawAxiosRequestConfig) {
+        return ResourceBookingApiFp(this.configuration).resourceBookingListForResourceOnDate(resourceId, date, tzOffsetMinutes, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1982,11 +1999,12 @@ export class ResourceBookingApi extends BaseAPI implements ResourceBookingApiInt
      * 
      * @param {number} roomId 
      * @param {string} date 
+     * @param {number} [tzOffsetMinutes] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public resourceBookingListForRoomOnDate(roomId: number, date: string, options?: RawAxiosRequestConfig) {
-        return ResourceBookingApiFp(this.configuration).resourceBookingListForRoomOnDate(roomId, date, options).then((request) => request(this.axios, this.basePath));
+    public resourceBookingListForRoomOnDate(roomId: number, date: string, tzOffsetMinutes?: number, options?: RawAxiosRequestConfig) {
+        return ResourceBookingApiFp(this.configuration).resourceBookingListForRoomOnDate(roomId, date, tzOffsetMinutes, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

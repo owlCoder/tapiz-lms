@@ -1,0 +1,153 @@
+{
+  "page": {
+    "title": "Timetable",
+    "subtitle": "Manage the weekly class schedule per study program",
+    "info": "Create a schedule version, edit entries, and publish it to assistants.",
+    "tabEntries": "Entries"
+  },
+  "form": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving..."
+  },
+  "delete": {
+    "confirm": "Deleted"
+  },
+  "table": {
+    "day": "Day",
+    "time": "Time",
+    "subject": "Subject",
+    "sessionType": "Session type",
+    "group": "Group",
+    "room": "Room",
+    "instructors": "Instructor",
+    "noRoom": "No room",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "empty": "No entries in this timetable version."
+  },
+  "status": {
+    "draft": "Draft",
+    "published": "Published",
+    "archived": "Archived"
+  },
+  "sessionType": {
+    "lecture": "Lecture",
+    "exercise_computer": "Computer exercises",
+    "exercise_auditory": "Auditory exercises",
+    "other": "Other"
+  },
+  "parityWeek": {
+    "all": "Every week",
+    "odd": "Odd weeks",
+    "even": "Even weeks"
+  },
+  "changeType": {
+    "swap_instructor": "Swap instructor",
+    "change_room": "Change room",
+    "change_time": "Change time",
+    "cancel_entry": "Cancel entry",
+    "other": "Other"
+  },
+  "day": {
+    "1": "Monday",
+    "2": "Tuesday",
+    "3": "Wednesday",
+    "4": "Thursday",
+    "5": "Friday",
+    "6": "Saturday",
+    "7": "Sunday"
+  },
+  "versions": {
+    "empty": "No timetable versions created yet.",
+    "semesterYear": "Semester {{semester}} · {{year}}",
+    "exportPdf": "Export PDF",
+    "exportError": "Error exporting PDF",
+    "publish": "Publish",
+    "publishTitle": "Publish timetable version",
+    "publishDescription": "This version becomes visible to assistants as their personal timetable. Any currently published version (if any) for the same program/semester/year is automatically archived.",
+    "publishSuccess": "Timetable version published",
+    "publishError": "Error publishing version",
+    "deleteTitle": "Delete version \"{{name}}\"?",
+    "deleteDescription": "This permanently deletes the timetable version and all of its entries.",
+    "deleteError": "Error deleting version"
+  },
+  "generate": {
+    "title": "Generate schedule proposal",
+    "subtitle": "Enter subjects and group counts, the system generates a first schedule proposal for manual correction.",
+    "studyProgramLabel": "Study program",
+    "selectStudyProgram": "Select a study program",
+    "studyProgramRequired": "Study program is required",
+    "semesterLabel": "Semester",
+    "academicYearLabel": "Academic year",
+    "academicYearRequired": "Academic year is required",
+    "labelLabel": "Version label",
+    "labelPlaceholder": "e.g. Winter semester 2026/27 - v1",
+    "requirementsLabel": "Subjects and groups",
+    "requirementsRequired": "Add at least one subject",
+    "addRequirement": "Add subject",
+    "groupCountLabel": "Group count",
+    "generate": "Generate",
+    "generating": "Generating...",
+    "success": "Schedule proposal generated",
+    "error": "Error generating schedule"
+  },
+  "entryForm": {
+    "createTitle": "New entry",
+    "editTitle": "Edit entry",
+    "subtitle": "Set the subject, time slot, room and instructors",
+    "subjectLabel": "Subject",
+    "selectSubject": "Select a subject",
+    "subjectRequired": "Subject is required",
+    "dayLabel": "Day",
+    "sessionTypeLabel": "Session type",
+    "startTimeLabel": "Start",
+    "endTimeLabel": "End",
+    "timeOrderInvalid": "End must be after start",
+    "roomLabel": "Room",
+    "noRoom": "No room",
+    "instructorsLabel": "Instructors",
+    "groupLabelLabel": "Group label",
+    "groupLabelPlaceholder": "e.g. 1(1-16)",
+    "parityWeekLabel": "Repeats",
+    "noteLabel": "Note",
+    "createError": "Error creating entry",
+    "updateError": "Error updating entry",
+    "deleteTitle": "Delete entry?",
+    "deleteDescription": "This permanently deletes the entry from the timetable."
+  },
+  "approval": {
+    "title": "Change requests",
+    "empty": "No pending requests.",
+    "statusPending": "Pending",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approveSuccess": "Request approved",
+    "approveError": "Error approving request",
+    "rejectSuccess": "Request rejected",
+    "rejectError": "Error rejecting request",
+    "rejectTitle": "Reject change request",
+    "rejectDescription": "The requester will be notified by email."
+  },
+  "myTimetable": {
+    "title": "My Timetable",
+    "subtitle": "Weekly timetable for classes where you are an instructor",
+    "info": "This is your personal weekly timetable, separate from specific sessions/attendance.",
+    "empty": "You have no entries in the currently published timetable for the selected program/semester.",
+    "selectFilters": "Select a study program, semester and academic year to view the timetable.",
+    "requestChange": "Send change request",
+    "noEntriesForExport": "No entries to export"
+  },
+  "changeRequest": {
+    "title": "Entry change request",
+    "subtitle": "Send a proposed change to the faculty manager",
+    "typeLabel": "Change type",
+    "reasonLabel": "Reason",
+    "reasonPlaceholder": "Briefly describe the reason for the change",
+    "send": "Send",
+    "sending": "Sending...",
+    "sent": "Change request sent",
+    "error": "Error sending request"
+  }
+}

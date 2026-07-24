@@ -248,10 +248,11 @@ interface ResourceBookingApi {
      *
      * @param resourceId 
      * @param date 
+     * @param tzOffsetMinutes  (optional, default to 0)
      * @return [kotlin.collections.List<ResourceBookingListForRoom200ResponseInner>]
      */
     @GET("resource-booking/resources/{resourceId}/bookings/day")
-    suspend fun resourceBookingListForResourceOnDate(@Path("resourceId") resourceId: kotlin.Int, @Query("date") date: kotlin.String): Response<kotlin.collections.List<ResourceBookingListForRoom200ResponseInner>>
+    suspend fun resourceBookingListForResourceOnDate(@Path("resourceId") resourceId: kotlin.Int, @Query("date") date: kotlin.String, @Query("tzOffsetMinutes") tzOffsetMinutes: kotlin.Int? = 0): Response<kotlin.collections.List<ResourceBookingListForRoom200ResponseInner>>
 
     /**
      * GET resource-booking/rooms/{roomId}/bookings
@@ -285,10 +286,11 @@ interface ResourceBookingApi {
      *
      * @param roomId 
      * @param date 
+     * @param tzOffsetMinutes  (optional, default to 0)
      * @return [kotlin.collections.List<ResourceBookingListForRoom200ResponseInner>]
      */
     @GET("resource-booking/rooms/{roomId}/bookings/day")
-    suspend fun resourceBookingListForRoomOnDate(@Path("roomId") roomId: kotlin.Int, @Query("date") date: kotlin.String): Response<kotlin.collections.List<ResourceBookingListForRoom200ResponseInner>>
+    suspend fun resourceBookingListForRoomOnDate(@Path("roomId") roomId: kotlin.Int, @Query("date") date: kotlin.String, @Query("tzOffsetMinutes") tzOffsetMinutes: kotlin.Int? = 0): Response<kotlin.collections.List<ResourceBookingListForRoom200ResponseInner>>
 
     /**
      * GET resource-booking/pending-bookings

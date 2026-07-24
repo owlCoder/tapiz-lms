@@ -1176,3 +1176,74 @@ CREATE TABLE IF NOT EXISTS resource_booking_equipment (
   resource_id INTEGER NOT NULL REFERENCES resources(id) ON DELETE CASCADE,
   quantity    INTEGER NOT NULL DEFAULT 1
 );
+
+-- ── timetable_versions / timetable_entries / timetable_entry_instructors /
+--    timetable_change_requests / timetable_version_history ───────────────────────────────
+-- Timetable (raspored nastave) feature: a weekly recurring class-schedule template, separate
+-- from `sessions` (concrete per-occurrence attendance/QR events). `timetable_entries.start_time`/
+-- `end_time` are TIME (not TIMESTAMPTZ) since they repeat weekly. Only one `published` version
+-- may exist per (faculty_id, study_program_id, semester, academic_year) tuple at a time —
+-- enforced at the service level (TimetableService.publishVersion), not a DB constraint.
+CREATE TABLE IF NOT EXISTS timetable_versions (
+  id                 SERIAL       PRIMARY KEY,
+  faculty_id         INTEGER      NOT NULL REFERENCES faculties(id) ON DELETE CASCADE,
+  study_program_id   INTEGER      NOT NULL REFERENCES study_programs(id) ON DELETE CASCADE,
+  semester           INTEGER      NOT NULL,
+  academic_year      VARCHAR(9)   NOT NULL,
+  status             VARCHAR(20)  NOT NULL DEFAULT 'draft', -- draft | published | archived
+  label              VARCHAR(200) NOT NULL DEFAULT '',
+  generated_at       TIMESTAMPTZ,
+  published_at       TIMESTAMPTZ,
+  created_by_user_id INTEGER,
+  created_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS timetable_entries (
+  id            SERIAL       PRIMARY KEY,
+  version_id    INTEGER      NOT NULL REFERENCES timetable_versions(id) ON DELETE CASCADE,
+  subject_id    INTEGER      NOT NULL REFERENCES subjects(id) ON DELETE CASCADE,
+  room_id       INTEGER      REFERENCES rooms(id) ON DELETE SET NULL,
+  day_of_week   INTEGER      NOT NULL, -- 1 (Monday) - 7 (Sunday)
+  start_time    TIME         NOT NULL,
+  end_time      TIME         NOT NULL,
+  session_type  VARCHAR(30)  NOT NULL DEFAULT 'lecture', -- lecture | exercise_computer | exercise_auditory | other
+  group_label   VARCHAR(100) NOT NULL DEFAULT '',
+  parity_week   VARCHAR(10)  NOT NULL DEFAULT 'all', -- all | odd | even
+  note          TEXT         NOT NULL DEFAULT '',
+  created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  updated_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS timetable_entry_instructors (
+  id           SERIAL  PRIMARY KEY,
+  entry_id     INTEGER NOT NULL REFERENCES timetable_entries(id) ON DELETE CASCADE,
+  assistant_id INTEGER NOT NULL REFERENCES assistants(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS timetable_change_requests (
+  id                     SERIAL       PRIMARY KEY,
+  entry_id               INTEGER      NOT NULL REFERENCES timetable_entries(id) ON DELETE CASCADE,
+  requested_by_user_id   INTEGER      NOT NULL,
+  requested_by_role      VARCHAR(20)  NOT NULL DEFAULT 'assistant',
+  change_type            VARCHAR(30)  NOT NULL, -- swap_instructor | change_room | change_time | cancel_entry | other
+  proposed_instructor_id INTEGER      REFERENCES assistants(id) ON DELETE SET NULL,
+  proposed_room_id       INTEGER      REFERENCES rooms(id) ON DELETE SET NULL,
+  proposed_day_of_week   INTEGER,
+  proposed_start_time    TIME,
+  proposed_end_time      TIME,
+  reason                 TEXT         NOT NULL DEFAULT '',
+  status                 VARCHAR(20)  NOT NULL DEFAULT 'pending', -- pending | approved | rejected
+  decided_by_user_id     INTEGER,
+  decided_at             TIMESTAMPTZ,
+  decision_note          TEXT         NOT NULL DEFAULT '',
+  created_at             TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS timetable_version_history (
+  id                SERIAL      PRIMARY KEY,
+  version_id        INTEGER     NOT NULL REFERENCES timetable_versions(id) ON DELETE CASCADE,
+  changed_by_user_id INTEGER,
+  change_summary    TEXT        NOT NULL DEFAULT '',
+  snapshot_json     JSONB       NOT NULL DEFAULT '[]',
+  created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

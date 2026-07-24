@@ -1,0 +1,153 @@
+{
+  "page": {
+    "title": "Órarend",
+    "subtitle": "Heti órarend kezelése szakonként",
+    "info": "Hozzon létre egy órarend verziót, szerkessze az órákat, majd tegye közzé az oktatóknak.",
+    "tabEntries": "Órák"
+  },
+  "form": {
+    "cancel": "Mégse",
+    "save": "Mentés",
+    "saving": "Mentés..."
+  },
+  "delete": {
+    "confirm": "Törölve"
+  },
+  "table": {
+    "day": "Nap",
+    "time": "Idő",
+    "subject": "Tantárgy",
+    "sessionType": "Óra típusa",
+    "group": "Csoport",
+    "room": "Terem",
+    "instructors": "Oktató",
+    "noRoom": "Nincs terem",
+    "actions": "Műveletek",
+    "edit": "Szerkesztés",
+    "delete": "Törlés",
+    "empty": "Nincs óra ebben az órarend verzióban."
+  },
+  "status": {
+    "draft": "Piszkozat",
+    "published": "Közzétéve",
+    "archived": "Archiválva"
+  },
+  "sessionType": {
+    "lecture": "Előadás",
+    "exercise_computer": "Számítógépes gyakorlat",
+    "exercise_auditory": "Elméleti gyakorlat",
+    "other": "Egyéb"
+  },
+  "parityWeek": {
+    "all": "Minden héten",
+    "odd": "Páratlan héten",
+    "even": "Páros héten"
+  },
+  "changeType": {
+    "swap_instructor": "Oktatócsere",
+    "change_room": "Teremváltoztatás",
+    "change_time": "Időpontváltoztatás",
+    "cancel_entry": "Óra törlése",
+    "other": "Egyéb"
+  },
+  "day": {
+    "1": "Hétfő",
+    "2": "Kedd",
+    "3": "Szerda",
+    "4": "Csütörtök",
+    "5": "Péntek",
+    "6": "Szombat",
+    "7": "Vasárnap"
+  },
+  "versions": {
+    "empty": "Még nincs létrehozott órarend verzió.",
+    "semesterYear": "{{semester}}. félév · {{year}}",
+    "exportPdf": "PDF exportálása",
+    "exportError": "Hiba a PDF exportálásakor",
+    "publish": "Közzététel",
+    "publishTitle": "Órarend verzió közzététele",
+    "publishDescription": "Ez a verzió láthatóvá válik az oktatók számára saját órarendjükként. Az azonos szak/félév/tanév esetén korábban közzétett verzió automatikusan archiválásra kerül.",
+    "publishSuccess": "Órarend verzió közzétéve",
+    "publishError": "Hiba a verzió közzétételekor",
+    "deleteTitle": "Törli a(z) \"{{name}}\" verziót?",
+    "deleteDescription": "Ez véglegesen törli az órarend verziót és annak összes óráját.",
+    "deleteError": "Hiba a verzió törlésekor"
+  },
+  "generate": {
+    "title": "Órarend javaslat generálása",
+    "subtitle": "Adja meg a tantárgyakat és a csoportok számát, a rendszer egy első javaslatot generál, amelyet manuálisan finomíthat.",
+    "studyProgramLabel": "Szak",
+    "selectStudyProgram": "Válasszon szakot",
+    "studyProgramRequired": "A szak megadása kötelező",
+    "semesterLabel": "Félév",
+    "academicYearLabel": "Tanév",
+    "academicYearRequired": "A tanév megadása kötelező",
+    "labelLabel": "Verzió neve",
+    "labelPlaceholder": "pl. 2026/27 téli félév - v1",
+    "requirementsLabel": "Tantárgyak és csoportok",
+    "requirementsRequired": "Adjon hozzá legalább egy tantárgyat",
+    "addRequirement": "Tantárgy hozzáadása",
+    "groupCountLabel": "Csoportok száma",
+    "generate": "Generálás",
+    "generating": "Generálás...",
+    "success": "Órarend javaslat elkészült",
+    "error": "Hiba az órarend generálásakor"
+  },
+  "entryForm": {
+    "createTitle": "Új óra",
+    "editTitle": "Óra szerkesztése",
+    "subtitle": "Állítsa be a tantárgyat, időpontot, termet és oktatókat",
+    "subjectLabel": "Tantárgy",
+    "selectSubject": "Válasszon tantárgyat",
+    "subjectRequired": "A tantárgy megadása kötelező",
+    "dayLabel": "Nap",
+    "sessionTypeLabel": "Óra típusa",
+    "startTimeLabel": "Kezdés",
+    "endTimeLabel": "Vége",
+    "timeOrderInvalid": "A végnek a kezdés után kell lennie",
+    "roomLabel": "Terem",
+    "noRoom": "Nincs terem",
+    "instructorsLabel": "Oktatók",
+    "groupLabelLabel": "Csoport jelölése",
+    "groupLabelPlaceholder": "pl. 1(1-16)",
+    "parityWeekLabel": "Ismétlődés",
+    "noteLabel": "Megjegyzés",
+    "createError": "Hiba az óra létrehozásakor",
+    "updateError": "Hiba az óra módosításakor",
+    "deleteTitle": "Törli az órát?",
+    "deleteDescription": "Ez véglegesen törli az órát az órarendből."
+  },
+  "approval": {
+    "title": "Módosítási kérelmek",
+    "empty": "Nincs függőben lévő kérelem.",
+    "statusPending": "Függőben",
+    "approve": "Jóváhagyás",
+    "reject": "Elutasítás",
+    "approveSuccess": "Kérelem jóváhagyva",
+    "approveError": "Hiba a jóváhagyáskor",
+    "rejectSuccess": "Kérelem elutasítva",
+    "rejectError": "Hiba az elutasításkor",
+    "rejectTitle": "Módosítási kérelem elutasítása",
+    "rejectDescription": "A kérelmezőt e-mailben értesítjük."
+  },
+  "myTimetable": {
+    "title": "Órarendem",
+    "subtitle": "Heti órarend azokhoz az órákhoz, ahol Ön oktató",
+    "info": "Ez a személyes heti órarendje, elkülönítve a konkrét óráktól/jelenléttől.",
+    "empty": "Nincs órája a jelenleg közzétett órarendben a kiválasztott szakon/félévben.",
+    "selectFilters": "Válasszon szakot, félévet és tanévet az órarend megtekintéséhez.",
+    "requestChange": "Kifogás küldése",
+    "noEntriesForExport": "Nincs exportálható óra"
+  },
+  "changeRequest": {
+    "title": "Kifogás az órával kapcsolatban",
+    "subtitle": "Küldjön módosítási javaslatot a kari menedzsernek",
+    "typeLabel": "Módosítás típusa",
+    "reasonLabel": "Indoklás",
+    "reasonPlaceholder": "Röviden írja le a módosítás okát",
+    "send": "Küldés",
+    "sending": "Küldés...",
+    "sent": "Módosítási kérelem elküldve",
+    "error": "Hiba a kérelem küldésekor"
+  }
+}

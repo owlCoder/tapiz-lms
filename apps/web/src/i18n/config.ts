@@ -28,6 +28,7 @@ export type Namespace =
   | 'transcript'
   | 'flashcards'
   | 'resourceBooking'
+  | 'timetable'
 
 type NsLoaders = Record<Namespace, () => Promise<unknown>>
 
@@ -58,6 +59,7 @@ const loaders: Record<Lang, NsLoaders> = {
     transcript:    () => import('./locales/sr/transcript.json'),
     flashcards:    () => import('./locales/sr/flashcards.json'),
     resourceBooking: () => import('./locales/sr/resourceBooking.json'),
+    timetable:     () => import('./locales/sr/timetable.json'),
   },
   'sr-Cyrl': {
     common:        () => import('./locales/sr-Cyrl/common.json'),
@@ -85,6 +87,7 @@ const loaders: Record<Lang, NsLoaders> = {
     transcript:    () => import('./locales/sr-Cyrl/transcript.json'),
     flashcards:    () => import('./locales/sr-Cyrl/flashcards.json'),
     resourceBooking: () => import('./locales/sr-Cyrl/resourceBooking.json'),
+    timetable:     () => import('./locales/sr-Cyrl/timetable.json'),
   },
   en: {
     common:        () => import('./locales/en/common.json'),
@@ -112,6 +115,7 @@ const loaders: Record<Lang, NsLoaders> = {
     transcript:    () => import('./locales/en/transcript.json'),
     flashcards:    () => import('./locales/en/flashcards.json'),
     resourceBooking: () => import('./locales/en/resourceBooking.json'),
+    timetable:     () => import('./locales/en/timetable.json'),
   },
   hu: {
   common:        () => import('./locales/hu/common.json'),
@@ -139,6 +143,7 @@ const loaders: Record<Lang, NsLoaders> = {
   transcript:    () => import('./locales/hu/transcript.json'),
   flashcards:    () => import('./locales/hu/flashcards.json'),
   resourceBooking: () => import('./locales/hu/resourceBooking.json'),
+  timetable:     () => import('./locales/hu/timetable.json'),
 },
 fr: {
   common:        () => import('./locales/fr/common.json'),
@@ -166,6 +171,7 @@ fr: {
   transcript:    () => import('./locales/fr/transcript.json'),
   flashcards:    () => import('./locales/fr/flashcards.json'),
   resourceBooking: () => import('./locales/fr/resourceBooking.json'),
+  timetable:     () => import('./locales/fr/timetable.json'),
 },
 }
 

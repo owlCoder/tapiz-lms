@@ -62,6 +62,9 @@ import { buildPlanningServices, type PlanningServices } from "./services/buildPl
 import { buildApiKeyServices, type ApiKeyServices } from "./services/buildApiKeyServices";
 import type { IResourceBookingService } from "../../Domain/services/resourceBooking/IResourceBookingService";
 import { buildResourceBookingServices } from "./services/buildResourceBookingServices";
+import type { ITimetableService } from "../../Domain/services/timetable/ITimetableService";
+import type { TimetablePdfClient } from "../../Application/services/timetable/TimetablePdfClient";
+import { buildTimetableServices } from "./services/buildTimetableServices";
 
 export interface AppServices extends PlanningServices, ApiKeyServices, InfraServices {
   logger:                  ILogger;
@@ -107,6 +110,8 @@ export interface AppServices extends PlanningServices, ApiKeyServices, InfraServ
   planDefinitionService:   IPlanDefinitionService;
   mailboxClient:           IMailboxServiceClient;
   resourceBookingService:  IResourceBookingService;
+  timetableService:        ITimetableService;
+  timetablePdfClient:      TimetablePdfClient;
 }
 
 export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger(), db: Db): AppServices {
@@ -151,5 +156,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...buildPlanningServices(r),
     ...buildApiKeyServices(r),
     ...buildResourceBookingServices(r, logger),
+    ...buildTimetableServices(r, logger),
   };
 }

@@ -55,7 +55,9 @@ import {
   MyQrPage,
   OfficeHoursPage,
   ResourceBookingPage,
+  MyTimetablePage,
   FMResourcesPage,
+  FMTimetablePage,
   ExamsPage,
   TeamsPage,
   SyllabusPage,
@@ -181,6 +183,7 @@ export function AppRoutes() {
         <Route path="documents" element={<DocumentsPage />} />
         <Route path="office-hours" element={<OfficeHoursPage />} />
         <Route path="resource-booking" element={<ResourceBookingPage />} />
+        <Route path="my-timetable" element={<MyTimetablePage />} />
         <Route path="exams" element={<ExamsPage />} />
         <Route path="teams" element={<TeamsPage />} />
         <Route path="syllabus" element={<SyllabusPage />} />
@@ -220,6 +223,7 @@ export function AppRoutes() {
         <Route path="study-programs" element={<FMStudyProgramsPage />} />
         <Route path="resources" element={<FMResourcesPage />} />
         <Route path="resource-booking" element={<ResourceBookingPage />} />
+        <Route path="timetable" element={<FMTimetablePage />} />
         <Route path="audit" element={<FMAuditPage />} />
         <Route path="license" element={<FMLicensePage />} />
         <Route path="api-keys" element={<AdminApiKeysPage />} />

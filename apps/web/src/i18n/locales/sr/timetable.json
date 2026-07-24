@@ -1,0 +1,153 @@
+{
+  "page": {
+    "title": "Raspored nastave",
+    "subtitle": "Upravljanje sedmičnim rasporedom časova po studijskim programima",
+    "info": "Kreirajte verziju rasporeda, uredite termine i objavite je asistentima.",
+    "tabEntries": "Termini"
+  },
+  "form": {
+    "cancel": "Otkaži",
+    "save": "Sačuvaj",
+    "saving": "Čuvanje..."
+  },
+  "delete": {
+    "confirm": "Obrisano"
+  },
+  "table": {
+    "day": "Dan",
+    "time": "Vreme",
+    "subject": "Predmet",
+    "sessionType": "Vrsta nastave",
+    "group": "Grupa",
+    "room": "Učionica",
+    "instructors": "Izvođač",
+    "noRoom": "Bez prostorije",
+    "actions": "Akcije",
+    "edit": "Izmeni",
+    "delete": "Obriši",
+    "empty": "Nema termina u ovoj verziji rasporeda."
+  },
+  "status": {
+    "draft": "Nacrt",
+    "published": "Objavljeno",
+    "archived": "Arhivirano"
+  },
+  "sessionType": {
+    "lecture": "Predavanje",
+    "exercise_computer": "Računarske vežbe",
+    "exercise_auditory": "Auditorne vežbe",
+    "other": "Ostalo"
+  },
+  "parityWeek": {
+    "all": "Svake nedelje",
+    "odd": "Neparne nedelje",
+    "even": "Parne nedelje"
+  },
+  "changeType": {
+    "swap_instructor": "Zamena izvođača",
+    "change_room": "Promena prostorije",
+    "change_time": "Promena termina",
+    "cancel_entry": "Otkazivanje termina",
+    "other": "Ostalo"
+  },
+  "day": {
+    "1": "Ponedeljak",
+    "2": "Utorak",
+    "3": "Sreda",
+    "4": "Četvrtak",
+    "5": "Petak",
+    "6": "Subota",
+    "7": "Nedelja"
+  },
+  "versions": {
+    "empty": "Još uvek nema kreiranih verzija rasporeda.",
+    "semesterYear": "Semestar {{semester}} · {{year}}",
+    "exportPdf": "Izvezi PDF",
+    "exportError": "Greška pri izvozu PDF-a",
+    "publish": "Objavi",
+    "publishTitle": "Objavi verziju rasporeda",
+    "publishDescription": "Ova verzija postaje vidljiva asistentima kao njihov lični raspored. Trenutno objavljena verzija (ako postoji) za isti program/semestar/godinu automatski se arhivira.",
+    "publishSuccess": "Verzija rasporeda objavljena",
+    "publishError": "Greška pri objavljivanju verzije",
+    "deleteTitle": "Obriši verziju \"{{name}}\"?",
+    "deleteDescription": "Ova radnja trajno briše verziju rasporeda i sve njene termine.",
+    "deleteError": "Greška pri brisanju verzije"
+  },
+  "generate": {
+    "title": "Generiši predlog rasporeda",
+    "subtitle": "Unesite predmete i broj grupa, sistem generiše prvi predlog rasporeda za ručnu doradu.",
+    "studyProgramLabel": "Studijski program",
+    "selectStudyProgram": "Izaberite studijski program",
+    "studyProgramRequired": "Studijski program je obavezan",
+    "semesterLabel": "Semestar",
+    "academicYearLabel": "Školska godina",
+    "academicYearRequired": "Školska godina je obavezna",
+    "labelLabel": "Naziv verzije",
+    "labelPlaceholder": "npr. Zimski semestar 2026/27 - v1",
+    "requirementsLabel": "Predmeti i grupe",
+    "requirementsRequired": "Dodajte bar jedan predmet",
+    "addRequirement": "Dodaj predmet",
+    "groupCountLabel": "Broj grupa",
+    "generate": "Generiši",
+    "generating": "Generisanje...",
+    "success": "Predlog rasporeda generisan",
+    "error": "Greška pri generisanju rasporeda"
+  },
+  "entryForm": {
+    "createTitle": "Novi termin",
+    "editTitle": "Izmeni termin",
+    "subtitle": "Podesite predmet, termin, prostoriju i izvođače",
+    "subjectLabel": "Predmet",
+    "selectSubject": "Izaberite predmet",
+    "subjectRequired": "Predmet je obavezan",
+    "dayLabel": "Dan",
+    "sessionTypeLabel": "Vrsta nastave",
+    "startTimeLabel": "Početak",
+    "endTimeLabel": "Kraj",
+    "timeOrderInvalid": "Kraj mora biti posle početka",
+    "roomLabel": "Prostorija",
+    "noRoom": "Bez prostorije",
+    "instructorsLabel": "Izvođači",
+    "groupLabelLabel": "Oznaka grupe",
+    "groupLabelPlaceholder": "npr. 1(1-16)",
+    "parityWeekLabel": "Ponavljanje",
+    "noteLabel": "Napomena",
+    "createError": "Greška pri kreiranju termina",
+    "updateError": "Greška pri izmeni termina",
+    "deleteTitle": "Obriši termin?",
+    "deleteDescription": "Ova radnja trajno briše termin iz rasporeda."
+  },
+  "approval": {
+    "title": "Zahtevi za izmenu",
+    "empty": "Nema zahteva na čekanju.",
+    "statusPending": "Na čekanju",
+    "approve": "Odobri",
+    "reject": "Odbij",
+    "approveSuccess": "Zahtev odobren",
+    "approveError": "Greška pri odobravanju",
+    "rejectSuccess": "Zahtev odbijen",
+    "rejectError": "Greška pri odbijanju",
+    "rejectTitle": "Odbij zahtev za izmenu",
+    "rejectDescription": "Podnosilac će biti obavešten mejlom."
+  },
+  "myTimetable": {
+    "title": "Moj raspored",
+    "subtitle": "Nedeljni raspored časova na kojima ste izvođač",
+    "info": "Ovo je vaš lični nedeljni raspored, odvojen od konkretnih termina/prisustva.",
+    "empty": "Nemate termina u trenutno objavljenom rasporedu za izabrani program/semestar.",
+    "selectFilters": "Izaberite studijski program, semestar i školsku godinu da vidite raspored.",
+    "requestChange": "Pošalji prigovor",
+    "noEntriesForExport": "Nema termina za izvoz"
+  },
+  "changeRequest": {
+    "title": "Prigovor na termin",
+    "subtitle": "Pošaljite predlog izmene menadžeru fakulteta",
+    "typeLabel": "Vrsta izmene",
+    "reasonLabel": "Obrazloženje",
+    "reasonPlaceholder": "Ukratko opišite razlog za izmenu",
+    "send": "Pošalji",
+    "sending": "Slanje...",
+    "sent": "Zahtev za izmenu poslat",
+    "error": "Greška pri slanju zahteva"
+  }
+}

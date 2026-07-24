@@ -390,3 +390,15 @@ CREATE INDEX IF NOT EXISTS idx_rb_booked_by               ON resource_bookings (
 CREATE INDEX IF NOT EXISTS idx_rb_status                  ON resource_bookings (status);
 CREATE INDEX IF NOT EXISTS idx_rbe_booking               ON resource_booking_equipment (booking_id);
 CREATE INDEX IF NOT EXISTS idx_rbe_resource              ON resource_booking_equipment (resource_id);
+
+-- ── timetable_versions / timetable_entries / timetable_entry_instructors /
+--    timetable_change_requests / timetable_version_history ─────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_timetable_versions_lookup        ON timetable_versions (faculty_id, study_program_id, semester, academic_year, status);
+CREATE INDEX IF NOT EXISTS idx_timetable_entries_version_day    ON timetable_entries (version_id, day_of_week);
+CREATE INDEX IF NOT EXISTS idx_timetable_entries_room_day       ON timetable_entries (room_id, day_of_week);
+CREATE INDEX IF NOT EXISTS idx_timetable_entries_version_subject ON timetable_entries (version_id, subject_id);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_timetable_entry_instructor ON timetable_entry_instructors (entry_id, assistant_id);
+CREATE INDEX IF NOT EXISTS idx_timetable_entry_instructors_assistant_entry ON timetable_entry_instructors (assistant_id, entry_id);
+CREATE INDEX IF NOT EXISTS idx_timetable_change_requests_entry_status ON timetable_change_requests (entry_id, status);
+CREATE INDEX IF NOT EXISTS idx_timetable_change_requests_requester ON timetable_change_requests (requested_by_user_id);
+CREATE INDEX IF NOT EXISTS idx_timetable_version_history_version ON timetable_version_history (version_id, created_at);

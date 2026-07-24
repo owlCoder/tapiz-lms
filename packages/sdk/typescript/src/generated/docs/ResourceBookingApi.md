@@ -700,10 +700,12 @@ const apiInstance = new ResourceBookingApi(configuration);
 
 let resourceId: number; // (default to undefined)
 let date: string; // (default to undefined)
+let tzOffsetMinutes: number; // (optional) (default to 0)
 
 const { status, data } = await apiInstance.resourceBookingListForResourceOnDate(
     resourceId,
-    date
+    date,
+    tzOffsetMinutes
 );
 ```
 
@@ -713,6 +715,7 @@ const { status, data } = await apiInstance.resourceBookingListForResourceOnDate(
 |------------- | ------------- | ------------- | -------------|
 | **resourceId** | [**number**] |  | defaults to undefined|
 | **date** | [**string**] |  | defaults to undefined|
+| **tzOffsetMinutes** | [**number**] |  | (optional) defaults to 0|
 
 
 ### Return type
@@ -813,10 +816,12 @@ const apiInstance = new ResourceBookingApi(configuration);
 
 let roomId: number; // (default to undefined)
 let date: string; // (default to undefined)
+let tzOffsetMinutes: number; // (optional) (default to 0)
 
 const { status, data } = await apiInstance.resourceBookingListForRoomOnDate(
     roomId,
-    date
+    date,
+    tzOffsetMinutes
 );
 ```
 
@@ -826,6 +831,7 @@ const { status, data } = await apiInstance.resourceBookingListForRoomOnDate(
 |------------- | ------------- | ------------- | -------------|
 | **roomId** | [**number**] |  | defaults to undefined|
 | **date** | [**string**] |  | defaults to undefined|
+| **tzOffsetMinutes** | [**number**] |  | (optional) defaults to 0|
 
 
 ### Return type

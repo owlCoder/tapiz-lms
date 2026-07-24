@@ -75,6 +75,8 @@ import { buildPlanningRepositories, type PlanningRepositories } from "./reposito
 import { buildApiKeyRepositories } from "./repositories/buildApiKeyRepositories";
 import { buildResourceBookingRepositories } from "./repositories/buildResourceBookingRepositories";
 import type { IResourceBookingRepository } from "../../Domain/repositories/resourceBooking/IResourceBookingRepository";
+import { buildTimetableRepositories } from "./repositories/buildTimetableRepositories";
+import type { ITimetableRepository } from "../../Domain/repositories/timetable/ITimetableRepository";
 import type { ApiKeyRepository } from "../repositories/apiKey/ApiKeyRepository";
 import type { IntegrationRepository } from "../repositories/integration/IntegrationRepository";
 
@@ -141,6 +143,7 @@ export interface AppRepositories extends PlanningRepositories, InfraRepositories
   apiKeyRepo:             ApiKeyRepository;
   integrationRepo:        IntegrationRepository;
   resourceBookingRepo:    IResourceBookingRepository;
+  timetableRepo:          ITimetableRepository;
 }
 
 export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): AppRepositories {
@@ -160,5 +163,6 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildInfraRepositories(repoDb, logger),
     ...buildApiKeyRepositories(repoDb),
     ...buildResourceBookingRepositories(repoDb),
+    ...buildTimetableRepositories(repoDb),
   };
 }

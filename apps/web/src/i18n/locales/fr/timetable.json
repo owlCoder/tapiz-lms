@@ -1,0 +1,153 @@
+{
+  "page": {
+    "title": "Emploi du temps",
+    "subtitle": "Gérer l'emploi du temps hebdomadaire par filière",
+    "info": "Créez une version de l'emploi du temps, modifiez les créneaux et publiez-la aux enseignants.",
+    "tabEntries": "Créneaux"
+  },
+  "form": {
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "saving": "Enregistrement..."
+  },
+  "delete": {
+    "confirm": "Supprimé"
+  },
+  "table": {
+    "day": "Jour",
+    "time": "Heure",
+    "subject": "Matière",
+    "sessionType": "Type de cours",
+    "group": "Groupe",
+    "room": "Salle",
+    "instructors": "Enseignant",
+    "noRoom": "Aucune salle",
+    "actions": "Actions",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "empty": "Aucun créneau dans cette version de l'emploi du temps."
+  },
+  "status": {
+    "draft": "Brouillon",
+    "published": "Publié",
+    "archived": "Archivé"
+  },
+  "sessionType": {
+    "lecture": "Cours magistral",
+    "exercise_computer": "TP informatique",
+    "exercise_auditory": "TD",
+    "other": "Autre"
+  },
+  "parityWeek": {
+    "all": "Chaque semaine",
+    "odd": "Semaines impaires",
+    "even": "Semaines paires"
+  },
+  "changeType": {
+    "swap_instructor": "Changer d'enseignant",
+    "change_room": "Changer de salle",
+    "change_time": "Changer l'horaire",
+    "cancel_entry": "Annuler le créneau",
+    "other": "Autre"
+  },
+  "day": {
+    "1": "Lundi",
+    "2": "Mardi",
+    "3": "Mercredi",
+    "4": "Jeudi",
+    "5": "Vendredi",
+    "6": "Samedi",
+    "7": "Dimanche"
+  },
+  "versions": {
+    "empty": "Aucune version de l'emploi du temps n'a encore été créée.",
+    "semesterYear": "Semestre {{semester}} · {{year}}",
+    "exportPdf": "Exporter en PDF",
+    "exportError": "Erreur lors de l'export du PDF",
+    "publish": "Publier",
+    "publishTitle": "Publier la version de l'emploi du temps",
+    "publishDescription": "Cette version devient visible aux enseignants comme leur emploi du temps personnel. Toute version actuellement publiée (le cas échéant) pour la même filière/semestre/année est automatiquement archivée.",
+    "publishSuccess": "Version de l'emploi du temps publiée",
+    "publishError": "Erreur lors de la publication de la version",
+    "deleteTitle": "Supprimer la version \"{{name}}\" ?",
+    "deleteDescription": "Cette action supprime définitivement la version de l'emploi du temps et tous ses créneaux.",
+    "deleteError": "Erreur lors de la suppression de la version"
+  },
+  "generate": {
+    "title": "Générer une proposition d'emploi du temps",
+    "subtitle": "Entrez les matières et le nombre de groupes, le système génère une première proposition à corriger manuellement.",
+    "studyProgramLabel": "Filière",
+    "selectStudyProgram": "Sélectionnez une filière",
+    "studyProgramRequired": "La filière est requise",
+    "semesterLabel": "Semestre",
+    "academicYearLabel": "Année académique",
+    "academicYearRequired": "L'année académique est requise",
+    "labelLabel": "Nom de la version",
+    "labelPlaceholder": "ex. Semestre d'hiver 2026/27 - v1",
+    "requirementsLabel": "Matières et groupes",
+    "requirementsRequired": "Ajoutez au moins une matière",
+    "addRequirement": "Ajouter une matière",
+    "groupCountLabel": "Nombre de groupes",
+    "generate": "Générer",
+    "generating": "Génération...",
+    "success": "Proposition d'emploi du temps générée",
+    "error": "Erreur lors de la génération de l'emploi du temps"
+  },
+  "entryForm": {
+    "createTitle": "Nouveau créneau",
+    "editTitle": "Modifier le créneau",
+    "subtitle": "Définissez la matière, l'horaire, la salle et les enseignants",
+    "subjectLabel": "Matière",
+    "selectSubject": "Sélectionnez une matière",
+    "subjectRequired": "La matière est requise",
+    "dayLabel": "Jour",
+    "sessionTypeLabel": "Type de cours",
+    "startTimeLabel": "Début",
+    "endTimeLabel": "Fin",
+    "timeOrderInvalid": "La fin doit être après le début",
+    "roomLabel": "Salle",
+    "noRoom": "Aucune salle",
+    "instructorsLabel": "Enseignants",
+    "groupLabelLabel": "Libellé du groupe",
+    "groupLabelPlaceholder": "ex. 1(1-16)",
+    "parityWeekLabel": "Répétition",
+    "noteLabel": "Note",
+    "createError": "Erreur lors de la création du créneau",
+    "updateError": "Erreur lors de la modification du créneau",
+    "deleteTitle": "Supprimer le créneau ?",
+    "deleteDescription": "Cette action supprime définitivement le créneau de l'emploi du temps."
+  },
+  "approval": {
+    "title": "Demandes de modification",
+    "empty": "Aucune demande en attente.",
+    "statusPending": "En attente",
+    "approve": "Approuver",
+    "reject": "Refuser",
+    "approveSuccess": "Demande approuvée",
+    "approveError": "Erreur lors de l'approbation",
+    "rejectSuccess": "Demande refusée",
+    "rejectError": "Erreur lors du refus",
+    "rejectTitle": "Refuser la demande de modification",
+    "rejectDescription": "Le demandeur sera notifié par e-mail."
+  },
+  "myTimetable": {
+    "title": "Mon emploi du temps",
+    "subtitle": "Emploi du temps hebdomadaire des cours où vous êtes enseignant",
+    "info": "Ceci est votre emploi du temps hebdomadaire personnel, distinct des séances/présences concrètes.",
+    "empty": "Vous n'avez aucun créneau dans l'emploi du temps actuellement publié pour la filière/semestre sélectionné.",
+    "selectFilters": "Sélectionnez une filière, un semestre et une année académique pour voir l'emploi du temps.",
+    "requestChange": "Envoyer une réclamation",
+    "noEntriesForExport": "Aucun créneau à exporter"
+  },
+  "changeRequest": {
+    "title": "Réclamation sur le créneau",
+    "subtitle": "Envoyer une proposition de modification au gestionnaire de la faculté",
+    "typeLabel": "Type de modification",
+    "reasonLabel": "Motif",
+    "reasonPlaceholder": "Décrivez brièvement le motif de la modification",
+    "send": "Envoyer",
+    "sending": "Envoi...",
+    "sent": "Demande de modification envoyée",
+    "error": "Erreur lors de l'envoi de la demande"
+  }
+}

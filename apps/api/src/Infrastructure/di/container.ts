@@ -40,6 +40,7 @@ import { createAuditRouter }          from "../../Presentation/routes/audit/audi
 import { createDraftRouter }          from "../../Presentation/routes/draft/draftRoutes";
 import { createOfficeHoursRouter }    from "../../Presentation/routes/officeHours/officeHoursRoutes";
 import { createResourceBookingRouter } from "../../Presentation/routes/resourceBooking/resourceBookingRoutes";
+import { createTimetableRouter } from "../../Presentation/routes/timetable/timetableRoutes";
 import { createActivityLogRouter }    from "../../Presentation/routes/activityLog/activityLogRoutes";
 import { createDocumentRouter }       from "../../Presentation/routes/documents/documentRoutes";
 import { createDocumentFolderRouter } from "../../Presentation/routes/documents/documentFolderRoutes";
@@ -98,6 +99,7 @@ export interface AppRouters {
   draft:          Hono;
   officeHours:    Hono;
   resourceBooking: Hono;
+  timetable:       Hono;
   activityLog:    Hono;
   documents:      Hono;
   documentFolders: Hono;
@@ -164,6 +166,7 @@ export function buildContainer(db: Db): AppContainer {
     draft:          createDraftRouter(services.draftService),
     officeHours:    createOfficeHoursRouter(services.officeHoursService),
     resourceBooking: createResourceBookingRouter(services.resourceBookingService),
+    timetable:       createTimetableRouter(services.timetableService, services.timetablePdfClient),
     activityLog:    createActivityLogRouter(services.activityLogService),
     documents:      createDocumentRouter(services.documentService),
     documentFolders: createDocumentFolderRouter(services.documentFolderService),

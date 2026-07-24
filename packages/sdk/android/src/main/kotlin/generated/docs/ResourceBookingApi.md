@@ -525,17 +525,19 @@ apiClient.setBearerToken("TOKEN")
 val webService = apiClient.createWebservice(ResourceBookingApi::class.java)
 val resourceId : kotlin.Int = 56 // kotlin.Int | 
 val date : kotlin.String = date_example // kotlin.String | 
+val tzOffsetMinutes : kotlin.Int = 56 // kotlin.Int | 
 
 launch(Dispatchers.IO) {
-    val result : kotlin.collections.List<ResourceBookingListForRoom200ResponseInner> = webService.resourceBookingListForResourceOnDate(resourceId, date)
+    val result : kotlin.collections.List<ResourceBookingListForRoom200ResponseInner> = webService.resourceBookingListForResourceOnDate(resourceId, date, tzOffsetMinutes)
 }
 ```
 
 ### Parameters
 | **resourceId** | **kotlin.Int**|  | |
+| **date** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **date** | **kotlin.String**|  | |
+| **tzOffsetMinutes** | **kotlin.Int**|  | [optional] [default to 0] |
 
 ### Return type
 
@@ -607,17 +609,19 @@ apiClient.setBearerToken("TOKEN")
 val webService = apiClient.createWebservice(ResourceBookingApi::class.java)
 val roomId : kotlin.Int = 56 // kotlin.Int | 
 val date : kotlin.String = date_example // kotlin.String | 
+val tzOffsetMinutes : kotlin.Int = 56 // kotlin.Int | 
 
 launch(Dispatchers.IO) {
-    val result : kotlin.collections.List<ResourceBookingListForRoom200ResponseInner> = webService.resourceBookingListForRoomOnDate(roomId, date)
+    val result : kotlin.collections.List<ResourceBookingListForRoom200ResponseInner> = webService.resourceBookingListForRoomOnDate(roomId, date, tzOffsetMinutes)
 }
 ```
 
 ### Parameters
 | **roomId** | **kotlin.Int**|  | |
+| **date** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **date** | **kotlin.String**|  | |
+| **tzOffsetMinutes** | **kotlin.Int**|  | [optional] [default to 0] |
 
 ### Return type
 

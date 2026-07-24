@@ -1,0 +1,21 @@
+
+# TimetableGenerateVersionRequestRequirementsInner
+
+## Properties
+| Name | Type | Description | Notes |
+| ------------ | ------------- | ------------- | ------------- |
+| **subjectId** | **kotlin.Int** |  |  |
+| **sessionType** | [**inline**](#SessionType) |  |  |
+| **groupCount** | **kotlin.Int** |  |  |
+| **instructorIds** | **kotlin.collections.List&lt;kotlin.Int&gt;** |  |  |
+| **expectedStudents** | **kotlin.Int** |  |  [optional] |
+
+
+<a id="SessionType"></a>
+## Enum: sessionType
+| Name | Value |
+| ---- | ----- |
+| sessionType | lecture, exercise_computer, exercise_auditory, other |
+
+
+

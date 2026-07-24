@@ -130,4 +130,8 @@ export const bookingIdParamSchema = z.object({ bookingId: id });
 
 export const bookingsForDateQuerySchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "date mora biti u formatu YYYY-MM-DD"),
+  // Client's local UTC offset in minutes (`Date.getTimezoneOffset()`), so the server can compute
+  // the day window in the client's local calendar day instead of assuming UTC. Optional/defaults
+  // to 0 (UTC) for backward compatibility with callers that don't send it.
+  tzOffsetMinutes: z.coerce.number().int().min(-720).max(840).optional().default(0),
 });

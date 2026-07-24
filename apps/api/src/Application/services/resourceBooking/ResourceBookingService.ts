@@ -139,6 +139,21 @@ export class ResourceBookingService implements IResourceBookingService {
     return !fields.candidateName?.trim() || !fields.mentorName?.trim() || !fields.thesisTitle?.trim();
   }
 
+  /**
+   * Extra portable equipment is only ever offered to the caller pre-scoped to their own faculty
+   * (`listResourcesForBooking`), but the API itself must not trust that — a crafted request could
+   * attach another faculty's resourceId (FK only checks existence, not tenancy). Validates every
+   * entry the same way the primary target is validated.
+   */
+  private async assertExtraEquipmentInFaculty(extraEquipment: { resourceId: number; quantity: number }[] | undefined, facultyId: number): Promise<Result<void>> {
+    if (!extraEquipment || extraEquipment.length === 0) return { ok: true, value: undefined };
+    for (const item of extraEquipment) {
+      const resourceResult = await this.assertResourceInFaculty(item.resourceId, facultyId);
+      if (!resourceResult.ok) return resourceResult;
+    }
+    return { ok: true, value: undefined };
+  }
+
   async createManagedBooking(facultyId: number, data: CreateManagedBookingInput): Promise<Result<ResourceBookingDto>> {
     if (data.startTime < new Date()) return ErrCode(MessageCode.RESOURCE_BOOKING_ALREADY_PAST);
 
@@ -146,6 +161,9 @@ export class ResourceBookingService implements IResourceBookingService {
     if (!targetResult.ok) return targetResult;
 
     if (this.defenseFieldsMissing(data.bookingType, data)) return ErrCode(MessageCode.RESOURCE_BOOKING_DEFENSE_FIELDS_REQUIRED);
+
+    const extraEquipmentResult = await this.assertExtraEquipmentInFaculty(targetResult.value.roomId != null ? data.extraEquipment : undefined, facultyId);
+    if (!extraEquipmentResult.ok) return extraEquipmentResult;
 
     const isGuest = Boolean(data.guestName || data.guestEmail);
     if (isGuest && (!data.guestName?.trim() || !data.guestEmail?.trim())) {
@@ -182,6 +200,9 @@ export class ResourceBookingService implements IResourceBookingService {
     if (!targetResult.ok) return targetResult;
 
     if (this.defenseFieldsMissing(data.bookingType, data)) return ErrCode(MessageCode.RESOURCE_BOOKING_DEFENSE_FIELDS_REQUIRED);
+
+    const extraEquipmentResult = await this.assertExtraEquipmentInFaculty(targetResult.value.roomId != null ? data.extraEquipment : undefined, facultyId);
+    if (!extraEquipmentResult.ok) return extraEquipmentResult;
 
     const assistantResult = await this.assistantRepo.findById(userId);
     if (!assistantResult.ok) return assistantResult;
@@ -311,22 +332,31 @@ export class ResourceBookingService implements IResourceBookingService {
     return this.repo.findBookingsForTarget({ resourceId });
   }
 
-  private dayRange(date: string): { dayStart: Date; dayEnd: Date } {
-    return { dayStart: new Date(`${date}T00:00:00.000Z`), dayEnd: new Date(`${date}T23:59:59.999Z`) };
+  /**
+   * `tzOffsetMinutes` follows `Date.getTimezoneOffset()` convention (minutes to ADD to local
+   * time to get UTC). Defaults to 0 (UTC) for backward compatibility with callers that don't
+   * send it. Without this, a bare `date` string was always interpreted as a UTC calendar day,
+   * silently misattributing bookings near local midnight for any non-UTC faculty.
+   */
+  private dayRange(date: string, tzOffsetMinutes = 0): { dayStart: Date; dayEnd: Date } {
+    const dayStart = new Date(`${date}T00:00:00.000Z`);
+    dayStart.setUTCMinutes(dayStart.getUTCMinutes() + tzOffsetMinutes);
+    const dayEnd = new Date(dayStart.getTime() + 24 * 60 * 60 * 1000 - 1);
+    return { dayStart, dayEnd };
   }
 
-  async listBookingsForRoomOnDate(facultyId: number, roomId: number, date: string): Promise<Result<ResourceBookingDto[]>> {
+  async listBookingsForRoomOnDate(facultyId: number, roomId: number, date: string, tzOffsetMinutes?: number): Promise<Result<ResourceBookingDto[]>> {
     const roomResult = await this.assertRoomInFaculty(roomId, facultyId);
     if (!roomResult.ok) return roomResult;
-    const { dayStart, dayEnd } = this.dayRange(date);
+    const { dayStart, dayEnd } = this.dayRange(date, tzOffsetMinutes);
     return this.repo.findBookingsForTargetOnDate({ roomId }, dayStart, dayEnd);
   }
 
-  async listBookingsForResourceOnDate(facultyId: number, resourceId: number, date: string): Promise<Result<ResourceBookingDto[]>> {
+  async listBookingsForResourceOnDate(facultyId: number, resourceId: number, date: string, tzOffsetMinutes?: number): Promise<Result<ResourceBookingDto[]>> {
     const resourceResult = await this.repo.findResourceById(resourceId);
     if (!resourceResult.ok) return resourceResult;
     if (resourceResult.value.facultyId !== facultyId) return ErrCode(MessageCode.RESOURCE_NOT_FOUND);
-    const { dayStart, dayEnd } = this.dayRange(date);
+    const { dayStart, dayEnd } = this.dayRange(date, tzOffsetMinutes);
     return this.repo.findBookingsForTargetOnDate({ resourceId }, dayStart, dayEnd);
   }
 

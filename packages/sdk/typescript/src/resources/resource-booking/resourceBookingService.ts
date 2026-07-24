@@ -182,15 +182,19 @@ export const resourceBookingService = {
 
   getRoomBookings: (roomId: number) => resourceBookingApi.resourceBookingListForRoom(roomId),
 
-  /** Day-scoped occupancy for the timeline view. `date` is `YYYY-MM-DD`. */
-  getRoomBookingsForDate: (roomId: number, date: string) =>
-    resourceBookingApi.resourceBookingListForRoomOnDate(roomId, date),
+  /**
+   * Day-scoped occupancy for the timeline view. `date` is `YYYY-MM-DD` in the caller's local
+   * calendar. `tzOffsetMinutes` (`Date.getTimezoneOffset()`) lets the server compute the correct
+   * local-day window instead of assuming UTC.
+   */
+  getRoomBookingsForDate: (roomId: number, date: string, tzOffsetMinutes?: number) =>
+    resourceBookingApi.resourceBookingListForRoomOnDate(roomId, date, tzOffsetMinutes),
 
   getResourceBookings: (resourceId: number) => resourceBookingApi.resourceBookingListForResource(resourceId),
 
-  /** Day-scoped occupancy for the timeline view. `date` is `YYYY-MM-DD`. */
-  getResourceBookingsForDate: (resourceId: number, date: string) =>
-    resourceBookingApi.resourceBookingListForResourceOnDate(resourceId, date),
+  /** Day-scoped occupancy for the timeline view. `date` is `YYYY-MM-DD` in the caller's local calendar. */
+  getResourceBookingsForDate: (resourceId: number, date: string, tzOffsetMinutes?: number) =>
+    resourceBookingApi.resourceBookingListForResourceOnDate(resourceId, date, tzOffsetMinutes),
 
   /**
    * FM-only: direct booking, confirmed immediately. Guest fields (set together) make it a

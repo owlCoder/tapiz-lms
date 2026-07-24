@@ -517,6 +517,22 @@ Class | Method | HTTP request | Description
 *TeamsApi* | [**teamRandomize**](docs/TeamsApi.md#teamrandomize) | **POST** /teams/subjects/{subjectId}/randomize | 
 *TeamsApi* | [**teamRemoveMember**](docs/TeamsApi.md#teamremovemember) | **DELETE** /teams/{teamId}/members/{studentId} | 
 *TeamsApi* | [**teamRename**](docs/TeamsApi.md#teamrename) | **PATCH** /teams/{teamId} | 
+*TimetableApi* | [**timetableApproveChangeRequest**](docs/TimetableApi.md#timetableapprovechangerequest) | **POST** /timetable/change-requests/{requestId}/approve | 
+*TimetableApi* | [**timetableCreateEntry**](docs/TimetableApi.md#timetablecreateentry) | **POST** /timetable/versions/{versionId}/entries | 
+*TimetableApi* | [**timetableDeleteEntry**](docs/TimetableApi.md#timetabledeleteentry) | **DELETE** /timetable/entries/{entryId} | 
+*TimetableApi* | [**timetableDeleteVersion**](docs/TimetableApi.md#timetabledeleteversion) | **DELETE** /timetable/versions/{versionId} | 
+*TimetableApi* | [**timetableGenerateVersion**](docs/TimetableApi.md#timetablegenerateversion) | **POST** /timetable/versions/generate | 
+*TimetableApi* | [**timetableGetVersionHistory**](docs/TimetableApi.md#timetablegetversionhistory) | **GET** /timetable/versions/{versionId}/history | 
+*TimetableApi* | [**timetableGetVersionPdf**](docs/TimetableApi.md#timetablegetversionpdf) | **GET** /timetable/versions/{versionId}/pdf | 
+*TimetableApi* | [**timetableListEntries**](docs/TimetableApi.md#timetablelistentries) | **GET** /timetable/versions/{versionId}/entries | 
+*TimetableApi* | [**timetableListPendingChangeRequests**](docs/TimetableApi.md#timetablelistpendingchangerequests) | **GET** /timetable/pending-change-requests | 
+*TimetableApi* | [**timetableListVersions**](docs/TimetableApi.md#timetablelistversions) | **GET** /timetable/versions | 
+*TimetableApi* | [**timetableMyChangeRequests**](docs/TimetableApi.md#timetablemychangerequests) | **GET** /timetable/my-change-requests | 
+*TimetableApi* | [**timetableMyTimetable**](docs/TimetableApi.md#timetablemytimetable) | **GET** /timetable/my-timetable | 
+*TimetableApi* | [**timetablePublishVersion**](docs/TimetableApi.md#timetablepublishversion) | **POST** /timetable/versions/{versionId}/publish | 
+*TimetableApi* | [**timetableRejectChangeRequest**](docs/TimetableApi.md#timetablerejectchangerequest) | **POST** /timetable/change-requests/{requestId}/reject | 
+*TimetableApi* | [**timetableSubmitChangeRequest**](docs/TimetableApi.md#timetablesubmitchangerequest) | **POST** /timetable/change-requests | 
+*TimetableApi* | [**timetableUpdateEntry**](docs/TimetableApi.md#timetableupdateentry) | **PATCH** /timetable/entries/{entryId} | 
 *TodosApi* | [**todoCreate**](docs/TodosApi.md#todocreate) | **POST** /todos | 
 *TodosApi* | [**todoDelete**](docs/TodosApi.md#tododelete) | **DELETE** /todos/{id} | 
 *TodosApi* | [**todoList**](docs/TodosApi.md#todolist) | **GET** /todos | 
@@ -987,6 +1003,17 @@ Class | Method | HTTP request | Description
  - [TeamMyTeam200Response](docs/TeamMyTeam200Response.md)
  - [TeamRandomizeRequest](docs/TeamRandomizeRequest.md)
  - [TeamRenameRequest](docs/TeamRenameRequest.md)
+ - [TimetableApproveChangeRequestRequest](docs/TimetableApproveChangeRequestRequest.md)
+ - [TimetableCreateEntryRequest](docs/TimetableCreateEntryRequest.md)
+ - [TimetableGenerateVersionRequest](docs/TimetableGenerateVersionRequest.md)
+ - [TimetableGenerateVersionRequestRequirementsInner](docs/TimetableGenerateVersionRequestRequirementsInner.md)
+ - [TimetableGetVersionHistory200ResponseInner](docs/TimetableGetVersionHistory200ResponseInner.md)
+ - [TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner](docs/TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner.md)
+ - [TimetableListVersions200ResponseInner](docs/TimetableListVersions200ResponseInner.md)
+ - [TimetableMyTimetable200ResponseInner](docs/TimetableMyTimetable200ResponseInner.md)
+ - [TimetableSubmitChangeRequest201Response](docs/TimetableSubmitChangeRequest201Response.md)
+ - [TimetableSubmitChangeRequestRequest](docs/TimetableSubmitChangeRequestRequest.md)
+ - [TimetableUpdateEntryRequest](docs/TimetableUpdateEntryRequest.md)
  - [TodoCreateRequest](docs/TodoCreateRequest.md)
  - [TodoList200ResponseInner](docs/TodoList200ResponseInner.md)
  - [TodoUpdateRequest](docs/TodoUpdateRequest.md)

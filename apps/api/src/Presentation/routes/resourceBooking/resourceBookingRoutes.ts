@@ -199,7 +199,7 @@ export function createResourceBookingRouter(service: IResourceBookingService): H
     resourceBookingListForRoomOnDate: async (c, { params, query }) => {
       const user = c.get("user");
       if (!user.facultyId) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
-      const result = await service.listBookingsForRoomOnDate(user.facultyId, params.roomId, query.date);
+      const result = await service.listBookingsForRoomOnDate(user.facultyId, params.roomId, query.date, query.tzOffsetMinutes);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, getRoomBookingsForDateContract, 200, result.value);
     },
@@ -215,7 +215,7 @@ export function createResourceBookingRouter(service: IResourceBookingService): H
     resourceBookingListForResourceOnDate: async (c, { params, query }) => {
       const user = c.get("user");
       if (!user.facultyId) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
-      const result = await service.listBookingsForResourceOnDate(user.facultyId, params.resourceId, query.date);
+      const result = await service.listBookingsForResourceOnDate(user.facultyId, params.resourceId, query.date, query.tzOffsetMinutes);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, getResourceBookingsForDateContract, 200, result.value);
     },
