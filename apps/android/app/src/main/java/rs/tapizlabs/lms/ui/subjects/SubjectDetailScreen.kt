@@ -25,7 +25,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.EventNote
-import androidx.compose.material.icons.outlined.Assignment
+import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
@@ -240,7 +240,7 @@ fun SubjectDetailScreen(
                                         else -> state.quizzes.forEach { quiz -> QuizRow(quiz, onClick = { if (quiz.status == "open") pendingQuiz = quiz }) }
                                     }
                                     SubjectTab.Forme -> when {
-                                        state.forms.isEmpty() -> EmptyState(strings.subjectsEmptyFormsTitle, strings.subjectsEmptyFormsSubtitle, icon = Icons.Outlined.Assignment)
+                                        state.forms.isEmpty() -> EmptyState(strings.subjectsEmptyFormsTitle, strings.subjectsEmptyFormsSubtitle, icon = Icons.AutoMirrored.Outlined.Assignment)
                                         else -> state.forms.forEach { form -> StudentFormRow(form = form, onClick = { pendingForm = form }) }
                                     }
                                     SubjectTab.Konsultacije -> {
@@ -282,7 +282,7 @@ fun SubjectDetailScreen(
             title = pendingForm?.title ?: strings.formDefaultTitle,
             onDismiss = { pendingForm = null },
             heightFraction = 0.9f,
-            icon = Icons.Outlined.Assignment,
+            icon = Icons.AutoMirrored.Outlined.Assignment,
         ) {
             pendingForm?.let { form ->
                 StudentFormFillSheet(
@@ -309,7 +309,7 @@ enum class SubjectTab(val icon: ImageVector) {
     Objave(Icons.Outlined.Campaign),
     Materijali(Icons.Outlined.Description),
     Kvizovi(Icons.Outlined.Quiz),
-    Forme(Icons.Outlined.Assignment),
+    Forme(Icons.AutoMirrored.Outlined.Assignment),
     Konsultacije(Icons.Outlined.Schedule),
 }
 

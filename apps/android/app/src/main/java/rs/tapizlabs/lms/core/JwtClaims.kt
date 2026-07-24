@@ -37,11 +37,21 @@ data class JwtClaims(
             universityName = null, facultyName = null,
         )
 
-        fun decode(token: String?): JwtClaims {
+        fun decode(token: String?): JwtClaims =
+            decodeWith(token) { Base64.decode(it, Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP) }
+
+        /**
+         * [decode] with the base64 step injected. `android.util.Base64` is a stub that throws in
+         * JVM unit tests, so the claim-parsing rules below — which decide role routing and paid
+         * feature gating from an untrusted token, and must fail closed to [EMPTY] — would
+         * otherwise only be reachable on-device. Tests pass `java.util.Base64`; production goes
+         * through [decode].
+         */
+        internal fun decodeWith(token: String?, base64Decode: (String) -> ByteArray): JwtClaims {
             if (token.isNullOrBlank()) return EMPTY
             return try {
                 val payload = token.split(".").getOrNull(1) ?: return EMPTY
-                val decoded = Base64.decode(payload, Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP)
+                val decoded = base64Decode(payload)
                 val obj = json.parseToJsonElement(decoded.decodeToString()) as? JsonObject ?: return EMPTY
                 JwtClaims(
                     plan = obj["plan"]?.jsonPrimitive?.contentOrNull(),

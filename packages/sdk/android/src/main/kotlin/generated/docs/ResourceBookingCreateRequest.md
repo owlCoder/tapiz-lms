@@ -19,6 +19,7 @@
 | **studyProgramId** | **kotlin.Int** |  |  [optional] |
 | **guestName** | **kotlin.String** |  |  [optional] |
 | **guestEmail** | **kotlin.String** |  |  [optional] |
+| **bookedForAssistantId** | **kotlin.Int** |  |  [optional] |
 
 
 <a id="BookingType"></a>

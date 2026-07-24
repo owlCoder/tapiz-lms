@@ -198,6 +198,12 @@ private fun methodLabel(method: String, strings: rs.tapizlabs.lms.ui.i18n.String
 
 @Composable
 private fun SelectableMono(text: String) {
+    // LocalClipboardManager is deprecated in favour of LocalClipboard, whose setClipEntry is a
+    // suspend fun — adopting it here means a rememberCoroutineScope + a platform ClipEntry just
+    // to copy one string from a non-suspend click handler. The deprecated API is still fully
+    // functional on our Compose version, so we keep the simpler call and migrate when the
+    // clipboard is next touched for real.
+    @Suppress("DEPRECATION")
     val clipboard = LocalClipboardManager.current
     val toast = LocalToast.current
     val strings = LocalStrings.current

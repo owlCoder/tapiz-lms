@@ -47,6 +47,7 @@ import kotlinx.serialization.Contextual
  * @param studyProgramId 
  * @param guestName 
  * @param guestEmail 
+ * @param bookedForAssistantId 
  */
 @Serializable
 
@@ -95,7 +96,10 @@ data class ResourceBookingCreateRequest (
     val guestName: kotlin.String? = null,
 
     @SerialName(value = "guestEmail")
-    val guestEmail: kotlin.String? = null
+    val guestEmail: kotlin.String? = null,
+
+    @SerialName(value = "bookedForAssistantId")
+    val bookedForAssistantId: kotlin.Int? = null
 
 ) {
 

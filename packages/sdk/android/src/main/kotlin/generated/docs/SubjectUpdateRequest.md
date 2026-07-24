@@ -9,9 +9,11 @@
 | **academicYear** | **kotlin.String** |  |  [optional] |
 | **absenceThreshold** | **kotlin.Int** |  |  [optional] |
 | **sessionTypeLimits** | **kotlin.collections.Map&lt;kotlin.String, kotlin.Int&gt;** |  |  [optional] |
+| **weeklyHours** | **kotlin.collections.Map&lt;kotlin.String, kotlin.Int&gt;** |  |  [optional] |
 | **minAttendancePct** | **kotlin.Int** |  |  [optional] |
 | **smer** | **kotlin.String** |  |  [optional] |
 | **allowSelfEnrollment** | **kotlin.Boolean** |  |  [optional] |
+| **studyProgramId** | **kotlin.Int** |  |  [optional] |
 
 
 

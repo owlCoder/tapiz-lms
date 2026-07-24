@@ -14,6 +14,40 @@ val keystoreProps = Properties().also { props ->
     if (f.exists()) props.load(f.inputStream())
 }
 
+/**
+ * API base URL.
+ *
+ * The app is still in Google's *closed testing* track (not yet approved for public
+ * listing), so builds deliberately target the dev API — that is the correct endpoint for
+ * the current stage, not an oversight. Once the app is approved and promoted to the
+ * public/production track, flip `IS_PUBLIC_RELEASE` to `true`; from then on the build
+ * defaults to production and the guard below refuses to produce a signed release against
+ * anything else.
+ *
+ * Override per-invocation when needed:
+ *     ./gradlew :app:installDebug -PapiBaseUrl=https://<other>/api/
+ */
+val PROD_API_BASE_URL = "https://api.tapiz.site/api/"
+val DEV_API_BASE_URL = "https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/"
+
+// Flip to `true` when promoting to the public Play track (see CHANGELOG / release checklist).
+val IS_PUBLIC_RELEASE = false
+
+val defaultApiBaseUrl = if (IS_PUBLIC_RELEASE) PROD_API_BASE_URL else DEV_API_BASE_URL
+val apiBaseUrl: String = (findProperty("apiBaseUrl") as String?) ?: defaultApiBaseUrl
+
+gradle.taskGraph.whenReady {
+    val isReleaseBuild = allTasks.any { it.name.contains("Release") && it.project.name == project.name }
+    if (isReleaseBuild && IS_PUBLIC_RELEASE && apiBaseUrl != PROD_API_BASE_URL) {
+        throw GradleException(
+            "Public release build is pointed at a non-production API ($apiBaseUrl).\n" +
+                "Release artifacts are signed with the production keystore and are uploadable to Play, " +
+                "so a public release must target $PROD_API_BASE_URL.\n" +
+                "Drop the -PapiBaseUrl override to build a public release.",
+        )
+    }
+}
+
 android {
     namespace = "rs.tapizlabs.lms"
     compileSdk = 36
@@ -31,11 +65,7 @@ android {
         // increasing integer regardless of versionName format).
         versionName = "1.200726-a"
 
-        // API base URL — INTENTIONALLY pointed at the dev API for the internal test
-        // track (forms CRUD, sessions-by-type, QR overlay polish). This build is NOT
-        // for production. Switch back to "https://api.tapiz.site/api/" only when
-        // promoting a build to the public/production track.
-        buildConfigField("String", "API_BASE_URL", "\"https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/\"")
+        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
 
     signingConfigs {
@@ -54,10 +84,6 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            // TEMPORARY: release builds point at the dev API while this build is
-            // under test. Switch back to "https://api.tapiz.site/api/" before
-            // promoting a build to the public/production track.
-            buildConfigField("String", "API_BASE_URL", "\"https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/\"")
             signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

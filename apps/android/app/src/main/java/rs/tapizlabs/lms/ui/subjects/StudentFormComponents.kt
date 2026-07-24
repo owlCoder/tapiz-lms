@@ -15,7 +15,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Notes
-import androidx.compose.material.icons.outlined.Assignment
+import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Tag
@@ -67,7 +67,7 @@ fun StudentFormRow(form: StudentFormSummary, onClick: () -> Unit) {
             Box(
                 modifier = Modifier.size(40.dp).clip12().background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Outlined.Assignment, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(20.dp)) }
+            ) { Icon(Icons.AutoMirrored.Outlined.Assignment, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(20.dp)) }
 
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(form.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary, maxLines = 2)

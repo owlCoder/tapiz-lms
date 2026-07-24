@@ -11,6 +11,8 @@
 | **sortOrder** | **kotlin.Int** |  |  |
 | **absenceThreshold** | **kotlin.Int** |  |  |
 | **sessionTypeLimits** | **kotlin.collections.Map&lt;kotlin.String, kotlin.Int&gt;** |  |  |
+| **weeklyHours** | **kotlin.collections.Map&lt;kotlin.String, kotlin.Int&gt;** |  |  |
+| **studyProgramId** | **kotlin.Int** |  |  |
 | **minAttendancePct** | **kotlin.Int** |  |  |
 | **isActive** | **kotlin.Boolean** |  |  |
 | **allowSelfEnrollment** | **kotlin.Boolean** |  |  |

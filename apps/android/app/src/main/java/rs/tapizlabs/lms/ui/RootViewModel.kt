@@ -3,6 +3,7 @@ package rs.tapizlabs.lms.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -37,6 +38,7 @@ class RootViewModel @Inject constructor(
     // so the cold-start brand animation covers the whole "nothing to show yet"
     // window and MainScaffold only ever mounts with warm data — no second,
     // screen-level skeleton flash, no overlap with the bottom nav bar.
+    @OptIn(ExperimentalCoroutinesApi::class) // flatMapLatest below
     val session: StateFlow<SessionState> = combine(authRepo.token, authRepo.displayName, authRepo.role) { token, name, role ->
         if (token.isNullOrBlank()) null
         else SessionState.LoggedIn(displayName = name ?: CurrentStrings.value.userFallbackName, role = UserRole.from(role))

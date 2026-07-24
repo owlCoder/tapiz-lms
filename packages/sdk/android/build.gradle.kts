@@ -10,6 +10,9 @@ android {
 
     defaultConfig {
         minSdk = 26
+        // Ships this module's keep rules to every consuming app's minified build, so the
+        // app doesn't have to know what the generated SDK needs. See consumer-rules.pro.
+        consumerProguardFiles("consumer-rules.pro")
     }
 
     sourceSets {
