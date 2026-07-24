@@ -1,5 +1,5 @@
 export { ResourceTimelinePanel } from "./components/ResourceTimelinePanel";
-export { ResourceDayTimeline } from "./components/ResourceDayTimeline";
+export { ResourceDayTimeline, type OrgContextResolver } from "./components/ResourceDayTimeline";
 export { ResourcePicker, type BookingTarget } from "./components/ResourcePicker";
 export { RoomEquipmentPicker } from "./components/RoomEquipmentPicker";
 export { BookingSlotForm } from "./components/BookingSlotForm";

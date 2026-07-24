@@ -108,8 +108,8 @@ export default function FMTimetablePage() {
         <>
           <SegmentedTabs
             items={[
-              { id: "entries", label: t("page.tabEntries") },
-              { id: "approvals", label: t("approval.title") },
+              { id: "entries", label: t("page.tabEntries"), icon: <Icon.Table size={14} /> },
+              { id: "approvals", label: t("approval.title"), icon: <Icon.ClipboardCheck size={14} /> },
             ]}
             activeId={tab}
             onChange={(id) => setTab(id as Tab)}

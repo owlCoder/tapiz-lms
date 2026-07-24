@@ -327,6 +327,7 @@ export const MessageCode = {
   TIMETABLE_NO_PUBLISHED_VERSION: "TIMETABLE_NO_PUBLISHED_VERSION",
   TIMETABLE_PDF_RENDER_FAILED: "TIMETABLE_PDF_RENDER_FAILED",
   TIMETABLE_INVALID_TIME_RANGE: "TIMETABLE_INVALID_TIME_RANGE",
+  TIMETABLE_INSTRUCTOR_NOT_FOUND: "TIMETABLE_INSTRUCTOR_NOT_FOUND",
 } as const;
 
 export type MessageCode = (typeof MessageCode)[keyof typeof MessageCode];
@@ -603,6 +604,7 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   TIMETABLE_NO_PUBLISHED_VERSION: 404,
   TIMETABLE_PDF_RENDER_FAILED: 500,
   TIMETABLE_INVALID_TIME_RANGE: 400,
+  TIMETABLE_INSTRUCTOR_NOT_FOUND: 404,
 };
 
 /** English developer hint per MessageCode — for logs/Swagger only, never shown to users. */
@@ -877,4 +879,5 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   TIMETABLE_NO_PUBLISHED_VERSION: "No published timetable version found",
   TIMETABLE_PDF_RENDER_FAILED: "Failed to render timetable PDF",
   TIMETABLE_INVALID_TIME_RANGE: "End time must be after start time",
+  TIMETABLE_INSTRUCTOR_NOT_FOUND: "Instructor not found in this faculty",
 };

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useQuery } from "@tanstack/react-query";
 import type { ResourceBookingDto } from "@tapizlabs/sdk/resource-booking";
 import {
   useBookableResources,
@@ -8,9 +9,11 @@ import {
   useResourceBookingsForDate,
   useRoomBookingsForDate,
 } from "../hooks/useResourceBooking";
+import { facultyManagerService, type StudyProgram } from "@tapizlabs/sdk/faculty-manager";
+import type { FMDeptOption } from "../../facultyManager";
 import { useToast } from "../../../shared/hooks/useToast";
 import { ResourcePicker, type BookingTarget } from "./ResourcePicker";
-import { ResourceDayTimeline } from "./ResourceDayTimeline";
+import { ResourceDayTimeline, type OrgContextResolver } from "./ResourceDayTimeline";
 import { BookingSlotForm } from "./BookingSlotForm";
 import { ConfirmDialog, EmptyState, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
@@ -43,6 +46,25 @@ export function ResourceTimelinePanel({ mode }: ResourceTimelinePanelProps) {
   const { data: resourceBookings = [], isLoading: loadingResourceBookings } = useResourceBookingsForDate(resourceId, dateKey);
   const bookings = selected?.kind === "room" ? roomBookings : resourceBookings;
   const loadingBookings = selected?.kind === "room" ? loadingRoomBookings : loadingResourceBookings;
+
+  // Department/study-program name resolution is FM-only: facultyManagerService is not
+  // reachable from the assistant role, and no booking-creation form sets these ids yet
+  // (they're seed-data-only today), so assistant mode simply falls back to "#id".
+  const { data: departments = [] } = useQuery<FMDeptOption[]>({
+    queryKey: ["fm", "departments"],
+    queryFn: () => facultyManagerService.getDepartments().then((r) => r.data),
+    enabled: mode === "fm",
+  });
+  const { data: studyPrograms = [] } = useQuery<StudyProgram[]>({
+    queryKey: ["fm", "study-programs"],
+    queryFn: () => facultyManagerService.getStudyPrograms().then((r) => r.data),
+    enabled: mode === "fm",
+  });
+  const resolveOrgContext: OrgContextResolver | undefined = mode === "fm" ? {
+    departmentName: (id) => departments.find((d) => d.id === id)?.name ?? null,
+    chairName: () => null,
+    studyProgramName: (id) => studyPrograms.find((s) => s.id === id)?.name ?? null,
+  } : undefined;
 
   const [slotForm, setSlotForm] = useState<{ startTime: Date; endTime: Date } | null>(null);
   const [cancelTarget, setCancelTarget] = useState<ResourceBookingDto | null>(null);
@@ -85,6 +107,7 @@ export function ResourceTimelinePanel({ mode }: ResourceTimelinePanelProps) {
           onSelectEmptySlot={(slot) => setSlotForm(slot)}
           onCancelBooking={mode === "fm" ? (booking) => setCancelTarget(booking) : undefined}
           canRequestOrBook
+          resolveOrgContext={resolveOrgContext}
         />
       )}
 

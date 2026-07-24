@@ -79,6 +79,25 @@ export class TimetableService implements ITimetableService {
     return (COMPATIBLE_ROOM_TYPES[sessionType] ?? []).includes(roomType);
   }
 
+  /** Rejects a roomId/instructorIds combination that references another faculty's room or instructor. */
+  private async assertRoomAndInstructorsInFaculty(
+    facultyId: number,
+    roomId: number | null | undefined,
+    instructorIds: number[],
+  ): Promise<Result<void>> {
+    if (roomId != null) {
+      const roomsResult = await this.roomRepo.findRoomsByFaculty(facultyId);
+      if (!roomsResult.ok) return roomsResult;
+      if (!roomsResult.value.some((r) => r.id === roomId)) return ErrCode(MessageCode.ROOM_NOT_FOUND);
+    }
+    for (const instructorId of instructorIds) {
+      const assistantResult = await this.assistantRepo.findById(instructorId);
+      if (!assistantResult.ok) return assistantResult;
+      if (assistantResult.value.facultyId !== facultyId) return ErrCode(MessageCode.TIMETABLE_INSTRUCTOR_NOT_FOUND);
+    }
+    return { ok: true, value: undefined };
+  }
+
   /**
    * Best-effort greedy assignment: for each (subject, sessionType, group) requirement, walk
    * `CANDIDATE_SLOTS` in order and take the first slot where a type-compatible, capacity-
@@ -238,6 +257,9 @@ export class TimetableService implements ITimetableService {
     // otherwise persist an inverted interval, which would also corrupt the collision-check SQL
     // (`lt(startTime, endTime) AND gt(endTime, startTime)` assumes a normalized interval).
     if (endTime <= startTime) return ErrCode(MessageCode.TIMETABLE_INVALID_TIME_RANGE);
+
+    const scopeResult = await this.assertRoomAndInstructorsInFaculty(facultyId, roomId, instructorIds);
+    if (!scopeResult.ok) return scopeResult;
 
     const collisionResult = await this.checkCollision(entryResult.value.versionId, dayOfWeek, startTime, endTime, parityWeek, roomId, instructorIds, entryId);
     if (!collisionResult.ok) return collisionResult;
@@ -400,6 +422,9 @@ export class TimetableService implements ITimetableService {
       const deleted = await this.repo.deleteEntry(entry.id);
       if (!deleted.ok) return deleted;
     } else {
+      const scopeResult = await this.assertRoomAndInstructorsInFaculty(facultyId, roomId, instructorIds);
+      if (!scopeResult.ok) return scopeResult;
+
       const collisionResult = await this.checkCollision(entry.versionId, dayOfWeek, startTime, endTime, entry.parityWeek, roomId, instructorIds, entry.id);
       if (!collisionResult.ok) return collisionResult;
 

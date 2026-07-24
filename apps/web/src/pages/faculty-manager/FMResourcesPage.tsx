@@ -80,9 +80,9 @@ export default function FMResourcesPage() {
 
       <SegmentedTabs
         items={[
-          { id: "rooms", label: t("inventoryPage.tabRooms") },
-          { id: "equipment", label: t("inventoryPage.tabEquipment") },
-          { id: "approvals", label: t("approval.title") },
+          { id: "rooms", label: t("inventoryPage.tabRooms"), icon: <Icon.Faculty size={14} /> },
+          { id: "equipment", label: t("inventoryPage.tabEquipment"), icon: <Icon.Monitor size={14} /> },
+          { id: "approvals", label: t("approval.title"), icon: <Icon.ClipboardCheck size={14} /> },
         ]}
         activeId={tab}
         onChange={(id) => setTab(id as Tab)}
