@@ -44,6 +44,33 @@ export function drawPageHeader(
   drawHeaderBrand(doc, pageW - 9, headerH / 2);
 }
 
+// LMS "Niti" (threads) mark — bar `M18 8 V34 H36` / accent `M30 14 L40 24` on a 48-unit grid,
+// per _local/reference/logo-icon-system.md. Ink `#221c30`; LMS's accent doesn't cross the bar so
+// no halo stroke is needed (unlike multi-segment glyphs). Drawn as raw strokes here (not an SVG
+// import) since jsPDF has no SVG path support — do not redraw/re-derive the geometry, this is a
+// 1:1 scale-and-translate of the same path data `EcosystemLogoMark.tsx` (apps/web) renders.
+const LOGO_INK: [number, number, number] = [0x22, 0x1c, 0x30];
+const LOGO_ACCENT: [number, number, number] = [0x5b, 0x74, 0xe8];
+
+/** Draws the LMS glyph (mono ink, no tile) at design size `48 * scale` mm, top-left at (x, y). */
+function drawLmsGlyph(doc: jsPDF, x: number, y: number, scale: number): void {
+  const p = (vx: number, vy: number): [number, number] => [x + vx * scale, y + vy * scale];
+
+  doc.setLineCap("round");
+  doc.setLineJoin("round");
+
+  // Ink bar: "L" shape, two segments (M18 8 V34 H36).
+  doc.setDrawColor(...LOGO_INK);
+  doc.setLineWidth(9 * scale);
+  doc.line(...p(18, 8), ...p(18, 34));
+  doc.line(...p(18, 34), ...p(36, 34));
+
+  // Accent thread: diagonal flick (M30 14 L40 24) — doesn't cross the bar, no halo needed.
+  doc.setDrawColor(...LOGO_ACCENT);
+  doc.setLineWidth(9 * scale);
+  doc.line(...p(30, 14), ...p(40, 24));
+}
+
 export function drawHeaderBrand(doc: jsPDF, rightX: number, centerY: number, chip = "LMS"): void {
   const word = "Tapiz";
   const logoSz = 6;
@@ -59,12 +86,7 @@ export function drawHeaderBrand(doc: jsPDF, rightX: number, centerY: number, chi
   const startX = rightX - totalW;
 
   const ly = centerY - logoSz / 2;
-  doc.setFillColor(...C.primary);
-  doc.roundedRect(startX, ly, logoSz, logoSz, 1, 1, "F");
-  doc.setTextColor(...C.white);
-  doc.setFont(FONT, "bold");
-  doc.setFontSize(7);
-  doc.text("T", startX + logoSz / 2, centerY, { align: "center", baseline: "middle" });
+  drawLmsGlyph(doc, startX, ly, logoSz / 48);
 
   const wx = startX + logoSz + gap;
   doc.setFont(FONT, "bold");
