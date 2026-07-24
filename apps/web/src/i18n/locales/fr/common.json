@@ -72,13 +72,15 @@
     "subject": "Matière",
     "gradesAnalytics": "Notes et analytique",
     "apiKeys": "Clés API",
-    "resourceBooking": "Réservation de ressources",
+    "resourceBooking": "Réservations",
     "timetable": "Emploi du temps",
     "myTimetable": "Mon emploi du temps",
-    "resources": "Ressources",
+    "resources": "Inventaire",
     "academicStructure": "Structure académique",
-    "resourcesAndFacilities": "Ressources et locaux",
-    "financeAndLicense": "Finances et licence"
+    "roomsAndEquipment": "Salles et équipement",
+    "financeAndLicense": "Finances et licence",
+    "scheduleAndSpace": "Horaires et espaces",
+    "tools": "Outils"
   },
   "roles": {
     "student": "Étudiant",
@@ -371,6 +373,7 @@
     "TOKEN_REQUIRED": "Un jeton d'autorisation est requis.",
     "REFRESH_TOKEN_REQUIRED": "Le jeton d'actualisation n'a pas été fourni.",
     "INVALID_REQUEST": "Requête invalide.",
+    "VALIDATION_ERROR": "Les données du formulaire ne sont pas valides. Vérifiez les valeurs saisies.",
     "QR_CODE_NOT_FOUND": "Le code QR a expiré ou n'existe pas.",
     "QR_CODE_ALREADY_USED": "Ce code QR a déjà été utilisé.",
     "UNKNOWN_ENTITY_TYPE": "Type d'entité inconnu.",

@@ -25,6 +25,8 @@ interface ResourceDayTimelineProps {
   onCancelBooking?: (booking: ResourceBookingDto) => void;
   canRequestOrBook: boolean;
   resolveOrgContext?: OrgContextResolver;
+  /** Resolves `bookedByUserId` to a display name (falls back to `#id` when unresolved). */
+  resolveBookedByName?: (userId: number) => string | null;
 }
 
 function formatTime(d: Date, locale: string): string {
@@ -57,6 +59,7 @@ export function ResourceDayTimeline({
   onCancelBooking,
   canRequestOrBook,
   resolveOrgContext,
+  resolveBookedByName,
 }: ResourceDayTimelineProps) {
   const { t } = useTranslation("resourceBooking");
   const locale = dateLocale();
@@ -147,7 +150,10 @@ export function ResourceDayTimeline({
 
             const { booking } = seg;
             const isPending = booking.status === "pending";
-            const who = booking.guestName ?? (booking.bookedByUserId != null ? `#${booking.bookedByUserId}` : t("timeline.unknownRequester"));
+            const who = booking.guestName
+              ?? (booking.bookedByUserId != null
+                ? (resolveBookedByName?.(booking.bookedByUserId) ?? `#${booking.bookedByUserId}`)
+                : t("timeline.unknownRequester"));
             const context = orgContextLabel(booking, resolveOrgContext);
             // Defense bookings carry structured fields instead of free-text purpose.
             const detail = booking.bookingType === "defense"

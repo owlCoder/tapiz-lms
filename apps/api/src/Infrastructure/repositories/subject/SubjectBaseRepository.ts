@@ -38,6 +38,8 @@ function rowToSubject(row: typeof subjects.$inferSelect, assistant?: AssistantSa
   s.smer                = row.smer;
   s.createdAt           = row.createdAt;
   s.departmentId        = row.departmentId;
+  s.weeklyHours         = (row.weeklyHours as Record<string, number>) ?? {};
+  s.studyProgramId      = row.studyProgramId;
   if (assistant) s.assistant = rowToAssistant(assistant);
   return s;
 }
@@ -138,6 +140,8 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         smer: data.smer ?? "PR",
         assistant_id: assistantId,
         departmentId: data.departmentId ?? null,
+        weeklyHours: data.weeklyHours ?? {},
+        studyProgramId: data.studyProgramId ?? null,
       };
       const [row] = await this.db.insert(subjects).values(insert).returning();
       const result = rowToSubject(row);
@@ -159,6 +163,8 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         isActive: subject.isActive,
         allowSelfEnrollment: subject.allowSelfEnrollment,
         departmentId: subject.departmentId,
+        weeklyHours: subject.weeklyHours,
+        studyProgramId: subject.studyProgramId,
         // smer intentionally excluded — immutable after creation
       }).where(eq(subjects.id, subject.id)).returning();
       const result = rowToSubject(row);
@@ -169,19 +175,22 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
     }
   }
 
-  async findByFaculty(facultyId: number): Promise<Result<Pick<Subject, "id" | "name" | "code" | "isActive" | "departmentId" | "assistant_id">[]>> {
+  async findByFaculty(facultyId: number, studyProgramId?: number): Promise<Result<Pick<Subject, "id" | "name" | "code" | "isActive" | "departmentId" | "assistant_id" | "weeklyHours" | "studyProgramId">[]>> {
     try {
+      const conditions = [eq(assistants.facultyId, facultyId)];
+      if (studyProgramId != null) conditions.push(eq(subjects.studyProgramId, studyProgramId));
       const rows = await this.db
         .select({
           id: subjects.id, name: subjects.name, code: subjects.code,
           isActive: subjects.isActive, departmentId: subjects.departmentId,
-          assistant_id: subjects.assistant_id,
+          assistant_id: subjects.assistant_id, weeklyHours: subjects.weeklyHours,
+          studyProgramId: subjects.studyProgramId,
         })
         .from(subjects)
         .innerJoin(assistants, eq(subjects.assistant_id, assistants.id))
-        .where(eq(assistants.facultyId, facultyId))
+        .where(and(...conditions))
         .orderBy(asc(subjects.name));
-      return Ok(rows);
+      return Ok(rows.map((r) => ({ ...r, weeklyHours: (r.weeklyHours as Record<string, number>) ?? {} })));
     } catch {
       return Err("Greška pri učitavanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -221,8 +230,11 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
   async reorder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
     if (orderedIds.length === 0) return Ok(undefined);
     try {
+      // The THEN ordinals are bound as untyped parameters, which Postgres infers as `text` — writing
+      // that straight into the integer `sort_order` fails with 42804 ("column is of type integer but
+      // expression is of type text"). Cast each ordinal so the CASE resolves to integer.
       const caseExpr = sql`CASE ${sql.join(
-        orderedIds.map((id, i) => sql`WHEN ${subjects.id} = ${id} THEN ${i}`),
+        orderedIds.map((id, i) => sql`WHEN ${subjects.id} = ${id} THEN ${i}::integer`),
         sql` `,
       )} END`;
       await this.db.update(subjects)

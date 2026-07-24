@@ -235,8 +235,10 @@ export class MaterialRepository implements IMaterialRepository {
   async reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
     if (orderedIds.length === 0) return Ok(undefined);
     try {
+      // Ordinals bind as untyped params (Postgres infers `text`), which fails against the integer
+      // `sortOrder` column with 42804 — cast so the CASE resolves to integer.
       const caseExpr = sql`CASE ${sql.join(
-        orderedIds.map((id, i) => sql`WHEN ${materials.id} = ${id} THEN ${i}`),
+        orderedIds.map((id, i) => sql`WHEN ${materials.id} = ${id} THEN ${i}::integer`),
         sql` `,
       )} END`;
       await this.db

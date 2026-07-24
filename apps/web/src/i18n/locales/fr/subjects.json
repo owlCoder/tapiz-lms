@@ -50,6 +50,16 @@
     "sessionTypeLimitsLabel": "Absences par type de séance",
     "absencePlaceholder": "ex. 5",
     "limitsHint": "0 ou vide = illimité",
+    "weeklyHoursLabel": "Charge hebdomadaire (fond)",
+    "weeklyHoursHint": "Heures/semaine, ex. 2+2+0 — utilisé par le générateur d'emploi du temps pour créer automatiquement les créneaux",
+    "studyProgramLabel": "Filière",
+    "studyProgramNone": "Aucune filière",
+    "studyProgramHint": "Lorsque vous générez une proposition d'emploi du temps pour cette filière, la matière est incluse automatiquement.",
+    "weeklyHoursType": {
+      "lecture": "Cours magistral",
+      "exercise_auditory": "TD",
+      "exercise_computer": "TP informatique"
+    },
     "minAttendancePctLabel": "Présence min. % pour l'examen",
     "minAttendancePctPlaceholder": "ex. 75 (facultatif)",
     "minAttendancePctHint": "Laisser vide pour aucune règle d'éligibilité",

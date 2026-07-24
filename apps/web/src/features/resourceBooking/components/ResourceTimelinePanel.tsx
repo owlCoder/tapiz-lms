@@ -10,7 +10,7 @@ import {
   useRoomBookingsForDate,
 } from "../hooks/useResourceBooking";
 import { facultyManagerService, type StudyProgram } from "@tapizlabs/sdk/faculty-manager";
-import type { FMDeptOption } from "../../facultyManager";
+import type { FMAssistantRow, FMDeptOption } from "../../facultyManager";
 import { useToast } from "../../../shared/hooks/useToast";
 import { ResourcePicker, type BookingTarget } from "./ResourcePicker";
 import { ResourceDayTimeline, type OrgContextResolver } from "./ResourceDayTimeline";
@@ -50,21 +50,37 @@ export function ResourceTimelinePanel({ mode }: ResourceTimelinePanelProps) {
   // Department/study-program name resolution is FM-only: facultyManagerService is not
   // reachable from the assistant role, and no booking-creation form sets these ids yet
   // (they're seed-data-only today), so assistant mode simply falls back to "#id".
+  // Read-only here (this panel never mutates departments/study programs) — cache for a
+  // few minutes so switching tabs/pages doesn't re-fetch these near-static lists every time.
   const { data: departments = [] } = useQuery<FMDeptOption[]>({
     queryKey: ["fm", "departments"],
     queryFn: () => facultyManagerService.getDepartments().then((r) => r.data),
     enabled: mode === "fm",
+    staleTime: 5 * 60 * 1000,
   });
   const { data: studyPrograms = [] } = useQuery<StudyProgram[]>({
     queryKey: ["fm", "study-programs"],
     queryFn: () => facultyManagerService.getStudyPrograms().then((r) => r.data),
     enabled: mode === "fm",
+    staleTime: 5 * 60 * 1000,
+  });
+  const { data: assistants = [] } = useQuery<FMAssistantRow[]>({
+    queryKey: ["facultyManager", "assistants"],
+    queryFn: () => facultyManagerService.getAssistants().then((r) => r.data),
+    enabled: mode === "fm",
+    staleTime: 5 * 60 * 1000,
   });
   const resolveOrgContext: OrgContextResolver | undefined = mode === "fm" ? {
     departmentName: (id) => departments.find((d) => d.id === id)?.name ?? null,
     chairName: () => null,
     studyProgramName: (id) => studyPrograms.find((s) => s.id === id)?.name ?? null,
   } : undefined;
+  const resolveBookedByName = mode === "fm"
+    ? (userId: number) => {
+        const a = assistants.find((row) => row.id === userId);
+        return a ? `${a.firstName} ${a.lastName}` : null;
+      }
+    : undefined;
 
   const [slotForm, setSlotForm] = useState<{ startTime: Date; endTime: Date } | null>(null);
   const [cancelTarget, setCancelTarget] = useState<ResourceBookingDto | null>(null);
@@ -108,6 +124,7 @@ export function ResourceTimelinePanel({ mode }: ResourceTimelinePanelProps) {
           onCancelBooking={mode === "fm" ? (booking) => setCancelTarget(booking) : undefined}
           canRequestOrBook
           resolveOrgContext={resolveOrgContext}
+          resolveBookedByName={resolveBookedByName}
         />
       )}
 

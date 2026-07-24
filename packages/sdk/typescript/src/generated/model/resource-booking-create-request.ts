@@ -33,6 +33,7 @@ export interface ResourceBookingCreateRequest {
     'studyProgramId'?: number | null;
     'guestName'?: string;
     'guestEmail'?: string;
+    'bookedForAssistantId'?: number;
 }
 
 export const ResourceBookingCreateRequestBookingTypeEnum = {

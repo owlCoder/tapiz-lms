@@ -625,7 +625,10 @@
         "searchPlaceholder": "Pretraži predmete...",
         "toastSaved": "Departman predmeta ažuriran",
         "toastError": "Ažuriranje departmana predmeta nije uspelo"
-      }
+      },
+      "searchDepts": "Pretražite departmane",
+      "searchChairs": "Pretražite katedre",
+      "noMatches": "Nema rezultata za tu pretragu."
     },
     "studyPrograms": {
       "title": "Smerovi",
@@ -635,6 +638,8 @@
       "info": "Dodajte i upravljajte smerovima. Deaktivacija smera onemogućava odabir pri registraciji - postojeći studenti ostaju nepromenjeni.",
       "newTitle": "Novi smer",
       "newSubtitle": "Unesite podatke o smeru da biste ga dodali fakultetu.",
+      "editTitle": "Izmena - {{name}}",
+      "editSubtitle": "Ažurirajte podatke o smeru",
       "section": "Lista smerova",
       "empty": "Nema definisanih smerova",
       "fields": {
@@ -657,7 +662,9 @@
         "deactivateDesc": "Smer neće biti dostupan pri registraciji. Studenti upisani na ovaj smer i dalje mogu da se prijave.",
         "activateTitle": "Aktivirati \"{{name}}\"?",
         "activateDesc": "Smer će ponovo biti dostupan pri registraciji."
-      }
+      },
+      "searchPlaceholder": "Pretražite smerove",
+      "noMatches": "Nema smerova koji odgovaraju pretrazi."
     },
     "kpiDashboard": {
       "loading": "Učitavanje analitike...",

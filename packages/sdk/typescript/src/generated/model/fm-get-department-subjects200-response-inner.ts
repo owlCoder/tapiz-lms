@@ -21,5 +21,7 @@ export interface FmGetDepartmentSubjects200ResponseInner {
     'isActive': boolean;
     'departmentId': number | null;
     'assistant_id': number;
+    'weeklyHours': { [key: string]: number; };
+    'studyProgramId': number | null;
 }
 

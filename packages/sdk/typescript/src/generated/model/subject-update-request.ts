@@ -20,8 +20,10 @@ export interface SubjectUpdateRequest {
     'academicYear'?: string;
     'absenceThreshold'?: number;
     'sessionTypeLimits'?: { [key: string]: number; };
+    'weeklyHours'?: { [key: string]: number; };
     'minAttendancePct'?: number | null;
     'smer'?: string;
     'allowSelfEnrollment'?: boolean;
+    'studyProgramId'?: number | null;
 }
 

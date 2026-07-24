@@ -41,7 +41,10 @@
     "actions": "Actions",
     "edit": "Modifier",
     "delete": "Supprimer",
-    "empty": "Rien n'est défini pour le moment"
+    "empty": "Rien n'est défini pour le moment",
+    "searchRooms": "Rechercher une salle",
+    "searchEquipment": "Rechercher un équipement",
+    "noMatches": "Aucun résultat pour cette recherche."
   },
   "form": {
     "createTitle": "Nouveau matériel",
@@ -148,6 +151,10 @@
     "nameLabel": "Nom de l'invité",
     "emailLabel": "Email de l'invité",
     "incomplete": "Renseignez le nom et l'email de l'invité"
+  },
+  "bookedFor": {
+    "label": "Réserver pour",
+    "self": "Moi-même"
   },
   "approval": {
     "title": "Demandes en attente",

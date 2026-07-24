@@ -29,6 +29,7 @@ export type Namespace =
   | 'flashcards'
   | 'resourceBooking'
   | 'timetable'
+  | 'productTour'
 
 type NsLoaders = Record<Namespace, () => Promise<unknown>>
 
@@ -60,6 +61,7 @@ const loaders: Record<Lang, NsLoaders> = {
     flashcards:    () => import('./locales/sr/flashcards.json'),
     resourceBooking: () => import('./locales/sr/resourceBooking.json'),
     timetable:     () => import('./locales/sr/timetable.json'),
+    productTour:   () => import('./locales/sr/productTour.json'),
   },
   'sr-Cyrl': {
     common:        () => import('./locales/sr-Cyrl/common.json'),
@@ -88,6 +90,7 @@ const loaders: Record<Lang, NsLoaders> = {
     flashcards:    () => import('./locales/sr-Cyrl/flashcards.json'),
     resourceBooking: () => import('./locales/sr-Cyrl/resourceBooking.json'),
     timetable:     () => import('./locales/sr-Cyrl/timetable.json'),
+    productTour:   () => import('./locales/sr-Cyrl/productTour.json'),
   },
   en: {
     common:        () => import('./locales/en/common.json'),
@@ -116,6 +119,7 @@ const loaders: Record<Lang, NsLoaders> = {
     flashcards:    () => import('./locales/en/flashcards.json'),
     resourceBooking: () => import('./locales/en/resourceBooking.json'),
     timetable:     () => import('./locales/en/timetable.json'),
+    productTour:   () => import('./locales/en/productTour.json'),
   },
   hu: {
   common:        () => import('./locales/hu/common.json'),
@@ -144,6 +148,7 @@ const loaders: Record<Lang, NsLoaders> = {
   flashcards:    () => import('./locales/hu/flashcards.json'),
   resourceBooking: () => import('./locales/hu/resourceBooking.json'),
   timetable:     () => import('./locales/hu/timetable.json'),
+  productTour:   () => import('./locales/hu/productTour.json'),
 },
 fr: {
   common:        () => import('./locales/fr/common.json'),
@@ -172,6 +177,7 @@ fr: {
   flashcards:    () => import('./locales/fr/flashcards.json'),
   resourceBooking: () => import('./locales/fr/resourceBooking.json'),
   timetable:     () => import('./locales/fr/timetable.json'),
+  productTour:   () => import('./locales/fr/productTour.json'),
 },
 }
 

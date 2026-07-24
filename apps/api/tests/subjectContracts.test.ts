@@ -31,6 +31,8 @@ const sampleSubject = {
   sortOrder: 0,
   absenceThreshold: 30,
   sessionTypeLimits: {},
+  weeklyHours: {},
+  studyProgramId: null,
   minAttendancePct: null,
   isActive: true,
   allowSelfEnrollment: false,

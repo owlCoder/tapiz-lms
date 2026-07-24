@@ -1247,3 +1247,55 @@ CREATE TABLE IF NOT EXISTS timetable_version_history (
   snapshot_json     JSONB       NOT NULL DEFAULT '[]',
   created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- ── student_groups / teacher_availability / room_availability ──────────────────────────────
+-- MILP timetable-generation support: structured student-group hierarchy (a session assigned
+-- to a parent group blocks all descendant groups at that slot, and vice versa — enforced in
+-- the solver's candidate/constraint generation, not a DB constraint) and per-teacher/per-room
+-- availability windows the solver prunes candidates against before ever building the model.
+CREATE TABLE IF NOT EXISTS student_groups (
+  id               SERIAL       PRIMARY KEY,
+  faculty_id       INTEGER      NOT NULL REFERENCES faculties(id) ON DELETE CASCADE,
+  study_program_id INTEGER      NOT NULL REFERENCES study_programs(id) ON DELETE CASCADE,
+  name             VARCHAR(100) NOT NULL,
+  parent_group_id  INTEGER      REFERENCES student_groups(id) ON DELETE SET NULL,
+  student_count    INTEGER,
+  created_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS teacher_availability (
+  id            SERIAL      PRIMARY KEY,
+  assistant_id  INTEGER     NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  day_of_week   INTEGER     NOT NULL, -- 1 (Monday) - 7 (Sunday)
+  start_time    TIME        NOT NULL,
+  end_time      TIME        NOT NULL,
+  kind          VARCHAR(20) NOT NULL DEFAULT 'unavailable', -- unavailable | preferred | avoid
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS room_availability (
+  id          SERIAL      PRIMARY KEY,
+  room_id     INTEGER     NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+  day_of_week INTEGER     NOT NULL, -- 1 (Monday) - 7 (Sunday)
+  start_time  TIME        NOT NULL,
+  end_time    TIME        NOT NULL,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Locking (MILP-generated entries the FM pins so regeneration never moves them) + optional
+-- structured group link (nullable — coexists with the free-text group_label fallback above
+-- for entries not yet migrated to a structured student_groups row).
+ALTER TABLE timetable_entries ADD COLUMN IF NOT EXISTS is_locked        BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE timetable_entries ADD COLUMN IF NOT EXISTS locked_by_user_id INTEGER;
+ALTER TABLE timetable_entries ADD COLUMN IF NOT EXISTS locked_at        TIMESTAMPTZ;
+ALTER TABLE timetable_entries ADD COLUMN IF NOT EXISTS student_group_id INTEGER REFERENCES student_groups(id) ON DELETE SET NULL;
+
+-- Weekly teaching-load fond ("fond časova", e.g. 2+2+0) driving MILP activity auto-generation —
+-- shape { lecture?: number, exercise_auditory?: number, exercise_computer?: number } (hours/week).
+-- Nullable/empty default keeps existing subjects unaffected until an FM opts a subject in.
+ALTER TABLE subjects ADD COLUMN IF NOT EXISTS weekly_hours JSONB NOT NULL DEFAULT '{}';
+
+-- Optional study-program link (nullable — distinct from the pre-existing free-text `smer` code,
+-- which is not a validated FK). Drives "auto-include all subjects of this program" in the
+-- timetable generate-version form.
+ALTER TABLE subjects ADD COLUMN IF NOT EXISTS study_program_id INTEGER REFERENCES study_programs(id) ON DELETE SET NULL;

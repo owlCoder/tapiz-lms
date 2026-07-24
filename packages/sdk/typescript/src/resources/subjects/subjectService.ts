@@ -66,8 +66,8 @@ export const subjectService = {
       .get<PageResult<Student>>(`/subjects/${subjectId}/available-students`, { params: { page, limit, ...filters } })
       .then((r) => r.data),
 
-  create: (name: string, code: string, academicYear: string, absenceThreshold: number, smer?: string, sessionTypeLimits?: Record<string, number>, minAttendancePct?: number | null) =>
-    apiClient.post<Subject>("/subjects", { name, code, academicYear, absenceThreshold, smer, sessionTypeLimits, minAttendancePct }),
+  create: (name: string, code: string, academicYear: string, absenceThreshold: number, smer?: string, sessionTypeLimits?: Record<string, number>, minAttendancePct?: number | null, weeklyHours?: Record<string, number>, studyProgramId?: number | null) =>
+    apiClient.post<Subject>("/subjects", { name, code, academicYear, absenceThreshold, smer, sessionTypeLimits, minAttendancePct, weeklyHours, studyProgramId }),
 
   createFromTemplate: (
     templateSubjectId: number,
@@ -87,7 +87,7 @@ export const subjectService = {
 
   update: (
     id: number,
-    data: Partial<{ name: string; code: string; academicYear: string; absenceThreshold: number; sessionTypeLimits: Record<string, number>; minAttendancePct: number | null; allowSelfEnrollment: boolean }>,
+    data: Partial<{ name: string; code: string; academicYear: string; absenceThreshold: number; sessionTypeLimits: Record<string, number>; weeklyHours: Record<string, number>; minAttendancePct: number | null; allowSelfEnrollment: boolean; studyProgramId: number | null }>,
   ) => apiClient.patch<Subject>(`/subjects/${id}`, data),
 
   deactivate: (id: number) => apiClient.delete(`/subjects/${id}`),

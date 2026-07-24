@@ -170,10 +170,18 @@ export class ResourceBookingService implements IResourceBookingService {
       return ErrCode(MessageCode.RESOURCE_BOOKING_GUEST_INCOMPLETE);
     }
 
+    let bookedForAssistant: { id: number; email: string; departmentId: number | null; chairId: number | null } | null = null;
+    if (data.bookedForAssistantId != null) {
+      const assistantResult = await this.assistantRepo.findById(data.bookedForAssistantId);
+      if (!assistantResult.ok) return assistantResult;
+      if (assistantResult.value.facultyId !== facultyId) return ErrCode(MessageCode.ASSISTANT_NOT_FOUND);
+      bookedForAssistant = assistantResult.value;
+    }
+
     return this.repo.createConfirmedBooking({
       roomId: targetResult.value.roomId,
       resourceId: targetResult.value.resourceId,
-      bookedByUserId: null,
+      bookedByUserId: bookedForAssistant?.id ?? null,
       bookedByRole: "faculty_manager",
       startTime: data.startTime,
       endTime: data.endTime,
@@ -185,10 +193,10 @@ export class ResourceBookingService implements IResourceBookingService {
       status: "confirmed",
       guestName: isGuest ? data.guestName!.trim() : null,
       guestEmail: isGuest ? data.guestEmail!.trim() : null,
-      departmentId: data.departmentId ?? null,
-      chairId: data.chairId ?? null,
+      departmentId: data.departmentId ?? bookedForAssistant?.departmentId ?? null,
+      chairId: data.chairId ?? bookedForAssistant?.chairId ?? null,
       studyProgramId: data.studyProgramId ?? null,
-      contactEmail: isGuest ? data.guestEmail!.trim() : "",
+      contactEmail: isGuest ? data.guestEmail!.trim() : (bookedForAssistant?.email ?? ""),
       extraEquipment: targetResult.value.roomId != null ? data.extraEquipment : undefined,
     });
   }

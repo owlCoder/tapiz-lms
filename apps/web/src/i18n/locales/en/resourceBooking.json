@@ -41,7 +41,10 @@
     "actions": "Actions",
     "edit": "Edit",
     "delete": "Delete",
-    "empty": "Nothing defined yet"
+    "empty": "Nothing defined yet",
+    "searchRooms": "Search rooms",
+    "searchEquipment": "Search equipment",
+    "noMatches": "Nothing matches that search."
   },
   "form": {
     "createTitle": "New equipment",
@@ -148,6 +151,10 @@
     "nameLabel": "Guest name",
     "emailLabel": "Guest email",
     "incomplete": "Enter both a guest name and email"
+  },
+  "bookedFor": {
+    "label": "Book for",
+    "self": "Myself"
   },
   "approval": {
     "title": "Pending requests",

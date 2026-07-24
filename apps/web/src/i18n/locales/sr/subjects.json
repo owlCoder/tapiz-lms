@@ -50,6 +50,16 @@
     "sessionTypeLimitsLabel": "Izostanci po tipu nastave",
     "absencePlaceholder": "npr. 5",
     "limitsHint": "0 ili prazno = neograničeno",
+    "weeklyHoursLabel": "Nedeljni fond časova",
+    "weeklyHoursHint": "Časova nedeljno, npr. 2+2+0 — koristi generator rasporeda za automatsko kreiranje termina",
+    "studyProgramLabel": "Studijski program",
+    "studyProgramNone": "Bez studijskog programa",
+    "studyProgramHint": "Kada generišete predlog rasporeda za ovaj program, predmet se automatski uključuje.",
+    "weeklyHoursType": {
+      "lecture": "Predavanja",
+      "exercise_auditory": "Auditorne vežbe",
+      "exercise_computer": "Računarske vežbe"
+    },
     "minAttendancePctLabel": "Min. % prisustva za izlazak na ispit",
     "minAttendancePctPlaceholder": "npr. 75 (opciono)",
     "minAttendancePctHint": "Ostavite prazno ako nema pravila o izlasku na ispit",

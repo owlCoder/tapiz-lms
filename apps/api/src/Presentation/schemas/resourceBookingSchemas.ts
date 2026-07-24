@@ -108,16 +108,18 @@ function targetAndTimeSuperRefine(d: TargetAndTimeShape, ctx: z.RefinementCtx): 
   }
 }
 
-/** FM direct booking — confirmed immediately. Guest fields set together mean a guest booking. */
+/** FM direct booking — confirmed immediately. Guest fields set together mean a guest booking; `bookedForAssistantId` books on behalf of an existing faculty assistant/instructor instead. The two are mutually exclusive. */
 export const createBookingBodySchema = z
   .object({
     ...targetAndTimeShape,
     ...orgContextFields,
     guestName: z.string().min(1).max(200).optional(),
     guestEmail: z.string().email().max(150).optional(),
+    bookedForAssistantId: z.coerce.number().int().positive().optional(),
   })
   .superRefine(targetAndTimeSuperRefine)
-  .refine((d) => Boolean(d.guestName) === Boolean(d.guestEmail), { message: "Ime i email gosta se moraju uneti zajedno" });
+  .refine((d) => Boolean(d.guestName) === Boolean(d.guestEmail), { message: "Ime i email gosta se moraju uneti zajedno" })
+  .refine((d) => !(d.bookedForAssistantId != null && (d.guestName || d.guestEmail)), { message: "Rezervacija za nastavnika i za gosta se međusobno isključuju", path: ["bookedForAssistantId"] });
 
 /** Assistant request — created as pending. */
 export const requestBookingBodySchema = z

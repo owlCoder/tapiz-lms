@@ -31,6 +31,11 @@ export const CACHE_PREFIX = process.env.CACHE_PREFIX ?? `tapiz:${process.env.NOD
 export const ATTENDANCE_FLUSH_INTERVAL_MS = getIntEnv("ATTENDANCE_FLUSH_INTERVAL_MS", 300000, 1000);
 export const ATTENDANCE_FLUSH_THRESHOLD = getIntEnv("ATTENDANCE_FLUSH_THRESHOLD", 50, 1);
 export const QUIZ_SUBMIT_FLUSH_INTERVAL_MS = getIntEnv("QUIZ_SUBMIT_FLUSH_INTERVAL_MS", 60000, 1000);
+// Bounds the HiGHS MILP solve inside timetableGenerateVersion's single request/response cycle
+// (no worker/job-queue — see apps/api/CLAUDE.md's Vercel Serverless Constraints). A smoke test
+// with 7000 binary variables solved in ~150ms; this default leaves generous headroom while still
+// returning well within a Vercel function's time budget for realistic faculty-sized inputs.
+export const TIMETABLE_SOLVER_TIME_LIMIT_MS = getIntEnv("TIMETABLE_SOLVER_TIME_LIMIT_MS", 8000, 500);
 
 export const ALLOWED_STUDENT_EMAIL_SUFFIXES = (process.env.ALLOWED_STUDENT_EMAIL_SUFFIXES ?? "ac.rs,edu.rs")
   .split(",")

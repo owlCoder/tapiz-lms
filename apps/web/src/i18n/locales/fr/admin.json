@@ -625,7 +625,10 @@
         "searchPlaceholder": "Rechercher des matières...",
         "toastSaved": "Département de la matière mis à jour",
         "toastError": "Échec de la mise à jour du département de la matière"
-      }
+      },
+      "searchDepts": "Rechercher un département",
+      "searchChairs": "Rechercher une chaire",
+      "noMatches": "Aucun résultat pour cette recherche."
     },
     "studyPrograms": {
       "title": "Filières",
@@ -635,6 +638,8 @@
       "info": "Ajoutez et gérez les filières. La désactivation d'une filière la masque lors de l'inscription - les étudiants existants ne sont pas affectés.",
       "newTitle": "Nouvelle filière",
       "newSubtitle": "Saisissez les informations de la filière pour l'ajouter à la faculté.",
+      "editTitle": "Modifier - {{name}}",
+      "editSubtitle": "Mettez à jour les informations du programme",
       "section": "Filières",
       "empty": "Aucune filière définie",
       "fields": {
@@ -657,7 +662,9 @@
         "deactivateDesc": "La filière ne sera plus disponible lors de l'inscription. Les étudiants inscrits ne sont pas affectés.",
         "activateTitle": "Activer \"{{name}}\" ?",
         "activateDesc": "La filière sera à nouveau disponible lors de l'inscription."
-      }
+      },
+      "searchPlaceholder": "Rechercher une filière",
+      "noMatches": "Aucune filière ne correspond à cette recherche."
     },
     "kpiDashboard": {
       "absencesSuffix": "absences",

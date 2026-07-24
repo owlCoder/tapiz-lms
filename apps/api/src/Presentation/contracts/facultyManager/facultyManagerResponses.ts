@@ -190,6 +190,8 @@ export const departmentSubjectItemSchema = z.object({
   isActive: z.boolean(),
   departmentId: z.int().nullable(),
   assistant_id: z.int(),
+  weeklyHours: z.record(z.string(), z.int()),
+  studyProgramId: z.int().nullable(),
 });
 
 /** Mirrors `Domain/dto/analytics/FacultyAnalyticsDto.ts`'s `DepartmentComparisonRow` — one row per department, plus a synthetic "unassigned" row (`departmentId: null`) for subjects/assistants with no department link. */

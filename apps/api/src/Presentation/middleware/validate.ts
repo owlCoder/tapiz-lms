@@ -2,6 +2,24 @@ import type { ZodTypeAny, z } from "zod";
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { getCookie } from "hono/cookie";
+import type { StructuredError } from "../../shared/result";
+import { DevHintByMessageCode } from "../../shared/errorCode";
+
+/**
+ * Builds the `cause` for a validation HTTPException. `errorHandler.ts` special-cases a
+ * `StructuredError` cause (`isStructuredError`) and emits `{ code, params, message }` instead of
+ * raw prose — this is what lets `useApiError` show a translated `errors.VALIDATION_ERROR` message
+ * instead of the literal Zod issue text (e.g. "Too small: expected string to have >=4 characters").
+ * `params.field` is the first failing issue's dot-path (e.g. "academicYear"), for interpolation.
+ */
+function validationErrorCause(error: z.ZodError): StructuredError {
+  const issue = error.issues[0];
+  return {
+    code: "VALIDATION_ERROR",
+    params: issue ? { field: issue.path.join(".") || "root" } : undefined,
+    message: DevHintByMessageCode.VALIDATION_ERROR + (issue ? `: ${issue.message} (${issue.path.join(".")})` : ""),
+  };
+}
 
 const MAX_UPLOAD_BYTES = 50 * 1024 * 1024; // 50 MB
 
@@ -58,7 +76,7 @@ export async function parseBody<T extends ZodTypeAny>(
   const body = await c.req.json().catch(() => ({}));
   const result = schema.safeParse(body);
   if (!result.success) {
-    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravan zahtev" });
+    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravan zahtev", cause: validationErrorCause(result.error) });
   }
   return result.data;
 }
@@ -71,7 +89,7 @@ export function parseParams<T extends ZodTypeAny>(
 ): z.infer<T> {
   const result = schema.safeParse(c.req.param());
   if (!result.success) {
-    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravni parametri" });
+    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravni parametri", cause: validationErrorCause(result.error) });
   }
   return result.data;
 }
@@ -84,7 +102,7 @@ export function parseQuery<T extends ZodTypeAny>(
 ): z.infer<T> {
   const result = schema.safeParse(c.req.query());
   if (!result.success) {
-    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravan query" });
+    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravan query", cause: validationErrorCause(result.error) });
   }
   return result.data;
 }
@@ -98,7 +116,7 @@ export async function parseFormBody<T extends ZodTypeAny>(
   const form = await c.req.parseBody().catch(() => ({}));
   const result = schema.safeParse(form);
   if (!result.success) {
-    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravan zahtev" });
+    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravan zahtev", cause: validationErrorCause(result.error) });
   }
   return result.data;
 }
@@ -116,7 +134,7 @@ export function parseHeaders<T extends ZodTypeAny>(
   }
   const result = schema.safeParse(raw);
   if (!result.success) {
-    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravni header-i" });
+    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravni header-i", cause: validationErrorCause(result.error) });
   }
   return result.data;
 }
@@ -134,7 +152,7 @@ export function parseCookies<T extends ZodTypeAny>(
   }
   const result = schema.safeParse(raw);
   if (!result.success) {
-    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravni kolačići" });
+    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravni kolačići", cause: validationErrorCause(result.error) });
   }
   return result.data;
 }

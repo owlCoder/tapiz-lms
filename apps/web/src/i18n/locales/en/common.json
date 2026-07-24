@@ -72,13 +72,15 @@
     "subject": "Subject",
     "gradesAnalytics": "Grades & Analytics",
     "apiKeys": "API Keys",
-    "resourceBooking": "Resource Booking",
+    "resourceBooking": "Bookings",
     "timetable": "Timetable",
     "myTimetable": "My Timetable",
-    "resources": "Resources",
+    "resources": "Inventory",
     "academicStructure": "Academic Structure",
-    "resourcesAndFacilities": "Resources & Facilities",
-    "financeAndLicense": "Finance & License"
+    "roomsAndEquipment": "Rooms & Equipment",
+    "financeAndLicense": "Finance & License",
+    "scheduleAndSpace": "Schedule & Spaces",
+    "tools": "Tools"
   },
   "roles": {
     "student": "Student",
@@ -371,6 +373,7 @@
     "TOKEN_REQUIRED": "An authorization token is required.",
     "REFRESH_TOKEN_REQUIRED": "Refresh token was not provided.",
     "INVALID_REQUEST": "Invalid request.",
+    "VALIDATION_ERROR": "The form data is invalid. Please check the entered values.",
     "QR_CODE_NOT_FOUND": "QR code has expired or does not exist.",
     "QR_CODE_ALREADY_USED": "This QR code has already been used.",
     "UNKNOWN_ENTITY_TYPE": "Unknown entity type.",

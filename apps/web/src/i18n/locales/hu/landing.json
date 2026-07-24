@@ -6,6 +6,7 @@
     "features": "Funkciók",
     "pricing": "Árak",
     "faq": "Gyik",
+    "productTour": "Demó kipróbálása",
     "login": "Bejelentkezés",
     "dashboard": "Irányítópult →",
     "closeMenu": "Menü bezárása",
@@ -233,6 +234,10 @@
     "solutions": {
       "heading": "Miért a Tapiz",
       "viewAllLabel": "Összes funkció megtekintése",
+      "productTour": {
+        "title": "Termékbemutató",
+        "description": "Nézze meg minden szerepkörből, minta adatokkal."
+      },
       "oneAccount": {
         "title": "Egy fiók",
         "description": "Egyszeri bejelentkezés minden Tapiz terméken."

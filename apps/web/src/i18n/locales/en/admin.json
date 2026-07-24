@@ -625,7 +625,10 @@
         "searchPlaceholder": "Search subjects...",
         "toastSaved": "Subject department updated",
         "toastError": "Failed to update subject department"
-      }
+      },
+      "searchDepts": "Search departments",
+      "searchChairs": "Search chairs",
+      "noMatches": "Nothing matches that search."
     },
     "studyPrograms": {
       "title": "Study Programs",
@@ -635,6 +638,8 @@
       "info": "Add and manage study programs. Deactivating a program hides it from registration - existing students remain unaffected.",
       "newTitle": "New study program",
       "newSubtitle": "Enter the program details to add it to the faculty.",
+      "editTitle": "Edit - {{name}}",
+      "editSubtitle": "Update the study program details",
       "section": "Study programs",
       "empty": "No study programs defined",
       "fields": {
@@ -657,7 +662,9 @@
         "deactivateDesc": "The program will not be available for registration. Students already enrolled remain unaffected.",
         "activateTitle": "Activate \"{{name}}\"?",
         "activateDesc": "The program will be available for registration again."
-      }
+      },
+      "searchPlaceholder": "Search study programs",
+      "noMatches": "No study programs match that search."
     },
     "kpiDashboard": {
       "loading": "Loading analytics...",

@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { SectionHeader } from "../../features/dashboard";
+import { ListSearchInput } from "../../shared/components/ui/ListSearchInput";
 import { Button } from "@tapizlabs/ui";
 import { SidePanel, useToast } from "@tapizlabs/ui";
 import { Grid, Plus, Check, X, Edit, Book, Users } from "@tapizlabs/ui";
@@ -33,6 +34,8 @@ export default function FMDepartmentsPage() {
 
   const actions = useFMDepartmentsPageActions({ queryClient });
   const [quotaTarget, setQuotaTarget] = useState<FMDepartment | null>(null);
+  const [deptQuery, setDeptQuery] = useState("");
+  const [chairQuery, setChairQuery] = useState("");
 
   const { data: departments = [], isLoading: loadingDepartments } = useQuery<FMDepartment[]>({
     queryKey: ["fm", "departments"],
@@ -57,6 +60,21 @@ export default function FMDepartmentsPage() {
 
   const selectedDeptObj = departments.find((department) => department.id === actions.selectedDept);
   const selectedChairObj = chairs.find((chair) => chair.id === actions.selectedChair);
+
+  const matches = (needle: string, ...fields: (string | null | undefined)[]) =>
+    fields.some((field) => field?.toLowerCase().includes(needle));
+
+  const filteredChairs = useMemo(() => {
+    const needle = chairQuery.trim().toLowerCase();
+    if (!needle) return chairs;
+    return chairs.filter((chair) => matches(needle, chair.name, chair.shortName));
+  }, [chairs, chairQuery]);
+
+  const filteredDepartments = useMemo(() => {
+    const needle = deptQuery.trim().toLowerCase();
+    if (!needle) return departments;
+    return departments.filter((dept) => matches(needle, dept.name, dept.shortName));
+  }, [departments, deptQuery]);
 
   return (
     <>
@@ -83,12 +101,18 @@ export default function FMDepartmentsPage() {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <section>
             <SectionHeader num="01" title={t("departments.sectionDepts")} />
+            <ListSearchInput
+              value={deptQuery}
+              onChange={setDeptQuery}
+              placeholder={t("fm.departments.searchDepts")}
+              className="mb-3"
+            />
             <FMDepartmentsTable
-              departments={departments}
+              departments={filteredDepartments}
               selectedDepartmentId={actions.selectedDept}
               isLoading={loadingDepartments}
               loadingLabel={tc("common.loading")}
-              emptyLabel={t("departments.emptyDepts")}
+              emptyLabel={deptQuery.trim() ? t("fm.departments.noMatches") : t("departments.emptyDepts")}
               nameColumnLabel={t("fm.departments.columns.name")}
               shortNameColumnLabel={t("fm.departments.columns.short")}
               actionsColumnLabel={t("fm.departments.columns.actions")}
@@ -129,12 +153,20 @@ export default function FMDepartmentsPage() {
               )}
             </div>
 
+            {actions.selectedDept && (
+              <ListSearchInput
+                value={chairQuery}
+                onChange={setChairQuery}
+                placeholder={t("fm.departments.searchChairs")}
+                className="mb-3"
+              />
+            )}
             <FMChairsTable
-              chairs={chairs}
+              chairs={filteredChairs}
               selectedDepartmentId={actions.selectedDept}
               selectedChairId={actions.selectedChair}
               noDepartmentSelectedLabel={t("departments.emptyChairs")}
-              emptyLabel={t("departments.emptyChairsNone")}
+              emptyLabel={chairQuery.trim() ? t("fm.departments.noMatches") : t("departments.emptyChairsNone")}
               nameColumnLabel={t("fm.departments.columns.name")}
               shortNameColumnLabel={t("fm.departments.columns.short")}
               actionsColumnLabel={t("fm.departments.columns.actions")}

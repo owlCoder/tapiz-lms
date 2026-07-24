@@ -9,7 +9,7 @@ import { Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { ensureFacultyChair, ensureFacultyDepartment } from "./facultyManagerShared";
 
-type SubjectListItem = Pick<Subject, "id" | "name" | "code" | "isActive" | "departmentId" | "assistant_id">;
+type SubjectListItem = Pick<Subject, "id" | "name" | "code" | "isActive" | "departmentId" | "assistant_id" | "weeklyHours" | "studyProgramId">;
 
 export class FacultyManagerDepartmentService {
   constructor(
@@ -18,10 +18,10 @@ export class FacultyManagerDepartmentService {
     private readonly subjectRepo?: ISubjectBaseRepository,
   ) {}
 
-  /** Subjects owned by this faculty, with their current department (or null = "Unassigned"). */
-  async getSubjects(facultyId: number): Promise<Result<SubjectListItem[]>> {
+  /** Subjects owned by this faculty, with their current department (or null = "Unassigned"). Optional `studyProgramId` scopes to one program (for the timetable generate-version form's auto-populate). */
+  async getSubjects(facultyId: number, studyProgramId?: number): Promise<Result<SubjectListItem[]>> {
     if (!this.subjectRepo) return Err("Repozitorijum predmeta nije dostupan", StatusByCode[ErrorCode.INTERNAL]);
-    return this.subjectRepo.findByFaculty(facultyId);
+    return this.subjectRepo.findByFaculty(facultyId, studyProgramId);
   }
 
   /** Assigns (or clears, when `departmentId` is null) a subject's department link. */

@@ -50,6 +50,16 @@
     "sessionTypeLimitsLabel": "Absences per session type",
     "absencePlaceholder": "e.g. 5",
     "limitsHint": "0 or empty = unlimited",
+    "weeklyHoursLabel": "Weekly teaching load (fond)",
+    "weeklyHoursHint": "Hours/week, e.g. 2+2+0 — used by the timetable generator to auto-create sessions",
+    "studyProgramLabel": "Study program",
+    "studyProgramNone": "No study program",
+    "studyProgramHint": "When you generate a timetable proposal for this program, the subject is included automatically.",
+    "weeklyHoursType": {
+      "lecture": "Lecture",
+      "exercise_auditory": "Auditory exercises",
+      "exercise_computer": "Computer exercises"
+    },
     "minAttendancePctLabel": "Min. attendance % for exam",
     "minAttendancePctPlaceholder": "e.g. 75 (optional)",
     "minAttendancePctHint": "Leave empty for no exam-eligibility rule",

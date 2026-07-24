@@ -4,8 +4,8 @@ import { Subject } from "../../models/Subject";
 export interface ISubjectBaseRepository {
   findAll(): Promise<Result<Subject[]>>;
   findAllByAssistant(assistantId: number): Promise<Result<Subject[]>>;
-  /** All subjects owned by an assistant in this faculty (via `assistant.facultyId` join) — FM-scoped listing, mirrors `IAssistantRepository.findByFaculty`. */
-  findByFaculty(facultyId: number): Promise<Result<Pick<Subject, "id" | "name" | "code" | "isActive" | "departmentId" | "assistant_id">[]>>;
+  /** All subjects owned by an assistant in this faculty (via `assistant.facultyId` join) — FM-scoped listing, mirrors `IAssistantRepository.findByFaculty`. Optional `studyProgramId` scopes to one program. */
+  findByFaculty(facultyId: number, studyProgramId?: number): Promise<Result<Pick<Subject, "id" | "name" | "code" | "isActive" | "departmentId" | "assistant_id" | "weeklyHours" | "studyProgramId">[]>>;
   /** Sets/clears a subject's department link — ownership check happens in the calling service (`ensureFacultySubject`). */
   updateDepartment(subjectId: number, departmentId: number | null): Promise<Result<void>>;
   findById(id: number): Promise<Result<Subject | null>>;

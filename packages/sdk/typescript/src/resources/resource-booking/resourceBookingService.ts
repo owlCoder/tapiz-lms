@@ -198,8 +198,9 @@ export const resourceBookingService = {
 
   /**
    * FM-only: direct booking, confirmed immediately. Guest fields (set together) make it a
-   * guest booking. Targets exactly one of `roomId`/`resourceId`; `extraEquipment` is only
-   * meaningful alongside `roomId`.
+   * guest booking; `bookedForAssistantId` books on behalf of an existing faculty assistant/
+   * instructor instead (mutually exclusive with guest fields). Targets exactly one of
+   * `roomId`/`resourceId`; `extraEquipment` is only meaningful alongside `roomId`.
    */
   createBooking: (data: BookingOrgContext & DefenseFields & {
     roomId?:      number;
@@ -210,6 +211,7 @@ export const resourceBookingService = {
     purpose?:     string;
     guestName?:   string;
     guestEmail?:  string;
+    bookedForAssistantId?: number;
     extraEquipment?: BookingEquipmentDto[];
   }) =>
     resourceBookingApi.resourceBookingCreate({

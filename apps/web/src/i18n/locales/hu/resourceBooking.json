@@ -41,7 +41,10 @@
     "actions": "Műveletek",
     "edit": "Szerkesztés",
     "delete": "Törlés",
-    "empty": "Még nincs megadva semmi"
+    "empty": "Még nincs megadva semmi",
+    "searchRooms": "Termek keresése",
+    "searchEquipment": "Eszközök keresése",
+    "noMatches": "Nincs találat erre a keresésre."
   },
   "form": {
     "createTitle": "Új eszköz",
@@ -148,6 +151,10 @@
     "nameLabel": "Vendég neve",
     "emailLabel": "Vendég email címe",
     "incomplete": "Adja meg a vendég nevét és email címét"
+  },
+  "bookedFor": {
+    "label": "Foglalás kinek",
+    "self": "Magamnak"
   },
   "approval": {
     "title": "Elbírálásra váró kérések",

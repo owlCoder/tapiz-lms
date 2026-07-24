@@ -402,3 +402,11 @@ CREATE INDEX IF NOT EXISTS idx_timetable_entry_instructors_assistant_entry ON ti
 CREATE INDEX IF NOT EXISTS idx_timetable_change_requests_entry_status ON timetable_change_requests (entry_id, status);
 CREATE INDEX IF NOT EXISTS idx_timetable_change_requests_requester ON timetable_change_requests (requested_by_user_id);
 CREATE INDEX IF NOT EXISTS idx_timetable_version_history_version ON timetable_version_history (version_id, created_at);
+
+-- ── student_groups / teacher_availability / room_availability / locking ────────────────
+CREATE INDEX IF NOT EXISTS idx_student_groups_faculty_program ON student_groups (faculty_id, study_program_id);
+CREATE INDEX IF NOT EXISTS idx_student_groups_parent          ON student_groups (parent_group_id);
+CREATE INDEX IF NOT EXISTS idx_teacher_availability_assistant_day ON teacher_availability (assistant_id, day_of_week);
+CREATE INDEX IF NOT EXISTS idx_room_availability_room_day     ON room_availability (room_id, day_of_week);
+CREATE INDEX IF NOT EXISTS idx_timetable_entries_student_group ON timetable_entries (student_group_id);
+CREATE INDEX IF NOT EXISTS idx_timetable_entries_locked        ON timetable_entries (version_id, is_locked);

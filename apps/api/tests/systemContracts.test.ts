@@ -17,6 +17,16 @@ function signToken(payload: Record<string, unknown>): string {
   return jwt.sign(payload, process.env.JWT_SECRET as string);
 }
 
+/** Response shape of `maintenanceStatus`/`maintenanceStart` — active state plus the announced window. */
+interface MaintenanceStatusBody {
+  isActive: boolean;
+  expiresAt: number | null;
+  activatedBy: number | null;
+  scheduledStartAt: number | null;
+  scheduledDurationMinutes: number | null;
+  scheduledMessage: string | null;
+}
+
 const superAdminToken = () => signToken({ sub: 1, email: "admin@example.com", role: "super_admin" });
 const assistantToken = () => signToken({ sub: 2, email: "assistant@example.com", role: "assistant" });
 
@@ -253,24 +263,63 @@ test("app.ts mount order: healthFull (sub-router GET /) is genuinely unreachable
 // ---- maintenance: /status ----
 
 test("maintenanceStatus: is public (no auth) and returns inactive shape when no state exists", async () => {
-  const app = await buildMaintenanceApp({ getState: async () => null });
+  const app = await buildMaintenanceApp({ getState: async () => null, getScheduled: async () => null });
 
   const res = await app.request("/maintenance/status");
 
   assert.equal(res.status, 200);
-  const body = (await res.json()) as { isActive: boolean; expiresAt: number | null; activatedBy: number | null };
-  assert.deepEqual(body, { isActive: false, expiresAt: null, activatedBy: null });
+  const body = (await res.json()) as MaintenanceStatusBody;
+  assert.deepEqual(body, {
+    isActive: false,
+    expiresAt: null,
+    activatedBy: null,
+    scheduledStartAt: null,
+    scheduledDurationMinutes: null,
+    scheduledMessage: null,
+  });
 });
 
 test("maintenanceStatus: returns active shape with expiresAt/activatedBy when state exists", async () => {
   const state: MaintenanceState = { expiresAt: 1234567890, activatedBy: 7 };
-  const app = await buildMaintenanceApp({ getState: async () => state });
+  const app = await buildMaintenanceApp({ getState: async () => state, getScheduled: async () => null });
 
   const res = await app.request("/maintenance/status");
 
   assert.equal(res.status, 200);
-  const body = (await res.json()) as { isActive: boolean; expiresAt: number | null; activatedBy: number | null };
-  assert.deepEqual(body, { isActive: true, expiresAt: 1234567890, activatedBy: 7 });
+  const body = (await res.json()) as MaintenanceStatusBody;
+  assert.deepEqual(body, {
+    isActive: true,
+    expiresAt: 1234567890,
+    activatedBy: 7,
+    scheduledStartAt: null,
+    scheduledDurationMinutes: null,
+    scheduledMessage: null,
+  });
+});
+
+test("maintenanceStatus: surfaces a pending scheduled window alongside the active-state fields", async () => {
+  const app = await buildMaintenanceApp({
+    getState: async () => null,
+    getScheduled: async () => ({
+      scheduledStartAt: 1234567890,
+      scheduledDurationMinutes: 45,
+      message: "Planirano održavanje",
+      scheduledBy: 3,
+    }),
+  });
+
+  const res = await app.request("/maintenance/status");
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as MaintenanceStatusBody;
+  assert.deepEqual(body, {
+    isActive: false,
+    expiresAt: null,
+    activatedBy: null,
+    scheduledStartAt: 1234567890,
+    scheduledDurationMinutes: 45,
+    scheduledMessage: "Planirano održavanje",
+  });
 });
 
 // ---- maintenance: /start ----
@@ -333,8 +382,16 @@ test("maintenanceStart: super_admin with a valid body activates maintenance, 201
   });
 
   assert.equal(res.status, 201);
-  const body = (await res.json()) as { isActive: boolean; expiresAt: number; activatedBy: number };
-  assert.deepEqual(body, { isActive: true, expiresAt: 999999, activatedBy: 1 });
+  const body = (await res.json()) as MaintenanceStatusBody;
+  // `start()` activates immediately, so the announced-window fields are always null here.
+  assert.deepEqual(body, {
+    isActive: true,
+    expiresAt: 999999,
+    activatedBy: 1,
+    scheduledStartAt: null,
+    scheduledDurationMinutes: null,
+    scheduledMessage: null,
+  });
   assert.deepEqual(received, { durationMinutes: 15, activatedBy: 1 });
 });
 

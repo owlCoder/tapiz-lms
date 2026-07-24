@@ -31,6 +31,8 @@ export interface CreateManagedBookingInput extends BookingOrgContext, DefenseFie
   purpose?: string;
   guestName?: string;
   guestEmail?: string;
+  /** Books on behalf of an existing faculty assistant/instructor — mutually exclusive with guestName/guestEmail. */
+  bookedForAssistantId?: number;
   /** Only meaningful when `roomId` is set — extra portable equipment on top of the room's fixed inventory. */
   extraEquipment?: BookingExtraEquipmentInput[];
 }

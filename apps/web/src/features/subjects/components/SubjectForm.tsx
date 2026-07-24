@@ -7,10 +7,14 @@ import { getAcademicYearOptions, getCurrentAcademicYear } from "../../../utils/a
 import { smerStyle } from "../../../config/smerConfig";
 import { ALL_SESSION_TYPES } from "../../../constants/SessionTypes";
 import type { Subject } from "../../../shared/models/Subject";
+import type { StudyProgram } from "../../facultyManager";
 import { TemplateSubjectPicker } from "./TemplateSubjectPicker";
 import { TemplateAssistantChecklist } from "./TemplateAssistantChecklist";
 
 const YEAR_OPTIONS = getAcademicYearOptions(2, 2);
+
+/** Fond-časova session types (Pravilnik Član 4.2: predavanja/auditorne/računarske vežbe). */
+const WEEKLY_HOURS_TYPES = ["lecture", "exercise_auditory", "exercise_computer"] as const;
 
 // Study program codes - kept as local constants since subjects use the smer string directly
 const DEFAULT_SMERS = ["PR", "RN", "SI", "IT", "AR", "MR"];
@@ -24,6 +28,9 @@ interface Props {
   academicYear: string;
   absenceThreshold: number;
   sessionTypeLimits: Record<string, number>;
+  weeklyHours: Record<string, number>;
+  studyProgramId: number | null;
+  studyPrograms?: StudyProgram[];
   minAttendancePct: number | null;
   smer?: string;
   loading: boolean;
@@ -32,6 +39,8 @@ interface Props {
   onAcademicYearChange: (v: string) => void;
   onThresholdChange: (v: number) => void;
   onLimitsChange: (v: Record<string, number>) => void;
+  onWeeklyHoursChange: (v: Record<string, number>) => void;
+  onStudyProgramIdChange: (v: number | null) => void;
   onMinAttendancePctChange: (v: number | null) => void;
   onSmerChange?: (v: string) => void;
   onSubmit: () => void;
@@ -46,8 +55,8 @@ interface Props {
 }
 
 export function SubjectForm({
-  isOpen, mode, name, code, academicYear, absenceThreshold, sessionTypeLimits, minAttendancePct, smer = "PR", loading,
-  onNameChange, onCodeChange, onAcademicYearChange, onThresholdChange, onLimitsChange, onMinAttendancePctChange, onSmerChange,
+  isOpen, mode, name, code, academicYear, absenceThreshold, sessionTypeLimits, weeklyHours, studyProgramId, studyPrograms = [], minAttendancePct, smer = "PR", loading,
+  onNameChange, onCodeChange, onAcademicYearChange, onThresholdChange, onLimitsChange, onWeeklyHoursChange, onStudyProgramIdChange, onMinAttendancePctChange, onSmerChange,
   onSubmit, onCancel,
   templateSubjects = [], templateSubjectId = null, selectedTemplateAssistantIds = new Set(),
   onApplyTemplate, onToggleTemplateAssistant,
@@ -194,6 +203,52 @@ export function SubjectForm({
           </div>
           <p className="text-[11px] text-txt-4 mt-1.5">{t("form.limitsHint")}</p>
         </div>
+        {/* Nedeljni fond časova (npr. 2+2+0) — koristi generator rasporeda za automatsko kreiranje termina. */}
+        <div>
+          <label className="label mb-1.5 block">{t("form.weeklyHoursLabel")}</label>
+          <div className="grid grid-cols-3 gap-2">
+            {WEEKLY_HOURS_TYPES.map((type) => (
+              <div key={type}>
+                <label className="text-[11px] font-semibold text-txt-4 block mb-1 truncate" title={t(`form.weeklyHoursType.${type}`)}>
+                  {t(`form.weeklyHoursType.${type}`)}
+                </label>
+                <input
+                  className="input-field w-full"
+                  type="number"
+                  min={0}
+                  max={20}
+                  step={1}
+                  placeholder="0"
+                  value={weeklyHours[type] ?? ""}
+                  onChange={(e) => {
+                    const val = Math.max(0, Number(e.target.value));
+                    const next = { ...weeklyHours };
+                    if (val === 0) delete next[type];
+                    else next[type] = val;
+                    onWeeklyHoursChange(next);
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+          <p className="text-[11px] text-txt-4 mt-1.5">{t("form.weeklyHoursHint")}</p>
+        </div>
+        {studyPrograms.length > 0 && (
+          <div>
+            <label className="label mb-1.5 block">{t("form.studyProgramLabel")}</label>
+            <select
+              className="input-field w-full"
+              value={studyProgramId ?? ""}
+              onChange={(e) => onStudyProgramIdChange(e.target.value ? Number(e.target.value) : null)}
+            >
+              <option value="">{t("form.studyProgramNone")}</option>
+              {studyPrograms.map((sp) => (
+                <option key={sp.id} value={sp.id}>{sp.name}</option>
+              ))}
+            </select>
+            <p className="text-[11px] text-txt-4 mt-1.5">{t("form.studyProgramHint")}</p>
+          </div>
+        )}
       </div>
     </SidePanel>
   );

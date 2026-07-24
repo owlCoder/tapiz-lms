@@ -72,13 +72,15 @@
     "subject": "Tárgy",
     "gradesAnalytics": "Érdemjegyek és analitika",
     "apiKeys": "API kulcsok",
-    "resourceBooking": "Erőforrás-foglalás",
+    "resourceBooking": "Foglalások",
     "timetable": "Órarend",
     "myTimetable": "Órarendem",
-    "resources": "Erőforrások",
+    "resources": "Készlet",
     "academicStructure": "Akadémiai struktúra",
-    "resourcesAndFacilities": "Erőforrások és helyiségek",
-    "financeAndLicense": "Pénzügy és licenc"
+    "roomsAndEquipment": "Termek és eszközök",
+    "financeAndLicense": "Pénzügy és licenc",
+    "scheduleAndSpace": "Ütemezés és termek",
+    "tools": "Eszközök"
   },
   "roles": {
     "student": "Hallgató",
@@ -371,6 +373,7 @@
     "TOKEN_REQUIRED": "Engedélyezési token szükséges.",
     "REFRESH_TOKEN_REQUIRED": "A frissítési tokent nem adták meg.",
     "INVALID_REQUEST": "Érvénytelen kérés.",
+    "VALIDATION_ERROR": "Az űrlap adatai érvénytelenek. Ellenőrizze a megadott értékeket.",
     "QR_CODE_NOT_FOUND": "A QR-kód lejárt vagy nem létezik.",
     "QR_CODE_ALREADY_USED": "Ezt a QR-kódot már felhasználták.",
     "UNKNOWN_ENTITY_TYPE": "Ismeretlen entitástípus.",

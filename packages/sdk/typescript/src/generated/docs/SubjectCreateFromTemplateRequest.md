@@ -10,9 +10,11 @@ Name | Type | Description | Notes
 **academicYear** | **string** |  | [optional] [default to undefined]
 **absenceThreshold** | **number** |  | [optional] [default to undefined]
 **sessionTypeLimits** | **{ [key: string]: number; }** |  | [optional] [default to undefined]
+**weeklyHours** | **{ [key: string]: number; }** |  | [optional] [default to undefined]
 **minAttendancePct** | **number** |  | [optional] [default to undefined]
 **smer** | **string** |  | [optional] [default to undefined]
 **allowSelfEnrollment** | **boolean** |  | [optional] [default to undefined]
+**studyProgramId** | **number** |  | [optional] [default to undefined]
 **templateSubjectId** | **number** |  | [default to undefined]
 **copyAssistantIds** | **Array&lt;number&gt;** |  | [default to undefined]
 **copyMaterials** | **boolean** |  | [default to false]
@@ -28,9 +30,11 @@ const instance: SubjectCreateFromTemplateRequest = {
     academicYear,
     absenceThreshold,
     sessionTypeLimits,
+    weeklyHours,
     minAttendancePct,
     smer,
     allowSelfEnrollment,
+    studyProgramId,
     templateSubjectId,
     copyAssistantIds,
     copyMaterials,

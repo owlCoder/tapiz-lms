@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useQuery } from "@tanstack/react-query";
 import type { BookingType, ResourceDto } from "@tapizlabs/sdk/resource-booking";
+import { facultyManagerService, type FMAssistantRow } from "../../facultyManager";
 import type { BookingTarget } from "./ResourcePicker";
 import { RoomEquipmentPicker } from "./RoomEquipmentPicker";
 import { useCreateBooking, useRequestBooking, useRoomEquipmentForBooking } from "../hooks/useResourceBooking";
@@ -43,10 +45,18 @@ export function BookingSlotForm({ mode, target, bookableResources, initialSlot, 
   const [isGuest, setIsGuest] = useState(false);
   const [guestName, setGuestName] = useState("");
   const [guestEmail, setGuestEmail] = useState("");
+  const [bookedForAssistantId, setBookedForAssistantId] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   const roomId = target?.kind === "room" ? target.room.id : 0;
   const { data: fixedEquipment = [] } = useRoomEquipmentForBooking(roomId);
+
+  const { data: assistants = [] } = useQuery<FMAssistantRow[]>({
+    queryKey: ["facultyManager", "assistants"],
+    queryFn: () => facultyManagerService.getAssistants().then((r) => r.data),
+    enabled: mode === "fm" && isOpen,
+    staleTime: 5 * 60 * 1000,
+  });
 
   // Reset/prefill the form when the panel opens (it stays mounted for the close animation).
   const [prevOpen, setPrevOpen] = useState(isOpen);
@@ -64,6 +74,7 @@ export function BookingSlotForm({ mode, target, bookableResources, initialSlot, 
       setIsGuest(false);
       setGuestName("");
       setGuestEmail("");
+      setBookedForAssistantId("");
       setError(null);
     }
   }
@@ -109,6 +120,7 @@ export function BookingSlotForm({ mode, target, bookableResources, initialSlot, 
           ...base,
           guestName: isGuest ? guestName.trim() : undefined,
           guestEmail: isGuest ? guestEmail.trim() : undefined,
+          bookedForAssistantId: !isGuest && bookedForAssistantId ? Number(bookedForAssistantId) : undefined,
         },
         {
           onSuccess: () => onDone(true),
@@ -194,9 +206,21 @@ export function BookingSlotForm({ mode, target, bookableResources, initialSlot, 
 
         {mode === "fm" && (
           <>
+            <Field label={t("bookedFor.label")}>
+              <select
+                value={bookedForAssistantId}
+                onChange={(e) => { setBookedForAssistantId(e.target.value); if (e.target.value) setIsGuest(false); }}
+                className={iS}
+              >
+                <option value="">{t("bookedFor.self")}</option>
+                {assistants.map((a) => (
+                  <option key={a.id} value={a.id}>{a.firstName} {a.lastName}</option>
+                ))}
+              </select>
+            </Field>
             <Switch
               checked={isGuest}
-              onChange={setIsGuest}
+              onChange={(checked) => { setIsGuest(checked); if (checked) setBookedForAssistantId(""); }}
               label={t("guest.toggleLabel")}
               description={t("guest.toggleDescription")}
             />

@@ -41,7 +41,10 @@
     "actions": "Akcije",
     "edit": "Izmeni",
     "delete": "Obriši",
-    "empty": "Ništa nije definisano"
+    "empty": "Ništa nije definisano",
+    "searchRooms": "Pretražite učionice",
+    "searchEquipment": "Pretražite opremu",
+    "noMatches": "Nema rezultata za tu pretragu."
   },
   "form": {
     "createTitle": "Nova oprema",
@@ -148,6 +151,10 @@
     "nameLabel": "Ime gosta",
     "emailLabel": "Email gosta",
     "incomplete": "Unesite ime i email gosta"
+  },
+  "bookedFor": {
+    "label": "Rezerviši za",
+    "self": "Sebe"
   },
   "approval": {
     "title": "Zahtevi na čekanju",

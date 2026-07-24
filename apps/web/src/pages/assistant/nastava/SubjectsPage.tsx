@@ -1,5 +1,6 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Book, Info, WarningTriangle, Plus } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
@@ -12,6 +13,7 @@ import {
   SubjectListPanel,
   useSubjectsPageController,
 } from "../../../features/subjects";
+import { facultyManagerService, type StudyProgram } from "../../../features/facultyManager";
 import { usePlan, UpgradePlanDialog } from "../../../features/plan";
 import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 
@@ -38,6 +40,11 @@ export default function SubjectsPage() {
   const { form, t } = controller;
   const { isStarter } = usePlan();
   const [showUpgradeDialog, setShowUpgradeDialog] = useState(false);
+  const { data: studyPrograms = [] } = useQuery<StudyProgram[]>({
+    queryKey: ["facultyManager", "studyPrograms"],
+    staleTime: 5 * 60 * 1000,
+    queryFn: () => facultyManagerService.getStudyPrograms().then((r) => r.data),
+  });
   const atSubjectLimit = isStarter && controller.subjects.length >= FREE_PLAN_SUBJECT_LIMIT;
 
   return (
@@ -102,6 +109,9 @@ export default function SubjectsPage() {
                   academicYear={form.formAcademicYear}
                   absenceThreshold={form.formThreshold}
                   sessionTypeLimits={form.formSessionTypeLimits}
+                  weeklyHours={form.formWeeklyHours}
+                  studyProgramId={form.formStudyProgramId}
+                  studyPrograms={studyPrograms}
                   minAttendancePct={form.formMinAttendancePct}
                   smer={form.editingSubject ? (form.editingSubject.smer ?? "") : form.formSmer}
                   loading={form.formLoading}
@@ -110,6 +120,8 @@ export default function SubjectsPage() {
                   onAcademicYearChange={form.setFormAcademicYear}
                   onThresholdChange={form.setFormThreshold}
                   onLimitsChange={form.setFormSessionTypeLimits}
+                  onWeeklyHoursChange={form.setFormWeeklyHours}
+                  onStudyProgramIdChange={form.setFormStudyProgramId}
                   onMinAttendancePctChange={form.setFormMinAttendancePct}
                   onSmerChange={form.setFormSmer}
                   templateSubjects={controller.subjects}

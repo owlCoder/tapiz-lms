@@ -63,12 +63,54 @@ function main(): void {
     if (allSchemas[name]) prunedSchemas[name] = allSchemas[name];
   }
 
+  // Prune security schemes the same way we prune schemas: keep only what the kept
+  // operations actually reference. This is not just tidiness — the source doc declares
+  // two `type: http, scheme: bearer` schemes (`bearerAuth` and `apiKeyAuth`), and the
+  // Kotlin generator emits its bearer block once *per matching scheme*, producing an
+  // ApiClient.kt with duplicate `HttpBearerAuth` imports, a duplicate bearer constructor
+  // and a duplicate `setBearerToken` — 9 compile errors that break the whole app build.
+  // Android operations only ever use `bearerAuth` (`basicAuth`/`apiKeyAuth` are
+  // machine-to-machine/web concerns), so dropping the unreferenced ones removes the
+  // collision at the source. Hand-patching the generated file instead regresses on the
+  // next regen — that already happened once (commit 005516c6d).
+  const allSecuritySchemes =
+    ((doc.components as JsonObject | undefined)?.securitySchemes as Record<string, JsonObject> | undefined) ?? {};
+  const usedSecuritySchemes = new Set<string>();
+  for (const operations of Object.values(filteredPaths)) {
+    for (const operation of Object.values(operations)) {
+      for (const requirement of (operation.security as JsonObject[] | undefined) ?? []) {
+        for (const name of Object.keys(requirement)) usedSecuritySchemes.add(name);
+      }
+    }
+  }
+  for (const requirement of (doc.security as JsonObject[] | undefined) ?? []) {
+    for (const name of Object.keys(requirement)) usedSecuritySchemes.add(name);
+  }
+
+  const prunedSecuritySchemes: Record<string, JsonObject> = {};
+  for (const name of usedSecuritySchemes) {
+    if (allSecuritySchemes[name]) prunedSecuritySchemes[name] = allSecuritySchemes[name];
+  }
+
+  const bearerSchemeCount = Object.values(prunedSecuritySchemes).filter(
+    (scheme) => scheme.type === "http" && scheme.scheme === "bearer",
+  ).length;
+  if (bearerSchemeCount > 1) {
+    throw new Error(
+      `Android spec keeps ${bearerSchemeCount} HTTP bearer security schemes ` +
+        `(${Object.keys(prunedSecuritySchemes).join(", ")}). The Kotlin generator emits duplicate ` +
+        `imports/constructors/methods in ApiClient.kt for each one, which does not compile. ` +
+        `Collapse them to a single bearer scheme before regenerating.`,
+    );
+  }
+
   const filteredDoc: JsonObject = {
     ...doc,
     paths: filteredPaths,
     components: {
       ...(doc.components as JsonObject | undefined),
       schemas: prunedSchemas,
+      securitySchemes: prunedSecuritySchemes,
     },
   };
 

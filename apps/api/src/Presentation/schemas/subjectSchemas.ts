@@ -4,6 +4,9 @@ const id = z.coerce.number().int().positive();
 
 const sessionTypeLimitsSchema = z.record(z.string(), z.number().int().min(0)).optional();
 
+/** Weekly teaching-load fond ("fond časova"), keyed by TimetableSessionType — hours/week. */
+const weeklyHoursSchema = z.record(z.string(), z.number().int().min(0).max(20)).optional();
+
 const minAttendancePctSchema = z.number().int().min(0).max(100).nullable().optional();
 
 export const createSubjectSchema = z.object({
@@ -12,9 +15,11 @@ export const createSubjectSchema = z.object({
   academicYear: z.string().optional(),
   absenceThreshold: z.number().int().min(0).optional(),
   sessionTypeLimits: sessionTypeLimitsSchema,
+  weeklyHours: weeklyHoursSchema,
   minAttendancePct: minAttendancePctSchema,
   smer: z.string().optional(),
   allowSelfEnrollment: z.boolean().optional(),
+  studyProgramId: z.number().int().positive().nullable().optional(),
 });
 
 export const createSubjectFromTemplateSchema = createSubjectSchema.extend({
@@ -29,9 +34,11 @@ export const updateSubjectSchema = z.object({
   academicYear: z.string().optional(),
   absenceThreshold: z.number().int().min(0).optional(),
   sessionTypeLimits: sessionTypeLimitsSchema,
+  weeklyHours: weeklyHoursSchema,
   minAttendancePct: minAttendancePctSchema,
   smer: z.string().optional(),
   allowSelfEnrollment: z.boolean().optional(),
+  studyProgramId: z.number().int().positive().nullable().optional(),
 });
 
 export const reorderSchema = z.object({

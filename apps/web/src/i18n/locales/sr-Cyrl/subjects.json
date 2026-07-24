@@ -50,6 +50,16 @@
     "sessionTypeLimitsLabel": "Изостанци по врсти наставе",
     "absencePlaceholder": "нпр. 5",
     "limitsHint": "0 или празно = неограничено",
+    "weeklyHoursLabel": "Недељни фонд часова",
+    "weeklyHoursHint": "Часова недељно, нпр. 2+2+0 — користи генератор распореда за аутоматско креирање термина",
+    "studyProgramLabel": "Студијски програм",
+    "studyProgramNone": "Без студијског програма",
+    "studyProgramHint": "Када генеришете предлог распореда за овај програм, предмет се аутоматски укључује.",
+    "weeklyHoursType": {
+      "lecture": "Предавања",
+      "exercise_auditory": "Аудиторне вежбе",
+      "exercise_computer": "Рачунарске вежбе"
+    },
     "minAttendancePctLabel": "Мин. % присуства за излазак на испит",
     "minAttendancePctPlaceholder": "нпр. 75 (опционо)",
     "minAttendancePctHint": "Оставите празно ако нема правила о изласку на испит",

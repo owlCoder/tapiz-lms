@@ -14,6 +14,8 @@ interface UseSubjectFormReturn {
   formThreshold: number; setFormThreshold: (v: number) => void;
   formSmer: string; setFormSmer: (v: string) => void;
   formSessionTypeLimits: Record<string, number>; setFormSessionTypeLimits: (v: Record<string, number>) => void;
+  formWeeklyHours: Record<string, number>; setFormWeeklyHours: (v: Record<string, number>) => void;
+  formStudyProgramId: number | null; setFormStudyProgramId: (v: number | null) => void;
   formMinAttendancePct: number | null; setFormMinAttendancePct: (v: number | null) => void;
   formLoading: boolean;
   showCreateForm: boolean; setShowCreateForm: (v: boolean) => void;
@@ -48,6 +50,8 @@ export function useSubjectForm(): UseSubjectFormReturn {
   const [formThreshold, setFormThreshold]     = useState(30);
   const [formSmer, setFormSmer]               = useState("PR");
   const [formSessionTypeLimits, setFormSessionTypeLimits] = useState<Record<string, number>>({});
+  const [formWeeklyHours, setFormWeeklyHours] = useState<Record<string, number>>({});
+  const [formStudyProgramId, setFormStudyProgramId] = useState<number | null>(null);
   const [formMinAttendancePct, setFormMinAttendancePct] = useState<number | null>(null);
   const [formLoading, setFormLoading]         = useState(false);
   const [showCreateForm, setShowCreateForm]   = useState(false);
@@ -66,6 +70,8 @@ export function useSubjectForm(): UseSubjectFormReturn {
     setShowCreateForm(false); setEditingSubject(null);
     setFormName(""); setFormCode(""); setFormAcademicYear(DEFAULT_YEAR);
     setFormThreshold(30); setFormSmer("PR"); setFormSessionTypeLimits({});
+    setFormWeeklyHours({});
+    setFormStudyProgramId(null);
     setFormMinAttendancePct(null);
     resetTemplate();
   };
@@ -73,7 +79,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
   const startCreate = () => {
     setEditingSubject(null); setFormName(""); setFormCode("");
     setFormAcademicYear(DEFAULT_YEAR); setFormThreshold(30); setFormSmer("PR");
-    setFormSessionTypeLimits({}); setFormMinAttendancePct(null); setShowCreateForm(true);
+    setFormSessionTypeLimits({}); setFormWeeklyHours({}); setFormStudyProgramId(null); setFormMinAttendancePct(null); setShowCreateForm(true);
     resetTemplate();
   };
 
@@ -82,6 +88,8 @@ export function useSubjectForm(): UseSubjectFormReturn {
     setFormAcademicYear(s.academicYear || DEFAULT_YEAR);
     setFormThreshold(s.absenceThreshold);
     setFormSessionTypeLimits(s.sessionTypeLimits ?? {});
+    setFormWeeklyHours(s.weeklyHours ?? {});
+    setFormStudyProgramId(s.studyProgramId ?? null);
     setFormMinAttendancePct(s.minAttendancePct ?? null);
     setShowCreateForm(false);
     resetTemplate();
@@ -98,6 +106,8 @@ export function useSubjectForm(): UseSubjectFormReturn {
     setFormThreshold(subject.absenceThreshold);
     setFormSmer(subject.smer ?? "PR");
     setFormSessionTypeLimits(subject.sessionTypeLimits ?? {});
+    setFormWeeklyHours(subject.weeklyHours ?? {});
+    setFormStudyProgramId(subject.studyProgramId ?? null);
     setFormMinAttendancePct(subject.minAttendancePct ?? null);
   };
 
@@ -125,7 +135,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
         cancelForm(); onDone(res.data.subject);
         if (res.data.columnCloneIncomplete) onWarning?.(tSubjects("form.templateCloneIncomplete", { count: res.data.clonedColumnCount }));
       } else {
-        const res = await subjectService.create(formName, formCode, formAcademicYear, formThreshold, formSmer, formSessionTypeLimits, formMinAttendancePct);
+        const res = await subjectService.create(formName, formCode, formAcademicYear, formThreshold, formSmer, formSessionTypeLimits, formMinAttendancePct, formWeeklyHours, formStudyProgramId);
         cancelForm(); onDone(res.data);
       }
     } catch (e) {
@@ -144,6 +154,8 @@ export function useSubjectForm(): UseSubjectFormReturn {
       const res = await subjectService.update(editingSubject.id, {
         name: formName, code: formCode, academicYear: formAcademicYear,
         absenceThreshold: formThreshold, sessionTypeLimits: formSessionTypeLimits,
+        weeklyHours: formWeeklyHours,
+        studyProgramId: formStudyProgramId,
         minAttendancePct: formMinAttendancePct,
       });
       cancelForm(); onDone(res.data, selectedSubjectId === editingSubject.id);
@@ -158,6 +170,8 @@ export function useSubjectForm(): UseSubjectFormReturn {
     formThreshold, setFormThreshold,
     formSmer, setFormSmer,
     formSessionTypeLimits, setFormSessionTypeLimits,
+    formWeeklyHours, setFormWeeklyHours,
+    formStudyProgramId, setFormStudyProgramId,
     formMinAttendancePct, setFormMinAttendancePct,
     formLoading, showCreateForm, setShowCreateForm,
     editingSubject, templateSubjectId, selectedTemplateAssistantIds,

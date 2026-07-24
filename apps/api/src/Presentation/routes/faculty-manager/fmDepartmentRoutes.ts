@@ -108,10 +108,10 @@ export function createFmDepartmentRouter(fmService: IFacultyManagerService, audi
       return respond(c, fmUnassignAssistantFromChairContract, 200, { message: "Asistent uklonjen sa katedre" });
     },
 
-    fmGetDepartmentSubjects: async (c) => {
+    fmGetDepartmentSubjects: async (c, { query }) => {
       const facultyId = c.get("user").facultyId;
       if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
-      const result = await fmService.getDepartmentSubjects(facultyId);
+      const result = await fmService.getDepartmentSubjects(facultyId, query.studyProgramId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, fmGetDepartmentSubjectsContract, 200, result.value);
     },

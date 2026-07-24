@@ -446,14 +446,19 @@ test("billingPdf: without a bearer token is rejected with 401", async () => {
   assert.equal(res.status, 401);
 });
 
-test("billingContractManifest: 11 of 13 routes are super_admin-only (billingUsage/billingUsageForecast also allow faculty_manager); billingPdf/billingUsageOverview stay typescript-only", async () => {
+test("billingContractManifest: 11 of 14 routes are super_admin-only (billingUsage/billingUsageForecast also allow faculty_manager, billingCostSummary is faculty_manager-only); billingPdf/billingUsageOverview/billingCostSummary stay typescript-only", async () => {
   const { billingContractManifest } = await import("../src/Presentation/contracts/billing/billingContracts");
 
-  assert.equal(billingContractManifest.routes.length, 13);
-  const typescriptOnly = new Set(["billingPdf", "billingUsageOverview"]);
+  assert.equal(billingContractManifest.routes.length, 14);
+  const typescriptOnly = new Set(["billingPdf", "billingUsageOverview", "billingCostSummary"]);
   const facultyManagerAllowed = new Set(["billingUsage", "billingUsageForecast"]);
+  // The FM cost dashboard resolves the caller's own faculty from `user.facultyId`, so it is
+  // scoped to faculty_manager alone rather than sharing the super_admin-inclusive usage security.
+  const facultyManagerOnly = new Set(["billingCostSummary"]);
   for (const route of billingContractManifest.routes) {
-    if (facultyManagerAllowed.has(route.operationId)) {
+    if (facultyManagerOnly.has(route.operationId)) {
+      assert.deepEqual(route.security, { type: "bearer", roles: ["faculty_manager"] });
+    } else if (facultyManagerAllowed.has(route.operationId)) {
       assert.deepEqual(route.security, { type: "bearer", roles: ["faculty_manager", "super_admin"] });
     } else {
       assert.deepEqual(route.security, { type: "bearer", roles: ["super_admin"] });

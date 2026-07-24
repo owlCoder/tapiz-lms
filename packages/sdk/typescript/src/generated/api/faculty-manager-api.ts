@@ -62,6 +62,8 @@ import type { FmUpdateAssistantRequest } from '../model';
 // @ts-ignore
 import type { FmUpdateDepartmentRequest } from '../model';
 // @ts-ignore
+import type { FmUpdateStudyProgramRequest } from '../model';
+// @ts-ignore
 import type { InstitutionListChairsByDepartment200ResponseInner } from '../model';
 // @ts-ignore
 import type { InstitutionListDepartmentsByFaculty200ResponseInner } from '../model';
@@ -754,10 +756,11 @@ export const FacultyManagerApiAxiosParamCreator = function (configuration?: Conf
         },
         /**
          * 
+         * @param {number} [studyProgramId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmGetDepartmentSubjects: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        fmGetDepartmentSubjects: async (studyProgramId?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/faculty-manager/subjects`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -773,6 +776,10 @@ export const FacultyManagerApiAxiosParamCreator = function (configuration?: Conf
             // authentication bearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (studyProgramId !== undefined) {
+                localVarQueryParameter['studyProgramId'] = studyProgramId;
+            }
 
             localVarHeaderParameter['Accept'] = 'application/json';
 
@@ -1230,6 +1237,48 @@ export const FacultyManagerApiAxiosParamCreator = function (configuration?: Conf
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @param {number} id 
+         * @param {FmUpdateStudyProgramRequest} fmUpdateStudyProgramRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fmUpdateStudyProgram: async (id: number, fmUpdateStudyProgramRequest: FmUpdateStudyProgramRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('fmUpdateStudyProgram', 'id', id)
+            // verify required parameter 'fmUpdateStudyProgramRequest' is not null or undefined
+            assertParamExists('fmUpdateStudyProgram', 'fmUpdateStudyProgramRequest', fmUpdateStudyProgramRequest)
+            const localVarPath = `/faculty-manager/study-programs/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(fmUpdateStudyProgramRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -1457,11 +1506,12 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {number} [studyProgramId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fmGetDepartmentSubjects(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<FmGetDepartmentSubjects200ResponseInner>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.fmGetDepartmentSubjects(options);
+        async fmGetDepartmentSubjects(studyProgramId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<FmGetDepartmentSubjects200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.fmGetDepartmentSubjects(studyProgramId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmGetDepartmentSubjects']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1607,6 +1657,19 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fmUpdateDepartment(id, fmUpdateDepartmentRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmUpdateDepartment']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {FmUpdateStudyProgramRequest} fmUpdateStudyProgramRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async fmUpdateStudyProgram(id: number, fmUpdateStudyProgramRequest: FmUpdateStudyProgramRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<InstitutionListStudyProgramsByFaculty200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.fmUpdateStudyProgram(id, fmUpdateStudyProgramRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmUpdateStudyProgram']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -1782,11 +1845,12 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
         },
         /**
          * 
+         * @param {number} [studyProgramId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmGetDepartmentSubjects(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetDepartmentSubjects200ResponseInner>> {
-            return localVarFp.fmGetDepartmentSubjects(options).then((request) => request(axios, basePath));
+        fmGetDepartmentSubjects(studyProgramId?: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetDepartmentSubjects200ResponseInner>> {
+            return localVarFp.fmGetDepartmentSubjects(studyProgramId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1894,6 +1958,16 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
          */
         fmUpdateDepartment(id: number, fmUpdateDepartmentRequest: FmUpdateDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListDepartmentsByFaculty200ResponseInner> {
             return localVarFp.fmUpdateDepartment(id, fmUpdateDepartmentRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {FmUpdateStudyProgramRequest} fmUpdateStudyProgramRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fmUpdateStudyProgram(id: number, fmUpdateStudyProgramRequest: FmUpdateStudyProgramRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListStudyProgramsByFaculty200ResponseInner> {
+            return localVarFp.fmUpdateStudyProgram(id, fmUpdateStudyProgramRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -2048,10 +2122,11 @@ export interface FacultyManagerApiInterface {
 
     /**
      * 
+     * @param {number} [studyProgramId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    fmGetDepartmentSubjects(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetDepartmentSubjects200ResponseInner>>;
+    fmGetDepartmentSubjects(studyProgramId?: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetDepartmentSubjects200ResponseInner>>;
 
     /**
      * 
@@ -2147,6 +2222,15 @@ export interface FacultyManagerApiInterface {
      * @throws {RequiredError}
      */
     fmUpdateDepartment(id: number, fmUpdateDepartmentRequest: FmUpdateDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListDepartmentsByFaculty200ResponseInner>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {FmUpdateStudyProgramRequest} fmUpdateStudyProgramRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    fmUpdateStudyProgram(id: number, fmUpdateStudyProgramRequest: FmUpdateStudyProgramRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListStudyProgramsByFaculty200ResponseInner>;
 
 }
 
@@ -2336,11 +2420,12 @@ export class FacultyManagerApi extends BaseAPI implements FacultyManagerApiInter
 
     /**
      * 
+     * @param {number} [studyProgramId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public fmGetDepartmentSubjects(options?: RawAxiosRequestConfig) {
-        return FacultyManagerApiFp(this.configuration).fmGetDepartmentSubjects(options).then((request) => request(this.axios, this.basePath));
+    public fmGetDepartmentSubjects(studyProgramId?: number, options?: RawAxiosRequestConfig) {
+        return FacultyManagerApiFp(this.configuration).fmGetDepartmentSubjects(studyProgramId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2460,6 +2545,17 @@ export class FacultyManagerApi extends BaseAPI implements FacultyManagerApiInter
      */
     public fmUpdateDepartment(id: number, fmUpdateDepartmentRequest: FmUpdateDepartmentRequest, options?: RawAxiosRequestConfig) {
         return FacultyManagerApiFp(this.configuration).fmUpdateDepartment(id, fmUpdateDepartmentRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {FmUpdateStudyProgramRequest} fmUpdateStudyProgramRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public fmUpdateStudyProgram(id: number, fmUpdateStudyProgramRequest: FmUpdateStudyProgramRequest, options?: RawAxiosRequestConfig) {
+        return FacultyManagerApiFp(this.configuration).fmUpdateStudyProgram(id, fmUpdateStudyProgramRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

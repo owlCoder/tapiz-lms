@@ -261,6 +261,11 @@ export const MessageCode = {
   INVALID_JSON: "INVALID_JSON",
   INVALID_MULTIPART: "INVALID_MULTIPART",
   FILE_FIELD_REQUIRED: "FILE_FIELD_REQUIRED",
+  // Generic Zod request-shape failure (validate.ts's parseBody/parseParams/parseQuery/etc.) — the
+  // one path every contract-pattern route's request validation funnels through. `params.field`
+  // carries a stable, locale-agnostic Zod issue path (e.g. "academicYear") for `errors.VALIDATION_ERROR`
+  // to interpolate; the raw Zod prose stays only as `message` (English dev hint, never shown to users).
+  VALIDATION_ERROR: "VALIDATION_ERROR",
   SERVICE_UNAVAILABLE: "SERVICE_UNAVAILABLE",
   SERVICE_NOT_CONFIGURED: "SERVICE_NOT_CONFIGURED",
   TOKEN_REQUIRED: "TOKEN_REQUIRED",
@@ -328,6 +333,8 @@ export const MessageCode = {
   TIMETABLE_PDF_RENDER_FAILED: "TIMETABLE_PDF_RENDER_FAILED",
   TIMETABLE_INVALID_TIME_RANGE: "TIMETABLE_INVALID_TIME_RANGE",
   TIMETABLE_INSTRUCTOR_NOT_FOUND: "TIMETABLE_INSTRUCTOR_NOT_FOUND",
+  TIMETABLE_GROUP_NOT_FOUND: "TIMETABLE_GROUP_NOT_FOUND",
+  TIMETABLE_ENTRY_LOCKED: "TIMETABLE_ENTRY_LOCKED",
 } as const;
 
 export type MessageCode = (typeof MessageCode)[keyof typeof MessageCode];
@@ -544,6 +551,7 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   INVALID_JSON: 400,
   INVALID_MULTIPART: 400,
   FILE_FIELD_REQUIRED: 400,
+  VALIDATION_ERROR: 400,
   SERVICE_UNAVAILABLE: 503,
   SERVICE_NOT_CONFIGURED: 500,
   TOKEN_REQUIRED: 401,
@@ -605,6 +613,8 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   TIMETABLE_PDF_RENDER_FAILED: 500,
   TIMETABLE_INVALID_TIME_RANGE: 400,
   TIMETABLE_INSTRUCTOR_NOT_FOUND: 404,
+  TIMETABLE_GROUP_NOT_FOUND: 404,
+  TIMETABLE_ENTRY_LOCKED: 409,
 };
 
 /** English developer hint per MessageCode — for logs/Swagger only, never shown to users. */
@@ -819,6 +829,7 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   INVALID_JSON: "Request body is not valid JSON",
   INVALID_MULTIPART: "Invalid multipart/form-data request",
   FILE_FIELD_REQUIRED: "The 'file' field is required",
+  VALIDATION_ERROR: "Request failed validation",
   SERVICE_UNAVAILABLE: "Service is not available",
   SERVICE_NOT_CONFIGURED: "Service is not configured",
   TOKEN_REQUIRED: "Authorization token is required",
@@ -880,4 +891,6 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   TIMETABLE_PDF_RENDER_FAILED: "Failed to render timetable PDF",
   TIMETABLE_INVALID_TIME_RANGE: "End time must be after start time",
   TIMETABLE_INSTRUCTOR_NOT_FOUND: "Instructor not found in this faculty",
+  TIMETABLE_GROUP_NOT_FOUND: "Student group not found in this faculty",
+  TIMETABLE_ENTRY_LOCKED: "This entry is locked and cannot be changed",
 };

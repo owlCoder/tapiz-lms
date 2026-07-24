@@ -6,6 +6,7 @@
     "features": "Функционалности",
     "pricing": "Ценовник",
     "faq": "ЧПП",
+    "productTour": "Испробај демо",
     "login": "Пријава",
     "dashboard": "Контролна табла →",
     "closeMenu": "Затвори мени",
@@ -243,6 +244,10 @@
     "solutions": {
       "heading": "Зашто Tapiz",
       "viewAllLabel": "Погледај све функционалности",
+      "productTour": {
+        "title": "Преглед производа",
+        "description": "Погледајте га из сваке улоге, са примером података."
+      },
       "oneAccount": {
         "title": "Један налог",
         "description": "Јединствена пријава на свим Tapiz производима."

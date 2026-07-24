@@ -6,6 +6,7 @@
     "features": "Fonctionnalités",
     "pricing": "Tarifs",
     "faq": "FAQ",
+    "productTour": "Essayer la démo",
     "login": "Se connecter",
     "dashboard": "Tableau de bord →",
     "closeMenu": "Fermer le menu",
@@ -233,6 +234,10 @@
     "solutions": {
       "heading": "Pourquoi Tapiz",
       "viewAllLabel": "Voir toutes les fonctionnalités",
+      "productTour": {
+        "title": "Visite du produit",
+        "description": "Découvrez-le sous chaque rôle, avec des données d'exemple."
+      },
       "oneAccount": {
         "title": "Un seul compte",
         "description": "Authentification unique sur tous les produits Tapiz."

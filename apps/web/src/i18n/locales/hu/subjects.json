@@ -50,6 +50,16 @@
     "sessionTypeLimitsLabel": "Hiányzások típusonként",
     "absencePlaceholder": "pl. 5",
     "limitsHint": "0 vagy üres = korlátlan",
+    "weeklyHoursLabel": "Heti óraszám (fond)",
+    "weeklyHoursHint": "Óra/hét, pl. 2+2+0 — az órarend-generátor ez alapján hozza létre automatikusan az órákat",
+    "studyProgramLabel": "Szak",
+    "studyProgramNone": "Nincs szak",
+    "studyProgramHint": "Amikor órarend-javaslatot generál ehhez a szakhoz, a tantárgy automatikusan bekerül.",
+    "weeklyHoursType": {
+      "lecture": "Előadás",
+      "exercise_auditory": "Elméleti gyakorlat",
+      "exercise_computer": "Számítógépes gyakorlat"
+    },
     "minAttendancePctLabel": "Min. jelenlét % a vizsgához",
     "minAttendancePctPlaceholder": "pl. 75 (opcionális)",
     "minAttendancePctHint": "Hagyja üresen, ha nincs jogosultsági szabály",

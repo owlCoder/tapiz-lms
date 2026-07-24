@@ -4,8 +4,10 @@ export interface CreateSubjectDto {
   academicYear?: string;
   absenceThreshold?: number;
   sessionTypeLimits?: Record<string, number>;
+  weeklyHours?: Record<string, number>;
   minAttendancePct?: number | null;
   allowSelfEnrollment?: boolean;
   smer?: string;
   departmentId?: number | null;
+  studyProgramId?: number | null;
 }

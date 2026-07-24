@@ -25,6 +25,8 @@ export interface SubjectGetAll200ResponseInner {
     'sortOrder': number;
     'absenceThreshold': number;
     'sessionTypeLimits': { [key: string]: number; };
+    'weeklyHours': { [key: string]: number; };
+    'studyProgramId': number | null;
     'minAttendancePct': number | null;
     'isActive': boolean;
     'allowSelfEnrollment': boolean;

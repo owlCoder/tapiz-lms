@@ -69,6 +69,7 @@ import {
   PublicFormResultsPage,
   PublicMaterialPage,
   PublicFlashcardSetPage,
+  ProductTourPage,
   QrConfirmPage,
   QRPage,
   QuizAttemptPage,
@@ -103,6 +104,7 @@ export function AppRoutes() {
     <Routes>
       <Route path="/" element={<Suspense fallback={null}><LandingPage /></Suspense>} />
       <Route path="/integration" element={<Suspense fallback={null}><IntegrationPage /></Suspense>} />
+      <Route path="/product-tour" element={<Suspense fallback={null}><ProductTourPage /></Suspense>} />
       <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
       <Route path="/terms-of-service" element={<TermsOfServicePage />} />
       <Route path="/home" element={<HomeRedirect />} />

@@ -72,13 +72,15 @@
     "subject": "Предмет",
     "gradesAnalytics": "Оцене и аналитика",
     "apiKeys": "API кључеви",
-    "resourceBooking": "Резервација ресурса",
+    "resourceBooking": "Резервације",
     "timetable": "Распоред наставе",
     "myTimetable": "Мој распоред",
-    "resources": "Ресурси",
+    "resources": "Инвентар",
     "academicStructure": "Академска структура",
-    "resourcesAndFacilities": "Ресурси и просторије",
-    "financeAndLicense": "Финансије и лиценца"
+    "roomsAndEquipment": "Учионице и опрема",
+    "financeAndLicense": "Финансије и лиценца",
+    "scheduleAndSpace": "Термини и простор",
+    "tools": "Алати"
   },
   "roles": {
     "student": "Студент",
@@ -371,6 +373,7 @@
     "TOKEN_REQUIRED": "Токен је обавезан.",
     "REFRESH_TOKEN_REQUIRED": "Refresh токен није прослеђен.",
     "INVALID_REQUEST": "Неважећи захтев.",
+    "VALIDATION_ERROR": "Подаци у форми нису исправни. Проверите унете вредности.",
     "QR_CODE_NOT_FOUND": "QR код је истекао или не постоји.",
     "QR_CODE_ALREADY_USED": "QR код је већ искоришћен.",
     "UNKNOWN_ENTITY_TYPE": "Непознат тип ентитета.",

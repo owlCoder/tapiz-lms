@@ -35,6 +35,7 @@ All URIs are relative to */api*
 |[**fmUpdateAssistant**](#fmupdateassistant) | **PATCH** /faculty-manager/assistants/{id} | |
 |[**fmUpdateChair**](#fmupdatechair) | **PATCH** /faculty-manager/chairs/{id} | |
 |[**fmUpdateDepartment**](#fmupdatedepartment) | **PATCH** /faculty-manager/departments/{id} | |
+|[**fmUpdateStudyProgram**](#fmupdatestudyprogram) | **PATCH** /faculty-manager/study-programs/{id} | |
 
 # **fmActivateAssistant**
 > DraftDelete200Response fmActivateAssistant(maintenanceStop200Response)
@@ -1024,11 +1025,18 @@ import {
 const configuration = new Configuration();
 const apiInstance = new FacultyManagerApi(configuration);
 
-const { status, data } = await apiInstance.fmGetDepartmentSubjects();
+let studyProgramId: number; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.fmGetDepartmentSubjects(
+    studyProgramId
+);
 ```
 
 ### Parameters
-This endpoint does not have any parameters.
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **studyProgramId** | [**number**] |  | (optional) defaults to undefined|
 
 
 ### Return type
@@ -1667,6 +1675,65 @@ const { status, data } = await apiInstance.fmUpdateDepartment(
 ### Return type
 
 **InstitutionListDepartmentsByFaculty200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **fmUpdateStudyProgram**
+> InstitutionListStudyProgramsByFaculty200ResponseInner fmUpdateStudyProgram(fmUpdateStudyProgramRequest)
+
+
+### Example
+
+```typescript
+import {
+    FacultyManagerApi,
+    Configuration,
+    FmUpdateStudyProgramRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new FacultyManagerApi(configuration);
+
+let id: number; // (default to undefined)
+let fmUpdateStudyProgramRequest: FmUpdateStudyProgramRequest; //
+
+const { status, data } = await apiInstance.fmUpdateStudyProgram(
+    id,
+    fmUpdateStudyProgramRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **fmUpdateStudyProgramRequest** | **FmUpdateStudyProgramRequest**|  | |
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**InstitutionListStudyProgramsByFaculty200ResponseInner**
 
 ### Authorization
 

@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { rmSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..", "..", "..");
@@ -23,6 +23,43 @@ execFileSync(CLI, ["generate", "-i", SPEC, "-g", "kotlin", "-o", OUT_DIR, "-c", 
  */
 for (const name of ["build.gradle", "settings.gradle", "gradlew", "gradlew.bat", "gradle", "build", ".gradle", ".kotlin", "src/test"]) {
   rmSync(path.join(OUT_DIR, name), { recursive: true, force: true });
+}
+
+/**
+ * openapi-generator writes files but never deletes them, so a source that stops being
+ * generated (a dropped security scheme, a renamed model, an operation that loses its
+ * `android` client target) lingers on disk and still compiles into the library. That is
+ * how `auth/HttpBasicAuth.kt` survived after `basicAuth` was pruned from the filtered
+ * spec — dead code shipped in the AAR, and a stale model can mask a real contract change.
+ *
+ * The generator's own `.openapi-generator/FILES` manifest lists exactly what this run
+ * produced, so anything under the Kotlin source tree that isn't in it is stale and is
+ * removed here. Scoped to `src/main/kotlin` so the hand-maintained module files that live
+ * beside the generated tree (`build.gradle.kts` et al.) are never touched.
+ */
+const SOURCE_ROOT = path.join(OUT_DIR, "src", "main", "kotlin");
+const manifestPath = path.join(OUT_DIR, ".openapi-generator", "FILES");
+
+if (existsSync(manifestPath) && existsSync(SOURCE_ROOT)) {
+  const generated = new Set(
+    readFileSync(manifestPath, "utf8")
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((entry) => path.resolve(OUT_DIR, entry)),
+  );
+
+  const walk = (dir: string): string[] =>
+    readdirSync(dir).flatMap((entry) => {
+      const full = path.join(dir, entry);
+      return statSync(full).isDirectory() ? walk(full) : [full];
+    });
+
+  const stale = walk(SOURCE_ROOT).filter((file) => !generated.has(path.resolve(file)));
+  for (const file of stale) {
+    rmSync(file, { force: true });
+    console.log(`Removed stale generated file: ${path.relative(OUT_DIR, file)}`);
+  }
 }
 
 console.log(`Android SDK generated to ${OUT_DIR}`);

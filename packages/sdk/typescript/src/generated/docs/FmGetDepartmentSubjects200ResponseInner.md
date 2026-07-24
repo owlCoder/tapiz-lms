@@ -11,6 +11,8 @@ Name | Type | Description | Notes
 **isActive** | **boolean** |  | [default to undefined]
 **departmentId** | **number** |  | [default to undefined]
 **assistantId** | **number** |  | [default to undefined]
+**weeklyHours** | **{ [key: string]: number; }** |  | [default to undefined]
+**studyProgramId** | **number** |  | [default to undefined]
 
 ## Example
 
@@ -24,6 +26,8 @@ const instance: FmGetDepartmentSubjects200ResponseInner = {
     isActive,
     departmentId,
     assistantId,
+    weeklyHours,
+    studyProgramId,
 };
 ```
 

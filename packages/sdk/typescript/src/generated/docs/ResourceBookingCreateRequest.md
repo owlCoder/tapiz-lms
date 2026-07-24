@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **studyProgramId** | **number** |  | [optional] [default to undefined]
 **guestName** | **string** |  | [optional] [default to undefined]
 **guestEmail** | **string** |  | [optional] [default to undefined]
+**bookedForAssistantId** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -42,6 +43,7 @@ const instance: ResourceBookingCreateRequest = {
     studyProgramId,
     guestName,
     guestEmail,
+    bookedForAssistantId,
 };
 ```
 

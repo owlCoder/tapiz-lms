@@ -17,7 +17,11 @@ export default defineConfig(({ mode }) => ({
   },
   server: {
     fs: {
-      allow: [".."],
+      // ".." covers the tapiz-lms monorepo; "../../tapiz-design-system" additionally covers the
+      // npm-linked sibling repo (local dev only — @tapizlabs/ui resolves through a symlink there,
+      // and Vite's fs.allow doesn't traverse symlinks up past the linked target's real path) so its
+      // bundled font files (dist/files/*.woff2) don't 403.
+      allow: ["..", "../../../tapiz-design-system"],
     },
   },
   define: {
