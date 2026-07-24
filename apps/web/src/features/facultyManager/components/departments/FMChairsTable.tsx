@@ -1,5 +1,9 @@
-import { ActionMenu, Edit, Eye, Trash, Gear } from "@tapizlabs/ui";
-import { DataTable, type Column } from "@tapizlabs/ui";
+import { ActionMenu, Edit, Eye, Trash, Gear, Layers } from "@tapizlabs/ui";
+import {
+  COMPACT_CARD_CLASSNAME,
+  COMPACT_CARD_EDGE_GLYPH_CLASSNAME,
+} from "../../../../shared/components/ui/listRowStyles";
+import { TableEmptyState } from "../../../../shared/components/shared/TableEmptyState";
 import type { FMChair } from "./types";
 
 interface FMChairsTableProps {
@@ -19,14 +23,13 @@ interface FMChairsTableProps {
   onDeleteChair: (chair: FMChair) => void;
 }
 
+/** Card list, matching FMDepartmentsTable - see the note there on why not a table. */
 export function FMChairsTable({
   chairs,
   selectedDepartmentId,
   selectedChairId,
   noDepartmentSelectedLabel,
   emptyLabel,
-  nameColumnLabel,
-  shortNameColumnLabel,
   actionsColumnLabel,
   viewLabel,
   editLabel,
@@ -35,87 +38,65 @@ export function FMChairsTable({
   onEditChair,
   onDeleteChair,
 }: FMChairsTableProps) {
-  const columns: Column<FMChair>[] = [
-    {
-      id: "name",
-      header: nameColumnLabel,
-      cell: (chair) => (
-        <span className="text-[13px] font-semibold text-txt-1">{chair.name}</span>
-      ),
-    },
-    {
-      id: "shortName",
-      header: shortNameColumnLabel,
-      cell: (chair) => (
-        <span className="text-[11px] font-semibold text-txt-4">
-          {chair.shortName ?? "-"}
-        </span>
-      ),
-    },
-  ];
-
-  const emptyState = !selectedDepartmentId ? noDepartmentSelectedLabel : emptyLabel;
   const data = selectedDepartmentId ? chairs : [];
 
+  if (data.length === 0) {
+    return (
+      <TableEmptyState
+        icon={<Layers size={28} className="text-txt-3" />}
+        message={!selectedDepartmentId ? noDepartmentSelectedLabel : emptyLabel}
+      />
+    );
+  }
+
   return (
-    <DataTable<FMChair>
-      data={data}
-      columns={columns}
-      rowKey={(chair) => String(chair.id)}
-      emptyState={emptyState}
-      onRowClick={(chair) => onSelectChair(chair.id)}
-      rowActions={(chair) => (
-        <div className="flex justify-end" onClick={(e) => e.stopPropagation()}>
-          <ActionMenu
-            label={actionsColumnLabel}
-            icon={<Gear size={12} />}
-            buttonVariant="secondary"
-            buttonSize="xs"
-            menuStyle={{ minWidth: "12rem" }}
-            items={[
-              { key: "view", label: viewLabel, icon: <Eye size={14} />, onSelect: () => onSelectChair(chair.id) },
-              { key: "edit", label: editLabel, icon: <Edit size={14} />, onSelect: () => onEditChair(chair) },
-              { key: "delete", label: deleteLabel, icon: <Trash size={14} />, danger: true, onSelect: () => onDeleteChair(chair) },
-            ]}
-          />
-        </div>
-      )}
-      mobileCard={(chair) => (
-        <div
-          onClick={() => onSelectChair(chair.id)}
-          className={`cursor-pointer border-t border-border px-4 py-3 transition-colors ${
-            selectedChairId === chair.id
-              ? "bg-signal-400/10"
-              : ""
-          }`}
-        >
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <p className="text-[13px] font-semibold text-txt-1">{chair.name}</p>
-              {chair.shortName && (
-                <p className="text-[11px] font-semibold text-txt-4">
-                  {chair.shortName}
-                </p>
-              )}
+    <div className="space-y-3">
+      {data.map((chair) => {
+        const isSelected = selectedChairId === chair.id;
+
+        return (
+          <article
+            key={chair.id}
+            onClick={() => onSelectChair(chair.id)}
+            className={`${COMPACT_CARD_CLASSNAME} cursor-pointer ${
+              isSelected ? "border-signal-400/45 bg-signal-400/5" : ""
+            }`}
+          >
+            <Layers aria-hidden="true" className={COMPACT_CARD_EDGE_GLYPH_CLASSNAME} />
+
+            <div className="relative flex items-center gap-3">
+              <span
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-[10px] font-bold ${
+                  isSelected
+                    ? "border-signal-400/35 bg-signal-400/15 text-signal-400"
+                    : "border-primary-300/15 bg-primary-300/8 text-primary-300"
+                }`}
+              >
+                {chair.shortName ?? <Layers size={15} />}
+              </span>
+
+              <div className="min-w-0 flex-1">
+                <h3 className="truncate text-sm font-semibold text-txt-1">{chair.name}</h3>
+              </div>
+
+              <div className="shrink-0" onClick={(e) => e.stopPropagation()}>
+                <ActionMenu
+                  label={actionsColumnLabel}
+                  icon={<Gear size={12} />}
+                  buttonVariant="secondary"
+                  buttonSize="xs"
+                  menuStyle={{ minWidth: "12rem" }}
+                  items={[
+                    { key: "view", label: viewLabel, icon: <Eye size={14} />, onSelect: () => onSelectChair(chair.id) },
+                    { key: "edit", label: editLabel, icon: <Edit size={14} />, onSelect: () => onEditChair(chair) },
+                    { key: "delete", label: deleteLabel, icon: <Trash size={14} />, danger: true, onSelect: () => onDeleteChair(chair) },
+                  ]}
+                />
+              </div>
             </div>
-            <div onClick={(e) => e.stopPropagation()}>
-              <ActionMenu
-                label={actionsColumnLabel}
-                icon={<Gear size={12} />}
-                buttonVariant="secondary"
-                buttonSize="xs"
-                menuStyle={{ minWidth: "12rem" }}
-                items={[
-                  { key: "view", label: viewLabel, icon: <Eye size={14} />, onSelect: () => onSelectChair(chair.id) },
-                  { key: "edit", label: editLabel, icon: <Edit size={14} />, onSelect: () => onEditChair(chair) },
-                  { key: "delete", label: deleteLabel, icon: <Trash size={14} />, danger: true, onSelect: () => onDeleteChair(chair) },
-                ]}
-              />
-            </div>
-          </div>
-        </div>
-      )}
-    />
+          </article>
+        );
+      })}
+    </div>
   );
 }
-

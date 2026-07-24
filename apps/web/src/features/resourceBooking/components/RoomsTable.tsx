@@ -1,7 +1,15 @@
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { RoomDto } from "@tapizlabs/sdk/resource-booking";
-import { ActionMenu, Badge, DataTable, type Column } from "@tapizlabs/ui";
+import { ActionMenu, Badge, SkeletonCard } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
+import {
+  COMPACT_CARD_CLASSNAME,
+  COMPACT_CARD_EDGE_GLYPH_CLASSNAME,
+  COMPACT_CARD_GRID_CLASSNAME,
+} from "../../../shared/components/ui/listRowStyles";
+import { TableEmptyState } from "../../../shared/components/shared/TableEmptyState";
+import { ListSearchInput } from "../../../shared/components/ui/ListSearchInput";
 
 interface RoomsTableProps {
   rooms: RoomDto[];
@@ -11,41 +19,21 @@ interface RoomsTableProps {
   onDelete: (room: RoomDto) => void;
 }
 
+/**
+ * Card list: a room has a handful of short attributes, so cards read better
+ * than a mostly-empty 4-column table (matches the bookings screen).
+ */
 export function RoomsTable({ rooms, isLoading, onEdit, onManageEquipment, onDelete }: RoomsTableProps) {
   const { t } = useTranslation("resourceBooking");
+  const [query, setQuery] = useState("");
 
-  const columns: Column<RoomDto>[] = [
-    {
-      id: "name",
-      header: t("table.name"),
-      cell: (room) => (
-        <span className="text-[13px] font-semibold text-txt-1">{room.name}</span>
-      ),
-    },
-    {
-      id: "roomType",
-      header: t("table.type"),
-      cell: (room) => (
-        <span className="text-[11px] font-semibold text-txt-4">{t(`roomType.${room.roomType}`)}</span>
-      ),
-    },
-    {
-      id: "capacity",
-      header: t("table.capacity"),
-      cell: (room) => (
-        <span className="text-[11px] font-semibold text-txt-4">{room.capacity ?? "-"}</span>
-      ),
-    },
-    {
-      id: "status",
-      header: t("table.status"),
-      cell: (room) => (
-        <Badge variant={room.isActive ? "success" : "muted"}>
-          {room.isActive ? t("table.active") : t("table.inactive")}
-        </Badge>
-      ),
-    },
-  ];
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return rooms;
+    return rooms.filter((room) =>
+      [room.name, t(`roomType.${room.roomType}`)].some((f) => f?.toLowerCase().includes(needle)),
+    );
+  }, [rooms, query, t]);
 
   const rowActionItems = (room: RoomDto) => [
     { key: "equipment", label: t("room.manageEquipment"), icon: <Icon.Server size={14} />, onSelect: () => onManageEquipment(room) },
@@ -54,47 +42,63 @@ export function RoomsTable({ rooms, isLoading, onEdit, onManageEquipment, onDele
   ];
 
   return (
-    <DataTable<RoomDto>
-      data={rooms}
-      columns={columns}
-      rowKey={(room) => String(room.id)}
-      isLoading={isLoading}
-      loadingRows={4}
-      emptyState={t("table.empty")}
-      rowActions={(room) => (
-        <div className="flex justify-end" onClick={(e) => e.stopPropagation()}>
-          <ActionMenu
-            label={t("table.actions")}
-            icon={<Icon.Gear size={12} />}
-            buttonVariant="secondary"
-            buttonSize="xs"
-            menuStyle={{ minWidth: "12rem" }}
-            items={rowActionItems(room)}
-          />
+    <div className="space-y-4">
+      <ListSearchInput
+        value={query}
+        onChange={setQuery}
+        placeholder={t("table.searchRooms")}
+        className="max-w-sm"
+      />
+
+      {isLoading ? (
+        <div className={COMPACT_CARD_GRID_CLASSNAME}>
+          {[0, 1, 2, 3].map((i) => <SkeletonCard key={i} className="h-20 rounded-xl" />)}
+        </div>
+      ) : filtered.length === 0 ? (
+        <TableEmptyState
+          icon={<Icon.Faculty size={28} className="text-txt-3" />}
+          message={query.trim() ? t("table.noMatches") : t("table.empty")}
+        />
+      ) : (
+        <div className={COMPACT_CARD_GRID_CLASSNAME}>
+          {filtered.map((room) => (
+            <article
+              key={room.id}
+              className={`${COMPACT_CARD_CLASSNAME} ${room.isActive ? "" : "opacity-60"}`}
+            >
+              <Icon.Faculty aria-hidden="true" className={COMPACT_CARD_EDGE_GLYPH_CLASSNAME} />
+
+              <div className="relative flex items-start gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary-300/15 bg-primary-300/8 text-primary-300">
+                  <Icon.Faculty size={15} />
+                </span>
+
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate text-sm font-semibold text-txt-1">{room.name}</h3>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                    <Badge>{t(`roomType.${room.roomType}`)}</Badge>
+                    {room.capacity != null && (
+                      <Badge variant="muted">{t("table.capacity")}: {room.capacity}</Badge>
+                    )}
+                    {!room.isActive && <Badge variant="muted">{t("table.inactive")}</Badge>}
+                  </div>
+                </div>
+
+                <div className="shrink-0">
+                  <ActionMenu
+                    label={t("table.actions")}
+                    icon={<Icon.Gear size={12} />}
+                    buttonVariant="secondary"
+                    buttonSize="xs"
+                    menuStyle={{ minWidth: "12rem" }}
+                    items={rowActionItems(room)}
+                  />
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       )}
-      mobileCard={(room) => (
-        <div className="border-t border-border px-4 py-3">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <p className="text-[13px] font-semibold text-txt-1">{room.name}</p>
-              <p className="mt-0.5 text-[11px] font-semibold text-txt-4">
-                {t(`roomType.${room.roomType}`)}{room.capacity != null ? ` · ${room.capacity}` : ""}
-              </p>
-            </div>
-            <div onClick={(e) => e.stopPropagation()}>
-              <ActionMenu
-                label={t("table.actions")}
-                icon={<Icon.Gear size={12} />}
-                buttonVariant="secondary"
-                buttonSize="xs"
-                menuStyle={{ minWidth: "12rem" }}
-                items={rowActionItems(room)}
-              />
-            </div>
-          </div>
-        </div>
-      )}
-    />
+    </div>
   );
 }

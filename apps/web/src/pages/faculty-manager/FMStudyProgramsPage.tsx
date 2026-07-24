@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
@@ -6,9 +6,12 @@ import { SectionHeader } from "../../features/dashboard";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
-import { Surface } from "@tapizlabs/ui";
-import { Book, Plus, Check, X, Ban, CheckCircle } from "@tapizlabs/ui";
+import { Book, Plus, Check, X, Edit } from "@tapizlabs/ui";
 import { TableEmptyState } from "../../shared/components/shared/TableEmptyState";
+import { ListSearchInput } from "../../shared/components/ui/ListSearchInput";
+import { COMPACT_CARD_GRID_CLASSNAME } from "../../shared/components/ui/listRowStyles";
+import { StudyProgramCard } from "../../features/facultyManager/components/StudyProgramCard";
+import { SkeletonCard } from "@tapizlabs/ui";
 import { facultyManagerService, type StudyProgram } from "../../features/facultyManager";
 import { Field } from "../../features/admin";
 import { InfoBanner } from "../../features/admin";
@@ -18,16 +21,43 @@ const EMPTY_FORM = { name: "", shortName: "", fullName: "", englishName: "" };
 
 export default function FMStudyProgramsPage() {
   const { t } = useTranslation("admin");
-  const { t: tc } = useTranslation("common");
   const qc = useQueryClient();
   const [showCreate, setShowCreate] = useState(false);
+  /** Non-null while editing an existing program; the SidePanel is shared with create. */
+  const [editing, setEditing] = useState<StudyProgram | null>(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [confirmToggle, setConfirmToggle] = useState<StudyProgram | null>(null);
+  const [query, setQuery] = useState("");
+
+  const closePanel = () => {
+    setShowCreate(false);
+    setEditing(null);
+    setForm(EMPTY_FORM);
+  };
+
+  const openEdit = (sp: StudyProgram) => {
+    setEditing(sp);
+    setForm({
+      name: sp.name,
+      shortName: sp.shortName,
+      fullName: sp.fullName ?? "",
+      englishName: sp.englishName ?? "",
+    });
+  };
 
   const { data: programs = [], isLoading } = useQuery<StudyProgram[]>({
     queryKey: ["fm", "study-programs"],
     queryFn: () => facultyManagerService.getStudyPrograms().then((r) => r.data),
   });
+
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return programs;
+    return programs.filter((sp) =>
+      [sp.shortName, sp.name, sp.fullName, sp.englishName]
+        .some((field) => field?.toLowerCase().includes(needle)),
+    );
+  }, [programs, query]);
 
   const createMutation = useMutation({
     mutationFn: () => facultyManagerService.createStudyProgram({
@@ -38,8 +68,20 @@ export default function FMStudyProgramsPage() {
     }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["fm", "study-programs"] });
-      setShowCreate(false);
-      setForm(EMPTY_FORM);
+      closePanel();
+    },
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: (id: number) => facultyManagerService.updateStudyProgram(id, {
+      name: form.name,
+      shortName: form.shortName,
+      fullName: form.fullName || null,
+      englishName: form.englishName || null,
+    }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["fm", "study-programs"] });
+      closePanel();
     },
   });
 
@@ -68,75 +110,58 @@ export default function FMStudyProgramsPage() {
 
         <section>
           <SectionHeader num="01" title={t("fm.studyPrograms.section")} />
-          <Surface radius="xl" padding="none" className="mt-4 max-w-full overflow-hidden border-border/60">
-            <table className="w-full text-sm table-collapse">
-              <thead className="hidden md:table-header-group">
-                <tr className="border-b border-border/60 bg-ink-300">
-                  {[
-                    t("fm.studyPrograms.columns.short"),
-                    t("fm.studyPrograms.columns.name"),
-                    t("fm.studyPrograms.columns.fullName"),
-                    t("fm.studyPrograms.columns.english"),
-                    t("fm.studyPrograms.columns.status"),
-                    t("fm.studyPrograms.columns.actions"),
-                  ].map((h) => (
-                    <th key={h} className="px-4 py-2.5 text-left text-[11px] text-txt-4 font-semibold">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {isLoading ? (
-                  <tr><td colSpan={6} className="px-4 py-6 text-center text-txt-4 text-sm">{tc("common.loading")}</td></tr>
-                ) : programs.length === 0 ? (
-                  <tr><td colSpan={6}><TableEmptyState icon={<Book size={28} className="text-txt-3" />} message={t("fm.studyPrograms.empty")} /></td></tr>
-                ) : programs.map((sp) => (
-                  <tr key={sp.id} className="border-t border-border transition-colors hover:bg-ink-300/50">
-                    <td className={`px-4 py-3 text-[11px] font-bold text-primary-300 ${!sp.isActive ? "opacity-50" : ""}`}>{sp.shortName}</td>
-                    <td className={`px-4 py-3 font-semibold text-txt-1 text-[13px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.name}</td>
-                    <td className={`px-4 py-3 text-txt-3 text-[12px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.fullName ?? "-"}</td>
-                    <td className={`px-4 py-3 text-txt-3 text-[12px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.englishName ?? "-"}</td>
-                    <td className={`px-4 py-3 ${!sp.isActive ? "opacity-50" : ""}`}>
-                      <span className={`inline-flex items-center rounded-full text-[11px] font-semibold px-2 py-0.5 ${sp.isActive ? "bg-good/15 text-good" : "bg-ink-400 text-txt-4"}`}>
-                        {sp.isActive ? t("shared.status.active") : t("shared.status.inactive")}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3">
-                      <Button
-                        variant={sp.isActive ? "outline-danger" : "outline-success"}
-                        size="xs"
-                        icon={sp.isActive ? <Ban size={12} /> : <CheckCircle size={12} />}
-                        onClick={() => setConfirmToggle(sp)}
-                      >
-                        {sp.isActive ? t("shared.actions.deactivate") : t("shared.actions.activate")}
-                      </Button>
-                    </td>
-                  </tr>
+          <div className="mt-4 space-y-4">
+            <ListSearchInput
+              value={query}
+              onChange={setQuery}
+              placeholder={t("fm.studyPrograms.searchPlaceholder")}
+              className="max-w-sm"
+            />
+
+            {isLoading ? (
+              <div className={COMPACT_CARD_GRID_CLASSNAME}>
+                {[0, 1, 2, 3].map((i) => <SkeletonCard key={i} className="h-20 rounded-xl" />)}
+              </div>
+            ) : filtered.length === 0 ? (
+              <TableEmptyState
+                icon={<Book size={28} className="text-txt-3" />}
+                message={query.trim() ? t("fm.studyPrograms.noMatches") : t("fm.studyPrograms.empty")}
+              />
+            ) : (
+              <div className={COMPACT_CARD_GRID_CLASSNAME}>
+                {filtered.map((sp) => (
+                  <StudyProgramCard
+                    key={sp.id}
+                    program={sp}
+                    onEdit={openEdit}
+                    onToggle={setConfirmToggle}
+                  />
                 ))}
-              </tbody>
-            </table>
-          </Surface>
+              </div>
+            )}
+          </div>
         </section>
       </div>
 
       <SidePanel
-        isOpen={showCreate}
-        onClose={() => { setShowCreate(false); setForm(EMPTY_FORM); }}
-        title={t("fm.studyPrograms.newTitle")}
-        subtitle={t("fm.studyPrograms.newSubtitle")}
-        icon={<Plus size={18} className="text-primary-300" />}
+        isOpen={showCreate || !!editing}
+        onClose={closePanel}
+        title={editing ? t("fm.studyPrograms.editTitle", { name: editing.name }) : t("fm.studyPrograms.newTitle")}
+        subtitle={editing ? t("fm.studyPrograms.editSubtitle") : t("fm.studyPrograms.newSubtitle")}
+        icon={editing ? <Edit size={18} className="text-primary-300" /> : <Plus size={18} className="text-primary-300" />}
         closeLabel={t("departments.cancelLabel")}
         showCloseButton={false}
         footer={
           <div className="flex gap-2">
             <Button
               variant="primary" fullWidth icon={<Check size={14} />}
-              onClick={() => createMutation.mutate()}
-              loading={createMutation.isPending}
+              onClick={() => (editing ? updateMutation.mutate(editing.id) : createMutation.mutate())}
+              loading={createMutation.isPending || updateMutation.isPending}
               disabled={!form.name.trim() || !form.shortName.trim()}
             >
               {t("departments.saveLabel")}
             </Button>
-            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { setShowCreate(false); setForm(EMPTY_FORM); }}>
+            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={closePanel}>
               {t("departments.cancelLabel")}
             </Button>
           </div>
