@@ -1,7 +1,7 @@
 import { useNamespace } from '../../../i18n/useNamespace';
 import { ChevronLeft, ChevronRight } from "@tapizlabs/ui";
 import { TYPE_DOT_LEGEND, type SessionType } from "../../../constants/SessionTypes";
-import { MONTH_NAMES } from "../../../utils/date";
+import { dateLocale } from "../../../utils/date";
 
 interface CalendarHeaderProps {
   year: number;
@@ -32,7 +32,9 @@ export function CalendarHeader({
     <div className="border-b border-border/50 px-4 pb-4 pt-5 sm:px-5">
       <div className="flex items-center justify-between">
         <div className="flex items-baseline gap-2">
-          <h2 className="text-lg font-semibold tracking-tight text-txt-1">{MONTH_NAMES[month]}</h2>
+          <h2 className="text-lg font-semibold tracking-tight text-txt-1 first-letter:uppercase">
+            {new Date(year, month, 1).toLocaleDateString(dateLocale(), { month: "long" })}
+          </h2>
           <span className="text-sm font-medium text-txt-3">{year}</span>
         </div>
         <div className="flex items-center gap-1">

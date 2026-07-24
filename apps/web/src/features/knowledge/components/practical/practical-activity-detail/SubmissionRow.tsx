@@ -49,7 +49,7 @@ export function SubmissionRow({
   };
 
   return (
-    <div className={`rounded-lg border bg-ink-200 ${isFlagged ? "border-signal-400/40" : "border-border-hi"}`}>
+    <div className={`rounded-xl border bg-ink-200 shadow-sm ${isFlagged ? "border-signal-400/40" : "border-border/60"}`}>
       <div className="space-y-2 px-4 py-3">
         <div className="flex items-center justify-between">
           <div>

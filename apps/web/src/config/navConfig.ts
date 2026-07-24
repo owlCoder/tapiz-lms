@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
-import { Icons, Mail, HardDrive, Server, Key, ClipboardCheck, CreditCard, CalendarMonth, SectionIcons } from "@tapizlabs/ui";
+import { Icons, Mail, HardDrive, Wrench, Server, Key, ClipboardCheck, CreditCard, CalendarMonth, SectionIcons } from "@tapizlabs/ui";
 import { LicenseIcon } from "../features/license/components/LicenseIcon";
 
 export function getStudentNav(t: TFunction): NavEntry[] {
@@ -106,11 +106,10 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
     {
       kind: "group",
       group: {
-        key: "resursi", label: t("nav.resourcesAndFacilities"), icon: createElement(Server, { size: 13 }),
+        key: "resursi", label: t("nav.roomsAndEquipment"), icon: createElement(Server, { size: 13 }),
         items: [
           { label: t("nav.resourceBooking"),  to: "/faculty-manager/resource-booking",  icon: createElement(CalendarMonth, { size: 16 }) },
           { label: t("nav.resources"),        to: "/faculty-manager/resources",         icon: createElement(Server, { size: 16 }) },
-          { label: t("nav.departmentUsage"),  to: "/faculty-manager/department-usage",  icon: createElement(HardDrive, { size: 16 }) },
         ],
       },
     },
@@ -120,6 +119,7 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
         key: "finansije", label: t("nav.financeAndLicense"), icon: createElement(CreditCard, { size: 13 }),
         items: [
           { label: t("nav.costDashboard"), to: "/faculty-manager/cost-dashboard", icon: createElement(CreditCard, { size: 16 }) },
+          { label: t("nav.departmentUsage"),  to: "/faculty-manager/department-usage",  icon: createElement(HardDrive, { size: 16 }) },
           { label: t("nav.license", { defaultValue: "Licenca" }), to: "/faculty-manager/license", icon: LicenseIcon({ size: 16 }) },
         ],
       },
@@ -133,7 +133,6 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
   return [
     { kind: "item", item: { label: t("nav.home"),  to: "/assistant",       icon: Icons.home } },
     { kind: "item", item: { label: t("nav.todos"), to: "/assistant/todos", icon: Icons.todos } },
-    { kind: "item", item: { label: t("nav.resourceBooking"), to: "/assistant/resource-booking", icon: createElement(CalendarMonth, { size: 16 }) } },
 
     {
       kind: "group",
@@ -163,10 +162,11 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
     {
       kind: "group",
       group: {
-        key: "nastavaUzivo", label: t("nav.teaching"), icon: SectionIcons.nastavaS,
+        key: "terminiProstor", label: t("nav.scheduleAndSpace"), icon: SectionIcons.nastavaS,
         items: [
           { label: t("nav.sessions"),    to: "/assistant/sessions",     icon: Icons.calendar },
           { label: t("nav.myTimetable"), to: "/assistant/my-timetable", icon: createElement(CalendarMonth, { size: 16 }) },
+          { label: t("nav.resourceBooking"), to: "/assistant/resource-booking", icon: createElement(Server, { size: 16 }) },
           { label: t("nav.officeHours"), to: "/assistant/office-hours", icon: Icons.officeHours },
           { label: t("nav.exams"),       to: "/assistant/exams",        icon: Icons.calendarAlt },
           { label: t("nav.teams"),       to: "/assistant/teams",        icon: Icons.users },
@@ -203,9 +203,16 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
       },
     },
 
-    { kind: "item", item: { label: t("nav.documents"), to: "/assistant/documents", icon: Icons.fileText, requiredFeature: "documents" } },
-    { kind: "item", item: { label: t("nav.forms"), to: "/assistant/forms", icon: Icons.formIcon, requiredFeature: "forms" } },
-    { kind: "item", item: { label: t("nav.mail"), to: "/assistant/mail", icon: createElement(Mail, { size: 16 }), requiredFeature: "mail" } },
-
+    {
+      kind: "group",
+      group: {
+        key: "alati", label: t("nav.tools"), icon: createElement(Wrench, { size: 13 }),
+        items: [
+          { label: t("nav.documents"), to: "/assistant/documents", icon: Icons.fileText, requiredFeature: "documents" },
+          { label: t("nav.forms"), to: "/assistant/forms", icon: Icons.formIcon, requiredFeature: "forms" },
+          { label: t("nav.mail"), to: "/assistant/mail", icon: createElement(Mail, { size: 16 }), requiredFeature: "mail" },
+        ],
+      },
+    },
   ];
 }

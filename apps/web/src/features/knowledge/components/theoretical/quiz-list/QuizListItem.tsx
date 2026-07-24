@@ -1,7 +1,8 @@
 import { ActionMenu } from "@tapizlabs/ui";
-import { BarChart, Copy, Edit, Trash } from "@tapizlabs/ui";
+import { BarChart, CheckSquare, Copy, Edit, Trash } from "@tapizlabs/ui";
 import type { QuizSummaryDto } from "../../../models/Quiz";
 import { dateLocale } from "../../../../../utils/date";
+import { CARD_EDGE_GLYPH_CLASSNAME, CONTENT_CARD_CLASSNAME } from "../../../../../shared/components/ui/listRowStyles";
 
 const QUIZ_STATUS_CLASSES: Record<QuizSummaryDto["status"], string> = {
   draft: "border-txt-4/60 bg-txt-4/10 text-txt-4",
@@ -44,9 +45,10 @@ export function QuizListItem({
   onDelete,
 }: QuizListItemProps) {
   return (
-    <div className="rounded-lg group border border-border bg-ink-200 px-4 py-3 transition-colors hover:border-primary-300/30 hover:bg-primary-300/8">
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender">
+    <div className={CONTENT_CARD_CLASSNAME}>
+      <CheckSquare aria-hidden="true" className={CARD_EDGE_GLYPH_CLASSNAME} />
+      <div className="relative flex flex-col gap-3 lg:flex-row lg:items-center">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8">
           <span className="text-xs font-semibold text-primary-300">
             Q{String(index).padStart(2, "0")}
           </span>

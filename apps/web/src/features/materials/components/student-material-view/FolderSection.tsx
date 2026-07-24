@@ -8,7 +8,7 @@ export function FolderSection({ folder, materials }: FolderSectionProps) {
   const label = folder || "Ostalo";
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-border/60 bg-ink-100/45 shadow-sm">
+    <section className="overflow-hidden rounded-2xl border border-border/60 bg-ink-200 shadow-sm">
       <button
         type="button"
         aria-expanded={!collapsed}

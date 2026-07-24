@@ -6,7 +6,7 @@ import {
   startOfMonth,
   daysInMonth,
   weekdayMon,
-  WEEKDAYS,
+  dateLocale,
 } from "../../../utils/date";
 import { DayCell, type DayCellSession } from "./DayCell";
 import { CalendarHeader } from "./CalendarHeader";
@@ -34,6 +34,15 @@ export function SessionCalendar<TSession extends MinimalSession>({
   const [month, setMonth] = useState(today.getMonth());
   const [selectedDay, setSelectedDay] = useState<CalendarDay<TSession> | null>(null);
   const [userHasSelected, setUserHasSelected] = useState(false);
+
+  // Monday-first weekday headers in the active locale. The old hardcoded
+  // WEEKDAYS array was Serbian-Latin only, so it never followed the UI
+  // language (Latin "Pon/Uto" showed up in the Cyrillic and EN/FR/HU UIs).
+  const weekdayLabels = useMemo(() => {
+    const fmt = new Intl.DateTimeFormat(dateLocale(), { weekday: "short" });
+    // 2024-01-01 was a Monday.
+    return Array.from({ length: 7 }, (_, i) => fmt.format(new Date(2024, 0, 1 + i)));
+  }, []);
 
   const attendedSessionIds = useMemo(
     () => new Set(myAttendances.map((a) => a.session.id)),
@@ -163,7 +172,7 @@ export function SessionCalendar<TSession extends MinimalSession>({
           ) : (
             <div className="px-3 pb-3 pt-2 sm:px-4 sm:pb-4">
               <div className="mb-1 grid grid-cols-7">
-                {WEEKDAYS.map((w, i) => (
+                {weekdayLabels.map((w, i) => (
                   <div
                     key={w}
                     className={`py-1.5 text-center text-[11px] font-semibold ${

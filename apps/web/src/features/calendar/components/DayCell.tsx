@@ -56,10 +56,20 @@ export function DayCell({
       disabled={disabled || !hasSessions}
       className={[
         "relative flex aspect-square w-full flex-col items-center justify-start rounded-xl border border-transparent px-0.5 pb-1 pt-2 transition-all duration-150",
-        !isCurrentMonth ? "opacity-25" : "",
-        isWeekend && isCurrentMonth && !isToday ? "bg-ink-300/35" : "",
-        hasSessions && !disabled ? "cursor-pointer group hover:border-primary-300/20 hover:bg-primary-300/10" : "cursor-default",
-        isToday ? "border-primary-300/35 bg-primary-500 shadow-md shadow-primary-300/20" : "",
+        // `disabled` days must not fade: a day with no sessions is still a
+        // readable date, and today especially must keep its filled contrast.
+        // Only out-of-month days are de-emphasised.
+        !isCurrentMonth ? "opacity-40" : "",
+        isWeekend && isCurrentMonth && !isToday ? "bg-ink-100/40" : "",
+        // Today keeps its own filled treatment on hover: the generic hover
+        // background below is a translucent tint that would otherwise wash
+        // over the fill and leave the white day number unreadable.
+        hasSessions && !disabled
+          ? isToday
+            ? "cursor-pointer group hover:brightness-110"
+            : "cursor-pointer group hover:border-primary-300/25 hover:bg-primary-300/10"
+          : "cursor-default",
+        isToday ? "border-primary-500 bg-primary-500 shadow-sm" : "",
         className,
       ]
         .filter(Boolean)

@@ -3,6 +3,7 @@ import { Button } from "@tapizlabs/ui";
 import { ActionMenu } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import type { QuestionBankSummaryDto } from "../../../models/QuestionBank";
+import { CARD_EDGE_GLYPH_CLASSNAME, CONTENT_CARD_CLASSNAME, CONTENT_CARD_SHELL_CLASSNAME } from "../../../../../shared/components/ui/listRowStyles";
 
 interface Props {
   bank: QuestionBankSummaryDto;
@@ -49,9 +50,9 @@ export function QuestionBankRow({
 
   if (isRenaming) {
     return (
-      <div className="rounded-lg border border-border bg-ink-200 px-4 py-3 transition-colors">
+      <div className={`${CONTENT_CARD_SHELL_CLASSNAME} p-5`}>
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8">
             <span className="text-xs font-semibold text-primary-300">
               B{String(index).padStart(2, "0")}
             </span>
@@ -81,9 +82,10 @@ export function QuestionBankRow({
   }
 
   return (
-    <div className="rounded-lg group border border-border bg-ink-200 px-4 py-3 transition-colors hover:border-primary-300/30 hover:bg-primary-300/8">
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/15 bg-tint-lavender">
+    <div className={CONTENT_CARD_CLASSNAME}>
+      <Icon.Layers aria-hidden="true" className={CARD_EDGE_GLYPH_CLASSNAME} />
+      <div className="relative flex flex-col gap-3 lg:flex-row lg:items-center">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8">
           <span className="text-xs font-semibold text-primary-300">
             B{String(index).padStart(2, "0")}
           </span>

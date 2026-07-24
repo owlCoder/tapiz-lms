@@ -53,7 +53,7 @@ export function StudentPracticalView({ subjectId }: StudentPracticalViewProps) {
               onClick={() => setOpenId(expanded ? null : activity.id)}
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-tint-lavender">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-300/15 bg-primary-300/8">
                   <Icon.FileText size={16} className="text-primary-300" />
                 </div>
 

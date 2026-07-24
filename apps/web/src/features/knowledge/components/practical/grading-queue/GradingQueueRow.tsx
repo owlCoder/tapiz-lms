@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Button, Badge } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
+import { CARD_EDGE_GLYPH_CLASSNAME, CONTENT_CARD_SHELL_CLASSNAME } from "../../../../../shared/components/ui/listRowStyles";
 import type { GradingQueueRowProps } from "./types";
 import { formatQueueDate, isOverdue } from "./utils";
 
@@ -9,11 +10,8 @@ export function GradingQueueRow({ item, onOpen }: GradingQueueRowProps) {
   const overdue = isOverdue(item.deadline);
 
   return (
-    <article className="group relative flex min-h-48 flex-col overflow-hidden rounded-2xl border border-border/60 bg-ink-200/72 p-5 shadow-[0_16px_42px_rgba(0,0,0,0.07)] transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-primary-300/24 hover:bg-ink-200 [content-visibility:auto] [contain-intrinsic-size:192px]">
-      <Icon.FileText
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-5 -top-7 size-28 rotate-12 text-primary-300 opacity-[0.045]"
-      />
+    <article className={`${CONTENT_CARD_SHELL_CLASSNAME} flex min-h-48 flex-col p-5 [content-visibility:auto] [contain-intrinsic-size:192px]`}>
+      <Icon.FileText aria-hidden="true" className={CARD_EDGE_GLYPH_CLASSNAME} />
 
       <div className="relative flex min-w-0 items-start gap-3">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-primary-300/18 bg-primary-300/8 text-primary-300">
