@@ -6,3 +6,5 @@ export { licenseKeyTemplate } from "./templates/licenseEmailTemplate";
 export { licenseExpiryReminderTemplate } from "./templates/licenseExpiryReminderTemplate";
 export { storageQuotaAlertTemplate } from "./templates/storageQuotaAlertTemplate";
 export { alertTemplate } from "./templates/alertTemplate";
+export { resourceBookingNoticeTemplate, resourceBookingNoticeText } from "./templates/resourceBookingNoticeTemplate";
+export { timetableChangeNoticeTemplate, timetableChangeNoticeText } from "./templates/timetableChangeNoticeTemplate";

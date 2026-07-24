@@ -13,6 +13,8 @@ import { sendLicenseExpiryReminderRouter } from "./routes/sendLicenseExpiryRemin
 import { sendStorageQuotaAlertRouter } from "./routes/sendStorageQuotaAlertRoute";
 import { sendInvoiceRouter } from "./routes/sendInvoiceRoute";
 import { sendAlertRouter } from "./routes/sendAlertRoute";
+import { sendResourceBookingNoticeRouter } from "./routes/sendResourceBookingNoticeRoute";
+import { sendTimetableChangeNoticeRouter } from "./routes/sendTimetableChangeNoticeRoute";
 import { docsHtml } from "./core/docs";
 import { apiKeyAuth } from "./middleware/authMiddleware";
 
@@ -42,6 +44,8 @@ app.route("/api/mail/send-license-expiry-reminder", sendLicenseExpiryReminderRou
 app.route("/api/mail/send-storage-quota-alert", sendStorageQuotaAlertRouter);
 app.route("/api/mail/send-invoice", sendInvoiceRouter);
 app.route("/api/mail/send-alert", sendAlertRouter);
+app.route("/api/mail/send-resource-booking-notice", sendResourceBookingNoticeRouter);
+app.route("/api/mail/send-timetable-change-notice", sendTimetableChangeNoticeRouter);
 
 // ── Health check ──────────────────────────────────────────────────
 app.get("/api/mail/health", (c) =>
