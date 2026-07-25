@@ -52,7 +52,7 @@ internal fun applyEn3(s: Strings) {
         errorInvalidCredentials = "Incorrect email or password."
         errorUserNotFound = "No account exists with that information."
         errorInvalidOrExpiredCode = "The code is incorrect or has expired. Request a new one and try again."
-        errorInvalidTotpCode = "The code isn't correct — check that your device's clock is accurate."
+        errorInvalidTotpCode = "The code isn't correct. Check that your device's clock is accurate."
         errorSetupSessionExpired = "The session has expired. Start the process again."
         errorEmailAlreadyInUse = "That email is already in use."
         errorIndexAlreadyRegistered = "That index number is already registered."
@@ -69,7 +69,7 @@ internal fun applyEn3(s: Strings) {
         errorAttendanceDuplicate = "Attendance is already recorded for this session."
         errorNotEnrolled = "The student isn't enrolled in this subject."
         errorQrInvalid = "Invalid QR code."
-        errorQrExpired = "The QR code has expired — refresh it and try again."
+        errorQrExpired = "The QR code has expired. Refresh it and try again."
         errorServerGeneric = "Server error. Please try again."
         errorRequestFailedFormat = { code -> "Request failed ($code)." }
 
@@ -126,8 +126,8 @@ internal fun applyEn3(s: Strings) {
         registerEnterIndexError = "Enter your index number."
         registerChooseEnrollmentYearError = "Choose an enrollment year."
         registerEnterNameError = "Enter your first and last name."
-        registerEmailNotGeneratedStepError = "The email wasn't generated — check the info from the previous steps."
-        registerEmailNotGeneratedError = "The email wasn't generated — check your info."
+        registerEmailNotGeneratedStepError = "The email wasn't generated. Check the info from the previous steps."
+        registerEmailNotGeneratedError = "The email wasn't generated. Check your info."
         registerPasswordLengthErrorMessage = "The password must be at least 8 characters."
         registerPasswordMismatchError = "Passwords don't match."
 

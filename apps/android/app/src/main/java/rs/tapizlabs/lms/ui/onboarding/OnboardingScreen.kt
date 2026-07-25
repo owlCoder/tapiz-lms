@@ -74,7 +74,7 @@ private fun pagesFor(language: AppLanguage) = if (language == AppLanguage.EN) li
     OnboardingPage(
         icon = Icons.Outlined.QrCodeScanner,
         title = "Welcome to Tapiz LMS",
-        description = "QR attendance, materials, grades and quizzes — all in one place, for students and assistants.",
+        description = "QR attendance, materials, grades and quizzes, all in one place, for students and assistants.",
     ),
     OnboardingPage(
         icon = Icons.AutoMirrored.Outlined.TrendingUp,
@@ -84,13 +84,13 @@ private fun pagesFor(language: AppLanguage) = if (language == AppLanguage.EN) li
     OnboardingPage(
         icon = Icons.Outlined.Security,
         title = "Secure and personal",
-        description = "Secure sign-in with two-factor protection, theme and language of your choice — you're ready to start.",
+        description = "Secure sign-in with two-factor protection, theme and language of your choice, you're ready to start.",
     ),
 ) else listOf(
     OnboardingPage(
         icon = Icons.Outlined.QrCodeScanner,
         title = "Dobrodošao u Tapiz LMS",
-        description = "Evidencija prisustva preko QR koda, materijali, ocene i kvizovi — sve na jednom mestu, za studente i asistente.",
+        description = "Evidencija prisustva preko QR koda, materijali, ocene i kvizovi, sve na jednom mestu, za studente i asistente.",
     ),
     OnboardingPage(
         icon = Icons.AutoMirrored.Outlined.TrendingUp,
@@ -100,7 +100,7 @@ private fun pagesFor(language: AppLanguage) = if (language == AppLanguage.EN) li
     OnboardingPage(
         icon = Icons.Outlined.Security,
         title = "Bezbedno i personalizovano",
-        description = "Bezbedna prijava sa dvofaktorskom zaštitom, tema i jezik po tvom izboru — spreman si da počneš.",
+        description = "Bezbedna prijava sa dvofaktorskom zaštitom, tema i jezik po tvom izboru, spreman si da počneš.",
     ),
 )
 

@@ -52,7 +52,7 @@ internal fun applySr3(s: Strings) {
         errorInvalidCredentials = "Pogrešan email ili lozinka."
         errorUserNotFound = "Nalog sa tim podacima ne postoji."
         errorInvalidOrExpiredCode = "Kod je netačan ili je istekao. Zatraži novi i pokušaj ponovo."
-        errorInvalidTotpCode = "Kod nije ispravan — proveri da li je vreme na uređaju tačno."
+        errorInvalidTotpCode = "Kod nije ispravan. Proveri da li je vreme na uređaju tačno."
         errorSetupSessionExpired = "Sesija je istekla. Pokreni postupak ponovo."
         errorEmailAlreadyInUse = "Taj email je već u upotrebi."
         errorIndexAlreadyRegistered = "Taj broj indeksa je već registrovan."
@@ -69,7 +69,7 @@ internal fun applySr3(s: Strings) {
         errorAttendanceDuplicate = "Prisustvo je već evidentirano za ovaj termin."
         errorNotEnrolled = "Student nije upisan na ovaj predmet."
         errorQrInvalid = "QR kod nije važeći."
-        errorQrExpired = "QR kod je istekao — osveži ga i pokušaj ponovo."
+        errorQrExpired = "QR kod je istekao. Osveži ga i pokušaj ponovo."
         errorServerGeneric = "Greška na serveru. Pokušaj ponovo."
         errorRequestFailedFormat = { code -> "Zahtev nije uspeo ($code)." }
 
@@ -126,8 +126,8 @@ internal fun applySr3(s: Strings) {
         registerEnterIndexError = "Unesi broj indeksa."
         registerChooseEnrollmentYearError = "Izaberi godinu upisa."
         registerEnterNameError = "Unesi ime i prezime."
-        registerEmailNotGeneratedStepError = "Email nije generisan — proveri podatke iz prethodnih koraka."
-        registerEmailNotGeneratedError = "Email nije generisan — proveri podatke."
+        registerEmailNotGeneratedStepError = "Email nije generisan. Proveri podatke iz prethodnih koraka."
+        registerEmailNotGeneratedError = "Email nije generisan. Proveri podatke."
         registerPasswordLengthErrorMessage = "Lozinka mora imati najmanje 8 karaktera."
         registerPasswordMismatchError = "Lozinke se ne poklapaju."
 

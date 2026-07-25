@@ -29,7 +29,7 @@ internal fun applySr2(s: Strings) {
         attendanceSectionBySubject = "Pregled po predmetu"
         attendanceNoData = "Nema podataka o prisustvu."
         attendanceRiskCountFormat = { n -> if (n == 1) "1 predmet u riziku" else "$n predmeta u riziku" }
-        attendanceRiskWarningBody = "Prisustvo je ispod 50% — pazi na naredne termine."
+        attendanceRiskWarningBody = "Prisustvo je ispod 50%. Pazi na naredne termine."
         attendanceRiskChipLabel = "rizik"
         attendanceScanStepOpen = "Otvori skener"
         attendanceScanStepAim = "Uperi na kod"
@@ -38,11 +38,11 @@ internal fun applySr2(s: Strings) {
         attendanceCheckInSubtitle = "Skeniraj kod koji asistent prikaže na času\ni tvoje prisustvo se beleži istog trenutka."
         attendanceOpenScannerAction = "Otvori skener"
         attendanceTipShortLivedTitle = "Kod važi kratko"
-        attendanceTipShortLivedBody = "Svaki QR ističe za nekoliko sekundi i osvežava se — skeniraj dok je na ekranu."
+        attendanceTipShortLivedBody = "Svaki QR ističe za nekoliko sekundi i osvežava se. Skeniraj dok je na ekranu."
         attendanceTipOneCheckInTitle = "Jedan check-in po terminu"
         attendanceTipOneCheckInBody = "Dovoljno je da skeniraš jednom, ponovni pokušaji za isti čas se ignorišu."
         attendanceTipLowLightTitle = "Loše svetlo?"
-        attendanceTipLowLightBody = "Primakni telefon i drži ga mirno — skener uhvati kod čim je u fokusu."
+        attendanceTipLowLightBody = "Primakni telefon i drži ga mirno. Skener uhvati kod čim je u fokusu."
         attendancePresentCountFormat = { n -> "Prisutan $n" }
         attendanceMissedCountFormat = { n -> "izostao $n" }
         scanCameraPermissionNeededTitle = "Potrebna je dozvola za kameru"
@@ -62,7 +62,7 @@ internal fun applySr2(s: Strings) {
         assistantScanStudentsAction = "Skeniraj"
         assistantScanStudentsTitle = "Skeniraj studente"
         assistantScanScannedCountFormat = { n -> "Evidentirano: $n" }
-        assistantScanEmptyHint = "Uperi kameru na \"Moj QR\" kod studenta — prisustvo se beleži odmah."
+        assistantScanEmptyHint = "Uperi kameru na \"Moj QR\" kod studenta. Prisustvo se beleži odmah."
         attendancePartiallyUnavailableError = "Neki podaci o prisustvu trenutno nisu dostupni."
         materialsPartiallyUnavailableError = "Neki materijali trenutno nisu dostupni."
         scoresEmptyTitle = "Još nema bodova"
@@ -81,7 +81,7 @@ internal fun applySr2(s: Strings) {
         calendarSessionsThisMonthFormat = { n -> "$n termina ovog meseca" }
         calendarNoSessionsThisMonth = "Nema termina ovog meseca"
         calendarTodayAction = "Danas"
-        calendarDayDetailTitleFormat = { date -> "Termini — $date" }
+        calendarDayDetailTitleFormat = { date -> "Termini: $date" }
         calendarSessionNumberFormat = { n -> "Termin #$n" }
         searchPlaceholder = "Pretraži predmete i materijale"
         searchPromptEmpty = "Upiši naziv predmeta ili materijala."
@@ -124,7 +124,7 @@ internal fun applySr2(s: Strings) {
         assistantLiveSessionsEmptySubtitle = "Kreiraj QR da pokreneš sesiju."
         assistantSessionNumberFormat = { n -> "Sesija $n" }
         assistantLiveSessionsCountFormat = { n -> if (n == 1) "1 aktivna sesija" else "$n aktivne sesije" }
-        assistantLiveSessionsHint = "QR je trenutno aktivan — otvori prisustvo."
+        assistantLiveSessionsHint = "QR je trenutno aktivan. Otvori prisustvo."
         assistantStartSessionTitle = "Pokreni sesiju"
         assistantStartSessionSubtitle = "Generiši QR kod koji studenti skeniraju za prisustvo."
         assistantStatsLockedTitle = "Statistika prisustva"
@@ -157,7 +157,7 @@ internal fun applySr2(s: Strings) {
         assistantCloseSessionConfirmMessage = "QR kod više neće važiti i studenti ga neće moći skenirati za evidentiranje prisustva."
         assistantDefaultSessionTitle = "Sesija"
         assistantQrCodeDefaultTitle = "QR kod"
-        assistantQrExpiredHint = "QR je istekao — rotiraj za novi"
+        assistantQrExpiredHint = "QR je istekao, rotiraj za novi"
         assistantQrExpiresInFormat = { time -> "Ističe za $time" }
         assistantQrContentDescription = "QR kod za prisustvo"
         assistantGenerateQrDescription = "Generiši QR"
@@ -184,7 +184,7 @@ internal fun applySr2(s: Strings) {
         assistantRemoveAttendanceMessageFormat = { name -> "Evidentirano prisustvo za $name biće uklonjeno iz ove sesije." }
         assistantRemoveAction = "Ukloni"
         assistantNoActiveSubjectsTitle = "Nema aktivnih predmeta"
-        assistantNoActiveSubjectsSubtitle = "Prisustvo se vodi po predmetu — dodaj ili aktiviraj predmet."
+        assistantNoActiveSubjectsSubtitle = "Prisustvo se vodi po predmetu. Dodaj ili aktiviraj predmet."
         assistantNoResultsSubjectFormat = { query -> "Nijedan predmet ne odgovara pretrazi „$query“." }
         assistantAnalyticsSubtitle = "Analitika prisustva"
         assistantNoDataTitle = "Nema podataka"

@@ -29,7 +29,7 @@ internal fun applyEn2(s: Strings) {
         attendanceSectionBySubject = "Overview by subject"
         attendanceNoData = "No attendance data."
         attendanceRiskCountFormat = { n -> if (n == 1) "1 subject at risk" else "$n subjects at risk" }
-        attendanceRiskWarningBody = "Attendance is below 50% — watch upcoming sessions."
+        attendanceRiskWarningBody = "Attendance is below 50%. Watch upcoming sessions."
         attendanceRiskChipLabel = "at risk"
         attendanceScanStepOpen = "Open scanner"
         attendanceScanStepAim = "Aim at code"
@@ -38,11 +38,11 @@ internal fun applyEn2(s: Strings) {
         attendanceCheckInSubtitle = "Scan the code the assistant shows in class\nand your attendance is recorded instantly."
         attendanceOpenScannerAction = "Open scanner"
         attendanceTipShortLivedTitle = "The code expires quickly"
-        attendanceTipShortLivedBody = "Each QR expires in a few seconds and refreshes — scan while it's on screen."
+        attendanceTipShortLivedBody = "Each QR expires in a few seconds and refreshes. Scan while it's on screen."
         attendanceTipOneCheckInTitle = "One check-in per session"
-        attendanceTipOneCheckInBody = "Scanning once is enough — repeated attempts for the same session are ignored."
+        attendanceTipOneCheckInBody = "Scanning once is enough. Repeated attempts for the same session are ignored."
         attendanceTipLowLightTitle = "Poor lighting?"
-        attendanceTipLowLightBody = "Bring the phone closer and hold it steady — the scanner picks up the code as soon as it's in focus."
+        attendanceTipLowLightBody = "Bring the phone closer and hold it steady. The scanner picks up the code as soon as it's in focus."
         attendancePresentCountFormat = { n -> "Present $n" }
         attendanceMissedCountFormat = { n -> "absent $n" }
         scanCameraPermissionNeededTitle = "Camera permission needed"
@@ -62,7 +62,7 @@ internal fun applyEn2(s: Strings) {
         assistantScanStudentsAction = "Scan"
         assistantScanStudentsTitle = "Scan students"
         assistantScanScannedCountFormat = { n -> "Recorded: $n" }
-        assistantScanEmptyHint = "Point the camera at a student's \"My QR\" code — attendance is recorded instantly."
+        assistantScanEmptyHint = "Point the camera at a student's \"My QR\" code. Attendance is recorded instantly."
         attendancePartiallyUnavailableError = "Some attendance data is currently unavailable."
         materialsPartiallyUnavailableError = "Some materials are currently unavailable."
         scoresEmptyTitle = "No scores yet"
@@ -81,7 +81,7 @@ internal fun applyEn2(s: Strings) {
         calendarSessionsThisMonthFormat = { n -> "$n sessions this month" }
         calendarNoSessionsThisMonth = "No sessions this month"
         calendarTodayAction = "Today"
-        calendarDayDetailTitleFormat = { date -> "Sessions — $date" }
+        calendarDayDetailTitleFormat = { date -> "Sessions: $date" }
         calendarSessionNumberFormat = { n -> "Session #$n" }
         searchPlaceholder = "Search subjects and materials"
         searchPromptEmpty = "Type a subject or material name."
@@ -124,7 +124,7 @@ internal fun applyEn2(s: Strings) {
         assistantLiveSessionsEmptySubtitle = "Create a QR to start a session."
         assistantSessionNumberFormat = { n -> "Session $n" }
         assistantLiveSessionsCountFormat = { n -> if (n == 1) "1 active session" else "$n active sessions" }
-        assistantLiveSessionsHint = "A QR is currently active — open attendance."
+        assistantLiveSessionsHint = "A QR is currently active. Open attendance."
         assistantStartSessionTitle = "Start a session"
         assistantStartSessionSubtitle = "Generate a QR code for students to scan for attendance."
         assistantStatsLockedTitle = "Attendance statistics"
@@ -157,7 +157,7 @@ internal fun applyEn2(s: Strings) {
         assistantCloseSessionConfirmMessage = "The QR code will no longer be valid and students won't be able to scan it to record attendance."
         assistantDefaultSessionTitle = "Session"
         assistantQrCodeDefaultTitle = "QR code"
-        assistantQrExpiredHint = "QR has expired — rotate for a new one"
+        assistantQrExpiredHint = "QR has expired, rotate for a new one"
         assistantQrExpiresInFormat = { time -> "Expires in $time" }
         assistantQrContentDescription = "QR code for attendance"
         assistantGenerateQrDescription = "Generate QR"
@@ -184,7 +184,7 @@ internal fun applyEn2(s: Strings) {
         assistantRemoveAttendanceMessageFormat = { name -> "The recorded attendance for $name will be removed from this session." }
         assistantRemoveAction = "Remove"
         assistantNoActiveSubjectsTitle = "No active subjects"
-        assistantNoActiveSubjectsSubtitle = "Attendance is tracked per subject — add or activate a subject."
+        assistantNoActiveSubjectsSubtitle = "Attendance is tracked per subject, add or activate a subject."
         assistantNoResultsSubjectFormat = { query -> "No subject matches “$query”." }
         assistantAnalyticsSubtitle = "Attendance analytics"
         assistantNoDataTitle = "No data"
