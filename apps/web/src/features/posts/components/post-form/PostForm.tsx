@@ -7,6 +7,7 @@ import { PostFormFields } from "./PostFormFields";
 import { PostFormPollSection } from "./PostFormPollSection";
 import { PostPublishToggle } from "./PostPublishToggle";
 import { PostSchedulePanel } from "./PostSchedulePanel";
+import { PostTemplateSection } from "./PostTemplateSection";
 import type { PostFormProps } from "./types";
 import { usePostFormManager } from "./usePostFormManager";
 import { useTranslation } from "react-i18next";
@@ -59,6 +60,22 @@ export function PostForm({
       }
     >
       <div className="flex flex-col gap-4">
+        {/* Create mode only: a template seeds a new post, and applying one over an existing
+            post would silently overwrite content the assistant already published. */}
+        {!manager.isEdit && (
+          <div className="border-b border-border pb-4">
+            <PostTemplateSection
+              title={manager.title}
+              content={manager.content}
+              onApply={(template) => {
+                if (template.title) manager.setTitle(template.title);
+                manager.setContent(template.content);
+                manager.setError(null);
+              }}
+            />
+          </div>
+        )}
+
         <PostFormFields
           title={manager.title}
           content={manager.content}

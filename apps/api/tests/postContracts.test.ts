@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import jwt from "jsonwebtoken";
 import { Hono } from "hono";
 import type { IPostService } from "../src/Domain/services/post/IPostService";
+import type { IPostTemplateService } from "../src/Domain/services/post/IPostTemplateService";
 import type { IPlanDefinitionService } from "../src/Domain/services/plan/IPlanDefinitionService";
 
 process.env.JWT_SECRET = "test-secret";
@@ -21,7 +22,11 @@ function fakePlanDefinitionService(features: string[]): IPlanDefinitionService {
   };
 }
 
-async function buildApp(postService: Partial<IPostService>, planFeatures: string[] = ["posts"]) {
+async function buildApp(
+  postService: Partial<IPostService>,
+  planFeatures: string[] = ["posts"],
+  postTemplateService: Partial<IPostTemplateService> = {},
+) {
   const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
   const { createPostRouter } = await import("../src/Presentation/routes/post/postRoutes");
   const app = new Hono();
@@ -30,7 +35,10 @@ async function buildApp(postService: Partial<IPostService>, planFeatures: string
     c.set("planDefinitionService", fakePlanDefinitionService(planFeatures));
     await next();
   });
-  app.route("/posts", createPostRouter(postService as IPostService));
+  app.route("/posts", createPostRouter(
+    postService as IPostService,
+    postTemplateService as IPostTemplateService,
+  ));
   return app;
 }
 
@@ -61,6 +69,7 @@ const samplePostSummary = {
   lockAfter: null,
   notifyOnPublish: false,
   publishToAllGroups: false,
+  pinnedAt: null,
   poll: null,
   createdAt: "2026-01-01T00:00:00.000Z",
   updatedAt: "2026-01-01T00:00:00.000Z",
@@ -81,6 +90,7 @@ const samplePostDetail = {
   lockAfter: null,
   notifyOnPublish: false,
   publishToAllGroups: false,
+  pinnedAt: null,
   poll: null,
   createdAt: "2026-01-01T00:00:00.000Z",
   updatedAt: "2026-01-01T00:00:00.000Z",
@@ -98,6 +108,7 @@ const samplePostModel = {
   lockAfter: null,
   notifyOnPublish: false,
   publishToAllGroups: false,
+  pinnedAt: null,
   poll: null,
   createdAt: "2026-01-01T00:00:00.000Z",
   updatedAt: "2026-01-01T00:00:00.000Z",
@@ -306,6 +317,53 @@ test("postUpdate: a not-found service error surfaces as 404", async () => {
   assert.equal(res.status, 404);
 });
 
+test("postUpdate: `pinned` reaches the service (not dropped by the update whitelist)", async () => {
+  // PostBaseService.update rebuilds an explicit whitelist patch rather than spreading the dto,
+  // so a new field silently vanishes unless it is added there too.
+  let receivedPinned: boolean | undefined;
+  const app = await buildApp({
+    update: async (_assistantId, _id, dto) => {
+      receivedPinned = dto.pinned;
+      return { ok: true, value: { ...samplePostModel, pinnedAt: "2026-01-02T00:00:00.000Z" } };
+    },
+  });
+
+  const res = await app.request("/posts/10", {
+    method: "PATCH",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ pinned: true }),
+  });
+
+  assert.equal(res.status, 200);
+  assert.equal(receivedPinned, true);
+  const body = (await res.json()) as { pinnedAt: string | null };
+  assert.equal(body.pinnedAt, "2026-01-02T00:00:00.000Z");
+});
+
+test("postUpdate: `pinned: false` is forwarded as an unpin, not treated as absent", async () => {
+  // `false` is falsy, so an `if (dto.pinned)` guard anywhere in the chain would turn "unpin"
+  // into a silent no-op.
+  let receivedPinned: boolean | undefined;
+  let called = false;
+  const app = await buildApp({
+    update: async (_assistantId, _id, dto) => {
+      called = true;
+      receivedPinned = dto.pinned;
+      return { ok: true, value: samplePostModel };
+    },
+  });
+
+  const res = await app.request("/posts/10", {
+    method: "PATCH",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ pinned: false }),
+  });
+
+  assert.equal(res.status, 200);
+  assert.equal(called, true);
+  assert.equal(receivedPinned, false);
+});
+
 test("postUpdate: an empty body is rejected with 400", async () => {
   const app = await buildApp({
     update: async () => ({ ok: true, value: samplePostModel }),
@@ -475,6 +533,138 @@ test("postDeleteAttachment: without a bearer token is rejected with 401", async 
   });
 
   const res = await app.request("/posts/10/attachments/1", { method: "DELETE" });
+
+  assert.equal(res.status, 401);
+});
+
+// ── postTemplate* (#82) ──────────────────────────────────────────────────────
+
+const sampleTemplate = {
+  id: 3,
+  assistant_id: 7,
+  name: "Weekly lab reminder",
+  title: "Lab this week",
+  content: "{\"type\":\"doc\"}",
+  createdAt: "2026-01-01T00:00:00.000Z",
+  updatedAt: "2026-01-01T00:00:00.000Z",
+};
+
+test("postTemplateList: an assistant gets a schema-valid list as 200", async () => {
+  const app = await buildApp({}, ["posts"], {
+    list: async () => ({ ok: true, value: [sampleTemplate] }),
+  });
+
+  const res = await app.request("/posts/templates", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as Array<{ id: number; name: string }>;
+  assert.equal(body[0]?.name, "Weekly lab reminder");
+});
+
+test("postTemplateList: `/posts/templates` is not shadowed by `GET /posts/:id`", async () => {
+  // mountContractRouter registers in manifest order, so the literal /templates route must be
+  // declared before the /:id param route. If that order regresses, this request reaches
+  // postGetById with id="templates" and fails param coercion (400) instead of listing.
+  let getByIdCalled = false;
+  const app = await buildApp(
+    { getById: async () => { getByIdCalled = true; return { ok: true, value: samplePostDetail }; } },
+    ["posts"],
+    { list: async () => ({ ok: true, value: [] }) },
+  );
+
+  const res = await app.request("/posts/templates", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  assert.equal(getByIdCalled, false);
+  assert.deepEqual(await res.json(), []);
+});
+
+test("postTemplateCreate: a schema-valid body is created as 201", async () => {
+  const app = await buildApp({}, ["posts"], {
+    create: async () => ({ ok: true, value: sampleTemplate }),
+  });
+
+  const res = await app.request("/posts/templates", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ name: "Weekly lab reminder", content: "{\"type\":\"doc\"}" }),
+  });
+
+  assert.equal(res.status, 201);
+});
+
+test("postTemplateCreate: a body without content is rejected with 400", async () => {
+  const app = await buildApp({}, ["posts"], {
+    create: async () => ({ ok: true, value: sampleTemplate }),
+  });
+
+  const res = await app.request("/posts/templates", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ name: "No body" }),
+  });
+
+  assert.equal(res.status, 400);
+});
+
+test("postTemplateCreate: a student is rejected with 403", async () => {
+  const app = await buildApp({}, ["posts"], {
+    create: async () => ({ ok: true, value: sampleTemplate }),
+  });
+
+  const res = await app.request("/posts/templates", {
+    method: "POST",
+    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ name: "Nope", content: "{}" }),
+  });
+
+  assert.equal(res.status, 403);
+});
+
+test("postTemplateUpdate: another assistant's template surfaces as 404, not 403", async () => {
+  // Ownership is the assistant_id predicate on the UPDATE, so a foreign template is
+  // indistinguishable from a missing one — and must stay that way in the response.
+  const { ErrCode } = await import("../src/shared/result");
+  const { MessageCode } = await import("../src/shared/errorCode");
+  const app = await buildApp({}, ["posts"], {
+    update: async () => ErrCode(MessageCode.POST_TEMPLATE_NOT_FOUND),
+  });
+
+  const res = await app.request("/posts/templates/999", {
+    method: "PATCH",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ name: "Renamed" }),
+  });
+
+  assert.equal(res.status, 404);
+  const body = (await res.json()) as { code?: string };
+  assert.equal(body.code, "POST_TEMPLATE_NOT_FOUND");
+});
+
+test("postTemplateDelete: a successful delete returns { ok: true }", async () => {
+  const app = await buildApp({}, ["posts"], {
+    delete: async () => ({ ok: true, value: undefined }),
+  });
+
+  const res = await app.request("/posts/templates/3", {
+    method: "DELETE",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { ok: true });
+});
+
+test("postTemplateDelete: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({}, ["posts"], {
+    delete: async () => ({ ok: true, value: undefined }),
+  });
+
+  const res = await app.request("/posts/templates/3", { method: "DELETE" });
 
   assert.equal(res.status, 401);
 });

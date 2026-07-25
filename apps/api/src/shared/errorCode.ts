@@ -72,6 +72,7 @@ export const MessageCode = {
   ACTIVITY_NOT_FOUND_OR_FORBIDDEN: "ACTIVITY_NOT_FOUND_OR_FORBIDDEN",
   POST_NOT_FOUND: "POST_NOT_FOUND",
   POST_NOT_FOUND_OR_FORBIDDEN: "POST_NOT_FOUND_OR_FORBIDDEN",
+  POST_TEMPLATE_NOT_FOUND: "POST_TEMPLATE_NOT_FOUND",
   POLL_NOT_FOUND: "POLL_NOT_FOUND",
   POLL_CLOSED: "POLL_CLOSED",
   POLL_OPTION_INVALID: "POLL_OPTION_INVALID",
@@ -380,6 +381,9 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   ACTIVITY_NOT_FOUND_OR_FORBIDDEN: 403,
   POST_NOT_FOUND: 404,
   POST_NOT_FOUND_OR_FORBIDDEN: 403,
+  // 404 rather than 403: templates are per-assistant, so "not yours" and "does not exist" are
+  // indistinguishable to the caller and must stay indistinguishable in the response.
+  POST_TEMPLATE_NOT_FOUND: 404,
   POLL_NOT_FOUND: 404,
   POLL_CLOSED: 400,
   POLL_OPTION_INVALID: 400,
@@ -659,6 +663,7 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   ACTIVITY_NOT_FOUND_OR_FORBIDDEN: "Activity not found or no permission",
   POST_NOT_FOUND: "Post not found",
   POST_NOT_FOUND_OR_FORBIDDEN: "Post not found or no permission",
+  POST_TEMPLATE_NOT_FOUND: "Template not found",
   POLL_NOT_FOUND: "This post has no poll",
   POLL_CLOSED: "Voting on this poll is closed",
   POLL_OPTION_INVALID: "Invalid poll option",

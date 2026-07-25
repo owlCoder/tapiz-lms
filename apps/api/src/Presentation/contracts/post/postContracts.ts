@@ -3,12 +3,15 @@ import { errorEnvelopeSchema } from "../envelopes";
 import {
   attachmentIdParamSchema,
   createPostBodySchema,
+  createPostTemplateBodySchema,
   postAttachmentParamsSchema,
   postIdParamSchema,
   postListQuerySchema,
+  postTemplateIdParamSchema,
   schedulePostBodySchema,
   subjectIdParamSchema,
   updatePostBodySchema,
+  updatePostTemplateBodySchema,
   votePollBodySchema,
 } from "../../schemas/postSchemas";
 import {
@@ -19,6 +22,9 @@ import {
   postDetailSchema,
   postModelSchema,
   postPageSchema,
+  postTemplateDeleteResultSchema,
+  postTemplateListSchema,
+  postTemplateSchema,
   pollVoteResultSchema,
 } from "./postResponses";
 
@@ -219,11 +225,94 @@ export const postDeleteAttachmentContract = defineContract({
   },
 });
 
+// ── Post templates (#82) ─────────────────────────────────────────────────────
+// Reusable per-assistant post skeletons. Not to be confused with `drafts`, which autosaves one
+// in-progress edit of a specific post.
+
+export const postTemplateListContract = defineContract({
+  operationId: "postTemplateList",
+  tags: ["posts"],
+  method: "get",
+  path: "/templates",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: postTemplateListSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const postTemplateCreateContract = defineContract({
+  operationId: "postTemplateCreate",
+  tags: ["posts"],
+  method: "post",
+  path: "/templates",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: createPostTemplateBodySchema, contentType: "application/json" },
+  responses: {
+    201: { json: postTemplateSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const postTemplateUpdateContract = defineContract({
+  operationId: "postTemplateUpdate",
+  tags: ["posts"],
+  method: "patch",
+  path: "/templates/:templateId",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: updatePostTemplateBodySchema, contentType: "application/json", params: postTemplateIdParamSchema },
+  responses: {
+    200: { json: postTemplateSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const postTemplateDeleteContract = defineContract({
+  operationId: "postTemplateDelete",
+  tags: ["posts"],
+  method: "delete",
+  path: "/templates/:templateId",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: postTemplateIdParamSchema },
+  responses: {
+    200: { json: postTemplateDeleteResultSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const postContractManifest = defineContractRouter({
   prefix: "/posts",
   routes: [
     postListBySubjectContract,
     postAttachmentDownloadContract,
+    // Template routes must precede `postGetByIdContract` (`GET /:id`) and the other `/:id` routes:
+    // mountContractRouter registers in manifest order, so a later literal `/templates` would be
+    // shadowed by the earlier param route and parse as id="templates".
+    postTemplateListContract,
+    postTemplateCreateContract,
+    postTemplateUpdateContract,
+    postTemplateDeleteContract,
     postGetByIdContract,
     postCreateContract,
     postUpdateContract,

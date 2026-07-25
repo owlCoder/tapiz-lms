@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import type { IPostService } from "../../../Domain/services/post/IPostService";
+import type { IPostTemplateService } from "../../../Domain/services/post/IPostTemplateService";
 import { sendError } from "../../middleware/errorHandler";
 import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
@@ -15,6 +16,10 @@ import {
   postGetByIdContract,
   postListBySubjectContract,
   postScheduleContract,
+  postTemplateCreateContract,
+  postTemplateDeleteContract,
+  postTemplateListContract,
+  postTemplateUpdateContract,
   postUpdateContract,
   postUploadAttachmentContract,
   postVotePollContract,
@@ -25,7 +30,7 @@ function isStudentVisibleContent(isPublished: boolean, publishAt: Date | null, e
   return isPublished && (!publishAt || publishAt <= now) && (!expiresAt || expiresAt > now);
 }
 
-export function createPostRouter(postService: IPostService): Hono {
+export function createPostRouter(postService: IPostService, postTemplateService: IPostTemplateService): Hono {
   const r = new Hono();
 
   mountContractRouter(r, postContractManifest, {
@@ -42,6 +47,30 @@ export function createPostRouter(postService: IPostService): Hono {
       const result = await postService.getAttachmentDownloadUrl(params.attachmentId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, postAttachmentDownloadContract, 200, { url: result.value });
+    },
+
+    postTemplateList: async (c) => {
+      const result = await postTemplateService.list(c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, postTemplateListContract, 200, result.value);
+    },
+
+    postTemplateCreate: async (c, { body }) => {
+      const result = await postTemplateService.create(c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, postTemplateCreateContract, 201, result.value);
+    },
+
+    postTemplateUpdate: async (c, { body, params }) => {
+      const result = await postTemplateService.update(params.templateId, c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, postTemplateUpdateContract, 200, result.value);
+    },
+
+    postTemplateDelete: async (c, { params }) => {
+      const result = await postTemplateService.delete(params.templateId, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, postTemplateDeleteContract, 200, { ok: true });
     },
 
     postGetById: async (c, { params }) => {

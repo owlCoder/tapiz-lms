@@ -45,6 +45,7 @@ import { EnrollmentQueryRepository } from "../repositories/subject/EnrollmentQue
 import { SubjectBaseRepository } from "../repositories/subject/SubjectBaseRepository";
 import { SubjectEnrollmentRepository } from "../repositories/subject/SubjectEnrollmentRepository";
 import { PostRepository } from "../repositories/post/PostRepository";
+import { PostTemplateRepository } from "../repositories/post/PostTemplateRepository";
 import { PostAttachmentRepository } from "../repositories/post/PostAttachmentRepository";
 import { MaterialRepository } from "../repositories/material/MaterialRepository";
 import { MaterialAttachmentRepository } from "../repositories/material/MaterialAttachmentRepository";
@@ -106,6 +107,7 @@ export interface AppRepositories extends PlanningRepositories, InfraRepositories
   subjectBaseRepo:        SubjectBaseRepository;
   subjectEnrollmentRepo:  SubjectEnrollmentRepository;
   postRepo:               PostRepository;
+  postTemplateRepo:       PostTemplateRepository;
   postAttachmentRepo:     PostAttachmentRepository;
   materialRepo:                MaterialRepository;
   materialAttachmentRepo:      MaterialAttachmentRepository;

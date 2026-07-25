@@ -341,6 +341,25 @@
       "codeBlock": "Code block",
       "undo": "Undo (Ctrl+Z)",
       "redo": "Redo (Ctrl+Y)"
+    },
+    "pin": "Pin to top",
+    "unpin": "Remove from top",
+    "pinned": "Pinned",
+    "templates": {
+      "heading": "Templates",
+      "empty": "No templates yet. Save this post as one to reuse it later.",
+      "pickLabel": "Choose a template",
+      "pickPlaceholder": "Choose a template...",
+      "applyBtn": "Use",
+      "deleteBtn": "Delete",
+      "saveCurrentBtn": "Save as template",
+      "confirmSaveBtn": "Save",
+      "namePlaceholder": "Template name",
+      "needContentHint": "Write the post first, then save it as a template.",
+      "saveError": "Could not save the template. Try again.",
+      "deleteError": "Could not delete the template. Try again.",
+      "deleteConfirmTitle": "Delete template?",
+      "deleteConfirmDescription": "\"{{name}}\" will be removed. Posts already created from it stay unchanged."
     }
   },
   "selfEnrollment": {

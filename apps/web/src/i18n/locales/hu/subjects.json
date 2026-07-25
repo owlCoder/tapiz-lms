@@ -341,7 +341,26 @@
       "undo": "Visszavonás (Ctrl+Z)",
       "redo": "Újra (Ctrl+Y)"
     },
-    "count_few": "{{count}} bejegyzés"
+    "count_few": "{{count}} bejegyzés",
+    "pin": "Rögzítés felülre",
+    "unpin": "Rögzítés feloldása",
+    "pinned": "Rögzítve",
+    "templates": {
+      "heading": "Sablonok",
+      "empty": "Még nincs sablon. Mentse el ezt a bejegyzést sablonként a későbbi újrafelhasználáshoz.",
+      "pickLabel": "Válasszon sablont",
+      "pickPlaceholder": "Válasszon sablont...",
+      "applyBtn": "Alkalmaz",
+      "deleteBtn": "Törlés",
+      "saveCurrentBtn": "Mentés sablonként",
+      "confirmSaveBtn": "Mentés",
+      "namePlaceholder": "Sablon neve",
+      "needContentHint": "Először írja meg a bejegyzést, majd mentse sablonként.",
+      "saveError": "A sablon mentése nem sikerült. Próbálja újra.",
+      "deleteError": "A sablon törlése nem sikerült. Próbálja újra.",
+      "deleteConfirmTitle": "Törli a sablont?",
+      "deleteConfirmDescription": "A(z) \"{{name}}\" törlődik. A belőle már létrehozott bejegyzések változatlanok maradnak."
+    }
   },
   "list": {
     "emptyActive": "Nincs aktív tantárgya.",

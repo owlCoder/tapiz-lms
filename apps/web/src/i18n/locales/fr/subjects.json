@@ -341,7 +341,26 @@
       "undo": "Annuler (Ctrl+Z)",
       "redo": "Rétablir (Ctrl+Y)"
     },
-    "count_few": "{{count}} annonces"
+    "count_few": "{{count}} annonces",
+    "pin": "Épingler en haut",
+    "unpin": "Retirer du haut",
+    "pinned": "Épinglé",
+    "templates": {
+      "heading": "Modèles",
+      "empty": "Aucun modèle pour l'instant. Enregistrez ce message comme modèle pour le réutiliser.",
+      "pickLabel": "Choisir un modèle",
+      "pickPlaceholder": "Choisir un modèle...",
+      "applyBtn": "Utiliser",
+      "deleteBtn": "Supprimer",
+      "saveCurrentBtn": "Enregistrer comme modèle",
+      "confirmSaveBtn": "Enregistrer",
+      "namePlaceholder": "Nom du modèle",
+      "needContentHint": "Rédigez d'abord le message, puis enregistrez-le comme modèle.",
+      "saveError": "Impossible d'enregistrer le modèle. Réessayez.",
+      "deleteError": "Impossible de supprimer le modèle. Réessayez.",
+      "deleteConfirmTitle": "Supprimer le modèle ?",
+      "deleteConfirmDescription": "\"{{name}}\" sera supprimé. Les messages déjà créés à partir de ce modèle restent inchangés."
+    }
   },
   "selfEnrollment": {
     "title": "Inscription aux cours",

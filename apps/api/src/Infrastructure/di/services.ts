@@ -31,6 +31,7 @@ import type { IMaterialArchiveService }  from "../../Domain/services/material/IM
 import type { INewsService }             from "../../Domain/services/news/INewsService";
 import type { INotificationBaseService } from "../../Domain/services/notification/INotificationBaseService";
 import type { IPostService }             from "../../Domain/services/post/IPostService";
+import type { IPostTemplateService }     from "../../Domain/services/post/IPostTemplateService";
 import type { IReportBaseService }       from "../../Domain/services/report/IReportBaseService";
 import type { IScoreSheetService }       from "../../Domain/services/scoresheet/IScoreSheetService";
 import type { IBulkGradeImportService }  from "../../Domain/services/scoresheet/IBulkGradeImportService";
@@ -83,6 +84,7 @@ export interface AppServices extends PlanningServices, ApiKeyServices, InfraServ
   scoreSheetService:       IScoreSheetService;
   bulkGradeImportService:  IBulkGradeImportService;
   postService:             IPostService;
+  postTemplateService:     IPostTemplateService;
   materialService:         IMaterialService;
   materialArchiveService:  IMaterialArchiveService;
   materialPublicTokenService: IMaterialPublicTokenService;

@@ -142,7 +142,7 @@ export function buildContainer(db: Db): AppContainer {
     flashcard:       createFlashcardRouter(services.flashcardService),
     publicFlashcard: createPublicFlashcardRouter(services.flashcardService),
     notification:   createNotificationRouter(services.notificationService),
-    post:           createPostRouter(services.postService),
+    post:           createPostRouter(services.postService, services.postTemplateService),
     report:         createReportRouter(services.reportService),
     scoreSheet:     createScoreSheetRouter(services.scoreSheetService, services.bulkGradeImportService),
     session:        createSessionRouter(services.sessionService),

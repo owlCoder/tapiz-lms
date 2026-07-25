@@ -2,6 +2,7 @@ import { NotificationBaseService } from "../../../Application/services/notificat
 import { PostBaseService } from "../../../Application/services/post/PostBaseService";
 import { PostAttachmentService } from "../../../Application/services/post/PostAttachmentService";
 import { PostService } from "../../../Application/services/post/PostService";
+import { PostTemplateService } from "../../../Application/services/post/PostTemplateService";
 import { MaterialBaseService } from "../../../Application/services/material/MaterialBaseService";
 import { MaterialAttachmentService } from "../../../Application/services/material/MaterialAttachmentService";
 import { MaterialPublicTokenService } from "../../../Application/services/material/MaterialPublicTokenService";
@@ -29,6 +30,7 @@ export function buildContentServices(
   AppServices,
   | "notificationService"
   | "postService"
+  | "postTemplateService"
   | "materialService"
   | "materialArchiveService"
   | "materialPublicTokenService"
@@ -48,6 +50,7 @@ export function buildContentServices(
     notificationService,
     activityLogService,
   );
+  const postTemplateService = new PostTemplateService(r.postTemplateRepo);
   const materialService = new MaterialService(
     new MaterialBaseService(r.materialRepo, r.subjectAssistantRepo),
     new MaterialAttachmentService(r.materialRepo, r.materialAttachmentRepo, storageService, logger, scopeResolver),
@@ -80,6 +83,7 @@ export function buildContentServices(
   return {
     notificationService,
     postService,
+    postTemplateService,
     materialService,
     materialArchiveService,
     materialPublicTokenService,

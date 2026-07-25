@@ -1,6 +1,7 @@
 import type { Db } from "../../db/index";
 import { NotificationBaseRepository } from "../../repositories/notification/NotificationBaseRepository";
 import { PostRepository } from "../../repositories/post/PostRepository";
+import { PostTemplateRepository } from "../../repositories/post/PostTemplateRepository";
 import { PostAttachmentRepository } from "../../repositories/post/PostAttachmentRepository";
 import { MaterialRepository } from "../../repositories/material/MaterialRepository";
 import { MaterialAttachmentRepository } from "../../repositories/material/MaterialAttachmentRepository";
@@ -22,6 +23,7 @@ export function buildContentRepositories(
   AppRepositories,
   | "notificationRepo"
   | "postRepo"
+  | "postTemplateRepo"
   | "postAttachmentRepo"
   | "materialRepo"
   | "materialAttachmentRepo"
@@ -37,6 +39,7 @@ export function buildContentRepositories(
   return {
     notificationRepo: new NotificationBaseRepository(repoDb("NotificationBaseRepository")),
     postRepo: new PostRepository(repoDb("PostRepository")),
+    postTemplateRepo: new PostTemplateRepository(repoDb("PostTemplateRepository")),
     postAttachmentRepo: new PostAttachmentRepository(repoDb("PostAttachmentRepository")),
     materialRepo: new MaterialRepository(repoDb("MaterialRepository")),
     materialAttachmentRepo: new MaterialAttachmentRepository(repoDb("MaterialAttachmentRepository")),

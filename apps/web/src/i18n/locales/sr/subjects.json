@@ -342,6 +342,25 @@
       "codeBlock": "Blok koda",
       "undo": "Poništi (Ctrl+Z)",
       "redo": "Ponovi (Ctrl+Y)"
+    },
+    "pin": "Zakači na vrh",
+    "unpin": "Skini sa vrha",
+    "pinned": "Zakačeno",
+    "templates": {
+      "heading": "Šabloni",
+      "empty": "Još nema šablona. Sačuvajte ovu objavu kao šablon da je kasnije ponovo koristite.",
+      "pickLabel": "Izaberite šablon",
+      "pickPlaceholder": "Izaberite šablon...",
+      "applyBtn": "Primeni",
+      "deleteBtn": "Obriši",
+      "saveCurrentBtn": "Sačuvaj kao šablon",
+      "confirmSaveBtn": "Sačuvaj",
+      "namePlaceholder": "Naziv šablona",
+      "needContentHint": "Prvo napišite objavu, pa je sačuvajte kao šablon.",
+      "saveError": "Čuvanje šablona nije uspelo. Pokušajte ponovo.",
+      "deleteError": "Brisanje šablona nije uspelo. Pokušajte ponovo.",
+      "deleteConfirmTitle": "Obrisati šablon?",
+      "deleteConfirmDescription": "\"{{name}}\" će biti uklonjen. Objave koje ste već napravili od njega ostaju nepromenjene."
     }
   },
   "selfEnrollment": {

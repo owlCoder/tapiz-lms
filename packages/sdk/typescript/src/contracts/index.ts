@@ -31,6 +31,7 @@ export * from "./oauth/models/OAuthDto";
 export * from "./posts/models/PostAttachmentDto";
 export * from "./posts/models/PostDetailDto";
 export * from "./posts/models/PostSummaryDto";
+export * from "./posts/models/PostTemplateDto";
 export * from "./settings/models/settingsModels";
 export * from "./settings/schemas/settingsSchemas";
 export * from "./storage/models/storageModels";
