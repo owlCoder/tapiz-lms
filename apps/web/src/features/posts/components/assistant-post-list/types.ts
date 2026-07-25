@@ -15,4 +15,5 @@ export interface AssistantPostRowProps {
   onCancelEdit: () => void;
   onDelete: () => void;
   onTogglePublish: () => void;
+  onTogglePin: () => void;
 }

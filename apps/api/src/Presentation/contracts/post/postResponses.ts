@@ -41,6 +41,7 @@ export const postSummarySchema = z.object({
   lockAfter: z.string().nullable(),
   notifyOnPublish: z.boolean(),
   publishToAllGroups: z.boolean(),
+  pinnedAt: z.string().nullable(),
   poll: pollSchema.nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),
@@ -68,6 +69,7 @@ export const postDetailSchema = z.object({
   lockAfter: z.string().nullable(),
   notifyOnPublish: z.boolean(),
   publishToAllGroups: z.boolean(),
+  pinnedAt: z.string().nullable(),
   poll: pollSchema.nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),
@@ -93,6 +95,7 @@ export const postModelSchema = z.object({
   lockAfter: z.string().nullable(),
   notifyOnPublish: z.boolean(),
   publishToAllGroups: z.boolean(),
+  pinnedAt: z.string().nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -110,4 +113,24 @@ export const postDeleteResultSchema = z.object({
 /** Mirrors the current `r.delete("/:id/attachments/:attachmentId", ...)` handler's `{ message }` body. */
 export const postAttachmentDeleteResultSchema = z.object({
   message: z.string(),
+});
+
+// ── Post templates (#82) ─────────────────────────────────────────────────────
+
+/** Mirrors `Domain/models/PostTemplate.ts` (wire shape: `Date` fields serialize to ISO strings). */
+export const postTemplateSchema = z.object({
+  id: z.number().int(),
+  assistant_id: z.number().int(),
+  name: z.string(),
+  title: z.string(),
+  content: z.string(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+export const postTemplateListSchema = z.array(postTemplateSchema);
+
+/** Mirrors `DELETE /posts/templates/:templateId`'s `{ ok: true }` body. */
+export const postTemplateDeleteResultSchema = z.object({
+  ok: z.literal(true),
 });

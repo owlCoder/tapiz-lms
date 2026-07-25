@@ -114,12 +114,16 @@ export class PostRepository implements IPostRepository {
             notifyOnPublish:    posts.notifyOnPublish,
             publishToAllGroups: posts.publishToAllGroups,
             pollClosesAt:       posts.pollClosesAt,
+            pinnedAt:           posts.pinnedAt,
             createdAt:          posts.createdAt,
             updatedAt:          posts.updatedAt,
           })
           .from(posts)
           .where(condition)
-          .orderBy(desc(posts.createdAt))
+          // Pinned first (most recently pinned wins), then newest. NULLS LAST is required —
+          // Postgres sorts NULLs first under DESC by default, which would float unpinned posts
+          // to the top. Backed by idx_posts_subject_pinned.
+          .orderBy(sql`${posts.pinnedAt} DESC NULLS LAST`, desc(posts.createdAt))
           .limit(limit)
           .offset((page - 1) * limit),
       ]);
@@ -201,6 +205,7 @@ export class PostRepository implements IPostRepository {
         lockAfter:          post.lockAfter           ?? null,
         notifyOnPublish:    post.notifyOnPublish    ?? false,
         publishToAllGroups: post.publishToAllGroups ?? false,
+        pinnedAt:           post.pinnedAt           ?? null,
         poll:               poll ? { ...poll, closesAt: post.pollClosesAt ?? null } : null,
         createdAt:          post.createdAt,
         updatedAt:          post.updatedAt,
@@ -283,6 +288,9 @@ export class PostRepository implements IPostRepository {
       if (dto.lockAfter          !== undefined) values.lockAfter          = dto.lockAfter;
       if (dto.notifyOnPublish    !== undefined) values.notifyOnPublish    = dto.notifyOnPublish;
       if (dto.publishToAllGroups !== undefined) values.publishToAllGroups = dto.publishToAllGroups;
+      // `pinned: true` stamps now; `false` clears. Re-pinning an already-pinned post refreshes
+      // the stamp, which is what moves it to the top of the pinned group.
+      if (dto.pinned             !== undefined) values.pinnedAt           = dto.pinned ? new Date() : null;
 
       const [row] = await this.db
         .update(posts)

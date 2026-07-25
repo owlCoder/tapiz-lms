@@ -46,6 +46,14 @@ export function useAssistantPostListManager({ subjectId, createOpen, onCreateOpe
     onSuccess: () => queryClient.invalidateQueries({ queryKey: invalidateKey }),
   });
 
+  // Pinning reorders the feed, so this always refetches rather than patching the row in place —
+  // a pinned post may have to jump onto an earlier page.
+  const togglePinMutation = useMutation({
+    mutationFn: ({ id, pinned }: { id: number; pinned: boolean }) =>
+      postService.update(id, { pinned }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: invalidateKey }),
+  });
+
   const onPageChange = (next: number) => {
     setPage(next);
     setEditingId(null);
@@ -85,6 +93,9 @@ export function useAssistantPostListManager({ subjectId, createOpen, onCreateOpe
     },
     onTogglePublish: (id: number, isPublished: boolean) => {
       togglePublishMutation.mutate({ id, isPublished });
+    },
+    onTogglePin: (id: number, pinned: boolean) => {
+      togglePinMutation.mutate({ id, pinned });
     },
   };
 }

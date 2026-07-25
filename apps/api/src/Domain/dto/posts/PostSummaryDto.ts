@@ -15,6 +15,8 @@ export interface PostSummaryDto {
   lockAfter: Date | null;
   notifyOnPublish: boolean;
   publishToAllGroups: boolean;
+  /** Set when pinned; drives the pinned-first ordering. */
+  pinnedAt: Date | null;
   /** Present only when the post has an attached poll. */
   poll: PollDto | null;
   createdAt: Date;

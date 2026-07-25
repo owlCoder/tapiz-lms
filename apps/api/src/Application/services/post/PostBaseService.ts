@@ -75,6 +75,9 @@ export class PostBaseService implements IPostBaseService {
     if (dto.lockAfter          !== undefined) patch.lockAfter          = dto.lockAfter;
     if (dto.notifyOnPublish    !== undefined) patch.notifyOnPublish    = dto.notifyOnPublish;
     if (dto.publishToAllGroups !== undefined) patch.publishToAllGroups = dto.publishToAllGroups;
+    // Repository turns this into a server-side `pinnedAt` stamp — the client never supplies the
+    // timestamp itself, so it can't forge its position in the pinned group.
+    if (dto.pinned             !== undefined) patch.pinned             = dto.pinned;
 
     const nextPublishAt = patch.publishAt !== undefined ? patch.publishAt : currentResult.value.publishAt;
     const nextExpiresAt = patch.expiresAt !== undefined ? patch.expiresAt : currentResult.value.expiresAt;

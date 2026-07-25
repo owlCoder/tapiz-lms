@@ -40,6 +40,8 @@ export const updatePostBodySchema = z.object({
   lockAfter: isoDateTime.optional().nullable(),
   notifyOnPublish: z.boolean().optional(),
   publishToAllGroups: z.boolean().optional(),
+  // true pins (stamped server-side, so a client can't forge the pin order), false unpins.
+  pinned: z.boolean().optional(),
 }).refine((v) => Object.keys(v).length > 0, { message: "Body ne sme biti prazan" });
 
 export const schedulePostBodySchema = z.object({
@@ -47,3 +49,19 @@ export const schedulePostBodySchema = z.object({
   notifyOnPublish: z.boolean().optional(),
   publishToAllGroups: z.boolean().optional(),
 });
+
+// ── Post templates (#82) ─────────────────────────────────────────────────────
+
+export const postTemplateIdParamSchema = z.object({ templateId: id });
+
+export const createPostTemplateBodySchema = z.object({
+  name: nonEmptyString.max(200),
+  title: z.string().trim().max(300).optional(),
+  content: nonEmptyString,
+});
+
+export const updatePostTemplateBodySchema = z.object({
+  name: nonEmptyString.max(200).optional(),
+  title: z.string().trim().max(300).optional(),
+  content: nonEmptyString.optional(),
+}).refine((v) => Object.keys(v).length > 0, { message: "Body ne sme biti prazan" });

@@ -63,6 +63,7 @@ export function AssistantPostList({ subjectId, createOpen, onCreateOpenChange }:
               onCancelEdit={() => manager.setEditingId(null)}
               onDelete={() => manager.setDeleteId(post.id)}
               onTogglePublish={() => manager.onTogglePublish(post.id, !post.isPublished)}
+              onTogglePin={() => manager.onTogglePin(post.id, !post.pinnedAt)}
             />
           ))}
         </div>

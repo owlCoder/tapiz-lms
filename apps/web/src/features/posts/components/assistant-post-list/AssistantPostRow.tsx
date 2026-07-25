@@ -24,6 +24,7 @@ export function AssistantPostRow({
   onCancelEdit,
   onDelete,
   onTogglePublish,
+  onTogglePin,
 }: AssistantPostRowProps) {
   const { t } = useTranslation("subjects");
   const [editPost, setEditPost] = useState<PostDetailDto | null>(null);
@@ -78,6 +79,14 @@ export function AssistantPostRow({
               >
                 {post.isPublished ? t("posts.published") : t("posts.draft")}
               </span>
+              {/* TODO(ui): swap Star -> Pin/PinOff once @tapizlabs/ui ships them (added to the
+                  icon barrel in tapiz-design-system, not yet published past 3.0.25). */}
+              {post.pinnedAt && (
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-signal-400/25 bg-signal-400/8 px-2 py-0.5 text-xs font-semibold text-signal-400">
+                  <Icon.Star size={11} />
+                  {t("posts.pinned")}
+                </span>
+              )}
             </div>
 
             {post.contentPreview && <p className="line-clamp-2 text-sm leading-relaxed text-txt-3">{post.contentPreview}</p>}
@@ -134,6 +143,12 @@ export function AssistantPostRow({
                 label: post.isPublished ? t("posts.makeDraft") : t("posts.publish"),
                 icon: post.isPublished ? <Icon.EyeOff size={14} /> : <Icon.Eye size={14} />,
                 onSelect: onTogglePublish,
+              },
+              {
+                key: "pin",
+                label: post.pinnedAt ? t("posts.unpin") : t("posts.pin"),
+                icon: <Icon.Star size={14} />,
+                onSelect: onTogglePin,
               },
               {
                 key: "delete",

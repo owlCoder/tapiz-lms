@@ -14,6 +14,8 @@ export interface PostDetailDto {
   lockAfter: string | null;
   notifyOnPublish: boolean;
   publishToAllGroups: boolean;
+  /** Set when the post is pinned to the top of its subject feed; null otherwise. */
+  pinnedAt: string | null;
   poll: PollDto | null;
   createdAt: string;
   updatedAt: string;

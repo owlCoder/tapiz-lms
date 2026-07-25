@@ -10,6 +10,8 @@ export class Post {
   lockAfter!: Date | null;
   notifyOnPublish!: boolean;
   publishToAllGroups!: boolean;
+  /** When set, the post sorts above unpinned ones; among pinned posts, most recent first. */
+  pinnedAt!: Date | null;
   createdAt!: Date;
   updatedAt!: Date;
 }

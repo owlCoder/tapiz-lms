@@ -30,6 +30,13 @@ export function PostCardHeader({ post }: PostCardHeaderProps) {
           >
             {post.isPublished ? t("posts.published") : t("posts.draft")}
           </span>
+          {/* TODO(ui): swap Star -> Pin once @tapizlabs/ui ships it (barrel updated, unpublished). */}
+          {post.pinnedAt && (
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-signal-400/25 bg-signal-400/8 px-1.5 py-0.5 text-3xs font-semibold text-signal-400">
+              <Icon.Star size={10} />
+              {t("posts.pinned")}
+            </span>
+          )}
         </div>
 
         <div className="mt-0.5 flex flex-wrap items-center gap-2 text-2xs text-txt-4">
