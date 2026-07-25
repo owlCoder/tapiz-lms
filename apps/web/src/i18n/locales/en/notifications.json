@@ -4,7 +4,13 @@
     "new": "new",
     "markAll": "Mark all",
     "empty": "No new notifications",
-    "markReadError": "Error marking notifications. Please try again."
+    "markReadError": "Error marking notifications. Please try again.",
+    "snoozeLabel": "Mute for",
+    "snoozeHours_one": "{{count}}h",
+    "snoozeHours_other": "{{count}}h",
+    "snoozeOff": "Turn off",
+    "snoozedUntil": "Muted until {{date}}",
+    "snoozeError": "Could not change the setting. Try again."
   },
   "modal": {
     "title": "Send notification",

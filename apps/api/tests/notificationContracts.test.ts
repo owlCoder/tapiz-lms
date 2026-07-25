@@ -305,3 +305,115 @@ test("notificationSend: an invalid response shape (non-numeric `sent`) is reject
 
   assert.equal(res.status, 500);
 });
+
+// ── notificationGetSnooze / notificationSetSnooze (#86) ──────────────────────
+
+test("notificationGetSnooze: `/notifications/snooze` is not shadowed by `/:id/read`", async () => {
+  // mountContractRouter registers in manifest order, so the literal /snooze route must precede
+  // the /:id param routes. A regression would route this to markOneRead with id="snooze".
+  let markOneReadCalled = false;
+  const app = await buildApp({
+    getSnooze: async () => ({ ok: true, value: { snoozedUntil: null } }),
+    markOneRead: async () => { markOneReadCalled = true; return { ok: true, value: undefined }; },
+  });
+
+  const res = await app.request("/notifications/snooze", {
+    headers: { authorization: `Bearer ${studentToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  assert.equal(markOneReadCalled, false);
+  assert.deepEqual(await res.json(), { snoozedUntil: null });
+});
+
+test("notificationSetSnooze: a valid instant is forwarded and echoed back", async () => {
+  const until = new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString();
+  let received: Date | null | undefined;
+  const app = await buildApp({
+    setSnooze: async (_studentId, value) => {
+      received = value;
+      return { ok: true, value: { snoozedUntil: value } };
+    },
+  });
+
+  const res = await app.request("/notifications/snooze", {
+    method: "PUT",
+    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ snoozedUntil: until }),
+  });
+
+  assert.equal(res.status, 200);
+  assert.equal(received?.toISOString(), until);
+});
+
+test("notificationSetSnooze: a snooze beyond 30 days is clamped, not rejected", async () => {
+  // Intent ("mute me for a long while") is honored; the cap stops a forgotten snooze from
+  // muting notifications for a whole academic year.
+  const farFuture = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
+  let received: Date | null | undefined;
+  const app = await buildApp({
+    setSnooze: async (_studentId, value) => {
+      received = value;
+      return { ok: true, value: { snoozedUntil: value } };
+    },
+  });
+
+  const res = await app.request("/notifications/snooze", {
+    method: "PUT",
+    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ snoozedUntil: farFuture }),
+  });
+
+  assert.equal(res.status, 200);
+  assert.ok(received != null);
+  const maxAllowed = Date.now() + 31 * 24 * 60 * 60 * 1000;
+  assert.ok(received.getTime() < maxAllowed, "expected the snooze to be clamped to ~30 days");
+});
+
+test("notificationSetSnooze: null clears the snooze", async () => {
+  let received: Date | null | undefined = undefined;
+  const app = await buildApp({
+    setSnooze: async (_studentId, value) => {
+      received = value;
+      return { ok: true, value: { snoozedUntil: null } };
+    },
+  });
+
+  const res = await app.request("/notifications/snooze", {
+    method: "PUT",
+    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ snoozedUntil: null }),
+  });
+
+  assert.equal(res.status, 200);
+  assert.equal(received, null);
+  assert.deepEqual(await res.json(), { snoozedUntil: null });
+});
+
+test("notificationSetSnooze: a non-datetime value is rejected with 400", async () => {
+  const app = await buildApp({
+    setSnooze: async () => ({ ok: true, value: { snoozedUntil: null } }),
+  });
+
+  const res = await app.request("/notifications/snooze", {
+    method: "PUT",
+    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ snoozedUntil: "tomorrow" }),
+  });
+
+  assert.equal(res.status, 400);
+});
+
+test("notificationSetSnooze: an assistant is rejected with 403 (student-only)", async () => {
+  const app = await buildApp({
+    setSnooze: async () => ({ ok: true, value: { snoozedUntil: null } }),
+  });
+
+  const res = await app.request("/notifications/snooze", {
+    method: "PUT",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ snoozedUntil: null }),
+  });
+
+  assert.equal(res.status, 403);
+});

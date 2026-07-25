@@ -53,3 +53,8 @@ export const notificationMessageResultSchema = z.object({
 export const sendNotificationResultSchema = z.object({
   sent: z.number().int(),
 });
+
+/** Mirrors the snooze GET/PUT body (#86); `null` means not snoozed. */
+export const notificationSnoozeResultSchema = z.object({
+  snoozedUntil: z.string().nullable(),
+});

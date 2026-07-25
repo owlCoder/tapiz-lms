@@ -63,6 +63,7 @@ export const qk = {
   gradingQueue:         ()                    => ["knowledge", "practical", "grading-queue"] as const,
   notifications:     ()               => ["notifications"]                    as const,
   notifUnread:       ()               => ["notifications", "unread"]          as const,
+  notifSnooze:       ()               => ["notifications", "snooze"]          as const,
   reportWeekly:      ()               => ["reports", "weekly"]                as const,
   reportMonthly:     ()               => ["reports", "monthly"]               as const,
   healthReady:       ()               => ["health", "ready"]                  as const,

@@ -4,7 +4,13 @@
     "new": "nouvelle",
     "markAll": "Tout marquer",
     "empty": "Aucune nouvelle notification",
-    "markReadError": "Erreur lors du marquage des notifications. Veuillez réessayer."
+    "markReadError": "Erreur lors du marquage des notifications. Veuillez réessayer.",
+    "snoozeLabel": "Mettre en sourdine",
+    "snoozeHours_one": "{{count}} h",
+    "snoozeHours_other": "{{count}} h",
+    "snoozeOff": "Désactiver",
+    "snoozedUntil": "En sourdine jusqu'au {{date}}",
+    "snoozeError": "Impossible de modifier le réglage. Réessayez."
   },
   "modal": {
     "title": "Envoyer une notification",

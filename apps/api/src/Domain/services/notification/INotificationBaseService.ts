@@ -15,4 +15,9 @@ export interface INotificationBaseService {
   markAllRead(studentId: number): Promise<Result<void>>;
   markOneRead(notificationId: number, studentId: number): Promise<Result<void>>;
   send(assistantId: number, dto: SendNotificationDto): Promise<Result<{ sent: number }>>;
+
+  /** Current snooze (#86); resolves `null` once the deadline has passed. */
+  getSnooze(studentId: number): Promise<Result<{ snoozedUntil: Date | null }>>;
+  /** Sets or (with `null`) clears the snooze. Only the unread badge is muted. */
+  setSnooze(studentId: number, until: Date | null): Promise<Result<{ snoozedUntil: Date | null }>>;
 }

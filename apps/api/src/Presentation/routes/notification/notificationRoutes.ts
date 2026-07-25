@@ -4,13 +4,18 @@ import { sendError } from "../../middleware/errorHandler";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
 import {
+  getNotificationSnoozeContract,
   listNotificationsContract,
   markAllNotificationsReadContract,
   markOneNotificationReadContract,
   notificationContractManifest,
   sendNotificationContract,
+  setNotificationSnoozeContract,
   unreadCountNotificationsContract,
 } from "../../contracts/notification/notificationContracts";
+
+/** Upper bound on a snooze, so a forgotten one cannot mute notifications for a whole year. */
+const MAX_SNOOZE_DAYS = 30;
 
 export function createNotificationRouter(notificationService: INotificationBaseService): Hono {
   const r = new Hono();
@@ -33,6 +38,29 @@ export function createNotificationRouter(notificationService: INotificationBaseS
       const result = await svc.markAllRead(c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, markAllNotificationsReadContract, 200, { message: "Sve notifikacije označene kao pročitane" });
+    },
+
+    notificationGetSnooze: async (c) => {
+      const result = await svc.getSnooze(c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, getNotificationSnoozeContract, 200, {
+        snoozedUntil: result.value.snoozedUntil?.toISOString() ?? null,
+      });
+    },
+
+    notificationSetSnooze: async (c, { body }) => {
+      // Capped at 30 days: a forgotten snooze must not mute a student's notifications for a
+      // whole academic year. A further-out request is clamped rather than rejected — the intent
+      // ("mute me for a long while") is still honored.
+      const requested = body.snoozedUntil ? new Date(body.snoozedUntil) : null;
+      const maxUntil = new Date(Date.now() + MAX_SNOOZE_DAYS * 24 * 60 * 60 * 1000);
+      const until = requested && requested > maxUntil ? maxUntil : requested;
+
+      const result = await svc.setSnooze(c.get("user").sub, until);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, setNotificationSnoozeContract, 200, {
+        snoozedUntil: result.value.snoozedUntil?.toISOString() ?? null,
+      });
     },
 
     notificationMarkOneRead: async (c, parsed) => {

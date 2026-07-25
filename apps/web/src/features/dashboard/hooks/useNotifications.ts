@@ -1,5 +1,5 @@
 // Hook for polling notification data and marking items read.
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   useNotifications as useNotificationsQuery,
   useUnreadCount,
@@ -53,10 +53,34 @@ export function useNotifications() {
     }
   };
 
+  const { data: snooze } = useQuery({
+    queryKey: qk.notifSnooze(),
+    queryFn: () => notificationService.getSnooze().then((r) => r.data),
+    enabled: isStudent,
+    staleTime: 60 * 1000,
+  });
+
+  const snoozedUntil = snooze?.snoozedUntil ?? null;
+
+  /** `hours` mutes the badge for that long; `null` lifts the snooze immediately. */
+  const setSnooze = async (hours: number | null) => {
+    const until = hours == null ? null : new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();
+    try {
+      await notificationService.setSnooze(until);
+      qc.setQueryData(qk.notifSnooze(), { snoozedUntil: until });
+      // The badge is server-muted, so refetch rather than guessing the count locally.
+      qc.invalidateQueries({ queryKey: qk.notifUnread() });
+    } catch {
+      showToast(t("bell.snoozeError"), false);
+    }
+  };
+
   return {
     notifications,
     unreadCount,
     loading,
+    snoozedUntil,
+    setSnooze,
     markAllRead,
     markOneRead,
     reload: () => qc.invalidateQueries({ queryKey: qk.notifications() }),

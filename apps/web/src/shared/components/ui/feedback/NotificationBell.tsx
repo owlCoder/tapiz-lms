@@ -3,11 +3,15 @@ import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Bell, CheckCircle, X } from "@tapizlabs/ui";
 import { useNotifications } from "../../../../features/dashboard/hooks/useNotifications";
-import { timeAgo } from "../../../../utils/date";
+import { dateLocale, timeAgo } from "../../../../utils/date";
+
+/** Offered snooze durations, in hours. 8h covers a lecture day, 24h a full exam day. */
+const SNOOZE_PRESET_HOURS = [1, 8, 24];
 
 export function NotificationBell({ className = "" }: { className?: string }) {
   const { t } = useNamespace('notifications');
-  const { notifications, unreadCount, markAllRead, markOneRead } = useNotifications();
+  const { notifications, unreadCount, snoozedUntil, setSnooze, markAllRead, markOneRead } = useNotifications();
+  const locale = dateLocale();
   const [open, setOpen] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -159,6 +163,38 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                   </div>
                 </div>
               ))
+            )}
+          </div>
+
+          {/* Snooze: mutes the badge only — notifications keep arriving and stay in this list. */}
+          <div className="shrink-0 border-t border-border px-4 py-2.5">
+            {snoozedUntil ? (
+              <div className="flex items-center justify-between gap-2">
+                <span className="min-w-0 truncate text-2xs text-txt-4">
+                  {t("bell.snoozedUntil", { date: new Date(snoozedUntil).toLocaleString(locale) })}
+                </span>
+                <button
+                  onClick={() => setSnooze(null)}
+                  className="shrink-0 text-2xs font-medium text-primary-300 transition-colors"
+                >
+                  {t("bell.snoozeOff")}
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-2xs text-txt-4">{t("bell.snoozeLabel")}</span>
+                <div className="flex shrink-0 items-center gap-2">
+                  {SNOOZE_PRESET_HOURS.map((hours) => (
+                    <button
+                      key={hours}
+                      onClick={() => setSnooze(hours)}
+                      className="text-2xs font-medium text-primary-300 transition-colors"
+                    >
+                      {t("bell.snoozeHours", { count: hours })}
+                    </button>
+                  ))}
+                </div>
+              </div>
             )}
           </div>
         </div>,

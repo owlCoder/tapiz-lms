@@ -9,6 +9,11 @@ export interface INotificationBaseRepository {
   markAllRead(studentId: number): Promise<Result<void>>;
   markOneRead(notificationId: number, studentId: number): Promise<Result<void>>;
 
+  /** Snooze (#86): `null` clears it. Only the unread badge is muted; notifications keep arriving. */
+  setSnoozedUntil(studentId: number, until: Date | null): Promise<Result<void>>;
+  /** Resolves the stored instant, or null when never set / already cleared. */
+  getSnoozedUntil(studentId: number): Promise<Result<Date | null>>;
+
   // Internal creation
   createBroadcast(
     assistantId: number,

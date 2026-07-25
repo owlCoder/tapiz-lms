@@ -4,7 +4,13 @@
     "new": "új",
     "markAll": "Összes megjelölése",
     "empty": "Nincs új értesítés",
-    "markReadError": "Hiba az értesítések megjelölésekor. Próbálja újra."
+    "markReadError": "Hiba az értesítések megjelölésekor. Próbálja újra.",
+    "snoozeLabel": "Némítás",
+    "snoozeHours_one": "{{count}} óra",
+    "snoozeHours_other": "{{count}} óra",
+    "snoozeOff": "Kikapcsolás",
+    "snoozedUntil": "Némítva eddig: {{date}}",
+    "snoozeError": "A beállítás módosítása nem sikerült. Próbálja újra."
   },
   "modal": {
     "title": "Értesítés küldése",

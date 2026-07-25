@@ -15,4 +15,13 @@ export const notificationService = {
   markOneRead: (id: number) => notificationsApi.notificationMarkOneRead(id),
   send: (subjectId: number, message: string, targetStudentId?: number) =>
     notificationsApi.notificationSend({ subjectId, message, targetStudentId }),
+
+  /** Current snooze (#86); `snoozedUntil` is null once the deadline has passed. */
+  getSnooze: () => notificationsApi.notificationGetSnooze(),
+  /**
+   * Mutes the unread badge until `snoozedUntil` (ISO), or clears it with `null`. Notifications
+   * keep arriving and stay listed — only the count is muted. The API clamps to 30 days.
+   */
+  setSnooze: (snoozedUntil: string | null) =>
+    notificationsApi.notificationSetSnooze({ snoozedUntil }),
 };

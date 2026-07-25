@@ -4,7 +4,14 @@
     "new": "ново",
     "markAll": "Означи све",
     "empty": "Нема нових обавештења",
-    "markReadError": "Грешка при означавању обавештења. Покушајте поново."
+    "markReadError": "Грешка при означавању обавештења. Покушајте поново.",
+    "snoozeLabel": "Утишај на",
+    "snoozeHours_one": "{{count}}ч",
+    "snoozeHours_few": "{{count}}ч",
+    "snoozeHours_other": "{{count}}ч",
+    "snoozeOff": "Искључи",
+    "snoozedUntil": "Утишано до {{date}}",
+    "snoozeError": "Промена подешавања није успела. Покушајте поново."
   },
   "modal": {
     "title": "Слање обавештења",

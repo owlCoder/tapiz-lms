@@ -51,6 +51,10 @@ export const students = pgTable("students", {
   // (smer, indexNumber, enrollmentYear) uniqueness guard for the rare but
   // valid case of two students sharing the same index in the same direction/year.
   allowDuplicateIndex: boolean("allowDuplicateIndex").notNull().default(false),
+  // Notification snooze (#86): while set and in the future, the unread badge reads 0 so exam-week
+  // noise stops nagging. Notifications are still created and still listed — only the count is
+  // muted, so nothing is lost and the student can read them whenever they choose.
+  notificationsSnoozedUntil: timestamp("notifications_snoozed_until", { withTimezone: true }),
 });
 
 export const superAdmins = pgTable("super_admins", {

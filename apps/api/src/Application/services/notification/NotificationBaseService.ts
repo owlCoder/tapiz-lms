@@ -12,6 +12,10 @@ import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
 
 const UNREAD_TTL = 120;
 const unreadKey = (studentId: number) => `notif:unread:${studentId}`;
+// Same TTL as the unread count — both are read together on the badge poll, and `setSnooze`
+// invalidates this key explicitly, so a longer TTL would only delay a lapsed snooze.
+const SNOOZE_TTL = 120;
+const snoozeKey = (studentId: number) => `notif:snooze:${studentId}`;
 
 export class NotificationBaseService implements INotificationBaseService {
   constructor(
@@ -30,6 +34,12 @@ export class NotificationBaseService implements INotificationBaseService {
   }
 
   async getUnreadCount(studentId: number): Promise<Result<number>> {
+    // Snooze mutes the badge only (#86). Notifications are still created and still listed, so
+    // nothing is lost — the student just isn't nagged during exam week. Checked before the cache
+    // read so an active snooze never has to wait out the 120s TTL.
+    const snoozed = await this.isSnoozed(studentId);
+    if (snoozed) return Ok(0);
+
     const count = await getOrSet(
       unreadKey(studentId),
       UNREAD_TTL,
@@ -39,6 +49,40 @@ export class NotificationBaseService implements INotificationBaseService {
       },
     );
     return Ok(count);
+  }
+
+  async getSnooze(studentId: number): Promise<Result<{ snoozedUntil: Date | null }>> {
+    const result = await this.notificationRepo.getSnoozedUntil(studentId);
+    if (!result.ok) return result;
+    // A lapsed snooze reads as "not snoozed" rather than surfacing a stale past date.
+    const until = result.value;
+    return Ok({ snoozedUntil: until && until.getTime() > Date.now() ? until : null });
+  }
+
+  async setSnooze(studentId: number, until: Date | null): Promise<Result<{ snoozedUntil: Date | null }>> {
+    const result = await this.notificationRepo.setSnoozedUntil(studentId, until);
+    if (!result.ok) return result;
+    // Both caches are 120s; drop them so un-snoozing shows the real number at once.
+    await Promise.all([invalidate(unreadKey(studentId)), invalidate(snoozeKey(studentId))]);
+    return Ok({ snoozedUntil: until });
+  }
+
+  /**
+   * Cached: the badge is polled frequently, and `apps/api/CLAUDE.md` forbids adding DB reads to
+   * hot paths. Stores the epoch-ms deadline (0 = not snoozed) rather than a boolean, so one
+   * cached value stays correct as the deadline passes instead of expiring "snoozed" late.
+   * Invalidated explicitly by `setSnooze`.
+   */
+  private async isSnoozed(studentId: number): Promise<boolean> {
+    const until = await getOrSet(
+      snoozeKey(studentId),
+      SNOOZE_TTL,
+      async () => {
+        const r = await this.notificationRepo.getSnoozedUntil(studentId);
+        return r.ok && r.value ? r.value.getTime() : 0;
+      },
+    ).catch(() => 0); // Valkey down: fail open (show the badge) rather than mute it.
+    return until > Date.now();
   }
 
   async markAllRead(studentId: number): Promise<Result<void>> {

@@ -1,6 +1,6 @@
 import { eq, and, or, isNull, sql, desc } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { notifications, notificationReads, subjects, studentSubjects } from "../../db/schema";
+import { notifications, notificationReads, students, subjects, studentSubjects } from "../../db/schema";
 import { Notification, NotificationType } from "../../../Domain/models/Notification";
 import { Subject } from "../../../Domain/models/Subject";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
@@ -197,6 +197,30 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
       return Ok(count > 0);
     } catch {
       return Err("Greška pri proveri notifikacija", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async setSnoozedUntil(studentId: number, until: Date | null): Promise<Result<void>> {
+    try {
+      await this.db.update(students)
+        .set({ notificationsSnoozedUntil: until })
+        .where(eq(students.id, studentId));
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri odlaganju obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async getSnoozedUntil(studentId: number): Promise<Result<Date | null>> {
+    try {
+      const [row] = await this.db
+        .select({ until: students.notificationsSnoozedUntil })
+        .from(students)
+        .where(eq(students.id, studentId))
+        .limit(1);
+      return Ok(row?.until ?? null);
+    } catch {
+      return Err("Greška pri učitavanju podešavanja obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }
