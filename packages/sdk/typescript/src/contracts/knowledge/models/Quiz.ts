@@ -18,6 +18,8 @@ export interface QuizSummaryDto {
   questionCount: number;
   drawCount: number | null;
   drawMode: QuizDrawMode;
+  /** Ungraded self-study: unlimited retries, no grade written to the scoresheet. */
+  isPractice: boolean;
   createdAt: string;
 }
 

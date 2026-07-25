@@ -61,6 +61,7 @@ const sampleQuizDetail = {
   drawMode: "fixed" as const,
   drawBankId: null,
   drawTagIds: null,
+  isPractice: false,
   questionIds: [1, 2],
   updatedAt: "2026-01-01T00:00:00.000Z",
 };
@@ -84,6 +85,7 @@ const sampleQuizModel = {
   drawMode: "fixed" as const,
   drawBankId: null,
   drawTagIds: null,
+  isPractice: false,
   createdAt: "2026-01-01T00:00:00.000Z",
   updatedAt: "2026-01-01T00:00:00.000Z",
 };

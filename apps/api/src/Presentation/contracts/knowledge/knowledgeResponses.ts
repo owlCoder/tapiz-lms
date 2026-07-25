@@ -162,6 +162,7 @@ export const quizSummarySchema = z.object({
   questionCount: z.int(),
   drawCount: z.int().nullable(),
   drawMode: z.enum(["fixed", "bank"]),
+  isPractice: z.boolean(),
   createdAt: z.string(),
 });
 
@@ -208,6 +209,7 @@ export const quizModelSchema = z.object({
   drawMode: z.enum(["fixed", "bank"]),
   drawBankId: z.int().nullable(),
   drawTagIds: z.array(z.int()).nullable(),
+  isPractice: z.boolean(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });

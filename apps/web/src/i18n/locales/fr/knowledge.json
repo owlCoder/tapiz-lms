@@ -287,7 +287,9 @@
     "liveLabel": "EN direct",
     "liveJustNow": "à l'instant",
     "liveSecondsAgo": "il y a {{count}}s",
-    "liveMinutesAgo": "il y a {{count}} min"
+    "liveMinutesAgo": "il y a {{count}} min",
+    "isPractice": "Quiz d'entraînement",
+    "isPracticeHint": "Les étudiants peuvent le refaire autant de fois qu'ils veulent et aucune note n'est enregistrée."
   },
   "practical": {
     "downloadError": "Erreur lors du téléchargement du fichier",

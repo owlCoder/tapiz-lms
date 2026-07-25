@@ -193,7 +193,8 @@ export class QuizAttemptStartService {
     }
 
     if (!countResult.ok) return countResult;
-    if (countResult.value >= quiz.maxAttempts) return ErrCode(MessageCode.ATTEMPTS_EXHAUSTED);
+    // Practice quizzes are self-study — retries are the point, so the attempt cap doesn't apply.
+    if (!quiz.isPractice && countResult.value >= quiz.maxAttempts) return ErrCode(MessageCode.ATTEMPTS_EXHAUSTED);
 
     let questions: QuestionDetailDto[];
     if (isBankMode) {

@@ -129,7 +129,25 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
               setForm((currentForm) => ({ ...currentForm, showDetailedResults: event.target.checked }))
             }
           />
+          <Checkbox
+            label={t("quiz.isPractice")}
+            checked={form.isPractice}
+            onChange={(event) =>
+              // Practice quizzes are ungraded, so clear the score-column link here too. The API
+              // enforces this as well; doing it in the form keeps the UI from showing a linked
+              // column that will not be honored.
+              setForm((currentForm) => ({
+                ...currentForm,
+                isPractice: event.target.checked,
+                scoreColumnId: event.target.checked ? null : currentForm.scoreColumnId,
+              }))
+            }
+          />
         </div>
+
+        {form.isPractice && (
+          <p className="text-2xs text-txt-3">{t("quiz.isPracticeHint")}</p>
+        )}
 
         <div className="space-y-2 pt-1">
           <label className="block text-xs font-semibold text-txt-3">

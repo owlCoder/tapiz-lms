@@ -17,6 +17,7 @@ export class Quiz {
   drawMode!: "fixed" | "bank";
   drawBankId!: number | null;
   drawTagIds!: number[] | null;
+  isPractice!: boolean;
   createdAt!: Date;
   updatedAt!: Date;
 }

@@ -116,15 +116,19 @@ export function QuizInlineForm({
           onDrawByTagDistribution={manager.drawByTagDistribution}
         />
 
-        <QuizScoreColumnSection
-          t={t}
-          form={form}
-          setForm={setForm}
-          sheets={manager.sheets}
-          scoreColumns={manager.scoreColumns}
-          showNewColumnForm={manager.showNewColumnForm}
-          setShowNewColumnForm={manager.setShowNewColumnForm}
-        />
+        {/* Practice quizzes never write a grade, so offering a score column would be misleading —
+            the API clears the link regardless of what is picked here. */}
+        {!form.isPractice && (
+          <QuizScoreColumnSection
+            t={t}
+            form={form}
+            setForm={setForm}
+            sheets={manager.sheets}
+            scoreColumns={manager.scoreColumns}
+            showNewColumnForm={manager.showNewColumnForm}
+            setShowNewColumnForm={manager.setShowNewColumnForm}
+          />
+        )}
       </div>
     </SidePanel>
   );

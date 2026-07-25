@@ -22,6 +22,7 @@ export interface QuizFormState {
   drawMode: "fixed" | "bank";
   drawBankId: number | null;
   drawTagIds: number[];
+  isPractice: boolean;
 }
 
 export interface QuizInlineFormProps {

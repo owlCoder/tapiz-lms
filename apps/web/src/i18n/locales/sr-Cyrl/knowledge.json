@@ -287,7 +287,9 @@
     "liveLabel": "Уживо",
     "liveJustNow": "управо",
     "liveSecondsAgo": "пре {{count}}s",
-    "liveMinutesAgo": "пре {{count}} мин"
+    "liveMinutesAgo": "пре {{count}} мин",
+    "isPractice": "Квиз за вежбу",
+    "isPracticeHint": "Студенти га могу решавати неограничено пута и оцена се не уписује."
   },
   "practical": {
     "downloadError": "Грешка при преузимању фајла",

@@ -34,6 +34,8 @@ export const quizService = {
     drawMode?: "fixed" | "bank";
     drawBankId?: number | null;
     drawTagIds?: number[] | null;
+    /** Ungraded self-study: unlimited retries; the API also clears any scoreColumnId. */
+    isPractice?: boolean;
   }) => apiClient.post<QuizDetailDto>(`/knowledge/quizzes/subject/${subjectId}`, data),
 
   update: (quizId: number, data: Partial<{
@@ -53,6 +55,7 @@ export const quizService = {
     drawMode: "fixed" | "bank";
     drawBankId: number | null;
     drawTagIds: number[] | null;
+    isPractice: boolean;
   }>) => apiClient.patch<QuizDetailDto>(`/knowledge/quizzes/${quizId}`, data),
 
   delete: (quizId: number) =>

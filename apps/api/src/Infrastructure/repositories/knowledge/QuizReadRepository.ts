@@ -41,6 +41,7 @@ export class QuizReadRepository implements IQuizReadRepository {
           questionCount:    count(quizQuestions.id),
           drawCount:        quizzes.drawCount,
           drawMode:         quizzes.drawMode,
+          isPractice:       quizzes.isPractice,
         })
         .from(quizzes)
         .leftJoin(quizQuestions, eq(quizQuestions.quiz_id, quizzes.id))
@@ -52,6 +53,7 @@ export class QuizReadRepository implements IQuizReadRepository {
         ...r,
         drawCount:        r.drawCount ?? null,
         drawMode:         r.drawMode as "fixed" | "bank",
+        isPractice:       r.isPractice,
         showResultsAfter: r.showResultsAfter as "submission" | "closing",
         status: getQuizStatus(r.opensAt, r.closesAt),
       })));
@@ -83,6 +85,7 @@ export class QuizReadRepository implements IQuizReadRepository {
             questionCount:    count(quizQuestions.id),
             drawCount:        quizzes.drawCount,
             drawMode:         quizzes.drawMode,
+          isPractice:       quizzes.isPractice,
           })
           .from(quizzes)
           .leftJoin(quizQuestions, eq(quizQuestions.quiz_id, quizzes.id))
@@ -99,6 +102,7 @@ export class QuizReadRepository implements IQuizReadRepository {
           ...r,
           drawCount:        r.drawCount ?? null,
           drawMode:         r.drawMode as "fixed" | "bank",
+        isPractice:       r.isPractice,
           showResultsAfter: r.showResultsAfter as "submission" | "closing",
           status: getQuizStatus(r.opensAt, r.closesAt),
         })),
@@ -142,6 +146,7 @@ export class QuizReadRepository implements IQuizReadRepository {
         penaltyPercent:   q.penaltyPercent ?? null,
         drawCount:        q.drawCount ?? null,
         drawMode:         q.drawMode as "fixed" | "bank",
+        isPractice:       q.isPractice,
         drawBankId:       q.drawBankId,
         drawTagIds:       (q.drawTagIds as number[] | null) ?? null,
         questionCount:    questionIds.length,

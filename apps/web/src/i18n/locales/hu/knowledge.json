@@ -287,7 +287,9 @@
     "liveLabel": "ÉLŐ",
     "liveJustNow": "most",
     "liveSecondsAgo": "{{count}} mp-cel ezelőtt",
-    "liveMinutesAgo": "{{count}} perccel ezelőtt"
+    "liveMinutesAgo": "{{count}} perccel ezelőtt",
+    "isPractice": "Gyakorló kvíz",
+    "isPracticeHint": "A hallgatók korlátlanul újrapróbálhatják, és nem kerül be jegy."
   },
   "practical": {
     "downloadError": "Hiba a fájl letöltésekor",

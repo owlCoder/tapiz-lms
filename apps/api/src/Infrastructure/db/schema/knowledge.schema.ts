@@ -71,6 +71,10 @@ export const quizzes = pgTable("quizzes", {
   drawMode:         varchar("drawMode", { length: 20 }).notNull().default("fixed"),
   drawBankId:       integer("drawBankId").references(() => questionBanks.id, { onDelete: "set null" }),
   drawTagIds:       jsonb("drawTagIds").$type<number[] | null>(),
+  // Practice quizzes are self-study: unlimited retries and no grade sync. Enforced in
+  // QuizAttemptStartService (skips the maxAttempts guard) and QuizCrudService (forces
+  // scoreColumnId to null, which is what the submit-buffer already reads to skip grading).
+  isPractice:       boolean("isPractice").notNull().default(false),
   createdAt:        timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   updatedAt:        timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [

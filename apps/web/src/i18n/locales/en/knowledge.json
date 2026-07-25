@@ -287,7 +287,9 @@
     "liveLabel": "Live",
     "liveJustNow": "just now",
     "liveSecondsAgo": "{{count}}s ago",
-    "liveMinutesAgo": "{{count}}m ago"
+    "liveMinutesAgo": "{{count}}m ago",
+    "isPractice": "Practice quiz",
+    "isPracticeHint": "Students can retake it as often as they like and no grade is recorded."
   },
   "practical": {
     "downloadError": "Error downloading file",

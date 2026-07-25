@@ -14,6 +14,8 @@ export interface QuizSummaryDto {
   questionCount: number;
   drawCount: number | null;
   drawMode: "fixed" | "bank";
+  /** Ungraded self-study: unlimited retries, no grade written to the scoresheet. */
+  isPractice: boolean;
   createdAt: Date;
 }
 
@@ -46,6 +48,7 @@ export interface CreateQuizDto {
   drawMode?: "fixed" | "bank";
   drawBankId?: number | null;
   drawTagIds?: number[] | null;
+  isPractice?: boolean;
   questionIds?: number[];
 }
 
@@ -65,6 +68,7 @@ export interface UpdateQuizDto {
   drawMode?: "fixed" | "bank";
   drawBankId?: number | null;
   drawTagIds?: number[] | null;
+  isPractice?: boolean;
   questionIds?: number[];
 }
 

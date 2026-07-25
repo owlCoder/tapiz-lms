@@ -47,7 +47,14 @@ export class QuizCrudService implements IQuizCrudService {
     const drawModeResult = await this.validateDrawMode(assistantId, dto);
     if (!drawModeResult.ok) return drawModeResult;
     const questionIds = dto.drawMode === "bank" ? [] : dto.questionIds;
-    return this.quizWriteRepo.create(assistantId, subjectId, { ...dto, title: dto.title.trim(), questionIds });
+    return this.quizWriteRepo.create(assistantId, subjectId, {
+      ...dto,
+      title: dto.title.trim(),
+      questionIds,
+      // Practice quizzes are ungraded by definition; a lingering scoreColumnId would make the
+      // submit buffer write a grade for every retry.
+      ...(dto.isPractice ? { scoreColumnId: undefined } : {}),
+    });
   }
 
   async updateQuiz(assistantId: number, quizId: number, dto: UpdateQuizDto): Promise<Result<Quiz>> {
@@ -57,7 +64,11 @@ export class QuizCrudService implements IQuizCrudService {
     const drawModeResult = await this.validateDrawMode(assistantId, dto);
     if (!drawModeResult.ok) return drawModeResult;
     const questionIds = dto.drawMode === "bank" ? [] : dto.questionIds;
-    const result = await this.quizWriteRepo.update(quizId, assistantId, dto.drawMode !== undefined ? { ...dto, questionIds } : dto);
+    const patch = dto.drawMode !== undefined ? { ...dto, questionIds } : { ...dto };
+    // Switching a graded quiz to practice must also clear the link, even when this patch never
+    // mentions scoreColumnId — otherwise the column stays attached and keeps receiving grades.
+    if (dto.isPractice === true) patch.scoreColumnId = null;
+    const result = await this.quizWriteRepo.update(quizId, assistantId, patch);
     if (result.ok) {
       runInBackground("quiz-cache-invalidate-detail-update", invalidate(quizDetailKey(quizId)));
       runInBackground("quiz-cache-invalidate-questions-update", invalidate(quizQuestionsKey(quizId)));

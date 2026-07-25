@@ -23,6 +23,7 @@ export const createQuizBodySchema = z.object({
   drawMode:         z.enum(["fixed", "bank"]).optional(),
   drawBankId:       id.nullable().optional(),
   drawTagIds:       z.array(id).nullable().optional(),
+  isPractice:       z.boolean().optional(),
 });
 
 export const updateQuizBodySchema = z.object({
@@ -42,6 +43,7 @@ export const updateQuizBodySchema = z.object({
   drawMode:         z.enum(["fixed", "bank"]).optional(),
   drawBankId:       id.nullable().optional(),
   drawTagIds:       z.array(id).nullable().optional(),
+  isPractice:       z.boolean().optional(),
 }).refine((v) => Object.keys(v).length > 0, { message: "Body ne sme biti prazan" });
 
 export const quizSubmitBodySchema = z.object({
