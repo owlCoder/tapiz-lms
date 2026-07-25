@@ -25,7 +25,7 @@ export function DrawnQuestionsList({ t, drawn }: DrawnQuestionsListProps) {
                   {question.tags.map((tag) => (
                     <span
                       key={tag.id}
-                      className="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold"
+                      className="inline-flex items-center rounded-full border px-2 py-0.5 text-2xs font-semibold"
                       style={{
                         color: tag.color,
                         borderColor: `${tag.color}66`,

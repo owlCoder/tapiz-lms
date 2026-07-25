@@ -53,7 +53,7 @@ export function PublicFormContent({
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary-300/20 bg-primary-300/8 text-primary-300">
                 <FileText size={16} />
               </div>
-              <p className="text-[11px] font-semibold text-txt-3">Tapiz · Forme</p>
+              <p className="text-2xs font-semibold text-txt-3">Tapiz · Forme</p>
             </div>
             <h1 className="text-xl font-bold text-txt-1">{form.title}</h1>
             {form.description && <p className="mt-1.5 text-sm leading-relaxed text-txt-2">{form.description}</p>}

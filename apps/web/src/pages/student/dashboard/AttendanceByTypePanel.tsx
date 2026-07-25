@@ -43,7 +43,7 @@ export function AttendanceByTypePanel({
               key={d.type}
               onClick={() => onTabChange(d.type)}
               className={`
-                flex items-center gap-2 rounded-xl border px-3 py-2.5 text-[12px] font-medium transition-colors sm:shrink-0 sm:whitespace-nowrap
+                flex items-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-medium transition-colors sm:shrink-0 sm:whitespace-nowrap
                 ${isOddLast ? "col-span-2 sm:col-span-1" : ""}
                 ${isActive
                   ? "border-primary-300/30 bg-primary-300/10 text-primary-300 shadow-sm"

@@ -31,7 +31,7 @@ export function ScoreBar({ value, max, passThreshold }: ScoreBarProps) {
           />
         )}
       </div>
-      <span className="text-[10px] text-txt-3 w-8 text-right shrink-0">{pct}%</span>
+      <span className="text-3xs text-txt-3 w-8 text-right shrink-0">{pct}%</span>
     </div>
   );
 }

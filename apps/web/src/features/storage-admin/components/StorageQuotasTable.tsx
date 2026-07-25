@@ -41,7 +41,7 @@ export function StorageQuotasTable({ quotas, isLoading, onEdit, onRemove }: Prop
                 max={100}
                 tone={usageTone(q.usage.usedPct, q.softThresholdPct)}
               />
-              <div className="mt-1 text-[11px] text-txt-4">{label}</div>
+              <div className="mt-1 text-2xs text-txt-4">{label}</div>
             </div>
           );
         },

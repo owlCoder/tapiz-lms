@@ -54,7 +54,7 @@ export function ExamDrawControls({
         </div>
 
         <div className="flex flex-col gap-1.5 lg:w-28">
-          <label className="text-[11px] font-semibold text-txt-4">
+          <label className="text-2xs font-semibold text-txt-4">
             {t("examDraw.countLabel")}
           </label>
           <input

@@ -29,7 +29,7 @@ function ThemeModeTile({
       }`}
     >
       <span className="flex items-center justify-center">{icon}</span>
-      <span className={`text-[13px] font-semibold ${selected ? "text-primary-300" : "text-txt-2"}`}>
+      <span className={`text-xs-plus font-semibold ${selected ? "text-primary-300" : "text-txt-2"}`}>
         {label}
       </span>
     </button>
@@ -89,10 +89,10 @@ export function AppearanceSection() {
   return (
     <div className="space-y-4">
       <SettingsCard>
-        <h3 className="mb-1 font-display text-[15px] font-bold text-txt-1">
+        <h3 className="mb-1 font-display text-sm-plus font-bold text-txt-1">
           {t("appearance.themeTitle")}
         </h3>
-        <p className="mb-3 text-[13px] leading-snug text-txt-3">
+        <p className="mb-3 text-xs-plus leading-snug text-txt-3">
           {t("appearance.themeDesc")}
         </p>
         <div className="grid grid-cols-3 gap-2.5">
@@ -118,10 +118,10 @@ export function AppearanceSection() {
       </SettingsCard>
 
       <SettingsCard>
-        <h3 className="mb-1 font-display text-[15px] font-bold text-txt-1">
+        <h3 className="mb-1 font-display text-sm-plus font-bold text-txt-1">
           {t("appearance.skinTitle")}
         </h3>
-        <p className="mb-3 text-[13px] leading-snug text-txt-3">
+        <p className="mb-3 text-xs-plus leading-snug text-txt-3">
           {t("appearance.skinDesc")}
         </p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

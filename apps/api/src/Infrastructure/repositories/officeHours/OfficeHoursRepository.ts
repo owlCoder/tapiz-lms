@@ -67,6 +67,13 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
     data: OfficeHoursSlotUpdate,
   ): Promise<Result<SlotDto>> {
     try {
+      // The update writes `subjectId` straight from the body, so owning the slot is not enough:
+      // without this the assistant could move their own slot onto any other faculty's subject,
+      // where it would show up for those students to book. Mirrors `createSlot`.
+      if (!await ensureAssistantCanUseSubject(this.db, data.subjectId, assistantId)) {
+        return ErrCode(MessageCode.ACCESS_DENIED);
+      }
+
       const [row] = await this.db
         .update(officeHoursSlots)
         .set(buildOfficeHoursSlotUpdate(data))
@@ -93,54 +100,61 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
 
   async book(studentId: number, slotId: number, note: string): Promise<Result<BookingDto>> {
     try {
-      const slotRows = await this.db
-        .select({
-          id: officeHoursSlots.id,
-          subjectId: officeHoursSlots.subjectId,
-          maxBookings: officeHoursSlots.maxBookings,
-          isActive: officeHoursSlots.isActive,
-          startsAt: officeHoursSlots.startsAt,
-        })
-        .from(officeHoursSlots)
-        .where(eq(officeHoursSlots.id, slotId))
-        .limit(1);
+      // `maxBookings` is a capacity across *different* students, which the
+      // `uq_booking_slot_student` unique index cannot enforce — two students booking the last seat
+      // simultaneously would both read the same count and both insert. Locking the slot row
+      // serializes concurrent bookings, the same way `createConfirmedBooking` does for resources.
+      return await this.db.transaction(async (tx): Promise<Result<BookingDto>> => {
+        const slotRows = await tx
+          .select({
+            id: officeHoursSlots.id,
+            subjectId: officeHoursSlots.subjectId,
+            maxBookings: officeHoursSlots.maxBookings,
+            isActive: officeHoursSlots.isActive,
+            startsAt: officeHoursSlots.startsAt,
+          })
+          .from(officeHoursSlots)
+          .where(eq(officeHoursSlots.id, slotId))
+          .limit(1)
+          .for("update");
 
-      if (!slotRows[0]) return ErrCode(MessageCode.SLOT_NOT_FOUND);
-      const slot = {
-        ...slotRows[0],
-        bookingCount: await getConfirmedBookingCount(this.db, slotId),
-      };
-      if (!slot.isActive) return ErrCode(MessageCode.SLOT_NOT_ACTIVE);
-      if (slot.startsAt < new Date()) return ErrCode(MessageCode.SLOT_ALREADY_PAST);
-      if (slot.bookingCount >= slot.maxBookings) return ErrCode(MessageCode.SLOT_FULL);
-      if (slot.subjectId != null) {
-        const enrolledResult = await this.isStudentEnrolledInSubject(studentId, slot.subjectId);
-        if (!enrolledResult.ok) return enrolledResult;
-        if (!enrolledResult.value) return ErrCode(MessageCode.NOT_ENROLLED);
-      }
+        if (!slotRows[0]) return ErrCode(MessageCode.SLOT_NOT_FOUND);
+        const slot = {
+          ...slotRows[0],
+          bookingCount: await getConfirmedBookingCount(tx, slotId),
+        };
+        if (!slot.isActive) return ErrCode(MessageCode.SLOT_NOT_ACTIVE);
+        if (slot.startsAt < new Date()) return ErrCode(MessageCode.SLOT_ALREADY_PAST);
+        if (slot.bookingCount >= slot.maxBookings) return ErrCode(MessageCode.SLOT_FULL);
+        if (slot.subjectId != null) {
+          const enrolledResult = await this.isStudentEnrolledInSubject(studentId, slot.subjectId);
+          if (!enrolledResult.ok) return enrolledResult;
+          if (!enrolledResult.value) return ErrCode(MessageCode.NOT_ENROLLED);
+        }
 
-      // Upsert: if a cancelled booking exists, reactivate it; otherwise insert
-      const existing = await this.db
-        .select({ id: officeHoursBookings.id, status: officeHoursBookings.status })
-        .from(officeHoursBookings)
-        .where(and(eq(officeHoursBookings.slotId, slotId), eq(officeHoursBookings.studentId, studentId)))
-        .limit(1);
+        // Upsert: if a cancelled booking exists, reactivate it; otherwise insert
+        const existing = await tx
+          .select({ id: officeHoursBookings.id, status: officeHoursBookings.status })
+          .from(officeHoursBookings)
+          .where(and(eq(officeHoursBookings.slotId, slotId), eq(officeHoursBookings.studentId, studentId)))
+          .limit(1);
 
-      if (existing[0]) {
-        if (existing[0].status === "confirmed") return ErrCode(MessageCode.SLOT_ALREADY_REGISTERED);
-        const [row] = await this.db
-          .update(officeHoursBookings)
-          .set({ status: "confirmed", note, cancelledAt: null })
-          .where(eq(officeHoursBookings.id, existing[0].id))
+        if (existing[0]) {
+          if (existing[0].status === "confirmed") return ErrCode(MessageCode.SLOT_ALREADY_REGISTERED);
+          const [row] = await tx
+            .update(officeHoursBookings)
+            .set({ status: "confirmed", note, cancelledAt: null })
+            .where(eq(officeHoursBookings.id, existing[0].id))
+            .returning();
+          return Ok(rowToBookingDto(row));
+        }
+
+        const [row] = await tx
+          .insert(officeHoursBookings)
+          .values({ slotId, studentId, note })
           .returning();
         return Ok(rowToBookingDto(row));
-      }
-
-      const [row] = await this.db
-        .insert(officeHoursBookings)
-        .values({ slotId, studentId, note })
-        .returning();
-      return Ok(rowToBookingDto(row));
+      });
     } catch {
       return Err("Greška pri prijavi termina", StatusByCode[ErrorCode.INTERNAL]);
     }

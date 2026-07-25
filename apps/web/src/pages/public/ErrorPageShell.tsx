@@ -56,10 +56,10 @@ export function ErrorPageShell({ code, icon, title, subtitle, tag, actions }: Er
 
         <div className="flex flex-col gap-1.5">
           <p className="text-lg font-semibold text-txt-1">{title}</p>
-          <p className="text-[13px] leading-relaxed text-txt-3">{subtitle}</p>
+          <p className="text-xs-plus leading-relaxed text-txt-3">{subtitle}</p>
         </div>
 
-        <div className="rounded-full border border-primary-300/20 bg-tint-lavender px-3 py-1 text-[11px] font-semibold text-primary-300">
+        <div className="rounded-full border border-primary-300/20 bg-tint-lavender px-3 py-1 text-2xs font-semibold text-primary-300">
           Tapiz LMS · {tag}
         </div>
 

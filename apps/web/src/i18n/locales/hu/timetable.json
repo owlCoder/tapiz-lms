@@ -12,7 +12,7 @@
     "saving": "Mentés..."
   },
   "delete": {
-    "confirm": "Törölve"
+    "confirm": "Az óra törölve."
   },
   "table": {
     "day": "Nap",
@@ -26,7 +26,7 @@
     "actions": "Műveletek",
     "edit": "Szerkesztés",
     "delete": "Törlés",
-    "empty": "Nincs óra ebben az órarend verzióban.",
+    "empty": "Ebben a verzióban még nincs óra. Adja hozzá az elsőt, vagy generáljon órarend-javaslatot.",
     "locked": "Zárolva",
     "lock": "Zárolás",
     "unlock": "Zárolás feloldása"
@@ -64,7 +64,7 @@
     "7": "Vasárnap"
   },
   "versions": {
-    "empty": "Még nincs létrehozott órarend verzió.",
+    "empty": "Még nincs órarend-verzió. Generáljon egy első javaslatot, és finomítsa igény szerint.",
     "semesterYear": "{{semester}}. félév · {{year}}",
     "exportPdf": "PDF exportálása",
     "exportError": "Hiba a PDF exportálásakor",
@@ -91,9 +91,9 @@
     "labelPlaceholder": "pl. 2026/27 téli félév - v1",
     "workloadsLabel": "Tantárgyak (heti óraszám)",
     "addWorkload": "Tantárgy hozzáadása",
-    "workloadsAutoHint": "Ennek a szaknak a tantárgyai automatikusan hozzáadásra kerültek — szükség esetén manuálisan távolítson el vagy adjon hozzá tantárgyat.",
+    "workloadsAutoHint": "Ennek a szaknak a tantárgyai automatikusan hozzáadásra kerültek. Szükség esetén manuálisan távolítson el vagy adjon hozzá tantárgyat.",
     "studentCountLabel": "Hallgatók száma",
-    "noWeeklyHours": "Ehhez a tantárgyhoz nincs beállítva heti óraszám — állítsa be a tantárgynál, vagy használja a lenti manuális bevitelt.",
+    "noWeeklyHours": "Ehhez a tantárgyhoz nincs beállítva heti óraszám. Állítsa be a tantárgynál, vagy használja a lenti manuális bevitelt.",
     "showManual": "Tantárgy hozzáadása manuálisan",
     "hideManual": "Manuális bevitel elrejtése",
     "requirementsLabel": "Tantárgyak és csoportok (manuális)",
@@ -163,7 +163,7 @@
     "typeLabel": "Módosítás típusa",
     "reasonLabel": "Indoklás",
     "reasonPlaceholder": "Röviden írja le a módosítás okát",
-    "send": "Küldés",
+    "send": "Kérés küldése",
     "sending": "Küldés...",
     "sent": "Módosítási kérelem elküldve",
     "error": "Hiba a kérelem küldésekor"
@@ -199,7 +199,7 @@
     "kindPreferred": "Preferált",
     "kindAvoid": "Kerülendő",
     "addWindow": "Időszak hozzáadása",
-    "empty": "Nincs beállított elérhetőségi időszak.",
+    "empty": "Nincs beállított időszak. Adjon hozzá időszakot, amikor egy oktató vagy helyiség nem elérhető.",
     "saveError": "Hiba az elérhetőségi időszak mentésekor"
   }
 }

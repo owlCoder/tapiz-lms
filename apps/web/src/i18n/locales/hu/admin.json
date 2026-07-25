@@ -153,7 +153,7 @@
       "save": "Logó mentése",
       "cancel": "Mégse",
       "remove": "Eltávolítás",
-      "errorUpload": "Hiba a logó feltöltésekor.",
+      "errorUpload": "A logó feltöltése nem sikerült.",
       "errorDelete": "Hiba a logó törlésekor.",
       "errorFormat": "Engedélyezett formátumok: PNG és JPG/JPEG.",
       "errorSize": "Maximális méret: 2 MB.",
@@ -553,7 +553,7 @@
       "activateError": "A licenc aktiválása nem sikerült.",
       "activateSuccess": "A licenc sikeresen aktiválva.",
       "earlyRenewalBanner": "Újíts meg most, és spórolj {{percent}}%-ot - a licenced {{date}} napon jár le, ami jogosult a korai megújítási kedvezményre.",
-      "idActivationText": "Az aktiválási azonosító egy egyedi azonosító, amelyet a licenc fiókjára vagy intézményére való alkalmazásakor használnak. Szükség esetén ossza meg a támogatással."
+      "idActivationText": "Az aktiválási azonosító egyedi azonosító, amelyet a licenc fiókjához vagy intézményéhez rendelésekor használtunk. Adja meg az ügyfélszolgálatnak, ha kérik."
     },
     "costDashboard": {
       "title": "Költség irányítópult",
@@ -832,7 +832,7 @@
       "scopeDescriptions": {
         "grades_read": "Egy tantárgy jegyeinek olvasása az osztályzati táblázatból.",
         "students_read": "Egy tantárgyra beiratkozott hallgatók listájának olvasása.",
-        "attendance_read": "Fenntartva egy jövőbeli jelenlét-olvasási végponthoz (még nincs megvalósítva)."
+        "attendance_read": "Hamarosan: a jelenléti adatok olvasása."
       }
     },
     "actions": {
@@ -849,8 +849,8 @@
     "usage": {
       "intro": "Adja át a kulcsot a külső rendszer fejlesztőjének az alábbi alap URL-lel együtt. A hitelesítés a kulcs Bearer tokenként való elküldésével történik - bejelentkezés, munkamenet vagy sütik nélkül.",
       "authHeader": "Minden kérésnek tartalmaznia kell ezt a fejlécet:",
-      "endpoints": "Az egyes jogosultságok által feloldott végpontok:",
-      "note": "A subjectId/studentId az LMS belső azonosítói - keresse ki egy meglévő exportból, vagy kérdezze meg egy oktatótól/kari menedzsertől az adott tantárgy azonosítóját.",
+      "endpoints": "Az egyes engedélyekkel elérhető adatok:",
+      "note": "A tantárgy- és hallgatóazonosítók a Tapiz belső azonosítói. Keresse meg őket egy meglévő jelentésben, vagy kérdezze meg az asszisztenst, illetve a kari felelőst.",
       "tryIt": "Próbálja ki most:"
     }
   }

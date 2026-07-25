@@ -36,7 +36,7 @@ export function RibbonGroup({ label, children }: { label: string; children: Reac
   return (
     <div className="flex shrink-0 flex-col justify-between px-2.5 py-1">
       <div className="flex flex-1 flex-col justify-center gap-1">{children}</div>
-      <div className="pt-1 text-center text-[10px] font-semibold uppercase tracking-[0.08em] text-txt-4">
+      <div className="pt-1 text-center text-3xs font-semibold uppercase tracking-[0.08em] text-txt-4">
         {label}
       </div>
     </div>
@@ -81,7 +81,7 @@ export const GrowFontIcon = ({ size = 15 }: IconProps) => svg(size, <><path d="M
 export const ShrinkFontIcon = ({ size = 15 }: IconProps) => svg(size, <><path d="M3 17 7 7l4 10M4.3 14h5.4" /><path d="M13 12h8" strokeWidth="1.5" /></>);
 
 export function CaseGlyph() {
-  return <span className="inline-flex items-baseline leading-none"><span className="text-[13px]">A</span><span className="text-[10px]">a</span></span>;
+  return <span className="inline-flex items-baseline leading-none"><span className="text-xs-plus">A</span><span className="text-3xs">a</span></span>;
 }
 
 /* ── Selects & color ─────────────────────────────────────────────────────── */
@@ -114,7 +114,7 @@ export function ToolbarSelect<T extends string>({ value, title, onChange, option
 export function ColorControl({ title, value, glyph, onPick }: { title: string; value: string; glyph: React.ReactNode; onPick: (hex: string) => void }) {
   return (
     <label title={title} className="flex h-7 w-7 cursor-pointer flex-col items-center justify-center rounded-lg text-txt-2 transition-colors hover:bg-ink-300">
-      <span className="text-[13px] font-semibold leading-none">{glyph}</span>
+      <span className="text-xs-plus font-semibold leading-none">{glyph}</span>
       <span className="mt-0.5 h-1 w-4 rounded-sm" style={{ background: value }} />
       <input type="color" value={value} onChange={(e) => onPick(e.target.value)} className="sr-only" />
     </label>
@@ -132,7 +132,7 @@ export function PasteButton({ label }: { label: string }) {
       className="flex h-14 w-13 flex-col items-center justify-center gap-1 rounded-xl border border-border/55 bg-ink-300/80 text-txt-1"
     >
       <Icon.Clipboard size={20} className="text-primary-300" />
-      <span className="text-[9px] leading-none">{label}</span>
+      <span className="text-[0.5625rem] leading-none">{label}</span>
     </button>
   );
 }
@@ -146,7 +146,7 @@ export function ClipboardActionButton({ title, label, disabled, onClick, childre
       title={title}
       disabled={disabled}
       onClick={onClick}
-      className={`flex items-center gap-1 rounded-lg px-1.5 py-1 text-[10px] leading-none transition-colors ${
+      className={`flex items-center gap-1 rounded-lg px-1.5 py-1 text-3xs leading-none transition-colors ${
         disabled ? "text-txt-4" : "text-txt-2 hover:bg-ink-300"
       }`}
     >

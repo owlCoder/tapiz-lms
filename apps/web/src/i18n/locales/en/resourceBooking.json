@@ -41,7 +41,7 @@
     "actions": "Actions",
     "edit": "Edit",
     "delete": "Delete",
-    "empty": "Nothing defined yet",
+    "empty": "Nothing added yet.",
     "searchRooms": "Search rooms",
     "searchEquipment": "Search equipment",
     "noMatches": "Nothing matches that search."
@@ -129,7 +129,7 @@
     "prevDay": "Previous day",
     "nextDay": "Next day",
     "today": "Today",
-    "empty": "No bookings for this day",
+    "empty": "No bookings for this day. Select a free slot to request it.",
     "free": "Free",
     "requestSlot": "Request this slot",
     "statusPending": "Pending",
@@ -167,5 +167,12 @@
     "rejectError": "Failed to reject the booking",
     "rejectTitle": "Reject this request?",
     "rejectDescription": "The requesting assistant will be notified by email."
+  },
+  "toasts": {
+    "roomSaved": "Room saved.",
+    "roomDeleted": "Room deleted.",
+    "equipmentSaved": "Equipment saved.",
+    "equipmentDeleted": "Equipment deleted.",
+    "deleteError": "Delete failed. Please try again."
   }
 }

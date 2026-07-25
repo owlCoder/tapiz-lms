@@ -5,6 +5,9 @@ import type { BookingOrgContext, RoomType } from "@tapizlabs/sdk/resource-bookin
 export const rbKeys = {
   rooms:              ()               => ["resource-booking", "rooms"] as const,
   roomEquipment:       (roomId: number) => ["resource-booking", "room-equipment", roomId] as const,
+  // Distinct from `roomEquipment`: same room, but the booking-plane endpoint returns a different
+  // payload than the FM admin one. Sharing a key made whichever mounted first serve both.
+  roomEquipmentForBooking: (roomId: number) => ["resource-booking", "room-equipment-booking", roomId] as const,
   bookableRooms:       ()               => ["resource-booking", "bookable-rooms"] as const,
   resources:          ()               => ["resource-booking", "resources"] as const,
   bookableResources:  ()               => ["resource-booking", "bookable-resources"] as const,
@@ -84,6 +87,7 @@ export function useAddRoomEquipment() {
       resourceBookingService.addRoomEquipment(roomId, data).then((r) => r.data),
     onSuccess: (_res, variables) => {
       qc.invalidateQueries({ queryKey: rbKeys.roomEquipment(variables.roomId) });
+      qc.invalidateQueries({ queryKey: rbKeys.roomEquipmentForBooking(variables.roomId) });
     },
   });
 }
@@ -95,6 +99,7 @@ export function useUpdateRoomEquipment() {
       resourceBookingService.updateRoomEquipment(roomId, equipmentId, data).then((r) => r.data),
     onSuccess: (_res, variables) => {
       qc.invalidateQueries({ queryKey: rbKeys.roomEquipment(variables.roomId) });
+      qc.invalidateQueries({ queryKey: rbKeys.roomEquipmentForBooking(variables.roomId) });
     },
   });
 }
@@ -106,6 +111,7 @@ export function useRemoveRoomEquipment() {
       resourceBookingService.removeRoomEquipment(roomId, equipmentId),
     onSuccess: (_res, variables) => {
       qc.invalidateQueries({ queryKey: rbKeys.roomEquipment(variables.roomId) });
+      qc.invalidateQueries({ queryKey: rbKeys.roomEquipmentForBooking(variables.roomId) });
     },
   });
 }
@@ -180,7 +186,7 @@ export function useBookableResources() {
 /** A room's fixed inventory, shown read-only alongside the room picker during booking. */
 export function useRoomEquipmentForBooking(roomId: number) {
   return useQuery({
-    queryKey: rbKeys.roomEquipment(roomId),
+    queryKey: rbKeys.roomEquipmentForBooking(roomId),
     queryFn:  () => resourceBookingService.getRoomEquipmentForBooking(roomId).then((r) => r.data),
     enabled:  roomId > 0,
   });

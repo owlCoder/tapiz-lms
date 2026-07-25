@@ -1,5 +1,8 @@
 import { and, eq, gte, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
+
+/** Either the pooled handle or an open transaction — these readers are safe inside both. */
+type DbOrTx = Db | Parameters<Parameters<Db["transaction"]>[0]>[0];
 import {
   officeHoursBookings,
   officeHoursSlots,
@@ -35,7 +38,7 @@ export function rowToBookingDto(row: BookingRow): BookingDto {
 }
 
 export async function findConfirmedBookingCounts(
-  db: Db,
+  db: DbOrTx,
   slotIds: number[],
 ): Promise<Map<number, number>> {
   if (slotIds.length === 0) return new Map();
@@ -56,7 +59,7 @@ export async function findConfirmedBookingCounts(
 }
 
 export async function getConfirmedBookingCount(
-  db: Db,
+  db: DbOrTx,
   slotId: number,
 ): Promise<number> {
   const counts = await findConfirmedBookingCounts(db, [slotId]);

@@ -27,7 +27,7 @@ export function ProfileCard({
   return (
     <article className="relative overflow-hidden rounded-2xl border border-border/40 bg-ink-200/12 p-4">
       <div aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-primary-300/6 blur-3xl" />
-      <h3 className="mb-4 font-display text-[15px] font-bold text-txt-1">{t("profileCard.account")}</h3>
+      <h3 className="mb-4 font-display text-sm-plus font-bold text-txt-1">{t("profileCard.account")}</h3>
       <div className="relative flex items-start gap-4">
         <div className="grid size-14 shrink-0 place-items-center rounded-2xl border border-primary-300/25 bg-primary-300/10 text-base font-bold text-primary-300 shadow-[inset_0_0_20px_rgba(77,166,255,0.04)]">
           {initials}
@@ -45,7 +45,7 @@ export function ProfileCard({
           <div className="mt-3 flex items-center gap-2 rounded-xl border border-border/50 bg-ink-100/50 px-3 py-2">
             <Mail size={13} className="shrink-0 text-primary-300" />
             <span
-              className="min-w-0 truncate text-[13px] text-txt-2"
+              className="min-w-0 truncate text-xs-plus text-txt-2"
               title={displayEmail}
             >
               {displayEmail}
@@ -57,7 +57,7 @@ export function ProfileCard({
             >
               {copied ? <Check size={13} className="text-good" /> : <Copy size={13} />}
               {copied && (
-                <span className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-border-hi bg-ink-400 px-2 py-0.5 text-[11px] text-txt-2">
+                <span className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-border-hi bg-ink-400 px-2 py-0.5 text-2xs text-txt-2">
                   {t("profileCard.copied")}
                 </span>
               )}

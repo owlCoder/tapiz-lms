@@ -93,10 +93,20 @@ export class InstitutionService implements IInstitutionService {
   }
 
   async updateFaculty(id: number, data: Partial<Omit<Faculty, "id" | "createdAt">>): Promise<Result<Faculty>> {
+    // Read the current parent before the write: when the patch moves the faculty to another
+    // university, busting only the incoming `universityId` would leave the faculty listed under
+    // its old university for the full 24h TTL, so it would appear in both at once.
+    const existing = await this.facultyRepo.findById(id);
+    const previousUniversityId = existing.ok ? existing.value?.universityId : undefined;
     const result = await this.facultyRepo.update(id, data);
-    // universityId isn't guaranteed to be in a partial update — invalidate broadly rather than
-    // risk leaving a stale list cached under the wrong (or an unknown) university.
-    if (result.ok) await invalidateFacultiesCache(data.universityId);
+    if (result.ok) {
+      // universityId isn't guaranteed to be in a partial update — passing `undefined` invalidates
+      // broadly rather than risk leaving a stale list cached under an unknown university.
+      await invalidateFacultiesCache(data.universityId);
+      if (previousUniversityId !== undefined && previousUniversityId !== data.universityId) {
+        await invalidateFacultiesCache(previousUniversityId);
+      }
+    }
     return result;
   }
 

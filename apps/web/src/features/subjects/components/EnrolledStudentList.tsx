@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../shared/components/shared/NoStudentsState";
-import { UserPlus, UserMinus } from "@tapizlabs/ui";
+import { ConfirmDialog, UserPlus, UserMinus } from "@tapizlabs/ui";
 import { StudentSubject } from "../../../shared/models/StudentSubject";
 import { smerStyle } from "../../../config/smerConfig";
 import { SkeletonRows } from "../../../shared/components/ui/skeleton/SkeletonLoaderRows";
@@ -32,6 +33,9 @@ export function EnrolledStudentList({
   onUnenroll, onBatchUnenroll, onPageChange, onClearFilter, filterBar, searchValue, onSearchChange,
 }: EnrolledProps) {
   const { t } = useTranslation("subjects");
+  // Detaches every student on the page at once, which cannot be undone in bulk, and the button
+  // sits beside the filter/pagination controls where a misclick is easy.
+  const [confirmBatch, setConfirmBatch] = useState(false);
   return (
     <div className="card">
       <div className="flex items-center justify-between pb-2">
@@ -46,7 +50,7 @@ export function EnrolledStudentList({
         </h3>
         {!loadingEnrolled && pageStudents.length > 0 && (
           <button
-            onClick={onBatchUnenroll}
+            onClick={() => setConfirmBatch(true)}
             disabled={batchUnenrollLoading || loadingEnrolled || enrollLoading !== null}
             className="inline-flex items-center gap-1 rounded-sm text-xs font-medium text-warn border border-warn px-2.5 py-1 hover:bg-warn/10 transition-colors disabled:opacity-50"
           >
@@ -108,6 +112,18 @@ export function EnrolledStudentList({
           </div>
           <Pagination page={page} totalPages={totalPages} onChange={onPageChange} />
         </>
+      )}
+
+      {confirmBatch && (
+        <ConfirmDialog
+          title={t("enrollment.unenrollVisibleConfirmTitle", { count: pageStudents.length })}
+          description={t("enrollment.unenrollVisibleConfirmDescription")}
+          confirmLabel={t("enrollment.unenrollVisible")}
+          danger
+          icon={<UserMinus size={16} />}
+          onConfirm={() => { onBatchUnenroll(); setConfirmBatch(false); }}
+          onCancel={() => setConfirmBatch(false)}
+        />
       )}
     </div>
   );

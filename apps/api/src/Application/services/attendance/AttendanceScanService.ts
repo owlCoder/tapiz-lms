@@ -67,12 +67,24 @@ export class AttendanceScanService {
     let cachedSession = await getSessionScanCache(dto.sessionId).catch(() => null);
     try {
       if (cachedSession) {
+        // The Lua script reads SISMEMBER on the enrollment set; a missing key (TTL expiry, eviction,
+        // or a subject never warmed on this instance) makes SISMEMBER return 0, which the script
+        // reports as `not_enrolled` — locking out genuinely enrolled students. Warm it first and
+        // tell the script whether the set is actually authoritative, as `scanStudent` does.
+        const enrollmentReady = await this.ensureEnrollmentWarm(cachedSession.subjectId);
+        if (!enrollmentReady) {
+          // Warming failed, so the script below cannot enforce enrollment — check it against the DB
+          // here rather than letting an unenrolled scan through.
+          const enrolledResult = await this.enrollmentChecker.isStudentEnrolled(studentId, cachedSession.subjectId);
+          if (!enrolledResult.ok) return enrolledResult;
+          if (!enrolledResult.value) return notEnrolled();
+        }
         const result = await atomicScan({
           entry,
           token: dto.token,
           sessionScanKey: sessionScanKey(dto.sessionId),
           enrollmentKey: enrollmentSetKey(cachedSession.subjectId),
-          enrollmentKeyPopulated: true,
+          enrollmentKeyPopulated: enrollmentReady,
           nowSeconds,
           subjectId: cachedSession.subjectId,
           sessionType: cachedSession.sessionType,
@@ -129,12 +141,21 @@ export class AttendanceScanService {
 
     if (subjectId !== undefined && assistantId !== undefined && sessionType !== undefined) {
       try {
+        // Same missing-key hazard as the fast path above: only let the script enforce enrollment
+        // when the set is genuinely populated. When warming fails, verify against the DB first —
+        // the script writes the pending row itself, so enrollment must be settled before it runs.
+        const enrollmentReady = await this.ensureEnrollmentWarm(subjectId);
+        if (!enrollmentReady) {
+          const enrolledResult = await this.enrollmentChecker.isStudentEnrolled(studentId, subjectId);
+          if (!enrolledResult.ok) return enrolledResult;
+          if (!enrolledResult.value) return notEnrolled();
+        }
         const result = await atomicScan({
           entry,
           token: dto.token,
           sessionScanKey: sessionScanKey(dto.sessionId),
           enrollmentKey: enrollmentSetKey(subjectId),
-          enrollmentKeyPopulated: true,
+          enrollmentKeyPopulated: enrollmentReady,
           nowSeconds,
           subjectId,
           sessionType,

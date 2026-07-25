@@ -37,10 +37,10 @@ function PlanCard({ plan }: { plan: PlanDef }) {
         <div className="font-display text-2xl font-bold text-txt-1 mt-0.5">{plan.price}</div>
         {plan.period && <div className="mt-0.5 text-xs text-txt-4">{plan.period}</div>}
       </div>
-      <p className="text-[13px] leading-relaxed text-txt-3">{plan.desc}</p>
+      <p className="text-xs-plus leading-relaxed text-txt-3">{plan.desc}</p>
       <ul className="flex flex-col gap-1.5">
         {plan.features.map((f) => (
-          <li key={f} className="flex items-start gap-2 text-[13px] text-txt-2">
+          <li key={f} className="flex items-start gap-2 text-xs-plus text-txt-2">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={plan.accent} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="mt-px shrink-0">
               <polyline points="20 6 9 17 4 12" />
             </svg>

@@ -96,14 +96,14 @@ export function QuestionBankRow({
             <span className="block truncate text-base font-semibold text-txt-1 group-hover:text-primary-300">{bank.name}</span>
           </button>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
+            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-2xs text-txt-3">
               {t("banks.questions_other", { count: bank.questionCount })}
             </span>
-            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
+            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-2xs text-txt-3">
               {bank.questionCount === 0 ? t("banks.noQuestionsEmpty") : t("banks.viewQuestions")}
             </span>
             {bank.isLinked && (
-              <span className="flex items-center gap-1 rounded-full border border-primary-300/20 bg-primary-300/8 px-2 py-0.5 text-[11px] text-primary-300">
+              <span className="flex items-center gap-1 rounded-full border border-primary-300/20 bg-primary-300/8 px-2 py-0.5 text-2xs text-primary-300">
                 <Icon.Link2 size={10} />
                 {t("banks.link.linkedBadge")}
               </span>

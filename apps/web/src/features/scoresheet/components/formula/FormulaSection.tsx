@@ -20,21 +20,21 @@ export function FormulaSection({ numCols, formula, formulaError, onChange }: For
       <FormulaBuilder numCols={numCols} formula={formula} onChange={onChange} />
 
       {formulaError && (
-        <p className="text-[11px] text-warn flex items-center gap-1">
+        <p className="text-2xs text-warn flex items-center gap-1">
           <Info size={10} /> {formulaError}
         </p>
       )}
       {formula && !formulaError && (
-        <p className="text-[11px] text-good flex items-center gap-1">
+        <p className="text-2xs text-good flex items-center gap-1">
           <Check size={10} /> {t("formula.validFormula")}
         </p>
       )}
 
       <details className="group">
-        <summary className="text-[10px] text-txt-3 cursor-pointer hover:text-txt-2 select-none">
+        <summary className="text-3xs text-txt-3 cursor-pointer hover:text-txt-2 select-none">
           {t("formula.syntaxExamples")}
         </summary>
-        <div className="mt-1.5 bg-ink-100 rounded-lg p-2.5 text-[10px] text-txt-2 space-y-1">
+        <div className="mt-1.5 bg-ink-100 rounded-lg p-2.5 text-3xs text-txt-2 space-y-1">
           <p>
             <span className="font-mono bg-ink-100 px-1 rounded border border-border">col7 + col8 + col9</span> - {t("formula.exampleSum")}
           </p>

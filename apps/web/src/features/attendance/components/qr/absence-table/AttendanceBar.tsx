@@ -8,7 +8,7 @@ function resolveBarColor(percent: number) {
 
 export function AttendanceBar({ attended, total }: AttendanceBarProps) {
   if (total === 0) {
-    return <span className="text-[11px] text-txt-4">-</span>;
+    return <span className="text-2xs text-txt-4">-</span>;
   }
 
   const percent = Math.round((attended / total) * 100);
@@ -18,7 +18,7 @@ export function AttendanceBar({ attended, total }: AttendanceBarProps) {
       <div className="relative h-1 flex-1 rounded-full bg-ink-400 overflow-hidden">
         <div className="absolute inset-y-0 left-0" style={{ width: `${percent}%`, background: resolveBarColor(percent) }} />
       </div>
-      <span className="text-[11px] whitespace-nowrap text-txt-3">
+      <span className="text-2xs whitespace-nowrap text-txt-3">
         {attended}/{total}
       </span>
     </div>

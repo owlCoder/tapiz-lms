@@ -130,7 +130,7 @@ export function TapizCaptcha({ onVerified }: Props) {
               );
             })}
           </div>
-          <p className="text-[11px] text-txt-3 mt-2">
+          <p className="text-2xs text-txt-3 mt-2">
             {t("captcha.footer")}
           </p>
         </>

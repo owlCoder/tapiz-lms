@@ -5,6 +5,7 @@ import { useAddRoomEquipment, useRemoveRoomEquipment, useRoomEquipment } from ".
 import { Button, EmptyState, SidePanel, Skeleton } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { adminInputClass as iS, Field } from "../../admin";
+import { DeleteResourceDialog } from "./DeleteResourceDialog";
 
 interface RoomEquipmentEditorProps {
   room: RoomDto | null;
@@ -27,7 +28,10 @@ export function RoomEquipmentEditor({ room, isOpen, onClose }: RoomEquipmentEdit
 
   const { data: items = [], isLoading } = useRoomEquipment(roomId);
   const { mutate: addItem, isPending: adding } = useAddRoomEquipment();
-  const { mutate: removeItem } = useRemoveRoomEquipment();
+  const { mutate: removeItem, isPending: removing } = useRemoveRoomEquipment();
+  // Deleting inventory is destructive and unrecoverable, so it confirms first like every other
+  // destructive action in this feature.
+  const [deleteTarget, setDeleteTarget] = useState<{ id: number; name: string } | null>(null);
 
   const handleAdd = () => {
     if (!name.trim() || !room) return;
@@ -87,7 +91,7 @@ export function RoomEquipmentEditor({ room, isOpen, onClose }: RoomEquipmentEdit
                   variant="outline-danger"
                   size="xs"
                   icon={<Icon.Trash size={13} />}
-                  onClick={() => removeItem({ roomId, equipmentId: item.id })}
+                  onClick={() => setDeleteTarget(item)}
                 >
                   {t("table.delete")}
                 </Button>
@@ -96,6 +100,16 @@ export function RoomEquipmentEditor({ room, isOpen, onClose }: RoomEquipmentEdit
           </ul>
         )}
       </div>
+
+      <DeleteResourceDialog
+        target={deleteTarget}
+        loading={removing}
+        onConfirm={() => {
+          if (!deleteTarget) return;
+          removeItem({ roomId, equipmentId: deleteTarget.id }, { onSettled: () => setDeleteTarget(null) });
+        }}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </SidePanel>
   );
 }

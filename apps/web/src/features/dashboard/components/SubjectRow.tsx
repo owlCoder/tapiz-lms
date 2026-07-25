@@ -16,7 +16,7 @@ export function SubjectRow({ name, code, terms, pct, enrolled, isAtRisk = false 
       style={{ gridTemplateColumns: "1fr 90px 60px" }}>
       <div>
         <div className="font-display text-sm font-semibold text-txt-1">{name}</div>
-        <div className="text-[11px] font-semibold text-txt-3 mt-0.5">
+        <div className="text-2xs font-semibold text-txt-3 mt-0.5">
           {code} · {enrolled} upisanih
           {isAtRisk && <span className="text-warn ml-2">u riziku</span>}
         </div>
@@ -24,7 +24,7 @@ export function SubjectRow({ name, code, terms, pct, enrolled, isAtRisk = false 
           <div className={`absolute inset-0 rounded-full ${barColor} transition-[width_.8s_ease]`} style={{ width: pct === 0 ? "2%" : `${pct}%` }} />
         </div>
       </div>
-      <div className="text-[13px] text-txt-2 text-right">{terms}</div>
+      <div className="text-xs-plus text-txt-2 text-right">{terms}</div>
       <div className={`font-display text-base font-semibold text-right ${isAtRisk || pct < 70 ? "text-warn" : pct === 0 ? "text-txt-4" : ""}`}>{pct}%</div>
     </div>
   );

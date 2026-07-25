@@ -106,13 +106,13 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
       }
     >
         <div className="space-y-4">
-          <p className="text-[12px] text-txt-3 leading-relaxed">
+          <p className="text-xs text-txt-3 leading-relaxed">
             {t("institutionSetup.description")}
           </p>
 
           <div className="space-y-3">
             <div>
-              <label className="block text-[11px] font-semibold text-txt-3 mb-1.5">{t("institutionSetup.universityLabel")}</label>
+              <label className="block text-2xs font-semibold text-txt-3 mb-1.5">{t("institutionSetup.universityLabel")}</label>
               <SelectWrap>
                 <select className={sS} value={univId} onChange={(e) => setUnivId(e.target.value)}>
                   <option value="">{t("institutionSetup.universityPlaceholder")}</option>
@@ -124,7 +124,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-txt-3 mb-1.5">{t("institutionSetup.facultyLabel")}</label>
+              <label className="block text-2xs font-semibold text-txt-3 mb-1.5">{t("institutionSetup.facultyLabel")}</label>
               <SelectWrap>
                 <select
                   className={sS}
@@ -138,7 +138,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
                   ))}
                 </select>
               </SelectWrap>
-              {loadingFac && <p className="mt-1 text-[11px] text-txt-4">{t("institutionSetup.loadingFaculties")}</p>}
+              {loadingFac && <p className="mt-1 text-2xs text-txt-4">{t("institutionSetup.loadingFaculties")}</p>}
             </div>
           </div>
 

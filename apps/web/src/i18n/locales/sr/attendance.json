@@ -128,6 +128,8 @@
     "title": "Rotirajući QR",
     "revokeBtn": "Poništi QR kod",
     "revokeBtnShort": "Invalidacija koda",
+    "revokeConfirmTitle": "Poništiti ovaj QR kod?",
+    "revokeConfirmDescription": "Studenti više neće moći da se prijave ovim kodom. Već evidentirano prisustvo ostaje sačuvano.",
     "rotateBtn": "Osveži QR kod",
     "rotateBtnShort": "Rotacija koda",
     "rotateTitle": "Ručno osveži QR kod",

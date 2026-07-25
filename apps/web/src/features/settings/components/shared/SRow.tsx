@@ -62,7 +62,7 @@ export function SRow({
         <div className={`font-display text-sm font-semibold ${danger ? "text-warn" : "text-txt-1"}`}>
           {label}
         </div>
-        <div className="mt-0.5 text-[13px] leading-snug text-txt-3">{desc}</div>
+        <div className="mt-0.5 text-xs-plus leading-snug text-txt-3">{desc}</div>
       </div>
       <span className="shrink-0 text-txt-4 transition-colors group-hover:text-txt-2">
         {right ?? <ChevronRight size={14} />}

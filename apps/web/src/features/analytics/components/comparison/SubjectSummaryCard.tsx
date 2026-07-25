@@ -37,7 +37,7 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
       <div className="p-5">
         <div className="flex items-start justify-between mb-3">
           <div>
-            <p className="text-[11px] font-semibold text-txt-4">
+            <p className="text-2xs font-semibold text-txt-4">
               {isPrimary ? t("compare.subjectA") : t("compare.subjectB")}
             </p>
             <p className="mt-1 text-base font-semibold text-txt-1">{subject.name}</p>
@@ -52,14 +52,14 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
           <div className="flex items-center gap-2 rounded-xl border border-border/45 bg-ink-100/40 p-3">
             <Users size={14} className="text-txt-4" />
             <div>
-              <p className="text-[10px] text-txt-4">{t("compare.enrolled")}</p>
+              <p className="text-3xs text-txt-4">{t("compare.enrolled")}</p>
               <p className="text-sm font-semibold text-txt-1">{enrolled}</p>
             </div>
           </div>
           <div className="flex items-center gap-2 rounded-xl border border-border/45 bg-ink-100/40 p-3">
             <Calendar size={14} className="text-txt-4" />
             <div>
-              <p className="text-[10px] text-txt-4">{t("compare.sessions")}</p>
+              <p className="text-3xs text-txt-4">{t("compare.sessions")}</p>
               <p className="text-sm font-semibold text-txt-1">{sessions}</p>
             </div>
           </div>
@@ -67,7 +67,7 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
 
         <div className="mt-3">
           <div className="flex justify-between items-center mb-1">
-            <p className="text-[10px] text-txt-4">{t("compare.avgAttendance")}</p>
+            <p className="text-3xs text-txt-4">{t("compare.avgAttendance")}</p>
             <p className={`text-sm font-bold ${attendanceColor}`}>{attendancePct}%</p>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-ink-500">
@@ -78,7 +78,7 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
         <div className="mt-3 flex justify-between items-center">
           <div className="flex items-center gap-1">
             <Info size={12} className={atRisk > 0 ? "text-warn" : "text-txt-4"} />
-            <p className="mt-0.5 text-[10px] text-txt-4">{t("compare.atRiskStudents")}</p>
+            <p className="mt-0.5 text-3xs text-txt-4">{t("compare.atRiskStudents")}</p>
           </div>
           <p className={`text-sm font-bold ${atRisk > 0 ? "text-warn" : "text-txt-3"}`}>{atRisk}</p>
         </div>

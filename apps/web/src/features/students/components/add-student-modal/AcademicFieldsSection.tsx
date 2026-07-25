@@ -57,7 +57,7 @@ export function AcademicFieldsSection({ form, t, onFieldChange }: AcademicFields
       <div>
         <label className="label">
           {t("students.add.groupLabel")}{" "}
-          <span className="text-[10px] font-normal text-txt-3">{t("students.add.groupOptional")}</span>
+          <span className="text-3xs font-normal text-txt-3">{t("students.add.groupOptional")}</span>
         </label>
         <input
           className="input-field w-full"

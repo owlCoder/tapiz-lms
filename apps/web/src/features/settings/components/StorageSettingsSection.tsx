@@ -56,7 +56,7 @@ function StorageSettingsCardContent() {
 
   return (
     <SettingsCard>
-      <h3 className="mb-3 font-display text-[15px] font-bold text-txt-1">{t("storage.title")}</h3>
+      <h3 className="mb-3 font-display text-sm-plus font-bold text-txt-1">{t("storage.title")}</h3>
       <div className="space-y-3">
         <SRow
           icon={<Gear size={18} />}
@@ -71,7 +71,7 @@ function StorageSettingsCardContent() {
         <div className="mt-4 space-y-3 rounded-2xl border border-border/55 bg-ink-100/48 p-4">
           <div>
             <div className="font-display text-sm font-semibold text-txt-1">{t("storage.formTitle")}</div>
-            <p className="mt-1 text-[13px] text-txt-3">{t("storage.formDesc")}</p>
+            <p className="mt-1 text-xs-plus text-txt-3">{t("storage.formDesc")}</p>
           </div>
           <SInput label={t("storage.endpoint")} value={form.endpoint} onChange={(v) => setForm((f) => ({ ...f, endpoint: v }))} />
           <SInput label={t("storage.region")} value={form.region} onChange={(v) => setForm((f) => ({ ...f, region: v }))} />

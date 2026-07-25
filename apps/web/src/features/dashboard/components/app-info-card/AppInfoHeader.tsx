@@ -12,13 +12,13 @@ export function AppInfoHeader({ healthy, overallConfig }: AppInfoHeaderProps) {
         <div className="grid size-9 shrink-0 place-items-center rounded-lg border border-primary-300/15 bg-tint-lavender text-primary-300">
           <Info size={16} />
         </div>
-        <span className="text-[11px] font-semibold text-txt-2">Tapiz LMS</span>
+        <span className="text-2xs font-semibold text-txt-2">Tapiz LMS</span>
       </div>
       <a
         href="https://status.tapiz.site"
         target="_blank"
         rel="noopener noreferrer"
-        className={`flex items-center gap-1.5 text-[11px] font-semibold transition-colors hover:text-primary-300 ${overallConfig.color}`}
+        className={`flex items-center gap-1.5 text-2xs font-semibold transition-colors hover:text-primary-300 ${overallConfig.color}`}
       >
         <span
           className={`inline-block w-1.5 h-1.5 rounded-full shrink-0 ${overallConfig.dot}${healthy ? " animate-pulse" : ""}`}

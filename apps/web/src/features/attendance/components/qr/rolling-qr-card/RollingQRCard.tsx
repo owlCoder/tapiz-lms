@@ -1,7 +1,7 @@
 import { memo, useRef, useEffect, useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { sessionService } from "@tapizlabs/sdk/attendance";
-import { Badge, QrCode } from "@tapizlabs/ui";
+import { Badge, ConfirmDialog, QrCode } from "@tapizlabs/ui";
 import { QRImagePanel } from "./QRImagePanel";
 import { RollingQRActions } from "./RollingQRActions";
 import { RollingQRHeader } from "./RollingQRHeader";
@@ -22,6 +22,9 @@ export const RollingQRCard = memo(function RollingQRCard({
   const [current, setCurrent] = useState(initialRef.current);
   const [rotating, setRotating] = useState(false);
   const [invalidating, setInvalidating] = useState(false);
+  // Revoking ends a live session for everyone still scanning and cannot be undone, and the
+  // button sits directly beside the harmless "rotate", so it is confirmed rather than immediate.
+  const [confirmInvalidate, setConfirmInvalidate] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   // Compute initial expired state synchronously so first render is correct
@@ -78,6 +81,7 @@ export const RollingQRCard = memo(function RollingQRCard({
   // -- invalidate session -----------------------------------------------------
   const handleInvalidate = useCallback(async () => {
     if (invalidating) return;
+    setConfirmInvalidate(false);
     setInvalidating(true);
     setError(null);
     try {
@@ -222,12 +226,23 @@ export const RollingQRCard = memo(function RollingQRCard({
               rotateLabel={t("qrCard.rotateBtn")}
               rotateLabelShort={t("qrCard.rotateBtnShort")}
               rotateTitle={t("qrCard.rotateTitle")}
-              onInvalidate={handleInvalidate}
+              onInvalidate={() => setConfirmInvalidate(true)}
               onRotate={rotate}
             />
           </div>
         </div>
       </div>
+
+      {confirmInvalidate && (
+        <ConfirmDialog
+          title={t("qrCard.revokeConfirmTitle")}
+          description={t("qrCard.revokeConfirmDescription")}
+          confirmLabel={t("qrCard.revokeBtn")}
+          danger
+          onConfirm={handleInvalidate}
+          onCancel={() => setConfirmInvalidate(false)}
+        />
+      )}
     </article>
   );
 });

@@ -49,7 +49,7 @@ function OptionRow({ opt, language, onSelect }: { opt: Option; language: Languag
         background: active ? 'color-mix(in srgb, var(--color-primary-300) 8%, transparent)' : undefined,
       }}
     >
-      <span className="flex h-5 w-7 shrink-0 items-center justify-center rounded-xs border border-border bg-ink-300 text-[10px] font-semibold">{opt.short}</span>
+      <span className="flex h-5 w-7 shrink-0 items-center justify-center rounded-xs border border-border bg-ink-300 text-3xs font-semibold">{opt.short}</span>
       <span>{opt.label}</span>
       {active && (
         <svg className="ml-auto" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">

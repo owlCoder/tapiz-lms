@@ -118,7 +118,7 @@ export function QrScannerModal({ onClose }: Props) {
           <div className="flex items-center gap-3">
             <span className="grid size-10 place-items-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><QrCode size={18} /></span>
             <div>
-              <h2 className="font-display text-[15px] font-bold text-txt-1">{t("account.qrScanning")}</h2>
+              <h2 className="font-display text-sm-plus font-bold text-txt-1">{t("account.qrScanning")}</h2>
               <p className="mt-0.5 text-xs text-txt-3">{t("account.qrScanInstruction")}</p>
             </div>
           </div>

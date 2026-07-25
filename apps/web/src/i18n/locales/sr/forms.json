@@ -89,7 +89,10 @@
     "date": "Datum",
     "moreFields": "polja",
     "details": "Detalji",
-    "empty": "Nema prijavljenih odgovora"
+    "empty": "Nema prijavljenih odgovora",
+    "deleteConfirmTitle": "Obrisati ovaj odgovor?",
+    "deleteConfirmDescription": "Poslati odgovori se trajno uklanjaju i ne mogu se vratiti.",
+    "deleteConfirmAction": "Obriši odgovor"
   },
   "modal": {
     "responseTitle": "Odgovor #{{index}}",
@@ -212,19 +215,19 @@
     "empty": "Nema otvorenih formi za ovaj predmet.",
     "openUntil": "Otvoreno do",
     "fill": "Popuni",
-    "yourAnswer": "Tvoj odgovor",
+    "yourAnswer": "Vaš odgovor",
     "responded": "Popunjeno",
     "notResponded": "Nije popunjeno",
     "submit": "Pošalji",
     "submitting": "Slanje…",
     "submitError": "Nije moguće poslati formu.",
     "alreadyResponded": "Već ste popunili ovu formu.",
-    "viewMyAnswer": "Pogledaj moj odgovor",
+    "viewMyAnswer": "Pogledajte svoj odgovor",
     "backToList": "Nazad na forme",
     "required": "Obavezno",
-    "textPlaceholder": "Tvoj odgovor",
-    "numberPlaceholder": "Unesi broj",
-    "selectPlaceholder": "Izaberi opciju",
-    "submittedThanks": "Hvala - tvoj odgovor je sačuvan."
+    "textPlaceholder": "Vaš odgovor",
+    "numberPlaceholder": "Unesite broj",
+    "selectPlaceholder": "Izaberite opciju",
+    "submittedThanks": "Hvala, vaš odgovor je sačuvan."
   }
 }

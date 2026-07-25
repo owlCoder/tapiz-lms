@@ -26,7 +26,7 @@ export function SheetList({ sheets, activeSheetId, onSelectSheet, onNewSheet, lo
     label: (
       <span className="flex items-center gap-1.5">
         <span>{sheet.name}</span>
-        <span className="text-[11px] font-normal text-txt-3">{sheet.academicYear}</span>
+        <span className="text-2xs font-normal text-txt-3">{sheet.academicYear}</span>
       </span>
     ),
   }));

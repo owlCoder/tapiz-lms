@@ -149,7 +149,7 @@ export function PracticalActivityDetail({ activityId, subjectId, autoOpenSubmiss
                   <Icon.FileText size={14} className="shrink-0 text-txt-4" />
                   <div className="min-w-0">
                     <p className="truncate text-xs font-medium text-txt-1">{attachment.fileName}</p>
-                    <p className="text-[10px] text-txt-4">{formatBytes(attachment.size)}</p>
+                    <p className="text-3xs text-txt-4">{formatBytes(attachment.size)}</p>
                   </div>
                 </div>
                 <div className="flex shrink-0 gap-1.5">

@@ -29,7 +29,7 @@ export function SettingsSidebarNav<T extends string>({
               onClick={() => onChange(item.id)}
               title={item.label}
               aria-current={active ? "true" : undefined}
-              className={`group relative flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-left text-[12.5px] font-semibold whitespace-nowrap transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/35 sm:min-h-10 sm:w-full sm:gap-2.5 sm:rounded-lg sm:px-2.5 sm:py-2 sm:before:absolute sm:before:-left-2.5 sm:before:top-2 sm:before:bottom-2 sm:before:w-0.5 sm:before:rounded-full sm:before:transition-colors ${
+              className={`group relative flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-left text-xs font-semibold whitespace-nowrap transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/35 sm:min-h-10 sm:w-full sm:gap-2.5 sm:rounded-lg sm:px-2.5 sm:py-2 sm:before:absolute sm:before:-left-2.5 sm:before:top-2 sm:before:bottom-2 sm:before:w-0.5 sm:before:rounded-full sm:before:transition-colors ${
                 active
                   ? "bg-primary-300/12 text-primary-300 sm:before:bg-primary-300"
                   : "text-txt-3 hover:bg-ink-300/45 hover:text-txt-1 sm:before:bg-transparent"

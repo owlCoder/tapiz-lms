@@ -402,6 +402,13 @@ async function makeScopedService(overrides: {
   };
   const assistantRepo = {
     findById: async (id: number) => Ok({ id, facultyId: overrides.assistantFacultyById[id] ?? 999 } as never),
+    // The faculty-scoped guard reads the caller's roster once rather than one `findById` per
+    // instructor, so an id absent from this list is by definition another faculty's.
+    findByFaculty: async (facultyId: number) => Ok(
+      Object.entries(overrides.assistantFacultyById)
+        .filter(([, f]) => f === facultyId)
+        .map(([id]) => ({ id: Number(id), facultyId })) as never,
+    ),
   };
   const roomRepo = { findRoomsByFaculty: async () => Ok([makeRoom(1, "lecture_hall")]) };
   const noopLogger = { info() {}, warn() {}, error() {}, debug() {} };
@@ -437,6 +444,49 @@ test("generateVersion: an instructor from another faculty is rejected before gen
   assert.equal(result.ok, false, "a cross-faculty instructorId must not reach the solver or be persisted");
   if (result.ok) return;
   assert.match(JSON.stringify(result), /TIMETABLE_INSTRUCTOR_NOT_FOUND/);
+});
+
+// `createEntry` takes `roomId`/`instructorIds` straight off the request body, exactly like
+// `updateEntry`. Verifying the version belongs to the caller's faculty says nothing about those
+// ids, so without the same guard an FM could pin another faculty's room/staff into their own
+// timetable — and since collisions are checked per `versionId`, the owning faculty would never
+// see the clash.
+test("createEntry: an instructor from another faculty is rejected, not silently persisted", async () => {
+  const service = await makeScopedService({ facultySubjectIds: [10], assistantFacultyById: { 500: 999 } });
+  let created = false;
+  // Version 5 belongs to the caller's faculty (1); only the body's instructor is foreign.
+  (service as never as { repo: unknown }).repo = {
+    findVersionById: async () => Ok({ id: 5, facultyId: 1, status: "draft" }),
+    createEntry: async () => { created = true; return Ok({ id: 1 }); },
+  };
+
+  const result = await service.createEntry(1, 1, 5, {
+    subjectId: 10, sessionType: "lecture", dayOfWeek: 1,
+    startTime: "09:00", endTime: "11:00", roomId: null, instructorIds: [500],
+  } as never);
+
+  assert.equal(result.ok, false, "a cross-faculty instructorId must be rejected");
+  assert.equal(created, false, "the entry must not be written when scoping fails");
+  assert.match(JSON.stringify(result), /TIMETABLE_INSTRUCTOR_NOT_FOUND/);
+});
+
+test("createEntry: a room from another faculty is rejected, not silently persisted", async () => {
+  const service = await makeScopedService({ facultySubjectIds: [10], assistantFacultyById: { 100: 1 } });
+  let created = false;
+  // `makeScopedService`'s roomRepo only owns room 1; room 55 is another faculty's.
+  (service as never as { repo: unknown }).repo = {
+    findVersionById: async () => Ok({ id: 5, facultyId: 1, status: "draft" }),
+    createEntry: async () => { created = true; return Ok({ id: 1 }); },
+  };
+
+  const result = await service.createEntry(1, 1, 5, {
+    subjectId: 10, sessionType: "lecture", dayOfWeek: 1,
+    startTime: "09:00", endTime: "11:00", roomId: 55, instructorIds: [100],
+  } as never);
+
+  assert.equal(result.ok, false, "a cross-faculty roomId must be rejected");
+  assert.equal(created, false, "the entry must not be written when scoping fails");
+  assert.match(JSON.stringify(result), /ROOM_NOT_FOUND/);
 });
 
 test("generateVersion request guard: a realistic multi-subject fond semester is not rejected outright", async () => {

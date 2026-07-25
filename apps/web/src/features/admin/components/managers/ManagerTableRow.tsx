@@ -40,8 +40,8 @@ export function ManagerTableRow({ m, facultyLabel, universities, allFaculties, o
 
   const instInfo = (
     <div className="flex flex-col gap-0.5">
-      <span className="text-[11px] font-semibold text-txt-2">{facLabel}</span>
-      {univLabel && <span className="text-[10px] text-txt-4">{univLabel}</span>}
+      <span className="text-2xs font-semibold text-txt-2">{facLabel}</span>
+      {univLabel && <span className="text-3xs text-txt-4">{univLabel}</span>}
     </div>
   );
   const actions = (
@@ -60,8 +60,8 @@ export function ManagerTableRow({ m, facultyLabel, universities, allFaculties, o
   return (
     <>
       <tr className="hidden md:table-row border-t border-border transition-colors hover:bg-ink-300/50">
-        <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{m.firstName} {m.lastName}</td>
-        <td className="px-4 py-3 text-txt-3 text-[12px]">{m.email}</td>
+        <td className="px-4 py-3 font-semibold text-txt-1 text-xs-plus">{m.firstName} {m.lastName}</td>
+        <td className="px-4 py-3 text-txt-3 text-xs">{m.email}</td>
         <td className="px-4 py-3">{instInfo}</td>
         <td className="px-4 py-3"><StatusBadge active={m.isActive ?? false} /></td>
         <td className="px-4 py-3">{actions}</td>
@@ -70,8 +70,8 @@ export function ManagerTableRow({ m, facultyLabel, universities, allFaculties, o
         <td colSpan={5} className="px-4 py-3">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="font-semibold text-txt-1 text-[13px]">{m.firstName} {m.lastName}</p>
-              <p className="text-[12px] text-txt-3 truncate">{m.email}</p>
+              <p className="font-semibold text-txt-1 text-xs-plus">{m.firstName} {m.lastName}</p>
+              <p className="text-xs text-txt-3 truncate">{m.email}</p>
               <div className="mt-0.5">{instInfo}</div>
             </div>
             <StatusBadge active={m.isActive ?? false} />

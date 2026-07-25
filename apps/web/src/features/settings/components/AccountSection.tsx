@@ -128,7 +128,7 @@ export function AccountSection() {
 
       {}
       <SettingsCard>
-        <h3 className="mb-3 font-display text-[15px] font-bold text-txt-1">
+        <h3 className="mb-3 font-display text-sm-plus font-bold text-txt-1">
           {t("account.security")}
         </h3>
         <div className="space-y-3">
@@ -173,7 +173,7 @@ export function AccountSection() {
 
       {!isSuperAdmin && !isFacultyManager && (
         <SettingsCard>
-          <h3 className="mb-3 font-display text-[15px] font-bold text-txt-1">
+          <h3 className="mb-3 font-display text-sm-plus font-bold text-txt-1">
             {t("account.personalData")}
           </h3>
           <div className="space-y-3">

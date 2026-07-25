@@ -51,7 +51,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
   const scheduledRemS = Math.floor((scheduledRemaining % 60_000) / 1000);
 
   return (
-    <div className={`mt-2 flex flex-wrap items-center gap-0 overflow-hidden rounded-xl border border-border/70 text-[12px] shadow-sm ${isActive ? "bg-tint-peach" : "bg-ink-200"}`}>
+    <div className={`mt-2 flex flex-wrap items-center gap-0 overflow-hidden rounded-xl border border-border/70 text-xs shadow-sm ${isActive ? "bg-tint-peach" : "bg-ink-200"}`}>
       {/* Status label */}
       <div className="flex items-center gap-2.5 px-4 py-2.5 border-r border-border shrink-0">
         <div className={`w-7 h-7 shrink-0 flex items-center justify-center rounded-md border relative ${isActive ? "border-warn/40 bg-warn/10 text-warn" : "border-primary-300/15 bg-tint-lavender text-primary-300"}`}>
@@ -67,13 +67,13 @@ export function MaintenanceCard({ userId }: { userId: number }) {
       {isActive && (
         <>
           <div className="flex flex-col px-4 py-2.5 border-r border-border">
-            <span className="text-[11px] font-semibold text-txt-4 mb-0.5">{t("maintenance.remaining")}</span>
+            <span className="text-2xs font-semibold text-txt-4 mb-0.5">{t("maintenance.remaining")}</span>
             <span className="font-semibold tracking-[.04em] text-warn">{pad(remM)}:{pad(remS)}</span>
           </div>
           <div className="flex-1" />
           <button
             onClick={stop}
-            className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-warn hover:bg-warn/10 transition-colors text-[11px] font-medium shrink-0"
+            className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-warn hover:bg-warn/10 transition-colors text-2xs font-medium shrink-0"
           >
             <Ban size={12} />
             <span>{t("maintenance.stop")}</span>
@@ -85,7 +85,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
       {!isActive && scheduledStartAt && (
         <>
           <div className="flex flex-col px-4 py-2.5 border-r border-border">
-            <span className="text-[11px] font-semibold text-txt-4 mb-0.5">{t("maintenance.scheduledCountdown")}</span>
+            <span className="text-2xs font-semibold text-txt-4 mb-0.5">{t("maintenance.scheduledCountdown")}</span>
             <span className="font-semibold tracking-[.04em] text-primary-300">{pad(scheduledRemM)}:{pad(scheduledRemS)}</span>
           </div>
           <div className="flex items-center gap-2 px-4 py-2.5 border-r border-border text-txt-3">
@@ -95,7 +95,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
           <div className="flex-1" />
           <button
             onClick={cancelSchedule}
-            className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-warn hover:bg-warn/10 transition-colors text-[11px] font-medium shrink-0"
+            className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-warn hover:bg-warn/10 transition-colors text-2xs font-medium shrink-0"
           >
             <Ban size={12} />
             <span>{t("maintenance.cancelScheduleBtn")}</span>
@@ -121,7 +121,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
           {mode === "now" && (
             <>
               <div className="flex items-center gap-3 px-4 py-2.5 border-r border-border flex-1 min-w-50">
-                <span className="text-[11px] font-semibold text-txt-4 shrink-0">{t("maintenance.duration")}</span>
+                <span className="text-2xs font-semibold text-txt-4 shrink-0">{t("maintenance.duration")}</span>
                 <input
                   type="range" min={1} max={60} value={duration}
                   onChange={e => setDuration(Number(e.target.value))}
@@ -132,7 +132,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
               <div className="flex-1 hidden sm:block" />
               <button
                 onClick={() => setConfirm(true)}
-                className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors text-[11px] font-medium shrink-0"
+                className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors text-2xs font-medium shrink-0"
               >
                 <Shield size={12} />
                 <span>{t("maintenance.start")}</span>
@@ -148,7 +148,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
                   min={minScheduleValue()}
                   value={scheduleAt}
                   onChange={e => setScheduleAt(e.target.value)}
-                  className="rounded-md border border-border bg-ink-100 px-2 py-1 text-[11px]"
+                  className="rounded-md border border-border bg-ink-100 px-2 py-1 text-2xs"
                 />
                 <input
                   type="range" min={1} max={60} value={scheduleDuration}
@@ -162,7 +162,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
                   value={scheduleMessage}
                   onChange={e => setScheduleMessage(e.target.value)}
                   placeholder={t("maintenance.scheduledMessagePlaceholder")}
-                  className="flex-1 min-w-40 rounded-md border border-border bg-ink-100 px-2 py-1 text-[11px]"
+                  className="flex-1 min-w-40 rounded-md border border-border bg-ink-100 px-2 py-1 text-2xs"
                 />
               </div>
               <div className="flex-1 hidden sm:block" />
@@ -172,7 +172,7 @@ export function MaintenanceCard({ userId }: { userId: number }) {
                   const startAt = new Date(scheduleAt).getTime();
                   schedule(startAt, scheduleDuration, scheduleMessage.trim() || null);
                 }}
-                className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors text-[11px] font-medium shrink-0 disabled:opacity-40 disabled:pointer-events-none"
+                className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors text-2xs font-medium shrink-0 disabled:opacity-40 disabled:pointer-events-none"
               >
                 <Clock size={12} />
                 <span>{t("maintenance.scheduleBtn")}</span>
@@ -195,13 +195,13 @@ export function MaintenanceCard({ userId }: { userId: number }) {
           <div className="flex shrink-0">
             <button
               onClick={() => { start(duration, userId); setConfirm(false); }}
-              className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-good hover:bg-good/10 transition-colors text-[11px] font-medium"
+              className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-good hover:bg-good/10 transition-colors text-2xs font-medium"
             >
               <Check size={12} /> {t("maintenance.confirmBtn")}
             </button>
             <button
               onClick={() => setConfirm(false)}
-              className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors text-[11px] font-medium"
+              className="flex items-center gap-2 px-4 py-2.5 border-l border-border text-txt-3 hover:text-txt-1 hover:bg-ink-200 transition-colors text-2xs font-medium"
             >
               <X size={12} /> {t("maintenance.cancelBtn")}
             </button>

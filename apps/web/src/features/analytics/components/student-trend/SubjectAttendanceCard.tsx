@@ -136,7 +136,7 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
         </div>
         <div className="text-right shrink-0">
           <div className={`font-display font-semibold text-xl ${atRisk ? "text-warn" : "text-signal-400"}`}>{pctVal}%</div>
-          <div className="text-[11px] text-txt-4">{present}/{total} termina</div>
+          <div className="text-2xs text-txt-4">{present}/{total} termina</div>
           {activeType && <div className="kicker text-txt-4 mt-0.5">{activeType}</div>}
         </div>
       </div>
@@ -149,11 +149,11 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
 
         <div>
           {atRisk ? (
-            <span className="inline-flex items-center gap-1 rounded-full text-[11px] px-2 py-0.5 bg-warn/10 text-warn border border-warn/30">
+            <span className="inline-flex items-center gap-1 rounded-full text-2xs px-2 py-0.5 bg-warn/10 text-warn border border-warn/30">
               <Info size={10} /> {t("subjectAttendance.atRisk", { absences: overallAbsences, threshold: subject.absenceThreshold })}
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 rounded-full text-[11px] px-2 py-0.5 bg-signal-400/10 text-signal-400 border border-signal-400/30">
+            <span className="inline-flex items-center gap-1 rounded-full text-2xs px-2 py-0.5 bg-signal-400/10 text-signal-400 border border-signal-400/30">
               <CheckCircle size={10} /> {t("subjectAttendance.inNorm", { absences: overallAbsences })}
             </span>
           )}

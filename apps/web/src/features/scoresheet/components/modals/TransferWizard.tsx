@@ -249,7 +249,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
           </div>
 
           {studentRows.some(r => r.preview.some(p => p.type === "text")) && (
-            <p className="text-[11px] text-txt-3">{t("transfer.previewTextHint")}</p>
+            <p className="text-2xs text-txt-3">{t("transfer.previewTextHint")}</p>
           )}
 
           <div className="space-y-1">
@@ -285,7 +285,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
                         return (
                           <span
                             key={p.columnId}
-                            className="inline-flex items-center rounded-full border border-dashed border-txt-3 px-2 py-0.5 text-[11px] text-txt-3 max-w-40 truncate"
+                            className="inline-flex items-center rounded-full border border-dashed border-txt-3 px-2 py-0.5 text-2xs text-txt-3 max-w-40 truncate"
                           >
                             {p.name}: {p.value}
                           </span>
@@ -306,7 +306,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
                       );
                     })}
                     {extra > 0 && (
-                      <span className="text-[11px] text-txt-3">{t("transfer.previewMoreCount", { count: extra })}</span>
+                      <span className="text-2xs text-txt-3">{t("transfer.previewMoreCount", { count: extra })}</span>
                     )}
                   </span>
                 )}

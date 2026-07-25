@@ -54,7 +54,7 @@ export function AtRiskCard({
           </div>
         </div>
         {students.length > 0 && (
-          <span className="whitespace-nowrap rounded-full border border-primary-300/30 bg-primary-300/12 px-2.5 py-1 text-[11px] font-semibold text-primary-300">
+          <span className="whitespace-nowrap rounded-full border border-primary-300/30 bg-primary-300/12 px-2.5 py-1 text-2xs font-semibold text-primary-300">
             {students.length} {t("atRiskCard.students")}
           </span>
         )}
@@ -98,19 +98,19 @@ export function AtRiskCard({
                       <div className="truncate text-sm font-semibold text-txt-1">
                         {s.firstName} {s.lastName}
                       </div>
-                      <div className="truncate text-[11px] font-semibold text-txt-4">
+                      <div className="truncate text-2xs font-semibold text-txt-4">
                         {s.subjectName}
                       </div>
                     </div>
-                    <span className="shrink-0 text-[13px] font-bold text-warn">
+                    <span className="shrink-0 text-xs-plus font-bold text-warn">
                       {Math.round(s.attendancePct)}%
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3 border-t border-border pt-2">
-                    <span className="text-[11px] text-txt-3">
+                    <span className="text-2xs text-txt-3">
                       {s.attended}/{s.totalSessions} term.
                     </span>
-                    <span className="text-[11px] font-semibold text-primary-300">
+                    <span className="text-2xs font-semibold text-primary-300">
                       {t("atRiskCard.remaining", { count: s.remainingAllowed < 0 ? 0 : s.remainingAllowed })}
                     </span>
                   </div>

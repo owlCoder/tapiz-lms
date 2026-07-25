@@ -11,7 +11,13 @@
     "delete": "Delete set",
     "empty": "You don't have any flashcard sets yet.",
     "deleteSuccess": "Set deleted.",
-    "deleteError": "Failed to delete the set."
+    "deleteError": "Failed to delete the set.",
+    "deleteTitle": "Delete \"{{name}}\"?",
+    "deleteDescription": "All cards in this set will be permanently deleted.",
+    "deleteConfirm": "Delete",
+    "emptyTitle": "No flashcard sets yet",
+    "emptyDescription": "Create a question-and-answer set for any subject you are enrolled in, and review the material at your own pace.",
+    "emptyAction": "Create your first set"
   },
   "form": {
     "createTitle": "New flashcard set",
@@ -27,7 +33,7 @@
   "detail": {
     "close": "Close",
     "addCard": "Add card",
-    "empty": "No cards yet — add your first one.",
+    "empty": "No cards yet. Add your first one.",
     "questionLabel": "Question",
     "answerLabel": "Answer",
     "save": "Save",
@@ -52,7 +58,9 @@
     "copy": "Copy",
     "copiedShort": "Copied",
     "copied": "Link copied to clipboard.",
-    "revoke": "Revoke link"
+    "revoke": "Revoke link",
+    "revokeTitle": "Deactivate this link?",
+    "revokeDescription": "Anyone who already has this link will lose access. Creating a new link will produce a different address."
   },
   "public": {
     "loading": "Loading…",

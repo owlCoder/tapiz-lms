@@ -34,6 +34,18 @@ export class UsageSnapshotRepository implements IUsageSnapshotRepository {
     }
   }
 
+  async createMany(rows: CreateUsageSnapshotData[]): Promise<Result<number>> {
+    if (rows.length === 0) return Ok(0);
+    try {
+      // One INSERT for the whole cron batch: the per-binding loop this replaced spent one
+      // round-trip per active license, which on a `max: 1` pool approached the 60s function limit.
+      const inserted = await this.db.insert(usageSnapshots).values(rows).returning({ id: usageSnapshots.id });
+      return Ok(inserted.length);
+    } catch {
+      return Err("Greška pri čuvanju usage snapshot-a", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async findRecent(boundType: LicenseBoundType, boundId: number, limit: number): Promise<Result<UsageSnapshot[]>> {
     try {
       const rows = await this.db.select().from(usageSnapshots)

@@ -16,7 +16,11 @@ export function useQuizInlineFormManager({
   editingQuiz,
   onCreated,
 }: Pick<QuizInlineFormProps, "mode" | "subjectId" | "banks" | "form" | "setForm" | "editingQuiz" | "onCreated">) {
-  const [selectedBankId, setSelectedBankId] = useState<number | null>(banks[0]?.id ?? null);
+  // Derived, not frozen at mount: `banks` is [] while its query loads, so seeding state from
+  // `banks[0]` once left the selection permanently null for subjects with a single bank — and the
+  // bank picker only renders when there are 2+, so there was no way to recover.
+  const [explicitBankId, setSelectedBankId] = useState<number | null>(null);
+  const selectedBankId = explicitBankId ?? banks[0]?.id ?? null;
   const [showNewColumnForm, setShowNewColumnForm] = useState(false);
   const [showTagDistribution, setShowTagDistribution] = useState(false);
   const [tagDistribution, setTagDistribution] = useState<Record<number, string>>({});

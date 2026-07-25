@@ -53,7 +53,7 @@ export function PlanStatusCard() {
       <div className="flex items-center justify-between px-5 py-4 border-b border-border">
         <div className="flex items-center gap-3">
           <div
-            className="rounded-full text-[11px] px-2.5 py-0.5 font-semibold"
+            className="rounded-full text-2xs px-2.5 py-0.5 font-semibold"
             style={{
               color: accent,
               background: `color-mix(in srgb, ${accent} 12%, transparent)`,
@@ -66,7 +66,7 @@ export function PlanStatusCard() {
         </div>
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-good tz-pulse shrink-0" />
-          <span className="text-[11px] font-semibold text-good">{t("plan.active")}</span>
+          <span className="text-2xs font-semibold text-good">{t("plan.active")}</span>
         </div>
       </div>
 
@@ -81,18 +81,18 @@ export function PlanStatusCard() {
             className="pointer-events-none absolute -bottom-4 -right-4 -z-10 -rotate-12 text-primary-300/10"
           />
           <div>
-            <div className="text-[11px] font-semibold text-txt-4 mb-1">{t("plan.planLabel")}</div>
-            <div className="font-display text-[22px] font-bold leading-none text-txt-1">{planName}</div>
+            <div className="text-2xs font-semibold text-txt-4 mb-1">{t("plan.planLabel")}</div>
+            <div className="font-display text-[1.375rem] font-bold leading-none text-txt-1">{planName}</div>
             {canSeePrice && (
               <div className="mt-2">
-                <div className="text-[13px] font-medium text-txt-2">{price}</div>
+                <div className="text-xs-plus font-medium text-txt-2">{price}</div>
                 {period && (
-                  <div className="text-[11px] text-txt-4 mt-1">{period}</div>
+                  <div className="text-2xs text-txt-4 mt-1">{period}</div>
                 )}
               </div>
             )}
           </div>
-          <p className="text-[12px] text-txt-3 leading-relaxed">{desc}</p>
+          <p className="text-xs text-txt-3 leading-relaxed">{desc}</p>
           {isStarter && (
             <Button
               variant="secondary"
@@ -106,14 +106,14 @@ export function PlanStatusCard() {
           )}
           {!isStarter && (
             <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2 text-[11px] font-semibold text-txt-2">
+              <div className="flex items-center gap-2 text-2xs font-semibold text-txt-2">
                 <ClockIcon className="shrink-0 text-signal-400" />
                 <span>
                   {hasPlanExpiry ? `${t("plan.expiryDate", "Istek")}: ${planExpiresAt?.toLocaleDateString()}` : t("plan.expiry")}
                 </span>
               </div>
               {hasGraceUntil && (
-                <div className="flex items-center gap-2 text-[11px] font-semibold text-primary-300">
+                <div className="flex items-center gap-2 text-2xs font-semibold text-primary-300">
                   <ClockIcon className="shrink-0" />
                   <span>{t("plan.graceUntil", "Grace until")}: {graceUntil?.toLocaleDateString()}</span>
                 </div>
@@ -124,11 +124,11 @@ export function PlanStatusCard() {
 
         {/* Right - features */}
         <div className="px-5 py-4 flex flex-col gap-2">
-          <div className="text-[11px] font-semibold text-txt-4 mb-1">{t("plan.featuresLabel")}</div>
+          <div className="text-2xs font-semibold text-txt-4 mb-1">{t("plan.featuresLabel")}</div>
           {Array.isArray(features) && features.length > 0 ? (
             <ul className="flex flex-col gap-2">
               {features.map((f) => (
-                <li key={f} className="flex items-center gap-2 text-[12px] text-txt-2">
+                <li key={f} className="flex items-center gap-2 text-xs text-txt-2">
                   {/* Feature checks follow the active skin (tint chip already does); the
                       hardcoded per-plan accent stays only on the plan badge identity. */}
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-tint-lavender"><CheckIcon color="var(--color-primary-300)" /></span>
@@ -137,7 +137,7 @@ export function PlanStatusCard() {
               ))}
             </ul>
           ) : (
-            <p className="text-[12px] leading-relaxed text-txt-4">{t("plan.allStandardFeatures")}</p>
+            <p className="text-xs leading-relaxed text-txt-4">{t("plan.allStandardFeatures")}</p>
           )}
         </div>
       </div>

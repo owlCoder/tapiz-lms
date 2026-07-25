@@ -104,7 +104,7 @@ export function LayoutRibbon({ pageConfig, editable, editor, onChange }: Props) 
       </RibbonGroup>
 
       <div className="flex max-w-55 items-center px-3">
-        <p className="text-[11px] leading-4 text-txt-4">
+        <p className="text-2xs leading-4 text-txt-4">
           {t("layout.previewNote")}
         </p>
       </div>

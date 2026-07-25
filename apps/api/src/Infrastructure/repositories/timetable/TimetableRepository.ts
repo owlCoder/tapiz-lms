@@ -269,8 +269,21 @@ export class TimetableRepository implements ITimetableRepository {
 
   async findEntriesForInstructor(assistantId: number, versionId: number): Promise<Result<TimetableEntryDto[]>> {
     try {
-      const all = await loadEntriesByVersion(this.db, versionId);
-      return Ok(all.filter((e) => e.instructorIds.includes(assistantId)));
+      // Join on the instructor link table rather than loading the whole version and filtering in
+      // JS; `idx_timetable_entry_instructors_assistant_entry` serves this directly. Mirrors
+      // `findEntriesForInstructorInFacultyYear` below.
+      const rows = await this.db
+        .select({ entry: timetableEntries })
+        .from(timetableEntries)
+        .innerJoin(timetableEntryInstructors, eq(timetableEntryInstructors.entryId, timetableEntries.id))
+        .where(and(
+          eq(timetableEntryInstructors.assistantId, assistantId),
+          eq(timetableEntries.versionId, versionId),
+        ))
+        .orderBy(asc(timetableEntries.dayOfWeek), asc(timetableEntries.startTime));
+      const entryIds = rows.map((r) => r.entry.id);
+      const instructorsByEntry = await loadInstructorsForEntries(this.db, entryIds);
+      return Ok(rows.map((r) => toEntryDto(r.entry, instructorsByEntry.get(r.entry.id) ?? [])));
     } catch {
       return Err("Greška pri učitavanju ličnog rasporeda", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -453,39 +466,74 @@ export class TimetableRepository implements ITimetableRepository {
    * descendants, for "do these two placements share students?") and the ancestors-only chain
    * (for slot exclusivity — see the group-constraint comment in `HighsTimetableOptimizer`).
    */
+  /** Pure in-memory hierarchy walk over an already-loaded faculty roster. */
+  private static resolveRelations(
+    all: (typeof studentGroups.$inferSelect)[],
+    groupId: number,
+  ): { hierarchyIds: number[]; ancestorIds: number[] } | null {
+    const byId = new Map(all.map((g) => [g.id, g]));
+    const root = byId.get(groupId);
+    if (!root) return null;
+
+    const ancestorIds = new Set<number>([groupId]);
+    // Ancestors: walk parentGroupId up.
+    let current = root;
+    while (current.parentGroupId != null) {
+      const parent = byId.get(current.parentGroupId);
+      if (!parent) break;
+      ancestorIds.add(parent.id);
+      current = parent;
+    }
+
+    const ids = new Set<number>(ancestorIds);
+    // Descendants: BFS down via parentGroupId.
+    const queue = [groupId];
+    while (queue.length > 0) {
+      const parentId = queue.shift()!;
+      for (const g of all) {
+        if (g.parentGroupId === parentId && !ids.has(g.id)) {
+          ids.add(g.id);
+          queue.push(g.id);
+        }
+      }
+    }
+    return { hierarchyIds: [...ids], ancestorIds: [...ancestorIds] };
+  }
+
   async findGroupRelations(
     groupId: number,
     facultyId: number,
   ): Promise<Result<{ hierarchyIds: number[]; ancestorIds: number[] }>> {
     try {
       const all = await this.db.select().from(studentGroups).where(eq(studentGroups.facultyId, facultyId));
-      const byId = new Map(all.map((g) => [g.id, g]));
-      const root = byId.get(groupId);
-      if (!root) return ErrCode(MessageCode.TIMETABLE_GROUP_NOT_FOUND);
+      const relations = TimetableRepository.resolveRelations(all, groupId);
+      if (!relations) return ErrCode(MessageCode.TIMETABLE_GROUP_NOT_FOUND);
+      return Ok(relations);
+    } catch {
+      return Err("Greška pri učitavanju hijerarhije grupa", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
 
-      const ancestorIds = new Set<number>([groupId]);
-      // Ancestors: walk parentGroupId up.
-      let current = root;
-      while (current.parentGroupId != null) {
-        const parent = byId.get(current.parentGroupId);
-        if (!parent) break;
-        ancestorIds.add(parent.id);
-        current = parent;
+  /**
+   * Same result as calling `findGroupRelations` per id, but reads the faculty's groups once.
+   * The per-id version loads the whole `student_groups` table for the faculty on every call, so a
+   * generation referencing 40 groups issued 40 identical full reads before this existed.
+   */
+  async findGroupRelationsMany(
+    groupIds: number[],
+    facultyId: number,
+  ): Promise<Result<Map<number, { hierarchyIds: number[]; ancestorIds: number[] }>>> {
+    if (groupIds.length === 0) return Ok(new Map());
+    try {
+      const all = await this.db.select().from(studentGroups).where(eq(studentGroups.facultyId, facultyId));
+      const out = new Map<number, { hierarchyIds: number[]; ancestorIds: number[] }>();
+      for (const groupId of groupIds) {
+        const relations = TimetableRepository.resolveRelations(all, groupId);
+        // A group outside this faculty is simply absent, matching the caller's existing
+        // "skip on error" behavior rather than failing the whole generation.
+        if (relations) out.set(groupId, relations);
       }
-
-      const ids = new Set<number>(ancestorIds);
-      // Descendants: BFS down via parentGroupId.
-      const queue = [groupId];
-      while (queue.length > 0) {
-        const parentId = queue.shift()!;
-        for (const g of all) {
-          if (g.parentGroupId === parentId && !ids.has(g.id)) {
-            ids.add(g.id);
-            queue.push(g.id);
-          }
-        }
-      }
-      return Ok({ hierarchyIds: [...ids], ancestorIds: [...ancestorIds] });
+      return Ok(out);
     } catch {
       return Err("Greška pri učitavanju hijerarhije grupa", StatusByCode[ErrorCode.INTERNAL]);
     }

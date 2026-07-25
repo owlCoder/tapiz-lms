@@ -153,7 +153,7 @@
       "save": "Sačuvaj logo",
       "cancel": "Otkaži",
       "remove": "Ukloni",
-      "errorUpload": "Greška pri upload-u loga.",
+      "errorUpload": "Otpremanje logotipa nije uspelo.",
       "errorDelete": "Greška pri brisanju loga.",
       "errorFormat": "Dozvoljeni formati: PNG i JPG/JPEG.",
       "errorSize": "Maksimalna veličina: 2 MB.",
@@ -301,7 +301,7 @@
       "eligibleBanner": "Licenca ove institucije ostvaruje popust za ranu obnovu ({{percent}}% popusta) - obnavlja se 60+ dana pre isteka. Koristi „Primeni popust” na svakoj stavci da se odrazi na fakturi."
     },
     "errors": {
-      "pickInstitution": "Izaberi instituciju (fakultet ili univerzitet).",
+      "pickInstitution": "Izaberite instituciju (fakultet ili univerzitet).",
       "noLines": "Dodaj bar jednu stavku sa opisom.",
       "generic": "Kreiranje nacrta nije uspelo.",
       "taxFieldsRequired": "Poreska polja kupca (pun naziv, adresa, PIB) su obavezna za izdavanje"
@@ -327,7 +327,7 @@
       "markPaid": "Označi plaćeno",
       "download": "Preuzmi PDF",
       "void": "Storniraj",
-      "paymentRefPrompt": "Unesi poziv na broj / referencu uplate:",
+      "paymentRefPrompt": "Unesite poziv na broj / referencu uplate:",
       "voidPrompt": "Razlog storniranja:",
       "edit": "Izmeni",
       "saveDraft": "Sačuvaj nacrt"
@@ -547,13 +547,13 @@
         "graceUntil": "Grace do",
         "currentKey": "Trenutni licencni ključ",
         "activationId": "ID aktivacije",
-        "key": "Unesi licencni ključ"
+        "key": "Unesite licencni ključ"
       },
       "activate": "Aktiviraj licencu",
       "activateError": "Aktivacija licence nije uspela.",
       "activateSuccess": "Licenca je uspešno aktivirana.",
       "earlyRenewalBanner": "Obnovi sada i uštedi {{percent}}% - licenca ističe {{date}}, što ostvaruje popust za ranu obnovu.",
-      "idActivationText": "ID aktivacije je jedinstveni identifikator upotrebljen u toku primene licence na Vaš nalog ili ustanovu. Activation ID priložite po potrebi korisničkoj podršci."
+      "idActivationText": "ID aktivacije je jedinstveni identifikator upotrebljen prilikom primene licence na vaš nalog ili ustanovu. Priložite ga korisničkoj podršci ako ga zatraže."
     },
     "costDashboard": {
       "title": "Kontrolna tabla troškova",
@@ -832,7 +832,7 @@
       "scopeDescriptions": {
         "grades_read": "Čitanje ocena iz predmetne tabele.",
         "students_read": "Čitanje liste studenata upisanih na predmet.",
-        "attendance_read": "Rezervisano za budući endpoint za čitanje evidencije prisustva (još nije implementiran)."
+        "attendance_read": "Uskoro: čitanje evidencije prisustva."
       }
     },
     "actions": {
@@ -849,8 +849,8 @@
     "usage": {
       "intro": "Prosledite ključ programeru spoljnog sistema zajedno sa base URL-om ispod. Autentifikacija se vrši slanjem ključa kao Bearer token-a - bez prijave, sesije ili kolačića.",
       "authHeader": "Svaki zahtev mora imati ovaj header:",
-      "endpoints": "Endpoint-i koje otključava svaki scope:",
-      "note": "subjectId/studentId su interni ID-jevi LMS-a - pronađite ih iz postojećeg izveštaja ili pitajte asistenta/menadžera fakulteta za ID odgovarajućeg predmeta.",
+      "endpoints": "Podaci kojima pristupa svaka dozvola:",
+      "note": "Oznake predmeta i studenta su interne oznake u Tapiz-u. Pronađite ih u postojećem izveštaju ili pitajte asistenta odnosno menadžera fakulteta za oznaku odgovarajućeg predmeta.",
       "tryIt": "Isprobaj odmah:"
     }
   }

@@ -11,7 +11,7 @@ export function MessageField({ message, onChange }: MessageFieldProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-[11px] font-semibold text-txt-3">
+      <p className="text-2xs font-semibold text-txt-3">
         {t("modal.messageLabel")}
       </p>
       <textarea
@@ -25,7 +25,7 @@ export function MessageField({ message, onChange }: MessageFieldProps) {
         }`}
         placeholder={t("modal.messagePlaceholder")}
       />
-      <p className={`text-right text-[10px] ${isOverLimit ? "text-warn" : "text-txt-4"}`}>
+      <p className={`text-right text-3xs ${isOverLimit ? "text-warn" : "text-txt-4"}`}>
         {t("modal.charCount", { count: message.length })}
       </p>
     </div>

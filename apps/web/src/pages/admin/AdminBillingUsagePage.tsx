@@ -23,7 +23,7 @@ function usedPctOf(used: number, quota: number | null): number {
 function UsageMeta({ activeStudentCount, storageBytesUsed, storageBytesQuota }: { activeStudentCount: number; storageBytesUsed: number; storageBytesQuota: number | null }) {
   const { t } = useTranslation("admin");
   return (
-    <span className="hidden sm:flex items-center gap-4 text-[11px] text-txt-4">
+    <span className="hidden sm:flex items-center gap-4 text-2xs text-txt-4">
       <span>{activeStudentCount} {t("billingUsage.fields.activeStudents").toLowerCase()}</span>
       <span>{formatBytes(storageBytesUsed)} / {storageBytesQuota != null ? formatBytes(storageBytesQuota) : "∞"}</span>
     </span>
@@ -65,7 +65,7 @@ function FacultyUsageRow({ faculty, expanded, onToggle }: { faculty: FacultyUsag
           <ForecastBanner facultyId={faculty.facultyId} />
         </div>
       )}
-      <button type="button" onClick={onToggle} className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-primary-300 hover:underline">
+      <button type="button" onClick={onToggle} className="mt-2 inline-flex items-center gap-1 text-2xs font-semibold text-primary-300 hover:underline">
         {expanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
         {expanded ? t("billingUsage.forecast.hide") : t("billingUsage.forecast.show")}
       </button>

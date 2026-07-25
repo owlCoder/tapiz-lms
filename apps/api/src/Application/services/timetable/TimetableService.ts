@@ -87,10 +87,13 @@ export class TimetableService implements ITimetableService {
       if (!roomsResult.ok) return roomsResult;
       if (!roomsResult.value.some((r) => r.id === roomId)) return ErrCode(MessageCode.ROOM_NOT_FOUND);
     }
-    for (const instructorId of instructorIds) {
-      const assistantResult = await this.assistantRepo.findById(instructorId);
-      if (!assistantResult.ok) return assistantResult;
-      if (assistantResult.value.facultyId !== facultyId) return ErrCode(MessageCode.TIMETABLE_INSTRUCTOR_NOT_FOUND);
+    if (instructorIds.length > 0) {
+      // One faculty-scoped read instead of a `findById` per instructor: `generateVersion` passes
+      // the deduped instructor set for the whole request, which was one round-trip each.
+      const facultyAssistants = await this.assistantRepo.findByFaculty(facultyId);
+      if (!facultyAssistants.ok) return facultyAssistants;
+      const allowed = new Set(facultyAssistants.value.map((a) => a.id));
+      if (instructorIds.some((id) => !allowed.has(id))) return ErrCode(MessageCode.TIMETABLE_INSTRUCTOR_NOT_FOUND);
     }
     return { ok: true, value: undefined };
   }
@@ -145,11 +148,11 @@ export class TimetableService implements ITimetableService {
     const groupIds = [...new Set(expandedRequirements.map((r) => r.studentGroupId).filter((id): id is number => id != null))];
     const groupHierarchy = new Map<number, number[]>();
     const groupAncestors = new Map<number, number[]>();
-    for (const groupId of groupIds) {
-      const relationsResult = await this.repo.findGroupRelations(groupId, facultyId);
-      if (relationsResult.ok) {
-        groupHierarchy.set(groupId, relationsResult.value.hierarchyIds);
-        groupAncestors.set(groupId, relationsResult.value.ancestorIds);
+    const relationsResult = await this.repo.findGroupRelationsMany(groupIds, facultyId);
+    if (relationsResult.ok) {
+      for (const [groupId, relations] of relationsResult.value) {
+        groupHierarchy.set(groupId, relations.hierarchyIds);
+        groupAncestors.set(groupId, relations.ancestorIds);
       }
     }
 
@@ -202,7 +205,8 @@ export class TimetableService implements ITimetableService {
       return Ok({ status: "infeasible", diagnostics: buildFallbackDiagnostic() });
     }
     if (solverResult.status === "error") {
-      this.logger.error("Timetable solver returned an error", { diagnostics: solverResult.diagnostics });
+      // `cause` holds the raw HiGHS status / exception text; `diagnostics` is what the FM sees.
+      this.logger.error("Timetable solver returned an error", { cause: solverResult.cause, diagnostics: solverResult.diagnostics });
       return Ok({ status: "infeasible", diagnostics: solverResult.diagnostics });
     }
 
@@ -309,6 +313,12 @@ export class TimetableService implements ITimetableService {
   async createEntry(facultyId: number, userId: number, versionId: number, data: CreateEntryInput): Promise<Result<TimetableEntryDto>> {
     const versionResult = await this.assertVersionInFaculty(versionId, facultyId);
     if (!versionResult.ok) return versionResult;
+
+    // The version being in-faculty does not make the *body's* room/instructors in-faculty; without
+    // this, an entry could book another faculty's room or assistant (collision checks are scoped to
+    // versionId, so the owning faculty would never see the conflict). Mirrors `updateEntry`.
+    const scopeResult = await this.assertRoomAndInstructorsInFaculty(facultyId, data.roomId, data.instructorIds);
+    if (!scopeResult.ok) return scopeResult;
 
     const parityWeek = data.parityWeek ?? "all";
     const collisionResult = await this.checkCollision(versionId, data.dayOfWeek, data.startTime, data.endTime, parityWeek, data.roomId, data.instructorIds);

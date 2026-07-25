@@ -35,9 +35,9 @@ export function FMStudentTableRow({ s, onToggleActive }: Props) {
     <>
       {/* Desktop row */}
       <tr className="hidden md:table-row border-t border-border transition-colors hover:bg-ink-300/50">
-        <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{s.firstName} {s.lastName}</td>
-        <td className="px-4 py-3 text-txt-3 text-[12px]">{s.email}</td>
-        <td className="px-4 py-3 text-txt-3 text-[12px]">{smerLabel}</td>
+        <td className="px-4 py-3 font-semibold text-txt-1 text-xs-plus">{s.firstName} {s.lastName}</td>
+        <td className="px-4 py-3 text-txt-3 text-xs">{s.email}</td>
+        <td className="px-4 py-3 text-txt-3 text-xs">{smerLabel}</td>
         <td className="px-4 py-3"><StatusBadge active={active} /></td>
         <td className="px-4 py-3">{toggleBtn}</td>
       </tr>
@@ -46,9 +46,9 @@ export function FMStudentTableRow({ s, onToggleActive }: Props) {
         <td colSpan={5} className="px-4 py-3">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="font-semibold text-txt-1 text-[13px]">{s.firstName} {s.lastName}</p>
-              <p className="text-[12px] text-txt-3 truncate">{s.email}</p>
-              {s.smer && <p className="text-[11px] text-txt-4 mt-0.5">{smerLabel}</p>}
+              <p className="font-semibold text-txt-1 text-xs-plus">{s.firstName} {s.lastName}</p>
+              <p className="text-xs text-txt-3 truncate">{s.email}</p>
+              {s.smer && <p className="text-2xs text-txt-4 mt-0.5">{smerLabel}</p>}
             </div>
             <StatusBadge active={active} />
           </div>

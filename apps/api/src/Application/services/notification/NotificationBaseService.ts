@@ -5,6 +5,7 @@ import { PageQuery, PageResult } from "../../../shared/pagination";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
 import { IEnrollmentQueryRepository } from "../../../Domain/repositories/subject/IEnrollmentQueryRepository";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+import { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
 import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
 import { MessageCode } from "../../../shared/errorCode";
 import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
@@ -17,6 +18,7 @@ export class NotificationBaseService implements INotificationBaseService {
     private readonly notificationRepo: INotificationBaseRepository,
     private readonly enrollmentQueryRepo: IEnrollmentQueryRepository,
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
+    private readonly enrollmentChecker: IEnrollmentChecker,
   ) {}
 
   async getAll(_studentId: number): Promise<Result<Notification[]>> {
@@ -55,6 +57,16 @@ export class NotificationBaseService implements INotificationBaseService {
     const access = await this.subjectAssistantRepo.hasAccess(assistantId, dto.subjectId);
     if (!access.ok) return Err(access.error, access.statusCode);
     if (!access.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
+
+    // Access to the subject does not imply the *target* belongs to it. A targeted notification is
+    // delivered on the student id alone (the read side treats `target_student_id` as its own
+    // branch, bypassing the enrollment join), so without this an assistant could message any
+    // student in any university by id.
+    if (dto.targetStudentId) {
+      const enrolled = await this.enrollmentChecker.isStudentEnrolled(dto.targetStudentId, dto.subjectId);
+      if (!enrolled.ok) return Err(enrolled.error, enrolled.statusCode);
+      if (!enrolled.value) return ErrCode(MessageCode.NOT_ENROLLED);
+    }
 
     // Single broadcast record — no fan-out at write time
     const result = await this.notificationRepo.createBroadcast(

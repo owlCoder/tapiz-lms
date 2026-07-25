@@ -26,7 +26,7 @@ export function AdminGuide({ open, onClose }: Props) {
       xShown
     >
       <div className="space-y-4">
-        <p className="rounded-xl border border-border/55 bg-ink-300/35 px-4 py-3 text-[13px] leading-relaxed text-txt-2">
+        <p className="rounded-xl border border-border/55 bg-ink-300/35 px-4 py-3 text-xs-plus leading-relaxed text-txt-2">
           {t("adminGuide.intro")}
         </p>
 

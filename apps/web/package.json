@@ -15,6 +15,7 @@
     "test:watch": "vitest",
     "audit:locales": "node scripts/audit-locales.mjs",
     "audit:cycles": "madge --extensions ts,tsx --circular src",
+    "audit:font-scale": "node scripts/audit-font-scale.mjs",
     "audit:dead": "node scripts/audit-dead.mjs",
     "audit:plan-catalog": "node scripts/audit-plan-catalog.mjs"
   },

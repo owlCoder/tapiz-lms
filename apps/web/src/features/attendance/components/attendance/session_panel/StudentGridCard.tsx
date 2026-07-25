@@ -27,7 +27,7 @@ export function StudentGridCard({ student, attendance, isLoading, onToggle }: St
       <Avatar name={`${student.firstName} ${student.lastName}`} size="xs" />
       <div className="min-w-0 flex-1">
         <p className="text-xs font-medium text-txt-1 truncate leading-tight">{student.lastName} {student.firstName}</p>
-        <p className="text-[10px] text-txt-3 leading-tight">{student.smer} {student.indexNumber}/{student.enrollmentYear}</p>
+        <p className="text-3xs text-txt-3 leading-tight">{student.smer} {student.indexNumber}/{student.enrollmentYear}</p>
       </div>
       <div className="shrink-0 w-4">
         {isLoading ? <Spinner /> : present ? <CheckCircle size={15} className="text-good" /> : null}

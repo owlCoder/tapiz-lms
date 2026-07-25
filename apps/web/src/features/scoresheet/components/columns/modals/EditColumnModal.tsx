@@ -133,7 +133,7 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
                 onChange={(e) => setPassThreshold(e.target.value)}
               />
               {maxPoints && !passThreshold && (
-                <p className="mt-1 text-[11px] text-txt-3">
+                <p className="mt-1 text-2xs text-txt-3">
                   {t("colModal.passThresholdHint", { value: Math.round(Number(maxPoints) * 0.51 * 100) / 100 })}
                 </p>
               )}

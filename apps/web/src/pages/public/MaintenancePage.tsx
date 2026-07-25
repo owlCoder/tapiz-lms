@@ -31,12 +31,12 @@ function Countdown({ expiresAt, minLabel, secLabel }: { expiresAt: number; minLa
     <div className="flex items-center justify-center gap-2 mt-2">
       <div className="rounded-xl px-4 py-2 text-center border border-border bg-ink-200/70 backdrop-blur-sm">
         <span className="text-2xl font-bold text-txt-1">{pad(m)}</span>
-        <p className="text-[10px] text-txt-3 mt-0.5">{minLabel}</p>
+        <p className="text-3xs text-txt-3 mt-0.5">{minLabel}</p>
       </div>
       <span className="text-xl text-txt-3 font-bold mb-4">:</span>
       <div className="rounded-xl px-4 py-2 text-center border border-border bg-ink-200/70 backdrop-blur-sm">
         <span className="text-2xl font-bold text-txt-1">{pad(s)}</span>
-        <p className="text-[10px] text-txt-3 mt-0.5">{secLabel}</p>
+        <p className="text-3xs text-txt-3 mt-0.5">{secLabel}</p>
       </div>
     </div>
   );

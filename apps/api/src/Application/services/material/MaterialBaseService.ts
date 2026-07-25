@@ -7,9 +7,13 @@ import type { MaterialPage, IMaterialRepository } from "../../../Domain/reposito
 import type { CreateMaterialDto } from "../../../Domain/dto/materials/CreateMaterialDto";
 import type { UpdateMaterialDto } from "../../../Domain/dto/materials/UpdateMaterialDto";
 import type { IMaterialBaseService } from "../../../Domain/services/material/IMaterialBaseService";
+import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 
 export class MaterialBaseService implements IMaterialBaseService {
-  constructor(private readonly materialRepo: IMaterialRepository) {}
+  constructor(
+    private readonly materialRepo: IMaterialRepository,
+    private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
+  ) {}
 
   getBySubject(subjectId: number, page: number, limit: number, visibleOnly = false): Promise<Result<MaterialPage>> {
     return this.materialRepo.findBySubject(subjectId, page, limit, visibleOnly);
@@ -30,6 +34,13 @@ export class MaterialBaseService implements IMaterialBaseService {
     if (dto.publishAt && dto.expiresAt && dto.expiresAt <= dto.publishAt) {
       return ErrCode(MessageCode.EXPIRY_BEFORE_PUBLISH);
     }
+
+    // `subjectId` is a URL param, so without this any assistant could publish material into
+    // another faculty's subject — and with `notifyOnPublish` it would be pushed to every
+    // student enrolled there as a trusted course announcement.
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok) return accessResult;
+    if (!accessResult.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
 
     return this.materialRepo.create(assistantId, subjectId, {
       title:           dto.title.trim(),

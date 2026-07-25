@@ -17,15 +17,15 @@ export function MobileDrawerHeader({ user, roleLabel, closeLabel, onClose }: Mob
     <div className="relative flex items-center gap-2.5 border-b border-border/60 px-4 py-3">
       <UserInitialsAvatar firstName={user?.firstName} lastName={user?.lastName} size="md" />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[14px] font-semibold text-txt-1">
+        <p className="truncate text-sm font-semibold text-txt-1">
           {user?.firstName} {user?.lastName}
         </p>
         <div className="mt-1 flex items-center gap-1.5">
-          <span className="shrink-0 whitespace-nowrap rounded-full border border-primary-300/25 bg-primary-300/8 px-1.5 py-px text-[10px] font-semibold text-primary-300">
+          <span className="shrink-0 whitespace-nowrap rounded-full border border-primary-300/25 bg-primary-300/8 px-1.5 py-px text-3xs font-semibold text-primary-300">
             {roleLabel}
           </span>
           {place && (
-            <p className="truncate text-[11px] font-medium text-primary-300">
+            <p className="truncate text-2xs font-medium text-primary-300">
               {place}
             </p>
           )}

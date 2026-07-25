@@ -7,7 +7,7 @@ type SortKey = "loadPct" | "students" | "subjects";
 
 export function StaffWorkloadDemo() {
   const { t } = useNamespace("productTour");
-  const [staff] = useState(buildMockStaffWorkload);
+  const [staff] = useState(() => buildMockStaffWorkload(t));
   const [sortKey, setSortKey] = useState<SortKey>("loadPct");
 
   const sorted = useMemo(() => [...staff].sort((a, b) => b[sortKey] - a[sortKey]), [staff, sortKey]);

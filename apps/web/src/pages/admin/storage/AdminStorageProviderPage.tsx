@@ -62,25 +62,25 @@ export default function AdminStorageProviderPage() {
             ) : (
               <>
                 <div className="rounded-xl border border-border/70 bg-ink-200 p-4.5 space-y-2">
-                  <div className="text-[11px] font-semibold text-txt-3">{t("provider.metrics.storage")}</div>
+                  <div className="text-2xs font-semibold text-txt-3">{t("provider.metrics.storage")}</div>
                   <Progress value={data?.storage.usedPct ?? 0} max={100} tone={meterTone(data?.storage.usedPct ?? null, softThresholdPct)} />
-                  <div className="text-[11px] text-txt-4">
+                  <div className="text-2xs text-txt-4">
                     {formatBytes(data?.storage.usedBytes)} / {data?.storage.limitBytes != null ? formatBytes(data.storage.limitBytes) : t("provider.noLimit")}
                     {data?.storage.usedPct != null ? ` · ${data.storage.usedPct}%` : ""}
                   </div>
                 </div>
                 <div className="rounded-xl border border-border/70 bg-ink-200 p-4.5 space-y-2">
-                  <div className="text-[11px] font-semibold text-txt-3">{t("provider.metrics.classAOps")}</div>
+                  <div className="text-2xs font-semibold text-txt-3">{t("provider.metrics.classAOps")}</div>
                   <Progress value={data?.classAOps.usedPct ?? 0} max={100} tone={meterTone(data?.classAOps.usedPct ?? null, softThresholdPct)} />
-                  <div className="text-[11px] text-txt-4">
+                  <div className="text-2xs text-txt-4">
                     {(data?.classAOps.used ?? 0).toLocaleString()} / {data?.classAOps.limit != null ? data.classAOps.limit.toLocaleString() : t("provider.noLimit")}
                     {data?.classAOps.usedPct != null ? ` · ${data.classAOps.usedPct}%` : ""}
                   </div>
                 </div>
                 <div className="rounded-xl border border-border/70 bg-ink-200 p-4.5 space-y-2">
-                  <div className="text-[11px] font-semibold text-txt-3">{t("provider.metrics.classBOps")}</div>
+                  <div className="text-2xs font-semibold text-txt-3">{t("provider.metrics.classBOps")}</div>
                   <Progress value={data?.classBOps.usedPct ?? 0} max={100} tone={meterTone(data?.classBOps.usedPct ?? null, softThresholdPct)} />
-                  <div className="text-[11px] text-txt-4">
+                  <div className="text-2xs text-txt-4">
                     {(data?.classBOps.used ?? 0).toLocaleString()} / {data?.classBOps.limit != null ? data.classBOps.limit.toLocaleString() : t("provider.noLimit")}
                     {data?.classBOps.usedPct != null ? ` · ${data.classBOps.usedPct}%` : ""}
                   </div>
@@ -88,7 +88,7 @@ export default function AdminStorageProviderPage() {
               </>
             )}
           </div>
-          <p className="mt-3 text-[11px] text-txt-4">{t("provider.thresholdNote", { pct: softThresholdPct })}</p>
+          <p className="mt-3 text-2xs text-txt-4">{t("provider.thresholdNote", { pct: softThresholdPct })}</p>
         </section>
 
         <section>
@@ -105,15 +105,20 @@ export default function AdminStorageProviderPage() {
         </section>
       </div>
 
-      <StorageProviderLimitPanel
-        providerId={providerId}
-        usage={data}
-        isOpen={editing}
-        isSaving={setLimit.isPending}
-        isError={setLimit.isError}
-        onClose={() => setEditing(false)}
-        onSave={(payload) => setLimit.mutate(payload, { onSuccess: () => setEditing(false) })}
-      />
+      {/* Mounted only while open: the panel seeds its form state from `data` in `useState`
+          initializers, which run once. Rendering it before the usage query resolved froze the
+          form empty, and saving that empty form cleared the provider's configured limits. */}
+      {editing && (
+        <StorageProviderLimitPanel
+          providerId={providerId}
+          usage={data}
+          isOpen
+          isSaving={setLimit.isPending}
+          isError={setLimit.isError}
+          onClose={() => setEditing(false)}
+          onSave={(payload) => setLimit.mutate(payload, { onSuccess: () => setEditing(false) })}
+        />
+      )}
     </>
   );
 }

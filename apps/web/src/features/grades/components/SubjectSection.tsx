@@ -23,7 +23,7 @@ export function SubjectSection({ item }: SubjectSectionProps) {
           <Table size={18} />
         </span>
         <span className="min-w-0">
-          <span className="inline-flex rounded-md bg-primary-300/10 px-2 py-0.5 text-[11px] font-semibold text-primary-300">
+          <span className="inline-flex rounded-md bg-primary-300/10 px-2 py-0.5 text-2xs font-semibold text-primary-300">
             {item.subject.code}
           </span>
           <span className="mt-1 block truncate text-base font-semibold text-txt-1">{item.subject.name}</span>

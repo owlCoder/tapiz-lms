@@ -138,6 +138,8 @@
     "revokeError": "Hiba a QR kód visszavonásakor.",
     "qrAlt": "QR-kód",
     "revokeBtnShort": "Kód visszavonása",
+    "revokeConfirmTitle": "Visszavonja ezt a QR kódot?",
+    "revokeConfirmDescription": "A hallgatók többé nem tudnak bejelentkezni ezzel a kóddal. A már rögzített jelenlét megmarad.",
     "rotateBtnShort": "Kód cseréje"
   },
   "shared": {

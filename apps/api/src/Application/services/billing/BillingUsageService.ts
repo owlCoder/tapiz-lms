@@ -104,10 +104,10 @@ export class BillingUsageService {
 
     const facultyIds = await this.facultyIdsForBinding(boundType, boundId);
     if (!facultyIds.ok) return facultyIds as Result<BillingUsageSnapshotDto>;
-    const counts = await Promise.all(facultyIds.value.map((id) => this.studentRepo.countActiveByFaculty(id)));
-    const failedCount = counts.find((c) => !c.ok);
-    if (failedCount && !failedCount.ok) return failedCount as Result<BillingUsageSnapshotDto>;
-    const activeStudentCount = counts.reduce((sum, c) => sum + (c.ok ? c.value : 0), 0);
+    // One grouped count for every faculty under the binding, not one query per faculty.
+    const counts = await this.studentRepo.countActiveByFaculties(facultyIds.value);
+    if (!counts.ok) return counts as Result<BillingUsageSnapshotDto>;
+    const activeStudentCount = facultyIds.value.reduce((sum, id) => sum + (counts.value.get(id) ?? 0), 0);
 
     const activeLicenses = await this.licenseRepo.findActiveForBinding(boundType, boundId);
     if (!activeLicenses.ok) return activeLicenses as Result<BillingUsageSnapshotDto>;
@@ -205,33 +205,68 @@ export class BillingUsageService {
     const universities = await this.universityRepo.findAll();
     if (!universities.ok) return universities as unknown as Result<UniversityUsageOverviewDto[]>;
 
-    const rows = await Promise.all(universities.value.map(async (u) => {
-      const [uniSnapshot, faculties] = await Promise.all([
-        this.getUsageSnapshot("university", u.id),
-        this.facultyRepo.findByUniversity(u.id),
-      ]);
-      const facultyRows = faculties.ok ? await Promise.all(faculties.value.map(async (f) => {
-        const snapshot = await this.getUsageSnapshot("faculty", f.id);
-        return {
-          facultyId: f.id,
-          facultyName: f.name,
-          activeStudentCount: snapshot.ok ? snapshot.value.activeStudentCount : 0,
-          storageBytesUsed: snapshot.ok ? snapshot.value.storageBytesUsed : 0,
-          storageBytesQuota: snapshot.ok ? snapshot.value.storageBytesQuota : null,
-        };
-      })) : [];
+    // Every faculty of every university, resolved up front so student counts and storage usage
+    // are each fetched exactly once. The previous shape called `getUsageSnapshot` per university
+    // *and* again per faculty, so each faculty's students and storage were read twice over.
+    const facultyLists = await Promise.all(universities.value.map((u) => this.facultyRepo.findByUniversity(u.id)));
+    const allFaculties = facultyLists.flatMap((list) => (list.ok ? list.value : []));
+    const allFacultyIds = allFaculties.map((f) => f.id);
+
+    const counts = await this.studentRepo.countActiveByFaculties(allFacultyIds);
+    if (!counts.ok) return counts as unknown as Result<UniversityUsageOverviewDto[]>;
+
+    // Storage is per-faculty scope; a university's usage is its own scope plus its faculties'.
+    // A failed scope contributes 0 rather than failing the whole overview (same rule as `getUsageSnapshot`).
+    const facultyScopes = allFacultyIds.map((id) => `lms/faculty:${id}`);
+    const universityScopes = universities.value.map((u) => `lms/university:${u.id}`);
+    const settled = await Promise.allSettled(
+      [...facultyScopes, ...universityScopes].map((scope) => this.storageUsageClient.getUsage(scope)),
+    );
+    const usedByScope = new Map<string, number>();
+    [...facultyScopes, ...universityScopes].forEach((scope, i) => {
+      const r = settled[i];
+      usedByScope.set(scope, r.status === "fulfilled" ? r.value.usedBytes : 0);
+    });
+
+    const quotas = await Promise.all([
+      ...allFacultyIds.map((id) => this.resolveQuotaBytes("faculty", id)),
+      ...universities.value.map((u) => this.resolveQuotaBytes("university", u.id)),
+    ]);
+    const facultyQuota = new Map(allFacultyIds.map((id, i) => [id, quotas[i]]));
+    const universityQuota = new Map(universities.value.map((u, i) => [u.id, quotas[allFacultyIds.length + i]]));
+
+    const rows = universities.value.map((u, uIndex) => {
+      const list = facultyLists[uIndex];
+      const faculties = (list.ok ? list.value : []).map((f) => ({
+        facultyId: f.id,
+        facultyName: f.name,
+        activeStudentCount: counts.value.get(f.id) ?? 0,
+        storageBytesUsed: usedByScope.get(`lms/faculty:${f.id}`) ?? 0,
+        storageBytesQuota: facultyQuota.get(f.id) ?? null,
+      }));
 
       return {
         universityId: u.id,
         universityName: u.name,
-        activeStudentCount: uniSnapshot.ok ? uniSnapshot.value.activeStudentCount : 0,
-        storageBytesUsed: uniSnapshot.ok ? uniSnapshot.value.storageBytesUsed : 0,
-        storageBytesQuota: uniSnapshot.ok ? uniSnapshot.value.storageBytesQuota : null,
-        faculties: facultyRows,
+        // The university row is the rollup of its faculties, matching `getUsageSnapshot("university", ...)`.
+        activeStudentCount: faculties.reduce((sum, f) => sum + f.activeStudentCount, 0),
+        storageBytesUsed: (usedByScope.get(`lms/university:${u.id}`) ?? 0)
+          + faculties.reduce((sum, f) => sum + f.storageBytesUsed, 0),
+        storageBytesQuota: universityQuota.get(u.id) ?? null,
+        faculties,
       };
-    }));
+    });
 
     return Ok(rows);
+  }
+
+  /** Effective storage quota for a binding: the active license's override, else its plan's default. */
+  private async resolveQuotaBytes(boundType: LicenseBoundType, boundId: number): Promise<number | null> {
+    const activeLicenses = await this.licenseRepo.findActiveForBinding(boundType, boundId);
+    if (!activeLicenses.ok) return null;
+    const license = bestLicense(activeLicenses.value);
+    const planDef = await this.planDefinitionRepo.findByName(license?.plan ?? "starter");
+    return resolveStorageQuotaBytes(license, planDef.ok ? planDef.value?.maxStorageBytes ?? null : null);
   }
 
   async captureUsageSnapshots(): Promise<Result<number>> {
@@ -251,19 +286,21 @@ export class BillingUsageService {
       return true;
     });
 
-    let captured = 0;
-    for (const b of uniqueBindings) {
-      const snapshot = await this.getUsageSnapshot(b.boundType, b.boundId);
-      if (!snapshot.ok) continue;
-      const saved = await this.usageSnapshotRepo.create({
-        boundType: snapshot.value.boundType,
-        boundId: snapshot.value.boundId,
-        activeStudentCount: snapshot.value.activeStudentCount,
-        storageBytesUsed: snapshot.value.storageBytesUsed,
-        storageBytesQuota: snapshot.value.storageBytesQuota,
-      });
-      if (saved.ok) captured += 1;
-    }
-    return Ok(captured);
+    const snapshots = await Promise.all(uniqueBindings.map((b) => this.getUsageSnapshot(b.boundType, b.boundId)));
+    const rows = snapshots
+      .filter((s): s is Extract<typeof s, { ok: true }> => s.ok)
+      .map((s) => ({
+        boundType: s.value.boundType,
+        boundId: s.value.boundId,
+        activeStudentCount: s.value.activeStudentCount,
+        storageBytesUsed: s.value.storageBytesUsed,
+        storageBytesQuota: s.value.storageBytesQuota,
+      }));
+
+    // One INSERT for the batch: the previous per-binding loop issued a round-trip per active
+    // license, which on a `max: 1` pool put this cron near the 60s function limit.
+    const saved = await this.usageSnapshotRepo.createMany(rows);
+    if (!saved.ok) return saved;
+    return Ok(saved.value);
   }
 }

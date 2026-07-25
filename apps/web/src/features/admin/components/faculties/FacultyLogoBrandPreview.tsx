@@ -19,7 +19,7 @@ export function FacultyLogoBrandPreview({ logoSrc, facultyName }: Props) {
         <Surface radius="lg" padding="none" className="overflow-hidden border-border/50">
           <div className="flex items-center gap-2.5 px-4 py-2.5 border-b border-border bg-ink-100">
             <img src={logoSrc} alt="" className="h-7 w-auto max-w-10 object-contain" />
-            <span className="font-display text-[14px] font-bold text-txt-1">
+            <span className="font-display text-sm font-bold text-txt-1">
               {facultyName ?? "Tapiz LMS"}
             </span>
           </div>
@@ -33,7 +33,7 @@ export function FacultyLogoBrandPreview({ logoSrc, facultyName }: Props) {
           <div className="flex items-center gap-2.5 px-4 py-3.5 border-b border-border">
             <img src={logoSrc} alt="" className="h-8 w-auto max-w-10 object-contain" />
             <span className="flex min-w-0 flex-col">
-              <span className="font-display text-[15px] font-bold leading-tight text-txt-1">
+              <span className="font-display text-sm-plus font-bold leading-tight text-txt-1">
                 {facultyName ?? "Tapiz LMS"}
               </span>
             </span>

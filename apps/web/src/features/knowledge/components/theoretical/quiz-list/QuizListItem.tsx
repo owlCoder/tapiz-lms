@@ -58,27 +58,27 @@ export function QuizListItem({
           <button className="min-w-0 text-left" onClick={() => onViewResults(quiz.id)}>
             <span className="flex flex-wrap items-center gap-2">
               <span className="truncate text-base font-semibold text-txt-1 group-hover:text-primary-300">{quiz.title}</span>
-              <span className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[11px] ${QUIZ_STATUS_CLASSES[quiz.status]}`}>
+              <span className={`shrink-0 rounded-full border px-1.5 py-0.5 text-2xs ${QUIZ_STATUS_CLASSES[quiz.status]}`}>
                 {t(`quiz.status${quiz.status.charAt(0).toUpperCase() + quiz.status.slice(1)}`)}
               </span>
             </span>
           </button>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
+            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-2xs text-txt-3">
               {t("quiz.questions", { count: quiz.drawCount ?? quiz.questionCount })}
             </span>
-            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
+            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-2xs text-txt-3">
               {t("quiz.maxAttempts", { count: quiz.maxAttempts })}
             </span>
             {quiz.durationMinutes && (
-              <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
+              <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-2xs text-txt-3">
                 {t("quiz.duration", { minutes: quiz.durationMinutes })}
               </span>
             )}
-            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
+            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-2xs text-txt-3">
               {t("quiz.opensAt")}: {formatQuizDate(quiz.opensAt)}
             </span>
-            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
+            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-2xs text-txt-3">
               {t("quiz.closesAt")}: {formatQuizDate(quiz.closesAt)}
             </span>
           </div>

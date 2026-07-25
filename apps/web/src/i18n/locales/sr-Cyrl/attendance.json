@@ -138,6 +138,8 @@
     "revokeError": "Грешка при поништавању QR кода.",
     "qrAlt": "QR код",
     "revokeBtnShort": "Опозови код",
+    "revokeConfirmTitle": "Поништити овај QR код?",
+    "revokeConfirmDescription": "Студенти више неће моћи да се пријаве овим кодом. Већ евидентирано присуство остаје сачувано.",
     "rotateBtnShort": "Ротирај код"
   },
   "shared": {

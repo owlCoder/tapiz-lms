@@ -56,13 +56,19 @@ export default function AdminStorageQuotasPage() {
         </section>
       </div>
 
-      <StorageQuotaEditPanel
-        quota={editing}
-        isSaving={setQuota.isPending}
-        isError={setQuota.isError}
-        onClose={() => setEditing(null)}
-        onSave={handleSave}
-      />
+      {/* Mounted per quota: the panel seeds its form in `useState` initializers, which run once
+          per instance. A single long-lived instance kept showing the previously edited quota's
+          limit and threshold, and saving wrote those onto the newly opened scope. */}
+      {editing && (
+        <StorageQuotaEditPanel
+          key={editing.scope}
+          quota={editing}
+          isSaving={setQuota.isPending}
+          isError={setQuota.isError}
+          onClose={() => setEditing(null)}
+          onSave={handleSave}
+        />
+      )}
 
       {removeTarget && (
         <ConfirmDialog

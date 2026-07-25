@@ -6,7 +6,7 @@ import { buildMockAdminFaculties } from "../../models/mockAdminInstitutions";
 
 export function InstitutionsDemo() {
   const { t } = useNamespace(["productTour", "admin"]);
-  const [faculties] = useState(buildMockAdminFaculties);
+  const [faculties] = useState(() => buildMockAdminFaculties(t));
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {

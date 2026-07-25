@@ -138,6 +138,8 @@
     "revokeError": "Erreur lors de la révocation du code QR.",
     "qrAlt": "Code QR",
     "revokeBtnShort": "Révoquer le code",
+    "revokeConfirmTitle": "Révoquer ce code QR ?",
+    "revokeConfirmDescription": "Les étudiants ne pourront plus s'inscrire avec ce code. Les présences déjà enregistrées sont conservées.",
     "rotateBtnShort": "Renouveler le code"
   },
   "shared": {

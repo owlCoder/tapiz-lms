@@ -1,6 +1,6 @@
 // Auto-creates a version snapshot of the sheet after changes,
 // grouping all edits within a 5-minute window into one version.
-import { useRef, useCallback } from "react";
+import { useRef, useCallback, useEffect } from "react";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { sheetVersionService } from "@tapizlabs/sdk/score-sheets";
 
@@ -39,6 +39,21 @@ export function useAutoVersion(sheetId: number | null) {
     },
     [sheetId],
   );
+
+  // Without this, the pending timer outlives the component: it would fire minutes after the user
+  // left the scoresheet, and — because it closes over `sheetId` while `pendingSnapshotRef` is
+  // overwritten by whichever sheet was edited last — could save one sheet's rows as a version of
+  // another. Dropping the snapshot on unmount/sheet change is safe: auto-versioning is best-effort
+  // and the underlying rows are already persisted by their own save path.
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      pendingSnapshotRef.current = null;
+    };
+  }, [sheetId]);
 
   return { scheduleVersion };
 }

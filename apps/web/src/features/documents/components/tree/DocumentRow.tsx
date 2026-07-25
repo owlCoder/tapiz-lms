@@ -8,7 +8,7 @@ function PermissionBadge({ permission }: { permission: DocumentNodeDto["permissi
   const { t } = useTranslation("documents");
   if (permission === "owner") return null;
   return (
-    <span className="rounded-lg border border-border/40 bg-ink-100/70 px-1.5 py-0.5 text-[10px] font-medium text-txt-3">
+    <span className="rounded-lg border border-border/40 bg-ink-100/70 px-1.5 py-0.5 text-3xs font-medium text-txt-3">
       {permission === "edit" ? t("permission.edit") : t("permission.view")}
     </span>
   );
@@ -40,7 +40,7 @@ export function DocumentRow({ doc, selected, ownerActions, actions }: Props) {
       onClick={() => actions.onSelect(doc.id)}
     >
       <Icon.FileText size={15} className={selected ? "text-primary-300" : "text-txt-4"} />
-      <span className={`flex-1 truncate text-[13px] ${selected ? "font-semibold text-txt-1" : "font-medium text-txt-2"}`}>{doc.title}</span>
+      <span className={`flex-1 truncate text-xs-plus ${selected ? "font-semibold text-txt-1" : "font-medium text-txt-2"}`}>{doc.title}</span>
       <PermissionBadge permission={doc.permission} />
       <div className="flex items-center gap-0.5 opacity-65 transition-opacity group-hover:opacity-100" onClick={(e) => e.stopPropagation()}>
         {ownerActions && actions.onShareDocument && (

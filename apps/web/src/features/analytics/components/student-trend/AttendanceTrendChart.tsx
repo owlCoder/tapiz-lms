@@ -29,7 +29,7 @@ export function AttendanceTrendChart({ buckets, barColor, activeType }: Props) {
         </p>
         <div className="relative group">
           <Info size={12} className="text-txt-3 cursor-help" />
-          <div className="absolute bottom-full left-0 mb-1 w-52 p-1.5 text-[10px] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10" style={{ background: "var(--color-ink-400)", color: "var(--color-txt-1)", border: "1px solid var(--color-border-hi)" }}>
+          <div className="absolute bottom-full left-0 mb-1 w-52 p-1.5 text-3xs opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10" style={{ background: "var(--color-ink-400)", color: "var(--color-txt-1)", border: "1px solid var(--color-border-hi)" }}>
             {activeType
               ? t("subjectAttendance.trendTooltipType", { type: activeType })
               : t("subjectAttendance.trendTooltipAll")}

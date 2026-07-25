@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { materialService } from "@tapizlabs/sdk/materials";
 import { useToast } from "../../../shared/hooks/useToast";
-import { SidePanel } from "@tapizlabs/ui";
+import { ConfirmDialog, SidePanel } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
@@ -15,6 +15,9 @@ interface Props {
 
 export function MaterialPublicLinkDialog({ materialId, isOpen = true, onClose }: Props) {
   const { t } = useTranslation("subjects");
+  // Revoking kills the URL for good: regenerating mints a different token, so every link already
+  // shared with students stops working. Worth confirming before it happens.
+  const [confirmRevoke, setConfirmRevoke] = useState(false);
   const [token, setToken] = useState<string | null>(null);
   const [expiresAt, setExpiresAt] = useState<string | null>(null);
   const [expiresInput, setExpiresInput] = useState("");
@@ -52,6 +55,7 @@ export function MaterialPublicLinkDialog({ materialId, isOpen = true, onClose }:
   };
 
   const handleRevoke = async () => {
+    setConfirmRevoke(false);
     setSaving(true);
     try {
       await materialService.revokePublicToken(materialId);
@@ -104,7 +108,7 @@ export function MaterialPublicLinkDialog({ materialId, isOpen = true, onClose }:
               {token ? t("materials.publicLink.regenerate") : t("materials.publicLink.generate")}
             </Button>
             {token && (
-              <Button variant="outline-danger" fullWidth icon={<Icon.Trash size={14} />} onClick={handleRevoke} disabled={saving}>
+              <Button variant="outline-danger" fullWidth icon={<Icon.Trash size={14} />} onClick={() => setConfirmRevoke(true)} disabled={saving}>
                 {t("materials.publicLink.revoke")}
               </Button>
             )}
@@ -156,6 +160,18 @@ export function MaterialPublicLinkDialog({ materialId, isOpen = true, onClose }:
             />
           </div>
         </div>
+      )}
+
+      {confirmRevoke && (
+        <ConfirmDialog
+          title={t("materials.publicLink.revokeConfirmTitle")}
+          description={t("materials.publicLink.revokeConfirmDescription")}
+          confirmLabel={t("materials.publicLink.revoke")}
+          danger
+          icon={<Icon.Trash size={16} />}
+          onConfirm={handleRevoke}
+          onCancel={() => setConfirmRevoke(false)}
+        />
       )}
     </SidePanel>
   );

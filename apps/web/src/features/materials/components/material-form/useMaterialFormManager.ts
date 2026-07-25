@@ -47,9 +47,9 @@ export function useMaterialFormManager({
 
   const saveMutation = useMutation({
     mutationFn: async () => startSpan("material-save", async () => {
-      if (!title.trim()) throw new Error("Naslov je obavezan");
+      if (!title.trim()) throw new Error(t("materials.titleRequired"));
       if (publishAt && expiresAt && new Date(expiresAt) <= new Date(publishAt)) {
-        throw new Error("Datum isteka mora biti posle datuma objave");
+        throw new Error(t("materials.expiryBeforePublish"));
       }
 
       const scheduleFields = scheduleCleared ? {
@@ -88,7 +88,7 @@ export function useMaterialFormManager({
     if (fileInputRef.current) fileInputRef.current.value = "";
 
     if (!ALLOWED_MIME_TYPES.has(file.type)) {
-      setError("Dozvoljeni formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT");
+      setError(t("materials.allowedFormats"));
       return;
     }
 

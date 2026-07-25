@@ -45,7 +45,7 @@ export function VersionTable({
         return (
           <>
             {isCompareBase && (
-              <span className="inline-block text-[11px] font-bold text-primary-300 bg-primary-300/12 rounded-full px-1.5 py-0.5 mr-1.5">
+              <span className="inline-block text-2xs font-bold text-primary-300 bg-primary-300/12 rounded-full px-1.5 py-0.5 mr-1.5">
                 {t("versionTable.baseLabel")}
               </span>
             )}

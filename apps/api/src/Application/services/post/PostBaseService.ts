@@ -7,9 +7,13 @@ import type { CreatePostDto } from "../../../Domain/dto/posts/CreatePostDto";
 import type { UpdatePostDto } from "../../../Domain/dto/posts/UpdatePostDto";
 import type { IPostRepository } from "../../../Domain/repositories/post/IPostRepository";
 import type { IPostBaseService } from "../../../Domain/services/post/IPostBaseService";
+import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 
 export class PostBaseService implements IPostBaseService {
-  constructor(private readonly postRepo: IPostRepository) {}
+  constructor(
+    private readonly postRepo: IPostRepository,
+    private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
+  ) {}
 
   getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number, requesterStudentId: number | null): Promise<Result<PostPage>> {
     return this.postRepo.findBySubject(subjectId, publishedOnly, page, limit, requesterStudentId);
@@ -33,6 +37,12 @@ export class PostBaseService implements IPostBaseService {
     if (dto.pollOptions && dto.pollOptions.length < 2) {
       return ErrCode(MessageCode.POLL_OPTION_INVALID);
     }
+
+    // `subjectId` is a URL param; without this an assistant could post into any subject in
+    // any faculty, and a published post notifies that subject's enrolled students.
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok) return accessResult;
+    if (!accessResult.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
 
     return this.postRepo.create(assistantId, subjectId, {
       title:              dto.title.trim(),

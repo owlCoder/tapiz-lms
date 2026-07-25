@@ -45,7 +45,7 @@ export function AuditActionBadge({ action }: Props) {
   const cls = colorMap[action] ?? "border-border-hi bg-ink-400 text-txt-3";
   return (
     <span
-      className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-semibold ${cls}`}
+      className={`inline-block rounded-full border px-2 py-0.5 text-2xs font-semibold ${cls}`}
     >
       {action.replace(/_/g, " ")}
     </span>

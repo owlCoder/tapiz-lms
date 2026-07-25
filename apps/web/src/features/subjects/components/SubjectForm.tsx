@@ -158,7 +158,7 @@ export function SubjectForm({
             ) : (
               <div className="rounded-lg flex items-center gap-2 px-3 h-9.5 border border-border bg-ink-200">
                 <span className={`px-2 py-0.5 text-xs font-semibold ${smerBadge?.bg} ${smerBadge?.text}`}>{smer}</span>
-                <span className="ml-auto text-[10px] font-medium text-warn">{t("form.majorReadonly")}</span>
+                <span className="ml-auto text-3xs font-medium text-warn">{t("form.majorReadonly")}</span>
               </div>
             )}
           </div>
@@ -173,7 +173,7 @@ export function SubjectForm({
               if (raw === "") { onMinAttendancePctChange(null); return; }
               onMinAttendancePctChange(Math.min(100, Math.max(0, Number(raw))));
             }} />
-          <p className="text-[11px] text-txt-4 mt-1">{t("form.minAttendancePctHint")}</p>
+          <p className="text-2xs text-txt-4 mt-1">{t("form.minAttendancePctHint")}</p>
         </div>
         {/* Izostanci po tipu nastave */}
         <div>
@@ -181,7 +181,7 @@ export function SubjectForm({
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {ALL_SESSION_TYPES.map((type) => (
               <div key={type}>
-                <label className="text-[11px] font-semibold text-txt-4 block mb-1 truncate" title={type}>{type}</label>
+                <label className="text-2xs font-semibold text-txt-4 block mb-1 truncate" title={type}>{type}</label>
                 <input
                   className="input-field w-full"
                   type="number"
@@ -201,7 +201,7 @@ export function SubjectForm({
               </div>
             ))}
           </div>
-          <p className="text-[11px] text-txt-4 mt-1.5">{t("form.limitsHint")}</p>
+          <p className="text-2xs text-txt-4 mt-1.5">{t("form.limitsHint")}</p>
         </div>
         {/* Nedeljni fond časova (npr. 2+2+0) — koristi generator rasporeda za automatsko kreiranje termina. */}
         <div>
@@ -209,7 +209,7 @@ export function SubjectForm({
           <div className="grid grid-cols-3 gap-2">
             {WEEKLY_HOURS_TYPES.map((type) => (
               <div key={type}>
-                <label className="text-[11px] font-semibold text-txt-4 block mb-1 truncate" title={t(`form.weeklyHoursType.${type}`)}>
+                <label className="text-2xs font-semibold text-txt-4 block mb-1 truncate" title={t(`form.weeklyHoursType.${type}`)}>
                   {t(`form.weeklyHoursType.${type}`)}
                 </label>
                 <input
@@ -231,7 +231,7 @@ export function SubjectForm({
               </div>
             ))}
           </div>
-          <p className="text-[11px] text-txt-4 mt-1.5">{t("form.weeklyHoursHint")}</p>
+          <p className="text-2xs text-txt-4 mt-1.5">{t("form.weeklyHoursHint")}</p>
         </div>
         {studyPrograms.length > 0 && (
           <div>
@@ -246,7 +246,7 @@ export function SubjectForm({
                 <option key={sp.id} value={sp.id}>{sp.name}</option>
               ))}
             </select>
-            <p className="text-[11px] text-txt-4 mt-1.5">{t("form.studyProgramHint")}</p>
+            <p className="text-2xs text-txt-4 mt-1.5">{t("form.studyProgramHint")}</p>
           </div>
         )}
       </div>

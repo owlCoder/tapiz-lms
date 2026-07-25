@@ -22,7 +22,7 @@ export function RibbonTabs({ activeTab, onTabChange, onHelpClick }: Props) {
             key={tab}
             type="button"
             onClick={() => onTabChange(tab)}
-            className={`rounded-lg border px-3 py-1.5 text-[13px] font-medium capitalize transition-colors ${
+            className={`rounded-lg border px-3 py-1.5 text-xs-plus font-medium capitalize transition-colors ${
               isActive ? "border-primary-300/25 bg-primary-300/10 text-primary-300" : "border-transparent text-txt-3 hover:bg-ink-200 hover:text-txt-1"
             }`}
           >
@@ -33,7 +33,7 @@ export function RibbonTabs({ activeTab, onTabChange, onHelpClick }: Props) {
       <button
         type="button"
         onClick={onHelpClick}
-        className="ml-auto flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-[13px] font-medium text-txt-3 transition-colors hover:bg-ink-200 hover:text-txt-1"
+        className="ml-auto flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs-plus font-medium text-txt-3 transition-colors hover:bg-ink-200 hover:text-txt-1"
       >
         <Icon.HelpCircle size={14} />
         {t("ribbon.help")}

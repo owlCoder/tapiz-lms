@@ -98,7 +98,7 @@ export function DocumentPdfConfigPanel({ section, header, footer, editable, onCh
       )}
 
       <div className="flex max-w-55 items-center px-3">
-        <p className="text-[11px] leading-4 text-txt-4">{note}</p>
+        <p className="text-2xs leading-4 text-txt-4">{note}</p>
       </div>
     </div>
   );
@@ -108,7 +108,7 @@ function RibbonGroup({ label, children }: { label: string; children: React.React
   return (
     <div className="flex shrink-0 flex-col justify-between border-r border-border/60 px-2.5 py-1">
       <div className="flex flex-1 items-center gap-2">{children}</div>
-      <div className="pt-1 text-center text-[10px] font-semibold uppercase tracking-[0.08em] text-txt-4">
+      <div className="pt-1 text-center text-3xs font-semibold uppercase tracking-[0.08em] text-txt-4">
         {label}
       </div>
     </div>
@@ -118,7 +118,7 @@ function RibbonGroup({ label, children }: { label: string; children: React.React
 function Field({ label, children, wide = false }: { label: string; children: React.ReactNode; wide?: boolean }) {
   return (
     <label className={`flex flex-col gap-1 ${wide ? "w-56" : "w-32"}`}>
-      <span className="text-[10px] font-medium text-txt-4">{label}</span>
+      <span className="text-3xs font-medium text-txt-4">{label}</span>
       {children}
     </label>
   );

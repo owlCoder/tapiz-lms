@@ -6,7 +6,7 @@ import { buildMockGradedSubjects } from "../../models/mockStudentGrades";
 
 export function StudentGradesDemo() {
   const { t } = useNamespace("productTour");
-  const [subjects] = useState(buildMockGradedSubjects);
+  const [subjects] = useState(() => buildMockGradedSubjects(t));
   const [openId, setOpenId] = useState<string | null>(subjects[0].id);
 
   return (
@@ -28,7 +28,7 @@ export function StudentGradesDemo() {
                 <Table size={18} />
               </span>
               <span className="min-w-0">
-                <span className="inline-flex rounded-md bg-primary-300/10 px-2 py-0.5 text-[11px] font-semibold text-primary-300">
+                <span className="inline-flex rounded-md bg-primary-300/10 px-2 py-0.5 text-2xs font-semibold text-primary-300">
                   {subject.code}
                 </span>
                 <span className="mt-1 block truncate text-base font-semibold text-txt-1">{subject.name}</span>
@@ -53,8 +53,9 @@ export function StudentGradesDemo() {
                       </div>
                       <ScoreBar value={entry.value} max={entry.maxPoints} passThreshold={entry.passThreshold} />
                       {entry.passThreshold != null && (
-                        <p className="mt-1.5 text-[11px] text-txt-4">
-                          {t("demoLabels.passThreshold", { points: entry.passThreshold })}
+                        <p className="mt-1.5 text-2xs text-txt-4">
+                          {/* `count` drives i18next's plural selection; `points` stays for interpolation. */}
+                          {t("demoLabels.passThreshold", { points: entry.passThreshold, count: entry.passThreshold })}
                         </p>
                       )}
                     </div>

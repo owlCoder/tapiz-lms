@@ -20,7 +20,7 @@ export function UniversityCard({ u, onEdit, onLicense, onDelete }: Props) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="text-sm font-semibold text-txt-1 truncate">{u.name}</div>
-          <div className="text-[11px] text-txt-4 mt-0.5">
+          <div className="text-2xs text-txt-4 mt-0.5">
             {u.shortName}{u.city ? ` · ${u.city}` : ""}
           </div>
           <div className="flex items-center gap-2 mt-2">

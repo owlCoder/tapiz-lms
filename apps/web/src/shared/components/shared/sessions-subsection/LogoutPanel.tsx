@@ -16,13 +16,13 @@ export function LogoutPanel({ logoutState, t, onBack, onLogout }: LogoutPanelPro
           <LogOut size={18} />
         </div>
         <div>
-          <div className="mb-0.5 font-display text-[13px] font-bold text-txt-1">{t("shared.logoutTitle")}</div>
-          <div className="text-[13px] leading-6 text-txt-3">{t("shared.logoutDesc")}</div>
+          <div className="mb-0.5 font-display text-xs-plus font-bold text-txt-1">{t("shared.logoutTitle")}</div>
+          <div className="text-xs-plus leading-6 text-txt-3">{t("shared.logoutDesc")}</div>
         </div>
       </div>
 
       {logoutState === "done" ? (
-        <div className="flex items-center gap-2 text-[13px] font-semibold text-good">
+        <div className="flex items-center gap-2 text-xs-plus font-semibold text-good">
           <CheckCircle size={14} /> {t("shared.logoutInProgress")}
         </div>
       ) : (

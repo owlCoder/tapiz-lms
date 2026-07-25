@@ -28,12 +28,12 @@ export function StudentGroupsPanel() {
   const [formTarget, setFormTarget] = useState<StudentGroupDto | "new" | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<StudentGroupDto | null>(null);
 
-  const groupName = (id: number | null) => (id != null ? (groups.find((g) => g.id === id)?.name ?? `#${id}`) : "—");
+  const groupName = (id: number | null) => (id != null ? (groups.find((g) => g.id === id)?.name ?? `#${id}`) : "-");
 
   const columns: Column<StudentGroupDto>[] = [
-    { id: "name", header: t("groups.name"), cell: (g) => <span className="text-[13px] font-semibold text-txt-1">{g.name}</span> },
-    { id: "parent", header: t("groups.parent"), cell: (g) => <span className="text-[12px] text-txt-3">{groupName(g.parentGroupId)}</span> },
-    { id: "studentCount", header: t("groups.studentCount"), cell: (g) => <span className="text-[12px] text-txt-3">{g.studentCount ?? "—"}</span> },
+    { id: "name", header: t("groups.name"), cell: (g) => <span className="text-xs-plus font-semibold text-txt-1">{g.name}</span> },
+    { id: "parent", header: t("groups.parent"), cell: (g) => <span className="text-xs text-txt-3">{groupName(g.parentGroupId)}</span> },
+    { id: "studentCount", header: t("groups.studentCount"), cell: (g) => <span className="text-xs text-txt-3">{g.studentCount ?? "-"}</span> },
   ];
 
   const handleDeleteConfirm = () => {

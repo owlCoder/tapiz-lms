@@ -1,39 +1,47 @@
 {
   "page": {
     "title": "Kartice za učenje",
-    "subtitle": "Napravi sopstvene setove kartica za ponavljanje gradiva na predmetima na kojima si upisan.",
+    "subtitle": "Napravite sopstvene setove kartica za ponavljanje gradiva na predmetima na koje ste upisani.",
     "create": "Novi set"
   },
   "list": {
-    "cardCount": "{{count}} kartica",
     "open": "Otvori",
     "delete": "Obriši set",
-    "empty": "Još uvek nemaš nijedan set kartica.",
+    "empty": "Još nemate nijedan set kartica.",
     "deleteSuccess": "Set je obrisan.",
-    "deleteError": "Brisanje seta nije uspelo."
+    "deleteError": "Brisanje seta nije uspelo.",
+    "cardCount_one": "{{count}} kartica",
+    "cardCount_few": "{{count}} kartice",
+    "cardCount_other": "{{count}} kartica",
+    "deleteTitle": "Obrisati \"{{name}}\"?",
+    "deleteDescription": "Sve kartice u ovom setu biće trajno obrisane.",
+    "deleteConfirm": "Obriši",
+    "emptyTitle": "Još nemate nijedan set kartica",
+    "emptyDescription": "Napravite set kartica pitanje/odgovor za bilo koji predmet na koji ste upisani i ponavljajte gradivo svojim tempom.",
+    "emptyAction": "Napravite prvi set"
   },
   "form": {
     "createTitle": "Novi set kartica",
-    "createSubtitle": "Kartice pitanje/odgovor za predmet koji izabereš.",
+    "createSubtitle": "Kartice pitanje/odgovor za predmet koji izaberete.",
     "nameLabel": "Naziv",
     "namePlaceholder": "npr. Pojmovi iz 3. poglavlja",
     "subjectLabel": "Predmet",
-    "subjectPlaceholder": "Izaberi predmet",
+    "subjectPlaceholder": "Izaberite predmet",
     "cancel": "Otkaži",
-    "create": "Napravi",
+    "create": "Napravite set",
     "error": "Kreiranje seta nije uspelo."
   },
   "detail": {
     "close": "Zatvori",
     "addCard": "Dodaj karticu",
-    "empty": "Još nema kartica — dodaj prvu.",
+    "empty": "Još nema kartica. Dodajte prvu.",
     "questionLabel": "Pitanje",
     "answerLabel": "Odgovor",
     "save": "Sačuvaj",
     "cancel": "Otkaži",
     "edit": "Izmeni",
     "deleteCard": "Obriši karticu",
-    "studyMode": "Uči",
+    "studyMode": "Učite",
     "share": "Podeli"
   },
   "study": {
@@ -50,16 +58,20 @@
     "copy": "Kopiraj",
     "copiedShort": "Kopirano",
     "copied": "Link je kopiran.",
-    "revoke": "Poništi link"
+    "revoke": "Poništi link",
+    "revokeTitle": "Deaktivirati ovaj link?",
+    "revokeDescription": "Svi koji već imaju ovaj link izgubiće pristup. Novi link imaće drugačiju adresu."
   },
   "public": {
     "notFoundTitle": "Link nije pronađen",
     "notFoundMsg": "Ovaj link ka setu kartica nije validan ili je istekao.",
-    "cardCount": "{{count}} kartica",
-    "study": "Uči ovaj set",
+    "study": "Učite ovaj set",
     "stepsTitle": "Kako funkcioniše",
-    "step1": "Otvori karticu i pročitaj pitanje.",
-    "step2": "Okreni karticu da vidiš odgovor.",
-    "step3": "Pređi na sledeću i ponovi ceo set."
+    "step1": "Otvorite karticu i pročitajte pitanje.",
+    "step2": "Okrenite karticu da vidite odgovor.",
+    "step3": "Pređite na sledeću i ponovite ceo set.",
+    "cardCount_one": "{{count}} kartica",
+    "cardCount_few": "{{count}} kartice",
+    "cardCount_other": "{{count}} kartica"
   }
 }

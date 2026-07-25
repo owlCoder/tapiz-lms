@@ -64,9 +64,9 @@ function TeacherAvailabilitySection() {
   const [error, setError] = useState<string | null>(null);
 
   const columns: Column<TeacherAvailabilityDto>[] = [
-    { id: "day", header: t("table.day"), cell: (w) => <span className="text-[12px] font-semibold text-txt-2">{t(`day.${w.dayOfWeek}`)}</span> },
-    { id: "time", header: t("table.time"), cell: (w) => <span className="text-[12px] text-txt-3">{w.startTime.slice(0, 5)}–{w.endTime.slice(0, 5)}</span> },
-    { id: "kind", header: t("availability.kind"), cell: (w) => <span className="text-[11px] font-semibold text-txt-4">{t(`availability.kind${capitalize(w.kind)}`)}</span> },
+    { id: "day", header: t("table.day"), cell: (w) => <span className="text-xs font-semibold text-txt-2">{t(`day.${w.dayOfWeek}`)}</span> },
+    { id: "time", header: t("table.time"), cell: (w) => <span className="text-xs text-txt-3">{w.startTime.slice(0, 5)}–{w.endTime.slice(0, 5)}</span> },
+    { id: "kind", header: t("availability.kind"), cell: (w) => <span className="text-2xs font-semibold text-txt-4">{t(`availability.kind${capitalize(w.kind)}`)}</span> },
   ];
 
   const handleAdd = () => {
@@ -92,7 +92,7 @@ function TeacherAvailabilitySection() {
 
       {assistantId && (
         <>
-          <div className="grid grid-cols-2 gap-2 rounded-xl border border-border bg-surface-2 p-3 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 rounded-xl border border-border/50 bg-ink-300/25 p-3 sm:grid-cols-4">
             <select value={dayOfWeek} onChange={(e) => setDayOfWeek(e.target.value)} className={iS}>
               {DAYS.map((d) => <option key={d} value={d}>{t(`day.${d}`)}</option>)}
             </select>
@@ -157,8 +157,8 @@ function RoomAvailabilitySection() {
   const [error, setError] = useState<string | null>(null);
 
   const columns: Column<RoomAvailabilityDto>[] = [
-    { id: "day", header: t("table.day"), cell: (w) => <span className="text-[12px] font-semibold text-txt-2">{t(`day.${w.dayOfWeek}`)}</span> },
-    { id: "time", header: t("table.time"), cell: (w) => <span className="text-[12px] text-txt-3">{w.startTime.slice(0, 5)}–{w.endTime.slice(0, 5)}</span> },
+    { id: "day", header: t("table.day"), cell: (w) => <span className="text-xs font-semibold text-txt-2">{t(`day.${w.dayOfWeek}`)}</span> },
+    { id: "time", header: t("table.time"), cell: (w) => <span className="text-xs text-txt-3">{w.startTime.slice(0, 5)}–{w.endTime.slice(0, 5)}</span> },
   ];
 
   const handleAdd = () => {
@@ -184,7 +184,7 @@ function RoomAvailabilitySection() {
 
       {roomId && (
         <>
-          <div className="grid grid-cols-2 gap-2 rounded-xl border border-border bg-surface-2 p-3 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2 rounded-xl border border-border/50 bg-ink-300/25 p-3 sm:grid-cols-3">
             <select value={dayOfWeek} onChange={(e) => setDayOfWeek(e.target.value)} className={iS}>
               {DAYS.map((d) => <option key={d} value={d}>{t(`day.${d}`)}</option>)}
             </select>

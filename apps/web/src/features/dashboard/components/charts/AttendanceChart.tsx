@@ -53,7 +53,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
           <select
             value={selectedSubjectId}
             onChange={(e) => setSelectedSubjectId(e.target.value === "all" ? "all" : Number(e.target.value))}
-            className="rounded-sm px-2 py-1 text-[12px] shrink-0 max-w-40 truncate"
+            className="rounded-sm px-2 py-1 text-xs shrink-0 max-w-40 truncate"
           >
             <option value="all">{t("attendanceChart.allSubjects")}</option>
             {reports.map((r) => <option key={r.subjectId} value={r.subjectId}>{r.subjectName}</option>)}
@@ -63,7 +63,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
           <div className="flex gap-1 flex-wrap">
             <button
               onClick={() => setSelectedType("all")}
-              className={`rounded-md px-2.5 py-1 text-[11px] font-semibold border transition-colors ${selectedType === "all"
+              className={`rounded-md px-2.5 py-1 text-2xs font-semibold border transition-colors ${selectedType === "all"
                 ? "border-transparent bg-(--tapiz-accent) text-(--tapiz-accent-contrast)"
                 : "bg-transparent border-border-hi text-txt-3 hover:bg-ink-300 hover:text-txt-1"}`}
             >{t("attendanceChart.allTypes")}</button>
@@ -71,7 +71,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
               <button
                 key={t}
                 onClick={() => setSelectedType(t)}
-                className={`rounded-md px-2.5 py-1 text-[11px] font-semibold border transition-colors ${selectedType === t
+                className={`rounded-md px-2.5 py-1 text-2xs font-semibold border transition-colors ${selectedType === t
                   ? "border-transparent bg-(--tapiz-accent) text-(--tapiz-accent-contrast)"
                   : "bg-transparent border-border-hi text-txt-3 hover:bg-ink-300 hover:text-txt-1"}`}
               >{t}</button>
@@ -93,7 +93,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
                 const barH = Math.max(4, Math.round((s.pct / maxPct) * 104));
                 return (
                   <div key={i} className="flex flex-col items-center flex-1 gap-0.75">
-                    <span className={`text-[10px] ${isHighest ? "text-signal-400" : "text-txt-3"}`}>
+                    <span className={`text-3xs ${isHighest ? "text-signal-400" : "text-txt-3"}`}>
                       {Math.round(s.pct)}%
                     </span>
                     <div
@@ -105,7 +105,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
                       }}
                       title={`Termin ${s.sessionNumber}: ${Math.round(s.pct)}% (${s.count} prisutnih)`}
                     />
-                    <span className="text-[10px] text-txt-4">T{s.sessionNumber}</span>
+                    <span className="text-3xs text-txt-4">T{s.sessionNumber}</span>
                   </div>
                 );
               })}

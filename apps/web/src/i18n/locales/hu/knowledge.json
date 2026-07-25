@@ -123,7 +123,10 @@
       "success": "Kérdésbank összekapcsolva.",
       "error": "A kérdésbank összekapcsolása sikertelen.",
       "unlinkSuccess": "Kérdésbank eltávolítva erről a tárgyról.",
-      "unlinkError": "A kérdésbank eltávolítása sikertelen erről a tárgyról."
+      "unlinkError": "A kérdésbank eltávolítása sikertelen erről a tárgyról.",
+      "unlinkConfirmTitle": "Eltávolítja a(z) \"{{name}}\" bankot erről a tárgyról?",
+      "unlinkConfirmDescription": "A bank továbbra is elérhető marad azon a tárgyon, amelyhez tartozik, az összes kérdésével együtt. Később újra összekapcsolhatja itt.",
+      "unlinkConfirmAction": "Eltávolítás a tárgyról"
     },
     "deleteBank": "Bank törlése",
     "deleteBankTitle": "Törlöd a kérdésbankot?",

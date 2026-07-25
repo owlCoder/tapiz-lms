@@ -13,7 +13,7 @@ export function StepStrip({ current }: { current: number }) {
         return (
           <div
             key={step.id}
-            className={`flex-1 flex flex-col items-center py-3 text-[10px] font-medium gap-1 transition-colors ${
+            className={`flex-1 flex flex-col items-center py-3 text-3xs font-medium gap-1 transition-colors ${
               isActive
                 ? "text-primary-300 border-b-2 border-primary-300"
                 : isDone

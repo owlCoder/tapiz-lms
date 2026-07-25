@@ -94,7 +94,7 @@ export default function FMDepartmentUsagePage() {
                     t("departmentUsage.columns.maxStorage"),
                     t("departmentUsage.columns.maxSeats"),
                   ].map((h) => (
-                    <th key={h} className="px-4 py-2.5 text-left text-[11px] font-semibold text-txt-4 whitespace-nowrap">{h}</th>
+                    <th key={h} className="px-4 py-2.5 text-left text-2xs font-semibold text-txt-4 whitespace-nowrap">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -119,7 +119,7 @@ export default function FMDepartmentUsagePage() {
           </div>
         </Surface>
 
-        <p className="mt-3 text-[11px] text-txt-4">{t("departmentUsage.studentCountCaveat")}</p>
+        <p className="mt-3 text-2xs text-txt-4">{t("departmentUsage.studentCountCaveat")}</p>
       </section>
     </div>
   );

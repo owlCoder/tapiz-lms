@@ -38,7 +38,7 @@ export class FacultyManagerService implements IFacultyManagerService {
     subjectRepo?: ISubjectBaseRepository,
   ) {
     this.departmentService = new FacultyManagerDepartmentService(departmentRepo, chairRepo, subjectRepo);
-    this.assistantService = new FacultyManagerAssistantService(assistantRepo, facultyRepo, subjectAssistantRepo);
+    this.assistantService = new FacultyManagerAssistantService(assistantRepo, facultyRepo, subjectAssistantRepo, departmentRepo, chairRepo);
     this.studentService = new FacultyManagerStudentService(studentRepo);
     this.studyProgramService = new FacultyManagerStudyProgramService(studyProgramRepo);
   }

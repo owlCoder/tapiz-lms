@@ -12,7 +12,7 @@
     "saving": "Čuvanje..."
   },
   "delete": {
-    "confirm": "Obrisano"
+    "confirm": "Termin je obrisan."
   },
   "table": {
     "day": "Dan",
@@ -20,13 +20,13 @@
     "subject": "Predmet",
     "sessionType": "Vrsta nastave",
     "group": "Grupa",
-    "room": "Učionica",
+    "room": "Prostorija",
     "instructors": "Izvođač",
     "noRoom": "Bez prostorije",
     "actions": "Akcije",
     "edit": "Izmeni",
     "delete": "Obriši",
-    "empty": "Nema termina u ovoj verziji rasporeda.",
+    "empty": "Nema termina u ovoj verziji. Dodajte prvi termin ili generišite predlog rasporeda.",
     "locked": "Zaključano",
     "lock": "Zaključaj",
     "unlock": "Otključaj"
@@ -64,7 +64,7 @@
     "7": "Nedelja"
   },
   "versions": {
-    "empty": "Još uvek nema kreiranih verzija rasporeda.",
+    "empty": "Još nema nijedne verzije rasporeda. Generišite prvi predlog i doradite ga po potrebi.",
     "semesterYear": "Semestar {{semester}} · {{year}}",
     "exportPdf": "Izvezi PDF",
     "exportError": "Greška pri izvozu PDF-a",
@@ -91,9 +91,9 @@
     "labelPlaceholder": "npr. Zimski semestar 2026/27 - v1",
     "workloadsLabel": "Predmeti (nedeljni fond časova)",
     "addWorkload": "Dodaj predmet",
-    "workloadsAutoHint": "Predmeti ovog studijskog programa su automatski dodati — po potrebi uklonite ili dodajte predmet ručno.",
+    "workloadsAutoHint": "Predmeti ovog studijskog programa su automatski dodati. Po potrebi uklonite ili dodajte predmet ručno.",
     "studentCountLabel": "Broj studenata",
-    "noWeeklyHours": "Ovaj predmet nema podešen nedeljni fond časova — podesite ga na predmetu ili koristite ručni unos ispod.",
+    "noWeeklyHours": "Ovaj predmet nema podešen nedeljni fond časova. Podesite ga na predmetu ili koristite ručni unos ispod.",
     "showManual": "Dodaj predmet ručno",
     "hideManual": "Sakrij ručni unos",
     "requirementsLabel": "Predmeti i grupe (ručno)",
@@ -163,7 +163,7 @@
     "typeLabel": "Vrsta izmene",
     "reasonLabel": "Obrazloženje",
     "reasonPlaceholder": "Ukratko opišite razlog za izmenu",
-    "send": "Pošalji",
+    "send": "Pošalji zahtev",
     "sending": "Slanje...",
     "sent": "Zahtev za izmenu poslat",
     "error": "Greška pri slanju zahteva"
@@ -187,19 +187,19 @@
   "availability": {
     "tabLabel": "Dostupnost",
     "teacherMode": "Nastavnici",
-    "roomMode": "Sale",
+    "roomMode": "Prostorije",
     "selectTeacher": "Nastavnik",
     "selectTeacherPlaceholder": "Izaberite nastavnika",
     "teacherRequired": "Prvo izaberite nastavnika",
-    "selectRoom": "Sala",
-    "selectRoomPlaceholder": "Izaberite salu",
-    "roomRequired": "Prvo izaberite salu",
+    "selectRoom": "Prostorija",
+    "selectRoomPlaceholder": "Izaberite prostoriju",
+    "roomRequired": "Prvo izaberite prostoriju",
     "kind": "Vrsta",
     "kindUnavailable": "Nedostupno",
     "kindPreferred": "Preferirano",
     "kindAvoid": "Izbegavati",
     "addWindow": "Dodaj period",
-    "empty": "Nema podešenih perioda dostupnosti.",
+    "empty": "Nema podešenih perioda. Dodajte period kada nastavnik ili prostorija nije dostupna.",
     "saveError": "Greška pri čuvanju perioda dostupnosti"
   }
 }

@@ -24,7 +24,7 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
               <Icon size={14} className="text-primary-300 shrink-0" />
               <p className="text-xs font-semibold text-txt-1">{label}</p>
             </div>
-            <p className="text-[10px] text-txt-2 leading-snug">{desc}</p>
+            <p className="text-3xs text-txt-2 leading-snug">{desc}</p>
           </div>
         ))}
       </div>

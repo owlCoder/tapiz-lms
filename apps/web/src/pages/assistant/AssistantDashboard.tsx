@@ -119,13 +119,13 @@ export default function AssistantDashboard() {
                   <div className="relative isolate flex flex-col overflow-hidden rounded-xl border border-border/70 bg-ink-200 p-5 shadow-sm">
                     {/* Mini decorative corner doodle - Android dashboard-card parity. */}
                     <Layers size={64} className="pointer-events-none absolute -bottom-3 -right-3 -z-10 -rotate-12 text-primary-300/10" />
-                    <span className="text-[11px] font-semibold text-txt-4">{t("assistant.institutionCard.departmentLabel")}</span>
-                    <span className="mt-1 font-semibold text-txt-1 text-[14px]">{institutionLabel(departmentName) ?? t("assistant.institutionCard.notAssigned")}</span>
+                    <span className="text-2xs font-semibold text-txt-4">{t("assistant.institutionCard.departmentLabel")}</span>
+                    <span className="mt-1 font-semibold text-txt-1 text-sm">{institutionLabel(departmentName) ?? t("assistant.institutionCard.notAssigned")}</span>
                   </div>
                   <div className="relative isolate flex flex-col overflow-hidden rounded-xl border border-border/70 bg-ink-200 p-5 shadow-sm">
                     <Users size={64} className="pointer-events-none absolute -bottom-3 -right-3 -z-10 -rotate-12 text-primary-300/10" />
-                    <span className="text-[11px] font-semibold text-txt-4">{t("assistant.institutionCard.chairLabel")}</span>
-                    <span className="mt-1 font-semibold text-txt-1 text-[14px]">{institutionLabel(chairName) ?? t("assistant.institutionCard.notAssigned")}</span>
+                    <span className="text-2xs font-semibold text-txt-4">{t("assistant.institutionCard.chairLabel")}</span>
+                    <span className="mt-1 font-semibold text-txt-1 text-sm">{institutionLabel(chairName) ?? t("assistant.institutionCard.notAssigned")}</span>
                   </div>
                 </div>
               </section>

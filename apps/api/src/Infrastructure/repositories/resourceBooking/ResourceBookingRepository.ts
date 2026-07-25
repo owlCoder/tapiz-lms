@@ -191,13 +191,6 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
   }
 
   /** Inserts `resource_booking_equipment` rows for a freshly-created booking (no-op if empty). */
-  private async insertExtraEquipment(bookingId: number, extraEquipment: ResourceBookingInput["extraEquipment"]): Promise<void> {
-    if (!extraEquipment || extraEquipment.length === 0) return;
-    await this.db.insert(resourceBookingEquipment).values(
-      extraEquipment.map((e) => ({ bookingId, resourceId: e.resourceId, quantity: e.quantity })),
-    );
-  }
-
   async createConfirmedBooking(data: ResourceBookingInput): Promise<Result<ResourceBookingDto>> {
     try {
       const target = data.roomId != null ? { roomId: data.roomId } : { resourceId: data.resourceId! };
@@ -249,9 +242,17 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
         ));
       if (overlapping.length > 0) return ErrCode(MessageCode.RESOURCE_BOOKING_CONFLICT);
 
-      const [row] = await this.db.insert(resourceBookings).values(this.buildInsertValues(data)).returning();
-      await this.insertExtraEquipment(row.id, data.extraEquipment);
-      return Ok(toBookingDto(row, data.extraEquipment ?? []));
+      // The booking row and its equipment rows are one unit: without a transaction a failure on the
+      // second insert leaves a persisted booking whose requested equipment silently vanished.
+      return await this.db.transaction(async (tx): Promise<Result<ResourceBookingDto>> => {
+        const [row] = await tx.insert(resourceBookings).values(this.buildInsertValues(data)).returning();
+        if (data.extraEquipment && data.extraEquipment.length > 0) {
+          await tx.insert(resourceBookingEquipment).values(
+            data.extraEquipment.map((e) => ({ bookingId: row.id, resourceId: e.resourceId, quantity: e.quantity })),
+          );
+        }
+        return Ok(toBookingDto(row, data.extraEquipment ?? []));
+      });
     } catch {
       return Err("Greška pri kreiranju zahteva za rezervaciju", StatusByCode[ErrorCode.INTERNAL]);
     }

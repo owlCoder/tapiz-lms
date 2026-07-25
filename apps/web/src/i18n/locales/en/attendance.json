@@ -128,6 +128,8 @@
     "title": "Rolling QR",
     "revokeBtn": "Revoke QR code",
     "revokeBtnShort": "Revoke code",
+    "revokeConfirmTitle": "Revoke this QR code?",
+    "revokeConfirmDescription": "Students will no longer be able to check in with this code. Attendance already recorded is kept.",
     "rotateBtn": "Rotate QR code",
     "rotateBtnShort": "Rotate code",
     "rotateTitle": "Manually refresh QR code",

@@ -150,7 +150,7 @@ export default function AdminFacultyManagersPage() {
               <thead className="hidden md:table-header-group">
                 <tr className="border-b border-border bg-ink-300">
                   {[t("facultyManagers.columns.name"), t("facultyManagers.columns.email"), t("facultyManagers.columns.institution"), t("facultyManagers.columns.status"), t("facultyManagers.columns.actions")].map((h) => (
-                    <th key={h} className="px-4 py-2.5 text-left text-[11px] text-txt-4 font-semibold">{h}</th>
+                    <th key={h} className="px-4 py-2.5 text-left text-2xs text-txt-4 font-semibold">{h}</th>
                   ))}
                 </tr>
               </thead>

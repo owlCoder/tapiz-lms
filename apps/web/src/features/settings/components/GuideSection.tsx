@@ -28,7 +28,7 @@ function GuideRow({ icon, title, desc }: GuideEntry) {
       </div>
       <div>
         <div className="mb-0.5 font-display text-sm font-semibold text-txt-1">{title}</div>
-        <div className="text-[13px] leading-relaxed text-txt-3">{desc}</div>
+        <div className="text-xs-plus leading-relaxed text-txt-3">{desc}</div>
       </div>
     </div>
   );
@@ -45,7 +45,7 @@ function AdminGuideContent() {
   ];
   return (
     <>
-      <p className="text-[13px] leading-relaxed text-txt-3">{t("adminGuide.intro")}</p>
+      <p className="text-xs-plus leading-relaxed text-txt-3">{t("adminGuide.intro")}</p>
       {sections.map(({ icon, key }) => (
         <GuideRow
           key={key}
@@ -55,8 +55,8 @@ function AdminGuideContent() {
         />
       ))}
       <div className="rounded-xl border border-signal-400/25 bg-tint-peach p-3.5">
-        <div className="mb-1 text-[11px] font-semibold text-warn">{t("adminGuide.note")}</div>
-        <p className="text-[12px] leading-relaxed text-txt-3">{t("adminGuide.noteText")}</p>
+        <div className="mb-1 text-2xs font-semibold text-warn">{t("adminGuide.note")}</div>
+        <p className="text-xs leading-relaxed text-txt-3">{t("adminGuide.noteText")}</p>
       </div>
     </>
   );
@@ -73,7 +73,7 @@ function FMGuideContent() {
   ];
   return (
     <>
-      <p className="text-[13px] leading-relaxed text-txt-3">{t("fmGuide.intro")}</p>
+      <p className="text-xs-plus leading-relaxed text-txt-3">{t("fmGuide.intro")}</p>
       {sections.map(({ icon, key }) => (
         <GuideRow
           key={key}
@@ -83,8 +83,8 @@ function FMGuideContent() {
         />
       ))}
       <div className="rounded-xl border border-signal-400/25 bg-tint-peach p-3.5">
-        <div className="mb-1 text-[11px] font-semibold text-warn">{t("fmGuide.note")}</div>
-        <p className="text-[12px] leading-relaxed text-txt-3">{t("fmGuide.noteText")}</p>
+        <div className="mb-1 text-2xs font-semibold text-warn">{t("fmGuide.note")}</div>
+        <p className="text-xs leading-relaxed text-txt-3">{t("fmGuide.noteText")}</p>
       </div>
     </>
   );
@@ -100,7 +100,7 @@ function AssistantGuideContent({ onStartWizard }: { onStartWizard: () => void })
   ];
   return (
     <>
-      <p className="text-[13px] leading-relaxed text-txt-3">{t("welcome.description")}</p>
+      <p className="text-xs-plus leading-relaxed text-txt-3">{t("welcome.description")}</p>
       {features.map(({ icon, key }) => (
         <GuideRow
           key={key}

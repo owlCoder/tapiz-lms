@@ -66,25 +66,25 @@ export function LicenseKeyPanel() {
             </div>
             <div className="min-w-0">
               <div className="font-display text-base font-semibold text-txt-1 sm:text-lg">{t("fm.license.panelTitle")}</div>
-              <div className="mt-1 text-[12px] leading-relaxed text-txt-3">{t("fm.license.panelSubtitle")}</div>
+              <div className="mt-1 text-xs leading-relaxed text-txt-3">{t("fm.license.panelSubtitle")}</div>
             </div>
           </div>
-          {snapshot?.isTrial && <span className="rounded-full text-[11px] font-semibold text-signal-400 border border-signal-400/40 px-2 py-0.5">{t("licenses.labels.trial")}</span>}
+          {snapshot?.isTrial && <span className="rounded-full text-2xs font-semibold text-signal-400 border border-signal-400/40 px-2 py-0.5">{t("licenses.labels.trial")}</span>}
         </div>
         <div className="grid min-w-0 gap-4 p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-3">
           <div className="relative overflow-hidden rounded-xl border border-border/60 bg-ink-200 px-4 py-3">
             {/* Mini decorative doodle bleeding off the bottom-right corner - low-alpha, clipped to the card, behind the content (Android dashboard-card parity). */}
             <LicenseIcon size={84} className="pointer-events-none absolute -bottom-4 -right-4 -rotate-12 text-primary-300 opacity-10" />
             <div className="relative">
-              <div className=" text-[11px] font-semibold text-txt-4 mb-2">{t("fm.license.fields.plan")}</div>
+              <div className=" text-2xs font-semibold text-txt-4 mb-2">{t("fm.license.fields.plan")}</div>
               <div className="font-display text-xl font-semibold text-txt-1">{t(`shared.plans.${snapshot?.plan ?? "starter"}`)}</div>
             </div>
           </div>
 
           <div className="rounded-xl border border-border/60 bg-ink-200 px-4 py-3">
             <div>
-              <div className=" text-[11px] font-semibold text-txt-4 mb-2">{t("fm.license.fields.status")}</div>
-              <div className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-[11px] font-semibold border ${statusTone}`}>
+              <div className=" text-2xs font-semibold text-txt-4 mb-2">{t("fm.license.fields.status")}</div>
+              <div className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-2xs font-semibold border ${statusTone}`}>
                 {isActive ? <CheckCircle size={12} /> : <Info size={12} />}
                 {statusLabel}
               </div>
@@ -119,7 +119,7 @@ export function LicenseKeyPanel() {
               copyLabel={tc("common.copy")}
               copiedLabel={tc("common.copied")}
               footer={(
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-txt-4">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-2xs text-txt-4">
                   {t("fm.license.idActivationText")}
                 </div>
               )}
@@ -129,13 +129,13 @@ export function LicenseKeyPanel() {
           )}
 
           <div className="rounded-xl border border-border/60 bg-ink-200 px-4 py-3 space-y-2">
-            <div className=" text-[11px] font-semibold text-txt-4">{t("fm.license.fields.expires")}</div>
-            <div className="flex items-center gap-2 text-[11px] font-semibold text-txt-2">
+            <div className=" text-2xs font-semibold text-txt-4">{t("fm.license.fields.expires")}</div>
+            <div className="flex items-center gap-2 text-2xs font-semibold text-txt-2">
               <Clock size={13} className="text-signal-400 shrink-0" />
               <span>{formatDate(snapshot?.licenseExpiresAt)}</span>
             </div>
-            <div className="pt-1 text-[11px] font-semibold text-txt-4">{t("fm.license.fields.graceUntil")}</div>
-            <div className="flex items-center gap-2 text-[11px] font-semibold text-primary-300">
+            <div className="pt-1 text-2xs font-semibold text-txt-4">{t("fm.license.fields.graceUntil")}</div>
+            <div className="flex items-center gap-2 text-2xs font-semibold text-primary-300">
               <Clock size={13} className="shrink-0" />
               <span>{snapshot?.graceUntil ? formatDate(snapshot.graceUntil) : "-"}</span>
             </div>
@@ -145,7 +145,7 @@ export function LicenseKeyPanel() {
             className="rounded-xl min-w-0 space-y-2 border border-border/60 bg-ink-200 px-4 py-4 md:col-span-2 xl:col-span-1"
             onSubmit={(e) => { e.preventDefault(); activate.mutate(); }}
           >
-            <div className=" text-[11px] font-semibold text-txt-4">{t("fm.license.fields.key")}</div>
+            <div className=" text-2xs font-semibold text-txt-4">{t("fm.license.fields.key")}</div>
             <div className="flex flex-col gap-3">
               <div className="relative min-w-0 flex-1">
                 <input
@@ -164,8 +164,8 @@ export function LicenseKeyPanel() {
                   {showEnteredKey ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
-              {activate.isError && <div className="text-[12px] text-danger">{t("fm.license.activateError")}</div>}
-              {activate.isSuccess && <div className="text-[12px] text-good">{t("fm.license.activateSuccess")}</div>}
+              {activate.isError && <div className="text-xs text-danger">{t("fm.license.activateError")}</div>}
+              {activate.isSuccess && <div className="text-xs text-good">{t("fm.license.activateSuccess")}</div>}
               <Button variant="primary" type="submit" icon={<LicenseIcon size={14} />} disabled={!key.trim()} loading={activate.isPending}>
                 {t("fm.license.activate")}
               </Button>

@@ -65,7 +65,7 @@ export function PostPollBlock({ postId, poll, canVote, className = "pl-9" }: Pos
                 {isMine && <Icon.Check size={11} className="shrink-0 text-primary-300" />}
                 {option.label}
               </span>
-              <span className="shrink-0 text-[11px] font-semibold text-txt-4">
+              <span className="shrink-0 text-2xs font-semibold text-txt-4">
                 {pct}% {pendingOptionId === option.id && "…"}
               </span>
             </div>
@@ -73,7 +73,7 @@ export function PostPollBlock({ postId, poll, canVote, className = "pl-9" }: Pos
         );
       })}
 
-      <p className="text-[11px] text-txt-4">
+      <p className="text-2xs text-txt-4">
         {t("posts.poll.voteCount", { count: totalVotes })}
         {isClosed && ` · ${t("posts.poll.closed")}`}
       </p>

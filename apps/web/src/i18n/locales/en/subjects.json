@@ -51,7 +51,7 @@
     "absencePlaceholder": "e.g. 5",
     "limitsHint": "0 or empty = unlimited",
     "weeklyHoursLabel": "Weekly teaching load (fond)",
-    "weeklyHoursHint": "Hours/week, e.g. 2+2+0 — used by the timetable generator to auto-create sessions",
+    "weeklyHoursHint": "Hours per week, e.g. 2+2+0. The timetable generator uses this to create sessions automatically.",
     "studyProgramLabel": "Study program",
     "studyProgramNone": "No study program",
     "studyProgramHint": "When you generate a timetable proposal for this program, the subject is included automatically.",
@@ -243,11 +243,18 @@
       "toastCreateError": "Failed to create link",
       "toastRevoked": "Link revoked",
       "toastRevokeError": "Failed to revoke link",
-      "toastCopied": "Link copied"
+      "toastCopied": "Link copied",
+      "revokeConfirmTitle": "Revoke this public link?",
+      "revokeConfirmDescription": "The link stops working immediately for everyone who has it. Generating a new one creates a different address."
     },
     "downloadArchive": "Download all (ZIP)",
     "archiveEmpty": "There are no files to download.",
-    "archiveError": "Failed to download the archive."
+    "archiveError": "Failed to download the archive.",
+    "titleRequired": "Enter a title for the material.",
+    "expiryBeforePublish": "The expiry date must come after the publish date.",
+    "allowedFormats": "Supported formats: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT.",
+    "deleteFileTitle": "Delete this file?",
+    "deleteFileDesc": "The file is removed right away, even if you close the form without saving."
   },
   "posts": {
     "actions": "Actions",
@@ -563,7 +570,10 @@
     "emptyFiltered": "No students match the selected filters.",
     "emptyEnrolled": "No enrolled students.",
     "emptyAvailable": "All active students are already enrolled.",
-    "searchPlaceholder": "Search students..."
+    "searchPlaceholder": "Search students...",
+    "unenrollVisibleConfirmTitle_one": "Unenroll {{count}} student from this subject?",
+    "unenrollVisibleConfirmTitle_other": "Unenroll {{count}} students from this subject?",
+    "unenrollVisibleConfirmDescription": "They lose access to this subject. Their grades and attendance are kept, and you can enroll them again later."
   },
   "examsPage": {
     "title": "Exam terms",

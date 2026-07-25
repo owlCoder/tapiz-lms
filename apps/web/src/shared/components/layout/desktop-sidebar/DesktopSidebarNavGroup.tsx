@@ -81,7 +81,7 @@ export function DesktopSidebarNavGroup({
                   <Link
                     key={item.to}
                     to={item.to}
-                    className={`group mb-0.5 flex min-h-9 items-center gap-2 rounded-lg border py-1.5 pl-2 pr-2 text-[13px] no-underline transition-[background-color,border-color,color] duration-150 ${
+                    className={`group mb-0.5 flex min-h-9 items-center gap-2 rounded-lg border py-1.5 pl-2 pr-2 text-xs-plus no-underline transition-[background-color,border-color,color] duration-150 ${
                       active
                         ? "border-primary-300/16 bg-primary-300/10 font-semibold text-txt-1"
                         : itemLocked

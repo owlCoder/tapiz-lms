@@ -71,7 +71,7 @@ export const AttendanceTable = memo(function AttendanceTable({
         <>
           <TypeBadge type={a.session.sessionType as SessionType} number={a.session.sessionNumber} />
           <p className="mt-1">
-            <span className="inline-flex items-center rounded-md bg-primary-300/10 px-1.5 py-0.5 text-[11px] font-medium text-primary-300">
+            <span className="inline-flex items-center rounded-md bg-primary-300/10 px-1.5 py-0.5 text-2xs font-medium text-primary-300">
               {new Date(a.recordedAt).toLocaleDateString(dateLocale(), {
                 day: "2-digit", month: "2-digit", year: "numeric",
               })}{" "}
@@ -138,7 +138,7 @@ export const AttendanceTable = memo(function AttendanceTable({
               </div>
 
               <div className="flex items-center justify-end text-xs">
-                <span className="inline-flex items-center rounded-md bg-primary-300/10 px-1.5 py-0.5 text-[11px] font-medium text-primary-300">
+                <span className="inline-flex items-center rounded-md bg-primary-300/10 px-1.5 py-0.5 text-2xs font-medium text-primary-300">
                   {new Date(a.recordedAt).toLocaleDateString(dateLocale(), {
                     day: "2-digit", month: "2-digit",
                   })}{" "}

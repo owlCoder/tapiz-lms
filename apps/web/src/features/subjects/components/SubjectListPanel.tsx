@@ -87,10 +87,10 @@ export function SubjectListPanel({
                     </svg>
                   </div>
                   <div className="flex-1 text-left">
-                    <div className="text-[12px] font-semibold text-primary-400 transition-colors group-hover:text-primary-300">
+                    <div className="text-xs font-semibold text-primary-400 transition-colors group-hover:text-primary-300">
                       {t("list.hiddenSubjects", { count: orderedSubjects.length - FREE_PLAN_SUBJECT_LIMIT })}
                     </div>
-                    <div className="text-[11px] text-txt-4 mt-0.5">{t("list.upgradeForAccess")}</div>
+                    <div className="text-2xs text-txt-4 mt-0.5">{t("list.upgradeForAccess")}</div>
                   </div>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-400)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
                     <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />

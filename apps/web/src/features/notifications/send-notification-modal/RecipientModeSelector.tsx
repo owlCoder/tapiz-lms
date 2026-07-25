@@ -13,7 +13,7 @@ export function RecipientModeSelector({ mode, onChange }: RecipientModeSelectorP
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-[11px] font-semibold text-txt-3">
+      <p className="text-2xs font-semibold text-txt-3">
         {t("modal.recipientLabel")}
       </p>
       <div className="flex gap-1.5">

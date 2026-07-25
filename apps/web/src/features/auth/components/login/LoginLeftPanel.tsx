@@ -15,10 +15,10 @@ export default function LoginLeftPanel() {
       <div className="relative z-10 flex items-center gap-3 p-10 animate-fade-in-down">
         <EcosystemLogoMark variant="lms" size={38} tone="mono" className="text-txt-1" />
         <div>
-          <div className="font-display text-[19px] font-bold tracking-tight text-txt-1">
+          <div className="font-display text-[1.1875rem] font-bold tracking-tight text-txt-1">
             Tapiz LMS
           </div>
-          <div className="mt-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary-300">
+          <div className="mt-0.5 font-mono text-2xs font-semibold uppercase tracking-wider text-primary-300">
             A TAPIZ LABS PRODUCT
           </div>
         </div>
@@ -26,7 +26,7 @@ export default function LoginLeftPanel() {
 
       {/* Center pitch */}
       <div className="auth-login-pitch relative z-10 flex flex-1 flex-col justify-center px-10 pb-8 animate-scale-in animate-delay-100">
-        <div className="auth-kicker mb-4 font-mono text-[10px] font-bold uppercase tracking-[0.16em]">
+        <div className="auth-kicker mb-4 font-mono text-3xs font-bold uppercase tracking-[0.16em]">
           {t("login.leftPanel.kicker")}
         </div>
         <h1 className="m-0 mb-5 max-w-120 font-display text-[clamp(2.55rem,4vw,3.8rem)] font-bold leading-[0.93] tracking-[-0.055em] text-txt-1">
@@ -35,7 +35,7 @@ export default function LoginLeftPanel() {
           <span className="auth-accent">{t("login.leftPanel.line3")}</span>
           {t("login.leftPanel.line4") && <><br />{t("login.leftPanel.line4")}</>}
         </h1>
-        <p className="auth-subtitle mb-7 max-w-110 text-[13px] leading-[1.65]">
+        <p className="auth-subtitle mb-7 max-w-110 text-xs-plus leading-[1.65]">
           {t("login.leftPanel.subtitle")}
         </p>
 

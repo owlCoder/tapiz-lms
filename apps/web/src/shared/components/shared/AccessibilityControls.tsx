@@ -55,7 +55,7 @@ export function AccessibilityControls() {
               }`}
             >
               <span className={`${SAMPLE_SIZE[opt]} font-bold`}>A</span>
-              <span className="text-[11px] font-semibold">{t(`accessibility.font.${opt}`)}</span>
+              <span className="text-2xs font-semibold">{t(`accessibility.font.${opt}`)}</span>
               <Check size={10} className={fontScale === opt ? "" : "invisible"} />
             </button>
           ))}

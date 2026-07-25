@@ -40,16 +40,16 @@ export function buildContentServices(
   | "facultyAnalyticsService"
   | "activityLogService"
 > {
-  const notificationService = new NotificationBaseService(r.notificationRepo, r.enrollmentQueryRepo, r.subjectAssistantRepo);
+  const notificationService = new NotificationBaseService(r.notificationRepo, r.enrollmentQueryRepo, r.subjectAssistantRepo, r.enrollmentChecker);
   const activityLogService = new ActivityLogService(r.activityLogRepo);
   const postService = new PostService(
-    new PostBaseService(r.postRepo),
+    new PostBaseService(r.postRepo, r.subjectAssistantRepo),
     new PostAttachmentService(r.postRepo, r.postAttachmentRepo, storageService, logger, scopeResolver),
     notificationService,
     activityLogService,
   );
   const materialService = new MaterialService(
-    new MaterialBaseService(r.materialRepo),
+    new MaterialBaseService(r.materialRepo, r.subjectAssistantRepo),
     new MaterialAttachmentService(r.materialRepo, r.materialAttachmentRepo, storageService, logger, scopeResolver),
     notificationService,
     activityLogService,

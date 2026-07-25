@@ -21,12 +21,12 @@ export function DepartmentComparisonTable() {
           <table className="w-full border-collapse text-sm">
             <thead className="bg-ink-300 border-b border-border">
               <tr>
-                <th className="py-2 px-3 text-left text-[11px] font-semibold text-txt-4">{t("fm.kpiDashboard.colDepartment")}</th>
-                <th className="py-2 px-3 text-right text-[11px] font-semibold text-txt-4">{t("fm.kpiDashboard.colSubjects")}</th>
-                <th className="py-2 px-3 text-right text-[11px] font-semibold text-txt-4">{t("fm.kpiDashboard.colAssistants")}</th>
-                <th className="py-2 px-3 text-right text-[11px] font-semibold text-txt-4">{t("fm.kpiDashboard.colStudents")}</th>
-                <th className="py-2 px-3 text-right text-[11px] font-semibold text-txt-4">{t("fm.kpiDashboard.colAvgAttendance")}</th>
-                <th className="py-2 px-3 text-right text-[11px] font-semibold text-txt-4">{t("fm.kpiDashboard.colAvgGrade")}</th>
+                <th className="py-2 px-3 text-left text-2xs font-semibold text-txt-4">{t("fm.kpiDashboard.colDepartment")}</th>
+                <th className="py-2 px-3 text-right text-2xs font-semibold text-txt-4">{t("fm.kpiDashboard.colSubjects")}</th>
+                <th className="py-2 px-3 text-right text-2xs font-semibold text-txt-4">{t("fm.kpiDashboard.colAssistants")}</th>
+                <th className="py-2 px-3 text-right text-2xs font-semibold text-txt-4">{t("fm.kpiDashboard.colStudents")}</th>
+                <th className="py-2 px-3 text-right text-2xs font-semibold text-txt-4">{t("fm.kpiDashboard.colAvgAttendance")}</th>
+                <th className="py-2 px-3 text-right text-2xs font-semibold text-txt-4">{t("fm.kpiDashboard.colAvgGrade")}</th>
               </tr>
             </thead>
             <tbody>

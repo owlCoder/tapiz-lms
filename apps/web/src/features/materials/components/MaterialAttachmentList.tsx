@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { Button, ConfirmDialog } from "@tapizlabs/ui";
 import type { MaterialAttachmentDto } from "../models/MaterialAttachmentDto";
 
 function formatSize(bytes: number): string {
@@ -18,6 +19,10 @@ interface MaterialAttachmentListProps {
 
 export function MaterialAttachmentList({ attachments, onDownload, onDelete, deletingId }: MaterialAttachmentListProps) {
   const { t } = useTranslation("common");
+  const { t: tSubjects } = useTranslation("subjects");
+  // In edit mode this deletes the stored file immediately, so cancelling the material form
+  // afterwards does not bring it back. The button also sits right next to Download.
+  const [confirmId, setConfirmId] = useState<number | null>(null);
   if (attachments.length === 0) return null;
 
   return (
@@ -31,7 +36,7 @@ export function MaterialAttachmentList({ attachments, onDownload, onDelete, dele
           <span className="min-w-0 flex-1 truncate text-xs text-txt-2" title={att.fileName}>
             {att.fileName}
           </span>
-          <span className="shrink-0 text-[10px] text-txt-4">
+          <span className="shrink-0 text-3xs text-txt-4">
             {formatSize(att.size)}
           </span>
           <div className="flex shrink-0 items-center gap-1">
@@ -49,12 +54,24 @@ export function MaterialAttachmentList({ attachments, onDownload, onDelete, dele
                 icon={<Icon.Trash size={11} />}
                 title={t("common.delete")}
                 loading={deletingId === att.id}
-                onClick={() => onDelete(att.id)}
+                onClick={() => setConfirmId(att.id)}
               />
             )}
           </div>
         </div>
       ))}
+
+      {confirmId !== null && onDelete && (
+        <ConfirmDialog
+          title={tSubjects("materials.deleteFileTitle")}
+          description={tSubjects("materials.deleteFileDesc")}
+          confirmLabel={t("common.delete")}
+          danger
+          icon={<Icon.Trash size={16} />}
+          onConfirm={() => { onDelete(confirmId); setConfirmId(null); }}
+          onCancel={() => setConfirmId(null)}
+        />
+      )}
     </div>
   );
 }

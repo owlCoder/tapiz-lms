@@ -138,12 +138,12 @@ export default function RegisterPage() {
               </div>
 
               <h1
-                className="m-0 text-[26px] font-display font-bold tracking-[-0.03em] text-txt-1"
+                className="m-0 text-[1.625rem] font-display font-bold tracking-[-0.03em] text-txt-1"
               >
                 {stepTitles[step]}
               </h1>
 
-              <p className="mt-1.5 text-[11px] text-txt-3">
+              <p className="mt-1.5 text-2xs text-txt-3">
                 {stepDescriptions[step]}
               </p>
             </div>
@@ -215,7 +215,7 @@ export default function RegisterPage() {
             </div>
 
             <p
-              className="mt-5 text-center text-[11px] text-txt-3 lg:hidden"
+              className="mt-5 text-center text-2xs text-txt-3 lg:hidden"
             >
               {t("register.alreadyHaveAccount")}{" "}
               <Link

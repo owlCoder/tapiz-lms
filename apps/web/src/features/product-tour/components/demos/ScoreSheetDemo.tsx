@@ -3,11 +3,13 @@ import { useQueryClient } from "@tanstack/react-query";
 import { SheetContent } from "../../../scoresheet/components/sheet/SheetContent";
 import { useSheetFilter } from "../../../scoresheet/hooks/useSheetFilter";
 import { qk } from "../../../../shared/queryKeys";
+import { useNamespace } from "../../../../i18n/useNamespace";
 import { buildMockScoreSheet } from "../../models/mockScoreSheet";
 import { buildMockScoreDistribution } from "../../models/mockScoreDistribution";
 
 export function ScoreSheetDemo() {
-  const [sheet, setSheet] = useState(buildMockScoreSheet);
+  const { t } = useNamespace("productTour");
+  const [sheet, setSheet] = useState(() => buildMockScoreSheet(t));
   const [dragOverColId, setDragOverColId] = useState<number | null>(null);
   const visibleCols = useMemo(() => sheet.columns.filter((col) => !col.isHidden), [sheet.columns]);
   const filter = useSheetFilter(sheet.rows, sheet.columns);
@@ -19,8 +21,8 @@ export function ScoreSheetDemo() {
   // the same query key means it resolves from cache instantly instead of
   // ever hitting the API for this demo sheet's fake id.
   useEffect(() => {
-    queryClient.setQueryData(qk.scoreSheetDistribution(sheet.id, undefined), buildMockScoreDistribution());
-  }, [queryClient, sheet.id]);
+    queryClient.setQueryData(qk.scoreSheetDistribution(sheet.id, undefined), buildMockScoreDistribution(t));
+  }, [queryClient, sheet.id, t]);
 
   return (
     <SheetContent
@@ -50,7 +52,7 @@ export function ScoreSheetDemo() {
         onUnhideAll: () => setSheet((prev) => ({ ...prev, columns: prev.columns.map((col) => ({ ...col, isHidden: false })) })),
         onAddCol: () => setSheet((prev) => ({
           ...prev,
-          columns: [...prev.columns, { id: Date.now(), name: "New column", type: "number", formula: null, position: prev.columns.length, maxPoints: 10, passThreshold: null, isHidden: false }],
+          columns: [...prev.columns, { id: Date.now(), name: t("demoLabels.sheetNewColumn"), type: "number", formula: null, position: prev.columns.length, maxPoints: 10, passThreshold: null, isHidden: false }],
         })),
       }}
       rowActions={{

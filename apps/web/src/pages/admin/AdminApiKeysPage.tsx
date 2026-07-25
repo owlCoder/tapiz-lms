@@ -96,20 +96,20 @@ export default function AdminApiKeysPage() {
           <div className="mt-4 rounded-lg border border-border bg-ink-200 p-4 space-y-3">
             <p className="text-xs text-txt-3">{t("apiKeys.usage.intro")}</p>
             <div className="space-y-2">
-              <div className="text-[11px] font-semibold text-txt-4">{t("apiKeys.usage.authHeader")}</div>
-              <pre className="rounded-lg overflow-x-auto border border-border bg-ink-300 px-3 py-2 font-mono text-[11px] text-txt-2">
+              <div className="text-2xs font-semibold text-txt-4">{t("apiKeys.usage.authHeader")}</div>
+              <pre className="rounded-lg overflow-x-auto border border-border bg-ink-300 px-3 py-2 font-mono text-2xs text-txt-2">
 Authorization: Bearer &lt;api_key&gt;
               </pre>
             </div>
             <div className="space-y-2">
-              <div className="text-[11px] font-semibold text-txt-4">{t("apiKeys.usage.endpoints")}</div>
+              <div className="text-2xs font-semibold text-txt-4">{t("apiKeys.usage.endpoints")}</div>
               <div className="rounded-lg divide-y divide-border border border-border bg-ink-300 overflow-hidden">
                 {ALL_SCOPES.filter((s) => SCOPE_ENDPOINTS[s]).map((scope) => {
                   const ep = SCOPE_ENDPOINTS[scope]!;
                   return (
                     <div key={scope} className="flex flex-col gap-1 px-3 py-2 sm:flex-row sm:items-center sm:gap-4">
-                      <span className="font-mono text-[11px] font-semibold text-txt-2 sm:w-32 sm:shrink-0">{scope}</span>
-                      <span className="min-w-0 break-all font-mono text-[11px] text-txt-3">
+                      <span className="font-mono text-2xs font-semibold text-txt-2 sm:w-32 sm:shrink-0">{scope}</span>
+                      <span className="min-w-0 break-all font-mono text-2xs text-txt-3">
                         <span className="text-primary-300">{ep.method}</span> {env.restApiUrl}{ep.path}{ep.params}
                       </span>
                     </div>
@@ -117,7 +117,7 @@ Authorization: Bearer &lt;api_key&gt;
                 })}
               </div>
             </div>
-            <p className="text-[11px] text-txt-4">{t("apiKeys.usage.note")}</p>
+            <p className="text-2xs text-txt-4">{t("apiKeys.usage.note")}</p>
           </div>
         </section>
 
@@ -143,7 +143,7 @@ Authorization: Bearer &lt;api_key&gt;
                   t("apiKeys.columns.lastUsed"),
                   t("apiKeys.columns.status"),
                   t("apiKeys.columns.actions"),
-                ].map((h) => <th key={h} className="px-3 py-2 text-[11px] font-semibold text-txt-4">{h}</th>)}</tr>
+                ].map((h) => <th key={h} className="px-3 py-2 text-2xs font-semibold text-txt-4">{h}</th>)}</tr>
               </thead>
               <tbody>
                 {apiKeys.isLoading ? (
@@ -250,7 +250,7 @@ Authorization: Bearer &lt;api_key&gt;
                     <Switch
                       checked={checked}
                       onChange={() => toggleScope(scope)}
-                      label={<span className="font-mono text-[11px] font-semibold">{scope}</span>}
+                      label={<span className="font-mono text-2xs font-semibold">{scope}</span>}
                       description={t(`apiKeys.form.scopeDescriptions.${scope.replace(":", "_")}`)}
                     />
                   </div>
@@ -279,9 +279,9 @@ Authorization: Bearer &lt;api_key&gt;
           <div className="space-y-4">
             <InfoBanner text={t("apiKeys.createdWarning")} />
             <div className="rounded-lg min-w-0 space-y-1.5 border border-border/60 bg-ink-300 px-4 py-3">
-              <div className="text-[11px] font-semibold text-txt-4">{t("apiKeys.form.key")}</div>
+              <div className="text-2xs font-semibold text-txt-4">{t("apiKeys.form.key")}</div>
               <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center">
-                <div className="rounded-lg min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap border border-border/60 bg-ink-200 px-3 py-2 font-mono text-[11px] text-txt-2">
+                <div className="rounded-lg min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap border border-border/60 bg-ink-200 px-3 py-2 font-mono text-2xs text-txt-2">
                   {keyShown ? created.plaintextKey : `${created.plaintextKey.slice(0, 10)}${"•".repeat(20)}`}
                 </div>
                 <Button
@@ -307,12 +307,12 @@ Authorization: Bearer &lt;api_key&gt;
             </div>
 
             <div className="space-y-2">
-              <div className="text-[11px] font-semibold text-txt-4">{t("apiKeys.usage.tryIt")}</div>
-              <pre className="rounded-lg overflow-x-auto whitespace-pre-wrap wrap-break-word border border-border/60 bg-ink-300 px-3 py-2 font-mono text-[11px] text-txt-2">
+              <div className="text-2xs font-semibold text-txt-4">{t("apiKeys.usage.tryIt")}</div>
+              <pre className="rounded-lg overflow-x-auto whitespace-pre-wrap wrap-break-word border border-border/60 bg-ink-300 px-3 py-2 font-mono text-2xs text-txt-2">
 {`curl "${env.restApiUrl}${SCOPE_ENDPOINTS[created.apiKey.scopes[0]]?.path ?? "/integrations/v1/students"}${SCOPE_ENDPOINTS[created.apiKey.scopes[0]]?.params ?? "?subjectId=<id>"}" \\
   -H "Authorization: Bearer ${created.plaintextKey}"`}
               </pre>
-              <p className="text-[11px] text-txt-4">{t("apiKeys.usage.note")}</p>
+              <p className="text-2xs text-txt-4">{t("apiKeys.usage.note")}</p>
             </div>
           </div>
         </SidePanel>

@@ -33,7 +33,7 @@ export function SubmissionsTable({
 
   return (
     <div className="overflow-hidden border border-border-hi">
-      <div className={`${desktopRowClass} ${ROW_GRID} gap-x-3 border-b border-border-hi bg-ink-300 px-3 py-2 text-[11px] font-semibold text-txt-4`}>
+      <div className={`${desktopRowClass} ${ROW_GRID} gap-x-3 border-b border-border-hi bg-ink-300 px-3 py-2 text-2xs font-semibold text-txt-4`}>
         <span />
         <span>{t("quiz.colStudent")}</span>
         <span>{t("quiz.colIndex")}</span>
@@ -84,7 +84,7 @@ export function SubmissionsTable({
                 )}
               </span>
               <span className="truncate font-semibold text-txt-1">{group.studentName}</span>
-              <span className="inline-flex w-fit whitespace-nowrap rounded-full border border-primary-300/25 bg-primary-300/10 px-1.5 py-0.5 text-[11px] font-bold text-primary-300">
+              <span className="inline-flex w-fit whitespace-nowrap rounded-full border border-primary-300/25 bg-primary-300/10 px-1.5 py-0.5 text-2xs font-bold text-primary-300">
                 {group.indexLabel}
               </span>
               <span className="text-txt-1">{points}</span>
@@ -112,10 +112,10 @@ export function SubmissionsTable({
                 </span>
                 {reviewButton}
               </div>
-              <span className="inline-flex w-fit whitespace-nowrap rounded-full border border-primary-300/25 bg-primary-300/10 px-1.5 py-0.5 text-[11px] font-bold text-primary-300">
+              <span className="inline-flex w-fit whitespace-nowrap rounded-full border border-primary-300/25 bg-primary-300/10 px-1.5 py-0.5 text-2xs font-bold text-primary-300">
                 {group.indexLabel}
               </span>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-2xs">
                 <span className="text-txt-1">{points}</span>
                 <span className="font-semibold text-good">{percent}</span>
                 <span className={hasMultipleAttempts ? "text-primary-300" : "text-txt-3"}>{metaRight}</span>
@@ -173,7 +173,7 @@ export function SubmissionsTable({
                           <span className="text-txt-3">{t("quiz.attemptNumber", { n: attemptIndex + 1 })}</span>
                           {attemptReview}
                         </div>
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-2xs">
                           <span className="text-txt-2">{attemptPoints}</span>
                           <span className="font-semibold text-good">{attemptPercent}</span>
                           <span className="text-txt-4">{formatAttemptDate(attempt.submittedAt)}</span>

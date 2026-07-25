@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Button, ConfirmDialog, EmptyState, Layers, Trash, X } from "@tapizlabs/ui";
+import { ArrowRight, Button, ConfirmDialog, Layers, Trash } from "@tapizlabs/ui";
 import type { FlashcardSet } from "@tapizlabs/sdk/flashcards";
 
 interface FlashcardSetCardProps {
@@ -29,14 +29,17 @@ export function FlashcardSetCard({ set, onOpen, onDelete }: FlashcardSetCardProp
             {set.subjectName} {set.subjectAcademicYear}
           </p>
         </div>
-        <button
+        {/* Trash, not X: this deletes the set permanently rather than dismissing the card. */}
+        <Button
           type="button"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-warn transition-colors hover:bg-warn/10"
+          variant="ghost"
+          size="xs"
+          className="shrink-0 text-warn"
+          icon={<Trash size={14} />}
           onClick={() => setConfirmDelete(true)}
           title={t("list.delete")}
-        >
-          <X size={16} />
-        </button>
+          aria-label={t("list.delete")}
+        />
       </div>
 
       <p className="relative text-xs text-txt-4">{t("list.cardCount", { count: set.cardCount })}</p>
@@ -47,9 +50,9 @@ export function FlashcardSetCard({ set, onOpen, onDelete }: FlashcardSetCardProp
 
       {confirmDelete && (
         <ConfirmDialog
-          title={t("list.delete")}
-          description={set.name}
-          confirmLabel={t("list.delete")}
+          title={t("list.deleteTitle", { name: set.name })}
+          description={t("list.deleteDescription")}
+          confirmLabel={t("list.deleteConfirm")}
           danger
           icon={<Trash size={16} />}
           onConfirm={() => { onDelete(); setConfirmDelete(false); }}
@@ -58,9 +61,4 @@ export function FlashcardSetCard({ set, onOpen, onDelete }: FlashcardSetCardProp
       )}
     </article>
   );
-}
-
-export function FlashcardSetEmptyState() {
-  const { t } = useTranslation("flashcards");
-  return <EmptyState icon={<Layers size={22} />} message={t("list.empty")} />;
 }

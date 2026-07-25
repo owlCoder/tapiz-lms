@@ -1,9 +1,9 @@
 // Sortable table of form responses with per-row detail/edit/delete actions.
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
 import { FormResponse } from "../../models/FormResponse";
-import { DataTable } from "@tapizlabs/ui";
+import { ConfirmDialog, DataTable } from "@tapizlabs/ui";
 import type { Column } from "@tapizlabs/ui";
 
 interface ResponsesTableProps {
@@ -16,6 +16,9 @@ interface ResponsesTableProps {
 
 export function ResponsesTable({ responses, questions, onViewDetails, onEditResponse, onDeleteResponse }: ResponsesTableProps) {
   const { t, i18n } = useTranslation("forms");
+  // A submitted response is student-provided data with no undo, and the trash button sits in the
+  // same cluster as Details/Edit, so deletion is confirmed rather than immediate.
+  const [confirmId, setConfirmId] = useState<number | null>(null);
 
   const formatDate = (dateStr: string) =>
     new Date(dateStr).toLocaleString(i18n.language, {
@@ -114,7 +117,8 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
   }, [questions, t, responses, i18n.language]);
 
   return (
-    <DataTable<FormResponse>
+    <>
+      <DataTable<FormResponse>
         data={responses}
         columns={columns}
         rowKey={(r) => String(r.id)}
@@ -143,7 +147,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
               )}
               {onDeleteResponse && (
                 <button
-                  onClick={() => onDeleteResponse(r.id)}
+                  onClick={() => setConfirmId(r.id)}
                   className="grid size-8 place-items-center rounded-lg border border-warn/22 bg-warn/6 text-warn transition-colors hover:bg-warn/12"
                 >
                   <Icon.Trash size={12} />
@@ -187,7 +191,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
                   )}
                   {onDeleteResponse && (
                     <button
-                      onClick={() => onDeleteResponse(r.id)}
+                      onClick={() => setConfirmId(r.id)}
                       className="grid size-8 place-items-center rounded-lg border border-warn/22 bg-warn/6 text-warn"
                     >
                       <Icon.Trash size={12} />
@@ -198,7 +202,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
               <div className="mt-2 space-y-2 border-t border-border/55 pt-2">
                 {previewAnswers.map((ans, idx) => (
                   <div key={idx} className="flex flex-col">
-                    <span className="mb-0.5 text-[11px] font-medium text-txt-4">
+                    <span className="mb-0.5 text-2xs font-medium text-txt-4">
                       {ans.label}
                     </span>
                     {renderAnswerMobile(ans.value)}
@@ -214,5 +218,18 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
           );
         }}
       />
+
+      {confirmId !== null && onDeleteResponse && (
+        <ConfirmDialog
+          title={t("table.deleteConfirmTitle")}
+          description={t("table.deleteConfirmDescription")}
+          confirmLabel={t("table.deleteConfirmAction")}
+          danger
+          icon={<Icon.Trash size={16} />}
+          onConfirm={() => { onDeleteResponse(confirmId); setConfirmId(null); }}
+          onCancel={() => setConfirmId(null)}
+        />
+      )}
+    </>
   );
 }

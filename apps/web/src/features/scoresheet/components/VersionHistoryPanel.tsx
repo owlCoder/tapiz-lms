@@ -130,7 +130,7 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
           {/* Info about auto-versioning */}
           <div className="mb-4 px-3 py-2.5 bg-tint-lavender rounded-lg border border-primary-300/15">
             <p className="text-xs text-primary-300 font-medium">{t("autoVersion.title")}</p>
-            <p className="text-[11px] text-primary-500 mt-0.5">
+            <p className="text-2xs text-primary-500 mt-0.5">
               {t("autoVersion.desc")}
             </p>
           </div>
@@ -143,7 +143,7 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
               </p>
               <button
                 onClick={() => setCompareBase(null)}
-                className="text-[10px] text-primary-300/70 hover:text-primary-300 font-medium whitespace-nowrap transition-colors"
+                className="text-3xs text-primary-300/70 hover:text-primary-300 font-medium whitespace-nowrap transition-colors"
               >
                 {tc("common.cancel")}
               </button>
@@ -198,7 +198,7 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
           </div>
 
           {/* Usage */}
-          <div className="mt-4 pt-3 border-t border-border text-[11px] text-txt-3">
+          <div className="mt-4 pt-3 border-t border-border text-2xs text-txt-3">
             {t("versionHistory.savedCount", { count: versions.length })}
           </div>
         </>

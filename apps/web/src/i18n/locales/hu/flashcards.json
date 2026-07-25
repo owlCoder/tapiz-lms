@@ -10,7 +10,13 @@
     "delete": "Készlet törlése",
     "empty": "Még nincs egyetlen kártyakészleted sem.",
     "deleteSuccess": "A készlet törölve.",
-    "deleteError": "A készlet törlése sikertelen."
+    "deleteError": "A készlet törlése sikertelen.",
+    "deleteTitle": "Törli a(z) „{{name}}” készletet?",
+    "deleteDescription": "A készlet összes kártyája véglegesen törlődik.",
+    "deleteConfirm": "Törlés",
+    "emptyTitle": "Még nincs kártyakészlete",
+    "emptyDescription": "Hozzon létre kérdés-válasz kártyakészletet bármely felvett tantárgyhoz, és ismételje az anyagot a saját tempójában.",
+    "emptyAction": "Első készlet létrehozása"
   },
   "form": {
     "createTitle": "Új kártyakészlet",
@@ -26,7 +32,7 @@
   "detail": {
     "close": "Bezárás",
     "addCard": "Kártya hozzáadása",
-    "empty": "Még nincs kártya — add hozzá az elsőt.",
+    "empty": "Még nincs kártya. Adja hozzá az elsőt.",
     "questionLabel": "Kérdés",
     "answerLabel": "Válasz",
     "save": "Mentés",
@@ -51,7 +57,9 @@
     "copy": "Másolás",
     "copiedShort": "Másolva",
     "copied": "A link a vágólapra másolva.",
-    "revoke": "Link visszavonása"
+    "revoke": "Link visszavonása",
+    "revokeTitle": "Deaktiválja ezt a linket?",
+    "revokeDescription": "Mindenki, akinek már megvan ez a link, elveszíti a hozzáférést. Az új link más címet kap."
   },
   "public": {
     "loading": "Betöltés…",

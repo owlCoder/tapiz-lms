@@ -35,17 +35,17 @@ export function QuestionStatsTable({ questions, compact = false }: QuestionStats
 
               <ProgressBar value={q.correctPercentage} />
 
-              <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+              <div className="grid grid-cols-3 gap-1.5 text-2xs">
                 <div className="rounded-lg border border-border-hi bg-ink-200 px-2 py-1.5">
-                  <p className="text-[11px] font-semibold text-txt-4">{t("quiz.qstats.colCorrect")}</p>
+                  <p className="text-2xs font-semibold text-txt-4">{t("quiz.qstats.colCorrect")}</p>
                   <p className="mt-0.5 text-good">{q.correctCount}</p>
                 </div>
                 <div className="rounded-lg border border-border-hi bg-ink-200 px-2 py-1.5">
-                  <p className="text-[11px] font-semibold text-txt-4">{t("quiz.qstats.colIncorrect")}</p>
+                  <p className="text-2xs font-semibold text-txt-4">{t("quiz.qstats.colIncorrect")}</p>
                   <p className="mt-0.5 text-warn">{q.incorrectCount}</p>
                 </div>
                 <div className="rounded-lg border border-border-hi bg-ink-200 px-2 py-1.5">
-                  <p className="text-[11px] font-semibold text-txt-4">{t("quiz.qstats.discrimLabel")}</p>
+                  <p className="text-2xs font-semibold text-txt-4">{t("quiz.qstats.discrimLabel")}</p>
                   <div className="mt-0.5">
                     <DiscriminationBadge value={q.discrimination} label={q.discriminationLabel} />
                   </div>
@@ -118,7 +118,7 @@ export function QuestionStatsTable({ questions, compact = false }: QuestionStats
       header: t("quiz.qstats.colSuspect"),
       cell: (q) => q.suspectFlag ? (
         <span
-          className="inline-block rounded-full border border-warn/25 bg-warn/10 px-1.5 py-0.5 text-[11px] font-medium text-warn"
+          className="inline-block rounded-full border border-warn/25 bg-warn/10 px-1.5 py-0.5 text-2xs font-medium text-warn"
           title={t("quiz.qstats.suspectTitle")}
         >
           ⚠ {t("quiz.qstats.suspectBadge")}
@@ -141,7 +141,7 @@ export function QuestionStatsTable({ questions, compact = false }: QuestionStats
                 {(currentPage - 1) * PAGE_SIZE + index + 1}. {q.questionText}
               </span>
               <ProgressBar value={q.correctPercentage} />
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-txt-3">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-2xs text-txt-3">
                 <span className="text-good">
                   {t("quiz.qstats.mobileCorrect", { count: q.correctCount })}
                 </span>

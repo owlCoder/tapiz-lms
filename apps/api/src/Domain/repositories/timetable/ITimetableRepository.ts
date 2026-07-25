@@ -150,6 +150,8 @@ export interface ITimetableRepository {
   findGroupHierarchyIds(groupId: number, facultyId: number): Promise<Result<number[]>>;
   /** Full hierarchy (ancestors + descendants) and the ancestors-only chain, in one lookup. */
   findGroupRelations(groupId: number, facultyId: number): Promise<Result<{ hierarchyIds: number[]; ancestorIds: number[] }>>;
+  /** Batched `findGroupRelations`: one read of the faculty's groups for every requested id. Ids outside the faculty are omitted. */
+  findGroupRelationsMany(groupIds: number[], facultyId: number): Promise<Result<Map<number, { hierarchyIds: number[]; ancestorIds: number[] }>>>;
 
   // ── Teacher / room availability (MILP candidate pruning) ─────────────────
   createTeacherAvailability(data: TeacherAvailabilityInput): Promise<Result<TeacherAvailabilityDto>>;

@@ -41,7 +41,7 @@ export function SelfEnrollmentPanel() {
     <div className="flex w-full flex-col gap-2 sm:w-auto sm:items-end" style={{ animation: "var(--animate-fade-in-up)" }}>
       <div className="flex items-center gap-1.5 sm:self-end">
         <Key size={12} className="text-primary-300 shrink-0" />
-        <span className="text-[11px] font-semibold text-txt-3">{t("selfEnrollment.codeTitle")}</span>
+        <span className="text-2xs font-semibold text-txt-3">{t("selfEnrollment.codeTitle")}</span>
       </div>
       <div className="flex gap-2">
         <Input
@@ -95,7 +95,7 @@ export function SelfEnrollmentPanel() {
       {/* Header */}
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <UserPlus size={14} className="text-primary-300 shrink-0" />
-        <h2 className="text-[11px] font-semibold text-txt-2">
+        <h2 className="text-2xs font-semibold text-txt-2">
           {t("selfEnrollment.title")}
         </h2>
       </div>
@@ -170,8 +170,8 @@ function SubjectEnrollCard({ subject, enrolled, loading, delay, disableEnroll, o
       style={{ animationDelay: `${delay}ms` }}
     >
       <div className="min-w-0 flex-1">
-        <p className="text-[13px] font-semibold text-txt-1 truncate leading-snug">{subject.name}</p>
-        <span className="text-[11px] text-txt-4">{subject.code} · {subject.academicYear}</span>
+        <p className="text-xs-plus font-semibold text-txt-1 truncate leading-snug">{subject.name}</p>
+        <span className="text-2xs text-txt-4">{subject.code} · {subject.academicYear}</span>
       </div>
 
       <Button

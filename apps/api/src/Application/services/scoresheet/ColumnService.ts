@@ -164,7 +164,11 @@ export class ColumnService implements IColumnService {
     if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
     if (sheetResult.value.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
-    return this.columnRepo.reorderColumns(orderedIds);
+    // `reorderColumns` filters only by `inArray(id, orderedIds)` with no sheet predicate, so an id
+    // from someone else's sheet would have its position rewritten. Authorization covers this sheet,
+    // not arbitrary ids in the body — drop the strays, same as `setFormulasBulk` does.
+    const sheetColumnIds = new Set(sheetResult.value.columns.map((column) => column.id));
+    return this.columnRepo.reorderColumns(orderedIds.filter((id) => sheetColumnIds.has(id)));
   }
 
   async deleteColumn(assistantId: number, colId: number): Promise<Result<void>> {

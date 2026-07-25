@@ -98,7 +98,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
         <aside className="relative flex min-h-0 w-72 shrink-0 flex-col overflow-hidden rounded-3xl border border-border/55 bg-ink-300/70 shadow-sm 2xl:w-84">
           <Icon.Folder size={108} className="pointer-events-none absolute -right-8 -top-7 rotate-6 text-primary-300 opacity-[0.035]" />
           <div className="relative border-b border-border/45 px-4 py-3.5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-txt-4">{t("workspace.subjectsLabel")}</p>
+            <p className="text-2xs font-semibold uppercase tracking-[0.13em] text-txt-4">{t("workspace.subjectsLabel")}</p>
           </div>
           <div className="relative min-h-0 flex-1 overflow-y-auto px-2.5 py-3">
             {wm.isLoading && wm.sections.length === 0 ? (
@@ -159,7 +159,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                         </span>
 
                         <div className="min-w-0 flex-1">
-                          <div className="truncate text-[13px] font-semibold text-txt-1">
+                          <div className="truncate text-xs-plus font-semibold text-txt-1">
                             {subject.name}
                           </div>
                         </div>

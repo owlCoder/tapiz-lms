@@ -23,12 +23,12 @@ export function runStaticDiagnostics(activities: SolverActivity[], unplaceable: 
     for (const [, occurrenceIds] of bySubject) {
       diagnostics.push({
         code: "NO_CANDIDATE_SLOT",
-        message: `${occurrenceIds.length} termin(a) nema nijednu odgovarajuću salu/slot (kapacitet, tip sale, ili dostupnost nastavnika/sale isključuju sve opcije).`,
+        message: `Za ${occurrenceIds.length === 1 ? "jedan termin" : occurrenceIds.length + " termina"} ne postoji nijedna odgovarajuća prostorija ni vreme. Kapacitet, tip prostorije ili dostupnost nastavnika isključuju sve opcije.`,
         entityIds: occurrenceIds,
         suggestions: [
-          "Proveriti da li postoji sala odgovarajućeg tipa i kapaciteta",
-          "Proveriti dostupnost nastavnika za ovaj predmet",
-          "Razmotriti dozvoljavanje dodatnih termina (npr. subota)",
+          "Proverite da li postoji prostorija odgovarajućeg tipa i kapaciteta",
+          "Proverite dostupnost nastavnika za ovaj predmet",
+          "Razmotrite dozvoljavanje dodatnih termina (npr. subota)",
         ],
       });
     }
@@ -46,9 +46,9 @@ export function runStaticDiagnostics(activities: SolverActivity[], unplaceable: 
     if (occurrenceIds.length > 1) {
       diagnostics.push({
         code: "LOCKED_ENTRY_CONFLICT",
-        message: "Dva zaključana termina zauzimaju isti slot/salu — regeneracija ne može da ih razdvoji.",
+        message: "Dva zaključana termina zauzimaju istu prostoriju u isto vreme. Ponovno generisanje ne može da ih razdvoji.",
         entityIds: occurrenceIds,
-        suggestions: ["Otključati jedan od termina ili mu ručno promeniti salu/vreme pre ponovnog generisanja"],
+        suggestions: ["Otključajte jedan od termina ili mu ručno promenite prostoriju i vreme pre ponovnog generisanja"],
       });
     }
   }
@@ -60,12 +60,12 @@ export function runStaticDiagnostics(activities: SolverActivity[], unplaceable: 
 export function buildFallbackDiagnostic(): SolverDiagnostic[] {
   return [{
     code: "SOLVER_INFEASIBLE",
-    message: "Rešenje nije pronađeno — previše ograničenja se sudara (sale, nastavnici, ili grupe). Pokušajte da oslobodite zaključane termine ili smanjite broj zahteva.",
+    message: "Raspored nije pronađen. Previše ograničenja se sudara (prostorije, nastavnici ili grupe). Oslobodite zaključane termine ili smanjite broj zahteva.",
     entityIds: [],
     suggestions: [
-      "Otključati neke termine i pokušati ponovo",
-      "Smanjiti broj traženih grupa po predmetu",
-      "Dodati dodatne sale ili proširiti dostupnost nastavnika",
+      "Otključajte neke termine i pokušajte ponovo",
+      "Smanjite broj traženih grupa po predmetu",
+      "Dodajte prostorije ili proširite dostupnost nastavnika",
     ],
   }];
 }

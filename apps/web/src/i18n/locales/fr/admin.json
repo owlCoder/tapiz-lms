@@ -153,7 +153,7 @@
       "save": "Enregistrer le logo",
       "cancel": "Annuler",
       "remove": "Supprimer",
-      "errorUpload": "Erreur lors du téléchargement du logo.",
+      "errorUpload": "L'envoi du logo a échoué.",
       "errorDelete": "Erreur lors de la suppression du logo.",
       "errorFormat": "Formats autorisés : PNG et JPG/JPEG.",
       "errorSize": "Taille maximale : 2 Mo.",
@@ -553,7 +553,7 @@
       "activateError": "Échec de l'activation de la licence.",
       "activateSuccess": "Licence activée avec succès.",
       "earlyRenewalBanner": "Renouvelez maintenant et économisez {{percent}} % - votre licence expire le {{date}}, ce qui est éligible à notre remise de renouvellement anticipé.",
-      "idActivationText": "L'ID d'activation est un identifiant unique utilisé lors de l'application de la licence à votre compte ou établissement. Communiquez-le au support si nécessaire."
+      "idActivationText": "L'identifiant d'activation est un identifiant unique utilisé lors de l'application de la licence à votre compte ou établissement. Communiquez-le au support s'il vous le demande."
     },
     "costDashboard": {
       "title": "Tableau de bord des coûts",
@@ -832,7 +832,7 @@
       "scopeDescriptions": {
         "grades_read": "Lire les notes du relevé de notes d'une matière.",
         "students_read": "Lire la liste des étudiants inscrits à une matière.",
-        "attendance_read": "Réservé pour un futur point de terminaison de lecture des présences (pas encore implémenté)."
+        "attendance_read": "Bientôt disponible : la lecture des présences."
       }
     },
     "actions": {
@@ -849,8 +849,8 @@
     "usage": {
       "intro": "Transmettez la clé au développeur du système externe avec l'URL de base ci-dessous. L'authentification se fait en envoyant la clé comme jeton Bearer - sans connexion, session ni cookies.",
       "authHeader": "Chaque requête doit inclure cet en-tête :",
-      "endpoints": "Points de terminaison débloqués par chaque portée :",
-      "note": "subjectId/studentId sont des identifiants internes du LMS - trouvez-les via un export existant ou demandez à un assistant/responsable de faculté l'identifiant de la matière concernée.",
+      "endpoints": "Données auxquelles chaque autorisation donne accès :",
+      "note": "Les identifiants de matière et d'étudiant sont des identifiants internes à Tapiz. Retrouvez-les dans un rapport existant, ou demandez-les à un assistant ou au responsable de la faculté.",
       "tryIt": "Essayer maintenant :"
     }
   }

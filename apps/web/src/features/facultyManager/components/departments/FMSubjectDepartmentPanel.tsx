@@ -115,8 +115,8 @@ export function FMSubjectDepartmentPanel({
                     <Book size={14} />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-semibold text-txt-1">{subject.name}</p>
-                    <p className="truncate text-[12px] text-txt-4">{subject.code}</p>
+                    <p className="truncate text-xs-plus font-semibold text-txt-1">{subject.name}</p>
+                    <p className="truncate text-xs text-txt-4">{subject.code}</p>
                   </div>
                 </li>
               ))}
@@ -135,8 +135,8 @@ export function FMSubjectDepartmentPanel({
                     <Book size={14} />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-semibold text-txt-1">{subject.name}</p>
-                    <p className="truncate text-[12px] text-txt-4">{subject.code}</p>
+                    <p className="truncate text-xs-plus font-semibold text-txt-1">{subject.name}</p>
+                    <p className="truncate text-xs text-txt-4">{subject.code}</p>
                   </div>
                 </div>
                 <Button

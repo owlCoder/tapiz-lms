@@ -148,7 +148,7 @@ export function FormBuilder({ isOpen, initialForm, onSave, onCancel }: Props) {
               <option key={s.id} value={s.id}>{s.academicYear} {s.name}</option>
             ))}
           </select>
-          <p className="text-[11px] text-txt-3 mt-1">
+          <p className="text-2xs text-txt-3 mt-1">
             {initialForm ? t("builder.subjectLockedHint") : t("builder.subjectHint")}
           </p>
         </div>
@@ -161,7 +161,7 @@ export function FormBuilder({ isOpen, initialForm, onSave, onCancel }: Props) {
               value={openAt}
               onChange={(e) => setOpenAt(e.target.value)}
             />
-            <p className="text-[11px] text-txt-3 mt-1">{t("builder.openAtHint")}</p>
+            <p className="text-2xs text-txt-3 mt-1">{t("builder.openAtHint")}</p>
           </div>
           <div>
             <label className="label">{t("builder.closeAtLabel")} <span className="text-txt-3 font-normal">({t("builder.optional")})</span></label>
@@ -171,7 +171,7 @@ export function FormBuilder({ isOpen, initialForm, onSave, onCancel }: Props) {
               value={closeAt}
               onChange={(e) => setCloseAt(e.target.value)}
             />
-            <p className="text-[11px] text-txt-3 mt-1">{t("builder.closeAtHint")}</p>
+            <p className="text-2xs text-txt-3 mt-1">{t("builder.closeAtHint")}</p>
           </div>
         </div>
       </div>

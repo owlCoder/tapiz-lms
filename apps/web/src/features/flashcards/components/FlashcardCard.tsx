@@ -33,10 +33,10 @@ export function FlashcardCard({ card, index, onUpdate, onDelete, isSaving }: Fla
   }
 
   return (
-    <div className="rounded-xl border border-border bg-ink-200 px-4 py-3">
+    <div className="rounded-xl border border-border/60 bg-ink-200 px-4 py-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <span className="mb-1 inline-block rounded-lg border border-border-hi bg-ink-300 px-1.5 py-0.5 text-[11px] text-txt-4">
+          <span className="mb-1 inline-block rounded-lg border border-border-hi bg-ink-300 px-1.5 py-0.5 text-2xs text-txt-4">
             #{index + 1}
           </span>
           <p className="text-sm font-medium text-txt-1">{card.question}</p>

@@ -15,13 +15,17 @@ export function ChangeRequestApprovalsPanel() {
   const { mutate: approve, isPending: approving } = useApproveChangeRequest();
   const { mutate: reject, isPending: rejecting } = useRejectChangeRequest();
   const [rejectTarget, setRejectTarget] = useState<TimetableChangeRequestDto | null>(null);
+  // Without this, the single mutation's `isPending` spins every row's button at once.
+  const [approvingId, setApprovingId] = useState<number | null>(null);
 
   const handleApprove = (request: TimetableChangeRequestDto) => {
+    setApprovingId(request.id);
     approve(
       { requestId: request.id },
       {
         onSuccess: () => showToast(t("approval.approveSuccess"), true),
         onError: () => showToast(t("approval.approveError"), false),
+        onSettled: () => setApprovingId(null),
       },
     );
   };
@@ -72,7 +76,7 @@ export function ChangeRequestApprovalsPanel() {
                 variant="primary"
                 size="xs"
                 icon={<Icon.Check size={13} />}
-                loading={approving}
+                loading={approving && approvingId === request.id}
                 onClick={() => handleApprove(request)}
               >
                 {t("approval.approve")}

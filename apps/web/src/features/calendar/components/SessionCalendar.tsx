@@ -175,7 +175,7 @@ export function SessionCalendar<TSession extends MinimalSession>({
                 {weekdayLabels.map((w, i) => (
                   <div
                     key={w}
-                    className={`py-1.5 text-center text-[11px] font-semibold ${
+                    className={`py-1.5 text-center text-2xs font-semibold ${
                       i >= 5 ? "text-txt-3" : "text-primary-500"
                     }`}
                   >

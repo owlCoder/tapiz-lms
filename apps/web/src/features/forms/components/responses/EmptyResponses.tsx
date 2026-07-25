@@ -15,7 +15,7 @@ export function EmptyResponses({ onCopyLink }: EmptyResponsesProps) {
         <span className="grid size-14 place-items-center rounded-2xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><Icon.FormIcon size={24} /></span>
       </div>
       <p className="font-display text-base font-bold text-txt-1">{t("noResponses")}</p>
-      <p className="mx-auto mb-5 mt-1 max-w-sm text-[13px] leading-relaxed">{t("noResponsesHint")}</p>
+      <p className="mx-auto mb-5 mt-1 max-w-sm text-xs-plus leading-relaxed">{t("noResponsesHint")}</p>
       <Button variant="secondary" icon={<Icon.Copy size={14} />} onClick={onCopyLink}>
         {t("copyPublicLink")}
       </Button>

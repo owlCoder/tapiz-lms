@@ -33,7 +33,7 @@ export function AdminBillingInvoiceTable({ rows, isLoading, onEdit, onIssue, onM
               t("billing.columns.issued"),
               t("billing.columns.due"),
               t("billing.columns.actions"),
-            ].map((h) => <th key={h} className="px-3 py-2 text-[11px] font-semibold text-txt-4">{h}</th>)}</tr>
+            ].map((h) => <th key={h} className="px-3 py-2 text-2xs font-semibold text-txt-4">{h}</th>)}</tr>
           </thead>
           <tbody>
             {isLoading ? (

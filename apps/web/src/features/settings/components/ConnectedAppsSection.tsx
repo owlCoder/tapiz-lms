@@ -63,7 +63,7 @@ export function ConnectedAppsSection({ onBack }: ConnectedAppsSectionProps) {
 
       <SettingsCard>
         <h3 className="mb-1 font-display text-sm font-bold text-txt-1">{t("connectedApps.title")}</h3>
-        <p className="mb-3 text-[13px] leading-snug text-txt-3">{t("connectedApps.intro")}</p>
+        <p className="mb-3 text-xs-plus leading-snug text-txt-3">{t("connectedApps.intro")}</p>
 
         {isLoading && (
           <div className="space-y-2">
@@ -72,13 +72,13 @@ export function ConnectedAppsSection({ onBack }: ConnectedAppsSectionProps) {
         )}
 
         {!isLoading && isError && (
-          <p className="text-[13px] text-warn">{t("connectedApps.loadError")}</p>
+          <p className="text-xs-plus text-warn">{t("connectedApps.loadError")}</p>
         )}
 
         {!isLoading && !isError && (connections?.length ?? 0) === 0 && (
           <div className="flex min-h-40 flex-col items-center justify-center rounded-2xl border border-dashed border-border/70 bg-ink-100/38 px-6 py-8 text-center">
             <span className="mb-3 grid size-11 place-items-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><Link2 size={19} /></span>
-            <p className="max-w-sm text-[13px] leading-relaxed text-txt-3">{t("connectedApps.empty")}</p>
+            <p className="max-w-sm text-xs-plus leading-relaxed text-txt-3">{t("connectedApps.empty")}</p>
           </div>
         )}
 
@@ -96,7 +96,7 @@ export function ConnectedAppsSection({ onBack }: ConnectedAppsSectionProps) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="font-display text-sm font-semibold text-txt-1">{conn.clientId}</div>
-                  <div className="mt-0.5 text-[12px] text-txt-3">
+                  <div className="mt-0.5 text-xs text-txt-3">
                     {t("connectedApps.connectedSince", { date: formatDate(conn.createdAt) })}
                     {" · "}
                     {t("connectedApps.lastUsed", { date: formatDate(conn.lastUsedAt) })}

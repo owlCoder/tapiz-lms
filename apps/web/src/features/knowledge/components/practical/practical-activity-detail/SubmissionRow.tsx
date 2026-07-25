@@ -57,7 +57,7 @@ export function SubmissionRow({
               <p className="text-sm font-medium text-txt-1">{submission.studentName}</p>
               {isFlagged && (
                 <span
-                  className="inline-flex items-center gap-1 rounded-md border border-signal-400/30 bg-signal-400/10 px-1.5 py-0.5 text-[10px] font-semibold text-signal-500"
+                  className="inline-flex items-center gap-1 rounded-md border border-signal-400/30 bg-signal-400/10 px-1.5 py-0.5 text-3xs font-semibold text-signal-500"
                   title={t("practical.antiCheatFlagTitle")}
                 >
                   <Icon.Ban size={10} />

@@ -12,6 +12,8 @@ export interface CreateUsageSnapshotData {
 
 export interface IUsageSnapshotRepository {
   create(data: CreateUsageSnapshotData): Promise<Result<UsageSnapshot>>;
+  /** Bulk insert for the capture cron; returns how many rows were written. */
+  createMany(rows: CreateUsageSnapshotData[]): Promise<Result<number>>;
   /** Chronological (oldest first), capped to the most recent `limit` snapshots — enough points for a linear fit without unbounded growth. */
   findRecent(boundType: LicenseBoundType, boundId: number, limit: number): Promise<Result<UsageSnapshot[]>>;
 }

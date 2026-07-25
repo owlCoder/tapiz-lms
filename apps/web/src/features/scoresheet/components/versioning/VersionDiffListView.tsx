@@ -50,17 +50,17 @@ export function VersionDiffListView({
               className="flex flex-col gap-2 border border-primary-500/20 bg-primary-500/5 px-2 py-2 sm:flex-row sm:items-center"
             >
               <div className="flex min-w-0 flex-1 items-center gap-2">
-                <div className="flex h-6 w-6 shrink-0 items-center justify-center bg-primary-300/12 text-[9px] font-bold text-primary-400">
+                <div className="flex h-6 w-6 shrink-0 items-center justify-center bg-primary-300/12 text-[0.5625rem] font-bold text-primary-400">
                   {getInitials(change.studentName)}
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-[11px] font-semibold text-txt-1">
+                  <p className="truncate text-2xs font-semibold text-txt-1">
                     {change.studentName}
                     {change.indexNumber && (
-                      <span className="ml-1 text-[9px] font-normal text-txt-4">{change.indexNumber}</span>
+                      <span className="ml-1 text-[0.5625rem] font-normal text-txt-4">{change.indexNumber}</span>
                     )}
                   </p>
-                  <p className="truncate text-[10px] text-txt-3">{change.columnName}</p>
+                  <p className="truncate text-3xs text-txt-3">{change.columnName}</p>
                 </div>
               </div>
               <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -100,12 +100,12 @@ export function VersionDiffListView({
                 <p className="truncate text-xs font-semibold text-txt-1">
                   {change.studentName}
                   {change.indexNumber && (
-                    <span className="ml-1 text-[10px] font-normal text-txt-4">{change.indexNumber}</span>
+                    <span className="ml-1 text-3xs font-normal text-txt-4">{change.indexNumber}</span>
                   )}
                 </p>
               </div>
               <span
-                className={`shrink-0 whitespace-nowrap px-1.5 py-0.5 text-[9px] font-semibold ${
+                className={`shrink-0 whitespace-nowrap px-1.5 py-0.5 text-[0.5625rem] font-semibold ${
                   isAdded ? "bg-good/20 text-good" : "bg-warn/20 text-warn"
                 }`}
               >
@@ -116,8 +116,8 @@ export function VersionDiffListView({
         }
 
         return (
-          <div key={`col-${index}`} className="flex flex-wrap items-center gap-1.5 rounded-md border border-primary-300/25 bg-primary-300/8 px-2 py-1.5 text-[11px]">
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-300/15 text-[10px] font-bold text-primary-300">
+          <div key={`col-${index}`} className="flex flex-wrap items-center gap-1.5 rounded-md border border-primary-300/25 bg-primary-300/8 px-2 py-1.5 text-2xs">
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-300/15 text-3xs font-bold text-primary-300">
               {change.kind === "added" ? "+" : change.kind === "removed" ? "-" : "↔"}
             </span>
             <span className="break-all text-txt-2">

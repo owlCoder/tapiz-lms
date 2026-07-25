@@ -12,7 +12,7 @@
     "saving": "Enregistrement..."
   },
   "delete": {
-    "confirm": "Supprimé"
+    "confirm": "Séance supprimée."
   },
   "table": {
     "day": "Jour",
@@ -26,7 +26,7 @@
     "actions": "Actions",
     "edit": "Modifier",
     "delete": "Supprimer",
-    "empty": "Aucun créneau dans cette version de l'emploi du temps.",
+    "empty": "Aucune séance dans cette version. Ajoutez la première ou générez une proposition d'emploi du temps.",
     "locked": "Verrouillé",
     "lock": "Verrouiller",
     "unlock": "Déverrouiller"
@@ -64,7 +64,7 @@
     "7": "Dimanche"
   },
   "versions": {
-    "empty": "Aucune version de l'emploi du temps n'a encore été créée.",
+    "empty": "Aucune version d'emploi du temps. Générez une première proposition et ajustez-la si besoin.",
     "semesterYear": "Semestre {{semester}} · {{year}}",
     "exportPdf": "Exporter en PDF",
     "exportError": "Erreur lors de l'export du PDF",
@@ -91,9 +91,9 @@
     "labelPlaceholder": "ex. Semestre d'hiver 2026/27 - v1",
     "workloadsLabel": "Matières (charge hebdomadaire)",
     "addWorkload": "Ajouter une matière",
-    "workloadsAutoHint": "Les matières de cette filière ont été ajoutées automatiquement — retirez ou ajoutez une matière manuellement si besoin.",
+    "workloadsAutoHint": "Les matières de cette filière ont été ajoutées automatiquement. Retirez ou ajoutez une matière manuellement si besoin.",
     "studentCountLabel": "Nombre d'étudiants",
-    "noWeeklyHours": "Cette matière n'a pas de charge hebdomadaire définie — définissez-la sur la matière ou utilisez la saisie manuelle ci-dessous.",
+    "noWeeklyHours": "Cette matière n'a pas de charge hebdomadaire définie. Définissez-la sur la matière ou utilisez la saisie manuelle ci-dessous.",
     "showManual": "Ajouter une matière manuellement",
     "hideManual": "Masquer la saisie manuelle",
     "requirementsLabel": "Matières et groupes (manuel)",
@@ -163,7 +163,7 @@
     "typeLabel": "Type de modification",
     "reasonLabel": "Motif",
     "reasonPlaceholder": "Décrivez brièvement le motif de la modification",
-    "send": "Envoyer",
+    "send": "Envoyer la demande",
     "sending": "Envoi...",
     "sent": "Demande de modification envoyée",
     "error": "Erreur lors de l'envoi de la demande"
@@ -199,7 +199,7 @@
     "kindPreferred": "Préféré",
     "kindAvoid": "À éviter",
     "addWindow": "Ajouter une période",
-    "empty": "Aucune période de disponibilité définie.",
+    "empty": "Aucune période définie. Ajoutez une période où un enseignant ou une salle est indisponible.",
     "saveError": "Erreur lors de l'enregistrement de la période de disponibilité"
   }
 }

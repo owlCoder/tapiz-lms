@@ -131,7 +131,7 @@ export function AttendanceModal({ session, enrolledStudents, onClose }: Props) {
                   <select
                     value={grupaFilter ?? ""}
                     onChange={(e) => setGrupaFilter(e.target.value === "" ? null : Number(e.target.value))}
-                    className="h-9 w-full rounded-lg border border-border-hi/75 bg-ink-300/55 px-3 text-[13px] text-txt-1 outline-none transition-colors focus:border-primary-300"
+                    className="h-9 w-full rounded-lg border border-border-hi/75 bg-ink-300/55 px-3 text-xs-plus text-txt-1 outline-none transition-colors focus:border-primary-300"
                   >
                     <option value="">{t("modal.allGroups")}</option>
                     {availableGroups.map(g => (

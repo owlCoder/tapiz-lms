@@ -5,7 +5,7 @@ import { buildMockInstitutions } from "../../models/mockInstitutions";
 
 export function LicenseStatusDemo() {
   const { t } = useNamespace("productTour");
-  const [institutions] = useState(buildMockInstitutions);
+  const [institutions] = useState(() => buildMockInstitutions(t));
   const [activeId, setActiveId] = useState(institutions[0].id);
 
   const active = institutions.find((inst) => inst.id === activeId) ?? institutions[0];

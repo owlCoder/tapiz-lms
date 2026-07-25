@@ -35,49 +35,49 @@ export function TimetableEntriesTable({ entries, isLoading, onEdit, onDelete }: 
   const subjectName = (id: number) => subjects.find((s) => s.id === id)?.name ?? `#${id}`;
   const roomName = (id: number | null) => (id != null ? (rooms.find((r) => r.id === id)?.name ?? `#${id}`) : t("table.noRoom"));
   const instructorNames = (ids: number[]) =>
-    ids.map((id) => assistants.find((a) => a.id === id)).filter(Boolean).map((a) => `${a!.firstName} ${a!.lastName}`).join(", ") || "—";
+    ids.map((id) => assistants.find((a) => a.id === id)).filter(Boolean).map((a) => `${a!.firstName} ${a!.lastName}`).join(", ") || "-";
 
   const columns: Column<TimetableEntryDto>[] = [
     {
       id: "day",
       header: t("table.day"),
-      cell: (entry) => <span className="text-[12px] font-semibold text-txt-2">{t(`day.${entry.dayOfWeek}`)}</span>,
+      cell: (entry) => <span className="text-xs font-semibold text-txt-2">{t(`day.${entry.dayOfWeek}`)}</span>,
     },
     {
       id: "time",
       header: t("table.time"),
-      cell: (entry) => <span className="text-[12px] text-txt-3">{entry.startTime.slice(0, 5)}–{entry.endTime.slice(0, 5)}</span>,
+      cell: (entry) => <span className="text-xs text-txt-3">{entry.startTime.slice(0, 5)}–{entry.endTime.slice(0, 5)}</span>,
     },
     {
       id: "subject",
       header: t("table.subject"),
-      cell: (entry) => <span className="text-[13px] font-semibold text-txt-1">{subjectName(entry.subjectId)}</span>,
+      cell: (entry) => <span className="text-xs-plus font-semibold text-txt-1">{subjectName(entry.subjectId)}</span>,
     },
     {
       id: "sessionType",
       header: t("table.sessionType"),
-      cell: (entry) => <span className="text-[11px] font-semibold text-txt-4">{t(`sessionType.${entry.sessionType}`)}</span>,
+      cell: (entry) => <span className="text-2xs font-semibold text-txt-4">{t(`sessionType.${entry.sessionType}`)}</span>,
     },
     {
       id: "group",
       header: t("table.group"),
-      cell: (entry) => <span className="text-[11px] text-txt-4">{entry.groupLabel || "—"}</span>,
+      cell: (entry) => <span className="text-xs text-txt-3">{entry.groupLabel || "-"}</span>,
     },
     {
       id: "room",
       header: t("table.room"),
-      cell: (entry) => <span className="text-[11px] text-txt-4">{roomName(entry.roomId)}</span>,
+      cell: (entry) => <span className="text-xs text-txt-3">{roomName(entry.roomId)}</span>,
     },
     {
       id: "instructors",
       header: t("table.instructors"),
-      cell: (entry) => <span className="text-[11px] text-txt-4">{instructorNames(entry.instructorIds)}</span>,
+      cell: (entry) => <span className="text-xs text-txt-3">{instructorNames(entry.instructorIds)}</span>,
     },
     {
       id: "locked",
       header: "",
       cell: (entry) => entry.isLocked && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-primary-300/10 px-2 py-0.5 text-[11px] font-semibold text-primary-300">
+        <span className="inline-flex items-center gap-1 rounded-full bg-primary-300/10 px-2 py-0.5 text-2xs font-semibold text-primary-300">
           <Icon.Lock size={11} />
           {t("table.locked")}
         </span>
@@ -114,11 +114,11 @@ export function TimetableEntriesTable({ entries, isLoading, onEdit, onDelete }: 
         </div>
       )}
       mobileCard={(entry) => (
-        <div className="border-t border-border px-4 py-3">
+        <div className="border-t border-border/60 px-4 py-3">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-[13px] font-semibold text-txt-1">{subjectName(entry.subjectId)}</p>
-              <p className="mt-0.5 text-[11px] font-semibold text-txt-4">
+              <p className="text-xs-plus font-semibold text-txt-1">{subjectName(entry.subjectId)}</p>
+              <p className="mt-0.5 text-2xs font-semibold text-txt-4">
                 {t(`day.${entry.dayOfWeek}`)} · {entry.startTime.slice(0, 5)}–{entry.endTime.slice(0, 5)} · {roomName(entry.roomId)}
               </p>
             </div>

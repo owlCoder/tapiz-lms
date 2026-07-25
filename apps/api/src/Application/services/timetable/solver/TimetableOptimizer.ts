@@ -99,7 +99,8 @@ export type SolverResult =
   | { status: "optimal" | "feasible"; assignments: SolverAssignment[]; metrics: SolverMetrics }
   | { status: "infeasible"; diagnostics: SolverDiagnostic[]; metrics: SolverMetrics }
   | { status: "timelimit"; assignments: SolverAssignment[]; metrics: SolverMetrics }
-  | { status: "error"; diagnostics: SolverDiagnostic[]; metrics: SolverMetrics };
+  /** `cause` carries the raw solver/library detail for logs only — `diagnostics[].message` is user-facing. */
+  | { status: "error"; diagnostics: SolverDiagnostic[]; metrics: SolverMetrics; cause?: string };
 
 /** Solver abstraction — the rest of the codebase depends on this, never on a concrete MILP library. */
 export interface TimetableOptimizer {

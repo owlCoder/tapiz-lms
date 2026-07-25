@@ -22,7 +22,7 @@ function ServiceRow({ name, ok, last, labels }: { name: string; ok: boolean; las
         <span className="text-xs sm:text-sm truncate text-txt-2">{name}</span>
       </div>
       <span
-        className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-bold whitespace-nowrap shrink-0"
+        className="inline-flex items-center gap-1.5 px-2 py-0.5 text-3xs font-bold whitespace-nowrap shrink-0"
         style={{ color, background: `${color}1f`, border: `1px solid ${color}30` }}
       >
         <span className="h-1.5 w-1.5 shrink-0" style={{ background: color }} />
@@ -72,7 +72,7 @@ export default function StatusPage() {
           <Link to="/" className="flex items-center gap-2.5 min-w-0">
             <EcosystemLogoMark variant="lms" size={24} className="shrink-0" />
             <span className="font-display font-bold text-sm truncate text-txt-1">Tapiz LMS</span>
-            <span className="text-[11px] shrink-0 ml-0.5 text-txt-4">{t("status.path")}</span>
+            <span className="text-2xs shrink-0 ml-0.5 text-txt-4">{t("status.path")}</span>
           </Link>
           <Link to="/" className="text-sm transition-colors hover:text-primary-300 shrink-0 ml-4 text-txt-3">
             ← {t("changelog.back")}
@@ -88,7 +88,7 @@ export default function StatusPage() {
             subtitle={t("status.label")}
             className="mb-2"
           />
-          <p className="text-[12px] mt-1.5 text-txt-4">{dateLabel}</p>
+          <p className="text-xs mt-1.5 text-txt-4">{dateLabel}</p>
         </div>
 
         {/* Overall banner */}
@@ -97,7 +97,7 @@ export default function StatusPage() {
             <div className="absolute top-0 left-0 right-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${overallColor}, transparent)` }} />
             <div className="flex items-center gap-2.5 flex-wrap">
               <span className="h-2.5 w-2.5 shrink-0 animate-pulse" style={{ background: overallColor }} />
-              <span className="text-[11px] font-bold" style={{ color: overallColor }}>
+              <span className="text-2xs font-bold" style={{ color: overallColor }}>
                 {allOk ? "OPERATIONAL" : "OUTAGE"}
               </span>
             </div>

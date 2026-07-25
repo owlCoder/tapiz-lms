@@ -51,7 +51,7 @@
     "absencePlaceholder": "npr. 5",
     "limitsHint": "0 ili prazno = neograničeno",
     "weeklyHoursLabel": "Nedeljni fond časova",
-    "weeklyHoursHint": "Časova nedeljno, npr. 2+2+0 — koristi generator rasporeda za automatsko kreiranje termina",
+    "weeklyHoursHint": "Časova nedeljno, npr. 2+2+0. Generator rasporeda ih koristi za automatsko kreiranje termina.",
     "studyProgramLabel": "Studijski program",
     "studyProgramNone": "Bez studijskog programa",
     "studyProgramHint": "Kada generišete predlog rasporeda za ovaj program, predmet se automatski uključuje.",
@@ -243,11 +243,18 @@
       "toastCreateError": "Greška pri kreiranju linka",
       "toastRevoked": "Link opozvan",
       "toastRevokeError": "Greška pri opozivanju linka",
-      "toastCopied": "Link kopiran"
+      "toastCopied": "Link kopiran",
+      "revokeConfirmTitle": "Poništiti ovaj javni link?",
+      "revokeConfirmDescription": "Link odmah prestaje da radi za sve koji ga imaju. Novi link ima drugačiju adresu."
     },
     "downloadArchive": "Preuzmi sve (ZIP)",
     "archiveEmpty": "Nema fajlova za preuzimanje.",
-    "archiveError": "Preuzimanje arhive nije uspelo."
+    "archiveError": "Preuzimanje arhive nije uspelo.",
+    "titleRequired": "Unesite naslov materijala.",
+    "expiryBeforePublish": "Datum isteka mora biti posle datuma objave.",
+    "allowedFormats": "Podržani formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT.",
+    "deleteFileTitle": "Obrisati ovaj fajl?",
+    "deleteFileDesc": "Fajl se briše odmah, i ako zatvorite formu bez čuvanja."
   },
   "posts": {
     "actions": "Akcije",
@@ -390,7 +397,7 @@
   "card": {
     "inactive": "neaktivan",
     "absenceTooltip": "Maksimalan dozvoljen broj izostanaka",
-    "selfEnrollOn": "Samostalni upis je omogućen - kliknite da onemogućite",
+    "selfEnrollOn": "Samostalni upis je omogućen. Kliknite da ga onemogućite.",
     "selfEnrollOff": "Kliknite da dozvolite studentima samostalni upis",
     "enroll": "Upis",
     "editTooltip": "Izmeni podatke predmeta",
@@ -402,7 +409,7 @@
     "addLabel": "Dodavanje saradnika (e-mail)",
     "addHint": "Dodato nastavno osoblje može upravljati prisustvima i terminima, ali ne može dodavati ili uklanjati drugo osoblje.",
     "searchPlaceholder": "Pretraži po imenu ili e-mail-u...",
-    "selectHint": "Izaberi iz liste ili pritisni Enter za dodavanje.",
+    "selectHint": "Izaberite iz liste ili pritisnite Enter za dodavanje.",
     "owner": "Vlasnik",
     "coAssistant": "Saradnik",
     "remove": "Ukloni",
@@ -564,25 +571,29 @@
     "emptyFiltered": "Nema studenata za izabrane filtere.",
     "emptyEnrolled": "Nema upisanih studenata.",
     "emptyAvailable": "Svi aktivni studenti su već upisani.",
-    "searchPlaceholder": "Pretražite studente..."
+    "searchPlaceholder": "Pretražite studente...",
+    "unenrollVisibleConfirmTitle_one": "Ispisati {{count}} studenta sa ovog predmeta?",
+    "unenrollVisibleConfirmTitle_few": "Ispisati {{count}} studenta sa ovog predmeta?",
+    "unenrollVisibleConfirmTitle_other": "Ispisati {{count}} studenata sa ovog predmeta?",
+    "unenrollVisibleConfirmDescription": "Gube pristup ovom predmetu. Ocene i prisustvo ostaju sačuvani i možete ih kasnije ponovo upisati."
   },
   "examsPage": {
     "title": "Ispitni rokovi",
     "subtitle": "Kreiraj rokove i prati prijave studenata",
     "info": "Studenti se prijavljuju na rokove sa svoje kontrolne table. Prijava se zatvara istekom roka za prijavu, ili početkom ispita ako rok nije zadat.",
-    "noSubjects": "Nemaš aktivnih predmeta."
+    "noSubjects": "Nemate aktivnih predmeta."
   },
   "teamsPage": {
     "title": "Timski projekti",
     "subtitle": "Formiraj timove ručno ili nasumično rasporedi studente",
     "info": "Student može biti u samo jednom timu po predmetu. Nasumična raspodela raspoređuje samo studente koji još nisu u timu.",
-    "noSubjects": "Nemaš aktivnih predmeta."
+    "noSubjects": "Nemate aktivnih predmeta."
   },
   "syllabusPage": {
     "title": "Plan rada",
     "subtitle": "Plan tema po nedeljama sa povezanim materijalima",
     "info": "Studenti vide plan rada na svojoj kontrolnoj tabli. Poveži materijale sa nedeljama da studenti znaju šta da čitaju.",
-    "noSubjects": "Nemaš aktivnih predmeta."
+    "noSubjects": "Nemate aktivnih predmeta."
   },
   "exams": {
     "newTerm": "Novi rok",
@@ -694,7 +705,7 @@
     "addMembers": {
       "title": "Dodaj studente",
       "subtitle": "Tim \"{{name}}\"",
-      "info": "Ovde su prikazani samo studenti koji još nisu u nekom timu. Izaberi jednog ili više, pa potvrdi da ih dodaš u ovaj tim.",
+      "info": "Ovde su prikazani samo studenti koji još nisu u nekom timu. Izaberite jednog ili više, pa potvrdite da ih dodate u ovaj tim.",
       "searchPlaceholder": "Pretraži studente…",
       "selectedCount": "Izabrano: {{count}}",
       "noResults": "Nema studenata koji odgovaraju pretrazi.",
@@ -705,14 +716,14 @@
       "button": "Nasumična raspodela ({{count}})",
       "title": "Nasumična raspodela",
       "subtitle": "Biće raspoređeno {{count}} neraspoređenih studenata",
-      "info": "Raspoređuju se samo neraspoređeni studenti. Izaberi da li deliš po fiksnoj veličini tima ili po fiksnom broju timova, pa potvrdi.",
+      "info": "Raspoređuju se samo neraspoređeni studenti. Izaberite da li delite po fiksnoj veličini tima ili po fiksnom broju timova, pa potvrdite.",
       "bySize": "Po veličini tima",
       "byCount": "Po broju timova",
       "sizeLabel": "Članova po timu",
       "countLabel": "Broj timova",
       "prefixLabel": "Prefiks naziva tima (opciono)",
       "prefixPlaceholder": "npr. Tim",
-      "valueInvalid": "Unesi ispravan broj.",
+      "valueInvalid": "Unesite ispravan broj.",
       "error": "Raspodela nije uspela.",
       "confirm": "Rasporedi",
       "cancel": "Otkaži",
@@ -720,7 +731,7 @@
       "noUnassigned": "Svi studenti su već u timovima."
     },
     "student": {
-      "noTeam": "Još nisi u timu na ovom predmetu."
+      "noTeam": "Još niste u timu na ovom predmetu."
     },
     "scoreColumn": {
       "label": "Upisivanje u tabelu poena",
@@ -740,7 +751,7 @@
     },
     "grading": {
       "openGrading": "Oceni tim",
-      "info": "Unesi broj poena i klikni van polja - odmah se čuva u koloni u tabeli poena, bez posebnog dugmeta za čuvanje.",
+      "info": "Unesite broj poena i kliknite van polja. Poeni se odmah čuvaju u koloni u tabeli poena, bez posebnog dugmeta za čuvanje.",
       "prepareRows": "Pripremi redove u tabeli poena",
       "prepareRowsHint": "Neki članovi još nemaju red u tabeli \"{{sheet}}\".",
       "prepareRowsError": "Greška pri pripremi redova u tabeli poena.",

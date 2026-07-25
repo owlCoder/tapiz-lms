@@ -69,14 +69,14 @@ export function AttemptAnswerPanel({ attemptId, onClose }: AttemptAnswerPanelPro
                     </p>
                   </div>
                   <span
-                    className={`shrink-0 border px-1.5 py-0.5 text-[11px] ${
+                    className={`shrink-0 border px-1.5 py-0.5 text-2xs ${
                       isCorrect ? "border-good bg-good/10 text-good" : "border-warn bg-warn/10 text-warn"
                     }`}
                   >
                     {isCorrect ? `+${answer.earnedPoints}` : `0/${answer.points}`} bod.
                   </span>
                 </div>
-                {answer.explanation && <p className="pl-6 text-[11px] italic text-txt-3">{answer.explanation}</p>}
+                {answer.explanation && <p className="pl-6 text-2xs italic text-txt-3">{answer.explanation}</p>}
               </div>
             );
           })}

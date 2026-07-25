@@ -139,7 +139,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
                     + " "
                     + new Date(e.recordedAt).toLocaleTimeString(dateLocale(), { hour: "2-digit", minute: "2-digit" })
                   }
-                  className="w-7 h-7 rounded-lg text-[12px] flex items-center justify-center border border-good/30 bg-good/10 text-good cursor-default hover:border-good/60 transition-colors"
+                  className="w-7 h-7 rounded-lg text-xs flex items-center justify-center border border-good/30 bg-good/10 text-good cursor-default hover:border-good/60 transition-colors"
                 >
                   {e.sessionNumber}
                 </div>

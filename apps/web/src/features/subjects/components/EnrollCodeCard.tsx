@@ -35,7 +35,7 @@ export function EnrollCodeCard({ subject }: { subject: Subject }) {
       <div className="flex items-center gap-2">
         {code ? (
           <div className="flex h-8 items-center gap-1.5 rounded-md border border-border-hi bg-ink-300 pl-2.5 pr-1">
-            <span className="font-mono text-[13px] font-semibold tracking-wider text-txt-1">{code}</span>
+            <span className="font-mono text-xs-plus font-semibold tracking-wider text-txt-1">{code}</span>
             <button
               type="button"
               onClick={handleCopy}

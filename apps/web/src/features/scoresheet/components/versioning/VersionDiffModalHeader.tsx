@@ -17,7 +17,7 @@ export function VersionDiffModalHeader({ title, subtitle, onClose }: VersionDiff
         </div>
         <div>
           <h2 className="font-display text-base font-semibold text-txt-1">{title}</h2>
-          <p className="mt-0.5 text-[13px] text-txt-3">{subtitle}</p>
+          <p className="mt-0.5 text-xs-plus text-txt-3">{subtitle}</p>
         </div>
       </div>
       <button

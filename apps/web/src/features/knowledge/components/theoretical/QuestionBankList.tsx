@@ -47,6 +47,9 @@ export function QuestionBankList({ subjectId }: Props) {
   };
   const [newName, setNewName] = useState("");
   const [deletingBankId, setDeletingBankId] = useState<number | null>(null);
+  // Unlink shares the action menu's danger slot with Delete, which is fully confirmed, so it
+  // gets its own confirmation rather than detaching a shared bank on a single click.
+  const [unlinkTarget, setUnlinkTarget] = useState<QuestionBankSummaryDto | null>(null);
   const [renamingBankId, setRenamingBankId] = useState<number | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [pageState, setPageState] = useState<{ subjectId: number; page: number }>({ subjectId, page: 1 });
@@ -226,7 +229,7 @@ export function QuestionBankList({ subjectId }: Props) {
             void handleOpenPdfDialog(bankId, bankName);
           }}
           onDelete={setDeletingBankId}
-          onUnlink={(bankId) => unlinkMutation.mutate(bankId)}
+          onUnlink={(bankId) => setUnlinkTarget(banks.find((item) => item.id === bankId) ?? null)}
         />
       )}
 
@@ -254,7 +257,7 @@ export function QuestionBankList({ subjectId }: Props) {
         >
           <div className="space-y-4">
             <div className="rounded-xl border border-border bg-ink-200 px-4 py-3">
-              <p className="text-[11px] font-semibold text-txt-4">{t("banks.tags.panelTitle")}</p>
+              <p className="text-2xs font-semibold text-txt-4">{t("banks.tags.panelTitle")}</p>
               <p className="mt-1 text-sm text-txt-4">{selectedTagsBank.name}</p>
             </div>
             <BankTagsPanel bankId={selectedTagsBank.id} />
@@ -270,7 +273,7 @@ export function QuestionBankList({ subjectId }: Props) {
               <span>{t("banks.deleteBankWarning")}</span>
               {deleteSummary?.hasUnscoredAttempts && (
                 <span className="flex flex-col gap-2">
-                  <span style={{ color: "var(--color-warning, #fbbf24)" }}>
+                  <span className="text-warn">
                     {t("banks.deleteBankUnscoredWarning", { count: deleteSummary.totalAttempts })}
                   </span>
                   <Button
@@ -293,6 +296,18 @@ export function QuestionBankList({ subjectId }: Props) {
           onConfirm={() => deleteMutation.mutate(deletingBankId)}
           onCancel={() => setDeletingBankId(null)}
           loading={deleteMutation.isPending}
+          danger
+        />
+      )}
+
+      {unlinkTarget && (
+        <ConfirmDialog
+          title={t("banks.link.unlinkConfirmTitle", { name: unlinkTarget.name })}
+          description={t("banks.link.unlinkConfirmDescription")}
+          confirmLabel={t("banks.link.unlinkConfirmAction")}
+          onConfirm={() => { unlinkMutation.mutate(unlinkTarget.id); setUnlinkTarget(null); }}
+          onCancel={() => setUnlinkTarget(null)}
+          loading={unlinkMutation.isPending}
           danger
         />
       )}

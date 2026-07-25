@@ -24,7 +24,7 @@ export function DetailModalHeader({
       <div className="flex items-center gap-3">
         <span className="grid size-10 place-items-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><Icon.Eye size={17} /></span>
         <div>
-        <p className="font-display text-[15px] font-bold text-txt-1">{title}</p>
+        <p className="font-display text-sm-plus font-bold text-txt-1">{title}</p>
         <p className="mt-0.5 text-xs text-txt-4">{submittedAt}</p>
         </div>
       </div>

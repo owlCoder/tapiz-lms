@@ -45,16 +45,16 @@ export default function FMResourcesPage() {
   const handleDeleteRoomConfirm = () => {
     if (!deleteRoomTarget) return;
     deleteRoom(deleteRoomTarget.id, {
-      onSuccess: () => { showToast(t("delete.confirm"), true); setDeleteRoomTarget(null); },
-      onError: () => { showToast(t("form.updateError"), false); setDeleteRoomTarget(null); },
+      onSuccess: () => { showToast(t("toasts.roomDeleted"), true); setDeleteRoomTarget(null); },
+      onError: () => { showToast(t("toasts.deleteError"), false); setDeleteRoomTarget(null); },
     });
   };
 
   const handleDeleteResourceConfirm = () => {
     if (!deleteResourceTarget) return;
     deleteResource(deleteResourceTarget.id, {
-      onSuccess: () => { showToast(t("delete.confirm"), true); setDeleteResourceTarget(null); },
-      onError: () => { showToast(t("form.updateError"), false); setDeleteResourceTarget(null); },
+      onSuccess: () => { showToast(t("toasts.equipmentDeleted"), true); setDeleteResourceTarget(null); },
+      onError: () => { showToast(t("toasts.deleteError"), false); setDeleteResourceTarget(null); },
     });
   };
 
@@ -112,12 +112,12 @@ export default function FMResourcesPage() {
       <RoomForm
         room={null}
         isOpen={showCreateRoom}
-        onDone={(ok) => { setShowCreateRoom(false); if (ok) showToast(t("form.save"), true); }}
+        onDone={(ok) => { setShowCreateRoom(false); if (ok) showToast(t("toasts.roomSaved"), true); }}
       />
       <RoomForm
         room={editRoomTarget}
         isOpen={editRoomTarget != null}
-        onDone={(ok) => { setEditRoomTarget(null); if (ok) showToast(t("form.save"), true); }}
+        onDone={(ok) => { setEditRoomTarget(null); if (ok) showToast(t("toasts.roomSaved"), true); }}
       />
       <RoomEquipmentEditor
         room={equipmentRoomTarget}
@@ -134,12 +134,12 @@ export default function FMResourcesPage() {
       <ResourceForm
         resource={null}
         isOpen={showCreateResource}
-        onDone={(ok) => { setShowCreateResource(false); if (ok) showToast(t("form.save"), true); }}
+        onDone={(ok) => { setShowCreateResource(false); if (ok) showToast(t("toasts.equipmentSaved"), true); }}
       />
       <ResourceForm
         resource={editResourceTarget}
         isOpen={editResourceTarget != null}
-        onDone={(ok) => { setEditResourceTarget(null); if (ok) showToast(t("form.save"), true); }}
+        onDone={(ok) => { setEditResourceTarget(null); if (ok) showToast(t("toasts.equipmentSaved"), true); }}
       />
       <DeleteResourceDialog
         target={deleteResourceTarget}

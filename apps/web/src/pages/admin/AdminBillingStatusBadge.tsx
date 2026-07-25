@@ -12,7 +12,7 @@ export function AdminBillingStatusBadge({ status }: { status: InvoiceStatus }) {
         : "border-border/60 text-txt-3";
 
   return (
-    <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold ${tone}`}>
+    <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-2xs font-semibold ${tone}`}>
       {t(`billing.statuses.${status}`, { defaultValue: status })}
     </span>
   );

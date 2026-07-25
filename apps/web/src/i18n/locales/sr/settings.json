@@ -25,7 +25,7 @@
     "title": "Izgled",
     "subtitle": "Tema i šeme boja",
     "themeTitle": "Tema",
-    "themeDesc": "Izaberi svetli ili tamni režim.",
+    "themeDesc": "Izaberite svetli ili tamni režim.",
     "light": "Svetla",
     "dark": "Tamna",
     "auto": "Automatski",
@@ -44,14 +44,14 @@
   },
   "notifications": {
     "title": "Email obaveštenja",
-    "description": "Izaberi koje automatske mejlove želiš da primaš.",
+    "description": "Izaberite koje automatske mejlove želite da primate.",
     "sessionSummary": {
       "label": "Izveštaj termina",
       "description": "Šalje se posle svake sesije koju vodiš, sa brojem prisutnih."
     },
     "weeklyDigest": {
       "label": "Nedeljni izveštaj",
-      "description": "Nedeljni rezime prisustva za sve tvoje predmete."
+      "description": "Nedeljni rezime prisustva za sve vaše predmete."
     }
   },
   "roles": {

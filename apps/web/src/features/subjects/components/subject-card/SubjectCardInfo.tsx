@@ -7,16 +7,16 @@ export function SubjectCardInfo({ subject }: SubjectCardInfoProps) {
   return (
     <div className="min-w-0 flex-1">
       <div className="flex items-center gap-1.5">
-        <span className="shrink-0 border border-primary-300/30 bg-primary-300/6 px-1.5 py-px text-[11px] font-bold text-primary-300">
+        <span className="shrink-0 border border-primary-300/30 bg-primary-300/6 px-1.5 py-px text-2xs font-bold text-primary-300">
           {subject.code}
         </span>
-        <span className="truncate text-[13px] font-medium text-txt-1">{subject.name}</span>
+        <span className="truncate text-xs-plus font-medium text-txt-1">{subject.name}</span>
       </div>
       {(subject.academicYear || !subject.isActive) && (
         <div className="mt-0.5 flex items-center gap-1.5">
-          {subject.academicYear && <span className="text-[10px] text-txt-4">{subject.academicYear}</span>}
+          {subject.academicYear && <span className="text-3xs text-txt-4">{subject.academicYear}</span>}
           {!subject.isActive && (
-            <span className="border border-border-hi px-1.5 py-px text-[11px] font-semibold text-txt-3">
+            <span className="border border-border-hi px-1.5 py-px text-2xs font-semibold text-txt-3">
               {t("card.inactive")}
             </span>
           )}

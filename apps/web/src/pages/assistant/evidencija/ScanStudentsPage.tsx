@@ -281,7 +281,7 @@ export default function ScanStudentsPage() {
                   <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-100/38 px-3 py-2.5">
                     <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary-300/8 text-primary-300"><StepIcon size={14} /></span>
                     <span className="text-xs font-medium text-txt-2">{t(`scanStudents.page.steps.${index + 1}`)}</span>
-                    <span className="ml-auto text-[11px] tabular-nums text-txt-4">0{index + 1}</span>
+                    <span className="ml-auto text-2xs tabular-nums text-txt-4">0{index + 1}</span>
                   </div>
                 ))}
               </div>

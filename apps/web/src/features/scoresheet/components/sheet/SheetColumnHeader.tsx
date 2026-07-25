@@ -106,7 +106,7 @@ export const ColHeader = memo(({
 
         {}
         {col.maxPoints != null && (
-          <span className="text-[10px] text-txt-3 shrink-0">/{col.maxPoints}</span>
+          <span className="text-3xs text-txt-3 shrink-0">/{col.maxPoints}</span>
         )}
 
         {}

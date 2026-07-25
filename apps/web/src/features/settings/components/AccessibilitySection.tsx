@@ -13,7 +13,7 @@ export function AccessibilitySection() {
         <Eye size={15} className="text-primary-300" />
         <p className="font-display text-sm font-bold text-txt-1">{t("accessibility.readingTitle")}</p>
       </div>
-      <p className="mb-3 text-[13px] text-txt-3">{t("accessibility.fontDesc")}</p>
+      <p className="mb-3 text-xs-plus text-txt-3">{t("accessibility.fontDesc")}</p>
       <AccessibilityControls />
     </SettingsCard>
   );

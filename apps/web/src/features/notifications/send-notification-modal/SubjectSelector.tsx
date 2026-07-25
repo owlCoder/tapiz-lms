@@ -12,7 +12,7 @@ export function SubjectSelector({ subjects, selectedSubjectId, onSelect }: Subje
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-[11px] font-semibold text-txt-3">
+      <p className="text-2xs font-semibold text-txt-3">
         {t("modal.subjectLabel")}
       </p>
       {subjects.length === 0 ? (
@@ -34,7 +34,7 @@ export function SubjectSelector({ subjects, selectedSubjectId, onSelect }: Subje
               >
                 <span className="text-xs">{subject.name}</span>
                 <span
-                  className={`mt-0.5 text-[11px] opacity-80 ${
+                  className={`mt-0.5 text-2xs opacity-80 ${
                     isActive ? "text-primary-300" : "text-txt-4"
                   }`}
                 >

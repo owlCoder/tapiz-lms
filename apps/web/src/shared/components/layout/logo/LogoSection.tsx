@@ -8,10 +8,10 @@ export const LogoSection = () => {
     <Link to="/login" className="flex items-center gap-2.5 text-txt-1 no-underline">
       <EcosystemLogoMark variant="lms" size={34} tone="mono" />
       <span className="flex min-w-0 flex-col">
-        <span className="font-display text-[15px] font-bold leading-tight tracking-tight text-txt-1">
+        <span className="font-display text-sm-plus font-bold leading-tight tracking-tight text-txt-1">
           Tapiz LMS
         </span>
-        <span className="font-mono text-[10px] font-semibold leading-tight text-primary-300">
+        <span className="font-mono text-3xs font-semibold leading-tight text-primary-300">
           v{__APP_VERSION__}
         </span>
       </span>

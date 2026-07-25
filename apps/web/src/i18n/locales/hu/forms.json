@@ -89,7 +89,10 @@
     "date": "Dátum",
     "moreFields": "mező",
     "details": "Részletek",
-    "empty": "Nincs beküldött válasz"
+    "empty": "Nincs beküldött válasz",
+    "deleteConfirmTitle": "Törli ezt a választ?",
+    "deleteConfirmDescription": "A beküldött válaszok véglegesen törlődnek, és nem állíthatók vissza.",
+    "deleteConfirmAction": "Válasz törlése"
   },
   "modal": {
     "responseTitle": "{{index}}. válasz",

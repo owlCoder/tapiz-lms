@@ -82,7 +82,7 @@ export function DesktopSidebar({
             onLogout={onLogout}
           />
 
-          <div className="shrink-0 px-3 pb-2.5 pt-0.5 text-center text-[10px] font-medium tracking-wide text-txt-4">
+          <div className="shrink-0 px-3 pb-2.5 pt-0.5 text-center text-3xs font-medium tracking-wide text-txt-4">
             {collapsed ? "TZ" : t("common.build")}
           </div>
         </div>

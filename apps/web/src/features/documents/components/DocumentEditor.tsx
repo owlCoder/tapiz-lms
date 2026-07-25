@@ -213,7 +213,7 @@ export function DocumentEditor({ documentId }: Props) {
               <DocsLogoMark size={20} />
               <span className="hidden text-xs font-semibold tracking-tight text-txt-2 sm:inline">{t("help.docsBadge")}</span>
             </span>
-            <div className="flex items-center gap-2 rounded-lg border border-primary-300/20 bg-primary-300/8 px-2 py-1 text-[11px] font-medium text-txt-2">
+            <div className="flex items-center gap-2 rounded-lg border border-primary-300/20 bg-primary-300/8 px-2 py-1 text-2xs font-medium text-txt-2">
               <span>{t("workspace.autosave")}</span>
               <span className="inline-flex h-4 w-8 items-center rounded-full bg-txt-4/30 px-0.5">
                 <span className="ml-auto h-3 w-3 rounded-full bg-primary-300" />

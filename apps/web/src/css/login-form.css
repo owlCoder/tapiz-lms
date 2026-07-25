@@ -257,7 +257,8 @@ html.dark .auth-lms-workflow-step:not(:last-child)::after{background:var(--lp-in
   border: 1px solid var(--lp-border-hi);
   border-radius: 999px;
   background: var(--lp-surface);
-  font-size: 10px;
+  /* rem, not px, so the accessibility font-scale setting reaches this chip too. */
+  font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;

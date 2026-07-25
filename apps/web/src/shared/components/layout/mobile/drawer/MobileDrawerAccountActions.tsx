@@ -34,7 +34,7 @@ function ActionButton({ label, icon, onClick, warn = false }: ActionButtonProps)
       <span className={`flex items-center justify-center [&_svg]:h-4.5 [&_svg]:w-4.5 ${warn ? "text-warn" : "text-txt-3"}`}>
         {icon}
       </span>
-      <span className={`text-[13px] font-medium ${warn ? "text-warn" : "text-txt-2"}`}>
+      <span className={`text-xs-plus font-medium ${warn ? "text-warn" : "text-txt-2"}`}>
         {label}
       </span>
     </button>

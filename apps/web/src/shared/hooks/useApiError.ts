@@ -55,11 +55,14 @@ export function useApiError() {
   const resolveApiError = useCallback(
     (error: unknown, fallback?: string): string => {
       const body = readBody(error);
+      const generic = fallback ?? t("common.error");
       if (body?.code) {
-        return t(`errors.${body.code}`, { ...body.params, defaultValue: body.message ?? body.code });
+        // Never fall through to the raw code: an unmapped one would render a SCREAMING_SNAKE
+        // identifier (e.g. `SHEET_ROW_ID_REQUIRED`) as if it were a message to the user.
+        return t(`errors.${body.code}`, { ...body.params, defaultValue: body.message ?? generic });
       }
       if (body?.message) return body.message;
-      return fallback ?? t("common.error");
+      return generic;
     },
     [t],
   );

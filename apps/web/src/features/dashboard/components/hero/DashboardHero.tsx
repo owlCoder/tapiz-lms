@@ -55,7 +55,7 @@ export function DashboardHero({
 
       <div className="grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] lg:items-end lg:p-8">
         <div className="min-w-0">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border/70 bg-ink-100/75 px-3 py-1.5 text-[11px] font-semibold text-txt-3 shadow-sm backdrop-blur-sm">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border/70 bg-ink-100/75 px-3 py-1.5 text-2xs font-semibold text-txt-3 shadow-sm backdrop-blur-sm">
             <CalendarMonth size={13} className="text-primary-300" />
             <span>{dayName} · {date} · {pad(hour)}:{pad(now.getMinutes())}</span>
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal-400 tz-pulse" />
@@ -71,7 +71,7 @@ export function DashboardHero({
           </h1>
 
           <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-border/60 pt-5">
-            <span className="rounded-full border border-primary-300/20 bg-primary-300/8 px-3 py-1 text-[11px] font-semibold capitalize text-primary-300">
+            <span className="rounded-full border border-primary-300/20 bg-primary-300/8 px-3 py-1 text-2xs font-semibold capitalize text-primary-300">
               {roleLabel}
             </span>
             {description ? <p className="text-xs text-txt-4">{description}</p> : null}
@@ -87,7 +87,7 @@ export function DashboardHero({
                 )}
               </span>
               <span className="min-w-0">
-                {universityName ? <span className="block truncate text-[11px] text-txt-4">{localize(universityName)}</span> : null}
+                {universityName ? <span className="block truncate text-2xs text-txt-4">{localize(universityName)}</span> : null}
                 {facultyName ? <span className="block truncate text-xs font-semibold text-txt-2">{localize(facultyName)}</span> : null}
               </span>
             </div>
@@ -103,7 +103,7 @@ export function DashboardHero({
               }`}
             >
               <div className="mb-4 flex items-center justify-between gap-3">
-                <span className="text-[11px] font-semibold text-txt-3">{metric.label}</span>
+                <span className="text-2xs font-semibold text-txt-3">{metric.label}</span>
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300">
                   {metric.icon}
                 </span>

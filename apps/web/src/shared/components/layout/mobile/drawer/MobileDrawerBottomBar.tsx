@@ -44,7 +44,7 @@ export function MobileDrawerBottomBar({
                 sizeClassName="h-5.5 w-5.5 [&_svg]:h-5.5 [&_svg]:w-5.5"
                 active={active}
               />
-              <span className="text-[10px] font-medium">{item.label}</span>
+              <span className="text-3xs font-medium">{item.label}</span>
             </Link>
           );
         })}
@@ -59,7 +59,7 @@ export function MobileDrawerBottomBar({
               <circle cx="12" cy="19" r="1.8" />
             </svg>
           </span>
-          <span className="text-[10px] font-medium">{moreLabel}</span>
+          <span className="text-3xs font-medium">{moreLabel}</span>
         </button>
       </div>
     </div>

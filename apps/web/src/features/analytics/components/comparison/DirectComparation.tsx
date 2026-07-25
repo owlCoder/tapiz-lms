@@ -71,16 +71,16 @@ export function DirectComparison({
             <div key={metric.key} className="rounded-xl border border-border/50 bg-ink-100/45 p-3.5 transition-colors hover:border-primary-300/28 hover:bg-ink-300/55">
               <div className="text-center mb-2">
                 <div className="text-xs font-semibold text-txt-4">{metric.label}</div>
-                {metric.subtitle && <div className="mt-0.5 text-[10px] text-txt-4">{metric.subtitle}</div>}
+                {metric.subtitle && <div className="mt-0.5 text-3xs text-txt-4">{metric.subtitle}</div>}
               </div>
 
               <div className="flex items-stretch gap-2">
                 <div className="flex-1 text-center pr-2">
-                  <div className="truncate text-[10px] text-txt-4" title={nameA}>{shortNameA}</div>
+                  <div className="truncate text-3xs text-txt-4" title={nameA}>{shortNameA}</div>
                   <div className={`mt-1 text-base font-bold ${metric.danger ? "text-warn" : "text-txt-1"}`}>
                     {metric.valueA}{metric.unit}
                   </div>
-                  <div className="text-[10px] font-medium mt-0.5">
+                  <div className="text-3xs font-medium mt-0.5">
                     {labelA && (
                       <span className={`px-1.5 py-0.5 ${labelA === moreLabel ? "rounded-full bg-good/10 text-good" : "rounded-full bg-signal-400/10 text-signal-400"}`}>
                         {labelA}
@@ -94,11 +94,11 @@ export function DirectComparison({
                 </div>
 
                 <div className="flex-1 text-center pl-2">
-                  <div className="truncate text-[10px] text-txt-4" title={nameB}>{shortNameB}</div>
+                  <div className="truncate text-3xs text-txt-4" title={nameB}>{shortNameB}</div>
                   <div className={`mt-1 text-base font-bold ${metric.danger ? "text-warn" : "text-txt-1"}`}>
                     {metric.valueB}{metric.unit}
                   </div>
-                  <div className="text-[10px] font-medium mt-0.5">
+                  <div className="text-3xs font-medium mt-0.5">
                     {labelB && (
                       <span className={`px-1.5 py-0.5 ${labelB === moreLabel ? "rounded-full bg-good/10 text-good" : "rounded-full bg-signal-400/10 text-signal-400"}`}>
                         {labelB}
@@ -109,7 +109,7 @@ export function DirectComparison({
               </div>
 
               {metric.valueA === metric.valueB && (
-                <div className="mt-1 border-t border-border pt-2 text-center text-[10px] text-txt-4">
+                <div className="mt-1 border-t border-border pt-2 text-center text-3xs text-txt-4">
                   {t("compare.equal")}
                 </div>
               )}

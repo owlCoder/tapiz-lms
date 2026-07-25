@@ -123,7 +123,10 @@
       "success": "Question bank linked.",
       "error": "Failed to link question bank.",
       "unlinkSuccess": "Question bank removed from this subject.",
-      "unlinkError": "Failed to remove question bank from this subject."
+      "unlinkError": "Failed to remove question bank from this subject.",
+      "unlinkConfirmTitle": "Remove \"{{name}}\" from this subject?",
+      "unlinkConfirmDescription": "The bank stays available on the subject that owns it, along with all of its questions. You can link it here again later.",
+      "unlinkConfirmAction": "Remove from subject"
     },
     "deleteBank": "Delete bank",
     "deleteBankTitle": "Delete question bank?",

@@ -23,6 +23,34 @@ export class QuestionTagRepository implements IQuestionTagRepository {
     }
   }
 
+  async findBankIdByTag(tagId: number): Promise<Result<number | null>> {
+    try {
+      const [row] = await this.db
+        .select({ bankId: questionTags.bank_id })
+        .from(questionTags)
+        .where(eq(questionTags.id, tagId))
+        .limit(1);
+      return Ok(row?.bankId ?? null);
+    } catch (err) {
+      this.logger.error("[QuestionTagRepository.findBankIdByTag]", err);
+      return Err("Greška pri učitavanju taga", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findBankIdsByQuestions(questionIds: number[]): Promise<Result<Map<number, number>>> {
+    if (questionIds.length === 0) return Ok(new Map());
+    try {
+      const rows = await this.db
+        .select({ id: questions.id, bankId: questions.bank_id })
+        .from(questions)
+        .where(inArray(questions.id, questionIds));
+      return Ok(new Map(rows.map((row) => [row.id, row.bankId])));
+    } catch (err) {
+      this.logger.error("[QuestionTagRepository.findBankIdsByQuestions]", err);
+      return Err("Greška pri učitavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async create(bankId: number, name: string, color: string): Promise<Result<QuestionTag>> {
     try {
       const [row] = await this.db.insert(questionTags).values({ bank_id: bankId, name, color }).returning();

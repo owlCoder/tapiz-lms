@@ -62,7 +62,7 @@ export default function FlashcardsPage() {
           ))}
         </div>
       ) : sets.length === 0 ? (
-        <FlashcardSetEmptyState />
+        <FlashcardSetEmptyState onCreate={() => setShowForm(true)} />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {sets.map((set) => (

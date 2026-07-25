@@ -121,11 +121,11 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
               <StepIcon size={18} className="text-primary-300" />
             </div>
             <div>
-              <p className="text-[11px] font-semibold text-primary-300 mb-0.5">
+              <p className="text-2xs font-semibold text-primary-300 mb-0.5">
                 {t("step", { index: stepIndex + 1, total: totalSteps })}
               </p>
               <h3 id={titleId} className="font-display text-base font-semibold leading-tight text-txt-1">{t(`steps.${step.id}.title`)}</h3>
-              <p id={subtitleId} className="mt-0.5 text-[13px] leading-relaxed text-txt-3">{t(`steps.${step.id}.subtitle`)}</p>
+              <p id={subtitleId} className="mt-0.5 text-xs-plus leading-relaxed text-txt-3">{t(`steps.${step.id}.subtitle`)}</p>
             </div>
           </div>
         </div>

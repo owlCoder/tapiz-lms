@@ -28,7 +28,7 @@ export function StorageFileTypesTable({ policies, isLoading, onEdit, onRemove }:
         cell: (p) => (
           <div className="flex flex-wrap gap-1">
             {p.allowedExt.map((ext) => (
-              <span key={ext} className="px-2 py-0.5 rounded text-[11px] font-semibold bg-ink-400/60 text-txt-2 border border-border">
+              <span key={ext} className="px-2 py-0.5 rounded text-2xs font-semibold bg-ink-400/60 text-txt-2 border border-border">
                 .{ext}
               </span>
             ))}

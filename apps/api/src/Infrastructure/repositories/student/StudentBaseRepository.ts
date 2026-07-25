@@ -193,6 +193,25 @@ export class StudentBaseRepository implements IStudentBaseRepository {
     }
   }
 
+  async countActiveByFaculties(facultyIds: number[]): Promise<Result<Map<number, number>>> {
+    if (facultyIds.length === 0) return Ok(new Map());
+    try {
+      const rows = await this.db
+        .select({ facultyId: students.facultyId, total: count() })
+        .from(students)
+        .where(and(inArray(students.facultyId, facultyIds), eq(students.isActive, true), eq(students.isApproved, true)))
+        .groupBy(students.facultyId);
+      // Faculties with zero active students are absent from a GROUP BY result; callers read
+      // through `?? 0` rather than relying on every requested id being present. `facultyId` is
+      // nullable in the schema but the `inArray` filter above excludes NULL rows.
+      return Ok(new Map(
+        rows.flatMap((r) => (r.facultyId == null ? [] : [[r.facultyId, Number(r.total)] as const])),
+      ));
+    } catch {
+      return Err("Greška pri brojanju studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async countActiveByDepartmentsGroupedBySmer(departmentIds: number[]): Promise<Result<Map<number, Map<string, number>>>> {
     if (departmentIds.length === 0) return Ok(new Map());
     try {

@@ -36,8 +36,8 @@ export function FacultyRow({ f, onEdit, onLicense, onLogo, onDelete }: Props) {
   return (
     <>
       <tr className="hidden md:table-row border-t border-border transition-colors hover:bg-ink-300/50">
-        <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{f.name}</td>
-        <td className="px-4 py-3 text-txt-3 text-[12px]">{f.shortName}</td>
+        <td className="px-4 py-3 font-semibold text-txt-1 text-xs-plus">{f.name}</td>
+        <td className="px-4 py-3 text-txt-3 text-xs">{f.shortName}</td>
         <td className="px-4 py-3"><PlanBadge plan={f.plan} /></td>
         <td className="px-4 py-3">{licenseCell}</td>
         <td className="px-4 py-3">{actions}</td>
@@ -46,8 +46,8 @@ export function FacultyRow({ f, onEdit, onLicense, onLogo, onDelete }: Props) {
         <td colSpan={5} className="px-4 py-3">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="font-semibold text-txt-1 text-[13px]">{f.name}</p>
-              <span className="text-[11px] text-txt-4">{f.shortName}</span>
+              <p className="font-semibold text-txt-1 text-xs-plus">{f.name}</p>
+              <span className="text-2xs text-txt-4">{f.shortName}</span>
               <div className="flex items-center gap-2 mt-1">
                 <PlanBadge plan={f.plan} />
                 {licenseCell}

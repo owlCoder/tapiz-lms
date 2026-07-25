@@ -146,7 +146,7 @@ export function AdminBillingDraftPanel({ billing, universities, institutions }: 
             {
               id: "lines",
               title: t("billing.form.sectionLines"),
-              meta: <span className="text-[11px] text-txt-3">{formatMinor(previewTotal, "RSD")}</span>,
+              meta: <span className="text-2xs text-txt-3">{formatMinor(previewTotal, "RSD")}</span>,
               content: (
                 <div className="space-y-2">
                   {form.lines.map((line, idx) => (

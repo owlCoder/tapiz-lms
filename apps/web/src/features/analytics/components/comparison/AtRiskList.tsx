@@ -51,16 +51,16 @@ export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
               <p className="truncate text-xs font-semibold text-txt-1">
                 {student.firstName} {student.lastName}
               </p>
-              <p className="truncate text-[11px] text-txt-4">
+              <p className="truncate text-2xs text-txt-4">
                 {student.smer} / {student.indexNumber}
               </p>
               <div className="flex justify-between items-baseline">
-                <span className="text-[11px] text-txt-3">
+                <span className="text-2xs text-txt-3">
                   {student.count}/{stats.totalSessions} {t("atRisk.absShort")}
                 </span>
                 <span className="text-sm font-bold text-warn">{attendancePct}%</span>
               </div>
-              <p className={`text-[9px] ${textColorClass}`}>
+              <p className={`text-[0.5625rem] ${textColorClass}`}>
                 {t("atRisk.remaining", { count: remainingAllowed < 0 ? 0 : remainingAllowed })}
               </p>
             </div>

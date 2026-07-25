@@ -21,19 +21,46 @@ export class QuestionBankService implements IQuestionBankService {
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
   ) {}
 
-  getBanks(subjectId: number): Promise<Result<QuestionBankSummaryDto[]>> {
+  /**
+   * These reads expose question text and correct answers, so they are gated exactly like the
+   * mutations below. Without this, any assistant could enumerate bank ids and exfiltrate another
+   * faculty's entire exam pool before the exam.
+   */
+  private async assertOwnsBank(bankId: number, assistantId: number): Promise<Result<void>> {
+    const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
+    if (!ownerResult.ok) return ownerResult;
+    if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
+    return Ok(undefined);
+  }
+
+  private async assertSubjectAccess(subjectId: number, assistantId: number): Promise<Result<void>> {
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok) return accessResult;
+    if (!accessResult.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
+    return Ok(undefined);
+  }
+
+  async getBanks(subjectId: number, assistantId: number): Promise<Result<QuestionBankSummaryDto[]>> {
+    const access = await this.assertSubjectAccess(subjectId, assistantId);
+    if (!access.ok) return access;
     return this.bankReadRepo.findBySubject(subjectId);
   }
 
-  getBanksPaged(subjectId: number, query: PageQuery): Promise<Result<PageResult<QuestionBankSummaryDto>>> {
+  async getBanksPaged(subjectId: number, assistantId: number, query: PageQuery): Promise<Result<PageResult<QuestionBankSummaryDto>>> {
+    const access = await this.assertSubjectAccess(subjectId, assistantId);
+    if (!access.ok) return access;
     return this.bankReadRepo.findBySubjectPaged(subjectId, query);
   }
 
-  getQuestionsPaged(bankId: number, query: PageQuery): Promise<Result<PageResult<QuestionDetailDto>>> {
+  async getQuestionsPaged(bankId: number, assistantId: number, query: PageQuery): Promise<Result<PageResult<QuestionDetailDto>>> {
+    const owned = await this.assertOwnsBank(bankId, assistantId);
+    if (!owned.ok) return owned;
     return this.questionRepo.findQuestionsPaged(bankId, query);
   }
 
-  async getBankDetail(bankId: number): Promise<Result<QuestionBankDetailDto>> {
+  async getBankDetail(bankId: number, assistantId: number): Promise<Result<QuestionBankDetailDto>> {
+    const owned = await this.assertOwnsBank(bankId, assistantId);
+    if (!owned.ok) return owned;
     const result = await this.bankReadRepo.findById(bankId);
     if (!result.ok) return result;
     if (!result.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND);
@@ -58,7 +85,9 @@ export class QuestionBankService implements IQuestionBankService {
     return Ok(undefined);
   }
 
-  async drawRandomQuestions(bankId: number, count: number): Promise<Result<QuestionDrawDto[]>> {
+  async drawRandomQuestions(bankId: number, assistantId: number, count: number): Promise<Result<QuestionDrawDto[]>> {
+    const owned = await this.assertOwnsBank(bankId, assistantId);
+    if (!owned.ok) return owned;
     return this.questionRepo.drawRandom(bankId, count);
   }
 

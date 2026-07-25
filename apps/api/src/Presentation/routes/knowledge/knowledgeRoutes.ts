@@ -106,7 +106,7 @@ export function createKnowledgeRouter(
       },
 
       knowledgeQuestionBulkTagsSet: async (c, { body }) => {
-        const result = await tagService.setBulkQuestionTags(body.assignments);
+        const result = await tagService.setBulkQuestionTags(c.get("user").sub, body.assignments);
         if (!result.ok) return sendError(c, result.error, result.statusCode);
         return respond(c, questionBulkTagsSetContract, 200, { message: "Tagovi postavljeni" });
       },

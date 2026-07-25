@@ -22,7 +22,7 @@ export function PostCardHeader({ post }: PostCardHeaderProps) {
         <div className="flex flex-wrap items-center gap-2">
           <p className="truncate text-sm font-semibold text-txt-1">{post.title}</p>
           <span
-            className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${
+            className={`shrink-0 rounded-md border px-1.5 py-0.5 text-3xs font-semibold ${
               post.isPublished
                 ? "border-good/25 bg-good/10 text-good"
                 : "border-border-hi bg-transparent text-txt-4"
@@ -32,7 +32,7 @@ export function PostCardHeader({ post }: PostCardHeaderProps) {
           </span>
         </div>
 
-        <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-txt-4">
+        <div className="mt-0.5 flex flex-wrap items-center gap-2 text-2xs text-txt-4">
           <span>{timeAgo(post.createdAt)}</span>
           {post.attachmentCount > 0 && (
             <span className="flex items-center gap-1">
@@ -41,7 +41,7 @@ export function PostCardHeader({ post }: PostCardHeaderProps) {
             </span>
           )}
           {post.publishAt && new Date(post.publishAt) > new Date() && (
-            <span className="inline-flex items-center gap-1 rounded-md text-[11px] font-semibold px-1.5 py-0.5 bg-signal-400/15 text-signal-400 border border-signal-400/30">
+            <span className="inline-flex items-center gap-1 rounded-md text-2xs font-semibold px-1.5 py-0.5 bg-signal-400/15 text-signal-400 border border-signal-400/30">
               {t("posts.scheduled")} &middot;{" "}
               {new Date(post.publishAt).toLocaleString(locale, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
             </span>

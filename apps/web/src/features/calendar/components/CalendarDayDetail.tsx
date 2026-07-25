@@ -40,7 +40,7 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
               <div className="flex justify-between items-start gap-2">
                 <div className="min-w-0">
                   {session.subjectName && (
-                    <p className="text-[11px] font-bold text-primary-300 truncate mb-0.5">
+                    <p className="text-2xs font-bold text-primary-300 truncate mb-0.5">
                       {session.subjectName}
                     </p>
                   )}

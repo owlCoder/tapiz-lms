@@ -30,7 +30,7 @@ function LanguageTile({
           : "border-border/55 bg-ink-100/48 hover:border-primary-300/28 hover:bg-ink-300/60"
       }`}
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-ink-300/65 text-[11px] font-bold text-txt-2">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-ink-300/65 text-2xs font-bold text-txt-2">
         {option.short}
       </span>
       <span className="min-w-0 flex-1 font-display text-sm font-semibold text-txt-1">
@@ -60,7 +60,7 @@ export function LanguageSection() {
   return (
     <div className="space-y-4">
       <SettingsCard>
-        <h3 className="mb-3 font-display text-[15px] font-bold text-txt-1">
+        <h3 className="mb-3 font-display text-sm-plus font-bold text-txt-1">
           {t("language.label")}
         </h3>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

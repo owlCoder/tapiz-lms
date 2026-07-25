@@ -89,7 +89,10 @@
     "date": "Date",
     "moreFields": "fields",
     "details": "Details",
-    "empty": "No responses submitted"
+    "empty": "No responses submitted",
+    "deleteConfirmTitle": "Delete this response?",
+    "deleteConfirmDescription": "The submitted answers are removed permanently and cannot be restored.",
+    "deleteConfirmAction": "Delete response"
   },
   "modal": {
     "responseTitle": "Response #{{index}}",

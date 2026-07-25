@@ -89,7 +89,10 @@
     "date": "Date",
     "moreFields": "champs",
     "details": "Détails",
-    "empty": "Aucune réponse soumise"
+    "empty": "Aucune réponse soumise",
+    "deleteConfirmTitle": "Supprimer cette réponse ?",
+    "deleteConfirmDescription": "Les réponses envoyées sont supprimées définitivement et ne peuvent pas être restaurées.",
+    "deleteConfirmAction": "Supprimer la réponse"
   },
   "modal": {
     "responseTitle": "Réponse n°{{index}}",

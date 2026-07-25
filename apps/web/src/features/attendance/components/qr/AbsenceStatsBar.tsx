@@ -64,7 +64,7 @@ export function AbsenceStatsBar({ totalEnrolled, noShowCount, totalSessions, fil
             {card.icon}
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold text-txt-4">
+            <p className="text-2xs font-semibold text-txt-4">
               {card.label}
             </p>
             <p className={`mt-2 text-3xl font-bold ${card.color}`}>

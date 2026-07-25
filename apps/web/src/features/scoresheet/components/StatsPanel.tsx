@@ -56,7 +56,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                 <p className="text-lg font-bold text-primary-300">
                   {col.mean == null ? "0" : formatNumber(col.mean)}
                 </p>
-                <p className="text-[11px] font-semibold text-txt-3">
+                <p className="text-2xs font-semibold text-txt-3">
                   {t("stats.avg")}
                 </p>
               </div>
@@ -64,7 +64,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                 <p className="text-lg font-bold text-primary-300">
                   {col.median == null ? "0" : formatNumber(col.median)}
                 </p>
-                <p className="text-[11px] font-semibold text-txt-3">
+                <p className="text-2xs font-semibold text-txt-3">
                   {t("stats.median")}
                 </p>
               </div>
@@ -72,7 +72,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                 <p className="text-lg font-bold text-primary-300">
                   {col.gradedCount}
                 </p>
-                <p className="text-[11px] font-semibold text-txt-3">
+                <p className="text-2xs font-semibold text-txt-3">
                   {t("stats.graded")}
                 </p>
               </div>
@@ -81,7 +81,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                   <p className="text-lg font-bold text-primary-300">
                     {col.passRate}%
                   </p>
-                  <p className="text-[11px] font-semibold text-txt-3">
+                  <p className="text-2xs font-semibold text-txt-3">
                     {t("stats.passed", { threshold: formatNumber(col.passThreshold ?? 0) })}
                   </p>
                 </div>
@@ -103,7 +103,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
               </div>
             )}
             <div>
-              <p className="text-[11px] text-txt-4 font-semibold mb-3">
+              <p className="text-2xs text-txt-4 font-semibold mb-3">
                 {t("stats.distribution")}
               </p>
               <div className="h-40">

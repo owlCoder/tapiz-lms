@@ -6,14 +6,14 @@ export function DiscriminationBadge({ value, label }: DiscriminationBadgeProps) 
   const { t } = useTranslation("knowledge");
 
   if (value === null || label === null) {
-    return <span className="text-[11px] text-txt-4">-</span>;
+    return <span className="text-2xs text-txt-4">-</span>;
   }
 
   const color = DISCRIMINATION_COLORS[label];
 
   return (
     <span
-      className="text-[11px] px-1.5 py-0.5 shrink-0"
+      className="text-2xs px-1.5 py-0.5 shrink-0"
       style={{ color, border: `1px solid ${color}`, background: `${color}14` }}
       title={`${t(DISCRIMINATION_LABEL_KEYS[label])} (${value.toFixed(2)})`}
     >

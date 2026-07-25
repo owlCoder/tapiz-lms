@@ -123,7 +123,10 @@
       "success": "Banque de questions liée.",
       "error": "Échec de la liaison de la banque de questions.",
       "unlinkSuccess": "Banque de questions retirée de cette matière.",
-      "unlinkError": "Échec du retrait de la banque de questions de cette matière."
+      "unlinkError": "Échec du retrait de la banque de questions de cette matière.",
+      "unlinkConfirmTitle": "Retirer \"{{name}}\" de ce cours ?",
+      "unlinkConfirmDescription": "La banque reste disponible dans le cours auquel elle appartient, avec toutes ses questions. Vous pourrez la relier ici plus tard.",
+      "unlinkConfirmAction": "Retirer du cours"
     },
     "deleteBank": "Supprimer la banque",
     "deleteBankTitle": "Supprimer la banque de questions ?",

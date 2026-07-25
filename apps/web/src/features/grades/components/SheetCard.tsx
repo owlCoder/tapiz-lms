@@ -99,12 +99,12 @@ export function SheetCard({ sheetId }: SheetCardProps) {
                   {!isNumeric && raw === "" && "-"}
                 </p>
                 {passed !== null && (
-                  <span className={`mt-1 inline-block text-[10px] font-semibold ${passed ? "text-primary-300" : "text-warn"}`}>
+                  <span className={`mt-1 inline-block text-3xs font-semibold ${passed ? "text-primary-300" : "text-warn"}`}>
                     {passed ? t("grades.card.passed") : t("grades.card.failed")}
                   </span>
                 )}
                 {threshold != null && (
-                  <p className="mt-0.5 text-[10px] text-txt-3">
+                  <p className="mt-0.5 text-3xs text-txt-3">
                     {t("grades.card.passReq", { threshold: Number.isInteger(threshold) ? threshold : threshold.toFixed(2) })}
                   </p>
                 )}

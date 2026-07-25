@@ -25,7 +25,7 @@ export function StatusBar() {
   ];
 
   return (
-    <div className="flex flex-wrap items-stretch gap-0 overflow-hidden rounded-xl border border-border/70 bg-ink-200 text-[12px] shadow-sm">
+    <div className="flex flex-wrap items-stretch gap-0 overflow-hidden rounded-xl border border-border/70 bg-ink-200 text-xs shadow-sm">
       <div className="flex items-center gap-2.5 border-r border-border/70 px-4 py-3">
         <span className="relative grid h-6 w-6 shrink-0 place-items-center">
           <span className={`absolute h-2.5 w-2.5 rounded-full ${ok ? "bg-good/25" : "bg-warn/25"} ${ok ? "tz-pulse" : ""}`} />
@@ -43,7 +43,7 @@ export function StatusBar() {
               {icon}
             </span>
             <div className="flex flex-col">
-              <span className="mb-0.5 text-[11px] font-semibold text-txt-4">{label}</span>
+              <span className="mb-0.5 text-2xs font-semibold text-txt-4">{label}</span>
               <span className={`font-semibold ${cls}`}>{value}</span>
             </div>
           </div>

@@ -66,7 +66,7 @@ export function ChangeRequestForm({ entry, onDone }: ChangeRequestFormProps) {
           <div className="grid grid-cols-3 gap-2">
             <Field label={t("entryForm.dayLabel")}>
               <select value={proposedDayOfWeek} onChange={(e) => setProposedDayOfWeek(e.target.value)} className={iS}>
-                <option value="">—</option>
+                <option value="">-</option>
                 {[1, 2, 3, 4, 5, 6, 7].map((d) => (
                   <option key={d} value={d}>{t(`day.${d}`)}</option>
                 ))}

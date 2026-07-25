@@ -34,13 +34,18 @@ export function PendingApprovalsPanel() {
   const { mutate: approve, isPending: approving } = useApproveBooking();
   const { mutate: reject, isPending: rejecting } = useRejectBooking();
   const [rejectTarget, setRejectTarget] = useState<ResourceBookingDto | null>(null);
+  // One mutation serves every row, so its `isPending` alone would spin and disable all of them.
+  // Tracking the in-flight id keeps the feedback on the row the manager actually clicked.
+  const [approvingId, setApprovingId] = useState<number | null>(null);
 
   const handleApprove = (booking: ResourceBookingDto) => {
+    setApprovingId(booking.id);
     approve(
       { bookingId: booking.id },
       {
         onSuccess: () => showToast(t("approval.approveSuccess"), true),
         onError: () => showToast(t("approval.approveError"), false),
+        onSettled: () => setApprovingId(null),
       },
     );
   };
@@ -87,7 +92,7 @@ export function PendingApprovalsPanel() {
                 <p className="text-xs text-txt-3">{formatRange(booking.startTime, booking.endTime, locale)}</p>
                 {booking.bookingType === "defense" ? (
                   <p className="text-xs text-txt-4">
-                    {booking.candidateName} — {booking.thesisTitle}
+                    {booking.candidateName}, {booking.thesisTitle}
                     {booking.mentorName ? ` (${t("defense.mentorLabel")}: ${booking.mentorName})` : ""}
                   </p>
                 ) : (
@@ -100,7 +105,7 @@ export function PendingApprovalsPanel() {
                   variant="primary"
                   size="xs"
                   icon={<Icon.Check size={13} />}
-                  loading={approving}
+                  loading={approving && approvingId === booking.id}
                   onClick={() => handleApprove(booking)}
                 >
                   {t("approval.approve")}

@@ -51,7 +51,7 @@
     "absencePlaceholder": "ex. 5",
     "limitsHint": "0 ou vide = illimité",
     "weeklyHoursLabel": "Charge hebdomadaire (fond)",
-    "weeklyHoursHint": "Heures/semaine, ex. 2+2+0 — utilisé par le générateur d'emploi du temps pour créer automatiquement les créneaux",
+    "weeklyHoursHint": "Heures par semaine, ex. 2+2+0. Le générateur d'emploi du temps s'en sert pour créer automatiquement les créneaux.",
     "studyProgramLabel": "Filière",
     "studyProgramNone": "Aucune filière",
     "studyProgramHint": "Lorsque vous générez une proposition d'emploi du temps pour cette filière, la matière est incluse automatiquement.",
@@ -243,11 +243,18 @@
       "toastCreateError": "Échec de la création du lien",
       "toastRevoked": "Lien révoqué",
       "toastRevokeError": "Échec de la révocation du lien",
-      "toastCopied": "Lien copié"
+      "toastCopied": "Lien copié",
+      "revokeConfirmTitle": "Révoquer ce lien public ?",
+      "revokeConfirmDescription": "Le lien cesse immédiatement de fonctionner pour tous ceux qui le possèdent. Un nouveau lien aura une adresse différente."
     },
     "downloadArchive": "Tout télécharger (ZIP)",
     "archiveEmpty": "Aucun fichier à télécharger.",
-    "archiveError": "Échec du téléchargement de l'archive."
+    "archiveError": "Échec du téléchargement de l'archive.",
+    "titleRequired": "Saisissez un titre pour le support.",
+    "expiryBeforePublish": "La date d'expiration doit être postérieure à la date de publication.",
+    "allowedFormats": "Formats pris en charge : PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT.",
+    "deleteFileTitle": "Supprimer ce fichier ?",
+    "deleteFileDesc": "Le fichier est supprimé immédiatement, même si vous fermez le formulaire sans enregistrer."
   },
   "posts": {
     "actions": "Actions",
@@ -563,7 +570,10 @@
     "emptyFiltered": "Aucun étudiant ne correspond aux filtres sélectionnés.",
     "emptyEnrolled": "Aucun étudiant inscrit.",
     "emptyAvailable": "Tous les étudiants actifs sont déjà inscrits.",
-    "searchPlaceholder": "Rechercher des étudiants..."
+    "searchPlaceholder": "Rechercher des étudiants...",
+    "unenrollVisibleConfirmTitle_one": "Désinscrire {{count}} étudiant de ce cours ?",
+    "unenrollVisibleConfirmTitle_other": "Désinscrire {{count}} étudiants de ce cours ?",
+    "unenrollVisibleConfirmDescription": "Ils perdent l'accès à ce cours. Leurs notes et leurs présences sont conservées et vous pourrez les réinscrire plus tard."
   },
   "examsPage": {
     "title": "Sessions d'examen",

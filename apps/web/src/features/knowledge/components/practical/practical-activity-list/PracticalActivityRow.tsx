@@ -35,19 +35,19 @@ export function PracticalActivityRow({
             />
             <span className="flex items-center gap-2">
               <span className="truncate text-base font-semibold text-txt-1 group-hover:text-primary-300">{activity.title}</span>
-              <span className="rounded-full shrink-0 border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
+              <span className="rounded-full shrink-0 border border-border bg-ink-200 px-2 py-0.5 text-2xs text-txt-3">
                 {activity.activityType}
               </span>
             </span>
           </button>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
+            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-2xs text-txt-3">
               {t("practical.submissions", { count: activity.submissionCount })}
             </span>
-            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
+            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-2xs text-txt-3">
               {t("practical.attachments", { count: activity.attachmentCount })}
             </span>
-            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-[11px] text-txt-3">
+            <span className="rounded-full border border-border bg-ink-200 px-2 py-0.5 text-2xs text-txt-3">
               {t("practical.uploadRange", {
                 from: formatDate(activity.uploadsOpenAt),
                 to: formatDate(activity.uploadsCloseAt),

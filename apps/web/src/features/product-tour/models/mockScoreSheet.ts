@@ -1,17 +1,19 @@
 import type { SheetFull } from "../../../shared/models/SheetFull";
+import type { DemoTranslator } from "./demoTranslator";
 
-export function buildMockScoreSheet(): SheetFull {
+/** The tour is a public marketing surface, so every visible label must follow the active locale. */
+export function buildMockScoreSheet(t: DemoTranslator): SheetFull {
   return {
     id: -1,
-    name: "Web Development",
+    name: t("demoLabels.sheetSubject"),
     academicYear: "2025/2026",
     isActive: true,
     isLocked: false,
     createdAt: new Date().toISOString(),
     columns: [
-      { id: 1, name: "Midterm", type: "number", formula: null, position: 0, maxPoints: 30, passThreshold: 15, isHidden: false },
-      { id: 2, name: "Project", type: "number", formula: null, position: 1, maxPoints: 30, passThreshold: 15, isHidden: false },
-      { id: 3, name: "Total", type: "formula", formula: "col1+col2", position: 2, maxPoints: 60, passThreshold: 30, isHidden: false },
+      { id: 1, name: t("demoLabels.sheetMidterm"), type: "number", formula: null, position: 0, maxPoints: 30, passThreshold: 15, isHidden: false },
+      { id: 2, name: t("demoLabels.sheetProject"), type: "number", formula: null, position: 1, maxPoints: 30, passThreshold: 15, isHidden: false },
+      { id: 3, name: t("demoLabels.sheetTotal"), type: "formula", formula: "col1+col2", position: 2, maxPoints: 60, passThreshold: 30, isHidden: false },
     ],
     rows: [
       { id: 101, position: 0, studentId: 1, studentName: "Ana Petrović", indexNumber: "45/2022", transferredFromYear: null, computedCells: { 1: "18", 2: "27", 3: "45" } },

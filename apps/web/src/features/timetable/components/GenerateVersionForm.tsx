@@ -241,7 +241,7 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
             const subject = subjectsById.get(w.subjectId);
             const preview = subject ? previewWorkloadGroups(subject.weeklyHours ?? {}, w.studentCount) : [];
             return (
-              <div key={i} className="space-y-2 rounded-xl border border-border bg-surface-2 p-3">
+              <div key={i} className="space-y-2 rounded-xl border border-border/50 bg-ink-300/25 p-3">
                 <div className="flex items-center justify-between gap-2">
                   <select value={w.subjectId} onChange={(e) => updateWorkload(i, { subjectId: Number(e.target.value) })} className={iS}>
                     {subjects.map((s) => (
@@ -304,7 +304,7 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
           </div>
 
           {requirements.map((req, i) => (
-            <div key={i} className="space-y-2 rounded-xl border border-border bg-surface-2 p-3">
+            <div key={i} className="space-y-2 rounded-xl border border-border/50 bg-ink-300/25 p-3">
               <div className="flex items-center justify-between gap-2">
                 <select value={req.subjectId} onChange={(e) => updateRequirement(i, { subjectId: Number(e.target.value) })} className={iS}>
                   {subjects.map((s) => (

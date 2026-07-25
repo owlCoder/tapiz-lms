@@ -45,7 +45,7 @@ export function MobileDrawerExtraEntries({
                   sizeClassName="h-6 w-6 [&_svg]:h-6 [&_svg]:w-6"
                   active={active}
                 />
-                <span className="text-[13px] font-medium">{entry.item.label}</span>
+                <span className="text-xs-plus font-medium">{entry.item.label}</span>
               </Link>
             </div>
           );
@@ -56,7 +56,7 @@ export function MobileDrawerExtraEntries({
           <div key={entry.group.key} className="mb-3">
             <div className="flex items-center gap-2 px-4 pb-1.5 pt-1">
               {entry.group.icon && <span className="text-txt-3">{entry.group.icon}</span>}
-              <p className="text-[11px] font-semibold text-txt-3">
+              <p className="text-2xs font-semibold text-txt-3">
                 {entry.group.label}
               </p>
               {groupLocked && <span className="ml-auto text-txt-4"><Lock size={11} /></span>}
@@ -84,7 +84,7 @@ export function MobileDrawerExtraEntries({
                       sizeClassName="h-4.5 w-4.5 shrink-0 [&_svg]:h-4.5 [&_svg]:w-4.5"
                       active={active}
                     />
-                    <span className="truncate text-[12px] font-medium leading-tight">
+                    <span className="truncate text-xs font-medium leading-tight">
                       {item.label}
                     </span>
                   </Link>

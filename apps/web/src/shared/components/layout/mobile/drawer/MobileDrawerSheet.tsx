@@ -53,7 +53,7 @@ export function MobileDrawerSheet({
 
           <div className="mb-3">
             <div className="flex items-center gap-1.5 px-4 pb-1.5 pt-3">
-              <p className="text-[11px] font-semibold text-txt-3">
+              <p className="text-2xs font-semibold text-txt-3">
                 {accountLabel}
               </p>
             </div>

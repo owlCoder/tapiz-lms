@@ -15,7 +15,7 @@ export function SelfEnrollmentToggle({
     <Tooltip text={subject.allowSelfEnrollment ? t("card.selfEnrollOn") : t("card.selfEnrollOff")}>
       <button
         onClick={() => onToggle(!subject.allowSelfEnrollment)}
-        className={`flex cursor-pointer items-center gap-1.25 rounded-full px-2 py-1 text-[11px] font-semibold transition-all ${
+        className={`flex cursor-pointer items-center gap-1.25 rounded-full px-2 py-1 text-2xs font-semibold transition-all ${
           subject.allowSelfEnrollment
             ? "border border-good/35 bg-good/8 text-good"
             : "border border-border-hi bg-transparent text-txt-3"

@@ -19,6 +19,8 @@ export interface IStudentBaseRepository {
   update(student: Student): Promise<Result<Student>>;
   count(): Promise<Result<number>>;
   countActiveByFaculty(facultyId: number): Promise<Result<number>>;
+  /** Active+approved student counts for many faculties in one grouped query. Faculties with no students are omitted from the map. */
+  countActiveByFaculties(facultyIds: number[]): Promise<Result<Map<number, number>>>;
   /**
    * Distinct active-student count per department, broken down by `students.smer` (free-text
    * field, e.g. "PR") — approximated via student → student_subjects → subjects →

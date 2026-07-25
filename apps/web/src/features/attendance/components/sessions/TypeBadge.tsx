@@ -12,7 +12,7 @@ export function TypeBadge({ type, number }: TypeBadgeProps) {
   const label = t(`sessionTypes.${type}`, { defaultValue: type });
   return (
     <span
-      className={`inline-flex items-center px-2 py-0.5 text-[11px] font-medium ${cls}`}
+      className={`inline-flex items-center px-2 py-0.5 text-2xs font-medium ${cls}`}
     >
       {label}{number !== undefined ? ` ${number}` : ""}
     </span>

@@ -32,9 +32,9 @@ export function FacultyKpiDashboard() {
           <table className="w-full border-collapse text-sm">
             <thead className="bg-ink-300 border-b border-border">
               <tr>
-                <th className="py-2 px-3 text-left text-[11px] font-semibold text-txt-4">{t("fm.kpiDashboard.colSubject")}</th>
-                <th className="py-2 px-3 text-right text-[11px] font-semibold text-txt-4">{t("fm.kpiDashboard.colQuizzes")}</th>
-                <th className="py-2 px-3 text-right text-[11px] font-semibold text-txt-4">{t("fm.kpiDashboard.colPosts")}</th>
+                <th className="py-2 px-3 text-left text-2xs font-semibold text-txt-4">{t("fm.kpiDashboard.colSubject")}</th>
+                <th className="py-2 px-3 text-right text-2xs font-semibold text-txt-4">{t("fm.kpiDashboard.colQuizzes")}</th>
+                <th className="py-2 px-3 text-right text-2xs font-semibold text-txt-4">{t("fm.kpiDashboard.colPosts")}</th>
               </tr>
             </thead>
             <tbody>

@@ -134,7 +134,7 @@ export default function FMStudentsPage() {
                   ].map((h) => (
                     <th
                       key={h}
-                      className="px-4 py-2.5 text-left text-[11px] text-txt-4 font-semibold"
+                      className="px-4 py-2.5 text-left text-2xs text-txt-4 font-semibold"
                     >
                       {h}
                     </th>

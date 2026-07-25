@@ -51,7 +51,7 @@
     "absencePlaceholder": "pl. 5",
     "limitsHint": "0 vagy üres = korlátlan",
     "weeklyHoursLabel": "Heti óraszám (fond)",
-    "weeklyHoursHint": "Óra/hét, pl. 2+2+0 — az órarend-generátor ez alapján hozza létre automatikusan az órákat",
+    "weeklyHoursHint": "Óra per hét, pl. 2+2+0. Az órarend-generátor ez alapján hozza létre automatikusan az órákat.",
     "studyProgramLabel": "Szak",
     "studyProgramNone": "Nincs szak",
     "studyProgramHint": "Amikor órarend-javaslatot generál ehhez a szakhoz, a tantárgy automatikusan bekerül.",
@@ -243,11 +243,18 @@
       "toastCreateError": "Nem sikerült létrehozni a linket",
       "toastRevoked": "Link visszavonva",
       "toastRevokeError": "Nem sikerült visszavonni a linket",
-      "toastCopied": "Link másolva"
+      "toastCopied": "Link másolva",
+      "revokeConfirmTitle": "Visszavonja ezt a nyilvános linket?",
+      "revokeConfirmDescription": "A link azonnal működésképtelenné válik mindenki számára, akinél megvan. Az új link más címet kap."
     },
     "downloadArchive": "Összes letöltése (ZIP)",
     "archiveEmpty": "Nincs letölthető fájl.",
-    "archiveError": "Az archívum letöltése nem sikerült."
+    "archiveError": "Az archívum letöltése nem sikerült.",
+    "titleRequired": "Adjon meg egy címet az anyaghoz.",
+    "expiryBeforePublish": "A lejárati dátumnak a közzétételi dátum után kell lennie.",
+    "allowedFormats": "Támogatott formátumok: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT.",
+    "deleteFileTitle": "Törli ezt a fájlt?",
+    "deleteFileDesc": "A fájl azonnal törlődik, akkor is, ha mentés nélkül zárja be az űrlapot."
   },
   "posts": {
     "actions": "Műveletek",
@@ -522,7 +529,10 @@
     "emptyFiltered": "A kiválasztott szűrőknek nem felel meg egyetlen hallgató sem.",
     "emptyEnrolled": "Nincs felvett hallgató.",
     "emptyAvailable": "Minden aktív hallgató már fel van véve.",
-    "searchPlaceholder": "Hallgatók keresése..."
+    "searchPlaceholder": "Hallgatók keresése...",
+    "unenrollVisibleConfirmTitle_one": "Leiratkoztat {{count}} hallgatót erről a tárgyról?",
+    "unenrollVisibleConfirmTitle_other": "Leiratkoztat {{count}} hallgatót erről a tárgyról?",
+    "unenrollVisibleConfirmDescription": "Elveszítik a hozzáférést ehhez a tárgyhoz. A jegyeik és jelenlétük megmarad, és később újra feliratkoztathatja őket."
   },
   "selfEnrollment": {
     "title": "Tárgyfelvétel",

@@ -53,7 +53,7 @@ export function IdentityFieldsSection({
             <button
               type="button"
               onClick={onResetEmail}
-              className="text-[10px] text-primary-300 transition-colors hover:text-primary-400 hover:underline"
+              className="text-3xs text-primary-300 transition-colors hover:text-primary-400 hover:underline"
             >
               {t("students.add.revertEmail")}
             </button>
@@ -66,7 +66,7 @@ export function IdentityFieldsSection({
           value={form.email}
           onChange={(event) => onEmailChange(event.target.value)}
         />
-        <p className="mt-1 flex items-center gap-1 text-[10px] text-txt-3">
+        <p className="mt-1 flex items-center gap-1 text-3xs text-txt-3">
           <Info size={10} />
           {emailManuallyEdited
             ? t("students.add.emailManual")

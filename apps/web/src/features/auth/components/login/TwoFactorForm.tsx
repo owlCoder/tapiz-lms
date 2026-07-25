@@ -136,7 +136,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
           <div className="mt-3 h-1 w-full rounded-full overflow-hidden bg-primary-500">
             <div className="h-full rounded-full transition-all duration-300 ease-out bg-primary-500" style={{ width: `${progress}%` }} />
           </div>
-          <p className="text-[11px] text-txt-3 mt-1.5 text-right">{filled}/6 {t("login.twoFactor.digits")}</p>
+          <p className="text-2xs text-txt-3 mt-1.5 text-right">{filled}/6 {t("login.twoFactor.digits")}</p>
         </div>
 
         <div className="mt-5 space-y-3">

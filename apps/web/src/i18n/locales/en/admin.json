@@ -153,7 +153,7 @@
       "save": "Save logo",
       "cancel": "Cancel",
       "remove": "Remove",
-      "errorUpload": "Error uploading logo.",
+      "errorUpload": "Logo upload failed.",
       "errorDelete": "Error deleting logo.",
       "errorFormat": "Allowed formats: PNG and JPG/JPEG.",
       "errorSize": "Maximum size: 2 MB.",
@@ -552,7 +552,7 @@
       "activate": "Activate license",
       "activateError": "License activation failed.",
       "activateSuccess": "License activated successfully.",
-      "idActivationText": "The Activation ID is a unique identifier used when applying the license to your account or institution. Share the Activation ID with support if needed.",
+      "idActivationText": "The activation ID is a unique identifier used when the licence was applied to your account or institution. Share it with support if they ask for it.",
       "earlyRenewalBanner": "Renew now and save {{percent}}% - your license expires on {{date}}, which qualifies for our early-renewal discount."
     },
     "costDashboard": {
@@ -832,7 +832,7 @@
       "scopeDescriptions": {
         "grades_read": "Read grades from any subject's score sheet.",
         "students_read": "Read the list of students enrolled in a subject.",
-        "attendance_read": "Reserved for a future attendance-reading endpoint (not yet implemented)."
+        "attendance_read": "Coming soon: reading attendance records."
       }
     },
     "actions": {
@@ -849,8 +849,8 @@
     "usage": {
       "intro": "Give the key to the external system's developer along with the base URL below. It authenticates by sending the key as a Bearer token - no login, no session, no cookies.",
       "authHeader": "Every request needs this header:",
-      "endpoints": "Endpoints unlocked by each scope:",
-      "note": "subjectId/studentId are LMS internal ids - find them from an existing export or ask an assistant/faculty manager for the relevant subject's id.",
+      "endpoints": "What each permission unlocks:",
+      "note": "The subject and student identifiers are internal Tapiz identifiers. Find them in an existing report, or ask an assistant or faculty manager for the identifier of the relevant subject.",
       "tryIt": "Try it now:"
     }
   }

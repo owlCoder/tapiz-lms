@@ -39,7 +39,7 @@ export function InsertRibbon({ editor, onImageClick }: Props) {
             }`}
           >
             <TableIcon size={22} />
-            <span className="text-[9px] leading-none">{t("editor.table")}</span>
+            <span className="text-[0.5625rem] leading-none">{t("editor.table")}</span>
           </button>
           {tablePickerOpen && (
             <TableInsertPicker
@@ -66,7 +66,7 @@ export function InsertRibbon({ editor, onImageClick }: Props) {
             className="flex h-14 w-13 flex-col items-center justify-center gap-1 rounded-xl border border-border/55 bg-ink-300 text-txt-1 transition-colors hover:bg-ink-400"
           >
             <ImageIcon size={22} />
-            <span className="text-[9px] leading-none">{t("editor.image")}</span>
+            <span className="text-[0.5625rem] leading-none">{t("editor.image")}</span>
           </button>
         </div>
       </RibbonGroup>

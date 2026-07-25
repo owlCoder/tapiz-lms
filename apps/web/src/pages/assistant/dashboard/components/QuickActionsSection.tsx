@@ -30,7 +30,7 @@ export function QuickActionsSection({
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-display text-sm font-semibold text-txt-1">{notificationsLabel}</span>
-          <span className="mt-0.5 block truncate text-[11px] font-semibold text-txt-3">
+          <span className="mt-0.5 block truncate text-2xs font-semibold text-txt-3">
             {notificationsMeta}
           </span>
         </span>
@@ -54,7 +54,7 @@ export function QuickActionsSection({
           </span>
           <span className="min-w-0 flex-1">
             <span className="block font-display text-sm font-semibold text-txt-1">{action.label}</span>
-            <span className="mt-0.5 block truncate text-[11px] font-semibold text-txt-3">{action.meta}</span>
+            <span className="mt-0.5 block truncate text-2xs font-semibold text-txt-3">{action.meta}</span>
           </span>
           <span className="ml-auto text-txt-4 transition-all group-hover:translate-x-0.5 group-hover:text-primary-300">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

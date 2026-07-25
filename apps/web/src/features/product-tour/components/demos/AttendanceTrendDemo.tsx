@@ -9,7 +9,7 @@ const MIN_PCT = 60;
 
 export function AttendanceTrendDemo() {
   const { t } = useNamespace("productTour");
-  const [subjects] = useState(buildMockAttendanceTrend);
+  const [subjects] = useState(() => buildMockAttendanceTrend(t));
   const [activeId, setActiveId] = useState(subjects[0].id);
 
   const active = subjects.find((subject) => subject.id === activeId) ?? subjects[0];
@@ -78,7 +78,7 @@ export function AttendanceTrendDemo() {
           <path d={path} fill="none" stroke="var(--color-primary-300)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
         </svg>
 
-        <div className="flex justify-between text-[11px] text-txt-4">
+        <div className="flex justify-between text-2xs text-txt-4">
           {active.points.map((point) => (
             <span key={point.week}>{t("demoLabels.trendWeek", { week: point.week })}</span>
           ))}

@@ -5,7 +5,7 @@ import { buildMockDepartments } from "../../models/mockDepartments";
 
 export function DepartmentAnalyticsDemo() {
   const { t } = useNamespace("productTour");
-  const [departments] = useState(buildMockDepartments);
+  const [departments] = useState(() => buildMockDepartments(t));
   const [activeId, setActiveId] = useState(departments[0].id);
 
   const active = departments.find((dept) => dept.id === activeId) ?? departments[0];

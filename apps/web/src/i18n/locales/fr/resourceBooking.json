@@ -41,7 +41,7 @@
     "actions": "Actions",
     "edit": "Modifier",
     "delete": "Supprimer",
-    "empty": "Rien n'est défini pour le moment",
+    "empty": "Rien pour le moment.",
     "searchRooms": "Rechercher une salle",
     "searchEquipment": "Rechercher un équipement",
     "noMatches": "Aucun résultat pour cette recherche."
@@ -129,7 +129,7 @@
     "prevDay": "Jour précédent",
     "nextDay": "Jour suivant",
     "today": "Aujourd'hui",
-    "empty": "Aucune réservation pour ce jour",
+    "empty": "Aucune réservation pour ce jour. Sélectionnez un créneau libre pour le demander.",
     "free": "Libre",
     "requestSlot": "Demander ce créneau",
     "statusPending": "En attente",
@@ -167,5 +167,12 @@
     "rejectError": "Échec du refus de la réservation",
     "rejectTitle": "Refuser cette demande ?",
     "rejectDescription": "L'assistant à l'origine de la demande sera notifié par email."
+  },
+  "toasts": {
+    "roomSaved": "Salle enregistrée.",
+    "roomDeleted": "Salle supprimée.",
+    "equipmentSaved": "Équipement enregistré.",
+    "equipmentDeleted": "Équipement supprimé.",
+    "deleteError": "La suppression a échoué. Veuillez réessayer."
   }
 }

@@ -14,7 +14,7 @@ export function TypeBreakdown({ byType }: TypeBreakdownProps) {
           <span
             key={type}
             title={`${type}: ${attended}/${total}`}
-            className={`inline-flex items-center gap-1 text-[11px] font-medium px-1.5 py-0.5 ${colorClass}`}
+            className={`inline-flex items-center gap-1 text-2xs font-medium px-1.5 py-0.5 ${colorClass}`}
           >
             {type.split(" ")[0]}
             <span className="opacity-70">{attended}/{total}</span>

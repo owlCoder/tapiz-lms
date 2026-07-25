@@ -99,7 +99,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                 {t("bell.title")}
               </span>
               {unreadCount > 0 && (
-                <span className="rounded-full bg-warn/12 border border-warn/30 px-1.5 py-0.5 text-[11px] font-bold text-warn">
+                <span className="rounded-full bg-warn/12 border border-warn/30 px-1.5 py-0.5 text-2xs font-bold text-warn">
                   {unreadCount} {t("bell.new")}
                 </span>
               )}
@@ -108,7 +108,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
               {unreadCount > 0 && (
                 <button
                   onClick={() => markAllRead()}
-                  className="text-[11px] font-medium text-primary-300 transition-colors"
+                  className="text-2xs font-medium text-primary-300 transition-colors"
                 >
                   {t("bell.markAll")}
                 </button>
@@ -149,11 +149,11 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                       {n.message}
                     </p>
                     {n.subject && (
-                      <p className="mt-0.5 text-[11px] text-txt-4">
+                      <p className="mt-0.5 text-2xs text-txt-4">
                         {n.subject.name}
                       </p>
                     )}
-                    <p className="mt-1 text-[10px] text-txt-4">
+                    <p className="mt-1 text-3xs text-txt-4">
                       {timeAgo(n.createdAt)}
                     </p>
                   </div>

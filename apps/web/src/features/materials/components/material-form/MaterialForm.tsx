@@ -86,7 +86,7 @@ export function MaterialForm({
         />
 
         <div className="space-y-3">
-          <span className="text-[11px] font-semibold text-txt-4">
+          <span className="text-2xs font-semibold text-txt-4">
             {t("materials.scheduleInlineLabel")}
           </span>
           <MaterialSchedulePanel

@@ -103,7 +103,7 @@ export function StorageProviderLimitPanel({ providerId, usage, isOpen, isSaving,
             value={softThresholdPct}
             onChange={(e) => setSoftThresholdPct(e.target.value)}
           />
-          <p className="mt-1 text-[11px] text-txt-4">{t("provider.form.softThresholdHint")}</p>
+          <p className="mt-1 text-2xs text-txt-4">{t("provider.form.softThresholdHint")}</p>
         </Field>
         {isError && <FormError message={t("provider.toastSaveError")} />}
       </div>

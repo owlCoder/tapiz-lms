@@ -45,13 +45,19 @@ export default function AdminStorageFileTypesPage() {
         </section>
       </div>
 
-      <StorageFileTypeEditPanel
-        policy={editing}
-        isSaving={setPolicy.isPending}
-        isError={setPolicy.isError}
-        onClose={() => setEditing(null)}
-        onSave={handleSave}
-      />
+      {/* Mounted per policy: the panel seeds its form in `useState` initializers, which run once
+          per instance. Keeping one instance alive showed the previously edited policy's values
+          when opening a different one, and saving wrote them onto that other scope. */}
+      {editing && (
+        <StorageFileTypeEditPanel
+          key={editing.scopePrefix}
+          policy={editing}
+          isSaving={setPolicy.isPending}
+          isError={setPolicy.isError}
+          onClose={() => setEditing(null)}
+          onSave={handleSave}
+        />
+      )}
 
       {removeTarget && (
         <ConfirmDialog

@@ -1,3 +1,5 @@
+import type { DemoTranslator } from "./demoTranslator";
+
 export type MockStorageBucket = {
   id: string;
   label: string;
@@ -9,14 +11,14 @@ export type MockStorageOverview = {
   buckets: MockStorageBucket[];
 };
 
-export function buildMockStorageOverview(): MockStorageOverview {
+export function buildMockStorageOverview(t: DemoTranslator): MockStorageOverview {
   return {
     quotaGb: 250,
     buckets: [
-      { id: "materials", label: "Teaching materials", usedGb: 84.2 },
-      { id: "submissions", label: "Student submissions", usedGb: 52.7 },
-      { id: "documents", label: "Documents", usedGb: 21.4 },
-      { id: "media", label: "Media and recordings", usedGb: 14.9 },
+      { id: "materials", label: t("demoLabels.storageMaterials"), usedGb: 84.2 },
+      { id: "submissions", label: t("demoLabels.storageSubmissions"), usedGb: 52.7 },
+      { id: "documents", label: t("demoLabels.storageDocuments"), usedGb: 21.4 },
+      { id: "media", label: t("demoLabels.storageMedia"), usedGb: 14.9 },
     ],
   };
 }

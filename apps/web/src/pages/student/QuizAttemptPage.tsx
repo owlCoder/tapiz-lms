@@ -43,7 +43,9 @@ export default function QuizAttemptPage() {
   );
 
   if (invalidQuizId) return <AttemptErrorState error={t("attempt.errorStart")} onBack={handleBack} />;
-  if (manager.error) return <AttemptErrorState error={manager.error} onBack={handleBack} />;
+  // Only a failed start replaces the screen. A failed submit is shown inside the attempt view so the
+  // student keeps their answers and can retry.
+  if (manager.startError) return <AttemptErrorState error={manager.startError} onBack={handleBack} />;
   if (manager.phase === "loading" && !manager.attempt) return <AttemptLoadingState />;
   if (manager.phase === "result" && manager.result) {
     return <AttemptResultView title={manager.attempt?.title ?? null} result={manager.result} onClose={handleBack} />;
@@ -57,6 +59,7 @@ export default function QuizAttemptPage() {
       answers={manager.answers}
       remaining={remaining}
       isSubmitPending={manager.submitPending}
+      submitError={manager.submitError}
       showSubmitConfirm={manager.showSubmitConfirm}
       onSetCurrentQ={handleSetCurrentQ}
       onToggleOption={manager.toggleOption}

@@ -15,7 +15,7 @@ export function DistributionChart({ distribution, title }: DistributionChartProp
 
   return (
     <div className="rounded-xl border border-border bg-ink-200 p-4">
-      <p className="mb-3 text-[11px] font-semibold text-txt-4">{title}</p>
+      <p className="mb-3 text-2xs font-semibold text-txt-4">{title}</p>
       <div className="h-40">
         <Bar
           data={{

@@ -36,7 +36,7 @@ export function createBankRouter(
 
   const handlers: Partial<ContractHandlers<typeof bankContractManifest>> = {
     knowledgeBanksBySubject: async (c, { params, query }) => {
-      const result = await bankService.getBanksPaged(params.subjectId, { page: query.page, limit: query.limit });
+      const result = await bankService.getBanksPaged(params.subjectId, c.get("user").sub, { page: query.page, limit: query.limit });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, banksBySubjectContract, 200, result.value);
     },
@@ -54,13 +54,13 @@ export function createBankRouter(
     },
 
     knowledgeBankDetail: async (c, { params }) => {
-      const result = await bankService.getBankDetail(params.bankId);
+      const result = await bankService.getBankDetail(params.bankId, c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, bankDetailContract, 200, result.value);
     },
 
     knowledgeBankQuestionsPaged: async (c, { params, query }) => {
-      const result = await bankService.getQuestionsPaged(params.bankId, {
+      const result = await bankService.getQuestionsPaged(params.bankId, c.get("user").sub, {
         page: query.page,
         limit: query.limit,
         search: query.search,
@@ -70,7 +70,7 @@ export function createBankRouter(
     },
 
     knowledgeBankDrawRandom: async (c, { params, query }) => {
-      const result = await bankService.drawRandomQuestions(params.bankId, query.count);
+      const result = await bankService.drawRandomQuestions(params.bankId, c.get("user").sub, query.count);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, bankDrawRandomContract, 200, result.value);
     },

@@ -113,10 +113,10 @@ export function FMChairAssistantsPanel({
                 >
                   <UserInitialsAvatar firstName={assistant.firstName} lastName={assistant.lastName} size="sm" />
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-semibold text-txt-1">
+                    <p className="truncate text-xs-plus font-semibold text-txt-1">
                       {assistant.firstName} {assistant.lastName}
                     </p>
-                    <p className="truncate text-[12px] text-txt-4">{assistant.email}</p>
+                    <p className="truncate text-xs text-txt-4">{assistant.email}</p>
                   </div>
                 </li>
               ))}
@@ -133,10 +133,10 @@ export function FMChairAssistantsPanel({
                 <div className="flex min-w-0 items-center gap-2.5">
                   <UserInitialsAvatar firstName={assistant.firstName} lastName={assistant.lastName} size="sm" />
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-semibold text-txt-1">
+                    <p className="truncate text-xs-plus font-semibold text-txt-1">
                       {assistant.firstName} {assistant.lastName}
                     </p>
-                    <p className="truncate text-[12px] text-txt-4">{assistant.email}</p>
+                    <p className="truncate text-xs text-txt-4">{assistant.email}</p>
                   </div>
                 </div>
                 <Button

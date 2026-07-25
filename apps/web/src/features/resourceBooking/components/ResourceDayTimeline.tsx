@@ -157,7 +157,7 @@ export function ResourceDayTimeline({
             const context = orgContextLabel(booking, resolveOrgContext);
             // Defense bookings carry structured fields instead of free-text purpose.
             const detail = booking.bookingType === "defense"
-              ? [booking.candidateName, booking.thesisTitle].filter(Boolean).join(" — ")
+              ? [booking.candidateName, booking.thesisTitle].filter(Boolean).join(", ")
               : booking.purpose;
 
             return (

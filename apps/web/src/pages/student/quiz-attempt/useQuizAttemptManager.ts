@@ -57,7 +57,11 @@ export function useQuizAttemptManager({
   const [answers, setAnswers] = useState<Map<number, number[]>>(new Map());
   const [result, setResult] = useState<AttemptResultDto | null>(null);
   const [currentQ, setCurrentQ] = useState(0);
-  const [error, setError] = useState<string | null>(null);
+  // Start and submit failures are kept apart on purpose: a failed start has no attempt to show, so
+  // it takes over the screen, but a failed submit must leave the attempt (and the student's answers)
+  // on screen so they can retry — replacing it would strand them mid-exam.
+  const [startError, setStartError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [showSubmitConfirm, setShowSubmitConfirm] = useState(false);
 
   const submittingRef = useRef(false);
@@ -82,7 +86,7 @@ export function useQuizAttemptManager({
       setPhase("attempt");
     },
     onError: (errorResponse: AxiosError<ErrorDto>) => {
-      setError(resolveError(t, errorResponse.response?.data?.message ?? errorResponse.response?.data?.error, startErrorMessage));
+      setStartError(resolveError(t, errorResponse.response?.data?.message ?? errorResponse.response?.data?.error, startErrorMessage));
     },
   });
   const startQuiz = startMutation.mutate;
@@ -92,6 +96,7 @@ export function useQuizAttemptManager({
       quizService.submit(payload.attemptId, payload.answers),
     onSuccess: (response) => {
       submitRetriesRef.current = 0;
+      setSubmitError(null);
       setResult(response.data);
       setPhase("result");
     },
@@ -110,9 +115,11 @@ export function useQuizAttemptManager({
           });
         }, SUBMIT_RETRY_DELAY_MS);
       } else {
+        // Retries exhausted: re-arm Submit (`submittingRef` guards re-entry) and surface the error
+        // inside the attempt view rather than replacing it.
         submittingRef.current = false;
         submitRetriesRef.current = 0;
-        setError(resolveError(t, errorResponse.response?.data?.message ?? errorResponse.response?.data?.error, submitErrorMessage));
+        setSubmitError(resolveError(t, errorResponse.response?.data?.message ?? errorResponse.response?.data?.error, submitErrorMessage));
       }
     },
   });
@@ -200,6 +207,7 @@ export function useQuizAttemptManager({
 
     submittingRef.current = true;
     submitRetriesRef.current = 0;
+    setSubmitError(null);
     setShowSubmitConfirm(false);
 
     const answersPayload = attempt.questions.map((question) => ({
@@ -220,7 +228,8 @@ export function useQuizAttemptManager({
     answers,
     result,
     currentQ,
-    error,
+    startError,
+    submitError,
     showSubmitConfirm,
     startPending: startMutation.isPending,
     submitPending: submitMutation.isPending,

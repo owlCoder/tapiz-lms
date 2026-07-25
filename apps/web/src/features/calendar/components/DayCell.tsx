@@ -118,7 +118,7 @@ export function DayCell({
           })}
           {overflow > 0 && (
             <span
-              className={`text-[8px] font-bold leading-none ${
+              className={`text-[0.5rem] font-bold leading-none ${
                 isToday ? "text-white/70" : "text-txt-3"
               }`}
             >
@@ -141,7 +141,7 @@ export function DayCell({
             );
           })}
           {overflow > 0 && (
-            <span className={`text-[8px] font-bold leading-none ${isToday ? "text-white/70" : "text-txt-3"}`}>
+            <span className={`text-[0.5rem] font-bold leading-none ${isToday ? "text-white/70" : "text-txt-3"}`}>
               +{overflow}
             </span>
           )}

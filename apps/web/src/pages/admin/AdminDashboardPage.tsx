@@ -95,7 +95,7 @@ export default function AdminDashboardPage() {
                     <div key={label} className="flex flex-col gap-1.5 rounded-xl border border-border/70 bg-ink-200 p-5 shadow-sm">
                       <div className="flex items-center gap-2 mb-0.5">
                         <span className="text-primary-300">{icon}</span>
-                        <div className=" text-[11px] font-semibold text-txt-3">{label}</div>
+                        <div className=" text-2xs font-semibold text-txt-3">{label}</div>
                       </div>
                       <Skeleton className="h-8 w-16 mt-1" />
                     </div>
@@ -129,7 +129,7 @@ export default function AdminDashboardPage() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-display font-semibold text-sm text-txt-1">{label}</span>
-                    <span className="block mt-0.5 text-[11px] font-semibold text-txt-3 truncate">{desc}</span>
+                    <span className="block mt-0.5 text-2xs font-semibold text-txt-3 truncate">{desc}</span>
                   </span>
                   <span className="ml-auto text-txt-4 group-hover:text-primary-300 group-hover:translate-x-0.5 transition-all">
                     <ArrowRight size={16} />

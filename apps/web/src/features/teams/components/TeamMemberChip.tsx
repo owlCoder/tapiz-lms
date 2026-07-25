@@ -35,7 +35,7 @@ export function TeamMemberChip({ member, onRemove }: TeamMemberChipProps) {
           <span className="max-w-28 truncate text-xs font-semibold text-txt-1">
             {member.smer} {member.indexNumber}/{member.enrollmentYear}
           </span>
-          <span className="max-w-28 truncate text-[11px] font-normal text-txt-4">
+          <span className="max-w-28 truncate text-2xs font-normal text-txt-4">
             {member.firstName} {member.lastName}
           </span>
         </span>

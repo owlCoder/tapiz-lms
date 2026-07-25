@@ -47,8 +47,8 @@ export function FMAssistantSubjectsModal({ assistant, onClose }: Props) {
         <ul className="space-y-2">
           {subjects.map((s) => (
             <li key={s.id} className="rounded-lg border border-border bg-ink-300/40 p-3">
-              <p className="font-semibold text-txt-1 text-[13px]">{s.name}</p>
-              <p className="text-[12px] text-txt-3">{s.code} · {s.academicYear}</p>
+              <p className="font-semibold text-txt-1 text-xs-plus">{s.name}</p>
+              <p className="text-xs text-txt-3">{s.code} · {s.academicYear}</p>
             </li>
           ))}
         </ul>

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog } from "@tapizlabs/ui";
+import { ConfirmDialog, FormError } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import type { QuizAttemptInProgressProps } from "./types";
 import { AttemptTopBar } from "./AttemptTopBar";
@@ -13,6 +13,7 @@ export function AttemptInProgressView({
   answers,
   remaining,
   isSubmitPending,
+  submitError,
   showSubmitConfirm,
   onSetCurrentQ,
   onToggleOption,
@@ -51,6 +52,12 @@ export function AttemptInProgressView({
         selectedOptions={selectedOptions}
         onToggleOption={onToggleOption}
       />
+
+      {submitError && (
+        <div className="px-4 pb-2">
+          <FormError message={submitError} />
+        </div>
+      )}
 
       <AttemptBottomNav
         currentQ={currentQ}

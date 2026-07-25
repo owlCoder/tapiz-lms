@@ -128,7 +128,7 @@ export default function AdminPlansPage() {
                       t("plans.columns.maxStorage"),
                       t("plans.columns.actions"),
                     ].map((h) => (
-                      <th key={h} className="px-3 py-2 text-[11px] font-semibold text-txt-4">{h}</th>
+                      <th key={h} className="px-3 py-2 text-2xs font-semibold text-txt-4">{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -193,7 +193,7 @@ export default function AdminPlansPage() {
           >
             <div className="space-y-5">
               <div>
-                <label className="block text-[11px] font-semibold text-txt-4 mb-1.5">
+                <label className="block text-2xs font-semibold text-txt-4 mb-1.5">
                   {t("plans.labelField")}
                 </label>
                 <input
@@ -204,7 +204,7 @@ export default function AdminPlansPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-txt-4 mb-1.5">
+                <label className="block text-2xs font-semibold text-txt-4 mb-1.5">
                   {t("plans.maxSubjectsField")}
                 </label>
                 <input
@@ -218,7 +218,7 @@ export default function AdminPlansPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-txt-4 mb-1.5">
+                <label className="block text-2xs font-semibold text-txt-4 mb-1.5">
                   {t("plans.maxStorageField")}
                 </label>
                 <input
@@ -232,7 +232,7 @@ export default function AdminPlansPage() {
               </div>
 
               <div>
-                <div className="text-[11px] font-semibold text-txt-4 mb-2">
+                <div className="text-2xs font-semibold text-txt-4 mb-2">
                   {t("plans.featureSection")}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-1 gap-x-3 border border-border bg-ink-300/40 rounded p-3">
@@ -243,7 +243,7 @@ export default function AdminPlansPage() {
                       onChange={() => toggleFeature("*")}
                       className="accent-signal-400"
                     />
-                    <span className="text-[12px] font-semibold text-signal-400">{t("plans.features.all")}</span>
+                    <span className="text-xs font-semibold text-signal-400">{t("plans.features.all")}</span>
                   </label>
                   {ALL_FEATURES.map((f) => (
                     <label key={f} className="flex items-center gap-2 cursor-pointer py-1 px-2 rounded hover:bg-ink-300 transition-colors">
@@ -254,7 +254,7 @@ export default function AdminPlansPage() {
                         onChange={() => toggleFeature(f)}
                         className="accent-primary-300"
                       />
-                      <span className="text-[12px] text-txt-2">
+                      <span className="text-xs text-txt-2">
                         {t(`plans.features.${f}`, { defaultValue: f })}
                       </span>
                     </label>

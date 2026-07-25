@@ -32,7 +32,7 @@ export function TemplateAssistantChecklist({ templateSubjectId, selectedAssistan
     <div>
       <div className="mb-1.5 flex items-center justify-between">
         <label className="label mb-0 block">{t("form.templateAssistantsLabel")}</label>
-        <span className="text-[11px] font-semibold text-txt-4">
+        <span className="text-2xs font-semibold text-txt-4">
           {selectedAssistantIds.size}/{assistants.length}
         </span>
       </div>

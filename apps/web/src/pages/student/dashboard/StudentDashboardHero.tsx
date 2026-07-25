@@ -56,7 +56,7 @@ export function StudentDashboardHero({
 
       <div className="grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,0.65fr)] lg:items-end lg:p-8">
         <div className="min-w-0">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-ink-100/75 px-3 py-1.5 text-[11px] font-semibold text-txt-3 shadow-sm backdrop-blur-sm">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-ink-100/75 px-3 py-1.5 text-2xs font-semibold text-txt-3 shadow-sm backdrop-blur-sm">
             <CalendarMonth size={13} className="text-primary-300" />
             <span>{dayName} · {dateStr} · {timeStr}</span>
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal-400 tz-pulse" />
@@ -103,7 +103,7 @@ export function StudentDashboardHero({
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-xl border border-border bg-ink-100/80 p-4 shadow-sm backdrop-blur-sm">
             <div className="mb-5 flex items-center justify-between gap-3">
-              <span className="text-[11px] font-semibold text-txt-3">{enrollmentLabel}</span>
+              <span className="text-2xs font-semibold text-txt-3">{enrollmentLabel}</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300">
                 <BookOpen size={15} />
               </span>
@@ -114,7 +114,7 @@ export function StudentDashboardHero({
 
           <div className="rounded-xl border border-border bg-ink-100/80 p-4 shadow-sm backdrop-blur-sm">
             <div className="mb-5 flex items-center justify-between gap-3">
-              <span className="text-[11px] font-semibold text-txt-3">{attendanceLabel}</span>
+              <span className="text-2xs font-semibold text-txt-3">{attendanceLabel}</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-signal-400/10 text-signal-400">
                 <Activity size={15} />
               </span>
@@ -122,7 +122,7 @@ export function StudentDashboardHero({
             <div className="text-3xl font-semibold leading-none text-txt-1">
               {overallAttendancePct !== null ? `${overallAttendancePct}%` : "-"}
             </div>
-            <div className="mt-2 text-[10px] text-txt-4">{hasSelectedSubject ? forSubjectLabel : "\u00a0"}</div>
+            <div className="mt-2 text-3xs text-txt-4">{hasSelectedSubject ? forSubjectLabel : "\u00a0"}</div>
           </div>
         </div>
       </div>

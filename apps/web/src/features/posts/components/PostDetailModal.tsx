@@ -62,7 +62,7 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
               <span>({t("posts.edited", { date: new Date(post.updatedAt).toLocaleDateString(locale) })})</span>
             )}
             <span
-              className="px-2 py-0.5 text-[10px] font-semibold"
+              className="px-2 py-0.5 text-3xs font-semibold"
               style={post.isPublished
                 ? { background: "rgba(77,214,163,0.1)", color: "var(--color-good)", border: "1px solid rgba(77,214,163,0.25)" }
                 : { background: "transparent", color: "var(--color-txt-4)", border: "1px solid var(--color-border-hi)" }

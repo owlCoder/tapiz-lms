@@ -31,7 +31,7 @@ export function PostAttachmentList({ attachments, onDownload, onDelete, deleting
           <span className="flex-1 truncate text-xs text-txt-2">
             {att.fileName}
           </span>
-          <span className="shrink-0 text-[10px] text-txt-4">
+          <span className="shrink-0 text-3xs text-txt-4">
             {formatSize(att.size)}
           </span>
           <div className="flex items-center gap-1 shrink-0">

@@ -147,9 +147,15 @@ export class ResourceBookingService implements IResourceBookingService {
    */
   private async assertExtraEquipmentInFaculty(extraEquipment: { resourceId: number; quantity: number }[] | undefined, facultyId: number): Promise<Result<void>> {
     if (!extraEquipment || extraEquipment.length === 0) return { ok: true, value: undefined };
+    // One faculty-scoped read instead of a `findResourceById` per attached item, on a user-facing
+    // write path. Same two checks as `assertResourceInFaculty`: in-faculty, and active.
+    const facultyResources = await this.repo.findResourcesByFaculty(facultyId);
+    if (!facultyResources.ok) return facultyResources;
+    const byId = new Map(facultyResources.value.map((r) => [r.id, r]));
     for (const item of extraEquipment) {
-      const resourceResult = await this.assertResourceInFaculty(item.resourceId, facultyId);
-      if (!resourceResult.ok) return resourceResult;
+      const resource = byId.get(item.resourceId);
+      if (!resource) return ErrCode(MessageCode.RESOURCE_NOT_FOUND);
+      if (!resource.isActive) return ErrCode(MessageCode.RESOURCE_NOT_ACTIVE);
     }
     return { ok: true, value: undefined };
   }

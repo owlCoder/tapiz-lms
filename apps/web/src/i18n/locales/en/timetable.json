@@ -12,7 +12,7 @@
     "saving": "Saving..."
   },
   "delete": {
-    "confirm": "Deleted"
+    "confirm": "Session deleted."
   },
   "table": {
     "day": "Day",
@@ -26,7 +26,7 @@
     "actions": "Actions",
     "edit": "Edit",
     "delete": "Delete",
-    "empty": "No entries in this timetable version.",
+    "empty": "No sessions in this version yet. Add the first one, or generate a proposed timetable.",
     "locked": "Locked",
     "lock": "Lock",
     "unlock": "Unlock"
@@ -64,7 +64,7 @@
     "7": "Sunday"
   },
   "versions": {
-    "empty": "No timetable versions created yet.",
+    "empty": "No timetable versions yet. Generate a first proposal and refine it as needed.",
     "semesterYear": "Semester {{semester}} · {{year}}",
     "exportPdf": "Export PDF",
     "exportError": "Error exporting PDF",
@@ -91,9 +91,9 @@
     "labelPlaceholder": "e.g. Winter semester 2026/27 - v1",
     "workloadsLabel": "Subjects (weekly teaching load)",
     "addWorkload": "Add subject",
-    "workloadsAutoHint": "Subjects for this study program were added automatically — remove or add a subject manually if needed.",
+    "workloadsAutoHint": "Subjects for this study program were added automatically. Remove or add a subject manually if needed.",
     "studentCountLabel": "Number of students",
-    "noWeeklyHours": "This subject has no weekly teaching load set — set it on the subject first, or use manual entry below.",
+    "noWeeklyHours": "This subject has no weekly teaching load set. Set it on the subject first, or use manual entry below.",
     "showManual": "Add a subject manually instead",
     "hideManual": "Hide manual entry",
     "requirementsLabel": "Subjects and groups (manual)",
@@ -163,7 +163,7 @@
     "typeLabel": "Change type",
     "reasonLabel": "Reason",
     "reasonPlaceholder": "Briefly describe the reason for the change",
-    "send": "Send",
+    "send": "Send request",
     "sending": "Sending...",
     "sent": "Change request sent",
     "error": "Error sending request"
@@ -199,7 +199,7 @@
     "kindPreferred": "Preferred",
     "kindAvoid": "Avoid",
     "addWindow": "Add window",
-    "empty": "No availability windows set.",
+    "empty": "No periods set. Add a period when a teacher or room is unavailable.",
     "saveError": "Error saving availability window"
   }
 }

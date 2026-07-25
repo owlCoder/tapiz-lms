@@ -11,7 +11,13 @@
     "delete": "Supprimer le jeu",
     "empty": "Vous n'avez encore aucun jeu de cartes.",
     "deleteSuccess": "Jeu supprimé.",
-    "deleteError": "Échec de la suppression du jeu."
+    "deleteError": "Échec de la suppression du jeu.",
+    "deleteTitle": "Supprimer « {{name}} » ?",
+    "deleteDescription": "Toutes les cartes de ce jeu seront définitivement supprimées.",
+    "deleteConfirm": "Supprimer",
+    "emptyTitle": "Aucun jeu de cartes pour l'instant",
+    "emptyDescription": "Créez un jeu de cartes question-réponse pour une matière à laquelle vous êtes inscrit et révisez à votre rythme.",
+    "emptyAction": "Créer un premier jeu"
   },
   "form": {
     "createTitle": "Nouveau jeu de cartes",
@@ -27,7 +33,7 @@
   "detail": {
     "close": "Fermer",
     "addCard": "Ajouter une carte",
-    "empty": "Aucune carte pour l'instant — ajoutez la première.",
+    "empty": "Aucune carte pour l'instant. Ajoutez la première.",
     "questionLabel": "Question",
     "answerLabel": "Réponse",
     "save": "Enregistrer",
@@ -52,7 +58,9 @@
     "copy": "Copier",
     "copiedShort": "Copié",
     "copied": "Lien copié dans le presse-papiers.",
-    "revoke": "Révoquer le lien"
+    "revoke": "Révoquer le lien",
+    "revokeTitle": "Désactiver ce lien ?",
+    "revokeDescription": "Toute personne disposant déjà de ce lien perdra l'accès. Un nouveau lien aura une adresse différente."
   },
   "public": {
     "loading": "Chargement…",

@@ -41,7 +41,7 @@
     "actions": "Műveletek",
     "edit": "Szerkesztés",
     "delete": "Törlés",
-    "empty": "Még nincs megadva semmi",
+    "empty": "Még nincs felvéve semmi.",
     "searchRooms": "Termek keresése",
     "searchEquipment": "Eszközök keresése",
     "noMatches": "Nincs találat erre a keresésre."
@@ -129,7 +129,7 @@
     "prevDay": "Előző nap",
     "nextDay": "Következő nap",
     "today": "Ma",
-    "empty": "Nincs foglalás erre a napra",
+    "empty": "Ezen a napon nincs foglalás. Válasszon szabad idősávot a foglaláshoz.",
     "free": "Szabad",
     "requestSlot": "Időpont igénylése",
     "statusPending": "Elbírálás alatt",
@@ -167,5 +167,12 @@
     "rejectError": "Nem sikerült elutasítani a foglalást",
     "rejectTitle": "Elutasítja ezt a kérést?",
     "rejectDescription": "A kérelmező asszisztens email értesítést kap."
+  },
+  "toasts": {
+    "roomSaved": "A helyiség mentve.",
+    "roomDeleted": "A helyiség törölve.",
+    "equipmentSaved": "Az eszköz mentve.",
+    "equipmentDeleted": "Az eszköz törölve.",
+    "deleteError": "A törlés nem sikerült. Próbálja újra."
   }
 }

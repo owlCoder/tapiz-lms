@@ -133,7 +133,7 @@ export function VersionDiffModal({
             </div>
           )}
           {viewMode === "list" && !noChanges && (
-            <div className="flex flex-col justify-between gap-1 border-t border-border pt-2 text-[10px] text-txt-4 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-1 border-t border-border pt-2 text-3xs text-txt-4 sm:flex-row sm:items-center">
               <p>
                 Ukupno <span className="font-semibold text-txt-2">{totalChanges}</span> promena
               </p>

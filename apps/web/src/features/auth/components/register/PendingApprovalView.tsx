@@ -17,11 +17,11 @@ export function PendingApprovalView({ t }: PendingApprovalViewProps) {
         <h2 className="font-display text-2xl font-bold tracking-[-0.03em] mb-2 text-txt-1">
           {t("pendingApproval.title")}
         </h2>
-        <p className="text-[13px] text-txt-2 mb-6">{t("pendingApproval.message")}</p>
+        <p className="text-xs-plus text-txt-2 mb-6">{t("pendingApproval.message")}</p>
 
         <Link
           to="/login"
-          className="inline-block text-[12px] text-primary-300 border-b border-primary-300 pb-px"
+          className="inline-block text-xs text-primary-300 border-b border-primary-300 pb-px"
         >
           {t("pendingApproval.backToLogin")}
         </Link>

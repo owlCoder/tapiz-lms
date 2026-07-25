@@ -37,6 +37,7 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
   const { mutate: register, isPending: registering } = useRegisterExam();
   const { mutate: unregister, isPending: unregistering } = useUnregisterExam();
   const [confirmUnregister, setConfirmUnregister] = useState<StudentExamTerm | null>(null);
+  const [registeringId, setRegisteringId] = useState<number | null>(null);
   const [conflictTerm, setConflictTerm] = useState<StudentExamTerm | null>(null);
   const [conflictMessage, setConflictMessage] = useState<string | null>(null);
   const [requestedPage, setRequestedPage] = useState(1);
@@ -47,9 +48,13 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
   );
 
   const handleRegister = (term: StudentExamTerm, confirmConflict = false) => {
+    // One mutation backs every term's button; without the id, registering for one exam would
+    // show a spinner on all of them.
+    setRegisteringId(term.id);
     register(
       { termId: term.id, confirmConflict },
       {
+        onSettled: () => setRegisteringId(null),
         onSuccess: () => {
           showToast(t("exams.student.registerSuccess"), true);
           setConflictTerm(null);
@@ -147,7 +152,7 @@ export function StudentExamsPanel({ subjectId }: StudentExamsPanelProps) {
                     )}
                   </div>
                 ) : registrationOpen ? (
-                  <Button variant="primary" size="sm" icon={!isFull ? <Icon.Check size={13} /> : undefined} loading={registering} disabled={isFull} onClick={() => handleRegister(term)}>
+                  <Button variant="primary" size="sm" icon={!isFull ? <Icon.Check size={13} /> : undefined} loading={registering && registeringId === term.id} disabled={isFull} onClick={() => handleRegister(term)}>
                     {isFull ? t("exams.student.full") : t("exams.student.register")}
                   </Button>
                 ) : (

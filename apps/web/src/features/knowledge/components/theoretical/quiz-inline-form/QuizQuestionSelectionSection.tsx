@@ -104,7 +104,7 @@ export function QuizQuestionSelectionSection({
 
           {bankTags.length > 0 && form.drawBankId != null && (
             <div className="mb-3">
-              <p className="mb-1.5 text-[11px] font-semibold text-txt-4">{t("quiz.drawModeTagsLabel")}</p>
+              <p className="mb-1.5 text-2xs font-semibold text-txt-4">{t("quiz.drawModeTagsLabel")}</p>
               <div className="flex flex-wrap gap-2">
                 {bankTags.map((tag) => {
                   const checked = form.drawTagIds.includes(tag.id);
@@ -240,7 +240,7 @@ function QuizFixedPoolPicker({
           <div className="mb-3 rounded-xl border border-border bg-ink-300/40 p-3">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[11px] font-semibold text-txt-4">
+                <p className="text-2xs font-semibold text-txt-4">
                   {t("quiz.bankQuestions")}
                 </p>
                 <p className="text-xs text-txt-3">
@@ -274,7 +274,7 @@ function QuizFixedPoolPicker({
 
             <div className="space-y-3">
               <div className="space-y-1.5">
-                <label className="block text-[11px] font-semibold text-txt-4">
+                <label className="block text-2xs font-semibold text-txt-4">
                   {t("quiz.randomDrawInputLabel")}
                 </label>
                 <div className="flex gap-2">
@@ -303,7 +303,7 @@ function QuizFixedPoolPicker({
               </div>
 
               <div className="space-y-1.5">
-                <p className="text-[11px] font-semibold text-txt-4">
+                <p className="text-2xs font-semibold text-txt-4">
                   {t("quiz.actions")}
                 </p>
                 <div className="flex gap-2">
@@ -333,7 +333,7 @@ function QuizFixedPoolPicker({
 
             {bankTags.length > 0 && (
               <div className="mt-3 space-y-1.5">
-                <p className="text-[11px] font-semibold text-txt-4">
+                <p className="text-2xs font-semibold text-txt-4">
                   {t("quiz.selectionMode")}
                 </p>
                 <div className="flex flex-wrap items-center gap-2">

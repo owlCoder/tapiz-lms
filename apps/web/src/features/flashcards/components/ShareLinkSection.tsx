@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Copy, InfoBanner, Link2, X } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, Copy, InfoBanner, Link2, X } from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import {
   useCreateFlashcardShareLink,
@@ -19,6 +19,7 @@ export function ShareLinkSection({ setId }: ShareLinkSectionProps) {
   const { mutate: createLink, isPending: isCreating } = useCreateFlashcardShareLink(setId);
   const { mutate: revokeLink, isPending: isRevoking } = useRevokeFlashcardShareLink(setId);
   const [copied, setCopied] = useState(false);
+  const [confirmRevoke, setConfirmRevoke] = useState(false);
 
   const publicUrl = link ? `${window.location.origin}/public/flashcard-sets/${link.token}` : null;
 
@@ -56,10 +57,25 @@ export function ShareLinkSection({ setId }: ShareLinkSectionProps) {
             variant="danger"
             icon={<X size={12} />}
             loading={isRevoking}
-            onClick={() => revokeLink()}
+            onClick={() => setConfirmRevoke(true)}
             title={t("share.revoke")}
           />
         </div>
+      )}
+
+      {/* Revoking is irreversible and breaks every already-shared URL (a new link gets a different
+          token), and the button sits right next to Copy — so it confirms first. */}
+      {confirmRevoke && (
+        <ConfirmDialog
+          title={t("share.revokeTitle")}
+          description={t("share.revokeDescription")}
+          confirmLabel={t("share.revoke")}
+          danger
+          icon={<X size={16} />}
+          loading={isRevoking}
+          onConfirm={() => revokeLink(undefined, { onSettled: () => setConfirmRevoke(false) })}
+          onCancel={() => setConfirmRevoke(false)}
+        />
       )}
     </div>
   );

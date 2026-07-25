@@ -13,8 +13,8 @@ export function SecurityIntro({ t }: SecurityIntroProps) {
           <Shield size={17} />
         </div>
         <div className="min-w-0">
-          <h3 className="font-display text-[13px] font-bold text-txt-1">{t("shared.securityHeader")}</h3>
-          <p className="mt-1 text-[13px] leading-6 text-txt-3">{t("shared.jwtDesc")}</p>
+          <h3 className="font-display text-xs-plus font-bold text-txt-1">{t("shared.securityHeader")}</h3>
+          <p className="mt-1 text-xs-plus leading-6 text-txt-3">{t("shared.jwtDesc")}</p>
         </div>
       </div>
     </div>

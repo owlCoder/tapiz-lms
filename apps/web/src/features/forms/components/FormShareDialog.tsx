@@ -85,7 +85,7 @@ export function FormShareDialog({ open, formId, subjectId, ownerAssistantId, onC
         {subjectId == null ? (
           <div className="rounded-2xl border border-warn/20 bg-warn/5 px-4 py-5 text-center">
             <span className="mx-auto mb-3 grid size-11 place-items-center rounded-xl border border-warn/22 bg-warn/8 text-warn"><Icon.Info size={18} /></span>
-            <p className="text-[13px] leading-relaxed text-warn">{t("share.noSubject")}</p>
+            <p className="text-xs-plus leading-relaxed text-warn">{t("share.noSubject")}</p>
           </div>
         ) : (
           <>
@@ -95,7 +95,7 @@ export function FormShareDialog({ open, formId, subjectId, ownerAssistantId, onC
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-primary-300/22 bg-primary-300/10 text-primary-300"><Icon.Users size={18} /></span>
                 <div>
                   <p className="font-display text-sm font-bold text-txt-1">{t("share.title")}</p>
-                  <p className="mt-0.5 text-[13px] leading-relaxed text-txt-3">{t("share.subtitle")}</p>
+                  <p className="mt-0.5 text-xs-plus leading-relaxed text-txt-3">{t("share.subtitle")}</p>
                 </div>
               </div>
             </div>

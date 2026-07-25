@@ -37,7 +37,7 @@ export function AbsenceTable({ students, totalItems, totalSessions, page, totalP
     {
       id: "index",
       header: t("absences.colIndex"),
-      cell: (s) => <span className="text-[12px] text-txt-2">{formatIndex(s)}</span>,
+      cell: (s) => <span className="text-xs text-txt-2">{formatIndex(s)}</span>,
       sortable: true,
       sortAccessor: (s) => `${s.smer} ${s.enrollmentYear} ${s.indexNumber}`,
     },
@@ -79,11 +79,11 @@ export function AbsenceTable({ students, totalItems, totalSessions, page, totalP
           <div className="flex flex-col gap-2 p-4 border-b border-border">
             <div className="flex items-start justify-between">
               <div>
-                <p className="font-semibold text-[13px] text-txt-1">{s.lastName} {s.firstName}</p>
-                <p className="text-[11px] text-txt-4 mt-0.5">{formatIndex(s)}</p>
+                <p className="font-semibold text-xs-plus text-txt-1">{s.lastName} {s.firstName}</p>
+                <p className="text-2xs text-txt-4 mt-0.5">{formatIndex(s)}</p>
               </div>
               <span
-                className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${
+                className={`text-2xs font-bold px-2 py-0.5 rounded-full border ${
                   missedAll ? "border-warn/40 bg-warn/8 text-warn" : "border-signal-400/40 bg-signal-400/6 text-signal-400"
                 }`}
               >

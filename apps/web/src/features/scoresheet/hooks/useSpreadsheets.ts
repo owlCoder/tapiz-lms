@@ -21,6 +21,9 @@ export function useCellSaveQueue(activeSheetId: number | null) {
     (rowId: number, colId: number, value: string) => {
       if (!activeSheetId) return;
 
+      // The updater must stay pure — React can call it more than once, which would schedule the
+      // auto-version repeatedly. Capture the new snapshot and schedule it after the write instead.
+      let updatedSnapshot: SheetFull | null = null;
       qc.setQueryData<SheetFull>(qk.sheet(activeSheetId), (prev) => {
         if (!prev) return prev;
         const updated: SheetFull = {
@@ -37,10 +40,11 @@ export function useCellSaveQueue(activeSheetId: number | null) {
                 },
           ),
         };
-        // Schedule an auto-version with the latest snapshot
-        scheduleVersion(updated);
+        updatedSnapshot = updated;
         return updated;
       });
+      // Schedule an auto-version with the latest snapshot
+      if (updatedSnapshot) scheduleVersion(updatedSnapshot);
 
       saveQueue.current = saveQueue.current.then(async () => {
         setSavingCell(true);

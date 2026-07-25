@@ -25,7 +25,7 @@ export function DepartmentCard({ d, isSelected, onSelect, onEdit, onArchive }: P
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="text-sm font-semibold text-txt-1 truncate">{d.name}</div>
-          {d.shortName && <div className="text-[11px] text-txt-4 mt-0.5">{d.shortName}</div>}
+          {d.shortName && <div className="text-2xs text-txt-4 mt-0.5">{d.shortName}</div>}
           {!d.isActive && (
             <span className="inline-block mt-1"><StatusBadge variant="warning" label={t("shared.status.archived")} /></span>
           )}

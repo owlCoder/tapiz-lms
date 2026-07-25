@@ -76,7 +76,7 @@ export function FMDepartmentsTable({
 
             <div className="relative flex items-center gap-3">
               <span
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-[10px] font-bold ${
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-3xs font-bold ${
                   isSelected
                     ? "border-primary-300/35 bg-primary-300/15 text-primary-300"
                     : "border-primary-300/15 bg-primary-300/8 text-primary-300"

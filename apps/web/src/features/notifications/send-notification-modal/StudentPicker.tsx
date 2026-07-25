@@ -67,7 +67,7 @@ export function StudentPicker({
                   {enrolledStudent.student.lastName} {enrolledStudent.student.firstName}
                 </span>
 
-                <span className="shrink-0 text-[11px] text-txt-4">
+                <span className="shrink-0 text-2xs text-txt-4">
                   {enrolledStudent.student.smer} {enrolledStudent.student.indexNumber}/{enrolledStudent.student.enrollmentYear}
                 </span>
               </button>

@@ -117,7 +117,7 @@ export function SyllabusWeekForm({ subjectId, week, suggestedWeekNumber, isOpen,
           <div>
             <div className="mb-1.5 flex items-center justify-between">
               <label className="label mb-0 block">{t("syllabus.form.materialsLabel")}</label>
-              <span className="text-[11px] font-semibold text-txt-4">
+              <span className="text-2xs font-semibold text-txt-4">
                 {materialIds.length}/{materials.length}
               </span>
             </div>

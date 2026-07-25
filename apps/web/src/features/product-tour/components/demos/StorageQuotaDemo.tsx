@@ -5,7 +5,7 @@ import { buildMockStorageOverview } from "../../models/mockStorageUsage";
 
 export function StorageQuotaDemo() {
   const { t } = useNamespace("productTour");
-  const [overview] = useState(buildMockStorageOverview);
+  const [overview] = useState(() => buildMockStorageOverview(t));
   const [activeId, setActiveId] = useState<string | null>(null);
 
   const usedGb = overview.buckets.reduce((sum, bucket) => sum + bucket.usedGb, 0);
@@ -53,7 +53,7 @@ export function StorageQuotaDemo() {
                   style={{ width: `${sharePct}%` }}
                 />
               </div>
-              <p className="mt-1.5 text-[11px] text-txt-4">{t("demoLabels.storageShare", { pct: sharePct })}</p>
+              <p className="mt-1.5 text-2xs text-txt-4">{t("demoLabels.storageShare", { pct: sharePct })}</p>
             </button>
           );
         })}

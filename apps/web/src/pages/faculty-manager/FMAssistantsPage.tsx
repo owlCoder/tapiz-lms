@@ -149,7 +149,7 @@ export default function FMAssistantsPage() {
               <thead className="hidden md:table-header-group">
                 <tr className="border-b border-border/60 bg-ink-300">
                   {[t("fm.assistants.columns.name"), t("fm.assistants.columns.email"), t("fm.assistants.columns.status"), t("fm.assistants.columns.actions")].map((h) => (
-                    <th key={h} className="px-4 py-2.5 text-left text-[11px] text-txt-4 font-semibold">{h}</th>
+                    <th key={h} className="px-4 py-2.5 text-left text-2xs text-txt-4 font-semibold">{h}</th>
                   ))}
                 </tr>
               </thead>

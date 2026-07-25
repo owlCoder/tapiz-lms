@@ -43,7 +43,7 @@ export function AttemptAnswersPanel({ attempt }: AttemptAnswersPanelProps) {
                 </p>
               </div>
               <span
-                className={`shrink-0 border px-1.5 py-0.5 text-[11px] ${
+                className={`shrink-0 border px-1.5 py-0.5 text-2xs ${
                   isCorrect ? "border-good bg-good/10 text-good" : "border-warn bg-warn/10 text-warn"
                 }`}
               >
@@ -52,7 +52,7 @@ export function AttemptAnswersPanel({ attempt }: AttemptAnswersPanelProps) {
                   : t("quiz.pointsMissed", { points: answer.points })}
               </span>
             </div>
-            {answer.explanation && <p className="pl-6 text-[11px] italic text-txt-3">{answer.explanation}</p>}
+            {answer.explanation && <p className="pl-6 text-2xs italic text-txt-3">{answer.explanation}</p>}
           </div>
         );
       })}

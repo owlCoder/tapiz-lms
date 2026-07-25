@@ -51,7 +51,7 @@ function ConditionCard({
       }}
     >
       <label className="col-span-3 min-w-0 space-y-1 sm:col-span-1">
-        <span className="label mb-0 block text-[11px]">{t("filter.columnLabel")}</span>
+        <span className="label mb-0 block text-2xs">{t("filter.columnLabel")}</span>
         <select
           value={condition.columnId}
           onChange={(e) => onUpdate(condition.id, { columnId: Number(e.target.value) })}
@@ -66,7 +66,7 @@ function ConditionCard({
       </label>
 
       <label className="min-w-0 space-y-1">
-        <span className="label mb-0 block text-[11px]">{t("filter.operatorLabel")}</span>
+        <span className="label mb-0 block text-2xs">{t("filter.operatorLabel")}</span>
         <select
           value={condition.operator}
           onChange={(e) => onUpdate(condition.id, { operator: e.target.value as FilterCondition["operator"] })}
@@ -81,7 +81,7 @@ function ConditionCard({
       </label>
 
       <label className="min-w-0 space-y-1">
-        <span className="label mb-0 block text-[11px]">{t("filter.valueLabel")}</span>
+        <span className="label mb-0 block text-2xs">{t("filter.valueLabel")}</span>
         <input
           type="number"
           step="any"
@@ -133,7 +133,7 @@ export function SheetFilterPanel({
                 <button
                   type="button"
                   onClick={() => onSetLogic("AND")}
-                  className={`rounded-md px-3 py-1 text-[11px] font-semibold transition-colors ${
+                  className={`rounded-md px-3 py-1 text-2xs font-semibold transition-colors ${
                     filterState.logic === "AND" ? "bg-primary-300 text-black" : "text-txt-3 hover:text-txt-1"
                   }`}
                 >
@@ -142,7 +142,7 @@ export function SheetFilterPanel({
                 <button
                   type="button"
                   onClick={() => onSetLogic("OR")}
-                  className={`rounded-md px-3 py-1 text-[11px] font-semibold ${
+                  className={`rounded-md px-3 py-1 text-2xs font-semibold ${
                     filterState.logic === "OR" ? "bg-primary-300 text-black" : "text-txt-3 hover:text-txt-1"
                   }`}
                 >
@@ -215,7 +215,7 @@ export function SheetFilterPanel({
               }}
             >
               <span className={`h-2 w-2 shrink-0 rounded-full ${matchCount > 0 ? "bg-primary-300 tz-pulse" : "bg-warn"}`} />
-              <span className="text-[11px] font-semibold">
+              <span className="text-2xs font-semibold">
                 {matchCount > 0 ? t("filter.matchCount", { count: matchCount }) : t("filter.matchCountZero")}
               </span>
             </div>

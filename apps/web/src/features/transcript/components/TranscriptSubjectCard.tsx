@@ -18,7 +18,7 @@ export function TranscriptSubjectCard({ row }: TranscriptSubjectCardProps) {
           <FileText size={18} />
         </span>
         <div className="min-w-0">
-          <span className="inline-flex rounded-md bg-primary-300/10 px-2 py-0.5 text-[11px] font-semibold text-primary-300">
+          <span className="inline-flex rounded-md bg-primary-300/10 px-2 py-0.5 text-2xs font-semibold text-primary-300">
             {row.subjectCode}
           </span>
           <h3 className="mt-1 truncate text-base font-semibold text-txt-1">{row.subjectName}</h3>

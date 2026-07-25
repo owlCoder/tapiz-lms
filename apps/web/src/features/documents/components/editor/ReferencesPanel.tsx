@@ -39,7 +39,7 @@ export function ReferencesPanel({ editor }: Props) {
 
   return (
     <div className="flex max-h-50 flex-col gap-0 overflow-y-auto border-b border-border bg-ink-200 px-4 py-3">
-      <div className="mb-2 text-[11px] font-medium text-txt-4">
+      <div className="mb-2 text-2xs font-medium text-txt-4">
         {t("references.toc")}
       </div>
       {headings.length === 0 ? (

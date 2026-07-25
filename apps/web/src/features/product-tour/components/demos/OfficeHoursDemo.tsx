@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { SlotCard } from "../../../officeHours/components/SlotCard";
+import { useNamespace } from "../../../../i18n/useNamespace";
 import { buildMockOfficeHourSlots } from "../../models/mockOfficeHourSlots";
 
 export function OfficeHoursDemo({ role }: { role: "assistant" | "student" }) {
-  const [slots, setSlots] = useState(buildMockOfficeHourSlots);
+  const { t } = useNamespace("productTour");
+  const [slots, setSlots] = useState(() => buildMockOfficeHourSlots(t));
   const [bookedIds, setBookedIds] = useState<number[]>([]);
 
   const setBookingCount = (id: number, delta: number) =>

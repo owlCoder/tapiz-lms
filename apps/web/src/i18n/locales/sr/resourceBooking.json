@@ -1,16 +1,16 @@
 {
   "page": {
     "title": "Rezervacija resursa",
-    "subtitle": "Rezervišite učionice i opremu za nastavu.",
+    "subtitle": "Rezervišite prostorije i opremu za nastavu.",
     "info": "Proverite dostupnost i napravite rezervaciju za željeni termin.",
     "newBooking": "Nova rezervacija"
   },
   "inventoryPage": {
     "title": "Resursi",
-    "subtitle": "Upravljajte učionicama i opremom fakulteta za rezervaciju.",
-    "info": "Učionice i opremu koje kreirate ovde mogu rezervisati asistenti i menadžeri fakulteta.",
+    "subtitle": "Upravljajte prostorijama i opremom fakulteta za rezervaciju.",
+    "info": "Prostorije i opremu koje kreirate ovde mogu rezervisati asistenti i menadžeri fakulteta.",
     "newResource": "Nova oprema",
-    "tabRooms": "Učionice",
+    "tabRooms": "Prostorije",
     "tabEquipment": "Oprema"
   },
   "type": {
@@ -41,8 +41,8 @@
     "actions": "Akcije",
     "edit": "Izmeni",
     "delete": "Obriši",
-    "empty": "Ništa nije definisano",
-    "searchRooms": "Pretražite učionice",
+    "empty": "Još nema unetih stavki.",
+    "searchRooms": "Pretražite prostorije",
     "searchEquipment": "Pretražite opremu",
     "noMatches": "Nema rezultata za tu pretragu."
   },
@@ -65,10 +65,10 @@
     "updateError": "Greška pri izmeni"
   },
   "room": {
-    "newRoom": "Nova učionica",
-    "createTitle": "Nova učionica",
-    "editTitle": "Izmena učionice",
-    "formSubtitle": "Unesite podatke o učionici",
+    "newRoom": "Nova prostorija",
+    "createTitle": "Nova prostorija",
+    "editTitle": "Izmena prostorije",
+    "formSubtitle": "Unesite podatke o prostoriji",
     "typeLabel": "Tip prostorije",
     "manageEquipment": "Upravljaj opremom",
     "equipmentEditorTitle": "Fiksni inventar opreme",
@@ -88,13 +88,13 @@
   },
   "booking": {
     "resourceLabel": "Resurs",
-    "resourcePlaceholder": "Izaberite učionicu ili opremu",
+    "resourcePlaceholder": "Izaberite prostoriju ili opremu",
     "startLabel": "Početak",
     "endLabel": "Kraj",
     "typeLabel": "Tip rezervacije",
     "purposeLabel": "Svrha",
     "purposePlaceholder": "Opciono - npr. konsultacije, predavanje...",
-    "resourceRequired": "Izaberite učionicu ili opremu",
+    "resourceRequired": "Izaberite prostoriju ili opremu",
     "dateRequired": "Unesite početak i kraj termina",
     "startInFuture": "Početak mora biti u budućnosti",
     "endAfterStart": "Kraj mora biti posle početka",
@@ -108,7 +108,7 @@
     "cancelError": "Greška pri otkazivanju rezervacije",
     "cancelTitle": "Otkaži rezervaciju?",
     "cancelDescription": "Termin će ponovo postati dostupan za druge rezervacije.",
-    "cancelConfirm": "Otkaži",
+    "cancelConfirm": "Otkaži rezervaciju",
     "myBookings": "Moje rezervacije",
     "empty": "Nema aktivnih rezervacija",
     "emptyAction": "Napravite prvu rezervaciju",
@@ -125,11 +125,11 @@
     "resources": "Resursi"
   },
   "timeline": {
-    "selectResource": "Izaberite učionicu ili opremu da vidite raspored",
+    "selectResource": "Izaberite prostoriju ili opremu da vidite raspored",
     "prevDay": "Prethodni dan",
     "nextDay": "Sledeći dan",
     "today": "Danas",
-    "empty": "Nema rezervacija za ovaj dan",
+    "empty": "Nema rezervacija za ovaj dan. Kliknite na slobodan termin da ga zatražite.",
     "free": "Slobodno",
     "requestSlot": "Zatraži ovaj termin",
     "statusPending": "Na čekanju",
@@ -167,5 +167,12 @@
     "rejectError": "Greška pri odbijanju rezervacije",
     "rejectTitle": "Odbiti ovaj zahtev?",
     "rejectDescription": "Asistent koji je poslao zahtev biće obavešten emailom."
+  },
+  "toasts": {
+    "roomSaved": "Prostorija je sačuvana.",
+    "roomDeleted": "Prostorija je obrisana.",
+    "equipmentSaved": "Oprema je sačuvana.",
+    "equipmentDeleted": "Oprema je obrisana.",
+    "deleteError": "Brisanje nije uspelo. Pokušajte ponovo."
   }
 }

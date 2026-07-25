@@ -223,7 +223,18 @@ export class HighsTimetableOptimizer implements TimetableOptimizer {
         return { status: "infeasible", diagnostics: [], metrics };
       }
       if (result.status === "error" || result.status === "unknown") {
-        return { status: "error", diagnostics: [{ code: "SOLVER_ERROR", message: `HiGHS status: ${result.status}`, entityIds: [], suggestions: [] }], metrics };
+        // The solver-library status is an internal detail; the FM sees a plain message instead.
+        return {
+          status: "error",
+          diagnostics: [{
+            code: "SOLVER_ERROR",
+            message: "Sistem trenutno ne može da izračuna raspored. Pokušajte ponovo ili se obratite podršci.",
+            entityIds: [],
+            suggestions: [],
+          }],
+          metrics,
+          cause: `HiGHS status: ${result.status}`,
+        };
       }
 
       const values = result.solution ?? new Map<string, number>();
@@ -246,8 +257,15 @@ export class HighsTimetableOptimizer implements TimetableOptimizer {
       metrics.solvingDurationMs = Date.now() - t0;
       return {
         status: "error",
-        diagnostics: [{ code: "SOLVER_EXCEPTION", message: err instanceof Error ? err.message : "Unknown solver error", entityIds: [], suggestions: [] }],
+        // A raw JS exception message must not surface in the UI — keep it in the log line above.
+        diagnostics: [{
+          code: "SOLVER_EXCEPTION",
+          message: "Sistem trenutno ne može da izračuna raspored. Pokušajte ponovo ili se obratite podršci.",
+          entityIds: [],
+          suggestions: [],
+        }],
         metrics,
+        cause: err instanceof Error ? err.message : "Unknown solver error",
       };
     } finally {
       highs?.free();

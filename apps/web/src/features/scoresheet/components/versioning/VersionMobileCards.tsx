@@ -55,7 +55,7 @@ export function VersionMobileCards({
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="min-w-0">
                   {isCompareBase && (
-                    <span className="inline-block text-[11px] font-bold text-primary-300 bg-primary-300/12 rounded-full px-1.5 py-0.5 mb-1">{t("versionTable.baseLabel")}</span>
+                    <span className="inline-block text-2xs font-bold text-primary-300 bg-primary-300/12 rounded-full px-1.5 py-0.5 mb-1">{t("versionTable.baseLabel")}</span>
                   )}
                   <p className="font-semibold text-txt-1 text-sm truncate">{v.label}</p>
                   <p className="text-xs text-primary-300 mt-0.5">{formatDate(v.createdAt)}</p>

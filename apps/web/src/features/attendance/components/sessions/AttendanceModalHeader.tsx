@@ -19,7 +19,7 @@ export function AttendanceModalHeader({ session, onClose }: Props) {
         </div>
         <div>
           <p className="font-display text-base font-semibold text-txt-1">{t("filters.sessionNumber", { number: session.sessionNumber })}</p>
-          <p className="mt-0.5 text-[13px] text-txt-3">{t(`sessionTypes.${session.sessionType}`, { defaultValue: session.sessionType })}</p>
+          <p className="mt-0.5 text-xs-plus text-txt-3">{t(`sessionTypes.${session.sessionType}`, { defaultValue: session.sessionType })}</p>
         </div>
       </div>
       <button type="button" onClick={onClose} title={tc("common.close")} aria-label={tc("common.close")}
