@@ -40,6 +40,7 @@ import { buildCandidateSlots, generateCandidates } from "./solver/candidateGener
 import { runStaticDiagnostics, buildFallbackDiagnostic } from "./solver/diagnostics";
 import { validateSolverResult } from "./solver/validateResult";
 import { expandWorkloadToRequirements } from "./solver/workloadExpansion";
+import { applyLockedPlacements } from "./solver/lockedPlacements";
 
 /**
  * Block length assumed for a requirement declared manually (no fond stated). Two school hours is
@@ -101,11 +102,11 @@ export class TimetableService implements ITimetableService {
   /**
    * MILP-optimized assignment. Builds one `SolverActivity` per (subject, sessionType, group)
    * occurrence, generates pruned candidates (room type/capacity, teacher/room availability),
-   * includes any already-locked entries from other draft versions in this faculty as fixed
-   * placements (so a new draft never double-books a room/instructor the FM has already pinned
-   * elsewhere), solves via HiGHS bounded by a time limit, independently re-validates the result,
-   * then persists everything in one transaction-equivalent pass. On infeasible, returns
-   * diagnostics and creates nothing — no partial/broken draft is ever left behind.
+   * re-imposes the locked entries of `data.basedOnVersionId` (when given) as fixed placements so
+   * an FM's pinned slots survive a re-solve, solves via HiGHS bounded by a time limit,
+   * independently re-validates the result, then persists everything in one transaction-equivalent
+   * pass. On infeasible, returns diagnostics and creates nothing — no partial/broken draft is
+   * ever left behind.
    */
   async generateVersion(facultyId: number, userId: number, data: GenerateVersionInput): Promise<Result<GenerateVersionResult>> {
     // Expand any fond-časova-driven subjects into GenerateRequirements before anything else —
@@ -181,23 +182,51 @@ export class TimetableService implements ITimetableService {
     // Generate a slot family per distinct block length actually required, so each activity has
     // matching-duration slots to choose from without inflating the model with unused variants.
     const schoolHoursVariants = activities.map((a) => a.schoolHours);
-    const slots = buildCandidateSlots(data.includeSaturday ?? false, schoolHoursVariants);
+    const baseSlots = buildCandidateSlots(data.includeSaturday ?? false, schoolHoursVariants);
+
+    // Carry over the FM's pinned placements. Without this the whole locking mechanism below
+    // (`generateCandidates`'s fixed-candidate branch, `validateSolverResult`'s LOCKED_ENTRY_MOVED
+    // check, `diagnostics`' locked-collision report) is unreachable, and a regenerate silently
+    // discards every lock the FM set.
+    let lockedEntries: TimetableEntryDto[] = [];
+    if (data.basedOnVersionId != null) {
+      const baseVersionResult = await this.assertVersionInFaculty(data.basedOnVersionId, facultyId);
+      if (!baseVersionResult.ok) return baseVersionResult;
+      const baseEntriesResult = await this.repo.findEntriesByVersion(data.basedOnVersionId);
+      if (!baseEntriesResult.ok) return baseEntriesResult;
+      lockedEntries = baseEntriesResult.value.filter((e) => e.isLocked);
+    }
+
+    const { activities: solverActivities, slots, orphanedOccurrenceIds } = applyLockedPlacements(
+      activities,
+      baseSlots,
+      lockedEntries,
+    );
+    if (orphanedOccurrenceIds.length > 0) {
+      // The requirements changed since those locks were placed, so they cannot be honored. Warn
+      // rather than fail: the rest of the schedule is still generated with the locks that do match.
+      this.logger.warn("Locked entries could not be matched to any activity in this request", {
+        basedOnVersionId: data.basedOnVersionId,
+        orphanedOccurrenceIds,
+      });
+    }
+
     const { candidates, unplaceable } = generateCandidates({
       slots,
-      activities,
+      activities: solverActivities,
       rooms: activeRooms,
       teacherAvailability: teacherAvailabilityResult.value,
       roomAvailability: roomAvailabilityResult.value,
       weights: DEFAULT_OBJECTIVE_WEIGHTS,
     });
 
-    const staticDiagnostics = runStaticDiagnostics(activities, unplaceable);
+    const staticDiagnostics = runStaticDiagnostics(solverActivities, unplaceable);
     if (staticDiagnostics.length > 0) {
       return Ok({ status: "infeasible", diagnostics: staticDiagnostics });
     }
 
     const solverResult = await this.optimizer.solve(
-      { slots, activities, candidates, weights: DEFAULT_OBJECTIVE_WEIGHTS },
+      { slots, activities: solverActivities, candidates, weights: DEFAULT_OBJECTIVE_WEIGHTS },
       { timeLimitMs: data.solverTimeLimitMs ?? TIMETABLE_SOLVER_TIME_LIMIT_MS },
     );
 
@@ -210,7 +239,7 @@ export class TimetableService implements ITimetableService {
       return Ok({ status: "infeasible", diagnostics: solverResult.diagnostics });
     }
 
-    const validationFailures = validateSolverResult(activities, candidates, solverResult.assignments, groupHierarchy, slots);
+    const validationFailures = validateSolverResult(solverActivities, candidates, solverResult.assignments, groupHierarchy, slots);
     if (validationFailures.length > 0) {
       this.logger.error("Timetable solver result failed independent validation — discarding", { validationFailures });
       return Ok({
@@ -232,7 +261,7 @@ export class TimetableService implements ITimetableService {
     if (!versionResult.ok) return versionResult;
     const version = versionResult.value;
 
-    const activityByOccurrence = new Map(activities.map((a) => [a.occurrenceId, a]));
+    const activityByOccurrence = new Map(solverActivities.map((a) => [a.occurrenceId, a]));
     const slotById = new Map(slots.map((s) => [s.id, s]));
     const entriesToCreate = solverResult.assignments.flatMap((assignment) => {
       const activity = activityByOccurrence.get(assignment.occurrenceId);
@@ -250,6 +279,9 @@ export class TimetableService implements ITimetableService {
         parityWeek: "all" as const,
         instructorIds: activity.instructorIds,
         studentGroupId: activity.studentGroupId,
+        // A carried-over lock stays locked in the new draft, otherwise the FM would have to
+        // re-pin every entry after each regenerate for the lock to mean anything next time.
+        isLocked: activity.locked != null,
       }];
     });
 

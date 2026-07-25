@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **workloads** | [**Array&lt;TimetableGenerateVersionRequestWorkloadsInner&gt;**](TimetableGenerateVersionRequestWorkloadsInner.md) |  | [default to undefined]
 **solverTimeLimitMs** | **number** |  | [optional] [default to undefined]
 **includeSaturday** | **boolean** |  | [default to false]
+**basedOnVersionId** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -28,6 +29,7 @@ const instance: TimetableGenerateVersionRequest = {
     workloads,
     solverTimeLimitMs,
     includeSaturday,
+    basedOnVersionId,
 };
 ```
 

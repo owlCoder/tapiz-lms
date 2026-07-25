@@ -29,5 +29,6 @@ export interface TimetableGenerateVersionRequest {
     'workloads': Array<TimetableGenerateVersionRequestWorkloadsInner>;
     'solverTimeLimitMs'?: number;
     'includeSaturday': boolean;
+    'basedOnVersionId'?: number;
 }
 

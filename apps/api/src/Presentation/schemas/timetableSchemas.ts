@@ -35,6 +35,9 @@ export const generateVersionBodySchema = z.object({
   })).max(100).optional().default([]),
   solverTimeLimitMs: z.number().int().min(500).max(60000).optional(),
   includeSaturday: z.boolean().optional().default(false),
+  // Regenerate on top of an existing version's locks: every `isLocked` entry there is re-imposed
+  // as a fixed placement. Faculty ownership of the referenced version is checked server-side.
+  basedOnVersionId: z.number().int().positive().optional(),
 }).superRefine((d, ctx) => {
   if (d.requirements.length === 0 && d.workloads.length === 0) {
     ctx.addIssue({ code: "custom", message: "Dodajte bar jedan predmet (ručno ili preko fonda časova)", path: ["requirements"] });

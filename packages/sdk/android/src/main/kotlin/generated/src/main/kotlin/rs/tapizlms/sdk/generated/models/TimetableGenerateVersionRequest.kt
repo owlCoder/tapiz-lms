@@ -41,6 +41,7 @@ import kotlinx.serialization.Contextual
  * @param workloads 
  * @param includeSaturday 
  * @param solverTimeLimitMs 
+ * @param basedOnVersionId 
  */
 @Serializable
 
@@ -68,7 +69,10 @@ data class TimetableGenerateVersionRequest (
     val includeSaturday: kotlin.Boolean = false,
 
     @SerialName(value = "solverTimeLimitMs")
-    val solverTimeLimitMs: kotlin.Int? = null
+    val solverTimeLimitMs: kotlin.Int? = null,
+
+    @SerialName(value = "basedOnVersionId")
+    val basedOnVersionId: kotlin.Int? = null
 
 ) {
 

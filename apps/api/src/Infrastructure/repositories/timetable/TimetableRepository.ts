@@ -231,6 +231,7 @@ export class TimetableRepository implements ITimetableRepository {
             parityWeek: data.parityWeek ?? "all",
             note: data.note ?? "",
             studentGroupId: data.studentGroupId ?? null,
+            isLocked: data.isLocked ?? false,
           })))
           .returning({ id: timetableEntries.id });
 

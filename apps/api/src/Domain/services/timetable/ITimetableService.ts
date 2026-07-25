@@ -74,6 +74,12 @@ export interface GenerateVersionInput {
   solverTimeLimitMs?: number;
   /** Include Saturday in the candidate slot grid (default false — most schedules avoid it). */
   includeSaturday?: boolean;
+  /**
+   * Regenerate while honoring the locks already placed in an existing version of this faculty:
+   * every `isLocked` entry there is re-imposed as a fixed placement, so the FM's pinned slots
+   * survive a re-solve. Omit to generate from scratch (no locks carried over).
+   */
+  basedOnVersionId?: number;
 }
 
 /** `generateVersion`'s result: either a persisted draft version, or an infeasible report with no version created. */
@@ -137,10 +143,11 @@ export interface ITimetableService {
   getVersion(facultyId: number, versionId: number): Promise<Result<TimetableVersionDto>>;
   /**
    * MILP-optimized assignment across rooms (type/capacity-matched), instructors, and structured
-   * student groups (hierarchy-aware), respecting teacher/room availability windows and any
-   * already-locked entries in this faculty's other draft versions. On a feasible/optimal/
-   * timelimit solve, persists a new `draft` version + its entries in one transaction. On
-   * infeasible, returns diagnostics and creates nothing.
+   * student groups (hierarchy-aware), respecting teacher/room availability windows. When
+   * `data.basedOnVersionId` is set, every locked entry in that version is re-imposed as a fixed
+   * placement; without it, generation starts from scratch and no locks are carried over. On a
+   * feasible/optimal/timelimit solve, persists a new `draft` version + its entries in one
+   * transaction. On infeasible, returns diagnostics and creates nothing.
    */
   generateVersion(facultyId: number, userId: number, data: GenerateVersionInput): Promise<Result<GenerateVersionResult>>;
   /** `draft -> published`; auto-archives any other `published` version for the same (studyProgramId, semester, academicYear) tuple. */

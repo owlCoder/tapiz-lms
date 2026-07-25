@@ -39,6 +39,8 @@ export interface TimetableEntryInput {
   note?: string;
   instructorIds: number[];
   studentGroupId?: number | null;
+  /** Defaults to false. Set when regeneration carries a lock over from a previous version. */
+  isLocked?: boolean;
 }
 
 export interface TimetableEntryUpdate {

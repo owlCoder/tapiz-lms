@@ -12,6 +12,7 @@
 | **workloads** | [**kotlin.collections.List&lt;TimetableGenerateVersionRequestWorkloadsInner&gt;**](TimetableGenerateVersionRequestWorkloadsInner.md) |  |  |
 | **includeSaturday** | **kotlin.Boolean** |  |  |
 | **solverTimeLimitMs** | **kotlin.Int** |  |  [optional] |
+| **basedOnVersionId** | **kotlin.Int** |  |  [optional] |
 
 
 
