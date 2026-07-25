@@ -363,6 +363,7 @@
     "SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE": "Izabrani smer nije pronađen ili nije aktivan.",
     "PROGRAM_REPOSITORY_UNAVAILABLE": "Lista smerova trenutno nije dostupna. Pokušajte ponovo.",
     "PLAN_SUBJECTS_LIMIT_REACHED": "Dostigli ste maksimalan broj od {{count}} aktivnih predmeta za vaš plan. Nadogradite plan za više predmeta.",
+    "FEATURE_NOT_IN_PLAN": "Ova funkcionalnost nije uključena u vaš {{plan}} plan. Nadogradite plan da je otključate.",
     "UNSUPPORTED_ROLE": "Nepodržana uloga za ovu operaciju.",
     "NO_FACULTY_ASSIGNED": "Nije dodeljen fakultet.",
     "INVALID_JSON": "Podaci nisu u ispravnom formatu.",

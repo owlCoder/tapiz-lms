@@ -254,6 +254,8 @@ export const MessageCode = {
   SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE: "SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE",
   PROGRAM_REPOSITORY_UNAVAILABLE: "PROGRAM_REPOSITORY_UNAVAILABLE",
   PLAN_SUBJECTS_LIMIT_REACHED: "PLAN_SUBJECTS_LIMIT_REACHED",
+  /** `requireFeature()` gate: the caller's effective plan does not include the feature. `params.plan` carries the plan name. */
+  FEATURE_NOT_IN_PLAN: "FEATURE_NOT_IN_PLAN",
 
   // — Routing / request shape (Phase: route migration) ——————————————————————
   UNSUPPORTED_ROLE: "UNSUPPORTED_ROLE",
@@ -545,6 +547,7 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE: 400,
   PROGRAM_REPOSITORY_UNAVAILABLE: 500,
   PLAN_SUBJECTS_LIMIT_REACHED: 403,
+  FEATURE_NOT_IN_PLAN: 403,
   // Routing / request shape
   UNSUPPORTED_ROLE: 403,
   NO_FACULTY_ASSIGNED: 400,
@@ -823,6 +826,7 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE: "Selected program not found or not active",
   PROGRAM_REPOSITORY_UNAVAILABLE: "Program repository is unavailable",
   PLAN_SUBJECTS_LIMIT_REACHED: "Plan subject limit reached",
+  FEATURE_NOT_IN_PLAN: "Feature is not available on the caller's current plan",
   // Routing / request shape
   UNSUPPORTED_ROLE: "Role is not supported for this operation",
   NO_FACULTY_ASSIGNED: "No faculty/institution assigned in token",

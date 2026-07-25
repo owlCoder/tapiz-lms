@@ -7,7 +7,12 @@ import { Result, Ok, Err } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 
 /** `subject_id`'s owning assistant must belong to the caller's institution — subjects have no
- *  direct facultyId/universityId column, only via the assistant that owns them. */
+ *  direct facultyId/universityId column, only via the assistant that owns them.
+ *
+ *  Checking `universityId` before `facultyId` is safe because `ApiKeyService.create` rejects a key
+ *  bound to both (API_KEY_BOUND_TARGET_REQUIRED), so at most one is ever set. If that invariant is
+ *  ever relaxed, this must become an AND of both conditions instead of a first-match.
+ *  Fails closed (`FALSE`) when neither is present, so an unscoped key can never read anything. */
 function scopeCondition(scope: IntegrationScope) {
   if (scope.universityId) return sql`a."universityId" = ${scope.universityId}`;
   if (scope.facultyId) return sql`a."facultyId" = ${scope.facultyId}`;

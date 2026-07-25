@@ -363,6 +363,7 @@
     "SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE": "Selected program not found or not active.",
     "PROGRAM_REPOSITORY_UNAVAILABLE": "The list of study programs is unavailable right now. Please try again.",
     "PLAN_SUBJECTS_LIMIT_REACHED": "You have reached the maximum of {{count}} active subjects for your plan. Upgrade your plan for more.",
+    "FEATURE_NOT_IN_PLAN": "This feature is not included in your {{plan}} plan. Upgrade to unlock it.",
     "UNSUPPORTED_ROLE": "This role is not supported for this operation.",
     "NO_FACULTY_ASSIGNED": "No faculty is assigned to your account.",
     "INVALID_JSON": "The data was not in the expected format.",

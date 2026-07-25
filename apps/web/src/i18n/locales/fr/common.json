@@ -363,6 +363,7 @@
     "SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE": "Le programme sélectionné est introuvable ou inactif.",
     "PROGRAM_REPOSITORY_UNAVAILABLE": "La liste des filières est momentanément indisponible. Veuillez réessayer.",
     "PLAN_SUBJECTS_LIMIT_REACHED": "Vous avez atteint le maximum de {{count}} matières actives pour votre plan. Passez à un plan supérieur pour en avoir plus.",
+    "FEATURE_NOT_IN_PLAN": "Cette fonctionnalité n'est pas incluse dans votre plan {{plan}}. Passez à un plan supérieur pour y accéder.",
     "UNSUPPORTED_ROLE": "Ce rôle n'est pas pris en charge pour cette opération.",
     "NO_FACULTY_ASSIGNED": "Aucune faculté n'est associée à votre compte.",
     "INVALID_JSON": "Les données ne sont pas au format attendu.",

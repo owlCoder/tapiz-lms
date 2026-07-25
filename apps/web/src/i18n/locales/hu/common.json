@@ -363,6 +363,7 @@
     "SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE": "A kiválasztott program nem található vagy nem aktív.",
     "PROGRAM_REPOSITORY_UNAVAILABLE": "A szakok listája jelenleg nem érhető el. Próbálja újra.",
     "PLAN_SUBJECTS_LIMIT_REACHED": "Elérte a csomagjához tartozó {{count}} aktív tantárgy maximumát. Váltson magasabb csomagra a több tantárgyhoz.",
+    "FEATURE_NOT_IN_PLAN": "Ez a funkció nem része a(z) {{plan}} csomagjának. Váltson magasabb csomagra a feloldáshoz.",
     "UNSUPPORTED_ROLE": "Ez a szerepkör nem támogatott ehhez a művelethez.",
     "NO_FACULTY_ASSIGNED": "Nincs kar hozzárendelve a fiókjához.",
     "INVALID_JSON": "Az adatok nem a várt formátumban érkeztek.",

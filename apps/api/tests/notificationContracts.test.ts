@@ -257,6 +257,15 @@ test("notificationSend: an assistant without the `notifications` feature is reje
   });
 
   assert.equal(res.status, 403);
+  // The gate must emit the structured, locale-agnostic envelope (clients localize on `code`),
+  // not hardcoded prose. `params` carries the plan/feature for the upsell message.
+  const body = await res.json() as { code?: string; params?: Record<string, string>; message?: string };
+  assert.equal(body.code, "FEATURE_NOT_IN_PLAN");
+  assert.equal(body.params?.feature, "notifications");
+  // `params` also echoes the caller's effective `plan` for the upsell copy, but this fixture's
+  // token carries no `plan` claim and `JSON.stringify` drops undefined-valued keys, so it is
+  // absent here. The gate must not leak untranslated prose as the user-facing message either.
+  assert.equal(body.message, "Feature is not available on the caller's current plan");
 });
 
 test("notificationSend: an invalid body (empty message) is rejected with 400 before reaching the service", async () => {
