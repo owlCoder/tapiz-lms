@@ -231,7 +231,12 @@
     "passThresholdHint": "Ako je prazno, koristi se 51% maks. poena ({{value}}).",
     "confirmBtn": "Potvrdi",
     "cancelBtn": "Otkaži",
-    "addBtn": "Dodaj"
+    "addBtn": "Dodaj",
+    "studentVisibleLabel": "Vidljivo studentima",
+    "studentVisibleHint": "Isključite da biste ocene iz ove kolone zadržali za sebe dok radite na njima.",
+    "releaseAtLabel": "Objavi u (opciono)",
+    "releaseAtEmptyHint": "Ostavite prazno da kolona odmah bude vidljiva studentima.",
+    "releaseAtSetHint": "Studenti će videti ovu kolonu od izabranog trenutka. Može proći nekoliko minuta dok se ne pojavi."
   },
   "formula": {
     "label": "Formula",
@@ -331,5 +336,9 @@
     "dedupeHint": "Kolone čiji naziv već postoji u tekućoj tabeli se preskaču, tako da nema duplikata. Poeni se ne kopiraju - samo struktura kolona.",
     "confirm": "Kopiraj",
     "cancel": "Otkaži"
+  },
+  "colHeader": {
+    "notPublished": "Nije vidljivo studentima",
+    "scheduled": "Vidljivo studentima od {{date}}"
   }
 }

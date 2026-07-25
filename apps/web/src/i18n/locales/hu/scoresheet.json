@@ -220,7 +220,12 @@
     "passThresholdHint": "Ha üres, a max. pont 51%-a ({{value}}) érvényes.",
     "confirmBtn": "Megerősít",
     "cancelBtn": "Mégsem",
-    "addBtn": "Hozzáad"
+    "addBtn": "Hozzáad",
+    "studentVisibleLabel": "Látható a hallgatóknak",
+    "studentVisibleHint": "Kapcsolja ki, ha az oszlop jegyeit még magának tartaná, amíg dolgozik rajtuk.",
+    "releaseAtLabel": "Közzététel ekkor (opcionális)",
+    "releaseAtEmptyHint": "Hagyja üresen, ha az oszlop azonnal látható legyen a hallgatóknak.",
+    "releaseAtSetHint": "A hallgatók a megadott időponttól látják az oszlopot. A megjelenés néhány percet igénybe vehet."
   },
   "exportDialog": {
     "title": "Exportálás PDF-be",
@@ -331,5 +336,9 @@
     "dedupeHint": "Azok az oszlopok, amelyek neve már létezik a jelenlegi táblázatban, kimaradnak, így nincsenek duplikátumok. A pontok nem másolódnak - csak az oszlopszerkezet.",
     "confirm": "Másolás",
     "cancel": "Mégsem"
+  },
+  "colHeader": {
+    "notPublished": "Nem látható a hallgatóknak",
+    "scheduled": "A hallgatók számára {{date}} időponttól látható"
   }
 }

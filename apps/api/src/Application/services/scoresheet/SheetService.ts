@@ -50,6 +50,8 @@ export class SheetService implements ISheetService {
       columns: sheet.columns.map(c => ({
         id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints, passThreshold: c.passThreshold,
         position: c.position, formula: c.formula, isHidden: c.isHidden,
+        studentVisible: c.studentVisible ?? true,
+        releaseAt: c.releaseAt ? new Date(c.releaseAt).toISOString() : null,
       })),
       rows,
     });

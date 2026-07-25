@@ -1,6 +1,6 @@
 import type { IScoreSheetService } from "../../../Domain/services/scoresheet/IScoreSheetService";
 import type { ISheetService } from "../../../Domain/services/scoresheet/ISheetService";
-import type { IColumnService, NewColumnSpec } from "../../../Domain/services/scoresheet/IColumnService";
+import type { ColumnUpdate, IColumnService, NewColumnSpec } from "../../../Domain/services/scoresheet/IColumnService";
 import type { IRowService } from "../../../Domain/services/scoresheet/IRowService";
 import type { ICellService } from "../../../Domain/services/scoresheet/ICellService";
 import type { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
@@ -40,7 +40,7 @@ export class ScoreSheetService implements IScoreSheetService {
   unlockSheet(assistantId: number, sheetId: number): Promise<Result<void>> { return this.sheet.unlockSheet(assistantId, sheetId); }
 
   addColumn(assistantId: number, sheetId: number, name: string, type: string, maxPoints: number | null, passThreshold: number | null, formula: string | null): Promise<Result<ScoreColumn>> { return this.column.addColumn(assistantId, sheetId, name, type, maxPoints, passThreshold, formula); }
-  updateColumn(assistantId: number, colId: number, updates: Partial<{ name: string; maxPoints: number | null; passThreshold: number | null; formula: string | null; isHidden: boolean }>): Promise<Result<void>> { return this.column.updateColumn(assistantId, colId, updates); }
+  updateColumn(assistantId: number, colId: number, updates: ColumnUpdate): Promise<Result<void>> { return this.column.updateColumn(assistantId, colId, updates); }
   addColumnsBulk(assistantId: number, sheetId: number, cols: NewColumnSpec[]): Promise<Result<ScoreColumn[]>> { return this.column.addColumnsBulk(assistantId, sheetId, cols); }
   setFormulasBulk(assistantId: number, sheetId: number, entries: Array<{ colId: number; formula: string }>): Promise<Result<void>> { return this.column.setFormulasBulk(assistantId, sheetId, entries); }
   copyColumnsFromSheet(assistantId: number, targetSheetId: number, sourceSheetId: number): Promise<Result<{ copied: number; skipped: number }>> { return this.column.copyColumnsFromSheet(assistantId, targetSheetId, sourceSheetId); }

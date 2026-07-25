@@ -9,6 +9,9 @@ export interface NewColumnRow {
   maxPoints: number | null;
   passThreshold: number | null;
   isHidden: boolean;
+  /** Optional on create — the DB default (true) applies when omitted. */
+  studentVisible?: boolean;
+  releaseAt?: Date | null;
 }
 
 export interface IScoreColumnRepository {

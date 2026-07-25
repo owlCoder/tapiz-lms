@@ -25,7 +25,11 @@ export const updateColumnSchema = z.object({
   maxPoints: z.number().nullable().optional(),
   passThreshold: z.number().nonnegative().nullable().optional(),
   formula: z.string().nullable().optional(),
+  // Assistant-side grid collapse — does NOT affect what students see.
   isHidden: z.boolean().optional(),
+  // Student publication gates. `releaseAt` accepts an ISO datetime or null to clear the schedule.
+  studentVisible: z.boolean().optional(),
+  releaseAt: z.iso.datetime({ offset: true }).nullable().optional(),
 });
 
 export const reorderColumnsSchema = z.object({

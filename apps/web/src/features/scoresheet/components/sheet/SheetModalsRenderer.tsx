@@ -16,6 +16,8 @@ type ColumnUpdates = {
   maxPoints: number | null;
   passThreshold: number | null;
   formula: string | null;
+  studentVisible: boolean;
+  releaseAt: string | null;
 };
 
 interface SheetModalsRendererProps {

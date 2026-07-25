@@ -1,6 +1,7 @@
 import type { ColumnType } from "../../models/ScoreColumn";
 
-export interface SheetColumnView {
+/** Column shape students receive. No `studentVisible`/`releaseAt` — see `SheetColumnView`. */
+export interface StudentSheetColumnView {
   id: number;
   name: string;
   type: ColumnType;
@@ -9,6 +10,17 @@ export interface SheetColumnView {
   position: number;
   formula: string | null;
   isHidden: boolean;
+}
+
+/**
+ * Column shape staff receive. Extends the student shape with the publication controls:
+ * `studentVisible` (hard gate) and `releaseAt` (scheduled gate). Both are staff-only — a student
+ * only ever sees columns that already passed them, so echoing the schedule back would leak an
+ * unpublished grading plan.
+ */
+export interface SheetColumnView extends StudentSheetColumnView {
+  studentVisible: boolean;
+  releaseAt: string | null;
 }
 
 export interface SheetRowView {
@@ -37,7 +49,7 @@ export interface StudentSheetView {
   academicYear: string;
   subjectName: string;
   subjectCode: string;
-  columns: SheetColumnView[];
+  columns: StudentSheetColumnView[];
   row: {
     studentName: string | null;
     indexNumber: string | null;

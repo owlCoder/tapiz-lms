@@ -4,7 +4,7 @@ import { useNamespace } from "../../../../../i18n/useNamespace";
 import { validateFormula } from "../../../../../utils/scoreSheet";
 import { Column } from "../../../../../shared/models/Column";
 import { Check, X, Edit } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { Button, Switch } from "@tapizlabs/ui";
 import { FormulaSection } from "../../formula/FormulaSection";
 import { ColumnTypeSelector, ColumnType } from "./ColumnTypeSelector";
 import { SidePanel } from "@tapizlabs/ui";
@@ -13,7 +13,34 @@ interface EditColumnModalProps {
   col: Column | null;
   sheetColumns: Column[];
   onClose: () => void;
-  onSave: (colId: number, updates: { name: string; type: string; maxPoints: number | null; passThreshold: number | null; formula: string | null }) => void;
+  onSave: (colId: number, updates: {
+    name: string;
+    type: string;
+    maxPoints: number | null;
+    passThreshold: number | null;
+    formula: string | null;
+    studentVisible: boolean;
+    releaseAt: string | null;
+  }) => void;
+}
+
+/**
+ * `<input type="datetime-local">` speaks local wall-clock time with no zone, while the API stores
+ * an absolute instant. These convert between the two so a release set for "Friday 18:00" means
+ * 18:00 where the assistant is, not UTC.
+ */
+function isoToLocalInput(iso: string | null | undefined): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function localInputToIso(value: string): string | null {
+  if (!value) return null;
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
 }
 
 export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColumnModalProps) {
@@ -26,6 +53,8 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
   const [passThreshold, setPassThreshold] = useState("");
   const [formula, setFormula] = useState("");
   const [formulaError, setFormulaError] = useState<string | null>(null);
+  const [studentVisible, setStudentVisible] = useState(true);
+  const [releaseAt, setReleaseAt] = useState("");
   // Seed form state from the column when a new one is opened (panel stays mounted for the
   // close animation, so we react to col identity changes during render).
   const [prevColId, setPrevColId] = useState<number | null>(col?.id ?? null);
@@ -38,6 +67,8 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
     setPassThreshold(col.passThreshold != null ? String(col.passThreshold) : "");
     setFormula(col.formula ?? "");
     setFormulaError(null);
+    setStudentVisible(col.studentVisible ?? true);
+    setReleaseAt(isoToLocalInput(col.releaseAt));
   } else if (!col && prevColId !== null) {
     setPrevColId(null);
   }
@@ -65,6 +96,9 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
       maxPoints: maxPoints ? Number(maxPoints) : null,
       passThreshold: passThreshold ? Number(passThreshold) : null,
       formula: type === "formula" ? formula.trim() : null,
+      studentVisible,
+      // A schedule only means anything while the column is published at all.
+      releaseAt: studentVisible ? localInputToIso(releaseAt) : null,
     });
   };
 
@@ -149,6 +183,33 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
             onChange={handleFormulaChange}
           />
         )}
+
+        <div className="space-y-3 border-t border-border/55 pt-4">
+          <Switch
+            checked={studentVisible}
+            onChange={setStudentVisible}
+            label={t("colModal.studentVisibleLabel")}
+            description={t("colModal.studentVisibleHint")}
+          />
+
+          {studentVisible && (
+            <div>
+              <label className="mb-1 block text-xs font-medium text-txt-2" htmlFor="col-release-at">
+                {t("colModal.releaseAtLabel")}
+              </label>
+              <input
+                id="col-release-at"
+                type="datetime-local"
+                className="input-field"
+                value={releaseAt}
+                onChange={(e) => setReleaseAt(e.target.value)}
+              />
+              <p className="mt-1 text-2xs text-txt-3">
+                {releaseAt ? t("colModal.releaseAtSetHint") : t("colModal.releaseAtEmptyHint")}
+              </p>
+            </div>
+          )}
+        </div>
       </div>
     </SidePanel>
   );

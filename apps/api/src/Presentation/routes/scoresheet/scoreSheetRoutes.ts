@@ -81,7 +81,14 @@ export function createScoreSheetRouter(
     },
 
     scoreSheetUpdateColumn: async (c, { body, params }) => {
-      const result = await svc.updateColumn(c.get("user").sub, params.colId, body);
+      // `releaseAt` crosses the wire as an ISO string; the column is a timestamptz. Only convert
+      // when the key was actually sent, so an absent field stays absent (no accidental clear)
+      // while an explicit `null` still clears the schedule.
+      const { releaseAt, ...rest } = body;
+      const result = await svc.updateColumn(c.get("user").sub, params.colId, {
+        ...rest,
+        ...(releaseAt !== undefined ? { releaseAt: releaseAt === null ? null : new Date(releaseAt) } : {}),
+      });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, scoreSheetUpdateColumnContract, 200, { ok: true });
     },

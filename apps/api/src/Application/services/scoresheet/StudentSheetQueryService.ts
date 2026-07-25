@@ -1,6 +1,6 @@
 import { MessageCode } from "../../../shared/errorCode";
 import { Ok, resultErrorMessage, Result, ErrCode } from "../../../shared/result";
-import { StudentSheetView, SheetColumnView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
+import { StudentSheetView, StudentSheetColumnView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
 import { SubjectWithSheets } from "../../../Domain/dto/scoresheet/SubjectWithSheets";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
 import { IStudentSheetQueryRepository } from "../../../Domain/repositories/scoresheet/shared/IStudentSheetQueryRepository";
@@ -90,15 +90,34 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
   private _buildView(studentId: number, sheet: ScoreSheet): StudentSheetView {
     sheet.columns.sort((a, b) => a.position - b.position);
     const studentRow = sheet.rows.find((r) => r.studentId === studentId) ?? null;
-    const visibleColumns: SheetColumnView[] = sheet.columns
-      .filter((c) => !c.isHidden)
+    const now = Date.now();
+    const visibleColumns: StudentSheetColumnView[] = sheet.columns
+      // Three independent gates, all staff-controlled:
+      //   isHidden        — assistant collapsed it in their own grid (legacy behavior, kept)
+      //   studentVisible  — explicitly unpublished for students
+      //   releaseAt       — scheduled; withheld until the moment passes
+      // `studentVisible` is nullish-guarded because rows written before the column existed read
+      // back as undefined through cached/serialized snapshots.
+      .filter((c) => !c.isHidden
+        && (c.studentVisible ?? true)
+        && (c.releaseAt == null || new Date(c.releaseAt).getTime() <= now))
       .map((c) => ({
         id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints, passThreshold: c.passThreshold,
         position: c.position, formula: c.formula, isHidden: false,
       }));
-    const computedCells = studentRow
+    // Compute over ALL columns (a visible formula may legitimately reference a withheld one, and
+    // dropping it from the input would silently change the result to 0), then emit only the
+    // visible ids. `buildComputedCells` keys its output by every column id, so without this
+    // projection a withheld column's value would still ship in the JSON payload even though the
+    // column itself is absent from `columns` and never rendered.
+    const visibleIds = new Set(visibleColumns.map((c) => c.id));
+    const allComputed = studentRow
       ? FormulaHelper.buildComputedCells(studentRow.cells, sheet.columns)
       : {};
+    const computedCells: Record<number, string> = {};
+    for (const [colId, value] of Object.entries(allComputed)) {
+      if (visibleIds.has(Number(colId))) computedCells[Number(colId)] = value;
+    }
     return {
       sheetId: sheet.id, sheetName: sheet.name, academicYear: sheet.academicYear,
       subjectName: sheet.subject.name, subjectCode: sheet.subject.code,

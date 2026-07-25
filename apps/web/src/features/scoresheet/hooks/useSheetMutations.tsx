@@ -102,10 +102,16 @@ export function useSheetMutations({
 
   const handleEditCol = useCallback(async (
     colId: number,
-    updates: { name: string; type: string; maxPoints: number | null; passThreshold: number | null; formula: string | null },
+    updates: {
+      name: string; type: string; maxPoints: number | null; passThreshold: number | null;
+      formula: string | null; studentVisible: boolean; releaseAt: string | null;
+    },
   ) => {
     try {
-      await scoreSheetService.updateColumn(colId, { name: updates.name, maxPoints: updates.maxPoints, passThreshold: updates.passThreshold, formula: updates.formula });
+      await scoreSheetService.updateColumn(colId, {
+        name: updates.name, maxPoints: updates.maxPoints, passThreshold: updates.passThreshold,
+        formula: updates.formula, studentVisible: updates.studentVisible, releaseAt: updates.releaseAt,
+      });
       qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (prev) => {
         if (!prev) return prev;
         const cols = prev.columns.map((c) => c.id === colId ? { ...c, ...updates, type: updates.type as Column["type"] } : c);

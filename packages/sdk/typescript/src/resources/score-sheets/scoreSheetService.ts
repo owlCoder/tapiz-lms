@@ -22,7 +22,7 @@ export const scoreSheetService = {
   addColumn: (sheetId: number, name: string, type: string, maxPoints?: number | null, passThreshold?: number | null, formula?: string | null) =>
     apiClient.post<Column>(`/score-sheets/${sheetId}/columns`, { name, type, maxPoints, passThreshold, formula }),
 
-  updateColumn: (colId: number, updates: Partial<Pick<Column, "name" | "maxPoints" | "passThreshold" | "formula" | "isHidden">>) =>
+  updateColumn: (colId: number, updates: Partial<Pick<Column, "name" | "maxPoints" | "passThreshold" | "formula" | "isHidden" | "studentVisible" | "releaseAt">>) =>
     apiClient.patch(`/score-sheets/columns/${colId}`, updates),
 
   reorderColumns: (sheetId: number, orderedIds: number[]) =>

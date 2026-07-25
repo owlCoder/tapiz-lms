@@ -51,6 +51,8 @@ const sampleColumn = {
   maxPoints: 10,
   passThreshold: null,
   isHidden: false,
+  studentVisible: true,
+  releaseAt: null,
   sheet_id: 5,
 };
 
@@ -74,7 +76,10 @@ const sampleSheetFull = {
   isLocked: false,
   subject: { id: 3, name: "Math", code: "MTH101" },
   columns: [
-    { id: 1, name: "Test 1", type: "number" as const, maxPoints: 10, passThreshold: null, position: 0, formula: null, isHidden: false },
+    {
+      id: 1, name: "Test 1", type: "number" as const, maxPoints: 10, passThreshold: null,
+      position: 0, formula: null, isHidden: false, studentVisible: true, releaseAt: null,
+    },
   ],
   rows: [
     {
@@ -173,6 +178,27 @@ test("scoreSheetStudentSheet: a student gets a schema-valid view as 200", async 
   assert.equal(res.status, 200);
   const body = (await res.json()) as { sheetId: number };
   assert.equal(body.sheetId, 5);
+});
+
+test("scoreSheetStudentSheet: the student column shape carries no staff publication fields", async () => {
+  // `studentVisible`/`releaseAt` are an assistant's unpublished grading plan (e.g. "results land
+  // Friday 18:00"). A column that reaches a student has already passed both gates, so the student
+  // DTO (`StudentSheetColumnView`) deliberately omits them and `StudentSheetQueryService._buildView`
+  // never populates them. Note `respond()` validates but does not strip unknown keys (it sends the
+  // serialized payload, not Zod's parsed output), so keeping them out of the DTO — not relying on
+  // schema stripping — is what actually prevents the leak.
+  const app = await buildScoreSheetApp({
+    getSheetForStudent: async () => ({ ok: true, value: sampleStudentSheetView }),
+  });
+
+  const res = await app.request("/score-sheets/student/sheet/5", {
+    headers: { authorization: `Bearer ${studentToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as { columns: Record<string, unknown>[] };
+  assert.equal(Object.hasOwn(body.columns[0], "studentVisible"), false);
+  assert.equal(Object.hasOwn(body.columns[0], "releaseAt"), false);
 });
 
 // ── Assistant: list / get / create ────────────────────────────────────────────

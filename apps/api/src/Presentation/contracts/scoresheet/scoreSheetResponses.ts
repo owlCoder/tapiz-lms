@@ -17,6 +17,19 @@ const sheetColumnViewSchema = z.object({
   position: z.int(),
   formula: z.string().nullable(),
   isHidden: z.boolean(),
+  studentVisible: z.boolean(),
+  releaseAt: z.string().nullable(),
+});
+
+/**
+ * Student-facing column shape. Deliberately NOT `sheetColumnViewSchema`: `studentVisible` and
+ * `releaseAt` are staff scheduling metadata, and a column that reaches a student has already
+ * passed both gates, so echoing them back would leak an assistant's unpublished plan (e.g.
+ * "results land Friday 18:00") to every enrolled student.
+ */
+const studentSheetColumnViewSchema = sheetColumnViewSchema.omit({
+  studentVisible: true,
+  releaseAt: true,
 });
 
 const sheetRowViewSchema = z.object({
@@ -47,7 +60,7 @@ export const studentSheetViewSchema = z.object({
   academicYear: z.string(),
   subjectName: z.string(),
   subjectCode: z.string(),
-  columns: z.array(sheetColumnViewSchema),
+  columns: z.array(studentSheetColumnViewSchema),
   row: z.object({
     studentName: z.string().nullable(),
     indexNumber: z.string().nullable(),
@@ -81,6 +94,8 @@ const scoreColumnFlatSchema = z.object({
   maxPoints: z.number().nullable(),
   passThreshold: z.number().nullable(),
   isHidden: z.boolean(),
+  studentVisible: z.boolean(),
+  releaseAt: z.string().nullable(),
   sheet_id: z.int(),
 });
 

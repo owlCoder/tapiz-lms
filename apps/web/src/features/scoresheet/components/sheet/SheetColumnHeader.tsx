@@ -44,6 +44,15 @@ export const ColHeader = memo(({
     if (val.trim() && val !== col.name) onRename(col.id, val.trim());
   };
 
+  // Why students can't see this column yet, if anything. `studentVisible` is a hard gate;
+  // `releaseAt` only withholds while it's still in the future.
+  const withheldReason =
+    col.studentVisible === false
+      ? t("colHeader.notPublished")
+      : col.releaseAt && new Date(col.releaseAt).getTime() > Date.now()
+        ? t("colHeader.scheduled", { date: new Date(col.releaseAt).toLocaleString() })
+        : null;
+
   const TypeIcon =
     col.type === "formula" ? FormulaIcon :
       col.type === "text" ? TextIcon : NumberIcon;
@@ -107,6 +116,15 @@ export const ColHeader = memo(({
         {}
         {col.maxPoints != null && (
           <span className="text-3xs text-txt-3 shrink-0">/{col.maxPoints}</span>
+        )}
+
+        {}
+        {withheldReason && (
+          <Tooltip text={withheldReason} position="bottom">
+            <span className="shrink-0 text-txt-3">
+              <EyeOff size={11} aria-label={withheldReason} />
+            </span>
+          </Tooltip>
         )}
 
         {}

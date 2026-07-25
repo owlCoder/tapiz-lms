@@ -220,7 +220,12 @@
     "passThresholdHint": "Si vide, 51% des points max est utilisé ({{value}}).",
     "confirmBtn": "Confirmer",
     "cancelBtn": "Annuler",
-    "addBtn": "Ajouter"
+    "addBtn": "Ajouter",
+    "studentVisibleLabel": "Visible par les étudiants",
+    "studentVisibleHint": "Désactivez pour garder les notes de cette colonne pour vous pendant que vous y travaillez.",
+    "releaseAtLabel": "Publier le (optionnel)",
+    "releaseAtEmptyHint": "Laissez vide pour afficher cette colonne aux étudiants immédiatement.",
+    "releaseAtSetHint": "Les étudiants verront cette colonne à partir du moment choisi. L'affichage peut prendre quelques minutes."
   },
   "exportDialog": {
     "title": "Exporter en PDF",
@@ -331,5 +336,9 @@
     "dedupeHint": "Les colonnes dont le nom existe déjà dans le tableau actuel sont ignorées, donc pas de doublons. Les points ne sont pas copiés - uniquement la structure.",
     "confirm": "Copier",
     "cancel": "Annuler"
+  },
+  "colHeader": {
+    "notPublished": "Non visible par les étudiants",
+    "scheduled": "Visible par les étudiants à partir du {{date}}"
   }
 }

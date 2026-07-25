@@ -30,7 +30,16 @@ export const scoreColumns = pgTable("score_columns", {
   // Absolute points required to pass this column. Optional — when null, consumers fall back to
   // 51% of maxPoints (if maxPoints is defined). Only meaningful for numeric/formula columns.
   passThreshold: doublePrecision("passThreshold"),
+  // Assistant-side collapse only: hides the column from the assistant's own grid/export.
+  // Deliberately NOT a student-visibility control — see `studentVisible` below.
   isHidden:  boolean("isHidden").notNull().default(false),
+  // Student-facing publication gate. Default true so every pre-existing column keeps the
+  // behavior it had when `isHidden` was the only flag (visible unless explicitly hidden).
+  studentVisible: boolean("student_visible").notNull().default(true),
+  // Optional scheduled release: while set and in the future, students don't see the column even
+  // when `studentVisible` is true. Cleared/past means "released". Evaluated on read, not by a
+  // cron — the student sheet view is cached 5 min, so release lands within that window.
+  releaseAt: timestamp("release_at", { withTimezone: true }),
   sheet_id:  integer("sheet_id").notNull().references(() => scoreSheets.id, { onDelete: "cascade" }),
 }, (t) => [
   index("idx_score_columns_sheet").on(t.sheet_id),

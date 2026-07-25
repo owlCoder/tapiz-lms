@@ -231,7 +231,12 @@
     "passThresholdHint": "If empty, 51% of max points is used ({{value}}).",
     "confirmBtn": "Confirm",
     "cancelBtn": "Cancel",
-    "addBtn": "Add"
+    "addBtn": "Add",
+    "studentVisibleLabel": "Visible to students",
+    "studentVisibleHint": "Turn off to keep grades in this column to yourself while you work on them.",
+    "releaseAtLabel": "Publish at (optional)",
+    "releaseAtEmptyHint": "Leave empty to show this column to students right away.",
+    "releaseAtSetHint": "Students will see this column from the chosen moment. It may take a few minutes to appear."
   },
   "formula": {
     "label": "Formula",
@@ -331,5 +336,9 @@
     "dedupeHint": "Columns whose name already exists in the current sheet are skipped, so there are no duplicates. Points are not copied - only the column structure.",
     "confirm": "Copy",
     "cancel": "Cancel"
+  },
+  "colHeader": {
+    "notPublished": "Not visible to students",
+    "scheduled": "Visible to students from {{date}}"
   }
 }

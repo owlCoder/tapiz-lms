@@ -39,7 +39,9 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
           name: c.name, type: c.type as typeof scoreColumns.$inferInsert["type"],
           formula: c.formula, position: c.position,
           maxPoints: c.maxPoints, passThreshold: c.passThreshold,
-          isHidden: c.isHidden, sheet_id: sheetId,
+          isHidden: c.isHidden,
+          studentVisible: c.studentVisible ?? true, releaseAt: c.releaseAt ?? null,
+          sheet_id: sheetId,
         })),
       ).returning();
       return Ok(rows.map((row) => Object.assign(new ScoreColumn(), row)));

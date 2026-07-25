@@ -5,7 +5,7 @@ import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper
 import { ColumnType, ScoreColumn } from "../../../Domain/models/ScoreColumn";
 import { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
-import { IColumnService, NewColumnSpec } from "../../../Domain/services/scoresheet/IColumnService";
+import { ColumnUpdate, IColumnService, NewColumnSpec } from "../../../Domain/services/scoresheet/IColumnService";
 import { invalidatePattern } from "../../../Infrastructure/cache/cacheHelper";
 import { cacheKey } from "../../../shared/cacheKey";
 
@@ -143,7 +143,7 @@ export class ColumnService implements IColumnService {
 
   async updateColumn(
     assistantId: number, colId: number,
-    updates: Partial<{ name: string; maxPoints: number | null; passThreshold: number | null; formula: string | null; isHidden: boolean }>,
+    updates: ColumnUpdate,
   ): Promise<Result<void>> {
     const colResult = await this.columnRepo.findColumnById(colId);
     if (!colResult.ok) return colResult;
