@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { env } from "../../../lib/env";
 import { documentService } from "@tapizlabs/sdk/documents";
+import { keepTokenFreshForUnload, unloadAuthHeaders } from "@tapizlabs/sdk/auth";
 import type { TiptapDoc } from "../models/DocumentContent";
 import type { HeaderConfig, FooterConfig, PageConfig } from "../models/DocumentConfig";
 
@@ -10,17 +11,18 @@ const AUTOSAVE_INTERVAL_MS = 30 * 1000;
  * Best-effort save on page leave. A normal async XHR is not guaranteed to complete during
  * `beforeunload`, so we use a `keepalive` fetch (PATCH carries the lease session id) which the
  * browser is allowed to finish after the document unloads. The server still validates the lease.
+ * Auth comes from `unloadAuthHeaders()` rather than storage directly, so an expired token is
+ * skipped instead of producing a silent 401 (the editor also primes the token while open).
  */
 function keepaliveSave(documentId: number, draft: DocumentDraft, sessionId: string): void {
-  const token = localStorage.getItem("token");
+  // Synchronous unload path: cannot await a refresh, so skip a token that would 401 anyway.
+  const authHeaders = unloadAuthHeaders();
+  if (!authHeaders) return;
   try {
     void fetch(`${env.restApiUrl}/documents/${documentId}`, {
       method: "PATCH",
       keepalive: true,
-      headers: {
-        "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
+      headers: { "Content-Type": "application/json", ...authHeaders },
       body: JSON.stringify({
         content: draft.content,
         headerConfig: draft.headerConfig,
@@ -111,6 +113,13 @@ export function useDocumentAutosave(
     const timer = window.setInterval(() => { void flush(); }, AUTOSAVE_INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, [documentId, editable, flush]);
+
+  // An editor can be open and idle for longer than the token's remaining life; keep it refreshed so
+  // the unload save below still authenticates.
+  useEffect(() => {
+    if (documentId == null || !editable) return;
+    return keepTokenFreshForUnload();
+  }, [documentId, editable]);
 
   // Best-effort save on page leave via keepalive (a normal async flush would not reliably complete).
   useEffect(() => {

@@ -5,6 +5,7 @@ import type { AxiosError } from "axios";
 import { quizService } from "../../../features/knowledge";
 import type { AttemptQuestionDto, AttemptResultDto, QuizAttemptStartDto } from "../../../features/knowledge";
 import type { QuizAttemptPhase } from "./types";
+import { keepTokenFreshForUnload, unloadAuthHeaders } from "@tapizlabs/sdk/auth";
 import { env } from "../../../lib/env";
 
 const DRAFT_INTERVAL_MS = 30_000;
@@ -156,6 +157,14 @@ export function useQuizAttemptManager({
     return () => clearInterval(id);
   }, [phase]);
 
+  // An attempt can sit open with no API traffic for longer than the token's remaining life, so keep
+  // it refreshed while the attempt is in progress — otherwise the unload save below would 401 and
+  // the answers would be lost silently.
+  useEffect(() => {
+    if (phase !== "attempt") return;
+    return keepTokenFreshForUnload();
+  }, [phase]);
+
   // Save draft on page unload
   useEffect(() => {
     if (phase !== "attempt") return;
@@ -163,16 +172,17 @@ export function useQuizAttemptManager({
     const handleUnload = () => {
       const currentAttempt = attemptRef.current;
       if (!currentAttempt || submittingRef.current) return;
+      // Synchronous handler: cannot await a token refresh, so send only a token that is still
+      // valid. `null` means the write would 401 anyway — the 30s interval save above is the
+      // fallback for that (rare) case.
+      const authHeaders = unloadAuthHeaders();
+      if (!authHeaders) return;
       const record = answersToRecord(currentAttempt, answersRef.current);
-      const token = localStorage.getItem("token");
       // keepalive lets the browser finish the request during navigation/unload.
       void fetch(`${env.restApiUrl}/knowledge/attempts/${currentAttempt.attemptId}/draft`, {
         method: "PATCH",
         keepalive: true,
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
+        headers: { "Content-Type": "application/json", ...authHeaders },
         body: JSON.stringify({ answers: record }),
       });
     };
