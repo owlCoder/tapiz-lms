@@ -4,11 +4,59 @@ All URIs are relative to */api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**notificationGetSnooze**](#notificationgetsnooze) | **GET** /notifications/snooze | |
 |[**notificationList**](#notificationlist) | **GET** /notifications | |
 |[**notificationMarkAllRead**](#notificationmarkallread) | **POST** /notifications/read-all | |
 |[**notificationMarkOneRead**](#notificationmarkoneread) | **PATCH** /notifications/{id}/read | |
 |[**notificationSend**](#notificationsend) | **POST** /notifications/send | |
+|[**notificationSetSnooze**](#notificationsetsnooze) | **PUT** /notifications/snooze | |
 |[**notificationUnreadCount**](#notificationunreadcount) | **GET** /notifications/unread-count | |
+
+# **notificationGetSnooze**
+> NotificationGetSnooze200Response notificationGetSnooze()
+
+
+### Example
+
+```typescript
+import {
+    NotificationsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new NotificationsApi(configuration);
+
+const { status, data } = await apiInstance.notificationGetSnooze();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**NotificationGetSnooze200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **notificationList**
 > NotificationList200Response notificationList()
@@ -200,6 +248,61 @@ const { status, data } = await apiInstance.notificationSend(
 ### Return type
 
 **NotificationSend200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **notificationSetSnooze**
+> NotificationGetSnooze200Response notificationSetSnooze(notificationSetSnoozeRequest)
+
+
+### Example
+
+```typescript
+import {
+    NotificationsApi,
+    Configuration,
+    NotificationSetSnoozeRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new NotificationsApi(configuration);
+
+let notificationSetSnoozeRequest: NotificationSetSnoozeRequest; //
+
+const { status, data } = await apiInstance.notificationSetSnooze(
+    notificationSetSnoozeRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **notificationSetSnoozeRequest** | **NotificationSetSnoozeRequest**|  | |
+
+
+### Return type
+
+**NotificationGetSnooze200Response**
 
 ### Authorization
 

@@ -23,6 +23,8 @@ export interface ScoreSheetList200ResponseInnerColumnsInner {
     'maxPoints': number | null;
     'passThreshold': number | null;
     'isHidden': boolean;
+    'studentVisible': boolean;
+    'releaseAt': string | null;
     'sheet_id': number;
 }
 

@@ -23,9 +23,9 @@
 
 package rs.tapizlms.sdk.generated.models
 
+import rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseColumnsInner
 import rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseRowsInner
 import rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseSubject
-import rs.tapizlms.sdk.generated.models.ScoreSheetStudentSheet200ResponseColumnsInner
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -59,7 +59,7 @@ data class ScoreSheetGet200Response (
     val subject: ScoreSheetGet200ResponseSubject,
 
     @SerialName(value = "columns")
-    val columns: kotlin.collections.List<ScoreSheetStudentSheet200ResponseColumnsInner>,
+    val columns: kotlin.collections.List<ScoreSheetGet200ResponseColumnsInner>,
 
     @SerialName(value = "rows")
     val rows: kotlin.collections.List<ScoreSheetGet200ResponseRowsInner>,

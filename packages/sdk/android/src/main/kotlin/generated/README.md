@@ -451,6 +451,7 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.ResourceBookingUpdateResourceRequest](docs/ResourceBookingUpdateResourceRequest.md)
  - [rs.tapizlms.sdk.generated.models.ResourceBookingUpdateRoomRequest](docs/ResourceBookingUpdateRoomRequest.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200Response](docs/ScoreSheetGet200Response.md)
+ - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseColumnsInner](docs/ScoreSheetGet200ResponseColumnsInner.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseRowsInner](docs/ScoreSheetGet200ResponseRowsInner.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseSubject](docs/ScoreSheetGet200ResponseSubject.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetList200ResponseInner](docs/ScoreSheetList200ResponseInner.md)

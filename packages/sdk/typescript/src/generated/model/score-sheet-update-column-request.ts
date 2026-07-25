@@ -20,5 +20,7 @@ export interface ScoreSheetUpdateColumnRequest {
     'passThreshold'?: number | null;
     'formula'?: string | null;
     'isHidden'?: boolean;
+    'studentVisible'?: boolean;
+    'releaseAt'?: string | null;
 }
 

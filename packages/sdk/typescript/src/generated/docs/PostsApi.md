@@ -11,6 +11,10 @@ All URIs are relative to */api*
 |[**postGetById**](#postgetbyid) | **GET** /posts/{id} | |
 |[**postListBySubject**](#postlistbysubject) | **GET** /posts/subject/{subjectId} | |
 |[**postSchedule**](#postschedule) | **PATCH** /posts/{id}/schedule | |
+|[**postTemplateCreate**](#posttemplatecreate) | **POST** /posts/templates | |
+|[**postTemplateDelete**](#posttemplatedelete) | **DELETE** /posts/templates/{templateId} | |
+|[**postTemplateList**](#posttemplatelist) | **GET** /posts/templates | |
+|[**postTemplateUpdate**](#posttemplateupdate) | **PATCH** /posts/templates/{templateId} | |
 |[**postUpdate**](#postupdate) | **PATCH** /posts/{id} | |
 |[**postUploadAttachment**](#postuploadattachment) | **POST** /posts/{id}/attachments | |
 |[**postVotePoll**](#postvotepoll) | **POST** /posts/{id}/poll/vote | |
@@ -389,6 +393,220 @@ const { status, data } = await apiInstance.postSchedule(
 ### Return type
 
 **PostCreate201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **postTemplateCreate**
+> PostTemplateList200ResponseInner postTemplateCreate(postTemplateCreateRequest)
+
+
+### Example
+
+```typescript
+import {
+    PostsApi,
+    Configuration,
+    PostTemplateCreateRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new PostsApi(configuration);
+
+let postTemplateCreateRequest: PostTemplateCreateRequest; //
+
+const { status, data } = await apiInstance.postTemplateCreate(
+    postTemplateCreateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **postTemplateCreateRequest** | **PostTemplateCreateRequest**|  | |
+
+
+### Return type
+
+**PostTemplateList200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **postTemplateDelete**
+> NewsDelete200Response postTemplateDelete()
+
+
+### Example
+
+```typescript
+import {
+    PostsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new PostsApi(configuration);
+
+let templateId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.postTemplateDelete(
+    templateId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **templateId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**NewsDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **postTemplateList**
+> Array<PostTemplateList200ResponseInner> postTemplateList()
+
+
+### Example
+
+```typescript
+import {
+    PostsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new PostsApi(configuration);
+
+const { status, data } = await apiInstance.postTemplateList();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<PostTemplateList200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **postTemplateUpdate**
+> PostTemplateList200ResponseInner postTemplateUpdate(postTemplateUpdateRequest)
+
+
+### Example
+
+```typescript
+import {
+    PostsApi,
+    Configuration,
+    PostTemplateUpdateRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new PostsApi(configuration);
+
+let templateId: number; // (default to undefined)
+let postTemplateUpdateRequest: PostTemplateUpdateRequest; //
+
+const { status, data } = await apiInstance.postTemplateUpdate(
+    templateId,
+    postTemplateUpdateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **postTemplateUpdateRequest** | **PostTemplateUpdateRequest**|  | |
+| **templateId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**PostTemplateList200ResponseInner**
 
 ### Authorization
 

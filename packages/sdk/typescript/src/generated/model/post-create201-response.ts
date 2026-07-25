@@ -26,6 +26,7 @@ export interface PostCreate201Response {
     'lockAfter': string | null;
     'notifyOnPublish': boolean;
     'publishToAllGroups': boolean;
+    'pinnedAt': string | null;
     'createdAt': string;
     'updatedAt': string;
 }

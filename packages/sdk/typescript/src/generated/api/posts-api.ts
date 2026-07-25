@@ -26,6 +26,8 @@ import type { AuthRegister400Response } from '../model';
 // @ts-ignore
 import type { DraftDelete200Response } from '../model';
 // @ts-ignore
+import type { NewsDelete200Response } from '../model';
+// @ts-ignore
 import type { PostAttachmentDownload200Response } from '../model';
 // @ts-ignore
 import type { PostCreate201Response } from '../model';
@@ -39,6 +41,12 @@ import type { PostListBySubject200Response } from '../model';
 import type { PostListBySubject200ResponseDataInnerAttachmentsInner } from '../model';
 // @ts-ignore
 import type { PostScheduleRequest } from '../model';
+// @ts-ignore
+import type { PostTemplateCreateRequest } from '../model';
+// @ts-ignore
+import type { PostTemplateList200ResponseInner } from '../model';
+// @ts-ignore
+import type { PostTemplateUpdateRequest } from '../model';
 // @ts-ignore
 import type { PostUpdateRequest } from '../model';
 // @ts-ignore
@@ -335,6 +343,156 @@ export const PostsApiAxiosParamCreator = function (configuration?: Configuration
         },
         /**
          * 
+         * @param {PostTemplateCreateRequest} postTemplateCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTemplateCreate: async (postTemplateCreateRequest: PostTemplateCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'postTemplateCreateRequest' is not null or undefined
+            assertParamExists('postTemplateCreate', 'postTemplateCreateRequest', postTemplateCreateRequest)
+            const localVarPath = `/posts/templates`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(postTemplateCreateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} templateId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTemplateDelete: async (templateId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'templateId' is not null or undefined
+            assertParamExists('postTemplateDelete', 'templateId', templateId)
+            const localVarPath = `/posts/templates/{templateId}`
+                .replace('{templateId}', encodeURIComponent(String(templateId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTemplateList: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/posts/templates`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} templateId 
+         * @param {PostTemplateUpdateRequest} postTemplateUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTemplateUpdate: async (templateId: number, postTemplateUpdateRequest: PostTemplateUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'templateId' is not null or undefined
+            assertParamExists('postTemplateUpdate', 'templateId', templateId)
+            // verify required parameter 'postTemplateUpdateRequest' is not null or undefined
+            assertParamExists('postTemplateUpdate', 'postTemplateUpdateRequest', postTemplateUpdateRequest)
+            const localVarPath = `/posts/templates/{templateId}`
+                .replace('{templateId}', encodeURIComponent(String(templateId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(postTemplateUpdateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {PostUpdateRequest} postUpdateRequest 
          * @param {*} [options] Override http request option.
@@ -554,6 +712,54 @@ export const PostsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {PostTemplateCreateRequest} postTemplateCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postTemplateCreate(postTemplateCreateRequest: PostTemplateCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PostTemplateList200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postTemplateCreate(postTemplateCreateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PostsApi.postTemplateCreate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} templateId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postTemplateDelete(templateId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postTemplateDelete(templateId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PostsApi.postTemplateDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postTemplateList(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<PostTemplateList200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postTemplateList(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PostsApi.postTemplateList']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} templateId 
+         * @param {PostTemplateUpdateRequest} postTemplateUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async postTemplateUpdate(templateId: number, postTemplateUpdateRequest: PostTemplateUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PostTemplateList200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.postTemplateUpdate(templateId, postTemplateUpdateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PostsApi.postTemplateUpdate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {PostUpdateRequest} postUpdateRequest 
          * @param {*} [options] Override http request option.
@@ -669,6 +875,42 @@ export const PostsApiFactory = function (configuration?: Configuration, basePath
         },
         /**
          * 
+         * @param {PostTemplateCreateRequest} postTemplateCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTemplateCreate(postTemplateCreateRequest: PostTemplateCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<PostTemplateList200ResponseInner> {
+            return localVarFp.postTemplateCreate(postTemplateCreateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} templateId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTemplateDelete(templateId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+            return localVarFp.postTemplateDelete(templateId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTemplateList(options?: RawAxiosRequestConfig): AxiosPromise<Array<PostTemplateList200ResponseInner>> {
+            return localVarFp.postTemplateList(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} templateId 
+         * @param {PostTemplateUpdateRequest} postTemplateUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        postTemplateUpdate(templateId: number, postTemplateUpdateRequest: PostTemplateUpdateRequest, options?: RawAxiosRequestConfig): AxiosPromise<PostTemplateList200ResponseInner> {
+            return localVarFp.postTemplateUpdate(templateId, postTemplateUpdateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {PostUpdateRequest} postUpdateRequest 
          * @param {*} [options] Override http request option.
@@ -763,6 +1005,38 @@ export interface PostsApiInterface {
      * @throws {RequiredError}
      */
     postSchedule(id: number, postScheduleRequest: PostScheduleRequest, options?: RawAxiosRequestConfig): AxiosPromise<PostCreate201Response>;
+
+    /**
+     * 
+     * @param {PostTemplateCreateRequest} postTemplateCreateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    postTemplateCreate(postTemplateCreateRequest: PostTemplateCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<PostTemplateList200ResponseInner>;
+
+    /**
+     * 
+     * @param {number} templateId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    postTemplateDelete(templateId: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    postTemplateList(options?: RawAxiosRequestConfig): AxiosPromise<Array<PostTemplateList200ResponseInner>>;
+
+    /**
+     * 
+     * @param {number} templateId 
+     * @param {PostTemplateUpdateRequest} postTemplateUpdateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    postTemplateUpdate(templateId: number, postTemplateUpdateRequest: PostTemplateUpdateRequest, options?: RawAxiosRequestConfig): AxiosPromise<PostTemplateList200ResponseInner>;
 
     /**
      * 
@@ -869,6 +1143,46 @@ export class PostsApi extends BaseAPI implements PostsApiInterface {
      */
     public postSchedule(id: number, postScheduleRequest: PostScheduleRequest, options?: RawAxiosRequestConfig) {
         return PostsApiFp(this.configuration).postSchedule(id, postScheduleRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {PostTemplateCreateRequest} postTemplateCreateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public postTemplateCreate(postTemplateCreateRequest: PostTemplateCreateRequest, options?: RawAxiosRequestConfig) {
+        return PostsApiFp(this.configuration).postTemplateCreate(postTemplateCreateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} templateId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public postTemplateDelete(templateId: number, options?: RawAxiosRequestConfig) {
+        return PostsApiFp(this.configuration).postTemplateDelete(templateId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public postTemplateList(options?: RawAxiosRequestConfig) {
+        return PostsApiFp(this.configuration).postTemplateList(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} templateId 
+     * @param {PostTemplateUpdateRequest} postTemplateUpdateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public postTemplateUpdate(templateId: number, postTemplateUpdateRequest: PostTemplateUpdateRequest, options?: RawAxiosRequestConfig) {
+        return PostsApiFp(this.configuration).postTemplateUpdate(templateId, postTemplateUpdateRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

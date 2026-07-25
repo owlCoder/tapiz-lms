@@ -17,6 +17,7 @@
 | **lockAfter** | **kotlin.String** |  |  |
 | **notifyOnPublish** | **kotlin.Boolean** |  |  |
 | **publishToAllGroups** | **kotlin.Boolean** |  |  |
+| **pinnedAt** | **kotlin.String** |  |  |
 | **poll** | [**PostListBySubject200ResponseDataInnerPoll**](PostListBySubject200ResponseDataInnerPoll.md) |  |  |
 | **createdAt** | **kotlin.String** |  |  |
 | **updatedAt** | **kotlin.String** |  |  |

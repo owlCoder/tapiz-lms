@@ -395,11 +395,13 @@ docs/NewsCreateRequest.md
 docs/NewsDelete200Response.md
 docs/NewsListPublic200ResponseInner.md
 docs/NewsUpdateRequest.md
+docs/NotificationGetSnooze200Response.md
 docs/NotificationList200Response.md
 docs/NotificationList200ResponseDataInner.md
 docs/NotificationList200ResponseDataInnerSubject.md
 docs/NotificationSend200Response.md
 docs/NotificationSendRequest.md
+docs/NotificationSetSnoozeRequest.md
 docs/NotificationUnreadCount200Response.md
 docs/NotificationsApi.md
 docs/OauthApi.md
@@ -432,6 +434,9 @@ docs/PostListBySubject200ResponseDataInnerAttachmentsInner.md
 docs/PostListBySubject200ResponseDataInnerPoll.md
 docs/PostListBySubject200ResponseDataInnerPollOptionsInner.md
 docs/PostScheduleRequest.md
+docs/PostTemplateCreateRequest.md
+docs/PostTemplateList200ResponseInner.md
+docs/PostTemplateUpdateRequest.md
 docs/PostUpdateRequest.md
 docs/PostVotePoll200Response.md
 docs/PostVotePollRequest.md
@@ -475,6 +480,7 @@ docs/ScoreSheetDistribution200Response.md
 docs/ScoreSheetDistribution200ResponseColumnsInner.md
 docs/ScoreSheetDistribution200ResponseColumnsInnerBucketsInner.md
 docs/ScoreSheetGet200Response.md
+docs/ScoreSheetGet200ResponseColumnsInner.md
 docs/ScoreSheetGet200ResponseRowsInner.md
 docs/ScoreSheetGet200ResponseSubject.md
 docs/ScoreSheetImportStudents200Response.md
@@ -905,11 +911,13 @@ model/news-create-request.ts
 model/news-delete200-response.ts
 model/news-list-public200-response-inner.ts
 model/news-update-request.ts
+model/notification-get-snooze200-response.ts
 model/notification-list200-response-data-inner-subject.ts
 model/notification-list200-response-data-inner.ts
 model/notification-list200-response.ts
 model/notification-send-request.ts
 model/notification-send200-response.ts
+model/notification-set-snooze-request.ts
 model/notification-unread-count200-response.ts
 model/oauth-authorize-request.ts
 model/oauth-authorize200-response.ts
@@ -937,6 +945,9 @@ model/post-list-by-subject200-response-data-inner-poll.ts
 model/post-list-by-subject200-response-data-inner.ts
 model/post-list-by-subject200-response.ts
 model/post-schedule-request.ts
+model/post-template-create-request.ts
+model/post-template-list200-response-inner.ts
+model/post-template-update-request.ts
 model/post-update-request.ts
 model/post-vote-poll-request.ts
 model/post-vote-poll200-response.ts
@@ -976,6 +987,7 @@ model/score-sheet-create201-response.ts
 model/score-sheet-distribution200-response-columns-inner-buckets-inner.ts
 model/score-sheet-distribution200-response-columns-inner.ts
 model/score-sheet-distribution200-response.ts
+model/score-sheet-get200-response-columns-inner.ts
 model/score-sheet-get200-response-rows-inner.ts
 model/score-sheet-get200-response-subject.ts
 model/score-sheet-get200-response.ts

@@ -33,6 +33,7 @@ export interface PostGetById200Response {
     'lockAfter': string | null;
     'notifyOnPublish': boolean;
     'publishToAllGroups': boolean;
+    'pinnedAt': string | null;
     'poll': PostListBySubject200ResponseDataInnerPoll | null;
     'createdAt': string;
     'updatedAt': string;

@@ -12,6 +12,8 @@
 | **maxPoints** | [**java.math.BigDecimal**](java.math.BigDecimal.md) |  |  |
 | **passThreshold** | [**java.math.BigDecimal**](java.math.BigDecimal.md) |  |  |
 | **isHidden** | **kotlin.Boolean** |  |  |
+| **studentVisible** | **kotlin.Boolean** |  |  |
+| **releaseAt** | **kotlin.String** |  |  |
 | **sheetId** | **kotlin.Int** |  |  |
 
 

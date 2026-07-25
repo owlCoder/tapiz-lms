@@ -15,13 +15,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { ScoreSheetGet200ResponseColumnsInner } from './score-sheet-get200-response-columns-inner';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { ScoreSheetGet200ResponseRowsInner } from './score-sheet-get200-response-rows-inner';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { ScoreSheetGet200ResponseSubject } from './score-sheet-get200-response-subject';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ScoreSheetStudentSheet200ResponseColumnsInner } from './score-sheet-student-sheet200-response-columns-inner';
 
 export interface ScoreSheetGet200Response {
     'id': number;
@@ -29,7 +29,7 @@ export interface ScoreSheetGet200Response {
     'academicYear': string;
     'isLocked'?: boolean;
     'subject': ScoreSheetGet200ResponseSubject;
-    'columns': Array<ScoreSheetStudentSheet200ResponseColumnsInner>;
+    'columns': Array<ScoreSheetGet200ResponseColumnsInner>;
     'rows': Array<ScoreSheetGet200ResponseRowsInner>;
 }
 

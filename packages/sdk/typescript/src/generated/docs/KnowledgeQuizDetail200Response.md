@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **questionCount** | **number** |  | [default to undefined]
 **drawCount** | **number** |  | [default to undefined]
 **drawMode** | **string** |  | [default to undefined]
+**isPractice** | **boolean** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **shuffleQuestions** | **boolean** |  | [default to undefined]
 **shuffleOptions** | **boolean** |  | [default to undefined]
@@ -47,6 +48,7 @@ const instance: KnowledgeQuizDetail200Response = {
     questionCount,
     drawCount,
     drawMode,
+    isPractice,
     createdAt,
     shuffleQuestions,
     shuffleOptions,

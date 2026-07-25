@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **drawMode** | **string** |  | [optional] [default to undefined]
 **drawBankId** | **number** |  | [optional] [default to undefined]
 **drawTagIds** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
+**isPractice** | **boolean** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -44,6 +45,7 @@ const instance: KnowledgeQuizUpdateRequest = {
     drawMode,
     drawBankId,
     drawTagIds,
+    isPractice,
 };
 ```
 

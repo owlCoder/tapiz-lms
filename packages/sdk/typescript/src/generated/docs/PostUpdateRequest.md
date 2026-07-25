@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **lockAfter** | **string** |  | [optional] [default to undefined]
 **notifyOnPublish** | **boolean** |  | [optional] [default to undefined]
 **publishToAllGroups** | **boolean** |  | [optional] [default to undefined]
+**pinned** | **boolean** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -28,6 +29,7 @@ const instance: PostUpdateRequest = {
     lockAfter,
     notifyOnPublish,
     publishToAllGroups,
+    pinned,
 };
 ```
 

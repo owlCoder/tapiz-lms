@@ -369,10 +369,12 @@ Class | Method | HTTP request | Description
 *NewsApi* | [**newsListAll**](docs/NewsApi.md#newslistall) | **GET** /news | 
 *NewsApi* | [**newsListPublic**](docs/NewsApi.md#newslistpublic) | **GET** /news/public | 
 *NewsApi* | [**newsUpdate**](docs/NewsApi.md#newsupdate) | **PATCH** /news/{id} | 
+*NotificationsApi* | [**notificationGetSnooze**](docs/NotificationsApi.md#notificationgetsnooze) | **GET** /notifications/snooze | 
 *NotificationsApi* | [**notificationList**](docs/NotificationsApi.md#notificationlist) | **GET** /notifications | 
 *NotificationsApi* | [**notificationMarkAllRead**](docs/NotificationsApi.md#notificationmarkallread) | **POST** /notifications/read-all | 
 *NotificationsApi* | [**notificationMarkOneRead**](docs/NotificationsApi.md#notificationmarkoneread) | **PATCH** /notifications/{id}/read | 
 *NotificationsApi* | [**notificationSend**](docs/NotificationsApi.md#notificationsend) | **POST** /notifications/send | 
+*NotificationsApi* | [**notificationSetSnooze**](docs/NotificationsApi.md#notificationsetsnooze) | **PUT** /notifications/snooze | 
 *NotificationsApi* | [**notificationUnreadCount**](docs/NotificationsApi.md#notificationunreadcount) | **GET** /notifications/unread-count | 
 *OauthApi* | [**oauthAuthorize**](docs/OauthApi.md#oauthauthorize) | **POST** /oauth/authorize | 
 *OauthApi* | [**oauthConnectionList**](docs/OauthApi.md#oauthconnectionlist) | **GET** /oauth/connections | 
@@ -400,6 +402,10 @@ Class | Method | HTTP request | Description
 *PostsApi* | [**postGetById**](docs/PostsApi.md#postgetbyid) | **GET** /posts/{id} | 
 *PostsApi* | [**postListBySubject**](docs/PostsApi.md#postlistbysubject) | **GET** /posts/subject/{subjectId} | 
 *PostsApi* | [**postSchedule**](docs/PostsApi.md#postschedule) | **PATCH** /posts/{id}/schedule | 
+*PostsApi* | [**postTemplateCreate**](docs/PostsApi.md#posttemplatecreate) | **POST** /posts/templates | 
+*PostsApi* | [**postTemplateDelete**](docs/PostsApi.md#posttemplatedelete) | **DELETE** /posts/templates/{templateId} | 
+*PostsApi* | [**postTemplateList**](docs/PostsApi.md#posttemplatelist) | **GET** /posts/templates | 
+*PostsApi* | [**postTemplateUpdate**](docs/PostsApi.md#posttemplateupdate) | **PATCH** /posts/templates/{templateId} | 
 *PostsApi* | [**postUpdate**](docs/PostsApi.md#postupdate) | **PATCH** /posts/{id} | 
 *PostsApi* | [**postUploadAttachment**](docs/PostsApi.md#postuploadattachment) | **POST** /posts/{id}/attachments | 
 *PostsApi* | [**postVotePoll**](docs/PostsApi.md#postvotepoll) | **POST** /posts/{id}/poll/vote | 
@@ -880,11 +886,13 @@ Class | Method | HTTP request | Description
  - [NewsDelete200Response](docs/NewsDelete200Response.md)
  - [NewsListPublic200ResponseInner](docs/NewsListPublic200ResponseInner.md)
  - [NewsUpdateRequest](docs/NewsUpdateRequest.md)
+ - [NotificationGetSnooze200Response](docs/NotificationGetSnooze200Response.md)
  - [NotificationList200Response](docs/NotificationList200Response.md)
  - [NotificationList200ResponseDataInner](docs/NotificationList200ResponseDataInner.md)
  - [NotificationList200ResponseDataInnerSubject](docs/NotificationList200ResponseDataInnerSubject.md)
  - [NotificationSend200Response](docs/NotificationSend200Response.md)
  - [NotificationSendRequest](docs/NotificationSendRequest.md)
+ - [NotificationSetSnoozeRequest](docs/NotificationSetSnoozeRequest.md)
  - [NotificationUnreadCount200Response](docs/NotificationUnreadCount200Response.md)
  - [OauthAuthorize200Response](docs/OauthAuthorize200Response.md)
  - [OauthAuthorize400Response](docs/OauthAuthorize400Response.md)
@@ -912,6 +920,9 @@ Class | Method | HTTP request | Description
  - [PostListBySubject200ResponseDataInnerPoll](docs/PostListBySubject200ResponseDataInnerPoll.md)
  - [PostListBySubject200ResponseDataInnerPollOptionsInner](docs/PostListBySubject200ResponseDataInnerPollOptionsInner.md)
  - [PostScheduleRequest](docs/PostScheduleRequest.md)
+ - [PostTemplateCreateRequest](docs/PostTemplateCreateRequest.md)
+ - [PostTemplateList200ResponseInner](docs/PostTemplateList200ResponseInner.md)
+ - [PostTemplateUpdateRequest](docs/PostTemplateUpdateRequest.md)
  - [PostUpdateRequest](docs/PostUpdateRequest.md)
  - [PostVotePoll200Response](docs/PostVotePoll200Response.md)
  - [PostVotePollRequest](docs/PostVotePollRequest.md)
@@ -952,6 +963,7 @@ Class | Method | HTTP request | Description
  - [ScoreSheetDistribution200ResponseColumnsInner](docs/ScoreSheetDistribution200ResponseColumnsInner.md)
  - [ScoreSheetDistribution200ResponseColumnsInnerBucketsInner](docs/ScoreSheetDistribution200ResponseColumnsInnerBucketsInner.md)
  - [ScoreSheetGet200Response](docs/ScoreSheetGet200Response.md)
+ - [ScoreSheetGet200ResponseColumnsInner](docs/ScoreSheetGet200ResponseColumnsInner.md)
  - [ScoreSheetGet200ResponseRowsInner](docs/ScoreSheetGet200ResponseRowsInner.md)
  - [ScoreSheetGet200ResponseSubject](docs/ScoreSheetGet200ResponseSubject.md)
  - [ScoreSheetImportStudents200Response](docs/ScoreSheetImportStudents200Response.md)

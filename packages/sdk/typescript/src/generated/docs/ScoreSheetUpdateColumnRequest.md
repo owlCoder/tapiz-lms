@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **passThreshold** | **number** |  | [optional] [default to undefined]
 **formula** | **string** |  | [optional] [default to undefined]
 **isHidden** | **boolean** |  | [optional] [default to undefined]
+**studentVisible** | **boolean** |  | [optional] [default to undefined]
+**releaseAt** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -22,6 +24,8 @@ const instance: ScoreSheetUpdateColumnRequest = {
     passThreshold,
     formula,
     isHidden,
+    studentVisible,
+    releaseAt,
 };
 ```
 

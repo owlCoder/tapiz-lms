@@ -17466,6 +17466,10 @@
                           "publishToAllGroups": {
                             "type": "boolean"
                           },
+                          "pinnedAt": {
+                            "nullable": true,
+                            "type": "string"
+                          },
                           "poll": {
                             "nullable": true,
                             "type": "object",
@@ -17542,6 +17546,7 @@
                           "lockAfter",
                           "notifyOnPublish",
                           "publishToAllGroups",
+                          "pinnedAt",
                           "poll",
                           "createdAt",
                           "updatedAt"
@@ -27477,6 +27482,13 @@
                             "isHidden": {
                               "type": "boolean"
                             },
+                            "studentVisible": {
+                              "type": "boolean"
+                            },
+                            "releaseAt": {
+                              "nullable": true,
+                              "type": "string"
+                            },
                             "sheet_id": {
                               "type": "integer",
                               "minimum": -9007199254740991,
@@ -27492,6 +27504,8 @@
                             "maxPoints",
                             "passThreshold",
                             "isHidden",
+                            "studentVisible",
+                            "releaseAt",
                             "sheet_id"
                           ],
                           "additionalProperties": false
@@ -28093,6 +28107,13 @@
                           },
                           "isHidden": {
                             "type": "boolean"
+                          },
+                          "studentVisible": {
+                            "type": "boolean"
+                          },
+                          "releaseAt": {
+                            "nullable": true,
+                            "type": "string"
                           }
                         },
                         "required": [
@@ -28103,7 +28124,9 @@
                           "passThreshold",
                           "position",
                           "formula",
-                          "isHidden"
+                          "isHidden",
+                          "studentVisible",
+                          "releaseAt"
                         ],
                         "additionalProperties": false
                       }

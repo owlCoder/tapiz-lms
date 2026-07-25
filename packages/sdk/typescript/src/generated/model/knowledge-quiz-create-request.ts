@@ -31,6 +31,7 @@ export interface KnowledgeQuizCreateRequest {
     'drawMode'?: KnowledgeQuizCreateRequestDrawModeEnum;
     'drawBankId'?: number | null;
     'drawTagIds'?: Array<number> | null;
+    'isPractice'?: boolean;
 }
 
 export const KnowledgeQuizCreateRequestShowResultsAfterEnum = {

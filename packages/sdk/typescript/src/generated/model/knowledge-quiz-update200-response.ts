@@ -33,6 +33,7 @@ export interface KnowledgeQuizUpdate200Response {
     'drawMode': KnowledgeQuizUpdate200ResponseDrawModeEnum;
     'drawBankId': number | null;
     'drawTagIds': Array<number> | null;
+    'isPractice': boolean;
     'createdAt': string;
     'updatedAt': string;
 }

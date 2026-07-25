@@ -23,5 +23,6 @@ export interface PostUpdateRequest {
     'lockAfter'?: string | null;
     'notifyOnPublish'?: boolean;
     'publishToAllGroups'?: boolean;
+    'pinned'?: boolean;
 }
 

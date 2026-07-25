@@ -26,11 +26,15 @@ import type { AuthRegister400Response } from '../model';
 // @ts-ignore
 import type { DraftDelete200Response } from '../model';
 // @ts-ignore
+import type { NotificationGetSnooze200Response } from '../model';
+// @ts-ignore
 import type { NotificationList200Response } from '../model';
 // @ts-ignore
 import type { NotificationSend200Response } from '../model';
 // @ts-ignore
 import type { NotificationSendRequest } from '../model';
+// @ts-ignore
+import type { NotificationSetSnoozeRequest } from '../model';
 // @ts-ignore
 import type { NotificationUnreadCount200Response } from '../model';
 /**
@@ -38,6 +42,39 @@ import type { NotificationUnreadCount200Response } from '../model';
  */
 export const NotificationsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        notificationGetSnooze: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/notifications/snooze`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * 
          * @param {number} [page] 
@@ -191,6 +228,44 @@ export const NotificationsApiAxiosParamCreator = function (configuration?: Confi
         },
         /**
          * 
+         * @param {NotificationSetSnoozeRequest} notificationSetSnoozeRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        notificationSetSnooze: async (notificationSetSnoozeRequest: NotificationSetSnoozeRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'notificationSetSnoozeRequest' is not null or undefined
+            assertParamExists('notificationSetSnooze', 'notificationSetSnoozeRequest', notificationSetSnoozeRequest)
+            const localVarPath = `/notifications/snooze`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(notificationSetSnoozeRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -231,6 +306,17 @@ export const NotificationsApiAxiosParamCreator = function (configuration?: Confi
 export const NotificationsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = NotificationsApiAxiosParamCreator(configuration)
     return {
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async notificationGetSnooze(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotificationGetSnooze200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.notificationGetSnooze(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotificationsApi.notificationGetSnooze']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
         /**
          * 
          * @param {number} [page] 
@@ -281,6 +367,18 @@ export const NotificationsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {NotificationSetSnoozeRequest} notificationSetSnoozeRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async notificationSetSnooze(notificationSetSnoozeRequest: NotificationSetSnoozeRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotificationGetSnooze200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.notificationSetSnooze(notificationSetSnoozeRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotificationsApi.notificationSetSnooze']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -299,6 +397,14 @@ export const NotificationsApiFp = function(configuration?: Configuration) {
 export const NotificationsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = NotificationsApiFp(configuration)
     return {
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        notificationGetSnooze(options?: RawAxiosRequestConfig): AxiosPromise<NotificationGetSnooze200Response> {
+            return localVarFp.notificationGetSnooze(options).then((request) => request(axios, basePath));
+        },
         /**
          * 
          * @param {number} [page] 
@@ -337,6 +443,15 @@ export const NotificationsApiFactory = function (configuration?: Configuration, 
         },
         /**
          * 
+         * @param {NotificationSetSnoozeRequest} notificationSetSnoozeRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        notificationSetSnooze(notificationSetSnoozeRequest: NotificationSetSnoozeRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotificationGetSnooze200Response> {
+            return localVarFp.notificationSetSnooze(notificationSetSnoozeRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -350,6 +465,13 @@ export const NotificationsApiFactory = function (configuration?: Configuration, 
  * NotificationsApi - interface
  */
 export interface NotificationsApiInterface {
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    notificationGetSnooze(options?: RawAxiosRequestConfig): AxiosPromise<NotificationGetSnooze200Response>;
+
     /**
      * 
      * @param {number} [page] 
@@ -384,6 +506,14 @@ export interface NotificationsApiInterface {
 
     /**
      * 
+     * @param {NotificationSetSnoozeRequest} notificationSetSnoozeRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    notificationSetSnooze(notificationSetSnoozeRequest: NotificationSetSnoozeRequest, options?: RawAxiosRequestConfig): AxiosPromise<NotificationGetSnooze200Response>;
+
+    /**
+     * 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -395,6 +525,15 @@ export interface NotificationsApiInterface {
  * NotificationsApi - object-oriented interface
  */
 export class NotificationsApi extends BaseAPI implements NotificationsApiInterface {
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public notificationGetSnooze(options?: RawAxiosRequestConfig) {
+        return NotificationsApiFp(this.configuration).notificationGetSnooze(options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @param {number} [page] 
@@ -433,6 +572,16 @@ export class NotificationsApi extends BaseAPI implements NotificationsApiInterfa
      */
     public notificationSend(notificationSendRequest: NotificationSendRequest, options?: RawAxiosRequestConfig) {
         return NotificationsApiFp(this.configuration).notificationSend(notificationSendRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {NotificationSetSnoozeRequest} notificationSetSnoozeRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public notificationSetSnooze(notificationSetSnoozeRequest: NotificationSetSnoozeRequest, options?: RawAxiosRequestConfig) {
+        return NotificationsApiFp(this.configuration).notificationSetSnooze(notificationSetSnoozeRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

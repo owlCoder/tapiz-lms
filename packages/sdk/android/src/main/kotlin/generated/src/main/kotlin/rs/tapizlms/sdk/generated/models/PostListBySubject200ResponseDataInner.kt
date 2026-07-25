@@ -46,6 +46,7 @@ import kotlinx.serialization.Contextual
  * @param lockAfter 
  * @param notifyOnPublish 
  * @param publishToAllGroups 
+ * @param pinnedAt 
  * @param poll 
  * @param createdAt 
  * @param updatedAt 
@@ -92,6 +93,9 @@ data class PostListBySubject200ResponseDataInner (
 
     @SerialName(value = "publishToAllGroups")
     val publishToAllGroups: kotlin.Boolean,
+
+    @SerialName(value = "pinnedAt")
+    val pinnedAt: kotlin.String?,
 
     @SerialName(value = "poll")
     val poll: PostListBySubject200ResponseDataInnerPoll?,

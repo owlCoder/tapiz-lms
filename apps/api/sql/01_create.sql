@@ -1299,3 +1299,47 @@ ALTER TABLE subjects ADD COLUMN IF NOT EXISTS weekly_hours JSONB NOT NULL DEFAUL
 -- which is not a validated FK). Drives "auto-include all subjects of this program" in the
 -- timetable generate-version form.
 ALTER TABLE subjects ADD COLUMN IF NOT EXISTS study_program_id INTEGER REFERENCES study_programs(id) ON DELETE SET NULL;
+
+-- Student-facing publication controls for scoresheet columns (#22). Deliberately separate from
+-- the pre-existing "isHidden", which stays an assistant-side grid collapse: an assistant hiding a
+-- column in their own view must not also unpublish it for students, and vice versa.
+--   student_visible = FALSE  -> never shown to students (assistant still grades it normally)
+--   release_at      > now()  -> withheld until that moment, then shown automatically
+-- Defaults preserve today's behavior for every existing column (visible, no schedule).
+-- Evaluated on read in StudentSheetQueryService, not by a cron; the per-student sheet view is
+-- cached 5 min (SHEET_TTL), so a scheduled release lands within that window.
+ALTER TABLE score_columns ADD COLUMN IF NOT EXISTS student_visible BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE score_columns ADD COLUMN IF NOT EXISTS release_at      TIMESTAMPTZ;
+
+-- Pinned/priority announcements (#75). Timestamp rather than boolean so multiple pinned posts
+-- keep a stable order among themselves (most recently pinned first). NULL = not pinned.
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS pinned_at TIMESTAMPTZ;
+
+-- Matches the feed ordering exactly (pinned_at DESC NULLS LAST, "createdAt" DESC) so pinning
+-- doesn't degrade the paged per-subject query into a full sort.
+CREATE INDEX IF NOT EXISTS idx_posts_subject_pinned
+  ON posts (subject_id, pinned_at DESC NULLS LAST, "createdAt" DESC);
+
+-- Reusable post skeletons per assistant (#82). Distinct from content_drafts, which autosaves one
+-- in-progress edit of a specific post; a template is a named starting point applied to many posts.
+-- `content` stores the same rich-text JSON as posts.content, so applying one is a plain copy.
+CREATE TABLE IF NOT EXISTS post_templates (
+  id           SERIAL       PRIMARY KEY,
+  assistant_id INTEGER      NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  name         VARCHAR(200) NOT NULL,
+  title        VARCHAR(300) NOT NULL DEFAULT '',
+  content      TEXT         NOT NULL,
+  created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  updated_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_post_templates_assistant ON post_templates (assistant_id, name);
+
+-- Practice mode (#42): ungraded self-study quizzes with unlimited retries. Two effects, both
+-- enforced in the service layer: the maxAttempts guard is skipped, and scoreColumnId is forced
+-- to NULL so the submit buffer's existing "no column -> don't sync a grade" path applies.
+ALTER TABLE quizzes ADD COLUMN IF NOT EXISTS "isPractice" BOOLEAN NOT NULL DEFAULT FALSE;
+
+-- Notification snooze (#86). While set and in the future, the student's unread badge reads 0.
+-- Notifications are still created and still listed; only the count is muted, so nothing is lost.
+ALTER TABLE students ADD COLUMN IF NOT EXISTS notifications_snoozed_until TIMESTAMPTZ;

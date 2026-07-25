@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **drawMode** | **string** |  | [default to undefined]
 **drawBankId** | **number** |  | [default to undefined]
 **drawTagIds** | **Array&lt;number&gt;** |  | [default to undefined]
+**isPractice** | **boolean** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
 
@@ -50,6 +51,7 @@ const instance: KnowledgeQuizUpdate200Response = {
     drawMode,
     drawBankId,
     drawTagIds,
+    isPractice,
     createdAt,
     updatedAt,
 };

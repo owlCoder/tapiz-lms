@@ -39,6 +39,8 @@ import kotlinx.serialization.Contextual
  * @param maxPoints 
  * @param passThreshold 
  * @param isHidden 
+ * @param studentVisible 
+ * @param releaseAt 
  * @param sheetId 
  */
 @Serializable
@@ -68,6 +70,12 @@ data class ScoreSheetList200ResponseInnerColumnsInner (
 
     @SerialName(value = "isHidden")
     val isHidden: kotlin.Boolean,
+
+    @SerialName(value = "studentVisible")
+    val studentVisible: kotlin.Boolean,
+
+    @SerialName(value = "releaseAt")
+    val releaseAt: kotlin.String?,
 
     @SerialName(value = "sheet_id")
     val sheetId: kotlin.Int

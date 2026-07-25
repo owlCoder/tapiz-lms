@@ -188,6 +188,7 @@ docs/ResourceBookingRequestRequest.md
 docs/ResourceBookingUpdateResourceRequest.md
 docs/ResourceBookingUpdateRoomRequest.md
 docs/ScoreSheetGet200Response.md
+docs/ScoreSheetGet200ResponseColumnsInner.md
 docs/ScoreSheetGet200ResponseRowsInner.md
 docs/ScoreSheetGet200ResponseSubject.md
 docs/ScoreSheetList200ResponseInner.md
@@ -469,6 +470,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingRequestRequest.k
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingUpdateResourceRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingUpdateRoomRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200Response.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseColumnsInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseRowsInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseSubject.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetList200ResponseInner.kt
@@ -719,6 +721,7 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingListRooms200Resp
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingRequestRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingUpdateResourceRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ResourceBookingUpdateRoomRequestTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseColumnsInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseRowsInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseSubjectTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseTest.kt

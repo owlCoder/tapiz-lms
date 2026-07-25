@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **lockAfter** | **string** |  | [default to undefined]
 **notifyOnPublish** | **boolean** |  | [default to undefined]
 **publishToAllGroups** | **boolean** |  | [default to undefined]
+**pinnedAt** | **string** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
 
@@ -36,6 +37,7 @@ const instance: PostCreate201Response = {
     lockAfter,
     notifyOnPublish,
     publishToAllGroups,
+    pinnedAt,
     createdAt,
     updatedAt,
 };

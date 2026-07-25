@@ -34,6 +34,7 @@ export interface PostListBySubject200ResponseDataInner {
     'lockAfter': string | null;
     'notifyOnPublish': boolean;
     'publishToAllGroups': boolean;
+    'pinnedAt': string | null;
     'poll': PostListBySubject200ResponseDataInnerPoll | null;
     'createdAt': string;
     'updatedAt': string;

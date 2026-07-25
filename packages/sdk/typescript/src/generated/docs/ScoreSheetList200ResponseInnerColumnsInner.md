@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **maxPoints** | **number** |  | [default to undefined]
 **passThreshold** | **number** |  | [default to undefined]
 **isHidden** | **boolean** |  | [default to undefined]
+**studentVisible** | **boolean** |  | [default to undefined]
+**releaseAt** | **string** |  | [default to undefined]
 **sheetId** | **number** |  | [default to undefined]
 
 ## Example
@@ -29,6 +31,8 @@ const instance: ScoreSheetList200ResponseInnerColumnsInner = {
     maxPoints,
     passThreshold,
     isHidden,
+    studentVisible,
+    releaseAt,
     sheetId,
 };
 ```
