@@ -84,7 +84,16 @@ export interface GenerateVersionInput {
 
 /** `generateVersion`'s result: either a persisted draft version, or an infeasible report with no version created. */
 export type GenerateVersionResult =
-  | { status: "generated"; version: TimetableVersionDto }
+  | {
+      status: "generated";
+      version: TimetableVersionDto;
+      /**
+       * Locks from `basedOnVersionId` that could not be re-imposed (their occurrence no longer
+       * exists, or they predate occurrence keys). Non-zero means the new draft is missing pins the
+       * FM had set, so the UI must say so rather than report a clean success.
+       */
+      unappliedLockCount: number;
+    }
   | { status: "infeasible"; diagnostics: { code: string; message: string; entityIds: string[]; suggestions: string[] }[] };
 
 export interface SubmitChangeRequestInput {

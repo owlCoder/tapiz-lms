@@ -30,6 +30,7 @@ export interface TimetableMyTimetable200ResponseInner {
     'isLocked': boolean;
     'lockedByUserId': number | null;
     'lockedAt': string | null;
+    'occurrenceKey': string;
     'studentGroupId': number | null;
     'createdAt': string;
     'updatedAt': string;

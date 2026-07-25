@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **isLocked** | **boolean** |  | [default to undefined]
 **lockedByUserId** | **number** |  | [default to undefined]
 **lockedAt** | **string** |  | [default to undefined]
+**occurrenceKey** | **string** |  | [default to undefined]
 **studentGroupId** | **number** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
@@ -45,6 +46,7 @@ const instance: TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner = {
     isLocked,
     lockedByUserId,
     lockedAt,
+    occurrenceKey,
     studentGroupId,
     createdAt,
     updatedAt,

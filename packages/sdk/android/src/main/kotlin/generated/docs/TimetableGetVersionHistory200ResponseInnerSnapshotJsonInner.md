@@ -19,6 +19,7 @@
 | **isLocked** | **kotlin.Boolean** |  |  |
 | **lockedByUserId** | **kotlin.Int** |  |  |
 | **lockedAt** | **kotlin.String** |  |  |
+| **occurrenceKey** | **kotlin.String** |  |  |
 | **studentGroupId** | **kotlin.Int** |  |  |
 | **createdAt** | **kotlin.String** |  |  |
 | **updatedAt** | **kotlin.String** |  |  |

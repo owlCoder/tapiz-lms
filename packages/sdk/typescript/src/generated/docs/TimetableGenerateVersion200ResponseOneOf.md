@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | **string** |  | [default to undefined]
 **version** | [**TimetableListVersions200ResponseInner**](TimetableListVersions200ResponseInner.md) |  | [default to undefined]
+**unappliedLockCount** | **number** |  | [default to undefined]
 
 ## Example
 
@@ -16,6 +17,7 @@ import { TimetableGenerateVersion200ResponseOneOf } from '@tapizlabs/sdk-generat
 const instance: TimetableGenerateVersion200ResponseOneOf = {
     status,
     version,
+    unappliedLockCount,
 };
 ```
 

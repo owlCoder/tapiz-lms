@@ -162,7 +162,17 @@ export default function FMTimetablePage() {
 
       <GenerateVersionForm
         isOpen={showGenerate}
-        onDone={(ok) => { setShowGenerate(false); if (ok) showToast(t("generate.success"), true); }}
+        onDone={(ok, unappliedLockCount = 0) => {
+          setShowGenerate(false);
+          if (!ok) return;
+          // Dropped pins are a warning, not a success: the schedule generated, but some slots the
+          // FM had fixed are now free and may have moved.
+          if (unappliedLockCount > 0) {
+            showToast(t("generate.successWithDroppedLocks", { count: unappliedLockCount }), false);
+          } else {
+            showToast(t("generate.success"), true);
+          }
+        }}
       />
 
       <DeleteTimetableEntryDialog

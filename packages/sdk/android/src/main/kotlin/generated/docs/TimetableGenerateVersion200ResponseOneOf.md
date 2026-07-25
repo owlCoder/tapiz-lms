@@ -6,6 +6,7 @@
 | ------------ | ------------- | ------------- | ------------- |
 | **status** | [**inline**](#Status) |  |  |
 | **version** | [**TimetableListVersions200ResponseInner**](TimetableListVersions200ResponseInner.md) |  |  |
+| **unappliedLockCount** | **kotlin.Int** |  |  |
 
 
 <a id="Status"></a>

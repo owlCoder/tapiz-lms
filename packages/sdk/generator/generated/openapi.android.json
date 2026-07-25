@@ -53662,11 +53662,17 @@
                             "createdAt"
                           ],
                           "additionalProperties": false
+                        },
+                        "unappliedLockCount": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
                         }
                       },
                       "required": [
                         "status",
-                        "version"
+                        "version",
+                        "unappliedLockCount"
                       ],
                       "additionalProperties": false
                     },
@@ -54559,6 +54565,9 @@
                               "nullable": true,
                               "type": "string"
                             },
+                            "occurrenceKey": {
+                              "type": "string"
+                            },
                             "studentGroupId": {
                               "nullable": true,
                               "type": "integer",
@@ -54588,6 +54597,7 @@
                             "isLocked",
                             "lockedByUserId",
                             "lockedAt",
+                            "occurrenceKey",
                             "studentGroupId",
                             "createdAt",
                             "updatedAt"
@@ -54873,6 +54883,9 @@
                         "nullable": true,
                         "type": "string"
                       },
+                      "occurrenceKey": {
+                        "type": "string"
+                      },
                       "studentGroupId": {
                         "nullable": true,
                         "type": "integer",
@@ -54902,6 +54915,7 @@
                       "isLocked",
                       "lockedByUserId",
                       "lockedAt",
+                      "occurrenceKey",
                       "studentGroupId",
                       "createdAt",
                       "updatedAt"
@@ -55264,6 +55278,9 @@
                       "nullable": true,
                       "type": "string"
                     },
+                    "occurrenceKey": {
+                      "type": "string"
+                    },
                     "studentGroupId": {
                       "nullable": true,
                       "type": "integer",
@@ -55293,6 +55310,7 @@
                     "isLocked",
                     "lockedByUserId",
                     "lockedAt",
+                    "occurrenceKey",
                     "studentGroupId",
                     "createdAt",
                     "updatedAt"
@@ -55711,6 +55729,9 @@
                       "nullable": true,
                       "type": "string"
                     },
+                    "occurrenceKey": {
+                      "type": "string"
+                    },
                     "studentGroupId": {
                       "nullable": true,
                       "type": "integer",
@@ -55740,6 +55761,7 @@
                     "isLocked",
                     "lockedByUserId",
                     "lockedAt",
+                    "occurrenceKey",
                     "studentGroupId",
                     "createdAt",
                     "updatedAt"
@@ -56269,6 +56291,9 @@
                       "nullable": true,
                       "type": "string"
                     },
+                    "occurrenceKey": {
+                      "type": "string"
+                    },
                     "studentGroupId": {
                       "nullable": true,
                       "type": "integer",
@@ -56298,6 +56323,7 @@
                     "isLocked",
                     "lockedByUserId",
                     "lockedAt",
+                    "occurrenceKey",
                     "studentGroupId",
                     "createdAt",
                     "updatedAt"
@@ -56563,6 +56589,9 @@
                       "nullable": true,
                       "type": "string"
                     },
+                    "occurrenceKey": {
+                      "type": "string"
+                    },
                     "studentGroupId": {
                       "nullable": true,
                       "type": "integer",
@@ -56592,6 +56621,7 @@
                     "isLocked",
                     "lockedByUserId",
                     "lockedAt",
+                    "occurrenceKey",
                     "studentGroupId",
                     "createdAt",
                     "updatedAt"
@@ -56908,6 +56938,9 @@
                         "nullable": true,
                         "type": "string"
                       },
+                      "occurrenceKey": {
+                        "type": "string"
+                      },
                       "studentGroupId": {
                         "nullable": true,
                         "type": "integer",
@@ -56937,6 +56970,7 @@
                       "isLocked",
                       "lockedByUserId",
                       "lockedAt",
+                      "occurrenceKey",
                       "studentGroupId",
                       "createdAt",
                       "updatedAt"
@@ -59495,6 +59529,9 @@
                         "nullable": true,
                         "type": "string"
                       },
+                      "occurrenceKey": {
+                        "type": "string"
+                      },
                       "studentGroupId": {
                         "nullable": true,
                         "type": "integer",
@@ -59537,6 +59574,7 @@
                       "isLocked",
                       "lockedByUserId",
                       "lockedAt",
+                      "occurrenceKey",
                       "studentGroupId",
                       "createdAt",
                       "updatedAt",
@@ -59847,6 +59885,9 @@
                         "nullable": true,
                         "type": "string"
                       },
+                      "occurrenceKey": {
+                        "type": "string"
+                      },
                       "studentGroupId": {
                         "nullable": true,
                         "type": "integer",
@@ -59889,6 +59930,7 @@
                       "isLocked",
                       "lockedByUserId",
                       "lockedAt",
+                      "occurrenceKey",
                       "studentGroupId",
                       "createdAt",
                       "updatedAt",

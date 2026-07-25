@@ -36,6 +36,11 @@ export interface TimetableEntryDto {
   isLocked: boolean;
   lockedByUserId: number | null;
   lockedAt: Date | null;
+  /**
+   * Solver occurrence this entry was generated from; empty for hand-created entries.
+   * Regeneration matches locks on this rather than re-deriving a key from the editable `groupLabel`.
+   */
+  occurrenceKey: string;
   /** Nullable — coexists with the free-text `groupLabel` fallback above. */
   studentGroupId: number | null;
   createdAt: Date;

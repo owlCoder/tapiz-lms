@@ -34,6 +34,7 @@ import kotlinx.serialization.Contextual
  *
  * @param status 
  * @param version 
+ * @param unappliedLockCount 
  */
 @Serializable
 
@@ -43,7 +44,10 @@ data class TimetableGenerateVersion200ResponseOneOf (
     val status: TimetableGenerateVersion200ResponseOneOf.Status,
 
     @SerialName(value = "version")
-    val version: TimetableListVersions200ResponseInner
+    val version: TimetableListVersions200ResponseInner,
+
+    @SerialName(value = "unappliedLockCount")
+    val unappliedLockCount: kotlin.Int
 
 ) {
 

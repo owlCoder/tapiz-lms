@@ -32,6 +32,8 @@ export const timetableEntrySchema = z.object({
   isLocked: z.boolean(),
   lockedByUserId: z.number().int().nullable(),
   lockedAt: z.string().nullable(),
+  // Solver occurrence this entry came from; empty for hand-created entries.
+  occurrenceKey: z.string(),
   studentGroupId: z.number().int().nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),
@@ -93,7 +95,12 @@ const solverDiagnosticSchema = z.object({
 
 /** `generateVersion`'s result — either a persisted draft version, or an infeasible report with no version created. */
 export const generateVersionResultSchema = z.discriminatedUnion("status", [
-  z.object({ status: z.literal("generated"), version: timetableVersionSchema }),
+  z.object({
+    status: z.literal("generated"),
+    version: timetableVersionSchema,
+    // Locks carried from `basedOnVersionId` that could not be re-imposed; > 0 means the FM lost pins.
+    unappliedLockCount: z.number().int(),
+  }),
   z.object({ status: z.literal("infeasible"), diagnostics: z.array(solverDiagnosticSchema) }),
 ]);
 

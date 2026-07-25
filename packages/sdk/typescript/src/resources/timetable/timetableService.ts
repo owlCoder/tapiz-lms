@@ -38,6 +38,8 @@ export interface TimetableEntryDto {
   isLocked: boolean;
   lockedByUserId: number | null;
   lockedAt: string | null;
+  /** Solver occurrence this entry came from; empty for hand-created entries. */
+  occurrenceKey: string;
   studentGroupId: number | null;
   createdAt: string;
   updatedAt: string;
@@ -83,7 +85,15 @@ export interface SolverDiagnostic {
 
 /** `generateVersion`'s result — either a persisted draft version, or an infeasible report with no version created. */
 export type GenerateVersionResult =
-  | { status: "generated"; version: TimetableVersionDto }
+  | {
+      status: "generated";
+      version: TimetableVersionDto;
+      /**
+       * Locks from `basedOnVersionId` that could not be re-imposed. Non-zero means the new draft is
+       * missing slots the faculty manager had pinned, so a plain success message would be wrong.
+       */
+      unappliedLockCount: number;
+    }
   | { status: "infeasible"; diagnostics: SolverDiagnostic[] };
 
 export interface TimetableChangeRequestDto {
@@ -147,6 +157,8 @@ export interface GenerateVersionInput {
   workloads?: GenerateWorkloadInput[];
   solverTimeLimitMs?: number;
   includeSaturday?: boolean;
+  /** Regenerate keeping the locked entries of this existing version as fixed placements. */
+  basedOnVersionId?: number;
 }
 
 export interface CreateEntryInput {

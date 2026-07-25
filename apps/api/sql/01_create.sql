@@ -1289,6 +1289,9 @@ ALTER TABLE timetable_entries ADD COLUMN IF NOT EXISTS is_locked        BOOLEAN 
 ALTER TABLE timetable_entries ADD COLUMN IF NOT EXISTS locked_by_user_id INTEGER;
 ALTER TABLE timetable_entries ADD COLUMN IF NOT EXISTS locked_at        TIMESTAMPTZ;
 ALTER TABLE timetable_entries ADD COLUMN IF NOT EXISTS student_group_id INTEGER REFERENCES student_groups(id) ON DELETE SET NULL;
+-- Solver occurrence this entry came from; regeneration matches locks on this instead of re-deriving
+-- a key from the editable free-text group_label. Empty for hand-created entries.
+ALTER TABLE timetable_entries ADD COLUMN IF NOT EXISTS occurrence_key   VARCHAR(120) NOT NULL DEFAULT '';
 
 -- Weekly teaching-load fond ("fond časova", e.g. 2+2+0) driving MILP activity auto-generation —
 -- shape { lecture?: number, exercise_auditory?: number, exercise_computer?: number } (hours/week).

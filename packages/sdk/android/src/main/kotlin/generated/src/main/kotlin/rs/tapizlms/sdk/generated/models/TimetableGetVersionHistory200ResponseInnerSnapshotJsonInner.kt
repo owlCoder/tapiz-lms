@@ -46,6 +46,7 @@ import kotlinx.serialization.Contextual
  * @param isLocked 
  * @param lockedByUserId 
  * @param lockedAt 
+ * @param occurrenceKey 
  * @param studentGroupId 
  * @param createdAt 
  * @param updatedAt 
@@ -98,6 +99,9 @@ data class TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner (
 
     @SerialName(value = "lockedAt")
     val lockedAt: kotlin.String?,
+
+    @SerialName(value = "occurrenceKey")
+    val occurrenceKey: kotlin.String,
 
     @SerialName(value = "studentGroupId")
     val studentGroupId: kotlin.Int?,

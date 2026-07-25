@@ -107,7 +107,13 @@
     "infeasibleTitle": "Az órarendet nem sikerült legenerálni",
     "infeasibleSubtitle": "A következő ütközések akadályozták meg egy érvényes órarend létrehozását:",
     "suggestionsLabel": "Javaslatok",
-    "backToForm": "Vissza az űrlaphoz"
+    "backToForm": "Vissza az űrlaphoz",
+    "basedOnLabel": "Rögzített időpontok megtartása innen",
+    "basedOnNone": "Kezdés nulláról",
+    "basedOnUnnamed": "{{id}}. verzió",
+    "basedOnHint": "A kiválasztott verzió rögzített időpontjai a helyükön maradnak. Minden mást újra beosztunk.",
+    "successWithDroppedLocks_one": "Az órarend elkészült, de 1 rögzített időpontot nem sikerült megtartani, és elmozdulhatott",
+    "successWithDroppedLocks_other": "Az órarend elkészült, de {{count}} rögzített időpontot nem sikerült megtartani, és elmozdulhattak"
   },
   "entryForm": {
     "createTitle": "Új óra",

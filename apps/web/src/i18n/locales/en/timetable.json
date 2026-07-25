@@ -107,7 +107,13 @@
     "infeasibleTitle": "Schedule could not be generated",
     "infeasibleSubtitle": "The following conflicts prevented a valid schedule from being created:",
     "suggestionsLabel": "Suggestions",
-    "backToForm": "Back to form"
+    "backToForm": "Back to form",
+    "basedOnLabel": "Keep pinned slots from",
+    "basedOnNone": "Start from scratch",
+    "basedOnUnnamed": "Version {{id}}",
+    "basedOnHint": "Pinned slots in the selected version stay where they are. Everything else is scheduled again.",
+    "successWithDroppedLocks_one": "Schedule generated, but 1 pinned slot could not be kept and may have moved",
+    "successWithDroppedLocks_other": "Schedule generated, but {{count}} pinned slots could not be kept and may have moved"
   },
   "entryForm": {
     "createTitle": "New entry",

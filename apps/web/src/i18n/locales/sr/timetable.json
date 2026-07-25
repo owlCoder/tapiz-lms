@@ -107,7 +107,14 @@
     "infeasibleTitle": "Raspored nije moguće generisati",
     "infeasibleSubtitle": "Sledeći konflikti su sprečili generisanje validnog rasporeda:",
     "suggestionsLabel": "Predlozi",
-    "backToForm": "Nazad na formu"
+    "backToForm": "Nazad na formu",
+    "basedOnLabel": "Zadrži zakačene termine iz",
+    "basedOnNone": "Počni od nule",
+    "basedOnUnnamed": "Verzija {{id}}",
+    "basedOnHint": "Zakačeni termini izabrane verzije ostaju na svom mestu. Sve ostalo se raspoređuje ponovo.",
+    "successWithDroppedLocks_one": "Raspored je generisan, ali 1 zakačen termin nije mogao da se zadrži i možda je pomeren",
+    "successWithDroppedLocks_few": "Raspored je generisan, ali {{count}} zakačena termina nisu mogla da se zadrže i možda su pomerena",
+    "successWithDroppedLocks_other": "Raspored je generisan, ali {{count}} zakačenih termina nije moglo da se zadrži i možda su pomereni"
   },
   "entryForm": {
     "createTitle": "Novi termin",

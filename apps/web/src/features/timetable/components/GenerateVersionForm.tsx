@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import type { SolverDiagnostic, TimetableSessionType } from "@tapizlabs/sdk/timetable";
 import { facultyManagerService, type FMAssistantRow, type FMDepartmentSubject, type StudyProgram } from "../../facultyManager";
-import { useGenerateTimetableVersion } from "../hooks/useTimetable";
+import { useGenerateTimetableVersion, useTimetableVersions } from "../hooks/useTimetable";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { Button, FormError, InfoBanner, SidePanel, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
@@ -45,7 +45,8 @@ function previewWorkloadGroups(weeklyHours: Record<string, number>, studentCount
 
 interface GenerateVersionFormProps {
   isOpen: boolean;
-  onDone: (ok: boolean) => void;
+  /** `unappliedLockCount` > 0 means pins from the base version could not be kept. */
+  onDone: (ok: boolean, unappliedLockCount?: number) => void;
 }
 
 export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps) {
@@ -66,6 +67,8 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
   const [showManual, setShowManual] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [diagnostics, setDiagnostics] = useState<SolverDiagnostic[] | null>(null);
+  // Which existing version's pinned slots to keep. "" = generate from scratch.
+  const [basedOnVersionId, setBasedOnVersionId] = useState("");
 
   // All subjects for the manual-add picker (unfiltered) — kept separate from the
   // program-scoped query below since manual rows may reference any faculty subject.
@@ -100,6 +103,21 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
   }, [studyProgramId, programSubjects, programSubjectsLoaded]);
 
   const { mutate: generate, isPending } = useGenerateTimetableVersion();
+
+  // Only versions for the same program/semester/year can donate locks — the backend rejects any
+  // other base, so offering one here would just produce an error the FM can't act on.
+  const { data: versions = [] } = useTimetableVersions();
+  const lockSourceVersions = versions.filter((v) =>
+    studyProgramId !== ""
+    && v.studyProgramId === Number(studyProgramId)
+    && v.semester === Number(semester)
+    && v.academicYear === academicYear.trim());
+
+  // Derived rather than stored: changing the program/semester/year can invalidate the chosen base,
+  // and resolving that here avoids a state write during render.
+  const effectiveBasedOnVersionId = lockSourceVersions.some((v) => String(v.id) === basedOnVersionId)
+    ? basedOnVersionId
+    : "";
 
   const subjectsById = new Map(subjects.map((s) => [s.id, s]));
 
@@ -142,13 +160,16 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
         label: label.trim(),
         requirements,
         workloads,
+        ...(effectiveBasedOnVersionId !== "" ? { basedOnVersionId: Number(effectiveBasedOnVersionId) } : {}),
       },
       {
         onSuccess: (result) => {
           if (result.status === "infeasible") {
             setDiagnostics(result.diagnostics);
           } else {
-            onDone(true);
+            // Report dropped pins instead of a clean success: the new schedule is missing slots
+            // the FM had fixed, and they'd otherwise only find out by re-checking each one.
+            onDone(true, result.unappliedLockCount);
           }
         },
         onError: (err) => setError(resolveApiError(err, t("generate.error"))),
@@ -227,6 +248,20 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
         <Field label={t("generate.labelLabel")}>
           <input type="text" value={label} onChange={(e) => setLabel(e.target.value)} className={iS} maxLength={200} placeholder={t("generate.labelPlaceholder")} />
         </Field>
+
+        {lockSourceVersions.length > 0 && (
+          <Field label={t("generate.basedOnLabel")}>
+            <select value={effectiveBasedOnVersionId} onChange={(e) => setBasedOnVersionId(e.target.value)} className={iS}>
+              <option value="">{t("generate.basedOnNone")}</option>
+              {lockSourceVersions.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.label.trim() !== "" ? v.label : t("generate.basedOnUnnamed", { id: v.id })}
+                </option>
+              ))}
+            </select>
+            <p className="mt-1 text-xs text-txt-4">{t("generate.basedOnHint")}</p>
+          </Field>
+        )}
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">

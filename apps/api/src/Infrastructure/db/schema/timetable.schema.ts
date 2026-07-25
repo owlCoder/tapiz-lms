@@ -61,6 +61,13 @@ export const timetableEntries = pgTable("timetable_entries", {
   isLocked:       boolean("is_locked").notNull().default(false),
   lockedByUserId: integer("locked_by_user_id"),
   lockedAt:       timestamp("locked_at", { withTimezone: true }),
+  // The solver occurrence this entry was generated from. Empty for hand-created entries.
+  //
+  // Regeneration re-imposes locks by matching this key, NOT by re-deriving one from
+  // `subjectId`/`sessionType`/`groupLabel`: `groupLabel` is free text an FM may edit at any time
+  // (and carries un-parseable notations like "Opredeljeni" or "1(1-16)"), so a derived key silently
+  // binds a lock to the wrong group — or to group 1 — after any relabel.
+  occurrenceKey:  varchar("occurrence_key", { length: 120 }).notNull().default(""),
   // Nullable — coexists with the free-text `groupLabel` above as a fallback for entries not yet
   // migrated to a structured `studentGroups` row.
   studentGroupId: integer("student_group_id").references((): AnyPgColumn => studentGroups.id, { onDelete: "set null" }),

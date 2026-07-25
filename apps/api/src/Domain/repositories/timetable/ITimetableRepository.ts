@@ -41,6 +41,11 @@ export interface TimetableEntryInput {
   studentGroupId?: number | null;
   /** Defaults to false. Set when regeneration carries a lock over from a previous version. */
   isLocked?: boolean;
+  /** Preserved across a regenerate so the pin keeps its original author/timestamp. */
+  lockedByUserId?: number | null;
+  lockedAt?: Date | null;
+  /** Solver occurrence key; empty for hand-created entries. */
+  occurrenceKey?: string;
 }
 
 export interface TimetableEntryUpdate {

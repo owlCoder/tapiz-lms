@@ -232,6 +232,9 @@ export class TimetableRepository implements ITimetableRepository {
             note: data.note ?? "",
             studentGroupId: data.studentGroupId ?? null,
             isLocked: data.isLocked ?? false,
+            lockedByUserId: data.lockedByUserId ?? null,
+            lockedAt: data.lockedAt ?? null,
+            occurrenceKey: data.occurrenceKey ?? "",
           })))
           .returning({ id: timetableEntries.id });
 

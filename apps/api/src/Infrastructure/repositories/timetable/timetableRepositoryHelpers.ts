@@ -60,6 +60,7 @@ export function toEntryDto(row: typeof timetableEntries.$inferSelect, instructor
     isLocked: row.isLocked,
     lockedByUserId: row.lockedByUserId,
     lockedAt: row.lockedAt,
+    occurrenceKey: row.occurrenceKey,
     studentGroupId: row.studentGroupId,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,

@@ -30,6 +30,7 @@ export interface TimetableGetVersionHistory200ResponseInnerSnapshotJsonInner {
     'isLocked': boolean;
     'lockedByUserId': number | null;
     'lockedAt': string | null;
+    'occurrenceKey': string;
     'studentGroupId': number | null;
     'createdAt': string;
     'updatedAt': string;

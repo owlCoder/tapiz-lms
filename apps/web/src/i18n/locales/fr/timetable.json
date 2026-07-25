@@ -107,7 +107,13 @@
     "infeasibleTitle": "Impossible de générer l'emploi du temps",
     "infeasibleSubtitle": "Les conflits suivants ont empêché la génération d'un emploi du temps valide :",
     "suggestionsLabel": "Suggestions",
-    "backToForm": "Retour au formulaire"
+    "backToForm": "Retour au formulaire",
+    "basedOnLabel": "Conserver les créneaux épinglés de",
+    "basedOnNone": "Partir de zéro",
+    "basedOnUnnamed": "Version {{id}}",
+    "basedOnHint": "Les créneaux épinglés de la version choisie restent en place. Tout le reste est replanifié.",
+    "successWithDroppedLocks_one": "Emploi du temps généré, mais 1 créneau épinglé n'a pas pu être conservé et a pu être déplacé",
+    "successWithDroppedLocks_other": "Emploi du temps généré, mais {{count}} créneaux épinglés n'ont pas pu être conservés et ont pu être déplacés"
   },
   "entryForm": {
     "createTitle": "Nouveau créneau",

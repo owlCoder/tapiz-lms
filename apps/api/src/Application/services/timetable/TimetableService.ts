@@ -158,14 +158,20 @@ export class TimetableService implements ITimetableService {
     }
 
     // Build one SolverActivity per (requirement, group index).
+    //
+    // The requirement's own index is part of `occurrenceId`. Keying only on
+    // (subject, sessionType, group) collides whenever the same subject arrives twice — most easily
+    // when the FM declares it manually *and* it expands out of `workloads` — and duplicate
+    // occurrence ids produce duplicate candidate ids, which HiGHS rejects as a malformed model
+    // (`Highs_readModel failed`) rather than as an infeasible one.
     const activities: SolverActivity[] = [];
-    for (const requirement of expandedRequirements) {
+    for (const [requirementIndex, requirement] of expandedRequirements.entries()) {
       for (let g = 0; g < requirement.groupCount; g++) {
         const instructorId = requirement.instructorIds.length > 0
           ? requirement.instructorIds[g % requirement.instructorIds.length]
           : undefined;
         activities.push({
-          occurrenceId: `${requirement.subjectId}-${requirement.sessionType}-${g}`,
+          occurrenceId: `${requirementIndex}-${requirement.subjectId}-${requirement.sessionType}-${g}`,
           subjectId: requirement.subjectId,
           sessionType: requirement.sessionType,
           schoolHours: requirement.schoolHours ?? DEFAULT_SESSION_SCHOOL_HOURS,
@@ -192,22 +198,32 @@ export class TimetableService implements ITimetableService {
     if (data.basedOnVersionId != null) {
       const baseVersionResult = await this.assertVersionInFaculty(data.basedOnVersionId, facultyId);
       if (!baseVersionResult.ok) return baseVersionResult;
+      const base = baseVersionResult.value;
+      // Same faculty isn't enough: two programs can share a subject, so a base version from another
+      // program/semester/year would import locks into a schedule they were never placed on.
+      if (base.studyProgramId !== data.studyProgramId
+        || base.semester !== data.semester
+        || base.academicYear !== data.academicYear) {
+        return ErrCode(MessageCode.TIMETABLE_VERSION_NOT_FOUND);
+      }
       const baseEntriesResult = await this.repo.findEntriesByVersion(data.basedOnVersionId);
       if (!baseEntriesResult.ok) return baseEntriesResult;
       lockedEntries = baseEntriesResult.value.filter((e) => e.isLocked);
     }
 
-    const { activities: solverActivities, slots, orphanedOccurrenceIds } = applyLockedPlacements(
+    const { activities: solverActivities, slots, lockedByOccurrence, unappliedLocks } = applyLockedPlacements(
       activities,
       baseSlots,
       lockedEntries,
     );
-    if (orphanedOccurrenceIds.length > 0) {
+    if (unappliedLocks.length > 0) {
       // The requirements changed since those locks were placed, so they cannot be honored. Warn
       // rather than fail: the rest of the schedule is still generated with the locks that do match.
-      this.logger.warn("Locked entries could not be matched to any activity in this request", {
+      // The count also reaches the caller in the result, so the FM isn't told "generated" while
+      // some of their pins were quietly dropped.
+      this.logger.warn("Locked entries could not be applied to this request", {
         basedOnVersionId: data.basedOnVersionId,
-        orphanedOccurrenceIds,
+        unappliedLocks,
       });
     }
 
@@ -267,6 +283,7 @@ export class TimetableService implements ITimetableService {
       const activity = activityByOccurrence.get(assignment.occurrenceId);
       const slot = slotById.get(assignment.slotId);
       if (!activity || !slot) return [];
+      const carriedLock = lockedByOccurrence.get(activity.occurrenceId);
       return [{
         versionId: version.id,
         subjectId: activity.subjectId,
@@ -281,7 +298,12 @@ export class TimetableService implements ITimetableService {
         studentGroupId: activity.studentGroupId,
         // A carried-over lock stays locked in the new draft, otherwise the FM would have to
         // re-pin every entry after each regenerate for the lock to mean anything next time.
-        isLocked: activity.locked != null,
+        // Its original author/timestamp travel with it — a regenerate is not a re-pin.
+        isLocked: carriedLock != null,
+        lockedByUserId: carriedLock?.lockedByUserId ?? null,
+        lockedAt: carriedLock?.lockedAt ?? null,
+        // Persisted so the *next* regenerate can match this lock without re-deriving a key.
+        occurrenceKey: activity.occurrenceId,
       }];
     });
 
@@ -298,7 +320,7 @@ export class TimetableService implements ITimetableService {
 
     const finalVersion = await this.repo.findVersionById(version.id);
     if (!finalVersion.ok) return finalVersion;
-    return Ok({ status: "generated", version: finalVersion.value });
+    return Ok({ status: "generated", version: finalVersion.value, unappliedLockCount: unappliedLocks.length });
   }
 
   async publishVersion(facultyId: number, versionId: number): Promise<Result<TimetableVersionDto>> {

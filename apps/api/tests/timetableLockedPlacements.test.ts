@@ -28,7 +28,8 @@ function makeEntry(over: Partial<TimetableEntryDto> = {}): TimetableEntryDto {
     instructorIds: [100],
     isLocked: true,
     lockedByUserId: 3,
-    lockedAt: new Date(),
+    lockedAt: new Date("2026-07-20T10:00:00Z"),
+    occurrenceKey: "0-1-lecture-0",
     studentGroupId: null,
     createdAt: new Date(),
     updatedAt: new Date(),
@@ -36,20 +37,20 @@ function makeEntry(over: Partial<TimetableEntryDto> = {}): TimetableEntryDto {
   };
 }
 
-test("locked entry is mapped onto its matching activity", () => {
-  const activities = [makeActivity("1-lecture-0", 1, "lecture")];
+test("locked entry is mapped onto the activity with a matching occurrence key", () => {
+  const activities = [makeActivity("0-1-lecture-0", 1, "lecture")];
   const slots = buildCandidateSlots(false, [2]);
 
   const result = applyLockedPlacements(activities, slots, [makeEntry()]);
 
-  assert.equal(result.orphanedOccurrenceIds.length, 0);
+  assert.equal(result.unappliedLocks.length, 0);
   const locked = result.activities[0].locked;
   assert.ok(locked, "activity must carry the locked placement — without it the solver is free to move it");
   assert.equal(locked.roomId, 5);
 });
 
 test("Postgres HH:MM:SS times match the HH:MM slot grid", () => {
-  const activities = [makeActivity("1-lecture-0", 1, "lecture")];
+  const activities = [makeActivity("0-1-lecture-0", 1, "lecture")];
   const slots = buildCandidateSlots(false, [2]);
 
   const result = applyLockedPlacements(activities, slots, [makeEntry({ startTime: "09:15:00", endTime: "11:00:00" })]);
@@ -61,7 +62,7 @@ test("Postgres HH:MM:SS times match the HH:MM slot grid", () => {
 });
 
 test("off-grid locked placement gets a synthetic slot rather than being dropped", () => {
-  const activities = [makeActivity("1-lecture-0", 1, "lecture")];
+  const activities = [makeActivity("0-1-lecture-0", 1, "lecture")];
   const slots = buildCandidateSlots(false, [2]);
   const before = slots.length;
 
@@ -76,44 +77,83 @@ test("off-grid locked placement gets a synthetic slot rather than being dropped"
   assert.equal(slot.dayOfWeek, 2);
 });
 
-test("multi-group locked entry resolves to the right group index", () => {
+test("a relabelled group does not steal another group's lock", () => {
+  // The FM renamed generated group 1 to "2" via updateEntry, then locked it. Deriving the
+  // occurrence from groupLabel would bind this lock to group 2; the persisted key must not.
   const activities = [
-    makeActivity("1-exercise_computer-0", 1, "exercise_computer", "1"),
-    makeActivity("1-exercise_computer-1", 1, "exercise_computer", "2"),
+    makeActivity("0-1-exercise_computer-0", 1, "exercise_computer", "1"),
+    makeActivity("0-1-exercise_computer-1", 1, "exercise_computer", "2"),
   ];
   const slots = buildCandidateSlots(false, [2]);
 
   const result = applyLockedPlacements(activities, slots, [
-    makeEntry({ sessionType: "exercise_computer", groupLabel: "2", roomId: 9 }),
+    makeEntry({ sessionType: "exercise_computer", groupLabel: "2", roomId: 9, occurrenceKey: "0-1-exercise_computer-0" }),
   ]);
 
-  assert.equal(result.activities[0].locked, undefined, "group 1 must stay free");
-  assert.equal(result.activities[1].locked?.roomId, 9, "group 2 is the locked one");
+  assert.equal(result.activities[0].locked?.roomId, 9, "the lock belongs to the occurrence it was generated from");
+  assert.equal(result.activities[1].locked, undefined, "the group that merely shares the label stays free");
+});
+
+test("a non-numeric group label does not collapse the lock onto group 1", () => {
+  const activities = [
+    makeActivity("0-1-lecture-0", 1, "lecture", "1"),
+    makeActivity("0-1-lecture-1", 1, "lecture", "2"),
+  ];
+  const slots = buildCandidateSlots(false, [2]);
+
+  const result = applyLockedPlacements(activities, slots, [
+    makeEntry({ groupLabel: "Opredeljeni", roomId: 12, occurrenceKey: "0-1-lecture-1" }),
+  ]);
+
+  assert.equal(result.activities[0].locked, undefined);
+  assert.equal(result.activities[1].locked?.roomId, 12);
 });
 
 test("lock for a requirement that no longer exists is reported, not silently dropped", () => {
-  const activities = [makeActivity("1-lecture-0", 1, "lecture")];
+  const activities = [makeActivity("0-1-lecture-0", 1, "lecture")];
   const slots = buildCandidateSlots(false, [2]);
 
-  const result = applyLockedPlacements(activities, slots, [makeEntry({ subjectId: 42 })]);
+  const result = applyLockedPlacements(activities, slots, [makeEntry({ occurrenceKey: "0-42-lecture-0" })]);
 
-  assert.deepEqual(result.orphanedOccurrenceIds, ["42-lecture-0"]);
+  assert.deepEqual(result.unappliedLocks, [{ entryId: 1, occurrenceKey: "0-42-lecture-0", reason: "no-matching-activity" }]);
   assert.equal(result.activities[0].locked, undefined);
 });
 
+test("a hand-created entry with no occurrence key is reported rather than guessed at", () => {
+  const activities = [makeActivity("0-1-lecture-0", 1, "lecture")];
+  const slots = buildCandidateSlots(false, [2]);
+
+  const result = applyLockedPlacements(activities, slots, [makeEntry({ occurrenceKey: "" })]);
+
+  assert.deepEqual(result.unappliedLocks, [{ entryId: 1, occurrenceKey: "", reason: "no-occurrence-key" }]);
+  assert.equal(result.activities[0].locked, undefined);
+});
+
+test("lock audit metadata is carried so a regenerate is not recorded as a re-pin", () => {
+  const activities = [makeActivity("0-1-lecture-0", 1, "lecture")];
+  const slots = buildCandidateSlots(false, [2]);
+  const lockedAt = new Date("2026-07-20T10:00:00Z");
+
+  const result = applyLockedPlacements(activities, slots, [makeEntry({ lockedByUserId: 42, lockedAt })]);
+
+  const carried = result.lockedByOccurrence.get("0-1-lecture-0");
+  assert.equal(carried?.lockedByUserId, 42);
+  assert.equal(carried?.lockedAt?.getTime(), lockedAt.getTime());
+});
+
 test("no locked entries leaves activities and slots untouched", () => {
-  const activities = [makeActivity("1-lecture-0", 1, "lecture")];
+  const activities = [makeActivity("0-1-lecture-0", 1, "lecture")];
   const slots = buildCandidateSlots(false, [2]);
 
   const result = applyLockedPlacements(activities, slots, []);
 
   assert.equal(result.activities, activities);
   assert.equal(result.slots, slots);
-  assert.deepEqual(result.orphanedOccurrenceIds, []);
+  assert.deepEqual(result.unappliedLocks, []);
 });
 
 test("two locks for one occurrence keep the first and report the duplicate", () => {
-  const activities = [makeActivity("1-lecture-0", 1, "lecture")];
+  const activities = [makeActivity("0-1-lecture-0", 1, "lecture")];
   const slots = buildCandidateSlots(false, [2]);
 
   const result = applyLockedPlacements(activities, slots, [
@@ -122,5 +162,5 @@ test("two locks for one occurrence keep the first and report the duplicate", () 
   ]);
 
   assert.equal(result.activities[0].locked?.roomId, 5);
-  assert.deepEqual(result.orphanedOccurrenceIds, ["1-lecture-0"]);
+  assert.deepEqual(result.unappliedLocks, [{ entryId: 2, occurrenceKey: "0-1-lecture-0", reason: "duplicate" }]);
 });

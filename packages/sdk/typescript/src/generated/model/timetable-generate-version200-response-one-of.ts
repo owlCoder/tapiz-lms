@@ -20,6 +20,7 @@ import type { TimetableListVersions200ResponseInner } from './timetable-list-ver
 export interface TimetableGenerateVersion200ResponseOneOf {
     'status': TimetableGenerateVersion200ResponseOneOfStatusEnum;
     'version': TimetableListVersions200ResponseInner;
+    'unappliedLockCount': number;
 }
 
 export const TimetableGenerateVersion200ResponseOneOfStatusEnum = {
