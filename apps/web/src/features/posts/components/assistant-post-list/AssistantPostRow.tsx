@@ -79,11 +79,9 @@ export function AssistantPostRow({
               >
                 {post.isPublished ? t("posts.published") : t("posts.draft")}
               </span>
-              {/* TODO(ui): swap Star -> Pin/PinOff once @tapizlabs/ui ships them (added to the
-                  icon barrel in tapiz-design-system, not yet published past 3.0.25). */}
               {post.pinnedAt && (
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-signal-400/25 bg-signal-400/8 px-2 py-0.5 text-xs font-semibold text-signal-400">
-                  <Icon.Star size={11} />
+                  <Icon.Pin size={11} />
                   {t("posts.pinned")}
                 </span>
               )}
@@ -147,7 +145,7 @@ export function AssistantPostRow({
               {
                 key: "pin",
                 label: post.pinnedAt ? t("posts.unpin") : t("posts.pin"),
-                icon: <Icon.Star size={14} />,
+                icon: post.pinnedAt ? <Icon.PinOff size={14} /> : <Icon.Pin size={14} />,
                 onSelect: onTogglePin,
               },
               {
