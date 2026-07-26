@@ -102,9 +102,12 @@
     "clearFormatting": "Очисти формат",
     "copyDone": "Текст је копиран.",
     "cutDone": "Текст је исечен.",
+    "pasteDone": "Текст је налепљен.",
     "clearFormattingDone": "Форматирање је враћено на подразумевано.",
     "clipboardError": "Приступ међуспремнику није успео.",
     "noSelection": "Прво означите текст.",
+    "contextMenu": "Радње над документом",
+    "selectAll": "Изабери све",
     "undo": "Поништи",
     "redo": "Понови",
     "fontFamily": "Фонт",
@@ -170,6 +173,8 @@
     "pageFormat_withLabel": "Страна 1 / 2"
   },
   "help": {
+    "panelTitle": "О апликацији",
+    "panelSubtitle": "Основни подаци и релевантне информације",
     "appName": "Tapiz",
     "description": "Документ едитор за предметне обрасце, одлуке и материјале са уграђеним autosave радом и PDF извозом.",
     "release": "v{{version}} · RELEASE · core {{core}}",

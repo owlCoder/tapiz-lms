@@ -1,0 +1,94 @@
+import type { IDeckRepository } from "../../../Domain/repositories/deck/IDeckRepository";
+import type { IDeckFolderRepository } from "../../../Domain/repositories/deckFolder/IDeckFolderRepository";
+import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+import type { Deck } from "../../../Domain/models/Deck";
+import type { DeckPermission, SharePermission } from "../../../Domain/dto/decks/DeckPermission";
+import { Ok, Err, isErr, type Result, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+
+export function strongestDeckPermission(
+  direct: SharePermission | null,
+  folderShare: SharePermission | null,
+): DeckPermission | null {
+  if (direct === "edit" || folderShare === "edit") return "edit";
+  if (direct === "view" || folderShare === "view") return "view";
+  return null;
+}
+
+export class DeckAccessPolicy {
+  constructor(
+    private readonly repo: IDeckRepository,
+    private readonly folderRepo: IDeckFolderRepository,
+    private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
+  ) {}
+
+  async ensureSubjectAccess(assistantId: number, subjectId: number, message: string): Promise<Result<void>> {
+    const access = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (isErr(access)) return access;
+    if (!access.value) return Err(message, StatusByCode[ErrorCode.FORBIDDEN]);
+    return Ok(undefined);
+  }
+
+  async ensureSubjectMember(assistantId: number, subjectId: number): Promise<Result<void>> {
+    const access = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (isErr(access)) return access;
+    if (!access.value) return ErrCode(MessageCode.RECIPIENT_NOT_MEMBER);
+    return Ok(undefined);
+  }
+
+  async validateTargetFolder(folderId: number | null, subjectId: number, assistantId: number): Promise<Result<void>> {
+    if (folderId === null) return Ok(undefined);
+    const folder = await this.folderRepo.findById(folderId);
+    if (isErr(folder)) return folder;
+    if (!folder.value || folder.value.subject_id !== subjectId) {
+      return ErrCode(MessageCode.TARGET_FOLDER_NOT_FOUND);
+    }
+    if (folder.value.assistant_id !== assistantId) {
+      return ErrCode(MessageCode.ACCESS_DENIED);
+    }
+    return Ok(undefined);
+  }
+
+  async resolvePermission(deck: Deck, assistantId: number): Promise<Result<DeckPermission | null>> {
+    if (deck.owner_assistant_id === assistantId) return Ok("owner");
+
+    const [direct, folderShare] = await Promise.all([
+      this.repo.findDeckShare(deck.id, assistantId),
+      deck.folder_id !== null
+        ? this.repo.findFolderShareForDeck(deck.folder_id, assistantId)
+        : Promise.resolve(Ok<SharePermission | null>(null)),
+    ]);
+    if (isErr(direct)) return direct;
+    if (isErr(folderShare)) return folderShare;
+
+    return Ok(strongestDeckPermission(direct.value, folderShare.value));
+  }
+
+  async loadDeck(id: number): Promise<Result<Deck>> {
+    const found = await this.repo.findById(id);
+    if (isErr(found)) return found;
+    if (!found.value) return ErrCode(MessageCode.DECK_NOT_FOUND);
+    return Ok(found.value);
+  }
+
+  async loadOwned(id: number, assistantId: number): Promise<Result<Deck>> {
+    const found = await this.loadDeck(id);
+    if (isErr(found)) return found;
+    if (found.value.owner_assistant_id !== assistantId) {
+      return ErrCode(MessageCode.ACCESS_DENIED);
+    }
+    return found;
+  }
+
+  async loadWithPermission(id: number, assistantId: number, deniedMessage: string): Promise<Result<{
+    deck: Deck;
+    permission: DeckPermission;
+  }>> {
+    const found = await this.loadDeck(id);
+    if (isErr(found)) return found as Result<{ deck: Deck; permission: DeckPermission }>;
+    const permissionResult = await this.resolvePermission(found.value, assistantId);
+    if (isErr(permissionResult)) return permissionResult as Result<{ deck: Deck; permission: DeckPermission }>;
+    if (!permissionResult.value) return Err(deniedMessage, StatusByCode[ErrorCode.FORBIDDEN]);
+    return Ok({ deck: found.value, permission: permissionResult.value });
+  }
+}

@@ -327,3 +327,29 @@
   color: #94a3b8;
   font-size: 11px;
 }
+
+.tapiz-doc-context-menu {
+  transform-origin: top left;
+  animation: tapiz-doc-context-menu-in 130ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes tapiz-doc-context-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tapiz-doc-context-menu {
+    animation-duration: 1ms !important;
+  }
+}
+
+html.a11y-reduce-motion .tapiz-doc-context-menu {
+  animation-duration: 1ms !important;
+}

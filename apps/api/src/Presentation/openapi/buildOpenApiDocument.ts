@@ -31,6 +31,8 @@ import { bulkGradeImportContractManifest } from "../contracts/scoresheet/bulkGra
 import { scoresheetVersionContractManifest } from "../contracts/scoresheet/scoresheetVersionContracts";
 import { documentsContractManifest } from "../contracts/documents/documentsContracts";
 import { documentFoldersContractManifest } from "../contracts/documents/documentFoldersContracts";
+import { decksContractManifest } from "../contracts/decks/decksContracts";
+import { deckFoldersContractManifest } from "../contracts/decks/deckFoldersContracts";
 import {
   facultyManagerCoreContractManifest,
   fmDepartmentContractManifest,
@@ -102,6 +104,8 @@ const MANIFESTS: readonly ContractManifest[] = [
   scoresheetVersionContractManifest,
   documentsContractManifest,
   documentFoldersContractManifest,
+  decksContractManifest,
+  deckFoldersContractManifest,
   facultyManagerCoreContractManifest,
   fmDepartmentContractManifest,
   fmAssistantContractManifest,

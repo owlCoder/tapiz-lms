@@ -150,6 +150,27 @@ Class | Method | HTTP request | Description
 *BillingApi* | [**billingUsageForecast**](docs/BillingApi.md#billingusageforecast) | **GET** /admin/billing/usage/{boundType}/{boundId}/forecast | 
 *BillingApi* | [**billingUsageOverview**](docs/BillingApi.md#billingusageoverview) | **GET** /admin/billing/usage-overview | 
 *BillingApi* | [**billingVoid**](docs/BillingApi.md#billingvoid) | **POST** /admin/billing/{id}/void | 
+*DecksApi* | [**deckAcquireLease**](docs/DecksApi.md#deckacquirelease) | **POST** /decks/{id}/lease | 
+*DecksApi* | [**deckCreate**](docs/DecksApi.md#deckcreate) | **POST** /decks | 
+*DecksApi* | [**deckDelete**](docs/DecksApi.md#deckdelete) | **DELETE** /decks/{id} | 
+*DecksApi* | [**deckDuplicate**](docs/DecksApi.md#deckduplicate) | **POST** /decks/{id}/duplicate | 
+*DecksApi* | [**deckFolderCreate**](docs/DecksApi.md#deckfoldercreate) | **POST** /deck-folders | 
+*DecksApi* | [**deckFolderDelete**](docs/DecksApi.md#deckfolderdelete) | **DELETE** /deck-folders/{id} | 
+*DecksApi* | [**deckFolderMove**](docs/DecksApi.md#deckfoldermove) | **POST** /deck-folders/{id}/move | 
+*DecksApi* | [**deckFolderShare**](docs/DecksApi.md#deckfoldershare) | **POST** /deck-folders/{id}/shares | 
+*DecksApi* | [**deckFolderUnshare**](docs/DecksApi.md#deckfolderunshare) | **DELETE** /deck-folders/{id}/shares/{assistantId} | 
+*DecksApi* | [**deckFolderUpdate**](docs/DecksApi.md#deckfolderupdate) | **PATCH** /deck-folders/{id} | 
+*DecksApi* | [**deckGetById**](docs/DecksApi.md#deckgetbyid) | **GET** /decks/{id} | 
+*DecksApi* | [**deckGetShares**](docs/DecksApi.md#deckgetshares) | **GET** /decks/{id}/shares | 
+*DecksApi* | [**deckMarkSharesSeen**](docs/DecksApi.md#deckmarksharesseen) | **POST** /decks/shared/seen | 
+*DecksApi* | [**deckMove**](docs/DecksApi.md#deckmove) | **POST** /decks/{id}/move | 
+*DecksApi* | [**deckRefreshLease**](docs/DecksApi.md#deckrefreshlease) | **PATCH** /decks/{id}/lease | 
+*DecksApi* | [**deckReleaseLease**](docs/DecksApi.md#deckreleaselease) | **DELETE** /decks/{id}/lease | 
+*DecksApi* | [**deckShare**](docs/DecksApi.md#deckshare) | **POST** /decks/{id}/shares | 
+*DecksApi* | [**deckTree**](docs/DecksApi.md#decktree) | **GET** /decks/subject/{subjectId}/tree | 
+*DecksApi* | [**deckUnseenCount**](docs/DecksApi.md#deckunseencount) | **GET** /decks/shared/unseen-count | 
+*DecksApi* | [**deckUnshare**](docs/DecksApi.md#deckunshare) | **DELETE** /decks/{id}/shares/{assistantId} | 
+*DecksApi* | [**deckUpdate**](docs/DecksApi.md#deckupdate) | **PATCH** /decks/{id} | 
 *DepartmentsApi* | [**departmentQuotaGet**](docs/DepartmentsApi.md#departmentquotaget) | **GET** /admin/departments/{departmentId}/quota | 
 *DepartmentsApi* | [**departmentQuotaUpsert**](docs/DepartmentsApi.md#departmentquotaupsert) | **PUT** /admin/departments/{departmentId}/quota | 
 *DepartmentsApi* | [**departmentUsageList**](docs/DepartmentsApi.md#departmentusagelist) | **GET** /admin/faculties/{facultyId}/department-usage | 
@@ -678,6 +699,25 @@ Class | Method | HTTP request | Description
  - [BulkGradeImportCommitRequestRowsInner](docs/BulkGradeImportCommitRequestRowsInner.md)
  - [BulkGradeImportPreview200Response](docs/BulkGradeImportPreview200Response.md)
  - [BulkGradeImportPreview200ResponseRowsInner](docs/BulkGradeImportPreview200ResponseRowsInner.md)
+ - [DeckCreate201Response](docs/DeckCreate201Response.md)
+ - [DeckCreate201ResponseDeckConfig](docs/DeckCreate201ResponseDeckConfig.md)
+ - [DeckCreate201ResponseSlides](docs/DeckCreate201ResponseSlides.md)
+ - [DeckDuplicateRequest](docs/DeckDuplicateRequest.md)
+ - [DeckTree200Response](docs/DeckTree200Response.md)
+ - [DeckTree200ResponseMine](docs/DeckTree200ResponseMine.md)
+ - [DeckTree200ResponseMineDecksInner](docs/DeckTree200ResponseMineDecksInner.md)
+ - [DeckUpdateRequest](docs/DeckUpdateRequest.md)
+ - [DeckUpdateRequestDeckConfig](docs/DeckUpdateRequestDeckConfig.md)
+ - [DeckUpdateRequestSlides](docs/DeckUpdateRequestSlides.md)
+ - [DeckUpdateRequestSlidesSlidesInner](docs/DeckUpdateRequestSlidesSlidesInner.md)
+ - [DeckUpdateRequestSlidesSlidesInnerBackground](docs/DeckUpdateRequestSlidesSlidesInnerBackground.md)
+ - [DeckUpdateRequestSlidesSlidesInnerBackgroundOneOf](docs/DeckUpdateRequestSlidesSlidesInnerBackgroundOneOf.md)
+ - [DeckUpdateRequestSlidesSlidesInnerBackgroundOneOf1](docs/DeckUpdateRequestSlidesSlidesInnerBackgroundOneOf1.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInner](docs/DeckUpdateRequestSlidesSlidesInnerElementsInner.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf1](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf1.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf3](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf3.md)
  - [DepartmentQuotaGet200Response](docs/DepartmentQuotaGet200Response.md)
  - [DepartmentQuotaUpsertRequest](docs/DepartmentQuotaUpsertRequest.md)
  - [DepartmentUsageList200ResponseInner](docs/DepartmentUsageList200ResponseInner.md)

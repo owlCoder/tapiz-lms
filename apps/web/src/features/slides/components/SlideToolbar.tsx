@@ -1,0 +1,738 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Input, Select, Slider } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
+import type {
+  LineElement,
+  ShapeElement,
+  ShapeKind,
+  Slide,
+  SlideElement,
+} from "../models";
+import type { DeckSaveStatus } from "../hooks";
+import {
+  docFromText,
+  textFormattingOf,
+  textOf,
+  type TextFormatting,
+} from "./textElementFormat";
+import { DECK_TEMPLATES } from "../templates/deckTemplates";
+import { TapizColorPicker } from "./TapizColorPicker";
+
+interface SlideToolbarProps {
+  deckTitle: string;
+  slide: Slide | null;
+  editable: boolean;
+  saveStatus: DeckSaveStatus;
+  selected: SlideElement | null;
+  onBack: () => void;
+  onAddText: () => void;
+  onAddShape: (shape: ShapeKind) => void;
+  onAddLine: (endArrow?: boolean) => void;
+  onDeleteElement: () => void;
+  onDuplicateElement: () => void;
+  onReorder: (direction: "front" | "back") => void;
+  onUpdateElement: (elementId: string, patch: Partial<SlideElement>) => void;
+  onSlideBackground: (color: string) => void;
+  onOpenTemplates: () => void;
+  activeThemeId?: string;
+  onApplyTheme: (themeId: string) => void;
+  onPresentFromBeginning: () => void;
+  onPresentFromCurrent: () => void;
+  onOpenAbout: () => void;
+  canUndo: boolean;
+  canRedo: boolean;
+  onUndo: () => void;
+  onRedo: () => void;
+}
+
+const SHAPES: { kind: ShapeKind; Glyph: React.ComponentType<{ size?: number }>; labelKey: string }[] = [
+  { kind: "rect", Glyph: Icon.Square, labelKey: "toolbar.rect" },
+  { kind: "ellipse", Glyph: Icon.Circle, labelKey: "toolbar.ellipse" },
+  { kind: "triangle", Glyph: Icon.Triangle, labelKey: "toolbar.triangle" },
+];
+
+type RibbonTab = "home" | "insert" | "appearance" | "review";
+
+function ToolButton({
+  onClick, title, disabled, active, children,
+}: {
+  onClick: () => void;
+  title: string;
+  disabled?: boolean;
+  active?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title={title}
+      aria-label={title}
+      disabled={disabled}
+      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-txt-2 transition-colors disabled:pointer-events-none disabled:opacity-35 ${
+        active
+          ? "border-primary-300/25 bg-primary-300/12 text-primary-300"
+          : "border-transparent hover:bg-ink-300 hover:text-txt-1"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
+
+function RibbonAction({
+  icon,
+  label,
+  onClick,
+  disabled,
+  danger = false,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  onClick: () => void;
+  disabled?: boolean;
+  danger?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className={`flex h-8 items-center gap-2 rounded-lg px-2.5 text-xs font-medium transition-colors disabled:pointer-events-none disabled:opacity-35 ${
+        danger
+          ? "text-signal-400 hover:bg-signal-400/10"
+          : "text-txt-2 hover:bg-ink-300 hover:text-txt-1"
+      }`}
+    >
+      {icon}
+      <span>{label}</span>
+    </button>
+  );
+}
+
+function RibbonGroup({
+  label,
+  children,
+  className = "",
+}: {
+  label: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <section className={`slides-ribbon-group ${className}`}>
+      <div className="slides-ribbon-group-content">{children}</div>
+      <span className="slides-ribbon-group-label">{label}</span>
+    </section>
+  );
+}
+
+function ReviewCommand({
+  icon,
+  label,
+  description,
+  onClick,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  description: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="slides-review-command"
+    >
+      <span className="slides-review-command-icon">{icon}</span>
+      <span>
+        <strong>{label}</strong>
+        <small>{description}</small>
+      </span>
+    </button>
+  );
+}
+
+function SaveIndicator({ status }: { status: DeckSaveStatus }) {
+  const { t } = useTranslation("slides");
+  const map: Record<DeckSaveStatus, { label: string; className: string }> = {
+    saved: { label: t("save.saved"), className: "text-txt-4" },
+    saving: { label: t("save.saving"), className: "text-txt-3" },
+    dirty: { label: t("save.dirty"), className: "text-txt-3" },
+    conflict: { label: t("save.conflict"), className: "text-signal-400" },
+  };
+  const current = map[status];
+  return <span className={`text-2xs ${current.className}`}>{current.label}</span>;
+}
+
+function AlignGlyph({ align }: { align: TextFormatting["align"] }) {
+  const widths = align === "center" ? ["70%", "100%", "70%"]
+    : align === "right" ? ["70%", "100%", "82%"]
+    : ["70%", "100%", "82%"];
+  return (
+    <span className={`flex w-4 flex-col gap-[2px] ${align === "center" ? "items-center" : align === "right" ? "items-end" : "items-start"}`}>
+      {widths.map((width, index) => (
+        <span key={index} className="h-px bg-current" style={{ width }} />
+      ))}
+    </span>
+  );
+}
+
+function MetricInput({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <label className="grid min-w-[116px] grid-cols-[18px_1fr] items-center gap-1.5 text-2xs font-semibold text-txt-4">
+      <span className="text-center">{label}</span>
+      <span className="relative">
+        <Input
+          type="number"
+          value={Math.round(value)}
+          onChange={(event) => onChange(Number(event.target.value))}
+          className="h-8 w-full px-2 pr-7 text-xs tabular-nums"
+        />
+        <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 font-mono text-3xs text-txt-4">
+          px
+        </span>
+      </span>
+    </label>
+  );
+}
+
+function CompactSlider({
+  label,
+  value,
+  valueLabel,
+  min,
+  max,
+  step = 1,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  valueLabel: string;
+  min: number;
+  max: number;
+  step?: number;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <Slider
+      label={label}
+      valueLabel={valueLabel}
+      min={min}
+      max={max}
+      step={step}
+      value={value}
+      onChange={(event) => onChange(Number(event.target.value))}
+      className="slides-compact-slider"
+    />
+  );
+}
+
+function ThemePreview({
+  themeId,
+  active,
+  onClick,
+}: {
+  themeId: string;
+  active: boolean;
+  onClick: () => void;
+}) {
+  const theme = DECK_TEMPLATES.find((candidate) => candidate.id === themeId) ?? DECK_TEMPLATES[0];
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title={theme.name}
+      aria-label={theme.name}
+      aria-pressed={active}
+      className={`slides-theme-chip ${active ? "is-active" : ""}`}
+    >
+      <span>
+        {[theme.palette.background, theme.palette.surface, theme.palette.accent, theme.palette.secondary].map((color) => (
+          <i key={color} style={{ background: color }} />
+        ))}
+      </span>
+      <small>{theme.name}</small>
+    </button>
+  );
+}
+
+export function SlideToolbar({
+  deckTitle,
+  slide,
+  editable,
+  saveStatus,
+  selected,
+  onBack,
+  onAddText,
+  onAddShape,
+  onAddLine,
+  onDeleteElement,
+  onDuplicateElement,
+  onReorder,
+  onUpdateElement,
+  onSlideBackground,
+  onOpenTemplates,
+  activeThemeId,
+  onApplyTheme,
+  onPresentFromBeginning,
+  onPresentFromCurrent,
+  onOpenAbout,
+  canUndo,
+  canRedo,
+  onUndo,
+  onRedo,
+}: SlideToolbarProps) {
+  const { t } = useTranslation("slides");
+  const [activeTab, setActiveTab] = useState<RibbonTab>("home");
+  const textFormatting = selected?.type === "text" ? textFormattingOf(selected) : null;
+  const slideBackground = slide?.background?.type === "color" ? slide.background.color : "#ffffff";
+  const currentThemeId = activeThemeId && DECK_TEMPLATES.some((theme) => theme.id === activeThemeId)
+    ? activeThemeId
+    : DECK_TEMPLATES[0].id;
+  const currentThemeIndex = DECK_TEMPLATES.findIndex((theme) => theme.id === currentThemeId);
+  const suggestedThemes = [0, 5, 11, 17].map(
+    (offset) => DECK_TEMPLATES[(currentThemeIndex + offset + 1) % DECK_TEMPLATES.length],
+  );
+
+  const updateTextFormatting = (patch: Partial<TextFormatting>) => {
+    if (!selected || selected.type !== "text" || !textFormatting) return;
+    onUpdateElement(selected.id, {
+      content: docFromText(textOf(selected), { ...textFormatting, ...patch }),
+    } as Partial<SlideElement>);
+  };
+
+  return (
+    <div className="relative z-30 shrink-0 border-b border-border/60 bg-ink-100/95 backdrop-blur">
+      <div className="flex min-h-12 items-center gap-3 px-3 py-2">
+        <button
+          type="button"
+          onClick={onBack}
+          title={t("toolbar.back")}
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-txt-3 transition-colors hover:bg-ink-300 hover:text-txt-1"
+        >
+          <Icon.ChevronLeft size={17} />
+        </button>
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-300/10 text-primary-300">
+          <Icon.Presentation size={16} />
+        </span>
+        <div className="min-w-0">
+          <div className="truncate text-sm font-semibold text-txt-1">{deckTitle}</div>
+          <div className="mt-0.5 flex items-center gap-1.5">
+            <span className={`h-1.5 w-1.5 rounded-full ${
+              saveStatus === "saved" ? "bg-emerald-400"
+                : saveStatus === "conflict" ? "bg-signal-400"
+                : "bg-amber-400"
+            }`} />
+            {editable ? <SaveIndicator status={saveStatus} /> : (
+              <span className="text-2xs text-txt-4">{t("lease.readOnly")}</span>
+            )}
+          </div>
+        </div>
+        <span className="mx-1 h-7 w-px bg-border/60" />
+        <ToolButton onClick={onUndo} title={`${t("toolbar.undo")} (Ctrl+Z)`} disabled={!editable || !canUndo}>
+          <Icon.RotateCcw size={15} />
+        </ToolButton>
+        <ToolButton onClick={onRedo} title={`${t("toolbar.redo")} (Ctrl+Y)`} disabled={!editable || !canRedo}>
+          <Icon.RotateCcw size={15} className="-scale-x-100" />
+        </ToolButton>
+
+        <div className="ml-auto flex items-center gap-2">
+          <span className="hidden text-2xs text-txt-4 xl:block">{t("toolbar.editInline")}</span>
+          <button
+            type="button"
+            onClick={onPresentFromCurrent}
+            title={t("toolbar.presentCurrent")}
+            aria-label={t("toolbar.presentCurrent")}
+            className="btn-primary flex h-9 w-9 items-center justify-center p-0"
+          >
+            <Icon.Play size={16} />
+          </button>
+        </div>
+      </div>
+
+      <>
+          <div className="slides-ribbon-tabs border-t border-border/45 bg-ink-200/55">
+            {(["home", "insert", "appearance", "review"] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setActiveTab(tab)}
+                className={activeTab === tab ? "is-active" : ""}
+              >
+                {t(`toolbar.tabs.${tab}`)}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={onOpenAbout}
+              className="slides-ribbon-tabs-about"
+            >
+              <Icon.Info size={14} />
+              {t("toolbar.about")}
+            </button>
+          </div>
+          <div className="slides-ribbon bg-ink-200/55">
+          {editable && activeTab === "insert" ? (
+            <>
+              <RibbonGroup label={t("toolbar.textGroup")}>
+                <RibbonAction
+                  icon={<Icon.Type size={15} />}
+                  label={t("toolbar.text")}
+                  onClick={onAddText}
+                />
+                <span className="px-1 text-3xs text-txt-4">{t("toolbar.textGroupHint")}</span>
+              </RibbonGroup>
+              <RibbonGroup label={t("toolbar.shapesGroup")}>
+                <div className="grid grid-cols-2 gap-x-1">
+                  {SHAPES.map(({ kind, Glyph, labelKey }) => (
+                    <RibbonAction
+                      key={kind}
+                      icon={<Glyph size={15} />}
+                      label={t(labelKey)}
+                      onClick={() => onAddShape(kind)}
+                    />
+                  ))}
+                </div>
+              </RibbonGroup>
+              <RibbonGroup label={t("toolbar.linesGroup")}>
+                <div className="grid grid-cols-2 gap-x-1">
+                  <RibbonAction
+                    icon={<Icon.Minus size={15} />}
+                    label={t("toolbar.addLine")}
+                    onClick={() => onAddLine(false)}
+                  />
+                  <RibbonAction
+                    icon={<Icon.ArrowRight size={15} />}
+                    label={t("toolbar.addArrow")}
+                    onClick={() => onAddLine(true)}
+                  />
+                </div>
+                <span className="px-1 text-3xs text-txt-4">{t("toolbar.linesGroupHint")}</span>
+              </RibbonGroup>
+            </>
+          ) : null}
+
+          {editable && activeTab === "home" ? <RibbonGroup label={t("toolbar.styleGroup")} className="slides-ribbon-style-group">
+            <div className="flex items-center gap-1.5">
+              <TapizColorPicker
+                value={selected?.type === "text"
+                  ? textFormatting?.color ?? "#171321"
+                  : selected?.type === "shape"
+                    ? (selected as ShapeElement).fill ?? "#7759c2"
+                    : selected?.type === "line"
+                      ? (selected as LineElement).stroke ?? "#171321"
+                      : slideBackground}
+                title={selected ? t(`inspector.type.${selected.type}`) : t("inspector.background")}
+                onChange={(color) => {
+                  if (!selected) onSlideBackground(color);
+                  else if (selected.type === "text") updateTextFormatting({ color });
+                  else if (selected.type === "shape") onUpdateElement(selected.id, { fill: color } as Partial<SlideElement>);
+                  else if (selected.type === "line") onUpdateElement(selected.id, { stroke: color } as Partial<SlideElement>);
+                }}
+              />
+              {selected?.type === "text" && textFormatting ? (
+                <>
+                  <Select
+                    value={textFormatting.fontFamily}
+                    onChange={(event) => updateTextFormatting({ fontFamily: event.target.value })}
+                    className="h-8 w-36 shrink-0 py-0 text-xs"
+                    aria-label={t("inspector.font")}
+                  >
+                    {["Arial", "Georgia", "Times New Roman", "Courier New", "DejaVu Sans"].map((font) => (
+                      <option key={font} value={font}>{font}</option>
+                    ))}
+                  </Select>
+                  <Input
+                    type="number"
+                    min={8}
+                    max={320}
+                    value={textFormatting.fontSize}
+                    onChange={(event) => updateTextFormatting({
+                      fontSize: Math.max(8, Math.min(320, Number(event.target.value))),
+                    })}
+                    className="h-8 w-16 shrink-0 px-2 text-xs tabular-nums"
+                    aria-label={t("inspector.fontSize")}
+                  />
+                  <CompactSlider
+                    min={0.7}
+                    max={1.8}
+                    step={0.05}
+                    value={selected.lineHeight ?? 1.16}
+                    valueLabel={(selected.lineHeight ?? 1.16).toFixed(2)}
+                    label={t("inspector.lineHeight")}
+                    onChange={(lineHeight) => onUpdateElement(selected.id, { lineHeight })}
+                  />
+                </>
+              ) : (
+                <span className="px-1 text-xs text-txt-3">{t("toolbar.slideBackground")}</span>
+              )}
+            </div>
+            <div className="flex items-center gap-1">
+              {selected?.type === "text" && textFormatting ? (
+                <>
+                  <ToolButton
+                    onClick={() => updateTextFormatting({ bold: !textFormatting.bold })}
+                    title={t("inspector.bold")}
+                    active={textFormatting.bold}
+                  >
+                    <span className="text-sm font-bold">B</span>
+                  </ToolButton>
+                  {(["left", "center", "right"] as const).map((align) => (
+                    <ToolButton
+                      key={align}
+                      onClick={() => updateTextFormatting({ align })}
+                      title={t(`inspector.align.${align}`)}
+                      active={textFormatting.align === align}
+                    >
+                      <AlignGlyph align={align} />
+                    </ToolButton>
+                  ))}
+                  <CompactSlider
+                    min={-12}
+                    max={20}
+                    step={0.5}
+                    value={selected.letterSpacing ?? 0}
+                    valueLabel={`${selected.letterSpacing ?? 0}px`}
+                    label={t("inspector.letterSpacing")}
+                    onChange={(letterSpacing) => onUpdateElement(selected.id, { letterSpacing })}
+                  />
+                </>
+              ) : (
+                <span className="px-1 text-3xs text-txt-4">{t("toolbar.selectTextHint")}</span>
+              )}
+            </div>
+          </RibbonGroup> : null}
+
+          {editable && activeTab === "appearance" ? (
+            <>
+            <RibbonGroup label={t("toolbar.backgroundGroup")}>
+              <div className="flex items-center gap-2">
+                <TapizColorPicker
+                  value={slideBackground}
+                  title={t("inspector.background")}
+                  onChange={onSlideBackground}
+                />
+                <span className="text-xs text-txt-3">{t("toolbar.slideBackground")}</span>
+                {selected?.type === "shape" ? (
+                  <>
+                    <TapizColorPicker
+                      value={selected.fill ?? "#7759c2"}
+                      title={t("inspector.fill")}
+                      onChange={(fill) => onUpdateElement(selected.id, { fill } as Partial<SlideElement>)}
+                    />
+                    <TapizColorPicker
+                      value={selected.stroke ?? "#171321"}
+                      title={t("inspector.stroke")}
+                      onChange={(stroke) => onUpdateElement(selected.id, { stroke } as Partial<SlideElement>)}
+                    />
+                  </>
+                ) : null}
+              </div>
+            </RibbonGroup>
+            <RibbonGroup label={t("toolbar.themesGroup")} className="slides-ribbon-themes-group">
+              <div className="flex items-center gap-1.5">
+                <ThemePreview
+                  themeId={currentThemeId}
+                  active
+                  onClick={() => onApplyTheme(currentThemeId)}
+                />
+                {suggestedThemes.map((theme) => (
+                  <ThemePreview
+                    key={theme.id}
+                    themeId={theme.id}
+                    active={false}
+                    onClick={() => onApplyTheme(theme.id)}
+                  />
+                ))}
+                <button
+                  type="button"
+                  onClick={onOpenTemplates}
+                  title={t("toolbar.expandThemes")}
+                  aria-label={t("toolbar.expandThemes")}
+                  className="slides-theme-expand"
+                >
+                  <Icon.ChevronDown size={15} />
+                </button>
+              </div>
+            </RibbonGroup>
+            </>
+          ) : null}
+
+          {editable && activeTab === "appearance" && selected?.type === "shape" ? (
+            <RibbonGroup label={t("toolbar.effectsGroup")}>
+              <div className="flex items-center gap-2">
+                <ToolButton
+                  onClick={() => onUpdateElement(selected.id, {
+                    shadow: selected.shadow ? undefined : {
+                      color: "#171321", offsetX: 10, offsetY: 12, blur: 0,
+                    },
+                  } as Partial<SlideElement>)}
+                  title={t("inspector.shadow")}
+                  active={Boolean(selected.shadow)}
+                >
+                  <Icon.Layers size={15} />
+                </ToolButton>
+                <CompactSlider
+                  min={0}
+                  max={80}
+                  value={selected.cornerRadius ?? 0}
+                  valueLabel={`${Math.round(selected.cornerRadius ?? 0)}px`}
+                  label={t("inspector.cornerRadius")}
+                  onChange={(cornerRadius) => onUpdateElement(selected.id, { cornerRadius } as Partial<SlideElement>)}
+                />
+              </div>
+              {selected.shadow ? (
+                <div className="flex items-center gap-2">
+                  <TapizColorPicker
+                    value={selected.shadow.color}
+                    title={t("inspector.shadowColor")}
+                    onChange={(color) => onUpdateElement(selected.id, {
+                      shadow: { ...selected.shadow!, color },
+                    } as Partial<SlideElement>)}
+                  />
+                  <CompactSlider
+                    min={-40}
+                    max={40}
+                    value={selected.shadow.offsetX}
+                    valueLabel={`${selected.shadow.offsetX}px`}
+                    label={t("inspector.shadowX")}
+                    onChange={(offsetX) => onUpdateElement(selected.id, {
+                      shadow: { ...selected.shadow!, offsetX },
+                    } as Partial<SlideElement>)}
+                  />
+                  <CompactSlider
+                    min={-40}
+                    max={40}
+                    value={selected.shadow.offsetY}
+                    valueLabel={`${selected.shadow.offsetY}px`}
+                    label={t("inspector.shadowY")}
+                    onChange={(offsetY) => onUpdateElement(selected.id, {
+                      shadow: { ...selected.shadow!, offsetY },
+                    } as Partial<SlideElement>)}
+                  />
+                  <CompactSlider
+                    min={0}
+                    max={40}
+                    value={selected.shadow.blur}
+                    valueLabel={`${selected.shadow.blur}px`}
+                    label={t("inspector.shadowBlur")}
+                    onChange={(blur) => onUpdateElement(selected.id, {
+                      shadow: { ...selected.shadow!, blur },
+                    } as Partial<SlideElement>)}
+                  />
+                </div>
+              ) : null}
+            </RibbonGroup>
+          ) : null}
+
+          {editable && activeTab === "appearance" ? <RibbonGroup label={t("toolbar.positionGroup")}>
+            {selected ? (
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+                <>
+                  <MetricInput label="X" value={selected.x} onChange={(x) => onUpdateElement(selected.id, { x })} />
+                  <MetricInput label="Y" value={selected.y} onChange={(y) => onUpdateElement(selected.id, { y })} />
+                  <MetricInput label="W" value={selected.w} onChange={(w) => onUpdateElement(selected.id, { w })} />
+                  <MetricInput label="H" value={selected.h} onChange={(h) => onUpdateElement(selected.id, { h })} />
+                </>
+              </div>
+            ) : <span className="px-1 text-3xs text-txt-4">{t("toolbar.selectHint")}</span>}
+          </RibbonGroup> : null}
+
+          {editable && activeTab === "appearance" ? <RibbonGroup label={t("toolbar.transformGroup")}>
+            {selected ? (
+              <>
+                <CompactSlider
+                  min={0}
+                  max={360}
+                  value={selected.rotation}
+                  valueLabel={`${Math.round(selected.rotation)}°`}
+                  label={t("inspector.rotation")}
+                  onChange={(rotation) => onUpdateElement(selected.id, { rotation })}
+                />
+                <CompactSlider
+                  min={10}
+                  max={100}
+                  value={Math.round((selected.opacity ?? 1) * 100)}
+                  valueLabel={`${Math.round((selected.opacity ?? 1) * 100)}%`}
+                  label={t("inspector.opacity")}
+                  onChange={(opacity) => onUpdateElement(selected.id, { opacity: opacity / 100 })}
+                />
+              </>
+            ) : <span className="px-1 text-3xs text-txt-4">{t("toolbar.selectHint")}</span>}
+          </RibbonGroup> : null}
+
+          {editable && activeTab === "home" ? <RibbonGroup label={t("toolbar.arrangeGroup")}>
+            <div className="grid grid-cols-2 gap-x-1">
+              <RibbonAction
+                icon={<Icon.Copy size={15} />}
+                label={t("toolbar.duplicate")}
+                onClick={onDuplicateElement}
+                disabled={!selected}
+              />
+              <RibbonAction
+                icon={<Icon.ChevronsUp size={15} />}
+                label={t("toolbar.bringFront")}
+                onClick={() => onReorder("front")}
+                disabled={!selected}
+              />
+              <RibbonAction
+                icon={<Icon.ChevronsDown size={15} />}
+                label={t("toolbar.sendBack")}
+                onClick={() => onReorder("back")}
+                disabled={!selected}
+              />
+              <RibbonAction
+                icon={<Icon.Trash size={15} />}
+                label={t("toolbar.deleteElement")}
+                onClick={onDeleteElement}
+                disabled={!selected}
+                danger
+              />
+            </div>
+          </RibbonGroup> : null}
+
+          {!editable && activeTab !== "review" ? (
+            <RibbonGroup label={t("toolbar.readOnlyGroup")}>
+              <div className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-300/55 px-3 py-2">
+                <Icon.Lock size={17} className="text-txt-4" />
+                <div>
+                  <strong className="block text-xs font-semibold text-txt-2">{t("toolbar.readOnlyTitle")}</strong>
+                  <span className="block text-3xs text-txt-4">{t("toolbar.readOnlyHint")}</span>
+                </div>
+              </div>
+            </RibbonGroup>
+          ) : null}
+
+          {activeTab === "review" ? (
+            <RibbonGroup label={t("toolbar.startSlideShowGroup")}>
+              <div className="flex items-stretch gap-2">
+                <ReviewCommand
+                  icon={<Icon.Presentation size={19} />}
+                  label={t("toolbar.presentBeginning")}
+                  description={t("toolbar.presentBeginningHint")}
+                  onClick={onPresentFromBeginning}
+                />
+                <ReviewCommand
+                  icon={<Icon.Play size={19} />}
+                  label={t("toolbar.presentCurrent")}
+                  description={t("toolbar.presentCurrentHint")}
+                  onClick={onPresentFromCurrent}
+                />
+              </div>
+            </RibbonGroup>
+          ) : null}
+        </div>
+        </>
+    </div>
+  );
+}

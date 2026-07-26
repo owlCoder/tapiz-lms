@@ -35,7 +35,7 @@ export function RibbonTabs({ activeTab, onTabChange, onHelpClick }: Props) {
         onClick={onHelpClick}
         className="ml-auto flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs-plus font-medium text-txt-3 transition-colors hover:bg-ink-200 hover:text-txt-1"
       >
-        <Icon.HelpCircle size={14} />
+        <Icon.Info size={14} />
         {t("ribbon.help")}
       </button>
     </div>

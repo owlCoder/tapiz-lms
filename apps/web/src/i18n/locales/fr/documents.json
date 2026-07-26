@@ -102,9 +102,12 @@
     "clearFormatting": "Effacer la mise en forme",
     "copyDone": "Texte copié.",
     "cutDone": "Texte coupé.",
+    "pasteDone": "Texte collé.",
     "clearFormattingDone": "La mise en forme a été réinitialisée.",
     "clipboardError": "L'accès au presse-papiers a échoué.",
     "noSelection": "Sélectionnez d'abord du texte.",
+    "contextMenu": "Actions sur le document",
+    "selectAll": "Tout sélectionner",
     "undo": "Annuler",
     "redo": "Rétablir",
     "fontFamily": "Police",
@@ -170,6 +173,8 @@
     "pageFormat_withLabel": "Page 1 / 2"
   },
   "help": {
+    "panelTitle": "À propos",
+    "panelSubtitle": "Données essentielles et informations pertinentes",
     "appName": "Tapiz",
     "description": "Éditeur de documents pour les formulaires, décisions et supports de cours avec sauvegarde automatique intégrée et export PDF.",
     "release": "v{{version}} · RELEASE · core {{core}}",

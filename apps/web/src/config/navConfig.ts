@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
-import { Icons, Mail, HardDrive, Wrench, Server, Key, ClipboardCheck, CreditCard, CalendarMonth, SectionIcons } from "@tapizlabs/ui";
+import { Icons, Mail, HardDrive, Wrench, Server, Key, ClipboardCheck, CreditCard, CalendarMonth, SectionIcons, Presentation } from "@tapizlabs/ui";
 import { LicenseIcon } from "../features/license/components/LicenseIcon";
 
 export function getStudentNav(t: TFunction): NavEntry[] {
@@ -209,6 +209,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
         key: "alati", label: t("nav.tools"), icon: createElement(Wrench, { size: 13 }),
         items: [
           { label: t("nav.documents"), to: "/assistant/documents", icon: Icons.fileText, requiredFeature: "documents" },
+          { label: t("nav.slides"), to: "/assistant/slides", icon: createElement(Presentation, { size: 16 }), requiredFeature: "decks" },
           { label: t("nav.forms"), to: "/assistant/forms", icon: Icons.formIcon, requiredFeature: "forms" },
           { label: t("nav.mail"), to: "/assistant/mail", icon: createElement(Mail, { size: 16 }), requiredFeature: "mail" },
         ],

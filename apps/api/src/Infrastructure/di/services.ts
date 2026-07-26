@@ -54,6 +54,9 @@ import { buildAdminServices } from "./services/buildAdminServices";
 import { buildDocumentServices } from "./services/buildDocumentServices";
 import type { IDocumentService } from "../../Domain/services/documents/IDocumentService";
 import type { IDocumentFolderService } from "../../Domain/services/documents/IDocumentFolderService";
+import { buildDeckServices } from "./services/buildDeckServices";
+import type { IDeckService } from "../../Domain/services/decks/IDeckService";
+import type { IDeckFolderService } from "../../Domain/services/decks/IDeckFolderService";
 import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
 import { PlanDefinitionService } from "../../Application/services/plan/PlanDefinitionService";
 import { buildInfraServices, type InfraServices } from "./services/buildInfraServices";
@@ -109,6 +112,8 @@ export interface AppServices extends PlanningServices, ApiKeyServices, InfraServ
   activityLogService:      IActivityLogService;
   documentService:         IDocumentService;
   documentFolderService:   IDocumentFolderService;
+  deckService:             IDeckService;
+  deckFolderService:       IDeckFolderService;
   planDefinitionService:   IPlanDefinitionService;
   mailboxClient:           IMailboxServiceClient;
   resourceBookingService:  IResourceBookingService;
@@ -139,6 +144,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const knowledge = buildKnowledgeServices(r, logger, storageService, content.activityLogService, scopeResolver);
   const admin = buildAdminServices(r, logger);
   const documents = buildDocumentServices(r);
+  const decks = buildDeckServices(r);
   const infra = buildInfraServices(r, logger, content.auditService, admin.reportService, emailService);
 
   return {
@@ -152,6 +158,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...knowledge,
     ...admin,
     ...documents,
+    ...decks,
     planDefinitionService,
     ...infra,
     mailboxClient,

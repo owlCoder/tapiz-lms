@@ -35,5 +35,16 @@ export function useClipboardActions(editor: Editor) {
     }
   };
 
-  return { copySelection, cutSelection };
+  const pasteSelection = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (!text) return;
+      editor.chain().focus().insertContent(text).run();
+      showToast(t("editor.pasteDone"), true);
+    } catch {
+      showToast(t("editor.clipboardError"), false);
+    }
+  };
+
+  return { copySelection, cutSelection, pasteSelection };
 }

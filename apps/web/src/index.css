@@ -6,6 +6,7 @@
 @import "./css/mail.css";
 @import "./css/admin-tables.css";
 @import "./features/landing/styles/effects.css";
+@import "./features/slides/styles/slides.css";
 
 @source "./**/*.{ts,tsx}";
 /* Design-system components carry their own Tailwind classes (rounded-md,

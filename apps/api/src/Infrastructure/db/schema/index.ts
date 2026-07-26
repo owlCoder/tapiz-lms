@@ -15,6 +15,7 @@ export * from "./draft.schema";
 export * from "./officeHours.schema";
 export * from "./activityLog.schema";
 export * from "./document.schema";
+export * from "./deck.schema";
 
 export * from "./exam.schema";
 export * from "./team.schema";

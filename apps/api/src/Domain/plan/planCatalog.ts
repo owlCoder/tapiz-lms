@@ -15,6 +15,7 @@ export const FEATURE_KEYS = [
   "forms",
   "csv_export",
   "documents",
+  "decks",
   "absence_reports",
   "admin_panel",
   "sso",

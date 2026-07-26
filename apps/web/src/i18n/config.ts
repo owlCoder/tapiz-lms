@@ -22,6 +22,7 @@ export type Namespace =
   | 'changelog'
   | 'audit'
   | 'documents'
+  | 'slides'
   | 'mail'
   | 'storageAdmin'
   | 'integration'
@@ -54,6 +55,7 @@ const loaders: Record<Lang, NsLoaders> = {
     changelog:     () => import('./locales/sr/changelog.json'),
     audit:         () => import('./locales/sr/audit.json'),
     documents:     () => import('./locales/sr/documents.json'),
+    slides:     () => import('./locales/sr/slides.json'),
     mail:          () => import('./locales/sr/mail.json'),
     storageAdmin:  () => import('./locales/sr/storageAdmin.json'),
     integration:   () => import('./locales/sr/integration.json'),
@@ -83,6 +85,7 @@ const loaders: Record<Lang, NsLoaders> = {
     changelog:     () => import('./locales/sr-Cyrl/changelog.json'),
     audit:         () => import('./locales/sr-Cyrl/audit.json'),
     documents:     () => import('./locales/sr-Cyrl/documents.json'),
+    slides:     () => import('./locales/sr-Cyrl/slides.json'),
     mail:          () => import('./locales/sr-Cyrl/mail.json'),
     storageAdmin:  () => import('./locales/sr-Cyrl/storageAdmin.json'),
     integration:   () => import('./locales/sr-Cyrl/integration.json'),
@@ -112,6 +115,7 @@ const loaders: Record<Lang, NsLoaders> = {
     changelog:     () => import('./locales/en/changelog.json'),
     audit:         () => import('./locales/en/audit.json'),
     documents:     () => import('./locales/en/documents.json'),
+    slides:     () => import('./locales/en/slides.json'),
     mail:          () => import('./locales/en/mail.json'),
     storageAdmin:  () => import('./locales/en/storageAdmin.json'),
     integration:   () => import('./locales/en/integration.json'),
@@ -141,6 +145,7 @@ const loaders: Record<Lang, NsLoaders> = {
   changelog:     () => import('./locales/hu/changelog.json'),
   audit:         () => import('./locales/hu/audit.json'),
   documents:     () => import('./locales/hu/documents.json'),
+  slides:     () => import('./locales/hu/slides.json'),
   mail:          () => import('./locales/hu/mail.json'),
   storageAdmin:  () => import('./locales/hu/storageAdmin.json'),
   integration:   () => import('./locales/hu/integration.json'),
@@ -170,6 +175,7 @@ fr: {
   changelog:     () => import('./locales/fr/changelog.json'),
   audit:         () => import('./locales/fr/audit.json'),
   documents:     () => import('./locales/fr/documents.json'),
+  slides:     () => import('./locales/fr/slides.json'),
   mail:          () => import('./locales/fr/mail.json'),
   storageAdmin:  () => import('./locales/fr/storageAdmin.json'),
   integration:   () => import('./locales/fr/integration.json'),
@@ -223,7 +229,7 @@ async function loadNamespace(lang: Lang, ns: Namespace) {
 const ALL_NAMESPACES: Namespace[] = [
   'common', 'landing', 'auth', 'dashboard', 'analytics', 'attendance',
   'scoresheet', 'subjects', 'knowledge', 'forms', 'admin', 'settings',
-  'onboarding', 'notifications', 'calendar', 'misc', 'changelog', 'audit', 'documents', 'mail',
+  'onboarding', 'notifications', 'calendar', 'misc', 'changelog', 'audit', 'documents', 'slides', 'mail',
   'storageAdmin', 'transcript',
 ]
 

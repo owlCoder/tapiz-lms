@@ -102,9 +102,12 @@
     "clearFormatting": "Formázás törlése",
     "copyDone": "Szöveg másolva.",
     "cutDone": "Szöveg kivágva.",
+    "pasteDone": "Szöveg beillesztve.",
     "clearFormattingDone": "A formázás alapértelmezettre állítva.",
     "clipboardError": "A vágólap elérése sikertelen.",
     "noSelection": "Előbb jelöljön ki szöveget.",
+    "contextMenu": "Dokumentumműveletek",
+    "selectAll": "Összes kijelölése",
     "undo": "Visszavonás",
     "redo": "Újra",
     "fontFamily": "Betűtípus",
@@ -170,6 +173,8 @@
     "pageFormat_withLabel": "1 / 2 oldal"
   },
   "help": {
+    "panelTitle": "Az alkalmazásról",
+    "panelSubtitle": "Alapadatok és releváns információk",
     "appName": "Tapiz",
     "description": "Dokumentszerkesztő tantárgyi űrlapokhoz, döntésekhez és oktatási anyagokhoz beépített automatikus mentéssel és PDF exporttal.",
     "release": "v{{version}} · RELEASE · core {{core}}",

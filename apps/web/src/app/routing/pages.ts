@@ -27,6 +27,7 @@ export const ScoreSheetsPage = lazyWithNs(() => import("../../pages/assistant/na
 export const PostsPage = lazyWithNs(() => import("../../pages/assistant/nastava/PostsPage"), ["subjects"]);
 export const MaterialsPage = lazyWithNs(() => import("../../pages/assistant/nastava/MaterialsPage"), ["subjects"]);
 export const DocumentsPage = lazyWithNs(() => import("../../pages/assistant/nastava/DocumentsPage"), ["documents"]);
+export const SlidesPage = lazyWithNs(() => import("../../pages/assistant/nastava/SlidesPage"), ["slides"]);
 export const OfficeHoursPage = lazyWithNs(() => import("../../pages/assistant/nastava/OfficeHoursPage"), ["subjects"]);
 export const ResourceBookingPage = lazyWithNs(() => import("../../pages/assistant/nastava/ResourceBookingPage"), ["resourceBooking"]);
 export const MyTimetablePage = lazyWithNs(() => import("../../pages/assistant/nastava/MyTimetablePage"), ["timetable", "resourceBooking"]);

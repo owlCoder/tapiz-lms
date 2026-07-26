@@ -410,3 +410,20 @@ CREATE INDEX IF NOT EXISTS idx_teacher_availability_assistant_day ON teacher_ava
 CREATE INDEX IF NOT EXISTS idx_room_availability_room_day     ON room_availability (room_id, day_of_week);
 CREATE INDEX IF NOT EXISTS idx_timetable_entries_student_group ON timetable_entries (student_group_id);
 CREATE INDEX IF NOT EXISTS idx_timetable_entries_locked        ON timetable_entries (version_id, is_locked);
+
+-- ── decks feature (Tapiz Slides) ──────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_deck_folders_subject   ON deck_folders (subject_id);
+CREATE INDEX IF NOT EXISTS idx_deck_folders_parent    ON deck_folders (parent_id);
+CREATE INDEX IF NOT EXISTS idx_deck_folders_assistant ON deck_folders (assistant_id);
+
+CREATE INDEX IF NOT EXISTS idx_decks_subject          ON decks (subject_id);
+CREATE INDEX IF NOT EXISTS idx_decks_folder           ON decks (folder_id);
+CREATE INDEX IF NOT EXISTS idx_decks_owner            ON decks (owner_assistant_id);
+-- Lease expiry sweeps
+CREATE INDEX IF NOT EXISTS idx_decks_editing_expires  ON decks (editing_expires_at);
+
+-- One share row per (deck, assistant) and per (folder, assistant)
+CREATE UNIQUE INDEX IF NOT EXISTS deck_shares_deck_assistant_unique   ON deck_shares (deck_id, assistant_id);
+CREATE UNIQUE INDEX IF NOT EXISTS deck_shares_folder_assistant_unique ON deck_shares (folder_id, assistant_id);
+-- "Shared with me" lookup
+CREATE INDEX IF NOT EXISTS idx_deck_shares_assistant  ON deck_shares (assistant_id);

@@ -1,0 +1,179 @@
+import { memo } from "react";
+import type { SlideElement, TextElement, ShapeElement, LineElement, ImageElement } from "../../models";
+
+/**
+ * Renders one element's visual content, without any selection/interaction chrome — the wrapper in
+ * `SlideCanvas` owns positioning, so this component only draws what is inside the box. Splitting it
+ * this way keeps the presentation mode and the editor rendering pixel-identical.
+ */
+interface SlideElementViewProps {
+  element: SlideElement;
+}
+
+function TextContent({ element }: { element: TextElement }) {
+  const align = element.vAlign ?? "top";
+  const justify = align === "middle" ? "center" : align === "bottom" ? "flex-end" : "flex-start";
+  return (
+    <div className="flex h-full w-full flex-col overflow-hidden" style={{ justifyContent: justify }}>
+      <div
+        className="slides-text-content"
+        style={{
+          lineHeight: element.lineHeight,
+          letterSpacing: element.letterSpacing === undefined ? undefined : `${element.letterSpacing}px`,
+        }}
+      >
+        {renderTiptap(element.content)}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Minimal Tiptap-JSON renderer for the canvas. The editor writes the same node subset the server
+ * sanitizer whitelists, so this only needs to cover headings, paragraphs, lists and text marks.
+ */
+function renderTiptap(doc: TextElement["content"]): React.ReactNode {
+  const nodes = Array.isArray(doc?.content) ? doc.content : [];
+  return nodes.map((node, i) => renderNode(node as TiptapNodeLike, i));
+}
+
+interface TiptapNodeLike {
+  type?: string;
+  text?: string;
+  attrs?: Record<string, unknown>;
+  marks?: { type: string; attrs?: Record<string, unknown> }[];
+  content?: unknown[];
+}
+
+function renderNode(node: TiptapNodeLike, key: number): React.ReactNode {
+  if (!node || typeof node !== "object") return null;
+
+  if (node.type === "text") {
+    let out: React.ReactNode = node.text ?? "";
+    for (const mark of node.marks ?? []) {
+      if (mark.type === "bold") out = <strong key={`b${key}`}>{out}</strong>;
+      else if (mark.type === "italic") out = <em key={`i${key}`}>{out}</em>;
+      else if (mark.type === "underline") out = <u key={`u${key}`}>{out}</u>;
+      else if (mark.type === "textStyle") {
+        const style: React.CSSProperties = {};
+        if (typeof mark.attrs?.color === "string") style.color = mark.attrs.color;
+        if (typeof mark.attrs?.fontSize === "string") style.fontSize = mark.attrs.fontSize;
+        if (typeof mark.attrs?.fontFamily === "string") style.fontFamily = mark.attrs.fontFamily;
+        out = <span key={`s${key}`} style={style}>{out}</span>;
+      }
+    }
+    return <span key={key}>{out}</span>;
+  }
+
+  const children = (node.content ?? []).map((c, i) => renderNode(c as TiptapNodeLike, i));
+  const align = typeof node.attrs?.textAlign === "string" ? node.attrs.textAlign : undefined;
+  const style = align ? ({ textAlign: align } as React.CSSProperties) : undefined;
+
+  switch (node.type) {
+    case "heading": {
+      const level = Number(node.attrs?.level ?? 1);
+      const Tag = (level === 1 ? "h1" : level === 2 ? "h2" : "h3") as "h1" | "h2" | "h3";
+      return <Tag key={key} style={style}>{children}</Tag>;
+    }
+    case "paragraph":
+      return <p key={key} style={style}>{children.length ? children : <br />}</p>;
+    case "bulletList":
+      return <ul key={key} style={style}>{children}</ul>;
+    case "orderedList":
+      return <ol key={key} style={style}>{children}</ol>;
+    case "listItem":
+      return <li key={key}>{children}</li>;
+    case "hardBreak":
+      return <br key={key} />;
+    default:
+      return <span key={key}>{children}</span>;
+  }
+}
+
+function ShapeContent({ element }: { element: ShapeElement }) {
+  const fill = element.fill ?? "#7759c2";
+  const stroke = element.stroke;
+  const strokeWidth = element.strokeWidth ?? 0;
+
+  if (element.shape === "ellipse") {
+    return (
+      <div
+        className="h-full w-full"
+        style={{
+          boxSizing: "border-box",
+          background: fill,
+          border: stroke ? `${strokeWidth}px solid ${stroke}` : undefined,
+          borderRadius: "50%",
+        }}
+      />
+    );
+  }
+  if (element.shape === "triangle") {
+    return (
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-full w-full">
+        <polygon points="50,0 100,100 0,100" fill={fill} stroke={stroke} strokeWidth={strokeWidth} vectorEffect="non-scaling-stroke" />
+      </svg>
+    );
+  }
+  if (element.shape === "arrow") {
+    return (
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-full w-full">
+        <polygon points="0,35 60,35 60,10 100,50 60,90 60,65 0,65" fill={fill} stroke={stroke} strokeWidth={strokeWidth} vectorEffect="non-scaling-stroke" />
+      </svg>
+    );
+  }
+  return (
+    <div
+      className="h-full w-full"
+      style={{
+        boxSizing: "border-box",
+        background: fill,
+        border: stroke ? `${strokeWidth}px solid ${stroke}` : undefined,
+        borderRadius: element.cornerRadius,
+      }}
+    />
+  );
+}
+
+function LineContent({ element }: { element: LineElement }) {
+  const stroke = element.stroke ?? "#171321";
+  const strokeWidth = element.strokeWidth ?? 4;
+  return (
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-full w-full overflow-visible">
+      <defs>
+        <marker id={`ah-${element.id}`} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 z" fill={stroke} />
+        </marker>
+      </defs>
+      <line
+        x1="0" y1="50" x2="100" y2="50"
+        stroke={stroke} strokeWidth={strokeWidth} vectorEffect="non-scaling-stroke"
+        markerEnd={element.endArrow ? `url(#ah-${element.id})` : undefined}
+        markerStart={element.startArrow ? `url(#ah-${element.id})` : undefined}
+      />
+    </svg>
+  );
+}
+
+/**
+ * Images reference a storage-service file id. Resolving those to a signed URL is part of the media
+ * upload work (not yet wired), so for now the element renders a labelled placeholder rather than a
+ * broken image — the geometry is still real, so layout work is unaffected.
+ */
+function ImagePlaceholder({ element }: { element: ImageElement }) {
+  return (
+    <div className="flex h-full w-full items-center justify-center rounded-sm border border-dashed border-border bg-ink-300/40 text-txt-4">
+      <span className="px-2 text-center text-xs">{element.alt || "Slika"}</span>
+    </div>
+  );
+}
+
+export const SlideElementView = memo(function SlideElementView({ element }: SlideElementViewProps) {
+  switch (element.type) {
+    case "text":  return <TextContent element={element} />;
+    case "shape": return <ShapeContent element={element} />;
+    case "line":  return <LineContent element={element} />;
+    case "image": return <ImagePlaceholder element={element} />;
+    default:      return null;
+  }
+});

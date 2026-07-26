@@ -13,7 +13,7 @@ const ALLOWED_MARKS = new Set([
 const ALIGN_VALUES = new Set(["left", "center", "right", "justify"]);
 const MAX_INDENT = 8;
 const FONT_SIZE_MIN = 8;
-const FONT_SIZE_MAX = 48;
+const FONT_SIZE_MAX = 128;
 /** Font families offered by the editor. Restricting the set keeps PDF rendering predictable. */
 const ALLOWED_FONT_FAMILIES = new Set([
   "DejaVu Sans", "Arial", "Times New Roman", "Georgia", "Courier New",
@@ -27,11 +27,16 @@ function safeColor(value: unknown): string | undefined {
 }
 
 /** Parses a CSS font-size like "12px"/"12pt"/"12" and clamps to the allowed range. */
-function safeFontSize(value: unknown): string | undefined {
+export interface TiptapSanitizeOptions {
+  /** Documents default to 128px; fixed-canvas consumers such as Decks may override this. */
+  fontSizeMax?: number;
+}
+
+function safeFontSize(value: unknown, max = FONT_SIZE_MAX): string | undefined {
   if (typeof value !== "string") return undefined;
   const n = parseFloat(value);
   if (!Number.isFinite(n)) return undefined;
-  const clamped = Math.min(FONT_SIZE_MAX, Math.max(FONT_SIZE_MIN, Math.round(n)));
+  const clamped = Math.min(max, Math.max(FONT_SIZE_MIN, Math.round(n)));
   return `${clamped}px`;
 }
 
@@ -42,11 +47,11 @@ function safeFontFamily(value: unknown): string | undefined {
 }
 
 /** Keeps only the recognized attrs of a mark, each validated; drops the mark if nothing survives. */
-function sanitizeMarkAttrs(mark: TiptapMark): TiptapMark | null {
+function sanitizeMarkAttrs(mark: TiptapMark, options: TiptapSanitizeOptions): TiptapMark | null {
   if (mark.type === "textStyle") {
     const attrs: Record<string, unknown> = {};
     const color = safeColor(mark.attrs?.color);
-    const fontSize = safeFontSize(mark.attrs?.fontSize);
+    const fontSize = safeFontSize(mark.attrs?.fontSize, options.fontSizeMax ?? FONT_SIZE_MAX);
     const fontFamily = safeFontFamily(mark.attrs?.fontFamily);
     if (color) attrs.color = color;
     if (fontSize) attrs.fontSize = fontSize;
@@ -62,11 +67,14 @@ function sanitizeMarkAttrs(mark: TiptapMark): TiptapMark | null {
   return { type: mark.type };
 }
 
-function sanitizeMarks(marks: TiptapMark[] | undefined): TiptapMark[] | undefined {
+function sanitizeMarks(
+  marks: TiptapMark[] | undefined,
+  options: TiptapSanitizeOptions,
+): TiptapMark[] | undefined {
   if (!Array.isArray(marks)) return undefined;
   const kept = marks
     .filter((m): m is TiptapMark => !!m && typeof m.type === "string" && ALLOWED_MARKS.has(m.type))
-    .map(sanitizeMarkAttrs)
+    .map((mark) => sanitizeMarkAttrs(mark, options))
     .filter((m): m is TiptapMark => m !== null);
   return kept.length ? kept : undefined;
 }
@@ -94,27 +102,34 @@ function sanitizeNodeAttrs(node: TiptapNode): Record<string, unknown> | undefine
   return Object.keys(out).length ? out : undefined;
 }
 
-function sanitizeNode(node: TiptapNode): TiptapNode | null {
+function sanitizeNode(node: TiptapNode, options: TiptapSanitizeOptions): TiptapNode | null {
   if (!node || typeof node.type !== "string" || !ALLOWED_NODES.has(node.type)) return null;
   const out: TiptapNode = { type: node.type };
   const attrs = sanitizeNodeAttrs(node);
   if (attrs) out.attrs = attrs;
   if (typeof node.text === "string") out.text = node.text;
-  const marks = sanitizeMarks(node.marks);
+  const marks = sanitizeMarks(node.marks, options);
   if (marks) out.marks = marks;
   if (Array.isArray(node.content)) {
-    const children = node.content.map(sanitizeNode).filter((n): n is TiptapNode => n !== null);
+    const children = node.content
+      .map((child) => sanitizeNode(child, options))
+      .filter((n): n is TiptapNode => n !== null);
     if (children.length) out.content = children;
   }
   return out;
 }
 
 /** Whitelist a Tiptap document to the allowed node/mark scope. `image` and any unknown node never survives. */
-export function sanitizeTiptapDoc(input: unknown): TiptapDoc {
+export function sanitizeTiptapDoc(
+  input: unknown,
+  options: TiptapSanitizeOptions = {},
+): TiptapDoc {
   const root = input as TiptapNode | undefined;
   if (!root || root.type !== "doc") return { type: "doc", content: [] };
   const content = Array.isArray(root.content)
-    ? root.content.map(sanitizeNode).filter((n): n is TiptapNode => n !== null)
+    ? root.content
+      .map((node) => sanitizeNode(node, options))
+      .filter((n): n is TiptapNode => n !== null)
     : [];
   return { type: "doc", content };
 }

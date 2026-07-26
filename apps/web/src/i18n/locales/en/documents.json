@@ -102,9 +102,12 @@
     "clearFormatting": "Clear formatting",
     "copyDone": "Text copied.",
     "cutDone": "Text cut.",
+    "pasteDone": "Text pasted.",
     "clearFormattingDone": "Formatting reset to default.",
     "clipboardError": "Clipboard access failed.",
     "noSelection": "Select text first.",
+    "contextMenu": "Document actions",
+    "selectAll": "Select all",
     "undo": "Undo",
     "redo": "Redo",
     "fontFamily": "Font",
@@ -170,6 +173,8 @@
     "pageFormat_withLabel": "Page 1 / 2"
   },
   "help": {
+    "panelTitle": "About",
+    "panelSubtitle": "Essential details and relevant information",
     "appName": "Tapiz",
     "description": "Document editor for subject forms, decisions and teaching materials with built-in autosave and PDF export.",
     "release": "v{{version}} · RELEASE · core {{core}}",

@@ -20,6 +20,9 @@ import { buildFlashcardRepositories } from "./repositories/buildFlashcardReposit
 import { buildDocumentRepositories } from "./repositories/buildDocumentRepositories";
 import { DocumentRepository } from "../repositories/documents/DocumentRepository";
 import { DocumentFolderRepository } from "../repositories/documents/DocumentFolderRepository";
+import { buildDeckRepositories } from "./repositories/buildDeckRepositories";
+import { DeckRepository } from "../repositories/decks/DeckRepository";
+import { DeckFolderRepository } from "../repositories/decks/DeckFolderRepository";
 import { AttendanceQueryService } from "../repositories/report/AttendanceQueryService";
 import { AssistantRepository } from "../repositories/assistant/AssistantRepository";
 import { NotificationBaseRepository } from "../repositories/notification/NotificationBaseRepository";
@@ -142,6 +145,8 @@ export interface AppRepositories extends PlanningRepositories, InfraRepositories
   activityLogRepo:        IActivityLogRepository;
   documentRepo:           DocumentRepository;
   documentFolderRepo:     DocumentFolderRepository;
+  deckRepo:               DeckRepository;
+  deckFolderRepo:         DeckFolderRepository;
   apiKeyRepo:             ApiKeyRepository;
   integrationRepo:        IntegrationRepository;
   resourceBookingRepo:    IResourceBookingRepository;
@@ -161,6 +166,7 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildContentRepositories(repoDb, logger),
     ...buildFlashcardRepositories(repoDb),
     ...buildDocumentRepositories(repoDb),
+    ...buildDeckRepositories(repoDb),
     ...buildPlanningRepositories(repoDb),
     ...buildInfraRepositories(repoDb, logger),
     ...buildApiKeyRepositories(repoDb),

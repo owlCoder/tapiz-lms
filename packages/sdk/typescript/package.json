@@ -55,6 +55,10 @@
       "types": "./dist/resources/auth/index.d.ts",
       "import": "./dist/resources/auth/index.js"
     },
+    "./decks": {
+      "types": "./dist/resources/decks/index.d.ts",
+      "import": "./dist/resources/decks/index.js"
+    },
     "./documents": {
       "types": "./dist/resources/documents/index.d.ts",
       "import": "./dist/resources/documents/index.js"

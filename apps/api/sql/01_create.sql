@@ -1346,3 +1346,51 @@ ALTER TABLE quizzes ADD COLUMN IF NOT EXISTS "isPractice" BOOLEAN NOT NULL DEFAU
 -- Notification snooze (#86). While set and in the future, the student's unread badge reads 0.
 -- Notifications are still created and still listed; only the count is muted, so nothing is lost.
 ALTER TABLE students ADD COLUMN IF NOT EXISTS notifications_snoozed_until TIMESTAMPTZ;
+
+-- ── decks feature (Tapiz Slides) ──────────────────────────────
+-- Same shape as the documents feature (subject root + at most one folder level, lease-guarded
+-- edits, folder-inheriting shares), but the body is a slide deck instead of a Tiptap document.
+-- `slides` holds the whole deck structure; image elements carry a storage-service file id, never
+-- bytes, so this column stays small enough to rewrite on every autosave.
+CREATE TABLE IF NOT EXISTS deck_folders (
+  id           SERIAL       PRIMARY KEY,
+  subject_id   INTEGER      NOT NULL REFERENCES subjects(id)     ON DELETE CASCADE,
+  parent_id    INTEGER      NULL     REFERENCES deck_folders(id) ON DELETE CASCADE,
+  name         VARCHAR(200) NOT NULL,
+  assistant_id INTEGER      NOT NULL REFERENCES assistants(id)   ON DELETE CASCADE,
+  sort_order   INTEGER      NOT NULL DEFAULT 0,
+  created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  updated_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS decks (
+  id                      SERIAL       PRIMARY KEY,
+  title                   VARCHAR(300) NOT NULL,
+  subject_id              INTEGER      NOT NULL REFERENCES subjects(id)     ON DELETE CASCADE,
+  folder_id               INTEGER      NULL     REFERENCES deck_folders(id) ON DELETE SET NULL,
+  owner_assistant_id      INTEGER      NOT NULL REFERENCES assistants(id)   ON DELETE CASCADE,
+  slides                  JSONB        NOT NULL DEFAULT '{"version":1,"slides":[]}'::jsonb,
+  deck_config             JSONB        NOT NULL DEFAULT '{}'::jsonb,
+  sort_order              INTEGER      NOT NULL DEFAULT 0,
+  editing_session_id      UUID         NULL,
+  editing_by_assistant_id INTEGER      NULL     REFERENCES assistants(id)   ON DELETE SET NULL,
+  editing_expires_at      TIMESTAMPTZ  NULL,
+  created_at              TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  updated_at              TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+-- Exactly one of (deck_id, folder_id) is set; folder share inherits to its decks.
+CREATE TABLE IF NOT EXISTS deck_shares (
+  id           SERIAL      PRIMARY KEY,
+  deck_id      INTEGER     NULL REFERENCES decks(id)          ON DELETE CASCADE,
+  folder_id    INTEGER     NULL REFERENCES deck_folders(id)   ON DELETE CASCADE,
+  assistant_id INTEGER     NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  permission   VARCHAR(8)  NOT NULL,
+  shared_by    INTEGER     NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT deck_shares_target_check CHECK ((deck_id IS NOT NULL) <> (folder_id IS NOT NULL))
+);
+
+-- Separate from last_shared_seen_at so the documents and decks "shared with me" badges clear
+-- independently — opening one must not mark the other's new shares as seen.
+ALTER TABLE assistants ADD COLUMN IF NOT EXISTS last_deck_shared_seen_at TIMESTAMPTZ;

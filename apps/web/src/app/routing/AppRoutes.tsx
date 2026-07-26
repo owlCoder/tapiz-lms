@@ -45,6 +45,7 @@ import {
   KnowledgePage,
   GradingQueuePage,
   DocumentsPage,
+  SlidesPage,
   IntegrationPage,
   LandingPage,
   PrivacyPolicyPage,
@@ -183,6 +184,7 @@ export function AppRoutes() {
         <Route path="posts" element={<PostsPage />} />
         <Route path="materials" element={<MaterialsPage />} />
         <Route path="documents" element={<DocumentsPage />} />
+        <Route path="slides" element={<SlidesPage />} />
         <Route path="office-hours" element={<OfficeHoursPage />} />
         <Route path="resource-booking" element={<ResourceBookingPage />} />
         <Route path="my-timetable" element={<MyTimetablePage />} />

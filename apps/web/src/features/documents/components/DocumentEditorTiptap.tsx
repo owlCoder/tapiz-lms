@@ -13,8 +13,12 @@ import { Superscript } from "@tiptap/extension-superscript";
 import { TextAlign } from "@tiptap/extension-text-align";
 import { CharacterCount } from "@tiptap/extension-character-count";
 import { Placeholder } from "@tiptap/extension-placeholder";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Indent } from "./editor/indentExtension";
+import {
+  DocumentContextMenu,
+  type DocumentContextMenuState,
+} from "./editor/DocumentContextMenu";
 import "./editor/documentSheet.css";
 import type { TiptapDoc } from "../models/DocumentContent";
 import type { HeaderConfig, FooterConfig, PageConfig } from "../models/DocumentConfig";
@@ -200,7 +204,23 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, headerLabel
   const measureRef = useRef<HTMLDivElement | null>(null);
   const [pageCount, setPageCount] = useState(1);
   const [currentPage, setCurrentPage] = useState(1);
+  const [contextMenu, setContextMenu] = useState<DocumentContextMenuState | null>(null);
   const contentPx = pageContentPx(pageConfig);
+
+  const openContextMenu = useCallback((event: React.MouseEvent<HTMLDivElement>) => {
+    if (!editor) return;
+    event.preventDefault();
+    event.stopPropagation();
+
+    const hit = editor.view.posAtCoords({ left: event.clientX, top: event.clientY });
+    if (hit) {
+      const { from, to } = editor.state.selection;
+      if (hit.pos < from || hit.pos > to) {
+        editor.chain().focus().setTextSelection(hit.pos).run();
+      }
+    }
+    setContextMenu({ x: event.clientX, y: event.clientY });
+  }, [editor]);
 
   useEffect(() => {
     if (!editor) return;
@@ -260,7 +280,11 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, headerLabel
             <span className="tapiz-doc-sheet-header-mark">{markLabel}</span>
           </div>
 
-          <div ref={measureRef} className="tapiz-doc-flow">
+          <div
+            ref={measureRef}
+            className="tapiz-doc-flow"
+            onContextMenu={openContextMenu}
+          >
             <EditorContent editor={editor} />
           </div>
 
@@ -278,6 +302,15 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, headerLabel
           </div>
         </div>
       </div>
+
+      {contextMenu ? (
+        <DocumentContextMenu
+          editor={editor}
+          state={contextMenu}
+          editable={editor.isEditable}
+          onClose={() => setContextMenu(null)}
+        />
+      ) : null}
     </div>
   );
 }

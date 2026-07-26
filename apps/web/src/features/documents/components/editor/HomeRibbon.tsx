@@ -13,7 +13,10 @@ import {
 import * as Icon from "@tapizlabs/ui";
 
 const FONT_FAMILIES = ["DejaVu Sans", "Arial", "Times New Roman", "Georgia", "Courier New"];
-const FONT_SIZES = [10, 11, 12, 14, 16, 18, 20, 24, 28, 32];
+const FONT_SIZES = [
+  8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 32, 36,
+  40, 44, 48, 54, 60, 66, 72, 80, 88, 96, 104, 112, 120, 128,
+];
 
 interface Props {
   editor: Editor;

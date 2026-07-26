@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Skeleton, SidePanel } from "@tapizlabs/ui";
+import { Info, Skeleton, SidePanel } from "@tapizlabs/ui";
 import { DocsLogoMark } from "./DocsLogoMark";
 import type { Editor } from "@tiptap/react";
 import { useDocument } from "../hooks/useDocument";
@@ -325,9 +325,9 @@ export function DocumentEditor({ documentId }: Props) {
       <SidePanel
         isOpen={isHelpOpen}
         onClose={() => setIsHelpOpen(false)}
-        title={t("help.appName")}
-        subtitle={t("help.docsBadge")}
-        icon={<DocsLogoMark size={20} tone="mono" />}
+        title={t("help.panelTitle")}
+        subtitle={t("help.panelSubtitle")}
+        icon={<Info size={20} />}
         closeLabel={t("common:close")}
       >
         <HelpPanel />

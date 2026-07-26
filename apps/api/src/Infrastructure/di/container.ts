@@ -44,6 +44,8 @@ import { createTimetableRouter } from "../../Presentation/routes/timetable/timet
 import { createActivityLogRouter }    from "../../Presentation/routes/activityLog/activityLogRoutes";
 import { createDocumentRouter }       from "../../Presentation/routes/documents/documentRoutes";
 import { createDocumentFolderRouter } from "../../Presentation/routes/documents/documentFolderRoutes";
+import { createDeckRouter }           from "../../Presentation/routes/decks/deckRoutes";
+import { createDeckFolderRouter }     from "../../Presentation/routes/decks/deckFolderRoutes";
 import { createPlanRouter }          from "../../Presentation/routes/plan/planRoutes";
 import { createAdminLicenseRouter }  from "../../Presentation/routes/admin/adminLicenseRoutes";
 import { createAdminPlanRouter }     from "../../Presentation/routes/admin/adminPlanRoutes";
@@ -103,6 +105,8 @@ export interface AppRouters {
   activityLog:    Hono;
   documents:      Hono;
   documentFolders: Hono;
+  decks:          Hono;
+  deckFolders:    Hono;
   plans:           Hono;
   adminLicenses:   Hono;
   adminPlans:      Hono;
@@ -170,6 +174,8 @@ export function buildContainer(db: Db): AppContainer {
     activityLog:    createActivityLogRouter(services.activityLogService),
     documents:      createDocumentRouter(services.documentService),
     documentFolders: createDocumentFolderRouter(services.documentFolderService),
+    decks:          createDeckRouter(services.deckService),
+    deckFolders:    createDeckFolderRouter(services.deckFolderService),
     plans:           createPlanRouter(services.planDefinitionService),
     adminLicenses:   createAdminLicenseRouter(services.licenseService),
     adminPlans:      createAdminPlanRouter(services.planDefinitionService),
