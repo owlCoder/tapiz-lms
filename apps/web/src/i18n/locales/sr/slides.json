@@ -168,6 +168,20 @@
       "image": "Slika",
       "shape": "Oblik",
       "line": "Linija"
+    },
+    "spacingOptions": "Podešavanja razmaka...",
+    "spacingDialogTitle": "Razmak teksta",
+    "spacingDialogSubtitle": "Podesite tačan prored i razmak slova za izabrani tekst.",
+    "spacingApply": "Primeni",
+    "spacingCancel": "Otkaži",
+    "lineHeightHint": "Umnožak veličine fonta, od 0,5 do 3.",
+    "letterSpacingHint": "Dodatni prostor između slova, u pikselima.",
+    "tracking": {
+      "veryTight": "Vrlo zbijeno",
+      "tight": "Zbijeno",
+      "normal": "Normalno",
+      "loose": "Razmaknuto",
+      "veryLoose": "Vrlo razmaknuto"
     }
   },
   "save": {

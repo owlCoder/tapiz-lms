@@ -23,6 +23,24 @@ import {
   isDeckFontId,
 } from "../templates/deckFonts";
 import { TapizColorPicker } from "./TapizColorPicker";
+import { SpacingMenu, type SpacingPreset } from "./SpacingMenu";
+import { SpacingDialog } from "./SpacingDialog";
+
+/** PowerPoint's line-spacing presets, as multipliers of the font size. */
+const LINE_HEIGHT_PRESETS: SpacingPreset[] = [1, 1.15, 1.5, 2, 2.5, 3]
+  .map((value) => ({ value, label: value.toFixed(value === 1.15 ? 2 : 1) }));
+
+/** Named letter-spacing steps, mirroring Word's Very Tight ... Very Loose scale. */
+const LETTER_SPACING_PRESETS: { value: number; labelKey: string }[] = [
+  { value: -1.5, labelKey: "inspector.tracking.veryTight" },
+  { value: -0.75, labelKey: "inspector.tracking.tight" },
+  { value: 0, labelKey: "inspector.tracking.normal" },
+  { value: 1.5, labelKey: "inspector.tracking.loose" },
+  { value: 3, labelKey: "inspector.tracking.veryLoose" },
+];
+
+/** Applied when an element has no explicit `lineHeight`; matches `.slides-text-content`. */
+const DEFAULT_LINE_HEIGHT = 1.16;
 
 interface SlideToolbarProps {
   deckTitle: string;
@@ -321,6 +339,7 @@ export function SlideToolbar({
 }: SlideToolbarProps) {
   const { t } = useTranslation("slides");
   const [activeTab, setActiveTab] = useState<RibbonTab>("home");
+  const [spacingDialogOpen, setSpacingDialogOpen] = useState(false);
   const textFormatting = selected?.type === "text" ? textFormattingOf(selected) : null;
   const slideBackground = slide?.background?.type === "color" ? slide.background.color : "#ffffff";
   const currentThemeId = activeThemeId && DECK_TEMPLATES.some((theme) => theme.id === activeThemeId)
@@ -340,7 +359,10 @@ export function SlideToolbar({
 
   return (
     <div className="relative z-30 shrink-0 border-b border-border/60 bg-ink-100/95 backdrop-blur">
-      <div className="flex min-h-12 items-center gap-3 px-3 py-2">
+      {/* Fixed height (not min-h): the lock badge and save indicator appear and
+          disappear with state, and a content-driven header nudged the whole
+          editor down every time. */}
+      <div className="flex h-14 items-center gap-3 px-3 py-2">
         <button
           type="button"
           onClick={onBack}
@@ -545,14 +567,13 @@ export function SlideToolbar({
                     className="h-8 w-16 shrink-0 px-2 text-xs tabular-nums"
                     aria-label={t("inspector.fontSize")}
                   />
-                  <CompactSlider
-                    min={0.7}
-                    max={1.8}
-                    step={0.05}
-                    value={selected.lineHeight ?? 1.16}
-                    valueLabel={(selected.lineHeight ?? 1.16).toFixed(2)}
-                    label={t("inspector.lineHeight")}
+                  <SpacingMenu
+                    icon={<Icon.AlignJustify size={15} />}
+                    title={t("inspector.lineHeight")}
+                    presets={LINE_HEIGHT_PRESETS}
+                    value={selected.lineHeight ?? DEFAULT_LINE_HEIGHT}
                     onChange={(lineHeight) => onUpdateElement(selected.id, { lineHeight })}
+                    onOpenCustom={() => setSpacingDialogOpen(true)}
                   />
                 </>
               ) : (
@@ -579,14 +600,16 @@ export function SlideToolbar({
                       <AlignGlyph align={align} />
                     </ToolButton>
                   ))}
-                  <CompactSlider
-                    min={-12}
-                    max={20}
-                    step={0.5}
+                  <SpacingMenu
+                    icon={<Icon.ChevronsLeftRight size={15} />}
+                    title={t("inspector.letterSpacing")}
+                    presets={LETTER_SPACING_PRESETS.map(({ value, labelKey }) => ({
+                      value,
+                      label: t(labelKey),
+                    }))}
                     value={selected.letterSpacing ?? 0}
-                    valueLabel={`${selected.letterSpacing ?? 0}px`}
-                    label={t("inspector.letterSpacing")}
                     onChange={(letterSpacing) => onUpdateElement(selected.id, { letterSpacing })}
+                    onOpenCustom={() => setSpacingDialogOpen(true)}
                   />
                 </>
               ) : (
@@ -859,6 +882,16 @@ export function SlideToolbar({
           ) : null}
         </div>
         </>
+
+      {spacingDialogOpen && selected?.type === "text" ? (
+        <SpacingDialog
+          lineHeight={selected.lineHeight ?? DEFAULT_LINE_HEIGHT}
+          letterSpacing={selected.letterSpacing ?? 0}
+          onApply={({ lineHeight, letterSpacing }) =>
+            onUpdateElement(selected.id, { lineHeight, letterSpacing })}
+          onClose={() => setSpacingDialogOpen(false)}
+        />
+      ) : null}
     </div>
   );
 }

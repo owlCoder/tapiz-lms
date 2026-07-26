@@ -1,14 +1,28 @@
 import { useCallback, useRef, useState } from "react";
 import type { Slide, SlideElement } from "../../models";
 import {
-  clampToCanvas, resizeRect, screenToDeck, snapRect,
+  clampToCanvas, rectFromPoints, rectsIntersect, resizeRect, screenToDeck, snapRect,
   type Guide, type Rect, type ResizeHandle,
 } from "../../models/geometry";
 
+/*
+ * Every element-targeting drag carries its own `id`. Reading the target from
+ * `selectedId` instead would be a render behind on the first click of a newly
+ * selected element, which dragged the previously selected one.
+ */
 type DragMode =
-  | { kind: "move"; startX: number; startY: number; origin: Rect }
-  | { kind: "resize"; handle: ResizeHandle; startX: number; startY: number; origin: Rect }
-  | { kind: "rotate"; centerX: number; centerY: number; startAngle: number; origin: number };
+  | { kind: "move"; id: string; startX: number; startY: number; origin: Rect }
+  | { kind: "resize"; id: string; handle: ResizeHandle; startX: number; startY: number; origin: Rect }
+  | { kind: "rotate"; id: string; centerX: number; centerY: number; startAngle: number; origin: number }
+  /* Rubber-band selection. `additive` keeps the pre-drag selection as a base, so
+     Shift/Ctrl+marquee extends rather than replaces it. */
+  | {
+    kind: "marquee";
+    startX: number;
+    startY: number;
+    additive: boolean;
+    baseIds: string[];
+  };
 
 interface UseCanvasInteractionArgs {
   slide: Slide | null;
@@ -20,6 +34,8 @@ interface UseCanvasInteractionArgs {
   scale: number;
   onChange: (elementId: string, patch: Partial<SlideElement>) => void;
   onCommit: () => void;
+  /** Replaces the whole element selection — used by the marquee. */
+  onSelectMany?: (ids: string[]) => void;
 }
 
 /**
@@ -30,7 +46,7 @@ interface UseCanvasInteractionArgs {
  * All deltas are converted from screen pixels to deck units via `scale` before being applied.
  */
 export function useCanvasInteraction({
-  slide, selectedId, selectedIds, editable, scale, onChange, onCommit,
+  slide, selectedId, selectedIds, editable, scale, onChange, onCommit, onSelectMany,
 }: UseCanvasInteractionArgs) {
   const dragRef = useRef<DragMode | null>(null);
   /* Start positions of the non-primary elements in a group drag, captured on
@@ -39,6 +55,12 @@ export function useCanvasInteraction({
   const groupOriginRef = useRef<{ id: string; x: number; y: number }[]>([]);
   const [guides, setGuides] = useState<Guide[]>([]);
   const [dragging, setDragging] = useState(false);
+  /* The live rubber-band rect in deck units, or null when not marquee-dragging.
+     Kept in state (not just a ref) because the canvas draws it. */
+  const [marquee, setMarquee] = useState<Rect | null>(null);
+  /* Whether the current marquee ever left its start point. A press that never
+     moves is a click, and must still select the element underneath. */
+  const movedRef = useRef(false);
 
   const selected = slide?.elements.find((e) => e.id === selectedId) ?? null;
   const groupIds = selectedIds && selectedIds.length > 1 ? selectedIds : null;
@@ -51,19 +73,36 @@ export function useCanvasInteraction({
       .map((e) => ({ x: e.x, y: e.y, w: e.w, h: e.h }));
   }, [slide, selectedId, groupIds]);
 
-  const beginMove = useCallback((e: React.PointerEvent) => {
-    if (!editable || !selected) return;
+  /**
+   * Starts a move drag.
+   *
+   * `target` is passed in rather than read from `selected`: the caller has just
+   * called `onSelect(id)` in the same handler, so this render's `selected` is
+   * still the *previously* selected element, and a first click on a new element
+   * would drag the wrong one (or nothing at all).
+   */
+  const beginMove = useCallback((e: React.PointerEvent, target?: SlideElement) => {
+    const element = target ?? selected;
+    // A locked element is selectable but never draggable, whether it was reached
+    // by a direct click or as the primary of a multi-selection.
+    if (!editable || !element || element.locked) return;
     e.stopPropagation();
-    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    /*
+     * Capture on currentTarget (the element's own box), never e.target: for a
+     * line, e.target is the invisible SVG hit-area overlay, which carries no
+     * move/up handlers, so capturing there silently swallowed the whole drag.
+     */
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
     dragRef.current = {
       kind: "move",
+      id: element.id,
       startX: e.clientX,
       startY: e.clientY,
-      origin: { x: selected.x, y: selected.y, w: selected.w, h: selected.h },
+      origin: { x: element.x, y: element.y, w: element.w, h: element.h },
     };
     groupOriginRef.current = groupIds
       ? (slide?.elements ?? [])
-        .filter((el) => groupIds.includes(el.id) && el.id !== selected.id && !el.locked)
+        .filter((el) => groupIds.includes(el.id) && el.id !== element.id && !el.locked)
         .map((el) => ({ id: el.id, x: el.x, y: el.y }))
       : [];
     setDragging(true);
@@ -72,9 +111,14 @@ export function useCanvasInteraction({
   const beginResize = useCallback((handle: ResizeHandle) => (e: React.PointerEvent) => {
     if (!editable || !selected) return;
     e.stopPropagation();
-    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    /* Capture on the element box, not the handle itself: only the box carries
+       move/up handlers, and capturing on a bare handle swallowed the gesture. */
+    (e.currentTarget as HTMLElement)
+      .closest<HTMLElement>("[data-element-box]")
+      ?.setPointerCapture?.(e.pointerId);
     dragRef.current = {
       kind: "resize",
+      id: selected.id,
       handle,
       startX: e.clientX,
       startY: e.clientY,
@@ -86,7 +130,11 @@ export function useCanvasInteraction({
   const beginRotate = useCallback((e: React.PointerEvent) => {
     if (!editable || !selected) return;
     e.stopPropagation();
-    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    /* Capture on the element box, not the handle itself: only the box carries
+       move/up handlers, and capturing on a bare handle swallowed the gesture. */
+    (e.currentTarget as HTMLElement)
+      .closest<HTMLElement>("[data-element-box]")
+      ?.setPointerCapture?.(e.pointerId);
     // Rotation is measured against the element's on-screen centre, so the handle tracks the cursor
     // regardless of the current canvas scale.
     const box = (e.currentTarget as HTMLElement).closest("[data-element-box]")?.getBoundingClientRect();
@@ -95,6 +143,7 @@ export function useCanvasInteraction({
     const cy = box.top + box.height / 2;
     dragRef.current = {
       kind: "rotate",
+      id: selected.id,
       centerX: cx,
       centerY: cy,
       startAngle: Math.atan2(e.clientY - cy, e.clientX - cx) * (180 / Math.PI),
@@ -103,9 +152,59 @@ export function useCanvasInteraction({
     setDragging(true);
   }, [editable, selected]);
 
+  /**
+   * Rubber-band select, started from empty canvas. `deckPointFromEvent` converts
+   * the pointer into deck units against the slide's own box, so the band tracks
+   * the cursor exactly at any zoom and scroll offset.
+   */
+  const beginMarquee = useCallback((e: React.PointerEvent, point: { x: number; y: number }) => {
+    if (!editable) return;
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    const additive = e.shiftKey || e.ctrlKey || e.metaKey;
+    dragRef.current = {
+      kind: "marquee",
+      startX: point.x,
+      startY: point.y,
+      additive,
+      baseIds: additive ? [...(selectedIds ?? [])] : [],
+    };
+    /* No band yet: it is published by `onMarqueeMove` once the press has moved
+       far enough to be a drag, so a plain click draws nothing. */
+    movedRef.current = false;
+    setDragging(true);
+  }, [editable, selectedIds]);
+
+  /**
+   * Marquee tracking. Split from `onPointerMove` because it is bound on the
+   * slide surface with the raw event, and needs the deck-space pointer position
+   * rather than a screen delta.
+   */
+  const onMarqueeMove = useCallback((point: { x: number; y: number }) => {
+    const drag = dragRef.current;
+    if (drag?.kind !== "marquee") return;
+    const band = rectFromPoints(drag.startX, drag.startY, point.x, point.y);
+    // A few deck units of slop, so a shaky click is not mistaken for a drag.
+    if (band.w > 3 || band.h > 3) movedRef.current = true;
+    /* Below the slop threshold this is still a click: publish no band (so none
+       is drawn) and leave the selection alone for the click handler to act on. */
+    if (!movedRef.current) return;
+    setMarquee(band);
+    /* Locked elements are included: they select like anything else, they just
+       will not move, and excluding them made a sweep silently skip the template
+       decoration the user could plainly see inside the band. */
+    const hits = (slide?.elements ?? [])
+      .filter((el) => rectsIntersect(band, { x: el.x, y: el.y, w: el.w, h: el.h }))
+      .map((el) => el.id);
+    const merged = drag.additive
+      ? [...drag.baseIds, ...hits.filter((id) => !drag.baseIds.includes(id))]
+      : hits;
+    onSelectMany?.(merged);
+  }, [slide, onSelectMany]);
+
   const onPointerMove = useCallback((e: React.PointerEvent) => {
     const drag = dragRef.current;
-    if (!drag || !selected) return;
+    // The marquee is driven by `onMarqueeMove`, and runs with no element selected.
+    if (!drag || drag.kind === "marquee") return;
 
     if (drag.kind === "move") {
       const dx = screenToDeck(e.clientX - drag.startX, scale);
@@ -117,7 +216,7 @@ export function useCanvasInteraction({
         : snapRect(moved, otherRects());
       const safe = clampToCanvas(rect);
       setGuides(fired);
-      onChange(selected.id, { x: safe.x, y: safe.y });
+      onChange(drag.id, { x: safe.x, y: safe.y });
       // The rest of the group follows the primary element's *effective* delta,
       // so snapping and canvas clamping apply once and the group stays rigid.
       if (groupOriginRef.current.length) {
@@ -134,7 +233,7 @@ export function useCanvasInteraction({
       const dx = screenToDeck(e.clientX - drag.startX, scale);
       const dy = screenToDeck(e.clientY - drag.startY, scale);
       const next = resizeRect(drag.origin, drag.handle, dx, dy);
-      onChange(selected.id, next);
+      onChange(drag.id, next);
       return;
     }
 
@@ -143,17 +242,30 @@ export function useCanvasInteraction({
     // Shift snaps to 15° increments.
     if (e.shiftKey) rotation = Math.round(rotation / 15) * 15;
     rotation = ((rotation % 360) + 360) % 360;
-    onChange(selected.id, { rotation: Math.round(rotation) });
-  }, [selected, scale, onChange, otherRects]);
+    onChange(drag.id, { rotation: Math.round(rotation) });
+  }, [scale, onChange, otherRects]);
 
   const onPointerUp = useCallback(() => {
-    if (!dragRef.current) return;
+    const drag = dragRef.current;
+    if (!drag) return;
     dragRef.current = null;
     groupOriginRef.current = [];
     setGuides([]);
     setDragging(false);
-    onCommit();
+    setMarquee(null);
+    // A marquee only changed the selection, never the deck, so committing would
+    // push an empty entry onto the undo stack and mark the draft dirty.
+    if (drag.kind !== "marquee") onCommit();
   }, [onCommit]);
 
-  return { beginMove, beginResize, beginRotate, onPointerMove, onPointerUp, guides, dragging };
+  return {
+    beginMove, beginResize, beginRotate, beginMarquee,
+    onMarqueeMove, onPointerMove, onPointerUp,
+    guides, dragging,
+    /* Set only once the press has travelled far enough to count as a drag, so a
+       plain click never flashes a zero-size band (see `onMarqueeMove`). */
+    marquee,
+    /** True while the current gesture is a real marquee drag, not a click. */
+    marqueeMoved: () => movedRef.current,
+  };
 }

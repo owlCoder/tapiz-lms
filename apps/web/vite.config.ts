@@ -1,11 +1,19 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { visualizer } from "rollup-plugin-visualizer";
+import { createRequire } from "node:module";
 import { fileURLToPath, URL } from "node:url";
 
-// Versioning scheme: fixed major "1" + build date as DDMMYY (e.g. 1.100726).
+/*
+ * Version comes from package.json — the single source of truth for the ecosystem
+ * `M.DDMMYY[.N]-{w|a}` scheme. It used to be derived here as a hardcoded major "1"
+ * plus the build date, which silently pinned every build to v1 no matter what
+ * package.json said, and re-dated the app on every rebuild. The "-w" platform
+ * suffix is dropped for display: the About panel already states the platform.
+ */
 const now = new Date();
-const version = `1.${String(now.getDate()).padStart(2, "0")}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getFullYear()).slice(-2)}`;
+const { version: pkgVersion } = createRequire(import.meta.url)("./package.json") as { version: string };
+const version = pkgVersion.replace(/-[wa]$/, "");
 
 // `npm run build:analyze` builds with mode "analyze" and emits dist/stats.html.
 export default defineConfig(({ mode }) => ({

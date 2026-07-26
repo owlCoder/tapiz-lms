@@ -166,6 +166,20 @@
       "image": "Image",
       "shape": "Shape",
       "line": "Line"
+    },
+    "spacingOptions": "Spacing options...",
+    "spacingDialogTitle": "Text spacing",
+    "spacingDialogSubtitle": "Set exact line and letter spacing for the selected text.",
+    "spacingApply": "Apply",
+    "spacingCancel": "Cancel",
+    "lineHeightHint": "Multiple of the font size, 0.5 to 3.",
+    "letterSpacingHint": "Extra space between letters, in pixels.",
+    "tracking": {
+      "veryTight": "Very tight",
+      "tight": "Tight",
+      "normal": "Normal",
+      "loose": "Loose",
+      "veryLoose": "Very loose"
     }
   },
   "save": {

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@tapizlabs/sdk/contracts";
 import type { Slide, SlideElement, TextElement } from "../../models";
 import { RESIZE_HANDLES, type ResizeHandle } from "../../models/geometry";
-import { SlideElementView } from "./SlideElementView";
+import { LineHitArea, SlideElementView } from "./SlideElementView";
 import { useCanvasInteraction } from "./useCanvasInteraction";
 import { docFromText, textFormattingOf, textOf } from "../textElementFormat";
 import { deckFontStack } from "../../templates/deckFonts";
@@ -19,8 +19,10 @@ interface SlideCanvasProps {
   /** Explicit zoom factor, or `null` to fit the container (the default). */
   zoom?: number | null;
   onSelect: (id: string | null) => void;
-  /** Ctrl/Cmd+click: add or remove one element from the selection. */
+  /** Ctrl/Cmd+click or Shift+click: add or remove one element from the selection. */
   onToggleSelect?: (id: string) => void;
+  /** Replaces the whole element selection at once — used by marquee select. */
+  onSelectMany?: (ids: string[]) => void;
   onChange: (elementId: string, patch: Partial<SlideElement>) => void;
   onCommit: () => void;
   /** Presentation mode: no chrome, no interaction, fills its container. */
@@ -117,9 +119,10 @@ function InlineTextEditor({
  */
 export function SlideCanvas({
   slide, selectedId, selectedIds, editable, zoom = null, onSelect, onToggleSelect,
-  onChange, onCommit, presenting = false,
+  onSelectMany, onChange, onCommit, presenting = false,
 }: SlideCanvasProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
+  const slideRef = useRef<HTMLDivElement>(null);
   const [fitScale, setFitScale] = useState(1);
   const [editingTextId, setEditingTextId] = useState<string | null>(null);
 
@@ -176,15 +179,41 @@ export function SlideCanvas({
   }, []);
 
   const {
-    beginMove, beginResize, beginRotate, onPointerMove, onPointerUp, guides, dragging,
-  } = useCanvasInteraction({ slide, selectedId, selectedIds, editable, scale, onChange, onCommit });
+    beginMove, beginResize, beginRotate, beginMarquee, onMarqueeMove,
+    onPointerMove, onPointerUp, guides, dragging, marquee, marqueeMoved,
+  } = useCanvasInteraction({
+    slide, selectedId, selectedIds, editable, scale, onChange, onCommit, onSelectMany,
+  });
 
-  const handleBackgroundDown = useCallback(() => {
-    if (!presenting) {
-      setEditingTextId(null);
-      onSelect(null);
-    }
-  }, [onSelect, presenting]);
+  /**
+   * Pointer position in deck units. Measured against the slide's own client rect
+   * rather than derived from a delta, so it stays correct while the canvas is
+   * scaled, scrolled and centred by negative margins.
+   */
+  const deckPointFromEvent = useCallback((e: React.PointerEvent) => {
+    const box = slideRef.current?.getBoundingClientRect();
+    if (!box) return { x: 0, y: 0 };
+    return {
+      x: (e.clientX - box.left) / scale,
+      y: (e.clientY - box.top) / scale,
+    };
+  }, [scale]);
+
+  const handleBackgroundDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (presenting) return;
+    // Middle-click is the pan gesture, handled on the scroll wrapper.
+    if (e.button !== 0) return;
+    setEditingTextId(null);
+    /* Shift/Ctrl+drag on empty canvas extends the selection, so the existing one
+       must survive pointer-down; a plain click still clears it. */
+    if (!(e.shiftKey || e.ctrlKey || e.metaKey)) onSelect(null);
+    if (editable) beginMarquee(e, deckPointFromEvent(e));
+  }, [onSelect, presenting, editable, beginMarquee, deckPointFromEvent]);
+
+  const handleSurfaceMove = useCallback((e: React.PointerEvent) => {
+    onMarqueeMove(deckPointFromEvent(e));
+    onPointerMove(e);
+  }, [onMarqueeMove, deckPointFromEvent, onPointerMove]);
 
   // Deselect on Escape — the canvas itself is not focusable, so this listens on the document.
   useEffect(() => {
@@ -219,6 +248,7 @@ export function SlideCanvas({
       } ${panning ? "cursor-grabbing" : ""}`}
     >
       <div
+        ref={slideRef}
         className={presenting ? "" : "slides-editor-canvas shadow-lg ring-1 ring-border/60"}
         style={{
           width: DECK_CANVAS_WIDTH,
@@ -239,7 +269,7 @@ export function SlideCanvas({
           ...backgroundStyle,
         }}
         onPointerDown={handleBackgroundDown}
-        onPointerMove={editable ? onPointerMove : undefined}
+        onPointerMove={editable ? handleSurfaceMove : undefined}
         onPointerUp={editable ? onPointerUp : undefined}
         onPointerCancel={editable ? onPointerUp : undefined}
       >
@@ -252,6 +282,10 @@ export function SlideCanvas({
           const isEditingText = editable
             && element.type === "text"
             && element.id === editingTextId;
+          /* A line only accepts pointer events on its stroke (see `LineHitArea`);
+             its empty box must let clicks and marquee drags through to whatever
+             is behind it. Selection chrome re-enables events on itself. */
+          const isLine = element.type === "line";
           return (
             <div
               key={element.id}
@@ -267,12 +301,21 @@ export function SlideCanvas({
                 filter: element.shadow
                   ? `drop-shadow(${element.shadow.offsetX}px ${element.shadow.offsetY}px ${element.shadow.blur}px ${element.shadow.color})`
                   : undefined,
+                pointerEvents: isLine && !presenting ? "none" : undefined,
+                /* A locked element still selects, so it gets the normal arrow —
+                   `not-allowed` claimed the click would do nothing, which was
+                   never true and read as the editor being broken. */
                 cursor: presenting || !editable
                   ? "default"
-                  : element.locked ? "not-allowed"
+                  : element.locked ? "default"
                   : isEditingText ? "text" : "move",
+                /* A locked element gets a muted outline rather than the primary
+                   one: it is selected, but it cannot be moved or resized, and a
+                   full-strength ring with no handles looked like a rendering bug. */
                 outline: isSelected
-                  ? `${1.5 / scale}px solid var(--color-primary-300)`
+                  ? element.locked
+                    ? `${1.5 / scale}px dashed var(--color-txt-4)`
+                    : `${1.5 / scale}px solid var(--color-primary-300)`
                   : isCoSelected
                     ? `${1.5 / scale}px dashed var(--color-primary-300)`
                     : undefined,
@@ -282,17 +325,54 @@ export function SlideCanvas({
                 borderRadius: isSelected || isCoSelected ? 3 / scale : undefined,
               }}
               onPointerDown={(e) => {
-                if (presenting || !editable || element.locked || isEditingText) return;
+                if (presenting || e.button !== 0) return;
+                if (!editable || isEditingText) return;
+                /*
+                 * Locked elements do NOT claim the press. Templates ship a
+                 * full-bleed locked background card, so swallowing the event
+                 * here meant a drag anywhere over the slide hit that card
+                 * instead of starting a marquee. Letting it bubble lets the
+                 * surface run the rubber band; a click that never becomes a
+                 * drag still selects this element via `onPointerUp` below.
+                 */
+                if (element.locked) return;
+                /* Claim the event before anything else: if it reaches the
+                   surface handler, that treats it as a press on empty canvas
+                   and clears the selection this element just made. */
                 e.stopPropagation();
-                if ((e.ctrlKey || e.metaKey) && onToggleSelect) {
+                // Shift and Ctrl/Cmd both add/remove one element, the convention
+                // in Canva, Figma and PowerPoint alike.
+                if ((e.shiftKey || e.ctrlKey || e.metaKey) && onToggleSelect) {
                   onToggleSelect(element.id);
                   return;
                 }
                 // Dragging an element that is already part of a multi-selection
                 // moves the whole group; clicking any other element replaces it.
                 if (!isCoSelected) onSelect(element.id);
-                beginMove(e);
+                /* `element` is passed explicitly because `onSelect` above has
+                   not re-rendered yet — see `beginMove`. */
+                beginMove(e, element);
               }}
+              onClick={(e) => {
+                /* Locked elements select on a completed click rather than on
+                   press, so press-and-drag stays available for the marquee. A
+                   drag that ends elsewhere never fires click on this element. */
+                if (presenting || !editable || !element.locked || isEditingText) return;
+                // The press that began a real marquee must not also select this.
+                if (marqueeMoved()) return;
+                e.stopPropagation();
+                if ((e.shiftKey || e.ctrlKey || e.metaKey) && onToggleSelect) {
+                  onToggleSelect(element.id);
+                  return;
+                }
+                onSelect(element.id);
+              }}
+              /* Pointer capture from `beginMove` lands on this box, so the drag
+                 must be tracked here; the surface handlers stop receiving events
+                 for the rest of the gesture. */
+              onPointerMove={editable && !presenting ? onPointerMove : undefined}
+              onPointerUp={editable && !presenting ? onPointerUp : undefined}
+              onPointerCancel={editable && !presenting ? onPointerUp : undefined}
               onDoubleClick={(event) => {
                 if (presenting || !editable || element.locked || element.type !== "text") return;
                 event.stopPropagation();
@@ -313,7 +393,12 @@ export function SlideCanvas({
                 <SlideElementView element={element} />
               )}
 
-              {isSelected && editable && !element.locked && !isEditingText ? (
+              {isLine && !presenting ? <LineHitArea element={element} /> : null}
+
+              {/* Handles are hidden while a marquee is active: the band keeps
+                  re-pointing `selectedId` at whichever element it last touched,
+                  and flashing handles under the cursor read as a bug. */}
+              {isSelected && editable && !element.locked && !isEditingText && !marquee ? (
                 <>
                   {RESIZE_HANDLES.map((handle) => (
                     <div
@@ -335,6 +420,7 @@ export function SlideCanvas({
                         borderRadius: "50%",
                         boxShadow: `0 ${1 / scale}px ${3 / scale}px rgba(15, 20, 35, 0.28)`,
                         cursor: HANDLE_CURSOR[handle],
+                        pointerEvents: "auto",
                       }}
                     />
                   ))}
@@ -353,6 +439,7 @@ export function SlideCanvas({
                       border: `${2 / scale}px solid var(--color-primary-300)`,
                       borderRadius: "50%",
                       cursor: "grab",
+                      pointerEvents: "auto",
                     }}
                   />
                 </>
@@ -360,6 +447,22 @@ export function SlideCanvas({
             </div>
           );
         })}
+
+        {/* Rubber-band selection rectangle. Border/radius are scale-corrected so
+            it stays a hairline at any zoom, like the selection outlines. */}
+        {marquee ? (
+          <div
+            className="slides-marquee pointer-events-none absolute"
+            style={{
+              left: marquee.x,
+              top: marquee.y,
+              width: marquee.w,
+              height: marquee.h,
+              borderWidth: 1.5 / scale,
+              borderRadius: 3 / scale,
+            }}
+          />
+        ) : null}
 
         {/* Alignment guides, drawn only while dragging. */}
         {dragging && guides.map((g, i) => (

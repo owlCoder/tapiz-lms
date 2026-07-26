@@ -161,6 +161,39 @@ function LineContent({ element }: { element: LineElement }) {
 }
 
 /**
+ * Invisible, fat stroke drawn over a line purely to catch pointer events.
+ *
+ * A line's box is as wide and tall as its bounding rect, but the visible stroke
+ * is a few units thick, so clicking "on" a rotated line usually landed on empty
+ * box instead. `SlideCanvas` sets `pointer-events: none` on the line's box so
+ * its empty area passes clicks through; this overlay re-enables them on the
+ * stroke alone, which makes the clickable region match what you can see.
+ *
+ * Both the <svg> and the <line> must opt back in: `pointer-events` inherits, so
+ * `stroke` on the inner line alone is ignored while the wrapper still says none.
+ */
+export function LineHitArea({ element }: { element: LineElement }) {
+  const strokeWidth = element.strokeWidth ?? 4;
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      className="absolute inset-0 h-full w-full overflow-visible"
+      style={{ pointerEvents: "auto", cursor: element.locked ? "default" : "move" }}
+    >
+      <line
+        x1="0" y1="50" x2="100" y2="50"
+        stroke="transparent"
+        strokeWidth={Math.max(strokeWidth, 4) + 18}
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+        style={{ pointerEvents: "stroke" }}
+      />
+    </svg>
+  );
+}
+
+/**
  * Images reference a storage-service file id. Resolving those to a signed URL is part of the media
  * upload work (not yet wired), so for now the element renders a labelled placeholder rather than a
  * broken image — the geometry is still real, so layout work is unaffected.

@@ -166,6 +166,20 @@
       "image": "Image",
       "shape": "Forme",
       "line": "Ligne"
+    },
+    "spacingOptions": "Options d'espacement...",
+    "spacingDialogTitle": "Espacement du texte",
+    "spacingDialogSubtitle": "Définissez l'interligne et l'espacement exacts du texte sélectionné.",
+    "spacingApply": "Appliquer",
+    "spacingCancel": "Annuler",
+    "lineHeightHint": "Multiple de la taille de police, de 0,5 à 3.",
+    "letterSpacingHint": "Espace supplémentaire entre les lettres, en pixels.",
+    "tracking": {
+      "veryTight": "Très resserré",
+      "tight": "Resserré",
+      "normal": "Normal",
+      "loose": "Étendu",
+      "veryLoose": "Très étendu"
     }
   },
   "save": {

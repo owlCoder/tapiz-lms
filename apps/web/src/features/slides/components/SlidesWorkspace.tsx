@@ -505,6 +505,7 @@ export function SlidesWorkspace({
                   zoom={zoom}
                   onSelect={editor.setSelectedId}
                   onToggleSelect={editor.toggleSelectedId}
+                  onSelectMany={editor.selectManyIds}
                   onChange={editor.updateElement}
                   onCommit={() => { void editor.flush(); }}
                 />

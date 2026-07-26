@@ -114,6 +114,43 @@ export function snapRect(rect: Rect, others: Rect[]): { rect: Rect; guides: Guid
   return { rect: { ...rect, x, y }, guides };
 }
 
+/** Normalises a drag between two points into a positive-size rect. */
+export function rectFromPoints(ax: number, ay: number, bx: number, by: number): Rect {
+  return {
+    x: Math.min(ax, bx),
+    y: Math.min(ay, by),
+    w: Math.abs(bx - ax),
+    h: Math.abs(by - ay),
+  };
+}
+
+/**
+ * Marquee hit test. Canva-style: touching is enough, an element does not have to
+ * be fully enclosed, which is what makes a quick sweep over a group feel right.
+ */
+export function rectsIntersect(a: Rect, b: Rect): boolean {
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+/**
+ * Distance from a point to the segment (x1,y1)-(x2,y2), in the same units as
+ * its inputs. Used to hit-test lines, whose bounding box is mostly empty space.
+ */
+export function distanceToSegment(
+  px: number, py: number, x1: number, y1: number, x2: number, y2: number,
+): number {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const lengthSq = dx * dx + dy * dy;
+  // Degenerate segment: fall back to point distance.
+  const t = lengthSq === 0
+    ? 0
+    : Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lengthSq));
+  const nx = x1 + t * dx;
+  const ny = y1 + t * dy;
+  return Math.hypot(px - nx, py - ny);
+}
+
 /** Stable id for new slides/elements. `crypto.randomUUID` is available in all supported browsers. */
 export function newId(prefix: string): string {
   return `${prefix}_${crypto.randomUUID().slice(0, 8)}`;

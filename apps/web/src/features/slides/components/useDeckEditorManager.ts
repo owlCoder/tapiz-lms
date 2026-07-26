@@ -113,6 +113,18 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   }, []);
 
+  /**
+   * Replaces the element selection wholesale. Marquee select calls this on every
+   * pointer move, so it bails out when the set is unchanged — otherwise a drag
+   * over empty canvas would re-render the whole editor on each frame.
+   */
+  const selectManyIds = useCallback((ids: string[]) => {
+    setSelectedSlideIds((prev) => (prev.length ? [] : prev));
+    setSelectedIds((prev) => (
+      prev.length === ids.length && prev.every((id, i) => id === ids[i]) ? prev : ids
+    ));
+  }, []);
+
   const toggleSelectedSlideId = useCallback((slideId: string) => {
     setSelectedIds([]);
     setSelectedSlideIds((prev) => (
@@ -560,7 +572,7 @@ export function useDeckEditorManager(deck: DeckDto | null) {
   return {
     draft, slides, activeSlide, activeIndex, setActiveIndex,
     selectedId, setSelectedId, selectedElement,
-    selectedIds, selectedElements, toggleSelectedId,
+    selectedIds, selectedElements, toggleSelectedId, selectManyIds,
     selectedSlideIds, setSelectedSlideIds, toggleSelectedSlideId,
     selectAllElements, selectAllSlides, clearSelection,
     deleteSelectedElements, moveSelectedElements, deleteSelectedSlides,

@@ -168,6 +168,20 @@
       "image": "Слика",
       "shape": "Облик",
       "line": "Линија"
+    },
+    "spacingOptions": "Подешавања размака...",
+    "spacingDialogTitle": "Размак текста",
+    "spacingDialogSubtitle": "Подесите тачан проред и размак слова за изабрани текст.",
+    "spacingApply": "Примени",
+    "spacingCancel": "Откажи",
+    "lineHeightHint": "Умножак величине фонта, од 0,5 до 3.",
+    "letterSpacingHint": "Додатни простор између слова, у пикселима.",
+    "tracking": {
+      "veryTight": "Врло збијено",
+      "tight": "Збијено",
+      "normal": "Нормално",
+      "loose": "Размакнуто",
+      "veryLoose": "Врло размакнуто"
     }
   },
   "save": {

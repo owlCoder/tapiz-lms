@@ -166,6 +166,20 @@
       "image": "Kép",
       "shape": "Alakzat",
       "line": "Vonal"
+    },
+    "spacingOptions": "Térköz beállításai...",
+    "spacingDialogTitle": "Szöveg térköze",
+    "spacingDialogSubtitle": "Adja meg a kijelölt szöveg pontos sor- és betűközét.",
+    "spacingApply": "Alkalmaz",
+    "spacingCancel": "Mégse",
+    "lineHeightHint": "A betűméret többszöröse, 0,5 és 3 között.",
+    "letterSpacingHint": "További hely a betűk között, képpontban.",
+    "tracking": {
+      "veryTight": "Nagyon szűk",
+      "tight": "Szűk",
+      "normal": "Normál",
+      "loose": "Tág",
+      "veryLoose": "Nagyon tág"
     }
   },
   "save": {
