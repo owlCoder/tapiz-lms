@@ -17,6 +17,11 @@ import {
   type TextFormatting,
 } from "./textElementFormat";
 import { DECK_TEMPLATES } from "../templates/deckTemplates";
+import {
+  DECK_FONT_CATEGORY_ORDER,
+  deckFontsByCategory,
+  isDeckFontId,
+} from "../templates/deckFonts";
 import { TapizColorPicker } from "./TapizColorPicker";
 
 interface SlideToolbarProps {
@@ -34,11 +39,22 @@ interface SlideToolbarProps {
   onReorder: (direction: "front" | "back") => void;
   onUpdateElement: (elementId: string, patch: Partial<SlideElement>) => void;
   onSlideBackground: (color: string) => void;
+  onAllSlideBackgrounds: (color: string) => void;
   onOpenTemplates: () => void;
   activeThemeId?: string;
   onApplyTheme: (themeId: string) => void;
   onPresentFromBeginning: () => void;
   onPresentFromCurrent: () => void;
+  onExportPdf: () => void;
+  exportingPdf: boolean;
+  /** Fullscreen editing (not the slideshow) — see `onPresentFromCurrent`. */
+  editorFullscreen: boolean;
+  onToggleEditorFullscreen: () => void;
+  /** True while the deck owner has frozen the content. Distinct from `editable`, which also covers shares and the edit lease. */
+  locked: boolean;
+  /** Set only for the owner; a share never gets a lock control. */
+  onToggleLock?: () => void;
+  lockPending?: boolean;
   onOpenAbout: () => void;
   canUndo: boolean;
   canRedo: boolean;
@@ -133,17 +149,20 @@ function ReviewCommand({
   label,
   description,
   onClick,
+  disabled,
 }: {
   icon: React.ReactNode;
   label: string;
   description: string;
   onClick: () => void;
+  disabled?: boolean;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="slides-review-command"
+      disabled={disabled}
+      className="slides-review-command disabled:pointer-events-none disabled:opacity-50"
     >
       <span className="slides-review-command-icon">{icon}</span>
       <span>
@@ -281,11 +300,19 @@ export function SlideToolbar({
   onReorder,
   onUpdateElement,
   onSlideBackground,
+  onAllSlideBackgrounds,
   onOpenTemplates,
   activeThemeId,
   onApplyTheme,
   onPresentFromBeginning,
   onPresentFromCurrent,
+  onExportPdf,
+  exportingPdf,
+  editorFullscreen,
+  onToggleEditorFullscreen,
+  locked,
+  onToggleLock,
+  lockPending,
   onOpenAbout,
   canUndo,
   canRedo,
@@ -326,7 +353,37 @@ export function SlideToolbar({
           <Icon.Presentation size={16} />
         </span>
         <div className="min-w-0">
-          <div className="truncate text-sm font-semibold text-txt-1">{deckTitle}</div>
+          <div className="flex min-w-0 items-center gap-1.5">
+            <span className="truncate text-sm font-semibold text-txt-1">{deckTitle}</span>
+            {/* Single lock affordance for the whole editor: states the deck is frozen and,
+                for the owner, is the way to unfreeze it. Non-owners get the same badge as
+                a plain, non-interactive marker. */}
+            {locked ? (
+              onToggleLock ? (
+                <button
+                  type="button"
+                  onClick={onToggleLock}
+                  disabled={lockPending}
+                  title={t("lock.unlockHint")}
+                  aria-label={t("lock.unlockAction")}
+                  className="flex h-6 shrink-0 items-center gap-1 rounded-md border border-primary-300/35 bg-primary-300/10 px-1.5 text-primary-300 transition-colors hover:bg-primary-300/20 disabled:opacity-60"
+                >
+                  {lockPending
+                    ? <Icon.RefreshCw size={13} className="animate-spin" />
+                    : <Icon.Lock size={13} />}
+                  <span className="text-3xs font-semibold">{t("lock.statusBadge")}</span>
+                </button>
+              ) : (
+                <span
+                  title={t("lock.bannerShared")}
+                  className="flex h-6 shrink-0 items-center gap-1 rounded-md border border-border/55 bg-ink-300/55 px-1.5 text-txt-3"
+                >
+                  <Icon.Lock size={13} />
+                  <span className="text-3xs font-semibold">{t("lock.statusBadge")}</span>
+                </span>
+              )
+            ) : null}
+          </div>
           <div className="mt-0.5 flex items-center gap-1.5">
             <span className={`h-1.5 w-1.5 rounded-full ${
               saveStatus === "saved" ? "bg-emerald-400"
@@ -334,7 +391,9 @@ export function SlideToolbar({
                 : "bg-amber-400"
             }`} />
             {editable ? <SaveIndicator status={saveStatus} /> : (
-              <span className="text-2xs text-txt-4">{t("lease.readOnly")}</span>
+              <span className="text-2xs text-txt-4">
+                {locked ? t("lock.statusHint") : t("lease.readOnly")}
+              </span>
             )}
           </div>
         </div>
@@ -348,6 +407,15 @@ export function SlideToolbar({
 
         <div className="ml-auto flex items-center gap-2">
           <span className="hidden text-2xs text-txt-4 xl:block">{t("toolbar.editInline")}</span>
+          {/* Fullscreen *editing*, distinct from the Play button's slideshow:
+              same editor, just given the whole screen for detailed work. */}
+          <ToolButton
+            onClick={onToggleEditorFullscreen}
+            title={editorFullscreen ? t("toolbar.exitFullscreenEditor") : t("toolbar.fullscreenEditor")}
+            active={editorFullscreen}
+          >
+            {editorFullscreen ? <Icon.Minimize size={15} /> : <Icon.Maximize size={15} />}
+          </ToolButton>
           <button
             type="button"
             onClick={onPresentFromCurrent}
@@ -448,9 +516,23 @@ export function SlideToolbar({
                     className="h-8 w-36 shrink-0 py-0 text-xs"
                     aria-label={t("inspector.font")}
                   >
-                    {["Arial", "Georgia", "Times New Roman", "Courier New", "DejaVu Sans"].map((font) => (
-                      <option key={font} value={font}>{font}</option>
+                    {DECK_FONT_CATEGORY_ORDER.map((category) => (
+                      <optgroup key={category} label={t(`inspector.fontCategory.${category}`)}>
+                        {deckFontsByCategory(category).map((font) => (
+                          // Rendering each name in its own face makes the choice
+                          // visible before it is applied.
+                          <option key={font.id} value={font.id} style={{ fontFamily: font.stack }}>
+                            {font.id}
+                          </option>
+                        ))}
+                      </optgroup>
                     ))}
+                    {!isDeckFontId(textFormatting.fontFamily) ? (
+                      // A deck authored with a family no longer offered keeps its
+                      // value selectable, so opening the picker cannot silently
+                      // rewrite existing formatting.
+                      <option value={textFormatting.fontFamily}>{textFormatting.fontFamily}</option>
+                    ) : null}
                   </Select>
                   <Input
                     type="number"
@@ -523,6 +605,11 @@ export function SlideToolbar({
                   onChange={onSlideBackground}
                 />
                 <span className="text-xs text-txt-3">{t("toolbar.slideBackground")}</span>
+                <RibbonAction
+                  icon={<Icon.Layers size={15} />}
+                  label={t("toolbar.applyBackgroundToAll")}
+                  onClick={() => onAllSlideBackgrounds(slideBackground)}
+                />
                 {selected?.type === "shape" ? (
                   <>
                     <TapizColorPicker
@@ -701,13 +788,19 @@ export function SlideToolbar({
             </div>
           </RibbonGroup> : null}
 
-          {!editable && activeTab !== "review" ? (
+          {/* Locked decks say so once, on the title badge above. Only the lease-based
+              read-only case still needs explaining here, since its cause is not obvious. */}
+          {!editable && !locked && activeTab !== "review" ? (
             <RibbonGroup label={t("toolbar.readOnlyGroup")}>
               <div className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-300/55 px-3 py-2">
                 <Icon.Lock size={17} className="text-txt-4" />
                 <div>
-                  <strong className="block text-xs font-semibold text-txt-2">{t("toolbar.readOnlyTitle")}</strong>
-                  <span className="block text-3xs text-txt-4">{t("toolbar.readOnlyHint")}</span>
+                  <strong className="block text-xs font-semibold text-txt-2">
+                    {t("toolbar.readOnlyTitle")}
+                  </strong>
+                  <span className="block text-3xs text-txt-4">
+                    {t("toolbar.readOnlyHint")}
+                  </span>
                 </div>
               </div>
             </RibbonGroup>
@@ -729,6 +822,39 @@ export function SlideToolbar({
                   onClick={onPresentFromCurrent}
                 />
               </div>
+            </RibbonGroup>
+          ) : null}
+
+          {activeTab === "review" ? (
+            <RibbonGroup label={t("toolbar.exportGroup")}>
+              <ReviewCommand
+                icon={exportingPdf
+                  ? <Icon.RefreshCw size={19} className="animate-spin" />
+                  : <Icon.Pdf size={19} />}
+                label={exportingPdf ? t("toolbar.exportPdfBusy") : t("toolbar.exportPdf")}
+                description={t("toolbar.exportPdfHint")}
+                onClick={onExportPdf}
+                disabled={exportingPdf}
+              />
+            </RibbonGroup>
+          ) : null}
+
+          {/* Owner-only: `onToggleLock` is simply absent for shares, so no control renders. */}
+          {activeTab === "review" && onToggleLock ? (
+            <RibbonGroup label={t("toolbar.protectGroup")}>
+              <ReviewCommand
+                /* Shows the action, not the state: an open padlock when clicking
+                   would unlock, a closed one when clicking would lock. */
+                icon={lockPending
+                  ? <Icon.RefreshCw size={19} className="animate-spin" />
+                  : locked
+                    ? <Icon.Unlock size={19} className="text-primary-300" />
+                    : <Icon.Lock size={19} />}
+                label={locked ? t("lock.unlockAction") : t("lock.lockAction")}
+                description={locked ? t("lock.unlockHint") : t("lock.lockHint")}
+                onClick={onToggleLock}
+                disabled={lockPending}
+              />
             </RibbonGroup>
           ) : null}
         </div>

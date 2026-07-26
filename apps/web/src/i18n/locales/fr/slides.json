@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Présentations",
-    "subtitle": "Créez un diaporama pour votre cours et projetez-le en plein écran.",
+    "subtitle": "Créez une présentation et projetez-la en plein écran.",
     "info": "Les présentations sont organisées par matière. Choisissez une présentation, puis modifiez la diapositive directement sur le canevas.",
     "noSubjects": "Vous n'avez aucune matière active."
   },
@@ -83,11 +83,28 @@
     "presentBeginningHint": "Commencer à la première diapositive",
     "presentCurrent": "Depuis la diapositive actuelle",
     "presentCurrentHint": "Commencer à la diapositive sélectionnée",
+    "exportGroup": "Exportation",
+    "exportPdf": "Télécharger en PDF",
+    "exportPdfBusy": "Préparation du PDF",
+    "exportPdfHint": "Une diapositive par page, prête à imprimer et à partager",
     "about": "À propos",
     "readOnlyGroup": "Mode lecture",
     "readOnlyTitle": "Cette présentation est en lecture seule",
     "readOnlyHint": "La modification est désactivée ; l’aperçu et la présentation restent disponibles.",
-    "tabs": { "home": "Édition", "insert": "Insertion", "appearance": "Apparence", "review": "Aperçu" }
+    "tabs": {
+      "home": "Édition",
+      "insert": "Insertion",
+      "appearance": "Apparence",
+      "review": "Aperçu"
+    },
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "zoomReset": "Réinitialiser le zoom",
+    "zoomFit": "Ajuster",
+    "fullscreenEditor": "Édition en plein écran",
+    "exitFullscreenEditor": "Quitter le plein écran",
+    "applyBackgroundToAll": "Appliquer à toutes les diapositives",
+    "protectGroup": "Protection"
   },
   "about": {
     "panelTitle": "À propos",
@@ -96,7 +113,7 @@
     "badge": "Présentations",
     "close": "Fermer",
     "release": "v{{version}} · LMS {{core}}",
-    "description": "Un éditeur visuel intégré à Tapiz LMS pour créer rapidement des cours et les présenter en plein écran.",
+    "description": "Un éditeur de présentations intégré à Tapiz LMS, pour créer rapidement des diapositives et les projeter en plein écran.",
     "versionLabel": "Version",
     "editorLabel": "Éditeur",
     "editorValue": "Canvas 1920 × 1080",
@@ -116,6 +133,12 @@
     "notesPlaceholder": "Visibles uniquement par vous pendant la présentation.",
     "text": "Texte",
     "font": "Police",
+    "fontCategory": {
+      "sans": "Sans empattement",
+      "serif": "Avec empattement",
+      "mono": "Chasse fixe",
+      "display": "Titrage"
+    },
     "fontSize": "Taille",
     "lineHeight": "Interligne",
     "letterSpacing": "Espacement",
@@ -151,10 +174,28 @@
     "dirty": "Modifications non enregistrées",
     "conflict": "Les modifications n'ont pas été enregistrées"
   },
+  "export": {
+    "success": "Votre présentation est prête en PDF.",
+    "error": "Nous n'avons pas pu créer le PDF. Veuillez réessayer."
+  },
   "lease": {
     "denied": "Quelqu'un d'autre modifie cette présentation en ce moment. Elle est ouverte en lecture seule.",
     "lost": "Un autre utilisateur a repris la modification. Actualisez la page pour continuer.",
     "readOnly": "Cette présentation a été partagée avec vous en lecture seule."
+  },
+  "lock": {
+    "badge": "Verrouillée",
+    "statusBadge": "Verrouillée",
+    "statusHint": "Diapositives figées",
+    "listMeta_one": "{{count}} diapositive · verrouillée",
+    "listMeta_other": "{{count}} diapositives · verrouillée",
+    "bannerShared": "Le propriétaire a verrouillé cette présentation. Vous pouvez la consulter et la projeter, mais pas la modifier.",
+    "lockAction": "Verrouiller la présentation",
+    "lockHint": "Figez les diapositives pour que rien ne puisse changer",
+    "unlockAction": "Déverrouiller la présentation",
+    "unlockHint": "Autoriser de nouveau les modifications",
+    "unlockTitle": "Déverrouiller cette présentation ?",
+    "unlockDescription": "Les modifications seront de nouveau possibles pour vous et pour toutes les personnes avec qui vous l’avez partagée."
   },
   "present": {
     "hint": "Flèches pour naviguer, N pour les notes, Échap pour quitter",

@@ -24,7 +24,13 @@ import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf1 } from './de
 import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2 } from './deck-update-request-slides-slides-inner-elements-inner-one-of2';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill } from './deck-update-request-slides-slides-inner-elements-inner-one-of2-fill';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf3 } from './deck-update-request-slides-slides-inner-elements-inner-one-of3';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow } from './deck-update-request-slides-slides-inner-elements-inner-one-of-shadow';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { DocumentUpdateRequestContent } from './document-update-request-content';

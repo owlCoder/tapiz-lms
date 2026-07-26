@@ -14,9 +14,31 @@ const ALIGN_VALUES = new Set(["left", "center", "right", "justify"]);
 const MAX_INDENT = 8;
 const FONT_SIZE_MIN = 8;
 const FONT_SIZE_MAX = 128;
-/** Font families offered by the editor. Restricting the set keeps PDF rendering predictable. */
+/**
+ * Font families offered by the editors. Restricting the set keeps PDF rendering
+ * predictable, and anything outside it is dropped on save.
+ *
+ * MUST stay in sync with `DECK_FONT_IDS` in
+ * `apps/web/src/features/slides/templates/deckFonts.ts` (the API cannot import
+ * from the web app, so this is a deliberate mirror). A family missing here is
+ * silently stripped: the user picks it, sees it applied, and loses it on
+ * reload. `"DejaVu Sans"` is kept beyond that list so decks and documents
+ * written before the catalogue existed keep their stored formatting.
+ */
 const ALLOWED_FONT_FAMILIES = new Set([
-  "DejaVu Sans", "Arial", "Times New Roman", "Georgia", "Courier New",
+  "Inter Variable",
+  "Arial",
+  "Verdana",
+  "Tahoma",
+  "Trebuchet MS",
+  "Georgia",
+  "Times New Roman",
+  "Palatino Linotype",
+  "Courier New",
+  "Consolas",
+  "Impact",
+  // Legacy value, no longer offered in the picker but still present in old content.
+  "DejaVu Sans",
 ]);
 
 const HEX_COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;

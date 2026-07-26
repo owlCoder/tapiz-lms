@@ -40,7 +40,12 @@
         "statLabel": "ključnih tokova u LMS-u",
         "title": "Od prvog časa do jasnog pregleda napretka",
         "body": "Jedan radni prostor za nastavnike, asistente, studente i administraciju.",
-        "points": ["QR evidencija prisustva", "Bodovne tabele i ocene", "Materijali, objave i obaveštenja", "Kvizovi, forme i analitika"],
+        "points": [
+          "QR evidencija prisustva",
+          "Bodovne tabele i ocene",
+          "Materijali, objave i obaveštenja",
+          "Kvizovi, forme i analitika"
+        ],
         "ctaLabel": "Pogledaj funkcionalnosti"
       },
       {
@@ -48,7 +53,12 @@
         "statLabel": "nalog za ceo ekosistem",
         "title": "Počnite sa LMS-om, proširite se kada vam zatreba",
         "body": "Bez novih naloga, ponovnog unosa podataka ili nepovezanih alata.",
-        "points": ["Jedinstvena prijava preko Tapiz Identity-ja", "Docs, Forms i univerzitetska Pošta uz LMS", "Tapiz Boards i Whiteboard za timsku saradnju", "Zajednička bezbednost i prava pristupa"],
+        "points": [
+          "Jedinstvena prijava preko Tapiz Identity-ja",
+          "Docs, Forms i univerzitetska Pošta uz LMS",
+          "Tapiz Boards i Whiteboard za timsku saradnju",
+          "Zajednička bezbednost i prava pristupa"
+        ],
         "ctaLabel": "Kako radi za institucije"
       }
     ]
@@ -123,24 +133,6 @@
     "headline": "Planovi koji skaliraju sa institucijom.",
     "description": "Počnite sa jednim predmetom, proširite na tim, pa uvedite Tapiz kao centralni sistem za ceo fakultet bez promene radnog toka.",
     "footer": "Svi planovi uključuju SSL enkripciju, automatske backup-ove i prioritetne sigurnosne nadogradnje.",
-    "calculator": {
-      "badge": "kalkulator",
-      "headline": "Pronađite svoj plan",
-      "description": "Recite nam koliko predmeta planirate da vodite. Kalkulator vas automatski povezuje sa odgovarajućim planom.",
-      "label": "{{count}} predmeta",
-      "manualLabel": "ili unesite broj:",
-      "matchBadge": "Preporučeno za vas",
-      "contactBadge": "Kontaktirajte nas za prilagođenu ponudu",
-      "addOnsLabel": "Treba li vam još nešto?",
-      "addOns": {
-        "quizzes": { "name": "Kvizovi", "desc": "Banke pitanja, ocenjivanje, praktične aktivnosti" },
-        "mail": { "name": "Univerzitetski mejl", "desc": "Povezan inbox unutar Tapiz-a" },
-        "analytics": { "name": "Analitika", "desc": "Trend prisustva, distribucija ocena" },
-        "byos_storage": { "name": "Sopstveno skladište", "desc": "Fajlovi na infrastrukturi institucije" },
-        "sso": { "name": "Jedinstvena prijava (SSO)", "desc": "SSO kroz ceo Tapiz ekosistem" },
-        "absence_reports": { "name": "Izveštaji o izostancima", "desc": "Automatski nedeljni/mesečni PDF izveštaji" }
-      }
-    },
     "storageFeature": "{{amount}} prostora za fajlove po fakultetu",
     "storageFeatureUnlimited": "Prilagođena kvota prostora za fajlove, po dogovoru",
     "plans": {
@@ -180,14 +172,15 @@
       "institution": {
         "name": "Campus",
         "price": "Po dogovoru",
-        "description": "Za fakultete i univerzitete koji žele centralizovano upravljanje.",
+        "description": "Za fakultete i univerzitete koji vode nastavu centralno, uz automatsko pravljenje rasporeda i analitiku na nivou svih departmana.",
         "features": [
-          "Sve iz Pro plana",
-          "Kompletna analitika i napredni izveštaji",
-          "Session compare i poređenje predmeta",
-          "Tapiz Forms kroz departmane i timove",
-          "Tapiz Docs radni prostor za institucionalne materijale",
-          "CSV izvoz i izveštaji o izostancima"
+          "Sve iz Pro plana, uz neograničen broj predmeta",
+          "Automatsko pravljenje rasporeda bez preklapanja termina",
+          "Objavljivanje i nove verzije rasporeda bez ponovnog ručnog rada",
+          "Analitika prisustva i rezultata na nivou ustanove",
+          "Tapiz Forms za ankete, prijave i utiske kroz sve departmane",
+          "Tapiz Docs i Tapiz Decks za zajedničke materijale i predavanja",
+          "Izveštaji o izostancima, CSV izvoz i jedinstvena prijava za celu ustanovu"
         ],
         "cta": "Kontaktirajte nas"
       }
@@ -224,6 +217,45 @@
       "number": "05",
       "title": "Ekosistem koji raste sa vama",
       "body": "Tapiz LMS je početna tačka, ne zatvoreno ostrvo. Sa istim nalogom i bezbednosnim pravilima dodajete Docs, Forms, Poštu, Tapiz Boards i Whiteboard kada su vam potrebni."
+    }
+  },
+  "suite": {
+    "kicker": "u sklopu platforme",
+    "headline": "Forms, Docs i Decks, sve unutar Tapiza.",
+    "description": "Tri alata na kojima vaša nastava zaista počiva, ugrađena u isti prostor u kom su vam predmeti i studenti. Bez dodatnih naloga, bez izvoza u drugu aplikaciju, bez fajlova razbacanih po diskovima.",
+    "planBadge": "Campus plan",
+    "footnote": "Sve što napravite ostaje vezano za vaš predmet, vaš tim i pravila pristupa vaše ustanove, uz iste rezervne kopije i istu bezbednost kao ostatak Tapiza.",
+    "items": {
+      "forms": {
+        "name": "Tapiz Forms",
+        "tagline": "Pitajte, prikupite, odlučite.",
+        "body": "Napravite ankete, spiskove za prijavu, konkurse i formulare za utiske za nekoliko minuta, pa gledajte kako odgovori stižu uživo, uz rezultate koje pročitate na prvi pogled.",
+        "points": [
+          "Tipovi pitanja od kratkih odgovora do ocena i slanja fajlova",
+          "Podelite linkom ili ograničite pristup samo na svoje studente",
+          "Pregled odgovora uživo i izvoz u CSV"
+        ]
+      },
+      "docs": {
+        "name": "Tapiz Docs",
+        "tagline": "Napišite jednom, podelite kako treba.",
+        "body": "Potpun uređivač teksta za silabuse, materijale, uputstva za vežbe i interne beleške, sa formatiranjem kakvo očekujete i bez haosa oko verzija.",
+        "points": [
+          "Poznat uređivač sa stilovima, tabelama i slikama",
+          "Organizujte dokumente u foldere po predmetu ili timu",
+          "Objavite studentima ili zadržite kao radnu verziju"
+        ]
+      },
+      "decks": {
+        "name": "Tapiz Decks",
+        "tagline": "Napravite prezentaciju, pa je održite.",
+        "body": "Pravite prezentacije za bilo koji termin i puštajte ih preko celog ekrana direktno iz Tapiza. Slajdovi stoje uz predmet kom pripadaju, spremni za sledeći semestar.",
+        "points": [
+          "Uređivač slajdova sa tekstom, slikama, kodom i oblicima",
+          "Prikaz preko celog ekrana uz kretanje tastaturom",
+          "Umnožite prezentaciju i iskoristite je za narednu generaciju"
+        ]
+      }
     }
   },
   "megaMenu": {
@@ -318,6 +350,7 @@
     },
     "links": {
       "features": "Funkcionalnosti",
+      "suite": "Forms, Docs i Decks",
       "ecosystem": "Ekosistem",
       "pricing": "Cenovnik",
       "faq": "FAQ",

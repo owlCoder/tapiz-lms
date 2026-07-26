@@ -11,6 +11,37 @@
   height: clamp(32rem, calc(100svh - 14rem), 62rem);
 }
 
+/* Editor entry/exit, so returning to the deck list eases out instead of cutting. */
+.slides-editor-pane {
+  animation: slides-editor-in 220ms ease-out both;
+}
+
+.slides-editor-pane.is-leaving {
+  animation: slides-editor-out 220ms ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes slides-editor-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.994);
+  }
+}
+
+@keyframes slides-editor-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.994);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides-editor-pane,
+  .slides-editor-pane.is-leaving {
+    animation: none;
+  }
+}
+
 .slides-deck-theme-icon {
   display: grid;
   width: 28px;
@@ -464,6 +495,95 @@
   color: var(--slides-player-text);
 }
 
+/* Fullscreen editing: the workspace fills the screen, so the inline card
+   chrome (rounded corners, border, fixed height) is dropped. The Fullscreen
+   API already sizes the element; this just removes the card look. */
+.slides-workspace.is-fullscreen {
+  height: 100vh;
+  max-height: 100vh;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+/* Zoom bar under the editor canvas. Sits in normal flow (not absolutely
+   positioned) so it can never overlap the slide's bottom edge. */
+.slides-zoom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0 0.75rem 0.6rem;
+  flex: 0 0 auto;
+}
+
+.slides-zoom-bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  min-width: 26px;
+  padding: 0 0.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-ink-100);
+  color: var(--color-txt-3);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.slides-zoom-bar button:hover {
+  border-color: var(--color-border-hi);
+  color: var(--color-txt-1);
+}
+
+.slides-zoom-bar .slides-zoom-value {
+  min-width: 56px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Panning surface when zoomed past fit; the scrollbar itself stays hidden so
+   the editor keeps its clean look. */
+.slides-canvas-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.slides-canvas-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* While the player is mounted the page behind it must not scroll, and no
+   scrollbar may show anywhere: the player is a portal on <body>, so without
+   this the document keeps its own scrollbar next to the fullscreen slide. */
+html.slides-player-open,
+html.slides-player-open body {
+  overflow: hidden !important;
+  scrollbar-width: none;
+}
+
+html.slides-player-open::-webkit-scrollbar,
+html.slides-player-open body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.slides-player,
+.slides-player * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.slides-player *::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
 html.dark .slides-player {
   --slides-player-bg: #080a0f;
   --slides-player-surface: rgba(17, 20, 28, 0.78);
@@ -656,25 +776,6 @@ html.dark .slides-player {
   font-size: 11px;
 }
 
-.slides-player-progress {
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  width: 100vw;
-  height: 2px;
-  overflow: hidden;
-  background: var(--slides-player-border);
-  transform: translateX(-50%);
-}
-
-.slides-player-progress i {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--color-primary-300);
-  transition: width 260ms ease;
-}
-
 .slides-player-notes {
   position: absolute;
   z-index: 24;
@@ -794,6 +895,18 @@ html.dark .slides-player {
   cursor: none;
 }
 
+/* Idle: after a few seconds without pointer/key input the player hides the
+   mouse cursor and the prev/next arrow affordance, so a projected slide is all
+   that remains on screen. Any input restores them (see PresentationMode). */
+.slides-player.is-idle,
+.slides-player.is-idle .slides-player-nav-zone {
+  cursor: none;
+}
+
+.slides-player.is-idle .slides-player-custom-cursor {
+  opacity: 0 !important;
+}
+
 .slides-player-custom-cursor {
   position: fixed;
   z-index: 40;
@@ -851,6 +964,17 @@ html.dark .slides-player {
   box-shadow:
     0 2px 7px rgba(15, 20, 35, 0.12),
     inset 0 0 0 2px color-mix(in srgb, var(--color-primary-300) 24%, transparent);
+}
+
+/* Part of a Ctrl+A / Ctrl+click multi-selection. Uses a dashed ring so it stays
+   distinguishable from .is-active (the one slide shown on the canvas), which a
+   multi-selected slide can also be at the same time. */
+.slides-filmstrip-card.is-multi-selected {
+  border-color: var(--color-primary-300);
+  border-style: dashed;
+  box-shadow:
+    0 2px 7px rgba(15, 20, 35, 0.12),
+    inset 0 0 0 2px color-mix(in srgb, var(--color-primary-300) 30%, transparent);
 }
 
 .slides-filmstrip-card:focus-visible {

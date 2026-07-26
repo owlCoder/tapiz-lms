@@ -9,6 +9,10 @@ import { TeamsIllustration } from "./TeamsIllustration";
 import { FlashcardsIllustration } from "./FlashcardsIllustration";
 import { LandingRedesignIllustration } from "./LandingRedesignIllustration";
 import { KnowledgeQuizIllustration } from "./KnowledgeQuizIllustration";
+import { TimetableIllustration } from "./TimetableIllustration";
+import { MyTimetableIllustration } from "./MyTimetableIllustration";
+import { DecksIllustration } from "./DecksIllustration";
+import { ScoresheetReleaseIllustration } from "./ScoresheetReleaseIllustration";
 
 export const illustrationMap: Record<string, ComponentType> = {
   intro: IntroIllustration,
@@ -21,4 +25,8 @@ export const illustrationMap: Record<string, ComponentType> = {
   flashcards: FlashcardsIllustration,
   landingRedesign: LandingRedesignIllustration,
   knowledgeQuiz: KnowledgeQuizIllustration,
+  timetable: TimetableIllustration,
+  myTimetable: MyTimetableIllustration,
+  decks: DecksIllustration,
+  scoresheetRelease: ScoresheetReleaseIllustration,
 };

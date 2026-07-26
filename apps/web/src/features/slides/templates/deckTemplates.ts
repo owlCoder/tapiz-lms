@@ -1,12 +1,12 @@
 import type {
   DeckConfig,
-  LineElement,
   ShapeElement,
   Slide,
   SlideElement,
   TextElement,
 } from "../models";
 import { newId } from "../models/geometry";
+import type { DeckFontId } from "./deckFonts";
 
 export type DeckTemplateCategory =
   | "Istaknuto"
@@ -21,7 +21,8 @@ export interface DeckTemplate {
   name: string;
   category: DeckTemplateCategory;
   description: string;
-  fontFamily: "Arial" | "Georgia" | "Times New Roman" | "Courier New" | "DejaVu Sans";
+  /** Theme font. Values come from the shared catalogue in `deckFonts.ts`. */
+  fontFamily: DeckFontId;
   palette: {
     background: string;
     surface: string;
@@ -38,6 +39,86 @@ export interface TemplateDeck {
   slides: Slide[];
   deckConfig: DeckConfig;
 }
+
+/*
+ * Corner radii, in deck units on the 1920x1080 canvas. These are ~3x the CSS
+ * values they correspond to: at the scale a slide is actually viewed, a 20u
+ * radius reads as a square corner, which is why templates looked sharp.
+ */
+const RADIUS_FRAME = 48;
+const RADIUS_CARD = 40;
+const RADIUS_PILL = 999;
+
+/*
+ * Content inset. The prototype's `.slide-body` pads 6cqw at the sides, which on
+ * its ~1657px stage is 99px, i.e. 115 deck units; 92 is the established inset
+ * here and stays, since the outer frame already sits at x=24.
+ */
+const M = 92;
+const CONTENT_W = 1736;
+const CONTENT_RIGHT = M + CONTENT_W;
+
+/**
+ * Shared type scale, in deck units.
+ *
+ * Derived from the reference prototype rather than chosen freehand: its stage
+ * renders ~1657px wide on a 1080p screen, so every `clamp()` maximum converts
+ * at 1920/1657 = 1.159 deck units per CSS pixel. The template previously ran
+ * 25-40% larger than these values across the board (a 58px `.big-title` had
+ * become 94u instead of 67u), which is what made slides read cramped and heavy
+ * next to the prototype: oversized type left no breathing room, forced tight
+ * line-heights, and pushed body copy into its container edges.
+ */
+const T = {
+  /** `.question-slide h2` — the one deliberately enormous size. */
+  mega: 202,
+  /** `.project-title h2` */
+  display: 130,
+  /** `.title-copy h1` */
+  hero: 100,
+  /** `.manifesto-slide h2` */
+  statement: 78,
+  /** `blockquote` */
+  quote: 74,
+  /** `.big-title` */
+  title: 67,
+  /** `.big-title.compact` */
+  titleCompact: 57,
+  /** `.cia-node b`, `.stride-list b` — the big letter/number glyphs. */
+  glyph: 66,
+  /** `.bridge-source strong` */
+  headline: 39,
+  /** `.flow-arrow` */
+  arrow: 42,
+  /** `.role-spectrum span` */
+  numberLg: 35,
+  /** `.definition`, `.lead`, `.question-slide p` */
+  lead: 31,
+  /** `.report-spine strong` */
+  subhead: 30,
+  /** `.cia-node strong`, `.attacker-compare strong`, `.exercise-grid strong` */
+  cardTitle: 29,
+  /** `.terms-ribbon strong`, `.stride-list strong`, `.agenda-path strong` */
+  itemTitle: 28,
+  /** `.takeaway-line`, `.journey strong`, `.role-spectrum strong` */
+  emphasis: 27,
+  /** `.question-stamp` */
+  stamp: 25,
+  /** `.summary-list li`, `.question-loop` */
+  listItem: 24,
+  /** `.kicker`, `.signal`, `.journey span` */
+  kicker: 23,
+  /** `.stride-list p` */
+  body: 22,
+  /** `.agenda-path span`, `.example-note`, `.attacker-compare p` */
+  bodySm: 21,
+  /** `.terms-ribbon p`, `.agenda-path small`, `.report-spine p` */
+  detail: 20,
+  /** `.flow-part small`, `.terms-ribbon span`, `.code-block` */
+  micro: 19,
+  /** `.solution-bar`, `.rules-layout span`, `.report-spine small` */
+  nano: 17,
+} as const;
 
 export const DECK_TEMPLATE_CATEGORIES: Array<"Sve" | DeckTemplateCategory> = [
   "Sve",
@@ -89,7 +170,7 @@ export const DECK_TEMPLATES: DeckTemplate[] = [
     name: "Lab Notes",
     category: "Obrazovanje",
     description: "Praktična tema za laboratorijske vežbe i korak-po-korak objašnjenja.",
-    fontFamily: "DejaVu Sans",
+    fontFamily: "Verdana",
     palette: {
       background: "#fbfcf7", surface: "#eef4df", soft: "#e3ead4", ink: "#263124",
       muted: "#6d776a", accent: "#5f8f3f", secondary: "#ffc857",
@@ -320,7 +401,7 @@ export const DECK_TEMPLATES: DeckTemplate[] = [
     name: "Developer Dark",
     category: "Tehnologija",
     description: "Savremena tamna tema sa hladnim plavim i ljubičastim akcentima.",
-    fontFamily: "DejaVu Sans",
+    fontFamily: "Verdana",
     palette: {
       background: "#10131a", surface: "#1b202b", soft: "#272d3b", ink: "#f3f5f8",
       muted: "#a5afc1", accent: "#7c9cff", secondary: "#a879ff",
@@ -411,6 +492,8 @@ function textElement(
     vAlign?: TextElement["vAlign"];
     lineHeight?: number;
     letterSpacing?: number;
+    rotation?: number;
+    opacity?: number;
     z?: number;
     locked?: boolean;
   },
@@ -422,8 +505,9 @@ function textElement(
     y,
     w,
     h,
-    rotation: 0,
+    rotation: options.rotation ?? 0,
     z: options.z ?? 10,
+    opacity: options.opacity,
     locked: options.locked,
     vAlign: options.vAlign,
     lineHeight: options.lineHeight,
@@ -473,33 +557,23 @@ function shapeElement(
     rotation: options.rotation ?? 0,
     z: options.z ?? 1,
     opacity: options.opacity,
-    cornerRadius: options.cornerRadius,
+    cornerRadius: shape === "rect" ? options.cornerRadius ?? defaultRadius(w, h) : options.cornerRadius,
     shadow: options.shadow,
     locked: options.locked ?? true,
   };
 }
 
-function lineElement(
-  stroke: string,
-  x: number,
-  y: number,
-  w: number,
-  options: { width?: number; arrow?: boolean; z?: number } = {},
-): LineElement {
-  return {
-    id: newId("e"),
-    type: "line",
-    x,
-    y,
-    w,
-    h: 20,
-    rotation: 0,
-    z: options.z ?? 4,
-    stroke,
-    strokeWidth: options.width ?? 3,
-    endArrow: options.arrow,
-    locked: true,
-  };
+/**
+ * No rect in a template may render with sharp corners. Radius scales with the
+ * box so a thin rule or a small chip stays proportionate instead of turning
+ * into a stadium: capped at half the shorter side, and at the card radius.
+ * Deck units, so 1920 wide — a 20u radius that reads as "rounded" in CSS is
+ * nearly invisible here, hence the larger scale.
+ */
+function defaultRadius(w: number, h: number): number {
+  const shorter = Math.min(w, h);
+  if (shorter <= 8) return Math.max(2, shorter / 2);
+  return Math.min(RADIUS_CARD, Math.round(shorter * 0.22));
 }
 
 function slide(background: string, elements: SlideElement[], notes?: string): Slide {
@@ -511,14 +585,25 @@ function slide(background: string, elements: SlideElement[], notes?: string): Sl
   };
 }
 
+/**
+ * Slide chrome: hairline inner frame, two decorative orbs and the
+ * section/number header.
+ *
+ * Matches the prototype's `.slide::after` (a 1px inset border, not a heavy
+ * outline) and `.slide-chrome` (`inset: 30px 38px`, `1.25cqw` uppercase label,
+ * 42px numbered circle). The orbs deliberately bleed off-canvas exactly as
+ * `.orb-a` / `.orb-b` do; they are locked and sit at z<=1 so nothing they touch
+ * is ever obscured.
+ */
 function frame(theme: DeckTemplate, background: string, number: string, section: string): SlideElement[] {
   const { palette, fontFamily } = theme;
   return [
-    shapeElement("rect", background, 24, 24, 1872, 1032, {
+    shapeElement("rect", background, 16, 16, 1888, 1048, {
       stroke: palette.ink,
       strokeWidth: 2,
-      cornerRadius: 26,
+      cornerRadius: RADIUS_FRAME,
       z: 0,
+      opacity: 0.9,
     }),
     shapeElement("ellipse", "transparent", 1670, 128, 420, 420, {
       stroke: "#ffffff", strokeWidth: 54, opacity: 0.34, z: 1,
@@ -526,20 +611,22 @@ function frame(theme: DeckTemplate, background: string, number: string, section:
     shapeElement("ellipse", "transparent", -124, 934, 316, 316, {
       stroke: "#ffffff", strokeWidth: 48, opacity: 0.3, z: 1,
     }),
-    textElement(section.toUpperCase(), 72, 54, 960, 46, {
-      color: palette.ink, size: 28, font: fontFamily, bold: true, letterSpacing: 3.4, locked: true, z: 20,
+    textElement(section.toUpperCase(), 44, 40, 1080, lineBox(T.kicker), {
+      color: palette.ink, size: T.kicker, font: fontFamily, bold: true,
+      letterSpacing: 3, vAlign: "middle", locked: true, z: 20,
     }),
-    shapeElement("ellipse", background, 1780, 44, 58, 58, {
+    shapeElement("ellipse", "transparent", 1827, 36, 49, 49, {
       stroke: palette.ink, strokeWidth: 2, z: 19,
     }),
-    textElement(number, 1780, 56, 58, 32, {
-      color: palette.ink, size: 17, font: fontFamily, bold: true, align: "center", locked: true, z: 20,
+    textElement(number, 1827, 36, 49, 49, {
+      color: palette.ink, size: T.micro, font: fontFamily, bold: true,
+      align: "center", vAlign: "middle", locked: true, z: 20,
     }),
   ];
 }
 
 const CYRILLIC_TECH_TOKENS = [
-  "ApexPay Security Lab",
+  "Tapiz Security Lab",
   "Information disclosure",
   "Elevation of privilege",
   "Denial of service",
@@ -564,7 +651,7 @@ const CYRILLIC_TECH_TOKENS = [
   "Network",
   "JS bundle",
   "Security Lab",
-  "ApexPay",
+  "Tapiz",
   "impact",
   "owner",
   "tenant",
@@ -578,6 +665,7 @@ const CYRILLIC_TECH_TOKENS = [
   "admin",
   "user",
   "STRIDE",
+  "takeover",
   "IDOR",
   "DDoS",
   "DoS",
@@ -586,10 +674,15 @@ const CYRILLIC_TECH_TOKENS = [
   "JSON",
   "JWT",
   "RBAC",
+  "XSS",
+  "CSRF",
+  "SQL",
+  "HTTP",
+  "HTTPS",
+  "URL",
   "API",
   "CIA",
   "UI",
-  "web",
   ".env",
 ] as const;
 
@@ -598,16 +691,38 @@ const CYRILLIC_EXACT_LATIN = new Set([
   "C · I · A", "S · T · R", "I · D · E",
 ]);
 
+/** Tokens like ".env" and "black-box" carry regex metacharacters, so escape before matching. */
+function escapeForRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function toSerbianCyrillic(value: string): string {
   if (CYRILLIC_EXACT_LATIN.has(value.trim())) return value;
 
   const protectedValues: string[] = [];
   let converted = value;
   for (const token of CYRILLIC_TECH_TOKENS) {
-    if (!converted.includes(token)) continue;
-    const marker = `\uE000${protectedValues.length}\uE001`;
-    protectedValues.push(token);
-    converted = converted.split(token).join(marker);
+    // Case-insensitive on purpose: section labels and kickers are rendered through
+    // `.toUpperCase()` before they reach the transliterator, so a case-sensitive match
+    // would miss "THREAT MODELING" and letter-map it into "\u0422\u0425\u0420\u0415\u0410\u0422 \u041C\u041E\u0414\u0415\u041B\u0418\u041D\u0413". The
+    // original casing is preserved by restoring the matched slice, not the token.
+    //
+    // Boundaries are mandatory alongside the `i` flag: without them short acronyms
+    // match inside ordinary Serbian words ("DoS" in "dosta", "API" in "papirom"),
+    // leaving Latin fragments stranded mid-Cyrillic. `\b` is unreliable here because
+    // tokens may start or end with a non-word character (".env"), so guard on the
+    // neighbouring character being a letter/digit instead.
+    const pattern = new RegExp(
+      `(?<![\\p{L}\\p{N}])${escapeForRegExp(token)}(?![\\p{L}\\p{N}])`,
+      "giu",
+    );
+    if (!pattern.test(converted)) continue;
+    pattern.lastIndex = 0;
+    converted = converted.replace(pattern, (match) => {
+      const marker = `\uE000${protectedValues.length}\uE001`;
+      protectedValues.push(match);
+      return marker;
+    });
   }
 
   converted = converted
@@ -624,6 +739,10 @@ function toSerbianCyrillic(value: string): string {
     z: "з", i: "и", j: "ј", k: "к", l: "л", m: "м", n: "н", o: "о",
     p: "п", r: "р", s: "с", t: "т", ć: "ћ", u: "у", f: "ф", h: "х",
     c: "ц", č: "ч", š: "ш",
+    // Letters absent from the Serbian Latin alphabet. Without them a loanword such as
+    // "web" half-converts into "wеб" (Latin w, Cyrillic е/б), which reads as broken
+    // mixed script. Mapped to their Serbian phonetic equivalents instead.
+    W: "В", w: "в", Q: "К", q: "к", X: "Кс", x: "кс", Y: "И", y: "и",
   };
   converted = [...converted].map((letter) => letters[letter] ?? letter).join("");
 
@@ -656,6 +775,17 @@ function cyrillicizeLessonSlide(item: Slide): Slide {
   };
 }
 
+/**
+ * Kicker + big title block, the prototype's `.kicker` / `.big-title` pair.
+ *
+ * The title box is measured from its own text instead of a fixed 210u: the
+ * headings vary from one to three wrapped lines, and text renders with
+ * overflow:hidden, so a fixed box either clips the long ones or leaves a gap
+ * under the short ones.
+ */
+const HEADING_KICKER_Y = 150;
+const HEADING_TITLE_Y = 196;
+
 function lessonHeading(
   theme: DeckTemplate,
   kicker: string,
@@ -663,181 +793,522 @@ function lessonHeading(
   compact = false,
 ): SlideElement[] {
   const { palette: p, fontFamily: f } = theme;
+  const size = compact ? T.titleCompact : T.title;
+  const width = compact ? 1660 : 1500;
+  const height = textHeight(title, size, width, 1.0);
   return [
-    textElement(kicker.toUpperCase(), 92, 166, 920, 48, {
-      color: p.accent, size: 34, font: f, bold: true, letterSpacing: 3.2,
+    textElement(kicker.toUpperCase(), M, HEADING_KICKER_Y, 1300, lineBox(T.kicker), {
+      color: p.accent, size: T.kicker, font: f, bold: true, letterSpacing: 3, vAlign: "middle",
     }),
-    textElement(title, 90, 226, 1660, 210, {
-      color: p.ink, size: compact ? 78 : 94, font: f, bold: true, lineHeight: 0.96, letterSpacing: -3.6,
+    textElement(title, M, HEADING_TITLE_Y, width, height, {
+      color: p.ink, size, font: f, bold: true, lineHeight: 1.0, letterSpacing: -2.4,
     }),
   ];
 }
 
+/**
+ * Average glyph advance per font, as a fraction of the em. Used only to
+ * predict wrapping; erring high costs a little slack, erring low clips text.
+ */
+function advance(font: DeckTemplate["fontFamily"], bold: boolean): number {
+  const base = font === "Courier New" || font === "Consolas" ? 0.64
+    : font === "Times New Roman" ? 0.5
+      : font === "Georgia" ? 0.55
+        : font === "Verdana" ? 0.6
+          : font === "Tahoma" || font === "Trebuchet MS" ? 0.56
+            : font === "Palatino Linotype" ? 0.53
+              : font === "Impact" ? 0.46
+                : 0.55;
+  return bold ? base * 1.06 : base;
+}
+
+/**
+ * Wrapped-line count for `text` at `size` in a `width`-wide box.
+ *
+ * Word-aware on purpose: the canvas wraps on word boundaries
+ * (`overflow-wrap: anywhere` only splits a word that cannot fit alone), so the
+ * old character-count estimate systematically undercounted — a word that does
+ * not fit moves to the next line whole and wastes the tail of the current one.
+ * Explicit `\n` always starts a new line.
+ */
+function estimateLines(
+  text: string,
+  size: number,
+  width: number,
+  font: DeckTemplate["fontFamily"] = "Arial",
+  bold = true,
+): number {
+  const per = size * advance(font, bold);
+  return text.split("\n").reduce((total, segment) => {
+    const words = segment.split(/\s+/).filter(Boolean);
+    if (!words.length) return total + 1;
+    let lines = 1;
+    let used = 0;
+    for (const word of words) {
+      const wordWidth = word.length * per;
+      if (wordWidth > width) {
+        if (used > 0) { lines += 1; }
+        const need = Math.ceil(wordWidth / width);
+        lines += need - 1;
+        used = wordWidth - (need - 1) * width;
+        continue;
+      }
+      const add = used === 0 ? wordWidth : per + wordWidth;
+      if (used + add > width) { lines += 1; used = wordWidth; } else { used += add; }
+    }
+    return total + lines;
+  }, 0);
+}
+
+/**
+ * Script-widening allowance used when measuring.
+ *
+ * The OIB deck is laid out from Latin source text but rendered only after
+ * `cyrillicizeLessonSlide` transliterates it, and Serbian Cyrillic sets wider
+ * than the Latin it replaces. Measuring the Latin string alone therefore
+ * under-reserves height and the final line is shaved off. Every box is
+ * measured as if its copy were ~8% longer, which costs a little slack on the
+ * Latin templates and prevents clipping on the Cyrillic one.
+ */
+const SCRIPT_WIDTH_FACTOR = 1.08;
+
+/**
+ * Height a text box needs so nothing is clipped, including the 0.38em gap the
+ * canvas puts between consecutive paragraphs (each `\n` starts one).
+ */
+function textHeight(
+  text: string,
+  size: number,
+  width: number,
+  lineHeight = 1.16,
+  font: DeckTemplate["fontFamily"] = "Arial",
+  bold = true,
+): number {
+  const lines = estimateLines(text, size, width / SCRIPT_WIDTH_FACTOR, font, bold);
+  const paragraphGaps = text.split("\n").length - 1;
+  /*
+   * A descender-and-rounding allowance on top of the measured block. Without
+   * it a box lands exactly on the computed height and the last line's tail is
+   * shaved by the element's overflow:hidden.
+   */
+  return Math.ceil(lines * size * lineHeight + paragraphGaps * size * 0.38 + size * 0.3);
+}
+
+/** Box height for a run of text known to stay on one line. */
+function lineBox(size: number, lineHeight = 1.16): number {
+  return Math.ceil(size * lineHeight + size * 0.3);
+}
+
+/**
+ * Row of numbered cards (prototype: `.terms-ribbon`, `.role-spectrum`,
+ * `.method-track`). Sizes follow the prototype scale: on the 1920-unit canvas
+ * 1cqw = 19.2u, so its 1.8cqw body text lands at ~35u.
+ */
 function lessonCards(
   theme: DeckTemplate,
   items: Array<[string, string, string]>,
-  y = 438,
-  height = 330,
+  y = 452,
+  height = 300,
 ): SlideElement[] {
   const { palette: p, fontFamily: f } = theme;
-  const gap = items.length >= 5 ? 24 : 34;
-  const width = (1736 - gap * (items.length - 1)) / items.length;
-  return items.flatMap(([number, title, detail], index) => {
-    const x = 92 + index * (width + gap);
-    return [
-      shapeElement("rect", index % 2 ? p.background : p.surface, x, y, width, height, {
-        stroke: p.ink, strokeWidth: 2, cornerRadius: 18, z: 2,
-      }),
-      textElement(number, x + 26, y + 28, width - 52, 42, {
-        color: p.accent, size: 32, font: f, bold: true, z: 4,
-      }),
-      textElement(title, x + 26, y + 98, width - 52, 86, {
-        color: p.ink, size: items.length >= 5 ? 34 : 42, font: f, bold: true, lineHeight: 1.02, z: 4,
-      }),
-      textElement(detail, x + 26, y + 192, width - 52, height - 214, {
-        color: p.muted, size: items.length >= 5 ? 26 : 30, font: f, lineHeight: 1.12, z: 4,
-      }),
-    ];
-  });
+  /*
+   * One continuous band, edge to edge: the columns share the ribbon rather than
+   * sitting apart, so there is no inter-column gap and the tint tiles cleanly.
+   */
+  const width = CONTENT_W / items.length;
+  const padX = 26;
+  const inner = width - padX * 2;
+  const titleSize = T.itemTitle;
+  const detailSize = T.detail;
+  /*
+   * Every band is measured from the text it actually holds: text renders with
+   * overflow:hidden, so a title that wraps to two lines inside a one-line box
+   * is visibly cut.
+   */
+  const numberH = lineBox(T.micro);
+  const titleH = Math.max(...items.map(([, title]) => textHeight(title, titleSize, inner, 1.1, f)));
+  const titleTop = 30 + numberH + 14;
+  const detailTop = titleTop + titleH + 12;
+  const detailH = Math.max(...items.map(([, , detail]) => textHeight(detail, detailSize, inner, 1.3, f, false)));
+  const bandHeight = Math.max(height, detailTop + detailH + 28);
+  /*
+   * The prototype's `.terms-ribbon` is one continuous band, not a row of
+   * separate cards: rules along the top and bottom, hairline dividers between
+   * columns, and a tint that deepens left to right
+   * (`color-mix(... calc((var(--i) + 1) * 7%))`). Drawing outlined boxes
+   * instead is what made these slides look heavier than the prototype.
+   */
+  return [
+    shapeElement("rect", p.ink, M, y - 3, CONTENT_W, 3, { z: 2, cornerRadius: 2 }),
+    shapeElement("rect", p.ink, M, y + bandHeight, CONTENT_W, 3, { z: 2, cornerRadius: 2 }),
+    ...items.flatMap(([number, title, detail], index) => {
+      const x = M + index * width;
+      return [
+        shapeElement("rect", p.soft, x, y, width, bandHeight, {
+          opacity: 0.14 + index * 0.09, z: 1, cornerRadius: 4,
+        }),
+        // Hairline between columns, matching the prototype's 1px border-right.
+        ...(index < items.length - 1
+          ? [shapeElement("rect", p.ink, x + width - 1, y + 12, 2, bandHeight - 24, {
+              opacity: 0.22, z: 2, cornerRadius: 2,
+            })]
+          : []),
+        textElement(number, x + padX, y + 30, inner, numberH, {
+          color: p.accent, size: T.micro, font: f, bold: true, letterSpacing: 1.4, z: 4,
+        }),
+        textElement(title, x + padX, y + titleTop, inner, titleH, {
+          color: p.ink, size: titleSize, font: f, bold: true, lineHeight: 1.1, z: 4,
+        }),
+        textElement(detail, x + padX, y + detailTop, inner, detailH, {
+          color: p.muted, size: detailSize, font: f, lineHeight: 1.3, z: 4,
+        }),
+      ];
+    }),
+  ];
 }
 
+/**
+ * Steps joined by arrows (prototype: `.flow`, `.journey`).
+ *
+ * Rounded rectangles, not ellipses: the prototype uses `border-radius: 14px`
+ * boxes, and an ellipse wastes its corners, which forced the step copy down to
+ * a size that no longer matched the rest of the deck.
+ */
 function flowSteps(
   theme: DeckTemplate,
   items: Array<[string, string, string]>,
   y = 470,
+  height = 210,
 ): SlideElement[] {
   const { palette: p, fontFamily: f } = theme;
-  const gap = 50;
-  const width = (1736 - gap * (items.length - 1)) / items.length;
+  const arrow = 54;
+  const width = (CONTENT_W - arrow * (items.length - 1)) / items.length;
+  const inner = width - 52;
+  const titleH = Math.max(...items.map(([, title]) => textHeight(title, T.itemTitle, inner, 1.1, f)));
+  const detailH = Math.max(...items.map(([, , d]) => textHeight(d, T.micro, inner, 1.25, f, false)));
+  const bodyHeight = Math.max(height, 34 + T.micro + 16 + titleH + 10 + detailH + 30);
   return items.flatMap(([number, title, detail], index) => {
-    const x = 92 + index * (width + gap);
+    const x = M + index * (width + arrow);
     return [
-      shapeElement("ellipse", index % 2 ? p.soft : p.secondary, x, y, width, 260, {
-        stroke: p.ink, strokeWidth: 2, z: 2,
+      shapeElement("rect", index % 2 ? p.background : p.surface, x, y, width, bodyHeight, {
+        stroke: p.ink, strokeWidth: 2, cornerRadius: RADIUS_CARD, z: 2,
       }),
-      textElement(number, x + 28, y + 34, width - 56, 42, {
-        color: p.accent, size: 19, font: f, bold: true, align: "center", z: 4,
+      textElement(number, x + 26, y + 30, inner, lineBox(T.micro), {
+        color: p.accent, size: T.micro, font: f, bold: true, letterSpacing: 1.4, z: 4,
       }),
-      textElement(title, x + 28, y + 92, width - 56, 58, {
-        color: p.ink, size: 23, font: f, bold: true, align: "center", z: 4,
+      textElement(title, x + 26, y + 34 + T.micro + 16, inner, titleH, {
+        color: p.ink, size: T.itemTitle, font: f, bold: true, lineHeight: 1.1, z: 4,
       }),
-      textElement(detail, x + 30, y + 158, width - 60, 62, {
-        color: p.muted, size: 16, font: f, align: "center", z: 4,
+      textElement(detail, x + 26, y + 34 + T.micro + 16 + titleH + 10, inner, detailH, {
+        color: p.muted, size: T.micro, font: f, lineHeight: 1.25, z: 4,
       }),
       ...(index < items.length - 1 ? [
-        textElement("→", x + width + 5, y + 104, gap - 10, 54, {
-          color: p.ink, size: 30, font: f, bold: true, align: "center", z: 5,
+        textElement("→", x + width, y, arrow, bodyHeight, {
+          color: p.accent, size: T.arrow, font: f, bold: true,
+          align: "center", vAlign: "middle", z: 5,
         }),
       ] : []),
     ];
   });
 }
 
+/**
+ * Stacked full-width rows with a leading letter/number badge (prototype:
+ * `.scenario-lines`, `.stride-list`, `.report-spine`).
+ */
+function lessonRows(
+  theme: DeckTemplate,
+  items: Array<[string, string, string, string?]>,
+  y = 470,
+  rowHeight = 132,
+  gap = 20,
+): SlideElement[] {
+  const { palette: p, fontFamily: f } = theme;
+  /*
+   * A rule and a coloured badge, not a filled outlined card: the prototype's
+   * `.stride-list` / `.scenario-lines` rows are separated by a single
+   * `border-top` over the page tone. Boxing each row is what made these slides
+   * read as a stack of heavy chips instead of a list.
+   */
+  const badgeSize = Math.min(78, rowHeight - 34);
+  const titleW = 460;
+  const tailW = 430;
+  const bodyX = M + badgeSize + 46 + titleW + 40;
+  return items.flatMap(([badge, title, body, tail], index) => {
+    const top = y + index * (rowHeight + gap);
+    const mid = top + rowHeight / 2;
+    // A tail label competes with the body for width, so the body stops short.
+    const bodyWidth = (tail ? CONTENT_RIGHT - tailW - 40 : CONTENT_RIGHT) - bodyX;
+    const bodyH = textHeight(body, T.body, bodyWidth, 1.3, f, false);
+    const titleH = textHeight(title, T.itemTitle, titleW, 1.1, f);
+    return [
+      shapeElement("rect", p.ink, M, top, CONTENT_W, 2, { z: 2, cornerRadius: 2, opacity: 0.55 }),
+      shapeElement("ellipse", index % 3 === 0 ? p.accent : index % 3 === 1 ? p.secondary : p.soft,
+        M, mid - badgeSize / 2, badgeSize, badgeSize, { stroke: p.ink, strokeWidth: 2, z: 3 }),
+      textElement(badge, M, mid - badgeSize / 2, badgeSize, badgeSize, {
+        color: p.ink, size: Math.round(badgeSize * 0.46), font: f, bold: true,
+        align: "center", vAlign: "middle", z: 5,
+      }),
+      textElement(title, M + badgeSize + 46, mid - titleH / 2, titleW, titleH, {
+        color: p.ink, size: T.itemTitle, font: f, bold: true, lineHeight: 1.1, z: 4,
+      }),
+      textElement(body, bodyX, mid - bodyH / 2, bodyWidth, bodyH, {
+        color: p.muted, size: T.body, font: f, lineHeight: 1.3, z: 4,
+      }),
+      ...(tail ? [
+        // Deliberately NOT uppercased: these carry technical tokens ("session
+        // cookie", "stack trace") that the Cyrillic converter only recognises
+        // in their original casing.
+        textElement(tail, CONTENT_RIGHT - tailW, mid - 30, tailW, 60, {
+          color: p.accent, size: T.detail, font: f, bold: true,
+          align: "right", vAlign: "middle", lineHeight: 1.2, z: 4,
+        }),
+      ] : []),
+    ];
+  });
+}
+
+/**
+ * Rule above a short bold statement (prototype: `.takeaway-line`).
+ *
+ * Left-aligned and only as wide as it needs to be: the prototype renders it as
+ * an `inline-block` with a `border-top`, so a centred full-width strip read as
+ * a different component entirely.
+ */
+function takeawayLine(theme: DeckTemplate, text: string, y = 900, width = 1300): SlideElement[] {
+  const { palette: p, fontFamily: f } = theme;
+  const height = textHeight(text, T.emphasis, width, 1.2, f);
+  return [
+    shapeElement("rect", p.ink, M, y, Math.min(width, CONTENT_W), 3, { z: 3, cornerRadius: 2 }),
+    textElement(text, M, y + 22, width, height, {
+      color: p.ink, size: T.emphasis, font: f, bold: true, lineHeight: 1.2, z: 4,
+    }),
+  ];
+}
+
+/**
+ * Rounded "stamp" callout (prototype: `.question-stamp`) — sun fill, hairline
+ * border, hard offset shadow. Height derives from the copy so it never clips.
+ */
+function questionStamp(
+  theme: DeckTemplate,
+  text: string,
+  x: number,
+  y: number,
+  w: number,
+  h?: number,
+): SlideElement[] {
+  const { palette: p, fontFamily: f } = theme;
+  const padX = 30;
+  const padY = 24;
+  const inner = w - padX * 2;
+  const textH = textHeight(text, T.stamp, inner, 1.25, f);
+  const height = h ?? textH + padY * 2;
+  return [
+    shapeElement("rect", p.secondary, x, y, w, height, {
+      stroke: p.ink, strokeWidth: 2, cornerRadius: 28, z: 3,
+      shadow: { color: p.ink, offsetX: 9, offsetY: 10, blur: 0 },
+    }),
+    textElement(text, x + padX, y + padY, inner, height - padY * 2, {
+      color: p.ink, size: T.stamp, font: f, bold: true, lineHeight: 1.25, vAlign: "middle", z: 4,
+    }),
+  ];
+}
+
+/**
+ * Monospace code panel with a corner label (prototype: `.code-block`).
+ *
+ * The label sits flush inside the panel's top-left corner, as
+ * `.code-label { position:absolute; top:0; left:0 }` does. It used to float
+ * above the panel edge, where it collided with the slide heading.
+ */
+function codePanel(
+  theme: DeckTemplate,
+  label: string,
+  code: string,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  labelFill: string,
+  tone: "bad" | "good" = "bad",
+): SlideElement[] {
+  const { palette: p } = theme;
+  const labelH = 46;
+  const labelW = 300;
+  return [
+    shapeElement("rect", tone === "good" ? "#143a31" : "#1d1b35", x, y, w, h, {
+      stroke: p.ink, strokeWidth: 2, cornerRadius: RADIUS_CARD, z: 2,
+    }),
+    shapeElement("rect", labelFill, x + 2, y + 2, labelW, labelH, {
+      cornerRadius: 22, z: 4,
+    }),
+    textElement(label.toUpperCase(), x + 2, y + 2, labelW, labelH, {
+      color: "#17162f", size: T.nano, font: "Courier New", bold: true,
+      align: "center", vAlign: "middle", letterSpacing: 1.6, z: 5,
+    }),
+    textElement(code, x + 32, y + labelH + 22, w - 64, h - labelH - 44, {
+      color: "#f8f6ff", size: T.micro, font: "Courier New", lineHeight: 1.4, z: 4,
+    }),
+  ];
+}
+
+/**
+ * The eight-slide starter deck every non-OIB template builds.
+ *
+ * Uses the same `T` scale and the same helpers as the lecture deck, so a
+ * template is a restyle of one layout system rather than its own set of
+ * one-off sizes. Previously these five slides carried arbitrary values (18u
+ * kickers, 15u body copy) that read as unstyled next to the featured deck.
+ */
 function genericSlides(theme: DeckTemplate): Slide[] {
   const p = theme.palette;
   const f = theme.fontFamily;
-  const backgrounds = [p.background, p.surface, p.soft, p.background, p.accent];
+  const tones = [p.background, p.surface, p.soft, p.background, p.surface, p.soft, p.background, p.accent];
 
   return [
-    slide(backgrounds[0], [
-      ...frame(theme, backgrounds[0], "01", "Naslov prezentacije"),
-      shapeElement("rect", p.accent, 94, 240, 26, 570, { z: 2 }),
-      textElement(theme.name.toUpperCase(), 172, 246, 900, 52, {
-        color: p.accent, size: 18, font: f, bold: true,
+    // 01 — naslovna
+    slide(tones[0], [
+      ...frame(theme, tones[0], "01", "Naslov prezentacije"),
+      shapeElement("rect", p.accent, M, 372, 14, 264, { z: 2, cornerRadius: 7 }),
+      textElement(theme.name.toUpperCase(), 150, 372, 900, lineBox(T.kicker), {
+        color: p.accent, size: T.kicker, font: f, bold: true, letterSpacing: 3,
       }),
-      textElement("Naslov koji jasno\npostavlja veliku ideju", 168, 340, 1160, 260, {
-        color: p.ink, size: 48, font: f, bold: true,
-      }),
-      textElement("Kratak podnaslov, autor i kontekst prezentacije", 172, 702, 980, 64, {
-        color: p.muted, size: 22, font: f,
+      textElement("Naslov koji jasno\npostavlja veliku ideju", 146, 424, 1120,
+        textHeight("Naslov koji jasno\npostavlja veliku ideju", T.title, 1120, 1.0, f), {
+          color: p.ink, size: T.title, font: f, bold: true, lineHeight: 1.0, letterSpacing: -2.4,
+        }),
+      textElement("Kratak podnaslov, autor i kontekst prezentacije", 150, 596, 1000, lineBox(T.lead), {
+        color: p.muted, size: T.lead, font: f,
       }),
       shapeElement("ellipse", p.secondary, 1430, 350, 330, 330, { z: 1 }),
       shapeElement("ellipse", p.accent, 1510, 430, 250, 250, { z: 2, opacity: 0.88 }),
-    ]),
-    slide(backgrounds[1], [
-      ...frame(theme, backgrounds[1], "02", "Mapa"),
-      textElement("DANAS PROLAZIMO KROZ", 92, 190, 720, 52, {
-        color: p.accent, size: 18, font: f, bold: true,
+    ], "Predstavite temu i zašto je važna za publiku."),
+
+    // 02 — mapa
+    slide(tones[1], [
+      ...frame(theme, tones[1], "02", "Mapa"),
+      ...lessonHeading(theme, "Danas prolazimo kroz", "Četiri jasne celine"),
+      ...lessonCards(theme, [
+        ["01", "Kontekst", "Odakle krećemo i zašto je tema važna."],
+        ["02", "Problem", "Šta danas ne funkcioniše dovoljno dobro."],
+        ["03", "Rešenje", "Predlog i kako se razlikuje od postojećeg."],
+        ["04", "Sledeći korak", "Konkretna odluka koju tražimo od publike."],
+      ], 470, 300),
+    ], "Najavite strukturu izlaganja u četiri koraka."),
+
+    // 03 — ključna poruka
+    slide(tones[2], [
+      ...frame(theme, tones[2], "03", "Ključna poruka"),
+      textElement("“", 120, 220, 260, 260, {
+        color: p.accent, size: 260, font: "Georgia", bold: true, lineHeight: 0.8, z: 1, opacity: 0.5,
       }),
-      textElement("Četiri jasne celine", 90, 256, 1000, 100, {
-        color: p.ink, size: 46, font: f, bold: true,
-      }),
-      ...["Kontekst", "Problem", "Rešenje", "Sledeći korak"].flatMap((label, i) => {
-        const x = 94 + i * 432;
-        return [
-          shapeElement("rect", i % 2 === 0 ? p.background : p.soft, x, 474, 378, 280, {
-            stroke: p.ink, strokeWidth: 2, z: 2,
-          }),
-          textElement(`0${i + 1}`, x + 30, 504, 100, 50, {
-            color: p.accent, size: 22, font: f, bold: true, z: 4,
-          }),
-          textElement(label, x + 30, 594, 300, 70, {
-            color: p.ink, size: 28, font: f, bold: true, z: 4,
-          }),
-          textElement("Jedna rečenica koja objašnjava ovu celinu.", x + 30, 674, 306, 56, {
-            color: p.muted, size: 15, font: f, z: 4,
-          }),
-        ];
-      }),
-    ]),
-    slide(backgrounds[2], [
-      ...frame(theme, backgrounds[2], "03", "Ključna poruka"),
-      textElement("“", 114, 222, 180, 160, {
-        color: p.accent, size: 48, font: "Georgia", bold: true,
-      }),
-      textElement("Dobra prezentacija ne prikazuje samo podatke — ona vodi publiku do odluke.", 260, 318, 1390, 270, {
-        color: p.ink, size: 46, font: f, bold: true, vAlign: "middle",
-      }),
-      lineElement(p.accent, 264, 704, 520, { width: 5 }),
-      textElement("Izdvojite jednu poruku koju publika treba da zapamti.", 260, 752, 1040, 60, {
-        color: p.muted, size: 21, font: f,
-      }),
-    ]),
-    slide(backgrounds[3], [
-      ...frame(theme, backgrounds[3], "04", "Tri tačke"),
-      textElement("TRI STUBA PRIČE", 92, 190, 720, 52, {
-        color: p.accent, size: 18, font: f, bold: true,
-      }),
-      textElement("Pokažite strukturu, ne zid teksta", 90, 256, 1260, 100, {
-        color: p.ink, size: 44, font: f, bold: true,
-      }),
+      textElement("Dobra prezentacija ne prikazuje samo podatke,\nona vodi publiku do odluke.", M, 420, 1500,
+        textHeight("Dobra prezentacija ne prikazuje samo podatke,\nona vodi publiku do odluke.", T.quote, 1500, 1.07, f), {
+          color: p.ink, size: T.quote, font: f, bold: true, lineHeight: 1.07, letterSpacing: -3, z: 4,
+        }),
+      ...takeawayLine(theme, "Izdvojite jednu poruku koju publika treba da zapamti.", 700, 1200),
+    ], "Zadržite se na jednoj poruci koju publika treba da ponese."),
+
+    // 04 — tri stuba
+    slide(tones[3], [
+      ...frame(theme, tones[3], "04", "Tri tačke"),
+      ...lessonHeading(theme, "Tri stuba priče", "Pokažite strukturu, ne zid teksta"),
+      ...lessonRows(theme, [
+        ["1", "Jasan signal", "Čitalac odmah vidi šta je najvažnije na slajdu."],
+        ["2", "Dobar ritam", "Jedna ideja po slajdu i dovoljno praznog prostora."],
+        ["3", "Sledeći korak", "Svaka celina vodi ka konkretnoj odluci."],
+      ], 480, 138, 22),
+    ], "Objasnite kako struktura pomaže publici da prati izlaganje."),
+
+    // 05 — proces
+    slide(tones[4], [
+      ...frame(theme, tones[4], "05", "Proces"),
+      ...lessonHeading(theme, "Kako dolazimo do rezultata", "Put od ideje do primene"),
+      ...flowSteps(theme, [
+        ["01", "Istraživanje", "šta već znamo"],
+        ["02", "Analiza", "šta podaci govore"],
+        ["03", "Predlog", "šta menjamo"],
+        ["04", "Primena", "kako uvodimo"],
+      ], 500, 220),
+    ], "Prođite kroz faze rada i naglasite gde je publika uključena."),
+
+    // 06 — brojevi
+    slide(tones[5], [
+      ...frame(theme, tones[5], "06", "Rezultati"),
+      ...lessonHeading(theme, "Rezultati u brojkama", "Tri podatka koja nose priču"),
       ...[
-        ["01", "Jasan signal", "Čitalac odmah vidi šta je najvažnije."],
-        ["02", "Dobar ritam", "Jedna ideja po slajdu, dovoljno prostora."],
-        ["03", "Sledeći korak", "Svaka celina vodi ka konkretnoj odluci."],
+        ["01", "Ključni pokazatelj", "Zamenite svojom najvažnijom metrikom."],
+        ["02", "Promena", "Koliko se stanje pomerilo u odnosu na start."],
+        ["03", "Cilj", "Gde želimo da budemo na kraju perioda."],
       ].flatMap(([n, title, detail], i) => {
-        const x = 92 + i * 580;
+        const width = 548;
+        const x = M + i * (width + 46);
         return [
-          shapeElement("rect", i === 1 ? p.surface : p.soft, x, 478, 520, 330, {
-            stroke: p.ink, strokeWidth: 2, z: 2,
+          shapeElement("rect", p.surface, x, 500, width, 320, {
+            stroke: p.ink, strokeWidth: 2, cornerRadius: RADIUS_CARD, z: 2,
           }),
-          textElement(n, x + 34, 514, 80, 50, {
-            color: p.accent, size: 22, font: f, bold: true, z: 4,
+          textElement(n, x + 36, 542, width - 72, lineBox(T.glyph), {
+            color: p.accent, size: T.glyph, font: f, bold: true, z: 4,
           }),
-          textElement(title, x + 34, 600, 450, 70, {
-            color: p.ink, size: 28, font: f, bold: true, z: 4,
+          textElement(title, x + 36, 640, width - 72, textHeight(title, T.cardTitle, width - 72, 1.15, f), {
+            color: p.ink, size: T.cardTitle, font: f, bold: true, lineHeight: 1.15, z: 4,
           }),
-          textElement(detail, x + 34, 684, 440, 84, {
-            color: p.muted, size: 17, font: f, z: 4,
+          textElement(detail, x + 36, 706, width - 72, textHeight(detail, T.detail, width - 72, 1.3, f, false), {
+            color: p.muted, size: T.detail, font: f, lineHeight: 1.3, z: 4,
           }),
         ];
       }),
-    ]),
-    slide(backgrounds[4], [
-      ...frame(theme, backgrounds[4], "05", "Kraj"),
-      textElement("PITANJA?", 130, 322, 1200, 160, {
-        color: p.background, size: 48, font: f, bold: true,
+    ], "Zamenite brojeve svojim podacima i objasnite šta znače."),
+
+    // 07 — sledeći koraci
+    slide(tones[6], [
+      ...frame(theme, tones[6], "07", "Sledeći koraci"),
+      ...lessonHeading(theme, "Šta predlažemo", "Tri koraka za naredni period"),
+      ...[
+        ["Odluka", "Šta tražimo da se potvrdi danas."],
+        ["Nosilac", "Ko preuzima odgovornost za sprovođenje."],
+        ["Rok", "Do kada očekujemo prve rezultate."],
+      ].flatMap(([title, detail], i) => {
+        const y = 500 + i * 140;
+        return [
+          shapeElement("rect", p.ink, M, y, CONTENT_W, 2, { z: 2, cornerRadius: 2, opacity: 0.5 }),
+          shapeElement("ellipse", p.secondary, M, y + 30, 64, 64, {
+            stroke: p.ink, strokeWidth: 2, z: 3,
+          }),
+          textElement(String(i + 1), M, y + 30, 64, 64, {
+            color: p.ink, size: T.detail, font: f, bold: true,
+            align: "center", vAlign: "middle", z: 5,
+          }),
+          textElement(title, M + 110, y + 34, 420, lineBox(T.cardTitle), {
+            color: p.ink, size: T.cardTitle, font: f, bold: true, z: 4,
+          }),
+          textElement(detail, M + 560, y + 36, CONTENT_W - 560, textHeight(detail, T.body, CONTENT_W - 560, 1.3, f, false), {
+            color: p.muted, size: T.body, font: f, lineHeight: 1.3, z: 4,
+          }),
+        ];
       }),
-      textElement("Dodajte zaključak, kontakt ili sledeći korak.", 136, 534, 1100, 72, {
-        color: p.background, size: 24, font: f,
+    ], "Zaključite konkretnim dogovorom: odluka, nosilac i rok."),
+
+    // 08 — kraj
+    slide(tones[7], [
+      ...frame(theme, tones[7], "08", "Kraj"),
+      textElement("HVALA NA PAŽNJI", M, 356, 900, lineBox(T.kicker), {
+        color: p.background, size: T.kicker, font: f, bold: true, letterSpacing: 3,
       }),
-      shapeElement("ellipse", p.secondary, 1432, 350, 300, 300, {
+      textElement("Pitanja?", M, 406, 1200, lineBox(T.mega, 0.85), {
+        color: p.background, size: T.mega, font: f, bold: true, lineHeight: 0.85, letterSpacing: -12,
+      }),
+      textElement("Dodajte zaključak, kontakt ili sledeći korak.", M, 640, 1100, lineBox(T.lead), {
+        color: p.background, size: T.lead, font: f,
+      }),
+      shapeElement("ellipse", p.secondary, 1432, 428, 300, 300, {
         stroke: p.background, strokeWidth: 3, z: 2,
       }),
-      textElement("→", 1432, 436, 300, 90, {
-        color: p.ink, size: 48, font: f, bold: true, align: "center", z: 4,
+      textElement("→", 1432, 428, 300, 300, {
+        color: p.ink, size: 86, font: f, bold: true, align: "center", vAlign: "middle", z: 4,
       }),
-    ]),
+    ], "Ostavite prostor za pitanja i navedite kontakt."),
   ];
 }
 
@@ -859,7 +1330,7 @@ export function createTemplateDeck(templateId: string): TemplateDeck {
 }
 
 export function getTemplateSlideCount(templateId: string): number {
-  return templateId === "mint-signal" ? 29 : 5;
+  return templateId === "mint-signal" ? 29 : 8;
 }
 
 function recolorTextElement(element: TextElement, theme: DeckTemplate): TextElement {

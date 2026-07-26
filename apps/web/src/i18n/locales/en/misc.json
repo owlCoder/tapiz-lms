@@ -243,5 +243,9 @@
     "noAttachments": "This material has no attached files.",
     "fileMissing": "This file was removed and is no longer available.",
     "downloadError": "Download failed. Please try again."
+  },
+  "featureUnavailable": {
+    "tooltip": "Being improved, available again soon",
+    "message": "We are making this feature better and have turned it off for a short while. It will be back soon, and nothing you have already set up will be lost."
   }
 }

@@ -3,6 +3,7 @@ import {
   FAQSection,
   FeaturesSection,
   PricingSection,
+  SuiteSection,
   TrustSection,
 } from "./sections";
 
@@ -11,6 +12,7 @@ export function LandingSectionsStack() {
     <>
       <TrustSection />
       <FeaturesSection />
+      <SuiteSection />
       <EcosystemSection />
       <PricingSection />
       <FAQSection />

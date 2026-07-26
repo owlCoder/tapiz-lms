@@ -4,19 +4,27 @@ import type { IDeckFolderRepository } from "../../../Domain/repositories/deckFol
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { DeckTreeDto } from "../../../Domain/dto/decks/DeckTreeDto";
 import type {
-  CreateDeckDto, UpdateDeckDto, MoveDeckDto, DuplicateDeckDto, DeckDto,
+  CreateDeckDto, UpdateDeckDto, MoveDeckDto, DuplicateDeckDto, SetDeckLockDto, DeckDto,
 } from "../../../Domain/dto/decks/DeckDto";
 import type {
   AcquireDeckLeaseDto, RefreshDeckLeaseDto, ReleaseDeckLeaseDto, DeckLeaseDto,
 } from "../../../Domain/dto/decks/DeckLeaseDto";
 import type { ShareDeckDto, DeckSharedUnseenCountDto, DeckShareListItem } from "../../../Domain/dto/decks/DeckShareDto";
+import type { DeckExportDto } from "../../../Domain/dto/decks/DeckExportDto";
 import { Ok, isErr, type Result, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { sanitizeDeckContent } from "./deckSanitizer";
 import { DeckAccessPolicy } from "./deckAccessPolicy";
 import { toDeckDto, toDeckLeaseDto } from "./deckMappers";
 
-const LEASE_TTL_SECONDS = 120;
+/*
+ * How long an edit lease survives without a refresh. The client refreshes on a
+ * timer, so this is really "how long after a tab dies before someone else may
+ * edit" — a laptop lid closed mid-edit shouldn't lock the deck for colleagues,
+ * but 2 minutes was short enough to hand the lease away during a brief sleep or
+ * network drop and lose the editor's place.
+ */
+const LEASE_TTL_SECONDS = 30 * 60;
 const SORT_GAP = 100;
 
 export class DeckService implements IDeckService {
@@ -38,6 +46,23 @@ export class DeckService implements IDeckService {
     const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovoj prezentaciji");
     if (isErr(found)) return found as Result<DeckDto>;
     return Ok(toDeckDto(found.value.deck, found.value.permission));
+  }
+
+  /**
+   * Export uses exactly the same gate as `getById` — owner, or a direct/folder-inherited share of
+   * any strength. Anyone allowed to open a deck may take a PDF of it; a viewer who can already
+   * read every slide on screen gains nothing new from a printable copy, so requiring `edit` here
+   * would be a stricter rule than the deck model has anywhere else.
+   */
+  async getForExport(id: number, assistantId: number): Promise<Result<DeckExportDto>> {
+    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovoj prezentaciji");
+    if (isErr(found)) return found as Result<DeckExportDto>;
+    const { deck } = found.value;
+    return Ok({
+      title: deck.title,
+      content: deck.slides,
+      defaultBackground: deck.deck_config?.background,
+    });
   }
 
   async create(assistantId: number, dto: CreateDeckDto): Promise<Result<DeckDto>> {
@@ -66,6 +91,11 @@ export class DeckService implements IDeckService {
     if (found.value.permission !== "owner" && found.value.permission !== "edit") {
       return ErrCode(MessageCode.ACCESS_DENIED);
     }
+    // The owner's lock outranks every write permission, including the owner's own: unlocking is the
+    // only way back to editing, which is what makes the lock a deliberate state rather than a hint.
+    if (found.value.deck.locked_at !== null) {
+      return ErrCode(MessageCode.DECK_LOCKED);
+    }
 
     const fields = {
       title: dto.title,
@@ -92,7 +122,7 @@ export class DeckService implements IDeckService {
   }
 
   async delete(id: number, assistantId: number): Promise<Result<void>> {
-    const owned = await this.accessPolicy.loadOwned(id, assistantId);
+    const owned = await this.accessPolicy.loadOwnedUnlocked(id, assistantId);
     if (isErr(owned)) return owned;
     return this.repo.delete(id);
   }
@@ -101,6 +131,9 @@ export class DeckService implements IDeckService {
     const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovoj prezentaciji");
     if (isErr(found)) return found as Result<DeckDto>;
 
+    // Deliberately allowed on a locked deck: duplicating reads the source and writes a brand-new
+    // row, so the frozen content is never touched. Working from a copy is in fact the intended way
+    // to keep going once an owner has locked the original.
     // Owner keeps the copy in place; a share-EDIT user gets a copy in the subject root as new owner.
     const source = found.value.deck;
     const folderId = found.value.permission === "owner" ? (dto.folderId ?? source.folder_id) : null;
@@ -121,7 +154,7 @@ export class DeckService implements IDeckService {
   }
 
   async move(id: number, assistantId: number, dto: MoveDeckDto): Promise<Result<DeckDto>> {
-    const owned = await this.accessPolicy.loadOwned(id, assistantId);
+    const owned = await this.accessPolicy.loadOwnedUnlocked(id, assistantId);
     if (isErr(owned)) return owned;
     const access = await this.accessPolicy.ensureSubjectAccess(assistantId, dto.subjectId, "Nemate pristup ciljnom predmetu");
     if (isErr(access)) return access;
@@ -146,6 +179,11 @@ export class DeckService implements IDeckService {
     if (found.value.permission !== "owner" && found.value.permission !== "edit") {
       return ErrCode(MessageCode.ACCESS_DENIED);
     }
+    // Refusing the lease is what makes the editor open read-only on a locked deck, rather than
+    // letting someone edit locally and only discover the refusal when autosave fires.
+    if (found.value.deck.locked_at !== null) {
+      return ErrCode(MessageCode.DECK_LOCKED);
+    }
     const lease = await this.repo.acquireLease(id, assistantId, dto.sessionId, LEASE_TTL_SECONDS);
     if (isErr(lease)) return lease;
     if (!lease.value) return ErrCode(MessageCode.DECK_BEING_EDITED);
@@ -153,10 +191,28 @@ export class DeckService implements IDeckService {
   }
 
   async refreshLease(id: number, _assistantId: number, dto: RefreshDeckLeaseDto): Promise<Result<DeckLeaseDto>> {
+    // No separate lock read here: `refreshLease` will not match a locked row (locking nulls the
+    // lease columns), so an editor whose deck was locked mid-session loses the lease on its next
+    // refresh tick and the UI drops to read-only.
     const lease = await this.repo.refreshLease(id, dto.sessionId, LEASE_TTL_SECONDS);
     if (isErr(lease)) return lease;
     if (!lease.value) return ErrCode(MessageCode.LEASE_EXPIRED);
     return Ok(toDeckLeaseDto(lease.value));
+  }
+
+  /**
+   * Owner-only durable content freeze. Not the edit lease: this survives sessions, never expires on
+   * its own, and cannot be taken or released by someone holding an `edit` share.
+   */
+  async setLock(id: number, assistantId: number, dto: SetDeckLockDto): Promise<Result<DeckDto>> {
+    const owned = await this.accessPolicy.loadOwned(id, assistantId);
+    if (isErr(owned)) return owned;
+    if ((owned.value.locked_at !== null) === dto.locked) {
+      return Ok(toDeckDto(owned.value, "owner"));
+    }
+    const updated = await this.repo.setLock(id, dto.locked, assistantId);
+    if (isErr(updated)) return updated;
+    return Ok(toDeckDto(updated.value, "owner"));
   }
 
   async releaseLease(id: number, _assistantId: number, dto: ReleaseDeckLeaseDto): Promise<Result<void>> {

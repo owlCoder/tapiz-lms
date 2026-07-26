@@ -22,6 +22,8 @@ export function mapDeckRow(row: DeckRow): Deck {
     editing_session_id: row.editing_session_id,
     editing_by_assistant_id: row.editing_by_assistant_id,
     editing_expires_at: row.editing_expires_at,
+    locked_at: row.locked_at,
+    locked_by_assistant_id: row.locked_by_assistant_id,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   });
@@ -74,6 +76,7 @@ export function buildDeckTree(
     sort_order: number;
     slide_count: number;
     theme_id: string | null;
+    locked_at: Date | null;
     updatedAt: Date;
   }>,
   folderShareRows: Array<{
@@ -149,6 +152,7 @@ export function buildDeckTree(
         sharedByAssistantId: null,
         slideCount: deck.slide_count,
         themeId: deck.theme_id,
+        locked: deck.locked_at !== null,
         updatedAt: deck.updatedAt,
       });
       continue;
@@ -172,6 +176,7 @@ export function buildDeckTree(
         : (deck.folder_id !== null ? sharedByFolder.get(deck.folder_id) ?? null : null),
       slideCount: deck.slide_count,
       themeId: deck.theme_id,
+      locked: deck.locked_at !== null,
       updatedAt: deck.updatedAt,
     });
   }

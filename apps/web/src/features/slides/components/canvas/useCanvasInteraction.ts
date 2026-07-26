@@ -13,6 +13,8 @@ type DragMode =
 interface UseCanvasInteractionArgs {
   slide: Slide | null;
   selectedId: string | null;
+  /** Full selection; when it holds more than one id, moving drags the group. */
+  selectedIds?: string[];
   editable: boolean;
   /** Screen-pixels-per-deck-unit; pointer deltas are divided by this. */
   scale: number;
@@ -28,19 +30,26 @@ interface UseCanvasInteractionArgs {
  * All deltas are converted from screen pixels to deck units via `scale` before being applied.
  */
 export function useCanvasInteraction({
-  slide, selectedId, editable, scale, onChange, onCommit,
+  slide, selectedId, selectedIds, editable, scale, onChange, onCommit,
 }: UseCanvasInteractionArgs) {
   const dragRef = useRef<DragMode | null>(null);
+  /* Start positions of the non-primary elements in a group drag, captured on
+     pointer-down so every frame stays an absolute offset from the origin
+     rather than accumulating rounding drift. */
+  const groupOriginRef = useRef<{ id: string; x: number; y: number }[]>([]);
   const [guides, setGuides] = useState<Guide[]>([]);
   const [dragging, setDragging] = useState(false);
 
   const selected = slide?.elements.find((e) => e.id === selectedId) ?? null;
+  const groupIds = selectedIds && selectedIds.length > 1 ? selectedIds : null;
 
-  const otherRects = useCallback((): Rect[] =>
-    (slide?.elements ?? [])
-      .filter((e) => e.id !== selectedId)
-      .map((e) => ({ x: e.x, y: e.y, w: e.w, h: e.h })),
-  [slide, selectedId]);
+  // Snapping ignores every element being dragged, not just the primary one.
+  const otherRects = useCallback((): Rect[] => {
+    const moving = new Set(groupIds ?? (selectedId ? [selectedId] : []));
+    return (slide?.elements ?? [])
+      .filter((e) => !moving.has(e.id))
+      .map((e) => ({ x: e.x, y: e.y, w: e.w, h: e.h }));
+  }, [slide, selectedId, groupIds]);
 
   const beginMove = useCallback((e: React.PointerEvent) => {
     if (!editable || !selected) return;
@@ -52,8 +61,13 @@ export function useCanvasInteraction({
       startY: e.clientY,
       origin: { x: selected.x, y: selected.y, w: selected.w, h: selected.h },
     };
+    groupOriginRef.current = groupIds
+      ? (slide?.elements ?? [])
+        .filter((el) => groupIds.includes(el.id) && el.id !== selected.id && !el.locked)
+        .map((el) => ({ id: el.id, x: el.x, y: el.y }))
+      : [];
     setDragging(true);
-  }, [editable, selected]);
+  }, [editable, selected, groupIds, slide]);
 
   const beginResize = useCallback((handle: ResizeHandle) => (e: React.PointerEvent) => {
     if (!editable || !selected) return;
@@ -104,6 +118,15 @@ export function useCanvasInteraction({
       const safe = clampToCanvas(rect);
       setGuides(fired);
       onChange(selected.id, { x: safe.x, y: safe.y });
+      // The rest of the group follows the primary element's *effective* delta,
+      // so snapping and canvas clamping apply once and the group stays rigid.
+      if (groupOriginRef.current.length) {
+        const appliedDx = safe.x - drag.origin.x;
+        const appliedDy = safe.y - drag.origin.y;
+        for (const item of groupOriginRef.current) {
+          onChange(item.id, { x: item.x + appliedDx, y: item.y + appliedDy });
+        }
+      }
       return;
     }
 
@@ -126,6 +149,7 @@ export function useCanvasInteraction({
   const onPointerUp = useCallback(() => {
     if (!dragRef.current) return;
     dragRef.current = null;
+    groupOriginRef.current = [];
     setGuides([]);
     setDragging(false);
     onCommit();

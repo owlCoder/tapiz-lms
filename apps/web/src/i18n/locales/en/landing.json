@@ -40,7 +40,12 @@
         "statLabel": "essential LMS workflows",
         "title": "From the first class to a clear view of progress",
         "body": "One workspace for teachers, assistants, students and administration.",
-        "points": ["QR attendance tracking", "Score sheets and grades", "Materials, announcements and notifications", "Quizzes, forms and analytics"],
+        "points": [
+          "QR attendance tracking",
+          "Score sheets and grades",
+          "Materials, announcements and notifications",
+          "Quizzes, forms and analytics"
+        ],
         "ctaLabel": "Explore the features"
       },
       {
@@ -48,7 +53,12 @@
         "statLabel": "account for the whole ecosystem",
         "title": "Start with LMS. Expand when you need to.",
         "body": "No new accounts, duplicate data entry or disconnected tools.",
-        "points": ["One sign-in through Tapiz Identity", "Docs, Forms and university Mail alongside LMS", "Tapiz Boards and Whiteboard for team collaboration", "Shared security and access rights"],
+        "points": [
+          "One sign-in through Tapiz Identity",
+          "Docs, Forms and university Mail alongside LMS",
+          "Tapiz Boards and Whiteboard for team collaboration",
+          "Shared security and access rights"
+        ],
         "ctaLabel": "How it works for institutions"
       }
     ]
@@ -123,24 +133,6 @@
     "headline": "Plans that scale with the institution.",
     "description": "Start with one course, expand to a team, then introduce Tapiz as a central system for the whole faculty without changing the workflow.",
     "footer": "All plans include SSL encryption, automatic backups and priority security updates.",
-    "calculator": {
-      "badge": "calculator",
-      "headline": "Find your plan",
-      "description": "Tell us how many subjects (courses) you plan to run. The calculator matches you to the right plan automatically.",
-      "label": "{{count}} subjects",
-      "manualLabel": "or enter a number:",
-      "matchBadge": "Recommended for you",
-      "contactBadge": "Talk to us for a custom quote",
-      "addOnsLabel": "Anything else you need?",
-      "addOns": {
-        "quizzes": { "name": "Quizzes", "desc": "Question banks, grading, practical activities" },
-        "mail": { "name": "University mail", "desc": "Connected inbox inside Tapiz" },
-        "analytics": { "name": "Analytics", "desc": "Attendance trends, grade distributions" },
-        "byos_storage": { "name": "Bring your own storage", "desc": "Institution-owned file storage" },
-        "sso": { "name": "Single sign-on", "desc": "SSO across the whole Tapiz ecosystem" },
-        "absence_reports": { "name": "Absence reports", "desc": "Automated weekly/monthly PDF reports" }
-      }
-    },
     "storageFeature": "{{amount}} file storage per faculty",
     "storageFeatureUnlimited": "Custom file storage quota, per agreement",
     "plans": {
@@ -180,14 +172,15 @@
       "institution": {
         "name": "Campus",
         "price": "Custom pricing",
-        "description": "For faculties and universities that want centralized management.",
+        "description": "For faculties and universities that run teaching centrally, with automatic timetabling and analytics across every department.",
         "features": [
-          "Everything in Pro",
-          "Full analytics suite and advanced reports",
-          "Session comparison and subject comparison",
-          "Tapiz Forms across departments and teams",
-          "Tapiz Docs workspace for institutional materials",
-          "CSV export and absence reports"
+          "Everything in Pro, with unlimited subjects",
+          "Automatic timetable generation with no double bookings",
+          "Publish, version and revise schedules without redoing them",
+          "Institution-wide analytics on attendance and results",
+          "Tapiz Forms for surveys, applications and feedback across departments",
+          "Tapiz Docs and Tapiz Decks for shared teaching materials and lectures",
+          "Absence reports, CSV export and single sign-on for the whole institution"
         ],
         "cta": "Contact us"
       }
@@ -224,6 +217,45 @@
       "number": "05",
       "title": "An ecosystem that grows with you",
       "body": "Tapiz LMS is a starting point, not an island. Add Docs, Forms, Mail, Tapiz Boards and Whiteboard with the same account and security rules when you need them."
+    }
+  },
+  "suite": {
+    "kicker": "built in",
+    "headline": "Forms, Docs and Decks, all inside Tapiz.",
+    "description": "Three tools your teaching actually runs on, built into the same workspace as your subjects and students. No extra accounts, no exporting to another app, no files scattered across drives.",
+    "planBadge": "Campus plan",
+    "footnote": "Everything you make stays tied to your subject, your team and your institution's access rules, with the same backups and security as the rest of Tapiz.",
+    "items": {
+      "forms": {
+        "name": "Tapiz Forms",
+        "tagline": "Ask, collect, decide.",
+        "body": "Build surveys, sign-up sheets, applications and feedback forms in minutes, then watch answers arrive in real time with results you can read at a glance.",
+        "points": [
+          "Question types from short answers to ratings and file uploads",
+          "Share with a link or keep it restricted to your students",
+          "Live response summaries and CSV export"
+        ]
+      },
+      "docs": {
+        "name": "Tapiz Docs",
+        "tagline": "Write it once, share it properly.",
+        "body": "A full rich-text editor for syllabi, handouts, lab instructions and internal notes, with the formatting you expect and none of the version chaos.",
+        "points": [
+          "Familiar ribbon editor with styles, tables and images",
+          "Organize documents in folders per subject or team",
+          "Publish to students or keep drafts to yourself"
+        ]
+      },
+      "decks": {
+        "name": "Tapiz Decks",
+        "tagline": "Build a presentation, then present it.",
+        "body": "Create presentations for any class and run them full screen straight from Tapiz. Slides stay with the subject they belong to, ready for next semester.",
+        "points": [
+          "Slide editor with text, images, code and shapes",
+          "Full-screen presenting with keyboard navigation",
+          "Duplicate a deck to reuse it for the next generation"
+        ]
+      }
     }
   },
   "megaMenu": {
@@ -314,6 +346,7 @@
     },
     "links": {
       "features": "Features",
+      "suite": "Forms, Docs & Decks",
       "ecosystem": "Ecosystem",
       "pricing": "Pricing",
       "faq": "FAQ",

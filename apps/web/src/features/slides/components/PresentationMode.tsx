@@ -68,6 +68,8 @@ export function PresentationMode({
   const [topbarVisible, setTopbarVisible] = useState(false);
   const [controlsVisible, setControlsVisible] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(Boolean(document.fullscreenElement));
+  const [idle, setIdle] = useState(false);
+  const idleTimerRef = useRef<number | null>(null);
   const topbarHideTimerRef = useRef<number | null>(null);
   const controlsHideTimerRef = useRef<number | null>(null);
   const touchStartRef = useRef<number | null>(null);
@@ -117,11 +119,11 @@ export function PresentationMode({
     direction: "prev" | "next",
   ) => {
     const cursor = cursorRef.current;
-    if (!cursor || event.pointerType === "touch") return;
+    if (!cursor || event.pointerType === "touch" || idle) return;
     cursor.dataset.direction = direction;
     cursor.style.opacity = "1";
     cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
-  }, []);
+  }, [idle]);
 
   const hideCustomCursor = useCallback(() => {
     if (cursorRef.current) cursorRef.current.style.opacity = "0";
@@ -131,6 +133,36 @@ export function PresentationMode({
     return () => {
       if (topbarHideTimerRef.current !== null) window.clearTimeout(topbarHideTimerRef.current);
       if (controlsHideTimerRef.current !== null) window.clearTimeout(controlsHideTimerRef.current);
+    };
+  }, []);
+
+  // Lock the document while presenting so no page scrollbar shows behind the
+  // player (it is portalled onto <body>, which keeps its own scroll otherwise).
+  useEffect(() => {
+    document.documentElement.classList.add("slides-player-open");
+    return () => document.documentElement.classList.remove("slides-player-open");
+  }, []);
+
+  /*
+   * Hide the pointer, the prev/next arrow cursor and the edge hotspots after a
+   * few idle seconds, the way a projector player should look while the speaker
+   * is talking. Any pointer movement brings them straight back.
+   */
+  useEffect(() => {
+    const wake = () => {
+      setIdle(false);
+      if (idleTimerRef.current !== null) window.clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = window.setTimeout(() => setIdle(true), 2600);
+    };
+    wake();
+    window.addEventListener("pointermove", wake);
+    window.addEventListener("pointerdown", wake);
+    window.addEventListener("keydown", wake);
+    return () => {
+      window.removeEventListener("pointermove", wake);
+      window.removeEventListener("pointerdown", wake);
+      window.removeEventListener("keydown", wake);
+      if (idleTimerRef.current !== null) window.clearTimeout(idleTimerRef.current);
     };
   }, []);
 
@@ -176,12 +208,11 @@ export function PresentationMode({
   }, [exitPlayer, go, next, prev, showOverview, slides.length, toggleFullscreen]);
 
   const slide = slides[index] ?? null;
-  const progress = slides.length ? ((index + 1) / slides.length) * 100 : 0;
 
   return createPortal(
     <div
       ref={playerRef}
-      className="slides-player fixed inset-0 z-[9998] flex flex-col overflow-hidden"
+      className={`slides-player fixed inset-0 z-9998 flex flex-col overflow-hidden${idle ? " is-idle" : ""}`}
       style={{
         background: slide?.background?.type === "color"
           ? slide.background.color
@@ -254,7 +285,7 @@ export function PresentationMode({
           disabled={index === 0}
           onPointerMove={(event) => moveCustomCursor(event, "prev")}
           onPointerLeave={hideCustomCursor}
-          className="slides-player-nav-zone absolute inset-y-[12%] left-0 z-[3] w-[14%] disabled:pointer-events-none"
+          className="slides-player-nav-zone absolute inset-y-[12%] left-0 z-3 w-[14%] disabled:pointer-events-none"
         />
         <button
           type="button"
@@ -263,7 +294,7 @@ export function PresentationMode({
           disabled={index === slides.length - 1}
           onPointerMove={(event) => moveCustomCursor(event, "next")}
           onPointerLeave={hideCustomCursor}
-          className="slides-player-nav-zone absolute inset-y-[12%] right-0 z-[3] w-[14%] disabled:pointer-events-none"
+          className="slides-player-nav-zone absolute inset-y-[12%] right-0 z-3 w-[14%] disabled:pointer-events-none"
         />
       </div>
 
@@ -288,12 +319,6 @@ export function PresentationMode({
         onPointerEnter={showControls}
         onPointerLeave={scheduleControlsHide}
       >
-        <span className="slides-player-progress" aria-hidden="true">
-          <i style={{ width: `${progress}%` }} />
-        </span>
-        <button type="button" onClick={prev} disabled={index === 0} title={t("present.prev")}>
-          <Icon.ChevronLeft size={17} />
-        </button>
         <button
           type="button"
           onClick={() => setShowOverview(true)}
@@ -302,9 +327,6 @@ export function PresentationMode({
         >
           <strong>{String(index + 1).padStart(2, "0")}</strong>
           <span>/ {String(slides.length).padStart(2, "0")}</span>
-        </button>
-        <button type="button" onClick={next} disabled={index === slides.length - 1} title={t("present.next")}>
-          <Icon.ChevronRight size={17} />
         </button>
         <span className="slides-player-controls-separator" />
         <button type="button" onClick={() => setShowOverview(true)} title={t("present.overview")}>
@@ -330,7 +352,7 @@ export function PresentationMode({
 
       {showOverview ? (
         <div className="slides-player-overview" role="dialog" aria-modal="true" aria-label={t("present.overview")}>
-          <div className="mx-auto flex w-full max-w-[1480px] items-center justify-between">
+          <div className="mx-auto flex w-full max-w-370 items-center justify-between">
             <div>
               <span className="text-2xs font-bold uppercase tracking-[0.16em] text-primary-300">
                 Tapiz Decks

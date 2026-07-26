@@ -40,7 +40,12 @@
         "statLabel": "alapvető LMS-munkafolyamat",
         "title": "Az első órától a fejlődés tiszta áttekintéséig",
         "body": "Egy munkatér oktatóknak, asszisztenseknek, hallgatóknak és adminisztrációnak.",
-        "points": ["QR-jelenléti nyilvántartás", "Ponttáblák és jegyek", "Tananyagok, közlemények és értesítések", "Kvízek, űrlapok és analitika"],
+        "points": [
+          "QR-jelenléti nyilvántartás",
+          "Ponttáblák és jegyek",
+          "Tananyagok, közlemények és értesítések",
+          "Kvízek, űrlapok és analitika"
+        ],
         "ctaLabel": "Funkciók megtekintése"
       },
       {
@@ -48,7 +53,12 @@
         "statLabel": "fiók a teljes ökoszisztémához",
         "title": "Kezdje az LMS-szel. Bővítse, amikor szükséges.",
         "body": "Nincsenek új fiókok, ismétlődő adatbevitel vagy elszigetelt eszközök.",
-        "points": ["Egy bejelentkezés a Tapiz Identity segítségével", "Docs, Forms és egyetemi Mail az LMS mellett", "Tapiz Boards és Whiteboard csapatmunkához", "Közös biztonság és hozzáférési jogok"],
+        "points": [
+          "Egy bejelentkezés a Tapiz Identity segítségével",
+          "Docs, Forms és egyetemi Mail az LMS mellett",
+          "Tapiz Boards és Whiteboard csapatmunkához",
+          "Közös biztonság és hozzáférési jogok"
+        ],
         "ctaLabel": "Intézményi működés megismerése"
       }
     ]
@@ -123,24 +133,6 @@
     "headline": "Csomagok, amelyek az intézménnyel skálázódnak.",
     "description": "Induljon egy tantárggyal, bővítse csapatra, majd vezesse be a Tapizt központi rendszerként az egész karon a munkafolyamat megváltoztatása nélkül.",
     "footer": "Minden csomag tartalmaz SSL titkosítást, automatikus biztonsági mentéseket és prioritásos biztonsági frissítéseket.",
-    "calculator": {
-      "badge": "kalkulátor",
-      "headline": "Találja meg a csomagját",
-      "description": "Mondja meg, hány tantárgyat tervez futtatni. A kalkulátor automatikusan a megfelelő csomaghoz igazítja.",
-      "label": "{{count}} tantárgy",
-      "manualLabel": "vagy adjon meg egy számot:",
-      "matchBadge": "Az Ön számára ajánlott",
-      "contactBadge": "Kérjen egyedi ajánlatot",
-      "addOnsLabel": "Van még valamire szüksége?",
-      "addOns": {
-        "quizzes": { "name": "Kvízek", "desc": "Kérdésbankok, értékelés, gyakorlati feladatok" },
-        "mail": { "name": "Egyetemi levelezés", "desc": "Csatlakoztatott postafiók a Tapizon belül" },
-        "analytics": { "name": "Analitika", "desc": "Jelenléti trendek, jegyeloszlás" },
-        "byos_storage": { "name": "Saját tárhely", "desc": "Az intézmény saját tárhelyén tárolt fájlok" },
-        "sso": { "name": "Egyszeri bejelentkezés (SSO)", "desc": "SSO a teljes Tapiz ökoszisztémában" },
-        "absence_reports": { "name": "Hiányzási jelentések", "desc": "Automatikus heti/havi PDF jelentések" }
-      }
-    },
     "storageFeature": "{{amount}} fájltárhely karonként",
     "storageFeatureUnlimited": "Egyedi fájltárhely-kvóta, megállapodás szerint",
     "plans": {
@@ -180,14 +172,15 @@
       "institution": {
         "name": "Campus",
         "price": "Egyedi árazás",
-        "description": "Karoknak és egyetemeknek, amelyek központosított kezelést szeretnének.",
+        "description": "Karoknak és egyetemeknek, amelyek központilag szervezik az oktatást, automatikus órarendkészítéssel és minden tanszékre kiterjedő elemzésekkel.",
         "features": [
-          "Minden a Pro csomagban",
-          "Teljes analitikai csomag és haladó jelentések",
-          "Alkalom- és tantárgy-összehasonlítás",
-          "Tapiz Forms tanszéki és csapatszintű használatra",
-          "Tapiz Docs munkatér intézményi anyagokhoz",
-          "CSV export és hiányzási jelentések"
+          "Minden a Pro csomagból, korlátlan számú tantárggyal",
+          "Automatikus órarendkészítés ütközések nélkül",
+          "Órarendek közzététele, verziózása és módosítása újratervezés nélkül",
+          "Intézményi szintű elemzések a részvételről és az eredményekről",
+          "Tapiz Forms kérdőívekhez, jelentkezésekhez és visszajelzésekhez minden tanszéken",
+          "Tapiz Docs és Tapiz Decks a közös oktatási anyagokhoz és előadásokhoz",
+          "Hiányzási jelentések, CSV-exportálás és egyszeri bejelentkezés az egész intézménynek"
         ],
         "cta": "Kapcsolatfelvétel"
       }
@@ -224,6 +217,45 @@
       "number": "05",
       "title": "Ökoszisztéma, amely Önnel együtt növekszik",
       "body": "A Tapiz LMS kiindulópont, nem sziget. Amikor szükséges, ugyanazzal a fiókkal és biztonsági szabályokkal adja hozzá a Docs, Forms, Mail, Tapiz Boards és Whiteboard eszközöket."
+    }
+  },
+  "suite": {
+    "kicker": "beépítve",
+    "headline": "Forms, Docs és Decks, mind a Tapizon belül.",
+    "description": "Három eszköz, amelyre az oktatás valóban épül, ugyanabban a munkaterületben, ahol a tantárgyai és hallgatói is vannak. Nincs külön fiók, nincs exportálás másik alkalmazásba, nincsenek szétszórt fájlok.",
+    "planBadge": "Campus csomag",
+    "footnote": "Minden, amit létrehoz, a tantárgyához, a csapatához és az intézménye hozzáférési szabályaihoz kötve marad, ugyanazzal a mentéssel és biztonsággal, mint a Tapiz többi része.",
+    "items": {
+      "forms": {
+        "name": "Tapiz Forms",
+        "tagline": "Kérdezzen, gyűjtsön, döntsön.",
+        "body": "Készítsen kérdőíveket, jelentkezési íveket, pályázati és visszajelzési űrlapokat percek alatt, majd nézze, ahogy a válaszok élőben érkeznek, egy pillantással átlátható eredményekkel.",
+        "points": [
+          "Kérdéstípusok a rövid választól az értékelésig és fájlfeltöltésig",
+          "Ossza meg linkkel, vagy korlátozza saját hallgatóira",
+          "Élő válaszösszesítés és CSV-exportálás"
+        ]
+      },
+      "docs": {
+        "name": "Tapiz Docs",
+        "tagline": "Írja meg egyszer, ossza meg rendesen.",
+        "body": "Teljes értékű szövegszerkesztő tantervekhez, segédanyagokhoz, laborútmutatókhoz és belső jegyzetekhez, a megszokott formázással és verziókáosz nélkül.",
+        "points": [
+          "Ismerős szerkesztő stílusokkal, táblázatokkal és képekkel",
+          "Rendezze a dokumentumokat tantárgy vagy csapat szerinti mappákba",
+          "Tegye közzé a hallgatóknak, vagy tartsa meg piszkozatként"
+        ]
+      },
+      "decks": {
+        "name": "Tapiz Decks",
+        "tagline": "Készítsen prezentációt, majd tartsa meg.",
+        "body": "Készítsen prezentációt bármelyik órához, és vetítse teljes képernyőn közvetlenül a Tapizból. A diák a tantárgyuknál maradnak, készen a következő félévre.",
+        "points": [
+          "Diaszerkesztő szöveggel, képekkel, kóddal és alakzatokkal",
+          "Teljes képernyős vetítés billentyűzetes léptetéssel",
+          "Másolja le a bemutatót a következő évfolyamhoz"
+        ]
+      }
     }
   },
   "megaMenu": {
@@ -318,6 +350,7 @@
     },
     "links": {
       "features": "Funkciók",
+      "suite": "Forms, Docs és Decks",
       "ecosystem": "Ökoszisztéma",
       "pricing": "Árak",
       "faq": "Gyik",

@@ -1,7 +1,7 @@
 {
   "name": "tapiz-client",
   "private": true,
-  "version": "1.220726-w",
+  "version": "2.260726-w",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -29,7 +29,7 @@
     "@tapizlabs/identity": "^0.1.2",
     "@tapizlabs/sdk": "^0.1.25",
     "@tapizlabs/telemetry": "^0.2.1",
-    "@tapizlabs/ui": "^3.0.26",
+    "@tapizlabs/ui": "^3.0.29",
     "@tiptap/extension-character-count": "3.25.0",
     "@tiptap/extension-color": "3.25.0",
     "@tiptap/extension-highlight": "3.25.0",

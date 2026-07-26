@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Prezentacije",
-    "subtitle": "Napravite prezentaciju za predavanje i pustite je preko celog ekrana.",
+    "subtitle": "Napravite prezentaciju i pustite je preko celog ekrana.",
     "info": "Prezentacije su organizovane po predmetima. Izaberite prezentaciju, a zatim uređujte slajd direktno na platnu.",
     "noSubjects": "Nemate aktivnih predmeta."
   },
@@ -85,11 +85,28 @@
     "presentBeginningHint": "Kreni od prvog slajda",
     "presentCurrent": "Od trenutnog slajda",
     "presentCurrentHint": "Kreni od izabranog slajda",
+    "exportGroup": "Izvoz",
+    "exportPdf": "Preuzmi kao PDF",
+    "exportPdfBusy": "Pripremamo PDF",
+    "exportPdfHint": "Jedan slajd po strani, spremno za štampu i deljenje",
     "about": "O aplikaciji",
     "readOnlyGroup": "Režim pregleda",
     "readOnlyTitle": "Prezentacija je samo za pregled",
     "readOnlyHint": "Uređivanje je onemogućeno; pregled i prezentovanje su dostupni.",
-    "tabs": { "home": "Uređivanje", "insert": "Umetanje", "appearance": "Izgled", "review": "Pregled" }
+    "tabs": {
+      "home": "Uređivanje",
+      "insert": "Umetanje",
+      "appearance": "Izgled",
+      "review": "Pregled"
+    },
+    "zoomIn": "Uvećaj",
+    "zoomOut": "Umanji",
+    "zoomReset": "Vrati uklapanje",
+    "zoomFit": "Uklopi",
+    "fullscreenEditor": "Uređivanje preko celog ekrana",
+    "exitFullscreenEditor": "Izađi iz punog ekrana",
+    "applyBackgroundToAll": "Primeni na sve slajdove",
+    "protectGroup": "Zaštita"
   },
   "about": {
     "panelTitle": "O aplikaciji",
@@ -98,7 +115,7 @@
     "badge": "Prezentacije",
     "close": "Zatvori",
     "release": "v{{version}} · LMS {{core}}",
-    "description": "Vizuelni editor prezentacija ugrađen u Tapiz LMS, namenjen brzom kreiranju predavanja i projekciji preko celog ekrana.",
+    "description": "Vizuelni editor prezentacija ugrađen u Tapiz LMS, namenjen brzom kreiranju slajdova i projekciji preko celog ekrana.",
     "versionLabel": "Verzija",
     "editorLabel": "Editor",
     "editorValue": "Canvas 1920 × 1080",
@@ -118,6 +135,12 @@
     "notesPlaceholder": "Vidljive samo vama tokom prezentacije.",
     "text": "Tekst",
     "font": "Font",
+    "fontCategory": {
+      "sans": "Bezserifni",
+      "serif": "Serifni",
+      "mono": "Jednakoširinski",
+      "display": "Dekorativni"
+    },
     "fontSize": "Veličina",
     "lineHeight": "Prored",
     "letterSpacing": "Razmak slova",
@@ -153,10 +176,29 @@
     "dirty": "Nesačuvane izmene",
     "conflict": "Izmene nisu sačuvane"
   },
+  "export": {
+    "success": "Prezentacija je spremna kao PDF.",
+    "error": "Nismo uspeli da napravimo PDF. Pokušajte ponovo."
+  },
   "lease": {
     "denied": "Neko drugi trenutno uređuje ovu prezentaciju. Otvorena je samo za pregled.",
     "lost": "Uređivanje je preuzeo drugi korisnik. Osvežite stranicu da nastavite.",
     "readOnly": "Ova prezentacija je deljena sa vama samo za pregled."
+  },
+  "lock": {
+    "badge": "Zaključano",
+    "statusBadge": "Zaključano",
+    "statusHint": "Slajdovi su zamrznuti",
+    "listMeta_one": "{{count}} slajd · zaključano",
+    "listMeta_few": "{{count}} slajda · zaključano",
+    "listMeta_other": "{{count}} slajdova · zaključano",
+    "bannerShared": "Vlasnik je zaključao ovu prezentaciju. Možete da je pregledate i prikazujete, ali ne i da je menjate.",
+    "lockAction": "Zaključaj prezentaciju",
+    "lockHint": "Zamrznite slajdove da ništa ne može da se promeni",
+    "unlockAction": "Otključaj prezentaciju",
+    "unlockHint": "Ponovo omogućite izmene",
+    "unlockTitle": "Otključati ovu prezentaciju?",
+    "unlockDescription": "Izmene će ponovo biti dostupne vama i svima sa kojima ste je podelili."
   },
   "present": {
     "hint": "Strelice za kretanje, N za beleške, Esc za izlaz",

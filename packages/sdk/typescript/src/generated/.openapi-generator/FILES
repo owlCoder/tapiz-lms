@@ -177,6 +177,7 @@ docs/DeckCreate201Response.md
 docs/DeckCreate201ResponseDeckConfig.md
 docs/DeckCreate201ResponseSlides.md
 docs/DeckDuplicateRequest.md
+docs/DeckSetLockRequest.md
 docs/DeckTree200Response.md
 docs/DeckTree200ResponseMine.md
 docs/DeckTree200ResponseMineDecksInner.md
@@ -191,7 +192,9 @@ docs/DeckUpdateRequestSlidesSlidesInnerElementsInner.md
 docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf.md
 docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf1.md
 docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2.md
+docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill.md
 docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf3.md
+docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow.md
 docs/DecksApi.md
 docs/DepartmentQuotaGet200Response.md
 docs/DepartmentQuotaUpsertRequest.md
@@ -727,6 +730,7 @@ model/deck-create201-response-deck-config.ts
 model/deck-create201-response-slides.ts
 model/deck-create201-response.ts
 model/deck-duplicate-request.ts
+model/deck-set-lock-request.ts
 model/deck-tree200-response-mine-decks-inner.ts
 model/deck-tree200-response-mine.ts
 model/deck-tree200-response.ts
@@ -734,8 +738,10 @@ model/deck-update-request-deck-config.ts
 model/deck-update-request-slides-slides-inner-background-one-of.ts
 model/deck-update-request-slides-slides-inner-background-one-of1.ts
 model/deck-update-request-slides-slides-inner-background.ts
+model/deck-update-request-slides-slides-inner-elements-inner-one-of-shadow.ts
 model/deck-update-request-slides-slides-inner-elements-inner-one-of.ts
 model/deck-update-request-slides-slides-inner-elements-inner-one-of1.ts
+model/deck-update-request-slides-slides-inner-elements-inner-one-of2-fill.ts
 model/deck-update-request-slides-slides-inner-elements-inner-one-of2.ts
 model/deck-update-request-slides-slides-inner-elements-inner-one-of3.ts
 model/deck-update-request-slides-slides-inner-elements-inner.ts

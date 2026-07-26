@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **background** | [**DeckUpdateRequestSlidesSlidesInnerBackground**](DeckUpdateRequestSlidesSlidesInnerBackground.md) |  | [optional] [default to undefined]
 **fontFamily** | **string** |  | [optional] [default to undefined]
 **accentColor** | **string** |  | [optional] [default to undefined]
+**themeId** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -18,6 +19,7 @@ const instance: DeckUpdateRequestDeckConfig = {
     background,
     fontFamily,
     accentColor,
+    themeId,
 };
 ```
 

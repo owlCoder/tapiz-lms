@@ -1,4 +1,5 @@
 import apiClient from "../../client/apiClient";
+import { getTapizSdkConfig } from "../../config/sdkConfig";
 import type {
   DeckDto, CreateDeckDto, UpdateDeckDto, MoveDeckDto, DuplicateDeckDto,
   DeckShareListItem, DeckSharePermission,
@@ -27,6 +28,23 @@ export const deckService = {
 
   move: (id: number, dto: MoveDeckDto) =>
     apiClient.post<DeckDto>(`/decks/${id}/move`, dto),
+
+  /** Owner-only durable content freeze; unrelated to the edit lease below. */
+  setLock: (id: number, locked: boolean) =>
+    apiClient.post<DeckDto>(`/decks/${id}/lock`, { locked }),
+
+  /**
+   * Downloads the deck as a PDF, one slide per page. Same blob flow as
+   * `timetableService.downloadVersionPdf` and `billingService.downloadPdf`: the API renders via
+   * the PDF service and streams the bytes back over the authenticated request, so no deck
+   * content is ever posted from the browser to a second origin.
+   */
+  async downloadPdf(id: number, title?: string): Promise<void> {
+    const { downloads } = getTapizSdkConfig();
+    const response = await apiClient.get(`/decks/${id}/pdf`, { responseType: "blob" });
+    const blob = response.data as Blob;
+    await downloads.downloadBlob(blob, `${title?.trim() || `prezentacija-${id}`}.pdf`);
+  },
 
   // --- lease ---
   acquireLease: (id: number, sessionId: string) =>

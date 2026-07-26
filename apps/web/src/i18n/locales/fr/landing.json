@@ -40,7 +40,12 @@
         "statLabel": "flux LMS essentiels",
         "title": "Du premier cours à une vision claire des progrès",
         "body": "Un espace de travail pour enseignants, assistants, étudiants et administration.",
-        "points": ["Suivi de présence par QR", "Tableaux de points et notes", "Supports, annonces et notifications", "Quiz, formulaires et analytique"],
+        "points": [
+          "Suivi de présence par QR",
+          "Tableaux de points et notes",
+          "Supports, annonces et notifications",
+          "Quiz, formulaires et analytique"
+        ],
         "ctaLabel": "Découvrir les fonctionnalités"
       },
       {
@@ -48,7 +53,12 @@
         "statLabel": "compte pour tout l'écosystème",
         "title": "Commencez avec le LMS. Évoluez lorsque nécessaire.",
         "body": "Pas de nouveaux comptes, de saisie doublée ou d'outils déconnectés.",
-        "points": ["Une connexion via Tapiz Identity", "Docs, Forms et Mail universitaire avec le LMS", "Tapiz Boards et Whiteboard pour la collaboration", "Sécurité et droits d'accès partagés"],
+        "points": [
+          "Une connexion via Tapiz Identity",
+          "Docs, Forms et Mail universitaire avec le LMS",
+          "Tapiz Boards et Whiteboard pour la collaboration",
+          "Sécurité et droits d'accès partagés"
+        ],
         "ctaLabel": "Fonctionnement pour les institutions"
       }
     ]
@@ -123,24 +133,6 @@
     "headline": "Des plans qui évoluent avec l’institution.",
     "description": "Commencez avec un cours, étendez à une équipe, puis introduisez Tapiz comme système central pour toute la faculté sans changer le flux de travail.",
     "footer": "Tous les forfaits incluent le chiffrement SSL, les sauvegardes automatiques et les mises à jour de sécurité prioritaires.",
-    "calculator": {
-      "badge": "calculateur",
-      "headline": "Trouvez votre forfait",
-      "description": "Indiquez combien de matières (cours) vous prévoyez de gérer. Le calculateur vous associe automatiquement au bon forfait.",
-      "label": "{{count}} matières",
-      "manualLabel": "ou saisissez un nombre :",
-      "matchBadge": "Recommandé pour vous",
-      "contactBadge": "Contactez-nous pour un devis personnalisé",
-      "addOnsLabel": "Besoin d'autre chose ?",
-      "addOns": {
-        "quizzes": { "name": "Quiz", "desc": "Banques de questions, notation, activités pratiques" },
-        "mail": { "name": "Messagerie universitaire", "desc": "Boîte de réception connectée dans Tapiz" },
-        "analytics": { "name": "Analytique", "desc": "Tendances de présence, répartition des notes" },
-        "byos_storage": { "name": "Stockage personnalisé", "desc": "Fichiers hébergés par l'institution" },
-        "sso": { "name": "Authentification unique (SSO)", "desc": "SSO sur tout l'écosystème Tapiz" },
-        "absence_reports": { "name": "Rapports d'absences", "desc": "Rapports PDF hebdomadaires/mensuels automatiques" }
-      }
-    },
     "storageFeature": "{{amount}} de stockage de fichiers par faculté",
     "storageFeatureUnlimited": "Quota de stockage personnalisé, sur devis",
     "plans": {
@@ -180,14 +172,15 @@
       "institution": {
         "name": "Campus",
         "price": "Sur devis",
-        "description": "Pour les facultés et les universités qui souhaitent une gestion centralisée.",
+        "description": "Pour les facultés et universités qui pilotent l'enseignement de façon centralisée, avec génération automatique des emplois du temps et analyses sur tous les départements.",
         "features": [
-          "Tout du forfait Pro",
-          "Suite analytique complète et rapports avancés",
-          "Comparaison de séances et de matières",
-          "Tapiz Forms à l'échelle des départements et des équipes",
-          "Espace Tapiz Docs pour les documents institutionnels",
-          "Export CSV et rapports d'absence"
+          "Tout le plan Pro, avec un nombre de matières illimité",
+          "Emplois du temps générés automatiquement, sans conflit de créneaux",
+          "Publiez, versionnez et modifiez sans tout refaire",
+          "Analyses de l'assiduité et des résultats à l'échelle de l'établissement",
+          "Tapiz Forms pour les sondages, candidatures et retours dans tous les départements",
+          "Tapiz Docs et Tapiz Decks pour les supports et cours partagés",
+          "Rapports d'absence, export CSV et authentification unique pour tout l'établissement"
         ],
         "cta": "Nous contacter"
       }
@@ -224,6 +217,45 @@
       "number": "05",
       "title": "Un écosystème qui évolue avec vous",
       "body": "Tapiz LMS est un point de départ, pas une île. Ajoutez Docs, Forms, Mail, Tapiz Boards et Whiteboard avec le même compte et les mêmes règles de sécurité lorsque nécessaire."
+    }
+  },
+  "suite": {
+    "kicker": "inclus",
+    "headline": "Forms, Docs et Decks, le tout dans Tapiz.",
+    "description": "Trois outils sur lesquels votre enseignement repose vraiment, intégrés à l'espace où se trouvent déjà vos matières et vos étudiants. Sans compte supplémentaire, sans export vers une autre application, sans fichiers éparpillés.",
+    "planBadge": "Formule Campus",
+    "footnote": "Tout ce que vous créez reste rattaché à votre matière, à votre équipe et aux règles d'accès de votre établissement, avec les mêmes sauvegardes et la même sécurité que le reste de Tapiz.",
+    "items": {
+      "forms": {
+        "name": "Tapiz Forms",
+        "tagline": "Demandez, collectez, décidez.",
+        "body": "Créez des sondages, des feuilles d'inscription, des candidatures et des formulaires d'avis en quelques minutes, puis voyez les réponses arriver en direct avec des résultats lisibles d'un coup d'oeil.",
+        "points": [
+          "Types de questions : réponses courtes, notations, envoi de fichiers",
+          "Partagez par lien ou réservez l'accès à vos étudiants",
+          "Synthèse des réponses en direct et export CSV"
+        ]
+      },
+      "docs": {
+        "name": "Tapiz Docs",
+        "tagline": "Rédigez une fois, partagez correctement.",
+        "body": "Un éditeur de texte complet pour vos syllabus, supports, consignes de travaux pratiques et notes internes, avec la mise en forme attendue et sans confusion de versions.",
+        "points": [
+          "Éditeur familier avec styles, tableaux et images",
+          "Classez les documents par matière ou par équipe",
+          "Publiez aux étudiants ou gardez vos brouillons"
+        ]
+      },
+      "decks": {
+        "name": "Tapiz Decks",
+        "tagline": "Créez une présentation, puis présentez-la.",
+        "body": "Créez des présentations pour n'importe quelle séance et projetez-les en plein écran depuis Tapiz. Les diapositives restent rattachées à leur matière, prêtes pour le semestre suivant.",
+        "points": [
+          "Éditeur de diapositives : texte, images, code et formes",
+          "Présentation plein écran avec navigation au clavier",
+          "Dupliquez une présentation pour la promotion suivante"
+        ]
+      }
     }
   },
   "megaMenu": {
@@ -318,6 +350,7 @@
     },
     "links": {
       "features": "Fonctionnalités",
+      "suite": "Forms, Docs et Decks",
       "ecosystem": "Écosystème",
       "pricing": "Tarifs",
       "faq": "FAQ",

@@ -9,6 +9,10 @@ import { SlideElementView } from "./canvas/SlideElementView";
 interface SlideSorterProps {
   slides: Slide[];
   activeIndex: number;
+  /** Ids of slides in a multi-selection (Ctrl+A / Ctrl+click). */
+  selectedSlideIds?: string[];
+  /** Ctrl/Cmd+click: add or remove one slide from the selection. */
+  onToggleSelect?: (slideId: string) => void;
   editable: boolean;
   cutSlideId: string | null;
   exitingSlideId: string | null;
@@ -189,6 +193,8 @@ function SlideContextMenu({
 export function SlideSorter({
   slides,
   activeIndex,
+  selectedSlideIds,
+  onToggleSelect,
   editable,
   cutSlideId,
   exitingSlideId,
@@ -251,7 +257,13 @@ export function SlideSorter({
           >
             <button
               type="button"
-              onClick={() => onSelect(index)}
+              onClick={(event) => {
+                if ((event.ctrlKey || event.metaKey) && onToggleSelect) {
+                  onToggleSelect(slide.id);
+                  return;
+                }
+                onSelect(index);
+              }}
               onContextMenu={(event) => {
                 event.preventDefault();
                 event.stopPropagation();
@@ -262,6 +274,8 @@ export function SlideSorter({
                 index === activeIndex
                   ? "is-active"
                   : "hover:-translate-y-0.5"
+              } ${
+                selectedSlideIds?.includes(slide.id) ? "is-multi-selected" : ""
               }`}
               style={{ width: THUMB_WIDTH, height: DECK_CANVAS_HEIGHT * THUMB_SCALE }}
             >

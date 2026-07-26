@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **z** | **number** |  | [default to undefined]
 **opacity** | **number** |  | [optional] [default to undefined]
 **locked** | **boolean** |  | [optional] [default to undefined]
+**shadow** | [**DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow**](DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow.md) |  | [optional] [default to undefined]
 **type** | **string** |  | [default to undefined]
 **fileId** | **string** |  | [default to undefined]
 **fit** | **string** |  | [optional] [default to undefined]
@@ -34,6 +35,7 @@ const instance: DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf1 = {
     z,
     opacity,
     locked,
+    shadow,
     type,
     fileId,
     fit,

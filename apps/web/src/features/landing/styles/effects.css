@@ -1653,6 +1653,150 @@ html.dark .lp-features-tab {
   }
 }
 
+/* ---------- built-in suite: Forms / Docs / Decks ----------
+   Three equal cards, no hub/spoke hierarchy and no external links: unlike
+   the ecosystem rows below, these ship inside the LMS, so each card ends in
+   a plan badge instead of a "Visit" affordance. Rust accent only (teal stays
+   reserved for ecosystem spoke tiles). */
+
+.lp-suite-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.lp-suite-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.6rem 1.5rem 1.7rem;
+  border: 1px solid var(--lp-border);
+  border-radius: 20px;
+  background: var(--lp-surface);
+  box-shadow: 0 12px 28px -22px rgba(27, 23, 18, 0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.lp-suite-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--lp-rust) 45%, var(--lp-border));
+  box-shadow: 0 20px 38px -24px color-mix(in srgb, var(--lp-rust) 40%, transparent);
+}
+
+.lp-suite-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.lp-suite-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--lp-rust);
+  background: color-mix(in srgb, var(--lp-rust) 12%, transparent);
+}
+
+.lp-suite-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--lp-rust);
+  background: color-mix(in srgb, var(--lp-rust) 10%, transparent);
+}
+
+.lp-suite-card-name {
+  margin: 0;
+  font-family: var(--lp-font-display);
+  font-variation-settings: "SOFT" 40, "opsz" 30;
+  font-size: 1.35rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  color: var(--lp-text);
+}
+
+.lp-suite-card-tagline {
+  margin: 0;
+  font-weight: 600;
+  color: var(--lp-rust);
+}
+
+.lp-suite-card-body {
+  margin: 0;
+  color: var(--lp-muted);
+  line-height: 1.6;
+}
+
+.lp-suite-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-suite-points li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--lp-muted-2);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Flat rust tick drawn in CSS, matching the checkmark language used by the
+   pricing feature lists rather than pulling in an icon component per bullet. */
+.lp-suite-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: 0;
+  width: 0.5rem;
+  height: 0.85rem;
+  border: solid var(--lp-rust);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.lp-suite-footnote {
+  max-width: 70ch;
+  margin: 2rem auto 0;
+  text-align: center;
+  color: var(--lp-muted-2);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 980px) {
+  .lp-suite-grid {
+    grid-template-columns: 1fr;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-suite-card {
+    transition: none;
+  }
+
+  .lp-suite-card:hover {
+    transform: none;
+  }
+}
+
 /* ---------- ecosystem: hub & spokes, teal ONLY on spoke icon tiles ---------- */
 
 .lp-eco-layout {
@@ -3076,6 +3220,7 @@ html.dark .lp-footer-strip {
    than only decorated at the top and bottom. Always inert (pointer-events:
    none) and low-opacity — decoration, never competing with foreground text. */
 .lp-features-section,
+.lp-suite-section,
 .lp-ecosystem-section,
 .lp-pricing-section,
 .lp-faq-section {
@@ -3094,6 +3239,13 @@ html.dark .lp-footer-strip {
   bottom: -1.5rem;
   right: clamp(1rem, 6vw, 5rem);
   width: 5rem;
+  height: auto;
+}
+
+.lp-suite-mark {
+  bottom: 1.5rem;
+  right: clamp(0.5rem, 5vw, 4rem);
+  width: 6rem;
   height: auto;
 }
 
@@ -3131,6 +3283,7 @@ html.dark .lp-footer-strip {
    in each section's outer margins, in the corners the section's own single
    HandDrawnMark (.lp-ecosystem-mark/.lp-pricing-mark/.lp-faq-mark, above)
    does NOT already occupy, so nothing overlaps. */
+.lp-suite-bg-glyph,
 .lp-ecosystem-bg-glyph,
 .lp-pricing-bg-glyph,
 .lp-faq-bg-glyph {
@@ -3140,12 +3293,41 @@ html.dark .lp-footer-strip {
   pointer-events: none;
 }
 
+.lp-suite-bg-glyph svg,
 .lp-ecosystem-bg-glyph svg,
 .lp-pricing-bg-glyph svg,
 .lp-faq-bg-glyph svg {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* suite: .lp-suite-mark already owns the bottom-right corner */
+.lp-suite-bg-glyph-1 {
+  top: 7%;
+  left: 3%;
+  width: 38px;
+  transform: rotate(-9deg);
+}
+
+.lp-suite-bg-glyph-2 {
+  top: 12%;
+  right: 3%;
+  width: 34px;
+  transform: rotate(9deg);
+}
+
+.lp-suite-bg-glyph-3 {
+  bottom: 8%;
+  left: 4%;
+  width: 40px;
+  transform: rotate(6deg);
+}
+
+.lp-suite-bg-glyph-4,
+.lp-suite-bg-glyph-5,
+.lp-suite-bg-glyph-6 {
+  display: none;
 }
 
 /* ecosystem: .lp-ecosystem-mark already owns the top-right corner */
@@ -3233,6 +3415,7 @@ html.dark .lp-footer-strip {
 }
 
 @media (max-width: 860px) {
+  .lp-suite-bg-glyph,
   .lp-ecosystem-bg-glyph,
   .lp-pricing-bg-glyph,
   .lp-faq-bg-glyph {
@@ -3297,12 +3480,17 @@ html.dark .lp-footer-strip {
   .lp-page .lp-eco-featured,
   .lp-page .lp-eco-list,
   .lp-page .lp-price-card,
+  .lp-page .lp-suite-card,
   .lp-page .lp-trust-nav {
     border-radius: 20px !important;
   }
 
   .lp-page .lp-eco-row-icon {
     border-radius: 10px !important;
+  }
+
+  .lp-page .lp-suite-card-icon {
+    border-radius: 12px !important;
   }
 
   .lp-page .lp-brand-mark,
@@ -3328,6 +3516,7 @@ html.dark .lp-footer-strip {
 
   .lp-page .lp-eco-badge,
   .lp-page .lp-price-badge,
+  .lp-page .lp-suite-badge,
   .lp-page .lp-hero-eyebrow {
     border-radius: 999px !important;
   }

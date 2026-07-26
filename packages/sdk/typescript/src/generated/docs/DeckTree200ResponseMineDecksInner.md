@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **permission** | **string** |  | [default to undefined]
 **sharedByAssistantId** | **number** |  | [default to undefined]
 **slideCount** | **number** |  | [default to undefined]
+**themeId** | **string** |  | [default to undefined]
+**locked** | **boolean** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
 
 ## Example
@@ -29,6 +31,8 @@ const instance: DeckTree200ResponseMineDecksInner = {
     permission,
     sharedByAssistantId,
     slideCount,
+    themeId,
+    locked,
     updatedAt,
 };
 ```

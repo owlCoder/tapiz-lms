@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Presentations",
-    "subtitle": "Build a deck for your lecture and run it full screen.",
+    "subtitle": "Build a presentation and run it full screen.",
     "info": "Presentations are organized by subject. Choose a deck, then edit the slide directly on the canvas.",
     "noSubjects": "You have no active subjects."
   },
@@ -83,11 +83,28 @@
     "presentBeginningHint": "Start at the first slide",
     "presentCurrent": "From current slide",
     "presentCurrentHint": "Start at the selected slide",
+    "exportGroup": "Export",
+    "exportPdf": "Download as PDF",
+    "exportPdfBusy": "Preparing your PDF",
+    "exportPdfHint": "One slide per page, ready to print or share",
     "about": "About",
     "readOnlyGroup": "View mode",
     "readOnlyTitle": "This presentation is view only",
     "readOnlyHint": "Editing is disabled; review and presenting remain available.",
-    "tabs": { "home": "Edit", "insert": "Insert", "appearance": "Appearance", "review": "Review" }
+    "tabs": {
+      "home": "Edit",
+      "insert": "Insert",
+      "appearance": "Appearance",
+      "review": "Review"
+    },
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomReset": "Reset zoom to fit",
+    "zoomFit": "Fit",
+    "fullscreenEditor": "Full screen editing",
+    "exitFullscreenEditor": "Exit full screen",
+    "applyBackgroundToAll": "Apply to all slides",
+    "protectGroup": "Protection"
   },
   "about": {
     "panelTitle": "About",
@@ -96,7 +113,7 @@
     "badge": "Presentations",
     "close": "Close",
     "release": "v{{version}} · LMS {{core}}",
-    "description": "A visual presentation editor built into Tapiz LMS for quickly creating lectures and presenting them full screen.",
+    "description": "A visual presentation editor built into Tapiz LMS, for quickly creating slides and projecting them full screen.",
     "versionLabel": "Version",
     "editorLabel": "Editor",
     "editorValue": "Canvas 1920 × 1080",
@@ -116,6 +133,12 @@
     "notesPlaceholder": "Only you see these while presenting.",
     "text": "Text",
     "font": "Font",
+    "fontCategory": {
+      "sans": "Sans serif",
+      "serif": "Serif",
+      "mono": "Monospace",
+      "display": "Display"
+    },
     "fontSize": "Size",
     "lineHeight": "Line height",
     "letterSpacing": "Letter spacing",
@@ -151,10 +174,28 @@
     "dirty": "Unsaved changes",
     "conflict": "Changes were not saved"
   },
+  "export": {
+    "success": "Your presentation is ready as a PDF.",
+    "error": "We could not create the PDF. Please try again."
+  },
   "lease": {
     "denied": "Someone else is editing this presentation right now. It is open for viewing only.",
     "lost": "Another user took over editing. Refresh the page to continue.",
     "readOnly": "This presentation was shared with you for viewing only."
+  },
+  "lock": {
+    "badge": "Locked",
+    "statusBadge": "Locked",
+    "statusHint": "Slides are frozen",
+    "listMeta_one": "{{count}} slide · locked",
+    "listMeta_other": "{{count}} slides · locked",
+    "bannerShared": "The owner has locked this presentation. You can view and present it, but not make changes.",
+    "lockAction": "Lock presentation",
+    "lockHint": "Freeze the slides so nothing can be changed",
+    "unlockAction": "Unlock presentation",
+    "unlockHint": "Allow editing again",
+    "unlockTitle": "Unlock this presentation?",
+    "unlockDescription": "Editing will be available again to you and to anyone you have shared it with."
   },
   "present": {
     "hint": "Arrows to navigate, N for notes, Esc to exit",

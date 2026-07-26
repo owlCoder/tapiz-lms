@@ -9,6 +9,7 @@ import {
   moveDeckSchema,
   refreshDeckLeaseSchema,
   releaseDeckLeaseSchema,
+  setDeckLockSchema,
   shareDeckSchema,
   subjectIdParamSchema,
   updateDeckSchema,
@@ -140,6 +141,7 @@ export const deckUpdateContract = defineContract({
     403: { json: errorEnvelopeSchema },
     404: { json: errorEnvelopeSchema },
     409: { json: errorEnvelopeSchema },
+    423: { json: errorEnvelopeSchema },
     500: { json: errorEnvelopeSchema },
   },
 });
@@ -159,6 +161,7 @@ export const deckDeleteContract = defineContract({
     401: { json: errorEnvelopeSchema },
     403: { json: errorEnvelopeSchema },
     404: { json: errorEnvelopeSchema },
+    423: { json: errorEnvelopeSchema },
     500: { json: errorEnvelopeSchema },
   },
 });
@@ -182,6 +185,31 @@ export const deckDuplicateContract = defineContract({
   },
 });
 
+/**
+ * Binary PDF download, same shape as `timetableGetVersionPdf`/`billingPdf`: the browser gets the
+ * bytes through the authenticated API, which renders via `tapiz-services/pdf` server-to-server.
+ * `typescript`-only for the whole domain's reason plus the binary one — Android downloads PDFs
+ * with a hand-written OkHttp call, not the generated Retrofit client.
+ */
+export const deckExportPdfContract = defineContract({
+  operationId: "deckExportPdf",
+  tags: ["decks"],
+  method: "get",
+  path: "/:id/pdf",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["decks"],
+  clientTargets: clients(),
+  request: { params: deckIdParamSchema },
+  responses: {
+    200: { binary: true, contentType: "application/pdf" },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const deckMoveContract = defineContract({
   operationId: "deckMove",
   tags: ["decks"],
@@ -191,6 +219,31 @@ export const deckMoveContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: moveDeckSchema, contentType: "application/json" },
+  responses: {
+    200: { json: deckSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    423: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/**
+ * Owner-only content freeze. Separate endpoint from `deckUpdate` on purpose: `deckUpdate` is
+ * refused outright on a locked deck, so the lock switch cannot live inside the payload it blocks.
+ * 423 is the locked-deck refusal, matching `SHEET_LOCKED`'s status in the score sheet domain.
+ */
+export const deckSetLockContract = defineContract({
+  operationId: "deckSetLock",
+  tags: ["decks"],
+  method: "post",
+  path: "/:id/lock",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["decks"],
+  clientTargets: clients(),
+  request: { params: deckIdParamSchema, body: setDeckLockSchema, contentType: "application/json" },
   responses: {
     200: { json: deckSchema },
     400: { json: errorEnvelopeSchema },
@@ -219,6 +272,7 @@ export const deckAcquireLeaseContract = defineContract({
     403: { json: errorEnvelopeSchema },
     404: { json: errorEnvelopeSchema },
     409: { json: errorEnvelopeSchema },
+    423: { json: errorEnvelopeSchema },
     500: { json: errorEnvelopeSchema },
   },
 });
@@ -239,6 +293,7 @@ export const deckRefreshLeaseContract = defineContract({
     403: { json: errorEnvelopeSchema },
     404: { json: errorEnvelopeSchema },
     409: { json: errorEnvelopeSchema },
+    423: { json: errorEnvelopeSchema },
     500: { json: errorEnvelopeSchema },
   },
 });
@@ -332,7 +387,9 @@ export const decksContractManifest = defineContractRouter({
     deckUpdateContract,
     deckDeleteContract,
     deckDuplicateContract,
+    deckExportPdfContract,
     deckMoveContract,
+    deckSetLockContract,
     deckAcquireLeaseContract,
     deckRefreshLeaseContract,
     deckReleaseLeaseContract,

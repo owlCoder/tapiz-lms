@@ -163,6 +163,9 @@ export const duplicateDeckSchema = z.object({
   folderId: z.number().int().positive().nullable().optional(),
 });
 
+/** Owner-only content freeze; explicit boolean rather than two verbs so it is idempotent. */
+export const setDeckLockSchema = z.object({ locked: z.boolean() });
+
 // --- lease ---
 export const acquireDeckLeaseSchema = z.object({ sessionId: z.string().uuid() });
 export const refreshDeckLeaseSchema = z.object({ sessionId: z.string().uuid() });

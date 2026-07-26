@@ -27,6 +27,11 @@ export interface DuplicateDeckDto {
   folderId?: number | null;
 }
 
+/** Owner-only durable content freeze. `true` locks the deck, `false` releases it. */
+export interface SetDeckLockDto {
+  locked: boolean;
+}
+
 /** Deck as exposed by the API, including the caller's effective permission. */
 export interface DeckDto {
   id: number;
@@ -40,6 +45,10 @@ export interface DeckDto {
   permission: DeckPermission;
   editingByAssistantId: number | null;
   editingExpiresAt: Date | null;
+  /** True while the owner has locked the deck; no content may change until they unlock it. */
+  locked: boolean;
+  lockedAt: Date | null;
+  lockedByAssistantId: number | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -57,5 +66,7 @@ export interface DeckNodeDto {
   slideCount: number;
   /** Active visual template, when the deck was created or restyled from the gallery. */
   themeId: string | null;
+  /** True while the owner has locked the deck, so the list can mark it before it is opened. */
+  locked: boolean;
   updatedAt: Date;
 }

@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow } from './deck-update-request-slides-slides-inner-elements-inner-one-of-shadow';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { DocumentUpdateRequestContent } from './document-update-request-content';
 
 export interface DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf {
@@ -27,6 +30,7 @@ export interface DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf {
     'z': number;
     'opacity'?: number;
     'locked'?: boolean;
+    'shadow'?: DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow;
     'type': DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfTypeEnum;
     'content': DocumentUpdateRequestContent;
     'vAlign'?: DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfVAlignEnum;
@@ -46,4 +50,5 @@ export const DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfVAlignEnum = {
 } as const;
 
 export type DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfVAlignEnum = typeof DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfVAlignEnum[keyof typeof DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfVAlignEnum];
+
 

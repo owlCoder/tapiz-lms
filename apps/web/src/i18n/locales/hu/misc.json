@@ -243,5 +243,9 @@
     "noAttachments": "Ehhez az anyaghoz nincs csatolt fájl.",
     "fileMissing": "Ezt a fájlt eltávolították, és már nem érhető el.",
     "downloadError": "A letöltés sikertelen. Kérjük, próbálja újra."
+  },
+  "featureUnavailable": {
+    "tooltip": "Fejlesztés alatt, hamarosan újra elérhető",
+    "message": "Ezt a funkciót éppen fejlesztjük, ezért rövid időre kikapcsoltuk. Hamarosan visszatér, és semmi nem vész el abból, amit eddig beállított."
   }
 }

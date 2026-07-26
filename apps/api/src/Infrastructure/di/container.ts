@@ -174,7 +174,7 @@ export function buildContainer(db: Db): AppContainer {
     activityLog:    createActivityLogRouter(services.activityLogService),
     documents:      createDocumentRouter(services.documentService),
     documentFolders: createDocumentFolderRouter(services.documentFolderService),
-    decks:          createDeckRouter(services.deckService),
+    decks:          createDeckRouter(services.deckService, services.deckPdfClient),
     deckFolders:    createDeckFolderRouter(services.deckFolderService),
     plans:           createPlanRouter(services.planDefinitionService),
     adminLicenses:   createAdminLicenseRouter(services.licenseService),

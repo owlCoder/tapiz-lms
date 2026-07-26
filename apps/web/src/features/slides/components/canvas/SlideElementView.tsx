@@ -1,5 +1,6 @@
 import { memo } from "react";
 import type { SlideElement, TextElement, ShapeElement, LineElement, ImageElement } from "../../models";
+import { deckFontStack } from "../../templates/deckFonts";
 
 /**
  * Renders one element's visual content, without any selection/interaction chrome — the wrapper in
@@ -58,7 +59,11 @@ function renderNode(node: TiptapNodeLike, key: number): React.ReactNode {
         const style: React.CSSProperties = {};
         if (typeof mark.attrs?.color === "string") style.color = mark.attrs.color;
         if (typeof mark.attrs?.fontSize === "string") style.fontSize = mark.attrs.fontSize;
-        if (typeof mark.attrs?.fontFamily === "string") style.fontFamily = mark.attrs.fontFamily;
+        // Expand to the full stack so a deck authored on Windows still resolves
+        // on macOS/Linux instead of falling back to a default face.
+        if (typeof mark.attrs?.fontFamily === "string") {
+          style.fontFamily = deckFontStack(mark.attrs.fontFamily);
+        }
         out = <span key={`s${key}`} style={style}>{out}</span>;
       }
     }

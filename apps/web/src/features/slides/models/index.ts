@@ -8,7 +8,7 @@ export {
 } from "@tapizlabs/sdk/contracts";
 export type {
   DeckDto, DeckNodeDto, DeckPermission, DeckSharePermission,
-  CreateDeckDto, UpdateDeckDto, MoveDeckDto, DuplicateDeckDto, DeckShareListItem,
+  CreateDeckDto, UpdateDeckDto, MoveDeckDto, DuplicateDeckDto, SetDeckLockDto, DeckShareListItem,
 } from "@tapizlabs/sdk/contracts";
 export type {
   DeckFolderNodeDto, CreateDeckFolderDto, UpdateDeckFolderDto, MoveDeckFolderDto,

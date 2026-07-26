@@ -1,5 +1,103 @@
 [
   {
+    "version": "2.260726-w",
+    "date": "2026-07-26",
+    "tag": "major",
+    "expiryDays": 21,
+    "changes": [
+      {
+        "key": "v2_260726_timetable",
+        "type": "new"
+      },
+      {
+        "key": "v2_260726_my_timetable",
+        "type": "new"
+      },
+      {
+        "key": "v2_260726_decks",
+        "type": "new"
+      },
+      {
+        "key": "v2_260726_resource_booking",
+        "type": "new"
+      },
+      {
+        "key": "v2_260726_scoresheet_release",
+        "type": "new"
+      },
+      {
+        "key": "v2_260726_pinned_posts",
+        "type": "new"
+      },
+      {
+        "key": "v2_260726_post_templates",
+        "type": "new"
+      },
+      {
+        "key": "v2_260726_practice_mode",
+        "type": "new"
+      },
+      {
+        "key": "v2_260726_notification_snooze",
+        "type": "new"
+      },
+      {
+        "key": "v2_260726_fm_analytics",
+        "type": "new"
+      },
+      {
+        "key": "v2_260726_product_tour",
+        "type": "improved"
+      },
+      {
+        "key": "v2_260726_fm_ui_pass",
+        "type": "improved"
+      },
+      {
+        "key": "v2_260726_card_consistency",
+        "type": "improved"
+      },
+      {
+        "key": "v2_260726_android_sync",
+        "type": "improved"
+      },
+      {
+        "key": "v2_260726_plan_gate_error",
+        "type": "improved"
+      },
+      {
+        "key": "v2_260726_keepalive_fix",
+        "type": "fix"
+      },
+      {
+        "key": "v2_260726_faculty_scoping_fix",
+        "type": "fix"
+      }
+    ],
+    "highlights": [
+      {
+        "image": "timetable",
+        "titleKey": "v2_260726_highlight_timetable_title",
+        "descriptionKey": "v2_260726_highlight_timetable_description"
+      },
+      {
+        "image": "myTimetable",
+        "titleKey": "v2_260726_highlight_my_timetable_title",
+        "descriptionKey": "v2_260726_highlight_my_timetable_description"
+      },
+      {
+        "image": "decks",
+        "titleKey": "v2_260726_highlight_decks_title",
+        "descriptionKey": "v2_260726_highlight_decks_description"
+      },
+      {
+        "image": "scoresheetRelease",
+        "titleKey": "v2_260726_highlight_scoresheet_title",
+        "descriptionKey": "v2_260726_highlight_scoresheet_description"
+      }
+    ]
+  },
+  {
     "version": "1.220726-w",
     "date": "2026-07-22",
     "tag": "release",

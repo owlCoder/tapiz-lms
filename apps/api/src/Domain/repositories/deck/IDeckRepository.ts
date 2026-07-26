@@ -42,6 +42,12 @@ export interface IDeckRepository {
   move(id: number, params: { subjectId: number; folderId: number | null; sortOrder: number }): Promise<Result<Deck>>;
   maxSortOrder(subjectId: number, folderId: number | null): Promise<Result<number>>;
 
+  /**
+   * Sets or clears the owner's durable content lock. Locking also clears any live edit lease, so a
+   * session that was mid-edit cannot keep saving through `updateWithLease`.
+   */
+  setLock(id: number, locked: boolean, byAssistantId: number): Promise<Result<Deck>>;
+
   acquireLease(id: number, assistantId: number, sessionId: string, ttlSeconds: number): Promise<Result<DeckLeaseRow | null>>;
   refreshLease(id: number, sessionId: string, ttlSeconds: number): Promise<Result<DeckLeaseRow | null>>;
   releaseLeaseBestEffort(id: number, sessionId: string): Promise<Result<void>>;

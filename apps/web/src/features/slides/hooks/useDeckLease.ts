@@ -3,7 +3,9 @@ import { env } from "../../../lib/env";
 import { deckService } from "@tapizlabs/sdk/decks";
 import { unloadAuthHeaders } from "@tapizlabs/sdk/auth";
 
-const REFRESH_INTERVAL_MS = 45 * 1000; // comfortably within the server's 2-min lease
+// Well inside the server's 30-min lease. Kept short deliberately: a few missed
+// refreshes (sleep, flaky network) still recover long before the lease lapses.
+const REFRESH_INTERVAL_MS = 45 * 1000;
 
 export type DeckLeaseState = "idle" | "acquiring" | "held" | "denied" | "lost" | "error";
 

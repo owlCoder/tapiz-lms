@@ -173,6 +173,10 @@ CREATE TABLE assistants (
   "chairId"             INTEGER                REFERENCES chairs(id) ON DELETE SET NULL,
   -- "Shared with me" badge sync across devices (documents feature)
   last_shared_seen_at   TIMESTAMPTZ            DEFAULT NULL,
+  -- Same badge, decks feature. Separate from last_shared_seen_at on purpose so the two
+  -- "shared with me" badges clear independently: opening one must not mark the other's
+  -- new shares as seen.
+  last_deck_shared_seen_at TIMESTAMPTZ         DEFAULT NULL,
   -- Per-assistant opt-in toggles for automatic emails (Settings > Notifications)
   "sessionSummaryEmailEnabled" BOOLEAN NOT NULL DEFAULT FALSE,
   "weeklyDigestEmailEnabled"   BOOLEAN NOT NULL DEFAULT FALSE
@@ -193,6 +197,16 @@ CREATE TABLE subjects (
   smer                  VARCHAR(10)   NOT NULL DEFAULT 'PR',
   "createdAt"           TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   assistant_id          INTEGER       NOT NULL REFERENCES assistants(id),
+  -- Optional department link (faculty-manager cross-department analytics). Nullable:
+  -- existing subjects read as "Unassigned" in the breakdown, no backfill needed.
+  department_id         INTEGER       REFERENCES departments(id)   ON DELETE SET NULL,
+  -- Optional study-program link, distinct from the free-text `smer` code above (which is
+  -- not a validated FK). Drives "auto-include all subjects of this program" in timetable.
+  study_program_id      INTEGER       REFERENCES study_programs(id) ON DELETE SET NULL,
+  -- Weekly teaching-load fond ("fond časova", e.g. 2+2+0) driving MILP activity generation —
+  -- { lecture?, exercise_auditory?, exercise_computer? } in hours/week. Empty default keeps
+  -- existing subjects unaffected until a faculty manager opts one in.
+  weekly_hours          JSONB         NOT NULL DEFAULT '{}',
   CONSTRAINT subjects_name_code_year_unique UNIQUE (name, code, academic_year),
   CONSTRAINT uq_subjects_enroll_code UNIQUE ("enrollCode")
 );
@@ -229,7 +243,11 @@ CREATE TABLE students (
   "facultyId"           INTEGER                REFERENCES faculties(id),
   -- Admin override: exempts this row from the (smer, indexNumber, enrollmentYear)
   -- uniqueness guard for the rare but valid case of two students sharing an index.
-  "allowDuplicateIndex" BOOLEAN       NOT NULL DEFAULT FALSE
+  "allowDuplicateIndex" BOOLEAN       NOT NULL DEFAULT FALSE,
+  -- Notification snooze (#86). While set and in the future the unread badge reads 0.
+  -- Notifications are still created and still listed; only the count is muted, so nothing
+  -- is lost when the snooze expires.
+  notifications_snoozed_until TIMESTAMPTZ
 );
 
 -- Uniqueness of (smer, indexNumber, enrollmentYear) is enforced by a PARTIAL
@@ -313,7 +331,17 @@ CREATE TABLE score_columns (
   "maxPoints"     DOUBLE PRECISION,
   "passThreshold" DOUBLE PRECISION,
   "isHidden"      BOOLEAN       NOT NULL DEFAULT FALSE,
-  sheet_id        INTEGER       NOT NULL REFERENCES score_sheets(id) ON DELETE CASCADE
+  sheet_id        INTEGER       NOT NULL REFERENCES score_sheets(id) ON DELETE CASCADE,
+  -- Student-facing publication controls (#22), deliberately separate from "isHidden" above,
+  -- which stays an assistant-side grid collapse: hiding a column in your own view must not
+  -- unpublish it for students, and vice versa.
+  --   student_visible = FALSE -> never shown to students (assistant still grades it)
+  --   release_at      > now() -> withheld until that moment, then shown automatically
+  -- Defaults preserve today's behavior for every existing column. Evaluated on read in
+  -- StudentSheetQueryService (not a cron); the sheet view caches 5 min, so a scheduled
+  -- release lands within that window.
+  student_visible BOOLEAN       NOT NULL DEFAULT TRUE,
+  release_at      TIMESTAMPTZ
 );
 
 -- ── score_rows ───────────────────────────────────────────────
@@ -412,6 +440,9 @@ CREATE TABLE posts (
   publish_to_all_groups   BOOLEAN       NOT NULL DEFAULT FALSE,
   -- Optional lightweight poll attached to this post (see poll_options/poll_votes below).
   poll_closes_at          TIMESTAMPTZ   NULL,
+  -- Pinned/priority announcements (#75). A timestamp rather than a boolean so several pinned
+  -- posts keep a stable order among themselves (most recently pinned first). NULL = not pinned.
+  pinned_at               TIMESTAMPTZ   NULL,
   "createdAt"             TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   "updatedAt"             TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
@@ -535,6 +566,15 @@ CREATE TABLE quizzes (
   "scoreColumnId"     INTEGER,
   "penaltyPercent"    DOUBLE PRECISION,
   "drawCount"         INTEGER,
+  -- Random-draw pool: 'fixed' keeps the hand-picked quiz_questions list, otherwise questions
+  -- are drawn per attempt from a bank, optionally narrowed to a set of tag ids.
+  "drawMode"          VARCHAR(20)      NOT NULL DEFAULT 'fixed',
+  "drawBankId"        INTEGER          REFERENCES question_banks(id) ON DELETE SET NULL,
+  "drawTagIds"        JSONB,
+  -- Practice mode (#42): ungraded self-study with unlimited retries. Two service-layer effects,
+  -- the maxAttempts guard is skipped and scoreColumnId is forced NULL, so the submit buffer's
+  -- existing "no column -> don't sync a grade" path applies.
+  "isPractice"        BOOLEAN          NOT NULL DEFAULT FALSE,
   "createdAt"         TIMESTAMPTZ      NOT NULL DEFAULT NOW(),
   "updatedAt"         TIMESTAMPTZ      NOT NULL DEFAULT NOW()
 );
@@ -964,23 +1004,7 @@ CREATE INDEX idx_syllabus_weeks_subject ON syllabus_weeks (subject_id);
 
 -- ── migrations ──────────────────────────────────────────────────
 -- Applied to dev/prod manually; squash away once confirmed applied everywhere.
-ALTER TABLE exam_registrations
-  ADD COLUMN IF NOT EXISTS assigned_slot_at TIMESTAMPTZ;
 
-CREATE TABLE IF NOT EXISTS exam_eligibility_conditions (
-  id              SERIAL           PRIMARY KEY,
-  exam_term_id    INTEGER          NOT NULL REFERENCES exam_terms(id)    ON DELETE CASCADE,
-  sheet_id        INTEGER          NOT NULL REFERENCES score_sheets(id)  ON DELETE CASCADE,
-  column_id       INTEGER          NOT NULL REFERENCES score_columns(id) ON DELETE CASCADE,
-  operator        VARCHAR(2)       NOT NULL,
-  threshold_value DOUBLE PRECISION NOT NULL
-);
-CREATE INDEX IF NOT EXISTS idx_exam_eligibility_term ON exam_eligibility_conditions(exam_term_id);
-
-ALTER TABLE quizzes
-  ADD COLUMN IF NOT EXISTS "drawMode" VARCHAR(20) NOT NULL DEFAULT 'fixed',
-  ADD COLUMN IF NOT EXISTS "drawBankId" INTEGER REFERENCES question_banks(id) ON DELETE SET NULL,
-  ADD COLUMN IF NOT EXISTS "drawTagIds" JSONB;
 
 ALTER TABLE project_teams
   ADD COLUMN IF NOT EXISTS "scoreColumnId" INTEGER;
@@ -1033,7 +1057,6 @@ CREATE INDEX IF NOT EXISTS idx_oauth_grants_user ON oauth_grants(user_id, role);
 -- posts/poll_options/poll_votes/submission_files definitions above — this
 -- statement-per-line form is what was actually run against dev/prod for that
 -- change, kept here only as the applied-migration record.)
-ALTER TABLE posts ADD COLUMN IF NOT EXISTS poll_closes_at TIMESTAMPTZ;
 CREATE TABLE IF NOT EXISTS poll_options (
   id         SERIAL       PRIMARY KEY,
   post_id    INTEGER      NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
@@ -1075,7 +1098,6 @@ ALTER TABLE billing.invoices ADD CONSTRAINT invoices_number_when_issued
 -- Faculty manager cross-department analytics comparison: lets a subject (like an assistant)
 -- optionally belong to a department. Nullable — existing subjects get NULL ("Unassigned" in
 -- the analytics breakdown), no forced backfill.
-ALTER TABLE subjects ADD COLUMN IF NOT EXISTS department_id INTEGER REFERENCES departments(id) ON DELETE SET NULL;
 
 -- ── chairs.department_id fix ──────────────────────────────────
 -- Original FK had no ON DELETE clause (defaulted to RESTRICT), so deleting a department
@@ -1198,6 +1220,20 @@ CREATE TABLE IF NOT EXISTS timetable_versions (
   created_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
 
+-- Structured student-group hierarchy: a session assigned to a parent group blocks all
+-- descendant groups at that slot, and vice versa — enforced in the solver's candidate and
+-- constraint generation, not by a DB constraint. Defined ahead of timetable_entries because
+-- that table carries an optional FK to it.
+CREATE TABLE IF NOT EXISTS student_groups (
+  id               SERIAL       PRIMARY KEY,
+  faculty_id       INTEGER      NOT NULL REFERENCES faculties(id) ON DELETE CASCADE,
+  study_program_id INTEGER      NOT NULL REFERENCES study_programs(id) ON DELETE CASCADE,
+  name             VARCHAR(100) NOT NULL,
+  parent_group_id  INTEGER      REFERENCES student_groups(id) ON DELETE SET NULL,
+  student_count    INTEGER,
+  created_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
 CREATE TABLE IF NOT EXISTS timetable_entries (
   id            SERIAL       PRIMARY KEY,
   version_id    INTEGER      NOT NULL REFERENCES timetable_versions(id) ON DELETE CASCADE,
@@ -1210,6 +1246,16 @@ CREATE TABLE IF NOT EXISTS timetable_entries (
   group_label   VARCHAR(100) NOT NULL DEFAULT '',
   parity_week   VARCHAR(10)  NOT NULL DEFAULT 'all', -- all | odd | even
   note          TEXT         NOT NULL DEFAULT '',
+  -- Locking: MILP-generated entries the faculty manager pins so regeneration never moves them.
+  is_locked         BOOLEAN      NOT NULL DEFAULT FALSE,
+  locked_by_user_id INTEGER,
+  locked_at         TIMESTAMPTZ,
+  -- Optional structured group link. Nullable, coexisting with the free-text group_label above
+  -- for entries not yet migrated to a structured student_groups row.
+  student_group_id  INTEGER      REFERENCES student_groups(id) ON DELETE SET NULL,
+  -- Solver occurrence this entry came from; regeneration matches locks on this instead of
+  -- re-deriving a key from the editable free-text group_label. Empty for hand-created entries.
+  occurrence_key    VARCHAR(120) NOT NULL DEFAULT '',
   created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
   updated_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
@@ -1248,21 +1294,10 @@ CREATE TABLE IF NOT EXISTS timetable_version_history (
   created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- ── student_groups / teacher_availability / room_availability ──────────────────────────────
--- MILP timetable-generation support: structured student-group hierarchy (a session assigned
--- to a parent group blocks all descendant groups at that slot, and vice versa — enforced in
--- the solver's candidate/constraint generation, not a DB constraint) and per-teacher/per-room
--- availability windows the solver prunes candidates against before ever building the model.
-CREATE TABLE IF NOT EXISTS student_groups (
-  id               SERIAL       PRIMARY KEY,
-  faculty_id       INTEGER      NOT NULL REFERENCES faculties(id) ON DELETE CASCADE,
-  study_program_id INTEGER      NOT NULL REFERENCES study_programs(id) ON DELETE CASCADE,
-  name             VARCHAR(100) NOT NULL,
-  parent_group_id  INTEGER      REFERENCES student_groups(id) ON DELETE SET NULL,
-  student_count    INTEGER,
-  created_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW()
-);
-
+-- ── teacher_availability / room_availability ───────────────────────────────────────────────
+-- MILP timetable-generation support: per-teacher/per-room availability windows the solver
+-- prunes candidates against before ever building the model. (The student-group hierarchy that
+-- completes this set is defined above, ahead of timetable_entries, which references it.)
 CREATE TABLE IF NOT EXISTS teacher_availability (
   id            SERIAL      PRIMARY KEY,
   assistant_id  INTEGER     NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
@@ -1281,42 +1316,6 @@ CREATE TABLE IF NOT EXISTS room_availability (
   end_time    TIME        NOT NULL,
   created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-
--- Locking (MILP-generated entries the FM pins so regeneration never moves them) + optional
--- structured group link (nullable — coexists with the free-text group_label fallback above
--- for entries not yet migrated to a structured student_groups row).
-ALTER TABLE timetable_entries ADD COLUMN IF NOT EXISTS is_locked        BOOLEAN NOT NULL DEFAULT FALSE;
-ALTER TABLE timetable_entries ADD COLUMN IF NOT EXISTS locked_by_user_id INTEGER;
-ALTER TABLE timetable_entries ADD COLUMN IF NOT EXISTS locked_at        TIMESTAMPTZ;
-ALTER TABLE timetable_entries ADD COLUMN IF NOT EXISTS student_group_id INTEGER REFERENCES student_groups(id) ON DELETE SET NULL;
--- Solver occurrence this entry came from; regeneration matches locks on this instead of re-deriving
--- a key from the editable free-text group_label. Empty for hand-created entries.
-ALTER TABLE timetable_entries ADD COLUMN IF NOT EXISTS occurrence_key   VARCHAR(120) NOT NULL DEFAULT '';
-
--- Weekly teaching-load fond ("fond časova", e.g. 2+2+0) driving MILP activity auto-generation —
--- shape { lecture?: number, exercise_auditory?: number, exercise_computer?: number } (hours/week).
--- Nullable/empty default keeps existing subjects unaffected until an FM opts a subject in.
-ALTER TABLE subjects ADD COLUMN IF NOT EXISTS weekly_hours JSONB NOT NULL DEFAULT '{}';
-
--- Optional study-program link (nullable — distinct from the pre-existing free-text `smer` code,
--- which is not a validated FK). Drives "auto-include all subjects of this program" in the
--- timetable generate-version form.
-ALTER TABLE subjects ADD COLUMN IF NOT EXISTS study_program_id INTEGER REFERENCES study_programs(id) ON DELETE SET NULL;
-
--- Student-facing publication controls for scoresheet columns (#22). Deliberately separate from
--- the pre-existing "isHidden", which stays an assistant-side grid collapse: an assistant hiding a
--- column in their own view must not also unpublish it for students, and vice versa.
---   student_visible = FALSE  -> never shown to students (assistant still grades it normally)
---   release_at      > now()  -> withheld until that moment, then shown automatically
--- Defaults preserve today's behavior for every existing column (visible, no schedule).
--- Evaluated on read in StudentSheetQueryService, not by a cron; the per-student sheet view is
--- cached 5 min (SHEET_TTL), so a scheduled release lands within that window.
-ALTER TABLE score_columns ADD COLUMN IF NOT EXISTS student_visible BOOLEAN NOT NULL DEFAULT TRUE;
-ALTER TABLE score_columns ADD COLUMN IF NOT EXISTS release_at      TIMESTAMPTZ;
-
--- Pinned/priority announcements (#75). Timestamp rather than boolean so multiple pinned posts
--- keep a stable order among themselves (most recently pinned first). NULL = not pinned.
-ALTER TABLE posts ADD COLUMN IF NOT EXISTS pinned_at TIMESTAMPTZ;
 
 -- Matches the feed ordering exactly (pinned_at DESC NULLS LAST, "createdAt" DESC) so pinning
 -- doesn't degrade the paged per-subject query into a full sort.
@@ -1338,14 +1337,6 @@ CREATE TABLE IF NOT EXISTS post_templates (
 
 CREATE INDEX IF NOT EXISTS idx_post_templates_assistant ON post_templates (assistant_id, name);
 
--- Practice mode (#42): ungraded self-study quizzes with unlimited retries. Two effects, both
--- enforced in the service layer: the maxAttempts guard is skipped, and scoreColumnId is forced
--- to NULL so the submit buffer's existing "no column -> don't sync a grade" path applies.
-ALTER TABLE quizzes ADD COLUMN IF NOT EXISTS "isPractice" BOOLEAN NOT NULL DEFAULT FALSE;
-
--- Notification snooze (#86). While set and in the future, the student's unread badge reads 0.
--- Notifications are still created and still listed; only the count is muted, so nothing is lost.
-ALTER TABLE students ADD COLUMN IF NOT EXISTS notifications_snoozed_until TIMESTAMPTZ;
 
 -- ── decks feature (Tapiz Slides) ──────────────────────────────
 -- Same shape as the documents feature (subject root + at most one folder level, lease-guarded
@@ -1375,6 +1366,12 @@ CREATE TABLE IF NOT EXISTS decks (
   editing_session_id      UUID         NULL,
   editing_by_assistant_id INTEGER      NULL     REFERENCES assistants(id)   ON DELETE SET NULL,
   editing_expires_at      TIMESTAMPTZ  NULL,
+  -- Owner-controlled freeze, distinct from the editing_* lease above: the lease is short-lived
+  -- race protection that auto-expires, while this is a durable decision that no one may change
+  -- the content until the owner unlocks it. Only the owner sets or clears it; a share with edit
+  -- permission is refused every content mutation while locked_at is set.
+  locked_at               TIMESTAMPTZ  NULL,
+  locked_by_assistant_id  INTEGER      NULL     REFERENCES assistants(id)   ON DELETE SET NULL,
   created_at              TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
   updated_at              TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
@@ -1391,6 +1388,3 @@ CREATE TABLE IF NOT EXISTS deck_shares (
   CONSTRAINT deck_shares_target_check CHECK ((deck_id IS NOT NULL) <> (folder_id IS NOT NULL))
 );
 
--- Separate from last_shared_seen_at so the documents and decks "shared with me" badges clear
--- independently — opening one must not mark the other's new shares as seen.
-ALTER TABLE assistants ADD COLUMN IF NOT EXISTS last_deck_shared_seen_at TIMESTAMPTZ;

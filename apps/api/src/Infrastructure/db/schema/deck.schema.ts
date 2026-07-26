@@ -42,6 +42,13 @@ export const decks = pgTable("decks", {
   editing_session_id:      uuid("editing_session_id"),
   editing_by_assistant_id: integer("editing_by_assistant_id").references(() => assistants.id, { onDelete: "set null" }),
   editing_expires_at:      timestamp("editing_expires_at", { withTimezone: true }),
+  /*
+   * Owner-set content freeze. Deliberately NOT the lease columns above: the lease expires on its
+   * own after minutes, this stays until the owner clears it. Non-null means every content mutation
+   * (slides, config, title, move, delete, lease acquisition) is refused, for shares as well.
+   */
+  locked_at:               timestamp("locked_at", { withTimezone: true }),
+  locked_by_assistant_id:  integer("locked_by_assistant_id").references(() => assistants.id, { onDelete: "set null" }),
   createdAt:               timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt:               timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [

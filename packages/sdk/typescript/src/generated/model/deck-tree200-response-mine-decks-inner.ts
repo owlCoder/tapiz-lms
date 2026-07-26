@@ -23,6 +23,8 @@ export interface DeckTree200ResponseMineDecksInner {
     'permission': DeckTree200ResponseMineDecksInnerPermissionEnum;
     'sharedByAssistantId': number | null;
     'slideCount': number;
+    'themeId': string | null;
+    'locked': boolean;
     'updatedAt': string;
 }
 

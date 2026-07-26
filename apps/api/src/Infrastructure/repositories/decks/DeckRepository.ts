@@ -34,6 +34,7 @@ export class DeckRepository implements IDeckRepository {
           sort_order: decks.sort_order,
           slide_count: sql<number>`COALESCE(jsonb_array_length(${decks.slides} -> 'slides'), 0)::int`,
           theme_id: sql<string | null>`${decks.deck_config} ->> 'themeId'`,
+          locked_at: decks.locked_at,
           updatedAt: decks.updatedAt,
         }).from(decks).where(eq(decks.subject_id, subjectId)),
         this.db
@@ -92,8 +93,13 @@ export class DeckRepository implements IDeckRepository {
   }>): Promise<Result<Deck>> {
     try {
       const updates = buildDeckUpdates(fields);
-      const [row] = await this.db.update(decks).set(updates).where(eq(decks.id, id)).returning();
-      if (!row) return ErrCode(MessageCode.DECK_NOT_FOUND);
+      // `isNull(locked_at)` repeats the service's lock check inside the same statement. The service
+      // check runs against a row it read earlier, so a lock landing in between would otherwise slip
+      // one write through; here the condition is evaluated by the same UPDATE that writes.
+      const [row] = await this.db.update(decks).set(updates)
+        .where(and(eq(decks.id, id), isNull(decks.locked_at)))
+        .returning();
+      if (!row) return ErrCode(MessageCode.DECK_LOCKED);
       return Ok(mapDeckRow(row));
     } catch {
       return Err("Greška pri ažuriranju prezentacije", StatusByCode[ErrorCode.INTERNAL]);
@@ -109,6 +115,7 @@ export class DeckRepository implements IDeckRepository {
         eq(decks.id, id),
         eq(decks.editing_session_id, sessionId),
         sql`${decks.editing_expires_at} > now()`,
+        isNull(decks.locked_at),
       )).returning();
       return Ok(row ? mapDeckRow(row) : null);
     } catch {
@@ -118,7 +125,12 @@ export class DeckRepository implements IDeckRepository {
 
   async delete(id: number): Promise<Result<void>> {
     try {
-      await this.db.delete(decks).where(eq(decks.id, id));
+      // Deleting is the most destructive change of all, so a lock stops it too: the owner unlocks
+      // first, which makes discarding a frozen deck a deliberate two-step action.
+      const rows = await this.db.delete(decks)
+        .where(and(eq(decks.id, id), isNull(decks.locked_at)))
+        .returning({ id: decks.id });
+      if (!rows.length) return ErrCode(MessageCode.DECK_LOCKED);
       return Ok(undefined);
     } catch {
       return Err("Greška pri brisanju prezentacije", StatusByCode[ErrorCode.INTERNAL]);
@@ -151,11 +163,34 @@ export class DeckRepository implements IDeckRepository {
         folder_id: params.folderId,
         sort_order: params.sortOrder,
         updatedAt: new Date(),
-      }).where(eq(decks.id, id)).returning();
-      if (!row) return ErrCode(MessageCode.DECK_NOT_FOUND);
+      }).where(and(eq(decks.id, id), isNull(decks.locked_at))).returning();
+      if (!row) return ErrCode(MessageCode.DECK_LOCKED);
       return Ok(mapDeckRow(row));
     } catch {
       return Err("Greška pri premeštanju prezentacije", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async setLock(id: number, locked: boolean, byAssistantId: number): Promise<Result<Deck>> {
+    try {
+      // Locking clears the edit lease in the same statement: whoever was editing loses the right to
+      // save immediately, instead of keeping it until their lease happens to expire.
+      const [row] = await this.db.update(decks).set(
+        locked
+          ? {
+            locked_at: new Date(),
+            locked_by_assistant_id: byAssistantId,
+            editing_session_id: null,
+            editing_by_assistant_id: null,
+            editing_expires_at: null,
+            updatedAt: new Date(),
+          }
+          : { locked_at: null, locked_by_assistant_id: null, updatedAt: new Date() },
+      ).where(eq(decks.id, id)).returning();
+      if (!row) return ErrCode(MessageCode.DECK_NOT_FOUND);
+      return Ok(mapDeckRow(row));
+    } catch {
+      return Err("Greška pri zaključavanju prezentacije", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
@@ -186,6 +221,8 @@ export class DeckRepository implements IDeckRepository {
         editing_expires_at: sql`now() + (${ttlSeconds} * interval '1 second')`,
       }).where(and(
         eq(decks.id, id),
+        // A locked deck never hands out an edit lease, whoever asks.
+        isNull(decks.locked_at),
         or(
           isNull(decks.editing_expires_at),
           lt(decks.editing_expires_at, sql`now()`),
@@ -207,6 +244,7 @@ export class DeckRepository implements IDeckRepository {
         eq(decks.id, id),
         eq(decks.editing_session_id, sessionId),
         sql`${decks.editing_expires_at} > now()`,
+        isNull(decks.locked_at),
       )).returning();
       return Ok(row ? toDeckLeaseRow(row) : null);
     } catch {

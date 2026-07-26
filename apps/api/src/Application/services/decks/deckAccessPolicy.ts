@@ -80,6 +80,18 @@ export class DeckAccessPolicy {
     return found;
   }
 
+  /**
+   * Owner-only, and the deck must be unlocked. Used by every mutation an owner can perform that a
+   * lock is meant to stop (move, delete). Locking/unlocking itself uses `loadOwned` instead, since
+   * the owner must obviously still be able to reach a locked deck to release it.
+   */
+  async loadOwnedUnlocked(id: number, assistantId: number): Promise<Result<Deck>> {
+    const found = await this.loadOwned(id, assistantId);
+    if (isErr(found)) return found;
+    if (found.value.locked_at !== null) return ErrCode(MessageCode.DECK_LOCKED);
+    return found;
+  }
+
   async loadWithPermission(id: number, assistantId: number, deniedMessage: string): Promise<Result<{
     deck: Deck;
     permission: DeckPermission;

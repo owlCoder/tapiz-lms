@@ -17,6 +17,9 @@ export function toDeckDto(deck: Deck, permission: DeckPermission): DeckDto {
     permission,
     editingByAssistantId: deck.editing_by_assistant_id,
     editingExpiresAt: deck.editing_expires_at,
+    locked: deck.locked_at !== null,
+    lockedAt: deck.locked_at,
+    lockedByAssistantId: deck.locked_by_assistant_id,
     createdAt: deck.createdAt,
     updatedAt: deck.updatedAt,
   };

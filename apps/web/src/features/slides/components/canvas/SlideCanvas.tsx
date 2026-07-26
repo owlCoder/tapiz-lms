@@ -5,12 +5,22 @@ import { RESIZE_HANDLES, type ResizeHandle } from "../../models/geometry";
 import { SlideElementView } from "./SlideElementView";
 import { useCanvasInteraction } from "./useCanvasInteraction";
 import { docFromText, textFormattingOf, textOf } from "../textElementFormat";
+import { deckFontStack } from "../../templates/deckFonts";
 
 interface SlideCanvasProps {
   slide: Slide | null;
   selectedId: string | null;
+  /**
+   * The full selection. `selectedId` remains the single "primary" element that
+   * owns the resize/rotate handles; every id here gets a selection outline.
+   */
+  selectedIds?: string[];
   editable: boolean;
+  /** Explicit zoom factor, or `null` to fit the container (the default). */
+  zoom?: number | null;
   onSelect: (id: string | null) => void;
+  /** Ctrl/Cmd+click: add or remove one element from the selection. */
+  onToggleSelect?: (id: string) => void;
   onChange: (elementId: string, patch: Partial<SlideElement>) => void;
   onCommit: () => void;
   /** Presentation mode: no chrome, no interaction, fills its container. */
@@ -72,7 +82,7 @@ function InlineTextEditor({
         className="slides-inline-text-editor h-full w-full"
         style={{
           color: formatting.color,
-          fontFamily: formatting.fontFamily,
+          fontFamily: deckFontStack(formatting.fontFamily),
           fontSize: formatting.fontSize,
           fontWeight: formatting.bold ? 760 : 400,
           textAlign: formatting.align,
@@ -106,10 +116,11 @@ function InlineTextEditor({
  * `scale` is passed into the interaction hook, which converts pointer deltas back into deck units.
  */
 export function SlideCanvas({
-  slide, selectedId, editable, onSelect, onChange, onCommit, presenting = false,
+  slide, selectedId, selectedIds, editable, zoom = null, onSelect, onToggleSelect,
+  onChange, onCommit, presenting = false,
 }: SlideCanvasProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
+  const [fitScale, setFitScale] = useState(1);
   const [editingTextId, setEditingTextId] = useState<string | null>(null);
 
   useLayoutEffect(() => {
@@ -118,7 +129,7 @@ export function SlideCanvas({
     const measure = () => {
       const { width, height } = el.getBoundingClientRect();
       if (!width || !height) return;
-      setScale(Math.min(width / DECK_CANVAS_WIDTH, height / DECK_CANVAS_HEIGHT));
+      setFitScale(Math.min(width / DECK_CANVAS_WIDTH, height / DECK_CANVAS_HEIGHT));
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -126,9 +137,47 @@ export function SlideCanvas({
     return () => ro.disconnect();
   }, []);
 
+  // An explicit zoom multiplies the fit scale, so 100% still means "fills the
+  // pane" regardless of window size, and the deck never renders larger than 3x.
+  const scale = zoom === null ? fitScale : fitScale * zoom;
+  const zoomedIn = zoom !== null && zoom > 1;
+
+  /*
+   * Middle-mouse panning while zoomed in. Kept on the scroll wrapper (not the
+   * slide) so it works over elements too, and uses pointer capture so a fast
+   * drag that leaves the pane keeps panning.
+   */
+  const panRef = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
+  const [panning, setPanning] = useState(false);
+
+  const onPanStart = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 1) return;
+    const el = wrapRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth + 1) return;
+    e.preventDefault();
+    e.stopPropagation();
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    panRef.current = { x: e.clientX, y: e.clientY, left: el.scrollLeft, top: el.scrollTop };
+    setPanning(true);
+  }, []);
+
+  const onPanMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    const pan = panRef.current;
+    const el = wrapRef.current;
+    if (!pan || !el) return;
+    el.scrollLeft = pan.left - (e.clientX - pan.x);
+    el.scrollTop = pan.top - (e.clientY - pan.y);
+  }, []);
+
+  const onPanEnd = useCallback(() => {
+    if (!panRef.current) return;
+    panRef.current = null;
+    setPanning(false);
+  }, []);
+
   const {
     beginMove, beginResize, beginRotate, onPointerMove, onPointerUp, guides, dragging,
-  } = useCanvasInteraction({ slide, selectedId, editable, scale, onChange, onCommit });
+  } = useCanvasInteraction({ slide, selectedId, selectedIds, editable, scale, onChange, onCommit });
 
   const handleBackgroundDown = useCallback(() => {
     if (!presenting) {
@@ -157,7 +206,18 @@ export function SlideCanvas({
   const elements = [...(slide?.elements ?? [])].sort((a, b) => a.z - b.z);
 
   return (
-    <div ref={wrapRef} className="relative flex h-full w-full items-center justify-center overflow-hidden">
+    <div
+      ref={wrapRef}
+      onPointerDown={onPanStart}
+      onPointerMove={onPanMove}
+      onPointerUp={onPanEnd}
+      onPointerCancel={onPanEnd}
+      // Chrome opens its autoscroll widget on middle-click without this.
+      onAuxClick={(e) => { if (e.button === 1) e.preventDefault(); }}
+      className={`relative flex h-full w-full items-center justify-center ${
+        zoomedIn ? "slides-canvas-scroll overflow-auto" : "overflow-hidden"
+      } ${panning ? "cursor-grabbing" : ""}`}
+    >
       <div
         className={presenting ? "" : "slides-editor-canvas shadow-lg ring-1 ring-border/60"}
         style={{
@@ -169,6 +229,13 @@ export function SlideCanvas({
           position: "relative",
           overflow: "hidden",
           borderRadius: presenting ? 0 : 28,
+          /*
+           * `transform` does not affect layout, so a scaled-up slide would have
+           * no scrollable overflow. Negative margins collapse the untransformed
+           * box to its on-screen size, which gives the scroll container real
+           * extents to pan over when zoomed past fit.
+           */
+          margin: `${(DECK_CANVAS_HEIGHT * scale - DECK_CANVAS_HEIGHT) / 2}px ${(DECK_CANVAS_WIDTH * scale - DECK_CANVAS_WIDTH) / 2}px`,
           ...backgroundStyle,
         }}
         onPointerDown={handleBackgroundDown}
@@ -178,6 +245,10 @@ export function SlideCanvas({
       >
         {elements.map((element) => {
           const isSelected = !presenting && element.id === selectedId;
+          // Outlined as part of a multi-selection, but not the handle owner.
+          const isCoSelected = !presenting
+            && !isSelected
+            && (selectedIds?.includes(element.id) ?? false);
           const isEditingText = editable
             && element.type === "text"
             && element.id === editingTextId;
@@ -200,13 +271,26 @@ export function SlideCanvas({
                   ? "default"
                   : element.locked ? "not-allowed"
                   : isEditingText ? "text" : "move",
-                outline: isSelected ? "2px solid var(--color-primary-300)" : undefined,
-                outlineOffset: 2,
+                outline: isSelected
+                  ? `${1.5 / scale}px solid var(--color-primary-300)`
+                  : isCoSelected
+                    ? `${1.5 / scale}px dashed var(--color-primary-300)`
+                    : undefined,
+                // Scale-corrected so the ring stays hairline-thin at any zoom,
+                // instead of thickening as the canvas scales down.
+                outlineOffset: 3 / scale,
+                borderRadius: isSelected || isCoSelected ? 3 / scale : undefined,
               }}
               onPointerDown={(e) => {
                 if (presenting || !editable || element.locked || isEditingText) return;
                 e.stopPropagation();
-                onSelect(element.id);
+                if ((e.ctrlKey || e.metaKey) && onToggleSelect) {
+                  onToggleSelect(element.id);
+                  return;
+                }
+                // Dragging an element that is already part of a multi-selection
+                // moves the whole group; clicking any other element replaces it.
+                if (!isCoSelected) onSelect(element.id);
                 beginMove(e);
               }}
               onDoubleClick={(event) => {
@@ -240,13 +324,16 @@ export function SlideCanvas({
                         position: "absolute",
                         left: HANDLE_POS[handle].left,
                         top: HANDLE_POS[handle].top,
-                        width: 12 / scale,
-                        height: 12 / scale,
-                        marginLeft: -6 / scale,
-                        marginTop: -6 / scale,
-                        background: "var(--color-primary-300)",
-                        border: `${1 / scale}px solid #fff`,
-                        borderRadius: 2 / scale,
+                        width: 11 / scale,
+                        height: 11 / scale,
+                        marginLeft: -5.5 / scale,
+                        marginTop: -5.5 / scale,
+                        // Round white handle with a colored ring, matching the
+                        // current UI language (the old flat square was 1.x).
+                        background: "#fff",
+                        border: `${2 / scale}px solid var(--color-primary-300)`,
+                        borderRadius: "50%",
+                        boxShadow: `0 ${1 / scale}px ${3 / scale}px rgba(15, 20, 35, 0.28)`,
                         cursor: HANDLE_CURSOR[handle],
                       }}
                     />

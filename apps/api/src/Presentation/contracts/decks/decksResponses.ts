@@ -37,6 +37,9 @@ export const deckSchema = z.object({
   permission,
   editingByAssistantId: z.int().nullable(),
   editingExpiresAt: z.string().nullable(),
+  locked: z.boolean(),
+  lockedAt: z.string().nullable(),
+  lockedByAssistantId: z.int().nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -52,6 +55,7 @@ const deckNodeSchema = z.object({
   sharedByAssistantId: z.int().nullable(),
   slideCount: z.int(),
   themeId: z.string().nullable(),
+  locked: z.boolean(),
   updatedAt: z.string(),
 });
 

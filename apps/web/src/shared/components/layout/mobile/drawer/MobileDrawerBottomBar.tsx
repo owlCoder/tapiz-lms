@@ -23,28 +23,41 @@ export function MobileDrawerBottomBar({
     <div className="mobile-nav-bar pointer-events-none fixed bottom-0 left-0 right-0 z-40 px-3 pb-[env(safe-area-inset-bottom)] sm:hidden">
       <div className="pointer-events-auto mb-3 flex items-center justify-around rounded-2xl border border-border/60 px-3 py-1 shadow-lg backdrop-blur-lg">
         {primaryItems.map((item) => {
-          const active = pathname === item.to;
-          const locked = !!(item.requiredFeature && !hasFeature(item.requiredFeature));
-          return (
-            <Link
-              key={item.to}
-              to={item.to}
-              onClick={onClose}
-              className={`flex flex-col items-center gap-0.5 rounded-lg px-2 py-1 transition-all ${
-                active
-                  ? "text-primary-300 drop-shadow-sm"
-                  : locked
-                    ? "text-txt-3 opacity-70"
-                    : "text-txt-3 hover:text-txt-1"
-              }`}
-            >
+          const disabled = !!item.disabled;
+          const active = !disabled && pathname === item.to;
+          const locked = !disabled && !!(item.requiredFeature && !hasFeature(item.requiredFeature));
+          const className = `flex flex-col items-center gap-0.5 rounded-lg px-2 py-1 transition-all ${
+            disabled
+              ? "cursor-not-allowed text-txt-4 opacity-50"
+              : active
+                ? "text-primary-300 drop-shadow-sm"
+                : locked
+                  ? "text-txt-3 opacity-70"
+                  : "text-txt-3 hover:text-txt-1"
+          }`;
+          const content = (
+            <>
               <MobileNavIcon
                 icon={item.icon}
-                locked={locked}
+                locked={locked || disabled}
                 sizeClassName="h-5.5 w-5.5 [&_svg]:h-5.5 [&_svg]:w-5.5"
                 active={active}
               />
               <span className="text-3xs font-medium">{item.label}</span>
+            </>
+          );
+
+          if (disabled) {
+            return (
+              <span key={item.to} aria-disabled="true" className={className}>
+                {content}
+              </span>
+            );
+          }
+
+          return (
+            <Link key={item.to} to={item.to} onClick={onClose} className={className}>
+              {content}
             </Link>
           );
         })}

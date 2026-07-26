@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow } from './deck-update-request-slides-slides-inner-elements-inner-one-of-shadow';
 
 export interface DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf3 {
     'id': string;
@@ -24,6 +27,7 @@ export interface DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf3 {
     'z': number;
     'opacity'?: number;
     'locked'?: boolean;
+    'shadow'?: DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow;
     'type': DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf3TypeEnum;
     'stroke'?: string;
     'strokeWidth'?: number;

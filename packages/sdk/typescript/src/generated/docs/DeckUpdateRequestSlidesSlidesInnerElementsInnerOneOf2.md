@@ -14,11 +14,13 @@ Name | Type | Description | Notes
 **z** | **number** |  | [default to undefined]
 **opacity** | **number** |  | [optional] [default to undefined]
 **locked** | **boolean** |  | [optional] [default to undefined]
+**shadow** | [**DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow**](DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow.md) |  | [optional] [default to undefined]
 **type** | **string** |  | [default to undefined]
 **shape** | **string** |  | [default to undefined]
-**fill** | **string** |  | [optional] [default to undefined]
+**fill** | [**DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill**](DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill.md) |  | [optional] [default to undefined]
 **stroke** | **string** |  | [optional] [default to undefined]
 **strokeWidth** | **number** |  | [optional] [default to undefined]
+**cornerRadius** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -35,11 +37,13 @@ const instance: DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2 = {
     z,
     opacity,
     locked,
+    shadow,
     type,
     shape,
     fill,
     stroke,
     strokeWidth,
+    cornerRadius,
 };
 ```
 

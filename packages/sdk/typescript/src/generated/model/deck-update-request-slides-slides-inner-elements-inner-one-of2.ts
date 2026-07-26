@@ -13,6 +13,12 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill } from './deck-update-request-slides-slides-inner-elements-inner-one-of2-fill';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow } from './deck-update-request-slides-slides-inner-elements-inner-one-of-shadow';
 
 export interface DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2 {
     'id': string;
@@ -24,9 +30,10 @@ export interface DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2 {
     'z': number;
     'opacity'?: number;
     'locked'?: boolean;
+    'shadow'?: DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow;
     'type': DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2TypeEnum;
     'shape': DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2ShapeEnum;
-    'fill'?: string;
+    'fill'?: DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill;
     'stroke'?: string;
     'strokeWidth'?: number;
     'cornerRadius'?: number;
@@ -45,4 +52,5 @@ export const DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2ShapeEnum = {
 } as const;
 
 export type DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2ShapeEnum = typeof DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2ShapeEnum[keyof typeof DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2ShapeEnum];
+
 

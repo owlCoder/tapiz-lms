@@ -30,6 +30,14 @@ interface SlideClipboard {
   slide: Slide;
 }
 
+/*
+ * Element clipboard, deliberately module-level rather than component state:
+ * copying in one deck and pasting in another means the editor re-initialises in
+ * between (which resets every piece of per-deck state, including the slide
+ * clipboard). Hoisting it out of the hook is what makes cross-deck paste work.
+ */
+let elementClipboard: SlideElement[] = [];
+
 /** Highest z in a slide, so a newly inserted element always lands on top. */
 function nextZ(slide: Slide): number {
   return slide.elements.reduce((max, e) => Math.max(max, e.z), -1) + 1;
@@ -55,7 +63,14 @@ function contrastingText(slide: Slide): string {
  * dirty exactly once per change.
  */
 export function useDeckEditorManager(deck: DeckDto | null) {
-  const canEditDeck = deck?.permission === "owner" || deck?.permission === "edit";
+  /*
+   * A lock beats permission outright: the server refuses the lease on a locked deck, so asking for
+   * one would only produce a failed request and an error state. Not requesting it keeps the editor
+   * cleanly read-only and leaves `leaseState` at "idle", which is why the lock notice below is
+   * rendered from `deck.locked` rather than from a lease error.
+   */
+  const isLocked = deck?.locked === true;
+  const canEditDeck = !isLocked && (deck?.permission === "owner" || deck?.permission === "edit");
   const { state: leaseState, sessionId, canEdit } = useDeckLease(deck?.id ?? null, canEditDeck);
 
   const [draft, setDraft] = useState<DeckDraft>(() => ({
@@ -65,7 +80,14 @@ export function useDeckEditorManager(deck: DeckDto | null) {
   const draftRef = useRef<DeckDraft>(draft);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  /*
+   * Element selection is a set so Ctrl+A can select every element on the
+   * slide. `selectedId` below stays exposed as the "single selection" view
+   * (the last/only id) because drag, resize and the inspector are inherently
+   * single-target; they keep reading it unchanged.
+   */
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [selectedSlideIds, setSelectedSlideIds] = useState<string[]>([]);
   const [slideClipboard, setSlideClipboard] = useState<SlideClipboard | null>(null);
   const undoStackRef = useRef<DeckDraft[]>([]);
   const redoStackRef = useRef<DeckDraft[]>([]);
@@ -73,6 +95,30 @@ export function useDeckEditorManager(deck: DeckDto | null) {
   const [historyState, setHistoryState] = useState({ canUndo: false, canRedo: false });
 
   const { status, markDirty, flush } = useDeckAutosave(deck?.id ?? null, draftRef, sessionId, canEdit);
+
+  const selectedId = selectedIds.length ? selectedIds[selectedIds.length - 1] : null;
+
+  /*
+   * Selecting a single element (or clearing) is by far the common case, so the
+   * existing `setSelectedId(x)` call sites keep their exact signature. Closes
+   * only over the two state setters, so its identity is stable in practice.
+   */
+  const setSelectedId = useCallback((id: string | null) => {
+    setSelectedIds(id ? [id] : []);
+    setSelectedSlideIds([]);
+  }, []);
+
+  const toggleSelectedId = useCallback((id: string) => {
+    setSelectedSlideIds([]);
+    setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  }, []);
+
+  const toggleSelectedSlideId = useCallback((slideId: string) => {
+    setSelectedIds([]);
+    setSelectedSlideIds((prev) => (
+      prev.includes(slideId) ? prev.filter((x) => x !== slideId) : [...prev, slideId]
+    ));
+  }, []);
 
   // Reload the draft whenever a different deck opens. A deck with no slides gets one empty slide so
   // the canvas is never blank on first open.
@@ -95,7 +141,7 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     redoStackRef.current = [];
     historyGroupRef.current = null;
     setHistoryState({ canUndo: false, canRedo: false });
-  }, [deck]);
+  }, [deck, setSelectedId]);
 
   const commit = useCallback((next: DeckDraft, coalesceKey?: string) => {
     const now = Date.now();
@@ -142,7 +188,7 @@ export function useDeckEditorManager(deck: DeckDto | null) {
       canRedo: redoStackRef.current.length > 0,
     });
     markDirty();
-  }, [markDirty]);
+  }, [markDirty, setSelectedId]);
 
   const redo = useCallback(() => {
     const next = redoStackRef.current.pop();
@@ -158,7 +204,7 @@ export function useDeckEditorManager(deck: DeckDto | null) {
       canRedo: redoStackRef.current.length > 0,
     });
     markDirty();
-  }, [markDirty]);
+  }, [markDirty, setSelectedId]);
 
   // --- slide operations ---
 
@@ -171,7 +217,7 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     mutateSlides((s) => [...s, emptySlide(defaultBackground)]);
     setActiveIndex(current.length);
     setSelectedId(null);
-  }, [mutateSlides]);
+  }, [mutateSlides, setSelectedId]);
 
   const deleteSlide = useCallback((index: number) => {
     const deletedId = draftRef.current.slides.slides[index]?.id;
@@ -182,7 +228,7 @@ export function useDeckEditorManager(deck: DeckDto | null) {
       setSlideClipboard((current) =>
         current?.mode === "cut" && current.sourceSlideId === deletedId ? null : current);
     }
-  }, [mutateSlides]);
+  }, [mutateSlides, setSelectedId]);
 
   const moveSlide = useCallback((from: number, to: number) => {
     mutateSlides((s) => {
@@ -202,7 +248,7 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     mutateSlides((items) => [...items.slice(0, index + 1), copy, ...items.slice(index + 1)]);
     setActiveIndex(index + 1);
     setSelectedId(null);
-  }, [mutateSlides]);
+  }, [mutateSlides, setSelectedId]);
 
   const copySlide = useCallback((index: number) => {
     const source = draftRef.current.slides.slides[index];
@@ -265,7 +311,7 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     setActiveIndex(insertIndex);
     setSelectedId(null);
     if (slideClipboard.mode === "cut") setSlideClipboard(null);
-  }, [commit, deck, slideClipboard]);
+  }, [commit, deck, slideClipboard, setSelectedId]);
 
   const setSlideBackground = useCallback((color: string) => {
     mutateSlides(
@@ -274,6 +320,14 @@ export function useDeckEditorManager(deck: DeckDto | null) {
       `background:${activeIndex}`,
     );
   }, [mutateSlides, activeIndex]);
+
+  /** Same colour on every slide, as one undo step rather than one per slide. */
+  const setAllSlideBackgrounds = useCallback((color: string) => {
+    mutateSlides(
+      (s) => s.map((slide) => ({ ...slide, background: { type: "color" as const, color } })),
+      `background:all:${color}`,
+    );
+  }, [mutateSlides]);
 
   const setSlideNotes = useCallback((notes: string) => {
     mutateSlides((s) => s.map((slide, i) => (i === activeIndex ? { ...slide, notes } : slide)));
@@ -285,7 +339,7 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     mutateSlides((s) => s.map((slide, i) =>
       i === activeIndex ? { ...slide, elements: [...slide.elements, element] } : slide));
     setSelectedId(element.id);
-  }, [mutateSlides, activeIndex]);
+  }, [mutateSlides, activeIndex, setSelectedId]);
 
   const addText = useCallback((text = "") => {
     const slide = draftRef.current.slides.slides[activeIndex];
@@ -346,7 +400,7 @@ export function useDeckEditorManager(deck: DeckDto | null) {
       ...slide, elements: slide.elements.filter((e) => e.id !== elementId),
     })));
     setSelectedId(null);
-  }, [mutateSlides, activeIndex]);
+  }, [mutateSlides, activeIndex, setSelectedId]);
 
   const reorderElement = useCallback((elementId: string, direction: "front" | "back") => {
     mutateSlides((s) => s.map((slide, i) => {
@@ -367,6 +421,37 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     addElement({ ...source, id: newId("e"), x: source.x + 40, y: source.y + 40, z: nextZ(slide) });
   }, [addElement, activeIndex]);
 
+  /** Copies the current element selection; works across decks (see `elementClipboard`). */
+  const copySelectedElements = useCallback(() => {
+    const slide = draftRef.current.slides.slides[activeIndex];
+    if (!slide || selectedIds.length === 0) return;
+    const picked = slide.elements.filter((e) => selectedIds.includes(e.id));
+    if (!picked.length) return;
+    elementClipboard = picked.map((e) => structuredClone(e));
+  }, [activeIndex, selectedIds]);
+
+  /**
+   * Pastes onto the active slide, nudged so the copy is visibly distinct from
+   * the original. Ids are regenerated, so pasting into the source slide (or
+   * repeatedly) never collides.
+   */
+  const pasteElements = useCallback(() => {
+    if (!elementClipboard.length) return;
+    const slide = draftRef.current.slides.slides[activeIndex];
+    if (!slide) return;
+    const baseZ = nextZ(slide);
+    const pasted = elementClipboard.map((element, i) => ({
+      ...structuredClone(element),
+      id: newId("e"),
+      x: element.x + 40,
+      y: element.y + 40,
+      z: baseZ + i,
+    }));
+    mutateSlides((s) => s.map((item, i) =>
+      i === activeIndex ? { ...item, elements: [...item.elements, ...pasted] } : item));
+    setSelectedIds(pasted.map((e) => e.id));
+  }, [activeIndex, mutateSlides]);
+
   const applyTemplate = useCallback((templateId: string, replaceSlides: boolean) => {
     const current = draftRef.current;
     const themed = replaceSlides
@@ -380,40 +465,114 @@ export function useDeckEditorManager(deck: DeckDto | null) {
       setActiveIndex(0);
       setSelectedId(null);
     }
-  }, [commit]);
+  }, [commit, setSelectedId]);
 
   const selectedElement = useMemo(
     () => activeSlide?.elements.find((e) => e.id === selectedId) ?? null,
     [activeSlide, selectedId],
   );
 
-  // Delete/Backspace removes the selected element, unless focus is in a text field.
+  const selectedElements = useMemo(
+    () => (activeSlide?.elements ?? []).filter((e) => selectedIds.includes(e.id)),
+    [activeSlide, selectedIds],
+  );
+
+  /** Ctrl+A inside a slide: every element on the current slide. */
+  const selectAllElements = useCallback(() => {
+    const slide = draftRef.current.slides.slides[activeIndex];
+    if (!slide) return;
+    setSelectedSlideIds([]);
+    setSelectedIds(slide.elements.map((e) => e.id));
+  }, [activeIndex]);
+
+  /** Ctrl+A outside a slide: every slide in the deck. */
+  const selectAllSlides = useCallback(() => {
+    setSelectedIds([]);
+    setSelectedSlideIds(draftRef.current.slides.slides.map((s) => s.id));
+  }, []);
+
+  const clearSelection = useCallback(() => {
+    setSelectedIds([]);
+    setSelectedSlideIds([]);
+  }, []);
+
+  const deleteSelectedElements = useCallback(() => {
+    if (!selectedIds.length) return;
+    const removing = new Set(selectedIds);
+    mutateSlides((s) => s.map((slide, i) => (i !== activeIndex ? slide : {
+      ...slide, elements: slide.elements.filter((e) => !removing.has(e.id)),
+    })));
+    setSelectedIds([]);
+  }, [mutateSlides, activeIndex, selectedIds]);
+
+  const cutSelectedElements = useCallback(() => {
+    copySelectedElements();
+    deleteSelectedElements();
+  }, [copySelectedElements, deleteSelectedElements]);
+
+  /* Group move: one commit for the whole set so undo restores it in a single
+     step, and so autosave sees one change rather than N. */
+  const moveSelectedElements = useCallback((dx: number, dy: number) => {
+    if (!selectedIds.length) return;
+    const moving = new Set(selectedIds);
+    mutateSlides(
+      (s) => s.map((slide, i) => (i !== activeIndex ? slide : {
+        ...slide,
+        elements: slide.elements.map((e) => (
+          moving.has(e.id) ? { ...e, x: e.x + dx, y: e.y + dy } as SlideElement : e
+        )),
+      })),
+      `move-many:${activeIndex}`,
+    );
+  }, [mutateSlides, activeIndex, selectedIds]);
+
+  /** Deletes every slide in `selectedSlideIds`, always leaving at least one. */
+  const deleteSelectedSlides = useCallback(() => {
+    if (!selectedSlideIds.length) return;
+    const removing = new Set(selectedSlideIds);
+    const current = draftRef.current;
+    const remaining = current.slides.slides.filter((s) => !removing.has(s.id));
+    if (!remaining.length) return;
+    commit({
+      ...current,
+      slides: { ...current.slides, slides: remaining },
+    });
+    setActiveIndex((prev) => Math.min(prev, remaining.length - 1));
+    setSelectedSlideIds([]);
+  }, [commit, selectedSlideIds]);
+
+  // Delete/Backspace removes the whole element selection, unless focus is in a text field.
   useEffect(() => {
-    if (!canEdit || !selectedId) return;
+    if (!canEdit || !selectedIds.length) return;
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       const editing = tag === "INPUT" || tag === "TEXTAREA" || (e.target as HTMLElement)?.isContentEditable;
       if (editing) return;
       if (e.key === "Delete" || e.key === "Backspace") {
         e.preventDefault();
-        deleteElement(selectedId);
+        deleteSelectedElements();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [canEdit, selectedId, deleteElement]);
+  }, [canEdit, selectedIds, deleteSelectedElements]);
 
   return {
     draft, slides, activeSlide, activeIndex, setActiveIndex,
     selectedId, setSelectedId, selectedElement,
+    selectedIds, selectedElements, toggleSelectedId,
+    selectedSlideIds, setSelectedSlideIds, toggleSelectedSlideId,
+    selectAllElements, selectAllSlides, clearSelection,
+    deleteSelectedElements, moveSelectedElements, deleteSelectedSlides,
     addSlide, deleteSlide, moveSlide, duplicateSlide, copySlide, cutSlide, pasteSlide,
     slideClipboard,
-    setSlideBackground, setSlideNotes,
+    setSlideBackground, setAllSlideBackgrounds, setSlideNotes,
     addText, addShape, addLine, updateElement, deleteElement, reorderElement, duplicateElement,
+    copySelectedElements, cutSelectedElements, pasteElements,
     applyTemplate,
     undo, redo,
     canUndo: historyState.canUndo,
     canRedo: historyState.canRedo,
-    saveStatus: status, flush, leaseState, canEdit,
+    saveStatus: status, flush, leaseState, canEdit, isLocked,
   };
 }

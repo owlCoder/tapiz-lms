@@ -1,0 +1,84 @@
+# Changelog
+
+All notable changes to Tapiz LMS are documented in this file.
+
+Versions follow the ecosystem `M.DDMMYY[.N]-{w|a}` scheme (see the workspace root
+`CLAUDE.md`), not semver. `-w` marks a web release, `-a` an Android release. The
+user-facing subset of each entry is mirrored in `apps/web/public/changelog.json`,
+which drives the in-app changelog page and the "What's New" modal.
+
+## [2.260726-w] - 2026-07-26
+
+First major-2 release. Adds scheduling as a first-class part of the product:
+timetables, personal teaching weeks, and resource booking, alongside Tapiz Decks.
+
+### Added
+
+- **Weekly class timetables** (`apps/api` `timetable` domain, `apps/web`
+  `features/timetable`). Automatic generation via a HiGHS MILP solver that
+  places classes against room capacity, teacher availability and student-group
+  structure. Draft to published versioning, with publishing auto-archiving the
+  previous published version. Locked entries are carried over when a version is
+  regenerated, so manual placements survive a re-solve. Change requests let
+  assistants ask for a slot to move. PDF export per version.
+- **Personal timetable for assistants** (`pages/assistant/nastava/MyTimetablePage.tsx`).
+  Opens on the current academic year across every program the assistant teaches
+  in, with no filtering required first; manual filters are an override, not a
+  gate. PDF export is offered only when every visible entry belongs to a single
+  published version, so the export is unambiguous.
+- **Tapiz Decks** (`features/slides`, `apps/api` deck endpoints). Slide editor
+  on a fixed 1920x1080 deck-unit canvas scaled by a single CSS transform, so
+  positions stay 1:1 for PDF export. Text, shape and image elements, filmstrip
+  reordering, multi-select, zoom with middle-click panning, and a full-screen
+  presentation mode with keyboard and scroll navigation. Campus plan.
+- **Resource booking** split into rooms (with fixed inventory) and standalone
+  equipment, on a shared timeline with an approval workflow.
+- **Scoresheet release control**: per-column student visibility, plus a
+  scheduled release time for when results become visible.
+- **Pinned announcements** on subject post feeds.
+- **Reusable post templates** per assistant.
+- **Ungraded practice mode** for quizzes.
+- **Notification snooze** for students.
+- **Cross-department analytics** and a faculty-manager cost dashboard.
+- `PATCH /faculty-manager/study-programs/:id` for study-program updates.
+- Subject to study-program linking.
+
+### Changed
+
+- Product tour rebuilt on real role-based component demos instead of static
+  mockups.
+- Faculty-manager surfaces brought onto the shared authenticated-page
+  composition: consistent cards, empty states, destructive-action styling and
+  page padding; inventory, equipment and study-program lists moved to compact
+  card grids.
+- Knowledge, materials and calendar unified on one card style.
+- Android app and the generated Kotlin SDK synced with the timetable and
+  booking endpoints.
+- The plan feature gate now returns a structured `FEATURE_NOT_IN_PLAN` error,
+  so the UI can explain which plan is required instead of showing a generic
+  failure.
+- Landing page gains a suite section covering Tapiz Forms, Docs and Decks.
+- Campus plan pricing copy rewritten from an inventory-style feature list into
+  product copy, led by automatic timetabling and unlimited subjects.
+- Arbitrary font sizes migrated to the canonical scale tokens, so the
+  accessibility font-scale setting applies to them.
+- Em dashes removed from Android UI copy in both locales.
+
+### Fixed
+
+- Unload-time keepalive writes no longer fail silently with a 401 against an
+  expired token, which could drop the last edits when closing a tab.
+- Faculty-scoping gaps closed in timetable and resource booking; org-context
+  names now resolve correctly.
+- Pinned posts use the real `Pin`/`PinOff` icons rather than a substitute glyph.
+
+### Removed
+
+- `features/slides/components/ElementInspector.tsx` (336 lines): shipped with
+  Decks but never mounted; superseded by the toolbar-based inspector.
+- `features/landing/components/primitives/EditorialRow.tsx`: folded back into
+  `FeaturesSection`, which was its only consumer.
+- `pricing.calculator` locale copy across all 5 locales: the `PlanCalculator`
+  component it belonged to was deleted earlier, leaving copy that rendered
+  nowhere.
+- `scripts/gen-map.mjs`: retired in favour of the published `claude-mapper` CLI.

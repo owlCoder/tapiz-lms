@@ -14,16 +14,20 @@ Name | Type | Description | Notes
 **z** | **number** |  | [default to undefined]
 **opacity** | **number** |  | [optional] [default to undefined]
 **locked** | **boolean** |  | [optional] [default to undefined]
+**shadow** | [**DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow**](DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow.md) |  | [optional] [default to undefined]
 **type** | **string** |  | [default to undefined]
 **content** | [**DocumentUpdateRequestContent**](DocumentUpdateRequestContent.md) |  | [default to undefined]
 **vAlign** | **string** |  | [optional] [default to undefined]
+**lineHeight** | **number** |  | [optional] [default to undefined]
+**letterSpacing** | **number** |  | [optional] [default to undefined]
 **fileId** | **string** |  | [default to undefined]
 **fit** | **string** |  | [optional] [default to undefined]
 **alt** | **string** |  | [optional] [default to undefined]
 **shape** | **string** |  | [default to undefined]
-**fill** | **string** |  | [optional] [default to undefined]
+**fill** | [**DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill**](DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill.md) |  | [optional] [default to undefined]
 **stroke** | **string** |  | [optional] [default to undefined]
 **strokeWidth** | **number** |  | [optional] [default to undefined]
+**cornerRadius** | **number** |  | [optional] [default to undefined]
 **startArrow** | **boolean** |  | [optional] [default to undefined]
 **endArrow** | **boolean** |  | [optional] [default to undefined]
 
@@ -42,9 +46,12 @@ const instance: DeckUpdateRequestSlidesSlidesInnerElementsInner = {
     z,
     opacity,
     locked,
+    shadow,
     type,
     content,
     vAlign,
+    lineHeight,
+    letterSpacing,
     fileId,
     fit,
     alt,
@@ -52,6 +59,7 @@ const instance: DeckUpdateRequestSlidesSlidesInnerElementsInner = {
     fill,
     stroke,
     strokeWidth,
+    cornerRadius,
     startArrow,
     endArrow,
 };

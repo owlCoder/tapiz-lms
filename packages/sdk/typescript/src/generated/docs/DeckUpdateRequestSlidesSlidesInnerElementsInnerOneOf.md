@@ -14,9 +14,12 @@ Name | Type | Description | Notes
 **z** | **number** |  | [default to undefined]
 **opacity** | **number** |  | [optional] [default to undefined]
 **locked** | **boolean** |  | [optional] [default to undefined]
+**shadow** | [**DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow**](DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow.md) |  | [optional] [default to undefined]
 **type** | **string** |  | [default to undefined]
 **content** | [**DocumentUpdateRequestContent**](DocumentUpdateRequestContent.md) |  | [default to undefined]
 **vAlign** | **string** |  | [optional] [default to undefined]
+**lineHeight** | **number** |  | [optional] [default to undefined]
+**letterSpacing** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -33,9 +36,12 @@ const instance: DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf = {
     z,
     opacity,
     locked,
+    shadow,
     type,
     content,
     vAlign,
+    lineHeight,
+    letterSpacing,
 };
 ```
 

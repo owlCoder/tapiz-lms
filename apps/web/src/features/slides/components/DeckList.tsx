@@ -96,7 +96,7 @@ function DeckContextMenu({
       <button
         type="button"
         role="menuitem"
-        disabled={!state.editable}
+        disabled={!state.editable || state.deck.locked}
         onClick={() => action(onDelete)}
         className="flex min-h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-xs text-signal-400 hover:bg-signal-400/8 disabled:pointer-events-none disabled:opacity-35"
       >
@@ -146,9 +146,20 @@ function DeckRow({
           <i style={{ background: theme.palette.secondary }} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm">{deck.title}</span>
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className="truncate text-sm">{deck.title}</span>
+            {deck.locked ? (
+              <Icon.Lock
+                size={12}
+                className="shrink-0 text-primary-300"
+                aria-label={t("lock.badge")}
+              />
+            ) : null}
+          </span>
           <span className="block text-xs text-txt-4">
-            {t("list.slideCount", { count: deck.slideCount })}
+            {deck.locked
+              ? t("lock.listMeta", { count: deck.slideCount })
+              : t("list.slideCount", { count: deck.slideCount })}
           </span>
         </span>
       </button>
@@ -167,7 +178,9 @@ function DeckRow({
             <Icon.Copy size={13} />
           </button>
         ) : null}
-        {onDelete ? (
+        {/* A locked deck cannot be deleted server-side, so the action is withheld
+            rather than shown and refused. */}
+        {onDelete && !deck.locked ? (
           <button
             type="button" onClick={onDelete} title={t("list.delete")}
             className="flex h-7 w-7 items-center justify-center rounded text-txt-4 hover:text-signal-400"
@@ -197,7 +210,7 @@ export function DeckList({
   const shared = tree?.shared.decks ?? [];
 
   return (
-    <div className="flex h-full w-[232px] shrink-0 flex-col border-r border-border/60 bg-ink-200/65">
+    <div className="flex h-full w-58 shrink-0 flex-col border-r border-border/60 bg-ink-200/65">
       <div className="px-3 pb-2 pt-3">
         <span>
           <span className="block text-2xs font-bold uppercase tracking-[0.14em] text-primary-300">

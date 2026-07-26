@@ -16,6 +16,10 @@ export interface DeckDto {
   permission: DeckPermission;
   editingByAssistantId: number | null;
   editingExpiresAt: string | null;
+  /** True while the owner has locked the deck; no content may change until they unlock it. */
+  locked: boolean;
+  lockedAt: string | null;
+  lockedByAssistantId: number | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -31,6 +35,8 @@ export interface DeckNodeDto {
   sharedByAssistantId: number | null;
   slideCount: number;
   themeId: string | null;
+  /** True while the owner has locked the deck, so the list can mark it before it is opened. */
+  locked: boolean;
   updatedAt: string;
 }
 
@@ -56,6 +62,11 @@ export interface MoveDeckDto {
 export interface DuplicateDeckDto {
   title?: string;
   folderId?: number | null;
+}
+
+/** Owner-only durable content freeze. `true` locks the deck, `false` releases it. */
+export interface SetDeckLockDto {
+  locked: boolean;
 }
 
 export interface DeckShareListItem {

@@ -243,5 +243,9 @@
     "noAttachments": "Ovaj materijal nema priloženih fajlova.",
     "fileMissing": "Ovaj fajl je uklonjen i više nije dostupan.",
     "downloadError": "Preuzimanje nije uspelo. Pokušajte ponovo."
+  },
+  "featureUnavailable": {
+    "tooltip": "Radimo na poboljšanjima, uskoro ponovo dostupno",
+    "message": "Unapređujemo ovu funkciju i nakratko smo je isključili. Uskoro se vraća, a ništa što ste do sada podesili neće biti izgubljeno."
   }
 }

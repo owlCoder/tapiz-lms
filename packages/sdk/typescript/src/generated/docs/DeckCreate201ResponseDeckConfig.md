@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **background** | **any** |  | [optional] [default to undefined]
 **fontFamily** | **string** |  | [optional] [default to undefined]
 **accentColor** | **string** |  | [optional] [default to undefined]
+**themeId** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -18,6 +19,7 @@ const instance: DeckCreate201ResponseDeckConfig = {
     background,
     fontFamily,
     accentColor,
+    themeId,
 };
 ```
 

@@ -21,5 +21,6 @@ export interface DeckUpdateRequestDeckConfig {
     'background'?: DeckUpdateRequestSlidesSlidesInnerBackground;
     'fontFamily'?: string;
     'accentColor'?: string;
+    'themeId'?: string;
 }
 

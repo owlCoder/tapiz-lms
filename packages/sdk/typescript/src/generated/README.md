@@ -154,6 +154,7 @@ Class | Method | HTTP request | Description
 *DecksApi* | [**deckCreate**](docs/DecksApi.md#deckcreate) | **POST** /decks | 
 *DecksApi* | [**deckDelete**](docs/DecksApi.md#deckdelete) | **DELETE** /decks/{id} | 
 *DecksApi* | [**deckDuplicate**](docs/DecksApi.md#deckduplicate) | **POST** /decks/{id}/duplicate | 
+*DecksApi* | [**deckExportPdf**](docs/DecksApi.md#deckexportpdf) | **GET** /decks/{id}/pdf | 
 *DecksApi* | [**deckFolderCreate**](docs/DecksApi.md#deckfoldercreate) | **POST** /deck-folders | 
 *DecksApi* | [**deckFolderDelete**](docs/DecksApi.md#deckfolderdelete) | **DELETE** /deck-folders/{id} | 
 *DecksApi* | [**deckFolderMove**](docs/DecksApi.md#deckfoldermove) | **POST** /deck-folders/{id}/move | 
@@ -166,6 +167,7 @@ Class | Method | HTTP request | Description
 *DecksApi* | [**deckMove**](docs/DecksApi.md#deckmove) | **POST** /decks/{id}/move | 
 *DecksApi* | [**deckRefreshLease**](docs/DecksApi.md#deckrefreshlease) | **PATCH** /decks/{id}/lease | 
 *DecksApi* | [**deckReleaseLease**](docs/DecksApi.md#deckreleaselease) | **DELETE** /decks/{id}/lease | 
+*DecksApi* | [**deckSetLock**](docs/DecksApi.md#decksetlock) | **POST** /decks/{id}/lock | 
 *DecksApi* | [**deckShare**](docs/DecksApi.md#deckshare) | **POST** /decks/{id}/shares | 
 *DecksApi* | [**deckTree**](docs/DecksApi.md#decktree) | **GET** /decks/subject/{subjectId}/tree | 
 *DecksApi* | [**deckUnseenCount**](docs/DecksApi.md#deckunseencount) | **GET** /decks/shared/unseen-count | 
@@ -703,6 +705,7 @@ Class | Method | HTTP request | Description
  - [DeckCreate201ResponseDeckConfig](docs/DeckCreate201ResponseDeckConfig.md)
  - [DeckCreate201ResponseSlides](docs/DeckCreate201ResponseSlides.md)
  - [DeckDuplicateRequest](docs/DeckDuplicateRequest.md)
+ - [DeckSetLockRequest](docs/DeckSetLockRequest.md)
  - [DeckTree200Response](docs/DeckTree200Response.md)
  - [DeckTree200ResponseMine](docs/DeckTree200ResponseMine.md)
  - [DeckTree200ResponseMineDecksInner](docs/DeckTree200ResponseMineDecksInner.md)
@@ -717,7 +720,9 @@ Class | Method | HTTP request | Description
  - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf.md)
  - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf1](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf1.md)
  - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill.md)
  - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf3](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf3.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow.md)
  - [DepartmentQuotaGet200Response](docs/DepartmentQuotaGet200Response.md)
  - [DepartmentQuotaUpsertRequest](docs/DepartmentQuotaUpsertRequest.md)
  - [DepartmentUsageList200ResponseInner](docs/DepartmentUsageList200ResponseInner.md)

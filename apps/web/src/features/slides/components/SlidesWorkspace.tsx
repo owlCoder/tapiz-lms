@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ConfirmDialog, InfoBanner, SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
-import { useDeck, useDeckTree, useDeckTreeMutations } from "../hooks";
+import { useDeck, useDeckLock, useDeckPdfExport, useDeckTree, useDeckTreeMutations } from "../hooks";
 import { DeckList } from "./DeckList";
 import { SlideSorter } from "./SlideSorter";
 import { SlideToolbar } from "./SlideToolbar";
@@ -19,6 +19,9 @@ interface SlidesWorkspaceProps {
   onCreateOpenChange: (open: boolean) => void;
 }
 
+/** Must match `.slides-editor-pane.is-leaving`'s animation duration. */
+const EDITOR_EXIT_MS = 220;
+
 export function SlidesWorkspace({
   subjectId,
   createOpen,
@@ -26,6 +29,9 @@ export function SlidesWorkspace({
 }: SlidesWorkspaceProps) {
   const { t } = useTranslation("slides");
   const [deckId, setDeckId] = useState<number | null>(null);
+  // Set while the editor plays its exit transition, so the deck stays mounted
+  // for the duration instead of the list snapping back instantly.
+  const [leavingEditor, setLeavingEditor] = useState(false);
   const [presenting, setPresenting] = useState(false);
   const [presentationStartIndex, setPresentationStartIndex] = useState(0);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
@@ -35,6 +41,26 @@ export function SlidesWorkspace({
   const [deletingDeckId, setDeletingDeckId] = useState<number | null>(null);
   const [exitingSlideId, setExitingSlideId] = useState<string | null>(null);
   const deleteTimerRef = useRef<number | null>(null);
+  /*
+   * Which region the pointer last entered. Keyboard focus usually sits on
+   * <body> here (the canvas elements are divs, not focusable controls), so
+   * event.target alone cannot tell canvas from sorter for Ctrl+A.
+   */
+  const lastPointerRegionRef = useRef<"canvas" | "other">("other");
+  /*
+   * Canvas zoom. `null` = fit-to-container (the default, recomputed on resize);
+   * a number is an explicit user zoom factor applied on top of that fit.
+   */
+  const [zoom, setZoom] = useState<number | null>(null);
+  const canvasRegionRef = useRef<HTMLDivElement>(null);
+  /* Fullscreen *editing*: the whole workspace (ribbon + filmstrip + canvas)
+     goes fullscreen, unlike presenting, which shows only the slide. */
+  const [editorFullscreen, setEditorFullscreen] = useState(false);
+  const workspaceRef = useRef<HTMLDivElement>(null);
+  /* Mirrors read by the native wheel listener, which is registered once and so
+     cannot close over the current render's values. */
+  const zoomRef = useRef<number | null>(null);
+  const goToSlideRef = useRef<(delta: number) => void>(() => {});
   const [pendingTemplate, setPendingTemplate] = useState<{
     deckId: number;
     templateId: string;
@@ -43,18 +69,32 @@ export function SlidesWorkspace({
   const { data: tree, isLoading } = useDeckTree(subjectId);
   const { data: deck } = useDeck(deckId);
   const { createDeck, deleteDeck, duplicateDeck } = useDeckTreeMutations(subjectId);
+  const { setLocked, isPending: lockPending } = useDeckLock(deckId, subjectId);
+  const { exportPdf, isExporting: isExportingPdf } = useDeckPdfExport(deckId, deck?.title ?? "");
+  // Only the owner may lock or unlock; an edit share sees the state but gets no control.
+  const isOwner = deck?.permission === "owner";
+  const [unlockConfirmOpen, setUnlockConfirmOpen] = useState(false);
 
   const editor = useDeckEditorManager(deck ?? null);
   const {
     activeIndex,
     canEdit,
+    clearSelection,
+    copySelectedElements,
+    cutSelectedElements,
+    pasteElements,
+    selectedIds,
     copySlide,
     cutSlide,
     deleteSlide,
     duplicateSlide,
     pasteSlide,
     redo,
+    selectAllElements,
+    selectAllSlides,
     selectedId,
+    selectedSlideIds,
+    deleteSelectedSlides,
     slideClipboard,
     slides,
     undo,
@@ -74,6 +114,76 @@ export function SlidesWorkspace({
 
   useEffect(() => () => {
     if (deleteTimerRef.current !== null) window.clearTimeout(deleteTimerRef.current);
+  }, []);
+
+  useEffect(() => {
+    zoomRef.current = zoom;
+    goToSlideRef.current = (delta: number) => {
+      clearSelection();
+      editor.setActiveIndex(Math.max(0, Math.min(editor.activeIndex + delta, editor.slides.length - 1)));
+    };
+  });
+
+  /*
+   * Wheel handling is a native non-passive listener, not React's onWheel:
+   * React attaches wheel passively, so preventDefault() there is ignored and
+   * the page scrolls behind the deck. Ctrl/Cmd+wheel zooms; a plain wheel
+   * steps slides. Either way the page itself never moves while over the deck.
+   */
+  useEffect(() => {
+    const el = canvasRegionRef.current;
+    if (!el) return;
+
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      if (event.ctrlKey || event.metaKey) {
+        setZoom((current) => {
+          const base = current ?? 1;
+          const nextZoom = event.deltaY < 0 ? base * 1.1 : base / 1.1;
+          return Math.min(3, Math.max(0.25, nextZoom));
+        });
+        return;
+      }
+      // While zoomed in the wheel pans the slide instead of changing it.
+      if (zoomRef.current !== null && zoomRef.current > 1) {
+        const scroller = el.querySelector(".slides-canvas-scroll");
+        if (scroller) {
+          scroller.scrollTop += event.deltaY;
+          scroller.scrollLeft += event.deltaX;
+          return;
+        }
+      }
+      if (event.deltaY > 0) goToSlideRef.current(1);
+      else if (event.deltaY < 0) goToSlideRef.current(-1);
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+    // Depends on `deck`: the canvas region only renders once a deck is open, so
+    // with an empty dep array this ran while the ref was still null and never
+    // re-attached. `presenting` re-binds after the player unmounts it.
+  }, [deck, presenting]);
+
+  const toggleEditorFullscreen = useCallback(() => {
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => {});
+      return;
+    }
+    void workspaceRef.current?.requestFullscreen().catch(() => {});
+  }, []);
+
+  /*
+   * Track the real fullscreen state rather than assuming the toggle worked:
+   * Esc and the browser's own UI can exit without going through the button.
+   * `presenting` is excluded because the player owns fullscreen in that mode.
+   */
+  useEffect(() => {
+    const sync = () => {
+      const el = workspaceRef.current;
+      setEditorFullscreen(Boolean(el && document.fullscreenElement === el));
+    };
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
   }, []);
 
   const beginPresentation = useCallback((index: number) => {
@@ -123,23 +233,54 @@ export function SlidesWorkspace({
         return;
       }
 
+      /*
+       * Ctrl+A never falls through to the browser's "select all text" here.
+       * While editing text it stays native (select all text in that box);
+       * otherwise it selects the slide's elements when the canvas is the
+       * active region, and every slide when it is not.
+       */
+      const inCanvas = target?.closest("[data-slide-canvas-region]") !== null
+        || lastPointerRegionRef.current === "canvas";
+
+      if (modifier && key === "a") {
+        if (isTextEditing) return;
+        event.preventDefault();
+        if (inCanvas) selectAllElements();
+        else selectAllSlides();
+        return;
+      }
+
       if (isTextEditing) return;
+
+      // With elements selected, clipboard keys act on the elements; otherwise
+      // they act on the slide. Element copy/paste spans decks.
+      const elementsSelected = selectedIds.length > 0;
 
       if (modifier && key === "c") {
         event.preventDefault();
-        copySlide(activeIndex);
+        if (elementsSelected) copySelectedElements();
+        else copySlide(activeIndex);
       } else if (modifier && key === "x") {
         event.preventDefault();
-        cutSlide(activeIndex);
-      } else if (modifier && key === "v" && slideClipboard) {
+        if (elementsSelected) cutSelectedElements();
+        else cutSlide(activeIndex);
+      } else if (modifier && key === "v") {
         event.preventDefault();
-        pasteSlide(activeIndex);
+        // Prefer pasting elements when the canvas has focus, so a copied element
+        // doesn't get shadowed by a slide sitting in the slide clipboard.
+        if (inCanvas || !slideClipboard) pasteElements();
+        else pasteSlide(activeIndex);
       } else if (
         (event.key === "Delete" || event.key === "Backspace")
         && !selectedId
       ) {
         event.preventDefault();
-        if (slides.length > 1) deleteSlideAnimated(activeIndex);
+        // A multi-slide selection wins over the "delete the active slide" path;
+        // element deletion is handled inside the editor manager.
+        if (selectedSlideIds.length > 1) deleteSelectedSlides();
+        else if (slides.length > 1) deleteSlideAnimated(activeIndex);
+      } else if (event.key === "Escape") {
+        clearSelection();
       }
     };
 
@@ -158,7 +299,16 @@ export function SlidesWorkspace({
     pasteSlide,
     presenting,
     redo,
+    clearSelection,
+    copySelectedElements,
+    cutSelectedElements,
+    pasteElements,
+    selectedIds,
+    deleteSelectedSlides,
+    selectAllElements,
+    selectAllSlides,
     selectedId,
+    selectedSlideIds,
     slideClipboard,
     slides.length,
     undo,
@@ -171,14 +321,26 @@ export function SlidesWorkspace({
     void editor.flush();
   }, [deck, editor, pendingTemplate]);
 
+  /*
+   * A locked deck is already announced by the toolbar's lock badge, which doubles as the
+   * owner's unlock control, so it deliberately renders no banner: three separate notices for
+   * one state was noise. Lease states keep theirs, because nothing else in the UI explains
+   * why an editable deck suddenly went read-only.
+   */
   const leaseNotice =
-    editor.leaseState === "denied" ? t("lease.denied")
+    editor.isLocked ? null
+    : editor.leaseState === "denied" ? t("lease.denied")
     : editor.leaseState === "lost" ? t("lease.lost")
     : deck && deck.permission === "view" ? t("lease.readOnly")
     : null;
 
   return (
-    <div className="slides-workspace relative flex min-h-0 w-full flex-none overflow-hidden rounded-2xl border border-border/70 bg-ink-100 shadow-lg">
+    <div
+      ref={workspaceRef}
+      className={`slides-workspace relative flex min-h-0 w-full flex-none overflow-hidden rounded-2xl border border-border/70 bg-ink-100 shadow-lg${
+        editorFullscreen ? " is-fullscreen" : ""
+      }`}
+    >
       {!deck ? (
         <div className="flex min-h-0 flex-col">
           <DeckList
@@ -237,7 +399,7 @@ export function SlidesWorkspace({
           </div>
         </div>
       ) : (
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className={`slides-editor-pane flex min-w-0 flex-1 flex-col${leavingEditor ? " is-leaving" : ""}`}>
           <SlideToolbar
             deckTitle={deck.title}
             slide={editor.activeSlide}
@@ -246,7 +408,11 @@ export function SlidesWorkspace({
             selected={editor.selectedElement}
             onBack={() => {
               void editor.flush();
-              setDeckId(null);
+              setLeavingEditor(true);
+              window.setTimeout(() => {
+                setDeckId(null);
+                setLeavingEditor(false);
+              }, EDITOR_EXIT_MS);
             }}
             onAddText={() => editor.addText()}
             onAddShape={editor.addShape}
@@ -256,11 +422,26 @@ export function SlidesWorkspace({
             onReorder={(dir) => editor.selectedId && editor.reorderElement(editor.selectedId, dir)}
             onUpdateElement={editor.updateElement}
             onSlideBackground={editor.setSlideBackground}
+            onAllSlideBackgrounds={editor.setAllSlideBackgrounds}
             onOpenTemplates={() => setGalleryMode("apply")}
             activeThemeId={editor.draft.deckConfig.themeId}
             onApplyTheme={(templateId) => editor.applyTemplate(templateId, false)}
             onPresentFromBeginning={() => beginPresentation(0)}
             onPresentFromCurrent={() => beginPresentation(editor.activeIndex)}
+            onExportPdf={() => { void exportPdf(); }}
+            exportingPdf={isExportingPdf}
+            editorFullscreen={editorFullscreen}
+            onToggleEditorFullscreen={toggleEditorFullscreen}
+            locked={editor.isLocked}
+            lockPending={lockPending}
+            /* Locking is immediate; unlocking asks first, since it reopens a deck
+               the owner deliberately froze. */
+            onToggleLock={isOwner
+              ? () => {
+                if (editor.isLocked) setUnlockConfirmOpen(true);
+                else void editor.flush().then(() => setLocked(true));
+              }
+              : undefined}
             onOpenAbout={() => setIsAboutOpen(true)}
             canUndo={editor.canUndo}
             canRedo={editor.canRedo}
@@ -278,13 +459,19 @@ export function SlidesWorkspace({
             <SlideSorter
               slides={editor.slides}
               activeIndex={editor.activeIndex}
+              selectedSlideIds={editor.selectedSlideIds}
+              onToggleSelect={editor.toggleSelectedSlideId}
               editable={editor.canEdit}
               cutSlideId={editor.slideClipboard?.mode === "cut"
                 ? editor.slideClipboard.sourceSlideId
                 : null}
               exitingSlideId={exitingSlideId}
               canPaste={editor.slideClipboard !== null}
-              onSelect={editor.setActiveIndex}
+              onSelect={(index) => {
+                // A plain click replaces any multi-selection with just this slide.
+                clearSelection();
+                editor.setActiveIndex(index);
+              }}
               onAdd={editor.addSlide}
               onDelete={deleteSlideAnimated}
               onMove={editor.moveSlide}
@@ -295,20 +482,60 @@ export function SlidesWorkspace({
             />
 
             <div
-              className="relative min-w-0 flex-1 bg-ink-400/45 p-6"
+              // Ctrl+A resolves its target from this marker: inside it selects
+              // the slide's elements, outside it selects every slide.
+              data-slide-canvas-region=""
+              ref={canvasRegionRef}
+              onPointerEnter={() => { lastPointerRegionRef.current = "canvas"; }}
+              onPointerLeave={() => { lastPointerRegionRef.current = "other"; }}
+              className="slides-canvas-region relative flex min-w-0 flex-1 flex-col bg-ink-400/45"
               style={{
                 backgroundImage: "radial-gradient(circle, color-mix(in srgb, var(--color-txt-4) 22%, transparent) 1px, transparent 1px)",
                 backgroundSize: "20px 20px",
               }}
             >
-              <SlideCanvas
-                slide={editor.activeSlide}
-                selectedId={editor.selectedId}
-                editable={editor.canEdit}
-                onSelect={editor.setSelectedId}
-                onChange={editor.updateElement}
-                onCommit={() => { void editor.flush(); }}
-              />
+              {/* min-h-0 lets this shrink so the zoom bar below is never pushed
+                  off; the old fixed padding clipped the slide's bottom edge. */}
+              <div className="relative min-h-0 flex-1 px-6 pt-6 pb-3">
+                <SlideCanvas
+                  slide={editor.activeSlide}
+                  selectedId={editor.selectedId}
+                  selectedIds={editor.selectedIds}
+                  editable={editor.canEdit}
+                  zoom={zoom}
+                  onSelect={editor.setSelectedId}
+                  onToggleSelect={editor.toggleSelectedId}
+                  onChange={editor.updateElement}
+                  onCommit={() => { void editor.flush(); }}
+                />
+              </div>
+
+              <div className="slides-zoom-bar">
+                <button
+                  type="button"
+                  title={t("toolbar.zoomOut")}
+                  aria-label={t("toolbar.zoomOut")}
+                  onClick={() => setZoom((current) => Math.max(0.25, (current ?? 1) / 1.1))}
+                >
+                  <Icon.Minus size={15} />
+                </button>
+                <button
+                  type="button"
+                  className="slides-zoom-value"
+                  title={t("toolbar.zoomReset")}
+                  onClick={() => setZoom(null)}
+                >
+                  {zoom === null ? t("toolbar.zoomFit") : `${Math.round(zoom * 100)}%`}
+                </button>
+                <button
+                  type="button"
+                  title={t("toolbar.zoomIn")}
+                  aria-label={t("toolbar.zoomIn")}
+                  onClick={() => setZoom((current) => Math.min(3, (current ?? 1) * 1.1))}
+                >
+                  <Icon.Plus size={15} />
+                </button>
+              </div>
             </div>
 
           </div>
@@ -370,6 +597,22 @@ export function SlidesWorkspace({
           void editor.flush();
         }}
       />
+
+      {unlockConfirmOpen ? (
+        <ConfirmDialog
+          title={t("lock.unlockTitle")}
+          description={t("lock.unlockDescription")}
+          confirmLabel={t("lock.unlockAction")}
+          icon={<Icon.Unlock size={16} />}
+          loading={lockPending}
+          onConfirm={() => {
+            void setLocked(false).then(() => setUnlockConfirmOpen(false));
+          }}
+          onCancel={() => {
+            if (!lockPending) setUnlockConfirmOpen(false);
+          }}
+        />
+      ) : null}
 
       {deleteTarget ? (
         <ConfirmDialog

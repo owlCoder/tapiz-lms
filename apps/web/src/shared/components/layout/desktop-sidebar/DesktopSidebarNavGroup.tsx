@@ -1,5 +1,6 @@
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { Lock } from "@tapizlabs/ui";
+import { Lock, Wrench } from "@tapizlabs/ui";
 import type { NavGroup } from "../../../../types/NavItem";
 import { usePlan } from "../../../../features/plan";
 
@@ -18,6 +19,7 @@ export function DesktopSidebarNavGroup({
   isOpen,
   onToggle,
 }: DesktopSidebarNavGroupProps) {
+  const { t } = useTranslation("misc");
   const { hasFeature } = usePlan();
   const groupLocked = !!(group.requiredFeature && !hasFeature(group.requiredFeature));
   const hasActive = group.items.some((item) => item.to === pathname);
@@ -75,23 +77,24 @@ export function DesktopSidebarNavGroup({
           <div className="overflow-hidden">
             <div className="mb-1 ml-6 mr-2.5 mt-1 border-l border-border/50 pl-2">
               {group.items.map((item) => {
-                const active = pathname === item.to;
-                const itemLocked = groupLocked || !!(item.requiredFeature && !hasFeature(item.requiredFeature));
-                return (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    className={`group mb-0.5 flex min-h-9 items-center gap-2 rounded-lg border py-1.5 pl-2 pr-2 text-xs-plus no-underline transition-[background-color,border-color,color] duration-150 ${
-                      active
-                        ? "border-primary-300/16 bg-primary-300/10 font-semibold text-txt-1"
-                        : itemLocked
-                          ? "border-transparent font-medium text-txt-4 opacity-70 hover:bg-ink-300/55 hover:text-txt-2"
-                          : "border-transparent font-medium text-txt-3 hover:bg-ink-300/55 hover:text-txt-1"
-                    }`}
-                  >
+                const itemDisabled = !!item.disabled;
+                const active = !itemDisabled && pathname === item.to;
+                const itemLocked =
+                  !itemDisabled && (groupLocked || !!(item.requiredFeature && !hasFeature(item.requiredFeature)));
+                const className = `group mb-0.5 flex min-h-9 items-center gap-2 rounded-lg border py-1.5 pl-2 pr-2 text-xs-plus no-underline transition-[background-color,border-color,color] duration-150 ${
+                  itemDisabled
+                    ? "cursor-not-allowed border-transparent font-medium text-txt-4 opacity-50"
+                    : active
+                      ? "border-primary-300/16 bg-primary-300/10 font-semibold text-txt-1"
+                      : itemLocked
+                        ? "border-transparent font-medium text-txt-4 opacity-70 hover:bg-ink-300/55 hover:text-txt-2"
+                        : "border-transparent font-medium text-txt-3 hover:bg-ink-300/55 hover:text-txt-1"
+                }`;
+                const content = (
+                  <>
                     <span
                       className={`inline-flex h-4 w-4 shrink-0 items-center justify-center ${
-                        active ? "text-primary-300" : itemLocked ? "text-txt-4" : "text-txt-4 group-hover:text-txt-2"
+                        active ? "text-primary-300" : itemLocked || itemDisabled ? "text-txt-4" : "text-txt-4 group-hover:text-txt-2"
                       }`}
                     >
                       {item.icon}
@@ -99,12 +102,36 @@ export function DesktopSidebarNavGroup({
                     <span className="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap">
                       {item.label}
                     </span>
+                    {itemDisabled && (
+                      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center text-txt-4">
+                        <Wrench size={11} />
+                      </span>
+                    )}
                     {itemLocked && (
                       <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center text-txt-4">
                         <Lock size={11} />
                       </span>
                     )}
                     {active && !itemLocked && <span className="ml-auto h-3.5 w-1 shrink-0 rounded-full bg-primary-300" />}
+                  </>
+                );
+
+                if (itemDisabled) {
+                  return (
+                    <span
+                      key={item.to}
+                      aria-disabled="true"
+                      title={t("featureUnavailable.tooltip")}
+                      className={className}
+                    >
+                      {content}
+                    </span>
+                  );
+                }
+
+                return (
+                  <Link key={item.to} to={item.to} className={className}>
+                    {content}
                   </Link>
                 );
               })}

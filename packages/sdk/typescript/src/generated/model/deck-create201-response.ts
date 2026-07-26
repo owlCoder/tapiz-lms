@@ -32,6 +32,9 @@ export interface DeckCreate201Response {
     'permission': DeckCreate201ResponsePermissionEnum;
     'editingByAssistantId': number | null;
     'editingExpiresAt': string | null;
+    'locked': boolean;
+    'lockedAt': string | null;
+    'lockedByAssistantId': number | null;
     'createdAt': string;
     'updatedAt': string;
 }

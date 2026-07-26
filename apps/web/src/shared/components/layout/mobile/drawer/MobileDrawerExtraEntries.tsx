@@ -63,30 +63,44 @@ export function MobileDrawerExtraEntries({
             </div>
             <div className="grid grid-cols-2 gap-1.5 px-4">
               {entry.group.items.map((item) => {
-                const active = pathname === item.to;
-                const locked = groupLocked || !!(item.requiredFeature && !hasFeature(item.requiredFeature));
-                return (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={onSelect}
-                    className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 shadow-sm transition-[background-color,border-color] active:scale-95 ${
-                      active
-                        ? "border-primary-300/40 bg-tint-lavender text-primary-300"
-                        : locked
-                          ? "border-border/55 bg-ink-300/30 text-txt-4 opacity-70 hover:bg-ink-300/60"
-                          : "border-border/55 bg-ink-300/30 text-txt-3 hover:bg-ink-300/60 hover:text-txt-1"
-                    }`}
-                  >
+                const itemDisabled = !!item.disabled;
+                const active = !itemDisabled && pathname === item.to;
+                const locked =
+                  !itemDisabled && (groupLocked || !!(item.requiredFeature && !hasFeature(item.requiredFeature)));
+                const className = `flex items-center gap-2.5 rounded-xl border px-3 py-2.5 shadow-sm transition-[background-color,border-color] ${
+                  itemDisabled
+                    ? "cursor-not-allowed border-border/55 bg-ink-300/30 text-txt-4 opacity-50"
+                    : active
+                      ? "border-primary-300/40 bg-tint-lavender text-primary-300 active:scale-95"
+                      : locked
+                        ? "border-border/55 bg-ink-300/30 text-txt-4 opacity-70 hover:bg-ink-300/60 active:scale-95"
+                        : "border-border/55 bg-ink-300/30 text-txt-3 hover:bg-ink-300/60 hover:text-txt-1 active:scale-95"
+                }`;
+                const content = (
+                  <>
                     <MobileNavIcon
                       icon={item.icon}
-                      locked={locked}
+                      locked={locked || itemDisabled}
                       sizeClassName="h-4.5 w-4.5 shrink-0 [&_svg]:h-4.5 [&_svg]:w-4.5"
                       active={active}
                     />
                     <span className="truncate text-xs font-medium leading-tight">
                       {item.label}
                     </span>
+                  </>
+                );
+
+                if (itemDisabled) {
+                  return (
+                    <span key={item.to} aria-disabled="true" className={className}>
+                      {content}
+                    </span>
+                  );
+                }
+
+                return (
+                  <Link key={item.to} to={item.to} onClick={onSelect} className={className}>
+                    {content}
                   </Link>
                 );
               })}

@@ -16,6 +16,9 @@ Name | Type | Description | Notes
 **permission** | **string** |  | [default to undefined]
 **editingByAssistantId** | **number** |  | [default to undefined]
 **editingExpiresAt** | **string** |  | [default to undefined]
+**locked** | **boolean** |  | [default to undefined]
+**lockedAt** | **string** |  | [default to undefined]
+**lockedByAssistantId** | **number** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
 
@@ -36,6 +39,9 @@ const instance: DeckCreate201Response = {
     permission,
     editingByAssistantId,
     editingExpiresAt,
+    locked,
+    lockedAt,
+    lockedByAssistantId,
     createdAt,
     updatedAt,
 };

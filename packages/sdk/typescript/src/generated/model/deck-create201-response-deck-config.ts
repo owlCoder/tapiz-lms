@@ -18,5 +18,6 @@ export interface DeckCreate201ResponseDeckConfig {
     'background'?: any;
     'fontFamily'?: string;
     'accentColor'?: string;
+    'themeId'?: string;
 }
 

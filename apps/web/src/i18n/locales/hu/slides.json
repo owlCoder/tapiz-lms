@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Prezentációk",
-    "subtitle": "Készítsen diasort az előadáshoz, és vetítse ki teljes képernyőn.",
+    "subtitle": "Készítsen prezentációt, és vetítse teljes képernyőn.",
     "info": "A prezentációk tantárgyanként vannak rendezve. Válasszon prezentációt, majd szerkessze a diát közvetlenül a vásznon.",
     "noSubjects": "Nincs aktív tantárgya."
   },
@@ -83,11 +83,28 @@
     "presentBeginningHint": "Indítás az első diától",
     "presentCurrent": "Az aktuális diától",
     "presentCurrentHint": "Indítás a kijelölt diától",
+    "exportGroup": "Exportálás",
+    "exportPdf": "Letöltés PDF-ben",
+    "exportPdfBusy": "PDF előkészítése",
+    "exportPdfHint": "Oldalanként egy dia, nyomtatásra és megosztásra készen",
     "about": "Az alkalmazásról",
     "readOnlyGroup": "Megtekintési mód",
     "readOnlyTitle": "Ez a prezentáció csak megtekinthető",
     "readOnlyHint": "A szerkesztés le van tiltva; az áttekintés és a vetítés továbbra is elérhető.",
-    "tabs": { "home": "Szerkesztés", "insert": "Beszúrás", "appearance": "Megjelenés", "review": "Áttekintés" }
+    "tabs": {
+      "home": "Szerkesztés",
+      "insert": "Beszúrás",
+      "appearance": "Megjelenés",
+      "review": "Áttekintés"
+    },
+    "zoomIn": "Nagyítás",
+    "zoomOut": "Kicsinyítés",
+    "zoomReset": "Nagyítás alaphelyzetbe",
+    "zoomFit": "Illesztés",
+    "fullscreenEditor": "Szerkesztés teljes képernyőn",
+    "exitFullscreenEditor": "Kilépés a teljes képernyőből",
+    "applyBackgroundToAll": "Alkalmazás minden diára",
+    "protectGroup": "Védelem"
   },
   "about": {
     "panelTitle": "Az alkalmazásról",
@@ -96,7 +113,7 @@
     "badge": "Prezentációk",
     "close": "Bezárás",
     "release": "v{{version}} · LMS {{core}}",
-    "description": "A Tapiz LMS vizuális prezentációszerkesztője előadások gyors elkészítéséhez és teljes képernyős bemutatásához.",
+    "description": "A Tapiz LMS-be épített vizuális prezentációszerkesztő diák gyors készítéséhez és teljes képernyős vetítéséhez.",
     "versionLabel": "Verzió",
     "editorLabel": "Szerkesztő",
     "editorValue": "Canvas 1920 × 1080",
@@ -116,6 +133,12 @@
     "notesPlaceholder": "Vetítés közben csak Ön látja.",
     "text": "Szöveg",
     "font": "Betűtípus",
+    "fontCategory": {
+      "sans": "Talpatlan",
+      "serif": "Talpas",
+      "mono": "Rögzített szélességű",
+      "display": "Dísz"
+    },
     "fontSize": "Méret",
     "lineHeight": "Sorköz",
     "letterSpacing": "Betűköz",
@@ -151,10 +174,28 @@
     "dirty": "Nem mentett módosítások",
     "conflict": "A módosítások nem lettek mentve"
   },
+  "export": {
+    "success": "A bemutató elkészült PDF-ben.",
+    "error": "Nem sikerült elkészíteni a PDF-et. Próbálja újra."
+  },
   "lease": {
     "denied": "Valaki más éppen szerkeszti ezt a prezentációt. Csak megtekintésre nyílt meg.",
     "lost": "Egy másik felhasználó átvette a szerkesztést. Frissítse az oldalt a folytatáshoz.",
     "readOnly": "Ezt a prezentációt csak megtekintésre osztották meg Önnel."
+  },
+  "lock": {
+    "badge": "Zárolva",
+    "statusBadge": "Zárolva",
+    "statusHint": "A diák zárolva vannak",
+    "listMeta_one": "{{count}} dia · zárolva",
+    "listMeta_other": "{{count}} dia · zárolva",
+    "bannerShared": "A tulajdonos zárolta ezt a bemutatót. Megtekintheti és levetítheti, de nem módosíthatja.",
+    "lockAction": "Bemutató zárolása",
+    "lockHint": "Rögzítse a diákat, hogy semmi ne változhasson",
+    "unlockAction": "Zárolás feloldása",
+    "unlockHint": "Szerkesztés ismételt engedélyezése",
+    "unlockTitle": "Feloldja a bemutató zárolását?",
+    "unlockDescription": "A szerkesztés ismét elérhető lesz Önnek és mindenkinek, akivel megosztotta."
   },
   "present": {
     "hint": "Nyilak a léptetéshez, N a jegyzetekhez, Esc a kilépéshez",

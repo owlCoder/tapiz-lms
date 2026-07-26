@@ -243,5 +243,9 @@
     "noAttachments": "Ce matériel ne contient aucun fichier joint.",
     "fileMissing": "Ce fichier a été supprimé et n'est plus disponible.",
     "downloadError": "Échec du téléchargement. Veuillez réessayer."
+  },
+  "featureUnavailable": {
+    "tooltip": "En cours d'amélioration, bientôt de retour",
+    "message": "Nous améliorons cette fonctionnalité et l'avons désactivée pour un court moment. Elle sera bientôt de retour, et rien de ce que vous avez déjà configuré ne sera perdu."
   }
 }

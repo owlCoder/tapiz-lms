@@ -129,8 +129,9 @@ reused across hero, every section H2, and the CTA.
   unmounted from `LandingSectionsStack.tsx`, with no replacement — its
   "prove the platform is real" purpose is now covered by the Trust section.
 - **Features** (`FeaturesSection.tsx`, internals rebuilt): an editorial
-  alternating-row list — new primitive `components/primitives/EditorialRow.tsx`
-  (`reverse` boolean prop). 5 rows (`01`–`05`), each: a caption-style number,
+  alternating-row list, rendered inline by the section (the standalone
+  `components/primitives/EditorialRow.tsx` primitive it once used has since
+  been folded back in and deleted). 5 rows (`01`–`05`), each: a caption-style number,
   a rust-filled circular icon tile (ink-colored lucide glyph inside), a
   Fraunces H3, an Inter body description, and a small flat icon rendered
   large + faint (24% opacity rust) as the row's "media" side — no bento
