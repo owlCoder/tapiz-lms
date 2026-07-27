@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Info, Skeleton, SidePanel } from "@tapizlabs/ui";
+import { Info, Save, Skeleton, SidePanel } from "@tapizlabs/ui";
 import { DocsLogoMark } from "./DocsLogoMark";
 import type { Editor } from "@tiptap/react";
 import { useDocument } from "../hooks/useDocument";
@@ -35,15 +35,6 @@ interface Props {
 }
 
 /* Top-bar command glyphs - thematic icon set (lucide-style, currentColor). */
-function SaveGlyph() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
-      <path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h5.8l2.7 2.7V11.5A1.5 1.5 0 0 1 10.5 13h-7A1.5 1.5 0 0 1 2 11.5v-9Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-      <path d="M4 1.8h4v3H4v-3Zm.2 8h5.6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 function UndoGlyph() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -109,8 +100,6 @@ export function DocumentEditor({ documentId }: Props) {
 
   const { titleEditing, titleDraft, titleInputRef, setTitleDraft, onTitleDoubleClick, commitTitleRename, onTitleKeyDown } =
     useDocumentTitleEdit({ documentId, doc, editorEditable });
-
-  useDocumentKeyboardShortcuts({ setActiveTab });
 
   // Reset word count when document switches so stale count from previous doc is not shown.
   /* eslint-disable react-hooks/set-state-in-effect */
@@ -250,6 +239,10 @@ export function DocumentEditor({ documentId }: Props) {
     void flush();
   }, [flush]);
 
+  // Ctrl/Cmd+S only when the document is actually editable, so a read-only viewer keeps the
+  // browser's native shortcut rather than silently doing nothing.
+  useDocumentKeyboardShortcuts({ setActiveTab, onSave: editorEditable ? onManualSave : undefined });
+
   /*
    * Names for the read-only notices. Reuses the subject-assistants query (5 min staleTime) rather
    * than widening the document response with names only these strings need.
@@ -261,26 +254,19 @@ export function DocumentEditor({ documentId }: Props) {
     return member ? `${member.firstName} ${member.lastName}` : null;
   };
 
+  /*
+   * Reason shown in the status pill when editing is blocked. Only transient lease reasons belong
+   * here: naming the current holder is what makes the pill actionable instead of a bare "locked".
+   * Permanent read-only grants (`view` share, implicit `subject` access) are conveyed by the
+   * disabled editor itself and would otherwise sit in the pill as a permanent false alarm.
+   */
   const readOnlyNotice = (() => {
-    if (!doc) return null;
-    /*
-     * `subject` is the implicit grant every assistant on the subject now gets. Unlike a deliberate
-     * `view` share, the reader has no idea why they cannot edit or who can grant it, so name the
-     * owner — that is what turns the notice into something actionable.
-     */
-    if (doc.permission === "subject") {
-      const ownerName = nameOf(doc.ownerAssistantId);
-      return ownerName
-        ? t("status.subjectReadOnlyBy", { name: ownerName })
-        : t("status.subjectReadOnly");
-    }
-    if (!canEditPermission) return t("status.viewOnly");
+    if (!doc || !canEditPermission) return null;
     if (leaseState === "denied") {
       const holder = nameOf(doc.editingByAssistantId);
       return holder ? t("status.beingEditedBy", { name: holder }) : t("status.beingEdited");
     }
     if (leaseState === "lost" || status === "conflict") return t("status.leaseLost");
-    if (leaseState === "error") return t("status.leaseError");
     return null;
   })();
 
@@ -341,7 +327,7 @@ export function DocumentEditor({ documentId }: Props) {
               className="flex h-8 w-8 items-center justify-center rounded-lg text-txt-3 transition-colors hover:bg-ink-200 hover:text-txt-1"
               title={`${t("actions.saveNow")} (Ctrl+S)`}
             >
-              <SaveGlyph />
+              <Save size={16} />
             </button>
             <button
               type="button"
@@ -388,7 +374,7 @@ export function DocumentEditor({ documentId }: Props) {
               </span>
             )}
             <DocumentPresenceBar members={presenceMembers} />
-            <SaveStatusIndicator status={status} leaseState={leaseState} />
+            <SaveStatusIndicator status={status} leaseState={leaseState} reason={readOnlyNotice} />
           </div>
         </div>
         <RibbonTabs
@@ -401,11 +387,6 @@ export function DocumentEditor({ documentId }: Props) {
       </div>
 
       <div className="flex-1 min-h-0">
-        {readOnlyNotice && (
-          <div className="mx-5 mt-4 rounded-xl border border-border/55 bg-ink-200/80 px-3.5 py-2.5 text-xs text-txt-3">
-            {readOnlyNotice}
-          </div>
-        )}
         {/* ── Tab content ──────────────────────────────────────────────────────
             The editor is always mounted (key={documentId} remounts only on doc
             change, not on tab change). Panels render above the editor. */}

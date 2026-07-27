@@ -95,17 +95,23 @@ export function useDocumentPresence(
     // external system" case the react-hooks rule allows.
     void ch.presence.enter({ name, editing })
       .then(() => { if (!cancelled) setConnected(true); })
-      .then(sync);
+      .then(sync)
+      // Presence is optional decoration; a failed enter (offline, closed during teardown) must not
+      // surface as an unhandled rejection.
+      .catch(() => { /* editor stays fully usable without avatars */ });
 
     return () => {
       cancelled = true;
       channelRef.current = null;
       setConnected(false);
       setMembers([]);
-      // Leaving explicitly removes the avatar immediately; closing alone would wait for Ably's timeout.
-      void ch.presence.leave().catch(() => { /* connection may already be gone */ });
       ch.presence.unsubscribe();
-      client?.close();
+      // Leaving explicitly removes the avatar immediately; closing alone would wait for Ably's
+      // timeout. Close only after leave settles — closing in the same tick aborts the in-flight
+      // leave (and any pending enter), surfacing as an uncaught "Connection closed" rejection.
+      void ch.presence.leave()
+        .catch(() => { /* connection may already be gone */ })
+        .finally(() => { client?.close(); });
     };
     // `name`/`editing` are published through a separate effect so a lease change does not
     // tear down and re-establish the whole connection.

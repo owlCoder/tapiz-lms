@@ -6,10 +6,12 @@ import type { LeaseState } from "../hooks";
 interface Props {
   status: SaveStatus;
   leaseState: LeaseState;
+  /** Specific read-only reason (names the lease holder when known); overrides the generic label. */
+  reason?: string | null;
 }
 
 /** Compact status pill reflecting both lease state (read-only) and autosave state. */
-export function SaveStatusIndicator({ status, leaseState }: Props) {
+export function SaveStatusIndicator({ status, leaseState, reason }: Props) {
   const { t } = useTranslation("documents");
   const [savedFadePhase, setSavedFadePhase] = useState<"visible" | "fading" | "hidden">("hidden");
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -29,14 +31,13 @@ export function SaveStatusIndicator({ status, leaseState }: Props) {
   let label: string;
   let colorClass = "text-txt-3";
 
-  if (leaseState === "error") {
-    label = t("status.leaseError");
+  // A concrete reason ("someone else is editing") always wins over the generic transport error,
+  // which is only meaningful when nothing more specific is known.
+  if (leaseState === "denied" || leaseState === "lost" || status === "conflict") {
+    label = reason ?? t("status.lockedElsewhere");
     colorClass = "text-warn";
-  } else if (leaseState === "denied" || leaseState === "lost") {
-    label = t("status.lockedElsewhere");
-    colorClass = "text-warn";
-  } else if (status === "conflict") {
-    label = t("status.lockedElsewhere");
+  } else if (leaseState === "error") {
+    label = reason ?? t("status.leaseError");
     colorClass = "text-warn";
   } else if (status === "saving") {
     label = t("status.saving");

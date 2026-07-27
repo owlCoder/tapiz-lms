@@ -1,7 +1,6 @@
 import { useEditor, EditorContent, type Content } from "@tiptap/react";
 import { useTranslation } from "react-i18next";
 import StarterKit from "@tiptap/starter-kit";
-import { Underline } from "@tiptap/extension-underline";
 import { Table } from "@tiptap/extension-table";
 import { TableRow } from "@tiptap/extension-table-row";
 import { TableHeader } from "@tiptap/extension-table-header";
@@ -88,7 +87,8 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
         code: false,
         codeBlock: false,
       }),
-      Underline,
+      // Underline is not listed here: StarterKit 3.x already bundles it, and registering it again
+      // triggers tiptap's "Duplicate extension names" warning.
       TextStyle,
       Color,
       FontSize,
@@ -153,7 +153,7 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
           pageConfig={pageConfig}
           zoom={zoom}
           headerLabel={t("pdf.header")}
-          markLabel={t("pdf.generatedMark")}
+          footerLabel={t("pdf.footer")}
           formatPage={(n, total) => {
             const fmt = footer.pageNumberFormat ?? "withTotal";
             if (fmt === "plain") return String(n);
@@ -206,14 +206,14 @@ function ZoomControl({ zoom, onZoom }: { zoom: number; onZoom: (z: number) => vo
   );
 }
 
-function SinglePageSheet({ editor, header, footer, pageConfig, zoom, headerLabel, markLabel, formatPage }: {
+function SinglePageSheet({ editor, header, footer, pageConfig, zoom, headerLabel, footerLabel, formatPage }: {
   editor: ReturnType<typeof useEditor>;
   header: HeaderConfig;
   footer: FooterConfig;
   pageConfig: PageConfig;
   zoom: number;
   headerLabel: string;
-  markLabel: string;
+  footerLabel: string;
   formatPage: (currentPage: number, pageCount: number) => string;
 }) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
@@ -272,6 +272,7 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, headerLabel
 
   const headerLines = [header.universityName, header.facultyName, header.subjectName, header.academicYear]
     .filter((line): line is string => !!line && line.trim().length > 0);
+  const hasFooterContent = !!footer.customText?.trim() || !!footer.showPageNumber;
 
   return (
     <div className="tapiz-doc-sheet-shell" style={{ "--doc-zoom": zoom, ...resolvePageCssVars(pageConfig) } as React.CSSProperties}>
@@ -293,7 +294,6 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, headerLabel
             ) : (
               <div className="tapiz-doc-sheet-muted">{headerLabel}</div>
             )}
-            <span className="tapiz-doc-sheet-header-mark">{markLabel}</span>
           </div>
 
           <div
@@ -305,15 +305,23 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, headerLabel
           </div>
 
           <div className="tapiz-doc-sheet-footer">
-            {footer.customText?.trim() && (
-              <span className={`tapiz-doc-sheet-footer-item ${alignClass(footer.customTextAlign ?? "left")}`}>
-                {footer.customText.trim()}
-              </span>
-            )}
-            {footer.showPageNumber && (
-              <span className={`tapiz-doc-sheet-footer-item ${alignClass(footer.pageNumberAlign ?? "right")}`}>
-                {formatPage(currentPage, pageCount)}
-              </span>
+            {hasFooterContent ? (
+              <>
+                {footer.customText?.trim() && (
+                  <span className={`tapiz-doc-sheet-footer-item ${alignClass(footer.customTextAlign ?? "left")}`}>
+                    {footer.customText.trim()}
+                  </span>
+                )}
+                {footer.showPageNumber && (
+                  <span className={`tapiz-doc-sheet-footer-item ${alignClass(footer.pageNumberAlign ?? "right")}`}>
+                    {formatPage(currentPage, pageCount)}
+                  </span>
+                )}
+              </>
+            ) : (
+              /* Mirrors the header's empty state so both bands stay visible and discoverable
+                 instead of the footer silently collapsing when nothing is configured. */
+              <div className="tapiz-doc-sheet-muted">{footerLabel}</div>
             )}
           </div>
         </div>

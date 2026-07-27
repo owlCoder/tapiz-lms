@@ -1,4 +1,5 @@
 import * as Icon from "@tapizlabs/ui";
+import { Select } from "@tapizlabs/ui";
 
 /* ── Building blocks ─────────────────────────────────────────────────────── */
 
@@ -96,7 +97,7 @@ export interface ToolbarSelectProps<T extends string> {
 
 export function ToolbarSelect<T extends string>({ value, title, onChange, options, width = 96 }: ToolbarSelectProps<T>) {
   return (
-    <select
+    <Select
       title={title}
       value={value}
       onChange={(e) => onChange(e.target.value as T)}
@@ -106,7 +107,7 @@ export function ToolbarSelect<T extends string>({ value, title, onChange, option
       {options.map((o) => (
         <option key={o.value} value={o.value}>{o.label}</option>
       ))}
-    </select>
+    </Select>
   );
 }
 

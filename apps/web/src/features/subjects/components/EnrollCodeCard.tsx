@@ -45,9 +45,7 @@ export function EnrollCodeCard({ subject }: { subject: Subject }) {
               {copied ? <Check size={13} className="text-primary-300" /> : <Copy size={13} />}
             </button>
           </div>
-        ) : (
-          <span className="text-xs text-txt-4">{t("enrollCode.none")}</span>
-        )}
+        ) : null}
         <Button
           variant="primary"
           size="xs"

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Input } from "@tapizlabs/ui";
+import { Input, Select } from "@tapizlabs/ui";
 import type { HeaderConfig, FooterConfig, FooterAlign, PageNumberFormat } from "../models/DocumentConfig";
 
 const ALIGN_OPTIONS: FooterAlign[] = ["left", "center", "right"];
@@ -74,7 +74,7 @@ export function DocumentPdfConfigPanel({ section, header, footer, editable, onCh
               </label>
             </Field>
             <Field label={t("pdf.format")}>
-              <select
+              <Select
                 disabled={!editable || !footer.showPageNumber}
                 value={footer.pageNumberFormat ?? "withTotal"}
                 onChange={(e) => setFooter({ pageNumberFormat: e.target.value as PageNumberFormat })}
@@ -83,7 +83,7 @@ export function DocumentPdfConfigPanel({ section, header, footer, editable, onCh
                 {PAGE_FORMAT_OPTIONS.map((f) => (
                   <option key={f} value={f}>{t(`pdf.pageFormat_${f}`)}</option>
                 ))}
-              </select>
+              </Select>
             </Field>
             <Field label={t("pdf.alignment")}>
               <AlignSelect
@@ -131,7 +131,7 @@ function AlignSelect({ value, disabled, onChange, t }: {
   t: (key: string) => string;
 }) {
   return (
-    <select
+    <Select
       disabled={disabled}
       value={value}
       onChange={(e) => onChange(e.target.value as FooterAlign)}
@@ -140,6 +140,6 @@ function AlignSelect({ value, disabled, onChange, t }: {
       {ALIGN_OPTIONS.map((a) => (
         <option key={a} value={a}>{t(`pdf.align_${a}`)}</option>
       ))}
-    </select>
+    </Select>
   );
 }
