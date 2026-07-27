@@ -423,5 +423,9 @@
   "a11y": {
     "legalNavigation": "Jogi navigáció",
     "toggleTheme": "Téma váltása"
+  },
+  "finder": {
+    "canEdit": "Szerkeszthető",
+    "viewOnly": "Csak olvasható"
   }
 }

@@ -423,5 +423,9 @@
   "a11y": {
     "legalNavigation": "Правна навигација",
     "toggleTheme": "Промени тему"
+  },
+  "finder": {
+    "canEdit": "Може да уређује",
+    "viewOnly": "Само преглед"
   }
 }

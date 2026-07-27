@@ -9,10 +9,6 @@
     "title": "Available on larger screens",
     "description": "The Tapiz Docs workspace is currently optimized for desktop and wider screens only. Open this page on a computer or widen your window to continue."
   },
-  "tabs": {
-    "mine": "My documents",
-    "shared": "Shared with me"
-  },
   "tree": {
     "empty": "No documents yet."
   },
@@ -28,7 +24,9 @@
     "editorTab": "Document",
     "pdfTab": "PDF settings",
     "ungroupedYear": "No academic year",
-    "autosave": "AutoSave"
+    "autosave": "AutoSave",
+    "treeLabel": "Documents",
+    "emptyTitle": "Your page is ready"
   },
   "ribbon": {
     "home": "Home",
@@ -37,7 +35,9 @@
     "references": "References",
     "review": "Review",
     "help": "About",
-    "comingSoon": "This section is planned for v2 and is currently shown as a placeholder workspace."
+    "comingSoon": "This section is planned for v2 and is currently shown as a placeholder workspace.",
+    "fullscreen": "Full screen editing",
+    "exitFullscreen": "Exit full screen"
   },
   "actions": {
     "newDocument": "New document",
@@ -47,7 +47,8 @@
     "rename": "Rename",
     "share": "Share",
     "cancel": "Cancel",
-    "saveNow": "Save now"
+    "saveNow": "Save now",
+    "open": "Open document"
   },
   "dialogs": {
     "createDocumentTitle": "New document",
@@ -77,7 +78,10 @@
     "viewOnly": "You have view-only access.",
     "beingEdited": "The document is currently being edited.",
     "leaseLost": "The edit lock expired or was taken over.",
-    "leaseError": "Connection error. Please try again."
+    "leaseError": "Connection error. Please try again.",
+    "subjectReadOnly": "You can view this document because you teach this subject. Ask its owner for edit access.",
+    "subjectReadOnlyBy": "You can view this document because you teach this subject. Ask {{name}} for edit access.",
+    "beingEditedBy": "{{name}} is editing this document right now."
   },
   "editor": {
     "heading1": "Heading 1",
@@ -95,7 +99,9 @@
     "horizontalRule": "Horizontal rule",
     "table": "Table",
     "image": "Image",
-    "imageComingSoon": "Images in documents are coming soon.",
+    "imageTooLarge": "That image is larger than 5 MB. Try a smaller file.",
+    "imageWrongType": "Images must be JPG, PNG or WebP.",
+    "imageUploadFailed": "The image could not be uploaded. Please try again.",
     "paste": "Paste",
     "cut": "Cut",
     "copy": "Copy",
@@ -252,5 +258,27 @@
     "toc": "Table of contents",
     "empty": "Add headings to the document to generate a table of contents.",
     "goTo": "Go to heading"
+  },
+  "access": {
+    "canEdit": "You can edit this document",
+    "readOnly": "You can only read this document",
+    "canEditShort": "Can edit",
+    "viewOnlyShort": "View only"
+  },
+  "finder": {
+    "subjectsTitle": "Subjects",
+    "back": "Back",
+    "emptyFolder": "This folder is empty.",
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} items",
+    "newHere": "New document here",
+    "newFolderHere": "New folder here",
+    "editedAt": "edited {{when}}"
+  },
+  "presence": {
+    "label_one": "{{count}} person in this document",
+    "label_other": "{{count}} people in this document",
+    "editingBy": "{{name}} is editing",
+    "viewingBy": "{{name}} is viewing"
   }
 }

@@ -15,6 +15,7 @@ import { CharacterCount } from "@tiptap/extension-character-count";
 import { Placeholder } from "@tiptap/extension-placeholder";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Indent } from "./editor/indentExtension";
+import { StorageImage, setImageUrlResolver, type ImageUrlResolver } from "./editor/imageExtension";
 import {
   DocumentContextMenu,
   type DocumentContextMenuState,
@@ -65,16 +66,18 @@ interface Props {
   pageConfig?: PageConfig;
   onChange: (doc: TiptapDoc) => void;
   onReady?: (editor: Editor | null) => void;
+  /** Resolves a storage file id to a signed URL for inline images. */
+  resolveImageUrl?: ImageUrlResolver;
 }
 
 /**
  * Tiptap editor for the PDF-mapped scope: headings 1–3, bold/italic/underline, sub/superscript,
  * text color, highlight, font size/family, bullet/ordered lists, blockquote, horizontal rule,
- * table, text alignment and indentation. Strike/code/link/image are intentionally excluded
- * (image surfaces a "Coming soon" toast). Every styling option here is whitelisted by the
- * server sanitizer and rendered by the PDF generator so the export stays WYSIWYG.
+ * table, text alignment, indentation, and inline images (JPEG/PNG/WebP, stored by file id — see
+ * `imageExtension`). Strike/code/link are intentionally excluded. Every styling option here is
+ * whitelisted by the server sanitizer and rendered by the PDF generator so the export stays WYSIWYG.
  */
-export function DocumentEditorTiptap({ content, editable, header, footer, pageConfig = {}, onChange, onReady }: Props) {
+export function DocumentEditorTiptap({ content, editable, header, footer, pageConfig = {}, onChange, onReady, resolveImageUrl }: Props) {
   const { t } = useTranslation("documents");
   const [zoom, setZoom] = useState(1);
   const editor = useEditor({
@@ -95,6 +98,7 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
       Superscript,
       TextAlign.configure({ types: ["heading", "paragraph"] }),
       Indent,
+      StorageImage,
       Table.configure({ resizable: false }),
       TableRow,
       TableHeader,
@@ -123,6 +127,18 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
     onReady?.(editor ?? null);
     return () => onReady?.(null);
   }, [editor, onReady]);
+
+  /*
+   * Image URLs resolve asynchronously, after `renderHTML` has already run without them. Publishing
+   * the new resolver and re-dispatching an empty transaction repaints the resolved `src` without
+   * modifying the document, so it never marks the doc dirty, never enters the undo stack, and never
+   * triggers a spurious autosave.
+   */
+  useEffect(() => {
+    if (!editor || editor.isDestroyed) return;
+    setImageUrlResolver(editor, resolveImageUrl);
+    editor.view.dispatch(editor.view.state.tr.setMeta("addToHistory", false));
+  }, [editor, resolveImageUrl]);
 
   return (
     <div className="relative flex min-h-0 flex-1 flex-col bg-ink-300">

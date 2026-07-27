@@ -423,5 +423,9 @@
   "a11y": {
     "toggleTheme": "Toggle theme",
     "legalNavigation": "Legal navigation"
+  },
+  "finder": {
+    "canEdit": "Can edit",
+    "viewOnly": "View only"
   }
 }

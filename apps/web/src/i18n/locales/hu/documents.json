@@ -9,10 +9,6 @@
     "title": "Nagyobb képernyőn érhető el",
     "description": "A Tapiz Docs munkaterület jelenleg csak asztali és szélesebb képernyőkre van optimalizálva. Nyissa meg ezt az oldalt számítógépen, vagy növelje az ablak méretét a folytatáshoz."
   },
-  "tabs": {
-    "mine": "Saját dokumentumok",
-    "shared": "Velem megosztva"
-  },
   "tree": {
     "empty": "Még nincs dokumentum."
   },
@@ -28,7 +24,9 @@
     "editorTab": "Dokumentum",
     "pdfTab": "PDF beállítások",
     "ungroupedYear": "Nincs tanév",
-    "autosave": "AutoSave"
+    "autosave": "AutoSave",
+    "treeLabel": "Dokumentumok",
+    "emptyTitle": "A lap készen áll"
   },
   "ribbon": {
     "home": "Kezdőlap",
@@ -37,7 +35,9 @@
     "references": "Hivatkozások",
     "review": "Áttekintés",
     "help": "Névjegy",
-    "comingSoon": "Ez a szakasz a v2-re van tervezve, jelenleg csak helyőrző munkaterületként látható."
+    "comingSoon": "Ez a szakasz a v2-re van tervezve, jelenleg csak helyőrző munkaterületként látható.",
+    "fullscreen": "Szerkesztés teljes képernyőn",
+    "exitFullscreen": "Kilépés a teljes képernyőből"
   },
   "actions": {
     "newDocument": "Új dokumentum",
@@ -47,7 +47,8 @@
     "rename": "Átnevezés",
     "share": "Megosztás",
     "cancel": "Mégse",
-    "saveNow": "Mentés most"
+    "saveNow": "Mentés most",
+    "open": "Dokumentum megnyitása"
   },
   "dialogs": {
     "createDocumentTitle": "Új dokumentum",
@@ -77,7 +78,10 @@
     "viewOnly": "Csak megtekintési hozzáférése van.",
     "beingEdited": "A dokumentumot jelenleg szerkesztik.",
     "leaseLost": "A szerkesztési zárolás lejárt vagy átvették.",
-    "leaseError": "Kapcsolati hiba. Kérjük, próbálja újra."
+    "leaseError": "Kapcsolati hiba. Kérjük, próbálja újra.",
+    "subjectReadOnly": "Ezt a dokumentumot azért látja, mert Ön is oktatja ezt a tantárgyat. Kérjen szerkesztési hozzáférést a tulajdonostól.",
+    "subjectReadOnlyBy": "Ezt a dokumentumot azért látja, mert Ön is oktatja ezt a tantárgyat. Kérjen szerkesztési hozzáférést {{name}} oktatótól.",
+    "beingEditedBy": "{{name}} éppen most szerkeszti ezt a dokumentumot."
   },
   "editor": {
     "heading1": "Címsor 1",
@@ -95,7 +99,9 @@
     "horizontalRule": "Vízszintes vonal",
     "table": "Táblázat",
     "image": "Kép",
-    "imageComingSoon": "A dokumentumokban lévő képek hamarosan érkeznek.",
+    "imageTooLarge": "A kép nagyobb 5 MB-nál. Válasszon kisebb fájlt.",
+    "imageWrongType": "A képek csak JPG, PNG vagy WebP formátumúak lehetnek.",
+    "imageUploadFailed": "A képet nem sikerült feltölteni. Kérjük, próbálja újra.",
     "paste": "Beillesztés",
     "cut": "Kivágás",
     "copy": "Másolás",
@@ -252,5 +258,27 @@
     "toc": "Tartalomjegyzék",
     "empty": "Adjon címsorokat a dokumentumhoz a tartalomjegyzék generálásához.",
     "goTo": "Ugrás a címsorhoz"
+  },
+  "access": {
+    "canEdit": "Szerkesztheti ezt a dokumentumot",
+    "readOnly": "Ezt a dokumentumot csak olvashatja",
+    "canEditShort": "Szerkeszthető",
+    "viewOnlyShort": "Csak olvasható"
+  },
+  "finder": {
+    "subjectsTitle": "Tantárgyak",
+    "back": "Vissza",
+    "emptyFolder": "Ez a mappa üres.",
+    "itemCount_one": "{{count}} elem",
+    "itemCount_other": "{{count}} elem",
+    "newHere": "Új dokumentum itt",
+    "newFolderHere": "Új mappa itt",
+    "editedAt": "módosítva {{when}}"
+  },
+  "presence": {
+    "label_one": "{{count}} személy a dokumentumban",
+    "label_other": "{{count}} személy a dokumentumban",
+    "editingBy": "{{name}} szerkeszti",
+    "viewingBy": "{{name}} megtekinti"
   }
 }

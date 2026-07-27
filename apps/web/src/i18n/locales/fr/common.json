@@ -423,5 +423,9 @@
   "a11y": {
     "legalNavigation": "Navigation juridique",
     "toggleTheme": "Changer de thème"
+  },
+  "finder": {
+    "canEdit": "Modification",
+    "viewOnly": "Lecture seule"
   }
 }

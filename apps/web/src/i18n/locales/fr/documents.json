@@ -9,10 +9,6 @@
     "title": "Disponible sur écran plus large",
     "description": "L'espace de travail Tapiz Docs est actuellement optimisé uniquement pour le bureau et les écrans plus larges. Ouvrez cette page sur un ordinateur ou agrandissez la fenêtre pour continuer."
   },
-  "tabs": {
-    "mine": "Mes documents",
-    "shared": "Partagés avec moi"
-  },
   "tree": {
     "empty": "Aucun document pour l'instant."
   },
@@ -28,7 +24,9 @@
     "editorTab": "Document",
     "pdfTab": "Paramètres PDF",
     "ungroupedYear": "Sans année universitaire",
-    "autosave": "AutoSave"
+    "autosave": "AutoSave",
+    "treeLabel": "Documents",
+    "emptyTitle": "Votre page est prête"
   },
   "ribbon": {
     "home": "Accueil",
@@ -37,7 +35,9 @@
     "references": "Références",
     "review": "Révision",
     "help": "À propos",
-    "comingSoon": "Cette section est prévue pour la v2 et n'est affichée pour l'instant que comme espace réservé."
+    "comingSoon": "Cette section est prévue pour la v2 et n'est affichée pour l'instant que comme espace réservé.",
+    "fullscreen": "Édition en plein écran",
+    "exitFullscreen": "Quitter le plein écran"
   },
   "actions": {
     "newDocument": "Nouveau document",
@@ -47,7 +47,8 @@
     "rename": "Renommer",
     "share": "Partager",
     "cancel": "Annuler",
-    "saveNow": "Enregistrer maintenant"
+    "saveNow": "Enregistrer maintenant",
+    "open": "Ouvrir le document"
   },
   "dialogs": {
     "createDocumentTitle": "Nouveau document",
@@ -77,7 +78,10 @@
     "viewOnly": "Vous avez un accès en lecture seule.",
     "beingEdited": "Le document est en cours d'édition.",
     "leaseLost": "Le verrou d'édition a expiré ou a été repris.",
-    "leaseError": "Erreur de connexion. Veuillez réessayer."
+    "leaseError": "Erreur de connexion. Veuillez réessayer.",
+    "subjectReadOnly": "Vous pouvez consulter ce document car vous enseignez cette matière. Demandez l'accès en modification au propriétaire.",
+    "subjectReadOnlyBy": "Vous pouvez consulter ce document car vous enseignez cette matière. Demandez l'accès en modification à {{name}}.",
+    "beingEditedBy": "{{name}} modifie ce document en ce moment."
   },
   "editor": {
     "heading1": "Titre 1",
@@ -95,7 +99,9 @@
     "horizontalRule": "Ligne horizontale",
     "table": "Tableau",
     "image": "Image",
-    "imageComingSoon": "Les images dans les documents arrivent bientôt.",
+    "imageTooLarge": "Cette image dépasse 5 Mo. Choisissez un fichier plus léger.",
+    "imageWrongType": "Les images doivent être au format JPG, PNG ou WebP.",
+    "imageUploadFailed": "L'image n'a pas pu être envoyée. Veuillez réessayer.",
     "paste": "Coller",
     "cut": "Couper",
     "copy": "Copier",
@@ -252,5 +258,27 @@
     "toc": "Table des matières",
     "empty": "Ajoutez des titres au document pour générer une table des matières.",
     "goTo": "Aller au titre"
+  },
+  "access": {
+    "canEdit": "Vous pouvez modifier ce document",
+    "readOnly": "Vous pouvez seulement lire ce document",
+    "canEditShort": "Modification",
+    "viewOnlyShort": "Lecture seule"
+  },
+  "finder": {
+    "subjectsTitle": "Matières",
+    "back": "Retour",
+    "emptyFolder": "Ce dossier est vide.",
+    "itemCount_one": "{{count}} élément",
+    "itemCount_other": "{{count}} éléments",
+    "newHere": "Nouveau document ici",
+    "newFolderHere": "Nouveau dossier ici",
+    "editedAt": "modifié {{when}}"
+  },
+  "presence": {
+    "label_one": "{{count}} personne dans ce document",
+    "label_other": "{{count}} personnes dans ce document",
+    "editingBy": "{{name}} modifie",
+    "viewingBy": "{{name}} consulte"
   }
 }

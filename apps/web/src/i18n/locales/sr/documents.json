@@ -9,10 +9,6 @@
     "title": "Pristup je dostupan na većem ekranu",
     "description": "Tapiz Docs radni prostor je trenutno optimizovan samo za desktop i šire ekrane. Otvorite ovu stranicu na računaru ili proširite prozor kako biste nastavili rad."
   },
-  "tabs": {
-    "mine": "Moji dokumenti",
-    "shared": "Deljeno sa mnom"
-  },
   "tree": {
     "empty": "Još nema dokumenata."
   },
@@ -28,7 +24,9 @@
     "editorTab": "Dokument",
     "pdfTab": "PDF podešavanja",
     "ungroupedYear": "Bez akademske godine",
-    "autosave": "AutoSave"
+    "autosave": "AutoSave",
+    "treeLabel": "Dokumenti",
+    "emptyTitle": "Stranica je spremna"
   },
   "ribbon": {
     "home": "Početak",
@@ -37,7 +35,9 @@
     "references": "Reference",
     "review": "Pregled",
     "help": "O aplikaciji",
-    "comingSoon": "Ova sekcija stiže u v2 i trenutno je prikazana samo kao planirana radna zona."
+    "comingSoon": "Ova sekcija stiže u v2 i trenutno je prikazana samo kao planirana radna zona.",
+    "fullscreen": "Uređivanje preko celog ekrana",
+    "exitFullscreen": "Izađi iz punog ekrana"
   },
   "actions": {
     "newDocument": "Novi dokument",
@@ -47,7 +47,8 @@
     "rename": "Preimenuj",
     "share": "Podeli",
     "cancel": "Otkaži",
-    "saveNow": "Sačuvaj odmah"
+    "saveNow": "Sačuvaj odmah",
+    "open": "Otvori dokument"
   },
   "dialogs": {
     "createDocumentTitle": "Novi dokument",
@@ -77,7 +78,10 @@
     "viewOnly": "Imate pristup samo za pregled.",
     "beingEdited": "Dokument se trenutno uređuje.",
     "leaseLost": "Zaključavanje za uređivanje je isteklo ili preuzeto.",
-    "leaseError": "Greška u komunikaciji sa serverom. Pokušajte ponovo."
+    "leaseError": "Greška u komunikaciji sa serverom. Pokušajte ponovo.",
+    "subjectReadOnly": "Dokument vidite jer predajete na ovom predmetu. Zatražite pristup za izmenu od vlasnika.",
+    "subjectReadOnlyBy": "Dokument vidite jer predajete na ovom predmetu. Zatražite pristup za izmenu od {{name}}.",
+    "beingEditedBy": "{{name}} trenutno uređuje ovaj dokument."
   },
   "editor": {
     "heading1": "Naslov 1",
@@ -95,7 +99,9 @@
     "horizontalRule": "Horizontalna linija",
     "table": "Tabela",
     "image": "Slika",
-    "imageComingSoon": "Slike u dokumentu uskoro stižu.",
+    "imageTooLarge": "Slika je veća od 5 MB. Izaberite manju datoteku.",
+    "imageWrongType": "Slike moraju biti JPG, PNG ili WebP.",
+    "imageUploadFailed": "Slika nije poslata. Pokušajte ponovo.",
     "paste": "Nalepi",
     "cut": "Iseci",
     "copy": "Kopiraj",
@@ -252,5 +258,29 @@
     "toc": "Sadržaj",
     "empty": "Dodajte naslove u dokument da biste generisali sadržaj.",
     "goTo": "Idi na naslov"
+  },
+  "access": {
+    "canEdit": "Možete uređivati ovaj dokument",
+    "readOnly": "Ovaj dokument možete samo čitati",
+    "canEditShort": "Može da uređuje",
+    "viewOnlyShort": "Samo pregled"
+  },
+  "finder": {
+    "subjectsTitle": "Predmeti",
+    "back": "Nazad",
+    "emptyFolder": "Ovaj folder je prazan.",
+    "itemCount_one": "{{count}} stavka",
+    "itemCount_few": "{{count}} stavke",
+    "itemCount_other": "{{count}} stavki",
+    "newHere": "Novi dokument ovde",
+    "newFolderHere": "Novi folder ovde",
+    "editedAt": "izmenjeno {{when}}"
+  },
+  "presence": {
+    "label_one": "{{count}} osoba u dokumentu",
+    "label_few": "{{count}} osobe u dokumentu",
+    "label_other": "{{count}} osoba u dokumentu",
+    "editingBy": "{{name}} uređuje",
+    "viewingBy": "{{name}} pregleda"
   }
 }

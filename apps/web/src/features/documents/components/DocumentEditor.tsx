@@ -4,13 +4,20 @@ import { Info, Skeleton, SidePanel } from "@tapizlabs/ui";
 import { DocsLogoMark } from "./DocsLogoMark";
 import type { Editor } from "@tiptap/react";
 import { useDocument } from "../hooks/useDocument";
+import { useSubjectAssistants } from "../../subjects";
 import { useDocumentLease } from "../hooks/useDocumentLease";
+import { useDocumentPresence } from "../hooks/useDocumentPresence";
+import { useAuth } from "../../auth/hooks/useAuth";
+import { DocumentPresenceBar } from "./DocumentPresenceBar";
 import { useDocumentAutosave, type DocumentDraft } from "../hooks/useDocumentAutosave";
 import type { TiptapDoc } from "../models/DocumentContent";
 import { EMPTY_DOC } from "../models/DocumentContent";
 import type { PageConfig, HeaderConfig, FooterConfig } from "../models/DocumentConfig";
 import { useDocumentTitleEdit } from "../hooks/useDocumentTitleEdit";
 import { useDocumentKeyboardShortcuts } from "../hooks/useDocumentKeyboardShortcuts";
+import { useInlineImages, INLINE_IMAGE_ACCEPT } from "../../../shared/hooks/useInlineImages";
+import { collectImageFileIds } from "../models/DocumentContent";
+import { documentService } from "@tapizlabs/sdk/documents";
 import { useToast } from "../../../shared/hooks/useToast";
 import { DocumentEditorTiptap } from "./DocumentEditorTiptap";
 import { SaveStatusIndicator } from "./SaveStatusIndicator";
@@ -64,6 +71,13 @@ export function DocumentEditor({ documentId }: Props) {
 
   const canEditPermission = doc?.permission === "owner" || doc?.permission === "edit";
   const { state: leaseState, sessionId, canEdit } = useDocumentLease(documentId, !!canEditPermission);
+
+  const { user } = useAuth();
+  const presenceMembers = useDocumentPresence(documentId, {
+    name: [user?.firstName, user?.lastName].filter(Boolean).join(" "),
+    assistantId: user?.sub ?? null,
+    editing: canEdit && leaseState === "held",
+  });
   const editable = canEdit;
 
   const draftRef = useRef<DocumentDraft>({
@@ -77,6 +91,15 @@ export function DocumentEditor({ documentId }: Props) {
   const [editorInstance, setEditorInstance] = useState<Editor | null>(null);
   const [wordCount, setWordCount] = useState(0);
   const [, setEditorTick] = useState(0);
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const [editorFullscreen, setEditorFullscreen] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
+
+  const { urlFor, uploadImage, ensureResolved, validate } = useInlineImages({
+    upload: (file) => documentService.uploadImage(documentId, file).then((r) => r.data),
+    resolveUrl: (fileId) => documentService.getImageUrl(documentId, fileId).then((r) => r.data.url),
+  });
 
   const { status, markDirty, flush } = useDocumentAutosave(documentId, draftRef, sessionId, editable);
 
@@ -134,6 +157,28 @@ export function DocumentEditor({ documentId }: Props) {
     setEditorInstance(editor);
   }, []);
 
+  const toggleEditorFullscreen = useCallback(() => {
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => {});
+      return;
+    }
+    void shellRef.current?.requestFullscreen().catch(() => {});
+  }, []);
+
+  /*
+   * Track the real fullscreen state rather than assuming the toggle worked: Esc, F11 and the
+   * browser's own chrome can all leave fullscreen without the button being pressed, and
+   * `requestFullscreen` can be rejected outright.
+   */
+  useEffect(() => {
+    const sync = () => {
+      const el = shellRef.current;
+      setEditorFullscreen(Boolean(el && document.fullscreenElement === el));
+    };
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
+
   useEffect(() => {
     if (!editorInstance) return;
     const update = () => {
@@ -157,18 +202,83 @@ export function DocumentEditor({ documentId }: Props) {
     return () => window.removeEventListener("beforeunload", handler);
   }, [status]);
 
+  /*
+   * Opens the OS picker, uploads, then inserts a node holding only the storage file id. The bytes
+   * go straight to the storage service; the document JSON never carries them.
+   */
   const onImageClick = useCallback(() => {
-    showToast(t("editor.imageComingSoon"), false);
-  }, [showToast, t]);
+    if (!editable) return;
+    fileInputRef.current?.click();
+  }, [editable]);
+
+  const onImageSelected = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    // Reset immediately so picking the same file twice in a row still fires a change event.
+    e.target.value = "";
+    if (!file) return;
+
+    const problem = validate(file);
+    if (problem) {
+      showToast(problem === "size" ? t("editor.imageTooLarge") : t("editor.imageWrongType"), false);
+      return;
+    }
+
+    setUploadingImage(true);
+    try {
+      const { fileId, width, height } = await uploadImage(file);
+      // Portrait images would overflow the text column at full width, so cap those at 60%.
+      const isPortrait = width !== null && height !== null && height > width;
+      editorInstance?.chain().focus().setStorageImage({
+        fileId,
+        width: isPortrait ? 60 : 100,
+        alt: file.name,
+      }).run();
+    } catch {
+      showToast(t("editor.imageUploadFailed"), false);
+    } finally {
+      setUploadingImage(false);
+    }
+  }, [validate, uploadImage, editorInstance, showToast, t]);
+
+  // Resolve every image already in the loaded document, so they paint on first render rather than
+  // appearing one by one as the user scrolls past them.
+  useEffect(() => {
+    if (doc?.content) ensureResolved(collectImageFileIds(doc.content as TiptapDoc));
+  }, [doc?.content, ensureResolved]);
 
   const onManualSave = useCallback(() => {
     void flush();
   }, [flush]);
 
+  /*
+   * Names for the read-only notices. Reuses the subject-assistants query (5 min staleTime) rather
+   * than widening the document response with names only these strings need.
+   */
+  const { data: subjectAssistants = [] } = useSubjectAssistants(doc?.subjectId ?? null);
+  const nameOf = (assistantId: number | null | undefined): string | null => {
+    if (assistantId == null) return null;
+    const member = subjectAssistants.find((m) => m.id === assistantId);
+    return member ? `${member.firstName} ${member.lastName}` : null;
+  };
+
   const readOnlyNotice = (() => {
     if (!doc) return null;
+    /*
+     * `subject` is the implicit grant every assistant on the subject now gets. Unlike a deliberate
+     * `view` share, the reader has no idea why they cannot edit or who can grant it, so name the
+     * owner — that is what turns the notice into something actionable.
+     */
+    if (doc.permission === "subject") {
+      const ownerName = nameOf(doc.ownerAssistantId);
+      return ownerName
+        ? t("status.subjectReadOnlyBy", { name: ownerName })
+        : t("status.subjectReadOnly");
+    }
     if (!canEditPermission) return t("status.viewOnly");
-    if (leaseState === "denied") return t("status.beingEdited");
+    if (leaseState === "denied") {
+      const holder = nameOf(doc.editingByAssistantId);
+      return holder ? t("status.beingEditedBy", { name: holder }) : t("status.beingEdited");
+    }
     if (leaseState === "lost" || status === "conflict") return t("status.leaseLost");
     if (leaseState === "error") return t("status.leaseError");
     return null;
@@ -204,7 +314,13 @@ export function DocumentEditor({ documentId }: Props) {
 
   return (
     <div
-      className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl border border-border/55 bg-ink-300/70 shadow-sm"
+      ref={shellRef}
+      // In fullscreen the shell IS the viewport, so the card treatment (rounding, border,
+      // elevation) is dropped and the surface is made opaque - a translucent fill has no page
+      // behind it once the element is promoted to the browser's fullscreen layer.
+      className={`flex min-h-0 flex-1 flex-col overflow-hidden ${
+        editorFullscreen ? "h-screen bg-ink-300" : "rounded-3xl border border-border/55 bg-ink-300/70 shadow-sm"
+      }`}
     >
       <div className="border-b border-border/45 bg-ink-300/90">
         <div className="flex min-h-12 items-center gap-3 px-4 py-2 text-txt-1">
@@ -271,10 +387,17 @@ export function DocumentEditor({ documentId }: Props) {
                 {wordCount} {t("review.words").toLowerCase()}
               </span>
             )}
+            <DocumentPresenceBar members={presenceMembers} />
             <SaveStatusIndicator status={status} leaseState={leaseState} />
           </div>
         </div>
-        <RibbonTabs activeTab={activeTab} onTabChange={setActiveTab} onHelpClick={() => setIsHelpOpen(true)} />
+        <RibbonTabs
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          onHelpClick={() => setIsHelpOpen(true)}
+          editorFullscreen={editorFullscreen}
+          onToggleEditorFullscreen={toggleEditorFullscreen}
+        />
       </div>
 
       <div className="flex-1 min-h-0">
@@ -290,7 +413,7 @@ export function DocumentEditor({ documentId }: Props) {
           {activeTab === "review" && <ReviewPanel editor={editorInstance} />}
           {activeTab === "references" && <ReferencesPanel editor={editorInstance} />}
           {(activeTab === "home" || activeTab === "insert") && editorEditable && editorInstance && (
-            <DocumentToolbar editor={editorInstance} onImageClick={onImageClick} mode={activeTab} />
+            <DocumentToolbar editor={editorInstance} onImageClick={onImageClick} mode={activeTab} imageUploading={uploadingImage} />
           )}
           {(activeTab === "header" || activeTab === "footer") && (
             <DocumentPdfConfigPanel
@@ -318,6 +441,15 @@ export function DocumentEditor({ documentId }: Props) {
             pageConfig={pageConfig}
             onChange={onContentChange}
             onReady={onEditorReady}
+            resolveImageUrl={urlFor}
+          />
+          {/* Hidden picker driven by the ribbon's image button. */}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept={INLINE_IMAGE_ACCEPT}
+            className="hidden"
+            onChange={(e) => { void onImageSelected(e); }}
           />
         </div>
       </div>
