@@ -353,3 +353,28 @@
 html.a11y-reduce-motion .tapiz-doc-context-menu {
   animation-duration: 1ms !important;
 }
+
+/*
+ * Inline images. Block-level and centered so they behave like a figure in the text flow rather
+ * than an inline glyph. `width` is set per node as a percentage of the text column, so the height
+ * follows the aspect ratio automatically and the same proportion carries into the PDF.
+ */
+.tapiz-doc-image {
+  display: block;
+  margin: 0.75rem auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+/* An unresolved src (signed URL still loading, or expired) must not show a broken-image glyph. */
+.tapiz-doc-image[src=""] {
+  min-height: 6rem;
+  background: color-mix(in srgb, var(--color-ink-300) 40%, transparent);
+  border: 1px dashed var(--color-border);
+}
+
+.ProseMirror .tapiz-doc-image.ProseMirror-selectednode {
+  outline: 2px solid var(--color-primary-300);
+  outline-offset: 2px;
+}

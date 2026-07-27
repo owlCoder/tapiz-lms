@@ -10,9 +10,11 @@ const CASE_TRANSFORMS: CaseTransform[] = ["upper", "lower", "title", "sentence"]
 interface Props {
   editor: Editor;
   onImageClick: () => void;
+  /** Disables the image button while an upload is in flight. */
+  imageUploading?: boolean;
 }
 
-export function InsertRibbon({ editor, onImageClick }: Props) {
+export function InsertRibbon({ editor, onImageClick, imageUploading }: Props) {
   const { t } = useTranslation("documents");
   const tableBtnRef = useRef<HTMLButtonElement | null>(null);
   const [tablePickerOpen, setTablePickerOpen] = useState(false);
@@ -63,9 +65,10 @@ export function InsertRibbon({ editor, onImageClick }: Props) {
             type="button"
             title={t("editor.image")}
             onClick={onImageClick}
-            className="flex h-14 w-13 flex-col items-center justify-center gap-1 rounded-xl border border-border/55 bg-ink-300 text-txt-1 transition-colors hover:bg-ink-400"
+            disabled={imageUploading}
+            className="flex h-14 w-13 flex-col items-center justify-center gap-1 rounded-xl border border-border/55 bg-ink-300 text-txt-1 transition-colors hover:bg-ink-400 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <ImageIcon size={22} />
+            <span className={imageUploading ? "animate-pulse" : undefined}><ImageIcon size={22} /></span>
             <span className="text-[0.5625rem] leading-none">{t("editor.image")}</span>
           </button>
         </div>
