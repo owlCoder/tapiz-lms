@@ -36,6 +36,13 @@ interface UseCanvasInteractionArgs {
   onCommit: () => void;
   /** Replaces the whole element selection — used by the marquee. */
   onSelectMany?: (ids: string[]) => void;
+  /**
+   * Called when a move/resize/rotate begins and ends. The editor collapses
+   * everything in between into one undo step; without it, each pointer-move
+   * frame became its own history entry.
+   */
+  onGestureStart?: () => void;
+  onGestureEnd?: () => void;
 }
 
 /**
@@ -47,6 +54,7 @@ interface UseCanvasInteractionArgs {
  */
 export function useCanvasInteraction({
   slide, selectedId, selectedIds, editable, scale, onChange, onCommit, onSelectMany,
+  onGestureStart, onGestureEnd,
 }: UseCanvasInteractionArgs) {
   const dragRef = useRef<DragMode | null>(null);
   /* Start positions of the non-primary elements in a group drag, captured on
@@ -63,25 +71,34 @@ export function useCanvasInteraction({
   const movedRef = useRef(false);
 
   const selected = slide?.elements.find((e) => e.id === selectedId) ?? null;
-  const groupIds = selectedIds && selectedIds.length > 1 ? selectedIds : null;
+  /* Ids being dragged in the current gesture, captured at pointer-down. Snapping
+     reads this rather than `groupIds` so it stays right even when the callback
+     that started the drag was created on an earlier render. */
+  const movingIdsRef = useRef<string[]>([]);
 
   // Snapping ignores every element being dragged, not just the primary one.
   const otherRects = useCallback((): Rect[] => {
-    const moving = new Set(groupIds ?? (selectedId ? [selectedId] : []));
+    const moving = new Set(movingIdsRef.current);
     return (slide?.elements ?? [])
       .filter((e) => !moving.has(e.id))
       .map((e) => ({ x: e.x, y: e.y, w: e.w, h: e.h }));
-  }, [slide, selectedId, groupIds]);
+  }, [slide]);
 
   /**
    * Starts a move drag.
    *
-   * `target` is passed in rather than read from `selected`: the caller has just
-   * called `onSelect(id)` in the same handler, so this render's `selected` is
-   * still the *previously* selected element, and a first click on a new element
-   * would drag the wrong one (or nothing at all).
+   * `target` and `groupTargets` are passed in rather than read from `selected` /
+   * `selectedIds`: the caller has just called `onSelect(id)` in the same handler,
+   * so this render's values are still the *previous* ones, and this callback may
+   * itself have been created on an earlier render. A first click on a new element
+   * would otherwise drag the wrong one, and pressing a co-selected element saw an
+   * empty group and dragged it alone instead of moving the whole selection.
    */
-  const beginMove = useCallback((e: React.PointerEvent, target?: SlideElement) => {
+  const beginMove = useCallback((
+    e: React.PointerEvent,
+    target?: SlideElement,
+    groupTargets?: SlideElement[],
+  ) => {
     const element = target ?? selected;
     // A locked element is selectable but never draggable, whether it was reached
     // by a direct click or as the primary of a multi-selection.
@@ -100,13 +117,13 @@ export function useCanvasInteraction({
       startY: e.clientY,
       origin: { x: element.x, y: element.y, w: element.w, h: element.h },
     };
-    groupOriginRef.current = groupIds
-      ? (slide?.elements ?? [])
-        .filter((el) => groupIds.includes(el.id) && el.id !== element.id && !el.locked)
-        .map((el) => ({ id: el.id, x: el.x, y: el.y }))
-      : [];
+    groupOriginRef.current = (groupTargets ?? [])
+      .filter((el) => el.id !== element.id && !el.locked)
+      .map((el) => ({ id: el.id, x: el.x, y: el.y }));
+    movingIdsRef.current = [element.id, ...groupOriginRef.current.map((g) => g.id)];
+    onGestureStart?.();
     setDragging(true);
-  }, [editable, selected, groupIds, slide]);
+  }, [editable, selected, onGestureStart]);
 
   const beginResize = useCallback((handle: ResizeHandle) => (e: React.PointerEvent) => {
     if (!editable || !selected) return;
@@ -124,8 +141,11 @@ export function useCanvasInteraction({
       startY: e.clientY,
       origin: { x: selected.x, y: selected.y, w: selected.w, h: selected.h },
     };
+    // Resize and rotate act on the primary alone, never on the whole selection.
+    movingIdsRef.current = [selected.id];
+    onGestureStart?.();
     setDragging(true);
-  }, [editable, selected]);
+  }, [editable, selected, onGestureStart]);
 
   const beginRotate = useCallback((e: React.PointerEvent) => {
     if (!editable || !selected) return;
@@ -149,8 +169,10 @@ export function useCanvasInteraction({
       startAngle: Math.atan2(e.clientY - cy, e.clientX - cx) * (180 / Math.PI),
       origin: selected.rotation,
     };
+    movingIdsRef.current = [selected.id];
+    onGestureStart?.();
     setDragging(true);
-  }, [editable, selected]);
+  }, [editable, selected, onGestureStart]);
 
   /**
    * Rubber-band select, started from empty canvas. `deckPointFromEvent` converts
@@ -171,6 +193,7 @@ export function useCanvasInteraction({
     /* No band yet: it is published by `onMarqueeMove` once the press has moved
        far enough to be a drag, so a plain click draws nothing. */
     movedRef.current = false;
+    movingIdsRef.current = [];
     setDragging(true);
   }, [editable, selectedIds]);
 
@@ -250,13 +273,19 @@ export function useCanvasInteraction({
     if (!drag) return;
     dragRef.current = null;
     groupOriginRef.current = [];
+    movingIdsRef.current = [];
     setGuides([]);
     setDragging(false);
     setMarquee(null);
     // A marquee only changed the selection, never the deck, so committing would
     // push an empty entry onto the undo stack and mark the draft dirty.
-    if (drag.kind !== "marquee") onCommit();
-  }, [onCommit]);
+    if (drag.kind !== "marquee") {
+      onCommit();
+      /* Closed after the commit: the gesture must still be open while the last
+         frame is written, or that frame would start a second undo entry. */
+      onGestureEnd?.();
+    }
+  }, [onCommit, onGestureEnd]);
 
   return {
     beginMove, beginResize, beginRotate, beginMarquee,

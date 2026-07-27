@@ -362,5 +362,18 @@
     "importArchiveBusy": "Увоз у току...",
     "importFailed": "Овај фајл није могуће увести. Проверите да ли је Тапиз фајл.",
     "importSucceeded": "Увоз је завршен."
+  },
+  "canvasMenu": {
+    "label": "Радње над елементом",
+    "lock_one": "Закључај",
+    "lock_few": "Закључај {{count}} елемента",
+    "lock_other": "Закључај {{count}} елемената",
+    "unlock_one": "Откључај",
+    "unlock_few": "Откључај {{count}} елемента",
+    "unlock_other": "Откључај {{count}} елемената",
+    "duplicate": "Дуплирај",
+    "bringFront": "Доведи напред",
+    "sendBack": "Пошаљи назад",
+    "delete": "Обриши"
   }
 }

@@ -8,6 +8,7 @@ import type {
   ShapeKind,
   Slide,
   SlideElement,
+  TextElement,
 } from "../models";
 import type { DeckSaveStatus } from "../hooks";
 import {
@@ -48,6 +49,11 @@ interface SlideToolbarProps {
   editable: boolean;
   saveStatus: DeckSaveStatus;
   selected: SlideElement | null;
+  /**
+   * The full selection. Style changes apply to every text element in it, so
+   * Ctrl+clicking several blocks and picking a size restyles all of them.
+   */
+  selectedElements?: SlideElement[];
   onBack: () => void;
   onAddText: () => void;
   onAddShape: (shape: ShapeKind) => void;
@@ -216,7 +222,7 @@ function AlignGlyph({ align }: { align: TextFormatting["align"] }) {
     : align === "right" ? ["70%", "100%", "82%"]
     : ["70%", "100%", "82%"];
   return (
-    <span className={`flex w-4 flex-col gap-[2px] ${align === "center" ? "items-center" : align === "right" ? "items-end" : "items-start"}`}>
+    <span className={`flex w-4 flex-col gap-0.5 ${align === "center" ? "items-center" : align === "right" ? "items-end" : "items-start"}`}>
       {widths.map((width, index) => (
         <span key={index} className="h-px bg-current" style={{ width }} />
       ))}
@@ -234,7 +240,7 @@ function MetricInput({
   onChange: (value: number) => void;
 }) {
   return (
-    <label className="grid min-w-[116px] grid-cols-[18px_1fr] items-center gap-1.5 text-2xs font-semibold text-txt-4">
+    <label className="grid min-w-29 grid-cols-[18px_1fr] items-center gap-1.5 text-2xs font-semibold text-txt-4">
       <span className="text-center">{label}</span>
       <span className="relative">
         <Input
@@ -317,6 +323,7 @@ export function SlideToolbar({
   editable,
   saveStatus,
   selected,
+  selectedElements,
   onBack,
   onAddText,
   onAddShape,
@@ -363,12 +370,39 @@ export function SlideToolbar({
     (offset) => DECK_TEMPLATES[(currentThemeIndex + offset + 1) % DECK_TEMPLATES.length],
   );
 
+  /*
+   * Applies a style change to every selected text element, not just the primary
+   * one, so Ctrl+clicking a row of blocks and picking a size restyles all of
+   * them. Each element's own formatting is the base for the patch — spreading
+   * the primary's formatting instead would flatten per-block colour and weight
+   * onto the whole selection.
+   */
   const updateTextFormatting = (patch: Partial<TextFormatting>) => {
-    if (!selected || selected.type !== "text" || !textFormatting) return;
-    onUpdateElement(selected.id, {
-      content: docFromText(textOf(selected), { ...textFormatting, ...patch }),
-    } as Partial<SlideElement>);
+    const targets = (selectedElements?.length ? selectedElements : selected ? [selected] : [])
+      .filter((element): element is TextElement => element.type === "text" && !element.locked);
+    if (!targets.length) return;
+    for (const element of targets) {
+      onUpdateElement(element.id, {
+        content: docFromText(textOf(element), { ...textFormattingOf(element), ...patch }),
+      } as Partial<SlideElement>);
+    }
   };
+
+  /*
+   * Line height and letter spacing live on the element rather than inside its
+   * content doc, so they patch directly — but across the same selection as
+   * `updateTextFormatting`, or the spacing menus would silently apply to one
+   * block while the size picker next to them applied to all.
+   */
+  const updateTextSpacing = (patch: Pick<Partial<TextElement>, "lineHeight" | "letterSpacing">) => {
+    const targets = (selectedElements?.length ? selectedElements : selected ? [selected] : [])
+      .filter((element) => element.type === "text" && !element.locked);
+    for (const element of targets) onUpdateElement(element.id, patch as Partial<SlideElement>);
+  };
+
+  /** Non-text members of the selection, for the shared colour swatch. */
+  const colourTargets = (selectedElements?.length ? selectedElements : selected ? [selected] : [])
+    .filter((element) => element.type !== "text" && !element.locked);
 
   return (
     <div className="relative z-30 shrink-0 border-b border-border/60 bg-ink-100/95 backdrop-blur">
@@ -568,10 +602,21 @@ export function SlideToolbar({
                       : slideBackground}
                 title={selected ? t(`inspector.type.${selected.type}`) : t("inspector.background")}
                 onChange={(color) => {
-                  if (!selected) onSlideBackground(color);
-                  else if (selected.type === "text") updateTextFormatting({ color });
-                  else if (selected.type === "shape") onUpdateElement(selected.id, { fill: color } as Partial<SlideElement>);
-                  else if (selected.type === "line") onUpdateElement(selected.id, { stroke: color } as Partial<SlideElement>);
+                  if (!selected) {
+                    onSlideBackground(color);
+                    return;
+                  }
+                  // Text recolours through the formatting path; shapes and lines
+                  // take the colour on the property their own type uses, so a
+                  // mixed selection restyles every member appropriately.
+                  updateTextFormatting({ color });
+                  for (const element of colourTargets) {
+                    if (element.type === "shape") {
+                      onUpdateElement(element.id, { fill: color } as Partial<SlideElement>);
+                    } else if (element.type === "line") {
+                      onUpdateElement(element.id, { stroke: color } as Partial<SlideElement>);
+                    }
+                  }
                 }}
               />
               {selected?.type === "text" && textFormatting ? (
@@ -616,7 +661,7 @@ export function SlideToolbar({
                     title={t("inspector.lineHeight")}
                     presets={LINE_HEIGHT_PRESETS}
                     value={selected.lineHeight ?? DEFAULT_LINE_HEIGHT}
-                    onChange={(lineHeight) => onUpdateElement(selected.id, { lineHeight })}
+                    onChange={(lineHeight) => updateTextSpacing({ lineHeight })}
                     onOpenCustom={() => setSpacingDialogOpen(true)}
                   />
                 </>
@@ -652,7 +697,7 @@ export function SlideToolbar({
                       label: t(labelKey),
                     }))}
                     value={selected.letterSpacing ?? 0}
-                    onChange={(letterSpacing) => onUpdateElement(selected.id, { letterSpacing })}
+                    onChange={(letterSpacing) => updateTextSpacing({ letterSpacing })}
                     onOpenCustom={() => setSpacingDialogOpen(true)}
                   />
                 </>
@@ -941,7 +986,7 @@ export function SlideToolbar({
           lineHeight={selected.lineHeight ?? DEFAULT_LINE_HEIGHT}
           letterSpacing={selected.letterSpacing ?? 0}
           onApply={({ lineHeight, letterSpacing }) =>
-            onUpdateElement(selected.id, { lineHeight, letterSpacing })}
+            updateTextSpacing({ lineHeight, letterSpacing })}
           onClose={() => setSpacingDialogOpen(false)}
         />
       ) : null}

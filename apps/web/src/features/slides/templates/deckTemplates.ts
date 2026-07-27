@@ -559,7 +559,15 @@ function shapeElement(
     opacity: options.opacity,
     cornerRadius: shape === "rect" ? options.cornerRadius ?? defaultRadius(w, h) : options.cornerRadius,
     shadow: options.shadow,
-    locked: options.locked ?? true,
+    /*
+     * Template shapes are movable by default. They used to default to locked,
+     * which made ordinary content — a card behind a heading, the circle in a
+     * diagram — impossible to nudge, with no way to unlock it. Only the pieces
+     * that are genuinely backdrop (full-bleed cards, decorative orbs) pass
+     * `locked: true` explicitly, and the canvas right-click menu can now toggle
+     * that on any element.
+     */
+    locked: options.locked,
   };
 }
 
@@ -598,25 +606,29 @@ function slide(background: string, elements: SlideElement[], notes?: string): Sl
 function frame(theme: DeckTemplate, background: string, number: string, section: string): SlideElement[] {
   const { palette, fontFamily } = theme;
   return [
+    /* Slide chrome stays locked: it is the backdrop every other element sits on,
+       and dragging it is never what the author meant. Unlock from the canvas
+       right-click menu if a deck really needs it moved. */
     shapeElement("rect", background, 16, 16, 1888, 1048, {
       stroke: palette.ink,
       strokeWidth: 2,
       cornerRadius: RADIUS_FRAME,
       z: 0,
       opacity: 0.9,
+      locked: true,
     }),
     shapeElement("ellipse", "transparent", 1670, 128, 420, 420, {
-      stroke: "#ffffff", strokeWidth: 54, opacity: 0.34, z: 1,
+      stroke: "#ffffff", strokeWidth: 54, opacity: 0.34, z: 1, locked: true,
     }),
     shapeElement("ellipse", "transparent", -124, 934, 316, 316, {
-      stroke: "#ffffff", strokeWidth: 48, opacity: 0.3, z: 1,
+      stroke: "#ffffff", strokeWidth: 48, opacity: 0.3, z: 1, locked: true,
     }),
     textElement(section.toUpperCase(), 44, 40, 1080, lineBox(T.kicker), {
       color: palette.ink, size: T.kicker, font: fontFamily, bold: true,
       letterSpacing: 3, vAlign: "middle", locked: true, z: 20,
     }),
     shapeElement("ellipse", "transparent", 1827, 36, 49, 49, {
-      stroke: palette.ink, strokeWidth: 2, z: 19,
+      stroke: palette.ink, strokeWidth: 2, z: 19, locked: true,
     }),
     textElement(number, 1827, 36, 49, 49, {
       color: palette.ink, size: T.micro, font: fontFamily, bold: true,

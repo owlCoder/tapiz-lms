@@ -362,5 +362,18 @@
     "importArchiveBusy": "Uvoz u toku...",
     "importFailed": "Ovaj fajl nije moguće uvesti. Proverite da li je Tapiz fajl.",
     "importSucceeded": "Uvoz je završen."
+  },
+  "canvasMenu": {
+    "label": "Radnje nad elementom",
+    "lock_one": "Zaključaj",
+    "lock_few": "Zaključaj {{count}} elementa",
+    "lock_other": "Zaključaj {{count}} elemenata",
+    "unlock_one": "Otključaj",
+    "unlock_few": "Otključaj {{count}} elementa",
+    "unlock_other": "Otključaj {{count}} elemenata",
+    "duplicate": "Dupliraj",
+    "bringFront": "Dovedi napred",
+    "sendBack": "Pošalji nazad",
+    "delete": "Obriši"
   }
 }

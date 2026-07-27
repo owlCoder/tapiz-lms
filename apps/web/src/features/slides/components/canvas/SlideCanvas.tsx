@@ -3,6 +3,7 @@ import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@tapizlabs/sdk/contracts"
 import type { Slide, SlideElement, TextElement } from "../../models";
 import { RESIZE_HANDLES, type ResizeHandle } from "../../models/geometry";
 import { LineHitArea, SlideElementView } from "./SlideElementView";
+import { ElementContextMenu } from "./ElementContextMenu";
 import { useCanvasInteraction } from "./useCanvasInteraction";
 import { docFromText, textFormattingOf, textOf } from "../textElementFormat";
 import { deckFontStack } from "../../templates/deckFonts";
@@ -25,6 +26,17 @@ interface SlideCanvasProps {
   onSelectMany?: (ids: string[]) => void;
   onChange: (elementId: string, patch: Partial<SlideElement>) => void;
   onCommit: () => void;
+  /**
+   * Pointer-gesture boundaries. A drag, resize or rotate spans many `onChange`
+   * calls but must be one undo step, so the editor groups everything between
+   * these two into a single history entry.
+   */
+  onGestureStart?: () => void;
+  onGestureEnd?: () => void;
+  /** Right-click menu actions. Omitted in presentation mode. */
+  onDeleteElement?: (id: string) => void;
+  onDuplicateElement?: (id: string) => void;
+  onReorderElement?: (id: string, direction: "front" | "back") => void;
   /** Presentation mode: no chrome, no interaction, fills its container. */
   presenting?: boolean;
 }
@@ -119,12 +131,16 @@ function InlineTextEditor({
  */
 export function SlideCanvas({
   slide, selectedId, selectedIds, editable, zoom = null, onSelect, onToggleSelect,
-  onSelectMany, onChange, onCommit, presenting = false,
+  onSelectMany, onChange, onCommit, onGestureStart, onGestureEnd,
+  onDeleteElement, onDuplicateElement, onReorderElement, presenting = false,
 }: SlideCanvasProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const slideRef = useRef<HTMLDivElement>(null);
   const [fitScale, setFitScale] = useState(1);
   const [editingTextId, setEditingTextId] = useState<string | null>(null);
+  /* Anchor of the element right-click menu, plus the ids it acts on. Captured at
+     open time so the menu keeps targeting them even if the selection shifts. */
+  const [menu, setMenu] = useState<{ x: number; y: number; ids: string[] } | null>(null);
 
   useLayoutEffect(() => {
     const el = wrapRef.current;
@@ -183,6 +199,7 @@ export function SlideCanvas({
     onPointerMove, onPointerUp, guides, dragging, marquee, marqueeMoved,
   } = useCanvasInteraction({
     slide, selectedId, selectedIds, editable, scale, onChange, onCommit, onSelectMany,
+    onGestureStart, onGestureEnd,
   });
 
   /**
@@ -214,6 +231,37 @@ export function SlideCanvas({
     onMarqueeMove(deckPointFromEvent(e));
     onPointerMove(e);
   }, [onMarqueeMove, deckPointFromEvent, onPointerMove]);
+
+  /**
+   * Opens the element menu. Right-clicking an element outside the current
+   * selection selects it first, so the menu always describes what the user
+   * just pointed at; right-clicking inside a multi-selection keeps the group.
+   */
+  const handleElementContextMenu = useCallback((e: React.MouseEvent, element: SlideElement) => {
+    if (presenting || !editable) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const inSelection = (selectedIds ?? []).includes(element.id);
+    const ids = inSelection && (selectedIds?.length ?? 0) > 1 ? [...selectedIds!] : [element.id];
+    if (!inSelection) onSelect(element.id);
+    setMenu({ x: e.clientX, y: e.clientY, ids });
+  }, [presenting, editable, selectedIds, onSelect]);
+
+  /*
+   * Lock/unlock the menu's target elements. `locked` is stored per element, so
+   * a mixed selection is normalised: if anything is still unlocked the whole
+   * group locks, matching how Canva and Figma resolve the same case.
+   */
+  const menuElements = (slide?.elements ?? []).filter((el) => menu?.ids.includes(el.id));
+  const menuAllLocked = menuElements.length > 0 && menuElements.every((el) => el.locked);
+
+  const toggleMenuLock = useCallback(() => {
+    if (!menuElements.length) return;
+    for (const el of menuElements) {
+      onChange(el.id, { locked: !menuAllLocked } as Partial<SlideElement>);
+    }
+    onCommit();
+  }, [menuElements, menuAllLocked, onChange, onCommit]);
 
   // Deselect on Escape — the canvas itself is not focusable, so this listens on the document.
   useEffect(() => {
@@ -346,12 +394,21 @@ export function SlideCanvas({
                   onToggleSelect(element.id);
                   return;
                 }
-                // Dragging an element that is already part of a multi-selection
-                // moves the whole group; clicking any other element replaces it.
-                if (!isCoSelected) onSelect(element.id);
-                /* `element` is passed explicitly because `onSelect` above has
-                   not re-rendered yet — see `beginMove`. */
-                beginMove(e, element);
+                /* Dragging any member of a multi-selection moves the whole group;
+                   clicking an element outside it replaces the selection. Testing
+                   `isCoSelected` here was wrong: it excludes the primary by
+                   definition, so pressing the primary re-selected it alone and
+                   collapsed the group before the drag had a chance to run. */
+                const inSelection = (selectedIds?.length ?? 0) > 1
+                  && (selectedIds?.includes(element.id) ?? false);
+                if (!inSelection) onSelect(element.id);
+                /* `element` and the group are passed explicitly: `onSelect` above
+                   has not re-rendered yet, and `beginMove` may itself be a
+                   callback from an earlier render — see `beginMove`. */
+                const group = inSelection
+                  ? elements.filter((el) => selectedIds?.includes(el.id))
+                  : [element];
+                beginMove(e, element, group);
               }}
               onClick={(e) => {
                 /* Locked elements select on a completed click rather than on
@@ -379,6 +436,9 @@ export function SlideCanvas({
                 onSelect(element.id);
                 setEditingTextId(element.id);
               }}
+              /* Locked elements get the menu too — it is the only way to unlock
+                 them, so skipping it here would make the lock permanent. */
+              onContextMenu={(event) => handleElementContextMenu(event, element)}
             >
               {isEditingText && element.type === "text" ? (
                 <InlineTextEditor
@@ -477,6 +537,21 @@ export function SlideCanvas({
           />
         ))}
       </div>
+
+      {menu && menuElements.length ? (
+        <ElementContextMenu
+          point={menu}
+          locked={menuAllLocked}
+          count={menuElements.length}
+          editable={editable}
+          onClose={() => setMenu(null)}
+          onToggleLock={toggleMenuLock}
+          onDuplicate={() => onDuplicateElement?.(menu.ids[0])}
+          onBringFront={() => onReorderElement?.(menu.ids[0], "front")}
+          onSendBack={() => onReorderElement?.(menu.ids[0], "back")}
+          onDelete={() => menu.ids.forEach((id) => onDeleteElement?.(id))}
+        />
+      ) : null}
     </div>
   );
 }

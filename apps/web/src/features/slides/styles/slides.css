@@ -5,6 +5,18 @@
   font-size: 24px;
   line-height: 1.16;
   overflow-wrap: anywhere;
+  /* Element text is a canvas object, not a document: dragging a marquee across
+     it used to paint the browser's native selection highlight over every block
+     it swept. Double-clicking to edit re-enables selection on the inline editor
+     below, which is the only place selecting characters means anything. */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.slides-inline-text-editor,
+.slides-inline-text-editor * {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .slides-workspace {

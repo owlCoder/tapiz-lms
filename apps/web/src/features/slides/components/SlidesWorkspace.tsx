@@ -560,6 +560,7 @@ export function SlidesWorkspace({
             editable={editor.canEdit}
             saveStatus={editor.saveStatus}
             selected={editor.selectedElement}
+            selectedElements={editor.selectedElements}
             onBack={() => {
               void editor.flush();
               setLeavingEditor(true);
@@ -667,6 +668,11 @@ export function SlidesWorkspace({
                   onSelectMany={editor.selectManyIds}
                   onChange={editor.updateElement}
                   onCommit={() => { void editor.flush(); }}
+                  onGestureStart={editor.beginGesture}
+                  onGestureEnd={editor.endGesture}
+                  onDeleteElement={editor.deleteElement}
+                  onDuplicateElement={editor.duplicateElement}
+                  onReorderElement={editor.reorderElement}
                 />
               </div>
 

@@ -357,5 +357,16 @@
     "importArchiveBusy": "Importing...",
     "importFailed": "That file could not be imported. Make sure it is a Tapiz file.",
     "importSucceeded": "Import finished."
+  },
+  "canvasMenu": {
+    "label": "Element actions",
+    "lock_one": "Lock",
+    "lock_other": "Lock {{count}} elements",
+    "unlock_one": "Unlock",
+    "unlock_other": "Unlock {{count}} elements",
+    "duplicate": "Duplicate",
+    "bringFront": "Bring to front",
+    "sendBack": "Send to back",
+    "delete": "Delete"
   }
 }

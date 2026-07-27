@@ -357,5 +357,16 @@
     "importArchiveBusy": "Importálás...",
     "importFailed": "A fájlt nem sikerült importálni. Ellenőrizze, hogy Tapiz fájl-e.",
     "importSucceeded": "Az importálás befejeződött."
+  },
+  "canvasMenu": {
+    "label": "Elem műveletei",
+    "lock_one": "Zárolás",
+    "lock_other": "{{count}} elem zárolása",
+    "unlock_one": "Feloldás",
+    "unlock_other": "{{count}} elem feloldása",
+    "duplicate": "Másolat",
+    "bringFront": "Előrehozás",
+    "sendBack": "Hátraküldés",
+    "delete": "Törlés"
   }
 }

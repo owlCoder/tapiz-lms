@@ -357,5 +357,16 @@
     "importArchiveBusy": "Importation...",
     "importFailed": "Ce fichier n'a pas pu être importé. Vérifiez qu'il s'agit d'un fichier Tapiz.",
     "importSucceeded": "Importation terminée."
+  },
+  "canvasMenu": {
+    "label": "Actions sur l'élément",
+    "lock_one": "Verrouiller",
+    "lock_other": "Verrouiller {{count}} éléments",
+    "unlock_one": "Déverrouiller",
+    "unlock_other": "Déverrouiller {{count}} éléments",
+    "duplicate": "Dupliquer",
+    "bringFront": "Mettre au premier plan",
+    "sendBack": "Mettre à l'arrière-plan",
+    "delete": "Supprimer"
   }
 }

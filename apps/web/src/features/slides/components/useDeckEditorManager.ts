@@ -92,6 +92,16 @@ export function useDeckEditorManager(deck: DeckDto | null) {
   const undoStackRef = useRef<DeckDraft[]>([]);
   const redoStackRef = useRef<DeckDraft[]>([]);
   const historyGroupRef = useRef<{ key: string; touchedAt: number } | null>(null);
+  /*
+   * Set while a pointer gesture (drag, resize, rotate) is running. A gesture is
+   * one undo step no matter how many frames or elements it touches, so the
+   * first commit inside it pushes a snapshot and the rest fold into that one.
+   * The time-window coalescing below cannot express this: a drag lasting over
+   * 900ms split into several undo entries, and a group drag alternated its
+   * coalesce key between elements every frame, so each frame pushed its own
+   * snapshot — undo then rewound one frame of one element at a time.
+   */
+  const gestureRef = useRef<{ pushed: boolean } | null>(null);
   const [historyState, setHistoryState] = useState({ canUndo: false, canRedo: false });
 
   const { status, markDirty, flush } = useDeckAutosave(deck?.id ?? null, draftRef, sessionId, canEdit);
@@ -152,18 +162,26 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     undoStackRef.current = [];
     redoStackRef.current = [];
     historyGroupRef.current = null;
+    gestureRef.current = null;
     setHistoryState({ canUndo: false, canRedo: false });
   }, [deck, setSelectedId]);
 
   const commit = useCallback((next: DeckDraft, coalesceKey?: string) => {
     const now = Date.now();
     const currentGroup = historyGroupRef.current;
-    const coalesced = coalesceKey
-      && currentGroup?.key === coalesceKey
-      && now - currentGroup.touchedAt < 900;
+    const gesture = gestureRef.current;
+    /* Inside a gesture only the first commit records history: everything from
+       pointer-down to pointer-up is a single step. Outside one, fall back to the
+       time window, which is what keeps a burst of typing from filling the stack. */
+    const coalesced = gesture
+      ? gesture.pushed
+      : coalesceKey
+        && currentGroup?.key === coalesceKey
+        && now - currentGroup.touchedAt < 900;
     if (!coalesced) {
       undoStackRef.current = [...undoStackRef.current.slice(-79), structuredClone(draftRef.current)];
     }
+    if (gesture) gesture.pushed = true;
     historyGroupRef.current = coalesceKey ? { key: coalesceKey, touchedAt: now } : null;
     redoStackRef.current = [];
     draftRef.current = next;
@@ -171,6 +189,21 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     setHistoryState({ canUndo: true, canRedo: false });
     markDirty();
   }, [markDirty]);
+
+  /**
+   * Marks the start of a pointer gesture, so every change until `endGesture`
+   * collapses into one undo step. Safe to call repeatedly; a nested begin keeps
+   * the outer gesture rather than starting a second one.
+   */
+  const beginGesture = useCallback(() => {
+    if (!gestureRef.current) gestureRef.current = { pushed: false };
+  }, []);
+
+  const endGesture = useCallback(() => {
+    gestureRef.current = null;
+    // The next non-gesture edit must not fold into the gesture's group.
+    historyGroupRef.current = null;
+  }, []);
 
   const slides = draft.slides.slides;
   const activeSlide = slides[activeIndex] ?? null;
@@ -193,14 +226,21 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     draftRef.current = previous;
     setDraft(previous);
     historyGroupRef.current = null;
-    setSelectedId(null);
+    gestureRef.current = null;
+    /* Keep the selection on elements that still exist. Clearing it outright
+       meant undoing a move dropped the element you were adjusting, so the next
+       undo had to be aimed by re-selecting it first. */
+    setSelectedIds((ids) => {
+      const alive = new Set(previous.slides.slides.flatMap((s) => s.elements.map((e) => e.id)));
+      return ids.filter((id) => alive.has(id));
+    });
     setActiveIndex((index) => Math.min(index, Math.max(0, previous.slides.slides.length - 1)));
     setHistoryState({
       canUndo: undoStackRef.current.length > 0,
       canRedo: redoStackRef.current.length > 0,
     });
     markDirty();
-  }, [markDirty, setSelectedId]);
+  }, [markDirty]);
 
   const redo = useCallback(() => {
     const next = redoStackRef.current.pop();
@@ -209,14 +249,18 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     draftRef.current = next;
     setDraft(next);
     historyGroupRef.current = null;
-    setSelectedId(null);
+    gestureRef.current = null;
+    setSelectedIds((ids) => {
+      const alive = new Set(next.slides.slides.flatMap((s) => s.elements.map((e) => e.id)));
+      return ids.filter((id) => alive.has(id));
+    });
     setActiveIndex((index) => Math.min(index, Math.max(0, next.slides.slides.length - 1)));
     setHistoryState({
       canUndo: undoStackRef.current.length > 0,
       canRedo: redoStackRef.current.length > 0,
     });
     markDirty();
-  }, [markDirty, setSelectedId]);
+  }, [markDirty]);
 
   // --- slide operations ---
 
@@ -614,7 +658,7 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     addText, addShape, addLine, addImage, updateElement, deleteElement, reorderElement, duplicateElement,
     copySelectedElements, cutSelectedElements, pasteElements,
     applyTemplate,
-    undo, redo,
+    undo, redo, beginGesture, endGesture,
     canUndo: historyState.canUndo,
     canRedo: historyState.canRedo,
     saveStatus: status, flush, leaseState, canEdit, isLocked,

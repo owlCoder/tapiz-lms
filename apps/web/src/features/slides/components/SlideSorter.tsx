@@ -5,6 +5,8 @@ import * as Icon from "@tapizlabs/ui";
 import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@tapizlabs/sdk/contracts";
 import type { Slide } from "../models";
 import { SlideElementView } from "./canvas/SlideElementView";
+import { MenuItem } from "./contextMenu";
+import { clampMenuPosition, useContextMenuDismiss, useMenuPortalHost } from "./contextMenuUtils";
 
 interface SlideSorterProps {
   slides: Slide[];
@@ -51,47 +53,6 @@ interface SlideContextMenuProps {
   onDelete: () => void;
 }
 
-function MenuItem({
-  label,
-  shortcut,
-  icon,
-  disabled,
-  danger,
-  autoFocus,
-  onClick,
-}: {
-  label: string;
-  shortcut?: string;
-  icon: React.ReactNode;
-  disabled?: boolean;
-  danger?: boolean;
-  autoFocus?: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      role="menuitem"
-      disabled={disabled}
-      autoFocus={autoFocus}
-      onClick={onClick}
-      className={`flex min-h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-xs transition-colors disabled:pointer-events-none disabled:opacity-35 ${
-        danger
-          ? "text-signal-400 hover:bg-signal-400/8"
-          : "text-txt-2 hover:bg-ink-300 hover:text-txt-1"
-      }`}
-    >
-      <span className="flex h-5 w-5 shrink-0 items-center justify-center">{icon}</span>
-      <span className="flex-1">{label}</span>
-      {shortcut ? (
-        <kbd className="rounded border border-border/60 bg-ink-300/70 px-1.5 py-0.5 font-mono text-3xs text-txt-4">
-          {shortcut}
-        </kbd>
-      ) : null}
-    </button>
-  );
-}
-
 function SlideContextMenu({
   state,
   editable,
@@ -105,29 +66,10 @@ function SlideContextMenu({
   onDelete,
 }: SlideContextMenuProps) {
   const { t } = useTranslation("slides");
-  const left = Math.max(8, Math.min(state.x, window.innerWidth - MENU_WIDTH - 8));
-  const top = Math.max(8, Math.min(state.y, window.innerHeight - MENU_HEIGHT - 8));
-
-  useEffect(() => {
-    const onPointerDown = (event: PointerEvent) => {
-      const target = event.target as Element | null;
-      if (!target?.closest("[data-slide-context-menu]")) onClose();
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    const close = () => onClose();
-    window.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("resize", close);
-    window.addEventListener("scroll", close, true);
-    return () => {
-      window.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("resize", close);
-      window.removeEventListener("scroll", close, true);
-    };
-  }, [onClose]);
+  const { left, top } = clampMenuPosition(state, MENU_WIDTH, MENU_HEIGHT);
+  useContextMenuDismiss("data-slide-context-menu", onClose);
+  const host = useMenuPortalHost();
+  if (!host) return null;
 
   const run = (action: () => void) => {
     action();
@@ -139,7 +81,7 @@ function SlideContextMenu({
       role="menu"
       aria-label={t("sorter.menuLabel")}
       data-slide-context-menu
-      className="slides-context-menu fixed z-[9996] w-56 rounded-xl border border-border-hi/70 bg-ink-200/95 p-1.5 shadow-2xl backdrop-blur-xl"
+      className="slides-context-menu fixed z-9996 w-56 rounded-xl border border-border-hi/70 bg-ink-200/95 p-1.5 shadow-2xl backdrop-blur-xl"
       style={{ left, top }}
       onContextMenu={(event) => event.preventDefault()}
     >
@@ -182,7 +124,7 @@ function SlideContextMenu({
         onClick={() => run(onDelete)}
       />
     </div>,
-    document.body,
+    host,
   );
 }
 
@@ -305,7 +247,7 @@ export function SlideSorter({
               </div>
             </button>
 
-            <span className="pointer-events-none absolute left-2 top-2 z-[2] flex h-5 min-w-5 items-center justify-center rounded-full border border-border bg-ink-100/95 px-1 text-3xs font-semibold text-txt-2 shadow-sm backdrop-blur">
+            <span className="pointer-events-none absolute left-2 top-2 z-2 flex h-5 min-w-5 items-center justify-center rounded-full border border-border bg-ink-100/95 px-1 text-3xs font-semibold text-txt-2 shadow-sm backdrop-blur">
               {index + 1}
             </span>
 
