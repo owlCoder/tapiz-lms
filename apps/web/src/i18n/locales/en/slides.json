@@ -25,7 +25,12 @@
     "delete": "Delete",
     "deleteTitle": "Delete presentation?",
     "deleteDescription": "“{{title}}” and all of its slides will be permanently deleted.",
-    "untitled": "Untitled presentation"
+    "untitled": "Untitled presentation",
+    "rename": "Rename",
+    "renameTitle": "Rename presentation",
+    "renameDescription": "Give this presentation a name that is easy to find later.",
+    "nameLabel": "Presentation name",
+    "namePlaceholder": "e.g. Introduction to cryptography"
   },
   "sorter": {
     "count_one": "{{count}} slide",

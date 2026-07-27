@@ -131,6 +131,12 @@ export const DECK_TEMPLATE_CATEGORIES: Array<"Sve" | DeckTemplateCategory> = [
 ];
 
 export const DECK_TEMPLATES: DeckTemplate[] = [
+  /*
+   * OIB_01 / OIB_02 are the two full lesson decks, kept as their own entries so
+   * the themes they are drawn on stay ordinary 8-slide starters. They are
+   * working entries for reviewing the rendered lessons, not finished product
+   * names — rename them before this reaches students.
+   */
   {
     id: "mint-signal",
     name: "Mint Signal",
@@ -1371,6 +1377,19 @@ function genericSlides(theme: DeckTemplate): Slide[] {
   ];
 }
 
+/** Slides in the starter deck every ordinary theme builds. */
+const GENERIC_SLIDE_COUNT = 8;
+
+/**
+ * Templates that build a full lesson instead of the generic starter.
+ *
+ * A map rather than a ternary chain: the count and the builder for a lesson are
+ * declared once, side by side, so adding the next lecture cannot leave
+ * `getTemplateSlideCount` disagreeing with what `createTemplateDeck` returns.
+ */
+const LESSON_DECKS: Record<string, { slideCount: number; build: (theme: DeckTemplate) => Slide[] }> = {
+};
+
 export function getDeckTemplate(templateId: string): DeckTemplate {
   return DECK_TEMPLATES.find((template) => template.id === templateId) ?? DECK_TEMPLATES[0];
 }
@@ -1378,9 +1397,7 @@ export function getDeckTemplate(templateId: string): DeckTemplate {
 export function createTemplateDeck(templateId: string): TemplateDeck {
   const theme = getDeckTemplate(templateId);
   return {
-    slides: theme.id === "mint-signal" ? oibSlides(theme)
-      : theme.id === "cobalt-cipher" ? cryptoSlides(theme)
-        : genericSlides(theme),
+    slides: LESSON_DECKS[theme.id]?.build(theme) ?? genericSlides(theme),
     deckConfig: {
       background: { type: "color", color: theme.palette.background },
       fontFamily: theme.fontFamily,
@@ -1391,7 +1408,7 @@ export function createTemplateDeck(templateId: string): TemplateDeck {
 }
 
 export function getTemplateSlideCount(templateId: string): number {
-  return templateId === "mint-signal" ? 29 : templateId === "cobalt-cipher" ? 27 : 8;
+  return LESSON_DECKS[templateId]?.slideCount ?? GENERIC_SLIDE_COUNT;
 }
 
 function recolorTextElement(element: TextElement, theme: DeckTemplate): TextElement {

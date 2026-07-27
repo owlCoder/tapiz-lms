@@ -149,6 +149,7 @@ export function DeckBrowser({
       const owned = isOwned(deck.permission);
       return (
         <>
+          {owned && iconButton(t("list.rename"), () => actions.onRenameDeck?.(deck), <Icon.Edit size={13} />)}
           {owned && iconButton(t("share.action"), () => actions.onShareDeck?.(deck), <Icon.Users size={13} />)}
           {owned && iconButton(t("list.duplicate"), () => actions.onDuplicateDeck?.(deck), <Icon.Copy size={13} />)}
           {/* A locked deck cannot be deleted server-side, so the action is withheld. */}

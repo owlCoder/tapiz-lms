@@ -225,6 +225,12 @@ export function useDecksWorkspaceManager(
         subjectId,
         ownerAssistantId: deck.ownerAssistantId,
       }),
+    onRenameDeck: (deck: DeckNodeDto) =>
+      openNameDialog({ mode: "rename-deck", initialValue: deck.title }, async (title) => {
+        if (title === deck.title) return;
+        await deckService.update(deck.id, { title });
+        await invalidate(subjectId);
+      }),
     onRenameFolder: (folder: DeckFolderNodeDto) =>
       openNameDialog({ mode: "rename", initialValue: folder.name }, async (name) => {
         if (name === folder.name) return;

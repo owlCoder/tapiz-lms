@@ -26,7 +26,12 @@
     "delete": "Obriši",
     "deleteTitle": "Obrisati prezentaciju?",
     "deleteDescription": "„{{title}}” i svi njeni slajdovi biće trajno obrisani.",
-    "untitled": "Prezentacija bez naziva"
+    "untitled": "Prezentacija bez naziva",
+    "rename": "Preimenuj",
+    "renameTitle": "Preimenuj prezentaciju",
+    "renameDescription": "Dajte prezentaciji naziv koji ćete lako pronaći kasnije.",
+    "nameLabel": "Naziv prezentacije",
+    "namePlaceholder": "npr. Uvod u kriptografiju"
   },
   "sorter": {
     "count_one": "{{count}} slajd",

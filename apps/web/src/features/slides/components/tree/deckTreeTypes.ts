@@ -7,6 +7,7 @@ import type { DeckFolderNodeDto, DeckNodeDto } from "../../models";
 export interface DeckTreeActions {
   onSelect: (deckId: number) => void;
   onCreateDeckInFolder?: (folder: DeckFolderNodeDto) => void;
+  onRenameDeck?: (deck: DeckNodeDto) => void;
   onShareDeck?: (deck: DeckNodeDto) => void;
   onDuplicateDeck?: (deck: DeckNodeDto) => void;
   onDeleteDeck?: (deck: DeckNodeDto) => void;

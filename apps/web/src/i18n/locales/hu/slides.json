@@ -25,7 +25,12 @@
     "delete": "Törlés",
     "deleteTitle": "Törli a prezentációt?",
     "deleteDescription": "A(z) „{{title}}” és minden diája véglegesen törlődik.",
-    "untitled": "Névtelen prezentáció"
+    "untitled": "Névtelen prezentáció",
+    "rename": "Átnevezés",
+    "renameTitle": "Prezentáció átnevezése",
+    "renameDescription": "Adjon a prezentációnak olyan nevet, amelyet később könnyen megtalál.",
+    "nameLabel": "Prezentáció neve",
+    "namePlaceholder": "pl. Bevezetés a kriptográfiába"
   },
   "sorter": {
     "count_one": "{{count}} dia",

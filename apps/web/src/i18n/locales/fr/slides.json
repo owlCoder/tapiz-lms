@@ -25,7 +25,12 @@
     "delete": "Supprimer",
     "deleteTitle": "Supprimer la présentation ?",
     "deleteDescription": "« {{title}} » et toutes ses diapositives seront définitivement supprimées.",
-    "untitled": "Présentation sans titre"
+    "untitled": "Présentation sans titre",
+    "rename": "Renommer",
+    "renameTitle": "Renommer la présentation",
+    "renameDescription": "Donnez à cette présentation un nom facile à retrouver plus tard.",
+    "nameLabel": "Nom de la présentation",
+    "namePlaceholder": "ex. Introduction à la cryptographie"
   },
   "sorter": {
     "count_one": "{{count}} diapositive",
