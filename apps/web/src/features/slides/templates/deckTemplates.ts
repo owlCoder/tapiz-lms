@@ -144,6 +144,18 @@ export const DECK_TEMPLATES: DeckTemplate[] = [
     featured: true,
   },
   {
+    id: "cobalt-cipher",
+    name: "Cobalt Cipher",
+    category: "Istaknuto",
+    description: "Hladna plavo-ljubičasta tema sa jakim kontrastom za tehnička predavanja.",
+    fontFamily: "Arial",
+    palette: {
+      background: "#f6f8ff", surface: "#dfe8ff", soft: "#e7e1ff", ink: "#141a33",
+      muted: "#5b6484", accent: "#3b5bdb", secondary: "#ffd76a",
+    },
+    featured: true,
+  },
+  {
     id: "chalk-academy",
     name: "Chalk Academy",
     category: "Obrazovanje",
@@ -649,10 +661,34 @@ const CYRILLIC_TECH_TOKENS = [
   "audit trail",
   "stack trace",
   "token theft",
+  "password hashing",
+  "Password hashing",
+  "Algorithm confusion",
+  "algorithm confusion",
   "passwordHash",
   "black-box",
+  "hard-coded",
   "requireAuth",
+  "session ključ",
+  "Checklist",
+  "checklist",
   "findFirst",
+  "bcrypt",
+  "argon2",
+  "Plaintext",
+  "plaintext",
+  "Confusion",
+  "secret",
+  "Secret",
+  "vault",
+  "token",
+  "Token",
+  "salt",
+  "Salt",
+  "pepper",
+  "Pepper",
+  "hash",
+  "Hash",
   "Spoofing",
   "Tampering",
   "Repudiation",
@@ -689,8 +725,15 @@ const CYRILLIC_TECH_TOKENS = [
   "XSS",
   "CSRF",
   "SQL",
-  "HTTP",
   "HTTPS",
+  "HTTP",
+  "MD5",
+  "SHA-1",
+  "AES",
+  "RSA",
+  "ECC",
+  "TLS",
+  "PKI",
   "URL",
   "API",
   "CIA",
@@ -1177,6 +1220,8 @@ function genericSlides(theme: DeckTemplate): Slide[] {
   const p = theme.palette;
   const f = theme.fontFamily;
   const tones = [p.background, p.surface, p.soft, p.background, p.surface, p.soft, p.background, p.accent];
+  const GENERIC_TITLE = "Naslov koji jasno\npostavlja veliku ideju";
+  const GENERIC_TITLE_H = textHeight(GENERIC_TITLE, T.title, 1120, 1.0, f);
 
   return [
     // 01 — naslovna
@@ -1186,11 +1231,13 @@ function genericSlides(theme: DeckTemplate): Slide[] {
       textElement(theme.name.toUpperCase(), 150, 372, 900, lineBox(T.kicker), {
         color: p.accent, size: T.kicker, font: f, bold: true, letterSpacing: 3,
       }),
-      textElement("Naslov koji jasno\npostavlja veliku ideju", 146, 424, 1120,
-        textHeight("Naslov koji jasno\npostavlja veliku ideju", T.title, 1120, 1.0, f), {
-          color: p.ink, size: T.title, font: f, bold: true, lineHeight: 1.0, letterSpacing: -2.4,
-        }),
-      textElement("Kratak podnaslov, autor i kontekst prezentacije", 150, 596, 1000, lineBox(T.lead), {
+      textElement(GENERIC_TITLE, 146, 424, 1120, GENERIC_TITLE_H, {
+        color: p.ink, size: T.title, font: f, bold: true, lineHeight: 1.0, letterSpacing: -2.4,
+      }),
+      /* Follows the measured title instead of a fixed 596: the two-line title
+         measures 180u from y=424, so the old constant put this subtitle 8u
+         inside it on every one of the 29 generic themes. */
+      textElement("Kratak podnaslov, autor i kontekst prezentacije", 150, 424 + GENERIC_TITLE_H + 16, 1000, lineBox(T.lead), {
         color: p.muted, size: T.lead, font: f,
       }),
       shapeElement("ellipse", p.secondary, 1430, 350, 330, 330, { z: 1 }),
@@ -1331,7 +1378,9 @@ export function getDeckTemplate(templateId: string): DeckTemplate {
 export function createTemplateDeck(templateId: string): TemplateDeck {
   const theme = getDeckTemplate(templateId);
   return {
-    slides: theme.id === "mint-signal" ? oibSlides(theme) : genericSlides(theme),
+    slides: theme.id === "mint-signal" ? oibSlides(theme)
+      : theme.id === "cobalt-cipher" ? cryptoSlides(theme)
+        : genericSlides(theme),
     deckConfig: {
       background: { type: "color", color: theme.palette.background },
       fontFamily: theme.fontFamily,
@@ -1342,7 +1391,7 @@ export function createTemplateDeck(templateId: string): TemplateDeck {
 }
 
 export function getTemplateSlideCount(templateId: string): number {
-  return templateId === "mint-signal" ? 29 : 8;
+  return templateId === "mint-signal" ? 29 : templateId === "cobalt-cipher" ? 27 : 8;
 }
 
 function recolorTextElement(element: TextElement, theme: DeckTemplate): TextElement {
