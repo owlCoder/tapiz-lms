@@ -692,6 +692,24 @@ html:has(main.lp-page) ::-webkit-scrollbar-thumb:active {
   display: none;
 }
 
+/* The DS shell only toggles `is-open` on the collapse track; the height animation itself is the
+   consumer's to define. Without these rules the track has no collapsed state, so every drawer
+   section ("Proizvodi", "Funkcionalnosti") renders permanently expanded. */
+.tapiz-landing-navbar__drawer-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.24s ease;
+}
+
+.tapiz-landing-navbar__drawer-collapse.is-open {
+  grid-template-rows: 1fr;
+}
+
+.tapiz-landing-navbar__drawer-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
 .lp-mega-panel--mobile .lp-mega-panel-inner {
   padding: 0 0 0.5rem;
 }
