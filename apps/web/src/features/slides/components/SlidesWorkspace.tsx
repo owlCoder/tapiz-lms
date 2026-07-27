@@ -159,6 +159,7 @@ export function SlidesWorkspace({
   const {
     activeIndex,
     canEdit,
+    flush,
     clearSelection,
     copySelectedElements,
     cutSelectedElements,
@@ -313,6 +314,15 @@ export function SlidesWorkspace({
         return;
       }
 
+      // Ctrl/Cmd+S flushes the autosave instead of opening the browser's "save page" dialog. It
+      // stays active while editing text, so the shortcut works mid-typing as users expect.
+      if (modifier && key === "s") {
+        if (!canEdit) return;
+        event.preventDefault();
+        void flush();
+        return;
+      }
+
       /*
        * Ctrl+A never falls through to the browser's "select all text" here.
        * While editing text it stays native (select all text in that box);
@@ -392,6 +402,7 @@ export function SlidesWorkspace({
     slideClipboard,
     slides.length,
     undo,
+    flush,
   ]);
 
   useEffect(() => {
@@ -548,6 +559,7 @@ export function SlidesWorkspace({
             canRedo={editor.canRedo}
             onUndo={editor.undo}
             onRedo={editor.redo}
+            onSave={() => { void flush(); }}
           />
 
           {leaseNotice ? (
@@ -675,15 +687,15 @@ export function SlidesWorkspace({
             setGalleryMode(null);
           }
         }}
-        onCreate={async (title, templateId) => {
-          if (!resolvedCreateTarget) return;
+        onCreate={async (title, templateId, subjectId) => {
           setCreating(true);
           try {
-            const created = await wm.createDeck(
-              resolvedCreateTarget.subjectId,
-              resolvedCreateTarget.folderId,
-              title,
-            );
+            /* A folder only exists within its own subject, so picking a different subject in the
+               dialog drops the folder and files the deck at that subject's root. */
+            const folderId = resolvedCreateTarget?.subjectId === subjectId
+              ? resolvedCreateTarget.folderId
+              : null;
+            const created = await wm.createDeck(subjectId, folderId, title);
             setPendingTemplate({ deckId: created.id, templateId });
             setDeckId(created.id);
             onCreateOpenChange(false);
@@ -693,6 +705,8 @@ export function SlidesWorkspace({
             setCreating(false);
           }
         }}
+        subjects={subjects}
+        defaultSubjectId={resolvedCreateTarget?.subjectId ?? null}
         onApply={(templateId, replaceSlides) => {
           if (
             replaceSlides

@@ -81,6 +81,8 @@ interface SlideToolbarProps {
   canRedo: boolean;
   onUndo: () => void;
   onRedo: () => void;
+  /** Manual autosave flush, mirroring the Ctrl+S shortcut. */
+  onSave: () => void;
 }
 
 const SHAPES: { kind: ShapeKind; Glyph: React.ComponentType<{ size?: number }>; labelKey: string }[] = [
@@ -341,6 +343,7 @@ export function SlideToolbar({
   canRedo,
   onUndo,
   onRedo,
+  onSave,
 }: SlideToolbarProps) {
   const { t } = useTranslation("slides");
   const [activeTab, setActiveTab] = useState<RibbonTab>("home");
@@ -431,18 +434,11 @@ export function SlideToolbar({
         <ToolButton onClick={onRedo} title={`${t("toolbar.redo")} (Ctrl+Y)`} disabled={!editable || !canRedo}>
           <Icon.RotateCcw size={15} className="-scale-x-100" />
         </ToolButton>
+        <ToolButton onClick={onSave} title={`${t("toolbar.save")} (Ctrl+S)`} disabled={!editable}>
+          <Icon.Save size={15} />
+        </ToolButton>
 
         <div className="ml-auto flex items-center gap-2">
-          <span className="hidden text-2xs text-txt-4 xl:block">{t("toolbar.editInline")}</span>
-          {/* Fullscreen *editing*, distinct from the Play button's slideshow:
-              same editor, just given the whole screen for detailed work. */}
-          <ToolButton
-            onClick={onToggleEditorFullscreen}
-            title={editorFullscreen ? t("toolbar.exitFullscreenEditor") : t("toolbar.fullscreenEditor")}
-            active={editorFullscreen}
-          >
-            {editorFullscreen ? <Icon.Minimize size={15} /> : <Icon.Maximize size={15} />}
-          </ToolButton>
           <button
             type="button"
             onClick={onPresentFromCurrent}
@@ -452,6 +448,24 @@ export function SlideToolbar({
           >
             <Icon.Play size={16} />
           </button>
+          <ToolButton
+            onClick={onExportPdf}
+            title={exportingPdf ? t("toolbar.exportPdfBusy") : t("toolbar.exportPdf")}
+            disabled={exportingPdf}
+          >
+            {exportingPdf
+              ? <Icon.RefreshCw size={15} className="animate-spin" />
+              : <Icon.Download size={15} />}
+          </ToolButton>
+          {/* Fullscreen *editing*, distinct from the Play button's slideshow:
+              same editor, just given the whole screen for detailed work. */}
+          <ToolButton
+            onClick={onToggleEditorFullscreen}
+            title={editorFullscreen ? t("toolbar.exitFullscreenEditor") : t("toolbar.fullscreenEditor")}
+            active={editorFullscreen}
+          >
+            {editorFullscreen ? <Icon.Minimize size={15} /> : <Icon.Maximize size={15} />}
+          </ToolButton>
         </div>
       </div>
 

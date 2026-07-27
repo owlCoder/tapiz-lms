@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
+import { Select } from "@tapizlabs/ui";
 import {
   DECK_TEMPLATE_CATEGORIES,
   DECK_TEMPLATES,
@@ -15,8 +16,15 @@ interface TemplateGalleryProps {
   mode: "create" | "apply";
   busy?: boolean;
   onClose: () => void;
-  onCreate?: (title: string, templateId: string) => Promise<void>;
+  onCreate?: (title: string, templateId: string, subjectId: number) => Promise<void>;
   onApply?: (templateId: string, replaceSlides: boolean) => void;
+  /**
+   * Subjects a new deck may belong to. Offered as a picker in `create` mode so the deck is filed
+   * deliberately; without it a create started outside the tree silently lands in the first subject.
+   */
+  subjects?: { id: number; name: string; academicYear?: string }[];
+  /** Subject preselected in the picker, when the create started from a known place in the tree. */
+  defaultSubjectId?: number | null;
 }
 
 const CATEGORY_KEY: Record<"Sve" | DeckTemplateCategory, string> = {
@@ -117,6 +125,8 @@ export function TemplateGallery({
   onClose,
   onCreate,
   onApply,
+  subjects = [],
+  defaultSubjectId = null,
 }: TemplateGalleryProps) {
   const { t } = useTranslation("slides");
   const [query, setQuery] = useState("");
@@ -124,6 +134,7 @@ export function TemplateGallery({
   const [selectedId, setSelectedId] = useState("mint-signal");
   const [title, setTitle] = useState(() => t("templateGallery.defaultTitle"));
   const [mounted, setMounted] = useState(open);
+  const [subjectId, setSubjectId] = useState<number | null>(defaultSubjectId ?? subjects[0]?.id ?? null);
 
   const visibleTemplates = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase();
@@ -146,6 +157,12 @@ export function TemplateGallery({
     if (open) setMounted(true); // eslint-disable-line react-hooks/set-state-in-effect
   }, [open]);
 
+  /* Re-seed the picker each time the dialog opens: the target depends on where the create started. */
+  useEffect(() => {
+    if (!open) return;
+    setSubjectId(defaultSubjectId ?? subjects[0]?.id ?? null); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [open, defaultSubjectId, subjects]);
+
   useEffect(() => {
     if (!mounted) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -159,8 +176,8 @@ export function TemplateGallery({
 
   const submitCreate = async () => {
     const cleanTitle = title.trim();
-    if (!cleanTitle || !onCreate || busy) return;
-    await onCreate(cleanTitle, selected.id);
+    if (!cleanTitle || !onCreate || busy || subjectId == null) return;
+    await onCreate(cleanTitle, selected.id, subjectId);
   };
 
   return createPortal(
@@ -230,20 +247,41 @@ export function TemplateGallery({
 
           <div className="mt-auto border-t border-border/60 pt-5">
             {mode === "create" ? (
-              <label className="block">
-                <span className="mb-1.5 block text-xs font-medium text-txt-2">
-                  {t("templateGallery.deckName")}
-                </span>
-                <input
-                  value={title}
-                  onChange={(event) => setTitle(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") void submitCreate();
-                  }}
-                  className="w-full rounded-xl border border-border bg-ink-300/50 px-3 py-2.5 text-sm text-txt-1 outline-none focus:border-primary-300"
-                  autoFocus
-                />
-              </label>
+              <div className="flex flex-col gap-3">
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-medium text-txt-2">
+                    {t("templateGallery.deckName")}
+                  </span>
+                  <input
+                    value={title}
+                    onChange={(event) => setTitle(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter") void submitCreate();
+                    }}
+                    className="w-full rounded-xl border border-border bg-ink-300/50 px-3 py-2.5 text-sm text-txt-1 outline-none focus:border-primary-300"
+                    autoFocus
+                  />
+                </label>
+                {/* With a single subject there is nothing to choose, so the picker stays hidden. */}
+                {subjects.length > 1 ? (
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-medium text-txt-2">
+                      {t("templateGallery.deckSubject")}
+                    </span>
+                    <Select
+                      value={subjectId ?? ""}
+                      onChange={(event) => setSubjectId(Number(event.target.value))}
+                      aria-label={t("templateGallery.deckSubject")}
+                    >
+                      {subjects.map((subject) => (
+                        <option key={subject.id} value={subject.id} data-meta={subject.academicYear}>
+                          {subject.name}
+                        </option>
+                      ))}
+                    </Select>
+                  </label>
+                ) : null}
+              </div>
             ) : (
               <p className="text-xs leading-5 text-txt-4">
                 {t("templateGallery.applyHint", { count: starterSlideCount })}
