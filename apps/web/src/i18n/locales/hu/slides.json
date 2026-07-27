@@ -58,7 +58,6 @@
     "sendBack": "Hátraküldés",
     "deleteElement": "Elem törlése",
     "present": "Vetítés",
-    "editInline": "Kattintson duplán a szövegre a közvetlen szerkesztéshez",
     "selectHint": "Jelöljön ki egy elemet a tulajdonságai megtekintéséhez",
     "insertGroup": "Beszúrás",
     "textGroup": "Szöveg",
@@ -108,7 +107,8 @@
     "mediaGroup": "Média",
     "mediaGroupHint": "JPG, PNG vagy WebP, legfeljebb 5 MB",
     "addImage": "Kép",
-    "addImageBusy": "Feltöltés..."
+    "addImageBusy": "Feltöltés...",
+    "save": "Mentés most"
   },
   "about": {
     "panelTitle": "Az alkalmazásról",
@@ -266,7 +266,8 @@
       "creative": "Merész színek és játékos formák a figyelemfelkeltő történetekhez.",
       "business": "Rendezett téma stratégiához, eredményekhez, jelentésekhez és döntésekhez.",
       "technology": "Modern vizuális nyelv termékekhez, adatokhoz, kódhoz és infrastruktúrához."
-    }
+    },
+    "deckSubject": "Tantárgy"
   },
   "workspace": {
     "startTitle": "Készítsen emlékezetes prezentációt",

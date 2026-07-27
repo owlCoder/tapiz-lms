@@ -378,10 +378,9 @@
   "enrollCode": {
     "title": "Code d'invitation étudiant",
     "description": "Partagez ce code pour que les étudiants puissent rejoindre sans attendre d'approbation",
-    "none": "Aucun code généré pour l'instant",
     "copy": "Copier",
     "copied": "Copié",
-    "generate": "Générer un code",
+    "generate": "Nouveau code",
     "regenerate": "Régénérer"
   },
   "detailPanel": {

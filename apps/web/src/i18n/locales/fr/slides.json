@@ -58,7 +58,6 @@
     "sendBack": "Mettre à l'arrière-plan",
     "deleteElement": "Supprimer l'élément",
     "present": "Présenter",
-    "editInline": "Double-cliquez sur le texte pour le modifier directement",
     "selectHint": "Sélectionnez un élément pour afficher ses propriétés",
     "insertGroup": "Insertion",
     "textGroup": "Texte",
@@ -108,7 +107,8 @@
     "mediaGroup": "Médias",
     "mediaGroupHint": "JPG, PNG ou WebP jusqu'à 5 Mo",
     "addImage": "Image",
-    "addImageBusy": "Envoi..."
+    "addImageBusy": "Envoi...",
+    "save": "Enregistrer maintenant"
   },
   "about": {
     "panelTitle": "À propos",
@@ -266,7 +266,8 @@
       "creative": "Des couleurs audacieuses et des formes ludiques pour se démarquer.",
       "business": "Un thème soigné pour la stratégie, les résultats, les rapports et les décisions.",
       "technology": "Un langage visuel moderne pour les produits, les données, le code et l’infrastructure."
-    }
+    },
+    "deckSubject": "Matière"
   },
   "workspace": {
     "startTitle": "Créez une présentation mémorable",

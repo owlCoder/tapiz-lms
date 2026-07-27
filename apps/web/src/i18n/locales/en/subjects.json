@@ -378,10 +378,9 @@
   "enrollCode": {
     "title": "Student invite code",
     "description": "Share this code so students can join without waiting for approval",
-    "none": "No code generated yet",
     "copy": "Copy",
     "copied": "Copied",
-    "generate": "Generate code",
+    "generate": "New code",
     "regenerate": "Regenerate"
   },
   "detailPanel": {

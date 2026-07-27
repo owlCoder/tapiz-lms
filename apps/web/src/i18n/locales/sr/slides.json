@@ -60,7 +60,6 @@
     "sendBack": "Pomeri nazad",
     "deleteElement": "Obriši element",
     "present": "Pusti prezentaciju",
-    "editInline": "Dvoklik na tekst za direktno uređivanje",
     "selectHint": "Izaberite element da biste videli njegova svojstva",
     "insertGroup": "Umetanje",
     "textGroup": "Tekst",
@@ -110,7 +109,8 @@
     "mediaGroup": "Mediji",
     "mediaGroupHint": "JPG, PNG ili WebP do 5 MB",
     "addImage": "Slika",
-    "addImageBusy": "Šaljem..."
+    "addImageBusy": "Šaljem...",
+    "save": "Sačuvaj odmah"
   },
   "about": {
     "panelTitle": "O aplikaciji",
@@ -270,7 +270,8 @@
       "creative": "Smela paleta i razigrani oblici za priče koje treba da se izdvoje.",
       "business": "Uređena tema za strategiju, rezultate, izveštaje i odluke.",
       "technology": "Savremen vizuelni jezik za proizvode, podatke, kod i infrastrukturu."
-    }
+    },
+    "deckSubject": "Predmet"
   },
   "workspace": {
     "startTitle": "Napravite prezentaciju koja se pamti",

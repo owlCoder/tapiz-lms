@@ -569,10 +569,9 @@
   "enrollCode": {
     "title": "Hallgatói meghívókód",
     "description": "Oszd meg ezt a kódot, hogy a hallgatók jóváhagyás nélkül csatlakozhassanak",
-    "none": "Még nincs generált kód",
     "copy": "Másolás",
     "copied": "Másolva",
-    "generate": "Kód generálása",
+    "generate": "Új kód",
     "regenerate": "Új kód generálása"
   },
   "detailPanel": {

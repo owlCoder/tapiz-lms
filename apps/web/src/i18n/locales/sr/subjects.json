@@ -379,10 +379,9 @@
   "enrollCode": {
     "title": "Kod za pozivanje studenata",
     "description": "Podeli ovaj kod da bi se studenti upisali bez čekanja odobrenja",
-    "none": "Kod još nije generisan",
     "copy": "Kopiraj",
     "copied": "Kopirano",
-    "generate": "Generiši kod",
+    "generate": "Novi kod",
     "regenerate": "Generiši novi kod"
   },
   "detailPanel": {

@@ -58,7 +58,6 @@
     "sendBack": "Send to back",
     "deleteElement": "Delete element",
     "present": "Present",
-    "editInline": "Double-click text to edit it directly",
     "selectHint": "Select an element to see its properties",
     "insertGroup": "Insert",
     "textGroup": "Text",
@@ -108,7 +107,8 @@
     "mediaGroup": "Media",
     "mediaGroupHint": "JPG, PNG or WebP up to 5 MB",
     "addImage": "Image",
-    "addImageBusy": "Uploading..."
+    "addImageBusy": "Uploading...",
+    "save": "Save now"
   },
   "about": {
     "panelTitle": "About",
@@ -266,7 +266,8 @@
       "creative": "Bold colors and playful shapes for stories that need to stand out.",
       "business": "A polished theme for strategy, results, reports, and decisions.",
       "technology": "A modern visual language for products, data, code, and infrastructure."
-    }
+    },
+    "deckSubject": "Subject"
   },
   "workspace": {
     "startTitle": "Create a presentation people remember",
