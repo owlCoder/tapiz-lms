@@ -1,6 +1,7 @@
 import { memo } from "react";
 import type { SlideElement, TextElement, ShapeElement, LineElement, ImageElement } from "../../models";
 import { deckFontStack } from "../../templates/deckFonts";
+import { useDeckImageUrl } from "./DeckImageContext";
 
 /**
  * Renders one element's visual content, without any selection/interaction chrome — the wrapper in
@@ -194,15 +195,32 @@ export function LineHitArea({ element }: { element: LineElement }) {
 }
 
 /**
- * Images reference a storage-service file id. Resolving those to a signed URL is part of the media
- * upload work (not yet wired), so for now the element renders a labelled placeholder rather than a
- * broken image — the geometry is still real, so layout work is unaffected.
+ * Images carry a storage file id, never bytes or a URL. The signed URL is resolved through
+ * `DeckImageContext` at render time, since signed URLs expire and must not be persisted in the
+ * deck. While unresolved (or if resolution failed) the labelled placeholder is shown, so the
+ * geometry stays visible and layout work is never blocked on the network.
  */
-function ImagePlaceholder({ element }: { element: ImageElement }) {
+function ImageContent({ element }: { element: ImageElement }) {
+  const url = useDeckImageUrl(element.fileId);
+
+  if (!url) {
+    return (
+      <div className="flex h-full w-full items-center justify-center rounded-sm border border-dashed border-border bg-ink-300/40 text-txt-4">
+        <span className="px-2 text-center text-xs">{element.alt || "Slika"}</span>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex h-full w-full items-center justify-center rounded-sm border border-dashed border-border bg-ink-300/40 text-txt-4">
-      <span className="px-2 text-center text-xs">{element.alt || "Slika"}</span>
-    </div>
+    <img
+      src={url}
+      alt={element.alt ?? ""}
+      // `draggable=false` so dragging the element moves it on the canvas instead of starting the
+      // browser's native image drag.
+      draggable={false}
+      className="h-full w-full select-none"
+      style={{ objectFit: element.fit ?? "contain" }}
+    />
   );
 }
 
@@ -211,7 +229,7 @@ export const SlideElementView = memo(function SlideElementView({ element }: Slid
     case "text":  return <TextContent element={element} />;
     case "shape": return <ShapeContent element={element} />;
     case "line":  return <LineContent element={element} />;
-    case "image": return <ImagePlaceholder element={element} />;
+    case "image": return <ImageContent element={element} />;
     default:      return null;
   }
 });
