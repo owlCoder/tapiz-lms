@@ -9,4 +9,5 @@ export type {
   FolderNodeDto, CreateFolderDto, UpdateFolderDto, MoveFolderDto,
 } from "./DocumentFolderDto";
 export type { DocumentTreeDto, DocumentTreeBucket } from "./DocumentTreeDto";
-export type { DocumentLeaseDto, SharedUnseenCountDto } from "./DocumentLeaseDto";
+export { mergeDocumentTreeBuckets } from "./DocumentTreeDto";
+export type { DocumentLeaseDto } from "./DocumentLeaseDto";

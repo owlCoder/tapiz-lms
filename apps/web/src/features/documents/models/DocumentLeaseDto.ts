@@ -3,7 +3,3 @@ export interface DocumentLeaseDto {
   byAssistantId: number;
   expiresAt: string;
 }
-
-export interface SharedUnseenCountDto {
-  count: number;
-}

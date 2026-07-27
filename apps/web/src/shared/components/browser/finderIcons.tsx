@@ -1,0 +1,22 @@
+import * as Icon from "@tapizlabs/ui";
+
+/**
+ * Icon and tint for one finder row.
+ *
+ * Folders and files are told apart by colour as well as glyph: at a glance in a long list the tint
+ * carries further than the glyph shape does. Files stay neutral so a folder full of them does not
+ * turn into a wall of colour, while containers take the accent because they are what you scan for
+ * when navigating.
+ */
+export function finderEntryIcon(kind: "subject" | "folder" | "file", size = 16) {
+  if (kind === "file") return <Icon.FileText size={size} />;
+  if (kind === "subject") return <Icon.Book size={size} />;
+  return <Icon.Folder size={size} />;
+}
+
+export const finderIconTone = (kind: "subject" | "folder" | "file"): string =>
+  kind === "file"
+    ? "bg-ink-100/70 text-txt-3"
+    : kind === "subject"
+      ? "bg-primary-300/12 text-primary-300"
+      : "bg-primary-300/10 text-primary-300";

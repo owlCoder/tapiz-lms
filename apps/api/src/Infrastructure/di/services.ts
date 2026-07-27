@@ -54,9 +54,11 @@ import { buildAdminServices } from "./services/buildAdminServices";
 import { buildDocumentServices } from "./services/buildDocumentServices";
 import type { IDocumentService } from "../../Domain/services/documents/IDocumentService";
 import type { IDocumentFolderService } from "../../Domain/services/documents/IDocumentFolderService";
+import type { RealtimeTokenService } from "../../Application/services/realtime/RealtimeTokenService";
 import { buildDeckServices } from "./services/buildDeckServices";
 import type { IDeckService } from "../../Domain/services/decks/IDeckService";
 import type { DeckPdfClient } from "../../Application/services/decks/DeckPdfClient";
+import type { InlineImageService } from "../../Application/services/media/InlineImageService";
 import type { IDeckFolderService } from "../../Domain/services/decks/IDeckFolderService";
 import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
 import { PlanDefinitionService } from "../../Application/services/plan/PlanDefinitionService";
@@ -113,9 +115,12 @@ export interface AppServices extends PlanningServices, ApiKeyServices, InfraServ
   activityLogService:      IActivityLogService;
   documentService:         IDocumentService;
   documentFolderService:   IDocumentFolderService;
+  realtimeTokenService:    RealtimeTokenService;
   deckService:             IDeckService;
   deckFolderService:       IDeckFolderService;
   deckPdfClient:           DeckPdfClient;
+  /** Shared by Decks and Docs — inline image upload / signed-URL resolution. */
+  inlineImageService:      InlineImageService;
   planDefinitionService:   IPlanDefinitionService;
   mailboxClient:           IMailboxServiceClient;
   resourceBookingService:  IResourceBookingService;
@@ -146,7 +151,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const knowledge = buildKnowledgeServices(r, logger, storageService, content.activityLogService, scopeResolver);
   const admin = buildAdminServices(r, logger);
   const documents = buildDocumentServices(r);
-  const decks = buildDeckServices(r);
+  const decks = buildDeckServices(r, logger, storageService, scopeResolver);
   const infra = buildInfraServices(r, logger, content.auditService, admin.reportService, emailService);
 
   return {

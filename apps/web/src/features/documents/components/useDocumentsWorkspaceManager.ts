@@ -1,19 +1,17 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueries, useQueryClient } from "@tanstack/react-query";
 import type { Subject } from "../../../shared/models/Subject";
 import { useToast } from "../../../shared/hooks/useToast";
 import { createConcurrencyLimiter } from "../../../utils/concurrency";
 import { documentTreeKey } from "../hooks/useDocumentTree";
-import { useMarkSharedSeen } from "../hooks/useSharedBadge";
 import type { DocumentNodeDto, SharePermission } from "../models/DocumentDto";
-import type { DocumentTreeBucket, DocumentTreeDto } from "../models/DocumentTreeDto";
+import { mergeDocumentTreeBuckets, type DocumentTreeDto } from "../models/DocumentTreeDto";
 import type { FolderNodeDto } from "../models/DocumentFolderDto";
 import { documentService } from "@tapizlabs/sdk/documents";
 import { downloadDocumentPdf } from "@tapizlabs/sdk/documents";
 import { folderService } from "@tapizlabs/sdk/documents";
-import type { DocumentsTab } from "./DocumentsTabs";
-import type { DocumentTreeActions } from "./DocumentTree";
+import type { DocumentTreeActions } from "./tree/documentTreeTypes";
 import type { DocumentConfirmDialogState, DocumentNameDialogState } from "./DocumentActionDialogs";
 
 /** Share dialog target: a document or a folder, both sharable by the owner. */
@@ -24,20 +22,17 @@ export interface ShareTarget {
   ownerAssistantId: number;
 }
 
-const EMPTY_BUCKET: DocumentTreeBucket = { folders: [], documents: [] };
-
 // Throttles the actual network fan-out across all subject document-tree
 // queries to at most 4 in flight at once, regardless of how many subjects
 // the user has (each fetch still gets its own react-query cache entry/loading
 // state - only the underlying request is throttled).
 const treeFetchLimiter = createConcurrencyLimiter(4);
 
-/** Orchestrates the documents workspace: tabs, selection, subject-grouped trees and share dialog. */
+/** Orchestrates the documents workspace: selection, subject-grouped trees and the share dialog. */
 export function useDocumentsWorkspaceManager(subjects: Subject[]) {
   const { t } = useTranslation("documents");
   const { showToast } = useToast();
   const qc = useQueryClient();
-  const markSeen = useMarkSharedSeen();
   const treeQueries = useQueries({
     queries: subjects.map((subject) => ({
       queryKey: documentTreeKey(subject.id),
@@ -46,7 +41,6 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
     })),
   });
 
-  const [tab, setTab] = useState<DocumentsTab>("mine");
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [shareTarget, setShareTarget] = useState<ShareTarget | null>(null);
   const [nameDialog, setNameDialog] = useState<DocumentNameDialogState | null>(null);
@@ -54,11 +48,6 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
   const [dialogBusy, setDialogBusy] = useState(false);
   const [pendingNameAction, setPendingNameAction] = useState<((value: string) => Promise<void>) | null>(null);
   const [pendingConfirmAction, setPendingConfirmAction] = useState<(() => Promise<void>) | null>(null);
-
-  // Mark shared items as seen when the user opens the "Shared with me" tab.
-  useEffect(() => {
-    if (tab === "shared") void markSeen();
-  }, [tab]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const treesBySubject = useMemo(() => {
     const map = new Map<number, DocumentTreeDto>();
@@ -69,21 +58,20 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
     return map;
   }, [subjects, treeQueries]);
 
-  const sections = useMemo(() => subjects
-    .map((subject) => {
-      const tree = treesBySubject.get(subject.id);
-      const bucket = (tab === "mine" ? tree?.mine : tree?.shared) ?? EMPTY_BUCKET;
-      return { subject, bucket };
-    })
-    .filter(({ bucket }) => tab === "mine" || bucket.folders.length > 0 || bucket.documents.length > 0), [subjects, tab, treesBySubject]);
+  // One tree per subject: owned and shared items live together and each row carries its own
+  // permission, so there is nothing left to split them by.
+  const sections = useMemo(() => subjects.map((subject) => ({
+    subject,
+    bucket: mergeDocumentTreeBuckets(treesBySubject.get(subject.id)),
+  })), [subjects, treesBySubject]);
 
   const visibleDocumentIds = useMemo(
     () => new Set(sections.flatMap(({ bucket }) => bucket.documents.map((doc) => doc.id))),
     [sections],
   );
 
-  // Selection is derived instead of pruned in an effect: a document hidden by the
-  // current tab/tree state simply yields no selection.
+  // Selection is derived instead of pruned in an effect: a document no longer present in
+  // the loaded tree simply yields no selection.
   const visibleSelectedId = selectedId != null && visibleDocumentIds.has(selectedId) ? selectedId : null;
 
   const run = async (fn: () => Promise<unknown>, okMsg?: string) => {
@@ -275,7 +263,6 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
   };
 
   return {
-    tab, setTab,
     selectedId: visibleSelectedId, setSelectedId,
     sections,
     isLoading: treeQueries.some((query) => query.isLoading),

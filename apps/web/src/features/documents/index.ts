@@ -2,7 +2,6 @@ export { DocumentsWorkspace } from "./components";
 export {
   useDocumentTree, useDocumentTreeMutations,
   useDocument, useDocumentLease, useDocumentAutosave,
-  useSharedUnseenCount, useMarkSharedSeen,
 } from "./hooks";
 export { documentService } from "@tapizlabs/sdk/documents";
 export { folderService } from "@tapizlabs/sdk/documents";
