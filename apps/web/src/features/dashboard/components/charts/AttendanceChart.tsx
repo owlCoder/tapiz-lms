@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { EmptyState } from "@tapizlabs/ui";
+import { EmptyState, Select } from "@tapizlabs/ui";
 import type { SubjectReport } from "../../../../shared/models/SubjectReport";
 import { Info, BarChart } from "@tapizlabs/ui";
 
@@ -50,14 +50,14 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
               <div className="kicker mt-0.5 text-txt-3">{t("attendanceChart.subtitle")}</div>
             </div>
           </div>
-          <select
+          <Select
             value={selectedSubjectId}
             onChange={(e) => setSelectedSubjectId(e.target.value === "all" ? "all" : Number(e.target.value))}
             className="rounded-sm px-2 py-1 text-xs shrink-0 max-w-40 truncate"
           >
             <option value="all">{t("attendanceChart.allSubjects")}</option>
             {reports.map((r) => <option key={r.subjectId} value={r.subjectId}>{r.subjectName}</option>)}
-          </select>
+          </Select>
         </div>
         {availableTypes.length > 1 && (
           <div className="flex gap-1 flex-wrap">

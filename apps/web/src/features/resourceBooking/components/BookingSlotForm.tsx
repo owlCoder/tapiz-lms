@@ -8,7 +8,7 @@ import { RoomEquipmentPicker } from "./RoomEquipmentPicker";
 import { useCreateBooking, useRequestBooking, useRoomEquipmentForBooking } from "../hooks/useResourceBooking";
 import { localDatetimeToIso, isoToLocalDatetimeInput } from "../../../utils/date";
 import { useApiError } from "../../../shared/hooks/useApiError";
-import { Button, FormError, SidePanel, Switch } from "@tapizlabs/ui";
+import { Button, FormError, Select, SidePanel, Switch } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { adminInputClass as iS, Field } from "../../admin";
 
@@ -168,11 +168,11 @@ export function BookingSlotForm({ mode, target, bookableResources, initialSlot, 
         </div>
 
         <Field label={t("booking.typeLabel")}>
-          <select value={bookingType} onChange={(e) => setBookingType(e.target.value as BookingType)} className={iS}>
+          <Select value={bookingType} onChange={(e) => setBookingType(e.target.value as BookingType)} className={iS}>
             {BOOKING_TYPES.map((bt) => (
               <option key={bt} value={bt}>{t(`bookingType.${bt}`)}</option>
             ))}
-          </select>
+          </Select>
         </Field>
 
         {bookingType === "defense" ? (
@@ -207,7 +207,7 @@ export function BookingSlotForm({ mode, target, bookableResources, initialSlot, 
         {mode === "fm" && (
           <>
             <Field label={t("bookedFor.label")}>
-              <select
+              <Select
                 value={bookedForAssistantId}
                 onChange={(e) => { setBookedForAssistantId(e.target.value); if (e.target.value) setIsGuest(false); }}
                 className={iS}
@@ -216,7 +216,7 @@ export function BookingSlotForm({ mode, target, bookableResources, initialSlot, 
                 {assistants.map((a) => (
                   <option key={a.id} value={a.id}>{a.firstName} {a.lastName}</option>
                 ))}
-              </select>
+              </Select>
             </Field>
             <Switch
               checked={isGuest}

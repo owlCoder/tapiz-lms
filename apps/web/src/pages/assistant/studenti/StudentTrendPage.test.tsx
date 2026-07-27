@@ -114,18 +114,29 @@ describe("StudentTrendPage", () => {
   it("uses filter-options data for select choices and renders only the selected subject cards", () => {
     render(<StudentTrendPage />);
 
+    /*
+     * The themed Select renders only the current value; its options exist once the listbox is
+     * opened. So each choice list is asserted by opening it rather than by reading the trigger.
+     */
     const selects = screen.getAllByRole("combobox");
-    expect(selects[0].textContent).toContain("CS");
-    expect(selects[0].textContent).not.toContain("WrongMajor");
-    expect(selects[1].textContent).toContain("2025");
-    expect(selects[1].textContent).not.toContain("2001");
+
+    fireEvent.click(selects[0]);
+    expect(screen.getByRole("listbox").textContent).toContain("CS");
+    expect(screen.getByRole("listbox").textContent).not.toContain("WrongMajor");
+    fireEvent.keyDown(screen.getByRole("listbox"), { key: "Escape" });
+
+    fireEvent.click(selects[1]);
+    expect(screen.getByRole("listbox").textContent).toContain("2025");
+    expect(screen.getByRole("listbox").textContent).not.toContain("2001");
+    fireEvent.keyDown(screen.getByRole("listbox"), { key: "Escape" });
 
     fireEvent.click(screen.getByRole("button", { name: "Mika" }));
 
     expect(screen.getByText("card:Algorithms")).toBeInTheDocument();
     expect(screen.getByText("card:Databases")).toBeInTheDocument();
 
-    fireEvent.change(selects[2], { target: { value: "2" } });
+    fireEvent.click(selects[2]);
+    fireEvent.click(screen.getByRole("option", { name: /Databases/ }));
     fireEvent.click(screen.getByRole("button", { name: "Mika" }));
 
     expect(screen.getByText("progress:2:Databases")).toBeInTheDocument();

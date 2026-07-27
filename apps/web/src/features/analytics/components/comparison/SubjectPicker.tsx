@@ -1,4 +1,4 @@
-import { ChevronDown } from "@tapizlabs/ui";
+import { ChevronDown, Select } from "@tapizlabs/ui";
 import type { Subject } from "../../../../shared/models/Subject";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -18,7 +18,7 @@ export function SubjectPicker({ label, value, onChange, subjects, exclude, color
     <div className="flex-1 min-w-0">
       <label className={`mb-1.5 block text-xs font-semibold ${colorClass}`}>{label}</label>
       <div className="relative">
-        <select
+        <Select
           className="input-field h-10 w-full appearance-none rounded-xl pr-8 text-sm"
           value={value ?? ""}
           onChange={(e) => {
@@ -33,7 +33,7 @@ export function SubjectPicker({ label, value, onChange, subjects, exclude, color
               {s.name} {s.academicYear}
             </option>
           ))}
-        </select>
+        </Select>
         <ChevronDown size={14} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-txt-4" />
       </div>
     </div>

@@ -14,7 +14,7 @@ import {
 } from "../hooks/useTimetable";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { useToast } from "../../../shared/hooks/useToast";
-import { Button, DataTable, FormError, Plus, ToggleGroup, type Column } from "@tapizlabs/ui";
+import { Button, DataTable, FormError, Plus, Select, ToggleGroup, type Column } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { adminInputClass as iS, Field } from "../../admin";
 
@@ -82,25 +82,25 @@ function TeacherAvailabilitySection() {
   return (
     <div className="space-y-4">
       <Field label={t("availability.selectTeacher")}>
-        <select value={assistantId} onChange={(e) => setAssistantId(e.target.value)} className={iS}>
+        <Select value={assistantId} onChange={(e) => setAssistantId(e.target.value)} className={iS}>
           <option value="">{t("availability.selectTeacherPlaceholder")}</option>
           {assistants.map((a) => (
             <option key={a.id} value={a.id}>{a.firstName} {a.lastName}</option>
           ))}
-        </select>
+        </Select>
       </Field>
 
       {assistantId && (
         <>
           <div className="grid grid-cols-2 gap-2 rounded-xl border border-border/50 bg-ink-300/25 p-3 sm:grid-cols-4">
-            <select value={dayOfWeek} onChange={(e) => setDayOfWeek(e.target.value)} className={iS}>
+            <Select value={dayOfWeek} onChange={(e) => setDayOfWeek(e.target.value)} className={iS}>
               {DAYS.map((d) => <option key={d} value={d}>{t(`day.${d}`)}</option>)}
-            </select>
+            </Select>
             <input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} className={iS} />
             <input type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} className={iS} />
-            <select value={kind} onChange={(e) => setKind(e.target.value as TeacherAvailabilityKind)} className={iS}>
+            <Select value={kind} onChange={(e) => setKind(e.target.value as TeacherAvailabilityKind)} className={iS}>
               {TEACHER_KINDS.map((k) => <option key={k} value={k}>{t(`availability.kind${capitalize(k)}`)}</option>)}
-            </select>
+            </Select>
           </div>
           <Button type="button" variant="secondary" size="sm" icon={<Plus size={13} />} loading={creating} onClick={handleAdd}>
             {t("availability.addWindow")}
@@ -174,20 +174,20 @@ function RoomAvailabilitySection() {
   return (
     <div className="space-y-4">
       <Field label={t("availability.selectRoom")}>
-        <select value={roomId} onChange={(e) => setRoomId(e.target.value)} className={iS}>
+        <Select value={roomId} onChange={(e) => setRoomId(e.target.value)} className={iS}>
           <option value="">{t("availability.selectRoomPlaceholder")}</option>
           {rooms.map((r) => (
             <option key={r.id} value={r.id}>{r.name}</option>
           ))}
-        </select>
+        </Select>
       </Field>
 
       {roomId && (
         <>
           <div className="grid grid-cols-2 gap-2 rounded-xl border border-border/50 bg-ink-300/25 p-3 sm:grid-cols-3">
-            <select value={dayOfWeek} onChange={(e) => setDayOfWeek(e.target.value)} className={iS}>
+            <Select value={dayOfWeek} onChange={(e) => setDayOfWeek(e.target.value)} className={iS}>
               {DAYS.map((d) => <option key={d} value={d}>{t(`day.${d}`)}</option>)}
-            </select>
+            </Select>
             <input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} className={iS} />
             <input type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} className={iS} />
           </div>

@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
 import { useQuery } from "@tanstack/react-query";
-import { CheckCircle, X } from "@tapizlabs/ui";
+import { CheckCircle, Select, X } from "@tapizlabs/ui";
 import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { attendanceService } from "@tapizlabs/sdk/attendance";
 import type { Student } from "../../../../shared/models/Student";
@@ -128,7 +128,7 @@ export function AttendanceModal({ session, enrolledStudents, onClose }: Props) {
               {/* Group filter */}
               {availableGroups.length > 0 && (
                 <div className="px-5 pt-2 pb-0 shrink-0">
-                  <select
+                  <Select
                     value={grupaFilter ?? ""}
                     onChange={(e) => setGrupaFilter(e.target.value === "" ? null : Number(e.target.value))}
                     className="h-9 w-full rounded-lg border border-border-hi/75 bg-ink-300/55 px-3 text-xs-plus text-txt-1 outline-none transition-colors focus:border-primary-300"
@@ -137,7 +137,7 @@ export function AttendanceModal({ session, enrolledStudents, onClose }: Props) {
                     {availableGroups.map(g => (
                       <option key={g} value={g}>{t("modal.group", { number: g })}</option>
                     ))}
-                  </select>
+                  </Select>
                 </div>
               )}
 

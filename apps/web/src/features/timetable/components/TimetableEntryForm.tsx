@@ -6,7 +6,7 @@ import { resourceBookingService } from "@tapizlabs/sdk/resource-booking";
 import { facultyManagerService, type FMAssistantRow, type FMDepartmentSubject } from "../../facultyManager";
 import { useCreateTimetableEntry, useUpdateTimetableEntry } from "../hooks/useTimetable";
 import { useApiError } from "../../../shared/hooks/useApiError";
-import { Button, FormError, SidePanel } from "@tapizlabs/ui";
+import { Button, FormError, Select, SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { adminInputClass as iS, Field } from "../../admin";
 
@@ -126,28 +126,28 @@ export function TimetableEntryForm({ versionId, entry, isOpen, onDone }: Timetab
     >
       <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }} className="space-y-4">
         <Field label={t("entryForm.subjectLabel")}>
-          <select value={subjectId} onChange={(e) => setSubjectId(e.target.value)} className={iS}>
+          <Select value={subjectId} onChange={(e) => setSubjectId(e.target.value)} className={iS}>
             <option value="">{t("entryForm.selectSubject")}</option>
             {subjects.map((s) => (
               <option key={s.id} value={s.id}>{s.name}</option>
             ))}
-          </select>
+          </Select>
         </Field>
 
         <div className="grid grid-cols-2 gap-3">
           <Field label={t("entryForm.dayLabel")}>
-            <select value={dayOfWeek} onChange={(e) => setDayOfWeek(e.target.value)} className={iS}>
+            <Select value={dayOfWeek} onChange={(e) => setDayOfWeek(e.target.value)} className={iS}>
               {DAYS.map((d) => (
                 <option key={d} value={d}>{t(`day.${d}`)}</option>
               ))}
-            </select>
+            </Select>
           </Field>
           <Field label={t("entryForm.sessionTypeLabel")}>
-            <select value={sessionType} onChange={(e) => setSessionType(e.target.value as TimetableSessionType)} className={iS}>
+            <Select value={sessionType} onChange={(e) => setSessionType(e.target.value as TimetableSessionType)} className={iS}>
               {SESSION_TYPES.map((st) => (
                 <option key={st} value={st}>{t(`sessionType.${st}`)}</option>
               ))}
-            </select>
+            </Select>
           </Field>
         </div>
 
@@ -161,16 +161,16 @@ export function TimetableEntryForm({ versionId, entry, isOpen, onDone }: Timetab
         </div>
 
         <Field label={t("entryForm.roomLabel")}>
-          <select value={roomId} onChange={(e) => setRoomId(e.target.value)} className={iS}>
+          <Select value={roomId} onChange={(e) => setRoomId(e.target.value)} className={iS}>
             <option value="">{t("entryForm.noRoom")}</option>
             {rooms.map((r) => (
               <option key={r.id} value={r.id}>{r.name}</option>
             ))}
-          </select>
+          </Select>
         </Field>
 
         <Field label={t("entryForm.instructorsLabel")}>
-          <select
+          <Select
             multiple
             value={instructorIds.map(String)}
             onChange={(e) => setInstructorIds(Array.from(e.target.selectedOptions, (o) => Number(o.value)))}
@@ -180,7 +180,7 @@ export function TimetableEntryForm({ versionId, entry, isOpen, onDone }: Timetab
             {assistants.map((a) => (
               <option key={a.id} value={a.id}>{a.firstName} {a.lastName}</option>
             ))}
-          </select>
+          </Select>
         </Field>
 
         <div className="grid grid-cols-2 gap-3">
@@ -188,11 +188,11 @@ export function TimetableEntryForm({ versionId, entry, isOpen, onDone }: Timetab
             <input type="text" value={groupLabel} onChange={(e) => setGroupLabel(e.target.value)} className={iS} maxLength={100} placeholder={t("entryForm.groupLabelPlaceholder")} />
           </Field>
           <Field label={t("entryForm.parityWeekLabel")}>
-            <select value={parityWeek} onChange={(e) => setParityWeek(e.target.value as TimetableParityWeek)} className={iS}>
+            <Select value={parityWeek} onChange={(e) => setParityWeek(e.target.value as TimetableParityWeek)} className={iS}>
               {PARITY_WEEKS.map((p) => (
                 <option key={p} value={p}>{t(`parityWeek.${p}`)}</option>
               ))}
-            </select>
+            </Select>
           </Field>
         </div>
 

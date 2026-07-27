@@ -1,4 +1,5 @@
 import * as Icon from "@tapizlabs/ui";
+import { Select } from "@tapizlabs/ui";
 import type { NewsPostType } from "../../models";
 
 interface NewsComposerProps {
@@ -38,13 +39,13 @@ export function NewsComposer({
     <div className="space-y-3">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <input className="input-field" placeholder={t("news.titlePlaceholder")} value={title} onChange={(e) => onTitleChange(e.target.value)} />
-        <select className="input-field" value={type} onChange={(e) => onTypeChange(e.target.value as NewsPostType)}>
+        <Select className="input-field" value={type} onChange={(e) => onTypeChange(e.target.value as NewsPostType)}>
           {typeOptions.map((opt) => (
             <option key={opt.value} value={opt.value}>
               {opt.label}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
       <input className="input-field" placeholder={t("news.summaryPlaceholder")} value={summary} onChange={(e) => onSummaryChange(e.target.value)} />
       <textarea

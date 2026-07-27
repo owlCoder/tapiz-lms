@@ -1,7 +1,7 @@
 // Drag-and-drop question builder for creating and editing survey forms.
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapizlabs/ui";
+import { Button, Select } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import { Form } from "../models/Form";
 import { FormQuestion } from "../models/FormQuestion";
@@ -137,7 +137,7 @@ export function FormBuilder({ isOpen, initialForm, onSave, onCancel }: Props) {
         </div>
         <div>
           <label className="label">{t("builder.subjectLabel")} <span className="text-txt-3 font-normal">({t("builder.optional")})</span></label>
-          <select
+          <Select
             className="input-field"
             value={subjectId ?? ""}
             disabled={!!initialForm}
@@ -147,7 +147,7 @@ export function FormBuilder({ isOpen, initialForm, onSave, onCancel }: Props) {
             {subjects.map((s) => (
               <option key={s.id} value={s.id}>{s.academicYear} {s.name}</option>
             ))}
-          </select>
+          </Select>
           <p className="text-2xs text-txt-3 mt-1">
             {initialForm ? t("builder.subjectLockedHint") : t("builder.subjectHint")}
           </p>

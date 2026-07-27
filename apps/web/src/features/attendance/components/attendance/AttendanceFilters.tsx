@@ -1,6 +1,6 @@
 // Filter bar for the attendances list: search, date, session-number, and session-type selectors.
 import { useTranslation } from "react-i18next";
-import { Search, X } from "@tapizlabs/ui";
+import { Search, Select, X } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { TypeFilterBar } from "../sessions/TypeFilterBar";
 import type { SessionType } from "../../../../constants/SessionTypes";
@@ -77,7 +77,7 @@ export function AttendanceFilters({
 
         {/* Session number select – half width on mobile, fixed width on desktop */}
         <div className="flex-1 sm:flex-initial sm:w-40">
-          <select
+          <Select
             className="input-field text-sm w-full"
             value={filterSessionNumber ?? ""}
             onChange={(e) => onSessionNumberChange(e.target.value ? Number(e.target.value) : null)}
@@ -87,13 +87,13 @@ export function AttendanceFilters({
             {sessionOptions.map(num => (
               <option key={num} value={num}>{t("filters.sessionNumber", { number: num })}</option>
             ))}
-          </select>
+          </Select>
         </div>
 
         {/* Assistant select – only meaningful when the subject has more than one assistant */}
         {assistantOptions.length > 1 && (
           <div className="flex-1 sm:flex-initial sm:w-48">
-            <select
+            <Select
               className="input-field text-sm w-full"
               value={filterAssistantId ?? ""}
               onChange={(e) => onAssistantChange(e.target.value ? Number(e.target.value) : null)}
@@ -102,7 +102,7 @@ export function AttendanceFilters({
               {assistantOptions.map(a => (
                 <option key={a.id} value={a.id}>{a.firstName} {a.lastName}</option>
               ))}
-            </select>
+            </Select>
           </div>
         )}
 

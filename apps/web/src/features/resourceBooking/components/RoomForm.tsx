@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import type { RoomDto, RoomType } from "@tapizlabs/sdk/resource-booking";
 import { useCreateRoom, useUpdateRoom } from "../hooks/useResourceBooking";
 import { useApiError } from "../../../shared/hooks/useApiError";
-import { Button, FormError, SidePanel } from "@tapizlabs/ui";
+import { Button, FormError, Select, SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { adminInputClass as iS, Field } from "../../admin";
 
@@ -93,11 +93,11 @@ export function RoomForm({ room, isOpen, onDone }: RoomFormProps) {
         </Field>
 
         <Field label={t("room.typeLabel")}>
-          <select value={roomType} onChange={(e) => setRoomType(e.target.value as RoomType)} className={iS}>
+          <Select value={roomType} onChange={(e) => setRoomType(e.target.value as RoomType)} className={iS}>
             {ROOM_TYPES.map((rt) => (
               <option key={rt} value={rt}>{t(`roomType.${rt}`)}</option>
             ))}
-          </select>
+          </Select>
         </Field>
 
         <Field label={t("form.capacityLabel")}>

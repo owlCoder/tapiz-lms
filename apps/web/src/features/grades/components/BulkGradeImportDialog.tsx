@@ -4,7 +4,7 @@
 import { useRef, useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Column } from "../../../shared/models/Column";
-import { FileUpload, Check, Eye, Info, Lock, X } from "@tapizlabs/ui";
+import { Check, Eye, FileUpload, Info, Lock, Select, X } from "@tapizlabs/ui";
 import { Button, InfoBanner } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import { useBulkGradeImport } from "../hooks/useBulkGradeImport";
@@ -92,7 +92,7 @@ export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: Bul
             <span className="text-xs font-semibold text-txt-4">
               {t("bulkImport.columnLabel")}
             </span>
-            <select
+            <Select
               value={columnId ?? ""}
               onChange={(e) => setColumnId(Number(e.target.value))}
               className="rounded-sm h-9 w-full border border-border-hi bg-ink-200 px-3 text-sm text-txt-1 outline-none"
@@ -102,7 +102,7 @@ export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: Bul
                   {col.name}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
         )}
         {columns.length === 1 && (

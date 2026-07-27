@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapizlabs/ui";
+import { Button, Select } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import { Pdf, X, Download } from "@tapizlabs/ui";
 import type { Session } from "../../../../shared/models/Session";
@@ -82,7 +82,7 @@ export function ExportAttendancePdfDialog({ sessions, visibleCount, totalCount, 
         </label>
 
         {scope === "session" && (
-          <select
+          <Select
             value={sessionId ?? ""}
             onChange={(e) => setSessionId(Number(e.target.value))}
             className="rounded-sm w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
@@ -92,7 +92,7 @@ export function ExportAttendancePdfDialog({ sessions, visibleCount, totalCount, 
                 {t("exportDialog.sessionOption", { number: s.sessionNumber, type: s.sessionType })}
               </option>
             ))}
-          </select>
+          </Select>
         )}
       </div>
     </SidePanel>

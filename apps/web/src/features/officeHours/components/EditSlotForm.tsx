@@ -5,7 +5,7 @@ import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { useMySubjects } from "../../subjects";
 import type { SlotDto } from "@tapizlabs/sdk/office-hours";
-import { Button } from "@tapizlabs/ui";
+import { Button, Select } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
@@ -104,14 +104,14 @@ export function EditSlotForm({ slot, isOpen, onDone }: EditSlotFormProps) {
       <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }} className="space-y-4">
         <div>
           <label className={labelCls}>{t("officeHours.form.subjectLabel")}</label>
-          <select value={subjectId} onChange={(e) => setSubjectId(e.target.value)} className={inputCls} required>
+          <Select value={subjectId} onChange={(e) => setSubjectId(e.target.value)} className={inputCls} required>
             <option value="">{t("officeHours.form.subjectPlaceholder")}</option>
             {subjects.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name}{s.academicYear ? ` · ${s.academicYear}` : ""}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

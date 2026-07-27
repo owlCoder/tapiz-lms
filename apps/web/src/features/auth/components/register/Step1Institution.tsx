@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Book } from "@tapizlabs/ui";
+import { Book, Select } from "@tapizlabs/ui";
 import { authService } from "@tapizlabs/sdk/auth";
 import { type RegisterForm } from "../../../../utils/register";
 import { SelectWrapper } from "./FieldWrapper";
@@ -38,7 +38,7 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
       <div>
         <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("register.institution.university", "University")}</label>
         <SelectWrapper icon={<Book size={16} />}>
-          <select
+          <Select
             className={`${inputCls} pl-10 pr-8`}
             value={form.universityId}
             onChange={(e) => {
@@ -52,14 +52,14 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
             {universities.map((u) => (
               <option key={u.id} value={u.id}>{u.name} ({u.shortName})</option>
             ))}
-          </select>
+          </Select>
         </SelectWrapper>
       </div>
 
       <div>
         <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("register.institution.faculty", "Faculty")}</label>
         <SelectWrapper icon={<Book size={16} />}>
-          <select
+          <Select
             className={`${inputCls} pl-10 pr-8`}
             value={form.facultyId}
             onChange={(e) => {
@@ -73,7 +73,7 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
             {faculties.map((f) => (
               <option key={f.id} value={f.id}>{f.name} ({f.shortName})</option>
             ))}
-          </select>
+          </Select>
         </SelectWrapper>
         {loadingFac && <p className="mt-1 text-xs text-txt-3">{t("register.institution.loading", "Loading...")}</p>}
       </div>
@@ -81,7 +81,7 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
       <div>
         <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("register.fields.major", "Study program")}</label>
         <SelectWrapper icon={<Book size={16} />}>
-          <select
+          <Select
             className={`${inputCls} pl-10 pr-8`}
             value={form.studyProgramId}
             onChange={(e) => {
@@ -97,7 +97,7 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
                 {sp.shortName}{sp.name ? ` - ${sp.name}` : ""}
               </option>
             ))}
-          </select>
+          </Select>
         </SelectWrapper>
         {loadingSp && <p className="mt-1 text-xs text-txt-3">{t("register.institution.loading", "Loading...")}</p>}
         {errorSp && (

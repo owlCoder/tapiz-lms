@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { Button, InfoBanner } from "@tapizlabs/ui";
+import { Button, InfoBanner, Select } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { authService } from "../../../features/auth";
@@ -83,19 +83,19 @@ export default function MyTimetablePage() {
       {showFilters && (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Field label={t("generate.studyProgramLabel")}>
-            <select value={studyProgramId} onChange={(e) => setStudyProgramId(e.target.value)} className={iS}>
+            <Select value={studyProgramId} onChange={(e) => setStudyProgramId(e.target.value)} className={iS}>
               <option value="">{t("generate.selectStudyProgram")}</option>
               {studyPrograms.map((sp: { id: number; name: string }) => (
                 <option key={sp.id} value={sp.id}>{sp.name}</option>
               ))}
-            </select>
+            </Select>
           </Field>
           <Field label={t("generate.semesterLabel")}>
-            <select value={semester} onChange={(e) => setSemester(e.target.value)} className={iS}>
+            <Select value={semester} onChange={(e) => setSemester(e.target.value)} className={iS}>
               {Array.from({ length: 8 }, (_, i) => i + 1).map((s) => (
                 <option key={s} value={s}>{s}</option>
               ))}
-            </select>
+            </Select>
           </Field>
           <Field label={t("generate.academicYearLabel")}>
             <input type="text" value={academicYear} onChange={(e) => setAcademicYear(e.target.value)} className={iS} placeholder="2026/27" maxLength={9} />

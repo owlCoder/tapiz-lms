@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../i18n/useNamespace';
 import * as Icon from "@tapizlabs/ui";
-import { Checkbox } from "@tapizlabs/ui";
+import { Checkbox, Select } from "@tapizlabs/ui";
 import { FormQuestion } from "../models/FormQuestion";
 import { QuestionConditionOperator, QuestionType } from "../../../types/question";
 
@@ -57,12 +57,12 @@ export function FormQuestionCard({ question, index, total, priorQuestions, onUpd
               value={question.label}
               onChange={(e) => onUpdate({ label: e.target.value })}
             />
-            <select className="input-field w-44 shrink-0" value={question.type}
+            <Select className="input-field w-44 shrink-0" value={question.type}
               onChange={(e) => onUpdate({ type: e.target.value as QuestionType, options: [] })}>
               {QUESTION_TYPES.map((qt) => (
                 <option key={qt.value} value={qt.value}>{qt.label}</option>
               ))}
-            </select>
+            </Select>
           </div>
 
           {needsOptions(question.type) && (
@@ -104,7 +104,7 @@ export function FormQuestionCard({ question, index, total, priorQuestions, onUpd
               {question.condition && (
                 <div className="flex gap-2 flex-wrap items-center">
                   <span className="text-xs text-txt-3">{t("question.conditionShowIf")}</span>
-                  <select
+                  <Select
                     className="input-field w-44 text-sm py-1.5"
                     value={question.condition.questionId}
                     onChange={(e) =>
@@ -114,8 +114,8 @@ export function FormQuestionCard({ question, index, total, priorQuestions, onUpd
                     {conditionCandidates.map((q) => (
                       <option key={q.id} value={q.id}>{q.label || t("question.untitled")}</option>
                     ))}
-                  </select>
-                  <select
+                  </Select>
+                  <Select
                     className="input-field w-36 text-sm py-1.5"
                     value={question.condition.operator}
                     onChange={(e) =>
@@ -126,9 +126,9 @@ export function FormQuestionCard({ question, index, total, priorQuestions, onUpd
                   >
                     <option value="equals">{t("question.conditionEquals")}</option>
                     <option value="notEquals">{t("question.conditionNotEquals")}</option>
-                  </select>
+                  </Select>
                   {needsOptions(triggerQuestion?.type ?? "text") && (triggerQuestion?.options?.length ?? 0) > 0 ? (
-                    <select
+                    <Select
                       className="input-field flex-1 min-w-32 text-sm py-1.5"
                       value={question.condition.value[0] ?? ""}
                       onChange={(e) =>
@@ -138,7 +138,7 @@ export function FormQuestionCard({ question, index, total, priorQuestions, onUpd
                       {triggerQuestion!.options!.map((opt) => (
                         <option key={opt} value={opt}>{opt}</option>
                       ))}
-                    </select>
+                    </Select>
                   ) : (
                     <input
                       className="input-field flex-1 min-w-32 text-sm py-1.5"

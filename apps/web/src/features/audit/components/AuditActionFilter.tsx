@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { adminInputClass } from "../../admin";
 import type { AuditAction } from "../models/auditModels";
+import { Select } from "@tapizlabs/ui";
 
 const ADMIN_ACTIONS: AuditAction[] = [
   "faculty_created", "faculty_deleted",
@@ -37,7 +38,7 @@ export function AuditActionFilter({ value, onChange, scope = "admin" }: Props) {
   const { t } = useTranslation("audit");
   const actions = scope === "faculty" ? FACULTY_ACTIONS : ADMIN_ACTIONS;
   return (
-    <select
+    <Select
       value={value}
       onChange={(e) => onChange(e.target.value)}
       className={`${adminInputClass} h-8 py-0 text-xs`}
@@ -46,6 +47,6 @@ export function AuditActionFilter({ value, onChange, scope = "admin" }: Props) {
       {actions.map((a) => (
         <option key={a} value={a}>{a.replace(/_/g, " ")}</option>
       ))}
-    </select>
+    </Select>
   );
 }

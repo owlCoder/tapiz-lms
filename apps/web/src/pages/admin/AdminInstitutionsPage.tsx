@@ -1,11 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-  SidePanel, FormError, Button, ConfirmDialog, Skeleton,
-  Layers, Plus, Trash, Check, X, Ban, RefreshCw, Edit, Gear, Image,
-  Accordion, type AccordionItem,
-} from "@tapizlabs/ui";
+import { Accordion, Ban, Button, Check, ConfirmDialog, Edit, FormError, Gear, Image, Layers, Plus, RefreshCw, Select, SidePanel, Skeleton, Trash, type AccordionItem, X } from "@tapizlabs/ui";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { SectionHeader } from "../../features/dashboard";
 import { useNamespace } from "../../i18n/useNamespace";
@@ -425,9 +421,9 @@ export default function AdminInstitutionsPage() {
         {isLicenseForm && (
           <div className="space-y-4">
             <Field label={t("shared.fields.plan")}>
-              <select className={iS} value={licForm.plan} onChange={(e) => setLicForm({ ...licForm, plan: e.target.value })}>
+              <Select className={iS} value={licForm.plan} onChange={(e) => setLicForm({ ...licForm, plan: e.target.value })}>
                 {PLAN_TYPES.map((p) => <option key={p} value={p}>{t(`shared.plans.${p}`)}</option>)}
-              </select>
+              </Select>
             </Field>
             <Field label={t("shared.fields.licenseExpires")}>
               <input type="date" className={iS} value={licForm.licenseExpiresAt} onChange={(e) => setLicForm({ ...licForm, licenseExpiresAt: e.target.value })} />

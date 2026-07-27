@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { Pagination } from "../../shared/components/shared/Pagination";
-import { History } from "@tapizlabs/ui";
+import { History, Select } from "@tapizlabs/ui";
 import { AuditLogTable, AuditActionFilter, auditService } from "../../features/audit";
 import type { AuditPageResult } from "../../features/audit";
 import { adminInputClass, useUniversities, useFacultiesByUniversity } from "../../features/admin";
@@ -49,7 +49,7 @@ export default function AdminAuditPage() {
         <div className="flex items-center gap-3 flex-wrap">
           <AuditActionFilter value={action} onChange={(v) => { setAction(v); setPage(1); }} />
 
-          <select
+          <Select
             value={universityId ?? ""}
             onChange={(e) => handleUniversityChange(e.target.value)}
             className={selectClass}
@@ -58,9 +58,9 @@ export default function AdminAuditPage() {
             {universities?.map((u) => (
               <option key={u.id} value={u.id}>{u.shortName}</option>
             ))}
-          </select>
+          </Select>
 
-          <select
+          <Select
             value={facultyId ?? ""}
             onChange={(e) => handleFacultyChange(e.target.value)}
             disabled={universityId === undefined}
@@ -70,7 +70,7 @@ export default function AdminAuditPage() {
             {faculties?.map((f) => (
               <option key={f.id} value={f.id}>{f.shortName}</option>
             ))}
-          </select>
+          </Select>
         </div>
 
         <AuditLogTable entries={data?.data ?? []} isLoading={isLoading} />

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { authService } from "@tapizlabs/sdk/auth";
 import { useAuth } from "../hooks/useAuth";
-import { Check, Layers, ChevronDown } from "@tapizlabs/ui";
+import { Check, ChevronDown, Layers, Select } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
@@ -114,19 +114,19 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
             <div>
               <label className="block text-2xs font-semibold text-txt-3 mb-1.5">{t("institutionSetup.universityLabel")}</label>
               <SelectWrap>
-                <select className={sS} value={univId} onChange={(e) => setUnivId(e.target.value)}>
+                <Select className={sS} value={univId} onChange={(e) => setUnivId(e.target.value)}>
                   <option value="">{t("institutionSetup.universityPlaceholder")}</option>
                   {universities.map((u) => (
                     <option key={u.id} value={u.id}>{u.name} ({u.shortName})</option>
                   ))}
-                </select>
+                </Select>
               </SelectWrap>
             </div>
 
             <div>
               <label className="block text-2xs font-semibold text-txt-3 mb-1.5">{t("institutionSetup.facultyLabel")}</label>
               <SelectWrap>
-                <select
+                <Select
                   className={sS}
                   value={facId}
                   onChange={(e) => setFacId(e.target.value)}
@@ -136,7 +136,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
                   {faculties.map((f) => (
                     <option key={f.id} value={f.id}>{f.name} ({f.shortName})</option>
                   ))}
-                </select>
+                </Select>
               </SelectWrap>
               {loadingFac && <p className="mt-1 text-2xs text-txt-4">{t("institutionSetup.loadingFaculties")}</p>}
             </div>

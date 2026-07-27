@@ -1,7 +1,7 @@
 // Panel for copying columns into the current sheet from another sheet the assistant can access.
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Check, Copy, InfoBanner, SidePanel, X } from "@tapizlabs/ui";
+import { Button, Check, Copy, InfoBanner, Select, SidePanel, X } from "@tapizlabs/ui";
 import { useMySubjects } from "../../../subjects";
 import { useSheets } from "../../hooks/useSheetQueries";
 
@@ -56,7 +56,7 @@ export function CopyColumnsDialog({ isOpen, currentSheetId, copying, onConfirm, 
       <div className="space-y-5">
         <label className="flex flex-col gap-1.5">
           <span className="text-xs font-semibold text-txt-2">{t("copyColumns.subjectLabel")}</span>
-          <select
+          <Select
             className="input-field"
             value={sourceSubjectId !== null ? String(sourceSubjectId) : ""}
             onChange={(e) => handleSubjectChange(e.target.value)}
@@ -65,7 +65,7 @@ export function CopyColumnsDialog({ isOpen, currentSheetId, copying, onConfirm, 
             {subjects.map((s) => (
               <option key={s.id} value={s.id}>{s.name} ({s.code}, {s.academicYear})</option>
             ))}
-          </select>
+          </Select>
         </label>
 
         {sourceSubjectId !== null && (
@@ -74,7 +74,7 @@ export function CopyColumnsDialog({ isOpen, currentSheetId, copying, onConfirm, 
             {selectableSheets.length === 0 ? (
               <p className="text-xs text-txt-3">{t("copyColumns.noSheets")}</p>
             ) : (
-              <select
+              <Select
                 className="input-field"
                 value={sourceSheetId !== null ? String(sourceSheetId) : ""}
                 onChange={(e) => setSourceSheetId(e.target.value ? Number(e.target.value) : null)}
@@ -83,7 +83,7 @@ export function CopyColumnsDialog({ isOpen, currentSheetId, copying, onConfirm, 
                 {selectableSheets.map((s) => (
                   <option key={s.id} value={s.id}>{s.name} ({s.academicYear})</option>
                 ))}
-              </select>
+              </Select>
             )}
           </label>
         )}

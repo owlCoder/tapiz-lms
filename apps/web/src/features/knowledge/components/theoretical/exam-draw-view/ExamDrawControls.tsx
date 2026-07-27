@@ -1,4 +1,4 @@
-import { Button } from "@tapizlabs/ui";
+import { Button, Select } from "@tapizlabs/ui";
 import { RefreshCw, X, Book } from "@tapizlabs/ui";
 import type { QuestionBankSummaryDto } from "../../../models/QuestionBank";
 
@@ -40,7 +40,7 @@ export function ExamDrawControls({
 
       <div className="flex flex-col gap-3 p-4 lg:flex-row lg:items-end">
         <div className="flex flex-col gap-1.5 lg:flex-1">
-          <select
+          <Select
             className="rounded-lg h-10 w-full border border-border bg-ink-100 px-3 text-sm font-medium text-txt-1 outline-none transition-colors focus:border-primary-300/40"
             value={activeBankId ?? ""}
             onChange={(event) => onSelectBank(Number(event.target.value))}
@@ -50,7 +50,7 @@ export function ExamDrawControls({
                 {bank.name} ({t("examDraw.questionsCount", { count: bank.questionCount })})
               </option>
             ))}
-          </select>
+          </Select>
         </div>
 
         <div className="flex flex-col gap-1.5 lg:w-28">

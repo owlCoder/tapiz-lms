@@ -5,7 +5,7 @@ import type { SolverDiagnostic, TimetableSessionType } from "@tapizlabs/sdk/time
 import { facultyManagerService, type FMAssistantRow, type FMDepartmentSubject, type StudyProgram } from "../../facultyManager";
 import { useGenerateTimetableVersion, useTimetableVersions } from "../hooks/useTimetable";
 import { useApiError } from "../../../shared/hooks/useApiError";
-import { Button, FormError, InfoBanner, SidePanel, Surface } from "@tapizlabs/ui";
+import { Button, FormError, InfoBanner, Select, SidePanel, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { adminInputClass as iS, Field } from "../../admin";
 
@@ -223,21 +223,21 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
       ) : (
       <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }} className="space-y-4">
         <Field label={t("generate.studyProgramLabel")}>
-          <select value={studyProgramId} onChange={(e) => setStudyProgramId(e.target.value)} className={iS}>
+          <Select value={studyProgramId} onChange={(e) => setStudyProgramId(e.target.value)} className={iS}>
             <option value="">{t("generate.selectStudyProgram")}</option>
             {studyPrograms.map((sp) => (
               <option key={sp.id} value={sp.id}>{sp.name}</option>
             ))}
-          </select>
+          </Select>
         </Field>
 
         <div className="grid grid-cols-2 gap-3">
           <Field label={t("generate.semesterLabel")}>
-            <select value={semester} onChange={(e) => setSemester(e.target.value)} className={iS}>
+            <Select value={semester} onChange={(e) => setSemester(e.target.value)} className={iS}>
               {Array.from({ length: 8 }, (_, i) => i + 1).map((s) => (
                 <option key={s} value={s}>{s}</option>
               ))}
-            </select>
+            </Select>
           </Field>
           <Field label={t("generate.academicYearLabel")}>
             <input type="text" value={academicYear} onChange={(e) => setAcademicYear(e.target.value)} className={iS} placeholder="2026/27" maxLength={9} />
@@ -251,14 +251,14 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
 
         {lockSourceVersions.length > 0 && (
           <Field label={t("generate.basedOnLabel")}>
-            <select value={effectiveBasedOnVersionId} onChange={(e) => setBasedOnVersionId(e.target.value)} className={iS}>
+            <Select value={effectiveBasedOnVersionId} onChange={(e) => setBasedOnVersionId(e.target.value)} className={iS}>
               <option value="">{t("generate.basedOnNone")}</option>
               {lockSourceVersions.map((v) => (
                 <option key={v.id} value={v.id}>
                   {v.label.trim() !== "" ? v.label : t("generate.basedOnUnnamed", { id: v.id })}
                 </option>
               ))}
-            </select>
+            </Select>
             <p className="mt-1 text-xs text-txt-4">{t("generate.basedOnHint")}</p>
           </Field>
         )}
@@ -278,11 +278,11 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
             return (
               <div key={i} className="space-y-2 rounded-xl border border-border/50 bg-ink-300/25 p-3">
                 <div className="flex items-center justify-between gap-2">
-                  <select value={w.subjectId} onChange={(e) => updateWorkload(i, { subjectId: Number(e.target.value) })} className={iS}>
+                  <Select value={w.subjectId} onChange={(e) => updateWorkload(i, { subjectId: Number(e.target.value) })} className={iS}>
                     {subjects.map((s) => (
                       <option key={s.id} value={s.id}>{s.name}</option>
                     ))}
-                  </select>
+                  </Select>
                   <Button
                     type="button"
                     variant="outline-danger"
@@ -302,7 +302,7 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
                   className={iS}
                   placeholder={t("generate.studentCountLabel")}
                 />
-                <select
+                <Select
                   multiple
                   value={w.instructorIds.map(String)}
                   onChange={(e) => updateWorkload(i, { instructorIds: Array.from(e.target.selectedOptions, (o) => Number(o.value)) })}
@@ -312,7 +312,7 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
                   {assistants.map((a) => (
                     <option key={a.id} value={a.id}>{a.firstName} {a.lastName}</option>
                   ))}
-                </select>
+                </Select>
                 {preview.length === 0 ? (
                   <p className="text-xs text-warn">{t("generate.noWeeklyHours")}</p>
                 ) : (
@@ -341,11 +341,11 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
           {requirements.map((req, i) => (
             <div key={i} className="space-y-2 rounded-xl border border-border/50 bg-ink-300/25 p-3">
               <div className="flex items-center justify-between gap-2">
-                <select value={req.subjectId} onChange={(e) => updateRequirement(i, { subjectId: Number(e.target.value) })} className={iS}>
+                <Select value={req.subjectId} onChange={(e) => updateRequirement(i, { subjectId: Number(e.target.value) })} className={iS}>
                   {subjects.map((s) => (
                     <option key={s.id} value={s.id}>{s.name}</option>
                   ))}
-                </select>
+                </Select>
                 <Button
                   type="button"
                   variant="outline-danger"
@@ -357,11 +357,11 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <select value={req.sessionType} onChange={(e) => updateRequirement(i, { sessionType: e.target.value as TimetableSessionType })} className={iS}>
+                <Select value={req.sessionType} onChange={(e) => updateRequirement(i, { sessionType: e.target.value as TimetableSessionType })} className={iS}>
                   {SESSION_TYPES.map((st) => (
                     <option key={st} value={st}>{t(`sessionType.${st}`)}</option>
                   ))}
-                </select>
+                </Select>
                 <input
                   type="number"
                   min={1}
@@ -372,7 +372,7 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
                   placeholder={t("generate.groupCountLabel")}
                 />
               </div>
-              <select
+              <Select
                 multiple
                 value={req.instructorIds.map(String)}
                 onChange={(e) => updateRequirement(i, { instructorIds: Array.from(e.target.selectedOptions, (o) => Number(o.value)) })}
@@ -382,7 +382,7 @@ export function GenerateVersionForm({ isOpen, onDone }: GenerateVersionFormProps
                 {assistants.map((a) => (
                   <option key={a.id} value={a.id}>{a.firstName} {a.lastName}</option>
                 ))}
-              </select>
+              </Select>
             </div>
           ))}
         </div>

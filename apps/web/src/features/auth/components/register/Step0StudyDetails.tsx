@@ -1,5 +1,5 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Calendar, Hash } from "@tapizlabs/ui";
+import { Calendar, Hash, Select } from "@tapizlabs/ui";
 import { YEARS, type RegisterForm } from "../../../../utils/register";
 import { FieldWrapper, SelectWrapper } from "./FieldWrapper";
 
@@ -17,9 +17,9 @@ export function Step0StudyDetails({ form, set }: { form: RegisterForm; set: (k: 
         <div>
           <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("register.fields.enrollmentYear", "Enrollment year")}</label>
           <SelectWrapper icon={<Calendar />}>
-            <select className="input-field pl-10 pr-8 appearance-none" value={form.enrollmentYear} onChange={e => set("enrollmentYear", e.target.value)}>
+            <Select className="input-field pl-10 pr-8 appearance-none" value={form.enrollmentYear} onChange={e => set("enrollmentYear", e.target.value)}>
               {YEARS.map(y => <option key={y}>{y}</option>)}
-            </select>
+            </Select>
           </SelectWrapper>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "../../shared/hooks/useToast";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { SidePanel, Button, ConfirmDialog, Users, UserCheck, UserMinus, Check, X } from "@tapizlabs/ui";
+import { Button, Check, ConfirmDialog, Select, SidePanel, UserCheck, UserMinus, Users, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Pagination } from "../../shared/components/shared/Pagination";
 import { adminService, AdminSearchInput, FilterBar, InfoBanner, Field, adminInputClass as iS, useAllFaculties, useUniversities, useFacultiesByUniversity } from "../../features/admin";
@@ -130,19 +130,19 @@ export default function AdminAssistantsPage() {
       >
         <div className="space-y-4">
           <Field label={t("shared.fields.university")}>
-            <select className={iS} value={instForm.universityId}
+            <Select className={iS} value={instForm.universityId}
               onChange={(e) => setInstForm({ universityId: e.target.value ? Number(e.target.value) : "", facultyId: "" })}>
               <option value="">{t("shared.options.noLink")}</option>
               {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} - {u.name}</option>)}
-            </select>
+            </Select>
           </Field>
           {instForm.universityId && (
             <Field label={t("shared.fields.faculty")}>
-              <select className={iS} value={instForm.facultyId}
+              <Select className={iS} value={instForm.facultyId}
                 onChange={(e) => setInstForm({ ...instForm, facultyId: e.target.value ? Number(e.target.value) : "" })}>
                 <option value="">{t("shared.options.noFaculty")}</option>
                 {instFaculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} - {f.name}</option>)}
-              </select>
+              </Select>
             </Field>
           )}
         </div>

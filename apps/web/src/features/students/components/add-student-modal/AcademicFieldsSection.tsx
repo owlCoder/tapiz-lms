@@ -1,4 +1,4 @@
-import { ChevronDown } from "@tapizlabs/ui";
+import { ChevronDown, Select } from "@tapizlabs/ui";
 import { YEARS } from "../../../../utils/register";
 import type { AddStudentForm } from "./types";
 
@@ -39,7 +39,7 @@ export function AcademicFieldsSection({ form, t, onFieldChange }: AcademicFields
       <div>
         <label className="label">{t("students.add.yearLabel")}</label>
         <div className="relative">
-          <select
+          <Select
             className="input-field w-full appearance-none pr-8"
             value={form.enrollmentYear}
             onChange={(event) => onFieldChange("enrollmentYear", event.target.value)}
@@ -47,7 +47,7 @@ export function AcademicFieldsSection({ form, t, onFieldChange }: AcademicFields
             {YEARS.map((year) => (
               <option key={year}>{year}</option>
             ))}
-          </select>
+          </Select>
           <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-txt-3">
             <ChevronDown size={14} />
           </span>

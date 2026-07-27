@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Check, X } from "@tapizlabs/ui";
+import { Check, Select, X } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { Edit, Plus } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
@@ -125,11 +125,11 @@ export function SubjectForm({
           </div>
           <div>
             <label className="label">{t("form.academicYearLabel")}</label>
-            <select className="input-field w-full" value={academicYear || currentYear} onChange={(e) => onAcademicYearChange(e.target.value)}>
+            <Select className="input-field w-full" value={academicYear || currentYear} onChange={(e) => onAcademicYearChange(e.target.value)}>
               {YEAR_OPTIONS.map((y) => (
                 <option key={y} value={y}>{y}{y === currentYear ? ` ${t("form.currentYear")}` : ""}</option>
               ))}
-            </select>
+            </Select>
           </div>
           <div>
             <label className="label">{t("form.absenceThresholdLabel")}</label>
@@ -140,7 +140,7 @@ export function SubjectForm({
             <label className="label">{t("form.majorLabel")}</label>
             {mode === "create" ? (
               <div className="flex items-center gap-2">
-                <select
+                <Select
                   className="input-field w-full"
                   value={smer}
                   onChange={(e) => onSmerChange?.(e.target.value)}
@@ -148,7 +148,7 @@ export function SubjectForm({
                   {SMER_OPTIONS.map((o) => (
                     <option key={o.value} value={o.value}>{o.label}</option>
                   ))}
-                </select>
+                </Select>
                 {smerBadge && (
                   <span className={`shrink-0 px-2 py-0.5 text-xs font-semibold ${smerBadge.bg} ${smerBadge.text}`}>
                     {smer}
@@ -236,7 +236,7 @@ export function SubjectForm({
         {studyPrograms.length > 0 && (
           <div>
             <label className="label mb-1.5 block">{t("form.studyProgramLabel")}</label>
-            <select
+            <Select
               className="input-field w-full"
               value={studyProgramId ?? ""}
               onChange={(e) => onStudyProgramIdChange(e.target.value ? Number(e.target.value) : null)}
@@ -245,7 +245,7 @@ export function SubjectForm({
               {studyPrograms.map((sp) => (
                 <option key={sp.id} value={sp.id}>{sp.name}</option>
               ))}
-            </select>
+            </Select>
             <p className="text-2xs text-txt-4 mt-1.5">{t("form.studyProgramHint")}</p>
           </div>
         )}

@@ -1,5 +1,5 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Check, Plus, RefreshCw } from "@tapizlabs/ui";
+import { Check, Plus, RefreshCw, Select } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import type { Column } from "../../../../shared/models/Column";
 import type { FilterCondition, FilterLogic, SheetFilterState } from "../../hooks/useSheetFilter";
@@ -52,7 +52,7 @@ function ConditionCard({
     >
       <label className="col-span-3 min-w-0 space-y-1 sm:col-span-1">
         <span className="label mb-0 block text-2xs">{t("filter.columnLabel")}</span>
-        <select
+        <Select
           value={condition.columnId}
           onChange={(e) => onUpdate(condition.id, { columnId: Number(e.target.value) })}
           className="input-field w-full"
@@ -62,12 +62,12 @@ function ConditionCard({
               {column.name}
             </option>
           ))}
-        </select>
+        </Select>
       </label>
 
       <label className="min-w-0 space-y-1">
         <span className="label mb-0 block text-2xs">{t("filter.operatorLabel")}</span>
-        <select
+        <Select
           value={condition.operator}
           onChange={(e) => onUpdate(condition.id, { operator: e.target.value as FilterCondition["operator"] })}
           className="input-field w-full text-center font-semibold"
@@ -77,7 +77,7 @@ function ConditionCard({
               {option.symbol}
             </option>
           ))}
-        </select>
+        </Select>
       </label>
 
       <label className="min-w-0 space-y-1">

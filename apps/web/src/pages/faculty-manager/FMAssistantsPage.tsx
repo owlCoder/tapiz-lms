@@ -4,7 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "../../shared/hooks/useToast";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { SectionHeader } from "../../features/dashboard";
-import { Button } from "@tapizlabs/ui";
+import { Button, Select } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import { Surface } from "@tapizlabs/ui";
@@ -204,7 +204,7 @@ export default function FMAssistantsPage() {
               <input type="password" className={iS} value={createForm.password} onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })} />
             </Field>
             <Field label={t("fm.assistantForm.department")}>
-              <select
+              <Select
                 className={iS}
                 value={createForm.departmentId}
                 onChange={(e) => setCreateForm({ ...createForm, departmentId: e.target.value, chairId: "" })}
@@ -213,10 +213,10 @@ export default function FMAssistantsPage() {
                 {departments.map((d) => (
                   <option key={d.id} value={d.id}>{d.name}{d.shortName ? ` (${d.shortName})` : ""}</option>
                 ))}
-              </select>
+              </Select>
             </Field>
             <Field label={t("fm.assistantForm.chair")}>
-              <select
+              <Select
                 className={iS}
                 value={createForm.chairId}
                 onChange={(e) => setCreateForm({ ...createForm, chairId: e.target.value })}
@@ -226,7 +226,7 @@ export default function FMAssistantsPage() {
                 {createChairs.map((ch) => (
                   <option key={ch.id} value={ch.id}>{ch.name}{ch.shortName ? ` (${ch.shortName})` : ""}</option>
                 ))}
-              </select>
+              </Select>
             </Field>
             <FormError message={createMutation.isError ? t("fm.assistantForm.createError") : null} />
           </div>
@@ -242,7 +242,7 @@ export default function FMAssistantsPage() {
               <input type="email" className={iS} value={editForm.email} onChange={(e) => setEditForm({ ...editForm, email: e.target.value })} />
             </Field>
             <Field label={t("fm.assistantForm.department")}>
-              <select
+              <Select
                 className={iS}
                 value={editForm.departmentId}
                 onChange={(e) => setEditForm({ ...editForm, departmentId: e.target.value, chairId: "" })}
@@ -251,10 +251,10 @@ export default function FMAssistantsPage() {
                 {departments.map((d) => (
                   <option key={d.id} value={d.id}>{d.name}{d.shortName ? ` (${d.shortName})` : ""}</option>
                 ))}
-              </select>
+              </Select>
             </Field>
             <Field label={t("fm.assistantForm.chair")}>
-              <select
+              <Select
                 className={iS}
                 value={editForm.chairId}
                 onChange={(e) => setEditForm({ ...editForm, chairId: e.target.value })}
@@ -264,7 +264,7 @@ export default function FMAssistantsPage() {
                 {editChairs.map((ch) => (
                   <option key={ch.id} value={ch.id}>{ch.name}{ch.shortName ? ` (${ch.shortName})` : ""}</option>
                 ))}
-              </select>
+              </Select>
             </Field>
           </div>
         ) : null}

@@ -5,7 +5,7 @@ import { SheetSummary } from "../../../../shared/models/SheetSummary";
 import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
 import { subjectService } from "../../../../features/subjects";
 import { mapWithConcurrency } from "../../../../utils/concurrency";
-import { X, Check, ArrowRight, Repeat } from "@tapizlabs/ui";
+import { ArrowRight, Check, Repeat, Select, X } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { Skeleton } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
@@ -322,7 +322,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
             {loadingAll ? (
               <Skeleton className="h-9 w-full rounded-lg" />
             ) : (
-              <select
+              <Select
                 className="input-field"
                 value={sourceId}
                 onChange={e => { setSourceId(Number(e.target.value)); loadSource(Number(e.target.value)); }}
@@ -333,7 +333,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
                     [{o.subjectCode}] {o.subjectName} - {o.sheet.name} ({o.sheet.academicYear})
                   </option>
                 ))}
-              </select>
+              </Select>
             )}
           </div>
 
@@ -358,14 +358,14 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
                   <div key={sc.id} className="flex items-center gap-2">
                     <div className="flex-1 min-w-0 text-xs bg-ink-100 border border-border rounded px-2 py-1.5 truncate">{sc.name}</div>
                     <ArrowRight size={16} className="text-txt-3 shrink-0" />
-                    <select
+                    <Select
                       className="flex-1 min-w-0 input-field text-xs py-1.5"
                       value={mapping[sc.id] ?? ""}
                       onChange={e => setMapping(p => ({ ...p, [sc.id]: Number(e.target.value) }))}
                     >
                       <option value="">{t("transfer.skipCol")}</option>
                       {tgtCols.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                    </select>
+                    </Select>
                   </div>
                 ))}
               </div>

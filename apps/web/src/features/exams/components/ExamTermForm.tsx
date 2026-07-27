@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { CompareOp, EligibilityCondition, ExamTerm } from "@tapizlabs/sdk/exams";
-import { Button, FormError, SidePanel } from "@tapizlabs/ui";
+import { Button, FormError, Select, SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date";
 import { useApiError } from "../../../shared/hooks/useApiError";
@@ -221,7 +221,7 @@ export function ExamTermForm({ subjectId, term, isOpen, onDone }: ExamTermFormPr
                   {sheets.length > 1 && (
                     <div className="min-w-32 flex-1">
                       <label className={labelCls}>{t("exams.form.eligibility.sheetLabel")}</label>
-                      <select
+                      <Select
                         value={cond.sheetId ?? ""}
                         onChange={(e) => updateCondition(index, {
                           sheetId: e.target.value ? Number(e.target.value) : null,
@@ -231,29 +231,29 @@ export function ExamTermForm({ subjectId, term, isOpen, onDone }: ExamTermFormPr
                       >
                         <option value="">-</option>
                         {sheets.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-                      </select>
+                      </Select>
                     </div>
                   )}
                   <div className="min-w-32 flex-1">
                     <label className={labelCls}>{t("exams.form.eligibility.columnLabel")}</label>
-                    <select
+                    <Select
                       value={cond.columnId ?? ""}
                       onChange={(e) => updateCondition(index, { columnId: e.target.value ? Number(e.target.value) : null })}
                       className={inputCls}
                     >
                       <option value="">-</option>
                       {columnsForSheet(cond.sheetId).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                    </select>
+                    </Select>
                   </div>
                   <div className="w-18">
                     <label className={labelCls}>{t("exams.form.eligibility.operatorLabel")}</label>
-                    <select
+                    <Select
                       value={cond.operator}
                       onChange={(e) => updateCondition(index, { operator: e.target.value as CompareOp })}
                       className={inputCls}
                     >
                       {OPERATORS.map((op) => <option key={op} value={op}>{op}</option>)}
-                    </select>
+                    </Select>
                   </div>
                   <div className="w-20">
                     <label className={labelCls}>{t("exams.form.eligibility.thresholdLabel")}</label>

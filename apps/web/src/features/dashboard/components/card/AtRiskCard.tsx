@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import type { AtRiskStudent } from "../../../../shared/types/StatsRow";
-import { Info } from "@tapizlabs/ui";
+import { Info, Select } from "@tapizlabs/ui";
 import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { useNamespace } from "../../../../i18n/useNamespace";
@@ -64,7 +64,7 @@ export function AtRiskCard({
         {subjectOptions.length > 1 && (
           <div className="flex flex-col gap-1.5 sm:max-w-64">
             <span className="kicker text-txt-4">{t("atRiskCard.filterLabel")}</span>
-            <select
+            <Select
               value={filterSubject}
               onChange={(e) => setFilterSubject(e.target.value === "all" ? "all" : Number(e.target.value))}
               className="rounded-sm h-10 w-full border border-border-hi bg-ink-300 px-3 text-sm text-txt-2 outline-none transition-colors focus:border-primary-300"
@@ -75,7 +75,7 @@ export function AtRiskCard({
                   {s.name}{s.academicYear ? ` ${s.academicYear}` : ""}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
         )}
 

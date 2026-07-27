@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import type { TimetableChangeType, TimetableEntryDto, TimetableEntryWithNamesDto } from "@tapizlabs/sdk/timetable";
 import { useSubmitChangeRequest } from "../hooks/useTimetable";
 import { useApiError } from "../../../shared/hooks/useApiError";
-import { BaseModal, Button, FormError } from "@tapizlabs/ui";
+import { BaseModal, Button, FormError, Select } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { adminInputClass as iS, Field } from "../../admin";
 
@@ -55,22 +55,22 @@ export function ChangeRequestForm({ entry, onDone }: ChangeRequestFormProps) {
     <BaseModal isOpen={entry != null} onClose={() => onDone(false)} title={t("changeRequest.title")} subtitle={t("changeRequest.subtitle")} icon={<Icon.Edit size={18} className="text-primary-300" />}>
       <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }} className="space-y-4">
         <Field label={t("changeRequest.typeLabel")}>
-          <select value={changeType} onChange={(e) => setChangeType(e.target.value as TimetableChangeType)} className={iS}>
+          <Select value={changeType} onChange={(e) => setChangeType(e.target.value as TimetableChangeType)} className={iS}>
             {CHANGE_TYPES.map((ct) => (
               <option key={ct} value={ct}>{t(`changeType.${ct}`)}</option>
             ))}
-          </select>
+          </Select>
         </Field>
 
         {changeType === "change_time" && (
           <div className="grid grid-cols-3 gap-2">
             <Field label={t("entryForm.dayLabel")}>
-              <select value={proposedDayOfWeek} onChange={(e) => setProposedDayOfWeek(e.target.value)} className={iS}>
+              <Select value={proposedDayOfWeek} onChange={(e) => setProposedDayOfWeek(e.target.value)} className={iS}>
                 <option value="">-</option>
                 {[1, 2, 3, 4, 5, 6, 7].map((d) => (
                   <option key={d} value={d}>{t(`day.${d}`)}</option>
                 ))}
-              </select>
+              </Select>
             </Field>
             <Field label={t("entryForm.startTimeLabel")}>
               <input type="time" value={proposedStartTime} onChange={(e) => setProposedStartTime(e.target.value)} className={iS} />

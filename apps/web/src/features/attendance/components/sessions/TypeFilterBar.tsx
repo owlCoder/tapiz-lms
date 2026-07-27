@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { UserCheck, Clock } from "@tapizlabs/ui";
+import { Clock, Select, UserCheck } from "@tapizlabs/ui";
 import { SessionType, ALL_SESSION_TYPES } from "../../../../constants/SessionTypes";
 import { SegmentedTabs } from "../../../../shared/components/ui/segmentedTabs";
 
@@ -27,7 +27,7 @@ export function TypeFilterBar({ active, available, onChange }: TypeFilterProps) 
   return (
     <>
       {/* Mobile: native select */}
-      <select
+      <Select
         className="rounded-sm md:hidden w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300"
         value={active ?? ""}
         onChange={(e) => onChange(e.target.value === "" ? null : e.target.value as SessionType)}
@@ -38,7 +38,7 @@ export function TypeFilterBar({ active, available, onChange }: TypeFilterProps) 
             {t(`sessionTypes.${type}`, { defaultValue: type })}
           </option>
         ))}
-      </select>
+      </Select>
 
       {/* Desktop: pill tabs */}
       <SegmentedTabs

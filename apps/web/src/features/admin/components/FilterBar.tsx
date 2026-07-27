@@ -1,5 +1,6 @@
 import { useNamespace } from "../../../i18n/useNamespace";
 import { adminLabelClass } from "./adminFormStyles";
+import { Select } from "@tapizlabs/ui";
 
 interface FilterBarProps {
   universities: { id: number; name: string; shortName: string }[];
@@ -27,7 +28,7 @@ export function FilterBar({
   return (
     <div className="rounded-lg flex flex-wrap items-center gap-3 px-4 py-3 bg-ink-200 border border-border">
       <label className={`${adminLabelClass} mb-0`}>{t("shared.filters.label")}</label>
-      <select
+      <Select
         value={universityId ?? ""}
         onChange={(e) => {
           onUniversity(e.target.value ? Number(e.target.value) : null);
@@ -40,8 +41,8 @@ export function FilterBar({
         {universities.map((u) => (
           <option key={u.id} value={u.id}>{u.shortName} - {u.name}</option>
         ))}
-      </select>
-      <select
+      </Select>
+      <Select
         value={facultyId ?? ""}
         onChange={(e) => {
           onFaculty(e.target.value ? Number(e.target.value) : null);
@@ -54,7 +55,7 @@ export function FilterBar({
         {faculties.map((f) => (
           <option key={f.id} value={f.id}>{f.shortName} - {f.name}</option>
         ))}
-      </select>
+      </Select>
       {onSmer !== undefined && (
         <input
           type="text"

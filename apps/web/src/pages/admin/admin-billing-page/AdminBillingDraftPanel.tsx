@@ -1,7 +1,5 @@
 import { useTranslation } from "react-i18next";
-import {
-  Accordion, Ban, Button, CheckCircle, FormError, Gear, Input, Plus, SidePanel, Trash,
-} from "@tapizlabs/ui";
+import { Accordion, Ban, Button, CheckCircle, FormError, Gear, Input, Plus, Select, SidePanel, Trash } from "@tapizlabs/ui";
 import { Field, InfoBanner, adminInputClass as inputClass } from "../../../features/admin";
 import { formatMinor } from "../../../features/billing";
 import { EARLY_RENEWAL_DISCOUNT_PERCENT, applyEarlyRenewalDiscount } from "@tapizlabs/sdk/license";
@@ -66,31 +64,31 @@ export function AdminBillingDraftPanel({ billing, universities, institutions }: 
                   {/* Institucija + plan */}
                   <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
                     <Field label={t("billing.form.boundType")}>
-                      <select
+                      <Select
                         value={form.boundType}
                         onChange={(e) => setForm((f) => ({ ...f, boundType: e.target.value as DraftForm["boundType"], universityId: null, boundId: null }))}
                         className={inputClass}
                       >
                         <option value="faculty">{t("billing.form.faculty")}</option>
                         <option value="university">{t("billing.form.university")}</option>
-                      </select>
+                      </Select>
                     </Field>
 
                     {form.boundType === "faculty" && (
                       <Field label={t("billing.form.university")}>
-                        <select
+                        <Select
                           value={form.universityId ?? ""}
                           onChange={(e) => setForm((f) => ({ ...f, universityId: Number(e.target.value) || null, boundId: null }))}
                           className={inputClass}
                         >
                           <option value="">-</option>
                           {universities.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
-                        </select>
+                        </Select>
                       </Field>
                     )}
 
                     <Field label={form.boundType === "faculty" ? t("billing.form.faculty") : t("billing.form.university")}>
-                      <select
+                      <Select
                         value={form.boundId ?? ""}
                         onChange={(e) => pickInstitution(institutions.find((i) => i.id === Number(e.target.value)))}
                         className={inputClass}
@@ -98,15 +96,15 @@ export function AdminBillingDraftPanel({ billing, universities, institutions }: 
                       >
                         <option value="">-</option>
                         {institutions.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
-                      </select>
+                      </Select>
                     </Field>
 
                     <Field label={t("billing.form.plan")}>
-                      <select value={form.plan} onChange={(e) => setForm((f) => ({ ...f, plan: e.target.value as DraftForm["plan"] }))} className={inputClass}>
+                      <Select value={form.plan} onChange={(e) => setForm((f) => ({ ...f, plan: e.target.value as DraftForm["plan"] }))} className={inputClass}>
                         <option value="starter">{t("shared.plans.starter")}</option>
                         <option value="pro">{t("shared.plans.pro")}</option>
                         <option value="institution">{t("shared.plans.institution")}</option>
-                      </select>
+                      </Select>
                     </Field>
                     <Field label={t("billing.form.durationDays")}>
                       <input type="number" min={1} value={form.durationDays} onChange={(e) => setForm((f) => ({ ...f, durationDays: Number(e.target.value) }))} className={inputClass} />

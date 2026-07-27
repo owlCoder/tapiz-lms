@@ -1,7 +1,7 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActionMenu, Ban, Button, CalendarMonth, CheckCircle, ConfirmDialog, Copy, Eye, Gear, Mail, Plus, SidePanel, Trash, X } from "@tapizlabs/ui";
+import { ActionMenu, Ban, Button, CalendarMonth, CheckCircle, ConfirmDialog, Copy, Eye, Gear, Mail, Plus, Select, SidePanel, Trash, X } from "@tapizlabs/ui";
 import type { LicenseDto } from "../../features/license";
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
@@ -203,11 +203,11 @@ export default function AdminLicensesPage() {
       >
         <div className="space-y-4">
           <Field label={t("licenses.form.plan")}>
-            <select value={form.plan} onChange={(e) => setPlan(e.target.value as PlanType)} className={inputClass}>
+            <Select value={form.plan} onChange={(e) => setPlan(e.target.value as PlanType)} className={inputClass}>
               <option value="starter">{t("shared.plans.starter")}</option>
               <option value="pro">{t("shared.plans.pro")}</option>
               <option value="institution">{t("shared.plans.institution")}</option>
-            </select>
+            </Select>
           </Field>
           <Field label={form.isTrial ? t("licenses.form.trialDays") : t("licenses.form.durationDays")}>
             <input

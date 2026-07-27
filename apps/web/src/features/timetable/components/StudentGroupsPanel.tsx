@@ -11,7 +11,7 @@ import {
 } from "../hooks/useTimetable";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { useToast } from "../../../shared/hooks/useToast";
-import { ActionMenu, Button, ConfirmDialog, DataTable, FormError, Plus, SidePanel, type Column } from "@tapizlabs/ui";
+import { ActionMenu, Button, ConfirmDialog, DataTable, FormError, Plus, Select, SidePanel, type Column } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { adminInputClass as iS, Field } from "../../admin";
 
@@ -188,24 +188,24 @@ function StudentGroupForm({ target, groups, creating, updating, onCreate, onUpda
       <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }} className="space-y-4">
         {!isEdit && (
           <Field label={t("generate.studyProgramLabel")}>
-            <select value={studyProgramId} onChange={(e) => setStudyProgramId(e.target.value)} className={iS}>
+            <Select value={studyProgramId} onChange={(e) => setStudyProgramId(e.target.value)} className={iS}>
               <option value="">{t("generate.selectStudyProgram")}</option>
               {studyPrograms.map((sp) => (
                 <option key={sp.id} value={sp.id}>{sp.name}</option>
               ))}
-            </select>
+            </Select>
           </Field>
         )}
         <Field label={t("groups.name")}>
           <input type="text" value={name} onChange={(e) => setName(e.target.value)} className={iS} maxLength={100} />
         </Field>
         <Field label={t("groups.parent")}>
-          <select value={parentGroupId} onChange={(e) => setParentGroupId(e.target.value)} className={iS}>
+          <Select value={parentGroupId} onChange={(e) => setParentGroupId(e.target.value)} className={iS}>
             <option value="">{t("groups.noParent")}</option>
             {candidateParents.map((g) => (
               <option key={g.id} value={g.id}>{g.name}</option>
             ))}
-          </select>
+          </Select>
         </Field>
         <Field label={t("groups.studentCount")}>
           <input type="number" min={0} max={2000} value={studentCount} onChange={(e) => setStudentCount(e.target.value)} className={iS} />

@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { SidePanel, Button, ConfirmDialog, InfoBanner as DSInfoBanner, Book, UserCheck, UserMinus, Check, X } from "@tapizlabs/ui";
+import { Book, Button, Check, ConfirmDialog, InfoBanner as DSInfoBanner, Select, SidePanel, UserCheck, UserMinus, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Pagination } from "../../shared/components/shared/Pagination";
 import { adminService, AdminSearchInput, FilterBar, InfoBanner, Field, adminInputClass as iS, useAllFaculties, useUniversities, useFacultiesByUniversity } from "../../features/admin";
@@ -130,17 +130,17 @@ export default function AdminStudentsPage() {
         <div className="space-y-4">
           <DSInfoBanner variant="warn" text={t("shared.errors.enrollmentWarn")} />
           <Field label={t("shared.fields.university")}>
-            <select className={iS} value={univId} onChange={(e) => { setUnivId(e.target.value ? Number(e.target.value) : ""); setFacId(""); }}>
+            <Select className={iS} value={univId} onChange={(e) => { setUnivId(e.target.value ? Number(e.target.value) : ""); setFacId(""); }}>
               <option value="">{t("shared.options.noLink")}</option>
               {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} - {u.name}</option>)}
-            </select>
+            </Select>
           </Field>
           {univId && (
             <Field label={t("shared.fields.faculty")}>
-              <select className={iS} value={facId} onChange={(e) => setFacId(e.target.value ? Number(e.target.value) : "")}>
+              <Select className={iS} value={facId} onChange={(e) => setFacId(e.target.value ? Number(e.target.value) : "")}>
                 <option value="">{t("shared.options.noFaculty")}</option>
                 {formFaculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} - {f.name}</option>)}
-              </select>
+              </Select>
             </Field>
           )}
         </div>

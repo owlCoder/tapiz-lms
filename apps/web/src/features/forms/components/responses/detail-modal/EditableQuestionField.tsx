@@ -1,4 +1,5 @@
 import type { Question } from "./types";
+import { Select } from "@tapizlabs/ui";
 
 interface EditableQuestionFieldProps {
   question: Question;
@@ -44,7 +45,7 @@ export function EditableQuestionField({
     return (
       <div>
         {label}
-        <select
+        <Select
           value={strVal}
           onChange={(event) => onSetField(question.id, event.target.value)}
           className="h-10 w-full rounded-xl border border-border/70 bg-ink-200/65 px-3 text-sm text-txt-1 outline-none focus:border-primary-300/45"
@@ -55,7 +56,7 @@ export function EditableQuestionField({
               {option}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
     );
   }
