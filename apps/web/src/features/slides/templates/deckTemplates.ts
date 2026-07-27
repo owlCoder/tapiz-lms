@@ -87,37 +87,46 @@ const T = {
   /** `.cia-node b`, `.stride-list b` — the big letter/number glyphs. */
   glyph: 66,
   /** `.bridge-source strong` */
-  headline: 39,
+  headline: 42,
   /** `.flow-arrow` */
   arrow: 42,
   /** `.role-spectrum span` */
-  numberLg: 35,
+  numberLg: 38,
+  /*
+   * Everything below `numberLg` was ported straight from a CSS prototype whose
+   * container was ~1200px wide, then dropped onto this 1920-unit canvas without
+   * rescaling. Body copy therefore landed at 19–22u, which is ~11–13px once a
+   * slide is projected at 1080p — legible on a laptop while authoring, too small
+   * from the back of a lecture hall. The reading sizes below are scaled up by
+   * roughly a third; headings keep their original values, so the hierarchy is
+   * unchanged and only the small end of the scale moves.
+   */
   /** `.definition`, `.lead`, `.question-slide p` */
-  lead: 31,
+  lead: 34,
   /** `.report-spine strong` */
-  subhead: 30,
+  subhead: 33,
   /** `.cia-node strong`, `.attacker-compare strong`, `.exercise-grid strong` */
-  cardTitle: 29,
+  cardTitle: 32,
   /** `.terms-ribbon strong`, `.stride-list strong`, `.agenda-path strong` */
-  itemTitle: 28,
+  itemTitle: 31,
   /** `.takeaway-line`, `.journey strong`, `.role-spectrum strong` */
-  emphasis: 27,
+  emphasis: 30,
   /** `.question-stamp` */
-  stamp: 25,
+  stamp: 28,
   /** `.summary-list li`, `.question-loop` */
-  listItem: 24,
+  listItem: 27,
   /** `.kicker`, `.signal`, `.journey span` */
-  kicker: 23,
+  kicker: 25,
   /** `.stride-list p` */
-  body: 22,
+  body: 26,
   /** `.agenda-path span`, `.example-note`, `.attacker-compare p` */
-  bodySm: 21,
+  bodySm: 25,
   /** `.terms-ribbon p`, `.agenda-path small`, `.report-spine p` */
-  detail: 20,
+  detail: 24,
   /** `.flow-part small`, `.terms-ribbon span`, `.code-block` */
-  micro: 19,
+  micro: 22,
   /** `.solution-bar`, `.rules-layout span`, `.report-spine small` */
-  nano: 17,
+  nano: 20,
 } as const;
 
 export const DECK_TEMPLATE_CATEGORIES: Array<"Sve" | DeckTemplateCategory> = [
@@ -847,6 +856,72 @@ function cyrillicizeLessonSlide(item: Slide): Slide {
 const HEADING_KICKER_Y = 150;
 const HEADING_TITLE_Y = 196;
 
+/**
+ * Vertical band a lesson slide's body may occupy, below the heading and above
+ * the foot margin.
+ *
+ * The content helpers used to be pinned to a hardcoded `y` (452 or 470), chosen
+ * when the type was small. Once the reading sizes grew, short slides kept that
+ * anchor and left 250–470u of dead space under the last row, so the deck read
+ * as top-heavy. `centreBand` places a band of known height in the middle of the
+ * space that is actually free, which keeps a two-row slide and a five-row slide
+ * looking equally deliberate.
+ */
+const BODY_TOP = 400;
+const BODY_BOTTOM = 1010;
+
+function centreBand(height: number, top = BODY_TOP, bottom = BODY_BOTTOM): number {
+  return Math.max(top, Math.round(top + (bottom - top - height) / 2));
+}
+
+/**
+ * Agenda rail (prototype: `.agenda-path`) — a rule with a dot, number, title
+ * and caption per column.
+ *
+ * Both lesson decks open with this layout and each had its own copy, with the
+ * rows pinned at fixed offsets (546 for the title, 636 for the caption). At the
+ * reading sizes a two-line title closed that gap, so the two copies are now one
+ * helper whose rows follow the measured height above them.
+ */
+function agendaRail(
+  theme: DeckTemplate,
+  items: Array<[string, string, string]>,
+  dot: string,
+): SlideElement[] {
+  const { palette: p, fontFamily: f } = theme;
+  const width = CONTENT_W / items.length;
+  const inner = width - 40;
+  const numberH = lineBox(T.bodySm);
+  const titleH = Math.max(...items.map(([, title]) => textHeight(title, T.itemTitle, inner, 1.1, f)));
+  const detailH = Math.max(...items.map(([, , d]) => textHeight(d, T.detail, inner, 1.25, f, false)));
+  const numberTop = 36;
+  const titleTop = numberTop + numberH + 14;
+  const detailTop = titleTop + titleH + 16;
+  const railY = centreBand(detailTop + detailH);
+  return [
+    shapeElement("rect", p.ink, M, railY, CONTENT_W, 3, { z: 2, cornerRadius: 2 }),
+    ...items.flatMap(([n, title, detail], i) => {
+      const x = M + i * width;
+      return [
+        shapeElement("ellipse", dot, x, railY - 8, 18, 18, { stroke: p.ink, strokeWidth: 2, z: 5 }),
+        ...(i > 0
+          ? [shapeElement("rect", p.ink, x - 20, railY + 16, 2, detailTop + detailH - 40,
+              { z: 2, opacity: 0.22, cornerRadius: 2 })]
+          : []),
+        textElement(n, x, railY + numberTop, inner, numberH, {
+          color: p.accent, size: T.bodySm, font: f, bold: true, letterSpacing: 1.4, z: 4,
+        }),
+        textElement(title, x, railY + titleTop, inner, titleH, {
+          color: p.ink, size: T.itemTitle, font: f, bold: true, lineHeight: 1.1, z: 4,
+        }),
+        textElement(detail, x, railY + detailTop, inner, detailH, {
+          color: p.muted, size: T.detail, font: f, lineHeight: 1.25, z: 4,
+        }),
+      ];
+    }),
+  ];
+}
+
 function lessonHeading(
   theme: DeckTemplate,
   kicker: string,
@@ -968,7 +1043,9 @@ function lineBox(size: number, lineHeight = 1.16): number {
 function lessonCards(
   theme: DeckTemplate,
   items: Array<[string, string, string]>,
-  y = 452,
+  /* `null` (the default) centres the ribbon in the free band; an explicit y
+     still pins it, for the few slides that compose around something else. */
+  y: number | null = null,
   height = 300,
 ): SlideElement[] {
   const { palette: p, fontFamily: f } = theme;
@@ -992,6 +1069,7 @@ function lessonCards(
   const detailTop = titleTop + titleH + 12;
   const detailH = Math.max(...items.map(([, , detail]) => textHeight(detail, detailSize, inner, 1.3, f, false)));
   const bandHeight = Math.max(height, detailTop + detailH + 28);
+  const bandY = y ?? centreBand(bandHeight);
   /*
    * The prototype's `.terms-ribbon` is one continuous band, not a row of
    * separate cards: rules along the top and bottom, hairline dividers between
@@ -1000,27 +1078,27 @@ function lessonCards(
    * instead is what made these slides look heavier than the prototype.
    */
   return [
-    shapeElement("rect", p.ink, M, y - 3, CONTENT_W, 3, { z: 2, cornerRadius: 2 }),
-    shapeElement("rect", p.ink, M, y + bandHeight, CONTENT_W, 3, { z: 2, cornerRadius: 2 }),
+    shapeElement("rect", p.ink, M, bandY - 3, CONTENT_W, 3, { z: 2, cornerRadius: 2 }),
+    shapeElement("rect", p.ink, M, bandY + bandHeight, CONTENT_W, 3, { z: 2, cornerRadius: 2 }),
     ...items.flatMap(([number, title, detail], index) => {
       const x = M + index * width;
       return [
-        shapeElement("rect", p.soft, x, y, width, bandHeight, {
+        shapeElement("rect", p.soft, x, bandY, width, bandHeight, {
           opacity: 0.14 + index * 0.09, z: 1, cornerRadius: 4,
         }),
         // Hairline between columns, matching the prototype's 1px border-right.
         ...(index < items.length - 1
-          ? [shapeElement("rect", p.ink, x + width - 1, y + 12, 2, bandHeight - 24, {
+          ? [shapeElement("rect", p.ink, x + width - 1, bandY + 12, 2, bandHeight - 24, {
               opacity: 0.22, z: 2, cornerRadius: 2,
             })]
           : []),
-        textElement(number, x + padX, y + 30, inner, numberH, {
+        textElement(number, x + padX, bandY + 30, inner, numberH, {
           color: p.accent, size: T.micro, font: f, bold: true, letterSpacing: 1.4, z: 4,
         }),
-        textElement(title, x + padX, y + titleTop, inner, titleH, {
+        textElement(title, x + padX, bandY + titleTop, inner, titleH, {
           color: p.ink, size: titleSize, font: f, bold: true, lineHeight: 1.1, z: 4,
         }),
-        textElement(detail, x + padX, y + detailTop, inner, detailH, {
+        textElement(detail, x + padX, bandY + detailTop, inner, detailH, {
           color: p.muted, size: detailSize, font: f, lineHeight: 1.3, z: 4,
         }),
       ];
@@ -1038,7 +1116,7 @@ function lessonCards(
 function flowSteps(
   theme: DeckTemplate,
   items: Array<[string, string, string]>,
-  y = 470,
+  y: number | null = null,
   height = 210,
 ): SlideElement[] {
   const { palette: p, fontFamily: f } = theme;
@@ -1048,23 +1126,24 @@ function flowSteps(
   const titleH = Math.max(...items.map(([, title]) => textHeight(title, T.itemTitle, inner, 1.1, f)));
   const detailH = Math.max(...items.map(([, , d]) => textHeight(d, T.micro, inner, 1.25, f, false)));
   const bodyHeight = Math.max(height, 34 + T.micro + 16 + titleH + 10 + detailH + 30);
+  const bandY = y ?? centreBand(bodyHeight);
   return items.flatMap(([number, title, detail], index) => {
     const x = M + index * (width + arrow);
     return [
-      shapeElement("rect", index % 2 ? p.background : p.surface, x, y, width, bodyHeight, {
+      shapeElement("rect", index % 2 ? p.background : p.surface, x, bandY, width, bodyHeight, {
         stroke: p.ink, strokeWidth: 2, cornerRadius: RADIUS_CARD, z: 2,
       }),
-      textElement(number, x + 26, y + 30, inner, lineBox(T.micro), {
+      textElement(number, x + 26, bandY + 30, inner, lineBox(T.micro), {
         color: p.accent, size: T.micro, font: f, bold: true, letterSpacing: 1.4, z: 4,
       }),
-      textElement(title, x + 26, y + 34 + T.micro + 16, inner, titleH, {
+      textElement(title, x + 26, bandY + 34 + T.micro + 16, inner, titleH, {
         color: p.ink, size: T.itemTitle, font: f, bold: true, lineHeight: 1.1, z: 4,
       }),
-      textElement(detail, x + 26, y + 34 + T.micro + 16 + titleH + 10, inner, detailH, {
+      textElement(detail, x + 26, bandY + 34 + T.micro + 16 + titleH + 10, inner, detailH, {
         color: p.muted, size: T.micro, font: f, lineHeight: 1.25, z: 4,
       }),
       ...(index < items.length - 1 ? [
-        textElement("→", x + width, y, arrow, bodyHeight, {
+        textElement("→", x + width, bandY, arrow, bodyHeight, {
           color: p.accent, size: T.arrow, font: f, bold: true,
           align: "center", vAlign: "middle", z: 5,
         }),
@@ -1080,7 +1159,7 @@ function flowSteps(
 function lessonRows(
   theme: DeckTemplate,
   items: Array<[string, string, string, string?]>,
-  y = 470,
+  y: number | null = null,
   rowHeight = 132,
   gap = 20,
 ): SlideElement[] {
@@ -1095,9 +1174,26 @@ function lessonRows(
   const titleW = 460;
   const tailW = 430;
   const bodyX = M + badgeSize + 46 + titleW + 40;
+  /*
+   * `rowHeight` is a floor, not the row's height. Each row is centred on its
+   * own band, so copy taller than the band spilled past the rule below it
+   * instead of being clipped — the text box was never too small, the band was.
+   * Measuring the tallest column here keeps every row exactly as tall as its
+   * content needs, and keeps all rows on a slide uniform.
+   */
+  const measured = items.map(([, title, body, tail]) => {
+    const bw = (tail ? CONTENT_RIGHT - tailW - 40 : CONTENT_RIGHT) - bodyX;
+    return Math.max(
+      textHeight(body, T.body, bw, 1.3, f, false),
+      textHeight(title, T.itemTitle, titleW, 1.1, f),
+    );
+  });
+  const band = Math.max(rowHeight, Math.max(...measured) + 44);
+  const stackH = items.length * band + (items.length - 1) * gap;
+  const bandY = y ?? centreBand(stackH);
   return items.flatMap(([badge, title, body, tail], index) => {
-    const top = y + index * (rowHeight + gap);
-    const mid = top + rowHeight / 2;
+    const top = bandY + index * (band + gap);
+    const mid = top + band / 2;
     // A tail label competes with the body for width, so the body stops short.
     const bodyWidth = (tail ? CONTENT_RIGHT - tailW - 40 : CONTENT_RIGHT) - bodyX;
     const bodyH = textHeight(body, T.body, bodyWidth, 1.3, f, false);
@@ -1228,6 +1324,7 @@ function genericSlides(theme: DeckTemplate): Slide[] {
   const tones = [p.background, p.surface, p.soft, p.background, p.surface, p.soft, p.background, p.accent];
   const GENERIC_TITLE = "Naslov koji jasno\npostavlja veliku ideju";
   const GENERIC_TITLE_H = textHeight(GENERIC_TITLE, T.title, 1120, 1.0, f);
+  const GENERIC_SUBTITLE = "Kratak podnaslov, autor i kontekst prezentacije";
 
   return [
     // 01 — naslovna
@@ -1242,10 +1339,12 @@ function genericSlides(theme: DeckTemplate): Slide[] {
       }),
       /* Follows the measured title instead of a fixed 596: the two-line title
          measures 180u from y=424, so the old constant put this subtitle 8u
-         inside it on every one of the 29 generic themes. */
-      textElement("Kratak podnaslov, autor i kontekst prezentacije", 150, 424 + GENERIC_TITLE_H + 16, 1000, lineBox(T.lead), {
-        color: p.muted, size: T.lead, font: f,
-      }),
+         inside it on every one of the 29 generic themes. Measured rather than
+         `lineBox`, because in the wider display fonts this wraps to two lines. */
+      textElement(GENERIC_SUBTITLE, 150, 424 + GENERIC_TITLE_H + 16, 1000,
+        textHeight(GENERIC_SUBTITLE, T.lead, 1000, 1.16, f, false), {
+          color: p.muted, size: T.lead, font: f,
+        }),
       shapeElement("ellipse", p.secondary, 1430, 350, 330, 330, { z: 1 }),
       shapeElement("ellipse", p.accent, 1510, 430, 250, 250, { z: 2, opacity: 0.88 }),
     ], "Predstavite temu i zašto je važna za publiku."),
@@ -1259,7 +1358,7 @@ function genericSlides(theme: DeckTemplate): Slide[] {
         ["02", "Problem", "Šta danas ne funkcioniše dovoljno dobro."],
         ["03", "Rešenje", "Predlog i kako se razlikuje od postojećeg."],
         ["04", "Sledeći korak", "Konkretna odluka koju tražimo od publike."],
-      ], 470, 300),
+      ], null, 300),
     ], "Najavite strukturu izlaganja u četiri koraka."),
 
     // 03 — ključna poruka
@@ -1283,7 +1382,7 @@ function genericSlides(theme: DeckTemplate): Slide[] {
         ["1", "Jasan signal", "Čitalac odmah vidi šta je najvažnije na slajdu."],
         ["2", "Dobar ritam", "Jedna ideja po slajdu i dovoljno praznog prostora."],
         ["3", "Sledeći korak", "Svaka celina vodi ka konkretnoj odluci."],
-      ], 480, 138, 22),
+      ], null, 138, 22),
     ], "Objasnite kako struktura pomaže publici da prati izlaganje."),
 
     // 05 — proces
