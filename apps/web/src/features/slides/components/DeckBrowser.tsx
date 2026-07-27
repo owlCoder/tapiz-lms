@@ -44,6 +44,7 @@ export function DeckBrowser({
       return {
         subjectId: section.subject.id,
         subjectName: section.subject.name,
+        subjectMeta: section.subject.academicYear,
         entries: [
           ...folders.map((folder) => ({
             kind: "folder" as const,
@@ -203,6 +204,8 @@ export function DeckBrowser({
       renderToolbar={renderToolbar}
       selectedFileId={activeDeckId}
       isLoading={isLoading}
+      hideRootTitle
+      fileIcon="presentation"
       emptyState={
         <div className="mx-1 mt-5 rounded-2xl border border-dashed border-border/70 bg-ink-100/75 px-4 py-6 text-center">
           <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-300/10 text-primary-300">

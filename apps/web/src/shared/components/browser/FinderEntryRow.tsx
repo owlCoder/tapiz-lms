@@ -10,6 +10,8 @@ interface Props {
   draggable: boolean;
   isDropTarget: boolean;
   itemCountLabel: string | null;
+  /** Glyph used for file rows; features pick the one matching their document type. */
+  fileIcon?: "text" | "presentation";
   /** Motion class from the browser; the row itself owns no animation. */
   className?: string;
   onOpen: () => void;
@@ -27,7 +29,7 @@ interface Props {
  * primary action - there is no expand affordance to click instead. Files open in the editor.
  */
 export function FinderEntryRow({
-  entry, selected, draggable, isDropTarget, itemCountLabel, className = "",
+  entry, selected, draggable, isDropTarget, itemCountLabel, fileIcon, className = "",
   onOpen, onDragStart, onDragOver, onDragLeave, onDrop, actions,
 }: Props) {
   const { t } = useTranslation("common");
@@ -69,7 +71,7 @@ export function FinderEntryRow({
       }`}
     >
       <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${finderIconTone(entry.kind)}`}>
-        {finderEntryIcon(entry.kind)}
+        {finderEntryIcon(entry.kind, 16, fileIcon)}
       </span>
 
       <span className="flex min-w-0 flex-1 flex-col">
@@ -83,6 +85,11 @@ export function FinderEntryRow({
               className="shrink-0 text-signal-400"
               aria-label={entry.busyLabel ?? undefined}
             />
+          ) : null}
+          {entry.subjectMeta ? (
+            <span className="flex h-5 shrink-0 items-center rounded-md border border-border/45 bg-ink-100/70 px-1.5 text-3xs font-medium text-txt-4">
+              {entry.subjectMeta}
+            </span>
           ) : null}
           {entry.badge ? (
             <span

@@ -26,6 +26,10 @@ interface Props {
   selectedFileId: number | null;
   emptyState: ReactNode;
   isLoading?: boolean;
+  /** Drops the root-level title row when the shell above already names the surface. */
+  hideRootTitle?: boolean;
+  /** Glyph for file rows, matching the feature's document type. */
+  fileIcon?: "text" | "presentation";
   labels: {
     subjectsTitle: string;
     back: string;
@@ -47,7 +51,8 @@ interface Props {
  */
 export function FinderBrowser({
   roots, location, onNavigate, onOpenFile, onMove, canMove,
-  renderEntryActions, renderToolbar, selectedFileId, emptyState, isLoading = false, labels,
+  renderEntryActions, renderToolbar, selectedFileId, emptyState, isLoading = false,
+  hideRootTitle = false, fileIcon, labels,
 }: Props) {
   const [dropTargetId, setDropTargetId] = useState<string | null>(null);
   /*
@@ -79,6 +84,7 @@ export function FinderBrowser({
         id: root.subjectId,
         name: root.subjectName,
         childCount: root.entries.filter((entry) => entry.kind === "file").length,
+        subjectMeta: root.subjectMeta ?? null,
       }));
     }
     const parentId = location.folderId;
@@ -166,10 +172,14 @@ export function FinderBrowser({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
+      {/* With the root title suppressed the toolbar row is empty at the root (no crumbs, no
+          location-scoped actions), so the whole strip is dropped rather than left as a bare rule. */}
+      {hideRootTitle && crumbs.length === 0 ? null : (
       <div className="flex min-h-11 shrink-0 items-center gap-2 border-b border-border/45 px-2.5 py-1.5">
         <FinderBreadcrumb
           crumbs={crumbs}
           subjectsTitle={labels.subjectsTitle}
+          hideRootTitle={hideRootTitle}
           backLabel={labels.back}
           dropTargetId={dropTargetId}
           onNavigateRoot={() => onNavigate(null)}
@@ -186,6 +196,7 @@ export function FinderBrowser({
           </span>
         ) : null}
       </div>
+      )}
 
       <div
         className={`min-h-0 flex-1 overflow-y-auto px-1.5 py-2 transition-colors ${
@@ -234,6 +245,7 @@ export function FinderBrowser({
                 itemCountLabel={
                   entry.childCount != null ? labels.itemCount(entry.childCount) : null
                 }
+                fileIcon={fileIcon}
                 onOpen={() => {
                   if (entry.kind === "file") {
                     onOpenFile(entry);

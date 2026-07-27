@@ -10,7 +10,7 @@ import type { DocumentTreeBucket } from "../models/DocumentTreeDto";
 import type { useDocumentsWorkspaceManager } from "./useDocumentsWorkspaceManager";
 
 interface Section {
-  subject: { id: number; name: string };
+  subject: { id: number; name: string; academicYear?: string };
   bucket: DocumentTreeBucket;
 }
 
@@ -43,6 +43,7 @@ export function DocumentBrowser({ sections, wm, isLoading }: Props) {
     () => sections.map(({ subject, bucket }) => ({
       subjectId: subject.id,
       subjectName: subject.name,
+      subjectMeta: subject.academicYear,
       entries: [
         ...bucket.folders.map((folder) => ({
           kind: "folder" as const,
@@ -199,6 +200,7 @@ export function DocumentBrowser({ sections, wm, isLoading }: Props) {
       renderToolbar={renderToolbar}
       selectedFileId={wm.selectedId}
       isLoading={isLoading}
+      hideRootTitle
       emptyState={
         <div className="mx-1 mt-5 rounded-2xl border border-dashed border-border/70 bg-ink-100/75 px-4 py-6 text-center">
           <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-300/10 text-primary-300">

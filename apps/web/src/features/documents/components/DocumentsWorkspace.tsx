@@ -25,15 +25,6 @@ export function DocumentsWorkspace({ subjects }: Props) {
             aria-hidden="true"
             className="pointer-events-none absolute -right-7 -top-6 rotate-6 text-primary-300 opacity-[0.04]"
           />
-          <div className="relative px-3.5 pb-2.5 pt-3.5">
-            <span className="block text-2xs font-bold uppercase tracking-[0.14em] text-primary-300">
-              Tapiz Docs
-            </span>
-            <span className="mt-0.5 block text-sm font-semibold text-txt-1">{t("workspace.subjectsLabel")}</span>
-          </div>
-
-          <div className="relative mx-3.5 mb-2 h-px bg-border/60" />
-
           <DocumentBrowser sections={wm.sections} wm={wm} isLoading={wm.isLoading} />
         </aside>
 

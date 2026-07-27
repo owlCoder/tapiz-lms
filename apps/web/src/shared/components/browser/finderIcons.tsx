@@ -8,8 +8,17 @@ import * as Icon from "@tapizlabs/ui";
  * turn into a wall of colour, while containers take the accent because they are what you scan for
  * when navigating.
  */
-export function finderEntryIcon(kind: "subject" | "folder" | "file", size = 16) {
-  if (kind === "file") return <Icon.FileText size={size} />;
+export function finderEntryIcon(
+  kind: "subject" | "folder" | "file",
+  size = 16,
+  /** Glyph for file rows, so each feature can show its own document type. Defaults to a text file. */
+  fileIcon?: "text" | "presentation",
+) {
+  if (kind === "file") {
+    return fileIcon === "presentation"
+      ? <Icon.Presentation size={size} />
+      : <Icon.FileText size={size} />;
+  }
   if (kind === "subject") return <Icon.Book size={size} />;
   return <Icon.Folder size={size} />;
 }

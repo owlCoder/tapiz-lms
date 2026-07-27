@@ -10,6 +10,8 @@ interface Crumb {
 interface Props {
   crumbs: Crumb[];
   subjectsTitle: string;
+  /** Suppresses the root-level title when the surrounding shell already names the surface. */
+  hideRootTitle?: boolean;
   backLabel: string;
   dropTargetId: string | null;
   onNavigateRoot: () => void;
@@ -30,13 +32,16 @@ interface Props {
  * to answer. Long subject names are common, so without this the trail truncates exactly backwards.
  */
 export function FinderBreadcrumb({
-  crumbs, subjectsTitle, backLabel, dropTargetId,
+  crumbs, subjectsTitle, hideRootTitle, backLabel, dropTargetId,
   onNavigateRoot, onNavigateFolder, onDragOverCrumb, onDropCrumb, onDragLeaveCrumb,
 }: Props) {
   const dropClasses = (key: string) =>
     dropTargetId === key ? "bg-primary-300/16 ring-1 ring-primary-300/40" : "hover:bg-ink-300/70";
 
+  // At the root there is nothing to navigate back to, so the title is decoration. A shell that
+  // already names the surface above the browser suppresses it rather than repeating itself.
   if (crumbs.length === 0) {
+    if (hideRootTitle) return null;
     return (
       <span className="flex min-w-0 items-center gap-1.5 px-1.5 text-xs-plus font-semibold text-txt-1">
         <Icon.Folder size={15} className="shrink-0 text-primary-300" />

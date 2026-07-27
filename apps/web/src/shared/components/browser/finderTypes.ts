@@ -27,6 +27,8 @@ export interface FinderEntry {
   editedLabel?: string | null;
   /** Rendered as a badge; features supply their own access/lease markers. */
   badge?: "canEdit" | "viewOnly" | null;
+  /** Neutral qualifier badge next to the name, such as a subject's academic year. */
+  subjectMeta?: string | null;
   /** Marks a file someone else is editing right now. */
   busy?: boolean;
   busyLabel?: string | null;
@@ -35,6 +37,8 @@ export interface FinderEntry {
 export interface FinderLevel {
   subjectId: number;
   subjectName: string;
+  /** Short qualifier for the subject row, such as the academic year. */
+  subjectMeta?: string | null;
   /** Flat list of every folder and file in the subject; the browser slices it per location. */
   entries: FinderEntry[];
 }
