@@ -422,8 +422,13 @@ CREATE INDEX IF NOT EXISTS idx_decks_owner            ON decks (owner_assistant_
 -- Lease expiry sweeps
 CREATE INDEX IF NOT EXISTS idx_decks_editing_expires  ON decks (editing_expires_at);
 
--- One share row per (deck, assistant) and per (folder, assistant)
-CREATE UNIQUE INDEX IF NOT EXISTS deck_shares_deck_assistant_unique   ON deck_shares (deck_id, assistant_id);
-CREATE UNIQUE INDEX IF NOT EXISTS deck_shares_folder_assistant_unique ON deck_shares (folder_id, assistant_id);
+-- One share row per (deck, assistant) and per (folder, assistant).
+-- PARTIAL on purpose: a share row targets a deck XOR a folder (see deck_shares_target_check), so the
+-- unused column is NULL. A non-partial index here would not match the ON CONFLICT predicate the
+-- repositories use, and would diverge from what production actually has.
+CREATE UNIQUE INDEX IF NOT EXISTS deck_shares_deck_assistant_unique
+  ON deck_shares (deck_id, assistant_id) WHERE deck_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS deck_shares_folder_assistant_unique
+  ON deck_shares (folder_id, assistant_id) WHERE folder_id IS NOT NULL;
 -- "Shared with me" lookup
 CREATE INDEX IF NOT EXISTS idx_deck_shares_assistant  ON deck_shares (assistant_id);

@@ -20,7 +20,7 @@
 | Grades / scoresheets (all `score_*`, versions) | **Forever — never purged** (academic record) | — |
 | Knowledge results: `quiz_attempts.score`/`maxScore`, `attempt_answers.selectedOptions` | **Forever — never purged** (feeds grades + results review UI) | — |
 | Forms + responses | Kept. *Future candidate:* archive responses of closed forms ≥2 years — not implemented | — |
-| Documents (Tapiz Docs), materials, posts, subjects, sessions | Forever (sessions rows are small and anchor summaries' totals; material files live in the Storage service with its own lifecycle rules) | — |
+| Documents (Tapiz Docs), decks (Tapiz Slides), materials, posts, subjects, sessions | Forever (sessions rows are small and anchor summaries' totals; material files and inline Docs/Decks images live in the Storage service with its own lifecycle rules) | — |
 | Material public tokens | Already self-expiring (`expires_at` checked on read) | Pre-existing |
 
 ## Per-university retention overrides
@@ -59,6 +59,22 @@ are the academic record (never purged, matches grades policy) and `attempt_answe
 is still read by the results-review UI (`QuizAttemptQueryRepository`) for as long as a student
 might revisit their results. Only the *working state* used while the attempt was in progress
 (`draftAnswers`, `questionOrder`, `optionOrders`) has no value after submission and ages out.
+
+### Open gap: practice-quiz attempts are unbounded (noted 2026-07-27)
+
+Practice mode (`quizzes."isPractice"`) deliberately skips the `maxAttempts` check
+(`QuizAttemptStartService`), so one student can generate unlimited `quiz_attempts` +
+`attempt_answers` rows. The policy above keeps `score`/`maxScore` and `selectedOptions` forever
+because they are the academic record — but a practice attempt is **not** an academic record:
+`QuizCrudService` forces `scoreColumnId` to `null`, so it never reaches a grade.
+
+Result: this is the only table in the schema with no upper bound on row count. Rows are small
+(the JSON payload does age out at 12 months like any other attempt), so it is a slow leak rather
+than an urgent one, but it grows with *students × practice quizzes × retries* and never shrinks.
+
+Not implemented yet because it needs a product decision on what a student should still be able to
+review. Options, cheapest first: delete practice attempts older than N months; or keep only the
+most recent N attempts per (student, quiz). Either fits the existing batched-delete pattern.
 
 Why attendance purges by **closed academic year** and not a rolling 365 days: a rolling
 window would eat October rows of the *previous* year mid-appeal/retake season. The job keeps
