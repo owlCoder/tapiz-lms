@@ -49,6 +49,11 @@ export interface CreateDocumentDto {
   title: string;
   subjectId: number;
   folderId?: number | null;
+  /**
+   * Optional starter body (e.g. a template). Set at creation rather than by a follow-up update,
+   * because content writes require a held edit lease and a brand-new document has none.
+   */
+  content?: TiptapDoc;
 }
 
 export interface UpdateDocumentDto {

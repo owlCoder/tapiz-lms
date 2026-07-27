@@ -154,6 +154,7 @@ Class | Method | HTTP request | Description
 *DecksApi* | [**deckCreate**](docs/DecksApi.md#deckcreate) | **POST** /decks | 
 *DecksApi* | [**deckDelete**](docs/DecksApi.md#deckdelete) | **DELETE** /decks/{id} | 
 *DecksApi* | [**deckDuplicate**](docs/DecksApi.md#deckduplicate) | **POST** /decks/{id}/duplicate | 
+*DecksApi* | [**deckExportArchive**](docs/DecksApi.md#deckexportarchive) | **GET** /decks/{id}/archive | 
 *DecksApi* | [**deckExportPdf**](docs/DecksApi.md#deckexportpdf) | **GET** /decks/{id}/pdf | 
 *DecksApi* | [**deckFolderCreate**](docs/DecksApi.md#deckfoldercreate) | **POST** /deck-folders | 
 *DecksApi* | [**deckFolderDelete**](docs/DecksApi.md#deckfolderdelete) | **DELETE** /deck-folders/{id} | 
@@ -180,6 +181,7 @@ Class | Method | HTTP request | Description
 *DocumentsApi* | [**documentCreate**](docs/DocumentsApi.md#documentcreate) | **POST** /documents | 
 *DocumentsApi* | [**documentDelete**](docs/DocumentsApi.md#documentdelete) | **DELETE** /documents/{id} | 
 *DocumentsApi* | [**documentDuplicate**](docs/DocumentsApi.md#documentduplicate) | **POST** /documents/{id}/duplicate | 
+*DocumentsApi* | [**documentExportArchive**](docs/DocumentsApi.md#documentexportarchive) | **GET** /documents/{id}/archive | 
 *DocumentsApi* | [**documentFolderCreate**](docs/DocumentsApi.md#documentfoldercreate) | **POST** /document-folders | 
 *DocumentsApi* | [**documentFolderDelete**](docs/DocumentsApi.md#documentfolderdelete) | **DELETE** /document-folders/{id} | 
 *DocumentsApi* | [**documentFolderMove**](docs/DocumentsApi.md#documentfoldermove) | **POST** /document-folders/{id}/move | 
@@ -705,6 +707,7 @@ Class | Method | HTTP request | Description
  - [DeckCreate201Response](docs/DeckCreate201Response.md)
  - [DeckCreate201ResponseDeckConfig](docs/DeckCreate201ResponseDeckConfig.md)
  - [DeckCreate201ResponseSlides](docs/DeckCreate201ResponseSlides.md)
+ - [DeckCreateRequest](docs/DeckCreateRequest.md)
  - [DeckDuplicateRequest](docs/DeckDuplicateRequest.md)
  - [DeckSetLockRequest](docs/DeckSetLockRequest.md)
  - [DeckTree200Response](docs/DeckTree200Response.md)
@@ -736,6 +739,7 @@ Class | Method | HTTP request | Description
  - [DocumentCreate201ResponseHeaderConfig](docs/DocumentCreate201ResponseHeaderConfig.md)
  - [DocumentCreate201ResponsePageConfig](docs/DocumentCreate201ResponsePageConfig.md)
  - [DocumentCreateRequest](docs/DocumentCreateRequest.md)
+ - [DocumentCreateRequestContent](docs/DocumentCreateRequestContent.md)
  - [DocumentDuplicateRequest](docs/DocumentDuplicateRequest.md)
  - [DocumentFolderCreate201Response](docs/DocumentFolderCreate201Response.md)
  - [DocumentFolderCreateRequest](docs/DocumentFolderCreateRequest.md)
@@ -748,7 +752,6 @@ Class | Method | HTTP request | Description
  - [DocumentTree200ResponseMineDocumentsInner](docs/DocumentTree200ResponseMineDocumentsInner.md)
  - [DocumentTree200ResponseMineFoldersInner](docs/DocumentTree200ResponseMineFoldersInner.md)
  - [DocumentUpdateRequest](docs/DocumentUpdateRequest.md)
- - [DocumentUpdateRequestContent](docs/DocumentUpdateRequestContent.md)
  - [DocumentUpdateRequestFooterConfig](docs/DocumentUpdateRequestFooterConfig.md)
  - [DocumentUpdateRequestHeaderConfig](docs/DocumentUpdateRequestHeaderConfig.md)
  - [DraftDelete200Response](docs/DraftDelete200Response.md)

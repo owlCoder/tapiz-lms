@@ -16,6 +16,7 @@ import {
   deckCreateContract,
   deckDeleteContract,
   deckDuplicateContract,
+  deckExportArchiveContract,
   deckExportPdfContract,
   deckGetByIdContract,
   deckGetSharesContract,
@@ -31,11 +32,13 @@ import {
   deckUpdateContract,
   decksContractManifest,
 } from "../../contracts/decks/decksContracts";
+import { TapizTransferService, collectFileIds } from "../../../Application/services/transfer/TapizTransferService";
 
 export function createDeckRouter(
   deckService: IDeckService,
   pdfClient: DeckPdfClient,
   imageService: InlineImageService,
+  transferService: TapizTransferService,
 ): Hono {
   const r = new Hono();
 
@@ -115,6 +118,37 @@ export function createDeckRouter(
       }
     },
 
+    /*
+     * `.tapizdeck` download - slides plus every image they reference, including slide backgrounds.
+     * Filename stays id-based for the same reason as the PDF route above.
+     */
+    deckExportArchive: async (c, { params }) => {
+      const loaded = await deckService.loadForArchive(params.id, c.get("user").sub);
+      if (!loaded.ok) return sendError(c, loaded.error, loaded.statusCode);
+
+      try {
+        const archive = await transferService.export({
+          kind: "deck",
+          subjectId: loaded.value.subjectId,
+          payload: {
+            title: loaded.value.title,
+            content: loaded.value.content,
+            deckConfig: loaded.value.deckConfig,
+          },
+          // Both the slides and the deck-level config can carry images (a default background).
+          imageFileIds: [
+            ...collectFileIds(loaded.value.content),
+            ...collectFileIds(loaded.value.deckConfig),
+          ],
+        });
+        c.header("Content-Disposition", `attachment; filename="prezentacija-${params.id}.tapizdeck"`);
+        c.header("Cache-Control", "private, no-store");
+        return respond(c, deckExportArchiveContract, 200, archive as unknown as BodyInit);
+      } catch {
+        return sendError(c, structuredError(MessageCode.ARCHIVE_FAILED), 500);
+      }
+    },
+
     deckSetLock: async (c, { params, body }) => {
       const result = await deckService.setLock(params.id, c.get("user").sub, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -159,6 +193,61 @@ export function createDeckRouter(
       return respond(c, deckUnshareContract, 200, { ok: true });
     },
   });
+
+  /*
+   * `.tapizdeck` import. Off-contract for the same multipart reason as the image upload below.
+   * Always creates a NEW deck; the destination subject comes from the request rather than the
+   * archive, since a file from another installation names subjects this instance does not have.
+   */
+  r.post(
+    "/import",
+    authenticate,
+    authorize("assistant"),
+    requireFeature("decks"),
+    async (c) => {
+      const assistantId = c.get("user").sub;
+
+      let form: FormData;
+      try { form = await c.req.formData(); } catch { return sendError(c, structuredError(MessageCode.INVALID_MULTIPART), 400); }
+
+      const fileField = form.get("file");
+      if (!fileField || typeof fileField === "string") {
+        return sendError(c, structuredError(MessageCode.FILE_FIELD_REQUIRED), 400);
+      }
+      const subjectId = Number(form.get("subjectId"));
+      if (!Number.isInteger(subjectId) || subjectId <= 0) {
+        return sendError(c, structuredError(MessageCode.VALIDATION_ERROR), 400);
+      }
+      const folderIdRaw = form.get("folderId");
+      const folderId = folderIdRaw && typeof folderIdRaw === "string" && folderIdRaw !== ""
+        ? Number(folderIdRaw)
+        : null;
+
+      // Authorize the destination before unzipping: parsing uploads the archive's images into this
+      // subject's storage scope.
+      const access = await deckService.authorizeImport(assistantId, subjectId, folderId);
+      if (!access.ok) return sendError(c, access.error, access.statusCode);
+
+      const parsed = await transferService.import({
+        archive: Buffer.from(await (fileField as File).arrayBuffer()),
+        expectedKind: "deck",
+        subjectId,
+        actorId: assistantId,
+        folderPath: "decks/imported",
+      });
+      if (!parsed.ok) return sendError(c, parsed.error, parsed.statusCode);
+
+      const created = await deckService.createFromImport(assistantId, {
+        title: parsed.value.payload.title,
+        subjectId,
+        folderId,
+        content: parsed.value.payload.content,
+        deckConfig: parsed.value.payload.deckConfig,
+      });
+      if (!created.ok) return sendError(c, created.error, created.statusCode);
+      return c.json(created.value, 201);
+    },
+  );
 
   /*
    * BLOCKED from contract migration, same reason as material attachments: true multipart upload.

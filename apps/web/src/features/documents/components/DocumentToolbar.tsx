@@ -10,11 +10,15 @@ interface Props {
   mode: "home" | "insert";
 }
 
+/* Outer chrome (height, border, background, scrolling) belongs to the ribbon wrapper in
+   `DocumentEditor`, so every tab is exactly the same height. Nesting a second bordered,
+   min-height box in here made the Home ribbon taller than its container and clipped its
+   second row of controls. */
 export function DocumentToolbar({ editor, onImageClick, mode, imageUploading }: Props) {
   return (
-    <div className="flex min-h-22 items-stretch overflow-x-auto border-b border-border/45 bg-ink-200/55 px-2 py-1.5">
+    <>
       {mode === "home" && <HomeRibbon editor={editor} />}
       {mode === "insert" && <InsertRibbon editor={editor} onImageClick={onImageClick} imageUploading={imageUploading} />}
-    </div>
+    </>
   );
 }

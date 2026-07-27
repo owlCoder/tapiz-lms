@@ -47,6 +47,35 @@ export const deckService = {
     await downloads.downloadBlob(blob, `${title?.trim() || `prezentacija-${id}`}.pdf`);
   },
 
+  // --- portable archive (.tapizdeck) ---
+
+  /**
+   * Downloads the deck as a `.tapizdeck` archive: a ZIP holding the slides plus every image they
+   * use, so the file opens correctly on another account or installation. Same authenticated blob
+   * flow as `downloadPdf`.
+   */
+  async downloadArchive(id: number, title?: string): Promise<void> {
+    const { downloads } = getTapizSdkConfig();
+    const response = await apiClient.get(`/decks/${id}/archive`, { responseType: "blob" });
+    const blob = response.data as Blob;
+    await downloads.downloadBlob(blob, `${title?.trim() || `prezentacija-${id}`}.tapizdeck`);
+  },
+
+  /**
+   * Imports a `.tapizdeck` archive as a NEW deck in the given subject/folder. The destination is
+   * passed explicitly rather than read from the file, because an archive from another installation
+   * names subjects this one does not have.
+   */
+  importArchive: (file: File, subjectId: number, folderId?: number | null) => {
+    const form = new FormData();
+    form.append("file", file);
+    form.append("subjectId", String(subjectId));
+    if (folderId != null) form.append("folderId", String(folderId));
+    return apiClient.post<DeckDto>("/decks/import", form, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+  },
+
   // --- inline images ---
 
   /**

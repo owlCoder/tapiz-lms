@@ -19,6 +19,10 @@ import { useDeckEditorManager } from "./useDeckEditorManager";
 import { TemplateGallery } from "./TemplateGallery";
 import { DECK_TEMPLATES, getTemplateSlideCount } from "../templates/deckTemplates";
 import { DecksHelpPanel } from "./DecksHelpPanel";
+import { useArchiveImport, TAPIZ_DECK_ACCEPT } from "../../../shared/hooks/useArchiveImport";
+import { deckService } from "@tapizlabs/sdk/decks";
+import { deckTreeKey } from "../hooks";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface SlidesWorkspaceProps {
   /** Every active subject the assistant teaches; each gets its own tree section. */
@@ -90,7 +94,8 @@ export function SlidesWorkspace({
    */
   const activeSubjectId = deck?.subjectId ?? (deckId != null ? wm.subjectIdOfDeck(deckId) : null);
   const { setLocked, isPending: lockPending } = useDeckLock(deckId, activeSubjectId);
-  const { exportPdf, isExporting: isExportingPdf } = useDeckPdfExport(deckId, deck?.title ?? "");
+  const { exportPdf, isExporting: isExportingPdf, exportArchive, isExportingArchive } = useDeckPdfExport(deckId, deck?.title ?? "");
+
   // Only the owner may lock or unlock; an edit share sees the state but gets no control.
   const isOwner = deck?.permission === "owner";
 
@@ -125,6 +130,26 @@ export function SlidesWorkspace({
   const editor = useDeckEditorManager(deck ?? null);
 
   const { showToast } = useToast();
+  const qcDecks = useQueryClient();
+
+  /*
+   * Imports land in the first subject's root, matching the create button beside it, and the new deck
+   * opens straight away - which is the point of importing one.
+   */
+  const importer = useArchiveImport({
+    upload: async (file) => {
+      const target = subjects[0];
+      if (!target) throw new Error("no subject");
+      return (await deckService.importArchive(file, target.id)).data;
+    },
+    onImported: (created) => {
+      // The tree is cached per subject, so it must be refetched or the new deck stays invisible.
+      void qcDecks.invalidateQueries({ queryKey: deckTreeKey(created.subjectId) });
+      setDeckId(created.id);
+      showToast(t("actions.importSucceeded"), true);
+    },
+    onError: () => showToast(t("actions.importFailed"), false),
+  });
   const deckImages = useDeckImages(deckId, deck?.slides);
   const resolveDeckImageUrl = useDeckImageResolver(deckImages);
   const imageInputRef = useRef<HTMLInputElement>(null);
@@ -314,12 +339,16 @@ export function SlidesWorkspace({
         return;
       }
 
-      // Ctrl/Cmd+S flushes the autosave instead of opening the browser's "save page" dialog. It
-      // stays active while editing text, so the shortcut works mid-typing as users expect.
+      /*
+       * Ctrl/Cmd+S flushes the autosave instead of opening the browser's "save page" dialog. It
+       * stays active while editing text, so the shortcut works mid-typing as users expect.
+       *
+       * The default is suppressed even when the deck is read-only: returning early let the browser
+       * offer to download the page as HTML, which is never the intent behind Ctrl+S in an editor.
+       */
       if (modifier && key === "s") {
-        if (!canEdit) return;
         event.preventDefault();
-        void flush();
+        if (canEdit) void flush();
         return;
       }
 
@@ -480,14 +509,29 @@ export function SlidesWorkspace({
             <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-txt-3">
               {t("workspace.noDeckSelected")}
             </p>
-            <button
-              type="button"
-              onClick={() => startCreate()}
-              className="btn-primary mx-auto mt-5 flex h-11 items-center gap-2 px-5 text-sm"
-            >
-              <Icon.Plus size={16} />
-              {t("workspace.create")}
-            </button>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => startCreate()}
+                className="btn-primary flex h-11 items-center gap-2 px-5 text-sm"
+              >
+                <Icon.Plus size={16} />
+                {t("workspace.create")}
+              </button>
+              {/* Imports into the first subject, the same fallback the create button uses. */}
+              <button
+                type="button"
+                onClick={importer.pick}
+                disabled={importer.importing}
+                className="btn-secondary flex h-11 items-center gap-2 px-5 text-sm disabled:pointer-events-none disabled:opacity-50"
+              >
+                {importer.importing
+                  ? <Icon.RefreshCw size={16} className="animate-spin" />
+                  : <Icon.Upload size={16} />}
+                {importer.importing ? t("actions.importArchiveBusy") : t("actions.importArchive")}
+              </button>
+              <input {...importer.inputProps} accept={TAPIZ_DECK_ACCEPT} />
+            </div>
 
             <div className="mt-8 grid grid-cols-3 gap-3 text-left">
               {DECK_TEMPLATES.slice(0, 3).map((template) => (
@@ -542,6 +586,8 @@ export function SlidesWorkspace({
             onPresentFromCurrent={() => beginPresentation(editor.activeIndex)}
             onExportPdf={() => { void exportPdf(); }}
             exportingPdf={isExportingPdf}
+            onExportArchive={() => { void exportArchive(); }}
+            exportingArchive={isExportingArchive}
             editorFullscreen={editorFullscreen}
             onToggleEditorFullscreen={toggleEditorFullscreen}
             locked={editor.isLocked}

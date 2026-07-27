@@ -101,6 +101,34 @@ export class InlineImageService {
   }
 
   /**
+   * Raw bytes of a stored image, for bundling into a `.tapizdoc`/`.tapizdeck` archive.
+   *
+   * Returns null instead of failing when the file is gone: an export of a document whose image was
+   * deleted from storage should still produce a usable archive minus that one picture, rather than
+   * failing outright and leaving the user with no way to get their content out.
+   */
+  async fetchBytes(
+    subjectId: number,
+    fileId: string,
+  ): Promise<{ buffer: Buffer; mimeType: string } | null> {
+    const scope = await this.scopeResolver.resolveSubjectScope(subjectId);
+    try {
+      const result = await this.storage.download(fileId, scope);
+      // `notModified` is only reachable with an `If-None-Match`, which is never sent here; the guard
+      // is what narrows the union to the branch that actually carries bytes.
+      if (result.notModified) return null;
+      return {
+        buffer: Buffer.from(result.body),
+        mimeType: result.contentType ?? "application/octet-stream",
+      };
+    } catch (e) {
+      if (e instanceof StorageFileNotFoundError) return null;
+      this.logger.error("[InlineImageService.fetchBytes] storage error", { fileId, subjectId, error: e });
+      return null;
+    }
+  }
+
+  /**
    * Signed URL for an already-stored image. Signed URLs expire, so the client re-resolves on open
    * rather than persisting a URL alongside the `fileId`.
    */

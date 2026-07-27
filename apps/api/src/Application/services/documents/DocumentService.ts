@@ -76,9 +76,101 @@ export class DocumentService implements IDocumentService {
       folderId,
       ownerAssistantId: assistantId,
       sortOrder: max.value + SORT_GAP,
+      /*
+       * Starter content (a template body) is set at creation, not by a follow-up update: content
+       * writes require a held edit lease, and a document nobody has opened yet has none. Sanitized
+       * on the same path as every other content write, so a template cannot smuggle in markup.
+       */
+      content: dto.content !== undefined ? sanitizeTiptapDoc(dto.content) : undefined,
     });
     if (isErr(created)) return created;
     return Ok(toDocumentDto(created.value, "owner"));
+  }
+
+  /**
+   * Everything the archive builder needs, in one authorized read: view-or-better, matching
+   * `getById`. Whoever may open a document may take a copy of it.
+   */
+  async loadForExport(id: number, assistantId: number): Promise<Result<{
+    title: string;
+    subjectId: number;
+    content: unknown;
+    headerConfig: unknown;
+    footerConfig: unknown;
+    pageConfig: unknown;
+  }>> {
+    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovom dokumentu");
+    if (isErr(found)) return found as Result<never>;
+    const doc = found.value.document;
+    return Ok({
+      title: doc.title,
+      subjectId: doc.subject_id,
+      content: doc.content,
+      headerConfig: doc.header_config,
+      footerConfig: doc.footer_config,
+      pageConfig: doc.page_config,
+    });
+  }
+
+  /**
+   * Checks that the caller may create a document in this subject/folder, without writing anything.
+   *
+   * Exists so an import can authorize its destination BEFORE unzipping: parsing an archive uploads
+   * its images into the subject's storage scope, which must not happen for a subject the caller
+   * has no access to.
+   */
+  async authorizeImport(
+    assistantId: number,
+    subjectId: number,
+    folderId: number | null,
+  ): Promise<Result<void>> {
+    const access = await this.accessPolicy.ensureSubjectAccess(assistantId, subjectId, "Nemate pristup ovom predmetu");
+    if (isErr(access)) return access as Result<void>;
+    const folderOk = await this.accessPolicy.validateTargetFolder(folderId, subjectId, assistantId);
+    if (isErr(folderOk)) return folderOk as Result<void>;
+    return Ok(undefined);
+  }
+
+  /**
+   * Creates a document from an imported archive payload.
+   *
+   * Always a NEW document, never an overwrite: an import is an untrusted file, and letting one
+   * replace existing content would make a mis-click destructive. Content goes through the same
+   * `create` path (and therefore the same sanitizer) as a template, then the header/footer/page
+   * config is applied with `updateFields`, which needs no edit lease because nobody can hold one on
+   * a document that did not exist a moment ago.
+   */
+  async createFromImport(assistantId: number, params: {
+    title: string;
+    subjectId: number;
+    folderId?: number | null;
+    content: unknown;
+    headerConfig?: unknown;
+    footerConfig?: unknown;
+    pageConfig?: unknown;
+  }): Promise<Result<DocumentDto>> {
+    const created = await this.create(assistantId, {
+      title: params.title,
+      subjectId: params.subjectId,
+      folderId: params.folderId ?? null,
+      content: params.content,
+    });
+    if (isErr(created)) return created;
+
+    const hasConfig = params.headerConfig !== undefined
+      || params.footerConfig !== undefined
+      || params.pageConfig !== undefined;
+    if (!hasConfig) return created;
+
+    const updated = await this.repo.updateFields(created.value.id, {
+      headerConfig: params.headerConfig,
+      footerConfig: params.footerConfig,
+      pageConfig: params.pageConfig,
+    });
+    // The document already exists and is usable; losing only its header/footer styling is not worth
+    // failing the whole import over.
+    if (isErr(updated)) return created;
+    return Ok(toDocumentDto(updated.value, "owner"));
   }
 
   async update(id: number, assistantId: number, dto: UpdateDocumentDto): Promise<Result<DocumentDto>> {

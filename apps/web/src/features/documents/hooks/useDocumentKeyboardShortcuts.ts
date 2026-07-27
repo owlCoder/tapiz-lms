@@ -11,11 +11,17 @@ export function useDocumentKeyboardShortcuts({ setActiveTab, onSave }: Params): 
   useEffect(() => {
     const TABS: RibbonTab[] = ["home", "insert", "layout", "references", "review", "header", "footer"];
     const handler = (e: KeyboardEvent) => {
-      // Ctrl/Cmd+S saves the document instead of opening the browser's "save page" dialog.
+      /*
+       * Ctrl/Cmd+S saves the document instead of opening the browser's "save page" dialog.
+       *
+       * The default is suppressed even when there is nothing to save (read-only document, lease held
+       * by someone else): returning early let the browser offer to download the page as HTML, which
+       * is never what someone pressing Ctrl+S in an editor wants. Swallowing the key and doing
+       * nothing is the lesser surprise.
+       */
       if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "s") {
-        if (!onSave) return;
         e.preventDefault();
-        onSave();
+        onSave?.();
         return;
       }
       if (!e.altKey) return;

@@ -110,7 +110,10 @@
     "mediaGroupHint": "JPG, PNG ili WebP do 5 MB",
     "addImage": "Slika",
     "addImageBusy": "Šaljem...",
-    "save": "Sačuvaj odmah"
+    "save": "Sačuvaj odmah",
+    "exportArchive": "Izvezi kao fajl",
+    "exportArchiveBusy": "Izvoz u toku...",
+    "exportArchiveHint": "Prenosivi Tapiz fajl sa svim slikama, spreman za ponovni uvoz."
   },
   "about": {
     "panelTitle": "O aplikaciji",
@@ -196,7 +199,9 @@
   },
   "export": {
     "success": "Prezentacija je spremna kao PDF.",
-    "error": "Nismo uspeli da napravimo PDF. Pokušajte ponovo."
+    "error": "Nismo uspeli da napravimo PDF. Pokušajte ponovo.",
+    "archiveSuccess": "Fajl je spreman za ponovni uvoz.",
+    "archiveError": "Nismo uspeli da napravimo fajl. Pokušajte ponovo."
   },
   "lease": {
     "denied": "{{name}} trenutno uređuje ovu prezentaciju. Otvorena je samo za pregled.",
@@ -343,12 +348,19 @@
   "finder": {
     "subjectsTitle": "Predmeti",
     "back": "Nazad",
-    "emptyFolder": "Ovaj folder je prazan.",
     "itemCount_one": "{{count}} stavka",
     "itemCount_few": "{{count}} stavke",
     "itemCount_other": "{{count}} stavki",
     "newHere": "Nova prezentacija ovde",
     "newFolderHere": "Novi folder ovde",
     "editedAt": "izmenjeno {{when}}"
+  },
+  "actions": {
+    "exportArchive": "Izvezi kao fajl",
+    "exportArchiveBusy": "Izvoz u toku...",
+    "importArchive": "Uvezi iz fajla",
+    "importArchiveBusy": "Uvoz u toku...",
+    "importFailed": "Ovaj fajl nije moguće uvesti. Proverite da li je Tapiz fajl.",
+    "importSucceeded": "Uvoz je završen."
   }
 }

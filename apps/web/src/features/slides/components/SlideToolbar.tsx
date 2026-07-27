@@ -68,6 +68,9 @@ interface SlideToolbarProps {
   onPresentFromCurrent: () => void;
   onExportPdf: () => void;
   exportingPdf: boolean;
+  /** Portable .tapizdeck export - slides plus their images, re-importable anywhere. */
+  onExportArchive: () => void;
+  exportingArchive: boolean;
   /** Fullscreen editing (not the slideshow) — see `onPresentFromCurrent`. */
   editorFullscreen: boolean;
   onToggleEditorFullscreen: () => void;
@@ -333,6 +336,8 @@ export function SlideToolbar({
   onPresentFromCurrent,
   onExportPdf,
   exportingPdf,
+  onExportArchive,
+  exportingArchive,
   editorFullscreen,
   onToggleEditorFullscreen,
   locked,
@@ -455,6 +460,15 @@ export function SlideToolbar({
           >
             {exportingPdf
               ? <Icon.RefreshCw size={15} className="animate-spin" />
+              : <Icon.Pdf size={15} />}
+          </ToolButton>
+          <ToolButton
+            onClick={onExportArchive}
+            title={exportingArchive ? t("toolbar.exportArchiveBusy") : t("toolbar.exportArchive")}
+            disabled={exportingArchive}
+          >
+            {exportingArchive
+              ? <Icon.RefreshCw size={15} className="animate-spin" />
               : <Icon.Download size={15} />}
           </ToolButton>
           {/* Fullscreen *editing*, distinct from the Play button's slideshow:
@@ -490,7 +504,9 @@ export function SlideToolbar({
               {t("toolbar.about")}
             </button>
           </div>
-          <div className="slides-ribbon bg-ink-200/55">
+          {/* Keyed by tab so each switch remounts and replays the entrance animation; the ribbon's
+              fixed height keeps the canvas below from moving while it plays. */}
+          <div key={activeTab} className="slides-ribbon slides-ribbon-panel bg-ink-200/55">
           {editable && activeTab === "insert" ? (
             <>
               <RibbonGroup label={t("toolbar.textGroup")}>
@@ -886,6 +902,15 @@ export function SlideToolbar({
                 description={t("toolbar.exportPdfHint")}
                 onClick={onExportPdf}
                 disabled={exportingPdf}
+              />
+              <ReviewCommand
+                icon={exportingArchive
+                  ? <Icon.RefreshCw size={19} className="animate-spin" />
+                  : <Icon.Download size={19} />}
+                label={exportingArchive ? t("toolbar.exportArchiveBusy") : t("toolbar.exportArchive")}
+                description={t("toolbar.exportArchiveHint")}
+                onClick={onExportArchive}
+                disabled={exportingArchive}
               />
             </RibbonGroup>
           ) : null}

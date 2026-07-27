@@ -340,9 +340,36 @@ export const documentUnshareContract = defineContract({
   },
 });
 
+/**
+ * Binary `.tapizdoc` download - the document plus every image it uses, as one portable ZIP.
+ *
+ * `typescript`-only: the archive exists so a document can move between accounts and installations
+ * from the web editor. The Android app neither exports nor imports, and would only bloat its
+ * generated client with a binary operation it never calls.
+ */
+export const documentExportArchiveContract = defineContract({
+  operationId: "documentExportArchive",
+  tags: ["documents"],
+  method: "get",
+  path: "/:id/archive",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { params: documentIdParamSchema },
+  responses: {
+    200: { binary: true, contentType: "application/zip" },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const documentsContractManifest = defineContractRouter({
   prefix: "/documents",
   routes: [
+    documentExportArchiveContract,
     documentUnseenCountContract,
     documentMarkSharesSeenContract,
     documentTreeContract,

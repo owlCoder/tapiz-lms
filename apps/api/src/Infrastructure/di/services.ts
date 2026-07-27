@@ -59,6 +59,7 @@ import { buildDeckServices } from "./services/buildDeckServices";
 import type { IDeckService } from "../../Domain/services/decks/IDeckService";
 import type { DeckPdfClient } from "../../Application/services/decks/DeckPdfClient";
 import type { InlineImageService } from "../../Application/services/media/InlineImageService";
+import type { TapizTransferService } from "../../Application/services/transfer/TapizTransferService";
 import type { IDeckFolderService } from "../../Domain/services/decks/IDeckFolderService";
 import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
 import { PlanDefinitionService } from "../../Application/services/plan/PlanDefinitionService";
@@ -121,6 +122,7 @@ export interface AppServices extends PlanningServices, ApiKeyServices, InfraServ
   deckPdfClient:           DeckPdfClient;
   /** Shared by Decks and Docs — inline image upload / signed-URL resolution. */
   inlineImageService:      InlineImageService;
+  tapizTransferService:    TapizTransferService;
   planDefinitionService:   IPlanDefinitionService;
   mailboxClient:           IMailboxServiceClient;
   resourceBookingService:  IResourceBookingService;

@@ -93,8 +93,12 @@ export function useDocumentAutosave(
       dirtyRef.current = false;
       setStatus("saved");
     } catch (e) {
-      const status = (e as { response?: { status?: number } }).response?.status;
-      setStatus(status === 409 ? "conflict" : "dirty");
+      // The SDK rewraps failures as `TapizApiError` (flat `status`); the raw axios `response.status`
+      // does not survive that, so both shapes are read or a lost lease would look like a plain
+      // network hiccup and the editor would keep pretending it can save.
+      const err = e as { status?: number; response?: { status?: number } };
+      const httpStatus = err?.status ?? err?.response?.status;
+      setStatus(httpStatus === 409 ? "conflict" : "dirty");
     } finally {
       savingRef.current = false;
     }
@@ -121,7 +125,33 @@ export function useDocumentAutosave(
     return keepTokenFreshForUnload();
   }, [documentId, editable]);
 
-  // Best-effort save on page leave via keepalive (a normal async flush would not reliably complete).
+  /*
+   * Save as soon as the tab stops being visible, rather than waiting for `beforeunload`.
+   *
+   * This is what keeps the browser's native "Reload site? Changes you made may not be saved" dialog
+   * from appearing on refresh. That dialog is Chrome's own and cannot be restyled or replaced, so the
+   * only way to remove it is to have nothing pending by the time the reload starts: `visibilitychange`
+   * fires *before* the unload sequence, so a normal awaited flush still completes and clears `status`
+   * back to "saved". `beforeunload` is too late for that - it can only fire the keepalive below.
+   *
+   * `pagehide` is the companion for the bfcache/iOS path, where `visibilitychange` is not guaranteed.
+   */
+  useEffect(() => {
+    if (documentId == null || !editable) return;
+    const onHide = () => {
+      if (document.visibilityState !== "hidden") return;
+      void flush();
+    };
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", onHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", onHide);
+    };
+  }, [documentId, editable, flush]);
+
+  // Last-resort save on page leave via keepalive, for the case where the flush above could not run
+  // or had not finished (a normal async flush would not reliably complete during unload).
   useEffect(() => {
     if (documentId == null || !editable) return;
     const handler = () => {

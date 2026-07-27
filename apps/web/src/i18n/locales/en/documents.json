@@ -12,8 +12,8 @@
   "tree": {
     "empty": "No documents yet."
   },
-  "emptySelection": "Select a document to edit.",
-  "emptySelectionHint": "The selected document’s content appears here.",
+  "emptySelection": "Write a document worth sharing",
+  "emptySelectionHint": "Open an existing document from your subjects, or start a new one from a blank page.",
   "loading": "Loading...",
   "notFound": "Document not found.",
   "titlePlaceholder": "Document title",
@@ -48,7 +48,16 @@
     "share": "Share",
     "cancel": "Cancel",
     "saveNow": "Save now",
-    "open": "Open document"
+    "open": "Open document",
+    "back": "Back to documents",
+    "exportPdf": "Download as PDF",
+    "exportPdfBusy": "Preparing your PDF",
+    "exportArchive": "Export as file",
+    "exportArchiveBusy": "Exporting...",
+    "importArchive": "Import from file",
+    "importArchiveBusy": "Importing...",
+    "importFailed": "That file could not be imported. Make sure it is a Tapiz file.",
+    "importSucceeded": "Import finished."
   },
   "dialogs": {
     "createDocumentTitle": "New document",
@@ -64,7 +73,11 @@
     "create": "Create",
     "save": "Save",
     "deleteDocumentTitle": "Delete document",
-    "deleteFolderTitle": "Delete folder"
+    "deleteFolderTitle": "Delete folder",
+    "unsavedTitle": "Leave without saving?",
+    "unsavedDescription": "This document has changes that have not been saved yet. If you leave now, those changes will be lost.",
+    "unsavedSaveAndLeave": "Save and leave",
+    "unsavedCancel": "Keep editing"
   },
   "permission": {
     "view": "View",
@@ -175,7 +188,9 @@
     "format": "Format",
     "pageFormat_plain": "1",
     "pageFormat_withTotal": "1 / 2",
-    "pageFormat_withLabel": "Page 1 / 2"
+    "pageFormat_withLabel": "Page 1 / 2",
+    "clearHeader": "Clear header",
+    "clearFooter": "Clear footer"
   },
   "help": {
     "panelTitle": "About",
@@ -251,12 +266,20 @@
     "characters": "Characters",
     "paragraphs": "Paragraphs",
     "title": "Document statistics",
-    "empty": "Start typing to see statistics."
+    "empty": "Start typing to see statistics.",
+    "sentences": "Sentences",
+    "readingTitle": "Reading",
+    "readingTime": "Reading time",
+    "readingMinutes_one": "{{count}} min",
+    "readingMinutes_other": "{{count}} min"
   },
   "references": {
     "toc": "Table of contents",
     "empty": "Add headings to the document to generate a table of contents.",
-    "goTo": "Go to heading"
+    "goTo": "Go to heading",
+    "untitled": "Untitled heading",
+    "headingCount_one": "{{count}} heading",
+    "headingCount_other": "{{count}} headings"
   },
   "access": {
     "canEdit": "You can edit this document",
@@ -267,7 +290,6 @@
   "finder": {
     "subjectsTitle": "Subjects",
     "back": "Back",
-    "emptyFolder": "This folder is empty.",
     "itemCount_one": "{{count}} item",
     "itemCount_other": "{{count}} items",
     "newHere": "New document here",
@@ -279,5 +301,165 @@
     "label_other": "{{count}} people in this document",
     "editingBy": "{{name}} is editing",
     "viewingBy": "{{name}} is viewing"
+  },
+  "templates": {
+    "title": "New document",
+    "subtitle": "Choose a starting point, name it and pick its subject.",
+    "defaultTitle": "Untitled document",
+    "subjectLabel": "Subject",
+    "blankHint": "Starts empty, ready for you to write.",
+    "blockHint_one": "Adds {{count}} starter block you can edit or remove.",
+    "blockHint_other": "Adds {{count}} starter blocks you can edit or remove.",
+    "categories": {
+      "all": "All",
+      "featured": "Featured",
+      "teaching": "Teaching",
+      "assessment": "Assessment",
+      "administration": "Administration",
+      "research": "Research",
+      "student": "Student work"
+    },
+    "items": {
+      "blank": {
+        "name": "Blank document",
+        "description": "Start from an empty page."
+      },
+      "lecture-notes": {
+        "name": "Lecture notes",
+        "description": "Key concepts, flow of the lecture and review questions."
+      },
+      "syllabus": {
+        "name": "Course syllabus",
+        "description": "Objectives, weekly schedule and grading breakdown."
+      },
+      "exam-record": {
+        "name": "Exam record",
+        "description": "Results table with space for committee remarks."
+      },
+      "lesson-plan": {
+        "name": "Lesson plan",
+        "description": "Objectives, class flow by phase and homework."
+      },
+      "course-outline": {
+        "name": "Course outline",
+        "description": "Short description, topics and prerequisites."
+      },
+      "exercise-sheet": {
+        "name": "Exercise sheet",
+        "description": "Numbered practice tasks with a solutions section."
+      },
+      "lab-exercise": {
+        "name": "Lab exercise",
+        "description": "Equipment, step-by-step procedure and expected results."
+      },
+      "reading-list": {
+        "name": "Reading list",
+        "description": "Required and supplementary sources."
+      },
+      "glossary": {
+        "name": "Glossary",
+        "description": "Table of terms, definitions and examples."
+      },
+      "case-study": {
+        "name": "Case study",
+        "description": "Context, problem, analysis and discussion questions."
+      },
+      "exam-paper": {
+        "name": "Exam paper",
+        "description": "Instructions and numbered tasks with point values."
+      },
+      "quiz": {
+        "name": "Quick quiz",
+        "description": "Short question list with an answer key."
+      },
+      "grading-rubric": {
+        "name": "Grading rubric",
+        "description": "Criteria table with performance levels and points."
+      },
+      "colloquium": {
+        "name": "Colloquium",
+        "description": "Covered material, tasks and a scoring table."
+      },
+      "seminar-assignment": {
+        "name": "Seminar assignment",
+        "description": "Topic, required format and grading criteria."
+      },
+      "feedback-form": {
+        "name": "Student feedback",
+        "description": "Strengths, areas to improve and a final remark."
+      },
+      "meeting-minutes": {
+        "name": "Meeting minutes",
+        "description": "Agenda, discussion and a table of action items."
+      },
+      "decision": {
+        "name": "Formal decision",
+        "description": "Numbered articles with a signature line."
+      },
+      "official-letter": {
+        "name": "Official letter",
+        "description": "Addressee, subject line and a signature block."
+      },
+      "schedule": {
+        "name": "Schedule",
+        "description": "Weekly table of days, times, subjects and rooms."
+      },
+      "consultation-log": {
+        "name": "Consultation log",
+        "description": "Running table of student consultations."
+      },
+      "attendance-sheet": {
+        "name": "Attendance sheet",
+        "description": "Numbered list with index numbers and signatures."
+      },
+      "annual-report": {
+        "name": "Annual report",
+        "description": "Teaching delivered, pass rates and next-year plans."
+      },
+      "research-paper": {
+        "name": "Research paper",
+        "description": "Abstract, methodology, results and references."
+      },
+      "literature-review": {
+        "name": "Literature review",
+        "description": "Source table, synthesis and research gaps."
+      },
+      "project-proposal": {
+        "name": "Project proposal",
+        "description": "Objectives, activity plan, outcomes and budget."
+      },
+      "lab-report": {
+        "name": "Lab report",
+        "description": "Procedure, measurements table and conclusion."
+      },
+      "conference-abstract": {
+        "name": "Conference abstract",
+        "description": "Talk title, abstract, keywords and author bio."
+      },
+      "seminar-paper": {
+        "name": "Seminar paper",
+        "description": "Introduction, body, conclusion and references."
+      },
+      "thesis-outline": {
+        "name": "Thesis outline",
+        "description": "Five-chapter structure with a references section."
+      },
+      "internship-report": {
+        "name": "Internship report",
+        "description": "Organization, tasks table and skills gained."
+      },
+      "study-notes": {
+        "name": "Study notes",
+        "description": "Summary, key formulas and revision questions."
+      },
+      "group-project": {
+        "name": "Group project",
+        "description": "Team roles table, work plan and progress."
+      }
+    }
+  },
+  "export": {
+    "archiveSuccess": "Your file is ready to import again.",
+    "archiveError": "We could not create the file. Please try again."
   }
 }

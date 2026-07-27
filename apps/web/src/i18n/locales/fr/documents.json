@@ -12,8 +12,8 @@
   "tree": {
     "empty": "Aucun document pour l'instant."
   },
-  "emptySelection": "Sélectionnez un document à modifier.",
-  "emptySelectionHint": "Le contenu du document sélectionné s’affiche ici.",
+  "emptySelection": "Rédigez un document qui compte",
+  "emptySelectionHint": "Ouvrez un document existant depuis vos matières ou commencez-en un nouveau sur une page vierge.",
   "loading": "Chargement...",
   "notFound": "Document introuvable.",
   "titlePlaceholder": "Titre du document",
@@ -48,7 +48,16 @@
     "share": "Partager",
     "cancel": "Annuler",
     "saveNow": "Enregistrer maintenant",
-    "open": "Ouvrir le document"
+    "open": "Ouvrir le document",
+    "back": "Retour aux documents",
+    "exportPdf": "Télécharger en PDF",
+    "exportPdfBusy": "Préparation du PDF",
+    "exportArchive": "Exporter en fichier",
+    "exportArchiveBusy": "Exportation...",
+    "importArchive": "Importer un fichier",
+    "importArchiveBusy": "Importation...",
+    "importFailed": "Ce fichier n'a pas pu être importé. Vérifiez qu'il s'agit d'un fichier Tapiz.",
+    "importSucceeded": "Importation terminée."
   },
   "dialogs": {
     "createDocumentTitle": "Nouveau document",
@@ -64,7 +73,11 @@
     "create": "Créer",
     "save": "Enregistrer",
     "deleteDocumentTitle": "Supprimer le document",
-    "deleteFolderTitle": "Supprimer le dossier"
+    "deleteFolderTitle": "Supprimer le dossier",
+    "unsavedTitle": "Quitter sans enregistrer ?",
+    "unsavedDescription": "Ce document contient des modifications qui n'ont pas encore été enregistrées. Si vous quittez maintenant, elles seront perdues.",
+    "unsavedSaveAndLeave": "Enregistrer et quitter",
+    "unsavedCancel": "Continuer la modification"
   },
   "permission": {
     "view": "Lecture",
@@ -175,7 +188,9 @@
     "format": "Format",
     "pageFormat_plain": "1",
     "pageFormat_withTotal": "1 / 2",
-    "pageFormat_withLabel": "Page 1 / 2"
+    "pageFormat_withLabel": "Page 1 / 2",
+    "clearHeader": "Effacer l'en-tête",
+    "clearFooter": "Effacer le pied de page"
   },
   "help": {
     "panelTitle": "À propos",
@@ -251,12 +266,20 @@
     "characters": "Caractères",
     "paragraphs": "Paragraphes",
     "title": "Statistiques du document",
-    "empty": "Commencez à taper pour voir les statistiques."
+    "empty": "Commencez à taper pour voir les statistiques.",
+    "sentences": "Phrases",
+    "readingTitle": "Lecture",
+    "readingTime": "Temps de lecture",
+    "readingMinutes_one": "{{count}} min",
+    "readingMinutes_other": "{{count}} min"
   },
   "references": {
     "toc": "Table des matières",
     "empty": "Ajoutez des titres au document pour générer une table des matières.",
-    "goTo": "Aller au titre"
+    "goTo": "Aller au titre",
+    "untitled": "Titre sans texte",
+    "headingCount_one": "{{count}} titre",
+    "headingCount_other": "{{count}} titres"
   },
   "access": {
     "canEdit": "Vous pouvez modifier ce document",
@@ -267,7 +290,6 @@
   "finder": {
     "subjectsTitle": "Matières",
     "back": "Retour",
-    "emptyFolder": "Ce dossier est vide.",
     "itemCount_one": "{{count}} élément",
     "itemCount_other": "{{count}} éléments",
     "newHere": "Nouveau document ici",
@@ -279,5 +301,165 @@
     "label_other": "{{count}} personnes dans ce document",
     "editingBy": "{{name}} modifie",
     "viewingBy": "{{name}} consulte"
+  },
+  "templates": {
+    "title": "Nouveau document",
+    "subtitle": "Choisissez un point de départ, un nom et une matière.",
+    "defaultTitle": "Document sans titre",
+    "subjectLabel": "Matière",
+    "blankHint": "Commence vide, prêt à être rédigé.",
+    "blockHint_one": "Ajoute {{count}} bloc de départ modifiable ou supprimable.",
+    "blockHint_other": "Ajoute {{count}} blocs de départ modifiables ou supprimables.",
+    "categories": {
+      "all": "Tout",
+      "featured": "En vedette",
+      "teaching": "Enseignement",
+      "assessment": "Évaluation",
+      "administration": "Administration",
+      "research": "Recherche",
+      "student": "Travaux étudiants"
+    },
+    "items": {
+      "blank": {
+        "name": "Document vierge",
+        "description": "Partez d'une page vide."
+      },
+      "lecture-notes": {
+        "name": "Notes de cours",
+        "description": "Concepts clés, déroulé du cours et questions de révision."
+      },
+      "syllabus": {
+        "name": "Programme du cours",
+        "description": "Objectifs, progression hebdomadaire et évaluation."
+      },
+      "exam-record": {
+        "name": "Procès-verbal d'examen",
+        "description": "Tableau des résultats et remarques du jury."
+      },
+      "lesson-plan": {
+        "name": "Préparation de cours",
+        "description": "Objectif, déroulé par phases et devoirs."
+      },
+      "course-outline": {
+        "name": "Présentation du cours",
+        "description": "Description, thématiques et prérequis."
+      },
+      "exercise-sheet": {
+        "name": "Feuille d'exercices",
+        "description": "Exercices numérotés avec une section corrigés."
+      },
+      "lab-exercise": {
+        "name": "Travaux pratiques",
+        "description": "Matériel, procédure détaillée et résultats attendus."
+      },
+      "reading-list": {
+        "name": "Bibliographie",
+        "description": "Sources obligatoires et complémentaires."
+      },
+      "glossary": {
+        "name": "Glossaire",
+        "description": "Tableau de termes, définitions et exemples."
+      },
+      "case-study": {
+        "name": "Étude de cas",
+        "description": "Contexte, problème, analyse et questions de discussion."
+      },
+      "exam-paper": {
+        "name": "Sujet d'examen",
+        "description": "Consignes et exercices numérotés avec barème."
+      },
+      "quiz": {
+        "name": "Test rapide",
+        "description": "Liste de questions courtes avec corrigé."
+      },
+      "grading-rubric": {
+        "name": "Grille d'évaluation",
+        "description": "Tableau de critères avec niveaux et points."
+      },
+      "colloquium": {
+        "name": "Contrôle continu",
+        "description": "Programme, exercices et tableau de notation."
+      },
+      "seminar-assignment": {
+        "name": "Sujet de mémoire",
+        "description": "Thème, format attendu et critères d'évaluation."
+      },
+      "feedback-form": {
+        "name": "Retour à l'étudiant",
+        "description": "Points forts, axes d'amélioration et appréciation."
+      },
+      "meeting-minutes": {
+        "name": "Compte rendu de réunion",
+        "description": "Ordre du jour, débats et tableau d'actions."
+      },
+      "decision": {
+        "name": "Décision officielle",
+        "description": "Articles numérotés avec ligne de signature."
+      },
+      "official-letter": {
+        "name": "Courrier officiel",
+        "description": "Destinataire, objet et bloc signature."
+      },
+      "schedule": {
+        "name": "Emploi du temps",
+        "description": "Tableau des jours, horaires, matières et salles."
+      },
+      "consultation-log": {
+        "name": "Registre des permanences",
+        "description": "Tableau des consultations avec les étudiants."
+      },
+      "attendance-sheet": {
+        "name": "Feuille de présence",
+        "description": "Liste numérotée avec numéros et signatures."
+      },
+      "annual-report": {
+        "name": "Rapport annuel",
+        "description": "Enseignements assurés, taux de réussite et projets."
+      },
+      "research-paper": {
+        "name": "Article de recherche",
+        "description": "Résumé, méthodologie, résultats et références."
+      },
+      "literature-review": {
+        "name": "Revue de littérature",
+        "description": "Tableau des sources, synthèse et lacunes."
+      },
+      "project-proposal": {
+        "name": "Proposition de projet",
+        "description": "Objectifs, plan d'activités, résultats et budget."
+      },
+      "lab-report": {
+        "name": "Compte rendu de TP",
+        "description": "Procédure, tableau de mesures et conclusion."
+      },
+      "conference-abstract": {
+        "name": "Résumé de conférence",
+        "description": "Titre, résumé, mots-clés et biographie."
+      },
+      "seminar-paper": {
+        "name": "Mémoire de séminaire",
+        "description": "Introduction, développement, conclusion et références."
+      },
+      "thesis-outline": {
+        "name": "Plan de mémoire",
+        "description": "Structure en cinq chapitres avec bibliographie."
+      },
+      "internship-report": {
+        "name": "Rapport de stage",
+        "description": "Organisation, tableau des missions et compétences."
+      },
+      "study-notes": {
+        "name": "Fiches de révision",
+        "description": "Synthèse, formules clés et questions de révision."
+      },
+      "group-project": {
+        "name": "Projet de groupe",
+        "description": "Tableau des rôles, plan de travail et avancement."
+      }
+    }
+  },
+  "export": {
+    "archiveSuccess": "Votre fichier est prêt à être réimporté.",
+    "archiveError": "Nous n'avons pas pu créer le fichier. Veuillez réessayer."
   }
 }

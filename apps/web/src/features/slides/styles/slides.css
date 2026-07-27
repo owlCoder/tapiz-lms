@@ -202,6 +202,34 @@
   scrollbar-width: thin;
 }
 
+/*
+ * Tab-change transition, matching `.tapiz-doc-ribbon-panel` in Docs. The ribbon body is keyed by tab
+ * in React, so each switch mounts a fresh element and replays this: a short rise + fade, no
+ * horizontal travel (which would fight the ribbon's own horizontal scrolling). The ribbon's fixed
+ * height means the canvas below never moves while it plays.
+ */
+@keyframes slides-ribbon-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Duration/travel kept identical to Docs, so switching tabs feels the same in both editors. */
+.slides-ribbon-panel {
+  animation: slides-ribbon-panel-in 340ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides-ribbon-panel {
+    animation: none;
+  }
+}
+
 .slides-ribbon::-webkit-scrollbar {
   height: 5px;
 }

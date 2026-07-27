@@ -108,7 +108,10 @@
     "mediaGroupHint": "JPG, PNG vagy WebP, legfeljebb 5 MB",
     "addImage": "Kép",
     "addImageBusy": "Feltöltés...",
-    "save": "Mentés most"
+    "save": "Mentés most",
+    "exportArchive": "Exportálás fájlba",
+    "exportArchiveBusy": "Exportálás...",
+    "exportArchiveHint": "Hordozható Tapiz fájl az összes képpel, újra importálható."
   },
   "about": {
     "panelTitle": "Az alkalmazásról",
@@ -194,7 +197,9 @@
   },
   "export": {
     "success": "A bemutató elkészült PDF-ben.",
-    "error": "Nem sikerült elkészíteni a PDF-et. Próbálja újra."
+    "error": "Nem sikerült elkészíteni a PDF-et. Próbálja újra.",
+    "archiveSuccess": "A fájl készen áll az újbóli importálásra.",
+    "archiveError": "Nem sikerült elkészíteni a fájlt. Próbálja újra."
   },
   "lease": {
     "denied": "{{name}} éppen most szerkeszti ezt a bemutatót. Csak megtekintésre nyílt meg.",
@@ -339,11 +344,18 @@
   "finder": {
     "subjectsTitle": "Tantárgyak",
     "back": "Vissza",
-    "emptyFolder": "Ez a mappa üres.",
     "itemCount_one": "{{count}} elem",
     "itemCount_other": "{{count}} elem",
     "newHere": "Új prezentáció itt",
     "newFolderHere": "Új mappa itt",
     "editedAt": "módosítva {{when}}"
+  },
+  "actions": {
+    "exportArchive": "Exportálás fájlba",
+    "exportArchiveBusy": "Exportálás...",
+    "importArchive": "Importálás fájlból",
+    "importArchiveBusy": "Importálás...",
+    "importFailed": "A fájlt nem sikerült importálni. Ellenőrizze, hogy Tapiz fájl-e.",
+    "importSucceeded": "Az importálás befejeződött."
   }
 }

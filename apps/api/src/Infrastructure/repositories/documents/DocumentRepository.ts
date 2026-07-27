@@ -76,6 +76,8 @@ export class DocumentRepository implements IDocumentRepository {
 
   async create(params: {
     title: string; subjectId: number; folderId: number | null; ownerAssistantId: number; sortOrder: number;
+    /** Starter body (e.g. from a template). Omitted leaves the column default empty document. */
+    content?: unknown;
   }): Promise<Result<Document>> {
     try {
       const [row] = await this.db.insert(documents).values({
@@ -84,6 +86,7 @@ export class DocumentRepository implements IDocumentRepository {
         folder_id: params.folderId,
         owner_assistant_id: params.ownerAssistantId,
         sort_order: params.sortOrder,
+        ...(params.content !== undefined ? { content: params.content } : {}),
       }).returning();
       return Ok(mapDocumentRow(row));
     } catch {

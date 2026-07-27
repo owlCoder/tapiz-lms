@@ -31,11 +31,18 @@ export function SaveStatusIndicator({ status, leaseState, reason }: Props) {
   let label: string;
   let colorClass = "text-txt-3";
 
-  // A concrete reason ("someone else is editing") always wins over the generic transport error,
-  // which is only meaningful when nothing more specific is known.
+  /*
+   * A concrete reason ("someone else is editing") always wins over the generic transport error,
+   * which is only meaningful when nothing more specific is known.
+   *
+   * Someone else holding the lease is a normal state of a shared document, not a failure, so it uses
+   * the accent colour rather than the warning one - the document is intact and the editor will pick
+   * the lease up on its own. `warn` stays reserved for `error`, where something is genuinely wrong
+   * and the user may need to act.
+   */
   if (leaseState === "denied" || leaseState === "lost" || status === "conflict") {
     label = reason ?? t("status.lockedElsewhere");
-    colorClass = "text-warn";
+    colorClass = "text-primary-300";
   } else if (leaseState === "error") {
     label = reason ?? t("status.leaseError");
     colorClass = "text-warn";

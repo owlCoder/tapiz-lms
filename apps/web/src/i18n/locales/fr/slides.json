@@ -108,7 +108,10 @@
     "mediaGroupHint": "JPG, PNG ou WebP jusqu'à 5 Mo",
     "addImage": "Image",
     "addImageBusy": "Envoi...",
-    "save": "Enregistrer maintenant"
+    "save": "Enregistrer maintenant",
+    "exportArchive": "Exporter en fichier",
+    "exportArchiveBusy": "Exportation...",
+    "exportArchiveHint": "Fichier Tapiz portable avec toutes les images, prêt à être réimporté."
   },
   "about": {
     "panelTitle": "À propos",
@@ -194,7 +197,9 @@
   },
   "export": {
     "success": "Votre présentation est prête en PDF.",
-    "error": "Nous n'avons pas pu créer le PDF. Veuillez réessayer."
+    "error": "Nous n'avons pas pu créer le PDF. Veuillez réessayer.",
+    "archiveSuccess": "Votre fichier est prêt à être réimporté.",
+    "archiveError": "Nous n'avons pas pu créer le fichier. Veuillez réessayer."
   },
   "lease": {
     "denied": "{{name}} modifie cette présentation en ce moment. Elle est ouverte en lecture seule.",
@@ -339,11 +344,18 @@
   "finder": {
     "subjectsTitle": "Matières",
     "back": "Retour",
-    "emptyFolder": "Ce dossier est vide.",
     "itemCount_one": "{{count}} élément",
     "itemCount_other": "{{count}} éléments",
     "newHere": "Nouvelle présentation ici",
     "newFolderHere": "Nouveau dossier ici",
     "editedAt": "modifié {{when}}"
+  },
+  "actions": {
+    "exportArchive": "Exporter en fichier",
+    "exportArchiveBusy": "Exportation...",
+    "importArchive": "Importer un fichier",
+    "importArchiveBusy": "Importation...",
+    "importFailed": "Ce fichier n'a pas pu être importé. Vérifiez qu'il s'agit d'un fichier Tapiz.",
+    "importSucceeded": "Importation terminée."
   }
 }

@@ -33,7 +33,6 @@ interface Props {
   labels: {
     subjectsTitle: string;
     back: string;
-    emptyFolder: string;
     itemCount: (count: number) => string;
   };
 }
@@ -219,11 +218,12 @@ export function FinderBrowser({
             ))}
           </div>
         ) : entries.length === 0 ? (
-          location ? (
-            <p className="px-3 py-6 text-center text-2xs text-txt-4">{labels.emptyFolder}</p>
-          ) : (
-            emptyState
-          )
+          /*
+           * One empty presentation at every level. An empty folder used to collapse to a bare line
+           * of small print while the subject root got the full block, so descending one level made
+           * the panel look broken rather than simply empty.
+           */
+          emptyState
         ) : (
           <div
             role="list"

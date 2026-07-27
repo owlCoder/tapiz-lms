@@ -29,6 +29,8 @@
 
 .tapiz-doc-sheet {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: min(100%, var(--doc-page-w));
   height: var(--doc-page-h);
   background: #ffffff;
@@ -104,8 +106,15 @@
   padding-top: 1px;
 }
 
+/*
+ * The scroll viewport must be the space the sheet has left, not another full page height: at
+ * `height: var(--doc-page-h)` it was exactly as tall as its own parent, so it could never overflow
+ * and the sheet's `overflow: hidden` simply clipped everything past the first page. `min-height: 0`
+ * is what lets a flex child actually shrink below its content and become scrollable.
+ */
 .tapiz-doc-sheet-body-scroll {
-  height: var(--doc-page-h);
+  min-height: 0;
+  flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
   background: #ffffff;

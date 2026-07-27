@@ -18,7 +18,7 @@
 import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow } from './deck-update-request-slides-slides-inner-elements-inner-one-of-shadow';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DocumentUpdateRequestContent } from './document-update-request-content';
+import type { DocumentCreateRequestContent } from './document-create-request-content';
 
 export interface DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf {
     'id': string;
@@ -32,7 +32,7 @@ export interface DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf {
     'locked'?: boolean;
     'shadow'?: DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow;
     'type': DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfTypeEnum;
-    'content': DocumentUpdateRequestContent;
+    'content': DocumentCreateRequestContent;
     'vAlign'?: DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfVAlignEnum;
     'lineHeight'?: number;
     'letterSpacing'?: number;

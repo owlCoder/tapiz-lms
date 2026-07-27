@@ -12,8 +12,8 @@
   "tree": {
     "empty": "Még nincs dokumentum."
   },
-  "emptySelection": "Válasszon dokumentumot a szerkesztéshez.",
-  "emptySelectionHint": "A kiválasztott dokumentum tartalma itt jelenik meg.",
+  "emptySelection": "Írjon olyan dokumentumot, amit érdemes megosztani",
+  "emptySelectionHint": "Nyisson meg egy meglévő dokumentumot a tantárgyaiból, vagy kezdjen újat egy üres oldalon.",
   "loading": "Betöltés...",
   "notFound": "A dokumentum nem található.",
   "titlePlaceholder": "Dokumentum címe",
@@ -48,7 +48,16 @@
     "share": "Megosztás",
     "cancel": "Mégse",
     "saveNow": "Mentés most",
-    "open": "Dokumentum megnyitása"
+    "open": "Dokumentum megnyitása",
+    "back": "Vissza a dokumentumokhoz",
+    "exportPdf": "Letöltés PDF-ben",
+    "exportPdfBusy": "PDF előkészítése",
+    "exportArchive": "Exportálás fájlba",
+    "exportArchiveBusy": "Exportálás...",
+    "importArchive": "Importálás fájlból",
+    "importArchiveBusy": "Importálás...",
+    "importFailed": "A fájlt nem sikerült importálni. Ellenőrizze, hogy Tapiz fájl-e.",
+    "importSucceeded": "Az importálás befejeződött."
   },
   "dialogs": {
     "createDocumentTitle": "Új dokumentum",
@@ -64,7 +73,11 @@
     "create": "Létrehozás",
     "save": "Mentés",
     "deleteDocumentTitle": "Dokumentum törlése",
-    "deleteFolderTitle": "Mappa törlése"
+    "deleteFolderTitle": "Mappa törlése",
+    "unsavedTitle": "Kilép mentés nélkül?",
+    "unsavedDescription": "Ebben a dokumentumban még nem mentett módosítások vannak. Ha most kilép, ezek elvesznek.",
+    "unsavedSaveAndLeave": "Mentés és kilépés",
+    "unsavedCancel": "Szerkesztés folytatása"
   },
   "permission": {
     "view": "Megtekintés",
@@ -175,7 +188,9 @@
     "format": "Formátum",
     "pageFormat_plain": "1",
     "pageFormat_withTotal": "1 / 2",
-    "pageFormat_withLabel": "1 / 2 oldal"
+    "pageFormat_withLabel": "1 / 2 oldal",
+    "clearHeader": "Fejléc törlése",
+    "clearFooter": "Lábléc törlése"
   },
   "help": {
     "panelTitle": "Az alkalmazásról",
@@ -251,12 +266,20 @@
     "characters": "Karakterek",
     "paragraphs": "Bekezdések",
     "title": "Dokumentumstatisztika",
-    "empty": "Kezdjen el gépelni a statisztikák megtekintéséhez."
+    "empty": "Kezdjen el gépelni a statisztikák megtekintéséhez.",
+    "sentences": "Mondatok",
+    "readingTitle": "Olvasás",
+    "readingTime": "Olvasási idő",
+    "readingMinutes_one": "{{count}} perc",
+    "readingMinutes_other": "{{count}} perc"
   },
   "references": {
     "toc": "Tartalomjegyzék",
     "empty": "Adjon címsorokat a dokumentumhoz a tartalomjegyzék generálásához.",
-    "goTo": "Ugrás a címsorhoz"
+    "goTo": "Ugrás a címsorhoz",
+    "untitled": "Cím nélküli címsor",
+    "headingCount_one": "{{count}} címsor",
+    "headingCount_other": "{{count}} címsor"
   },
   "access": {
     "canEdit": "Szerkesztheti ezt a dokumentumot",
@@ -267,7 +290,6 @@
   "finder": {
     "subjectsTitle": "Tantárgyak",
     "back": "Vissza",
-    "emptyFolder": "Ez a mappa üres.",
     "itemCount_one": "{{count}} elem",
     "itemCount_other": "{{count}} elem",
     "newHere": "Új dokumentum itt",
@@ -279,5 +301,165 @@
     "label_other": "{{count}} személy a dokumentumban",
     "editingBy": "{{name}} szerkeszti",
     "viewingBy": "{{name}} megtekinti"
+  },
+  "templates": {
+    "title": "Új dokumentum",
+    "subtitle": "Válasszon kiindulópontot, nevet és tantárgyat.",
+    "defaultTitle": "Névtelen dokumentum",
+    "subjectLabel": "Tantárgy",
+    "blankHint": "Üresen indul, készen az írásra.",
+    "blockHint_one": "{{count}} kiinduló blokkot ad hozzá, amely szerkeszthető vagy törölhető.",
+    "blockHint_other": "{{count}} kiinduló blokkot ad hozzá, amelyek szerkeszthetők vagy törölhetők.",
+    "categories": {
+      "all": "Összes",
+      "featured": "Kiemelt",
+      "teaching": "Oktatás",
+      "assessment": "Számonkérés",
+      "administration": "Adminisztráció",
+      "research": "Kutatás",
+      "student": "Hallgatói munkák"
+    },
+    "items": {
+      "blank": {
+        "name": "Üres dokumentum",
+        "description": "Kezdje üres oldalról."
+      },
+      "lecture-notes": {
+        "name": "Előadásjegyzet",
+        "description": "Kulcsfogalmak, az előadás menete és ellenőrző kérdések."
+      },
+      "syllabus": {
+        "name": "Tantárgyi tematika",
+        "description": "Célok, heti bontás és értékelési szempontok."
+      },
+      "exam-record": {
+        "name": "Vizsgajegyzőkönyv",
+        "description": "Eredménytáblázat a bizottság megjegyzéseivel."
+      },
+      "lesson-plan": {
+        "name": "Óravázlat",
+        "description": "Cél, az óra menete szakaszonként és házi feladat."
+      },
+      "course-outline": {
+        "name": "Kurzusáttekintés",
+        "description": "Rövid leírás, témakörök és előfeltételek."
+      },
+      "exercise-sheet": {
+        "name": "Gyakorlófeladatok",
+        "description": "Számozott feladatok megoldás résszel."
+      },
+      "lab-exercise": {
+        "name": "Laborgyakorlat",
+        "description": "Eszközök, lépésenkénti leírás és várt eredmények."
+      },
+      "reading-list": {
+        "name": "Irodalomjegyzék",
+        "description": "Kötelező és ajánlott források."
+      },
+      "glossary": {
+        "name": "Fogalomtár",
+        "description": "Fogalmak, meghatározások és példák táblázata."
+      },
+      "case-study": {
+        "name": "Esettanulmány",
+        "description": "Háttér, probléma, elemzés és vitakérdések."
+      },
+      "exam-paper": {
+        "name": "Vizsgafeladatok",
+        "description": "Útmutató és számozott feladatok pontértékkel."
+      },
+      "quiz": {
+        "name": "Rövid számonkérés",
+        "description": "Rövid kérdéssor megoldókulccsal."
+      },
+      "grading-rubric": {
+        "name": "Értékelési szempontok",
+        "description": "Szempontok táblázata szintekkel és pontokkal."
+      },
+      "colloquium": {
+        "name": "Évközi számonkérés",
+        "description": "Tananyag, feladatok és pontozási táblázat."
+      },
+      "seminar-assignment": {
+        "name": "Szemináriumi feladat",
+        "description": "Téma, terjedelem és értékelési szempontok."
+      },
+      "feedback-form": {
+        "name": "Visszajelzés hallgatónak",
+        "description": "Erősségek, fejlesztendő pontok és értékelés."
+      },
+      "meeting-minutes": {
+        "name": "Emlékeztető",
+        "description": "Napirend, vita és a feladatok táblázata."
+      },
+      "decision": {
+        "name": "Határozat",
+        "description": "Számozott szakaszok aláírási hellyel."
+      },
+      "official-letter": {
+        "name": "Hivatalos levél",
+        "description": "Címzett, tárgy és aláírási blokk."
+      },
+      "schedule": {
+        "name": "Órarend",
+        "description": "Napok, időpontok, tantárgyak és termek táblázata."
+      },
+      "consultation-log": {
+        "name": "Konzultációs napló",
+        "description": "A hallgatói konzultációk táblázata."
+      },
+      "attendance-sheet": {
+        "name": "Jelenléti ív",
+        "description": "Számozott lista azonosítóval és aláírással."
+      },
+      "annual-report": {
+        "name": "Éves beszámoló",
+        "description": "Megtartott oktatás, eredmények és tervek."
+      },
+      "research-paper": {
+        "name": "Tudományos cikk",
+        "description": "Absztrakt, módszertan, eredmények és irodalom."
+      },
+      "literature-review": {
+        "name": "Szakirodalmi áttekintés",
+        "description": "Forrástáblázat, szintézis és kutatási hiányok."
+      },
+      "project-proposal": {
+        "name": "Projektjavaslat",
+        "description": "Célok, ütemterv, eredmények és költségvetés."
+      },
+      "lab-report": {
+        "name": "Laborjegyzőkönyv",
+        "description": "Eljárás, méréstáblázat és következtetés."
+      },
+      "conference-abstract": {
+        "name": "Konferencia-absztrakt",
+        "description": "Előadáscím, absztrakt, kulcsszavak és életrajz."
+      },
+      "seminar-paper": {
+        "name": "Szemináriumi dolgozat",
+        "description": "Bevezetés, kifejtés, összegzés és irodalom."
+      },
+      "thesis-outline": {
+        "name": "Szakdolgozat vázlata",
+        "description": "Ötfejezetes szerkezet irodalomjegyzékkel."
+      },
+      "internship-report": {
+        "name": "Szakmai gyakorlat beszámoló",
+        "description": "Szervezet, feladattáblázat és készségek."
+      },
+      "study-notes": {
+        "name": "Tanulási jegyzet",
+        "description": "Összefoglaló, képletek és ismétlő kérdések."
+      },
+      "group-project": {
+        "name": "Csoportprojekt",
+        "description": "Szerepek táblázata, munkaterv és haladás."
+      }
+    }
+  },
+  "export": {
+    "archiveSuccess": "A fájl készen áll az újbóli importálásra.",
+    "archiveError": "Nem sikerült elkészíteni a fájlt. Próbálja újra."
   }
 }

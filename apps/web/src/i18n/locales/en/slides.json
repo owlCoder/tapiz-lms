@@ -108,7 +108,10 @@
     "mediaGroupHint": "JPG, PNG or WebP up to 5 MB",
     "addImage": "Image",
     "addImageBusy": "Uploading...",
-    "save": "Save now"
+    "save": "Save now",
+    "exportArchive": "Export as file",
+    "exportArchiveBusy": "Exporting...",
+    "exportArchiveHint": "Portable Tapiz file with all images, ready to import again."
   },
   "about": {
     "panelTitle": "About",
@@ -194,7 +197,9 @@
   },
   "export": {
     "success": "Your presentation is ready as a PDF.",
-    "error": "We could not create the PDF. Please try again."
+    "error": "We could not create the PDF. Please try again.",
+    "archiveSuccess": "Your file is ready to import again.",
+    "archiveError": "We could not create the file. Please try again."
   },
   "lease": {
     "denied": "{{name}} is editing this presentation right now. It is open for viewing only.",
@@ -339,11 +344,18 @@
   "finder": {
     "subjectsTitle": "Subjects",
     "back": "Back",
-    "emptyFolder": "This folder is empty.",
     "itemCount_one": "{{count}} item",
     "itemCount_other": "{{count}} items",
     "newHere": "New presentation here",
     "newFolderHere": "New folder here",
     "editedAt": "edited {{when}}"
+  },
+  "actions": {
+    "exportArchive": "Export as file",
+    "exportArchiveBusy": "Exporting...",
+    "importArchive": "Import from file",
+    "importArchiveBusy": "Importing...",
+    "importFailed": "That file could not be imported. Make sure it is a Tapiz file.",
+    "importSucceeded": "Import finished."
   }
 }

@@ -376,9 +376,33 @@ export const deckUnshareContract = defineContract({
   },
 });
 
+/**
+ * Binary `.tapizdeck` download - the deck plus every image it uses (element images AND slide
+ * backgrounds), as one portable ZIP. `typescript`-only for the same reason as the PDF export above.
+ */
+export const deckExportArchiveContract = defineContract({
+  operationId: "deckExportArchive",
+  tags: ["decks"],
+  method: "get",
+  path: "/:id/archive",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["decks"],
+  clientTargets: clients(),
+  request: { params: deckIdParamSchema },
+  responses: {
+    200: { binary: true, contentType: "application/zip" },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const decksContractManifest = defineContractRouter({
   prefix: "/decks",
   routes: [
+    deckExportArchiveContract,
     deckUnseenCountContract,
     deckMarkSharesSeenContract,
     deckTreeContract,

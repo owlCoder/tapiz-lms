@@ -9,9 +9,17 @@ const REFRESH_INTERVAL_MS = 45 * 1000;
 
 export type DeckLeaseState = "idle" | "acquiring" | "held" | "denied" | "lost" | "error";
 
-/** True only for a real lease conflict (409) - distinct from transport/server (5xx/network) errors. */
+/**
+ * True only for a real lease conflict (409) - distinct from transport/server (5xx/network) errors.
+ *
+ * The SDK's response interceptor rewraps every failure as a `TapizApiError`, which carries a flat
+ * `status`; the raw axios `response.status` this used to read does not survive that conversion, so
+ * the check silently never matched and every genuine lock was reported as "server unreachable".
+ * Both shapes are accepted so a caller passing an unwrapped axios error still works.
+ */
 function isConflict(e: unknown): boolean {
-  return (e as { response?: { status?: number } })?.response?.status === 409;
+  const err = e as { status?: number; response?: { status?: number } };
+  return err?.status === 409 || err?.response?.status === 409;
 }
 
 interface UseDeckLeaseResult {

@@ -143,7 +143,9 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
   return (
     <div className="relative flex min-h-0 flex-1 flex-col bg-ink-300">
       <div
-        className="tapiz-doc-scroll-shell min-h-0 flex-1 overflow-auto px-5 py-8"
+        /* Tight top padding: the sheet sits directly under the ribbon, and the generous py-8 here
+           was pure dead space that pushed the paper's bottom edge out of view. */
+        className="tapiz-doc-scroll-shell min-h-0 flex-1 overflow-auto px-5 pb-6 pt-3"
         style={{ background: "radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-primary-300) 5%, transparent), transparent 34%), linear-gradient(180deg, color-mix(in srgb, var(--color-ink-200) 94%, transparent) 0%, color-mix(in srgb, var(--color-ink-100) 98%, transparent) 100%)" }}
       >
         <SinglePageSheet
@@ -152,8 +154,6 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
           footer={footer}
           pageConfig={pageConfig}
           zoom={zoom}
-          headerLabel={t("pdf.header")}
-          footerLabel={t("pdf.footer")}
           formatPage={(n, total) => {
             const fmt = footer.pageNumberFormat ?? "withTotal";
             if (fmt === "plain") return String(n);
@@ -206,14 +206,12 @@ function ZoomControl({ zoom, onZoom }: { zoom: number; onZoom: (z: number) => vo
   );
 }
 
-function SinglePageSheet({ editor, header, footer, pageConfig, zoom, headerLabel, footerLabel, formatPage }: {
+function SinglePageSheet({ editor, header, footer, pageConfig, zoom, formatPage }: {
   editor: ReturnType<typeof useEditor>;
   header: HeaderConfig;
   footer: FooterConfig;
   pageConfig: PageConfig;
   zoom: number;
-  headerLabel: string;
-  footerLabel: string;
   formatPage: (currentPage: number, pageCount: number) => string;
 }) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
@@ -282,8 +280,11 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, headerLabel
             per-page header/footer server-side. Plain <div>s (not <header>/<footer>) so the global
             `header { background: ink }` theme rule cannot tint these white paper bands. */}
         <div ref={viewportRef} className="tapiz-doc-sheet-body-scroll">
-          <div className="tapiz-doc-sheet-header">
-            {headerLines.length > 0 ? (
+          {/* The paper shows only what the author actually put on it: an unconfigured header/footer
+              renders nothing rather than a grey label, which would read as page content and print
+              as a surprise. Both bands are configured from their ribbon tabs, not from the sheet. */}
+          {headerLines.length > 0 ? (
+            <div className="tapiz-doc-sheet-header">
               <div className="tapiz-doc-sheet-header-lines">
                 {headerLines.map((line, index) => (
                   <div key={`${line}-${index}`} className={index === 0 ? "tapiz-doc-sheet-header-title" : undefined}>
@@ -291,10 +292,8 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, headerLabel
                   </div>
                 ))}
               </div>
-            ) : (
-              <div className="tapiz-doc-sheet-muted">{headerLabel}</div>
-            )}
-          </div>
+            </div>
+          ) : null}
 
           <div
             ref={measureRef}
@@ -304,26 +303,20 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, headerLabel
             <EditorContent editor={editor} />
           </div>
 
-          <div className="tapiz-doc-sheet-footer">
-            {hasFooterContent ? (
-              <>
-                {footer.customText?.trim() && (
-                  <span className={`tapiz-doc-sheet-footer-item ${alignClass(footer.customTextAlign ?? "left")}`}>
-                    {footer.customText.trim()}
-                  </span>
-                )}
-                {footer.showPageNumber && (
-                  <span className={`tapiz-doc-sheet-footer-item ${alignClass(footer.pageNumberAlign ?? "right")}`}>
-                    {formatPage(currentPage, pageCount)}
-                  </span>
-                )}
-              </>
-            ) : (
-              /* Mirrors the header's empty state so both bands stay visible and discoverable
-                 instead of the footer silently collapsing when nothing is configured. */
-              <div className="tapiz-doc-sheet-muted">{footerLabel}</div>
-            )}
-          </div>
+          {hasFooterContent ? (
+            <div className="tapiz-doc-sheet-footer">
+              {footer.customText?.trim() && (
+                <span className={`tapiz-doc-sheet-footer-item ${alignClass(footer.customTextAlign ?? "left")}`}>
+                  {footer.customText.trim()}
+                </span>
+              )}
+              {footer.showPageNumber && (
+                <span className={`tapiz-doc-sheet-footer-item ${alignClass(footer.pageNumberAlign ?? "right")}`}>
+                  {formatPage(currentPage, pageCount)}
+                </span>
+              )}
+            </div>
+          ) : null}
         </div>
       </div>
 

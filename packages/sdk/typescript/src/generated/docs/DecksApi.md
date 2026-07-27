@@ -8,6 +8,7 @@ All URIs are relative to */api*
 |[**deckCreate**](#deckcreate) | **POST** /decks | |
 |[**deckDelete**](#deckdelete) | **DELETE** /decks/{id} | |
 |[**deckDuplicate**](#deckduplicate) | **POST** /decks/{id}/duplicate | |
+|[**deckExportArchive**](#deckexportarchive) | **GET** /decks/{id}/archive | |
 |[**deckExportPdf**](#deckexportpdf) | **GET** /decks/{id}/pdf | |
 |[**deckFolderCreate**](#deckfoldercreate) | **POST** /deck-folders | |
 |[**deckFolderDelete**](#deckfolderdelete) | **DELETE** /deck-folders/{id} | |
@@ -90,7 +91,7 @@ const { status, data } = await apiInstance.deckAcquireLease(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deckCreate**
-> DeckCreate201Response deckCreate(documentCreateRequest)
+> DeckCreate201Response deckCreate(deckCreateRequest)
 
 
 ### Example
@@ -99,16 +100,16 @@ const { status, data } = await apiInstance.deckAcquireLease(
 import {
     DecksApi,
     Configuration,
-    DocumentCreateRequest
+    DeckCreateRequest
 } from '@tapizlabs/sdk-generated-ts';
 
 const configuration = new Configuration();
 const apiInstance = new DecksApi(configuration);
 
-let documentCreateRequest: DocumentCreateRequest; //
+let deckCreateRequest: DeckCreateRequest; //
 
 const { status, data } = await apiInstance.deckCreate(
-    documentCreateRequest
+    deckCreateRequest
 );
 ```
 
@@ -116,7 +117,7 @@ const { status, data } = await apiInstance.deckCreate(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **documentCreateRequest** | **DocumentCreateRequest**|  | |
+| **deckCreateRequest** | **DeckCreateRequest**|  | |
 
 
 ### Return type
@@ -252,6 +253,61 @@ const { status, data } = await apiInstance.deckDuplicate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **deckExportArchive**
+> File deckExportArchive()
+
+
+### Example
+
+```typescript
+import {
+    DecksApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new DecksApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.deckExportArchive(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**File**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/zip, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Binary content |  -  |
 |**400** | Error |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |

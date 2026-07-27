@@ -13,6 +13,7 @@ import { downloadDocumentPdf } from "@tapizlabs/sdk/documents";
 import { folderService } from "@tapizlabs/sdk/documents";
 import type { DocumentTreeActions } from "./tree/documentTreeTypes";
 import type { DocumentConfirmDialogState, DocumentNameDialogState } from "./DocumentActionDialogs";
+import { getDocumentTemplate } from "../templates/documentTemplates";
 
 /** Share dialog target: a document or a folder, both sharable by the owner. */
 export interface ShareTarget {
@@ -42,6 +43,12 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
   });
 
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  /*
+   * Non-null while the template gallery is open. Holds where the create started from: a subject and
+   * folder when launched from the tree, a null subject when launched from the page header or the
+   * empty state (the gallery then asks which subject).
+   */
+  const [createTarget, setCreateTarget] = useState<{ subjectId: number | null; folderId: number | null } | null>(null);
   const [shareTarget, setShareTarget] = useState<ShareTarget | null>(null);
   const [nameDialog, setNameDialog] = useState<DocumentNameDialogState | null>(null);
   const [confirmDialog, setConfirmDialog] = useState<DocumentConfirmDialogState | null>(null);
@@ -137,15 +144,44 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
     }
   };
 
-  const createDocument = (subjectId: number, folderId: number | null) =>
-    openNameDialog(
-      { mode: "create-document", initialValue: "" },
-      async (title) => {
-        const doc = await documentService.create({ title, subjectId, folderId });
-        await invalidate(subjectId);
-        setSelectedId(doc.data.id);
-      },
-    );
+  /*
+   * Opens the template gallery rather than a bare name prompt: the gallery also picks the starter
+   * content and the destination subject, so a create started away from the tree (page header, empty
+   * state) is filed deliberately instead of defaulting to whichever subject sorts first.
+   */
+  const createDocument = (subjectId: number | null, folderId: number | null) =>
+    setCreateTarget({ subjectId, folderId });
+
+  /**
+   * Creates the document with its starter body in one call.
+   *
+   * The template content rides along with the create rather than following as an update: content
+   * writes are guarded by the edit lease, and a document nobody has opened yet holds no lease, so a
+   * second call would be rejected.
+   */
+  const submitCreate = async (title: string, templateId: string, subjectId: number) => {
+    setDialogBusy(true);
+    try {
+      // A folder only exists within its own subject, so choosing a different subject in the gallery
+      // drops the folder and files the document at that subject's root.
+      const folderId = createTarget?.subjectId === subjectId ? createTarget.folderId : null;
+      const template = getDocumentTemplate(templateId);
+      const created = await documentService.create({
+        title,
+        subjectId,
+        folderId,
+        ...(template && templateId !== "blank" ? { content: template.build() } : {}),
+      });
+
+      await invalidate(subjectId);
+      setCreateTarget(null);
+      setSelectedId(created.data.id);
+    } catch {
+      showToast(t("errors.generic"), false);
+    } finally {
+      setDialogBusy(false);
+    }
+  };
 
   const createFolder = (subjectId: number, parentId: number | null = null) =>
     openNameDialog(
@@ -268,6 +304,7 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
     isLoading: treeQueries.some((query) => query.isLoading),
     getActions,
     createDocument, createFolder,
+    createTarget, setCreateTarget, submitCreate,
     nameDialog, confirmDialog, dialogBusy,
     closeNameDialog, closeConfirmDialog,
     submitNameDialog, submitConfirmDialog,

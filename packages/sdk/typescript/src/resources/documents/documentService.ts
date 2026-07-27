@@ -1,4 +1,5 @@
 import apiClient from "../../client/apiClient";
+import { getTapizSdkConfig } from "../../config/sdkConfig";
 import type {
   DocumentDto, CreateDocumentDto, UpdateDocumentDto, MoveDocumentDto, DuplicateDocumentDto, SharePermission,
   DocumentShareListItem,
@@ -47,6 +48,34 @@ export const documentService = {
   /** Re-signs an image URL; signed URLs expire, so call this when opening a document. */
   getImageUrl: (id: number, fileId: string) =>
     apiClient.get<InlineImageUrlDto>(`/documents/${id}/images/${fileId}`),
+
+  // --- portable archive (.tapizdoc) ---
+
+  /**
+   * Downloads the document as a `.tapizdoc` archive: a ZIP holding the content plus every image it
+   * uses, so the file opens correctly on another account or installation.
+   */
+  async downloadArchive(id: number, title?: string): Promise<void> {
+    const { downloads } = getTapizSdkConfig();
+    const response = await apiClient.get(`/documents/${id}/archive`, { responseType: "blob" });
+    const blob = response.data as Blob;
+    await downloads.downloadBlob(blob, `${title?.trim() || `dokument-${id}`}.tapizdoc`);
+  },
+
+  /**
+   * Imports a `.tapizdoc` archive as a NEW document in the given subject/folder. The destination is
+   * passed explicitly rather than read from the file, because an archive from another installation
+   * names subjects this one does not have.
+   */
+  importArchive: (file: File, subjectId: number, folderId?: number | null) => {
+    const form = new FormData();
+    form.append("file", file);
+    form.append("subjectId", String(subjectId));
+    if (folderId != null) form.append("folderId", String(folderId));
+    return apiClient.post<DocumentDto>("/documents/import", form, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+  },
 
   // --- lease ---
   acquireLease: (id: number, sessionId: string) =>

@@ -21,6 +21,8 @@ export interface IDocumentRepository {
     folderId: number | null;
     ownerAssistantId: number;
     sortOrder: number;
+    /** Sanitized starter body (template). Omitted falls back to the column's empty-document default. */
+    content?: unknown;
   }): Promise<Result<Document>>;
 
   /** Partial content/metadata update; persistence-only, no lease check. */

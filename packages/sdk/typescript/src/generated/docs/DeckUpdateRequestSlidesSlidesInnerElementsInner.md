@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **locked** | **boolean** |  | [optional] [default to undefined]
 **shadow** | [**DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow**](DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow.md) |  | [optional] [default to undefined]
 **type** | **string** |  | [default to undefined]
-**content** | [**DocumentUpdateRequestContent**](DocumentUpdateRequestContent.md) |  | [default to undefined]
+**content** | [**DocumentCreateRequestContent**](DocumentCreateRequestContent.md) |  | [default to undefined]
 **vAlign** | **string** |  | [optional] [default to undefined]
 **lineHeight** | **number** |  | [optional] [default to undefined]
 **letterSpacing** | **number** |  | [optional] [default to undefined]

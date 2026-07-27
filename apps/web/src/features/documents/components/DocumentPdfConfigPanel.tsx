@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Input, Select } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
 import type { HeaderConfig, FooterConfig, FooterAlign, PageNumberFormat } from "../models/DocumentConfig";
 
 const ALIGN_OPTIONS: FooterAlign[] = ["left", "center", "right"];
@@ -25,10 +26,15 @@ export function DocumentPdfConfigPanel({ section, header, footer, editable, onCh
   const setFooter = (patch: Partial<FooterConfig>) =>
     onChange({ headerConfig: header, footerConfig: { ...footer, ...patch } });
 
-  const note = section === "header" ? t("pdf.logoComingSoon") : t("pdf.footerNote");
+  // Drives the clear buttons: an already-empty band has nothing to reset.
+  const hasHeaderContent = [header.universityName, header.facultyName, header.subjectName, header.academicYear]
+    .some((value) => !!value?.trim());
+  const hasFooterContent = !!footer.customText?.trim() || !!footer.showPageNumber;
 
+  /* Outer chrome (height, border, background, scrolling) belongs to the ribbon wrapper in
+     `DocumentEditor`, so every tab is exactly the same height. */
   return (
-    <div className="flex min-h-23 items-stretch gap-0 overflow-x-auto border-b border-border/45 bg-ink-200/55 px-2 py-1.5">
+    <>
       {section === "header" ? (
         <RibbonGroup label={t("pdf.header")}>
           <Field label={t("pdf.university")}>
@@ -47,6 +53,11 @@ export function DocumentPdfConfigPanel({ section, header, footer, editable, onCh
             <Input disabled={!editable} placeholder={t("pdf.academicYear")} value={header.academicYear ?? ""}
               onChange={(e) => setHeader({ academicYear: e.target.value })} />
           </Field>
+          <ClearButton
+            label={t("pdf.clearHeader")}
+            disabled={!editable || !hasHeaderContent}
+            onClick={() => onChange({ headerConfig: {}, footerConfig: footer })}
+          />
         </RibbonGroup>
       ) : (
         <>
@@ -93,21 +104,40 @@ export function DocumentPdfConfigPanel({ section, header, footer, editable, onCh
                 t={t}
               />
             </Field>
+            <ClearButton
+              label={t("pdf.clearFooter")}
+              disabled={!editable || !hasFooterContent}
+              onClick={() => onChange({ headerConfig: header, footerConfig: {} })}
+            />
           </RibbonGroup>
         </>
       )}
+    </>
+  );
+}
 
-      <div className="flex max-w-55 items-center px-3">
-        <p className="text-2xs leading-4 text-txt-4">{note}</p>
-      </div>
+/** Resets one band back to empty, so it stops rendering on the page entirely. */
+function ClearButton({ label, disabled, onClick }: { label: string; disabled?: boolean; onClick: () => void }) {
+  return (
+    <div className="flex items-end self-stretch pb-0.5">
+      <button
+        type="button"
+        onClick={onClick}
+        disabled={disabled}
+        title={label}
+        className="flex h-8 items-center gap-1.5 rounded-lg border border-border/60 px-2.5 text-xs text-txt-2 transition-colors hover:bg-ink-300 hover:text-txt-1 disabled:pointer-events-none disabled:opacity-40"
+      >
+        <Icon.Trash size={13} />
+        {label}
+      </button>
     </div>
   );
 }
 
 function RibbonGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex shrink-0 flex-col justify-between border-r border-border/60 px-2.5 py-1">
-      <div className="flex flex-1 items-center gap-2">{children}</div>
+    <div className="flex shrink-0 flex-col justify-between border-r border-border/60 px-3 py-1">
+      <div className="flex flex-1 items-center gap-2.5">{children}</div>
       <div className="pt-1 text-center text-3xs font-semibold uppercase tracking-[0.08em] text-txt-4">
         {label}
       </div>
@@ -115,10 +145,13 @@ function RibbonGroup({ label, children }: { label: string; children: React.React
   );
 }
 
+/* Wide enough that a real value is readable while typing: at the previous 8rem the placeholders
+   themselves ("Назив универзитета") already truncated mid-word, so the field never showed what it
+   was for. The ribbon scrolls horizontally, so breathing room here costs nothing. */
 function Field({ label, children, wide = false }: { label: string; children: React.ReactNode; wide?: boolean }) {
   return (
-    <label className={`flex flex-col gap-1 ${wide ? "w-56" : "w-32"}`}>
-      <span className="text-3xs font-medium text-txt-4">{label}</span>
+    <label className={`flex flex-col gap-1 ${wide ? "w-72" : "w-44"}`}>
+      <span className="text-2xs font-medium text-txt-4">{label}</span>
       {children}
     </label>
   );

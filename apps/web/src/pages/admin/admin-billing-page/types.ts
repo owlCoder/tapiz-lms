@@ -1,4 +1,5 @@
 import type { CreateInvoiceLinePayload } from "../../../features/billing";
+import { formatDateLong } from "../../../utils/date";
 
 export interface Institution {
   id: number;
@@ -43,5 +44,5 @@ export function extractError(e: unknown): string | null {
 export function formatDate(value?: string | null) {
   if (!value) return "-";
   const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString();
+  return Number.isNaN(d.getTime()) ? value : formatDateLong(value);
 }

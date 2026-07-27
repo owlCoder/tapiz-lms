@@ -33,7 +33,7 @@ import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf3 } from './de
 import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow } from './deck-update-request-slides-slides-inner-elements-inner-one-of-shadow';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DocumentUpdateRequestContent } from './document-update-request-content';
+import type { DocumentCreateRequestContent } from './document-create-request-content';
 
 /**
  * @type DeckUpdateRequestSlidesSlidesInnerElementsInner

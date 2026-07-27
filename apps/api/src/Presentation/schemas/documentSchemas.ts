@@ -50,6 +50,9 @@ export const createDocumentSchema = z.object({
   title:     z.string().min(1).max(300),
   subjectId: z.number().int().positive(),
   folderId:  z.number().int().positive().nullable().optional(),
+  /* Optional starter body (template). Content set here needs no edit lease: the document is new, so
+     nobody can hold one yet. Same size cap and sanitization as an update. */
+  content:   tiptapDoc.optional(),
 });
 
 export const updateDocumentSchema = z.object({

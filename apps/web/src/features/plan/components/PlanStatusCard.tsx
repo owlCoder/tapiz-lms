@@ -5,6 +5,7 @@ import { usePlan } from "../hooks/usePlan";
 import { PLAN_ACCENTS } from "../models/planConfig";
 import { usePlanData } from "../models/planData";
 import { useAuth } from "../../auth/hooks/useAuth";
+import { formatDateLong } from "../../../utils/date";
 import { UpgradePlanDialog } from "./UpgradePlanDialog";
 
 function CheckIcon({ color }: { color: string }) {
@@ -109,13 +110,15 @@ export function PlanStatusCard() {
               <div className="flex items-center gap-2 text-2xs font-semibold text-txt-2">
                 <ClockIcon className="shrink-0 text-signal-400" />
                 <span>
-                  {hasPlanExpiry ? `${t("plan.expiryDate", "Istek")}: ${planExpiresAt?.toLocaleDateString()}` : t("plan.expiry")}
+                  {hasPlanExpiry && resolvedExpiry
+                    ? `${t("plan.expiryDate", "Istek")}: ${formatDateLong(resolvedExpiry)}`
+                    : t("plan.expiry")}
                 </span>
               </div>
-              {hasGraceUntil && (
+              {hasGraceUntil && licenseSnapshot?.graceUntil && (
                 <div className="flex items-center gap-2 text-2xs font-semibold text-primary-300">
                   <ClockIcon className="shrink-0" />
-                  <span>{t("plan.graceUntil", "Grace until")}: {graceUntil?.toLocaleDateString()}</span>
+                  <span>{t("plan.graceUntil", "Grace until")}: {formatDateLong(licenseSnapshot.graceUntil)}</span>
                 </div>
               )}
             </div>

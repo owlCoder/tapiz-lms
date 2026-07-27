@@ -26,6 +26,8 @@ import type { AuthRegister400Response } from '../model';
 // @ts-ignore
 import type { DeckCreate201Response } from '../model';
 // @ts-ignore
+import type { DeckCreateRequest } from '../model';
+// @ts-ignore
 import type { DeckDuplicateRequest } from '../model';
 // @ts-ignore
 import type { DeckSetLockRequest } from '../model';
@@ -37,8 +39,6 @@ import type { DeckUpdateRequest } from '../model';
 import type { DocumentAcquireLease200Response } from '../model';
 // @ts-ignore
 import type { DocumentAcquireLeaseRequest } from '../model';
-// @ts-ignore
-import type { DocumentCreateRequest } from '../model';
 // @ts-ignore
 import type { DocumentFolderCreate201Response } from '../model';
 // @ts-ignore
@@ -106,13 +106,13 @@ export const DecksApiAxiosParamCreator = function (configuration?: Configuration
         },
         /**
          * 
-         * @param {DocumentCreateRequest} documentCreateRequest 
+         * @param {DeckCreateRequest} deckCreateRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deckCreate: async (documentCreateRequest: DocumentCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'documentCreateRequest' is not null or undefined
-            assertParamExists('deckCreate', 'documentCreateRequest', documentCreateRequest)
+        deckCreate: async (deckCreateRequest: DeckCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'deckCreateRequest' is not null or undefined
+            assertParamExists('deckCreate', 'deckCreateRequest', deckCreateRequest)
             const localVarPath = `/decks`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -135,7 +135,7 @@ export const DecksApiAxiosParamCreator = function (configuration?: Configuration
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(documentCreateRequest, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(deckCreateRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -215,6 +215,43 @@ export const DecksApiAxiosParamCreator = function (configuration?: Configuration
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(deckDuplicateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deckExportArchive: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deckExportArchive', 'id', id)
+            const localVarPath = `/decks/{id}/archive`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/zip,application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -994,12 +1031,12 @@ export const DecksApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @param {DocumentCreateRequest} documentCreateRequest 
+         * @param {DeckCreateRequest} deckCreateRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deckCreate(documentCreateRequest: DocumentCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DeckCreate201Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deckCreate(documentCreateRequest, options);
+        async deckCreate(deckCreateRequest: DeckCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DeckCreate201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deckCreate(deckCreateRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DecksApi.deckCreate']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1027,6 +1064,18 @@ export const DecksApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deckDuplicate(id, deckDuplicateRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DecksApi.deckDuplicate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deckExportArchive(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deckExportArchive(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DecksApi.deckExportArchive']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1287,12 +1336,12 @@ export const DecksApiFactory = function (configuration?: Configuration, basePath
         },
         /**
          * 
-         * @param {DocumentCreateRequest} documentCreateRequest 
+         * @param {DeckCreateRequest} deckCreateRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deckCreate(documentCreateRequest: DocumentCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<DeckCreate201Response> {
-            return localVarFp.deckCreate(documentCreateRequest, options).then((request) => request(axios, basePath));
+        deckCreate(deckCreateRequest: DeckCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<DeckCreate201Response> {
+            return localVarFp.deckCreate(deckCreateRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1312,6 +1361,15 @@ export const DecksApiFactory = function (configuration?: Configuration, basePath
          */
         deckDuplicate(id: number, deckDuplicateRequest: DeckDuplicateRequest, options?: RawAxiosRequestConfig): AxiosPromise<DeckCreate201Response> {
             return localVarFp.deckDuplicate(id, deckDuplicateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deckExportArchive(id: number, options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.deckExportArchive(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1511,11 +1569,11 @@ export interface DecksApiInterface {
 
     /**
      * 
-     * @param {DocumentCreateRequest} documentCreateRequest 
+     * @param {DeckCreateRequest} deckCreateRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    deckCreate(documentCreateRequest: DocumentCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<DeckCreate201Response>;
+    deckCreate(deckCreateRequest: DeckCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<DeckCreate201Response>;
 
     /**
      * 
@@ -1533,6 +1591,14 @@ export interface DecksApiInterface {
      * @throws {RequiredError}
      */
     deckDuplicate(id: number, deckDuplicateRequest: DeckDuplicateRequest, options?: RawAxiosRequestConfig): AxiosPromise<DeckCreate201Response>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    deckExportArchive(id: number, options?: RawAxiosRequestConfig): AxiosPromise<File>;
 
     /**
      * 
@@ -1714,12 +1780,12 @@ export class DecksApi extends BaseAPI implements DecksApiInterface {
 
     /**
      * 
-     * @param {DocumentCreateRequest} documentCreateRequest 
+     * @param {DeckCreateRequest} deckCreateRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public deckCreate(documentCreateRequest: DocumentCreateRequest, options?: RawAxiosRequestConfig) {
-        return DecksApiFp(this.configuration).deckCreate(documentCreateRequest, options).then((request) => request(this.axios, this.basePath));
+    public deckCreate(deckCreateRequest: DeckCreateRequest, options?: RawAxiosRequestConfig) {
+        return DecksApiFp(this.configuration).deckCreate(deckCreateRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1741,6 +1807,16 @@ export class DecksApi extends BaseAPI implements DecksApiInterface {
      */
     public deckDuplicate(id: number, deckDuplicateRequest: DeckDuplicateRequest, options?: RawAxiosRequestConfig) {
         return DecksApiFp(this.configuration).deckDuplicate(id, deckDuplicateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public deckExportArchive(id: number, options?: RawAxiosRequestConfig) {
+        return DecksApiFp(this.configuration).deckExportArchive(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

@@ -11,9 +11,11 @@ import { authenticate, authorize } from "../../middleware/auth";
 import { requireFeature } from "../../middleware/planGuard";
 import { parseParams, checkInlineImageSize, isUuid } from "../../middleware/validate";
 import { documentIdParamSchema } from "../../schemas/documentSchemas";
+import { TapizTransferService, collectFileIds } from "../../../Application/services/transfer/TapizTransferService";
 import {
   documentAcquireLeaseContract,
   documentCreateContract,
+  documentExportArchiveContract,
   documentDeleteContract,
   documentDuplicateContract,
   documentGetByIdContract,
@@ -35,6 +37,7 @@ export function createDocumentRouter(
   documentService: IDocumentService,
   imageService: InlineImageService,
   realtimeTokenService: RealtimeTokenService,
+  transferService: TapizTransferService,
 ): Hono {
   const r = new Hono();
 
@@ -50,6 +53,36 @@ export function createDocumentRouter(
       const result = await documentService.markSharesSeen(c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, documentMarkSharesSeenContract, 200, { ok: true });
+    },
+
+    /*
+     * `.tapizdoc` download. Like the deck PDF route, the filename stays id-based: document titles
+     * are free text (usually Cyrillic here) and `Content-Disposition` cannot carry that reliably,
+     * so the client renames the download using the title it already holds.
+     */
+    documentExportArchive: async (c, { params }) => {
+      const loaded = await documentService.loadForExport(params.id, c.get("user").sub);
+      if (!loaded.ok) return sendError(c, loaded.error, loaded.statusCode);
+
+      try {
+        const archive = await transferService.export({
+          kind: "document",
+          subjectId: loaded.value.subjectId,
+          payload: {
+            title: loaded.value.title,
+            content: loaded.value.content,
+            headerConfig: loaded.value.headerConfig,
+            footerConfig: loaded.value.footerConfig,
+            pageConfig: loaded.value.pageConfig,
+          },
+          imageFileIds: collectFileIds(loaded.value.content),
+        });
+        c.header("Content-Disposition", `attachment; filename="dokument-${params.id}.tapizdoc"`);
+        c.header("Cache-Control", "private, no-store");
+        return respond(c, documentExportArchiveContract, 200, archive as unknown as BodyInit);
+      } catch {
+        return sendError(c, structuredError(MessageCode.ARCHIVE_FAILED), 500);
+      }
     },
 
     documentTree: async (c, { params }) => {
@@ -149,6 +182,70 @@ export function createDocumentRouter(
       return respond(c, documentUnshareContract, 200, { ok: true });
     },
   });
+
+  /*
+   * `.tapizdoc` import. Off-contract for the same reason as the image upload below: real multipart,
+   * which a contract's Zod `body` cannot express.
+   *
+   * Always creates a NEW document rather than overwriting one, so an accidental import can never
+   * destroy existing work; the destination subject comes from the request, not from the archive,
+   * because a file from another installation names subjects this instance knows nothing about.
+   */
+  r.post(
+    "/import",
+    authenticate,
+    authorize("assistant"),
+    requireFeature("documents"),
+    async (c) => {
+      const assistantId = c.get("user").sub;
+
+      let form: FormData;
+      try { form = await c.req.formData(); } catch { return sendError(c, structuredError(MessageCode.INVALID_MULTIPART), 400); }
+
+      const fileField = form.get("file");
+      if (!fileField || typeof fileField === "string") {
+        return sendError(c, structuredError(MessageCode.FILE_FIELD_REQUIRED), 400);
+      }
+      const subjectId = Number(form.get("subjectId"));
+      if (!Number.isInteger(subjectId) || subjectId <= 0) {
+        return sendError(c, structuredError(MessageCode.VALIDATION_ERROR), 400);
+      }
+      const folderIdRaw = form.get("folderId");
+      const folderId = folderIdRaw && typeof folderIdRaw === "string" && folderIdRaw !== ""
+        ? Number(folderIdRaw)
+        : null;
+
+      /*
+       * Authorize the destination BEFORE unzipping: parsing an archive re-uploads its images into
+       * that subject's storage scope, so doing it for a subject the user cannot write to would let
+       * anyone push files anywhere. `authorizeImport` runs the same subject/folder access checks as
+       * a create, without writing a row.
+       */
+      const access = await documentService.authorizeImport(assistantId, subjectId, folderId);
+      if (!access.ok) return sendError(c, access.error, access.statusCode);
+
+      const parsed = await transferService.import({
+        archive: Buffer.from(await (fileField as File).arrayBuffer()),
+        expectedKind: "document",
+        subjectId,
+        actorId: assistantId,
+        folderPath: "documents/imported",
+      });
+      if (!parsed.ok) return sendError(c, parsed.error, parsed.statusCode);
+
+      const created = await documentService.createFromImport(assistantId, {
+        title: parsed.value.payload.title,
+        subjectId,
+        folderId,
+        content: parsed.value.payload.content,
+        headerConfig: parsed.value.payload.headerConfig,
+        footerConfig: parsed.value.payload.footerConfig,
+        pageConfig: parsed.value.payload.pageConfig,
+      });
+      if (!created.ok) return sendError(c, created.error, created.statusCode);
+      return c.json(created.value, 201);
+    },
+  );
 
   /*
    * Inline images. Off-contract for the same reason as the deck and material upload routes: real

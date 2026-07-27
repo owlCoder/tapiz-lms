@@ -4,13 +4,14 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button, CheckCircle, Clock, Eye, EyeOff, Info, InfoBanner, Surface } from "@tapizlabs/ui";
 import { adminInputClass as inputClass } from "../../admin";
 import { licenseService, useCurrentLicense } from "..";
+import { formatDateLong } from "../../../utils/date";
 import { LicenseIcon } from "./LicenseIcon";
 import { SecretRow } from "./SecretRow";
 
 function formatDate(value?: string | null) {
   if (!value) return "-";
   const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString();
+  return Number.isNaN(d.getTime()) ? value : formatDateLong(value);
 }
 
 export function LicenseKeyPanel() {

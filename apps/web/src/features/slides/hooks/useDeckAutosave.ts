@@ -88,8 +88,12 @@ export function useDeckAutosave(
       dirtyRef.current = false;
       setStatus("saved");
     } catch (e) {
-      const status = (e as { response?: { status?: number } }).response?.status;
-      setStatus(status === 409 ? "conflict" : "dirty");
+      // The SDK rewraps failures as `TapizApiError` (flat `status`); the raw axios `response.status`
+      // does not survive that, so both shapes are read or a lost lease would look like a plain
+      // network hiccup and the editor would keep pretending it can save.
+      const err = e as { status?: number; response?: { status?: number } };
+      const httpStatus = err?.status ?? err?.response?.status;
+      setStatus(httpStatus === 409 ? "conflict" : "dirty");
     } finally {
       savingRef.current = false;
     }

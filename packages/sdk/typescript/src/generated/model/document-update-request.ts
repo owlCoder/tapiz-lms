@@ -18,7 +18,7 @@
 import type { DocumentCreate201ResponsePageConfig } from './document-create201-response-page-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DocumentUpdateRequestContent } from './document-update-request-content';
+import type { DocumentCreateRequestContent } from './document-create-request-content';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { DocumentUpdateRequestFooterConfig } from './document-update-request-footer-config';
@@ -28,7 +28,7 @@ import type { DocumentUpdateRequestHeaderConfig } from './document-update-reques
 
 export interface DocumentUpdateRequest {
     'title'?: string;
-    'content'?: DocumentUpdateRequestContent;
+    'content'?: DocumentCreateRequestContent;
     'headerConfig'?: DocumentUpdateRequestHeaderConfig;
     'footerConfig'?: DocumentUpdateRequestFooterConfig;
     'pageConfig'?: DocumentCreate201ResponsePageConfig;

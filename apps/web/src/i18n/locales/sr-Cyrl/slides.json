@@ -110,7 +110,10 @@
     "mediaGroupHint": "JPG, PNG или WebP до 5 MB",
     "addImage": "Слика",
     "addImageBusy": "Шаљем...",
-    "save": "Сачувај одмах"
+    "save": "Сачувај одмах",
+    "exportArchive": "Извези као фајл",
+    "exportArchiveBusy": "Извоз у току...",
+    "exportArchiveHint": "Преносиви Тапиз фајл са свим сликама, спреман за поновни увоз."
   },
   "about": {
     "panelTitle": "О апликацији",
@@ -196,7 +199,9 @@
   },
   "export": {
     "success": "Презентација је спремна као PDF.",
-    "error": "Нисмо успели да направимо PDF. Покушајте поново."
+    "error": "Нисмо успели да направимо PDF. Покушајте поново.",
+    "archiveSuccess": "Фајл је спреман за поновни увоз.",
+    "archiveError": "Нисмо успели да направимо фајл. Покушајте поново."
   },
   "lease": {
     "denied": "{{name}} тренутно уређује ову презентацију. Отворена је само за преглед.",
@@ -343,12 +348,19 @@
   "finder": {
     "subjectsTitle": "Предмети",
     "back": "Назад",
-    "emptyFolder": "Овај фолдер је празан.",
     "itemCount_one": "{{count}} ставка",
     "itemCount_few": "{{count}} ставке",
     "itemCount_other": "{{count}} ставки",
     "newHere": "Нова презентација овде",
     "newFolderHere": "Нови фолдер овде",
     "editedAt": "измењено {{when}}"
+  },
+  "actions": {
+    "exportArchive": "Извези као фајл",
+    "exportArchiveBusy": "Извоз у току...",
+    "importArchive": "Увези из фајла",
+    "importArchiveBusy": "Увоз у току...",
+    "importFailed": "Овај фајл није могуће увести. Проверите да ли је Тапиз фајл.",
+    "importSucceeded": "Увоз је завршен."
   }
 }

@@ -213,7 +213,6 @@ export function DocumentBrowser({ sections, wm, isLoading }: Props) {
       labels={{
         subjectsTitle: t("finder.subjectsTitle"),
         back: t("finder.back"),
-        emptyFolder: t("finder.emptyFolder"),
         itemCount: (count) => t("finder.itemCount", { count }),
       }}
     />

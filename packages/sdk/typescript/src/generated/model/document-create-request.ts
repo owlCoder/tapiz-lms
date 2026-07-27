@@ -13,10 +13,14 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { DocumentCreateRequestContent } from './document-create-request-content';
 
 export interface DocumentCreateRequest {
     'title': string;
     'subjectId': number;
     'folderId'?: number | null;
+    'content'?: DocumentCreateRequestContent;
 }
 

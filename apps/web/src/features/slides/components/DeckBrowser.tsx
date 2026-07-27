@@ -218,7 +218,6 @@ export function DeckBrowser({
       labels={{
         subjectsTitle: t("finder.subjectsTitle"),
         back: t("finder.back"),
-        emptyFolder: t("finder.emptyFolder"),
         itemCount: (count) => t("finder.itemCount", { count }),
       }}
     />

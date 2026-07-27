@@ -6,6 +6,12 @@ export interface CreateDocumentDto {
   title: string;
   subjectId: number;
   folderId?: number | null;
+  /**
+   * Optional starter body (template). Raw and unsafe like an update's content: the service runs it
+   * through the same sanitizer before persisting. Needs no edit lease, since a document being
+   * created cannot yet be held by anyone.
+   */
+  content?: unknown;
 }
 
 export interface UpdateDocumentDto {

@@ -66,6 +66,44 @@ export class DeckService implements IDeckService {
   }
 
   /**
+   * Everything a `.tapizdeck` archive carries, in one authorized read (view-or-better, matching
+   * `getById`). Distinct from `getForExport`, which serves the PDF renderer: this one also returns
+   * `subjectId`, because bundling the deck's images means resolving their storage scope.
+   */
+  async loadForArchive(id: number, assistantId: number): Promise<Result<{
+    title: string;
+    subjectId: number;
+    content: unknown;
+    deckConfig: unknown;
+  }>> {
+    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovoj prezentaciji");
+    if (isErr(found)) return found as Result<never>;
+    const { deck } = found.value;
+    return Ok({
+      title: deck.title,
+      subjectId: deck.subject_id,
+      content: deck.slides,
+      deckConfig: deck.deck_config,
+    });
+  }
+
+  /**
+   * Checks that the caller may create a deck in this subject/folder, without writing anything.
+   * Gates an import's unzip, which uploads the archive's images into that subject's storage scope.
+   */
+  async authorizeImport(
+    assistantId: number,
+    subjectId: number,
+    folderId: number | null,
+  ): Promise<Result<void>> {
+    const access = await this.accessPolicy.ensureSubjectAccess(assistantId, subjectId, "Nemate pristup ovom predmetu");
+    if (isErr(access)) return access as Result<void>;
+    const folderOk = await this.accessPolicy.validateTargetFolder(folderId, subjectId, assistantId);
+    if (isErr(folderOk)) return folderOk as Result<void>;
+    return Ok(undefined);
+  }
+
+  /**
    * Same gates as `update`: owner/edit permission and no owner lock. An image upload writes into
    * the deck's media folder, so a viewer (or anyone holding only the implicit `subject` grant) must
    * not be able to add one, and a frozen deck must not accept new media either.
@@ -105,6 +143,36 @@ export class DeckService implements IDeckService {
     });
     if (isErr(created)) return created;
     return Ok(toDeckDto(created.value, "owner"));
+  }
+
+  /**
+   * Creates a deck from an imported archive payload.
+   *
+   * Always a NEW deck, never an overwrite, so an accidental import cannot destroy existing work.
+   * Slides are written through `updateFields` rather than `update`: a content write normally
+   * requires a held edit lease, but nobody can hold one on a deck created a moment ago. Sanitized on
+   * the same path as any other slide write, so an archive cannot smuggle in unsupported nodes.
+   */
+  async createFromImport(assistantId: number, params: {
+    title: string;
+    subjectId: number;
+    folderId?: number | null;
+    content: unknown;
+    deckConfig?: unknown;
+  }): Promise<Result<DeckDto>> {
+    const created = await this.create(assistantId, {
+      title: params.title,
+      subjectId: params.subjectId,
+      folderId: params.folderId ?? null,
+    });
+    if (isErr(created)) return created;
+
+    const updated = await this.repo.updateFields(created.value.id, {
+      slides: sanitizeDeckContent(params.content),
+      deckConfig: params.deckConfig,
+    });
+    if (isErr(updated)) return updated;
+    return Ok(toDeckDto(updated.value, "owner"));
   }
 
   async update(id: number, assistantId: number, dto: UpdateDeckDto): Promise<Result<DeckDto>> {

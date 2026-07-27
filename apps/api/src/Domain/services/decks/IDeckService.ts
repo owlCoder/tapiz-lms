@@ -13,6 +13,26 @@ export interface IDeckService {
   getTree(subjectId: number, assistantId: number): Promise<Result<DeckTreeDto>>;
   getById(id: number, assistantId: number): Promise<Result<DeckDto>>;
   create(assistantId: number, dto: CreateDeckDto): Promise<Result<DeckDto>>;
+
+  /** Authorized read of everything a `.tapizdeck` archive carries (view-or-better). */
+  loadForArchive(id: number, assistantId: number): Promise<Result<{
+    title: string;
+    subjectId: number;
+    content: unknown;
+    deckConfig: unknown;
+  }>>;
+
+  /** Verifies create access to a subject/folder without writing; gates an import's unzip. */
+  authorizeImport(assistantId: number, subjectId: number, folderId: number | null): Promise<Result<void>>;
+
+  /** Creates a new deck from an imported archive payload; never overwrites an existing one. */
+  createFromImport(assistantId: number, params: {
+    title: string;
+    subjectId: number;
+    folderId?: number | null;
+    content: unknown;
+    deckConfig?: unknown;
+  }): Promise<Result<DeckDto>>;
   update(id: number, assistantId: number, dto: UpdateDeckDto): Promise<Result<DeckDto>>;
   delete(id: number, assistantId: number): Promise<Result<void>>;
   duplicate(id: number, assistantId: number, dto: DuplicateDeckDto): Promise<Result<DeckDto>>;

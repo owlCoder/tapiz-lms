@@ -37,37 +37,51 @@ export function ReferencesPanel({ editor }: Props) {
 
   const headings = collectHeadings(editor);
 
+  /*
+   * Outer chrome (height, border, background, scrolling) belongs to the ribbon wrapper in
+   * `DocumentEditor`, so this tab is exactly as tall as every other one.
+   *
+   * The entries are laid out in columns rather than one long list: the ribbon is a wide, short strip,
+   * so a vertical list would show two headings and hide the rest behind a scroll.
+   */
   return (
-    <div className="flex max-h-50 flex-col gap-0 overflow-y-auto border-b border-border bg-ink-200 px-4 py-3">
-      <div className="mb-2 text-2xs font-medium text-txt-4">
-        {t("references.toc")}
+    <>
+      <div className="mb-1.5 flex items-baseline gap-2">
+        <span className="text-2xs font-semibold uppercase tracking-[0.08em] text-txt-4">
+          {t("references.toc")}
+        </span>
+        {headings.length > 0 ? (
+          <span className="text-2xs text-txt-4">
+            {t("references.headingCount", { count: headings.length })}
+          </span>
+        ) : null}
       </div>
       {headings.length === 0 ? (
         <p className="text-xs text-txt-4">{t("references.empty")}</p>
       ) : (
-        <ul className="flex flex-col gap-0.5">
+        <ul className="flex flex-col flex-wrap gap-x-6 gap-y-0.5" style={{ maxHeight: "3.75rem" }}>
           {headings.map((h) => (
-            <li key={h.pos}>
+            <li key={h.pos} className="min-w-0 max-w-64">
               <button
                 type="button"
                 title={t("references.goTo")}
                 onClick={() =>
                   editor.chain().focus().setTextSelection(h.pos).scrollIntoView().run()
                 }
-                className={`w-full rounded-sm py-0.5 pr-2 text-left text-xs transition-colors hover:opacity-80 ${
+                className={`block w-full truncate rounded-sm py-0.5 pr-2 text-left text-xs transition-colors hover:text-primary-300 ${
                   h.level === 1
-                    ? "pl-2 font-semibold text-txt-1"
+                    ? "pl-0 font-semibold text-txt-1"
                     : h.level === 2
-                      ? "pl-6 text-txt-2"
-                      : "pl-10 text-txt-3"
+                      ? "pl-3 text-txt-2"
+                      : "pl-6 text-txt-3"
                 }`}
               >
-                {h.text || "-"}
+                {h.text || t("references.untitled")}
               </button>
             </li>
           ))}
         </ul>
       )}
-    </div>
+    </>
   );
 }

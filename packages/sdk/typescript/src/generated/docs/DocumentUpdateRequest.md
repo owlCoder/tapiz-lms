@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **title** | **string** |  | [optional] [default to undefined]
-**content** | [**DocumentUpdateRequestContent**](DocumentUpdateRequestContent.md) |  | [optional] [default to undefined]
+**content** | [**DocumentCreateRequestContent**](DocumentCreateRequestContent.md) |  | [optional] [default to undefined]
 **headerConfig** | [**DocumentUpdateRequestHeaderConfig**](DocumentUpdateRequestHeaderConfig.md) |  | [optional] [default to undefined]
 **footerConfig** | [**DocumentUpdateRequestFooterConfig**](DocumentUpdateRequestFooterConfig.md) |  | [optional] [default to undefined]
 **pageConfig** | [**DocumentCreate201ResponsePageConfig**](DocumentCreate201ResponsePageConfig.md) |  | [optional] [default to undefined]

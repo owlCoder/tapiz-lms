@@ -12,8 +12,8 @@
   "tree": {
     "empty": "Još nema dokumenata."
   },
-  "emptySelection": "Izaberite dokument za uređivanje.",
-  "emptySelectionHint": "Sadržaj izabranog dokumenta prikazuje se ovde.",
+  "emptySelection": "Napišite dokument vredan deljenja",
+  "emptySelectionHint": "Otvorite postojeći dokument sa svojih predmeta ili započnite novi na praznoj stranici.",
   "loading": "Učitavanje...",
   "notFound": "Dokument nije pronađen.",
   "titlePlaceholder": "Naslov dokumenta",
@@ -48,7 +48,16 @@
     "share": "Podeli",
     "cancel": "Otkaži",
     "saveNow": "Sačuvaj odmah",
-    "open": "Otvori dokument"
+    "open": "Otvori dokument",
+    "back": "Nazad na dokumente",
+    "exportPdf": "Preuzmi kao PDF",
+    "exportPdfBusy": "Pripremamo PDF",
+    "exportArchive": "Izvezi kao fajl",
+    "exportArchiveBusy": "Izvoz u toku...",
+    "importArchive": "Uvezi iz fajla",
+    "importArchiveBusy": "Uvoz u toku...",
+    "importFailed": "Ovaj fajl nije moguće uvesti. Proverite da li je Tapiz fajl.",
+    "importSucceeded": "Uvoz je završen."
   },
   "dialogs": {
     "createDocumentTitle": "Novi dokument",
@@ -64,7 +73,11 @@
     "create": "Kreiraj",
     "save": "Sačuvaj",
     "deleteDocumentTitle": "Obriši dokument",
-    "deleteFolderTitle": "Obriši folder"
+    "deleteFolderTitle": "Obriši folder",
+    "unsavedTitle": "Napustiti bez čuvanja?",
+    "unsavedDescription": "Ovaj dokument ima izmene koje još nisu sačuvane. Ako sada izađete, te izmene će biti izgubljene.",
+    "unsavedSaveAndLeave": "Sačuvaj i izađi",
+    "unsavedCancel": "Nastavi uređivanje"
   },
   "permission": {
     "view": "Pregled",
@@ -175,7 +188,9 @@
     "format": "Format",
     "pageFormat_plain": "1",
     "pageFormat_withTotal": "1 / 2",
-    "pageFormat_withLabel": "Strana 1 / 2"
+    "pageFormat_withLabel": "Strana 1 / 2",
+    "clearHeader": "Obriši zaglavlje",
+    "clearFooter": "Obriši podnožje"
   },
   "help": {
     "panelTitle": "O aplikaciji",
@@ -251,12 +266,22 @@
     "characters": "Znakovi",
     "paragraphs": "Paragrafi",
     "title": "Statistika dokumenta",
-    "empty": "Počnite da kucate da biste videli statistiku."
+    "empty": "Počnite da kucate da biste videli statistiku.",
+    "sentences": "Rečenice",
+    "readingTitle": "Čitanje",
+    "readingTime": "Vreme čitanja",
+    "readingMinutes_one": "{{count}} min",
+    "readingMinutes_few": "{{count}} min",
+    "readingMinutes_other": "{{count}} min"
   },
   "references": {
     "toc": "Sadržaj",
     "empty": "Dodajte naslove u dokument da biste generisali sadržaj.",
-    "goTo": "Idi na naslov"
+    "goTo": "Idi na naslov",
+    "untitled": "Naslov bez teksta",
+    "headingCount_one": "{{count}} naslov",
+    "headingCount_few": "{{count}} naslova",
+    "headingCount_other": "{{count}} naslova"
   },
   "access": {
     "canEdit": "Možete uređivati ovaj dokument",
@@ -267,7 +292,6 @@
   "finder": {
     "subjectsTitle": "Predmeti",
     "back": "Nazad",
-    "emptyFolder": "Ovaj folder je prazan.",
     "itemCount_one": "{{count}} stavka",
     "itemCount_few": "{{count}} stavke",
     "itemCount_other": "{{count}} stavki",
@@ -281,5 +305,166 @@
     "label_other": "{{count}} osoba u dokumentu",
     "editingBy": "{{name}} uređuje",
     "viewingBy": "{{name}} pregleda"
+  },
+  "templates": {
+    "title": "Novi dokument",
+    "subtitle": "Izaberite polaznu tačku, naziv i predmet.",
+    "defaultTitle": "Dokument bez naziva",
+    "subjectLabel": "Predmet",
+    "blankHint": "Počinje prazan, spreman za pisanje.",
+    "blockHint_one": "Dodaje {{count}} početni blok koji možete izmeniti ili obrisati.",
+    "blockHint_few": "Dodaje {{count}} početna bloka koje možete izmeniti ili obrisati.",
+    "blockHint_other": "Dodaje {{count}} početnih blokova koje možete izmeniti ili obrisati.",
+    "categories": {
+      "all": "Sve",
+      "featured": "Istaknuto",
+      "teaching": "Nastava",
+      "assessment": "Provera znanja",
+      "administration": "Administracija",
+      "research": "Istraživanje",
+      "student": "Studentski radovi"
+    },
+    "items": {
+      "blank": {
+        "name": "Prazan dokument",
+        "description": "Počnite od prazne stranice."
+      },
+      "lecture-notes": {
+        "name": "Beleške sa predavanja",
+        "description": "Ključni pojmovi, tok predavanja i pitanja za proveru."
+      },
+      "syllabus": {
+        "name": "Plan i program predmeta",
+        "description": "Ciljevi, sadržaj po nedeljama i način ocenjivanja."
+      },
+      "exam-record": {
+        "name": "Zapisnik o ispitu",
+        "description": "Tabela rezultata sa prostorom za napomene komisije."
+      },
+      "lesson-plan": {
+        "name": "Priprema za čas",
+        "description": "Cilj, tok časa po fazama i domaći zadatak."
+      },
+      "course-outline": {
+        "name": "Pregled kursa",
+        "description": "Kratak opis, tematske celine i preduslovi."
+      },
+      "exercise-sheet": {
+        "name": "Zadaci za vežbu",
+        "description": "Numerisani zadaci sa sekcijom za rešenja."
+      },
+      "lab-exercise": {
+        "name": "Laboratorijska vežba",
+        "description": "Oprema, postupak korak po korak i očekivani rezultati."
+      },
+      "reading-list": {
+        "name": "Spisak literature",
+        "description": "Obavezni i dodatni izvori."
+      },
+      "glossary": {
+        "name": "Rečnik pojmova",
+        "description": "Tabela pojmova, definicija i primera."
+      },
+      "case-study": {
+        "name": "Studija slučaja",
+        "description": "Kontekst, problem, analiza i pitanja za diskusiju."
+      },
+      "exam-paper": {
+        "name": "Ispitni zadaci",
+        "description": "Uputstvo i numerisani zadaci sa brojem poena."
+      },
+      "quiz": {
+        "name": "Kratka provera znanja",
+        "description": "Kratak spisak pitanja sa ključem za ispravljanje."
+      },
+      "grading-rubric": {
+        "name": "Kriterijumi ocenjivanja",
+        "description": "Tabela kriterijuma sa nivoima i poenima."
+      },
+      "colloquium": {
+        "name": "Kolokvijum",
+        "description": "Gradivo, zadaci i tabela bodovanja."
+      },
+      "seminar-assignment": {
+        "name": "Zadatak za seminarski rad",
+        "description": "Tema, obim i forma i kriterijumi ocenjivanja."
+      },
+      "feedback-form": {
+        "name": "Povratna informacija studentu",
+        "description": "Šta je dobro, šta popraviti i zaključna ocena."
+      },
+      "meeting-minutes": {
+        "name": "Zapisnik sa sastanka",
+        "description": "Dnevni red, tok rasprave i tabela zaduženja."
+      },
+      "decision": {
+        "name": "Odluka",
+        "description": "Numerisani članovi sa prostorom za potpis."
+      },
+      "official-letter": {
+        "name": "Službeni dopis",
+        "description": "Primalac, predmet dopisa i blok za potpis."
+      },
+      "schedule": {
+        "name": "Raspored",
+        "description": "Nedeljna tabela dana, vremena, predmeta i učionica."
+      },
+      "consultation-log": {
+        "name": "Evidencija konsultacija",
+        "description": "Tabela održanih konsultacija sa studentima."
+      },
+      "attendance-sheet": {
+        "name": "Spisak prisutnih",
+        "description": "Numerisan spisak sa brojem indeksa i potpisom."
+      },
+      "annual-report": {
+        "name": "Godišnji izveštaj",
+        "description": "Realizovana nastava, prolaznost i planovi."
+      },
+      "research-paper": {
+        "name": "Naučni rad",
+        "description": "Apstrakt, metodologija, rezultati i literatura."
+      },
+      "literature-review": {
+        "name": "Pregled literature",
+        "description": "Tabela izvora, sinteza i praznine u istraživanju."
+      },
+      "project-proposal": {
+        "name": "Predlog projekta",
+        "description": "Ciljevi, plan aktivnosti, rezultati i budžet."
+      },
+      "lab-report": {
+        "name": "Izveštaj o vežbi",
+        "description": "Postupak, tabela merenja i zaključak."
+      },
+      "conference-abstract": {
+        "name": "Apstrakt za konferenciju",
+        "description": "Naslov izlaganja, apstrakt, ključne reči i biografija."
+      },
+      "seminar-paper": {
+        "name": "Seminarski rad",
+        "description": "Uvod, razrada, zaključak i literatura."
+      },
+      "thesis-outline": {
+        "name": "Struktura završnog rada",
+        "description": "Struktura u pet poglavlja sa literaturom."
+      },
+      "internship-report": {
+        "name": "Izveštaj o stručnoj praksi",
+        "description": "Organizacija, tabela zadataka i stečene veštine."
+      },
+      "study-notes": {
+        "name": "Beleške za učenje",
+        "description": "Sažetak, ključne formule i pitanja za ponavljanje."
+      },
+      "group-project": {
+        "name": "Grupni projekat",
+        "description": "Tabela zaduženja, plan rada i napredak."
+      }
+    }
+  },
+  "export": {
+    "archiveSuccess": "Fajl je spreman za ponovni uvoz.",
+    "archiveError": "Nismo uspeli da napravimo fajl. Pokušajte ponovo."
   }
 }

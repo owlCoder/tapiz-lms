@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Avatar } from "@tapizlabs/ui";
 import type { PresenceMember } from "../hooks/useDocumentPresence";
+import "./editor/documentRibbon.css";
 
 interface Props {
   members: PresenceMember[];
@@ -31,7 +32,14 @@ export function DocumentPresenceBar({ members }: Props) {
       className="flex items-center gap-1.5"
       aria-label={t("presence.label", { count: members.length })}
     >
-      <span className="flex items-center -space-x-1.5">
+      {/*
+        Sized up from `xs` and given a contrasting outline: at the previous size the initials were
+        barely legible against the dark header bar, and a `ring-ink-200` matching the bar behind it
+        read as no ring at all, so overlapping avatars merged into one shape. The ring now uses the
+        bar's own colour as a *separator* between overlapping avatars while the editor gets the
+        primary accent plus a soft halo, which is what makes "who is typing" readable at a glance.
+      */}
+      <span className="flex items-center -space-x-2">
         {visible.map((member) => (
           <span
             key={member.assistantId}
@@ -40,17 +48,17 @@ export function DocumentPresenceBar({ members }: Props) {
                 ? t("presence.editingBy", { name: member.name })
                 : t("presence.viewingBy", { name: member.name })
             }
-            className={`inline-flex rounded-full ring-2 transition-colors ${
-              member.editing ? "ring-primary-300" : "ring-ink-200"
+            className={`inline-flex rounded-full ring-2 transition-all ${
+              member.editing ? "tapiz-presence-editing z-10 ring-primary-300" : "ring-ink-100"
             }`}
           >
-            <Avatar name={member.name} size="xs" />
+            <Avatar name={member.name} size="sm" />
           </span>
         ))}
         {overflow > 0 ? (
           <span
             title={ordered.slice(MAX_VISIBLE).map((member) => member.name).join(", ")}
-            className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-ink-100 px-1 text-3xs font-semibold text-txt-3 ring-2 ring-ink-200"
+            className="inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-ink-300 px-1 text-2xs font-semibold text-txt-2 ring-2 ring-ink-100"
           >
             +{overflow}
           </span>

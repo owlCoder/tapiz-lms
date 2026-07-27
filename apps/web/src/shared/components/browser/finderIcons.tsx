@@ -19,7 +19,8 @@ export function finderEntryIcon(
       ? <Icon.Presentation size={size} />
       : <Icon.FileText size={size} />;
   }
-  if (kind === "subject") return <Icon.Book size={size} />;
+  // Subjects are the top level of the same containment model as folders, so they take the folder
+  // glyph too: one shape for "something you open", with the tint carrying the rest.
   return <Icon.Folder size={size} />;
 }
 

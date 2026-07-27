@@ -8,6 +8,7 @@ All URIs are relative to */api*
 |[**documentCreate**](#documentcreate) | **POST** /documents | |
 |[**documentDelete**](#documentdelete) | **DELETE** /documents/{id} | |
 |[**documentDuplicate**](#documentduplicate) | **POST** /documents/{id}/duplicate | |
+|[**documentExportArchive**](#documentexportarchive) | **GET** /documents/{id}/archive | |
 |[**documentFolderCreate**](#documentfoldercreate) | **POST** /document-folders | |
 |[**documentFolderDelete**](#documentfolderdelete) | **DELETE** /document-folders/{id} | |
 |[**documentFolderMove**](#documentfoldermove) | **POST** /document-folders/{id}/move | |
@@ -247,6 +248,61 @@ const { status, data } = await apiInstance.documentDuplicate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **documentExportArchive**
+> File documentExportArchive()
+
+
+### Example
+
+```typescript
+import {
+    DocumentsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new DocumentsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.documentExportArchive(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**File**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/zip, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Binary content |  -  |
 |**400** | Error |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |

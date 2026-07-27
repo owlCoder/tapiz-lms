@@ -21,6 +21,31 @@ export interface IDocumentService {
   /** Authorizes resolving a signed URL for an embedded image (view-or-better, matching `getById`). */
   authorizeImageRead(id: number, assistantId: number): Promise<Result<{ subjectId: number }>>;
   create(assistantId: number, dto: CreateDocumentDto): Promise<Result<DocumentDto>>;
+
+  /** Authorized read of everything a `.tapizdoc` archive carries (view-or-better). */
+  loadForExport(id: number, assistantId: number): Promise<Result<{
+    title: string;
+    subjectId: number;
+    content: unknown;
+    headerConfig: unknown;
+    footerConfig: unknown;
+    pageConfig: unknown;
+  }>>;
+
+  /** Verifies create access to a subject/folder without writing; used to gate an import's unzip. */
+  authorizeImport(assistantId: number, subjectId: number, folderId: number | null): Promise<Result<void>>;
+
+  /** Creates a new document from an imported archive payload; never overwrites an existing one. */
+  createFromImport(assistantId: number, params: {
+    title: string;
+    subjectId: number;
+    folderId?: number | null;
+    content: unknown;
+    headerConfig?: unknown;
+    footerConfig?: unknown;
+    pageConfig?: unknown;
+  }): Promise<Result<DocumentDto>>;
+
   update(id: number, assistantId: number, dto: UpdateDocumentDto): Promise<Result<DocumentDto>>;
   delete(id: number, assistantId: number): Promise<Result<void>>;
   duplicate(id: number, assistantId: number, dto: DuplicateDocumentDto): Promise<Result<DocumentDto>>;
