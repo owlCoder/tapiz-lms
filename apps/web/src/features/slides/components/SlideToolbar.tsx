@@ -52,6 +52,9 @@ interface SlideToolbarProps {
   onAddText: () => void;
   onAddShape: (shape: ShapeKind) => void;
   onAddLine: (endArrow?: boolean) => void;
+  onAddImage: () => void;
+  /** True while an image upload is in flight; disables the insert action. */
+  imageUploading?: boolean;
   onDeleteElement: () => void;
   onDuplicateElement: () => void;
   onReorder: (direction: "front" | "back") => void;
@@ -313,6 +316,8 @@ export function SlideToolbar({
   onAddText,
   onAddShape,
   onAddLine,
+  onAddImage,
+  imageUploading,
   onDeleteElement,
   onDuplicateElement,
   onReorder,
@@ -481,6 +486,15 @@ export function SlideToolbar({
                   onClick={onAddText}
                 />
                 <span className="px-1 text-3xs text-txt-4">{t("toolbar.textGroupHint")}</span>
+              </RibbonGroup>
+              <RibbonGroup label={t("toolbar.mediaGroup")}>
+                <RibbonAction
+                  icon={<Icon.Image size={15} />}
+                  label={imageUploading ? t("toolbar.addImageBusy") : t("toolbar.addImage")}
+                  onClick={onAddImage}
+                  disabled={imageUploading}
+                />
+                <span className="px-1 text-3xs text-txt-4">{t("toolbar.mediaGroupHint")}</span>
               </RibbonGroup>
               <RibbonGroup label={t("toolbar.shapesGroup")}>
                 <div className="grid grid-cols-2 gap-x-1">

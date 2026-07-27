@@ -104,7 +104,11 @@
     "fullscreenEditor": "Szerkesztés teljes képernyőn",
     "exitFullscreenEditor": "Kilépés a teljes képernyőből",
     "applyBackgroundToAll": "Alkalmazás minden diára",
-    "protectGroup": "Védelem"
+    "protectGroup": "Védelem",
+    "mediaGroup": "Média",
+    "mediaGroupHint": "JPG, PNG vagy WebP, legfeljebb 5 MB",
+    "addImage": "Kép",
+    "addImageBusy": "Feltöltés..."
   },
   "about": {
     "panelTitle": "Az alkalmazásról",
@@ -193,9 +197,14 @@
     "error": "Nem sikerült elkészíteni a PDF-et. Próbálja újra."
   },
   "lease": {
-    "denied": "Valaki más éppen szerkeszti ezt a prezentációt. Csak megtekintésre nyílt meg.",
+    "denied": "{{name}} éppen most szerkeszti ezt a bemutatót. Csak megtekintésre nyílt meg.",
     "lost": "Egy másik felhasználó átvette a szerkesztést. Frissítse az oldalt a folytatáshoz.",
-    "readOnly": "Ezt a prezentációt csak megtekintésre osztották meg Önnel."
+    "readOnly": "Ezt a prezentációt csak megtekintésre osztották meg Önnel.",
+    "someone": "Egy másik oktató",
+    "subjectReadOnly": "Ezt a bemutatót azért látja, mert Ön is oktatja ezt a tantárgyat. Kérjen szerkesztési hozzáférést a tulajdonostól.",
+    "subjectReadOnlyBy": "Ezt a bemutatót azért látja, mert Ön is oktatja ezt a tantárgyat. Kérjen szerkesztési hozzáférést {{name}} oktatótól.",
+    "rowBusy": "Valaki éppen most szerkeszti ezt a bemutatót.",
+    "rowBusyBy": "{{name}} éppen most szerkeszti ezt a bemutatót."
   },
   "lock": {
     "badge": "Zárolva",
@@ -263,6 +272,77 @@
     "startTitle": "Készítsen emlékezetes prezentációt",
     "noDeckSelected": "Válasszon prezentációt, vagy kezdjen a 30 téma egyikével.",
     "create": "Új prezentáció",
-    "replaceConfirm": "Ez az összes diát {{count}} kezdő diára cseréli. Folytatja?"
+    "replaceConfirm": "Ez az összes diát {{count}} kezdő diára cseréli. Folytatja?",
+    "ungroupedYear": "Tanév nélkül"
+  },
+  "image": {
+    "tooLarge": "A kép nagyobb 5 MB-nál. Válasszon kisebb fájlt.",
+    "wrongType": "A képek csak JPG, PNG vagy WebP formátumúak lehetnek.",
+    "uploadFailed": "A képet nem sikerült feltölteni. Kérjük, próbálja újra."
+  },
+  "share": {
+    "action": "Megosztás",
+    "title": "Bemutató megosztása",
+    "sharedWith": "Megosztva a következőkkel",
+    "noShares": "Még senkinek nincs szerkesztési hozzáférése.",
+    "newShare": "Hozzáférés megadása",
+    "member": "Tantárgy oktatója",
+    "choose": "Válasszon...",
+    "permissionLabel": "Hozzáférési szint",
+    "permission": {
+      "view": "Csak megtekintés",
+      "edit": "Szerkesztheti"
+    },
+    "subjectHint": "A tantárgy minden oktatója már most megnyithatja ezt a bemutatót. Adjon szerkesztési hozzáférést, hogy valaki módosíthassa is.",
+    "confirm": "Hozzáférés megadása",
+    "cancel": "Mégse",
+    "removeAccess": "Hozzáférés visszavonása",
+    "success": "A hozzáférést megadtuk.",
+    "error": "A hozzáférés megadása nem sikerült.",
+    "removeSuccess": "A hozzáférést visszavontuk.",
+    "removeError": "A hozzáférés visszavonása nem sikerült."
+  },
+  "tree": {
+    "empty": "Itt még nincs semmi."
+  },
+  "errors": {
+    "generic": "Valami hiba történt. Kérjük, próbálja újra."
+  },
+  "access": {
+    "canEdit": "Szerkeszthető",
+    "canEditHint": "Ezt a bemutatót módosíthatja.",
+    "viewOnly": "Csak megtekintés",
+    "viewOnlyHint": "Megnyithatja és bemutathatja, de nem módosíthatja."
+  },
+  "folders": {
+    "create": "Új mappa",
+    "createSub": "Új almappa",
+    "createTitle": "Új mappa",
+    "createDescription": "Csoportosítsa az összetartozó bemutatókat.",
+    "renameTitle": "Mappa átnevezése",
+    "renameDescription": "Adjon a mappának világosabb nevet.",
+    "nameLabel": "Mappa neve",
+    "namePlaceholder": "Például Előadások",
+    "rename": "Átnevezés",
+    "delete": "Mappa törlése",
+    "deleteTitle": "Törli a mappát?",
+    "deleteDescription": "A(z) „{{name}}” törlésre kerül. A benne lévő bemutatók visszakerülnek a legfelső szintre.",
+    "empty": "Ez a mappa üres.",
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "created": "A mappa létrejött.",
+    "deleted": "A mappa törölve.",
+    "moved": "Áthelyezve.",
+    "createAction": "Létrehozás"
+  },
+  "finder": {
+    "subjectsTitle": "Tantárgyak",
+    "back": "Vissza",
+    "emptyFolder": "Ez a mappa üres.",
+    "itemCount_one": "{{count}} elem",
+    "itemCount_other": "{{count}} elem",
+    "newHere": "Új prezentáció itt",
+    "newFolderHere": "Új mappa itt",
+    "editedAt": "módosítva {{when}}"
   }
 }

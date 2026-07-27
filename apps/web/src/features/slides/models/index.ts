@@ -14,4 +14,9 @@ export type {
   DeckFolderNodeDto, CreateDeckFolderDto, UpdateDeckFolderDto, MoveDeckFolderDto,
 } from "@tapizlabs/sdk/contracts";
 export type { DeckTreeDto, DeckTreeBucket } from "@tapizlabs/sdk/contracts";
-export type { DeckLeaseDto, DeckSharedUnseenCountDto } from "@tapizlabs/sdk/contracts";
+/*
+ * `DeckSharedUnseenCountDto` is deliberately not re-exported: the "shared with me" unseen badge was
+ * dropped when every subject assistant gained implicit read access, so a count of unseen shares no
+ * longer points at anything the user can act on. The backend endpoints still exist.
+ */
+export type { DeckLeaseDto } from "@tapizlabs/sdk/contracts";

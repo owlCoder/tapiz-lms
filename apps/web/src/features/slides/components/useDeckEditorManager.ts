@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { EMPTY_DECK_CONTENT } from "@tapizlabs/sdk/contracts";
+import { EMPTY_DECK_CONTENT, DECK_CANVAS_WIDTH, DECK_CANVAS_HEIGHT } from "@tapizlabs/sdk/contracts";
 import type { DeckContent, DeckConfig, DeckDto, Slide, SlideElement, ShapeKind } from "../models";
 import { newId } from "../models/geometry";
 import { useDeckAutosave, useDeckLease, type DeckDraft } from "../hooks";
@@ -387,6 +387,38 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     } as SlideElement);
   }, [addElement, activeIndex]);
 
+  /**
+   * Places an already-uploaded image. `fileId` is a storage reference, never bytes, so a deck's
+   * jsonb stays small no matter how many images it holds.
+   *
+   * Sized to fit inside a centered half-canvas box at the image's true aspect ratio, so a portrait
+   * photo is not stretched into a landscape frame and the user has nothing to correct by hand.
+   */
+  const addImage = useCallback((fileId: string, intrinsic?: { width: number | null; height: number | null }) => {
+    const slide = draftRef.current.slides.slides[activeIndex];
+    if (!slide) return;
+
+    const maxW = DECK_CANVAS_WIDTH / 2;
+    const maxH = DECK_CANVAS_HEIGHT / 2;
+    let w = maxW;
+    let h = maxH;
+    if (intrinsic?.width && intrinsic?.height) {
+      const scale = Math.min(maxW / intrinsic.width, maxH / intrinsic.height);
+      w = Math.round(intrinsic.width * scale);
+      h = Math.round(intrinsic.height * scale);
+    }
+
+    addElement({
+      id: newId("e"), type: "image", fileId,
+      x: Math.round((DECK_CANVAS_WIDTH - w) / 2),
+      y: Math.round((DECK_CANVAS_HEIGHT - h) / 2),
+      w, h, rotation: 0, z: nextZ(slide),
+      // "contain" because the box already matches the aspect ratio; "cover" would crop on any
+      // later manual resize.
+      fit: "contain",
+    } as SlideElement);
+  }, [addElement, activeIndex]);
+
   const addLine = useCallback((endArrow = false) => {
     const slide = draftRef.current.slides.slides[activeIndex];
     if (!slide) return;
@@ -579,7 +611,7 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     addSlide, deleteSlide, moveSlide, duplicateSlide, copySlide, cutSlide, pasteSlide,
     slideClipboard,
     setSlideBackground, setAllSlideBackgrounds, setSlideNotes,
-    addText, addShape, addLine, updateElement, deleteElement, reorderElement, duplicateElement,
+    addText, addShape, addLine, addImage, updateElement, deleteElement, reorderElement, duplicateElement,
     copySelectedElements, cutSelectedElements, pasteElements,
     applyTemplate,
     undo, redo,

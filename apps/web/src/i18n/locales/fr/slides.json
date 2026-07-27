@@ -104,7 +104,11 @@
     "fullscreenEditor": "Édition en plein écran",
     "exitFullscreenEditor": "Quitter le plein écran",
     "applyBackgroundToAll": "Appliquer à toutes les diapositives",
-    "protectGroup": "Protection"
+    "protectGroup": "Protection",
+    "mediaGroup": "Médias",
+    "mediaGroupHint": "JPG, PNG ou WebP jusqu'à 5 Mo",
+    "addImage": "Image",
+    "addImageBusy": "Envoi..."
   },
   "about": {
     "panelTitle": "À propos",
@@ -193,9 +197,14 @@
     "error": "Nous n'avons pas pu créer le PDF. Veuillez réessayer."
   },
   "lease": {
-    "denied": "Quelqu'un d'autre modifie cette présentation en ce moment. Elle est ouverte en lecture seule.",
+    "denied": "{{name}} modifie cette présentation en ce moment. Elle est ouverte en lecture seule.",
     "lost": "Un autre utilisateur a repris la modification. Actualisez la page pour continuer.",
-    "readOnly": "Cette présentation a été partagée avec vous en lecture seule."
+    "readOnly": "Cette présentation a été partagée avec vous en lecture seule.",
+    "someone": "Un autre membre",
+    "subjectReadOnly": "Vous pouvez consulter cette présentation car vous enseignez cette matière. Demandez l'accès en modification au propriétaire.",
+    "subjectReadOnlyBy": "Vous pouvez consulter cette présentation car vous enseignez cette matière. Demandez l'accès en modification à {{name}}.",
+    "rowBusy": "Quelqu'un modifie cette présentation en ce moment.",
+    "rowBusyBy": "{{name}} modifie cette présentation en ce moment."
   },
   "lock": {
     "badge": "Verrouillée",
@@ -263,6 +272,77 @@
     "startTitle": "Créez une présentation mémorable",
     "noDeckSelected": "Choisissez une présentation ou commencez avec l'un des 30 thèmes.",
     "create": "Nouvelle présentation",
-    "replaceConfirm": "Toutes les diapositives seront remplacées par {{count}} diapositives de départ. Continuer ?"
+    "replaceConfirm": "Toutes les diapositives seront remplacées par {{count}} diapositives de départ. Continuer ?",
+    "ungroupedYear": "Sans année universitaire"
+  },
+  "image": {
+    "tooLarge": "Cette image dépasse 5 Mo. Choisissez un fichier plus léger.",
+    "wrongType": "Les images doivent être au format JPG, PNG ou WebP.",
+    "uploadFailed": "L'image n'a pas pu être envoyée. Veuillez réessayer."
+  },
+  "share": {
+    "action": "Partager",
+    "title": "Partager la présentation",
+    "sharedWith": "Partagé avec",
+    "noShares": "Personne n'a encore l'accès en modification.",
+    "newShare": "Accorder l'accès",
+    "member": "Membre de la matière",
+    "choose": "Choisir...",
+    "permissionLabel": "Niveau d'accès",
+    "permission": {
+      "view": "Lecture seule",
+      "edit": "Peut modifier"
+    },
+    "subjectHint": "Tous les enseignants de cette matière peuvent déjà ouvrir cette présentation. Accordez l'accès en modification pour qu'une personne puisse la modifier.",
+    "confirm": "Accorder l'accès",
+    "cancel": "Annuler",
+    "removeAccess": "Retirer l'accès",
+    "success": "Accès accordé.",
+    "error": "Impossible d'accorder l'accès.",
+    "removeSuccess": "Accès retiré.",
+    "removeError": "Impossible de retirer l'accès."
+  },
+  "tree": {
+    "empty": "Rien ici pour le moment."
+  },
+  "errors": {
+    "generic": "Une erreur est survenue. Veuillez réessayer."
+  },
+  "access": {
+    "canEdit": "Modification",
+    "canEditHint": "Vous pouvez modifier cette présentation.",
+    "viewOnly": "Lecture seule",
+    "viewOnlyHint": "Vous pouvez l'ouvrir et la présenter, mais pas la modifier."
+  },
+  "folders": {
+    "create": "Nouveau dossier",
+    "createSub": "Nouveau sous-dossier",
+    "createTitle": "Nouveau dossier",
+    "createDescription": "Regroupez les présentations qui vont ensemble.",
+    "renameTitle": "Renommer le dossier",
+    "renameDescription": "Donnez à ce dossier un nom plus clair.",
+    "nameLabel": "Nom du dossier",
+    "namePlaceholder": "Par exemple, Cours",
+    "rename": "Renommer",
+    "delete": "Supprimer le dossier",
+    "deleteTitle": "Supprimer le dossier ?",
+    "deleteDescription": "« {{name}} » sera supprimé. Les présentations qu'il contient reviennent au niveau supérieur.",
+    "empty": "Ce dossier est vide.",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "created": "Dossier créé.",
+    "deleted": "Dossier supprimé.",
+    "moved": "Déplacé.",
+    "createAction": "Créer"
+  },
+  "finder": {
+    "subjectsTitle": "Matières",
+    "back": "Retour",
+    "emptyFolder": "Ce dossier est vide.",
+    "itemCount_one": "{{count}} élément",
+    "itemCount_other": "{{count}} éléments",
+    "newHere": "Nouvelle présentation ici",
+    "newFolderHere": "Nouveau dossier ici",
+    "editedAt": "modifié {{when}}"
   }
 }

@@ -104,7 +104,11 @@
     "fullscreenEditor": "Full screen editing",
     "exitFullscreenEditor": "Exit full screen",
     "applyBackgroundToAll": "Apply to all slides",
-    "protectGroup": "Protection"
+    "protectGroup": "Protection",
+    "mediaGroup": "Media",
+    "mediaGroupHint": "JPG, PNG or WebP up to 5 MB",
+    "addImage": "Image",
+    "addImageBusy": "Uploading..."
   },
   "about": {
     "panelTitle": "About",
@@ -193,9 +197,14 @@
     "error": "We could not create the PDF. Please try again."
   },
   "lease": {
-    "denied": "Someone else is editing this presentation right now. It is open for viewing only.",
+    "denied": "{{name}} is editing this presentation right now. It is open for viewing only.",
     "lost": "Another user took over editing. Refresh the page to continue.",
-    "readOnly": "This presentation was shared with you for viewing only."
+    "readOnly": "This presentation was shared with you for viewing only.",
+    "someone": "Another member",
+    "subjectReadOnly": "You can view this presentation because you teach this subject. Ask its owner for edit access.",
+    "subjectReadOnlyBy": "You can view this presentation because you teach this subject. Ask {{name}} for edit access.",
+    "rowBusy": "Someone is editing this presentation right now.",
+    "rowBusyBy": "{{name}} is editing this presentation right now."
   },
   "lock": {
     "badge": "Locked",
@@ -263,6 +272,77 @@
     "startTitle": "Create a presentation people remember",
     "noDeckSelected": "Select an existing presentation or start with one of 30 carefully designed themes.",
     "create": "New presentation",
-    "replaceConfirm": "This will replace all existing slides with {{count}} starter slides. Continue?"
+    "replaceConfirm": "This will replace all existing slides with {{count}} starter slides. Continue?",
+    "ungroupedYear": "No academic year"
+  },
+  "image": {
+    "tooLarge": "That image is larger than 5 MB. Try a smaller file.",
+    "wrongType": "Images must be JPG, PNG or WebP.",
+    "uploadFailed": "The image could not be uploaded. Please try again."
+  },
+  "share": {
+    "action": "Share",
+    "title": "Share presentation",
+    "sharedWith": "Shared with",
+    "noShares": "No one has edit access yet.",
+    "newShare": "Give access",
+    "member": "Subject member",
+    "choose": "Choose...",
+    "permissionLabel": "Access level",
+    "permission": {
+      "view": "View only",
+      "edit": "Can edit"
+    },
+    "subjectHint": "Everyone teaching this subject can already open this presentation. Give edit access to let someone change it.",
+    "confirm": "Give access",
+    "cancel": "Cancel",
+    "removeAccess": "Remove access",
+    "success": "Access granted.",
+    "error": "Could not grant access.",
+    "removeSuccess": "Access removed.",
+    "removeError": "Could not remove access."
+  },
+  "tree": {
+    "empty": "Nothing here yet."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again."
+  },
+  "access": {
+    "canEdit": "Can edit",
+    "canEditHint": "You can change this presentation.",
+    "viewOnly": "View only",
+    "viewOnlyHint": "You can open and present this, but not change it."
+  },
+  "folders": {
+    "create": "New folder",
+    "createSub": "New subfolder",
+    "createTitle": "New folder",
+    "createDescription": "Group related presentations together.",
+    "renameTitle": "Rename folder",
+    "renameDescription": "Give this folder a clearer name.",
+    "nameLabel": "Folder name",
+    "namePlaceholder": "For example, Lectures",
+    "rename": "Rename",
+    "delete": "Delete folder",
+    "deleteTitle": "Delete folder?",
+    "deleteDescription": "“{{name}}” will be deleted. The presentations inside it move back to the top level.",
+    "empty": "This folder is empty.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "created": "Folder created.",
+    "deleted": "Folder deleted.",
+    "moved": "Moved.",
+    "createAction": "Create"
+  },
+  "finder": {
+    "subjectsTitle": "Subjects",
+    "back": "Back",
+    "emptyFolder": "This folder is empty.",
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} items",
+    "newHere": "New presentation here",
+    "newFolderHere": "New folder here",
+    "editedAt": "edited {{when}}"
   }
 }

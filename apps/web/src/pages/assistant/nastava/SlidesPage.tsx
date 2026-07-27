@@ -1,25 +1,25 @@
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, EmptyState, SkeletonPageHeader, Surface } from "@tapizlabs/ui";
+import { Button, EmptyState, InfoBanner, SkeletonPageHeader, Surface } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { SlidesWorkspace } from "../../../features/slides";
-import { AssistantSubjectPicker } from "../../../shared/components/shared/AssistantSubjectPicker";
 
 export default function SlidesPage() {
   const { t } = useTranslation("slides");
   const { data: rawSubjects = [], isLoading } = useMySubjects();
   const [desktopOnly, setDesktopOnly] = useState(false);
-  const [subjectId, setSubjectId] = useState<number | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
-  const subjects = rawSubjects
-    .filter((s) => s.isActive !== false)
-    .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+  const subjects = useMemo(
+    () => rawSubjects
+      .filter((s) => s.isActive !== false)
+      .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)),
+    [rawSubjects],
+  );
 
-  const hasSubjects = useMemo(() => subjects.length > 0, [subjects]);
-  const resolvedId = subjectId ?? subjects[0]?.id ?? null;
+  const hasSubjects = subjects.length > 0;
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 1279px)");
@@ -48,17 +48,7 @@ export default function SlidesPage() {
                 {t("list.create")}
               </Button>
             ) : null}
-            aside={hasSubjects ? (
-              <AssistantSubjectPicker
-                subjects={subjects}
-                selectedId={resolvedId}
-                onSelect={(nextId) => {
-                  setSubjectId(nextId);
-                  setCreateOpen(false);
-                }}
-                className="w-full"
-              />
-            ) : null}
+            aside={<InfoBanner text={t("page.info")} />}
           />
         )}
 
@@ -71,8 +61,7 @@ export default function SlidesPage() {
         {!isLoading && hasSubjects && !desktopOnly && (
           <div className="flex min-h-0 flex-1">
             <SlidesWorkspace
-              key={resolvedId}
-              subjectId={resolvedId}
+              subjects={subjects}
               createOpen={createOpen}
               onCreateOpenChange={setCreateOpen}
             />

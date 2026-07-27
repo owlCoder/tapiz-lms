@@ -2,8 +2,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ConfirmDialog, InfoBanner, SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
-import { useDeck, useDeckLock, useDeckPdfExport, useDeckTree, useDeckTreeMutations } from "../hooks";
-import { DeckList } from "./DeckList";
+import { useDeck, useDeckImageResolver, useDeckImages, useDeckLock, useDeckPdfExport, useDecksWorkspaceManager } from "../hooks";
+import type { Subject } from "../../../shared/models/Subject";
+import { useSubjectAssistants } from "../../subjects";
+import { DeckImageProvider } from "./canvas/DeckImageContext";
+import { INLINE_IMAGE_ACCEPT } from "../../../shared/hooks/useInlineImages";
+import { useToast } from "../../../shared/hooks/useToast";
+import { DeckSidebar } from "./DeckSidebar";
+import { DeckShareDialog } from "./DeckShareDialog";
+import { DeckFolderNameDialog } from "./DeckFolderNameDialog";
 import { SlideSorter } from "./SlideSorter";
 import { SlideToolbar } from "./SlideToolbar";
 import { PresentationMode } from "./PresentationMode";
@@ -14,7 +21,8 @@ import { DECK_TEMPLATES, getTemplateSlideCount } from "../templates/deckTemplate
 import { DecksHelpPanel } from "./DecksHelpPanel";
 
 interface SlidesWorkspaceProps {
-  subjectId: number | null;
+  /** Every active subject the assistant teaches; each gets its own tree section. */
+  subjects: Subject[];
   createOpen: boolean;
   onCreateOpenChange: (open: boolean) => void;
 }
@@ -23,7 +31,7 @@ interface SlidesWorkspaceProps {
 const EDITOR_EXIT_MS = 220;
 
 export function SlidesWorkspace({
-  subjectId,
+  subjects,
   createOpen,
   onCreateOpenChange,
 }: SlidesWorkspaceProps) {
@@ -35,10 +43,13 @@ export function SlidesWorkspace({
   const [presenting, setPresenting] = useState(false);
   const [presentationStartIndex, setPresentationStartIndex] = useState(0);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
-  const [galleryMode, setGalleryMode] = useState<"create" | "apply" | null>(null);
+  const [galleryMode, setGalleryMode] = useState<"apply" | null>(null);
   const [creating, setCreating] = useState(false);
-  const [deleteTarget, setDeleteTarget] = useState<{ id: number; title: string } | null>(null);
-  const [deletingDeckId, setDeletingDeckId] = useState<number | null>(null);
+  /*
+   * Where a new deck will land. Set from the tree (subject header or a folder's "new deck" action)
+   * and, for the page header's create button, defaulted to the first subject's root.
+   */
+  const [createTarget, setCreateTarget] = useState<{ subjectId: number; folderId: number | null } | null>(null);
   const [exitingSlideId, setExitingSlideId] = useState<string | null>(null);
   const deleteTimerRef = useRef<number | null>(null);
   /*
@@ -66,16 +77,85 @@ export function SlidesWorkspace({
     templateId: string;
   } | null>(null);
 
-  const { data: tree, isLoading } = useDeckTree(subjectId);
   const { data: deck } = useDeck(deckId);
-  const { createDeck, deleteDeck, duplicateDeck } = useDeckTreeMutations(subjectId);
-  const { setLocked, isPending: lockPending } = useDeckLock(deckId, subjectId);
+  const wm = useDecksWorkspaceManager(subjects, {
+    onDeckCreated: setDeckId,
+    onDeckDeleted: (id) => {
+      if (id === deckId) setDeckId(null);
+    },
+  });
+  /*
+   * Subject of the deck currently open, resolved from the loaded trees. The lock toggle invalidates
+   * that subject's tree, so the list badge stays in step with the editor.
+   */
+  const activeSubjectId = deck?.subjectId ?? (deckId != null ? wm.subjectIdOfDeck(deckId) : null);
+  const { setLocked, isPending: lockPending } = useDeckLock(deckId, activeSubjectId);
   const { exportPdf, isExporting: isExportingPdf } = useDeckPdfExport(deckId, deck?.title ?? "");
   // Only the owner may lock or unlock; an edit share sees the state but gets no control.
   const isOwner = deck?.permission === "owner";
+
+  /*
+   * Names for the read-only notices. Reuses the subject-assistants query the share dialog already
+   * loads (5 min staleTime, so this is a cache hit in practice) instead of widening the deck
+   * response with owner/lease-holder names that only these two strings need.
+   */
+  const { data: subjectAssistants = [] } = useSubjectAssistants(activeSubjectId);
+  const nameOf = (assistantId: number | null | undefined): string | null => {
+    if (assistantId == null) return null;
+    const member = subjectAssistants.find((m) => m.id === assistantId);
+    return member ? `${member.firstName} ${member.lastName}` : null;
+  };
+  const ownerName = nameOf(deck?.ownerAssistantId);
+  const leaseHolderName = nameOf(deck?.editingByAssistantId);
   const [unlockConfirmOpen, setUnlockConfirmOpen] = useState(false);
 
+  /*
+   * Where a create started from the page header (or the start card) lands: the tree's own buttons
+   * name a subject and folder, everything else falls back to the first subject's root. Resolved at
+   * submit time rather than stored, so `createOpen` toggling from the page needs no effect to sync.
+   */
+  const resolvedCreateTarget = createTarget
+    ?? (subjects[0] ? { subjectId: subjects[0].id, folderId: null } : null);
+
+  const startCreate = useCallback(() => {
+    setCreateTarget(null);
+    onCreateOpenChange(true);
+  }, [onCreateOpenChange]);
+
   const editor = useDeckEditorManager(deck ?? null);
+
+  const { showToast } = useToast();
+  const deckImages = useDeckImages(deckId, deck?.slides);
+  const resolveDeckImageUrl = useDeckImageResolver(deckImages);
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
+
+  const onAddImage = useCallback(() => {
+    imageInputRef.current?.click();
+  }, []);
+
+  const onImageSelected = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    // Cleared straight away so re-picking the same file still fires a change event.
+    e.target.value = "";
+    if (!file) return;
+
+    const problem = deckImages.validate(file);
+    if (problem) {
+      showToast(problem === "size" ? t("image.tooLarge") : t("image.wrongType"), false);
+      return;
+    }
+
+    setUploadingImage(true);
+    try {
+      const { fileId, width, height } = await deckImages.uploadImage(file);
+      editor.addImage(fileId, { width, height });
+    } catch {
+      showToast(t("image.uploadFailed"), false);
+    } finally {
+      setUploadingImage(false);
+    }
+  }, [deckImages, editor, showToast, t]);
   const {
     activeIndex,
     canEdit,
@@ -329,12 +409,21 @@ export function SlidesWorkspace({
    */
   const leaseNotice =
     editor.isLocked ? null
-    : editor.leaseState === "denied" ? t("lease.denied")
+    : editor.leaseState === "denied" ? t("lease.denied", { name: leaseHolderName ?? t("lease.someone") })
     : editor.leaseState === "lost" ? t("lease.lost")
-    : deck && deck.permission === "view" ? t("lease.readOnly")
+    /*
+     * `subject` is the implicit grant every assistant on the subject gets, so unlike a deliberate
+     * `view` share the reader may not know why they cannot edit, or who can let them. Naming the
+     * owner turns a dead end into an action ("ask them"), which is why this case is split out
+     * rather than folded into the generic read-only string.
+     */
+    : deck?.permission === "subject"
+      ? ownerName ? t("lease.subjectReadOnlyBy", { name: ownerName }) : t("lease.subjectReadOnly")
+    : deck?.permission === "view" ? t("lease.readOnly")
     : null;
 
   return (
+    <DeckImageProvider value={resolveDeckImageUrl}>
     <div
       ref={workspaceRef}
       className={`slides-workspace relative flex min-h-0 w-full flex-none overflow-hidden rounded-2xl border border-border/70 bg-ink-100 shadow-lg${
@@ -342,22 +431,32 @@ export function SlidesWorkspace({
       }`}
     >
       {!deck ? (
-        <div className="flex min-h-0 flex-col">
-          <DeckList
-            tree={tree}
-            isLoading={isLoading}
-            activeDeckId={deckId}
-            deletingDeckId={deletingDeckId}
-            onCreate={() => onCreateOpenChange(true)}
-            onSelect={setDeckId}
-            onDelete={async (id) => {
-              const allDecks = [...(tree?.mine.decks ?? []), ...(tree?.shared.decks ?? [])];
-              const target = allDecks.find((item) => item.id === id);
-              setDeleteTarget({ id, title: target?.title ?? t("list.untitled") });
-            }}
-            onDuplicate={async (id) => { await duplicateDeck(id); }}
-          />
-        </div>
+        <DeckSidebar
+          sections={wm.sections}
+          wm={wm}
+          isLoading={wm.isLoading}
+          activeDeckId={deckId}
+          onSelectDeck={setDeckId}
+          onRequestCreate={(nextSubjectId, folderId) => {
+            setCreateTarget({ subjectId: nextSubjectId, folderId });
+            onCreateOpenChange(true);
+          }}
+        />
+      ) : null}
+
+      {wm.shareTarget ? (
+        <DeckShareDialog
+          // Remounts per deck, so share state never leaks between decks.
+          key={wm.shareTarget.id}
+          open
+          deckId={wm.shareTarget.id}
+          deckTitle={wm.shareTarget.title}
+          subjectId={wm.shareTarget.subjectId}
+          ownerAssistantId={wm.shareTarget.ownerAssistantId}
+          onClose={() => wm.setShareTarget(null)}
+          onShare={wm.submitShare}
+          onUnshare={wm.submitUnshare}
+        />
       ) : null}
 
       {!deck ? (
@@ -372,7 +471,7 @@ export function SlidesWorkspace({
             </p>
             <button
               type="button"
-              onClick={() => onCreateOpenChange(true)}
+              onClick={() => startCreate()}
               className="btn-primary mx-auto mt-5 flex h-11 items-center gap-2 px-5 text-sm"
             >
               <Icon.Plus size={16} />
@@ -384,7 +483,7 @@ export function SlidesWorkspace({
                 <button
                   key={template.id}
                   type="button"
-                  onClick={() => setGalleryMode("create")}
+                  onClick={() => startCreate()}
                   className="rounded-xl border border-border/60 bg-ink-200/60 p-3 transition hover:-translate-y-0.5 hover:border-border-hi"
                 >
                   <span className="flex gap-1.5">
@@ -417,6 +516,8 @@ export function SlidesWorkspace({
             onAddText={() => editor.addText()}
             onAddShape={editor.addShape}
             onAddLine={editor.addLine}
+            onAddImage={onAddImage}
+            imageUploading={uploadingImage}
             onDeleteElement={() => editor.selectedId && editor.deleteElement(editor.selectedId)}
             onDuplicateElement={() => editor.selectedId && editor.duplicateElement(editor.selectedId)}
             onReorder={(dir) => editor.selectedId && editor.reorderElement(editor.selectedId, dir)}
@@ -570,17 +671,23 @@ export function SlidesWorkspace({
         onClose={() => {
           if (!creating) {
             onCreateOpenChange(false);
+            setCreateTarget(null);
             setGalleryMode(null);
           }
         }}
         onCreate={async (title, templateId) => {
-          if (subjectId == null) return;
+          if (!resolvedCreateTarget) return;
           setCreating(true);
           try {
-            const created = await createDeck({ title, subjectId });
+            const created = await wm.createDeck(
+              resolvedCreateTarget.subjectId,
+              resolvedCreateTarget.folderId,
+              title,
+            );
             setPendingTemplate({ deckId: created.id, templateId });
             setDeckId(created.id);
             onCreateOpenChange(false);
+            setCreateTarget(null);
             setGalleryMode(null);
           } finally {
             setCreating(false);
@@ -615,29 +722,53 @@ export function SlidesWorkspace({
         />
       ) : null}
 
-      {deleteTarget ? (
+      {wm.deckDeleteTarget ? (
         <ConfirmDialog
           title={t("list.deleteTitle")}
-          description={t("list.deleteDescription", { title: deleteTarget.title })}
+          description={t("list.deleteDescription", { title: wm.deckDeleteTarget.title })}
           confirmLabel={t("list.delete")}
           danger
           icon={<Icon.Trash size={16} />}
-          loading={deletingDeckId === deleteTarget.id}
-          onConfirm={() => {
-            if (deletingDeckId !== null) return;
-            setDeletingDeckId(deleteTarget.id);
-            void deleteDeck(deleteTarget.id)
-              .then(() => {
-                if (deleteTarget.id === deckId) setDeckId(null);
-                setDeleteTarget(null);
-              })
-              .finally(() => setDeletingDeckId(null));
-          }}
+          loading={wm.deletingDeckId === wm.deckDeleteTarget.id}
+          onConfirm={() => { void wm.confirmDeleteDeck(); }}
           onCancel={() => {
-            if (deletingDeckId === null) setDeleteTarget(null);
+            if (wm.deletingDeckId === null) wm.setDeckDeleteTarget(null);
           }}
         />
       ) : null}
+
+      {wm.folderDeleteTarget ? (
+        <ConfirmDialog
+          title={t("folders.deleteTitle")}
+          description={t("folders.deleteDescription", { name: wm.folderDeleteTarget.name })}
+          confirmLabel={t("folders.delete")}
+          cancelLabel={t("folders.cancel")}
+          danger
+          icon={<Icon.Trash size={16} />}
+          loading={wm.dialogBusy}
+          onConfirm={() => { void wm.confirmDeleteFolder(); }}
+          onCancel={() => {
+            if (!wm.dialogBusy) wm.setFolderDeleteTarget(null);
+          }}
+        />
+      ) : null}
+
+      <DeckFolderNameDialog
+        state={wm.nameDialog}
+        busy={wm.dialogBusy}
+        onCancel={wm.closeNameDialog}
+        onSubmit={(value) => { void wm.submitNameDialog(value); }}
+      />
+
+      {/* Hidden picker driven by the ribbon Insert > Image action. */}
+      <input
+        ref={imageInputRef}
+        type="file"
+        accept={INLINE_IMAGE_ACCEPT}
+        className="hidden"
+        onChange={(e) => { void onImageSelected(e); }}
+      />
     </div>
+    </DeckImageProvider>
   );
 }

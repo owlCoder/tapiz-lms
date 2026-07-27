@@ -106,7 +106,11 @@
     "fullscreenEditor": "Uređivanje preko celog ekrana",
     "exitFullscreenEditor": "Izađi iz punog ekrana",
     "applyBackgroundToAll": "Primeni na sve slajdove",
-    "protectGroup": "Zaštita"
+    "protectGroup": "Zaštita",
+    "mediaGroup": "Mediji",
+    "mediaGroupHint": "JPG, PNG ili WebP do 5 MB",
+    "addImage": "Slika",
+    "addImageBusy": "Šaljem..."
   },
   "about": {
     "panelTitle": "O aplikaciji",
@@ -195,9 +199,14 @@
     "error": "Nismo uspeli da napravimo PDF. Pokušajte ponovo."
   },
   "lease": {
-    "denied": "Neko drugi trenutno uređuje ovu prezentaciju. Otvorena je samo za pregled.",
+    "denied": "{{name}} trenutno uređuje ovu prezentaciju. Otvorena je samo za pregled.",
     "lost": "Uređivanje je preuzeo drugi korisnik. Osvežite stranicu da nastavite.",
-    "readOnly": "Ova prezentacija je deljena sa vama samo za pregled."
+    "readOnly": "Ova prezentacija je deljena sa vama samo za pregled.",
+    "someone": "Drugi član",
+    "subjectReadOnly": "Prezentaciju vidite jer predajete na ovom predmetu. Zatražite pristup za izmenu od vlasnika.",
+    "subjectReadOnlyBy": "Prezentaciju vidite jer predajete na ovom predmetu. Zatražite pristup za izmenu od {{name}}.",
+    "rowBusy": "Neko trenutno uređuje ovu prezentaciju.",
+    "rowBusyBy": "{{name}} trenutno uređuje ovu prezentaciju."
   },
   "lock": {
     "badge": "Zaključano",
@@ -267,6 +276,78 @@
     "startTitle": "Napravite prezentaciju koja se pamti",
     "noDeckSelected": "Izaberite postojeću prezentaciju ili počnite od jedne od 30 pažljivo dizajniranih tema.",
     "create": "Nova prezentacija",
-    "replaceConfirm": "Ovo će zameniti sve postojeće slajdove sa {{count}} početnih slajdova. Nastaviti?"
+    "replaceConfirm": "Ovo će zameniti sve postojeće slajdove sa {{count}} početnih slajdova. Nastaviti?",
+    "ungroupedYear": "Bez školske godine"
+  },
+  "image": {
+    "tooLarge": "Slika je veća od 5 MB. Izaberite manju datoteku.",
+    "wrongType": "Slike moraju biti JPG, PNG ili WebP.",
+    "uploadFailed": "Slika nije poslata. Pokušajte ponovo."
+  },
+  "share": {
+    "action": "Podeli",
+    "title": "Podeli prezentaciju",
+    "sharedWith": "Podeljeno sa",
+    "noShares": "Niko još nema pristup za izmenu.",
+    "newShare": "Dodeli pristup",
+    "member": "Član predmeta",
+    "choose": "Izaberite...",
+    "permissionLabel": "Nivo pristupa",
+    "permission": {
+      "view": "Samo pregled",
+      "edit": "Može da menja"
+    },
+    "subjectHint": "Svi koji predaju na ovom predmetu već mogu da otvore prezentaciju. Dodelite pristup za izmenu da bi neko mogao da je menja.",
+    "confirm": "Dodeli pristup",
+    "cancel": "Otkaži",
+    "removeAccess": "Ukloni pristup",
+    "success": "Pristup je dodeljen.",
+    "error": "Dodeljivanje pristupa nije uspelo.",
+    "removeSuccess": "Pristup je uklonjen.",
+    "removeError": "Uklanjanje pristupa nije uspelo."
+  },
+  "tree": {
+    "empty": "Ovde još nema ničega."
+  },
+  "errors": {
+    "generic": "Nešto nije u redu. Probajte ponovo."
+  },
+  "access": {
+    "canEdit": "Može izmene",
+    "canEditHint": "Možete menjati ovu prezentaciju.",
+    "viewOnly": "Samo pregled",
+    "viewOnlyHint": "Možete je otvoriti i prikazati, ali ne i menjati."
+  },
+  "folders": {
+    "create": "Nova fascikla",
+    "createSub": "Nova podfascikla",
+    "createTitle": "Nova fascikla",
+    "createDescription": "Grupišite srodne prezentacije na jednom mestu.",
+    "renameTitle": "Preimenuj fasciklu",
+    "renameDescription": "Dajte fascikli jasnije ime.",
+    "nameLabel": "Naziv fascikle",
+    "namePlaceholder": "Na primer, Predavanja",
+    "rename": "Preimenuj",
+    "delete": "Izbriši fasciklu",
+    "deleteTitle": "Izbrisati fasciklu?",
+    "deleteDescription": "„{{name}}“ će biti izbrisana. Prezentacije iz nje vraćaju se na najviši nivo.",
+    "empty": "Ova fascikla je prazna.",
+    "save": "Sačuvaj",
+    "cancel": "Otkaži",
+    "created": "Fascikla je kreirana.",
+    "deleted": "Fascikla je izbrisana.",
+    "moved": "Premešteno.",
+    "createAction": "Kreiraj"
+  },
+  "finder": {
+    "subjectsTitle": "Predmeti",
+    "back": "Nazad",
+    "emptyFolder": "Ovaj folder je prazan.",
+    "itemCount_one": "{{count}} stavka",
+    "itemCount_few": "{{count}} stavke",
+    "itemCount_other": "{{count}} stavki",
+    "newHere": "Nova prezentacija ovde",
+    "newFolderHere": "Novi folder ovde",
+    "editedAt": "izmenjeno {{when}}"
   }
 }
