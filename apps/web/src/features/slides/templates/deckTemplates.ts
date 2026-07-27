@@ -141,10 +141,10 @@ export const DECK_TEMPLATE_CATEGORIES: Array<"Sve" | DeckTemplateCategory> = [
 
 export const DECK_TEMPLATES: DeckTemplate[] = [
   /*
-   * OIB_01 / OIB_02 are the two full lesson decks, kept as their own entries so
-   * the themes they are drawn on stay ordinary 8-slide starters. They are
-   * working entries for reviewing the rendered lessons, not finished product
-   * names — rename them before this reaches students.
+   * OIB_01 … OIB_04 are the full lesson decks, kept as their own entries so the
+   * themes they are drawn on stay ordinary 8-slide starters. They are working
+   * entries for reviewing the rendered lessons, not finished product names —
+   * rename them before this reaches students.
    */
   {
     id: "mint-signal",
@@ -632,6 +632,11 @@ function slide(background: string, elements: SlideElement[], notes?: string): Sl
  */
 function frame(theme: DeckTemplate, background: string, number: string, section: string): SlideElement[] {
   const { palette, fontFamily } = theme;
+  /* Every slide opens with its frame, so this is where the heading measurement
+     from the previous slide is cleared. Without it a slide that centres content
+     without calling `lessonHeading` would inherit the last slide's heading
+     bottom and place its band against a heading that is not there. */
+  lastHeadingBottom = BODY_TOP;
   return [
     /* Slide chrome stays locked: it is the backdrop every other element sits on,
        and dragging it is never what the author meant. Unlock from the canvas
@@ -671,6 +676,88 @@ const CYRILLIC_TECH_TOKENS = [
   "Denial of service",
   "Threat modeling",
   "threat modeling",
+  /*
+   * Lesson 03/04 vocabulary. Ordered before the shorter tokens below for the
+   * same reason "HTTPS" precedes "HTTP": the matcher takes the first token that
+   * fits, so "credential stuffing" has to be offered before "Credential", and
+   * "mass assignment" before "assignment", or the tail is letter-mapped and the
+   * phrase comes out half Latin, half Cyrillic.
+   */
+  "Insecure Direct Object Reference",
+  /*
+   * "TypeScript", "DevTools", "phishing" and "hashing" were being letter-mapped
+   * into "ТипеСцрипт", "ДевТоолс", "пхисхинг" and "хасхинг". The first two are
+   * product names and the second two are terms the field uses in Latin; the
+   * transliterated forms are not words in Serbian. "hashing" must follow
+   * "password hashing" so the two-word form still wins.
+   */
+  "TypeScript",
+  "JavaScript",
+  "DevTools",
+  "Host header",
+  "Host",
+  "phishing",
+  "Phishing",
+  "hashing",
+  "Hashing",
+  "separation of duties",
+  "credential stuffing",
+  "Credential stuffing",
+  "prototype pollution",
+  "Prototype pollution",
+  "mass assignment",
+  "Mass assignment",
+  "least privilege",
+  "Least privilege",
+  "rate limiting",
+  "Rate limiting",
+  "rate limita",
+  "rate limit",
+  "brute-force",
+  "Brute-force",
+  "user enumeration",
+  "User enumeration",
+  "backup kodovi",
+  "Backup kodovi",
+  "hardware token",
+  "updateSchema",
+  "displayName",
+  "passphrase",
+  "middleware",
+  "allowlist",
+  "Allowlist",
+  "lockout",
+  "monitoring",
+  "Monitoring",
+  "alerting",
+  "fingerprint",
+  "endpoint",
+  "Endpoint",
+  "bypass",
+  "Bypass",
+  "Default",
+  "default",
+  "resourceId",
+  "tenantId",
+  "userId",
+  "isAdmin",
+  "ownerId",
+  "balance",
+  "status",
+  "scope",
+  "Scope",
+  "sendStatus",
+  "findUnique",
+  "req.body",
+  "TOTP",
+  "MFA",
+  "2FA",
+  "SMS",
+  "PIN",
+  "DAC",
+  "MAC",
+  "ABAC",
+  "ORM",
   "role header",
   "session cookie",
   "audit trail",
@@ -867,11 +954,54 @@ const HEADING_TITLE_Y = 196;
  * space that is actually free, which keeps a two-row slide and a five-row slide
  * looking equally deliberate.
  */
-const BODY_TOP = 400;
+const BODY_TOP = 366;
 const BODY_BOTTOM = 1010;
 
+/*
+ * Centring alone is not enough on a projector. A one-line heading ends around
+ * 300u, so a band centred in [400, 1010] opened a 150-300u hole between the
+ * title and the content while the slide still ended short of the foot: the eye
+ * read a gap in the middle rather than a margin. Rendering all 55 lesson slides
+ * showed it on 43 of them.
+ *
+ * The band is therefore capped as well as centred. `MAX_HEAD_GAP` keeps the
+ * content visually attached to the heading it belongs to, and the floor drops
+ * to 366 so a short-heading slide can start higher instead of being held down
+ * by a constant chosen for the tallest title.
+ */
+const MAX_HEAD_GAP = 130;
+
+/**
+ * Bottom edge of the heading on the slide currently being built.
+ *
+ * `lessonHeading` measures its own title, so only it knows where the heading
+ * actually ends: a one-line title finishes near 284u and a three-line one past
+ * 430u. `centreBand` previously capped the gap against the constant `BODY_TOP`
+ * instead, which is why a short heading still left a 200u+ hole. The builders
+ * call `lessonHeading` immediately before the body helper on every slide, so
+ * recording the measurement as it is produced keeps the two in step without
+ * threading an extra argument through six helpers.
+ */
+let lastHeadingBottom = BODY_TOP;
+
 function centreBand(height: number, top = BODY_TOP, bottom = BODY_BOTTOM): number {
-  return Math.max(top, Math.round(top + (bottom - top - height) / 2));
+  const floor = Math.max(top, lastHeadingBottom + 56);
+  const centred = Math.max(floor, Math.round(floor + (bottom - floor - height) / 2));
+  return Math.min(centred, lastHeadingBottom + MAX_HEAD_GAP);
+}
+
+/**
+ * Top of a body block that is laid out inline rather than through one of the
+ * band helpers (the checklist, rezime and pravila lists, and the two-column
+ * card slides).
+ *
+ * These all used a literal `470`, chosen before the type scale grew. Because
+ * they never went through `centreBand`, they kept a ~190u gap under a one-line
+ * heading no matter what the heading measured. `bodyTop` gives them the same
+ * heading-relative anchor without changing how they stack their own rows.
+ */
+function bodyTop(): number {
+  return Math.max(BODY_TOP, lastHeadingBottom + 56);
 }
 
 /**
@@ -932,6 +1062,7 @@ function lessonHeading(
   const size = compact ? T.titleCompact : T.title;
   const width = compact ? 1660 : 1500;
   const height = textHeight(title, size, width, 1.0);
+  lastHeadingBottom = HEADING_TITLE_Y + height;
   return [
     textElement(kicker.toUpperCase(), M, HEADING_KICKER_Y, 1300, lineBox(T.kicker), {
       color: p.accent, size: T.kicker, font: f, bold: true, letterSpacing: 3, vAlign: "middle",
@@ -1068,7 +1199,14 @@ function lessonCards(
   const titleTop = 30 + numberH + 14;
   const detailTop = titleTop + titleH + 12;
   const detailH = Math.max(...items.map(([, , detail]) => textHeight(detail, detailSize, inner, 1.3, f, false)));
-  const bandHeight = Math.max(height, detailTop + detailH + 28);
+  /*
+   * `height` is a minimum, but the callers' 300u default was taller than the
+   * copy needs, so every ribbon carried ~90u of empty tint under its last line
+   * and read as a half-filled box on a projector. The content height wins
+   * whenever it is larger; the floor only keeps a one-line ribbon from looking
+   * cramped.
+   */
+  const bandHeight = Math.max(Math.min(height, 232), detailTop + detailH + 30);
   const bandY = y ?? centreBand(bandHeight);
   /*
    * The prototype's `.terms-ribbon` is one continuous band, not a row of
