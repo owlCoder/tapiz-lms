@@ -25,6 +25,7 @@ export interface DeckTree200ResponseMineDecksInner {
     'slideCount': number;
     'themeId': string | null;
     'locked': boolean;
+    'editingByAssistantId': number | null;
     'updatedAt': string;
 }
 
@@ -32,6 +33,7 @@ export const DeckTree200ResponseMineDecksInnerPermissionEnum = {
     owner: 'owner',
     edit: 'edit',
     view: 'view',
+    subject: 'subject',
 } as const;
 
 export type DeckTree200ResponseMineDecksInnerPermissionEnum = typeof DeckTree200ResponseMineDecksInnerPermissionEnum[keyof typeof DeckTree200ResponseMineDecksInnerPermissionEnum];

@@ -48,6 +48,7 @@ export const DocumentCreate201ResponsePermissionEnum = {
     owner: 'owner',
     edit: 'edit',
     view: 'view',
+    subject: 'subject',
 } as const;
 
 export type DocumentCreate201ResponsePermissionEnum = typeof DocumentCreate201ResponsePermissionEnum[keyof typeof DocumentCreate201ResponsePermissionEnum];

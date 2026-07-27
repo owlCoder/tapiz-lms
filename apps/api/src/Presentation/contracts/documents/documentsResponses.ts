@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-const permission = z.enum(["owner", "edit", "view"]);
+/** `subject` = implicit read-only access from teaching the subject; see DocumentPermission.ts. */
+const permission = z.enum(["owner", "edit", "view", "subject"]);
 const sharePermission = z.enum(["view", "edit"]);
 
 const footerAlign = z.enum(["left", "center", "right"]);
@@ -66,6 +67,8 @@ const documentNodeSchema = z.object({
   sortOrder: z.int(),
   permission,
   sharedByAssistantId: z.int().nullable(),
+  /** Lease holder, or null when there is no live lease (expiry applied in SQL). */
+  editingByAssistantId: z.int().nullable(),
   updatedAt: z.string(),
 });
 
@@ -133,4 +136,21 @@ export const documentFolderSchema = z.object({
   sort_order: z.int(),
   createdAt: z.string(),
   updatedAt: z.string(),
+});
+
+/**
+ * Ably token request, forwarded verbatim to the browser SDK.
+ *
+ * Deliberately opaque: these are Ably's own signed fields and the client only hands them straight
+ * back to Ably. Typed loosely on purpose so an Ably SDK change does not fail response validation on
+ * a payload this API never interprets.
+ */
+export const realtimeTokenSchema = z.object({
+  keyName: z.string(),
+  timestamp: z.number(),
+  nonce: z.string(),
+  mac: z.string(),
+  clientId: z.string().optional(),
+  capability: z.string().optional(),
+  ttl: z.number().optional(),
 });

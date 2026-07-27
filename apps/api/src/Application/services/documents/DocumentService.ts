@@ -40,6 +40,27 @@ export class DocumentService implements IDocumentService {
     return Ok(toDocumentDto(found.value.document, found.value.permission));
   }
 
+  /**
+   * Owner/edit only — embedding an image is a content edit, so a viewer (or someone holding just
+   * the implicit `subject` grant) cannot upload one. No lock check: documents have no owner lock,
+   * unlike decks.
+   */
+  async authorizeImageUpload(id: number, assistantId: number): Promise<Result<{ subjectId: number }>> {
+    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate dozvolu za izmenu");
+    if (isErr(found)) return found as Result<{ subjectId: number }>;
+    if (found.value.permission !== "owner" && found.value.permission !== "edit") {
+      return ErrCode(MessageCode.ACCESS_DENIED);
+    }
+    return Ok({ subjectId: found.value.document.subject_id });
+  }
+
+  /** View-or-better, matching `getById`: whoever may read the document may render its images. */
+  async authorizeImageRead(id: number, assistantId: number): Promise<Result<{ subjectId: number }>> {
+    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovom dokumentu");
+    if (isErr(found)) return found as Result<{ subjectId: number }>;
+    return Ok({ subjectId: found.value.document.subject_id });
+  }
+
   async create(assistantId: number, dto: CreateDocumentDto): Promise<Result<DocumentDto>> {
     const access = await this.accessPolicy.ensureSubjectAccess(assistantId, dto.subjectId, "Nemate pristup ovom predmetu");
     if (isErr(access)) return access;

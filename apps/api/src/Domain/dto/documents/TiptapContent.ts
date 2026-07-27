@@ -23,7 +23,9 @@ export type AllowedNodeType =
   | "tableHeader"
   | "tableCell"
   | "text"
-  | "hardBreak";
+  | "hardBreak"
+  /** Inline image; carries a storage `fileId` attr, never a `src`. See `tiptapSanitizer`. */
+  | "image";
 
 export interface TiptapMark {
   type: string;

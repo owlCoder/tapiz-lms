@@ -28753,7 +28753,8 @@
                                 "enum": [
                                   "owner",
                                   "edit",
-                                  "view"
+                                  "view",
+                                  "subject"
                                 ]
                               },
                               "sharedByAssistantId": {
@@ -28809,10 +28810,17 @@
                                 "enum": [
                                   "owner",
                                   "edit",
-                                  "view"
+                                  "view",
+                                  "subject"
                                 ]
                               },
                               "sharedByAssistantId": {
+                                "nullable": true,
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "editingByAssistantId": {
                                 "nullable": true,
                                 "type": "integer",
                                 "minimum": -9007199254740991,
@@ -28830,6 +28838,7 @@
                               "sortOrder",
                               "permission",
                               "sharedByAssistantId",
+                              "editingByAssistantId",
                               "updatedAt"
                             ],
                             "additionalProperties": false
@@ -28879,7 +28888,8 @@
                                 "enum": [
                                   "owner",
                                   "edit",
-                                  "view"
+                                  "view",
+                                  "subject"
                                 ]
                               },
                               "sharedByAssistantId": {
@@ -28935,10 +28945,17 @@
                                 "enum": [
                                   "owner",
                                   "edit",
-                                  "view"
+                                  "view",
+                                  "subject"
                                 ]
                               },
                               "sharedByAssistantId": {
+                                "nullable": true,
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "editingByAssistantId": {
                                 "nullable": true,
                                 "type": "integer",
                                 "minimum": -9007199254740991,
@@ -28956,6 +28973,7 @@
                               "sortOrder",
                               "permission",
                               "sharedByAssistantId",
+                              "editingByAssistantId",
                               "updatedAt"
                             ],
                             "additionalProperties": false

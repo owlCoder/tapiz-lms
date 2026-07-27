@@ -38,6 +38,7 @@ import kotlinx.serialization.Contextual
  * @param sortOrder 
  * @param permission 
  * @param sharedByAssistantId 
+ * @param editingByAssistantId 
  * @param updatedAt 
  */
 @Serializable
@@ -65,6 +66,9 @@ data class DocumentTree200ResponseMineDocumentsInner (
     @SerialName(value = "sharedByAssistantId")
     val sharedByAssistantId: kotlin.Int?,
 
+    @SerialName(value = "editingByAssistantId")
+    val editingByAssistantId: kotlin.Int?,
+
     @SerialName(value = "updatedAt")
     val updatedAt: kotlin.String
 
@@ -73,13 +77,14 @@ data class DocumentTree200ResponseMineDocumentsInner (
     /**
      * 
      *
-     * Values: owner,edit,view
+     * Values: owner,edit,view,subject
      */
     @Serializable
     enum class Permission(val value: kotlin.String) {
         @SerialName(value = "owner") owner("owner"),
         @SerialName(value = "edit") edit("edit"),
-        @SerialName(value = "view") view("view");
+        @SerialName(value = "view") view("view"),
+        @SerialName(value = "subject") subject("subject");
     }
 
 }

@@ -1,11 +1,16 @@
 import { Hono } from "hono";
 import type { IDeckService } from "../../../Domain/services/decks/IDeckService";
 import type { DeckPdfClient } from "../../../Application/services/decks/DeckPdfClient";
+import type { InlineImageService } from "../../../Application/services/media/InlineImageService";
 import { sendError } from "../../middleware/errorHandler";
 import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
+import { authenticate, authorize } from "../../middleware/auth";
+import { requireFeature } from "../../middleware/planGuard";
+import { parseParams, checkInlineImageSize, isUuid } from "../../middleware/validate";
+import { deckIdParamSchema } from "../../schemas/deckSchemas";
 import {
   deckAcquireLeaseContract,
   deckCreateContract,
@@ -27,7 +32,11 @@ import {
   decksContractManifest,
 } from "../../contracts/decks/decksContracts";
 
-export function createDeckRouter(deckService: IDeckService, pdfClient: DeckPdfClient): Hono {
+export function createDeckRouter(
+  deckService: IDeckService,
+  pdfClient: DeckPdfClient,
+  imageService: InlineImageService,
+): Hono {
   const r = new Hono();
 
   mountContractRouter(r, decksContractManifest, {
@@ -150,6 +159,72 @@ export function createDeckRouter(deckService: IDeckService, pdfClient: DeckPdfCl
       return respond(c, deckUnshareContract, 200, { ok: true });
     },
   });
+
+  /*
+   * BLOCKED from contract migration, same reason as material attachments: true multipart upload.
+   * `checkUploadSize` has to run before `arrayBuffer()` so oversized bodies are never buffered, and
+   * the MIME/magic-number check needs the raw `File` — neither is expressible through the contract's
+   * Zod `body`. Middleware is applied by hand to match exactly what `mountContractRouter` would add
+   * for this manifest (authenticate → assistant → 'decks' feature gate).
+   */
+  r.post(
+    "/:id/images",
+    authenticate,
+    authorize("assistant"),
+    requireFeature("decks"),
+    async (c) => {
+      const { id: deckId } = parseParams(c, deckIdParamSchema);
+      const assistantId = c.get("user").sub;
+
+      // Authorize BEFORE touching the body: an unauthorized caller should never get as far as
+      // having their upload buffered.
+      const auth = await deckService.authorizeImageUpload(deckId, assistantId);
+      if (!auth.ok) return sendError(c, auth.error, auth.statusCode);
+
+      let form: FormData;
+      try { form = await c.req.formData(); } catch { return sendError(c, structuredError(MessageCode.INVALID_MULTIPART), 400); }
+      const fileField = form.get("file");
+      if (!fileField || typeof fileField === "string") {
+        return sendError(c, structuredError(MessageCode.FILE_FIELD_REQUIRED), 400);
+      }
+      const file = fileField as File;
+      checkInlineImageSize(c, file);
+
+      const result = await imageService.upload({
+        subjectId: auth.value.subjectId,
+        actorId: assistantId,
+        folderPath: `decks/${deckId}`,
+        fileName: file.name || "slika",
+        mimeType: file.type || "application/octet-stream",
+        buffer: Buffer.from(await file.arrayBuffer()),
+      });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return c.json(result.value, 201);
+    },
+  );
+
+  /**
+   * Signed URLs expire, so the editor resolves them on open instead of persisting a URL next to the
+   * `fileId`. GET (not contract-mounted) purely to sit alongside the upload route above.
+   */
+  r.get(
+    "/:id/images/:fileId",
+    authenticate,
+    authorize("assistant"),
+    requireFeature("decks"),
+    async (c) => {
+      const { id: deckId } = parseParams(c, deckIdParamSchema);
+      const fileId = c.req.param("fileId");
+      if (!isUuid(fileId)) return sendError(c, structuredError(MessageCode.INVALID_FILE_TYPE), 400);
+
+      const auth = await deckService.authorizeImageRead(deckId, c.get("user").sub);
+      if (!auth.ok) return sendError(c, auth.error, auth.statusCode);
+
+      const result = await imageService.resolveUrl(auth.value.subjectId, fileId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return c.json(result.value, 200);
+    },
+  );
 
   return r;
 }

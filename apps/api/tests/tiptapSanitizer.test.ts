@@ -68,3 +68,56 @@ test("sanitizeTiptapDoc keeps legacy DejaVu Sans and drops unknown families", ()
   assert.equal(sanitizedFont("DejaVu Sans"), "DejaVu Sans");
   assert.equal(sanitizedFont("Comic Sans MS"), undefined);
 });
+
+// --- inline images -----------------------------------------------------------
+
+const IMG_ID = "3f8a1e2c-1b4d-4c9a-9f2e-7a6b5c4d3e2f";
+
+function docWithImage(attrs: Record<string, unknown>) {
+  return { type: "doc", content: [{ type: "image", attrs }] };
+}
+
+function sanitizedImage(attrs: Record<string, unknown>) {
+  return sanitizeTiptapDoc(docWithImage(attrs)).content[0];
+}
+
+test("sanitizeTiptapDoc keeps an image node carrying a valid storage fileId", () => {
+  const node = sanitizedImage({ fileId: IMG_ID, width: 60, alt: "Dijagram" });
+  assert.equal(node?.type, "image");
+  assert.equal(node?.attrs?.fileId, IMG_ID);
+  assert.equal(node?.attrs?.width, 60);
+  assert.equal(node?.attrs?.alt, "Dijagram");
+});
+
+/*
+ * The core storage guarantee: content may reference an image but never carry one. A data: URL in
+ * `src` is exactly how document jsonb would balloon (and how TOAST churn multiplies), so the node
+ * must be dropped, not stored with the src stripped off.
+ */
+test("sanitizeTiptapDoc drops an image whose only source is a data: URL", () => {
+  const node = sanitizedImage({ src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==" });
+  assert.equal(node, undefined);
+});
+
+test("sanitizeTiptapDoc drops an image pointing at a remote URL", () => {
+  assert.equal(sanitizedImage({ src: "https://evil.example/tracker.png" }), undefined);
+});
+
+test("sanitizeTiptapDoc never preserves a src attr even alongside a valid fileId", () => {
+  const node = sanitizedImage({ fileId: IMG_ID, src: "https://evil.example/tracker.png" });
+  assert.equal(node?.attrs?.fileId, IMG_ID);
+  assert.equal(node?.attrs?.src, undefined);
+});
+
+test("sanitizeTiptapDoc drops an image with a malformed fileId", () => {
+  assert.equal(sanitizedImage({ fileId: "not-a-uuid" }), undefined);
+  assert.equal(sanitizedImage({ fileId: "../../etc/passwd" }), undefined);
+  assert.equal(sanitizedImage({}), undefined);
+});
+
+test("sanitizeTiptapDoc clamps image width to a sane percentage", () => {
+  assert.equal(sanitizedImage({ fileId: IMG_ID, width: 5000 })?.attrs?.width, 100);
+  // Non-positive or unparsable widths fall back to "unset" (renders full width).
+  assert.equal(sanitizedImage({ fileId: IMG_ID, width: 0 })?.attrs?.width, undefined);
+  assert.equal(sanitizedImage({ fileId: IMG_ID, width: "wide" })?.attrs?.width, undefined);
+});

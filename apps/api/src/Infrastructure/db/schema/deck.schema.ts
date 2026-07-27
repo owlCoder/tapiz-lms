@@ -67,8 +67,13 @@ export const deckShares = pgTable("deck_shares", {
   shared_by:    integer("shared_by").notNull().references(() => assistants.id, { onDelete: "cascade" }),
   createdAt:    timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
-  uniqueIndex("deck_shares_deck_assistant_unique").on(t.deck_id, t.assistant_id),
-  uniqueIndex("deck_shares_folder_assistant_unique").on(t.folder_id, t.assistant_id),
+  // Partial: a row targets a deck XOR a folder, so the other column is NULL and must not
+  // participate in uniqueness. Must stay in sync with sql/02_indexes.sql and with the
+  // `targetWhere` predicates in the deck/folder share upserts.
+  uniqueIndex("deck_shares_deck_assistant_unique").on(t.deck_id, t.assistant_id)
+    .where(sql`${t.deck_id} IS NOT NULL`),
+  uniqueIndex("deck_shares_folder_assistant_unique").on(t.folder_id, t.assistant_id)
+    .where(sql`${t.folder_id} IS NOT NULL`),
   index("idx_deck_shares_assistant").on(t.assistant_id),
   check(
     "deck_shares_target_check",

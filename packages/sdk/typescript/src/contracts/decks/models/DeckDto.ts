@@ -1,7 +1,12 @@
 import type { DeckContent, DeckConfig } from "./DeckContent";
 
 /** Effective permission of the current user on a deck. owner > edit > view. */
-export type DeckPermission = "owner" | "edit" | "view";
+/**
+ * `subject` is the implicit read-only grant every assistant teaching the deck's subject gets when
+ * no share row exists. It is deliberately distinct from a `view` share so "shared with me" counts
+ * (which read `deck_shares`) are not inflated by it, and it is never a write permission.
+ */
+export type DeckPermission = "owner" | "edit" | "view" | "subject";
 export type DeckSharePermission = "view" | "edit";
 
 export interface DeckDto {
@@ -37,6 +42,12 @@ export interface DeckNodeDto {
   themeId: string | null;
   /** True while the owner has locked the deck, so the list can mark it before it is opened. */
   locked: boolean;
+  /**
+   * Assistant currently holding the edit lease, or `null` when nobody is. The server already
+   * discards expired leases, so a non-null value always means "being edited right now" and the UI
+   * never has to compare timestamps against the device clock.
+   */
+  editingByAssistantId: number | null;
   updatedAt: string;
 }
 

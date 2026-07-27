@@ -66,6 +66,11 @@ const sampleDeck = {
   permission: "owner" as const,
   editingByAssistantId: null,
   editingExpiresAt: null,
+  // Owner lock state — required by `deckResponse`, so omitting it makes `respond()` reject the
+  // payload as a 500 rather than sending a malformed 200/201.
+  locked: false,
+  lockedAt: null,
+  lockedByAssistantId: null,
   createdAt: new Date("2026-01-01T00:00:00.000Z"),
   updatedAt: new Date("2026-01-01T00:00:00.000Z"),
 };
@@ -184,7 +189,7 @@ test("deckTree: a node carries slideCount so the tree never loads slide bodies",
       decks: [{
         id: 1, title: "Uvod", folderId: null, ownerAssistantId: 7, sortOrder: 100,
         permission: "owner" as const, sharedByAssistantId: null, slideCount: 12,
-        themeId: "mint-signal",
+        themeId: "mint-signal", locked: false, editingByAssistantId: null,
         updatedAt: new Date("2026-01-01T00:00:00.000Z"),
       }],
     },
@@ -196,6 +201,33 @@ test("deckTree: a node carries slideCount so the tree never loads slide bodies",
   assert.equal(res.status, 200);
   const body = (await res.json()) as { mine: { decks: { slideCount: number }[] } };
   assert.equal(body.mine.decks[0].slideCount, 12);
+});
+
+test("deckTree: a node carries the live lease holder so the list can flag decks being edited", async () => {
+  const tree = {
+    ...sampleTree,
+    shared: {
+      folders: [],
+      decks: [{
+        id: 2, title: "Nedelja 2", folderId: null, ownerAssistantId: 7, sortOrder: 100,
+        permission: "subject" as const, sharedByAssistantId: null, slideCount: 4,
+        themeId: null, locked: false, editingByAssistantId: 9,
+        updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+      }],
+    },
+  };
+  const app = await buildDeckApp({ getTree: async () => ({ ok: true, value: tree }) });
+  const res = await app.request("/decks/subject/5/tree", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as { shared: { decks: { editingByAssistantId: number | null }[] } };
+  /*
+   * Expiry is decided in SQL (`CASE WHEN editing_expires_at > now()`), so the contract only ever
+   * carries a live holder. This asserts the field survives serialization; the null case is the
+   * "nobody is editing" signal the UI keys off.
+   */
+  assert.equal(body.shared.decks[0].editingByAssistantId, 9);
 });
 
 // --- CRUD ---
@@ -604,9 +636,10 @@ test("deckFolderUnshare: a service error surfaces with its mapped status code", 
 
 // --- manifest sanity ---
 
-test("decksContractManifest: 15 routes, assistant-only, 'decks' feature-gated, typescript-only", async () => {
+test("decksContractManifest: 17 routes, assistant-only, 'decks' feature-gated, typescript-only", async () => {
   const { decksContractManifest } = await import("../src/Presentation/contracts/decks/decksContracts");
-  assert.equal(decksContractManifest.routes.length, 15);
+  // 15 + setLock + exportPdf, added with the deck locking / PDF export feature.
+  assert.equal(decksContractManifest.routes.length, 17);
   for (const route of decksContractManifest.routes) {
     assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });
     assert.deepEqual(route.requiredFeatures, ["decks"]);

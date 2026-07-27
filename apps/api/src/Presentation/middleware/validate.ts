@@ -4,6 +4,7 @@ import { HTTPException } from "hono/http-exception";
 import { getCookie } from "hono/cookie";
 import type { StructuredError } from "../../shared/result";
 import { DevHintByMessageCode } from "../../shared/errorCode";
+import { MAX_INLINE_IMAGE_SIZE } from "../../shared/fileUpload";
 
 /**
  * Builds the `cause` for a validation HTTPException. `errorHandler.ts` special-cases a
@@ -65,6 +66,30 @@ export function checkUploadSize(c: Context, file: File): void {
   if (file.size > MAX_UPLOAD_BYTES) {
     throw new HTTPException(413, { message: "Fajl je prevelik (max 50 MB)" });
   }
+}
+
+/**
+ * Rejects the request with 413 if an inline image exceeds `MAX_INLINE_IMAGE_SIZE` (5 MB).
+ *
+ * Separate from `checkUploadSize` because inline images have their own, much lower ceiling than
+ * file attachments. Checks `content-length` first so an oversized body is refused before
+ * `arrayBuffer()` buffers it into memory — the whole reason this runs in the route, not the service.
+ */
+export function checkInlineImageSize(c: Context, file: File): void {
+  const contentLength = Number(c.req.header("content-length") ?? NaN);
+  if (!isNaN(contentLength) && contentLength > MAX_INLINE_IMAGE_SIZE) {
+    throw new HTTPException(413, { message: "Slika je prevelika (max 5 MB)" });
+  }
+  if (file.size > MAX_INLINE_IMAGE_SIZE) {
+    throw new HTTPException(413, { message: "Slika je prevelika (max 5 MB)" });
+  }
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+/** True for a canonical v1–v5 UUID. Used to validate storage file ids taken from a path param. */
+export function isUuid(value: string | undefined): value is string {
+  return typeof value === "string" && UUID_RE.test(value);
 }
 
 /** Parse and validate a request body against a Zod schema.

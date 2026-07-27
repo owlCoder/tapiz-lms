@@ -28,6 +28,7 @@ export const DocumentTree200ResponseMineFoldersInnerPermissionEnum = {
     owner: 'owner',
     edit: 'edit',
     view: 'view',
+    subject: 'subject',
 } as const;
 
 export type DocumentTree200ResponseMineFoldersInnerPermissionEnum = typeof DocumentTree200ResponseMineFoldersInnerPermissionEnum[keyof typeof DocumentTree200ResponseMineFoldersInnerPermissionEnum];

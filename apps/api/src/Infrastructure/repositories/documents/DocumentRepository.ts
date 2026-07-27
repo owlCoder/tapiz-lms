@@ -31,6 +31,13 @@ export class DocumentRepository implements IDocumentRepository {
           folder_id: documents.folder_id,
           owner_assistant_id: documents.owner_assistant_id,
           sort_order: documents.sort_order,
+          /*
+           * Who currently holds the edit lease, or NULL when there is none. Expiry is applied HERE
+           * rather than shipped to the client: a lease is a wall-clock fact the database already
+           * owns, and comparing `editing_expires_at` in the browser would let a stale or skewed
+           * device clock render a long-dead lease as "being edited right now".
+           */
+          editing_by_assistant_id: sql<number | null>`CASE WHEN ${documents.editing_expires_at} > now() THEN ${documents.editing_by_assistant_id} END`,
           updatedAt: documents.updatedAt,
         }).from(documents).where(eq(documents.subject_id, subjectId)),
         this.db

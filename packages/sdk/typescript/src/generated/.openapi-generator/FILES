@@ -215,6 +215,7 @@ docs/DocumentFolderCreateRequest.md
 docs/DocumentFolderMoveRequest.md
 docs/DocumentFolderUpdateRequest.md
 docs/DocumentMoveRequest.md
+docs/DocumentRealtimeToken200Response.md
 docs/DocumentTree200Response.md
 docs/DocumentTree200ResponseMine.md
 docs/DocumentTree200ResponseMineDocumentsInner.md
@@ -766,6 +767,7 @@ model/document-folder-create201-response.ts
 model/document-folder-move-request.ts
 model/document-folder-update-request.ts
 model/document-move-request.ts
+model/document-realtime-token200-response.ts
 model/document-tree200-response-mine-documents-inner.ts
 model/document-tree200-response-mine-folders-inner.ts
 model/document-tree200-response-mine.ts

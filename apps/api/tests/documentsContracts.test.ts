@@ -5,6 +5,7 @@ import { Hono } from "hono";
 import type { IDocumentService } from "../src/Domain/services/documents/IDocumentService";
 import type { IDocumentFolderService } from "../src/Domain/services/documents/IDocumentFolderService";
 import type { IPlanDefinitionService } from "../src/Domain/services/plan/IPlanDefinitionService";
+import type { RealtimeTokenService } from "../src/Application/services/realtime/RealtimeTokenService";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -22,7 +23,24 @@ function fakePlanDefinitionService(features: string[]): IPlanDefinitionService {
   };
 }
 
-async function buildDocumentApp(documentService: Partial<IDocumentService>, planFeatures: string[] = ["documents"]) {
+/**
+ * Stands in for the Ably-backed token service so tests never need a key or network. Overridable per
+ * test, to cover the unconfigured-realtime path as well.
+ */
+function fakeRealtimeTokenService(
+  issue: RealtimeTokenService["issueToken"] = async () => ({
+    ok: true,
+    value: { keyName: "test.key", timestamp: 1, nonce: "n", mac: "m" },
+  }),
+): RealtimeTokenService {
+  return { issueToken: issue } as RealtimeTokenService;
+}
+
+async function buildDocumentApp(
+  documentService: Partial<IDocumentService>,
+  planFeatures: string[] = ["documents"],
+  realtimeTokenService: RealtimeTokenService = fakeRealtimeTokenService(),
+) {
   const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
   const { createDocumentRouter } = await import("../src/Presentation/routes/documents/documentRoutes");
   const app = new Hono();
@@ -31,7 +49,10 @@ async function buildDocumentApp(documentService: Partial<IDocumentService>, plan
     c.set("planDefinitionService", fakePlanDefinitionService(planFeatures));
     await next();
   });
-  app.route("/documents", createDocumentRouter(documentService as IDocumentService));
+  app.route(
+    "/documents",
+    createDocumentRouter(documentService as IDocumentService, undefined as never, realtimeTokenService),
+  );
   return app;
 }
 
@@ -317,6 +338,55 @@ test("documentReleaseLease: returns the legacy { ok: true } body", async () => {
   assert.deepEqual(await res.json(), { ok: true });
 });
 
+// --- realtime presence token ---
+
+test("documentRealtimeToken: an assistant with document access gets a token as 200", async () => {
+  const app = await buildDocumentApp({ getById: async () => ({ ok: true, value: sampleDocument }) });
+  const res = await app.request("/documents/1/realtime-token", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+  assert.equal(res.status, 200);
+  const body = await res.json() as { keyName: string };
+  assert.equal(body.keyName, "test.key");
+});
+
+test("documentRealtimeToken: without a bearer token is rejected with 401", async () => {
+  const app = await buildDocumentApp({ getById: async () => ({ ok: true, value: sampleDocument }) });
+  const res = await app.request("/documents/1/realtime-token", { method: "POST" });
+  assert.equal(res.status, 401);
+});
+
+/*
+ * The token must never be issued for a document the caller cannot open: the Ably capability is
+ * scoped to that one channel, so this check is the only thing keeping presence private.
+ */
+test("documentRealtimeToken: no access to the document means no token", async () => {
+  const app = await buildDocumentApp({
+    getById: async () => ({ ok: false, error: "Nemate pristup ovom dokumentu", statusCode: 403 }),
+  });
+  const res = await app.request("/documents/1/realtime-token", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+  assert.equal(res.status, 403);
+});
+
+test("documentRealtimeToken: an unconfigured realtime service surfaces as 500, not a crash", async () => {
+  const app = await buildDocumentApp(
+    { getById: async () => ({ ok: true, value: sampleDocument }) },
+    ["documents"],
+    fakeRealtimeTokenService(async () => ({
+      ok: false, error: "Realtime nije konfigurisan", statusCode: 500,
+    })),
+  );
+  const res = await app.request("/documents/1/realtime-token", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+  assert.equal(res.status, 500);
+});
+
 // --- shares ---
 
 test("documentGetShares: returns the schema-valid share list as 200", async () => {
@@ -439,9 +509,9 @@ test("documentFolderUnshare: a service error surfaces with its mapped status cod
 
 // --- manifest sanity ---
 
-test("documentsContractManifest: 15 routes, assistant-only, 'documents' feature-gated", async () => {
+test("documentsContractManifest: 16 routes, assistant-only, 'documents' feature-gated", async () => {
   const { documentsContractManifest } = await import("../src/Presentation/contracts/documents/documentsContracts");
-  assert.equal(documentsContractManifest.routes.length, 15);
+  assert.equal(documentsContractManifest.routes.length, 16);
   for (const route of documentsContractManifest.routes) {
     assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });
     assert.deepEqual(route.requiredFeatures, ["documents"]);

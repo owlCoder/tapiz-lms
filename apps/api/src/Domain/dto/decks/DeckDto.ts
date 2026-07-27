@@ -68,5 +68,11 @@ export interface DeckNodeDto {
   themeId: string | null;
   /** True while the owner has locked the deck, so the list can mark it before it is opened. */
   locked: boolean;
+  /**
+   * Assistant currently holding the edit lease, or `null` when nobody is. Expiry is evaluated in
+   * SQL against `now()`, so a stale lease never reaches the client as an active one and the UI
+   * does not have to trust the device clock to decide.
+   */
+  editingByAssistantId: number | null;
   updatedAt: Date;
 }

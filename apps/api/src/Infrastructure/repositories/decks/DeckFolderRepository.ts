@@ -1,4 +1,4 @@
-import { and, eq, isNull, sql } from "drizzle-orm";
+import { and, eq, isNotNull, isNull, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { deckFolders, decks, deckShares } from "../../db/schema";
 import { DeckFolder } from "../../../Domain/models/DeckFolder";
@@ -81,9 +81,21 @@ export class DeckFolderRepository implements IDeckFolderRepository {
 
   async deleteAndDetachDecks(id: number): Promise<Result<void>> {
     try {
-      // Detach contained decks to subject root, then delete the folder.
-      // FK is ON DELETE SET NULL, so order does not corrupt data; explicit update keeps intent clear.
-      await this.db.update(decks).set({ folder_id: null, updatedAt: new Date() }).where(eq(decks.folder_id, id));
+      // Detach decks in the WHOLE subtree, not just direct children: `deck_folders.parent_id` is
+      // ON DELETE CASCADE, so deleting a root folder also removes its subfolders. Matching only
+      // `folder_id = id` left subfolder decks to the FK's ON DELETE SET NULL, which moved them to
+      // the subject root as a side effect of the cascade rather than as a deliberate step — the
+      // decks survived, but nothing in this method actually accounted for them.
+      await this.db.update(decks).set({ folder_id: null, updatedAt: new Date() }).where(
+        sql`${decks.folder_id} IN (
+          WITH RECURSIVE subtree AS (
+            SELECT id FROM deck_folders WHERE id = ${id}
+            UNION ALL
+            SELECT f.id FROM deck_folders f JOIN subtree s ON f.parent_id = s.id
+          )
+          SELECT id FROM subtree
+        )`,
+      );
       await this.db.delete(deckFolders).where(eq(deckFolders.id, id));
       return Ok(undefined);
     } catch {
@@ -112,6 +124,11 @@ export class DeckFolderRepository implements IDeckFolderRepository {
         .values({ folder_id: folderId, assistant_id: assistantId, permission, shared_by: sharedBy })
         .onConflictDoUpdate({
           target: [deckShares.folder_id, deckShares.assistant_id],
+          // `deck_shares_folder_assistant_unique` is a PARTIAL index (WHERE folder_id IS NOT NULL),
+          // because a deck share leaves folder_id NULL and vice versa. Postgres will not infer a
+          // partial index from a bare column list, so without this predicate every re-share raised
+          // "no unique or exclusion constraint matching the ON CONFLICT specification".
+          targetWhere: isNotNull(deckShares.folder_id),
           set: { permission, shared_by: sharedBy },
         });
       return Ok(undefined);

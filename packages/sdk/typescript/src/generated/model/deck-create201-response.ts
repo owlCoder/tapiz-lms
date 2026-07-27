@@ -43,6 +43,7 @@ export const DeckCreate201ResponsePermissionEnum = {
     owner: 'owner',
     edit: 'edit',
     view: 'view',
+    subject: 'subject',
 } as const;
 
 export type DeckCreate201ResponsePermissionEnum = typeof DeckCreate201ResponsePermissionEnum[keyof typeof DeckCreate201ResponsePermissionEnum];

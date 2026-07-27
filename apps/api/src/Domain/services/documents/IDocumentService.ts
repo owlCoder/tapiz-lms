@@ -11,6 +11,15 @@ import type { ShareDocumentDto, SharedUnseenCountDto, DocumentShareListItem } fr
 export interface IDocumentService {
   getTree(subjectId: number, assistantId: number): Promise<Result<DocumentTreeDto>>;
   getById(id: number, assistantId: number): Promise<Result<DocumentDto>>;
+
+  /**
+   * Authorizes an inline-image upload and resolves the document's subject. Requires owner/edit —
+   * embedding an image is a content edit. Mirrors `IDeckService.authorizeImageUpload`.
+   */
+  authorizeImageUpload(id: number, assistantId: number): Promise<Result<{ subjectId: number }>>;
+
+  /** Authorizes resolving a signed URL for an embedded image (view-or-better, matching `getById`). */
+  authorizeImageRead(id: number, assistantId: number): Promise<Result<{ subjectId: number }>>;
   create(assistantId: number, dto: CreateDocumentDto): Promise<Result<DocumentDto>>;
   update(id: number, assistantId: number, dto: UpdateDocumentDto): Promise<Result<DocumentDto>>;
   delete(id: number, assistantId: number): Promise<Result<void>>;

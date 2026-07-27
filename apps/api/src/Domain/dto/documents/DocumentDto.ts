@@ -57,5 +57,11 @@ export interface DocumentNodeDto {
   sortOrder: number;
   permission: DocumentPermission;
   sharedByAssistantId: number | null;
+  /**
+   * Assistant currently holding the edit lease, or `null` when nobody is. Expiry is evaluated in
+   * SQL against `now()`, so a stale lease never reaches the client as an active one and the UI does
+   * not have to trust the device clock to decide.
+   */
+  editingByAssistantId: number | null;
   updatedAt: Date;
 }

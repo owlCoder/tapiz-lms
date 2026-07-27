@@ -4,7 +4,8 @@ import type {
   DocumentShareListItem,
 } from "../../contracts/documents/models/DocumentDto";
 import type { DocumentTreeDto } from "../../contracts/documents/models/DocumentTreeDto";
-import type { DocumentLeaseDto, SharedUnseenCountDto } from "../../contracts/documents/models/DocumentLeaseDto";
+import type { DocumentLeaseDto, RealtimeTokenDto, SharedUnseenCountDto } from "../../contracts/documents/models/DocumentLeaseDto";
+import type { InlineImageDto, InlineImageUrlDto } from "../../contracts/media/models/InlineImageDto";
 
 export const documentService = {
   tree: (subjectId: number) =>
@@ -28,6 +29,25 @@ export const documentService = {
   move: (id: number, dto: MoveDocumentDto) =>
     apiClient.post<DocumentDto>(`/documents/${id}/move`, dto),
 
+  // --- inline images ---
+
+  /**
+   * Uploads an image (JPEG/PNG/WebP, max 5 MB) and returns its storage id plus a signed URL.
+   * Document content stores only the id: the sanitizer strips any `src`, so a `data:` URL can
+   * never reach `documents.content`.
+   */
+  uploadImage: (id: number, file: File) => {
+    const form = new FormData();
+    form.append("file", file);
+    return apiClient.post<InlineImageDto>(`/documents/${id}/images`, form, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+  },
+
+  /** Re-signs an image URL; signed URLs expire, so call this when opening a document. */
+  getImageUrl: (id: number, fileId: string) =>
+    apiClient.get<InlineImageUrlDto>(`/documents/${id}/images/${fileId}`),
+
   // --- lease ---
   acquireLease: (id: number, sessionId: string) =>
     apiClient.post<DocumentLeaseDto>(`/documents/${id}/lease`, { sessionId }),
@@ -37,6 +57,15 @@ export const documentService = {
 
   releaseLease: (id: number, sessionId: string) =>
     apiClient.delete(`/documents/${id}/lease`, { data: { sessionId } }),
+
+  /**
+   * Short-lived Ably token scoped to this document's presence channel.
+   *
+   * Returned verbatim from Ably and handed straight to its SDK; the API key never reaches the
+   * browser. Callers re-request on expiry rather than caching.
+   */
+  realtimeToken: (id: number) =>
+    apiClient.post<RealtimeTokenDto>(`/documents/${id}/realtime-token`),
 
   // --- shares ---
   getShares: (id: number) =>

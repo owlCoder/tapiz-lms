@@ -22,6 +22,7 @@ export interface DocumentTree200ResponseMineDocumentsInner {
     'sortOrder': number;
     'permission': DocumentTree200ResponseMineDocumentsInnerPermissionEnum;
     'sharedByAssistantId': number | null;
+    'editingByAssistantId': number | null;
     'updatedAt': string;
 }
 
@@ -29,6 +30,7 @@ export const DocumentTree200ResponseMineDocumentsInnerPermissionEnum = {
     owner: 'owner',
     edit: 'edit',
     view: 'view',
+    subject: 'subject',
 } as const;
 
 export type DocumentTree200ResponseMineDocumentsInnerPermissionEnum = typeof DocumentTree200ResponseMineDocumentsInnerPermissionEnum[keyof typeof DocumentTree200ResponseMineDocumentsInnerPermissionEnum];

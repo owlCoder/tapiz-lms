@@ -11,6 +11,7 @@
 | **sortOrder** | **kotlin.Int** |  |  |
 | **permission** | [**inline**](#Permission) |  |  |
 | **sharedByAssistantId** | **kotlin.Int** |  |  |
+| **editingByAssistantId** | **kotlin.Int** |  |  |
 | **updatedAt** | **kotlin.String** |  |  |
 
 
@@ -18,7 +19,7 @@
 ## Enum: permission
 | Name | Value |
 | ---- | ----- |
-| permission | owner, edit, view |
+| permission | owner, edit, view, subject |
 
 
 

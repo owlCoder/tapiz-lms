@@ -2,7 +2,12 @@ import type { TiptapDoc } from "./DocumentContent";
 import type { HeaderConfig, FooterConfig, PageConfig } from "./DocumentConfig";
 
 /** Effective permission of the current user on a document. owner > edit > view. */
-export type DocumentPermission = "owner" | "edit" | "view";
+/**
+ * `subject` is the implicit read-only grant every assistant teaching the document's subject gets
+ * when no share row exists. Distinct from a `view` share (which is deliberate and counted as such)
+ * and never a write permission.
+ */
+export type DocumentPermission = "owner" | "edit" | "view" | "subject";
 export type SharePermission = "view" | "edit";
 
 export interface DocumentDto {
@@ -31,6 +36,12 @@ export interface DocumentNodeDto {
   sortOrder: number;
   permission: DocumentPermission;
   sharedByAssistantId: number | null;
+  /**
+   * Assistant currently holding the edit lease, or `null` when nobody is. The server already
+   * discards expired leases, so a non-null value always means "being edited right now" and the UI
+   * never has to compare timestamps against the device clock.
+   */
+  editingByAssistantId: number | null;
   updatedAt: string;
 }
 

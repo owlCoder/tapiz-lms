@@ -6,6 +6,7 @@ import type {
 } from "../../contracts/decks/models/DeckDto";
 import type { DeckTreeDto } from "../../contracts/decks/models/DeckTreeDto";
 import type { DeckLeaseDto, DeckSharedUnseenCountDto } from "../../contracts/decks/models/DeckLeaseDto";
+import type { InlineImageDto, InlineImageUrlDto } from "../../contracts/media/models/InlineImageDto";
 
 export const deckService = {
   tree: (subjectId: number) =>
@@ -45,6 +46,25 @@ export const deckService = {
     const blob = response.data as Blob;
     await downloads.downloadBlob(blob, `${title?.trim() || `prezentacija-${id}`}.pdf`);
   },
+
+  // --- inline images ---
+
+  /**
+   * Uploads an image (JPEG/PNG/WebP, max 5 MB) into the deck's media folder and returns its
+   * storage id plus a signed URL. Only the id belongs in slide content — bytes never go into the
+   * deck jsonb, which is what keeps a 30-slide deck at tens of kilobytes.
+   */
+  uploadImage: (id: number, file: File) => {
+    const form = new FormData();
+    form.append("file", file);
+    return apiClient.post<InlineImageDto>(`/decks/${id}/images`, form, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+  },
+
+  /** Re-signs an image URL; signed URLs expire, so call this when opening a deck. */
+  getImageUrl: (id: number, fileId: string) =>
+    apiClient.get<InlineImageUrlDto>(`/decks/${id}/images/${fileId}`),
 
   // --- lease ---
   acquireLease: (id: number, sessionId: string) =>

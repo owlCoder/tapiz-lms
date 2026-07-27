@@ -154,6 +154,7 @@ export * from './document-folder-create-request';
 export * from './document-folder-move-request';
 export * from './document-folder-update-request';
 export * from './document-move-request';
+export * from './document-realtime-token200-response';
 export * from './document-tree200-response';
 export * from './document-tree200-response-mine';
 export * from './document-tree200-response-mine-documents-inner';

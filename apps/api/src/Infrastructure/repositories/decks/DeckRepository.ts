@@ -1,4 +1,4 @@
-import { and, eq, isNull, or, lt, sql } from "drizzle-orm";
+import { and, eq, isNotNull, isNull, or, lt, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { decks, deckFolders, deckShares, assistants } from "../../db/schema";
 import type { Deck } from "../../../Domain/models/Deck";
@@ -35,6 +35,13 @@ export class DeckRepository implements IDeckRepository {
           slide_count: sql<number>`COALESCE(jsonb_array_length(${decks.slides} -> 'slides'), 0)::int`,
           theme_id: sql<string | null>`${decks.deck_config} ->> 'themeId'`,
           locked_at: decks.locked_at,
+          /*
+           * Who currently holds the edit lease, or NULL when there is none. Expiry is applied
+           * HERE rather than shipped to the client: a lease is a wall-clock fact the database
+           * already owns, and comparing `editing_expires_at` in the browser would make a stale
+           * or skewed client clock render a long-dead lease as "being edited right now".
+           */
+          editing_by_assistant_id: sql<number | null>`CASE WHEN ${decks.editing_expires_at} > now() THEN ${decks.editing_by_assistant_id} END`,
           updatedAt: decks.updatedAt,
         }).from(decks).where(eq(decks.subject_id, subjectId)),
         this.db
@@ -276,12 +283,34 @@ export class DeckRepository implements IDeckRepository {
     }
   }
 
+  /**
+   * Walks the folder's ANCESTOR CHAIN, not just the folder itself: folders may nest two levels
+   * (`validateParent` allows depth ≤ 1), so a deck inside a subfolder must also inherit a share
+   * placed on the parent folder. Checking only the deck's direct folder denied access to a deck
+   * the UI already displayed inside a shared folder subtree.
+   *
+   * Returns the STRONGEST grant found anywhere on the chain, so `edit` on the parent is not
+   * downgraded by a `view` on the child.
+   */
   async findFolderShareForDeck(folderId: number, assistantId: number): Promise<Result<SharePermission | null>> {
     try {
-      const [row] = await this.db.select({ permission: deckShares.permission })
-        .from(deckShares)
-        .where(and(eq(deckShares.folder_id, folderId), eq(deckShares.assistant_id, assistantId)));
-      return Ok(row ? (row.permission as SharePermission) : null);
+      const rows = await this.db.execute(sql`
+        WITH RECURSIVE ancestry AS (
+          SELECT id, parent_id FROM deck_folders WHERE id = ${folderId}
+          UNION ALL
+          SELECT f.id, f.parent_id FROM deck_folders f JOIN ancestry a ON f.id = a.parent_id
+        )
+        SELECT ds.permission
+        FROM deck_shares ds
+        WHERE ds.assistant_id = ${assistantId}
+          AND ds.folder_id IN (SELECT id FROM ancestry)
+        -- Explicit precedence, NOT MAX(): 'edit' sorts BEFORE 'view' alphabetically, so an
+        -- aggregate would return the weaker grant and silently downgrade an edit share.
+        ORDER BY CASE ds.permission WHEN 'edit' THEN 0 ELSE 1 END
+        LIMIT 1
+      `);
+      const permission = (rows.rows[0] as { permission: string | null } | undefined)?.permission ?? null;
+      return Ok(permission ? (permission as SharePermission) : null);
     } catch {
       return Err("Greška pri proveri deljenja", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -312,6 +341,9 @@ export class DeckRepository implements IDeckRepository {
         .values({ deck_id: deckId, assistant_id: assistantId, permission, shared_by: sharedBy })
         .onConflictDoUpdate({
           target: [deckShares.deck_id, deckShares.assistant_id],
+          // Partial index (WHERE deck_id IS NOT NULL) — see the note in
+          // DeckFolderRepository.upsertFolderShare. Required for the index to be inferable.
+          targetWhere: isNotNull(deckShares.deck_id),
           set: { permission, shared_by: sharedBy },
         });
       return Ok(undefined);

@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **slideCount** | **number** |  | [default to undefined]
 **themeId** | **string** |  | [default to undefined]
 **locked** | **boolean** |  | [default to undefined]
+**editingByAssistantId** | **number** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
 
 ## Example
@@ -33,6 +34,7 @@ const instance: DeckTree200ResponseMineDecksInner = {
     slideCount,
     themeId,
     locked,
+    editingByAssistantId,
     updatedAt,
 };
 ```

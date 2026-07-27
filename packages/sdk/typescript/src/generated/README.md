@@ -190,6 +190,7 @@ Class | Method | HTTP request | Description
 *DocumentsApi* | [**documentGetShares**](docs/DocumentsApi.md#documentgetshares) | **GET** /documents/{id}/shares | 
 *DocumentsApi* | [**documentMarkSharesSeen**](docs/DocumentsApi.md#documentmarksharesseen) | **POST** /documents/shared/seen | 
 *DocumentsApi* | [**documentMove**](docs/DocumentsApi.md#documentmove) | **POST** /documents/{id}/move | 
+*DocumentsApi* | [**documentRealtimeToken**](docs/DocumentsApi.md#documentrealtimetoken) | **POST** /documents/{id}/realtime-token | 
 *DocumentsApi* | [**documentRefreshLease**](docs/DocumentsApi.md#documentrefreshlease) | **PATCH** /documents/{id}/lease | 
 *DocumentsApi* | [**documentReleaseLease**](docs/DocumentsApi.md#documentreleaselease) | **DELETE** /documents/{id}/lease | 
 *DocumentsApi* | [**documentShare**](docs/DocumentsApi.md#documentshare) | **POST** /documents/{id}/shares | 
@@ -741,6 +742,7 @@ Class | Method | HTTP request | Description
  - [DocumentFolderMoveRequest](docs/DocumentFolderMoveRequest.md)
  - [DocumentFolderUpdateRequest](docs/DocumentFolderUpdateRequest.md)
  - [DocumentMoveRequest](docs/DocumentMoveRequest.md)
+ - [DocumentRealtimeToken200Response](docs/DocumentRealtimeToken200Response.md)
  - [DocumentTree200Response](docs/DocumentTree200Response.md)
  - [DocumentTree200ResponseMine](docs/DocumentTree200ResponseMine.md)
  - [DocumentTree200ResponseMineDocumentsInner](docs/DocumentTree200ResponseMineDocumentsInner.md)

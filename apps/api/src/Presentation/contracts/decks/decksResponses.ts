@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-const permission = z.enum(["owner", "edit", "view"]);
+/** `subject` = implicit read-only access from teaching the subject; see DeckPermission.ts. */
+const permission = z.enum(["owner", "edit", "view", "subject"]);
 const sharePermission = z.enum(["view", "edit"]);
 
 /**
@@ -56,6 +57,8 @@ const deckNodeSchema = z.object({
   slideCount: z.int(),
   themeId: z.string().nullable(),
   locked: z.boolean(),
+  /** Lease holder, or null when there is no live lease (expiry applied in SQL). */
+  editingByAssistantId: z.int().nullable(),
   updatedAt: z.string(),
 });
 

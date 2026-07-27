@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **sortOrder** | **number** |  | [default to undefined]
 **permission** | **string** |  | [default to undefined]
 **sharedByAssistantId** | **number** |  | [default to undefined]
+**editingByAssistantId** | **number** |  | [default to undefined]
 **updatedAt** | **string** |  | [default to undefined]
 
 ## Example
@@ -27,6 +28,7 @@ const instance: DocumentTree200ResponseMineDocumentsInner = {
     sortOrder,
     permission,
     sharedByAssistantId,
+    editingByAssistantId,
     updatedAt,
 };
 ```

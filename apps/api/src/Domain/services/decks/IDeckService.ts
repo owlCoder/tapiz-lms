@@ -22,6 +22,18 @@ export interface IDeckService {
   /** Slides + title for PDF export, gated by the same view-or-better permission as `getById`. */
   getForExport(id: number, assistantId: number): Promise<Result<DeckExportDto>>;
 
+  /**
+   * Authorizes an inline-image upload and resolves the deck's subject.
+   *
+   * Requires owner/edit and an unlocked deck — placing an image IS a content edit, so it must obey
+   * the same gates as `update`. Returns only `subjectId` because that is all the storage scope
+   * needs; the image service itself stays free of deck semantics.
+   */
+  authorizeImageUpload(id: number, assistantId: number): Promise<Result<{ subjectId: number }>>;
+
+  /** Authorizes resolving a signed URL for an image already in the deck (view-or-better). */
+  authorizeImageRead(id: number, assistantId: number): Promise<Result<{ subjectId: number }>>;
+
   acquireLease(id: number, assistantId: number, dto: AcquireDeckLeaseDto): Promise<Result<DeckLeaseDto>>;
   refreshLease(id: number, assistantId: number, dto: RefreshDeckLeaseDto): Promise<Result<DeckLeaseDto>>;
   releaseLease(id: number, assistantId: number, dto: ReleaseDeckLeaseDto): Promise<Result<void>>;

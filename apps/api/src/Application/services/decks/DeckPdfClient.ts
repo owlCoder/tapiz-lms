@@ -16,7 +16,7 @@ export interface RenderDeckOptions {
  *
  * The deck body travels as-is: element geometry is already in deck coordinates (1920x1080), so
  * the PDF service maps it 1:1 onto a 16:9 page with no layout negotiation between the two.
- * Access has been checked before this is called (see `DeckService.exportPdf`); the pdf service
+ * Access has been checked before this is called (see `DeckService.getForExport`); the pdf service
  * knows nothing about deck permissions, which is why the route it calls is secret-protected.
  */
 export class DeckPdfClient {

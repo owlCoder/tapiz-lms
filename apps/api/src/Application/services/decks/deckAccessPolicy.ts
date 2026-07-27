@@ -61,7 +61,20 @@ export class DeckAccessPolicy {
     if (isErr(direct)) return direct;
     if (isErr(folderShare)) return folderShare;
 
-    return Ok(strongestDeckPermission(direct.value, folderShare.value));
+    const shared = strongestDeckPermission(direct.value, folderShare.value);
+    if (shared) return Ok(shared);
+
+    /*
+     * No share row — fall back to subject membership, which grants READ ONLY.
+     *
+     * Checked last, and only on a miss, so the extra query stays off the path that shares already
+     * satisfy. It cannot silently widen write access: `subject` is not `edit`, and every mutation
+     * (update/delete/move/lease/share) tests for `owner`/`edit` explicitly, so an implicit grant
+     * fails those checks the same way a `view` share does.
+     */
+    const member = await this.subjectAssistantRepo.hasAccess(assistantId, deck.subject_id);
+    if (isErr(member)) return member;
+    return Ok(member.value ? "subject" : null);
   }
 
   async loadDeck(id: number): Promise<Result<Deck>> {

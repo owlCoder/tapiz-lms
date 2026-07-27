@@ -69,13 +69,14 @@ data class DocumentTree200ResponseMineFoldersInner (
     /**
      * 
      *
-     * Values: owner,edit,view
+     * Values: owner,edit,view,subject
      */
     @Serializable
     enum class Permission(val value: kotlin.String) {
         @SerialName(value = "owner") owner("owner"),
         @SerialName(value = "edit") edit("edit"),
-        @SerialName(value = "view") view("view");
+        @SerialName(value = "view") view("view"),
+        @SerialName(value = "subject") subject("subject");
     }
 
 }

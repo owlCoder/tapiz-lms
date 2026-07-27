@@ -65,6 +65,28 @@ export class DeckService implements IDeckService {
     });
   }
 
+  /**
+   * Same gates as `update`: owner/edit permission and no owner lock. An image upload writes into
+   * the deck's media folder, so a viewer (or anyone holding only the implicit `subject` grant) must
+   * not be able to add one, and a frozen deck must not accept new media either.
+   */
+  async authorizeImageUpload(id: number, assistantId: number): Promise<Result<{ subjectId: number }>> {
+    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate dozvolu za izmenu");
+    if (isErr(found)) return found as Result<{ subjectId: number }>;
+    if (found.value.permission !== "owner" && found.value.permission !== "edit") {
+      return ErrCode(MessageCode.ACCESS_DENIED);
+    }
+    if (found.value.deck.locked_at !== null) return ErrCode(MessageCode.DECK_LOCKED);
+    return Ok({ subjectId: found.value.deck.subject_id });
+  }
+
+  /** View-or-better, matching `getById`: anyone who may open the deck may render its images. */
+  async authorizeImageRead(id: number, assistantId: number): Promise<Result<{ subjectId: number }>> {
+    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovoj prezentaciji");
+    if (isErr(found)) return found as Result<{ subjectId: number }>;
+    return Ok({ subjectId: found.value.deck.subject_id });
+  }
+
   async create(assistantId: number, dto: CreateDeckDto): Promise<Result<DeckDto>> {
     const access = await this.accessPolicy.ensureSubjectAccess(assistantId, dto.subjectId, "Nemate pristup ovom predmetu");
     if (isErr(access)) return access;

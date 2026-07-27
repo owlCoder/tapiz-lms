@@ -77,6 +77,8 @@ export function buildDeckTree(
     slide_count: number;
     theme_id: string | null;
     locked_at: Date | null;
+    /** Lease holder, already NULLed out by the query when the lease has expired. */
+    editing_by_assistant_id: number | null;
     updatedAt: Date;
   }>,
   folderShareRows: Array<{
@@ -108,6 +110,30 @@ export function buildDeckTree(
     }
   }
 
+  /*
+   * Folders nest two levels, and a share on a parent folder covers everything beneath it. All
+   * folder rows for the subject are already in memory here, so the inherited grant is resolved by
+   * walking `parent_id` upward rather than with another query. Without this, a deck in a subfolder
+   * of a shared folder was omitted from the tree while `findFolderShareForDeck` would happily grant
+   * access to it — the list and the access check disagreed.
+   */
+  const parentOf = new Map<number, number | null>(folderRows.map((f) => [f.id, f.parent_id]));
+
+  /** Nearest ancestor (including `folderId` itself) carrying a share, with its grant. */
+  function inheritedFolderShare(
+    folderId: number,
+  ): { permission: SharePermission; fromFolderId: number } | undefined {
+    let current: number | null = folderId;
+    const guard = new Set<number>();
+    while (current !== null && !guard.has(current)) {
+      guard.add(current);
+      const permission = sharedFolder.get(current);
+      if (permission) return { permission, fromFolderId: current };
+      current = parentOf.get(current) ?? null;
+    }
+    return undefined;
+  }
+
   const tree: DeckTreeDto = {
     subjectId,
     mine: { folders: [], decks: [] },
@@ -127,15 +153,18 @@ export function buildDeckTree(
       });
       continue;
     }
-    if (sharedFolder.has(folder.id)) {
+    // Inherited, so a subfolder of a shared folder is listed too — otherwise its decks appeared
+    // in `shared.decks` with no folder to sit in.
+    const inherited = inheritedFolderShare(folder.id);
+    if (inherited) {
       tree.shared.folders.push({
         id: folder.id,
         name: folder.name,
         parentId: folder.parent_id,
         assistantId: folder.assistant_id,
         sortOrder: folder.sort_order,
-        permission: sharedFolder.get(folder.id) === "edit" ? "edit" : "view",
-        sharedByAssistantId: sharedByFolder.get(folder.id) ?? null,
+        permission: inherited.permission === "edit" ? "edit" : "view",
+        sharedByAssistantId: sharedByFolder.get(inherited.fromFolderId) ?? null,
       });
     }
   }
@@ -153,15 +182,19 @@ export function buildDeckTree(
         slideCount: deck.slide_count,
         themeId: deck.theme_id,
         locked: deck.locked_at !== null,
+        editingByAssistantId: deck.editing_by_assistant_id,
         updatedAt: deck.updatedAt,
       });
       continue;
     }
 
     const direct = sharedDeck.get(deck.id);
-    const viaFolder = deck.folder_id !== null ? sharedFolder.get(deck.folder_id) : undefined;
-    const permission = strongestSharedPermission(direct, viaFolder);
-    if (!permission) continue;
+    const inheritedForDeck = deck.folder_id !== null ? inheritedFolderShare(deck.folder_id) : undefined;
+    // No share of any kind still lists the deck, at the implicit `subject` level: the caller is an
+    // assistant on this subject (that is the only way this subject's tree is reachable), and the
+    // access policy would grant them read access if they opened it. Listing it keeps the tree and
+    // `resolvePermission` telling the same story.
+    const permission = strongestSharedPermission(direct, inheritedForDeck?.permission) ?? "subject";
 
     const fromDirect = direct === permission;
     tree.shared.decks.push({
@@ -173,10 +206,11 @@ export function buildDeckTree(
       permission,
       sharedByAssistantId: fromDirect
         ? (sharedByDeck.get(deck.id) ?? null)
-        : (deck.folder_id !== null ? sharedByFolder.get(deck.folder_id) ?? null : null),
+        : (inheritedForDeck ? sharedByFolder.get(inheritedForDeck.fromFolderId) ?? null : null),
       slideCount: deck.slide_count,
       themeId: deck.theme_id,
       locked: deck.locked_at !== null,
+      editingByAssistantId: deck.editing_by_assistant_id,
       updatedAt: deck.updatedAt,
     });
   }

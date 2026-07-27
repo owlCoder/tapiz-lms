@@ -78,6 +78,8 @@ export function buildDocumentTree(
     folder_id: number | null;
     owner_assistant_id: number;
     sort_order: number;
+    /** Lease holder, already NULLed out by the query when the lease has expired. */
+    editing_by_assistant_id: number | null;
     updatedAt: Date;
   }>,
   folderShareRows: Array<{
@@ -109,6 +111,28 @@ export function buildDocumentTree(
     }
   }
 
+  /*
+   * Folder shares are inherited down the whole subtree — folders nest two levels, so a document in
+   * a subfolder of a shared folder is covered too. All folder rows are already loaded here, so the
+   * chain is walked in memory rather than with another query. Mirrors `deckRepositoryHelpers`.
+   */
+  const parentOf = new Map<number, number | null>(folderRows.map((f) => [f.id, f.parent_id]));
+
+  /** Nearest ancestor (including `folderId` itself) carrying a share, with its grant. */
+  function inheritedFolderShare(
+    folderId: number,
+  ): { permission: SharePermission; fromFolderId: number } | undefined {
+    let current: number | null = folderId;
+    const guard = new Set<number>();
+    while (current !== null && !guard.has(current)) {
+      guard.add(current);
+      const permission = sharedFolder.get(current);
+      if (permission) return { permission, fromFolderId: current };
+      current = parentOf.get(current) ?? null;
+    }
+    return undefined;
+  }
+
   const tree: DocumentTreeDto = {
     subjectId,
     mine: { folders: [], documents: [] },
@@ -128,15 +152,16 @@ export function buildDocumentTree(
       });
       continue;
     }
-    if (sharedFolder.has(folder.id)) {
+    const inherited = inheritedFolderShare(folder.id);
+    if (inherited) {
       tree.shared.folders.push({
         id: folder.id,
         name: folder.name,
         parentId: folder.parent_id,
         assistantId: folder.assistant_id,
         sortOrder: folder.sort_order,
-        permission: sharedFolder.get(folder.id) === "edit" ? "edit" : "view",
-        sharedByAssistantId: sharedByFolder.get(folder.id) ?? null,
+        permission: inherited.permission === "edit" ? "edit" : "view",
+        sharedByAssistantId: sharedByFolder.get(inherited.fromFolderId) ?? null,
       });
     }
   }
@@ -151,15 +176,17 @@ export function buildDocumentTree(
         sortOrder: doc.sort_order,
         permission: "owner",
         sharedByAssistantId: null,
+        editingByAssistantId: doc.editing_by_assistant_id,
         updatedAt: doc.updatedAt,
       });
       continue;
     }
 
     const direct = sharedDoc.get(doc.id);
-    const viaFolder = doc.folder_id !== null ? sharedFolder.get(doc.folder_id) : undefined;
-    const permission = strongestSharedPermission(direct, viaFolder);
-    if (!permission) continue;
+    const inheritedForDoc = doc.folder_id !== null ? inheritedFolderShare(doc.folder_id) : undefined;
+    // No share at all still lists the document at the implicit `subject` level — the caller is an
+    // assistant on this subject, so the access policy would grant them read access anyway.
+    const permission = strongestSharedPermission(direct, inheritedForDoc?.permission) ?? "subject";
 
     const fromDirect = direct === permission;
     tree.shared.documents.push({
@@ -171,7 +198,8 @@ export function buildDocumentTree(
       permission,
       sharedByAssistantId: fromDirect
         ? (sharedByDoc.get(doc.id) ?? null)
-        : (doc.folder_id !== null ? sharedByFolder.get(doc.folder_id) ?? null : null),
+        : (inheritedForDoc ? sharedByFolder.get(inheritedForDoc.fromFolderId) ?? null : null),
+      editingByAssistantId: doc.editing_by_assistant_id,
       updatedAt: doc.updatedAt,
     });
   }

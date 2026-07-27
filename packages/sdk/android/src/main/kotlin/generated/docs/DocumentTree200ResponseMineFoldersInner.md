@@ -17,7 +17,7 @@
 ## Enum: permission
 | Name | Value |
 | ---- | ----- |
-| permission | owner, edit, view |
+| permission | owner, edit, view, subject |
 
 
 

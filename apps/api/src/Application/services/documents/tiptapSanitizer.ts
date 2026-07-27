@@ -4,8 +4,9 @@ import type { TiptapDoc, TiptapNode, TiptapMark } from "../../../Domain/dto/docu
 const ALLOWED_NODES = new Set([
   "doc", "heading", "paragraph", "bulletList", "orderedList", "listItem",
   "blockquote", "horizontalRule", "table", "tableRow", "tableHeader", "tableCell",
-  "text", "hardBreak",
+  "text", "hardBreak", "image",
 ]);
+
 const ALLOWED_MARKS = new Set([
   "bold", "italic", "underline", "textStyle", "highlight", "subscript", "superscript",
 ]);
@@ -46,6 +47,27 @@ const HEX_COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 /** Accepts only `#rgb`/`#rrggbb`; anything else (CSS functions, urls, named colors) is rejected. */
 function safeColor(value: unknown): string | undefined {
   return typeof value === "string" && HEX_COLOR.test(value.trim()) ? value.trim() : undefined;
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+/**
+ * An image node may carry ONLY a storage file id — never a `src`.
+ *
+ * This is what keeps base64 blobs and remote URLs out of `documents.content`: a `data:` URL would
+ * bloat the jsonb (and multiply the TOAST churn measured on `decks`), while an external `src` would
+ * leak the reader's IP to a third-party host and break PDF export. The client resolves the id to a
+ * short-lived signed URL at render time instead.
+ */
+function safeFileId(value: unknown): string | undefined {
+  return typeof value === "string" && UUID_RE.test(value.trim()) ? value.trim() : undefined;
+}
+
+/** 0 < width ≤ 100, as a percentage of the text column. Anything else falls back to full width. */
+function safeImageWidth(value: unknown): number | undefined {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return undefined;
+  return Math.min(100, Math.round(n));
 }
 
 /** Parses a CSS font-size like "12px"/"12pt"/"12" and clamps to the allowed range. */
@@ -120,6 +142,14 @@ function sanitizeNodeAttrs(node: TiptapNode): Record<string, unknown> | undefine
       out.indent = Math.min(MAX_INDENT, Math.round(indent));
     }
   }
+  if (node.type === "image") {
+    // `src` is deliberately NOT copied — see safeFileId. Only these three attrs survive.
+    const fileId = safeFileId(src.fileId);
+    if (fileId) out.fileId = fileId;
+    const width = safeImageWidth(src.width);
+    if (width !== undefined) out.width = width;
+    if (typeof src.alt === "string" && src.alt.trim()) out.alt = src.alt.trim().slice(0, 300);
+  }
   // Other node attrs (table colwidth, etc.) are not part of the PDF mapping and are intentionally dropped.
   return Object.keys(out).length ? out : undefined;
 }
@@ -129,6 +159,9 @@ function sanitizeNode(node: TiptapNode, options: TiptapSanitizeOptions): TiptapN
   const out: TiptapNode = { type: node.type };
   const attrs = sanitizeNodeAttrs(node);
   if (attrs) out.attrs = attrs;
+  // An image with no usable file id cannot render, so it is dropped rather than stored broken.
+  // This is also the check that discards a node whose only `src` was a data: URL or remote link.
+  if (node.type === "image" && !attrs?.fileId) return null;
   if (typeof node.text === "string") out.text = node.text;
   const marks = sanitizeMarks(node.marks, options);
   if (marks) out.marks = marks;
@@ -141,7 +174,10 @@ function sanitizeNode(node: TiptapNode, options: TiptapSanitizeOptions): TiptapN
   return out;
 }
 
-/** Whitelist a Tiptap document to the allowed node/mark scope. `image` and any unknown node never survives. */
+/**
+ * Whitelist a Tiptap document to the allowed node/mark scope. Any unknown node is stripped; an
+ * `image` node survives only when it carries a valid storage `fileId` (never a `src`).
+ */
 export function sanitizeTiptapDoc(
   input: unknown,
   options: TiptapSanitizeOptions = {},

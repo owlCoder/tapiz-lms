@@ -29,6 +29,7 @@ Copy `.env.example` to `.env` and fill in values. Required variables:
 | `CRON_SECRET` | Protects scheduled endpoints |
 | `MAIL_SERVICE_URL` / `MAIL_SERVICE_SECRET` | Mail service |
 | `STORAGE_SERVICE_URL` / `STORAGE_SERVICE_SECRET` | Storage service |
+| `ABLY_API_KEY` | Optional. Ably key used to sign short-lived presence tokens ("who is in this document"). Never sent to the browser. Without it the editor works unchanged, minus the presence avatars. |
 
 ## Vercel
 
