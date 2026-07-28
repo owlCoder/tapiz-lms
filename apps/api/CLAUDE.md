@@ -76,6 +76,14 @@ This API runs as Vercel Serverless Functions. Every decision about async work, s
 
 Retention policy lives in [`RETENTION.md`](RETENTION.md) — read it before touching `attendances`, `attendance_summaries`, `notifications`, `activity_logs`, `audit_logs`, or `content_drafts`. Key facts: raw attendance rows exist only for the current + previous academic year (older years live in `attendance_summaries` per student+subject); notifications/activity logs/audit logs purge at 12 months. Grades/scoresheets/knowledge/forms/documents are **never** purged. The job is `POST /retention/run` (CRON_SECRET, `?dryRun=1` supported), implemented in `Application/services/maintenance/RetentionService.ts` with batched deletes.
 
+## Migrations / prod schema state
+
+`sql/migrations/` is applied by hand, so **production is deliberately behind the Drizzle schema**. Verified 2026-07-28 against `pg-odp-ad-sistem` (read-only): columns and nullability match exactly on every table prod has; the only drift is whole tables that were never applied.
+
+- **Timetable / rooms / resource booking (13 tables — `rooms`, `room_equipment`, `room_availability`, `resources`, `resource_bookings`, `resource_booking_equipment`, `student_groups`, `teacher_availability`, `timetable_versions`, `timetable_entries`, `timetable_entry_instructors`, `timetable_change_requests`, `timetable_version_history`) are intentionally NOT in production.** The feature is disabled in the UI; `sql/migrations/2026-07-26_timetable_deferred.sql` stays unapplied until it ships. This is a decision, not a missing step — do not "fix" it by running the migration. The file is additive and `IF NOT EXISTS` throughout, so it is safe to run when the feature is actually ready.
+- **`attendance_summaries` is missing from prod and is NOT covered by any migration file.** Unlike the timetable tables this is a genuine gap: `AttendanceBaseRepository` reads it inside a `Promise.all` with no feature flag or fallback, and `RetentionService.upsertAttendanceSummaries` writes it. Needs its own migration before those paths are exercised in production.
+- The `billing` schema (`invoices`, `invoice_lines`, `invoice_number_seq`) is **not** in `public` — prod has three schemas: `public`, `billing`, `cron`. Any schema-drift check that scans only `table_schema = 'public'` will report those three as missing; they exist.
+
 ## Tenancy (Phase-0 sharding seam — conventions, not infrastructure)
 
 Decided 2026-07-16 (analysis in `_local/reference/campus-sharding-analysis.md`). There is ONE shared database today and no plan to shard by default; a physically separate DB is a potential future Campus-plan feature. To keep that path cheap:
