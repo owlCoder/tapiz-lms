@@ -15,6 +15,7 @@ Drizzle schema is the 13 deliberately deferred timetable tables below.
 | `2026-07-27_autosave_bloat_tuning.sql` | applied |
 | `2026-07-27_exam_assigned_slot_at.sql` | applied |
 | `2026-07-28_attendance_summaries.sql` | applied 2026-07-28 |
+| `2026-07-28_drop_shared_seen_columns.sql` | applied 2026-07-28 (prod + dev) |
 
 ## Do not apply: `2026-07-26_timetable_deferred.sql`
 
