@@ -4,10 +4,6 @@ export interface DocumentLeaseDto {
   expiresAt: string;
 }
 
-export interface SharedUnseenCountDto {
-  count: number;
-}
-
 /**
  * Ably token request, forwarded to the Ably browser SDK unchanged.
  *

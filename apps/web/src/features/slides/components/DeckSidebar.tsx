@@ -1,5 +1,6 @@
 import * as Icon from "@tapizlabs/ui";
 import { DeckBrowser } from "./DeckBrowser";
+import type { FinderLocation } from "../../../shared/components/browser";
 import type { DeckSection, useDecksWorkspaceManager } from "../hooks/useDecksWorkspaceManager";
 
 interface Props {
@@ -9,6 +10,8 @@ interface Props {
   activeDeckId: number | null;
   onSelectDeck: (deckId: number) => void;
   onRequestCreate: (subjectId: number, folderId: number | null) => void;
+  location: FinderLocation | null;
+  onNavigate: (location: FinderLocation | null) => void;
 }
 
 /**
@@ -18,7 +21,7 @@ interface Props {
  * and Decks stay one interaction model with two shells.
  */
 export function DeckSidebar({
-  sections, wm, isLoading, activeDeckId, onSelectDeck, onRequestCreate,
+  sections, wm, isLoading, activeDeckId, onSelectDeck, onRequestCreate, location, onNavigate,
 }: Props) {
   return (
     <div className="relative flex h-full w-80 shrink-0 flex-col overflow-hidden border-r border-border/60 bg-ink-200/65 2xl:w-88">
@@ -35,6 +38,8 @@ export function DeckSidebar({
         activeDeckId={activeDeckId}
         onSelectDeck={onSelectDeck}
         onRequestCreate={onRequestCreate}
+        location={location}
+        onNavigate={onNavigate}
       />
     </div>
   );

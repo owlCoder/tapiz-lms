@@ -6,7 +6,7 @@ import type {
 import type {
   AcquireDeckLeaseDto, RefreshDeckLeaseDto, ReleaseDeckLeaseDto, DeckLeaseDto,
 } from "../../dto/decks/DeckLeaseDto";
-import type { ShareDeckDto, DeckSharedUnseenCountDto, DeckShareListItem } from "../../dto/decks/DeckShareDto";
+import type { ShareDeckDto, DeckShareListItem } from "../../dto/decks/DeckShareDto";
 import type { DeckExportDto } from "../../dto/decks/DeckExportDto";
 
 export interface IDeckService {
@@ -62,6 +62,4 @@ export interface IDeckService {
   share(deckId: number, ownerId: number, dto: ShareDeckDto): Promise<Result<void>>;
   unshare(deckId: number, ownerId: number, targetAssistantId: number): Promise<Result<void>>;
 
-  countUnseenShares(assistantId: number): Promise<Result<DeckSharedUnseenCountDto>>;
-  markSharesSeen(assistantId: number): Promise<Result<void>>;
 }

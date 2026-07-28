@@ -20,14 +20,12 @@ import {
   deckExportPdfContract,
   deckGetByIdContract,
   deckGetSharesContract,
-  deckMarkSharesSeenContract,
   deckMoveContract,
   deckRefreshLeaseContract,
   deckReleaseLeaseContract,
   deckSetLockContract,
   deckShareContract,
   deckTreeContract,
-  deckUnseenCountContract,
   deckUnshareContract,
   deckUpdateContract,
   decksContractManifest,
@@ -43,19 +41,6 @@ export function createDeckRouter(
   const r = new Hono();
 
   mountContractRouter(r, decksContractManifest, {
-    // --- shared badge (static paths before :id) ---
-    deckUnseenCount: async (c) => {
-      const result = await deckService.countUnseenShares(c.get("user").sub);
-      if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return respond(c, deckUnseenCountContract, 200, result.value);
-    },
-
-    deckMarkSharesSeen: async (c) => {
-      const result = await deckService.markSharesSeen(c.get("user").sub);
-      if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return respond(c, deckMarkSharesSeenContract, 200, { ok: true });
-    },
-
     deckTree: async (c, { params }) => {
       const result = await deckService.getTree(params.subjectId, c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);

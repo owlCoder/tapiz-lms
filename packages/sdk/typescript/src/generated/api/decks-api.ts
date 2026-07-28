@@ -55,8 +55,6 @@ import type { FormListShares200ResponseInner } from '../model';
 import type { FormShareRequest } from '../model';
 // @ts-ignore
 import type { NewsDelete200Response } from '../model';
-// @ts-ignore
-import type { NotificationUnreadCount200Response } from '../model';
 /**
  * DecksApi - axios parameter creator
  */
@@ -613,39 +611,6 @@ export const DecksApiAxiosParamCreator = function (configuration?: Configuration
         },
         /**
          * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deckMarkSharesSeen: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/decks/shared/seen`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
          * @param {number} id 
          * @param {DocumentMoveRequest} documentMoveRequest 
          * @param {*} [options] Override http request option.
@@ -865,39 +830,6 @@ export const DecksApiAxiosParamCreator = function (configuration?: Configuration
             assertParamExists('deckTree', 'subjectId', subjectId)
             const localVarPath = `/decks/subject/{subjectId}/tree`
                 .replace('{subjectId}', encodeURIComponent(String(subjectId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deckUnseenCount: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/decks/shared/unseen-count`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1192,17 +1124,6 @@ export const DecksApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async deckMarkSharesSeen(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deckMarkSharesSeen(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['DecksApi.deckMarkSharesSeen']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
          * @param {number} id 
          * @param {DocumentMoveRequest} documentMoveRequest 
          * @param {*} [options] Override http request option.
@@ -1276,17 +1197,6 @@ export const DecksApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deckTree(subjectId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DecksApi.deckTree']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async deckUnseenCount(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotificationUnreadCount200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deckUnseenCount(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['DecksApi.deckUnseenCount']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1458,14 +1368,6 @@ export const DecksApiFactory = function (configuration?: Configuration, basePath
         },
         /**
          * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deckMarkSharesSeen(options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
-            return localVarFp.deckMarkSharesSeen(options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
          * @param {number} id 
          * @param {DocumentMoveRequest} documentMoveRequest 
          * @param {*} [options] Override http request option.
@@ -1522,14 +1424,6 @@ export const DecksApiFactory = function (configuration?: Configuration, basePath
          */
         deckTree(subjectId: number, options?: RawAxiosRequestConfig): AxiosPromise<DeckTree200Response> {
             return localVarFp.deckTree(subjectId, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        deckUnseenCount(options?: RawAxiosRequestConfig): AxiosPromise<NotificationUnreadCount200Response> {
-            return localVarFp.deckUnseenCount(options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1678,13 +1572,6 @@ export interface DecksApiInterface {
 
     /**
      * 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    deckMarkSharesSeen(options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
-
-    /**
-     * 
      * @param {number} id 
      * @param {DocumentMoveRequest} documentMoveRequest 
      * @param {*} [options] Override http request option.
@@ -1735,13 +1622,6 @@ export interface DecksApiInterface {
      * @throws {RequiredError}
      */
     deckTree(subjectId: number, options?: RawAxiosRequestConfig): AxiosPromise<DeckTree200Response>;
-
-    /**
-     * 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    deckUnseenCount(options?: RawAxiosRequestConfig): AxiosPromise<NotificationUnreadCount200Response>;
 
     /**
      * 
@@ -1915,15 +1795,6 @@ export class DecksApi extends BaseAPI implements DecksApiInterface {
 
     /**
      * 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public deckMarkSharesSeen(options?: RawAxiosRequestConfig) {
-        return DecksApiFp(this.configuration).deckMarkSharesSeen(options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
      * @param {number} id 
      * @param {DocumentMoveRequest} documentMoveRequest 
      * @param {*} [options] Override http request option.
@@ -1985,15 +1856,6 @@ export class DecksApi extends BaseAPI implements DecksApiInterface {
      */
     public deckTree(subjectId: number, options?: RawAxiosRequestConfig) {
         return DecksApiFp(this.configuration).deckTree(subjectId, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public deckUnseenCount(options?: RawAxiosRequestConfig) {
-        return DecksApiFp(this.configuration).deckUnseenCount(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

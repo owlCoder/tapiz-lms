@@ -10,11 +10,6 @@ export interface ShareDeckFolderDto {
   permission: SharePermission;
 }
 
-/** Count of shares newer than the assistant's last "seen" timestamp. */
-export interface DeckSharedUnseenCountDto {
-  count: number;
-}
-
 export interface DeckShareListItem {
   assistantId: number;
   firstName: string;

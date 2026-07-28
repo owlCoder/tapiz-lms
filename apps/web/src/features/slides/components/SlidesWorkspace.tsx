@@ -4,6 +4,7 @@ import { ConfirmDialog, InfoBanner, SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useDeck, useDeckImageResolver, useDeckImages, useDeckLock, useDeckPdfExport, useDecksWorkspaceManager } from "../hooks";
 import type { Subject } from "../../../shared/models/Subject";
+import type { FinderLocation } from "../../../shared/components/browser";
 import { useSubjectAssistants } from "../../subjects";
 import { DeckImageProvider } from "./canvas/DeckImageContext";
 import { INLINE_IMAGE_ACCEPT } from "../../../shared/hooks/useInlineImages";
@@ -54,6 +55,11 @@ export function SlidesWorkspace({
    * and, for the page header's create button, defaulted to the first subject's root.
    */
   const [createTarget, setCreateTarget] = useState<{ subjectId: number; folderId: number | null } | null>(null);
+  /*
+   * Held here rather than inside the browser because the sidebar unmounts while a deck is open.
+   * Keeping it at this level is what lets Back return to the folder the deck was opened from.
+   */
+  const [browserLocation, setBrowserLocation] = useState<FinderLocation | null>(null);
   const [exitingSlideId, setExitingSlideId] = useState<string | null>(null);
   const deleteTimerRef = useRef<number | null>(null);
   /*
@@ -481,6 +487,8 @@ export function SlidesWorkspace({
             setCreateTarget({ subjectId: nextSubjectId, folderId });
             onCreateOpenChange(true);
           }}
+          location={browserLocation}
+          onNavigate={setBrowserLocation}
         />
       ) : null}
 

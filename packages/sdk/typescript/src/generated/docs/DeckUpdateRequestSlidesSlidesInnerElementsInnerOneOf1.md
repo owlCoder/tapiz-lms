@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **fileId** | **string** |  | [default to undefined]
 **fit** | **string** |  | [optional] [default to undefined]
 **alt** | **string** |  | [optional] [default to undefined]
+**cornerRadius** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -40,6 +41,7 @@ const instance: DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf1 = {
     fileId,
     fit,
     alt,
+    cornerRadius,
 };
 ```
 

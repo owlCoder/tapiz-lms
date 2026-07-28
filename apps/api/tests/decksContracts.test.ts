@@ -108,60 +108,6 @@ const deckBody = (elements: unknown[]) => ({
   slides: [{ id: "s1", elements }],
 });
 
-// --- shared badge ---
-
-test("deckUnseenCount: without a bearer token is rejected with 401", async () => {
-  const app = await buildDeckApp({ countUnseenShares: async () => ({ ok: true, value: { count: 0 } }) });
-  const res = await app.request("/decks/shared/unseen-count");
-  assert.equal(res.status, 401);
-});
-
-test("deckUnseenCount: a non-assistant role is rejected with 403", async () => {
-  const app = await buildDeckApp({ countUnseenShares: async () => ({ ok: true, value: { count: 0 } }) });
-  const res = await app.request("/decks/shared/unseen-count", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-  assert.equal(res.status, 403);
-});
-
-test("deckUnseenCount: missing 'decks' plan feature is rejected with 403", async () => {
-  const app = await buildDeckApp({ countUnseenShares: async () => ({ ok: true, value: { count: 2 } }) }, []);
-  const res = await app.request("/decks/shared/unseen-count", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-  assert.equal(res.status, 403);
-});
-
-test("deckUnseenCount: the 'documents' feature alone does not unlock decks", async () => {
-  const app = await buildDeckApp(
-    { countUnseenShares: async () => ({ ok: true, value: { count: 2 } }) },
-    ["documents"],
-  );
-  const res = await app.request("/decks/shared/unseen-count", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-  assert.equal(res.status, 403);
-});
-
-test("deckUnseenCount: an assistant gets the schema-valid count as 200", async () => {
-  const app = await buildDeckApp({ countUnseenShares: async () => ({ ok: true, value: { count: 3 } }) });
-  const res = await app.request("/decks/shared/unseen-count", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-  assert.equal(res.status, 200);
-  assert.deepEqual(await res.json(), { count: 3 });
-});
-
-test("deckMarkSharesSeen: returns the { ok: true } ack body", async () => {
-  const app = await buildDeckApp({ markSharesSeen: async () => ({ ok: true, value: undefined }) });
-  const res = await app.request("/decks/shared/seen", {
-    method: "POST",
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-  assert.equal(res.status, 200);
-  assert.deepEqual(await res.json(), { ok: true });
-});
-
 // --- tree ---
 
 test("deckTree: returns the schema-valid subject tree as 200", async () => {
@@ -636,10 +582,11 @@ test("deckFolderUnshare: a service error surfaces with its mapped status code", 
 
 // --- manifest sanity ---
 
-test("decksContractManifest: 17 routes, assistant-only, 'decks' feature-gated, typescript-only", async () => {
+test("decksContractManifest: 16 routes, assistant-only, 'decks' feature-gated, typescript-only", async () => {
   const { decksContractManifest } = await import("../src/Presentation/contracts/decks/decksContracts");
-  // 15 + setLock + exportPdf, added with the deck locking / PDF export feature.
-  assert.equal(decksContractManifest.routes.length, 17);
+  // setLock + exportPdf came with deck locking / PDF export; the two "shared with me" badge
+  // routes were dropped when subject membership started granting edit outright.
+  assert.equal(decksContractManifest.routes.length, 16);
   for (const route of decksContractManifest.routes) {
     assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });
     assert.deepEqual(route.requiredFeatures, ["decks"]);

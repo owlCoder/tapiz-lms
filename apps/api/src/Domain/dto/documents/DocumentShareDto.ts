@@ -10,11 +10,6 @@ export interface ShareFolderDto {
   permission: SharePermission;
 }
 
-/** Count of shares newer than the assistant's last "seen" timestamp. */
-export interface SharedUnseenCountDto {
-  count: number;
-}
-
 export interface DocumentShareListItem {
   assistantId: number;
   firstName: string;

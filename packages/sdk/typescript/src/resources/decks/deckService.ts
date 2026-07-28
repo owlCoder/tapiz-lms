@@ -5,7 +5,7 @@ import type {
   DeckShareListItem, DeckSharePermission,
 } from "../../contracts/decks/models/DeckDto";
 import type { DeckTreeDto } from "../../contracts/decks/models/DeckTreeDto";
-import type { DeckLeaseDto, DeckSharedUnseenCountDto } from "../../contracts/decks/models/DeckLeaseDto";
+import type { DeckLeaseDto } from "../../contracts/decks/models/DeckLeaseDto";
 import type { InlineImageDto, InlineImageUrlDto } from "../../contracts/media/models/InlineImageDto";
 
 export const deckService = {
@@ -114,11 +114,4 @@ export const deckService = {
 
   unshare: (id: number, assistantId: number) =>
     apiClient.delete(`/decks/${id}/shares/${assistantId}`),
-
-  // --- shared badge ---
-  unseenCount: () =>
-    apiClient.get<DeckSharedUnseenCountDto>("/decks/shared/unseen-count"),
-
-  markSeen: () =>
-    apiClient.post("/decks/shared/seen"),
 };

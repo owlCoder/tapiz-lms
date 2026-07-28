@@ -20,44 +20,7 @@ import {
   documentTreeSchema,
   okResultSchema,
   realtimeTokenSchema,
-  sharedUnseenCountSchema,
 } from "./documentsResponses";
-
-// --- shared badge (static paths before :id) ---
-
-export const documentUnseenCountContract = defineContract({
-  operationId: "documentUnseenCount",
-  tags: ["documents"],
-  method: "get",
-  path: "/shared/unseen-count",
-  security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
-  clientTargets: ["typescript", "android"],
-  request: {},
-  responses: {
-    200: { json: sharedUnseenCountSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
-});
-
-export const documentMarkSharesSeenContract = defineContract({
-  operationId: "documentMarkSharesSeen",
-  tags: ["documents"],
-  method: "post",
-  path: "/shared/seen",
-  security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["documents"],
-  clientTargets: ["typescript", "android"],
-  request: {},
-  responses: {
-    200: { json: okResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
-});
 
 export const documentTreeContract = defineContract({
   operationId: "documentTree",
@@ -370,8 +333,6 @@ export const documentsContractManifest = defineContractRouter({
   prefix: "/documents",
   routes: [
     documentExportArchiveContract,
-    documentUnseenCountContract,
-    documentMarkSharesSeenContract,
     documentTreeContract,
     documentCreateContract,
     documentGetByIdContract,

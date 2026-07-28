@@ -20,14 +20,12 @@ import {
   documentDuplicateContract,
   documentGetByIdContract,
   documentGetSharesContract,
-  documentMarkSharesSeenContract,
   documentMoveContract,
   documentRealtimeTokenContract,
   documentRefreshLeaseContract,
   documentReleaseLeaseContract,
   documentShareContract,
   documentTreeContract,
-  documentUnseenCountContract,
   documentUnshareContract,
   documentUpdateContract,
   documentsContractManifest,
@@ -42,19 +40,6 @@ export function createDocumentRouter(
   const r = new Hono();
 
   mountContractRouter(r, documentsContractManifest, {
-    // --- shared badge (static paths before :id) ---
-    documentUnseenCount: async (c) => {
-      const result = await documentService.countUnseenShares(c.get("user").sub);
-      if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return respond(c, documentUnseenCountContract, 200, result.value);
-    },
-
-    documentMarkSharesSeen: async (c) => {
-      const result = await documentService.markSharesSeen(c.get("user").sub);
-      if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return respond(c, documentMarkSharesSeenContract, 200, { ok: true });
-    },
-
     /*
      * `.tapizdoc` download. Like the deck PDF route, the filename stays id-based: document titles
      * are free text (usually Cyrillic here) and `Content-Disposition` cannot carry that reliably,

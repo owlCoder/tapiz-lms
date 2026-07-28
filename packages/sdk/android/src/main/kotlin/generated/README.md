@@ -119,9 +119,7 @@ All URIs are relative to */api*
 | *DocumentsApi* | [**documentDelete**](docs/DocumentsApi.md#documentdelete) | **DELETE** documents/{id} |  |
 | *DocumentsApi* | [**documentFolderDelete**](docs/DocumentsApi.md#documentfolderdelete) | **DELETE** document-folders/{id} |  |
 | *DocumentsApi* | [**documentFolderUpdate**](docs/DocumentsApi.md#documentfolderupdate) | **PATCH** document-folders/{id} |  |
-| *DocumentsApi* | [**documentMarkSharesSeen**](docs/DocumentsApi.md#documentmarksharesseen) | **POST** documents/shared/seen |  |
 | *DocumentsApi* | [**documentTree**](docs/DocumentsApi.md#documenttree) | **GET** documents/subject/{subjectId}/tree |  |
-| *DocumentsApi* | [**documentUnseenCount**](docs/DocumentsApi.md#documentunseencount) | **GET** documents/shared/unseen-count |  |
 | *FormsApi* | [**formCreate**](docs/FormsApi.md#formcreate) | **POST** forms |  |
 | *FormsApi* | [**formDelete**](docs/FormsApi.md#formdelete) | **DELETE** forms/{id} |  |
 | *FormsApi* | [**formGetForAssistant**](docs/FormsApi.md#formgetforassistant) | **GET** forms/{id} |  |

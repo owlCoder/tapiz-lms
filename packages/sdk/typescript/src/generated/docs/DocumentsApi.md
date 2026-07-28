@@ -17,14 +17,12 @@ All URIs are relative to */api*
 |[**documentFolderUpdate**](#documentfolderupdate) | **PATCH** /document-folders/{id} | |
 |[**documentGetById**](#documentgetbyid) | **GET** /documents/{id} | |
 |[**documentGetShares**](#documentgetshares) | **GET** /documents/{id}/shares | |
-|[**documentMarkSharesSeen**](#documentmarksharesseen) | **POST** /documents/shared/seen | |
 |[**documentMove**](#documentmove) | **POST** /documents/{id}/move | |
 |[**documentRealtimeToken**](#documentrealtimetoken) | **POST** /documents/{id}/realtime-token | |
 |[**documentRefreshLease**](#documentrefreshlease) | **PATCH** /documents/{id}/lease | |
 |[**documentReleaseLease**](#documentreleaselease) | **DELETE** /documents/{id}/lease | |
 |[**documentShare**](#documentshare) | **POST** /documents/{id}/shares | |
 |[**documentTree**](#documenttree) | **GET** /documents/subject/{subjectId}/tree | |
-|[**documentUnseenCount**](#documentunseencount) | **GET** /documents/shared/unseen-count | |
 |[**documentUnshare**](#documentunshare) | **DELETE** /documents/{id}/shares/{assistantId} | |
 |[**documentUpdate**](#documentupdate) | **PATCH** /documents/{id} | |
 
@@ -766,52 +764,6 @@ const { status, data } = await apiInstance.documentGetShares(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **documentMarkSharesSeen**
-> NewsDelete200Response documentMarkSharesSeen()
-
-
-### Example
-
-```typescript
-import {
-    DocumentsApi,
-    Configuration
-} from '@tapizlabs/sdk-generated-ts';
-
-const configuration = new Configuration();
-const apiInstance = new DocumentsApi(configuration);
-
-const { status, data } = await apiInstance.documentMarkSharesSeen();
-```
-
-### Parameters
-This endpoint does not have any parameters.
-
-
-### Return type
-
-**NewsDelete200Response**
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**500** | Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **documentMove**
 > DocumentCreate201Response documentMove(documentMoveRequest)
 
@@ -1150,52 +1102,6 @@ const { status, data } = await apiInstance.documentTree(
 |-------------|-------------|------------------|
 |**200** | Success |  -  |
 |**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**500** | Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **documentUnseenCount**
-> NotificationUnreadCount200Response documentUnseenCount()
-
-
-### Example
-
-```typescript
-import {
-    DocumentsApi,
-    Configuration
-} from '@tapizlabs/sdk-generated-ts';
-
-const configuration = new Configuration();
-const apiInstance = new DocumentsApi(configuration);
-
-const { status, data } = await apiInstance.documentUnseenCount();
-```
-
-### Parameters
-This endpoint does not have any parameters.
-
-
-### Return type
-
-**NotificationUnreadCount200Response**
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Success |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**500** | Error |  -  |

@@ -55,8 +55,6 @@ import type { FormListShares200ResponseInner } from '../model';
 import type { FormShareRequest } from '../model';
 // @ts-ignore
 import type { NewsDelete200Response } from '../model';
-// @ts-ignore
-import type { NotificationUnreadCount200Response } from '../model';
 /**
  * DocumentsApi - axios parameter creator
  */
@@ -576,39 +574,6 @@ export const DocumentsApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        documentMarkSharesSeen: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/documents/shared/seen`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
          * @param {number} id 
          * @param {DocumentMoveRequest} documentMoveRequest 
          * @param {*} [options] Override http request option.
@@ -823,39 +788,6 @@ export const DocumentsApiAxiosParamCreator = function (configuration?: Configura
             assertParamExists('documentTree', 'subjectId', subjectId)
             const localVarPath = `/documents/subject/{subjectId}/tree`
                 .replace('{subjectId}', encodeURIComponent(String(subjectId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearerAuth required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-            localVarHeaderParameter['Accept'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        documentUnseenCount: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/documents/shared/unseen-count`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1138,17 +1070,6 @@ export const DocumentsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async documentMarkSharesSeen(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.documentMarkSharesSeen(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentMarkSharesSeen']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
          * @param {number} id 
          * @param {DocumentMoveRequest} documentMoveRequest 
          * @param {*} [options] Override http request option.
@@ -1221,17 +1142,6 @@ export const DocumentsApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.documentTree(subjectId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentTree']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async documentUnseenCount(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotificationUnreadCount200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.documentUnseenCount(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentUnseenCount']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1394,14 +1304,6 @@ export const DocumentsApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        documentMarkSharesSeen(options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
-            return localVarFp.documentMarkSharesSeen(options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
          * @param {number} id 
          * @param {DocumentMoveRequest} documentMoveRequest 
          * @param {*} [options] Override http request option.
@@ -1457,14 +1359,6 @@ export const DocumentsApiFactory = function (configuration?: Configuration, base
          */
         documentTree(subjectId: number, options?: RawAxiosRequestConfig): AxiosPromise<DocumentTree200Response> {
             return localVarFp.documentTree(subjectId, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        documentUnseenCount(options?: RawAxiosRequestConfig): AxiosPromise<NotificationUnreadCount200Response> {
-            return localVarFp.documentUnseenCount(options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1605,13 +1499,6 @@ export interface DocumentsApiInterface {
 
     /**
      * 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    documentMarkSharesSeen(options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
-
-    /**
-     * 
      * @param {number} id 
      * @param {DocumentMoveRequest} documentMoveRequest 
      * @param {*} [options] Override http request option.
@@ -1661,13 +1548,6 @@ export interface DocumentsApiInterface {
      * @throws {RequiredError}
      */
     documentTree(subjectId: number, options?: RawAxiosRequestConfig): AxiosPromise<DocumentTree200Response>;
-
-    /**
-     * 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    documentUnseenCount(options?: RawAxiosRequestConfig): AxiosPromise<NotificationUnreadCount200Response>;
 
     /**
      * 
@@ -1831,15 +1711,6 @@ export class DocumentsApi extends BaseAPI implements DocumentsApiInterface {
 
     /**
      * 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public documentMarkSharesSeen(options?: RawAxiosRequestConfig) {
-        return DocumentsApiFp(this.configuration).documentMarkSharesSeen(options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
      * @param {number} id 
      * @param {DocumentMoveRequest} documentMoveRequest 
      * @param {*} [options] Override http request option.
@@ -1900,15 +1771,6 @@ export class DocumentsApi extends BaseAPI implements DocumentsApiInterface {
      */
     public documentTree(subjectId: number, options?: RawAxiosRequestConfig) {
         return DocumentsApiFp(this.configuration).documentTree(subjectId, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    public documentUnseenCount(options?: RawAxiosRequestConfig) {
-        return DocumentsApiFp(this.configuration).documentUnseenCount(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

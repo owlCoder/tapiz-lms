@@ -184,9 +184,9 @@ export function buildDocumentTree(
 
     const direct = sharedDoc.get(doc.id);
     const inheritedForDoc = doc.folder_id !== null ? inheritedFolderShare(doc.folder_id) : undefined;
-    // No share at all still lists the document at the implicit `subject` level — the caller is an
-    // assistant on this subject, so the access policy would grant them read access anyway.
-    const permission = strongestSharedPermission(direct, inheritedForDoc?.permission) ?? "subject";
+    // No share at all still lists the document at the implicit `edit` level — the caller is an
+    // assistant on this subject, so the access policy grants them edit access anyway.
+    const permission = strongestSharedPermission(direct, inheritedForDoc?.permission) ?? "edit";
 
     const fromDirect = direct === permission;
     tree.shared.documents.push({

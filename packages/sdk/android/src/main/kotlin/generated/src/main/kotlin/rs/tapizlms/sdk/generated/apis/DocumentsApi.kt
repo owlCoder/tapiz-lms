@@ -12,7 +12,6 @@ import rs.tapizlms.sdk.generated.models.DocumentFolderUpdate200Response
 import rs.tapizlms.sdk.generated.models.DocumentFolderUpdateRequest
 import rs.tapizlms.sdk.generated.models.DocumentTree200Response
 import rs.tapizlms.sdk.generated.models.NewsDelete200Response
-import rs.tapizlms.sdk.generated.models.NotificationUnreadCount200Response
 
 interface DocumentsApi {
     /**
@@ -71,21 +70,6 @@ interface DocumentsApi {
     suspend fun documentFolderUpdate(@Path("id") id: kotlin.Int, @Body documentFolderUpdateRequest: DocumentFolderUpdateRequest): Response<DocumentFolderUpdate200Response>
 
     /**
-     * POST documents/shared/seen
-     * 
-     * 
-     * Responses:
-     *  - 200: Success
-     *  - 401: Error
-     *  - 403: Error
-     *  - 500: Error
-     *
-     * @return [NewsDelete200Response]
-     */
-    @POST("documents/shared/seen")
-    suspend fun documentMarkSharesSeen(): Response<NewsDelete200Response>
-
-    /**
      * GET documents/subject/{subjectId}/tree
      * 
      * 
@@ -101,20 +85,5 @@ interface DocumentsApi {
      */
     @GET("documents/subject/{subjectId}/tree")
     suspend fun documentTree(@Path("subjectId") subjectId: kotlin.Int): Response<DocumentTree200Response>
-
-    /**
-     * GET documents/shared/unseen-count
-     * 
-     * 
-     * Responses:
-     *  - 200: Success
-     *  - 401: Error
-     *  - 403: Error
-     *  - 500: Error
-     *
-     * @return [NotificationUnreadCount200Response]
-     */
-    @GET("documents/shared/unseen-count")
-    suspend fun documentUnseenCount(): Response<NotificationUnreadCount200Response>
 
 }

@@ -32,6 +32,7 @@ export interface DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf1 {
     'fileId': string;
     'fit'?: DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf1FitEnum;
     'alt'?: string;
+    'cornerRadius'?: number;
 }
 
 export const DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf1TypeEnum = {

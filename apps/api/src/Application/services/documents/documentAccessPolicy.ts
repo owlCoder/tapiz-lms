@@ -65,16 +65,17 @@ export class DocumentAccessPolicy {
     if (shared) return Ok(shared);
 
     /*
-     * No share row — fall back to subject membership, which grants READ ONLY. Same rule and same
+     * No share row — fall back to subject membership, which grants EDIT. Same rule and same
      * reasoning as `deckAccessPolicy.resolvePermission`; see the note there.
      *
      * Behavior change for existing data: documents that were previously reachable only by their
-     * owner become readable by the other assistants teaching that subject. That is deliberate —
-     * it aligns docs with materials/posts/quizzes, which have always been subject-wide.
+     * owner become editable by the other assistants teaching that subject. That is deliberate —
+     * it aligns docs with materials/posts/quizzes, which have always been subject-wide, and
+     * removes the share step for people who are already co-authors of the subject.
      */
     const member = await this.subjectAssistantRepo.hasAccess(assistantId, doc.subject_id);
     if (isErr(member)) return member;
-    return Ok(member.value ? "subject" : null);
+    return Ok(member.value ? "edit" : null);
   }
 
   async loadDocument(id: number): Promise<Result<Document>> {

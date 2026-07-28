@@ -190,11 +190,11 @@ export function buildDeckTree(
 
     const direct = sharedDeck.get(deck.id);
     const inheritedForDeck = deck.folder_id !== null ? inheritedFolderShare(deck.folder_id) : undefined;
-    // No share of any kind still lists the deck, at the implicit `subject` level: the caller is an
+    // No share of any kind still lists the deck, at the implicit `edit` level: the caller is an
     // assistant on this subject (that is the only way this subject's tree is reachable), and the
-    // access policy would grant them read access if they opened it. Listing it keeps the tree and
-    // `resolvePermission` telling the same story.
-    const permission = strongestSharedPermission(direct, inheritedForDeck?.permission) ?? "subject";
+    // access policy grants subject members edit access if they open it. Listing it keeps the tree
+    // and `resolvePermission` telling the same story.
+    const permission = strongestSharedPermission(direct, inheritedForDeck?.permission) ?? "edit";
 
     const fromDirect = direct === permission;
     tree.shared.decks.push({

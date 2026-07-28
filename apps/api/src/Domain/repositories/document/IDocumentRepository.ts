@@ -60,7 +60,4 @@ export interface IDocumentRepository {
   listDocumentShares(documentId: number): Promise<Result<DocumentShareListItem[]>>;
   upsertDocumentShare(documentId: number, assistantId: number, permission: SharePermission, sharedBy: number): Promise<Result<void>>;
   removeDocumentShare(documentId: number, assistantId: number): Promise<Result<void>>;
-
-  countUnseenShares(assistantId: number): Promise<Result<number>>;
-  markSharesSeen(assistantId: number): Promise<Result<void>>;
 }

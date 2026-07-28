@@ -23,11 +23,11 @@ Name | Type | Description | Notes
 **fileId** | **string** |  | [default to undefined]
 **fit** | **string** |  | [optional] [default to undefined]
 **alt** | **string** |  | [optional] [default to undefined]
+**cornerRadius** | **number** |  | [optional] [default to undefined]
 **shape** | **string** |  | [default to undefined]
 **fill** | [**DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill**](DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill.md) |  | [optional] [default to undefined]
 **stroke** | **string** |  | [optional] [default to undefined]
 **strokeWidth** | **number** |  | [optional] [default to undefined]
-**cornerRadius** | **number** |  | [optional] [default to undefined]
 **startArrow** | **boolean** |  | [optional] [default to undefined]
 **endArrow** | **boolean** |  | [optional] [default to undefined]
 
@@ -55,11 +55,11 @@ const instance: DeckUpdateRequestSlidesSlidesInnerElementsInner = {
     fileId,
     fit,
     alt,
+    cornerRadius,
     shape,
     fill,
     stroke,
     strokeWidth,
-    cornerRadius,
     startArrow,
     endArrow,
 };

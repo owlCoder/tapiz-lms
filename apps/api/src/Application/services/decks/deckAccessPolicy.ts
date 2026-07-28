@@ -65,16 +65,21 @@ export class DeckAccessPolicy {
     if (shared) return Ok(shared);
 
     /*
-     * No share row — fall back to subject membership, which grants READ ONLY.
+     * No share row — fall back to subject membership, which grants EDIT.
+     *
+     * Every assistant and co-assistant teaching a subject is a co-author of that subject's decks,
+     * so requiring an explicit share before a colleague could fix a slide was pure friction. The
+     * share rows still exist and still win when present (a deliberate `view` share is checked
+     * above and returns first), but membership alone is now enough to edit.
      *
      * Checked last, and only on a miss, so the extra query stays off the path that shares already
-     * satisfy. It cannot silently widen write access: `subject` is not `edit`, and every mutation
-     * (update/delete/move/lease/share) tests for `owner`/`edit` explicitly, so an implicit grant
-     * fails those checks the same way a `view` share does.
+     * satisfy. This does NOT weaken single-writer safety: concurrent editing is governed by the
+     * edit lease (`acquireLease`/`updateWithLease`), which is orthogonal to permission level, so
+     * exactly one member can be writing content at a time regardless of how many may edit.
      */
     const member = await this.subjectAssistantRepo.hasAccess(assistantId, deck.subject_id);
     if (isErr(member)) return member;
-    return Ok(member.value ? "subject" : null);
+    return Ok(member.value ? "edit" : null);
   }
 
   async loadDeck(id: number): Promise<Result<Deck>> {

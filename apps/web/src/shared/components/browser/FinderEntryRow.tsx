@@ -104,7 +104,15 @@ export function FinderEntryRow({
             </span>
           ) : null}
         </span>
-        {metaLine ? <span className="truncate text-2xs text-txt-4">{metaLine}</span> : null}
+        {/*
+          * Revealed on hover/focus in step with the action icons on the right, so a resting list is
+          * just titles and the row only fills in detail for the entry being pointed at.
+          */}
+        {metaLine ? (
+          <span className="truncate text-2xs text-txt-4 opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100">
+            {metaLine}
+          </span>
+        ) : null}
       </span>
 
       {actions ? (

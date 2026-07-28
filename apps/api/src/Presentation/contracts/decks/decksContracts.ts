@@ -18,7 +18,6 @@ import {
   deckLeaseSchema,
   deckSchema,
   deckShareListSchema,
-  deckSharedUnseenCountSchema,
   deckTreeSchema,
   okResultSchema,
 } from "./decksResponses";
@@ -32,42 +31,6 @@ import {
  * so this costs nothing; revisit only if an Android deck viewer is ever built.
  */
 const clients = (): ContractClientTarget[] => ["typescript"];
-
-// --- shared badge (static paths before :id) ---
-
-export const deckUnseenCountContract = defineContract({
-  operationId: "deckUnseenCount",
-  tags: ["decks"],
-  method: "get",
-  path: "/shared/unseen-count",
-  security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
-  clientTargets: clients(),
-  request: {},
-  responses: {
-    200: { json: deckSharedUnseenCountSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
-});
-
-export const deckMarkSharesSeenContract = defineContract({
-  operationId: "deckMarkSharesSeen",
-  tags: ["decks"],
-  method: "post",
-  path: "/shared/seen",
-  security: { type: "bearer", roles: ["assistant"] },
-  requiredFeatures: ["decks"],
-  clientTargets: clients(),
-  request: {},
-  responses: {
-    200: { json: okResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
-});
 
 export const deckTreeContract = defineContract({
   operationId: "deckTree",
@@ -403,8 +366,6 @@ export const decksContractManifest = defineContractRouter({
   prefix: "/decks",
   routes: [
     deckExportArchiveContract,
-    deckUnseenCountContract,
-    deckMarkSharesSeenContract,
     deckTreeContract,
     deckCreateContract,
     deckGetByIdContract,

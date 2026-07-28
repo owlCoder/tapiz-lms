@@ -103,11 +103,6 @@ export const documentLeaseSchema = z.object({
   expiresAt: z.string(),
 });
 
-/** Mirrors `Domain/dto/documents/DocumentShareDto.ts`'s `SharedUnseenCountDto`. */
-export const sharedUnseenCountSchema = z.object({
-  count: z.int(),
-});
-
 /** Mirrors `Domain/dto/documents/DocumentShareDto.ts`'s `DocumentShareListItem`. */
 export const documentShareListSchema = z.array(
   z.object({

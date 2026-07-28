@@ -19,10 +19,6 @@ export const assistants = pgTable("assistants", {
   facultyId:         integer("facultyId"),
   departmentId:      integer("departmentId"),
   chairId:           integer("chairId"),
-  lastSharedSeenAt:  timestamp("last_shared_seen_at", { withTimezone: true }),
-  // Separate from lastSharedSeenAt so the documents and decks share badges clear independently —
-  // opening one should not silently mark the other's new shares as seen.
-  lastDeckSharedSeenAt: timestamp("last_deck_shared_seen_at", { withTimezone: true }),
   // Default true: preserves today's always-on behavior for the existing per-session summary mail.
   sessionSummaryEmailEnabled: boolean("sessionSummaryEmailEnabled").notNull().default(true),
   // Default false: new feature, opt-in only.

@@ -5,7 +5,7 @@ import type {
   DocumentShareListItem,
 } from "../../contracts/documents/models/DocumentDto";
 import type { DocumentTreeDto } from "../../contracts/documents/models/DocumentTreeDto";
-import type { DocumentLeaseDto, RealtimeTokenDto, SharedUnseenCountDto } from "../../contracts/documents/models/DocumentLeaseDto";
+import type { DocumentLeaseDto, RealtimeTokenDto } from "../../contracts/documents/models/DocumentLeaseDto";
 import type { InlineImageDto, InlineImageUrlDto } from "../../contracts/media/models/InlineImageDto";
 
 export const documentService = {
@@ -105,11 +105,4 @@ export const documentService = {
 
   unshare: (id: number, assistantId: number) =>
     apiClient.delete(`/documents/${id}/shares/${assistantId}`),
-
-  // --- shared badge ---
-  unseenCount: () =>
-    apiClient.get<SharedUnseenCountDto>("/documents/shared/unseen-count"),
-
-  markSeen: () =>
-    apiClient.post("/documents/shared/seen"),
 };

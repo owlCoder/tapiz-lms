@@ -9,7 +9,7 @@ import type {
 import type {
   AcquireDeckLeaseDto, RefreshDeckLeaseDto, ReleaseDeckLeaseDto, DeckLeaseDto,
 } from "../../../Domain/dto/decks/DeckLeaseDto";
-import type { ShareDeckDto, DeckSharedUnseenCountDto, DeckShareListItem } from "../../../Domain/dto/decks/DeckShareDto";
+import type { ShareDeckDto, DeckShareListItem } from "../../../Domain/dto/decks/DeckShareDto";
 import type { DeckExportDto } from "../../../Domain/dto/decks/DeckExportDto";
 import { Ok, isErr, type Result, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
@@ -331,15 +331,5 @@ export class DeckService implements IDeckService {
     const owned = await this.accessPolicy.loadOwned(deckId, ownerId);
     if (isErr(owned)) return owned;
     return this.repo.removeDeckShare(deckId, targetAssistantId);
-  }
-
-  async countUnseenShares(assistantId: number): Promise<Result<DeckSharedUnseenCountDto>> {
-    const count = await this.repo.countUnseenShares(assistantId);
-    if (isErr(count)) return count;
-    return Ok({ count: count.value });
-  }
-
-  async markSharesSeen(assistantId: number): Promise<Result<void>> {
-    return this.repo.markSharesSeen(assistantId);
   }
 }

@@ -113,49 +113,6 @@ const sampleFolder = {
   updatedAt: new Date("2026-01-01T00:00:00.000Z"),
 };
 
-// --- shared badge ---
-
-test("documentUnseenCount: without a bearer token is rejected with 401", async () => {
-  const app = await buildDocumentApp({ countUnseenShares: async () => ({ ok: true, value: { count: 0 } }) });
-  const res = await app.request("/documents/shared/unseen-count");
-  assert.equal(res.status, 401);
-});
-
-test("documentUnseenCount: a non-assistant role is rejected with 403", async () => {
-  const app = await buildDocumentApp({ countUnseenShares: async () => ({ ok: true, value: { count: 0 } }) });
-  const res = await app.request("/documents/shared/unseen-count", {
-    headers: { authorization: `Bearer ${studentToken()}` },
-  });
-  assert.equal(res.status, 403);
-});
-
-test("documentUnseenCount: missing 'documents' plan feature is rejected with 403", async () => {
-  const app = await buildDocumentApp({ countUnseenShares: async () => ({ ok: true, value: { count: 2 } }) }, []);
-  const res = await app.request("/documents/shared/unseen-count", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-  assert.equal(res.status, 403);
-});
-
-test("documentUnseenCount: an assistant gets the schema-valid count as 200", async () => {
-  const app = await buildDocumentApp({ countUnseenShares: async () => ({ ok: true, value: { count: 3 } }) });
-  const res = await app.request("/documents/shared/unseen-count", {
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-  assert.equal(res.status, 200);
-  assert.deepEqual(await res.json(), { count: 3 });
-});
-
-test("documentMarkSharesSeen: returns the legacy { ok: true } body", async () => {
-  const app = await buildDocumentApp({ markSharesSeen: async () => ({ ok: true, value: undefined }) });
-  const res = await app.request("/documents/shared/seen", {
-    method: "POST",
-    headers: { authorization: `Bearer ${assistantToken()}` },
-  });
-  assert.equal(res.status, 200);
-  assert.deepEqual(await res.json(), { ok: true });
-});
-
 // --- tree ---
 
 test("documentTree: returns the schema-valid subject tree as 200", async () => {
@@ -509,9 +466,9 @@ test("documentFolderUnshare: a service error surfaces with its mapped status cod
 
 // --- manifest sanity ---
 
-test("documentsContractManifest: 16 routes, assistant-only, 'documents' feature-gated", async () => {
+test("documentsContractManifest: 15 routes, assistant-only, 'documents' feature-gated", async () => {
   const { documentsContractManifest } = await import("../src/Presentation/contracts/documents/documentsContracts");
-  assert.equal(documentsContractManifest.routes.length, 16);
+  assert.equal(documentsContractManifest.routes.length, 15);
   for (const route of documentsContractManifest.routes) {
     assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });
     assert.deepEqual(route.requiredFeatures, ["documents"]);

@@ -171,12 +171,6 @@ CREATE TABLE assistants (
   "facultyId"           INTEGER                REFERENCES faculties(id),
   "departmentId"        INTEGER                REFERENCES departments(id) ON DELETE SET NULL,
   "chairId"             INTEGER                REFERENCES chairs(id) ON DELETE SET NULL,
-  -- "Shared with me" badge sync across devices (documents feature)
-  last_shared_seen_at   TIMESTAMPTZ            DEFAULT NULL,
-  -- Same badge, decks feature. Separate from last_shared_seen_at on purpose so the two
-  -- "shared with me" badges clear independently: opening one must not mark the other's
-  -- new shares as seen.
-  last_deck_shared_seen_at TIMESTAMPTZ         DEFAULT NULL,
   -- Per-assistant opt-in toggles for automatic emails (Settings > Notifications)
   "sessionSummaryEmailEnabled" BOOLEAN NOT NULL DEFAULT FALSE,
   "weeklyDigestEmailEnabled"   BOOLEAN NOT NULL DEFAULT FALSE

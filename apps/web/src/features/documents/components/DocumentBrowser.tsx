@@ -140,7 +140,6 @@ export function DocumentBrowser({ sections, wm, isLoading }: Props) {
       const canEdit = owned || doc.permission === "edit";
       return (
         <>
-          {owned && iconButton(t("actions.share"), () => actions.onShareDocument?.(doc), <Icon.Users size={13} />)}
           {iconButton(t("pdf.download"), () => actions.onDownloadDocumentPdf?.(doc), <Icon.Download size={13} />)}
           {canEdit && iconButton(t("actions.rename"), () => actions.onRenameDocument?.(doc), <Icon.Edit size={13} />)}
           {canEdit && iconButton(t("actions.duplicate"), () => actions.onDuplicateDocument?.(doc), <Icon.Copy size={13} />)}
@@ -154,7 +153,6 @@ export function DocumentBrowser({ sections, wm, isLoading }: Props) {
       if (!folder || !isOwned(folder)) return null;
       return (
         <>
-          {iconButton(t("actions.share"), () => actions.onShareFolder?.(folder), <Icon.Users size={13} />)}
           {iconButton(t("actions.rename"), () => actions.onRenameFolder?.(folder), <Icon.Edit size={13} />)}
           {iconButton(t("actions.delete"), () => actions.onDeleteFolder?.(folder), <Icon.Trash size={13} />, "danger")}
         </>

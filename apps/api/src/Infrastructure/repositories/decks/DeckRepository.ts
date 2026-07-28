@@ -361,30 +361,4 @@ export class DeckRepository implements IDeckRepository {
       return Err("Greška pri ukidanju deljenja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
-
-  async countUnseenShares(assistantId: number): Promise<Result<number>> {
-    try {
-      const [r] = await this.db.select({ count: sql<number>`COUNT(*)::int` })
-        .from(deckShares)
-        .where(and(
-          eq(deckShares.assistant_id, assistantId),
-          sql`${deckShares.createdAt} > COALESCE(
-            (SELECT last_deck_shared_seen_at FROM assistants WHERE id = ${assistantId}),
-            'epoch'::timestamptz
-          )`,
-        ));
-      return Ok(r?.count ?? 0);
-    } catch {
-      return Err("Greška pri brojanju deljenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
-  }
-
-  async markSharesSeen(assistantId: number): Promise<Result<void>> {
-    try {
-      await this.db.execute(sql`UPDATE assistants SET last_deck_shared_seen_at = now() WHERE id = ${assistantId}`);
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri obeležavanju deljenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
-  }
 }

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
 import { FinderBrowser } from "../../../shared/components/browser";
@@ -15,6 +15,13 @@ interface Props {
   onSelectDeck: (deckId: number) => void;
   /** Opens the template gallery for a subject, scoped to the folder currently open. */
   onRequestCreate: (subjectId: number, folderId: number | null) => void;
+  /**
+   * Where the finder is browsing. Controlled by the workspace rather than held here, because this
+   * component unmounts while a deck is open — keeping it local would send Back to the root instead
+   * of the folder the deck was opened from.
+   */
+  location: FinderLocation | null;
+  onNavigate: (location: FinderLocation | null) => void;
 }
 
 const isOwned = (permission: DeckPermission) => permission === "owner";
@@ -32,10 +39,9 @@ const badgeFor = (permission: DeckPermission) => {
  * own access level.
  */
 export function DeckBrowser({
-  sections, wm, isLoading, activeDeckId, onSelectDeck, onRequestCreate,
+  sections, wm, isLoading, activeDeckId, onSelectDeck, onRequestCreate, location, onNavigate,
 }: Props) {
   const { t } = useTranslation("slides");
-  const [location, setLocation] = useState<FinderLocation | null>(null);
 
   const roots = useMemo<FinderLevel[]>(
     () => sections.map((section) => {
@@ -150,7 +156,6 @@ export function DeckBrowser({
       return (
         <>
           {owned && iconButton(t("list.rename"), () => actions.onRenameDeck?.(deck), <Icon.Edit size={13} />)}
-          {owned && iconButton(t("share.action"), () => actions.onShareDeck?.(deck), <Icon.Users size={13} />)}
           {owned && iconButton(t("list.duplicate"), () => actions.onDuplicateDeck?.(deck), <Icon.Copy size={13} />)}
           {/* A locked deck cannot be deleted server-side, so the action is withheld. */}
           {owned && !deck.locked
@@ -197,7 +202,7 @@ export function DeckBrowser({
     <FinderBrowser
       roots={roots}
       location={location}
-      onNavigate={setLocation}
+      onNavigate={onNavigate}
       onOpenFile={(entry) => onSelectDeck(entry.id)}
       onMove={handleMove}
       canMove={canMove}

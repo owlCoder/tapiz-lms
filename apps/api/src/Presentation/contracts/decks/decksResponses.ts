@@ -93,11 +93,6 @@ export const deckLeaseSchema = z.object({
   expiresAt: z.string(),
 });
 
-/** Mirrors `Domain/dto/decks/DeckShareDto.ts`'s `DeckSharedUnseenCountDto`. */
-export const deckSharedUnseenCountSchema = z.object({
-  count: z.int(),
-});
-
 /** Mirrors `Domain/dto/decks/DeckShareDto.ts`'s `DeckShareListItem`. */
 export const deckShareListSchema = z.array(
   z.object({

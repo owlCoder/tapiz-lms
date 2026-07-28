@@ -9,7 +9,7 @@ import type {
 import type {
   AcquireDocumentLeaseDto, RefreshDocumentLeaseDto, ReleaseDocumentLeaseDto, DocumentLeaseDto,
 } from "../../../Domain/dto/documents/DocumentLeaseDto";
-import type { ShareDocumentDto, SharedUnseenCountDto, DocumentShareListItem } from "../../../Domain/dto/documents/DocumentShareDto";
+import type { ShareDocumentDto, DocumentShareListItem } from "../../../Domain/dto/documents/DocumentShareDto";
 import { Ok, isErr, type Result, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { sanitizeTiptapDoc } from "./tiptapSanitizer";
@@ -297,15 +297,5 @@ export class DocumentService implements IDocumentService {
     const owned = await this.accessPolicy.loadOwned(documentId, ownerId);
     if (isErr(owned)) return owned;
     return this.repo.removeDocumentShare(documentId, targetAssistantId);
-  }
-
-  async countUnseenShares(assistantId: number): Promise<Result<SharedUnseenCountDto>> {
-    const count = await this.repo.countUnseenShares(assistantId);
-    if (isErr(count)) return count;
-    return Ok({ count: count.value });
-  }
-
-  async markSharesSeen(assistantId: number): Promise<Result<void>> {
-    return this.repo.markSharesSeen(assistantId);
   }
 }

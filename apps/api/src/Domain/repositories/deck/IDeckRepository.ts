@@ -60,7 +60,4 @@ export interface IDeckRepository {
   listDeckShares(deckId: number): Promise<Result<DeckShareListItem[]>>;
   upsertDeckShare(deckId: number, assistantId: number, permission: SharePermission, sharedBy: number): Promise<Result<void>>;
   removeDeckShare(deckId: number, assistantId: number): Promise<Result<void>>;
-
-  countUnseenShares(assistantId: number): Promise<Result<number>>;
-  markSharesSeen(assistantId: number): Promise<Result<void>>;
 }

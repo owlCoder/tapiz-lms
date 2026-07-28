@@ -18,14 +18,12 @@ All URIs are relative to */api*
 |[**deckFolderUpdate**](#deckfolderupdate) | **PATCH** /deck-folders/{id} | |
 |[**deckGetById**](#deckgetbyid) | **GET** /decks/{id} | |
 |[**deckGetShares**](#deckgetshares) | **GET** /decks/{id}/shares | |
-|[**deckMarkSharesSeen**](#deckmarksharesseen) | **POST** /decks/shared/seen | |
 |[**deckMove**](#deckmove) | **POST** /decks/{id}/move | |
 |[**deckRefreshLease**](#deckrefreshlease) | **PATCH** /decks/{id}/lease | |
 |[**deckReleaseLease**](#deckreleaselease) | **DELETE** /decks/{id}/lease | |
 |[**deckSetLock**](#decksetlock) | **POST** /decks/{id}/lock | |
 |[**deckShare**](#deckshare) | **POST** /decks/{id}/shares | |
 |[**deckTree**](#decktree) | **GET** /decks/subject/{subjectId}/tree | |
-|[**deckUnseenCount**](#deckunseencount) | **GET** /decks/shared/unseen-count | |
 |[**deckUnshare**](#deckunshare) | **DELETE** /decks/{id}/shares/{assistantId} | |
 |[**deckUpdate**](#deckupdate) | **PATCH** /decks/{id} | |
 
@@ -827,52 +825,6 @@ const { status, data } = await apiInstance.deckGetShares(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **deckMarkSharesSeen**
-> NewsDelete200Response deckMarkSharesSeen()
-
-
-### Example
-
-```typescript
-import {
-    DecksApi,
-    Configuration
-} from '@tapizlabs/sdk-generated-ts';
-
-const configuration = new Configuration();
-const apiInstance = new DecksApi(configuration);
-
-const { status, data } = await apiInstance.deckMarkSharesSeen();
-```
-
-### Parameters
-This endpoint does not have any parameters.
-
-
-### Return type
-
-**NewsDelete200Response**
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Success |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**500** | Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **deckMove**
 > DeckCreate201Response deckMove(documentMoveRequest)
 
@@ -1219,52 +1171,6 @@ const { status, data } = await apiInstance.deckTree(
 |-------------|-------------|------------------|
 |**200** | Success |  -  |
 |**400** | Error |  -  |
-|**401** | Error |  -  |
-|**403** | Error |  -  |
-|**500** | Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **deckUnseenCount**
-> NotificationUnreadCount200Response deckUnseenCount()
-
-
-### Example
-
-```typescript
-import {
-    DecksApi,
-    Configuration
-} from '@tapizlabs/sdk-generated-ts';
-
-const configuration = new Configuration();
-const apiInstance = new DecksApi(configuration);
-
-const { status, data } = await apiInstance.deckUnseenCount();
-```
-
-### Parameters
-This endpoint does not have any parameters.
-
-
-### Return type
-
-**NotificationUnreadCount200Response**
-
-### Authorization
-
-[bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Success |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**500** | Error |  -  |
