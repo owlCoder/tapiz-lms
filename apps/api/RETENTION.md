@@ -97,7 +97,15 @@ remains queryable forever, only per-session detail is dropped.
 
 ## DDL for environments
 
-Dev uses `drizzle-kit push` / manual DDL. For prod, the additive statement is:
+Dev uses `drizzle-kit push` / manual DDL.
+
+> **`attendance_summaries` now lives in `sql/migrations/2026-07-28_attendance_summaries.sql`**
+> and is applied to prod as of 2026-07-28. Run the migration file; the copy below
+> is kept as documentation of the retention design. The other statements in this
+> block (the `universities.*_retention_months` columns and
+> `idx_quiz_attempts_submitted_at`) are also already applied to prod.
+
+For reference, the additive statements are:
 
 ```sql
 CREATE TABLE IF NOT EXISTS attendance_summaries (

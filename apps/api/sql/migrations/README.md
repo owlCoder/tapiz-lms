@@ -3,9 +3,10 @@
 Applied by hand against production. There is no migration-state table, so this
 file is the record of what is and is not in prod.
 
-Last verified read-only against `pg-odp-ad-sistem` (prod) on **2026-07-28**:
-columns and nullability match the Drizzle schema exactly on every table prod
-has. The only drift is whole tables, listed below.
+Last verified against `pg-odp-ad-sistem` (prod) on **2026-07-28**, scanning all
+three schemas (`public`, `billing`, `cron`): no missing columns, no nullability
+drift, and no unexpected missing tables. The only remaining difference from the
+Drizzle schema is the 13 deliberately deferred timetable tables below.
 
 | File | Prod status |
 | --- | --- |
@@ -13,6 +14,7 @@ has. The only drift is whole tables, listed below.
 | `2026-07-26_timetable_deferred.sql` | **intentionally NOT applied** |
 | `2026-07-27_autosave_bloat_tuning.sql` | applied |
 | `2026-07-27_exam_assigned_slot_at.sql` | applied |
+| `2026-07-28_attendance_summaries.sql` | applied 2026-07-28 |
 
 ## Do not apply: `2026-07-26_timetable_deferred.sql`
 
@@ -34,26 +36,21 @@ Note that **dev already has these tables** (via `drizzle-kit push`), so dev and
 prod legitimately differ here. Dev matching the Drizzle schema is not evidence
 that prod should.
 
-## Open gap: `attendance_summaries`
+## Closed 2026-07-28: `attendance_summaries`
 
-Present in **dev** (created via `drizzle-kit push`, currently 0 rows), missing
-in **prod**. Not covered by any file in this folder — the DDL lives in
-[`../../RETENTION.md`](../../RETENTION.md) under "DDL for environments".
+Was missing from prod while present in dev. The DDL had lived only in
+[`../../RETENTION.md`](../../RETENTION.md) ("DDL for environments") — the rest of
+that block was applied to prod but the `CREATE TABLE` itself had been skipped,
+so it was a partially-applied block rather than a forgotten one.
 
-The rest of that DDL block **is** applied in prod (verified 2026-07-28: the four
-`universities.*_retention_months` columns and `idx_quiz_attempts_submitted_at`
-all exist) — only the `attendance_summaries` table itself was skipped, so this
-is a partially-applied block rather than a wholly forgotten one.
+Now extracted into `2026-07-28_attendance_summaries.sql` and applied to prod
+(table + 3 indexes + 2 FK cascades verified, 0 rows). Keep the migration file as
+the canonical source; `RETENTION.md`'s copy is documentation of the retention
+design, not the thing you run.
 
-Why it matters:
-
-- `AttendanceBaseRepository` reads it inside a `Promise.all` with no feature
-  flag and no fallback, so a query hitting that path fails outright.
-- `RetentionService.upsertAttendanceSummaries` writes it (see `RETENTION.md` —
-  academic years older than current + previous live only in this table).
-
-Copy the `CREATE TABLE` + three indexes out of `RETENTION.md` into a dated
-migration here before those paths run in production.
+This mattered because `AttendanceBaseRepository` reads the table inside a
+`Promise.all` with no feature flag or fallback, and
+`RetentionService.upsertAttendanceSummaries` writes it.
 
 ## Gotcha: prod has three schemas
 
