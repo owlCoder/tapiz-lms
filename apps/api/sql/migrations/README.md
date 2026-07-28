@@ -24,22 +24,36 @@ The timetable / rooms / resource-booking feature is disabled in the UI, so its
 `timetable_versions`, `timetable_entries`, `timetable_entry_instructors`,
 `timetable_change_requests`, `timetable_version_history`
 
-A schema-drift check will flag all 13 as missing. **That is expected — it is a
-decision, not an oversight.** Do not run the migration to make the diff clean.
-When the feature is ready, run it: it is additive and `IF NOT EXISTS`
-throughout, so it is safe to re-run and cannot affect existing data.
+A schema-drift check against prod will flag all 13 as missing. **That is
+expected — it is a decision, not an oversight.** Do not run the migration to
+make the diff clean. When the feature is ready, run it: it is additive and
+`IF NOT EXISTS` throughout, so it is safe to re-run and cannot affect existing
+data.
+
+Note that **dev already has these tables** (via `drizzle-kit push`), so dev and
+prod legitimately differ here. Dev matching the Drizzle schema is not evidence
+that prod should.
 
 ## Open gap: `attendance_summaries`
 
-Missing from prod and **not covered by any migration file** — unlike the
-timetable tables, this one is a real gap, not a deferral.
+Present in **dev** (created via `drizzle-kit push`, currently 0 rows), missing
+in **prod**. Not covered by any file in this folder — the DDL lives in
+[`../../RETENTION.md`](../../RETENTION.md) under "DDL for environments".
+
+The rest of that DDL block **is** applied in prod (verified 2026-07-28: the four
+`universities.*_retention_months` columns and `idx_quiz_attempts_submitted_at`
+all exist) — only the `attendance_summaries` table itself was skipped, so this
+is a partially-applied block rather than a wholly forgotten one.
+
+Why it matters:
 
 - `AttendanceBaseRepository` reads it inside a `Promise.all` with no feature
   flag and no fallback, so a query hitting that path fails outright.
 - `RetentionService.upsertAttendanceSummaries` writes it (see `RETENTION.md` —
   academic years older than current + previous live only in this table).
 
-Needs its own migration before those paths run in production.
+Copy the `CREATE TABLE` + three indexes out of `RETENTION.md` into a dated
+migration here before those paths run in production.
 
 ## Gotcha: prod has three schemas
 
