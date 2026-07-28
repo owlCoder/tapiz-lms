@@ -74,6 +74,7 @@ const imageElement = z.object({
   fileId,
   fit:    z.enum(["cover", "contain"]).optional(),
   alt:    z.string().max(300).optional(),
+  cornerRadius: z.number().min(0).max(1000).optional(),
 }).strict();
 
 const shapeElement = z.object({

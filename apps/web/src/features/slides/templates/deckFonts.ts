@@ -25,14 +25,18 @@
 export const DECK_FONT_IDS = [
   "Inter Variable",
   "Arial",
+  "Segoe UI",
+  "Calibri",
   "Verdana",
   "Tahoma",
   "Trebuchet MS",
   "Georgia",
   "Times New Roman",
+  "Cambria",
   "Palatino Linotype",
   "Courier New",
   "Consolas",
+  "Cascadia Code",
   "Impact",
 ] as const;
 
@@ -75,6 +79,18 @@ export const DECK_FONTS: readonly DeckFont[] = [
     stack: "Arial, 'Liberation Sans', 'Arimo', Helvetica, sans-serif",
   },
   {
+    id: "Segoe UI",
+    category: "sans",
+    availability: "system",
+    stack: "'Segoe UI', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif",
+  },
+  {
+    id: "Calibri",
+    category: "sans",
+    availability: "system",
+    stack: "Calibri, Carlito, 'Liberation Sans', Arial, sans-serif",
+  },
+  {
     id: "Verdana",
     category: "sans",
     availability: "system",
@@ -105,6 +121,12 @@ export const DECK_FONTS: readonly DeckFont[] = [
     stack: "'Times New Roman', 'Liberation Serif', 'Tinos', Times, serif",
   },
   {
+    id: "Cambria",
+    category: "serif",
+    availability: "system",
+    stack: "Cambria, Caladea, 'Liberation Serif', Georgia, serif",
+  },
+  {
     id: "Palatino Linotype",
     category: "serif",
     availability: "system",
@@ -121,6 +143,12 @@ export const DECK_FONTS: readonly DeckFont[] = [
     category: "mono",
     availability: "system",
     stack: "Consolas, 'DejaVu Sans Mono', 'Liberation Mono', Menlo, monospace",
+  },
+  {
+    id: "Cascadia Code",
+    category: "mono",
+    availability: "system",
+    stack: "'Cascadia Code', 'Cascadia Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace",
   },
   {
     id: "Impact",

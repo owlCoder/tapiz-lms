@@ -7,6 +7,7 @@ import type {
 } from "../models";
 import { newId } from "../models/geometry";
 import type { DeckFontId } from "./deckFonts";
+import { ensureLessonContrast } from "./lessonContrast";
 
 export type DeckTemplateCategory =
   | "Istaknuto"
@@ -14,7 +15,8 @@ export type DeckTemplateCategory =
   | "Minimalno"
   | "Kreativno"
   | "Poslovno"
-  | "Tehnologija";
+  | "Tehnologija"
+  | "Urađeno";
 
 export interface DeckTemplate {
   id: string;
@@ -32,6 +34,8 @@ export interface DeckTemplate {
     accent: string;
     secondary: string;
   };
+  /** Optional art direction for a complete lesson deck. */
+  lessonStyle?: "blueprint";
   featured?: boolean;
 }
 
@@ -40,14 +44,18 @@ export interface TemplateDeck {
   deckConfig: DeckConfig;
 }
 
+/* Export the live catalogue binding up front. This keeps the named export
+   stable for Vite's hot-module graph while the list itself is assembled below. */
+export let DECK_TEMPLATES: DeckTemplate[] = [];
+
 /*
  * Corner radii, in deck units on the 1920x1080 canvas. These are ~3x the CSS
  * values they correspond to: at the scale a slide is actually viewed, a 20u
  * radius reads as a square corner, which is why templates looked sharp.
  */
-const RADIUS_FRAME = 48;
-const RADIUS_CARD = 40;
-const RADIUS_PILL = 999;
+const RADIUS_FRAME = 28;
+const RADIUS_CARD = 24;
+const RADIUS_PILL = 18;
 
 /*
  * Content inset. The prototype's `.slide-body` pads 6cqw at the sides, which on
@@ -75,15 +83,15 @@ const T = {
   /** `.project-title h2` */
   display: 130,
   /** `.title-copy h1` */
-  hero: 100,
+  hero: 88,
   /** `.manifesto-slide h2` */
   statement: 78,
   /** `blockquote` */
   quote: 74,
   /** `.big-title` */
-  title: 67,
+  title: 60,
   /** `.big-title.compact` */
-  titleCompact: 57,
+  titleCompact: 60,
   /** `.cia-node b`, `.stride-list b` — the big letter/number glyphs. */
   glyph: 66,
   /** `.bridge-source strong` */
@@ -102,31 +110,31 @@ const T = {
    * unchanged and only the small end of the scale moves.
    */
   /** `.definition`, `.lead`, `.question-slide p` */
-  lead: 34,
+  lead: 36,
   /** `.report-spine strong` */
-  subhead: 33,
+  subhead: 35,
   /** `.cia-node strong`, `.attacker-compare strong`, `.exercise-grid strong` */
-  cardTitle: 32,
+  cardTitle: 34,
   /** `.terms-ribbon strong`, `.stride-list strong`, `.agenda-path strong` */
-  itemTitle: 31,
+  itemTitle: 33,
   /** `.takeaway-line`, `.journey strong`, `.role-spectrum strong` */
-  emphasis: 30,
+  emphasis: 32,
   /** `.question-stamp` */
-  stamp: 28,
+  stamp: 30,
   /** `.summary-list li`, `.question-loop` */
-  listItem: 27,
+  listItem: 29,
   /** `.kicker`, `.signal`, `.journey span` */
-  kicker: 25,
+  kicker: 27,
   /** `.stride-list p` */
-  body: 26,
+  body: 28,
   /** `.agenda-path span`, `.example-note`, `.attacker-compare p` */
-  bodySm: 25,
+  bodySm: 27,
   /** `.terms-ribbon p`, `.agenda-path small`, `.report-spine p` */
-  detail: 24,
+  detail: 26,
   /** `.flow-part small`, `.terms-ribbon span`, `.code-block` */
   micro: 22,
   /** `.solution-bar`, `.rules-layout span`, `.report-spine small` */
-  nano: 20,
+  nano: 21,
 } as const;
 
 export const DECK_TEMPLATE_CATEGORIES: Array<"Sve" | DeckTemplateCategory> = [
@@ -137,14 +145,22 @@ export const DECK_TEMPLATE_CATEGORIES: Array<"Sve" | DeckTemplateCategory> = [
   "Kreativno",
   "Poslovno",
   "Tehnologija",
+  "Urađeno",
 ];
 
-export const DECK_TEMPLATES: DeckTemplate[] = [
+const UNSORTED_DECK_TEMPLATES: DeckTemplate[] = [
   /*
-   * OIB_01 … OIB_04 are the full lesson decks, kept as their own entries so the
+   * OIB_01 … OIB_09 are the full lesson decks, kept as their own entries so the
    * themes they are drawn on stay ordinary 8-slide starters. They are working
-   * entries for reviewing the rendered lessons, not finished product names —
-   * rename them before this reaches students.
+   * completed examples, deliberately kept after the ordinary themes.
+   */
+  /*
+   * ERS_01A mirrors the course's own intro deck (FTN, Примењено софтверско
+   * инжењерство): flat white, black headings, grey information cards with pale
+   * blue for "take note" and pale red for hard rules. It builds its own chrome
+   * in `ersLesson01.ts` rather than using `frame()`, so this palette is only
+   * consulted for the theme chip and for `genericSlides` if the deck is ever
+   * started from the theme alone.
    */
   {
     id: "mint-signal",
@@ -632,6 +648,7 @@ function slide(background: string, elements: SlideElement[], notes?: string): Sl
  */
 function frame(theme: DeckTemplate, background: string, number: string, section: string): SlideElement[] {
   const { palette, fontFamily } = theme;
+  const isOibLesson = theme.id.startsWith("oib-");
   /* Every slide opens with its frame, so this is where the heading measurement
      from the previous slide is cleared. Without it a slide that centres content
      without calling `lessonHeading` would inherit the last slide's heading
@@ -644,20 +661,34 @@ function frame(theme: DeckTemplate, background: string, number: string, section:
     shapeElement("rect", background, 16, 16, 1888, 1048, {
       stroke: palette.ink,
       strokeWidth: 2,
-      cornerRadius: RADIUS_FRAME,
+      cornerRadius: isOibLesson ? 8 : RADIUS_FRAME,
       z: 0,
       opacity: 0.9,
       locked: true,
     }),
-    shapeElement("ellipse", "transparent", 1670, 128, 420, 420, {
-      stroke: "#ffffff", strokeWidth: 54, opacity: 0.34, z: 1, locked: true,
-    }),
-    shapeElement("ellipse", "transparent", -124, 934, 316, 316, {
-      stroke: "#ffffff", strokeWidth: 48, opacity: 0.3, z: 1, locked: true,
-    }),
+    ...(isOibLesson
+      ? [
+          ...Array.from({ length: 19 }, (_, index) => shapeElement("rect", palette.ink, 64 + index * 96, 0, 1, 1080, {
+            opacity: 0.055, z: 1, locked: true,
+          })),
+          ...Array.from({ length: 11 }, (_, index) => shapeElement("rect", palette.ink, 0, 64 + index * 96, 1920, 1, {
+            opacity: 0.055, z: 1, locked: true,
+          })),
+        ]
+      : [
+          shapeElement("ellipse", "transparent", 1670, 128, 420, 420, {
+            stroke: "#ffffff", strokeWidth: 54, opacity: 0.34, z: 1, locked: true,
+          }),
+          shapeElement("ellipse", "transparent", -124, 934, 316, 316, {
+            stroke: "#ffffff", strokeWidth: 48, opacity: 0.3, z: 1, locked: true,
+          }),
+        ]),
     textElement(section.toUpperCase(), 44, 40, 1080, lineBox(T.kicker), {
       color: palette.ink, size: T.kicker, font: fontFamily, bold: true,
       letterSpacing: 3, vAlign: "middle", locked: true, z: 20,
+    }),
+    shapeElement("rect", palette.accent, 44, 92, 132, 8, {
+      cornerRadius: 4, z: 20, locked: true,
     }),
     shapeElement("ellipse", "transparent", 1827, 36, 49, 49, {
       stroke: palette.ink, strokeWidth: 2, z: 19, locked: true,
@@ -670,6 +701,13 @@ function frame(theme: DeckTemplate, background: string, number: string, section:
 }
 
 const CYRILLIC_TECH_TOKENS = [
+  "CORS wildcard",
+  "Secure defaults",
+  "Secure Defaults",
+  "Fail-safe",
+  "fail-safe",
+  "Cookie",
+  "cookie",
   "Tapiz Security Lab",
   "Information disclosure",
   "Elevation of privilege",
@@ -858,7 +896,9 @@ function toSerbianCyrillic(value: string): string {
 
   const protectedValues: string[] = [];
   let converted = value;
-  for (const token of CYRILLIC_TECH_TOKENS) {
+  // Protect compound terms before their short pieces: e.g. "CORS wildcard"
+  // must be handled before the standalone "CORS" token.
+  for (const token of [...CYRILLIC_TECH_TOKENS].sort((left, right) => right.length - left.length)) {
     // Case-insensitive on purpose: section labels and kickers are rendered through
     // `.toUpperCase()` before they reach the transliterator, so a case-sensitive match
     // would miss "THREAT MODELING" and letter-map it into "\u0422\u0425\u0420\u0415\u0410\u0422 \u041C\u041E\u0414\u0415\u041B\u0418\u041D\u0413". The
@@ -908,6 +948,12 @@ function toSerbianCyrillic(value: string): string {
   ));
 }
 
+function looksLikeCode(value: string): boolean {
+  // A semicolon is also ordinary punctuation in teaching prose. Code keywords,
+  // braces, JSX and arrows still keep genuine snippets out of transliteration.
+  return /(?:^\s*(?:const|let|var|function|type|interface|class|return|if|for|while|await|export|import|GET|POST|PUT|DELETE|curl|npm)\b|<\/?[A-Za-z][^>]*>|=>|[{}]|`)/m.test(value);
+}
+
 function cyrillicizeLessonSlide(item: Slide): Slide {
   return {
     ...item,
@@ -922,8 +968,12 @@ function cyrillicizeLessonSlide(item: Slide): Slide {
           marks?: Array<{ attrs?: { fontFamily?: string } }>;
           content?: unknown[];
         };
-        const isCode = typed.marks?.some((mark) => mark.attrs?.fontFamily === "Courier New");
-        if (typed.text && !isCode) typed.text = toSerbianCyrillic(typed.text);
+        const isCode = typed.marks?.some((mark) => (
+          mark.attrs?.fontFamily === "Courier New" || mark.attrs?.fontFamily === "Consolas"
+        ));
+        if (typed.text && !isCode && !looksLikeCode(typed.text)) {
+          typed.text = toSerbianCyrillic(typed.text);
+        }
         for (const child of typed.content ?? []) walk(child);
       };
       walk(content);
@@ -1429,21 +1479,23 @@ function codePanel(
   tone: "bad" | "good" = "bad",
 ): SlideElement[] {
   const { palette: p } = theme;
-  const labelH = 46;
-  const labelW = 300;
+  const labelH = 50;
+  const labelW = 238;
+  const codeLines = code.split("\n").length;
+  const codeSize = codeLines > 8 ? 25 : 27;
   return [
     shapeElement("rect", tone === "good" ? "#143a31" : "#1d1b35", x, y, w, h, {
-      stroke: p.ink, strokeWidth: 2, cornerRadius: RADIUS_CARD, z: 2,
+      stroke: p.ink, strokeWidth: 2, cornerRadius: 8, z: 2,
     }),
-    shapeElement("rect", labelFill, x + 2, y + 2, labelW, labelH, {
-      cornerRadius: 22, z: 4,
+    shapeElement("rect", labelFill, x + 26, y + 24, labelW, labelH, {
+      cornerRadius: 6, z: 4,
     }),
-    textElement(label.toUpperCase(), x + 2, y + 2, labelW, labelH, {
-      color: "#17162f", size: T.nano, font: "Courier New", bold: true,
+    textElement(label.toUpperCase(), x + 26, y + 24, labelW, labelH, {
+      color: "#17162f", size: T.nano, font: theme.fontFamily, bold: true,
       align: "center", vAlign: "middle", letterSpacing: 1.6, z: 5,
     }),
-    textElement(code, x + 32, y + labelH + 22, w - 64, h - labelH - 44, {
-      color: "#f8f6ff", size: T.micro, font: "Courier New", lineHeight: 1.4, z: 4,
+    textElement(code, x + 32, y + 100, w - 64, h - 130, {
+      color: "#f8f6ff", size: codeSize, font: "Courier New", lineHeight: 1.22, z: 4,
     }),
   ];
 }
@@ -1624,6 +1676,15 @@ const GENERIC_SLIDE_COUNT = 8;
  * declared once, side by side, so adding the next lecture cannot leave
  * `getTemplateSlideCount` disagreeing with what `createTemplateDeck` returns.
  */
+/**
+ * Ordinary starter themes are listed first; complete OIB/ERS examples form a
+ * clearly separated final group in the gallery and theme picker.
+ */
+DECK_TEMPLATES = [
+  ...UNSORTED_DECK_TEMPLATES.filter((template) => template.category !== "Urađeno"),
+  ...UNSORTED_DECK_TEMPLATES.filter((template) => template.category === "Urađeno"),
+];
+
 const LESSON_DECKS: Record<string, { slideCount: number; build: (theme: DeckTemplate) => Slide[] }> = {
 };
 

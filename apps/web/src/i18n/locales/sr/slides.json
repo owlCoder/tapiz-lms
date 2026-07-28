@@ -101,6 +101,7 @@
       "home": "Uređivanje",
       "insert": "Umetanje",
       "appearance": "Izgled",
+      "format": "Format",
       "review": "Pregled"
     },
     "zoomIn": "Uvećaj",
@@ -116,7 +117,9 @@
     "addImage": "Slika",
     "addImageBusy": "Šaljem...",
     "save": "Sačuvaj odmah",
-    "exportArchive": "Izvezi kao fajl",
+    "blueprint07": "Blueprint 07",
+    "blueprint07Hint": "Primeni kompletan Blueprint 07 izgled na ovu prezentaciju",
+    "exportArchive": "Izvezi .tapizdeck",
     "exportArchiveBusy": "Izvoz u toku...",
     "exportArchiveHint": "Prenosivi Tapiz fajl sa svim slikama, spreman za ponovni uvoz."
   },
@@ -270,7 +273,8 @@
       "minimal": "Minimalno",
       "creative": "Kreativno",
       "business": "Poslovno",
-      "technology": "Tehnologija"
+      "technology": "Tehnologija",
+      "completed": "Urađeno"
     },
     "categoryDescriptions": {
       "all": "Pažljivo dizajnirane teme za različite vrste prezentacija.",
@@ -279,7 +283,8 @@
       "minimal": "Čist raspored sa mnogo prostora i preciznom tipografijom.",
       "creative": "Smela paleta i razigrani oblici za priče koje treba da se izdvoje.",
       "business": "Uređena tema za strategiju, rezultate, izveštaje i odluke.",
-      "technology": "Savremen vizuelni jezik za proizvode, podatke, kod i infrastrukturu."
+      "technology": "Savremen vizuelni jezik za proizvode, podatke, kod i infrastrukturu.",
+      "completed": "Kompletne, spremne prezentacije i referentni primeri."
     },
     "deckSubject": "Predmet"
   },
@@ -289,6 +294,11 @@
     "create": "Nova prezentacija",
     "replaceConfirm": "Ovo će zameniti sve postojeće slajdove sa {{count}} početnih slajdova. Nastaviti?",
     "ungroupedYear": "Bez školske godine"
+  },
+  "blueprint": {
+    "confirmTitle": "Primeniti Blueprint 07?",
+    "confirmDescription": "Trenutni slajdovi biće zamenjeni sa {{count}} slajdova za OIB 07, uključujući raspored, kontraste i tipografiju. Nastaviti?",
+    "confirmAction": "Primeni Blueprint 07"
   },
   "image": {
     "tooLarge": "Slika je veća od 5 MB. Izaberite manju datoteku.",
@@ -361,7 +371,7 @@
     "editedAt": "izmenjeno {{when}}"
   },
   "actions": {
-    "exportArchive": "Izvezi kao fajl",
+    "exportArchive": "Izvezi .tapizdeck",
     "exportArchiveBusy": "Izvoz u toku...",
     "importArchive": "Uvezi iz fajla",
     "importArchiveBusy": "Uvoz u toku...",

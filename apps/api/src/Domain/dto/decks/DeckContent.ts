@@ -75,6 +75,8 @@ export interface ImageElement extends ElementBase {
   /** How the image fills its box. */
   fit?: "cover" | "contain";
   alt?: string;
+  /** Rounded corners, in deck-coordinate pixels, matching `ShapeElement`'s field. */
+  cornerRadius?: number;
 }
 
 export interface ShapeElement extends ElementBase {

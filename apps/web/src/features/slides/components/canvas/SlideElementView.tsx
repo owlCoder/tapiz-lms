@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useLayoutEffect, useRef, useState } from "react";
 import type { SlideElement, TextElement, ShapeElement, LineElement, ImageElement } from "../../models";
 import { deckFontStack } from "../../templates/deckFonts";
 import { useDeckImageUrl } from "./DeckImageContext";
@@ -15,19 +15,72 @@ interface SlideElementViewProps {
 function TextContent({ element }: { element: TextElement }) {
   const align = element.vAlign ?? "top";
   const justify = align === "middle" ? "center" : align === "bottom" ? "flex-end" : "flex-start";
+  const isCode = usesMonospacedFont(element.content);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [fitScale, setFitScale] = useState(1);
+  const effectiveScale = isCode ? fitScale : 1;
+
+  /*
+   * Existing decks can contain code boxes authored before the template gained
+   * its content-aware height calculation.  Text elements deliberately clip
+   * overflow, which used to hide the last command in those decks.  Code is
+   * always more useful complete than a few pixels larger, so measure its
+   * natural height and scale it just enough to keep every line inside the
+   * authored box.  New templates retain their intended size (scale = 1).
+   */
+  useLayoutEffect(() => {
+    if (!isCode) return;
+
+    const content = contentRef.current;
+    const viewport = content?.parentElement;
+    if (!content || !viewport) return;
+
+    const fit = () => {
+      const available = viewport.clientHeight;
+      const natural = content.scrollHeight;
+      const next = available > 0 && natural > available
+        ? Math.min(1, available / natural)
+        : 1;
+      setFitScale((current) => Math.abs(current - next) < 0.005 ? current : next);
+    };
+
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [element.content, element.h, element.lineHeight, isCode]);
+
   return (
     <div className="flex h-full w-full flex-col overflow-hidden" style={{ justifyContent: justify }}>
       <div
-        className="slides-text-content"
+        ref={contentRef}
+        className={`slides-text-content${isCode ? " slides-code-content" : ""}`}
         style={{
           lineHeight: element.lineHeight,
           letterSpacing: element.letterSpacing === undefined ? undefined : `${element.letterSpacing}px`,
+          transform: effectiveScale < 0.995 ? `scale(${effectiveScale})` : undefined,
+          transformOrigin: "top left",
+          width: effectiveScale < 0.995 ? `${100 / effectiveScale}%` : undefined,
         }}
       >
         {renderTiptap(element.content)}
       </div>
     </div>
   );
+}
+
+function usesMonospacedFont(doc: TextElement["content"]): boolean {
+  const visit = (nodes: unknown[]): boolean => nodes.some((node) => {
+    if (!node || typeof node !== "object") return false;
+    const record = node as TiptapNodeLike;
+    if ((record.marks ?? []).some((mark) => (
+      mark.type === "textStyle"
+      && typeof mark.attrs?.fontFamily === "string"
+      && /^(Consolas|Courier New|Cascadia Code)$/i.test(mark.attrs.fontFamily)
+    ))) return true;
+    return Array.isArray(record.content) && visit(record.content);
+  });
+  return Array.isArray(doc?.content) && visit(doc.content);
 }
 
 /**
@@ -219,7 +272,9 @@ function ImageContent({ element }: { element: ImageElement }) {
       // browser's native image drag.
       draggable={false}
       className="h-full w-full select-none"
-      style={{ objectFit: element.fit ?? "contain" }}
+      // `borderRadius` on the <img> itself clips the bitmap, so it works for both
+      // `fit` modes without needing a wrapper element.
+      style={{ objectFit: element.fit ?? "contain", borderRadius: element.cornerRadius }}
     />
   );
 }

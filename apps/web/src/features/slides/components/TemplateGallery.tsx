@@ -35,6 +35,7 @@ const CATEGORY_KEY: Record<"Sve" | DeckTemplateCategory, string> = {
   Kreativno: "creative",
   Poslovno: "business",
   Tehnologija: "technology",
+  Urađeno: "completed",
 };
 
 function ThemePreview({ template, large = false }: { template: DeckTemplate; large?: boolean }) {

@@ -51,6 +51,8 @@ export interface ImageElement extends ElementBase {
   fileId: string;
   fit?: "cover" | "contain";
   alt?: string;
+  /** Corner rounding in deck pixels, matching `ShapeElement`'s field of the same name. */
+  cornerRadius?: number;
 }
 
 export interface ShapeElement extends ElementBase {

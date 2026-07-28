@@ -5,7 +5,7 @@ import { authService } from "@tapizlabs/sdk/auth";
 import { useAuth } from "./useAuth";
 import type { UserRole } from "../../../types/UserRole";
 
-const IDLE_LIMIT_MS = 20 * 60_000;
+const IDLE_LIMIT_MS = 30 * 60_000;
 const CHECK_INTERVAL_MS = 30_000;
 const ACTIVITY_WRITE_THROTTLE_MS = 5_000;
 export const IDLE_LOCK_STORAGE_KEY = "idleLock:lastActivity";

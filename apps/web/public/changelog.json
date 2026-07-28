@@ -1,5 +1,46 @@
 [
   {
+    "version": "2.280726-w",
+    "date": "2026-07-28",
+    "tag": "release",
+    "expiryDays": 14,
+    "changes": [
+      {
+        "key": "v2_280726_deck_color_picker",
+        "type": "fix"
+      },
+      {
+        "key": "v2_280726_deck_ribbon_layout",
+        "type": "improved"
+      },
+      {
+        "key": "v2_280726_deck_format_tab",
+        "type": "improved"
+      },
+      {
+        "key": "v2_280726_deck_image_radius",
+        "type": "new"
+      }
+    ],
+    "highlights": [
+      {
+        "image": "deckColorPicker",
+        "titleKey": "v2_280726_highlight_color_picker_title",
+        "descriptionKey": "v2_280726_highlight_color_picker_description"
+      },
+      {
+        "image": "deckFormatTab",
+        "titleKey": "v2_280726_highlight_format_tab_title",
+        "descriptionKey": "v2_280726_highlight_format_tab_description"
+      },
+      {
+        "image": "deckCornerRadius",
+        "titleKey": "v2_280726_highlight_corner_radius_title",
+        "descriptionKey": "v2_280726_highlight_corner_radius_description"
+      }
+    ]
+  },
+  {
     "version": "2.260726-w",
     "date": "2026-07-26",
     "tag": "major",

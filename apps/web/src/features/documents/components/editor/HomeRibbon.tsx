@@ -1,6 +1,7 @@
 import { useEffect, useReducer } from "react";
 import type { Editor } from "@tiptap/react";
 import { useTranslation } from "react-i18next";
+import { EDITOR_FONT_FAMILIES } from "../../../../shared/constants/editorFonts";
 import { applyCaseTransform } from "./caseTransform";
 import { useClipboardActions } from "./useClipboardActions";
 import {
@@ -12,7 +13,6 @@ import {
 } from "./ribbonPrimitives";
 import * as Icon from "@tapizlabs/ui";
 
-const FONT_FAMILIES = ["DejaVu Sans", "Arial", "Times New Roman", "Georgia", "Courier New"];
 const FONT_SIZES = [
   8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 32, 36,
   40, 44, 48, 54, 60, 66, 72, 80, 88, 96, 104, 112, 120, 128,
@@ -68,7 +68,7 @@ export function HomeRibbon({ editor }: Props) {
             value={currentFontFamily || "DejaVu Sans"}
             width={150}
             onChange={(v) => editor.chain().focus().setFontFamily(v).run()}
-            options={FONT_FAMILIES.map((f) => ({ value: f, label: f }))}
+            options={EDITOR_FONT_FAMILIES.map((f) => ({ value: f, label: f }))}
           />
           <ToolbarSelect
             title={t("editor.fontSize")}

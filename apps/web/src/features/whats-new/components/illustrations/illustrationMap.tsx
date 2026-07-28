@@ -13,6 +13,9 @@ import { TimetableIllustration } from "./TimetableIllustration";
 import { MyTimetableIllustration } from "./MyTimetableIllustration";
 import { DecksIllustration } from "./DecksIllustration";
 import { ScoresheetReleaseIllustration } from "./ScoresheetReleaseIllustration";
+import { DeckColorPickerIllustration } from "./DeckColorPickerIllustration";
+import { DeckFormatTabIllustration } from "./DeckFormatTabIllustration";
+import { DeckCornerRadiusIllustration } from "./DeckCornerRadiusIllustration";
 
 export const illustrationMap: Record<string, ComponentType> = {
   intro: IntroIllustration,
@@ -29,4 +32,7 @@ export const illustrationMap: Record<string, ComponentType> = {
   myTimetable: MyTimetableIllustration,
   decks: DecksIllustration,
   scoresheetRelease: ScoresheetReleaseIllustration,
+  deckColorPicker: DeckColorPickerIllustration,
+  deckFormatTab: DeckFormatTabIllustration,
+  deckCornerRadius: DeckCornerRadiusIllustration,
 };

@@ -99,6 +99,7 @@
       "home": "Edit",
       "insert": "Insert",
       "appearance": "Appearance",
+      "format": "Format",
       "review": "Review"
     },
     "zoomIn": "Zoom in",
@@ -114,7 +115,9 @@
     "addImage": "Image",
     "addImageBusy": "Uploading...",
     "save": "Save now",
-    "exportArchive": "Export as file",
+    "blueprint07": "Blueprint 07",
+    "blueprint07Hint": "Apply the complete Blueprint 07 visual system to this presentation",
+    "exportArchive": "Export .tapizdeck",
     "exportArchiveBusy": "Exporting...",
     "exportArchiveHint": "Portable Tapiz file with all images, ready to import again."
   },
@@ -266,7 +269,8 @@
       "minimal": "Minimal",
       "creative": "Creative",
       "business": "Business",
-      "technology": "Technology"
+      "technology": "Technology",
+      "completed": "Completed"
     },
     "categoryDescriptions": {
       "all": "Carefully designed themes for different types of presentations.",
@@ -275,7 +279,8 @@
       "minimal": "A clean layout with generous space and precise typography.",
       "creative": "Bold colors and playful shapes for stories that need to stand out.",
       "business": "A polished theme for strategy, results, reports, and decisions.",
-      "technology": "A modern visual language for products, data, code, and infrastructure."
+      "technology": "A modern visual language for products, data, code, and infrastructure.",
+      "completed": "Complete, ready-to-use course presentations and reference examples."
     },
     "deckSubject": "Subject"
   },
@@ -285,6 +290,11 @@
     "create": "New presentation",
     "replaceConfirm": "This will replace all existing slides with {{count}} starter slides. Continue?",
     "ungroupedYear": "No academic year"
+  },
+  "blueprint": {
+    "confirmTitle": "Apply Blueprint 07?",
+    "confirmDescription": "The current slides will be replaced with {{count}} OIB 07 slides, including layout, contrast, and typography. Continue?",
+    "confirmAction": "Apply Blueprint 07"
   },
   "image": {
     "tooLarge": "That image is larger than 5 MB. Try a smaller file.",
@@ -356,7 +366,7 @@
     "editedAt": "edited {{when}}"
   },
   "actions": {
-    "exportArchive": "Export as file",
+    "exportArchive": "Export .tapizdeck",
     "exportArchiveBusy": "Exporting...",
     "importArchive": "Import from file",
     "importArchiveBusy": "Importing...",

@@ -99,6 +99,7 @@
       "home": "Édition",
       "insert": "Insertion",
       "appearance": "Apparence",
+      "format": "Format",
       "review": "Aperçu"
     },
     "zoomIn": "Zoom avant",
@@ -114,7 +115,9 @@
     "addImage": "Image",
     "addImageBusy": "Envoi...",
     "save": "Enregistrer maintenant",
-    "exportArchive": "Exporter en fichier",
+    "blueprint07": "Blueprint 07",
+    "blueprint07Hint": "Appliquer le système visuel complet Blueprint 07 à cette présentation",
+    "exportArchive": "Exporter .tapizdeck",
     "exportArchiveBusy": "Exportation...",
     "exportArchiveHint": "Fichier Tapiz portable avec toutes les images, prêt à être réimporté."
   },
@@ -266,7 +269,8 @@
       "minimal": "Minimal",
       "creative": "Créatif",
       "business": "Entreprise",
-      "technology": "Technologie"
+      "technology": "Technologie",
+      "completed": "Terminé"
     },
     "categoryDescriptions": {
       "all": "Des thèmes soigneusement conçus pour différents types de présentations.",
@@ -275,7 +279,8 @@
       "minimal": "Une mise en page épurée avec beaucoup d’espace et une typographie précise.",
       "creative": "Des couleurs audacieuses et des formes ludiques pour se démarquer.",
       "business": "Un thème soigné pour la stratégie, les résultats, les rapports et les décisions.",
-      "technology": "Un langage visuel moderne pour les produits, les données, le code et l’infrastructure."
+      "technology": "Un langage visuel moderne pour les produits, les données, le code et l’infrastructure.",
+      "completed": "Présentations de cours complètes et exemples de référence prêts à l’emploi."
     },
     "deckSubject": "Matière"
   },
@@ -285,6 +290,11 @@
     "create": "Nouvelle présentation",
     "replaceConfirm": "Toutes les diapositives seront remplacées par {{count}} diapositives de départ. Continuer ?",
     "ungroupedYear": "Sans année universitaire"
+  },
+  "blueprint": {
+    "confirmTitle": "Appliquer Blueprint 07 ?",
+    "confirmDescription": "Les diapositives actuelles seront remplacées par {{count}} diapositives OIB 07, avec leur mise en page, leurs contrastes et leur typographie. Continuer ?",
+    "confirmAction": "Appliquer Blueprint 07"
   },
   "image": {
     "tooLarge": "Cette image dépasse 5 Mo. Choisissez un fichier plus léger.",
@@ -356,7 +366,7 @@
     "editedAt": "modifié {{when}}"
   },
   "actions": {
-    "exportArchive": "Exporter en fichier",
+    "exportArchive": "Exporter .tapizdeck",
     "exportArchiveBusy": "Exportation...",
     "importArchive": "Importer un fichier",
     "importArchiveBusy": "Importation...",

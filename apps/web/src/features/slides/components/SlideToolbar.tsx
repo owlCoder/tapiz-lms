@@ -100,7 +100,14 @@ const SHAPES: { kind: ShapeKind; Glyph: React.ComponentType<{ size?: number }>; 
   { kind: "triangle", Glyph: Icon.Triangle, labelKey: "toolbar.triangle" },
 ];
 
-type RibbonTab = "home" | "insert" | "appearance" | "review";
+/*
+ * `format` exists to keep every tab on a single non-scrolling row. Appearance
+ * used to carry Background + Themes + Position + Transform + Effects, which
+ * overflowed the ribbon and hid its trailing groups behind a scrollbar; the
+ * element-specific groups moved here. If a tab outgrows the width again, split
+ * it the same way rather than making the ribbon scroll.
+ */
+type RibbonTab = "home" | "insert" | "appearance" | "format" | "review";
 
 function ToolButton({
   onClick, title, disabled, active, children,
@@ -519,7 +526,7 @@ export function SlideToolbar({
 
       <>
           <div className="slides-ribbon-tabs border-t border-border/45 bg-ink-200/55">
-            {(["home", "insert", "appearance", "review"] as const).map((tab) => (
+            {(["home", "insert", "appearance", "format", "review"] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
@@ -767,7 +774,10 @@ export function SlideToolbar({
             </>
           ) : null}
 
-          {editable && activeTab === "appearance" && selected?.type === "shape" ? (
+          {/* Shadow lives on `ElementBase`, and corner rounding now applies to images as
+              well as rectangles, so this group serves both. Ellipses and triangles have no
+              meaningful corner radius, so the slider is omitted for them. */}
+          {editable && activeTab === "format" && (selected?.type === "shape" || selected?.type === "image") ? (
             <RibbonGroup label={t("toolbar.effectsGroup")}>
               <div className="flex items-center gap-2">
                 <ToolButton
@@ -781,14 +791,16 @@ export function SlideToolbar({
                 >
                   <Icon.Layers size={15} />
                 </ToolButton>
-                <CompactSlider
-                  min={0}
-                  max={80}
-                  value={selected.cornerRadius ?? 0}
-                  valueLabel={`${Math.round(selected.cornerRadius ?? 0)}px`}
-                  label={t("inspector.cornerRadius")}
-                  onChange={(cornerRadius) => onUpdateElement(selected.id, { cornerRadius } as Partial<SlideElement>)}
-                />
+                {selected.type === "image" || selected.shape === "rect" ? (
+                  <CompactSlider
+                    min={0}
+                    max={240}
+                    value={selected.cornerRadius ?? 0}
+                    valueLabel={`${Math.round(selected.cornerRadius ?? 0)}px`}
+                    label={t("inspector.cornerRadius")}
+                    onChange={(cornerRadius) => onUpdateElement(selected.id, { cornerRadius } as Partial<SlideElement>)}
+                  />
+                ) : null}
               </div>
               {selected.shadow ? (
                 <div className="flex items-center gap-2">
@@ -834,7 +846,7 @@ export function SlideToolbar({
             </RibbonGroup>
           ) : null}
 
-          {editable && activeTab === "appearance" ? <RibbonGroup label={t("toolbar.positionGroup")}>
+          {editable && activeTab === "format" ? <RibbonGroup label={t("toolbar.positionGroup")}>
             {selected ? (
               <div className="grid grid-cols-2 gap-x-3 gap-y-1">
                 <>
@@ -847,7 +859,7 @@ export function SlideToolbar({
             ) : <span className="px-1 text-3xs text-txt-4">{t("toolbar.selectHint")}</span>}
           </RibbonGroup> : null}
 
-          {editable && activeTab === "appearance" ? <RibbonGroup label={t("toolbar.transformGroup")}>
+          {editable && activeTab === "format" ? <RibbonGroup label={t("toolbar.transformGroup")}>
             {selected ? (
               <>
                 <CompactSlider
@@ -919,8 +931,8 @@ export function SlideToolbar({
           ) : null}
 
           {activeTab === "review" ? (
-            <RibbonGroup label={t("toolbar.startSlideShowGroup")}>
-              <div className="flex items-stretch gap-2">
+            <RibbonGroup label={t("toolbar.startSlideShowGroup")} className="slides-review-command-group">
+              <div className="slides-review-command-row">
                 <ReviewCommand
                   icon={<Icon.Presentation size={19} />}
                   label={t("toolbar.presentBeginning")}
@@ -938,25 +950,27 @@ export function SlideToolbar({
           ) : null}
 
           {activeTab === "review" ? (
-            <RibbonGroup label={t("toolbar.exportGroup")}>
-              <ReviewCommand
-                icon={exportingPdf
-                  ? <Icon.RefreshCw size={19} className="animate-spin" />
-                  : <Icon.Pdf size={19} />}
-                label={exportingPdf ? t("toolbar.exportPdfBusy") : t("toolbar.exportPdf")}
-                description={t("toolbar.exportPdfHint")}
-                onClick={onExportPdf}
-                disabled={exportingPdf}
-              />
-              <ReviewCommand
-                icon={exportingArchive
-                  ? <Icon.RefreshCw size={19} className="animate-spin" />
-                  : <Icon.Download size={19} />}
-                label={exportingArchive ? t("toolbar.exportArchiveBusy") : t("toolbar.exportArchive")}
-                description={t("toolbar.exportArchiveHint")}
-                onClick={onExportArchive}
-                disabled={exportingArchive}
-              />
+            <RibbonGroup label={t("toolbar.exportGroup")} className="slides-review-command-group">
+              <div className="slides-review-command-row">
+                <ReviewCommand
+                  icon={exportingPdf
+                    ? <Icon.RefreshCw size={19} className="animate-spin" />
+                    : <Icon.Pdf size={19} />}
+                  label={exportingPdf ? t("toolbar.exportPdfBusy") : t("toolbar.exportPdf")}
+                  description={t("toolbar.exportPdfHint")}
+                  onClick={onExportPdf}
+                  disabled={exportingPdf}
+                />
+                <ReviewCommand
+                  icon={exportingArchive
+                    ? <Icon.RefreshCw size={19} className="animate-spin" />
+                    : <Icon.Download size={19} />}
+                  label={exportingArchive ? t("toolbar.exportArchiveBusy") : t("toolbar.exportArchive")}
+                  description={t("toolbar.exportArchiveHint")}
+                  onClick={onExportArchive}
+                  disabled={exportingArchive}
+                />
+              </div>
             </RibbonGroup>
           ) : null}
 

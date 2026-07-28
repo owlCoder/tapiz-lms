@@ -99,6 +99,7 @@
       "home": "Szerkesztés",
       "insert": "Beszúrás",
       "appearance": "Megjelenés",
+      "format": "Formátum",
       "review": "Áttekintés"
     },
     "zoomIn": "Nagyítás",
@@ -114,7 +115,9 @@
     "addImage": "Kép",
     "addImageBusy": "Feltöltés...",
     "save": "Mentés most",
-    "exportArchive": "Exportálás fájlba",
+    "blueprint07": "Blueprint 07",
+    "blueprint07Hint": "A teljes Blueprint 07 vizuális rendszer alkalmazása erre a prezentációra",
+    "exportArchive": "Exportálás .tapizdeck",
     "exportArchiveBusy": "Exportálás...",
     "exportArchiveHint": "Hordozható Tapiz fájl az összes képpel, újra importálható."
   },
@@ -266,7 +269,8 @@
       "minimal": "Minimál",
       "creative": "Kreatív",
       "business": "Üzleti",
-      "technology": "Technológia"
+      "technology": "Technológia",
+      "completed": "Elkészült"
     },
     "categoryDescriptions": {
       "all": "Gondosan megtervezett témák különböző prezentációkhoz.",
@@ -275,7 +279,8 @@
       "minimal": "Letisztult elrendezés sok térrel és pontos tipográfiával.",
       "creative": "Merész színek és játékos formák a figyelemfelkeltő történetekhez.",
       "business": "Rendezett téma stratégiához, eredményekhez, jelentésekhez és döntésekhez.",
-      "technology": "Modern vizuális nyelv termékekhez, adatokhoz, kódhoz és infrastruktúrához."
+      "technology": "Modern vizuális nyelv termékekhez, adatokhoz, kódhoz és infrastruktúrához.",
+      "completed": "Teljes, használatra kész kurzusbemutatók és referenciaanyagok."
     },
     "deckSubject": "Tantárgy"
   },
@@ -285,6 +290,11 @@
     "create": "Új prezentáció",
     "replaceConfirm": "Ez az összes diát {{count}} kezdő diára cseréli. Folytatja?",
     "ungroupedYear": "Tanév nélkül"
+  },
+  "blueprint": {
+    "confirmTitle": "Alkalmazza a Blueprint 07-et?",
+    "confirmDescription": "A jelenlegi diák helyére {{count}} OIB 07-dia kerül, az elrendezéssel, kontrasztokkal és tipográfiával együtt. Folytatja?",
+    "confirmAction": "Blueprint 07 alkalmazása"
   },
   "image": {
     "tooLarge": "A kép nagyobb 5 MB-nál. Válasszon kisebb fájlt.",
@@ -356,7 +366,7 @@
     "editedAt": "módosítva {{when}}"
   },
   "actions": {
-    "exportArchive": "Exportálás fájlba",
+    "exportArchive": "Exportálás .tapizdeck",
     "exportArchiveBusy": "Exportálás...",
     "importArchive": "Importálás fájlból",
     "importArchiveBusy": "Importálás...",
