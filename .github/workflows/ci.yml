@@ -108,17 +108,25 @@ jobs:
       - name: Circular dependencies
         run: npm run audit:cycles --workspace=apps/web
 
+      - name: Font scale
+        run: npm run audit:font-scale --workspace=apps/web
+
+      - name: Plan catalog parity
+        run: npm run audit:plan-catalog --workspace=apps/web
+
       # `build` runs `tsc -b && vite build` and depends on the SDK being built
       # first (its own prebuild handles that). Kept last: it is the slowest step
       # and the least likely to fail on its own once typecheck is green.
       - name: Build
         run: npm run build --workspace=apps/web
 
-  # Pre-existing violations, tracked but not gating. Each of these fails at HEAD
-  # today, so they are reported rather than enforced:
-  #   audit:font-scale  — 20 px-sized text declarations (mostly slides.css)
-  #   audit:dead        — 3 orphan modules
-  #   audit:plan-catalog— `boards_unlimited` present in backend, absent in frontend
+  # Pre-existing violations, tracked but not gating.
+  #
+  # audit:font-scale and audit:plan-catalog were fixed on 2026-07-29 and promoted into the
+  # blocking `web` job above. Only dead-code remains here:
+  #   audit:dead — reports orphans mid-refactor, since a component written before its consumer
+  #                is indistinguishable from one nothing will ever import. Promote it once the
+  #                settings rework lands and the list is genuinely empty.
   # Fix a category, then move its step up into the `web` job to lock it in.
   debt:
     name: Known debt (non-blocking)
@@ -134,14 +142,6 @@ jobs:
 
       - run: npm ci
 
-      - name: Font scale
-        if: always()
-        run: npm run audit:font-scale --workspace=apps/web
-
       - name: Dead code
         if: always()
         run: npm run audit:dead --workspace=apps/web
-
-      - name: Plan catalog parity
-        if: always()
-        run: npm run audit:plan-catalog --workspace=apps/web

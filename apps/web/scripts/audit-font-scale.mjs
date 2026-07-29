@@ -16,8 +16,15 @@ const ALLOWED = [
 
 // The document editor renders a WYSIWYG A4 sheet (fixed mm page geometry) that must
 // match the generated PDF exactly, so its type is deliberately px and must not scale.
+//
+// Slides are the same case: a deck is authored in a fixed 1920x1080 coordinate space
+// (see features/slides/models/geometry.ts) and every element is a canvas object, not
+// document text. Scaling type by user preference would reflow a slide away from the
+// geometry it was authored in and from its export. Font-scale must not reach it.
 const ALLOWED_FILES = [
   path.join("editor", "documentSheet.css"),
+  path.join("slides", "styles", "slides.css"),
+  path.join("slides", "components", "useDeckEditorManager.ts"),
 ];
 
 const PATTERNS = [

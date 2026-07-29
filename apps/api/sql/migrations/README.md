@@ -16,34 +16,40 @@ Drizzle schema is the 13 deliberately deferred timetable tables below.
 | `2026-07-27_exam_assigned_slot_at.sql` | applied | applied |
 | `2026-07-28_attendance_summaries.sql` | applied 2026-07-28 | applied |
 | `2026-07-28_drop_shared_seen_columns.sql` | applied 2026-07-28 (prod + dev) | applied 2026-07-28 |
-| `2026-07-29_invoice_dunning.sql` | **PENDING — blocks deploy** | applied 2026-07-29 |
-| `2026-07-29_document_templates.sql` | **PENDING** | applied 2026-07-29 |
-| `2026-07-29_webauthn_credentials.sql` | **PENDING** | applied 2026-07-29 |
-| `2026-07-29_login_events.sql` | **PENDING** | applied 2026-07-29 |
-| `2026-07-29_refresh_tokens.sql` | **PENDING** | applied 2026-07-29 |
+| `2026-07-29_feature_batch.sql` | **PENDING — blocks deploy** | applied 2026-07-29 (verified against dev 2026-07-29) |
 
-## Pending on prod: the five 2026-07-29 migrations
+## Pending on prod: `2026-07-29_feature_batch.sql`
 
-All five were applied to **dev only** on 2026-07-29, by explicit decision: prod gets
-them when the current feature batch is finished, not before.
+One file covering #155, #158, #159, #163 and #171. It replaces the five per-feature files
+originally written for this batch (`invoice_dunning`, `document_templates`,
+`webauthn_credentials`, `login_events`, `refresh_tokens`), merged on 2026-07-29 because they
+ship as one deploy and applying a subset leaves the application half-migrated.
 
-`2026-07-29_invoice_dunning.sql` **gates the deploy.** The invoice row mapper reads
-`dunning_stage` and `dunning_last_sent_at`, so shipping the code without it breaks
-*every* invoice read, not just the reminder cron. Apply it before or with that deploy.
+Applied to **dev only**, by explicit decision: prod gets it when the current feature batch is
+finished, not before. Dev was verified directly on 2026-07-29 — all four tables and both
+`billing.invoices` columns are present.
 
-All five are additive and `IF NOT EXISTS` throughout, so applying them to prod is safe to
-re-run and cannot affect existing rows. Existing invoices default to `dunning_stage = 0`,
-which means no historical invoice is retroactively pulled into the reminder schedule.
+It is additive and `IF NOT EXISTS` throughout, so applying it to prod is safe to re-run and
+cannot affect existing rows. Existing invoices default to `dunning_stage = 0`, so no historical
+invoice is retroactively pulled into the reminder schedule.
 
-`2026-07-29_refresh_tokens.sql` does **not** gate its deploy either. `RefreshTokenService` takes
-the repository as an optional dependency and falls back to the previous stateless behavior when the
-table is absent, so shipping the code first means "no rotation yet", not "every refresh fails".
-Until it is applied, a stolen refresh token stays valid for its full lifetime, which is exactly the
-status quo before #158 rather than a regression.
+**Two of its five sections gate the deploy. Apply the file before or with the code:**
 
-`2026-07-29_login_events.sql` does **not** gate its deploy. Shipping the code first only
-means an empty history, and an account with no history is never flagged, so the effect is
-silence rather than a wave of false alerts. Apply it whenever convenient.
+* **`billing.invoices` (#163)** — the invoice row mapper reads `dunning_stage` and
+  `dunning_last_sent_at`, so shipping the code without them breaks *every* invoice read, not
+  just the reminder cron.
+* **`refresh_tokens` (#158)** — corrected 2026-07-29. This was previously recorded here as
+  *not* gating, on the grounds that `RefreshTokenService` takes the repository as an optional
+  dependency and falls back to stateless behavior. **That fallback is unreachable in
+  production:** DI (`Infrastructure/di/services/buildAuthServices.ts:59`) always supplies
+  `r.refreshTokenRepo`. With the code live and the table absent, issuing a refresh token
+  INSERTs into a table that does not exist and **every student and assistant login fails with
+  a 500**. The optional argument exists so unit tests can construct the service without a
+  store; it is not a production degradation path.
+
+The other three sections degrade quietly and do not gate: an absent `login_events` means an
+empty history (which suppresses alerts rather than firing them), and absent
+`webauthn_credentials` / `document_templates` mean those features simply have no rows.
 
 ## Do not apply: `2026-07-26_timetable_deferred.sql`
 

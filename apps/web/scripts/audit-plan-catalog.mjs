@@ -44,4 +44,21 @@ for (const plan of ["starter", "pro", "institution"]) {
   }
 }
 
+// The per-plan arrays above can agree while the master feature lists diverge, which is how a
+// frontend-only "specs" and a missing "api_keys" survived. That list drives the admin plan editor,
+// so a key it does not know about cannot be granted there.
+const backendKeys = [...backend.match(/FEATURE_KEYS = \[([\s\S]*?)\]/)[1].matchAll(/"([a-z_]+)"/g)]
+  .map((m) => m[1])
+  .sort();
+const frontendKeys = [...frontend.match(/features: \[([\s\S]*?)\]/)[1].matchAll(/"([a-z_]+)"/g)]
+  .map((m) => m[1])
+  .sort();
+if (JSON.stringify(backendKeys) !== JSON.stringify(frontendKeys)) {
+  const onlyBackend = backendKeys.filter((k) => !frontendKeys.includes(k));
+  const onlyFrontend = frontendKeys.filter((k) => !backendKeys.includes(k));
+  throw new Error(
+    `Feature key lists differ. backend-only=[${onlyBackend.join(",")}] frontend-only=[${onlyFrontend.join(",")}]`,
+  );
+}
+
 console.log("Plan catalog audit passed.");
