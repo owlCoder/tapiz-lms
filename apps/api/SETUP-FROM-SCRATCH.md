@@ -88,7 +88,34 @@ npm run seed:admin
 
 Ovo kreira prvi `super_admin` nalog — bez njega nema ko da kreira univerzitete/fakultete/licence kroz admin panel.
 
-### 2.4 Pokretanje
+### 2.4 Demo podaci (opciono, ali preporučeno za razvoj)
+
+`seed:admin` pravi samo super admin nalog. Da bi imao na čemu da radiš — predmete, studente,
+prisustvo, evidenciju bodova — pokreni i:
+
+```bash
+npm run seed:demo
+```
+
+Kreira kompletan lanac: univerzitet → fakultet → katedra → studijski program → 2 nastavnika,
+1 upravnik fakulteta, 24 studenta, 2 predmeta sa upisanim studentima, 5 termina po predmetu
+(4 zatvorena sa prisustvom + 1 aktivan za testiranje QR skeniranja) i evidenciju bodova sa
+popunjenim kolonama osim završnog ispita.
+
+Svi demo nalozi imaju istu lozinku, koja se ispisuje na kraju seed-a. Nalozi su oblika
+`student01@demo.tapiz.local`, `nastavnik@demo.tapiz.local`, `uprava@demo.tapiz.local`.
+
+Skripta je idempotentna — ponovno pokretanje ne duplira ništa. Za brisanje demo podataka:
+
+```bash
+npm run seed:demo:reset
+```
+
+> Skripta odbija da se pokrene ako baza nije lokalna ili eksplicitno dev/staging, i ako je
+> `NODE_ENV=production`. Piše naloge sa poznatom lozinkom i briše redove pri `--reset`, pa
+> nikada ne sme da dodirne produkciju.
+
+### 2.5 Pokretanje
 
 ```bash
 npm install   # ako već nije
