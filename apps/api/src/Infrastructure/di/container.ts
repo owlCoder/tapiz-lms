@@ -139,7 +139,7 @@ export function buildContainer(db: Db): AppContainer {
   });
 
   const routers: AppRouters = {
-    auth:            createAuthRouter(services.authService, services.twoFactorService, services.webauthnService),
+    auth:            createAuthRouter(services.authService, services.twoFactorService, services.webauthnService, services.loginAnomalyService),
     attendance:      createAttendanceRouter(services.attendanceService),
     assistant:      createAssistantRouter(services.assistantService),
     form:           createFormRouter(services.formService, services.formStudentService),

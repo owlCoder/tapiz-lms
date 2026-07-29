@@ -24,6 +24,16 @@ export interface PasskeyDto {
 /** WebAuthn ceremony options, consumed directly by the browser. */
 export type PublicKeyOptions = { challenge: string } & Record<string, unknown>;
 
+/** One recorded sign-in, as its owner sees it. `ipPrefix` is a truncated network, not an address. */
+export interface SignInEventDto {
+  id: number;
+  ipPrefix: string | null;
+  device: string | null;
+  method: string;
+  isNewDevice: boolean;
+  createdAt: string;
+}
+
 export interface TotpSetupResult {
   otpauthUrl: string;
   secret: string;
@@ -164,4 +174,7 @@ export const authService = {
 
   deletePasskey: (id: number) =>
     authApi.webauthnDeleteCredential(id),
+
+  listSignIns: () =>
+    authApi.authSignInHistory() as unknown as Promise<{ data: SignInEventDto[] }>,
 };

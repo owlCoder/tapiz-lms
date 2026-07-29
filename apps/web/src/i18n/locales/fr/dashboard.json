@@ -329,6 +329,16 @@
     "errRegister": "La clé n'a pas pu être ajoutée. Veuillez réessayer.",
     "errRemove": "La clé n'a pas pu être supprimée. Veuillez réessayer."
   },
+  "signIns": {
+    "title": "Connexions récentes",
+    "loading": "Chargement...",
+    "desc": "Voyez où votre compte a été utilisé récemment",
+    "explainer": "Liste des connexions récentes à votre compte. Si vous en voyez une que vous ne reconnaissez pas, changez votre mot de passe et activez la double authentification.",
+    "done": "Terminé",
+    "empty": "Aucune connexion enregistrée pour le moment.",
+    "unknownDevice": "Appareil inconnu",
+    "newBadge": "Nouveau"
+  },
   "plan": {
     "statusTitle": "Statut de la licence",
     "active": "Actif",

@@ -329,6 +329,16 @@
     "errRegister": "The passkey could not be added. Please try again.",
     "errRemove": "The passkey could not be removed. Please try again."
   },
+  "signIns": {
+    "title": "Recent sign-ins",
+    "loading": "Loading...",
+    "desc": "See where your account has been used lately",
+    "explainer": "A list of recent sign-ins to your account. If you see one you do not recognize, change your password and turn on two-factor authentication.",
+    "done": "Done",
+    "empty": "No sign-ins recorded yet.",
+    "unknownDevice": "Unknown device",
+    "newBadge": "New"
+  },
   "plan": {
     "statusTitle": "License status",
     "active": "Active",

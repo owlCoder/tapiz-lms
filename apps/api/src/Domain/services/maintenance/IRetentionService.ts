@@ -9,6 +9,7 @@ export interface RetentionRunReport {
   notificationsDeleted: number;
   activityLogsDeleted: number;
   auditLogsDeleted: number;
+  loginEventsDeleted: number;
   draftsDeleted: number;
   officeHoursSlotsDeleted: number;
   quizAttemptPayloadsStripped: number;

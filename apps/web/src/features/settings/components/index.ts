@@ -13,6 +13,7 @@ export { QrScannerModal } from "./QrScannerModal";
 export { ProfileCard } from "./SettingsProfileCard";
 export { TwoFactorRow } from "./TwoFactorRow";
 export { PasskeyRow } from "./PasskeyRow";
+export { SignInHistoryRow } from "./SignInHistoryRow";
 export { StorageSettingsSection } from "./StorageSettingsSection";
 export { ConnectedAppsSection } from "./ConnectedAppsSection";
 export { SettingsCard, SInput, SRow } from "./shared";

@@ -14,12 +14,14 @@ import type { AppRepositories } from "../repositories";
 import type { AppServices } from "../services";
 import { RefreshTokenService } from "../../../Application/services/auth/token/RefreshTokenService";
 import { WebauthnService } from "../../../Application/services/auth/webauthn/WebauthnService";
+import { LoginAnomalyService } from "../../../Application/services/auth/login/LoginAnomalyService";
+import { NewSignInMailClient } from "../../../Application/services/auth/login/NewSignInMailClient";
 
 export function buildAuthServices(
   r: AppRepositories,
   logger: ILogger,
   emailService: HttpEmailService,
-): Pick<AppServices, "authService" | "twoFactorService" | "webauthnService"> {
+): Pick<AppServices, "authService" | "twoFactorService" | "webauthnService" | "loginAnomalyService"> {
   const planService = new PlanService(r.universityRepo, r.facultyRepo);
   const tokenService = new TokenService();
   const totpSetupService = new TotpSetupService(r.studentRepo, r.assistantRepo);
@@ -68,5 +70,17 @@ export function buildAuthServices(
     logger,
   );
 
-  return { authService, twoFactorService, webauthnService };
+  // Mail is optional by construction: `isEnabled()` is false without both env vars, and a sign-in
+  // is still recorded when it is. Detection degrades to "logged but not notified", never to a
+  // failed login.
+  const loginAnomalyService = new LoginAnomalyService(
+    r.loginEventRepo,
+    new NewSignInMailClient({
+      baseUrl: process.env.MAIL_SERVICE_URL ?? "",
+      secret: process.env.MAIL_SERVICE_SECRET ?? "",
+    }),
+    logger,
+  );
+
+  return { authService, twoFactorService, webauthnService, loginAnomalyService };
 }

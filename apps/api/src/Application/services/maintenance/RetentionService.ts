@@ -28,6 +28,12 @@ const ACTIVITY_LOG_RETENTION_MONTHS = 12;
 const AUDIT_LOG_RETENTION_MONTHS = 12;
 const OFFICE_HOURS_RETENTION_MONTHS = 12;
 const QUIZ_ATTEMPT_PAYLOAD_RETENTION_MONTHS = 12;
+/**
+ * Shorter than the 12 months used elsewhere (#159). These rows exist to answer "is this sign-in
+ * familiar", and the familiarity window is 90 days — anything older is already ignored by the
+ * comparison, so keeping it would retain network and device data for no purpose.
+ */
+const LOGIN_EVENT_RETENTION_MONTHS = 6;
 
 const BATCH_SIZE = 5000;
 // Stay well under Vercel's 60s maxDuration; an unfinished run reports done=false
@@ -62,6 +68,7 @@ export class RetentionService implements IRetentionService {
       auditLogs: AUDIT_LOG_RETENTION_MONTHS,
       officeHours: OFFICE_HOURS_RETENTION_MONTHS,
       quizAttemptPayloads: QUIZ_ATTEMPT_PAYLOAD_RETENTION_MONTHS,
+      loginEvents: LOGIN_EVENT_RETENTION_MONTHS,
     };
 
     // Everything strictly older than the previous academic year is purgeable;
@@ -80,6 +87,7 @@ export class RetentionService implements IRetentionService {
       draftsDeleted: 0,
       officeHoursSlotsDeleted: 0,
       quizAttemptPayloadsStripped: 0,
+      loginEventsDeleted: 0,
       done: true,
     };
 
@@ -92,6 +100,7 @@ export class RetentionService implements IRetentionService {
       report.draftsDeleted = counts.expiredDrafts;
       report.officeHoursSlotsDeleted = counts.expiredOfficeHoursSlots;
       report.quizAttemptPayloadsStripped = counts.quizAttemptPayloadsToStrip;
+      report.loginEventsDeleted = counts.loginEvents;
       return report;
     }
 
@@ -116,7 +125,8 @@ export class RetentionService implements IRetentionService {
       && (await drain(() => this.repo.deleteAuditLogsBatch(defaults.auditLogs, BATCH_SIZE), (n) => { report.auditLogsDeleted += n; }))
       && (await drain(() => this.repo.deleteExpiredDraftsBatch(BATCH_SIZE), (n) => { report.draftsDeleted += n; }))
       && (await drain(() => this.repo.deleteExpiredOfficeHoursSlotsBatch(defaults.officeHours, BATCH_SIZE), (n) => { report.officeHoursSlotsDeleted += n; }))
-      && (await drain(() => this.repo.stripQuizAttemptPayloadsBatch(defaults.quizAttemptPayloads, BATCH_SIZE), (n) => { report.quizAttemptPayloadsStripped += n; }));
+      && (await drain(() => this.repo.stripQuizAttemptPayloadsBatch(defaults.quizAttemptPayloads, BATCH_SIZE), (n) => { report.quizAttemptPayloadsStripped += n; }))
+      && (await drain(() => this.repo.deleteLoginEventsBatch(defaults.loginEvents, BATCH_SIZE), (n) => { report.loginEventsDeleted += n; }));
 
     report.done = drained;
     this.logger.info("Retention run finished", report);

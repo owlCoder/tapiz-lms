@@ -80,6 +80,7 @@ export * from './auth-request-password-reset-request';
 export * from './auth-reset-student-password200-response';
 export * from './auth-reset-student-password-request';
 export * from './auth-reset-student-password-request-student-id';
+export * from './auth-sign-in-history200-response-inner';
 export * from './auth-toggle2fa-request';
 export * from './auth-two-fastatus200-response';
 export * from './auth-update-assistant-email-preferences-request';

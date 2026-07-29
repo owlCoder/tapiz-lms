@@ -27,7 +27,7 @@ export class RetentionRepository implements IRetentionRepository {
   }
 
   async countPurgeCandidates(years: string[], defaults: RetentionDefaultMonths): Promise<RetentionCandidateCounts> {
-    const [attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, quizAttemptPayloadsToStrip] = await Promise.all([
+    const [attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, quizAttemptPayloadsToStrip, loginEvents] = await Promise.all([
       years.length === 0
         ? Promise.resolve(0)
         : this.count(sql`
@@ -70,8 +70,12 @@ export class RetentionRepository implements IRetentionRepository {
           AND qa."submittedAt" < NOW() - (COALESCE(uq.quiz_attempt_payload_retention_months, ${defaults.quizAttemptPayloads}) || ' months')::interval
           AND (qa."draftAnswers" != '{}'::jsonb OR qa."questionOrder" != '[]'::jsonb OR qa."optionOrders" != '{}'::jsonb)
       `),
+      this.count(sql`
+        SELECT COUNT(*)::int AS n FROM login_events
+        WHERE created_at < NOW() - (${defaults.loginEvents} || ' months')::interval
+      `),
     ]);
-    return { attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, quizAttemptPayloadsToStrip };
+    return { attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, quizAttemptPayloadsToStrip, loginEvents };
   }
 
   async upsertAttendanceSummaries(years: string[]): Promise<number> {
@@ -196,6 +200,19 @@ export class RetentionRepository implements IRetentionRepository {
         WHERE qa."submittedAt" IS NOT NULL
           AND qa."submittedAt" < NOW() - (COALESCE(uq.quiz_attempt_payload_retention_months, ${defaultMonths}) || ' months')::interval
           AND (qa."draftAnswers" != '{}'::jsonb OR qa."questionOrder" != '[]'::jsonb OR qa."optionOrders" != '{}'::jsonb)
+        LIMIT ${limit}
+      )
+    `);
+    return result.rowCount ?? 0;
+  }
+
+  async deleteLoginEventsBatch(defaultMonths: number, limit: number): Promise<number> {
+    // No per-university COALESCE here, unlike the tables above: login_events carries no faculty or
+    // university, so there is no owning institution whose override could apply.
+    const result = await this.db.execute(sql`
+      DELETE FROM login_events WHERE id IN (
+        SELECT id FROM login_events
+        WHERE created_at < NOW() - (${defaultMonths} || ' months')::interval
         LIMIT ${limit}
       )
     `);

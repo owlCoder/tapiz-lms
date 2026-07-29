@@ -14,9 +14,14 @@ import {
 import { respond } from "../../contracts/respond";
 import { assertLoginResultShape } from "../../contracts/auth/authResponses";
 import { SuccessCode, DevHintBySuccessCode } from "../../../shared/successCode";
+import { recordSignIn } from "./recordSignIn";
 import type { UserRole } from "../../../Domain/types";
+import type { ILoginAnomalyService } from "../../../Domain/services/auth/login/ILoginAnomalyService";
 
-export function createWebauthnRouter(webauthnService: IWebauthnService): Hono {
+export function createWebauthnRouter(
+  webauthnService: IWebauthnService,
+  loginAnomalyService?: ILoginAnomalyService,
+): Hono {
   const r = new Hono();
 
   mountContractRouter(r, webauthnContractManifest, {
@@ -66,6 +71,7 @@ export function createWebauthnRouter(webauthnService: IWebauthnService): Hono {
     webauthnLoginFinish: async (c, { body }) => {
       const result = await webauthnService.finishAuthentication(body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
+      await recordSignIn(c, loginAnomalyService, result.value, "passkey");
       return respond(c, webauthnLoginFinishContract, 200, assertLoginResultShape(result.value));
     },
 

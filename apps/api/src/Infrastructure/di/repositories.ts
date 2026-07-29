@@ -8,6 +8,7 @@ import type { IDraftRepository } from "../../Domain/repositories/draft/IDraftRep
 import type { IFacultyAnalyticsRepository } from "../../Domain/repositories/analytics/IFacultyAnalyticsRepository";
 import type { ILoginCandidateRepository } from "../../Domain/repositories/auth/ILoginCandidateRepository";
 import type { IWebauthnCredentialRepository } from "../../Domain/repositories/auth/IWebauthnCredentialRepository";
+import type { ILoginEventRepository } from "../../Domain/repositories/auth/ILoginEventRepository";
 import type { IOAuthProfileRepository } from "../../Domain/repositories/oauth/IOAuthProfileRepository";
 import type { IOAuthGrantRepository } from "../../Domain/repositories/oauth/IOAuthGrantRepository";
 import { buildAuthRepositories } from "./repositories/buildAuthRepositories";
@@ -131,6 +132,7 @@ export interface AppRepositories extends PlanningRepositories, InfraRepositories
   facultyManagerRepo:     FacultyManagerRepository;
   loginCandidateRepo:     ILoginCandidateRepository;
   webauthnCredentialRepo: IWebauthnCredentialRepository;
+  loginEventRepo:         ILoginEventRepository;
   oauthProfileRepo:       IOAuthProfileRepository;
   oauthGrantRepo:         IOAuthGrantRepository;
   universityRepo:         UniversityRepository;

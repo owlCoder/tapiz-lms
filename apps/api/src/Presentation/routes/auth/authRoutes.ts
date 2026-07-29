@@ -22,12 +22,16 @@ import {
 import { assertLoginResultShape } from "../../contracts/auth/authResponses";
 import { createAuthTotpRouter } from "./authTotpRoutes";
 import { createWebauthnRouter } from "./webauthnRoutes";
+import { recordSignIn } from "./recordSignIn";
+import { createLoginEventRouter } from "./loginEventRoutes";
 import type { IWebauthnService } from "../../../Domain/services/auth/webauthn/IWebauthnService";
+import type { ILoginAnomalyService } from "../../../Domain/services/auth/login/ILoginAnomalyService";
 
 export function createAuthRouter(
   authService: IAuthService,
   twoFactorService?: ITwoFactorService,
   webauthnService?: IWebauthnService,
+  loginAnomalyService?: ILoginAnomalyService,
 ): Hono {
   const r = new Hono();
   const svc = authService;
@@ -77,12 +81,16 @@ export function createAuthRouter(
     authLogin: async (c, { body }) => {
       const result = await svc.login(body.email, body.password);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
+      // A 2FA challenge is not a sign-in yet — it carries no token, so `recordSignIn` ignores it
+      // and the completed sign-in is recorded by `authVerify2fa` below.
+      await recordSignIn(c, loginAnomalyService, result.value, "password");
       return respond(c, loginContract, 200, assertLoginResultShape(result.value));
     },
 
     authVerify2fa: async (c, { body }) => {
       const result = await svc.verify2FA(body.email, body.code);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
+      await recordSignIn(c, loginAnomalyService, result.value, "two_factor");
       return respond(c, verify2faContract, 200, assertLoginResultShape(result.value));
     },
 
@@ -217,7 +225,8 @@ export function createAuthRouter(
 
   // Passkeys (#155). Optional so a deployment without WebAuthn configuration simply has no
   // passkey endpoints, rather than failing to boot.
-  if (webauthnService) r.route("/", createWebauthnRouter(webauthnService));
+  if (webauthnService) r.route("/", createWebauthnRouter(webauthnService, loginAnomalyService));
+  if (loginAnomalyService) r.route("/", createLoginEventRouter(loginAnomalyService));
 
   return r;
 }

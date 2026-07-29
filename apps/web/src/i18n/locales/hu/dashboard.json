@@ -329,6 +329,16 @@
     "errRegister": "A kulcsot nem sikerült hozzáadni. Kérjük, próbálja újra.",
     "errRemove": "A kulcsot nem sikerült eltávolítani. Kérjük, próbálja újra."
   },
+  "signIns": {
+    "title": "Legutóbbi bejelentkezések",
+    "loading": "Betöltés...",
+    "desc": "Nézze meg, honnan használták a fiókját",
+    "explainer": "A fiókjába történt legutóbbi bejelentkezések listája. Ha olyat lát, amelyet nem ismer fel, változtassa meg a jelszavát, és kapcsolja be a kétlépcsős azonosítást.",
+    "done": "Kész",
+    "empty": "Még nincs rögzített bejelentkezés.",
+    "unknownDevice": "Ismeretlen eszköz",
+    "newBadge": "Új"
+  },
   "plan": {
     "statusTitle": "Licenc állapot",
     "active": "Aktív",

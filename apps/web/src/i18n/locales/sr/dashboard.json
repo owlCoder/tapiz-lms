@@ -330,6 +330,16 @@
     "errRegister": "Ključ nije dodat. Pokušajte ponovo.",
     "errRemove": "Ključ nije uklonjen. Pokušajte ponovo."
   },
+  "signIns": {
+    "title": "Nedavne prijave",
+    "loading": "Učitavanje...",
+    "desc": "Pogledajte odakle je vaš nalog korišćen",
+    "explainer": "Spisak nedavnih prijava na vaš nalog. Ako primetite prijavu koju ne prepoznajete, promenite lozinku i uključite dvofaktorsku potvrdu.",
+    "done": "Gotovo",
+    "empty": "Još nema zabeleženih prijava.",
+    "unknownDevice": "Nepoznat uređaj",
+    "newBadge": "Novo"
+  },
   "plan": {
     "statusTitle": "Status licence",
     "active": "Aktivna",

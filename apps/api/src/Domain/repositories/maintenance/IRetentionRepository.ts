@@ -7,6 +7,7 @@ export interface RetentionCandidateCounts {
   expiredDrafts: number;
   expiredOfficeHoursSlots: number;
   quizAttemptPayloadsToStrip: number;
+  loginEvents: number;
 }
 
 /**
@@ -25,6 +26,7 @@ export interface RetentionDefaultMonths {
   auditLogs: number;
   officeHours: number;
   quizAttemptPayloads: number;
+  loginEvents: number;
 }
 
 export interface IRetentionRepository {
@@ -47,4 +49,10 @@ export interface IRetentionRepository {
    * or attempt_answers.selectedOptions (still read by the results review UI).
    */
   stripQuizAttemptPayloadsBatch(defaultMonths: number, limit: number): Promise<number>;
+  /**
+   * Deletes sign-in records older than the cutoff (#159). Unlike the other tables here this has no
+   * per-university override: the rows carry no faculty and are not an institutional record, so a
+   * single global window applies.
+   */
+  deleteLoginEventsBatch(defaultMonths: number, limit: number): Promise<number>;
 }

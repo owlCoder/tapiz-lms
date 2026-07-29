@@ -1,5 +1,5 @@
 import {
-  pgTable, serial, varchar, integer, boolean, text, timestamp, smallint, bigint,
+  pgTable, serial, varchar, integer, boolean, text, timestamp, smallint, bigint, index,
 } from "drizzle-orm/pg-core";
 
 export const assistants = pgTable("assistants", {
@@ -127,6 +127,46 @@ export const webauthnCredentials = pgTable("webauthn_credentials", {
   createdAt:    timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   lastUsedAt:   timestamp("last_used_at", { withTimezone: true }),
 });
+
+/**
+ * Successful sign-ins, one row per session issued (#159).
+ *
+ * Keyed `(user_id, role)` for the same reason as `webauthn_credentials`: there is no single user
+ * table to reference, so this cannot be a foreign key and Postgres cannot cascade. Rows are pruned
+ * by the retention job rather than by account deletion.
+ *
+ * This is deliberately separate from `audit_logs`. Audit rows are an administrative record with a
+ * fixed shape; these carry per-sign-in network and device detail, are read on the hot login path to
+ * decide whether a sign-in is new, and have a much shorter retention. Mixing them would put device
+ * columns on every audit row and make the login lookup scan a far larger table.
+ */
+export const loginEvents = pgTable("login_events", {
+  id:          serial("id").primaryKey(),
+  userId:      integer("user_id").notNull(),
+  role:        varchar("role", { length: 20 }).notNull(),
+  /**
+   * Truncated client IP: IPv4 keeps three octets, IPv6 keeps the /48 prefix. Never the full
+   * address. The full value would be a stronger signal but is personal data we have no need to
+   * retain, and on university WiFi hundreds of students already share one public address.
+   */
+  ipPrefix:    varchar("ip_prefix", { length: 45 }),
+  /** Coarse device description parsed from the user agent, never the raw header. */
+  device:      varchar("device", { length: 120 }),
+  /** How the session was started: `password`, `passkey`, `qr`, `two_factor`, `refresh`. */
+  method:      varchar("method", { length: 20 }).notNull(),
+  /** True when nothing in this account's recent history matched, i.e. what triggered the email. */
+  isNewDevice: boolean("is_new_device").notNull().default(false),
+  /** Set only when a notification was actually dispatched, so a retry cannot double-send. */
+  notifiedAt:  timestamp("notified_at", { withTimezone: true }),
+  createdAt:   timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  // The hot-path lookup is "recent sign-ins for this account", newest first.
+  index("idx_login_events_user_created").on(t.userId, t.role, t.createdAt),
+  // Retention prunes by age across all accounts.
+  index("idx_login_events_created").on(t.createdAt),
+]);
+
+export type LoginEventRow = typeof loginEvents.$inferSelect;
 
 export type AssistantRow     = typeof assistants.$inferSelect;
 export type StudentRow       = typeof students.$inferSelect;

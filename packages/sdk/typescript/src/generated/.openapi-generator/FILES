@@ -138,6 +138,7 @@ docs/AuthRequestPasswordResetRequest.md
 docs/AuthResetStudentPassword200Response.md
 docs/AuthResetStudentPasswordRequest.md
 docs/AuthResetStudentPasswordRequestStudentId.md
+docs/AuthSignInHistory200ResponseInner.md
 docs/AuthToggle2faRequest.md
 docs/AuthTwoFAStatus200Response.md
 docs/AuthUpdateAssistantEmailPreferencesRequest.md
@@ -711,6 +712,7 @@ model/auth-request-password-reset-request.ts
 model/auth-reset-student-password-request-student-id.ts
 model/auth-reset-student-password-request.ts
 model/auth-reset-student-password200-response.ts
+model/auth-sign-in-history200-response-inner.ts
 model/auth-toggle2fa-request.ts
 model/auth-two-fastatus200-response.ts
 model/auth-update-assistant-email-preferences-request.ts

@@ -54,6 +54,8 @@ import type { AuthResetStudentPassword200Response } from '../model';
 // @ts-ignore
 import type { AuthResetStudentPasswordRequest } from '../model';
 // @ts-ignore
+import type { AuthSignInHistory200ResponseInner } from '../model';
+// @ts-ignore
 import type { AuthToggle2faRequest } from '../model';
 // @ts-ignore
 import type { AuthTwoFAStatus200Response } from '../model';
@@ -609,6 +611,39 @@ export const AuthApiAxiosParamCreator = function (configuration?: Configuration)
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(authResetStudentPasswordRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        authSignInHistory: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/auth/sign-ins`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1235,6 +1270,17 @@ export const AuthApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async authSignInHistory(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<AuthSignInHistory200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.authSignInHistory(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthApi.authSignInHistory']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {AuthToggle2faRequest} authToggle2faRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1517,6 +1563,14 @@ export const AuthApiFactory = function (configuration?: Configuration, basePath?
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        authSignInHistory(options?: RawAxiosRequestConfig): AxiosPromise<Array<AuthSignInHistory200ResponseInner>> {
+            return localVarFp.authSignInHistory(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {AuthToggle2faRequest} authToggle2faRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1743,6 +1797,13 @@ export interface AuthApiInterface {
      * @throws {RequiredError}
      */
     authResetStudentPassword(authResetStudentPasswordRequest: AuthResetStudentPasswordRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthResetStudentPassword200Response>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    authSignInHistory(options?: RawAxiosRequestConfig): AxiosPromise<Array<AuthSignInHistory200ResponseInner>>;
 
     /**
      * 
@@ -1988,6 +2049,15 @@ export class AuthApi extends BaseAPI implements AuthApiInterface {
      */
     public authResetStudentPassword(authResetStudentPasswordRequest: AuthResetStudentPasswordRequest, options?: RawAxiosRequestConfig) {
         return AuthApiFp(this.configuration).authResetStudentPassword(authResetStudentPasswordRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public authSignInHistory(options?: RawAxiosRequestConfig) {
+        return AuthApiFp(this.configuration).authSignInHistory(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

@@ -7,6 +7,7 @@ import { PasswordChangeForm } from "./PasswordChangeForm";
 import { ProfileCard } from "./SettingsProfileCard";
 import { TwoFactorRow } from "./TwoFactorRow";
 import { PasskeyRow } from "./PasskeyRow";
+import { SignInHistoryRow } from "./SignInHistoryRow";
 import { useProfile } from "../hooks/useProfile";
 import { useFacultyManagerProfile, useAdminProfile } from "../hooks/useProfileQueries";
 import { AssistantProfile, StudentProfile, FacultyManagerProfile, SuperAdminProfile } from "../../../types/SettingsDialog";
@@ -152,6 +153,7 @@ export function AccountSection() {
             twoFactorMethod={(activeProfile as FacultyManagerProfile | SuperAdminProfile | null)?.twoFactorMethod ?? undefined}
           />
           <PasskeyRow />
+          <SignInHistoryRow />
           <SRow
             icon={<QrCode size={18} />}
             label={t("account.qrLogin")}

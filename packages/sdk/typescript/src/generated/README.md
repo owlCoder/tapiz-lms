@@ -132,6 +132,7 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**authRegister**](docs/AuthApi.md#authregister) | **POST** /auth/register | 
 *AuthApi* | [**authRequestPasswordReset**](docs/AuthApi.md#authrequestpasswordreset) | **POST** /auth/request-password-reset | 
 *AuthApi* | [**authResetStudentPassword**](docs/AuthApi.md#authresetstudentpassword) | **POST** /auth/reset-student-password | 
+*AuthApi* | [**authSignInHistory**](docs/AuthApi.md#authsigninhistory) | **GET** /auth/sign-ins | 
 *AuthApi* | [**authToggle2fa**](docs/AuthApi.md#authtoggle2fa) | **POST** /auth/toggle-2fa | 
 *AuthApi* | [**authTwoFAStatus**](docs/AuthApi.md#authtwofastatus) | **GET** /auth/2fa-status | 
 *AuthApi* | [**authUpdateAssistantEmailPreferences**](docs/AuthApi.md#authupdateassistantemailpreferences) | **PATCH** /auth/assistant-email-preferences | 
@@ -684,6 +685,7 @@ Class | Method | HTTP request | Description
  - [AuthResetStudentPassword200Response](docs/AuthResetStudentPassword200Response.md)
  - [AuthResetStudentPasswordRequest](docs/AuthResetStudentPasswordRequest.md)
  - [AuthResetStudentPasswordRequestStudentId](docs/AuthResetStudentPasswordRequestStudentId.md)
+ - [AuthSignInHistory200ResponseInner](docs/AuthSignInHistory200ResponseInner.md)
  - [AuthToggle2faRequest](docs/AuthToggle2faRequest.md)
  - [AuthTwoFAStatus200Response](docs/AuthTwoFAStatus200Response.md)
  - [AuthUpdateAssistantEmailPreferencesRequest](docs/AuthUpdateAssistantEmailPreferencesRequest.md)

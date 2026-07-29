@@ -19,6 +19,7 @@ All URIs are relative to */api*
 |[**authRegister**](#authregister) | **POST** /auth/register | |
 |[**authRequestPasswordReset**](#authrequestpasswordreset) | **POST** /auth/request-password-reset | |
 |[**authResetStudentPassword**](#authresetstudentpassword) | **POST** /auth/reset-student-password | |
+|[**authSignInHistory**](#authsigninhistory) | **GET** /auth/sign-ins | |
 |[**authToggle2fa**](#authtoggle2fa) | **POST** /auth/toggle-2fa | |
 |[**authTwoFAStatus**](#authtwofastatus) | **GET** /auth/2fa-status | |
 |[**authUpdateAssistantEmailPreferences**](#authupdateassistantemailpreferences) | **PATCH** /auth/assistant-email-preferences | |
@@ -794,6 +795,51 @@ const { status, data } = await apiInstance.authResetStudentPassword(
 |**400** | Error |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authSignInHistory**
+> Array<AuthSignInHistory200ResponseInner> authSignInHistory()
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+const { status, data } = await apiInstance.authSignInHistory();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<AuthSignInHistory200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
