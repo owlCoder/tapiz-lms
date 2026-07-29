@@ -15,12 +15,37 @@ const getStoredToken = () => {
   return storage.getItem(auth.tokenStorageKey);
 };
 
-const removeStoredAuthState = () => {
+/**
+ * Why a session ended without the user asking it to.
+ *
+ * `revoked` is the case that matters: the server refused a refresh token that was already
+ * spent, which means the whole token family was revoked because a copy of it was replayed.
+ * `expired` is the ordinary end of a session. The UI phrases those very differently, so the
+ * reason has to survive the trip out of here.
+ */
+export type SessionEndReason = "expired" | "revoked";
+
+const getStoredRefreshToken = () => {
+  const { storage, auth } = getTapizSdkConfig();
+  return storage.getItem(auth.refreshTokenStorageKey);
+};
+
+export const storeRefreshToken = (refreshToken: string | null | undefined) => {
+  const { storage, auth } = getTapizSdkConfig();
+  if (refreshToken) storage.setItem(auth.refreshTokenStorageKey, refreshToken);
+  else storage.removeItem(auth.refreshTokenStorageKey);
+};
+
+const removeStoredAuthState = (reason: SessionEndReason = "expired") => {
   const { storage, events, auth } = getTapizSdkConfig();
   storage.removeItem(auth.tokenStorageKey);
+  storage.removeItem(auth.refreshTokenStorageKey);
   storage.removeItem(auth.userStorageKey);
   storage.removeItem(auth.facultyLogoUrlStorageKey);
   events.dispatch(auth.authUpdatedEventName);
+  // Dispatched after the state is already cleared, so a listener that navigates cannot race a
+  // half-cleared session back into the app.
+  events.dispatch(auth.sessionEndedEventName, { reason });
 };
 
 /**
@@ -35,10 +60,13 @@ const removeStoredAuthState = () => {
  *   credentials bounce me back to /login" loop).
  * - A request with no token at all → never ends the session.
  */
-export const clearAuthStateForToken = (tokenUsed: string | null | undefined) => {
+export const clearAuthStateForToken = (
+  tokenUsed: string | null | undefined,
+  reason: SessionEndReason = "expired",
+) => {
   if (!tokenUsed) return;
   if (getStoredToken() !== tokenUsed) return;
-  removeStoredAuthState();
+  removeStoredAuthState(reason);
 };
 
 /**
@@ -134,15 +162,26 @@ export async function tryRefreshToken(): Promise<string | null> {
 
   if (!refreshInFlight) {
     const tokenUsed = token;
+    // Send the stored refresh token when there is one. That is what selects the rotating branch
+    // of `/auth/refresh`: the server spends this token, issues a replacement, and can therefore
+    // detect a replay. Posting an empty body falls back to the bearer branch, which renews the
+    // access token without rotating anything and so has no reuse detection at all.
+    const refreshTokenUsed = getStoredRefreshToken();
     refreshInFlight = axios
-      .post<{ token: string; role: string; firstName: string; lastName: string; facultyLogoUrl?: string | null }>(
+      .post<{
+        token: string; role: string; firstName: string; lastName: string;
+        facultyLogoUrl?: string | null; refreshToken?: string | null;
+      }>(
         `${baseUrls.restApi}/auth/refresh`,
-        {},
+        refreshTokenUsed ? { refreshToken: refreshTokenUsed } : {},
         { headers: { Authorization: `Bearer ${tokenUsed}` } },
       )
       .then((res) => {
         const newToken = res.data.token;
         storage.setItem(auth.tokenStorageKey, newToken);
+        // Store the replacement immediately. The one just sent is now spent, so keeping it would
+        // make the next refresh look like a replay and revoke the whole family.
+        if (res.data.refreshToken) storage.setItem(auth.refreshTokenStorageKey, res.data.refreshToken);
         if (res.data.facultyLogoUrl != null) {
           storage.setItem(auth.facultyLogoUrlStorageKey, res.data.facultyLogoUrl);
         }
@@ -162,8 +201,16 @@ export async function tryRefreshToken(): Promise<string | null> {
         events.dispatch(auth.authUpdatedEventName);
         return newToken;
       })
-      .catch(() => {
-        clearAuthStateForToken(tokenUsed);
+      .catch((err: unknown) => {
+        // A rejected refresh *token* means the server refused a credential it had issued: either
+        // it was already spent (a replay, which revoked the family) or it was revoked outright.
+        // Either way the user is being signed out for a security reason rather than by ordinary
+        // expiry, and the UI says so. Without a refresh token there is nothing to distinguish,
+        // so it stays the ordinary case.
+        const status = axios.isAxiosError(err) ? err.response?.status : undefined;
+        const reason: SessionEndReason =
+          refreshTokenUsed && (status === 401 || status === 403) ? "revoked" : "expired";
+        clearAuthStateForToken(tokenUsed, reason);
         return null;
       })
       .finally(() => {

@@ -37,7 +37,12 @@ export interface TapizSdkConfig {
     removeItem(key: string): void;
   };
   events?: {
-    dispatch(eventName: string): void;
+    /**
+     * `detail` is optional so existing hosts keep working unchanged; it carries structured
+     * context (e.g. why a session ended) for events that have something to say beyond "it
+     * happened".
+     */
+    dispatch(eventName: string, detail?: unknown): void;
   };
   downloads?: {
     downloadBlob(blob: Blob, filename: string): void;
@@ -62,9 +67,12 @@ export type ResolvedTapizSdkConfig = {
     authEndpoints: readonly string[];
     safe401Endpoints: readonly string[];
     tokenStorageKey: string;
+    refreshTokenStorageKey: string;
     userStorageKey: string;
     facultyLogoUrlStorageKey: string;
     authUpdatedEventName: string;
+    /** Dispatched when a session ends involuntarily, carrying why, so the UI can explain it. */
+    sessionEndedEventName: string;
   };
   scoreSheets: {
     maxVersions: number;
@@ -91,9 +99,11 @@ const defaultSdkConfig = {
     ],
     safe401Endpoints: ["/auth/2fa/totp/confirm"],
     tokenStorageKey: "token",
+    refreshTokenStorageKey: "refreshToken",
     userStorageKey: "user",
     facultyLogoUrlStorageKey: "facultyLogoUrl",
     authUpdatedEventName: "auth-updated",
+    sessionEndedEventName: "session-ended",
   },
   scoreSheets: {
     maxVersions: 30,

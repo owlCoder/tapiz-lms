@@ -9,10 +9,14 @@ export const createBrowserStorageAdapter = (): ResolvedTapizSdkConfig["storage"]
 });
 
 export const createBrowserEventAdapter = (): ResolvedTapizSdkConfig["events"] => ({
-  dispatch: (eventName) => {
+  dispatch: (eventName, detail) => {
     const w = safeWindow();
     if (!w) return;
-    w.dispatchEvent(new Event(eventName));
+    // CustomEvent only when there is something to carry: a plain Event keeps the existing
+    // payload-free events byte-identical for any listener already reading them.
+    w.dispatchEvent(
+      detail === undefined ? new Event(eventName) : new CustomEvent(eventName, { detail }),
+    );
   },
 });
 

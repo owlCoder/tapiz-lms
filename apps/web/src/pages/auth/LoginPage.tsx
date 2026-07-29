@@ -4,10 +4,11 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
-import { authService } from "@tapizlabs/sdk/auth";
+import { authService, storeRefreshToken } from "@tapizlabs/sdk/auth";
+import { InfoBanner } from "@tapizlabs/ui";
 import { useAuth } from "../../features/auth";
 import { EcosystemLogoMark } from "../../shared/components/ui/EcosystemLogoMark";
-import { LoginForm, LoginLeftPanel, TwoFactorForm, TotpSetupWizard } from "../../features/auth";
+import { LoginForm, LoginLeftPanel, TwoFactorForm, TotpSetupWizard, useSessionEndedNotice } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";
 import { consumePostLoginRedirect } from "../../features/auth/postLoginRedirect";
 import { useApplySkin } from "../../shared/hooks/useApplySkin";
@@ -36,13 +37,15 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
+  const sessionEndedReason = useSessionEndedNotice();
+
   const triggerShake = (msg: string) => {
     setError(msg);
     setShake(true);
     setTimeout(() => setShake(false), 450);
   };
 
-  const applyLogin = (payload: { token?: string; role?: string; firstName?: string; lastName?: string; facultyLogoUrl?: string | null }) => {
+  const applyLogin = (payload: { token?: string; role?: string; firstName?: string; lastName?: string; facultyLogoUrl?: string | null; refreshToken?: string | null }) => {
     if (!payload.token || !payload.role || !payload.firstName || !payload.lastName) {
       triggerShake(t("login.errors.loginError"));
       return false;
@@ -52,6 +55,9 @@ export default function LoginPage() {
       return false;
     }
     const { token, role, firstName, lastName, facultyLogoUrl } = payload as Required<typeof payload>;
+    // Persist the rotating refresh token before any navigation. Without it the SDK falls back to
+    // the non-rotating bearer refresh, which renews a session but cannot detect a replayed token.
+    storeRefreshToken(payload.refreshToken);
     const oauthRedirect = consumePostLoginRedirect();
     if (oauthRedirect) {
       // OAuth consent povratak: NE diramo React auth state (bez login()/setUser).
@@ -88,6 +94,7 @@ export default function LoginPage() {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     localStorage.removeItem("facultyLogoUrl");
+    storeRefreshToken(null);
     const result = await signInWithPasskey();
     if (!result.ok) {
       // A dismissed system prompt is a normal choice, not a failure worth shouting about.
@@ -106,6 +113,7 @@ export default function LoginPage() {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     localStorage.removeItem("facultyLogoUrl");
+    storeRefreshToken(null);
     try {
       const res = await authService.login(email, password);
 
@@ -199,6 +207,14 @@ export default function LoginPage() {
           </div>
         )}
         <div className="w-full max-w-90 animate-fade-in-up animate-delay-100">
+          {view === "login" && sessionEndedReason && (
+            <div className="mb-4">
+              <InfoBanner
+                title={t("login.sessionEnded.title")}
+                description={t("login.sessionEnded.body")}
+              />
+            </div>
+          )}
           {view === "2fa" && (
             <TwoFactorForm
               email={twoFactorEmail}

@@ -1,5 +1,8 @@
 import { useState, useEffect, ReactNode } from "react";
 import { jwtDecode } from "jwt-decode";
+import { storeRefreshToken } from "@tapizlabs/sdk/auth";
+import type { SessionEndReason } from "@tapizlabs/sdk/auth";
+import { rememberSessionEnded } from "../features/auth/hooks/useSessionEndedNotice";
 import type { AuthUser } from "../models/auth/AuthUser";
 import { storedAuthUserSchema } from "../models/auth/authUserSchema";
 import type { UserRole } from "../types/UserRole";
@@ -109,6 +112,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    // Explicit sign-out must drop the refresh token too. Leaving it behind would let the next
+    // refresh present a credential belonging to a session the user deliberately ended.
+    storeRefreshToken(null);
     localStorage.removeItem(FACULTY_LOGO_STORAGE_KEY);
     // Stale idle-lock timestamps must not survive a logout - otherwise the next login's
     // useIdleLock initializer reads a leftover old timestamp and locks the app immediately.
@@ -130,14 +136,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const id = setInterval(checkExpiry, 60_000);
     const syncAuth = () => setUser(initAuthState());
+    // The SDK ends the session when a refresh is refused; this records *why* so the login page
+    // can explain a security sign-out rather than dropping the user at a bare form.
+    const onSessionEnded = (e: Event) => {
+      const reason = (e as CustomEvent<{ reason?: SessionEndReason }>).detail?.reason;
+      if (reason === "revoked") rememberSessionEnded(reason);
+    };
     window.addEventListener("storage", syncAuth);
     window.addEventListener("auth-updated", syncAuth as EventListener);
+    window.addEventListener("session-ended", onSessionEnded as EventListener);
     const onVisible = () => { if (document.visibilityState === "visible") checkExpiry(); };
     document.addEventListener("visibilitychange", onVisible);
     return () => {
       clearInterval(id);
       window.removeEventListener("storage", syncAuth);
       window.removeEventListener("auth-updated", syncAuth as EventListener);
+      window.removeEventListener("session-ended", onSessionEnded as EventListener);
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
