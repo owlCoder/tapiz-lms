@@ -3,6 +3,16 @@ import { Assistant } from "../../models/Assistant";
 import { AssistantProfileDto } from "../../dto/common/AssistantProfileDto";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { InstitutionLinkDto } from "../../dto/common/InstitutionLinkDto";
+import { DigestCadence } from "../../models/DigestCadence";
+
+export interface AssistantEmailPreferences {
+  sessionSummaryEmailEnabled: boolean;
+  /** @deprecated Superseded by `digestCadence` (#71); written in lockstep until it is dropped. */
+  weeklyDigestEmailEnabled: boolean;
+  digestCadence: DigestCadence;
+}
+
+export type AssistantEmailPreferencesUpdate = Partial<AssistantEmailPreferences>;
 
 export interface IAssistantRepository {
   findByEmail(email: string): Promise<Result<Assistant | null>>;
@@ -13,8 +23,8 @@ export interface IAssistantRepository {
   update(assistant: Assistant): Promise<Result<Assistant>>;
   updateLastLogin(id: number, lastLoginAt: Date): Promise<Result<void>>;
   updateTwoFactor(id: number, enabled: boolean): Promise<Result<void>>;
-  updateEmailPreferences(id: number, data: { sessionSummaryEmailEnabled?: boolean; weeklyDigestEmailEnabled?: boolean }): Promise<Result<void>>;
-  getEmailPreferences(id: number): Promise<Result<{ sessionSummaryEmailEnabled: boolean; weeklyDigestEmailEnabled: boolean } | null>>;
+  updateEmailPreferences(id: number, data: AssistantEmailPreferencesUpdate): Promise<Result<void>>;
+  getEmailPreferences(id: number): Promise<Result<AssistantEmailPreferences | null>>;
   /** Active assistants opted into the weekly digest — a single filtered query instead of findAll() + N getEmailPreferences() calls. */
   findWeeklyDigestRecipients(): Promise<Result<Pick<Assistant, "id" | "email">[]>>;
   deactivate(id: number): Promise<Result<void>>;

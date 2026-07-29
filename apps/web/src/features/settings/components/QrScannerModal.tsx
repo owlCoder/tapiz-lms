@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { authService } from "@tapizlabs/sdk/auth";
-import { Check, QrCode, X } from "@tapizlabs/ui";
+import { Button, Check, QrCode, RefreshCw, X } from "@tapizlabs/ui";
 
 // jsQR je lightweight lib za dekodovanje QR iz canvas-a
 // Ako nije instaliran, fallback na manual URL unos nije potreban - koristimo dinamicki import
@@ -110,19 +110,17 @@ export function QrScannerModal({ onClose }: Props) {
       style={{ background: "color-mix(in srgb, var(--color-ink-000) 74%, transparent)", backdropFilter: "blur(8px)" }}
       onClick={(e) => e.target === e.currentTarget && handleClose()}
     >
-      <div role="dialog" aria-modal="true" aria-label={t("account.qrScanning")} className="w-full overflow-hidden rounded-t-2xl border border-border/65 bg-ink-200 shadow-(--tapiz-shadow-lg) sm:max-w-md sm:rounded-2xl"
-        style={{ animation: "var(--animate-scale-in)" }}
-      >
+      <div role="dialog" aria-modal="true" aria-label={t("account.qrScanning")} className="w-full overflow-hidden rounded-t-2xl border border-border/65 bg-ink-200 shadow-(--tapiz-shadow-lg) animate-scale-in motion-reduce:animate-none sm:max-w-md sm:rounded-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border/60 bg-ink-200/70 px-5 py-4">
           <div className="flex items-center gap-3">
             <span className="grid size-10 place-items-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><QrCode size={18} /></span>
             <div>
               <h2 className="font-display text-sm-plus font-bold text-txt-1">{t("account.qrScanning")}</h2>
-              <p className="mt-0.5 text-xs text-txt-3">{t("account.qrScanInstruction")}</p>
+              <p className="mt-0.5 text-xs text-txt-2">{t("account.qrScanInstruction")}</p>
             </div>
           </div>
-          <button onClick={handleClose} className="grid size-9 place-items-center rounded-xl border border-transparent text-txt-3 transition-colors hover:border-border hover:bg-ink-300 hover:text-txt-1">
+          <button type="button" aria-label={t("account.qrScanClose")} onClick={handleClose} className="grid size-9 place-items-center rounded-xl border border-transparent text-txt-3 transition-colors motion-reduce:transition-none hover:border-border hover:bg-ink-300 hover:text-txt-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300/65">
             <X size={16} />
           </button>
         </div>
@@ -141,7 +139,7 @@ export function QrScannerModal({ onClose }: Props) {
                     <span className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-primary-400 rounded-bl" />
                     <span className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-primary-400 rounded-br" />
                     {/* scan line */}
-                    <span className="absolute left-1 right-1 h-0.5 bg-primary-400/70 animate-[scanline_2s_ease-in-out_infinite]" style={{ top: "50%" }} />
+                    <span className="absolute left-1 right-1 h-0.5 bg-primary-400/70 animate-[scanline_2s_ease-in-out_infinite] motion-reduce:animate-none" style={{ top: "50%" }} />
                   </div>
                 </div>
               </div>
@@ -173,12 +171,13 @@ export function QrScannerModal({ onClose }: Props) {
                 <X size={22} />
               </span>
               <p className="text-sm text-txt-2">{message}</p>
-              <button
+              <Button
+                variant="secondary"
+                icon={<RefreshCw size={14} />}
                 onClick={() => { setStatus("scanning"); window.location.reload(); }}
-                className="text-sm font-medium text-primary-500 hover:text-primary-400 transition-colors"
               >
                 {t("account.qrScanning")}
-              </button>
+              </Button>
             </div>
           )}
         </div>

@@ -1117,6 +1117,304 @@
         }
       }
     },
+    "/auth/student-email-preferences": {
+      "get": {
+        "operationId": "authGetStudentEmailPreferences",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-tapiz-roles": [
+          "student"
+        ],
+        "x-tapiz-clients": [
+          "typescript",
+          "android"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "digestCadence": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "daily",
+                        "weekly"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "digestCadence"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      }
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      }
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "authUpdateStudentEmailPreferences",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-tapiz-roles": [
+          "student"
+        ],
+        "x-tapiz-clients": [
+          "typescript",
+          "android"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "digestCadence": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "daily",
+                      "weekly"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      }
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      }
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      }
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      }
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/auth/student-profile": {
       "get": {
         "operationId": "authGetStudentProfile",
@@ -9950,6 +10248,11 @@
                       "type": "integer",
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991
+                    },
+                    "rotateIntervalSeconds": {
+                      "type": "integer",
+                      "minimum": 10,
+                      "maximum": 300
                     }
                   },
                   "required": [
@@ -9960,7 +10263,8 @@
                     "assistantName",
                     "qrDataUrl",
                     "expiresAt",
-                    "expiresInSeconds"
+                    "expiresInSeconds",
+                    "rotateIntervalSeconds"
                   ],
                   "additionalProperties": false
                 }
@@ -10224,6 +10528,11 @@
                         "type": "integer",
                         "minimum": -9007199254740991,
                         "maximum": 9007199254740991
+                      },
+                      "rotateIntervalSeconds": {
+                        "type": "integer",
+                        "minimum": 10,
+                        "maximum": 300
                       }
                     },
                     "required": [
@@ -10234,7 +10543,8 @@
                       "assistantName",
                       "qrDataUrl",
                       "expiresAt",
-                      "expiresInSeconds"
+                      "expiresInSeconds",
+                      "rotateIntervalSeconds"
                     ],
                     "additionalProperties": false
                   }
@@ -21023,6 +21333,12 @@
                         "minimum": 0,
                         "maximum": 100
                       },
+                      "qrRotateIntervalSec": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": 10,
+                        "maximum": 300
+                      },
                       "isActive": {
                         "type": "boolean"
                       },
@@ -21081,6 +21397,7 @@
                       "weeklyHours",
                       "studyProgramId",
                       "minAttendancePct",
+                      "qrRotateIntervalSec",
                       "isActive",
                       "allowSelfEnrollment",
                       "smer",
@@ -21280,6 +21597,12 @@
                         "minimum": 0,
                         "maximum": 100
                       },
+                      "qrRotateIntervalSec": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": 10,
+                        "maximum": 300
+                      },
                       "isActive": {
                         "type": "boolean"
                       },
@@ -21338,6 +21661,7 @@
                       "weeklyHours",
                       "studyProgramId",
                       "minAttendancePct",
+                      "qrRotateIntervalSec",
                       "isActive",
                       "allowSelfEnrollment",
                       "smer",
@@ -21538,6 +21862,12 @@
                         "minimum": 0,
                         "maximum": 100
                       },
+                      "qrRotateIntervalSec": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": 10,
+                        "maximum": 300
+                      },
                       "isActive": {
                         "type": "boolean"
                       },
@@ -21596,6 +21926,7 @@
                       "weeklyHours",
                       "studyProgramId",
                       "minAttendancePct",
+                      "qrRotateIntervalSec",
                       "isActive",
                       "allowSelfEnrollment",
                       "smer",
@@ -21795,6 +22126,12 @@
                         "minimum": 0,
                         "maximum": 100
                       },
+                      "qrRotateIntervalSec": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": 10,
+                        "maximum": 300
+                      },
                       "isActive": {
                         "type": "boolean"
                       },
@@ -21853,6 +22190,7 @@
                       "weeklyHours",
                       "studyProgramId",
                       "minAttendancePct",
+                      "qrRotateIntervalSec",
                       "isActive",
                       "allowSelfEnrollment",
                       "smer",
@@ -23079,6 +23417,12 @@
                     "minimum": 0,
                     "maximum": 100
                   },
+                  "qrRotateIntervalSec": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 300
+                  },
                   "smer": {
                     "type": "string"
                   },
@@ -23158,6 +23502,12 @@
                       "minimum": 0,
                       "maximum": 100
                     },
+                    "qrRotateIntervalSec": {
+                      "nullable": true,
+                      "type": "integer",
+                      "minimum": 10,
+                      "maximum": 300
+                    },
                     "isActive": {
                       "type": "boolean"
                     },
@@ -23216,6 +23566,7 @@
                     "weeklyHours",
                     "studyProgramId",
                     "minAttendancePct",
+                    "qrRotateIntervalSec",
                     "isActive",
                     "allowSelfEnrollment",
                     "smer",

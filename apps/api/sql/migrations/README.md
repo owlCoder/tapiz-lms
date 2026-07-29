@@ -17,6 +17,10 @@ Drizzle schema is the 13 deliberately deferred timetable tables below.
 | `2026-07-28_attendance_summaries.sql` | applied 2026-07-28 | applied |
 | `2026-07-28_drop_shared_seen_columns.sql` | applied 2026-07-28 (prod + dev) | applied 2026-07-28 |
 | `2026-07-29_feature_batch.sql` | **PENDING — blocks deploy** | applied 2026-07-29 (verified against dev 2026-07-29) |
+| `2026-07-29_quiz_team_windows.sql` | **PENDING — blocks the feature, not the deploy** | applied 2026-07-30 (verified) |
+| `2026-07-29_subject_qr_rotate_interval.sql` | **PENDING — blocks deploy** | applied 2026-07-30 (verified) |
+| `2026-07-29_published_flashcard_sets.sql` | **PENDING — blocks the feature, not the deploy** | applied 2026-07-30 (verified) |
+| `2026-07-29_digest_cadence.sql` | **PENDING — blocks the feature, not the deploy** | applied 2026-07-30 (verified) |
 
 ## Pending on prod: `2026-07-29_feature_batch.sql`
 
@@ -50,6 +54,54 @@ invoice is retroactively pulled into the reminder schedule.
 The other three sections degrade quietly and do not gate: an absent `login_events` means an
 empty history (which suppresses alerts rather than firing them), and absent
 `webauthn_credentials` / `document_templates` mean those features simply have no rows.
+
+## Pending: `2026-07-29_quiz_team_windows.sql`
+
+**Not applied to prod or dev.** Adds one table, `quiz_team_windows`, for proposal #52
+(per-team quiz availability windows). Additive and `IF NOT EXISTS` throughout — it creates a
+new table plus three indexes, touches no existing table, and changes no existing row.
+
+Keyed on `project_teams`, **not** `student_groups`. `student_groups` is one of the 13 deferred
+timetable tables below and does not exist in production, so an override keyed on it would be
+dead on prod. `project_teams` is live and is already the group concept assistants populate.
+
+It gates the *feature*, not the deploy: without the table, `QuizTeamWindowRepository`'s SELECT
+fails, so quiz start would error. Apply it before or with the code that ships the feature. Every
+quiz with no override rows behaves exactly as it does today, so there is no behaviour change for
+existing quizzes once applied.
+
+## Pending: `2026-07-29_published_flashcard_sets.sql`
+
+**Not applied to prod or dev.** Adds two tables, `published_flashcard_sets` and
+`published_flashcards`, for proposal #54 (assistants publish curated flashcards to
+a subject's students).
+
+**Strictly additive** — two new tables plus three indexes, `IF NOT EXISTS`
+throughout and safe to re-run. It alters no existing table, changes no column's
+nullability, and touches no existing row. In particular `flashcard_sets` and
+`flashcards` are left exactly as they are, so every existing student flashcard
+query behaves identically before and after.
+
+It gates the *feature*, not the deploy. Nothing in the existing code path reads
+either table: the student flashcard routes and `FlashcardService` are unchanged,
+and the new `PublishedFlashcardService` is reached only from the new routes. With
+the code live and the tables absent, only the new publish/browse endpoints error;
+every other endpoint, including all existing flashcard endpoints, is unaffected.
+Apply it before or with the code that ships the feature.
+
+Two deliberate choices, both argued in the file's header:
+
+* **Separate tables rather than making `flashcard_sets.student_id` nullable.**
+  The alternative (one table, nullable `student_id` + `assistant_id` + a CHECK for
+  exactly one owner) would have dropped a NOT NULL — not additive — and turned all
+  11 existing student-only flashcard contracts into dual-role routes whose single
+  ownership gate becomes an owner-kind branch. Disjoint tables make the leak
+  unrepresentable instead of merely forbidden: no row is addressable by both roles,
+  so there is no branch to get wrong.
+* **Card text is snapshotted, not a FK to `questions`.** Publishing copies the
+  text. A reference would let a later bank edit silently rewrite what students
+  already study, and would make a bank deletion decide via `ON DELETE` whether
+  students keep their material.
 
 ## Do not apply: `2026-07-26_timetable_deferred.sql`
 
@@ -120,6 +172,63 @@ out exactly once, so re-running the cron the same day must be a no-op. The
 service advances the stage conditionally (`WHERE dunning_stage = <expected>
 AND status = 'issued' AND paid_at IS NULL`), which is what makes overlapping
 runs and a payment landing mid-send safe.
+
+## Pending: `2026-07-29_subject_qr_rotate_interval.sql`
+
+**Not yet applied to prod.** Adds a nullable `qr_rotate_interval_sec` to `subjects`,
+making the rotating-QR cadence a per-subject setting instead of a client-side
+constant (proposal #2).
+
+Apply it before or together with the deploy that ships the feature.
+`SubjectBaseRepository`'s row mapper reads the column on every subject read, so
+without it *all* subject queries break, not just the QR screen. The file is additive
+and `IF NOT EXISTS`, so applying it early is harmless — nothing reads the column
+until the new code ships.
+
+Nullable with no default on purpose: NULL means "inherit the global
+`QR_ROTATE_INTERVAL_SEC`", whose default (30s) is exactly the value the web client
+hardcoded before this change. Existing subjects therefore keep today's cadence by
+construction rather than via a backfill, and "never configured" stays
+distinguishable from "deliberately set to 30s".
+
+The 10..300s bounds are enforced in Zod and re-clamped in `SubjectBaseService`, not
+by a CHECK constraint — consistent with the neighbouring `absenceThreshold` /
+`minAttendancePct` tuning columns, and it keeps a future bounds change from needing
+a second migration.
+
+## Pending: `2026-07-29_digest_cadence.sql`
+
+**Not applied to prod or dev.** Adds one column, `"digestCadence" VARCHAR(10) NOT NULL
+DEFAULT 'off'`, to both `assistants` and `students`, plus a CHECK constraint and one
+partial index per table, for proposal #71 (user-configurable digest cadence).
+
+**Blocks the feature, not the deploy.** Nothing on a request path reads the column: it
+is read only by the two digest cron endpoints (`/reports/digest/run?cadence=daily|weekly`),
+which fail closed — an absent column makes the recipient query error, the cron run
+returns 500, and no user-facing screen is affected. The preference read/write endpoints
+are new in the same deploy, so there is no older client that expects them to work.
+
+Additive and idempotent throughout, so it is safe to apply before the code and safe to
+re-run.
+
+**The one behavioural guarantee: no assistant's current digest changes on deploy.**
+Section 3 backfills `digestCadence = 'weekly'` for every row where the pre-existing
+`weeklyDigestEmailEnabled = TRUE`, so anyone opted into today's weekly digest keeps
+receiving it weekly without touching their settings. The `UPDATE` is guarded by
+`AND "digestCadence" = 'off'`, so re-running after someone has since chosen `'daily'`
+does not stomp their choice.
+
+`weeklyDigestEmailEnabled` is deliberately **not** dropped. Dropping it in the same
+migration that adds the replacement would make the deploy order-sensitive — a warm
+Vercel instance still running the previous build selects that column and would start
+erroring mid-rollout. The API keeps both in sync on write, and the boolean can be
+dropped in a separate later migration once no deployed build reads it.
+
+Students get the column but **no backfill** — every student row stays `'off'`. Opting an
+entire student body into a recurring email without asking is the fastest way to get the
+whole channel muted, and a periodic summary is not safely "transactional" under
+CAN-SPAM/GDPR reasoning (it is opted into, not contractually necessary). Students opt in
+from settings.
 
 ## Gotcha: prod has three schemas
 

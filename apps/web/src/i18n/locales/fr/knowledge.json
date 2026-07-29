@@ -9,7 +9,8 @@
     "banks": "Banques de questions",
     "quizzes": "Quiz",
     "practical": "Évaluation pratique",
-    "examDraw": "Questions d'examen"
+    "examDraw": "Questions d'examen",
+    "flashcards": "Fiches"
   },
   "gradingQueue": {
     "title": "File de correction",
@@ -161,7 +162,9 @@
     "pdfExportIncludeAnswers": "Inclure les réponses",
     "pdfExportConfirm": "Exporter PDF",
     "pdfExportSuccess": "PDF exporté avec succès.",
-    "pdfExportError": "Échec de l'export PDF."
+    "pdfExportError": "Échec de l'export PDF.",
+    "publishFlashcards": "Publier en fiches",
+    "publishFlashcardsSuccess": "Jeu de fiches créé. Publiez-le lorsque vous souhaitez que les étudiants le voient."
   },
   "quiz": {
     "noAttempts": "Vous n'avez pas encore fait ce quiz.",
@@ -289,7 +292,17 @@
     "liveSecondsAgo": "il y a {{count}}s",
     "liveMinutesAgo": "il y a {{count}} min",
     "isPractice": "Quiz d'entraînement",
-    "isPracticeHint": "Les étudiants peuvent le refaire autant de fois qu'ils veulent et aucune note n'est enregistrée."
+    "isPracticeHint": "Les étudiants peuvent le refaire autant de fois qu'ils veulent et aucune note n'est enregistrée.",
+    "availability": {
+      "title": "Horaires par groupe",
+      "description": "Attribuez à un groupe ses propres heures d'ouverture et de fermeture, afin que deux groupes de TP puissent passer ce quiz à des moments différents.",
+      "replacesWarning": "L'horaire d'un groupe remplace celui du quiz pour ce groupe. Ses membres ne peuvent passer le quiz que pendant les heures définies ici, et non pendant la période du quiz lui-même.",
+      "noTeams": "Cette matière n'a pas encore de groupes. Créez d'abord des groupes pour leur attribuer des horaires distincts.",
+      "usingCustomWindow": "Horaire propre",
+      "usingQuizWindow": "Suit le quiz",
+      "saveWindow": "Enregistrer l'horaire",
+      "useQuizWindow": "Suivre le quiz"
+    }
   },
   "practical": {
     "downloadError": "Erreur lors du téléchargement du fichier",

@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **sessionTypeLimits** | **{ [key: string]: number; }** |  | [optional] [default to undefined]
 **weeklyHours** | **{ [key: string]: number; }** |  | [optional] [default to undefined]
 **minAttendancePct** | **number** |  | [optional] [default to undefined]
+**qrRotateIntervalSec** | **number** |  | [optional] [default to undefined]
 **smer** | **string** |  | [optional] [default to undefined]
 **allowSelfEnrollment** | **boolean** |  | [optional] [default to undefined]
 **studyProgramId** | **number** |  | [optional] [default to undefined]
@@ -29,6 +30,7 @@ const instance: SubjectUpdateRequest = {
     sessionTypeLimits,
     weeklyHours,
     minAttendancePct,
+    qrRotateIntervalSec,
     smer,
     allowSelfEnrollment,
     studyProgramId,

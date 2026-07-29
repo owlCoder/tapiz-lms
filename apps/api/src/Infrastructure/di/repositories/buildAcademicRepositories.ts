@@ -5,6 +5,7 @@ import { SheetVersionBaseRepository } from "../../repositories/SheetVersionBaseR
 import { AttendanceBaseRepository } from "../../repositories/attendance/AttendanceBaseRepository";
 import { AttendanceStatisticsRepository } from "../../repositories/attendance/AttendanceStatisticsRepository";
 import { AttendanceWeeklyTrendRepository } from "../../repositories/attendance/AttendanceWeeklyTrendRepository";
+import { AttendanceHeatmapRepository } from "../../repositories/attendance/AttendanceHeatmapRepository";
 import { FormBaseRepository } from "../../repositories/form/FormBaseRepository";
 import { FormResponseRepository } from "../../repositories/form/FormResponseRepository";
 import { FormPublicRepository } from "../../repositories/form/FormPublicRepository";
@@ -25,6 +26,7 @@ export function buildAcademicRepositories(repoDb: (name: string) => Db): Pick<
   | "attendanceBaseRepo"
   | "attendanceStatsRepo"
   | "attendanceWeeklyTrendRepo"
+  | "attendanceHeatmapRepo"
   | "formBaseRepo"
   | "formResponseRepo"
   | "formPublicRepo"
@@ -43,6 +45,7 @@ export function buildAcademicRepositories(repoDb: (name: string) => Db): Pick<
     attendanceBaseRepo: new AttendanceBaseRepository(repoDb("AttendanceBaseRepository")),
     attendanceStatsRepo: new AttendanceStatisticsRepository(repoDb("AttendanceStatisticsRepository")),
     attendanceWeeklyTrendRepo: new AttendanceWeeklyTrendRepository(repoDb("AttendanceWeeklyTrendRepository")),
+    attendanceHeatmapRepo: new AttendanceHeatmapRepository(repoDb("AttendanceHeatmapRepository")),
     formBaseRepo: new FormBaseRepository(repoDb("FormBaseRepository")),
     formResponseRepo: new FormResponseRepository(repoDb("FormResponseRepository")),
     formPublicRepo: new FormPublicRepository(repoDb("FormPublicRepository")),

@@ -37,3 +37,32 @@ export interface AttendanceWeeklyTrend {
   academicYear: string;
   weeks: AttendanceWeeklyPoint[];
 }
+
+/**
+ * One (weekday, hour) bucket. Buckets are computed on the server in a fixed timezone
+ * (`AttendanceHeatmap.timezone`), never in the browser's zone, so every assistant sees the
+ * same grid regardless of where they open it.
+ */
+export interface AttendanceHeatmapCell {
+  /** ISO weekday: 1 = Monday … 7 = Sunday. */
+  dayOfWeek: number;
+  /** Hour of day, 0–23. */
+  hour: number;
+  sessionCount: number;
+  attendanceCount: number;
+  /** attendanceCount / (sessionCount * enrolledCount), whole percent 0–100. */
+  attendanceRate: number;
+}
+
+export interface AttendanceHeatmap {
+  subjectId: number;
+  academicYear: string;
+  timezone: string;
+  enrolledCount: number;
+  /** Buckets backed by fewer sessions than this are absent from `cells`. */
+  minSessions: number;
+  suppressedCells: number;
+  windowStart: string | null;
+  windowEnd: string | null;
+  cells: AttendanceHeatmapCell[];
+}

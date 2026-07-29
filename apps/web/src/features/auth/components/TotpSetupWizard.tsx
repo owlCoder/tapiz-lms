@@ -60,39 +60,40 @@ export default function TotpSetupWizard({
   const stepIndex = STEPS.findIndex((s) => s.id === step);
 
   return (
-    <div className="w-full max-w-md mx-auto space-y-6">
-      {/* Step bar */}
-      <div className="flex items-center gap-2">
+    <div className="mx-auto w-full max-w-4xl">
+      <ol className="mb-6 grid grid-cols-3 gap-2 rounded-2xl border border-border/70 bg-ink-100/45 p-2" aria-label={t("login.totpSetup.progressLabel")}>
         {STEPS.map((s, i) => (
-          <div key={s.id} className="flex items-center gap-2 flex-1 last:flex-none">
-            <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+          <li key={s.id} aria-current={i === stepIndex ? "step" : undefined} className={`flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2 transition-colors duration-200 motion-reduce:transition-none ${
+            i === stepIndex ? "bg-ink-000 text-txt-1 shadow-sm" : "text-txt-3"
+          }`}>
+            <span className={`grid size-7 shrink-0 place-items-center rounded-lg text-xs font-bold ${
               i < stepIndex ? "bg-primary-500 text-white"
-              : i === stepIndex ? "bg-primary-300/15 text-primary-300 ring-2 ring-primary-400"
+              : i === stepIndex ? "bg-primary-300/12 text-primary-300"
               : "bg-ink-100 text-txt-3"
             }`}>
               {i < stepIndex ? <Check size={12} /> : i + 1}
-            </div>
-            <span className={`text-xs font-medium hidden sm:block ${i === stepIndex ? "text-txt-1" : "text-txt-3"}`}>{s.label}</span>
-            {i < STEPS.length - 1 && <div className="h-px flex-1 bg-ink-200 hidden sm:block" />}
-          </div>
+            </span>
+            <span className="hidden truncate text-xs font-semibold sm:block">{s.label}</span>
+          </li>
         ))}
-      </div>
+      </ol>
 
-      {step === "scan" && (
+      <div className="rounded-2xl border border-border/70 bg-ink-000/35 p-4 sm:p-6">
+      {step === "scan" ? (
         <TotpStepScan otpauthUrl={otpauthUrl} secret={secret} onNext={() => setStep("verify")} onCancel={onCancel} />
-      )}
-      {step === "verify" && (
+      ) : null}
+      {step === "verify" ? (
         <TotpStepVerify
           digits={digits} loading={loading} error={error}
           onDigit={handleDigit} onKeyDown={handleKeyDown}
           onConfirm={() => onConfirm(digits.join(""))}
           onBack={() => setStep("scan")}
         />
-      )}
-      {step === "recovery" && recoveryCodes && (
+      ) : null}
+      {step === "recovery" && recoveryCodes ? (
         <TotpStepRecovery recoveryCodes={recoveryCodes} onDone={onDone} />
-      )}
+      ) : null}
+      </div>
     </div>
   );
 }
-

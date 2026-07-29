@@ -1,3 +1,5 @@
+import { DigestCadence } from "./DigestCadence";
+
 export class Assistant {
   id!: number;
   email!: string;
@@ -16,5 +18,7 @@ export class Assistant {
   departmentId!: number | null;
   chairId!: number | null;
   sessionSummaryEmailEnabled!: boolean;
+  /** @deprecated Superseded by `digestCadence`; kept in sync until it is dropped. See #71. */
   weeklyDigestEmailEnabled!: boolean;
+  digestCadence!: DigestCadence;
 }

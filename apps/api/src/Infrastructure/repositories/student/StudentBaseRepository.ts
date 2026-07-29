@@ -2,6 +2,7 @@ import { eq, and, asc, desc, or, ilike, sql, count, countDistinct, inArray, SQL 
 import type { Db } from "../../db/index";
 import { students, studentSubjects, subjectAssistants, assistants } from "../../db/schema";
 import { Student } from "../../../Domain/models/Student";
+import { DigestCadence, toDigestCadence } from "../../../Domain/models/DigestCadence";
 import { IStudentBaseRepository, StudentFilterOptions } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err, ErrCode } from "../../../shared/result";
@@ -375,6 +376,30 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       return Ok(rows.map(rowToStudent));
     } catch {
       return Err("Greška pri učitavanju studenata na čekanju", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async getDigestCadence(id: number): Promise<Result<DigestCadence | null>> {
+    try {
+      const rows = await this.db
+        .select({ digestCadence: students.digestCadence })
+        .from(students).where(eq(students.id, id)).limit(1);
+      const row = rows[0];
+      if (!row) return Ok(null);
+      // Narrowed from the column's plain varchar; anything unexpected reads as 'off' so a stray
+      // value results in no mail rather than a throw.
+      return Ok(toDigestCadence(row.digestCadence));
+    } catch {
+      return Err("Greška pri učitavanju podešavanja email obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async setDigestCadence(id: number, cadence: DigestCadence): Promise<Result<void>> {
+    try {
+      await this.db.update(students).set({ digestCadence: cadence }).where(eq(students.id, id));
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri ažuriranju podešavanja email obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

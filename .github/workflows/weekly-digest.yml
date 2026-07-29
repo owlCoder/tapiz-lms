@@ -1,8 +1,14 @@
-name: Weekly Digest Emails
+name: Weekly Digest Emails (superseded by digest-weekly.yml)
 
+# SUPERSEDED by `digest-weekly.yml` (#71), which reads each user's `digestCadence`
+# preference instead of the old `weeklyDigestEmailEnabled` boolean.
+#
+# The schedule is deliberately DISABLED rather than the file deleted. Both workflows ran at
+# `0 7 * * 1` — the same minute, over the same recipients — so leaving both enabled sends every
+# weekly digest twice. The route this calls (`/reports/weekly-digest/run`) is still mounted and
+# still works, so this stays available via `workflow_dispatch` as a manual fallback until
+# `digest-weekly.yml` has run cleanly in production. Delete this file after that.
 on:
-  schedule:
-    - cron: '0 7 * * 1'
   workflow_dispatch:
 
 jobs:

@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **qrDataUrl** | **string** |  | [default to undefined]
 **expiresAt** | **string** |  | [default to undefined]
 **expiresInSeconds** | **number** |  | [default to undefined]
+**rotateIntervalSeconds** | **number** |  | [default to undefined]
 
 ## Example
 
@@ -28,6 +29,7 @@ const instance: SessionRotate200Response = {
     qrDataUrl,
     expiresAt,
     expiresInSeconds,
+    rotateIntervalSeconds,
 };
 ```
 

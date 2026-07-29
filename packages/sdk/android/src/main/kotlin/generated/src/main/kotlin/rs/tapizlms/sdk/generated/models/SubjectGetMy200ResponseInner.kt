@@ -42,6 +42,7 @@ import kotlinx.serialization.Contextual
  * @param weeklyHours 
  * @param studyProgramId 
  * @param minAttendancePct 
+ * @param qrRotateIntervalSec 
  * @param isActive 
  * @param allowSelfEnrollment 
  * @param smer 
@@ -82,6 +83,9 @@ data class SubjectGetMy200ResponseInner (
 
     @SerialName(value = "minAttendancePct")
     val minAttendancePct: kotlin.Int?,
+
+    @SerialName(value = "qrRotateIntervalSec")
+    val qrRotateIntervalSec: kotlin.Int?,
 
     @SerialName(value = "isActive")
     val isActive: kotlin.Boolean,

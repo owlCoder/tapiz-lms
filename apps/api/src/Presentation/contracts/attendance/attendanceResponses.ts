@@ -227,6 +227,28 @@ export const attendanceWeeklyTrendSchema = z.object({
   weeks: z.array(attendanceWeeklyPointSchema),
 });
 
+/** Mirrors `Domain/dto/attendance/AttendanceHeatmap.ts`. */
+export const attendanceHeatmapCellSchema = z.object({
+  /** ISO weekday, 1 = Monday … 7 = Sunday, in `timezone` (not UTC). */
+  dayOfWeek: z.int().min(1).max(7),
+  hour: z.int().min(0).max(23),
+  sessionCount: z.int(),
+  attendanceCount: z.int(),
+  attendanceRate: z.int(),
+});
+
+export const attendanceHeatmapSchema = z.object({
+  subjectId: z.int(),
+  academicYear: z.string(),
+  timezone: z.string(),
+  enrolledCount: z.int(),
+  minSessions: z.int(),
+  suppressedCells: z.int(),
+  windowStart: z.string().nullable(),
+  windowEnd: z.string().nullable(),
+  cells: z.array(attendanceHeatmapCellSchema),
+});
+
 /** Mirrors `Domain/dto/attendance/AttendanceSubjectSummary.ts`. */
 export const myAllAttendanceSubjectSchema = z.object({
   subjectId: z.int(),

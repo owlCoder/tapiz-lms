@@ -25,6 +25,7 @@ interface Props {
   onPdfExport: (bankId: number, bankName: string) => void;
   onDelete: (bankId: number) => void;
   onUnlink: (bankId: number) => void;
+  onPublishFlashcards: (bank: QuestionBankSummaryDto) => void;
 }
 
 export function QuestionBankRows({
@@ -50,6 +51,7 @@ export function QuestionBankRows({
   onPdfExport,
   onDelete,
   onUnlink,
+  onPublishFlashcards,
 }: Props) {
   return (
     <div className="space-y-3">
@@ -75,6 +77,7 @@ export function QuestionBankRows({
             onPdfExport={onPdfExport}
             onDelete={onDelete}
             onUnlink={onUnlink}
+            onPublishFlashcards={onPublishFlashcards}
           />
         ))}
       </div>

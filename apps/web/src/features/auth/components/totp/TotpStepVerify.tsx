@@ -45,15 +45,15 @@ export function TotpStepVerify({ digits, loading, error, onDigit, onKeyDown, onC
   };
 
   return (
-    <div className="space-y-4">
-      <div>
-        <h2 className="text-lg font-bold text-txt-1 mb-1">{t("login.totpSetup.verifyTitle")}</h2>
-        <p className="text-sm text-txt-2">{t("login.totpSetup.verifyDesc")}</p>
+    <div className="mx-auto max-w-xl">
+      <div className="text-center">
+        <h4 className="mb-1 text-lg font-bold text-txt-1">{t("login.totpSetup.verifyTitle")}</h4>
+        <p className="text-sm leading-relaxed text-txt-2">{t("login.totpSetup.verifyDesc")}</p>
       </div>
-      <FormError message={error} />
-      <div className="flex gap-2.5 justify-between">
+      <div className="mt-5"><FormError message={error} /></div>
+      <div className="mt-5 grid grid-cols-6 gap-2 sm:gap-2.5">
         {digits.map((digit, i) => (
-          <div key={i} className="flex-1">
+          <div key={i}>
             <input
               ref={(el) => { inputRefs.current[i] = el; }}
               type="text"
@@ -64,24 +64,20 @@ export function TotpStepVerify({ digits, loading, error, onDigit, onKeyDown, onC
               onChange={(e) => handleInputChange(i, e.target.value)}
               onKeyDown={(e) => handleKeyDown(i, e)}
               onFocus={(e) => e.target.select()}
-              className="w-full text-center text-xl font-bold rounded-xl font-mono outline-none transition-all duration-200"
-              style={{
-                height: "54px",
-                background: digit ? "color-mix(in srgb, var(--color-primary-300) 8%, transparent)" : "var(--color-ink-200)",
-                border: digit ? "2px solid var(--color-primary-300)" : "2px solid var(--color-border)",
-                color: digit ? "var(--color-primary-300)" : "var(--color-txt-4)",
-              }}
+              className={`h-13 w-full rounded-xl border bg-ink-100/60 text-center font-mono text-xl font-bold text-txt-1 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-primary-300 focus:ring-2 focus:ring-primary-300/20 motion-reduce:transition-none ${
+                digit ? "border-primary-300/55 bg-primary-300/7 text-primary-300" : "border-border-hi"
+              }`}
             />
           </div>
         ))}
       </div>
-      <div className="flex gap-2">
-        <Button variant="secondary" className="w-1/2 sm:w-auto" icon={<ArrowLeft size={16} />} onClick={onBack}>
+      <div className="mt-6 flex flex-col-reverse gap-2 border-t border-border/70 pt-4 sm:flex-row sm:justify-end">
+        <Button variant="secondary" className="w-full sm:w-auto sm:min-w-32" icon={<ArrowLeft size={16} />} onClick={onBack}>
           {t("login.totpSetup.back")}
         </Button>
         <Button
           variant="primary"
-          className="w-1/2 sm:w-auto"
+          className="w-full sm:w-auto sm:min-w-40"
           loading={loading}
           icon={<Check size={16} />}
           onClick={onConfirm}

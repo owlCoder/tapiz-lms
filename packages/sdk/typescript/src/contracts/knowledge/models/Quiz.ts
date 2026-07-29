@@ -115,3 +115,38 @@ export interface QuizQuestionStatsDto {
   totalAttempts: number;
   questions: QuestionStatEntry[];
 }
+
+// ── Per-team availability windows (proposal #52) ───────────────────────────────
+
+/**
+ * One team's override of a quiz's availability window.
+ *
+ * An override REPLACES the quiz's global window for that team's members; it is not merged with it
+ * field by field. A `null` bound therefore means open-ended for that team, NOT "inherit the quiz's
+ * value". Students whose team has no override keep the global window.
+ */
+export interface QuizTeamWindowDto {
+  teamId: number;
+  teamName: string;
+  opensAt: string | null;
+  closesAt: string | null;
+  updatedAt: string;
+}
+
+/** The quiz's global window plus every team override, so the UI can show what an override replaces. */
+export interface QuizTeamWindowListDto {
+  quizId: number;
+  globalOpensAt: string | null;
+  globalClosesAt: string | null;
+  overrides: QuizTeamWindowDto[];
+}
+
+/** The single window that applies to the signed-in student, and where it came from. */
+export interface EffectiveQuizWindowDto {
+  quizId: number;
+  opensAt: string | null;
+  closesAt: string | null;
+  source: "global" | "team";
+  teamId: number | null;
+  teamName: string | null;
+}

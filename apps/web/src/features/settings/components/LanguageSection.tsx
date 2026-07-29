@@ -1,8 +1,7 @@
-// Settings section for choosing the app display language.
+import { Globe, Select } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Check } from "@tapizlabs/ui";
 import { useLanguage, type Language } from "../../../shared/hooks/useLanguage";
-import { SettingsCard } from "./shared/SettingsCard";
+import { SettingsPageSection } from "./shared/SettingsPageSection";
 
 interface LanguageOption {
   value: Language;
@@ -10,70 +9,55 @@ interface LanguageOption {
   short: string;
 }
 
-function LanguageTile({
-  option,
-  selected,
-  onSelect,
-}: {
-  option: LanguageOption;
-  selected: boolean;
-  onSelect: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onSelect}
-      aria-pressed={selected}
-      className={`flex min-h-16 items-center gap-3 rounded-xl border p-3.5 text-left transition-all ${
-        selected
-          ? "border-primary-300/40 bg-primary-300/10"
-          : "border-border/55 bg-ink-100/48 hover:border-primary-300/28 hover:bg-ink-300/60"
-      }`}
-    >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-ink-300/65 text-2xs font-bold text-txt-2">
-        {option.short}
-      </span>
-      <span className="min-w-0 flex-1 font-display text-sm font-semibold text-txt-1">
-        {option.label}
-      </span>
-      {selected && (
-        <span className="shrink-0 text-primary-300">
-          <Check size={16} />
-        </span>
-      )}
-    </button>
-  );
-}
-
 export function LanguageSection() {
   const { t } = useNamespace("common");
+  const { t: tSettings } = useNamespace("settings");
   const { language, setLanguage } = useLanguage();
-
-  const OPTIONS: LanguageOption[] = [
+  const options: LanguageOption[] = [
     { value: "sr", label: t("language.sr"), short: t("language.srShort") },
     { value: "sr-Cyrl", label: t("language.srCyrl"), short: t("language.srCyrlShort") },
     { value: "en", label: t("language.en"), short: t("language.enShort") },
     { value: "hu", label: t("language.hu"), short: t("language.huShort") },
     { value: "fr", label: t("language.fr"), short: t("language.frShort") },
   ];
+  const selected = options.find((option) => option.value === language) ?? options[0];
 
   return (
-    <div className="space-y-4">
-      <SettingsCard>
-        <h3 className="mb-3 font-display text-sm-plus font-bold text-txt-1">
-          {t("language.label")}
-        </h3>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {OPTIONS.map((opt) => (
-            <LanguageTile
-              key={opt.value}
-              option={opt}
-              selected={language === opt.value}
-              onSelect={() => setLanguage(opt.value)}
-            />
-          ))}
+    <div>
+      <SettingsPageSection
+        title={tSettings("language.displayTitle")}
+        description={tSettings("page.descriptions.language")}
+      >
+        <div className="rounded-2xl border border-border-hi bg-ink-000/45 p-4 shadow-sm sm:p-5">
+          <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] sm:items-center">
+            <div className="flex min-w-0 items-start gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-300/9 text-primary-300">
+              <Globe size={18} />
+            </span>
+            <div className="min-w-0">
+              <label htmlFor="settings-language" className="block text-sm font-semibold text-txt-1">
+                {tSettings("language.selectLabel")}
+              </label>
+              <p className="mt-1 text-xs-plus leading-relaxed text-txt-2">
+                {tSettings("language.current", { language: selected.label })}
+              </p>
+            </div>
+            </div>
+            <Select
+              id="settings-language"
+              value={language}
+              onChange={(event) => setLanguage(event.target.value as Language)}
+              className="h-11 w-full"
+            >
+              {options.map((option) => (
+                <option key={option.value} value={option.value} data-meta={option.short}>
+                  {option.label}
+                </option>
+              ))}
+            </Select>
+          </div>
         </div>
-      </SettingsCard>
+      </SettingsPageSection>
     </div>
   );
 }

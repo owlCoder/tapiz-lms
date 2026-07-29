@@ -85,6 +85,8 @@ docs/AttendanceAll200Response.md
 docs/AttendanceApi.md
 docs/AttendanceBySession200ResponseInner.md
 docs/AttendanceBySession200ResponseInnerStudent.md
+docs/AttendanceHeatmap200Response.md
+docs/AttendanceHeatmap200ResponseCellsInner.md
 docs/AttendanceManualAdd201Response.md
 docs/AttendanceManualAdd201ResponseSession.md
 docs/AttendanceManualAdd201ResponseStudent.md
@@ -121,6 +123,7 @@ docs/AuthDeactivateAccountRequest.md
 docs/AuthGetAdminProfile200Response.md
 docs/AuthGetAssistantEmailPreferences200Response.md
 docs/AuthGetAssistantProfile200Response.md
+docs/AuthGetStudentEmailPreferences200Response.md
 docs/AuthGetStudentProfile200Response.md
 docs/AuthLogin200Response.md
 docs/AuthLogin200ResponseOneOf.md
@@ -144,6 +147,7 @@ docs/AuthTwoFAStatus200Response.md
 docs/AuthUpdateAssistantEmailPreferencesRequest.md
 docs/AuthUpdateAssistantProfileRequest.md
 docs/AuthUpdateAssistantProfileRequestEmail.md
+docs/AuthUpdateStudentEmailPreferencesRequest.md
 docs/AuthUpdateStudentProfileRequest.md
 docs/AuthVerify2faRequest.md
 docs/BillingAnalytics200Response.md
@@ -358,8 +362,12 @@ docs/KnowledgePracticalUpdateRequest.md
 docs/KnowledgeQuestionBulkTagsSetRequest.md
 docs/KnowledgeQuestionBulkTagsSetRequestAssignmentsInner.md
 docs/KnowledgeQuestionTagsSetRequest.md
+docs/KnowledgeQuizAvailabilityList200Response.md
+docs/KnowledgeQuizAvailabilityList200ResponseOverridesInner.md
+docs/KnowledgeQuizAvailabilitySetRequest.md
 docs/KnowledgeQuizCreateRequest.md
 docs/KnowledgeQuizDetail200Response.md
+docs/KnowledgeQuizMyAvailability200Response.md
 docs/KnowledgeQuizQuestionStats200Response.md
 docs/KnowledgeQuizQuestionStats200ResponseQuestionsInner.md
 docs/KnowledgeQuizResults200Response.md
@@ -480,6 +488,9 @@ docs/PublicFlashcardSetGet200Response.md
 docs/PublicFlashcardSetGet200ResponseCardsInner.md
 docs/PublicMaterialGet200Response.md
 docs/PublicMaterialGet200ResponseAttachmentsInner.md
+docs/PublishedFlashcardSetCreateRequest.md
+docs/PublishedFlashcardSetList200ResponseInner.md
+docs/PublishedFlashcardSetPublishRequest.md
 docs/ReportMonthly200Response.md
 docs/ReportWeekly200Response.md
 docs/ReportWeekly200ResponseReportsInner.md
@@ -557,6 +568,8 @@ docs/StudentImportPreview200ResponseRowsInner.md
 docs/StudentImportPreviewRequest.md
 docs/StudentList200Response.md
 docs/StudentList200ResponseDataInner.md
+docs/StudentPublishedFlashcardCards200ResponseInner.md
+docs/StudentPublishedFlashcardSetList200ResponseInner.md
 docs/StudentUpdate200Response.md
 docs/StudentUpdateRequest.md
 docs/StudentsApi.md
@@ -661,6 +674,8 @@ model/assistant-update-my-institution-request.ts
 model/attendance-all200-response.ts
 model/attendance-by-session200-response-inner-student.ts
 model/attendance-by-session200-response-inner.ts
+model/attendance-heatmap200-response-cells-inner.ts
+model/attendance-heatmap200-response.ts
 model/attendance-manual-add-request.ts
 model/attendance-manual-add201-response-session.ts
 model/attendance-manual-add201-response-student.ts
@@ -695,6 +710,7 @@ model/auth-deactivate-account-request.ts
 model/auth-get-admin-profile200-response.ts
 model/auth-get-assistant-email-preferences200-response.ts
 model/auth-get-assistant-profile200-response.ts
+model/auth-get-student-email-preferences200-response.ts
 model/auth-get-student-profile200-response.ts
 model/auth-login-request.ts
 model/auth-login200-response-one-of.ts
@@ -718,6 +734,7 @@ model/auth-two-fastatus200-response.ts
 model/auth-update-assistant-email-preferences-request.ts
 model/auth-update-assistant-profile-request-email.ts
 model/auth-update-assistant-profile-request.ts
+model/auth-update-student-email-preferences-request.ts
 model/auth-update-student-profile-request.ts
 model/auth-verify2fa-request.ts
 model/billing-analytics200-response-by-bound-type-inner.ts
@@ -921,8 +938,12 @@ model/knowledge-practical-update-request.ts
 model/knowledge-question-bulk-tags-set-request-assignments-inner.ts
 model/knowledge-question-bulk-tags-set-request.ts
 model/knowledge-question-tags-set-request.ts
+model/knowledge-quiz-availability-list200-response-overrides-inner.ts
+model/knowledge-quiz-availability-list200-response.ts
+model/knowledge-quiz-availability-set-request.ts
 model/knowledge-quiz-create-request.ts
 model/knowledge-quiz-detail200-response.ts
+model/knowledge-quiz-my-availability200-response.ts
 model/knowledge-quiz-question-stats200-response-questions-inner.ts
 model/knowledge-quiz-question-stats200-response.ts
 model/knowledge-quiz-results200-response-distribution-inner.ts
@@ -1032,6 +1053,9 @@ model/public-flashcard-set-get200-response-cards-inner.ts
 model/public-flashcard-set-get200-response.ts
 model/public-material-get200-response-attachments-inner.ts
 model/public-material-get200-response.ts
+model/published-flashcard-set-create-request.ts
+model/published-flashcard-set-list200-response-inner.ts
+model/published-flashcard-set-publish-request.ts
 model/report-monthly200-response.ts
 model/report-weekly200-response-reports-inner-lowest-sessions-inner.ts
 model/report-weekly200-response-reports-inner-session-attendance-inner.ts
@@ -1104,6 +1128,8 @@ model/student-import-preview200-response-rows-inner.ts
 model/student-import-preview200-response.ts
 model/student-list200-response-data-inner.ts
 model/student-list200-response.ts
+model/student-published-flashcard-cards200-response-inner.ts
+model/student-published-flashcard-set-list200-response-inner.ts
 model/student-update-request.ts
 model/student-update200-response.ts
 model/subject-add-assistant-request.ts

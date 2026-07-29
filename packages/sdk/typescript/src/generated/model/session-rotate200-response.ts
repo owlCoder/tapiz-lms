@@ -23,6 +23,7 @@ export interface SessionRotate200Response {
     'qrDataUrl': string;
     'expiresAt': string;
     'expiresInSeconds': number;
+    'rotateIntervalSeconds': number;
 }
 
 export const SessionRotate200ResponseSessionTypeEnum = {

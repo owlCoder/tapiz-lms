@@ -1,7 +1,23 @@
 {
   "close": "Zatvori",
+  "backToSettings": "Nazad na podešavanja",
   "sidebar": {
     "settings": "Podešavanja"
+  },
+  "page": {
+    "intro": "Upravljajte nalogom, bezbednošću i načinom na koji Tapiz radi za vas.",
+    "chooseSection": "Izaberite kategoriju podešavanja",
+    "security": "Bezbednost",
+    "descriptions": {
+      "account": "Lični podaci, status naloga i skladište koje je dostupno vašoj ulozi.",
+      "security": "Zaštitite pristup lozinkom, verifikacijom u dva koraka, passkey ključevima i pregledom prijava.",
+      "appearance": "Prilagodite temu i paletu boja bez uticaja na sadržaj.",
+      "notifications": "Odaberite korisne email izveštaje i smanjite nepotrebne poruke.",
+      "accessibility": "Podesite čitljivost, veličinu teksta i količinu pokreta u interfejsu.",
+      "language": "Izaberite jezik na kome se prikazuju navigacija, poruke i kontrole.",
+      "guide": "Ponovo prođite kroz najvažnije mogućnosti koje su dostupne vašoj ulozi.",
+      "about": "Verzija aplikacije, stanje sistema i važni pravni linkovi."
+    }
   },
   "nav": {
     "account": "Nalog",
@@ -24,6 +40,7 @@
   "appearance": {
     "title": "Izgled",
     "subtitle": "Tema i šeme boja",
+    "preferencesTitle": "Tema i paleta",
     "themeTitle": "Tema",
     "themeDesc": "Izaberite svetli ili tamni režim.",
     "light": "Svetla",
@@ -45,6 +62,8 @@
   "notifications": {
     "title": "Email obaveštenja",
     "description": "Izaberite koje automatske mejlove želite da primate.",
+    "loadError": "Podešavanja obaveštenja nije moguće učitati.",
+    "retry": "Pokušaj ponovo",
     "sessionSummary": {
       "label": "Izveštaj termina",
       "description": "Šalje se posle svake sesije koju vodiš, sa brojem prisutnih."
@@ -60,7 +79,25 @@
     "assistant": "Nastavno Osoblje",
     "student": "Student"
   },
+  "security": {
+    "signInTitle": "Načini prijave",
+    "signInDesc": "Upravljajte lozinkom, verifikacijom u dva koraka i passkey ključevima.",
+    "activityTitle": "Sesije i aktivnost",
+    "activityDesc": "Proverite uređaje i mesta sa kojih je vaš nalog korišćen.",
+    "connectionsTitle": "Prijava i povezivanja",
+    "connectionsDesc": "Prijavite drugi uređaj QR kodom i kontrolišite pristup povezanih aplikacija."
+  },
+  "language": {
+    "displayTitle": "Jezik interfejsa",
+    "selectLabel": "Izabrani jezik",
+    "current": "Trenutno je izabran jezik: {{language}}."
+  },
+  "guide": {
+    "overviewTitle": "Brzi pregled"
+  },
   "account": {
+    "institutionTitle": "Institucija",
+    "institutionDesc": "Fakultet i univerzitet kojima pripada vaš nalog.",
     "security": "Bezbednost",
     "changePassword": "Promena lozinke",
     "changePasswordDesc": "Ažurirajte lozinku za prijavu. Preporučuje se jaka lozinka.",
@@ -91,6 +128,9 @@
     "empty": "Nema povezanih aplikacija.",
     "connectedSince": "Povezano od {{date}}",
     "lastUsed": "Poslednji put korišćeno {{date}}",
+    "accessLabel": "Odobren pristup nalogu",
+    "connectedDateLabel": "Datum povezivanja",
+    "lastUsedLabel": "Poslednje korišćenje",
     "revoke": "Opozovi",
     "revokeConfirmTitle": "Opozvati pristup?",
     "revokeConfirmDesc": "\"{{clientId}}\" više neće moći da pristupa vašem nalogu.",
@@ -126,6 +166,12 @@
     "title": "Izmena podataka naloga",
     "descAssistant": "Ažurirajte ime, prezime ili email adresu Vašeg naloga.",
     "descStudent": "Ažurirajte ime, prezime ili broj grupe Vašeg studentskog naloga.",
+    "identityTitle": "Osnovni podaci",
+    "identityDescription": "Ime i prezime se prikazuju nastavnicima, studentima i u evidencijama.",
+    "contactTitle": "Kontakt podaci",
+    "contactDescription": "Ova email adresa se koristi za prijavu i važna obaveštenja o nalogu.",
+    "studyTitle": "Podaci o studijama",
+    "studyDescription": "Broj grupe pomaže pri organizaciji nastave i može ostati prazan.",
     "firstName": "Ime",
     "firstNamePlaceholder": "Unesite ime",
     "lastName": "Prezime",
@@ -135,8 +181,10 @@
     "group": "Grupa (opciono)",
     "groupPlaceholder": "npr. 1",
     "save": "Sačuvaj izmene",
+    "success": "Podaci naloga su sačuvani.",
     "errors": {
       "nameRequired": "Ime i prezime su obavezni",
+      "emailInvalid": "Unesite ispravnu email adresu",
       "groupRange": "Broj grupe mora biti između 1 i 100",
       "updateError": "Greška pri ažuriranju podataka"
     }
@@ -144,21 +192,30 @@
   "deactivation": {
     "title": "Deaktivacija naloga",
     "description": "Ova akcija je trajna i ne može se poništiti. Unesite trenutnu lozinku da potvrdite deaktivaciju.",
+    "confirmationTitle": "Potvrda identiteta",
+    "confirmationDescription": "Unesite trenutnu lozinku dva puta kako biste sprečili slučajnu deaktivaciju naloga.",
     "currentPassword": "Trenutna lozinka",
+    "confirmPassword": "Ponovite trenutnu lozinku",
     "confirm": "Deaktiviraj nalog",
     "errors": {
       "passwordRequired": "Unesite lozinku za potvrdu",
+      "confirmRequired": "Ponovite trenutnu lozinku",
+      "passwordMismatch": "Unete lozinke se ne poklapaju",
       "deactivateError": "Greška pri deaktivaciji"
     }
   },
   "password": {
     "title": "Promena lozinke",
     "description": "Unesite trenutnu lozinku i izaberite novu.",
+    "identityDescription": "Potvrdite da ste vlasnik naloga unosom lozinke koju trenutno koristite.",
+    "newDescription": "Koristite najmanje 8 karaktera i izbegavajte lozinke koje koristite na drugim servisima.",
     "currentPassword": "Trenutna lozinka",
     "newPassword": "Nova lozinka",
     "minChars": "Minimum 8 karaktera",
     "confirmPassword": "Potvrdi novu lozinku",
+    "success": "Lozinka je uspešno promenjena.",
     "errors": {
+      "currentRequired": "Unesite trenutnu lozinku",
       "minLength": "Nova lozinka mora imati najmanje 8 karaktera",
       "noMatch": "Lozinke se ne poklapaju",
       "changeError": "Greška pri promeni lozinke"

@@ -13,6 +13,11 @@ export class Subject {
   sessionTypeLimits!: Record<string, number>;
   /** Optional minimum-attendance % required to sit the exam. Nullable — most subjects don't set it. */
   minAttendancePct!: number | null;
+  /**
+   * Optional rotating-QR cadence in seconds. Nullable — NULL means "inherit the global
+   * `QR_ROTATE_INTERVAL_SEC` default", which preserves the pre-existing fixed cadence.
+   */
+  qrRotateIntervalSec!: number | null;
   isActive!: boolean;
   allowSelfEnrollment!: boolean;
   enrollCode!: string | null;

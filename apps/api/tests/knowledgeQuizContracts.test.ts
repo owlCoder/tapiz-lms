@@ -348,14 +348,19 @@ test("quizContractManifest: every migrated route is typescript-only (no android 
   }
 });
 
-test("quizContractManifest: contains exactly the 7 migrated operations (start/my-attempts/subject excluded)", async () => {
+test("quizContractManifest: contains exactly the 11 migrated operations (start/my-attempts/subject excluded)", async () => {
   const { quizContractManifest } = await import("../src/Presentation/contracts/knowledge/quizContracts");
 
   const operationIds = quizContractManifest.routes.map((r) => r.operationId).sort();
   assert.deepEqual(operationIds, [
+    // Per-team availability windows (#52) — covered in knowledgeQuizAvailabilityContracts.test.ts.
+    "knowledgeQuizAvailabilityClear",
+    "knowledgeQuizAvailabilityList",
+    "knowledgeQuizAvailabilitySet",
     "knowledgeQuizCreate",
     "knowledgeQuizDelete",
     "knowledgeQuizDetail",
+    "knowledgeQuizMyAvailability",
     "knowledgeQuizQuestionStats",
     "knowledgeQuizResults",
     "knowledgeQuizSyncGrades",

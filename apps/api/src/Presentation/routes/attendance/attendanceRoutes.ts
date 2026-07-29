@@ -21,6 +21,7 @@ import {
   scanStudentContract,
   studentStatsContract,
   attendanceWeeklyTrendContract,
+  attendanceHeatmapContract,
 } from "../../contracts/attendance/attendanceContracts";
 
 export function createAttendanceRouter(attendanceService: IAttendanceService): Hono {
@@ -135,6 +136,13 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
       const result = await attendanceService.getWeeklyTrend(query.subjectId, c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, attendanceWeeklyTrendContract, 200, result.value);
+    },
+
+    // GET /heatmap?subjectId=N&minSessions=2 — assistant: attendance by weekday/hour bucket
+    attendanceHeatmap: async (c, { query }) => {
+      const result = await attendanceService.getHeatmap(query.subjectId, c.get("user").sub, query.minSessions);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, attendanceHeatmapContract, 200, result.value);
     },
 
     // POST /manual — assistant: manually record a single attendance

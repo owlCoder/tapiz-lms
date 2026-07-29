@@ -6,12 +6,11 @@ type SessionMetricCellProps = {
   children: ReactNode;
   footer?: string;
   expiring?: boolean;
-  withBorder?: boolean;
 };
 
-export function SessionMetricCell({ label, children, footer, expiring = false, withBorder = true }: SessionMetricCellProps) {
+export function SessionMetricCell({ label, children, footer, expiring = false }: SessionMetricCellProps) {
   return (
-    <div className={`px-3.5 py-3 ${withBorder ? "border-r border-border" : ""}`}>
+    <div className="px-4 py-4 sm:px-5">
       <div className="mb-1 text-2xs font-semibold text-txt-4">{label}</div>
       <div className="flex items-center gap-1.5">
         <Clock size={12} className={expiring ? "text-warn" : "text-txt-4"} />

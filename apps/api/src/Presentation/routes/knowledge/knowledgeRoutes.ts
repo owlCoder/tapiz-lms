@@ -5,6 +5,7 @@ import type { IQuestionBankService } from "../../../Domain/services/knowledge/IQ
 import type { IPracticalActivityService } from "../../../Domain/services/knowledge/IPracticalActivityService";
 import type { ISubmissionGradingService } from "../../../Domain/services/knowledge/ISubmissionGradingService";
 import type { IQuestionTagService } from "../../../Domain/services/knowledge/IQuestionTagService";
+import type { IQuizAvailabilityService } from "../../../Domain/services/knowledge/IQuizAvailabilityService";
 import { createQuizRouter } from "./quizRoutes";
 import { createBankRouter } from "./bankRoutes";
 import { createPracticalRouter } from "./practicalRoutes";
@@ -30,10 +31,12 @@ export function createKnowledgeRouter(
   practicalService: IPracticalActivityService,
   submissionService: ISubmissionGradingService,
   tagService?: IQuestionTagService,
+  /** Per-team quiz availability windows (#52). Optional, mirroring `tagService`. */
+  availabilityService?: IQuizAvailabilityService,
 ): Hono {
   const r = new Hono();
 
-  r.route("/quizzes",   createQuizRouter(quizService));
+  r.route("/quizzes",   createQuizRouter(quizService, availabilityService));
   r.route("/banks",     createBankRouter(bankService, tagService));
   r.route("/practical", createPracticalRouter(practicalService, submissionService));
 

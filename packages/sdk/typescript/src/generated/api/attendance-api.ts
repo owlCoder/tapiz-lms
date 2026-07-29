@@ -26,6 +26,8 @@ import type { AttendanceAll200Response } from '../model';
 // @ts-ignore
 import type { AttendanceBySession200ResponseInner } from '../model';
 // @ts-ignore
+import type { AttendanceHeatmap200Response } from '../model';
+// @ts-ignore
 import type { AttendanceManualAdd201Response } from '../model';
 // @ts-ignore
 import type { AttendanceManualAddRequest } from '../model';
@@ -182,6 +184,51 @@ export const AttendanceApiAxiosParamCreator = function (configuration?: Configur
 
             if (subjectId !== undefined) {
                 localVarQueryParameter['subjectId'] = subjectId;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {number} [minSessions] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        attendanceHeatmap: async (subjectId: number, minSessions?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'subjectId' is not null or undefined
+            assertParamExists('attendanceHeatmap', 'subjectId', subjectId)
+            const localVarPath = `/attendance/heatmap`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (subjectId !== undefined) {
+                localVarQueryParameter['subjectId'] = subjectId;
+            }
+
+            if (minSessions !== undefined) {
+                localVarQueryParameter['minSessions'] = minSessions;
             }
 
             localVarHeaderParameter['Accept'] = 'application/json';
@@ -693,6 +740,19 @@ export const AttendanceApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {number} subjectId 
+         * @param {number} [minSessions] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async attendanceHeatmap(subjectId: number, minSessions?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AttendanceHeatmap200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.attendanceHeatmap(subjectId, minSessions, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AttendanceApi.attendanceHeatmap']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {AttendanceManualAddRequest} attendanceManualAddRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -868,6 +928,16 @@ export const AttendanceApiFactory = function (configuration?: Configuration, bas
         },
         /**
          * 
+         * @param {number} subjectId 
+         * @param {number} [minSessions] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        attendanceHeatmap(subjectId: number, minSessions?: number, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceHeatmap200Response> {
+            return localVarFp.attendanceHeatmap(subjectId, minSessions, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {AttendanceManualAddRequest} attendanceManualAddRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1005,6 +1075,15 @@ export interface AttendanceApiInterface {
 
     /**
      * 
+     * @param {number} subjectId 
+     * @param {number} [minSessions] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    attendanceHeatmap(subjectId: number, minSessions?: number, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceHeatmap200Response>;
+
+    /**
+     * 
      * @param {AttendanceManualAddRequest} attendanceManualAddRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1132,6 +1211,17 @@ export class AttendanceApi extends BaseAPI implements AttendanceApiInterface {
      */
     public attendanceDelete(id: number, subjectId: number, options?: RawAxiosRequestConfig) {
         return AttendanceApiFp(this.configuration).attendanceDelete(id, subjectId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {number} [minSessions] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public attendanceHeatmap(subjectId: number, minSessions?: number, options?: RawAxiosRequestConfig) {
+        return AttendanceApiFp(this.configuration).attendanceHeatmap(subjectId, minSessions, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

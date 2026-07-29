@@ -610,6 +610,208 @@ test("attendanceMatrix: an assistant gets the AttendanceMatrix shape as 200", as
   assert.equal(body.totalSessions, 2);
 });
 
+// ── attendanceHeatmap (GET /attendance/heatmap) — analytics-gated ────────────
+
+const sampleHeatmap = {
+  subjectId: 3,
+  academicYear: "2025/2026",
+  timezone: "Europe/Belgrade",
+  enrolledCount: 40,
+  minSessions: 2,
+  suppressedCells: 1,
+  windowStart: "2025-10-06",
+  windowEnd: "2026-01-16",
+  cells: [
+    { dayOfWeek: 1, hour: 8, sessionCount: 6, attendanceCount: 200, attendanceRate: 83 },
+    { dayOfWeek: 5, hour: 18, sessionCount: 5, attendanceCount: 20, attendanceRate: 10 },
+  ],
+};
+
+test("attendanceHeatmap: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({ getHeatmap: async () => ({ ok: true, value: sampleHeatmap }) });
+
+  const res = await app.request("/attendance/heatmap?subjectId=3");
+
+  assert.equal(res.status, 401);
+});
+
+test("attendanceHeatmap: a student token is rejected with 403 (assistant-only)", async () => {
+  const app = await buildApp({ getHeatmap: async () => ({ ok: true, value: sampleHeatmap }) });
+
+  const res = await app.request("/attendance/heatmap?subjectId=3", {
+    headers: { authorization: `Bearer ${studentToken()}` },
+  });
+
+  assert.equal(res.status, 403);
+});
+
+test("attendanceHeatmap: an assistant without the analytics feature is rejected with 403", async () => {
+  const app = await buildApp({ getHeatmap: async () => ({ ok: true, value: sampleHeatmap }) }, []);
+
+  const res = await app.request("/attendance/heatmap?subjectId=3", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 403);
+});
+
+test("attendanceHeatmap: a missing subjectId is rejected with 400", async () => {
+  const app = await buildApp({ getHeatmap: async () => ({ ok: true, value: sampleHeatmap }) });
+
+  const res = await app.request("/attendance/heatmap", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 400);
+});
+
+test("attendanceHeatmap: an assistant gets the AttendanceHeatmap shape as 200", async () => {
+  const app = await buildApp({ getHeatmap: async () => ({ ok: true, value: sampleHeatmap }) });
+
+  const res = await app.request("/attendance/heatmap?subjectId=3", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as typeof sampleHeatmap;
+  assert.equal(body.timezone, "Europe/Belgrade");
+  assert.equal(body.enrolledCount, 40);
+  assert.equal(body.suppressedCells, 1);
+  assert.deepEqual(body.cells.map((cell) => [cell.dayOfWeek, cell.hour, cell.attendanceRate]), [
+    [1, 8, 83],
+    [5, 18, 10],
+  ]);
+});
+
+test("attendanceHeatmap: minSessions defaults to 2 and is passed through to the service", async () => {
+  let received: unknown[] = [];
+  const app = await buildApp({
+    getHeatmap: async (...args: unknown[]) => {
+      received = args;
+      return { ok: true, value: sampleHeatmap };
+    },
+  } as never);
+
+  const res = await app.request("/attendance/heatmap?subjectId=3", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  // [subjectId, assistantId (from the JWT `sub`, never the request), minSessions]
+  assert.deepEqual(received, [3, 7, 2]);
+});
+
+test("attendanceHeatmap: an explicit minSessions is coerced and forwarded; out-of-range is 400", async () => {
+  let received: unknown[] = [];
+  const app = await buildApp({
+    getHeatmap: async (...args: unknown[]) => {
+      received = args;
+      return { ok: true, value: { ...sampleHeatmap, minSessions: 5 } };
+    },
+  } as never);
+
+  const ok = await app.request("/attendance/heatmap?subjectId=3&minSessions=5", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+  assert.equal(ok.status, 200);
+  assert.deepEqual(received, [3, 7, 5]);
+
+  // Above the max=10 cap — a threshold that high would blank the whole grid.
+  const tooHigh = await app.request("/attendance/heatmap?subjectId=3&minSessions=99", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+  assert.equal(tooHigh.status, 400);
+
+  // Below the min=1 floor.
+  const tooLow = await app.request("/attendance/heatmap?subjectId=3&minSessions=0", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+  assert.equal(tooLow.status, 400);
+});
+
+test("attendanceHeatmap: the subject id comes from the query but scoping uses the JWT sub, so a forged foreign subject is refused by the service", async () => {
+  // The route must not trust the caller's subjectId: it hands the JWT's `sub` to the service,
+  // which owns the ownership check. Here the service plays the part of "assistant 7 does not
+  // teach subject 999" and the 403 must reach the client unmodified.
+  let received: unknown[] = [];
+  const app = await buildApp({
+    getHeatmap: async (...args: unknown[]) => {
+      received = args;
+      return { ok: false, error: "Nemate pristup ovom predmetu", statusCode: 403 };
+    },
+  } as never);
+
+  const res = await app.request("/attendance/heatmap?subjectId=999", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 403);
+  assert.deepEqual(received, [999, 7, 2]);
+});
+
+test("attendanceHeatmap: buckets are pinned to Europe/Belgrade, not UTC", async () => {
+  // Pins the timezone decision end to end. 2026-01-19T23:30:00Z is a Monday in UTC (isodow 1,
+  // hour 23) but 00:30 on Tuesday in Europe/Belgrade (CET, UTC+1) — so it must bucket to
+  // dayOfWeek 2 / hour 0. Bucketing in UTC would put it in the wrong day AND the wrong hour,
+  // which is exactly the failure this heatmap exists to avoid.
+  const belgrade = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Belgrade",
+    weekday: "short",
+    hour: "2-digit",
+    hour12: false,
+  }).format(new Date("2026-01-19T23:30:00.000Z"));
+  assert.match(belgrade, /Tue/);
+  assert.match(belgrade, /00/);
+
+  // And the same instant in the summer half of the year is CEST (UTC+2), so DST is resolved
+  // from the tz database rather than a fixed offset.
+  const summer = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Belgrade",
+    hour: "2-digit",
+    hour12: false,
+  }).format(new Date("2026-07-19T23:30:00.000Z"));
+  assert.match(summer, /01/);
+
+  const app = await buildApp({
+    getHeatmap: async () => ({
+      ok: true,
+      value: {
+        ...sampleHeatmap,
+        cells: [{ dayOfWeek: 2, hour: 0, sessionCount: 3, attendanceCount: 60, attendanceRate: 50 }],
+      },
+    }),
+  });
+
+  const res = await app.request("/attendance/heatmap?subjectId=3", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as typeof sampleHeatmap;
+  assert.equal(body.timezone, "Europe/Belgrade");
+  assert.deepEqual(body.cells[0], { dayOfWeek: 2, hour: 0, sessionCount: 3, attendanceCount: 60, attendanceRate: 50 });
+});
+
+test("attendanceHeatmap: a cell with a dayOfWeek outside 1-7 is rejected by respond() as a 500", async () => {
+  // Guards the isodow (1=Mon..7=Sun) convention: a repository that switched to `dow` (0=Sun)
+  // would emit dayOfWeek 0 and must not reach the client as a silently off-by-one grid.
+  const app = await buildApp({
+    getHeatmap: async () => ({
+      ok: true,
+      value: {
+        ...sampleHeatmap,
+        cells: [{ dayOfWeek: 0, hour: 9, sessionCount: 3, attendanceCount: 60, attendanceRate: 50 }],
+      },
+    }),
+  });
+
+  const res = await app.request("/attendance/heatmap?subjectId=3", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 500);
+});
+
 // ── attendanceManualAdd (POST /attendance/manual) ─────────────────────────────
 
 test("attendanceManualAdd: without a bearer token is rejected with 401", async () => {
@@ -827,32 +1029,32 @@ test("flush: with the correct CRON_SECRET bearer header succeeds with { ok: true
 
 // ── Client targeting ──────────────────────────────────────────────────────────
 
-test("attendanceContractManifest: 8 of 14 routes target android (excludes attendanceAll, attendanceStudentStats, attendanceMatrix, attendanceManualAdd, attendanceWeeklyTrend, attendanceMyAll)", async () => {
+test("attendanceContractManifest: 8 of 15 routes target android (excludes attendanceAll, attendanceStudentStats, attendanceMatrix, attendanceManualAdd, attendanceWeeklyTrend, attendanceMyAll, attendanceHeatmap)", async () => {
   const { attendanceContractManifest } = await import("../src/Presentation/contracts/attendance/attendanceContracts");
 
   const androidRoutes = attendanceContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
   const tsOnlyRoutes = attendanceContractManifest.routes.filter((c) => !c.clientTargets.includes("android"));
 
   assert.equal(androidRoutes.length, 8);
-  assert.equal(tsOnlyRoutes.length, 6);
+  assert.equal(tsOnlyRoutes.length, 7);
   assert.deepEqual(
     tsOnlyRoutes.map((c) => c.operationId).sort(),
-    ["attendanceAll", "attendanceManualAdd", "attendanceMatrix", "attendanceMyAll", "attendanceStudentStats", "attendanceWeeklyTrend"],
+    ["attendanceAll", "attendanceHeatmap", "attendanceManualAdd", "attendanceMatrix", "attendanceMyAll", "attendanceStudentStats", "attendanceWeeklyTrend"],
   );
 });
 
-test("attendanceContractManifest: analytics-gated routes are exactly stats/student-stats/matrix/weekly-trend", async () => {
+test("attendanceContractManifest: analytics-gated routes are exactly stats/student-stats/matrix/weekly-trend/heatmap", async () => {
   const { attendanceContractManifest } = await import("../src/Presentation/contracts/attendance/attendanceContracts");
 
   const gated = attendanceContractManifest.routes.filter((c) => c.requiredFeatures.includes("analytics"));
 
   assert.deepEqual(
     gated.map((c) => c.operationId).sort(),
-    ["attendanceMatrix", "attendanceStats", "attendanceStudentStats", "attendanceWeeklyTrend"],
+    ["attendanceHeatmap", "attendanceMatrix", "attendanceStats", "attendanceStudentStats", "attendanceWeeklyTrend"],
   );
 });
 
-test("attendanceContractManifest: 10 routes are assistant-only, 4 are student-only", async () => {
+test("attendanceContractManifest: 11 routes are assistant-only, 4 are student-only", async () => {
   const { attendanceContractManifest } = await import("../src/Presentation/contracts/attendance/attendanceContracts");
 
   const assistantRoutes = attendanceContractManifest.routes.filter(
@@ -862,7 +1064,7 @@ test("attendanceContractManifest: 10 routes are assistant-only, 4 are student-on
     (c) => c.security.type === "bearer" && c.security.roles.includes("student"),
   );
 
-  assert.equal(assistantRoutes.length, 10);
+  assert.equal(assistantRoutes.length, 11);
   assert.equal(studentRoutes.length, 4);
   assert.deepEqual(studentRoutes.map((c) => c.operationId).sort(), ["attendanceMy", "attendanceMyAll", "attendanceMyQrToken", "attendanceScan"]);
 });

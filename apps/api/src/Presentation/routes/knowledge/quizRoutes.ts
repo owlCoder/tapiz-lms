@@ -3,6 +3,7 @@ import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
 import { parseParams, parseQuery } from "../../middleware/validate";
 import type { IQuizService } from "../../../Domain/services/knowledge/IQuizService";
+import type { IQuizAvailabilityService } from "../../../Domain/services/knowledge/IQuizAvailabilityService";
 import { quizIdParamSchema } from "../../schemas/knowledge/quizSchemas";
 import { pageQuerySchema, subjectIdParamSchema } from "../../schemas/knowledge/bankSchemas";
 import { flushQuizSubmissions, backfillScoreCellsForQuiz } from "../../../Infrastructure/cache/quizSubmitFlush";
@@ -17,9 +18,21 @@ import {
   quizResultsContract,
   quizSyncGradesContract,
   quizUpdateContract,
+  quizAvailabilityListContract,
+  quizAvailabilitySetContract,
+  quizAvailabilityClearContract,
+  quizMyAvailabilityContract,
 } from "../../contracts/knowledge/quizContracts";
 
-export function createQuizRouter(quizService: IQuizService): Hono {
+export function createQuizRouter(
+  quizService: IQuizService,
+  /**
+   * Per-team availability windows (#52). Optional so existing callers/tests that only need the
+   * quiz surface keep compiling; when absent the four availability routes are still mounted but
+   * respond 501, rather than silently 404-ing and looking like a routing bug.
+   */
+  availabilityService?: IQuizAvailabilityService,
+): Hono {
   const r = new Hono();
 
   // GET /knowledge/quizzes/subject/:subjectId — NOT migrated to the contract pattern: the
@@ -121,6 +134,47 @@ export function createQuizRouter(quizService: IQuizService): Hono {
       const result = await quizService.getQuestionStats(params.quizId, c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, quizQuestionStatsContract, 200, result.value);
+    },
+
+    // ── Per-team availability windows (#52) ───────────────────────────────────
+    //
+    // AUTHORIZATION lives in `QuizAvailabilityService`, not here. Every id these handlers pass as
+    // the *caller* comes from `c.get("user").sub` (the JWT), never from params or body — so a
+    // forged assistant/student id in the request cannot change whose permissions are checked.
+
+    knowledgeQuizAvailabilityList: async (c, { params }) => {
+      if (!availabilityService) return sendError(c, "Not implemented", 501);
+      const result = await availabilityService.listWindows(c.get("user").sub, params.quizId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, quizAvailabilityListContract, 200, result.value);
+    },
+
+    knowledgeQuizAvailabilitySet: async (c, { params, body }) => {
+      if (!availabilityService) return sendError(c, "Not implemented", 501);
+      const result = await availabilityService.setTeamWindow(
+        c.get("user").sub,
+        params.quizId,
+        params.teamId,
+        body,
+      );
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, quizAvailabilitySetContract, 200, result.value);
+    },
+
+    knowledgeQuizAvailabilityClear: async (c, { params }) => {
+      if (!availabilityService) return sendError(c, "Not implemented", 501);
+      const result = await availabilityService.clearTeamWindow(c.get("user").sub, params.quizId, params.teamId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, quizAvailabilityClearContract, 200, { message: "Termin tima obrisan" });
+    },
+
+    knowledgeQuizMyAvailability: async (c, { params }) => {
+      if (!availabilityService) return sendError(c, "Not implemented", 501);
+      // Always the caller's own window: the student id is the JWT subject and the route has no
+      // parameter for a student, so there is no way to ask for someone else's.
+      const result = await availabilityService.resolveForStudent(params.quizId, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, quizMyAvailabilityContract, 200, result.value);
     },
   });
 

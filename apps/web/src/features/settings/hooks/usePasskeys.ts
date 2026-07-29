@@ -14,12 +14,18 @@ import { qk } from "../../../shared/queryKeys";
  * API directly would mean re-implementing the encoding on both sides, which is where passkey
  * integrations usually break.
  */
+/**
+ * Below this, a NotAllowedError is a dismissal the user meant; above it, the prompt was open long
+ * enough that something went wrong and staying silent would look like the app ignored them.
+ */
+const CANCEL_GRACE_MS = 2500;
+
 export function usePasskeys() {
   const supported = browserSupportsWebAuthn();
   const qc = useQueryClient();
   const [busy, setBusy] = useState(false);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: qk.passkeys(),
     queryFn: () => authService.listPasskeys().then((r) => r.data),
     // A browser with no WebAuthn support has nothing to list, and the endpoint would only 401 or
@@ -36,12 +42,18 @@ export function usePasskeys() {
   );
 
   /**
-   * Resolves to an error key rather than throwing, because the caller renders it as copy. A user
-   * who dismisses the system prompt is the common case and must not surface as a failure.
+   * Resolves to an error key rather than throwing, because the caller renders it as copy.
+   *
+   * `NotAllowedError` covers three very different outcomes that the browser refuses to tell
+   * apart: the user dismissed the prompt, the ceremony timed out, or a cross-device (hybrid)
+   * exchange with a phone failed after the QR code was scanned. Treating all three as a silent
+   * success leaves the common phone case looking like nothing happened, so only a fast dismissal
+   * stays silent and anything slower reports a timeout the user can act on.
    */
   const register = useCallback(async (label: string): Promise<string | null> => {
     if (busy) return null;
     setBusy(true);
+    const startedAt = Date.now();
     try {
       const begin = await authService.beginPasskeyRegistration();
       const credential = await startRegistration({ optionsJSON: begin.data as never });
@@ -49,11 +61,14 @@ export function usePasskeys() {
       await refresh();
       return null;
     } catch (err) {
-      // The browser throws NotAllowedError both for an explicit cancel and for a timeout; neither
-      // is worth an error banner, so both resolve silently.
       const name = (err as { name?: string })?.name;
-      if (name === "NotAllowedError" || name === "AbortError") return null;
       if (name === "InvalidStateError") return "errAlreadyRegistered";
+      if (name === "NotAllowedError" || name === "AbortError") {
+        // A deliberate dismissal comes back almost immediately; a scanned QR that never completed
+        // has the user away at their phone for far longer.
+        return Date.now() - startedAt < CANCEL_GRACE_MS ? null : "errTimedOut";
+      }
+      if (name === "SecurityError") return "errSecurity";
       return "errRegister";
     } finally {
       setBusy(false);
@@ -70,7 +85,7 @@ export function usePasskeys() {
     }
   }, [refresh]);
 
-  return { passkeys, loading: isLoading, busy, supported, register, remove, refresh };
+  return { passkeys, loading: isLoading, error: isError, busy, supported, register, remove, refresh };
 }
 
 /**
@@ -81,6 +96,7 @@ export async function signInWithPasskey(): Promise<
   { ok: true; data: Awaited<ReturnType<typeof authService.finishPasskeyLogin>>["data"] }
   | { ok: false; cancelled: boolean }
 > {
+  const startedAt = Date.now();
   try {
     const begin = await authService.beginPasskeyLogin();
     const assertion = await startAuthentication({ optionsJSON: begin.data as never });
@@ -88,7 +104,11 @@ export async function signInWithPasskey(): Promise<
     return { ok: true, data: res.data };
   } catch (err) {
     const name = (err as { name?: string })?.name;
-    return { ok: false, cancelled: name === "NotAllowedError" || name === "AbortError" };
+    // Same reasoning as registration: only a quick dismissal counts as cancelled, so a phone
+    // exchange that failed mid-ceremony still surfaces a message.
+    const dismissed = (name === "NotAllowedError" || name === "AbortError")
+      && Date.now() - startedAt < CANCEL_GRACE_MS;
+    return { ok: false, cancelled: dismissed };
   }
 }
 

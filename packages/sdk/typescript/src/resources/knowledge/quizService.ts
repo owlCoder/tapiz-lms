@@ -7,6 +7,9 @@ import type {
   AttemptResultDto,
   QuizResultsSummaryDto,
   QuizQuestionStatsDto,
+  QuizTeamWindowDto,
+  QuizTeamWindowListDto,
+  EffectiveQuizWindowDto,
 } from "../../contracts/knowledge/models/Quiz";
 
 // ── Quizzes ────────────────────────────────────────────────────────────────────
@@ -85,4 +88,22 @@ export const quizService = {
 
   getAttemptResultForAssistant: (attemptId: number) =>
     apiClient.get<AttemptResultDto>(`/knowledge/attempts/${attemptId}/result-assistant`),
+
+  // ── Per-team availability windows (#52) ─────────────────────────────────────
+  // Assistant surface. A team override replaces the quiz's global window for that team; a team
+  // with no override keeps the global one.
+
+  listAvailability: (quizId: number) =>
+    apiClient.get<QuizTeamWindowListDto>(`/knowledge/quizzes/${quizId}/availability`),
+
+  /** Both bounds are always sent together: a partial update would merge, which this feature avoids. */
+  setTeamAvailability: (quizId: number, teamId: number, data: { opensAt: string | null; closesAt: string | null }) =>
+    apiClient.put<QuizTeamWindowDto>(`/knowledge/quizzes/${quizId}/availability/team/${teamId}`, data),
+
+  clearTeamAvailability: (quizId: number, teamId: number) =>
+    apiClient.delete<{ message: string }>(`/knowledge/quizzes/${quizId}/availability/team/${teamId}`),
+
+  /** Student surface: always the signed-in student's own window — there is no id to pass. */
+  getMyAvailability: (quizId: number) =>
+    apiClient.get<EffectiveQuizWindowDto>(`/knowledge/quizzes/${quizId}/my-availability`),
 };

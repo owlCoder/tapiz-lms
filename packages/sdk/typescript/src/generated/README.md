@@ -104,6 +104,7 @@ Class | Method | HTTP request | Description
 *AttendanceApi* | [**attendanceAll**](docs/AttendanceApi.md#attendanceall) | **GET** /attendance/all | 
 *AttendanceApi* | [**attendanceBySession**](docs/AttendanceApi.md#attendancebysession) | **GET** /attendance/by-session/{sessionId} | 
 *AttendanceApi* | [**attendanceDelete**](docs/AttendanceApi.md#attendancedelete) | **DELETE** /attendance/{id} | 
+*AttendanceApi* | [**attendanceHeatmap**](docs/AttendanceApi.md#attendanceheatmap) | **GET** /attendance/heatmap | 
 *AttendanceApi* | [**attendanceManualAdd**](docs/AttendanceApi.md#attendancemanualadd) | **POST** /attendance/manual | 
 *AttendanceApi* | [**attendanceManualBulkAdd**](docs/AttendanceApi.md#attendancemanualbulkadd) | **POST** /attendance/manual-bulk | 
 *AttendanceApi* | [**attendanceMatrix**](docs/AttendanceApi.md#attendancematrix) | **GET** /attendance/matrix | 
@@ -126,6 +127,7 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**authGetAdminProfile**](docs/AuthApi.md#authgetadminprofile) | **GET** /auth/admin-profile | 
 *AuthApi* | [**authGetAssistantEmailPreferences**](docs/AuthApi.md#authgetassistantemailpreferences) | **GET** /auth/assistant-email-preferences | 
 *AuthApi* | [**authGetAssistantProfile**](docs/AuthApi.md#authgetassistantprofile) | **GET** /auth/assistant-profile | 
+*AuthApi* | [**authGetStudentEmailPreferences**](docs/AuthApi.md#authgetstudentemailpreferences) | **GET** /auth/student-email-preferences | 
 *AuthApi* | [**authGetStudentProfile**](docs/AuthApi.md#authgetstudentprofile) | **GET** /auth/student-profile | 
 *AuthApi* | [**authLogin**](docs/AuthApi.md#authlogin) | **POST** /auth/login | 
 *AuthApi* | [**authRefresh**](docs/AuthApi.md#authrefresh) | **POST** /auth/refresh | 
@@ -137,6 +139,7 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**authTwoFAStatus**](docs/AuthApi.md#authtwofastatus) | **GET** /auth/2fa-status | 
 *AuthApi* | [**authUpdateAssistantEmailPreferences**](docs/AuthApi.md#authupdateassistantemailpreferences) | **PATCH** /auth/assistant-email-preferences | 
 *AuthApi* | [**authUpdateAssistantProfile**](docs/AuthApi.md#authupdateassistantprofile) | **PATCH** /auth/assistant-profile | 
+*AuthApi* | [**authUpdateStudentEmailPreferences**](docs/AuthApi.md#authupdatestudentemailpreferences) | **PATCH** /auth/student-email-preferences | 
 *AuthApi* | [**authUpdateStudentProfile**](docs/AuthApi.md#authupdatestudentprofile) | **PATCH** /auth/student-profile | 
 *AuthApi* | [**authVerify2fa**](docs/AuthApi.md#authverify2fa) | **POST** /auth/verify-2fa | 
 *AuthApi* | [**webauthnDeleteCredential**](docs/AuthApi.md#webauthndeletecredential) | **DELETE** /auth/webauthn/credentials/{id} | 
@@ -274,6 +277,13 @@ Class | Method | HTTP request | Description
 *FlashcardsApi* | [**flashcardShareLinkRevoke**](docs/FlashcardsApi.md#flashcardsharelinkrevoke) | **DELETE** /flashcards/sets/{id}/share | 
 *FlashcardsApi* | [**flashcardUpdate**](docs/FlashcardsApi.md#flashcardupdate) | **PATCH** /flashcards/sets/{id}/cards/{cardId} | 
 *FlashcardsApi* | [**publicFlashcardSetGet**](docs/FlashcardsApi.md#publicflashcardsetget) | **GET** /public/flashcard-sets/{token} | 
+*FlashcardsApi* | [**publishedFlashcardSetCards**](docs/FlashcardsApi.md#publishedflashcardsetcards) | **GET** /published-flashcards/{id}/cards | 
+*FlashcardsApi* | [**publishedFlashcardSetCreate**](docs/FlashcardsApi.md#publishedflashcardsetcreate) | **POST** /published-flashcards/bank/{bankId} | 
+*FlashcardsApi* | [**publishedFlashcardSetDelete**](docs/FlashcardsApi.md#publishedflashcardsetdelete) | **DELETE** /published-flashcards/{id} | 
+*FlashcardsApi* | [**publishedFlashcardSetList**](docs/FlashcardsApi.md#publishedflashcardsetlist) | **GET** /published-flashcards/mine | 
+*FlashcardsApi* | [**publishedFlashcardSetPublish**](docs/FlashcardsApi.md#publishedflashcardsetpublish) | **PATCH** /published-flashcards/{id}/publish | 
+*FlashcardsApi* | [**studentPublishedFlashcardCards**](docs/FlashcardsApi.md#studentpublishedflashcardcards) | **GET** /published-flashcards/study/{id}/cards | 
+*FlashcardsApi* | [**studentPublishedFlashcardSetList**](docs/FlashcardsApi.md#studentpublishedflashcardsetlist) | **GET** /published-flashcards/subject/{subjectId} | 
 *FormsApi* | [**formCreate**](docs/FormsApi.md#formcreate) | **POST** /forms | 
 *FormsApi* | [**formDelete**](docs/FormsApi.md#formdelete) | **DELETE** /forms/{id} | 
 *FormsApi* | [**formDeleteResponse**](docs/FormsApi.md#formdeleteresponse) | **DELETE** /forms/{id}/responses/{responseId} | 
@@ -348,9 +358,13 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgePracticalUpdate**](docs/KnowledgeApi.md#knowledgepracticalupdate) | **PATCH** /knowledge/practical/{activityId} | 
 *KnowledgeApi* | [**knowledgeQuestionBulkTagsSet**](docs/KnowledgeApi.md#knowledgequestionbulktagsset) | **PUT** /knowledge/questions/bulk-tags | 
 *KnowledgeApi* | [**knowledgeQuestionTagsSet**](docs/KnowledgeApi.md#knowledgequestiontagsset) | **PUT** /knowledge/questions/{questionId}/tags | 
+*KnowledgeApi* | [**knowledgeQuizAvailabilityClear**](docs/KnowledgeApi.md#knowledgequizavailabilityclear) | **DELETE** /knowledge/quizzes/{quizId}/availability/team/{teamId} | 
+*KnowledgeApi* | [**knowledgeQuizAvailabilityList**](docs/KnowledgeApi.md#knowledgequizavailabilitylist) | **GET** /knowledge/quizzes/{quizId}/availability | 
+*KnowledgeApi* | [**knowledgeQuizAvailabilitySet**](docs/KnowledgeApi.md#knowledgequizavailabilityset) | **PUT** /knowledge/quizzes/{quizId}/availability/team/{teamId} | 
 *KnowledgeApi* | [**knowledgeQuizCreate**](docs/KnowledgeApi.md#knowledgequizcreate) | **POST** /knowledge/quizzes/subject/{subjectId} | 
 *KnowledgeApi* | [**knowledgeQuizDelete**](docs/KnowledgeApi.md#knowledgequizdelete) | **DELETE** /knowledge/quizzes/{quizId} | 
 *KnowledgeApi* | [**knowledgeQuizDetail**](docs/KnowledgeApi.md#knowledgequizdetail) | **GET** /knowledge/quizzes/{quizId} | 
+*KnowledgeApi* | [**knowledgeQuizMyAvailability**](docs/KnowledgeApi.md#knowledgequizmyavailability) | **GET** /knowledge/quizzes/{quizId}/my-availability | 
 *KnowledgeApi* | [**knowledgeQuizQuestionStats**](docs/KnowledgeApi.md#knowledgequizquestionstats) | **GET** /knowledge/quizzes/{quizId}/question-stats | 
 *KnowledgeApi* | [**knowledgeQuizResults**](docs/KnowledgeApi.md#knowledgequizresults) | **GET** /knowledge/quizzes/{quizId}/results | 
 *KnowledgeApi* | [**knowledgeQuizSyncGrades**](docs/KnowledgeApi.md#knowledgequizsyncgrades) | **POST** /knowledge/quizzes/{quizId}/sync-grades | 
@@ -634,6 +648,8 @@ Class | Method | HTTP request | Description
  - [AttendanceAll200Response](docs/AttendanceAll200Response.md)
  - [AttendanceBySession200ResponseInner](docs/AttendanceBySession200ResponseInner.md)
  - [AttendanceBySession200ResponseInnerStudent](docs/AttendanceBySession200ResponseInnerStudent.md)
+ - [AttendanceHeatmap200Response](docs/AttendanceHeatmap200Response.md)
+ - [AttendanceHeatmap200ResponseCellsInner](docs/AttendanceHeatmap200ResponseCellsInner.md)
  - [AttendanceManualAdd201Response](docs/AttendanceManualAdd201Response.md)
  - [AttendanceManualAdd201ResponseSession](docs/AttendanceManualAdd201ResponseSession.md)
  - [AttendanceManualAdd201ResponseStudent](docs/AttendanceManualAdd201ResponseStudent.md)
@@ -668,6 +684,7 @@ Class | Method | HTTP request | Description
  - [AuthGetAdminProfile200Response](docs/AuthGetAdminProfile200Response.md)
  - [AuthGetAssistantEmailPreferences200Response](docs/AuthGetAssistantEmailPreferences200Response.md)
  - [AuthGetAssistantProfile200Response](docs/AuthGetAssistantProfile200Response.md)
+ - [AuthGetStudentEmailPreferences200Response](docs/AuthGetStudentEmailPreferences200Response.md)
  - [AuthGetStudentProfile200Response](docs/AuthGetStudentProfile200Response.md)
  - [AuthLogin200Response](docs/AuthLogin200Response.md)
  - [AuthLogin200ResponseOneOf](docs/AuthLogin200ResponseOneOf.md)
@@ -691,6 +708,7 @@ Class | Method | HTTP request | Description
  - [AuthUpdateAssistantEmailPreferencesRequest](docs/AuthUpdateAssistantEmailPreferencesRequest.md)
  - [AuthUpdateAssistantProfileRequest](docs/AuthUpdateAssistantProfileRequest.md)
  - [AuthUpdateAssistantProfileRequestEmail](docs/AuthUpdateAssistantProfileRequestEmail.md)
+ - [AuthUpdateStudentEmailPreferencesRequest](docs/AuthUpdateStudentEmailPreferencesRequest.md)
  - [AuthUpdateStudentProfileRequest](docs/AuthUpdateStudentProfileRequest.md)
  - [AuthVerify2faRequest](docs/AuthVerify2faRequest.md)
  - [BillingAnalytics200Response](docs/BillingAnalytics200Response.md)
@@ -893,8 +911,12 @@ Class | Method | HTTP request | Description
  - [KnowledgeQuestionBulkTagsSetRequest](docs/KnowledgeQuestionBulkTagsSetRequest.md)
  - [KnowledgeQuestionBulkTagsSetRequestAssignmentsInner](docs/KnowledgeQuestionBulkTagsSetRequestAssignmentsInner.md)
  - [KnowledgeQuestionTagsSetRequest](docs/KnowledgeQuestionTagsSetRequest.md)
+ - [KnowledgeQuizAvailabilityList200Response](docs/KnowledgeQuizAvailabilityList200Response.md)
+ - [KnowledgeQuizAvailabilityList200ResponseOverridesInner](docs/KnowledgeQuizAvailabilityList200ResponseOverridesInner.md)
+ - [KnowledgeQuizAvailabilitySetRequest](docs/KnowledgeQuizAvailabilitySetRequest.md)
  - [KnowledgeQuizCreateRequest](docs/KnowledgeQuizCreateRequest.md)
  - [KnowledgeQuizDetail200Response](docs/KnowledgeQuizDetail200Response.md)
+ - [KnowledgeQuizMyAvailability200Response](docs/KnowledgeQuizMyAvailability200Response.md)
  - [KnowledgeQuizQuestionStats200Response](docs/KnowledgeQuizQuestionStats200Response.md)
  - [KnowledgeQuizQuestionStats200ResponseQuestionsInner](docs/KnowledgeQuizQuestionStats200ResponseQuestionsInner.md)
  - [KnowledgeQuizResults200Response](docs/KnowledgeQuizResults200Response.md)
@@ -1004,6 +1026,9 @@ Class | Method | HTTP request | Description
  - [PublicFlashcardSetGet200ResponseCardsInner](docs/PublicFlashcardSetGet200ResponseCardsInner.md)
  - [PublicMaterialGet200Response](docs/PublicMaterialGet200Response.md)
  - [PublicMaterialGet200ResponseAttachmentsInner](docs/PublicMaterialGet200ResponseAttachmentsInner.md)
+ - [PublishedFlashcardSetCreateRequest](docs/PublishedFlashcardSetCreateRequest.md)
+ - [PublishedFlashcardSetList200ResponseInner](docs/PublishedFlashcardSetList200ResponseInner.md)
+ - [PublishedFlashcardSetPublishRequest](docs/PublishedFlashcardSetPublishRequest.md)
  - [ReportMonthly200Response](docs/ReportMonthly200Response.md)
  - [ReportWeekly200Response](docs/ReportWeekly200Response.md)
  - [ReportWeekly200ResponseReportsInner](docs/ReportWeekly200ResponseReportsInner.md)
@@ -1076,6 +1101,8 @@ Class | Method | HTTP request | Description
  - [StudentImportPreviewRequest](docs/StudentImportPreviewRequest.md)
  - [StudentList200Response](docs/StudentList200Response.md)
  - [StudentList200ResponseDataInner](docs/StudentList200ResponseDataInner.md)
+ - [StudentPublishedFlashcardCards200ResponseInner](docs/StudentPublishedFlashcardCards200ResponseInner.md)
+ - [StudentPublishedFlashcardSetList200ResponseInner](docs/StudentPublishedFlashcardSetList200ResponseInner.md)
  - [StudentUpdate200Response](docs/StudentUpdate200Response.md)
  - [StudentUpdateRequest](docs/StudentUpdateRequest.md)
  - [SubjectAddAssistantRequest](docs/SubjectAddAssistantRequest.md)

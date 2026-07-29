@@ -15,7 +15,7 @@ export { DrawnQuestionsList, ExamDrawControls, ExamDrawLoadingState, ExamDrawEmp
 export { QuestionCard, QuestionInlineForm, TRUE_FALSE_OPTION_TEXT, createEmptyQuestionForm, resolveTrueFalseCorrect, useQuestionBankDetailManager } from "./question-bank-detail";
 export type { QuestionType, TrueFalseCorrect, QuestionFormState, QuestionWithTags } from "./question-bank-detail";
 export { QuestionBankImportSection } from "./question-bank-list";
-export { QuizGeneralSection, QuizQuestionSelectionSection, QuizScoreColumnSection, useQuizInlineFormManager } from "./quiz-inline-form";
+export { QuizAvailabilitySection, QuizGeneralSection, QuizQuestionSelectionSection, QuizScoreColumnSection, useQuizAvailabilityManager, useQuizInlineFormManager } from "./quiz-inline-form";
 export type { QuizInlineFormProps, ScoreColumnOption } from "./quiz-inline-form";
 export { QuizListItem, useQuizListManager } from "./quiz-list";
 export { AttemptAnswerPanel, DistributionChart, QuizResultsSkeleton, SubmissionsTable, formatAttemptDate, formatScorePercent, groupByStudent } from "./quiz-results";

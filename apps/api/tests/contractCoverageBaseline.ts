@@ -74,7 +74,7 @@ export const UNTESTED_ROUTE_BASELINE: ReadonlySet<string> = new Set([
   "resourceBookingUpdateRoom",
   "resourceBookingUpdateRoomEquipment",
 
-  // auth (19)
+  // auth (17)
   "authApproveStudent",
   "authChangePassword",
   "authChangePasswordAssistant",
@@ -82,7 +82,6 @@ export const UNTESTED_ROUTE_BASELINE: ReadonlySet<string> = new Set([
   "authDeactivateAccount",
   "authDeactivateStudentAccount",
   "authGetAdminProfile",
-  "authGetAssistantEmailPreferences",
   "authGetAssistantProfile",
   "authGetStudentProfile",
   "authRefresh",
@@ -90,7 +89,6 @@ export const UNTESTED_ROUTE_BASELINE: ReadonlySet<string> = new Set([
   "authRequestPasswordReset",
   "authResetStudentPassword",
   "authToggle2fa",
-  "authUpdateAssistantEmailPreferences",
   "authUpdateAssistantProfile",
   "authUpdateStudentProfile",
   "authVerify2fa",

@@ -4,9 +4,11 @@ import { Button } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import { Check, CheckSquare, X } from "@tapizlabs/ui";
 import {
+  QuizAvailabilitySection,
   QuizGeneralSection,
   QuizQuestionSelectionSection,
   QuizScoreColumnSection,
+  useQuizAvailabilityManager,
   useQuizInlineFormManager,
   type FormMode,
   type QuizFormState,
@@ -30,6 +32,13 @@ export function QuizInlineForm({
   const { t } = useTranslation("knowledge");
   const [isOpen, setIsOpen] = useState(true);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Per-team availability windows (#52). Only meaningful once the quiz exists, so the editor is
+  // scoped to edit mode — there is no quiz id to attach an override to while creating or
+  // duplicating one. The manager no-ops (and issues no requests) when the id is null.
+  const availability = useQuizAvailabilityManager(
+    mode === "edit" ? editingQuiz?.id ?? null : null,
+    subjectId,
+  );
   const manager = useQuizInlineFormManager({
     mode,
     subjectId,
@@ -115,6 +124,20 @@ export function QuizInlineForm({
           onClearSelectedQuestions={manager.clearSelectedQuestions}
           onDrawByTagDistribution={manager.drawByTagDistribution}
         />
+
+        {mode === "edit" && editingQuiz && (
+          <QuizAvailabilitySection
+            t={t}
+            rows={availability.rows}
+            isLoading={availability.isLoading}
+            savingTeamId={availability.savingTeamId}
+            errorMessage={availability.errorMessage}
+            onChange={availability.setRowValue}
+            onSave={availability.saveRow}
+            onClear={availability.clearRow}
+            isDirty={availability.isDirty}
+          />
+        )}
 
         {/* Practice quizzes never write a grade, so offering a score column would be misleading —
             the API clears the link regardless of what is picked here. */}

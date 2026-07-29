@@ -9,7 +9,8 @@
     "banks": "Kérdésbankok",
     "quizzes": "Kvízek",
     "practical": "Gyakorlati felmérés",
-    "examDraw": "Vizsgakérdések"
+    "examDraw": "Vizsgakérdések",
+    "flashcards": "Kártyák"
   },
   "gradingQueue": {
     "title": "Javítási sor",
@@ -161,7 +162,9 @@
     "pdfExportIncludeAnswers": "Válaszok megjelenítése",
     "pdfExportConfirm": "PDF exportálása",
     "pdfExportSuccess": "PDF sikeresen exportálva.",
-    "pdfExportError": "Hiba a PDF exportálása során."
+    "pdfExportError": "Hiba a PDF exportálása során.",
+    "publishFlashcards": "Közzététel kártyaként",
+    "publishFlashcardsSuccess": "A kártyakészlet elkészült. Tegye közzé, amikor szeretné, hogy a hallgatók lássák."
   },
   "quiz": {
     "noAttempts": "Még nem vetted fel ezt a kvízt.",
@@ -289,7 +292,17 @@
     "liveSecondsAgo": "{{count}} mp-cel ezelőtt",
     "liveMinutesAgo": "{{count}} perccel ezelőtt",
     "isPractice": "Gyakorló kvíz",
-    "isPracticeHint": "A hallgatók korlátlanul újrapróbálhatják, és nem kerül be jegy."
+    "isPracticeHint": "A hallgatók korlátlanul újrapróbálhatják, és nem kerül be jegy.",
+    "availability": {
+      "title": "Csoportonkénti időpontok",
+      "description": "Adjon egy csoportnak saját nyitási és zárási időt, így két laborcsoport különböző időpontban írhatja ugyanezt a kvízt.",
+      "replacesWarning": "A csoport időpontja felülírja a kvíz időpontját az adott csoportnál. A tagjai csak az itt beállított időszakban írhatják meg a kvízt, a kvíz saját időszakában nem.",
+      "noTeams": "Ehhez a tárgyhoz még nincsenek csoportok. Először hozzon létre csoportokat, hogy külön időpontot adhasson nekik.",
+      "usingCustomWindow": "Saját időpont",
+      "usingQuizWindow": "A kvízt követi",
+      "saveWindow": "Időpont mentése",
+      "useQuizWindow": "Kvíz követése"
+    }
   },
   "practical": {
     "downloadError": "Hiba a fájl letöltésekor",

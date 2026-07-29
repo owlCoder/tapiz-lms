@@ -1,142 +1,98 @@
-// Settings section for appearance: light/dark theme mode and predefined skins.
+import { Monitor, Moon, Palette, Select, Sun, TAPIZ_SKINS } from "@tapizlabs/ui";
+import type { TapizSkinId } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Check, Moon, Sun, Monitor, TAPIZ_SKINS } from "@tapizlabs/ui";
-import type { TapizSkin } from "@tapizlabs/ui";
 import { useTheme } from "../../../shared/hooks/useTheme";
-import type { Theme } from "../../../contexts/ThemeContext.types";
-import { SettingsCard } from "./shared/SettingsCard";
+import type { ThemeMode } from "../../../contexts/ThemeContext.types";
+import { SettingsPageSection } from "./shared/SettingsPageSection";
 
-function ThemeModeTile({
-  label,
+function ControlRow({
   icon,
-  selected,
-  onSelect,
+  title,
+  description,
+  children,
 }: {
-  label: string;
   icon: React.ReactNode;
-  selected: boolean;
-  onSelect: () => void;
+  title: string;
+  description: string;
+  children: React.ReactNode;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onSelect}
-      aria-pressed={selected}
-      className={`relative flex min-h-24 flex-col items-center justify-center gap-2 rounded-xl border p-4 transition-all ${
-        selected
-          ? "border-primary-300/40 bg-primary-300/10 text-primary-300 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-primary-300)_5%,transparent)]"
-          : "border-border/55 bg-ink-100/48 text-txt-3 hover:border-primary-300/28 hover:bg-ink-300/60"
-      }`}
-    >
-      <span className="flex items-center justify-center">{icon}</span>
-      <span className={`text-xs-plus font-semibold ${selected ? "text-primary-300" : "text-txt-2"}`}>
-        {label}
+    <div className="flex flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center">
+      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-300/9 text-primary-300">
+        {icon}
       </span>
-    </button>
-  );
-}
-
-function SkinTile({
-  skin,
-  theme,
-  label,
-  selected,
-  onSelect,
-}: {
-  skin: TapizSkin;
-  theme: Theme;
-  label: string;
-  selected: boolean;
-  onSelect: () => void;
-}) {
-  const preview = skin.preview[theme];
-  return (
-    <button
-      type="button"
-      onClick={onSelect}
-      aria-pressed={selected}
-      className={`flex min-h-16 items-center gap-3 rounded-xl border p-3.5 text-left transition-all ${
-        selected
-          ? "border-primary-300/40 bg-primary-300/10"
-          : "border-border/55 bg-ink-100/48 hover:border-primary-300/28 hover:bg-ink-300/60"
-      }`}
-    >
-      <span
-        className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border/60"
-        style={{ background: preview.surface }}
-      >
-        <span className="flex items-center gap-0.5">
-          <span className="h-3 w-1.5 rounded-full" style={{ background: preview.accent }} />
-          <span className="h-3 w-1.5 rounded-full" style={{ background: preview.signal }} />
-        </span>
-      </span>
-      <span className="min-w-0 flex-1 font-display text-sm font-semibold text-txt-1">
-        {label}
-      </span>
-      {selected && (
-        <span className="shrink-0 text-primary-300">
-          <Check size={16} />
-        </span>
-      )}
-    </button>
+      <div className="min-w-0 flex-1">
+        <div className="text-sm font-semibold text-txt-1">{title}</div>
+        <p className="mt-1 text-xs-plus leading-relaxed text-txt-2">{description}</p>
+      </div>
+      <div className="w-full sm:w-60">{children}</div>
+    </div>
   );
 }
 
 export function AppearanceSection() {
   const { t } = useNamespace("settings");
   const { theme, themeMode, setThemeMode, skin, setSkin } = useTheme();
+  const selectedSkin = TAPIZ_SKINS.find((item) => item.id === skin) ?? TAPIZ_SKINS[0];
+  const preview = selectedSkin.preview[theme];
+  const themeIcon =
+    themeMode === "light" ? <Sun size={17} /> : themeMode === "dark" ? <Moon size={17} /> : <Monitor size={17} />;
 
   return (
-    <div className="space-y-4">
-      <SettingsCard>
-        <h3 className="mb-1 font-display text-sm-plus font-bold text-txt-1">
-          {t("appearance.themeTitle")}
-        </h3>
-        <p className="mb-3 text-xs-plus leading-snug text-txt-3">
-          {t("appearance.themeDesc")}
-        </p>
-        <div className="grid grid-cols-3 gap-2.5">
-          <ThemeModeTile
-            label={t("appearance.light")}
-            icon={<Sun size={20} />}
-            selected={themeMode === "light"}
-            onSelect={() => setThemeMode("light")}
-          />
-          <ThemeModeTile
-            label={t("appearance.dark")}
-            icon={<Moon size={20} />}
-            selected={themeMode === "dark"}
-            onSelect={() => setThemeMode("dark")}
-          />
-          <ThemeModeTile
-            label={t("appearance.auto")}
-            icon={<Monitor size={20} />}
-            selected={themeMode === "auto"}
-            onSelect={() => setThemeMode("auto")}
-          />
+    <div>
+      <SettingsPageSection
+        title={t("appearance.preferencesTitle")}
+        description={t("appearance.subtitle")}
+      >
+        <div className="overflow-hidden rounded-xl border border-border-hi bg-ink-000/45">
+          <ControlRow
+            icon={themeIcon}
+            title={t("appearance.themeTitle")}
+            description={t("appearance.themeDesc")}
+          >
+            <Select
+              aria-label={t("appearance.themeTitle")}
+              value={themeMode}
+              onChange={(event) => setThemeMode(event.target.value as ThemeMode)}
+              className="h-11 w-full"
+            >
+              <option value="light">{t("appearance.light")}</option>
+              <option value="dark">{t("appearance.dark")}</option>
+              <option value="auto">{t("appearance.auto")}</option>
+            </Select>
+          </ControlRow>
+          <div className="border-t border-border/70">
+            <ControlRow
+              icon={<Palette size={17} />}
+              title={t("appearance.skinTitle")}
+              description={t("appearance.skinDesc")}
+            >
+              <div className="flex items-center gap-2.5">
+                <span
+                  className="flex h-11 w-11 shrink-0 items-center justify-center gap-1 rounded-lg border border-border-hi"
+                  style={{ background: preview.surface }}
+                  aria-hidden="true"
+                >
+                  <span className="h-4 w-1.5 rounded-full" style={{ background: preview.accent }} />
+                  <span className="h-4 w-1.5 rounded-full" style={{ background: preview.signal }} />
+                </span>
+                <Select
+                  aria-label={t("appearance.skinTitle")}
+                  value={skin}
+                  onChange={(event) => setSkin(event.target.value as TapizSkinId)}
+                  className="h-11 min-w-0 flex-1"
+                >
+                  {TAPIZ_SKINS.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {t(`appearance.skins.${item.id}`)}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+            </ControlRow>
+          </div>
         </div>
-      </SettingsCard>
-
-      <SettingsCard>
-        <h3 className="mb-1 font-display text-sm-plus font-bold text-txt-1">
-          {t("appearance.skinTitle")}
-        </h3>
-        <p className="mb-3 text-xs-plus leading-snug text-txt-3">
-          {t("appearance.skinDesc")}
-        </p>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {TAPIZ_SKINS.map((s) => (
-            <SkinTile
-              key={s.id}
-              skin={s}
-              theme={theme}
-              label={t(`appearance.skins.${s.id}`)}
-              selected={skin === s.id}
-              onSelect={() => setSkin(s.id)}
-            />
-          ))}
-        </div>
-      </SettingsCard>
+      </SettingsPageSection>
     </div>
   );
 }

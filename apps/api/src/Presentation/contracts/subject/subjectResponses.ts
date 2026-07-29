@@ -28,6 +28,9 @@ export const subjectSchema = z.object({
   weeklyHours: z.record(z.string(), z.int()),
   studyProgramId: z.int().nullable(),
   minAttendancePct: z.int().min(0).max(100).nullable(),
+  // Per-subject rotating-QR cadence in seconds; `null` = inherit the global default.
+  // Additive and nullable, so existing clients that ignore it are unaffected.
+  qrRotateIntervalSec: z.int().min(10).max(300).nullable(),
   isActive: z.boolean(),
   allowSelfEnrollment: z.boolean(),
   enrollCode: z.string().nullable().optional(),

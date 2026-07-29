@@ -4,6 +4,11 @@ import type { WeeklyDigestService } from "../../../Application/services/report/W
 import { sendError } from "../../middleware/errorHandler";
 
 /**
+ * @deprecated Superseded by `/reports/digest/run?cadence=weekly` (#71), which covers both cadences
+ * and both audiences. Kept mounted so the existing `weekly-digest.yml` workflow keeps working until
+ * it is retired in favour of `digest-weekly.yml` — do not enable both schedules at once, or the
+ * weekly digest goes out twice.
+ *
  * POST /reports/weekly-digest/run — protected external cron endpoint; requires the
  * CRON_SECRET bearer token. Same precedent as `/storage/quota-alerts/run`/`/retention/run`:
  * a scheduled job, not a user, so no `ContractSecurity` variant fits — stays outside

@@ -9,7 +9,8 @@
     "banks": "Question banks",
     "quizzes": "Quizzes",
     "practical": "Practical assessment",
-    "examDraw": "Exam questions"
+    "examDraw": "Exam questions",
+    "flashcards": "Flashcards"
   },
   "gradingQueue": {
     "title": "Grading queue",
@@ -161,7 +162,9 @@
     "pdfExportIncludeAnswers": "Include answers",
     "pdfExportConfirm": "Export PDF",
     "pdfExportSuccess": "PDF exported successfully.",
-    "pdfExportError": "Failed to export PDF."
+    "pdfExportError": "Failed to export PDF.",
+    "publishFlashcards": "Publish as flashcards",
+    "publishFlashcardsSuccess": "Flashcard set created. Release it when you are ready for students to see it."
   },
   "quiz": {
     "noAttempts": "You haven't taken this quiz yet.",
@@ -289,7 +292,17 @@
     "liveSecondsAgo": "{{count}}s ago",
     "liveMinutesAgo": "{{count}}m ago",
     "isPractice": "Practice quiz",
-    "isPracticeHint": "Students can retake it as often as they like and no grade is recorded."
+    "isPracticeHint": "Students can retake it as often as they like and no grade is recorded.",
+    "availability": {
+      "title": "Group schedules",
+      "description": "Give a group its own opening and closing time, so two lab groups can sit this quiz at different times.",
+      "replacesWarning": "A group schedule replaces the quiz schedule for that group. Its members can only take the quiz inside the times you set here, not during the quiz's own window.",
+      "noTeams": "This subject has no groups yet. Create groups first to schedule them separately.",
+      "usingCustomWindow": "Own schedule",
+      "usingQuizWindow": "Follows the quiz",
+      "saveWindow": "Save schedule",
+      "useQuizWindow": "Follow the quiz"
+    }
   },
   "practical": {
     "downloadError": "Error downloading file",

@@ -1,5 +1,7 @@
 import { z } from "zod";
 import type { LoginResult } from "../../../Domain/dto/auth/LoginResult";
+// Pure Domain constants (no DB/DI imports), so this stays safe for the standalone OpenAPI build.
+import { DIGEST_CADENCES } from "../../../Domain/models/DigestCadence";
 import { serializeDates } from "../respond";
 
 /**
@@ -84,7 +86,14 @@ export const assistantProfileSchema = z.object({
 
 export const assistantEmailPreferencesSchema = z.object({
   sessionSummaryEmailEnabled: z.boolean(),
+  /** @deprecated Superseded by `digestCadence` (#71); kept in the response for older clients. */
   weeklyDigestEmailEnabled: z.boolean(),
+  digestCadence: z.enum(DIGEST_CADENCES),
+});
+
+/** Students' only email preference today — see `updateStudentEmailPreferencesSchema`. */
+export const studentEmailPreferencesSchema = z.object({
+  digestCadence: z.enum(DIGEST_CADENCES),
 });
 
 /**

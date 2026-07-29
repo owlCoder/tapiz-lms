@@ -18,7 +18,8 @@
     "reports": "Rapports",
     "compare": "Comparaison",
     "studentTrend": "Tendances étudiantes",
-    "weeklyTrend": "Tendance hebdomadaire"
+    "weeklyTrend": "Tendance hebdomadaire",
+    "heatmap": "Créneaux horaires"
   },
   "kpi": {
     "enrolledStudents": "Étudiants inscrits",
@@ -91,6 +92,34 @@
     "gradeCohortCompare": {
       "noData": "Aucune donnée de répartition des notes disponible",
       "tooltip": "{{label}} : {{count}} étudiants"
+    },
+    "heatmap": {
+      "title": "Présence par créneau horaire",
+      "subtitle": "Taux de présence par jour de la semaine et par heure, à l'heure de {{timezone}}",
+      "retentionNotice": "Couvre l'année académique en cours et la précédente. Les années antérieures ne sont conservées qu'en totaux, sans l'horaire.",
+      "noData": "Pas encore assez de séances pour afficher les créneaux",
+      "allSuppressed": "{{count}} créneaux sont masqués car ils comptent moins de {{min}} séances chacun",
+      "legendLow": "Présence plus faible",
+      "legendHigh": "Présence plus forte",
+      "legendSuppressed": "Les créneaux de moins de {{min}} séances restent vides",
+      "cellTooltip": "{{day}} à {{hour}}:00, {{pct}}% de présence sur {{sessions}} séances ({{attendances}} pointages)",
+      "emptyCell": "{{day}} à {{hour}}:00, aucune donnée",
+      "tableCaption": "Taux de présence par jour de la semaine et par heure",
+      "dayColumn": "Jour de la semaine",
+      "weekdays": [
+        "Lun",
+        "Mar",
+        "Mer",
+        "Jeu",
+        "Ven",
+        "Sam",
+        "Dim"
+      ],
+      "csvDay": "Jour de la semaine",
+      "csvHour": "Heure",
+      "csvSessions": "Séances",
+      "csvAttendances": "Présences",
+      "csvRate": "Taux de présence"
     }
   },
   "table": {

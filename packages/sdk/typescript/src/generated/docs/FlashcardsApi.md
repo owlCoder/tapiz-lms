@@ -16,6 +16,13 @@ All URIs are relative to */api*
 |[**flashcardShareLinkRevoke**](#flashcardsharelinkrevoke) | **DELETE** /flashcards/sets/{id}/share | |
 |[**flashcardUpdate**](#flashcardupdate) | **PATCH** /flashcards/sets/{id}/cards/{cardId} | |
 |[**publicFlashcardSetGet**](#publicflashcardsetget) | **GET** /public/flashcard-sets/{token} | |
+|[**publishedFlashcardSetCards**](#publishedflashcardsetcards) | **GET** /published-flashcards/{id}/cards | |
+|[**publishedFlashcardSetCreate**](#publishedflashcardsetcreate) | **POST** /published-flashcards/bank/{bankId} | |
+|[**publishedFlashcardSetDelete**](#publishedflashcardsetdelete) | **DELETE** /published-flashcards/{id} | |
+|[**publishedFlashcardSetList**](#publishedflashcardsetlist) | **GET** /published-flashcards/mine | |
+|[**publishedFlashcardSetPublish**](#publishedflashcardsetpublish) | **PATCH** /published-flashcards/{id}/publish | |
+|[**studentPublishedFlashcardCards**](#studentpublishedflashcardcards) | **GET** /published-flashcards/study/{id}/cards | |
+|[**studentPublishedFlashcardSetList**](#studentpublishedflashcardsetlist) | **GET** /published-flashcards/subject/{subjectId} | |
 
 # **flashcardCreate**
 > FlashcardList200ResponseInner flashcardCreate(flashcardCreateRequest)
@@ -673,6 +680,380 @@ No authorization required
 |**400** | Error |  -  |
 |**404** | Error |  -  |
 |**410** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **publishedFlashcardSetCards**
+> Array<StudentPublishedFlashcardCards200ResponseInner> publishedFlashcardSetCards()
+
+
+### Example
+
+```typescript
+import {
+    FlashcardsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new FlashcardsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.publishedFlashcardSetCards(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<StudentPublishedFlashcardCards200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **publishedFlashcardSetCreate**
+> PublishedFlashcardSetList200ResponseInner publishedFlashcardSetCreate(publishedFlashcardSetCreateRequest)
+
+
+### Example
+
+```typescript
+import {
+    FlashcardsApi,
+    Configuration,
+    PublishedFlashcardSetCreateRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new FlashcardsApi(configuration);
+
+let bankId: number; // (default to undefined)
+let publishedFlashcardSetCreateRequest: PublishedFlashcardSetCreateRequest; //
+
+const { status, data } = await apiInstance.publishedFlashcardSetCreate(
+    bankId,
+    publishedFlashcardSetCreateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **publishedFlashcardSetCreateRequest** | **PublishedFlashcardSetCreateRequest**|  | |
+| **bankId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**PublishedFlashcardSetList200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **publishedFlashcardSetDelete**
+> NewsDelete200Response publishedFlashcardSetDelete()
+
+
+### Example
+
+```typescript
+import {
+    FlashcardsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new FlashcardsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.publishedFlashcardSetDelete(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**NewsDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **publishedFlashcardSetList**
+> Array<PublishedFlashcardSetList200ResponseInner> publishedFlashcardSetList()
+
+
+### Example
+
+```typescript
+import {
+    FlashcardsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new FlashcardsApi(configuration);
+
+const { status, data } = await apiInstance.publishedFlashcardSetList();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<PublishedFlashcardSetList200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **publishedFlashcardSetPublish**
+> PublishedFlashcardSetList200ResponseInner publishedFlashcardSetPublish(publishedFlashcardSetPublishRequest)
+
+
+### Example
+
+```typescript
+import {
+    FlashcardsApi,
+    Configuration,
+    PublishedFlashcardSetPublishRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new FlashcardsApi(configuration);
+
+let id: number; // (default to undefined)
+let publishedFlashcardSetPublishRequest: PublishedFlashcardSetPublishRequest; //
+
+const { status, data } = await apiInstance.publishedFlashcardSetPublish(
+    id,
+    publishedFlashcardSetPublishRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **publishedFlashcardSetPublishRequest** | **PublishedFlashcardSetPublishRequest**|  | |
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**PublishedFlashcardSetList200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **studentPublishedFlashcardCards**
+> Array<StudentPublishedFlashcardCards200ResponseInner> studentPublishedFlashcardCards()
+
+
+### Example
+
+```typescript
+import {
+    FlashcardsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new FlashcardsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.studentPublishedFlashcardCards(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<StudentPublishedFlashcardCards200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **studentPublishedFlashcardSetList**
+> Array<StudentPublishedFlashcardSetList200ResponseInner> studentPublishedFlashcardSetList()
+
+
+### Example
+
+```typescript
+import {
+    FlashcardsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new FlashcardsApi(configuration);
+
+let subjectId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.studentPublishedFlashcardSetList(
+    subjectId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **subjectId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**Array<StudentPublishedFlashcardSetList200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -17,6 +17,7 @@ interface UseSubjectFormReturn {
   formWeeklyHours: Record<string, number>; setFormWeeklyHours: (v: Record<string, number>) => void;
   formStudyProgramId: number | null; setFormStudyProgramId: (v: number | null) => void;
   formMinAttendancePct: number | null; setFormMinAttendancePct: (v: number | null) => void;
+  formQrRotateIntervalSec: number | null; setFormQrRotateIntervalSec: (v: number | null) => void;
   formLoading: boolean;
   showCreateForm: boolean; setShowCreateForm: (v: boolean) => void;
   editingSubject: Subject | null;
@@ -53,6 +54,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
   const [formWeeklyHours, setFormWeeklyHours] = useState<Record<string, number>>({});
   const [formStudyProgramId, setFormStudyProgramId] = useState<number | null>(null);
   const [formMinAttendancePct, setFormMinAttendancePct] = useState<number | null>(null);
+  const [formQrRotateIntervalSec, setFormQrRotateIntervalSec] = useState<number | null>(null);
   const [formLoading, setFormLoading]         = useState(false);
   const [showCreateForm, setShowCreateForm]   = useState(false);
   const [editingSubject, setEditingSubject]   = useState<Subject | null>(null);
@@ -73,13 +75,14 @@ export function useSubjectForm(): UseSubjectFormReturn {
     setFormWeeklyHours({});
     setFormStudyProgramId(null);
     setFormMinAttendancePct(null);
+    setFormQrRotateIntervalSec(null);
     resetTemplate();
   };
 
   const startCreate = () => {
     setEditingSubject(null); setFormName(""); setFormCode("");
     setFormAcademicYear(DEFAULT_YEAR); setFormThreshold(30); setFormSmer("PR");
-    setFormSessionTypeLimits({}); setFormWeeklyHours({}); setFormStudyProgramId(null); setFormMinAttendancePct(null); setShowCreateForm(true);
+    setFormSessionTypeLimits({}); setFormWeeklyHours({}); setFormStudyProgramId(null); setFormMinAttendancePct(null); setFormQrRotateIntervalSec(null); setShowCreateForm(true);
     resetTemplate();
   };
 
@@ -91,6 +94,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
     setFormWeeklyHours(s.weeklyHours ?? {});
     setFormStudyProgramId(s.studyProgramId ?? null);
     setFormMinAttendancePct(s.minAttendancePct ?? null);
+    setFormQrRotateIntervalSec(s.qrRotateIntervalSec ?? null);
     setShowCreateForm(false);
     resetTemplate();
   };
@@ -109,6 +113,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
     setFormWeeklyHours(subject.weeklyHours ?? {});
     setFormStudyProgramId(subject.studyProgramId ?? null);
     setFormMinAttendancePct(subject.minAttendancePct ?? null);
+    setFormQrRotateIntervalSec(subject.qrRotateIntervalSec ?? null);
   };
 
   const toggleTemplateAssistant = (assistantId: number) => {
@@ -135,7 +140,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
         cancelForm(); onDone(res.data.subject);
         if (res.data.columnCloneIncomplete) onWarning?.(tSubjects("form.templateCloneIncomplete", { count: res.data.clonedColumnCount }));
       } else {
-        const res = await subjectService.create(formName, formCode, formAcademicYear, formThreshold, formSmer, formSessionTypeLimits, formMinAttendancePct, formWeeklyHours, formStudyProgramId);
+        const res = await subjectService.create(formName, formCode, formAcademicYear, formThreshold, formSmer, formSessionTypeLimits, formMinAttendancePct, formWeeklyHours, formStudyProgramId, formQrRotateIntervalSec);
         cancelForm(); onDone(res.data);
       }
     } catch (e) {
@@ -157,6 +162,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
         weeklyHours: formWeeklyHours,
         studyProgramId: formStudyProgramId,
         minAttendancePct: formMinAttendancePct,
+        qrRotateIntervalSec: formQrRotateIntervalSec,
       });
       cancelForm(); onDone(res.data, selectedSubjectId === editingSubject.id);
     } catch (e) {
@@ -173,6 +179,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
     formWeeklyHours, setFormWeeklyHours,
     formStudyProgramId, setFormStudyProgramId,
     formMinAttendancePct, setFormMinAttendancePct,
+    formQrRotateIntervalSec, setFormQrRotateIntervalSec,
     formLoading, showCreateForm, setShowCreateForm,
     editingSubject, templateSubjectId, selectedTemplateAssistantIds,
     copyMaterials, setCopyMaterials,

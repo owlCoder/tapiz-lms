@@ -5,6 +5,7 @@ import {
 import { sql } from "drizzle-orm";
 import { assistants, students } from "./auth.schema";
 import { subjects } from "./subject.schema";
+import { projectTeams } from "./team.schema";
 
 export const questionBanks = pgTable("question_banks", {
   id:           serial("id").primaryKey(),
@@ -199,6 +200,43 @@ export const questionTagAssignments = pgTable("question_tag_assignments", {
   index("idx_question_tag_assignments_tag").on(t.tag_id),
 ]);
 
+/**
+ * Per-team availability window override for a quiz (proposal #52).
+ *
+ * WHY `project_teams` AND NOT `student_groups`: `student_groups` (timetable.schema.ts) is one of
+ * the 13 timetable tables deliberately NOT applied to production while that feature is disabled
+ * (see apps/api/CLAUDE.md). Building on it would ship a feature that is dead on prod.
+ * `project_teams` / `project_team_members` are live, subject-scoped, and already the group concept
+ * assistants use for lab groups.
+ *
+ * PRECEDENCE (see QuizAvailabilityService for the full rationale):
+ * an explicit team override fully REPLACES the quiz's global `opensAt`/`closesAt` for that team's
+ * members; a student with no override keeps the global window. Both bounds are stored together and
+ * applied as a pair — never mixed field-by-field with the global window, so an assistant reading a
+ * team's window in the UI sees exactly what that team gets.
+ *
+ * The multi-team case is structurally impossible today: `uq_project_team_members_subject_student`
+ * (team.schema.ts) allows a student at most one team per subject, and a quiz belongs to exactly one
+ * subject. The resolver still orders deterministically (lowest team id) so that if that uniqueness
+ * constraint is ever relaxed, behaviour stays defined rather than depending on row order.
+ */
+export const quizTeamWindows = pgTable("quiz_team_windows", {
+  id:       serial("id").primaryKey(),
+  quiz_id:  integer("quiz_id").notNull().references(() => quizzes.id, { onDelete: "cascade" }),
+  team_id:  integer("team_id").notNull().references(() => projectTeams.id, { onDelete: "cascade" }),
+  opensAt:  timestamp("opensAt", { withTimezone: true }),
+  closesAt: timestamp("closesAt", { withTimezone: true }),
+  createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  // One window per (quiz, team) — an upsert target, so "set the window" is idempotent.
+  uniqueIndex("uq_quiz_team_windows_quiz_team").on(t.quiz_id, t.team_id),
+  // Covers the hot resolver path: given a quiz + the student's team ids, fetch the window.
+  index("idx_quiz_team_windows_quiz").on(t.quiz_id),
+  index("idx_quiz_team_windows_team").on(t.team_id),
+]);
+
+export type QuizTeamWindowRow     = typeof quizTeamWindows.$inferSelect;
 export type QuestionBankRow       = typeof questionBanks.$inferSelect;
 export type QuestionBankSubjectRow = typeof questionBankSubjects.$inferSelect;
 export type QuestionRow           = typeof questions.$inferSelect;

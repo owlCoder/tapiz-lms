@@ -10,10 +10,11 @@ import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
 import { ExamDrawView, QuestionBankList, QuizList } from "../../../features/knowledge";
 import { PracticalActivityList } from "../../../features/knowledge";
+import { PublishedFlashcardSetList } from "../../../features/flashcards";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 
-type KnowledgeTab = "banks" | "quizzes" | "practical" | "examDraw";
+type KnowledgeTab = "banks" | "quizzes" | "practical" | "examDraw" | "flashcards";
 
 export default function KnowledgePage() {
   const { t } = useNamespace("knowledge");
@@ -23,6 +24,7 @@ export default function KnowledgePage() {
     { id: "quizzes",  label: t("tabs.quizzes"),  icon: <Icon.CheckSquare size={14} /> },
     { id: "practical",label: t("tabs.practical"), icon: <Icon.FileUpload size={14} /> },
     { id: "examDraw", label: t("tabs.examDraw"),   icon: <Icon.GraduationCap size={14} /> },
+    { id: "flashcards", label: t("tabs.flashcards"), icon: <Icon.Layers size={14} /> },
   ];
   const { data: rawSubjects = [], isLoading } = useMySubjects();
   const subjects = rawSubjects
@@ -89,6 +91,7 @@ export default function KnowledgePage() {
                     <>
                       <SectionHeader num="01" title={TABS[activeTabIndex]?.label ?? ""} />
                       {activeTab === "banks"     && <QuestionBankList subjectId={resolvedId} />}
+                      {activeTab === "flashcards" && <PublishedFlashcardSetList subjectId={resolvedId} />}
                       {activeTab === "quizzes"   && <QuizList subjectId={resolvedId} />}
                       {activeTab === "practical" && (
                         <PracticalActivityList

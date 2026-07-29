@@ -22,7 +22,18 @@ export const assistants = pgTable("assistants", {
   // Default true: preserves today's always-on behavior for the existing per-session summary mail.
   sessionSummaryEmailEnabled: boolean("sessionSummaryEmailEnabled").notNull().default(true),
   // Default false: new feature, opt-in only.
+  //
+  // Superseded by `digestCadence` (#71) but deliberately kept: dropping it in the same deploy
+  // that adds the replacement would break any warm Vercel instance still running the previous
+  // build. Both are written together so they never disagree; drop this in a later migration once
+  // no deployed build reads it.
   weeklyDigestEmailEnabled:   boolean("weeklyDigestEmailEnabled").notNull().default(false),
+  // Digest cadence (#71): 'off' | 'daily' | 'weekly'. A three-state choice, so not a second
+  // boolean — two booleans would make "daily AND weekly" representable and force every reader to
+  // invent a precedence rule. Values are constrained by Zod at the edge and a CHECK in
+  // `sql/migrations/2026-07-29_digest_cadence.sql`; existing opted-in assistants are backfilled to
+  // 'weekly' there, so nobody's digest changes on deploy.
+  digestCadence:              varchar("digestCadence", { length: 10 }).notNull().default("off"),
 });
 
 export const students = pgTable("students", {
@@ -54,6 +65,11 @@ export const students = pgTable("students", {
   // noise stops nagging. Notifications are still created and still listed — only the count is
   // muted, so nothing is lost and the student can read them whenever they choose.
   notificationsSnoozedUntil: timestamp("notifications_snoozed_until", { withTimezone: true }),
+  // Digest cadence (#71): 'off' | 'daily' | 'weekly'. Students have never received a digest, so
+  // every existing row stays 'off' — there is no backfill. Enrolling a whole student body into a
+  // recurring email without asking is how the channel gets muted, and a periodic summary is not
+  // safely "transactional" under CAN-SPAM/GDPR reasoning. Students opt in from settings.
+  digestCadence:             varchar("digestCadence", { length: 10 }).notNull().default("off"),
 });
 
 export const superAdmins = pgTable("super_admins", {

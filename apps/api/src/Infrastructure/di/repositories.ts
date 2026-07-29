@@ -37,6 +37,7 @@ import { SheetVersionBaseRepository } from "../repositories/SheetVersionBaseRepo
 import { AttendanceBaseRepository } from "../repositories/attendance/AttendanceBaseRepository";
 import { AttendanceStatisticsRepository } from "../repositories/attendance/AttendanceStatisticsRepository";
 import { AttendanceWeeklyTrendRepository } from "../repositories/attendance/AttendanceWeeklyTrendRepository";
+import { AttendanceHeatmapRepository } from "../repositories/attendance/AttendanceHeatmapRepository";
 import { EnrollmentChecker } from "../repositories/student_subject/EnrollmentChecker";
 import { FormBaseRepository } from "../repositories/form/FormBaseRepository";
 import { FormResponseRepository } from "../repositories/form/FormResponseRepository";
@@ -60,11 +61,13 @@ import { MaterialPublicTokenRepository } from "../repositories/material/Material
 import { FlashcardSetRepository } from "../repositories/flashcard/FlashcardSetRepository";
 import { FlashcardRepository } from "../repositories/flashcard/FlashcardRepository";
 import { FlashcardPublicTokenRepository } from "../repositories/flashcard/FlashcardPublicTokenRepository";
+import { PublishedFlashcardSetRepository } from "../repositories/flashcard/PublishedFlashcardSetRepository";
 import { QuestionBankRepository } from "../repositories/knowledge/QuestionBankRepository";
 import { QuestionRepository } from "../repositories/knowledge/QuestionRepository";
 import { QuestionTagRepository } from "../repositories/knowledge/QuestionTagRepository";
 import { QuizReadRepository } from "../repositories/knowledge/QuizReadRepository";
 import { QuizWriteRepository } from "../repositories/knowledge/QuizWriteRepository";
+import { QuizTeamWindowRepository } from "../repositories/knowledge/QuizTeamWindowRepository";
 import { QuizAttemptRepository } from "../repositories/knowledge/QuizAttemptRepository";
 import { PracticalActivityRepository } from "../repositories/knowledge/PracticalActivityRepository";
 import { SuperAdminRepository } from "../repositories/SuperAdminRepository";
@@ -99,6 +102,7 @@ export interface AppRepositories extends PlanningRepositories, InfraRepositories
   attendanceBaseRepo:     AttendanceBaseRepository;
   attendanceStatsRepo:    AttendanceStatisticsRepository;
   attendanceWeeklyTrendRepo: AttendanceWeeklyTrendRepository;
+  attendanceHeatmapRepo:  AttendanceHeatmapRepository;
   enrollmentChecker:      EnrollmentChecker;
   formBaseRepo:           FormBaseRepository;
   formResponseRepo:       FormResponseRepository;
@@ -122,12 +126,14 @@ export interface AppRepositories extends PlanningRepositories, InfraRepositories
   flashcardSetRepo:            FlashcardSetRepository;
   flashcardRepo:               FlashcardRepository;
   flashcardPublicTokenRepo:    FlashcardPublicTokenRepository;
+  publishedFlashcardSetRepo:   PublishedFlashcardSetRepository;
   questionBankRepo:       QuestionBankRepository;
   questionRepo:           QuestionRepository;
   questionTagRepo:        QuestionTagRepository;
   quizReadRepo:           QuizReadRepository;
   quizWriteRepo:          QuizWriteRepository;
   quizAttemptRepo:        QuizAttemptRepository;
+  quizTeamWindowRepo:     QuizTeamWindowRepository;
   practicalRepo:          PracticalActivityRepository;
   superAdminRepo:         SuperAdminRepository;
   facultyManagerRepo:     FacultyManagerRepository;

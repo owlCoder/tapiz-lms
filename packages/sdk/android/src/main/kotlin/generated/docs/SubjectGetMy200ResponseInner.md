@@ -14,6 +14,7 @@
 | **weeklyHours** | **kotlin.collections.Map&lt;kotlin.String, kotlin.Int&gt;** |  |  |
 | **studyProgramId** | **kotlin.Int** |  |  |
 | **minAttendancePct** | **kotlin.Int** |  |  |
+| **qrRotateIntervalSec** | **kotlin.Int** |  |  |
 | **isActive** | **kotlin.Boolean** |  |  |
 | **allowSelfEnrollment** | **kotlin.Boolean** |  |  |
 | **smer** | **kotlin.String** |  |  |

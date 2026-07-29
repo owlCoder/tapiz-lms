@@ -56,3 +56,26 @@ export const quizSubmitBodySchema = z.object({
 export const saveDraftBodySchema = z.object({
   answers: z.record(z.string(), z.array(id)),
 });
+
+// ── Per-team quiz availability windows (proposal #52) ─────────────────────────
+
+export const quizTeamWindowParamSchema = z.object({ quizId: id, teamId: id });
+
+/**
+ * `{ offset: true }` follows the established convention in this repo (`formSchemas`,
+ * `materialSchemas`, `officeHoursSchemas`, `postSchemas`, `resourceBookingSchemas` all define the
+ * same local `isoDateTime`). It matters here because the web client builds these values with
+ * `localDatetimeToIso`, which emits a local offset (`...+01:00`) rather than `Z` — plain
+ * `.datetime()` rejects offsets and would 400 every save from a non-UTC browser.
+ */
+const isoDateTime = z.string().datetime({ offset: true });
+
+/**
+ * Both bounds are required (nullable, not optional) so a write always states the complete window.
+ * A partial patch would let an assistant change one bound and leave the other at whatever it was,
+ * which is the field-by-field merge this feature deliberately avoids — see QuizAvailabilityService.
+ */
+export const setQuizTeamWindowBodySchema = z.object({
+  opensAt:  isoDateTime.nullable(),
+  closesAt: isoDateTime.nullable(),
+});

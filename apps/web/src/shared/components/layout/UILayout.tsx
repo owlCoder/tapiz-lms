@@ -49,7 +49,6 @@ export default function Layout({
   useCommandPalette();
   useApplySkin();
 
-  const [showSettings, setShowSettings] = useState(false);
   const [showAppearance, setShowAppearance] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [showWhatsNew, setShowWhatsNew] = useState(false);
@@ -72,6 +71,12 @@ export default function Layout({
   const isSuperAdmin = user?.role === "super_admin";
   const isFacultyManager = user?.role === "faculty_manager";
   const isAssistant = user?.role === "assistant";
+  const settingsPath =
+    user?.role === "super_admin" ? "/super-admin/settings" :
+    user?.role === "faculty_manager" ? "/faculty-manager/settings" :
+    user?.role === "assistant" ? "/assistant/settings" :
+    "/dashboard/settings";
+  const isSettingsRoute = location.pathname.endsWith("/settings");
   const needsInstitutionSetup =
     (isAssistant || isStudent) &&
     (!user?.universityId || !user?.facultyId);
@@ -89,6 +94,12 @@ export default function Layout({
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
+
+  useEffect(() => {
+    const openGuide = () => setShowOnboarding(true);
+    window.addEventListener("tapiz:open-guide", openGuide);
+    return () => window.removeEventListener("tapiz:open-guide", openGuide);
+  }, []);
 
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
@@ -123,7 +134,10 @@ export default function Layout({
         user={user}
         navItems={navItems}
         location={location}
-        onSettingsClick={() => setShowSettings(true)}
+        onSettingsClick={() => {
+          setMobileMenuOpen(false);
+          navigate(settingsPath);
+        }}
         onAppearanceClick={() => setShowAppearance(true)}
         onGuideClick={!isStudent ? () => setShowOnboarding(true) : undefined}
         onLogout={handleLogout}
@@ -140,16 +154,13 @@ export default function Layout({
           navItems={navItems}
           collapsed={sidebarCollapsed}
           isStudent={isStudent}
-          showSettings={showSettings}
           showOnboarding={!isSuperAdmin && !isFacultyManager && showOnboarding}
           onToggleCollapse={() => setSidebarCollapsed((v) => {
             localStorage.setItem("sidebar-collapsed", String(!v));
             return !v;
           })}
-          onSettingsOpen={() => setShowSettings(true)}
-          onSettingsClose={() => setShowSettings(false)}
+          onSettingsOpen={() => navigate(settingsPath)}
           onOnboardingClose={() => setShowOnboarding(false)}
-          onGuideOpen={() => setShowOnboarding(true)}
           onWhatsNewOpen={() => {
             setWhatsNewOpenCount((c) => c + 1);
             setShowWhatsNew(true);
@@ -164,7 +175,7 @@ export default function Layout({
         {/* Main content */}
         <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto">
           <div className={`${wide ? "max-w-screen-2xl" : "max-w-5xl"} mx-auto w-full px-6`}>
-            <PageSearchBar />
+            {!isSettingsRoute && <PageSearchBar />}
             <div
               key={location.pathname}
               className="pb-6 animate-fade-in-up [animation-delay:60ms]"

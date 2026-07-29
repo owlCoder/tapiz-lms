@@ -7,6 +7,7 @@ All URIs are relative to */api*
 | [**authChangePassword**](AuthApi.md#authChangePassword) | **POST** auth/change-password |  |
 | [**authDeactivateStudentAccount**](AuthApi.md#authDeactivateStudentAccount) | **POST** auth/deactivate-student-account |  |
 | [**authGetAdminProfile**](AuthApi.md#authGetAdminProfile) | **GET** auth/admin-profile |  |
+| [**authGetStudentEmailPreferences**](AuthApi.md#authGetStudentEmailPreferences) | **GET** auth/student-email-preferences |  |
 | [**authGetStudentProfile**](AuthApi.md#authGetStudentProfile) | **GET** auth/student-profile |  |
 | [**authLogin**](AuthApi.md#authLogin) | **POST** auth/login |  |
 | [**authRefresh**](AuthApi.md#authRefresh) | **POST** auth/refresh |  |
@@ -14,6 +15,7 @@ All URIs are relative to */api*
 | [**authRequestPasswordReset**](AuthApi.md#authRequestPasswordReset) | **POST** auth/request-password-reset |  |
 | [**authToggle2fa**](AuthApi.md#authToggle2fa) | **POST** auth/toggle-2fa |  |
 | [**authTwoFAStatus**](AuthApi.md#authTwoFAStatus) | **GET** auth/2fa-status |  |
+| [**authUpdateStudentEmailPreferences**](AuthApi.md#authUpdateStudentEmailPreferences) | **PATCH** auth/student-email-preferences |  |
 | [**authUpdateStudentProfile**](AuthApi.md#authUpdateStudentProfile) | **PATCH** auth/student-profile |  |
 | [**authVerify2fa**](AuthApi.md#authVerify2fa) | **POST** auth/verify-2fa |  |
 
@@ -123,6 +125,43 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**AuthGetAdminProfile200Response**](AuthGetAdminProfile200Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(AuthApi::class.java)
+
+launch(Dispatchers.IO) {
+    val result : AuthGetStudentEmailPreferences200Response = webService.authGetStudentEmailPreferences()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AuthGetStudentEmailPreferences200Response**](AuthGetStudentEmailPreferences200Response.md)
 
 ### Authorization
 
@@ -401,6 +440,46 @@ Configure bearerAuth:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(AuthApi::class.java)
+val authUpdateStudentEmailPreferencesRequest : AuthUpdateStudentEmailPreferencesRequest =  // AuthUpdateStudentEmailPreferencesRequest | 
+
+launch(Dispatchers.IO) {
+    val result : AuthRegister201Response = webService.authUpdateStudentEmailPreferences(authUpdateStudentEmailPreferencesRequest)
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **authUpdateStudentEmailPreferencesRequest** | [**AuthUpdateStudentEmailPreferencesRequest**](AuthUpdateStudentEmailPreferencesRequest.md)|  | |
+
+### Return type
+
+[**AuthRegister201Response**](AuthRegister201Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

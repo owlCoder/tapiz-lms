@@ -18,7 +18,8 @@
     "reports": "Jelentések",
     "compare": "Összehasonlítás",
     "studentTrend": "Hallgatói trendek",
-    "weeklyTrend": "Heti trend"
+    "weeklyTrend": "Heti trend",
+    "heatmap": "Órarendi sávok"
   },
   "kpi": {
     "enrolledStudents": "Beiratkozott hallgatók",
@@ -91,6 +92,34 @@
     "gradeCohortCompare": {
       "noData": "Nincs elérhető jegyeloszlási adat",
       "tooltip": "{{label}}: {{count}} hallgató"
+    },
+    "heatmap": {
+      "title": "Jelenlét órarendi sávonként",
+      "subtitle": "Jelenléti arány a hét napja és óra szerint, {{timezone}} idő szerint",
+      "retentionNotice": "A jelenlegi és az előző tanévet fedi le. A korábbi évek csak összesítve maradnak meg, a napszak nélkül.",
+      "noData": "Még nincs elég foglalkozás a sávok megjelenítéséhez",
+      "allSuppressed": "{{count}} sáv rejtve van, mert kevesebb mint {{min}} foglalkozás tartozik hozzájuk",
+      "legendLow": "Alacsonyabb jelenlét",
+      "legendHigh": "Magasabb jelenlét",
+      "legendSuppressed": "A {{min}} foglalkozásnál kevesebbet számláló sávok üresen maradnak",
+      "cellTooltip": "{{day}} {{hour}}:00, {{pct}}% jelenlét {{sessions}} foglalkozáson ({{attendances}} regisztrált érkezés)",
+      "emptyCell": "{{day}} {{hour}}:00, nincs adat",
+      "tableCaption": "Jelenléti arány a hét napja és óra szerint",
+      "dayColumn": "A hét napja",
+      "weekdays": [
+        "Hét",
+        "Kedd",
+        "Sze",
+        "Csüt",
+        "Pén",
+        "Szo",
+        "Vas"
+      ],
+      "csvDay": "A hét napja",
+      "csvHour": "Óra",
+      "csvSessions": "Foglalkozások",
+      "csvAttendances": "Jelenlétek",
+      "csvRate": "Jelenléti arány"
     }
   },
   "table": {

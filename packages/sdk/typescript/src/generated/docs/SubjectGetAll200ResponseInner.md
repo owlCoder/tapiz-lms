@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **weeklyHours** | **{ [key: string]: number; }** |  | [default to undefined]
 **studyProgramId** | **number** |  | [default to undefined]
 **minAttendancePct** | **number** |  | [default to undefined]
+**qrRotateIntervalSec** | **number** |  | [default to undefined]
 **isActive** | **boolean** |  | [default to undefined]
 **allowSelfEnrollment** | **boolean** |  | [default to undefined]
 **enrollCode** | **string** |  | [optional] [default to undefined]
@@ -38,6 +39,7 @@ const instance: SubjectGetAll200ResponseInner = {
     weeklyHours,
     studyProgramId,
     minAttendancePct,
+    qrRotateIntervalSec,
     isActive,
     allowSelfEnrollment,
     enrollCode,

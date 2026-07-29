@@ -1,7 +1,7 @@
 export function SettingsCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`rounded-2xl border border-border/40 bg-ink-200/12 p-4 ${className}`}>
+    <section className={`border-t border-border py-7 first:border-t-0 first:pt-0 ${className}`}>
       {children}
-    </div>
+    </section>
   );
 }

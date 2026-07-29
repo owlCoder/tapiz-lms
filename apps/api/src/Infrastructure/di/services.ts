@@ -25,6 +25,7 @@ import type { IInstitutionService }      from "../../Domain/services/institution
 import type { IQuestionBankService }     from "../../Domain/services/knowledge/IQuestionBankService";
 import type { IQuestionTagService }      from "../../Domain/services/knowledge/IQuestionTagService";
 import type { IPracticalActivityService } from "../../Domain/services/knowledge/IPracticalActivityService";
+import type { IQuizAvailabilityService } from "../../Domain/services/knowledge/IQuizAvailabilityService";
 import type { IQuizService }             from "../../Domain/services/knowledge/IQuizService";
 import type { ISubmissionGradingService } from "../../Domain/services/knowledge/ISubmissionGradingService";
 import type { IMaintenanceService }      from "../../Domain/services/maintenance/IMaintenanceService";
@@ -52,6 +53,7 @@ import { buildAcademicServices } from "./services/buildAcademicServices";
 import { buildContentServices } from "./services/buildContentServices";
 import { buildFlashcardServices } from "./services/buildFlashcardServices";
 import type { IFlashcardService } from "../../Domain/services/flashcard/IFlashcardService";
+import type { IPublishedFlashcardService } from "../../Domain/services/flashcard/IPublishedFlashcardService";
 import { buildKnowledgeServices } from "./services/buildKnowledgeServices";
 import { buildAdminServices } from "./services/buildAdminServices";
 import { buildDocumentServices } from "./services/buildDocumentServices";
@@ -102,7 +104,9 @@ export interface AppServices extends PlanningServices, ApiKeyServices, InfraServ
   materialArchiveService:  IMaterialArchiveService;
   materialPublicTokenService: IMaterialPublicTokenService;
   flashcardService:        IFlashcardService;
+  publishedFlashcardService: IPublishedFlashcardService;
   quizService:             IQuizService;
+  quizAvailabilityService: IQuizAvailabilityService;
   bankService:             IQuestionBankService;
   questionTagService:      IQuestionTagService;
   practicalService:        IPracticalActivityService;

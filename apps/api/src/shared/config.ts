@@ -27,6 +27,32 @@ export const JWT_REFRESH_EXPIRY = process.env.JWT_REFRESH_EXPIRY ?? "7d";
 export const SALT_ROUNDS = Math.max(10, getIntEnv("SALT_ROUNDS", 10, 10));
 export const CLIENT_URL = process.env.CLIENT_URL ?? "";
 export const QR_EXPIRY_SEC = getIntEnv("QR_EXPIRY_SECONDS", 300, 1);
+
+// ── Rotating-QR cadence ───────────────────────────────────────────────────────
+// How often the displayed QR token is replaced during a live session. This is the
+// anti-sharing knob: a student who photographs the projected code and sends it to a
+// friend only buys them the remainder of the current window.
+//
+// Default 30s exactly matches the value the web client hardcoded before this became
+// configurable (`rolling-qr-card/constants.ts`'s ROLL_INTERVAL_MS = 30_000), so a
+// subject that sets nothing keeps today's behaviour byte for byte.
+export const QR_ROTATE_INTERVAL_SEC = getIntEnv("QR_ROTATE_INTERVAL_SECONDS", 30, 1);
+
+// Bounds for the per-subject override. Enforced in Zod at the edge (subjectSchemas.ts)
+// and re-clamped in the service, so neither a crafted request nor a stale row can push
+// a room outside a usable range.
+//
+// MIN 10s: the client prefetches the next token ~3s before the countdown hits zero and a
+// rotation is a full network round-trip; below ~10s the QR can be replaced while a phone
+// camera is still focusing on it, so a large lecture hall would see legitimate scans fail.
+// 10s is the shortest window that still leaves a real scan opportunity after the prefetch.
+//
+// MAX 300s: the QR must not outlive the session itself — QR_EXPIRY_SEC defaults to 300s and
+// `sessions.qrExpiresAt` is what the scanner validates against, so a longer roll interval
+// would mean the token never rotates before the session ends, silently degrading to a static
+// code and defeating the anti-sharing purpose entirely.
+export const QR_ROTATE_INTERVAL_MIN_SEC = 10;
+export const QR_ROTATE_INTERVAL_MAX_SEC = 300;
 export const CACHE_PREFIX = process.env.CACHE_PREFIX ?? `tapiz:${process.env.NODE_ENV ?? "dev"}`;
 export const ATTENDANCE_FLUSH_INTERVAL_MS = getIntEnv("ATTENDANCE_FLUSH_INTERVAL_MS", 300000, 1000);
 export const ATTENDANCE_FLUSH_THRESHOLD = getIntEnv("ATTENDANCE_FLUSH_THRESHOLD", 50, 1);

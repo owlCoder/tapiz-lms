@@ -6,7 +6,7 @@ import type { UpdateStudentProfileDto } from "../../dto/auth/UpdateStudentProfil
 import type { UpdateAssistantProfileDto } from "../../dto/auth/UpdateAssistantProfileDto";
 import type { StudentProfileDto } from "../../dto/common/StudentProfileDto";
 import type { AssistantProfileDto } from "../../dto/common/AssistantProfileDto";
-import type { AssistantEmailPreferencesDto } from "./account/IAssistantAccountService";
+import type { AssistantEmailPreferencesDto, StudentEmailPreferencesDto } from "./account/IAssistantAccountService";
 import type { TotpSetupResult, TwoFactorMethod } from "./twofa/ITwoFactorService";
 
 export interface AdminProfileDto {
@@ -40,6 +40,8 @@ export interface IAuthService {
   deactivateAssistant(assistantId: number, password: string): Promise<Result<void>>;
   getAssistantEmailPreferences(assistantId: number): Promise<Result<AssistantEmailPreferencesDto>>;
   updateAssistantEmailPreferences(assistantId: number, dto: Partial<AssistantEmailPreferencesDto>): Promise<Result<void>>;
+  getStudentEmailPreferences(studentId: number): Promise<Result<StudentEmailPreferencesDto>>;
+  updateStudentEmailPreferences(studentId: number, dto: Partial<StudentEmailPreferencesDto>): Promise<Result<void>>;
 
   login(email: string, password: string): Promise<Result<LoginResult>>;
   verify2FA(email: string, code: string): Promise<Result<LoginResult>>;

@@ -17,5 +17,15 @@
 export interface AuthUpdateAssistantEmailPreferencesRequest {
     'sessionSummaryEmailEnabled'?: boolean;
     'weeklyDigestEmailEnabled'?: boolean;
+    'digestCadence'?: AuthUpdateAssistantEmailPreferencesRequestDigestCadenceEnum;
 }
+
+export const AuthUpdateAssistantEmailPreferencesRequestDigestCadenceEnum = {
+    off: 'off',
+    daily: 'daily',
+    weekly: 'weekly',
+} as const;
+
+export type AuthUpdateAssistantEmailPreferencesRequestDigestCadenceEnum = typeof AuthUpdateAssistantEmailPreferencesRequestDigestCadenceEnum[keyof typeof AuthUpdateAssistantEmailPreferencesRequestDigestCadenceEnum];
+
 

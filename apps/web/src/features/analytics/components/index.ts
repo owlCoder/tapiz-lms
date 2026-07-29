@@ -2,7 +2,7 @@
 export { AnalyticsKpiRow } from "./AnalyticsKpiRow";
 export { AnalyticsOverviewTab } from "./AnalyticsOverviewTab";
 export { KpiCard } from "./cards";
-export { AbsenceSpikesChart, CumulativeAttendanceChart, DistributionChart, TrendChart, WeeklyTrendChart, GradeHistogramChart } from "./charts";
+export { AbsenceSpikesChart, CumulativeAttendanceChart, DistributionChart, TrendChart, WeeklyTrendChart, AttendanceHeatmapChart, GradeHistogramChart } from "./charts";
 export { AtRiskList, ComparisonResultSkeleton, ComparisonStudentRow, DirectComparison, DistCompareChart, GradeCohortCompareChart, SessionPicker, SubjectPicker, SubjectSummaryCard, TrendCompareChart } from "./comparison";
 export type { AtRiskListProps, DistCompareChartProps, GradeCohortCompareChartProps, SubjectPickerProps, SubjectSummaryCardProps, TrendCompareChartProps } from "./comparison";
 export { ReportsTab, SubjectReportCard, AtRiskTab, OverviewTab, useSubjectReportMetrics } from "./report";

@@ -3,7 +3,12 @@ import { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Db } from "../../db/index";
 import { assistants } from "../../db/schema";
 import { Assistant } from "../../../Domain/models/Assistant";
-import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
+import {
+  AssistantEmailPreferences,
+  AssistantEmailPreferencesUpdate,
+  IAssistantRepository,
+} from "../../../Domain/repositories/assistant/IAssistantRepository";
+import { toDigestCadence } from "../../../Domain/models/DigestCadence";
 import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 import { AssistantProfileDto } from "../../../Domain/dto/common/AssistantProfileDto";
@@ -102,7 +107,7 @@ export class AssistantRepository implements IAssistantRepository {
     }
   }
 
-  async updateEmailPreferences(id: number, data: { sessionSummaryEmailEnabled?: boolean; weeklyDigestEmailEnabled?: boolean }): Promise<Result<void>> {
+  async updateEmailPreferences(id: number, data: AssistantEmailPreferencesUpdate): Promise<Result<void>> {
     try {
       await this.db.update(assistants).set(data).where(eq(assistants.id, id));
       return Ok(undefined);
@@ -111,12 +116,20 @@ export class AssistantRepository implements IAssistantRepository {
     }
   }
 
-  async getEmailPreferences(id: number): Promise<Result<{ sessionSummaryEmailEnabled: boolean; weeklyDigestEmailEnabled: boolean } | null>> {
+  async getEmailPreferences(id: number): Promise<Result<AssistantEmailPreferences | null>> {
     try {
       const rows = await this.db
-        .select({ sessionSummaryEmailEnabled: assistants.sessionSummaryEmailEnabled, weeklyDigestEmailEnabled: assistants.weeklyDigestEmailEnabled })
+        .select({
+          sessionSummaryEmailEnabled: assistants.sessionSummaryEmailEnabled,
+          weeklyDigestEmailEnabled: assistants.weeklyDigestEmailEnabled,
+          digestCadence: assistants.digestCadence,
+        })
         .from(assistants).where(eq(assistants.id, id)).limit(1);
-      return Ok(rows[0] ?? null);
+      const row = rows[0];
+      if (!row) return Ok(null);
+      // `digestCadence` is a plain varchar to Drizzle; narrow it, defaulting anything unexpected to
+      // 'off' so a stray value sends no mail rather than throwing.
+      return Ok({ ...row, digestCadence: toDigestCadence(row.digestCadence) });
     } catch {
       return Err("Greška pri učitavanju podešavanja email obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
     }

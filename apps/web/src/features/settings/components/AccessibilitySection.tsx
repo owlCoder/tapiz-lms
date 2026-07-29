@@ -1,20 +1,104 @@
-// Settings section for accessibility: UI font scale, reduced motion, underlined links.
+import { Activity, Link2, Select, Switch, Type } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Eye } from "@tapizlabs/ui";
-import { AccessibilityControls } from "../../../shared/components/shared/AccessibilityControls";
-import { SettingsCard } from "./shared/SettingsCard";
+import {
+  useAccessibility,
+  type A11yFontScale,
+} from "../../../shared/hooks/useAccessibility";
+import { SettingsPageSection } from "./shared/SettingsPageSection";
+
+const FONT_OPTIONS: A11yFontScale[] = ["sm", "md", "lg", "xl"];
+
+function PreferenceRow({
+  icon,
+  label,
+  description,
+  checked,
+  onChange,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  description: string;
+  checked: boolean;
+  onChange: (value: boolean) => void;
+}) {
+  return (
+    <div className="flex min-h-20 items-start gap-3 px-4 py-4 sm:items-center">
+      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-300/9 text-primary-300">
+        {icon}
+      </span>
+      <div className="min-w-0 flex-1">
+        <Switch
+          label={<span className="text-sm font-semibold text-txt-1">{label}</span>}
+          description={<span className="text-xs-plus leading-relaxed text-txt-2">{description}</span>}
+          checked={checked}
+          onChange={onChange}
+        />
+      </div>
+    </div>
+  );
+}
 
 export function AccessibilitySection() {
   const { t } = useNamespace("settings");
+  const {
+    fontScale,
+    reduceMotion,
+    underlineLinks,
+    setFontScale,
+    setReduceMotion,
+    setUnderlineLinks,
+  } = useAccessibility();
 
   return (
-    <SettingsCard>
-      <div className="mb-3 flex items-center gap-2">
-        <Eye size={15} className="text-primary-300" />
-        <p className="font-display text-sm font-bold text-txt-1">{t("accessibility.readingTitle")}</p>
-      </div>
-      <p className="mb-3 text-xs-plus text-txt-3">{t("accessibility.fontDesc")}</p>
-      <AccessibilityControls />
-    </SettingsCard>
+    <div>
+      <SettingsPageSection
+        title={t("accessibility.readingTitle")}
+        description={t("accessibility.fontDesc")}
+      >
+        <div className="overflow-hidden rounded-xl border border-border-hi bg-ink-000/45">
+          <div className="flex flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center">
+            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-300/9 text-primary-300">
+              <Type size={17} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <label htmlFor="settings-font-size" className="text-sm font-semibold text-txt-1">
+                {t("accessibility.fontTitle")}
+              </label>
+              <p className="mt-1 text-xs-plus leading-relaxed text-txt-2">
+                {t("accessibility.fontDesc")}
+              </p>
+            </div>
+            <Select
+              id="settings-font-size"
+              value={fontScale}
+              onChange={(event) => setFontScale(event.target.value as A11yFontScale)}
+              className="h-11 w-full sm:w-52"
+            >
+              {FONT_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {t(`accessibility.font.${option}`)}
+                </option>
+              ))}
+            </Select>
+          </div>
+          <div className="divide-y divide-border/70 border-t border-border/70">
+            <PreferenceRow
+              icon={<Activity size={17} />}
+              label={t("accessibility.reduceMotion")}
+              description={t("accessibility.reduceMotionDesc")}
+              checked={reduceMotion}
+              onChange={setReduceMotion}
+            />
+            <PreferenceRow
+              icon={<Link2 size={17} />}
+              label={t("accessibility.underlineLinks")}
+              description={t("accessibility.underlineLinksDesc")}
+              checked={underlineLinks}
+              onChange={setUnderlineLinks}
+            />
+          </div>
+        </div>
+      </SettingsPageSection>
+    </div>
   );
 }

@@ -34,6 +34,7 @@ const sampleSubject = {
   weeklyHours: {},
   studyProgramId: null,
   minAttendancePct: null,
+  qrRotateIntervalSec: null,
   isActive: true,
   allowSelfEnrollment: false,
   smer: "PR",
@@ -534,6 +535,66 @@ test("subjectUpdate: an assistant gets a schema-valid 200", async () => {
   const body = (await res.json()) as { name: string };
   assert.equal(body.name, "OS2");
   assert.equal(received?.id, 1);
+});
+
+test("subjectUpdate: a valid qrRotateIntervalSec reaches the service and returns a schema-valid 200", async () => {
+  let received: unknown;
+  const app = await buildApp({
+    update: async (_sub, _id, dto) => {
+      received = dto;
+      return { ok: true, value: { ...sampleSubject, qrRotateIntervalSec: 45 } };
+    },
+  });
+
+  const res = await app.request("/subjects/1", {
+    method: "PATCH",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ qrRotateIntervalSec: 45 }),
+  });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as { qrRotateIntervalSec: number };
+  assert.equal(body.qrRotateIntervalSec, 45);
+  assert.deepEqual(received, { qrRotateIntervalSec: 45 });
+});
+
+test("subjectUpdate: qrRotateIntervalSec null clears the override and stays schema-valid", async () => {
+  let received: unknown;
+  const app = await buildApp({
+    update: async (_sub, _id, dto) => {
+      received = dto;
+      return { ok: true, value: { ...sampleSubject, qrRotateIntervalSec: null } };
+    },
+  });
+
+  const res = await app.request("/subjects/1", {
+    method: "PATCH",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ qrRotateIntervalSec: null }),
+  });
+
+  assert.equal(res.status, 200);
+  assert.deepEqual(received, { qrRotateIntervalSec: null });
+});
+
+test("subjectUpdate: an out-of-bounds qrRotateIntervalSec is rejected with 400 before reaching the service", async () => {
+  let called = false;
+  const app = await buildApp({
+    update: async () => {
+      called = true;
+      return { ok: true, value: sampleSubject };
+    },
+  });
+
+  // 5s would let the code roll while a camera is still focusing; the edge must stop it.
+  const res = await app.request("/subjects/1", {
+    method: "PATCH",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ qrRotateIntervalSec: 5 }),
+  });
+
+  assert.equal(res.status, 400);
+  assert.equal(called, false);
 });
 
 test("subjectUpdate: a non-numeric id param is rejected with 400 before reaching the service", async () => {

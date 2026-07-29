@@ -2,3 +2,6 @@
 export { SettingsCard } from "./SettingsCard";
 export { SInput } from "./SInput";
 export { SRow } from "./SRow";
+export { SettingsPageSection } from "./SettingsPageSection";
+export { SettingsDisclosure } from "./SettingsDisclosure";
+export { SettingsFormRow } from "./SettingsFormRow";

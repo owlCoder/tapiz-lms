@@ -7,6 +7,7 @@ All URIs are relative to */api*
 |[**attendanceAll**](#attendanceall) | **GET** /attendance/all | |
 |[**attendanceBySession**](#attendancebysession) | **GET** /attendance/by-session/{sessionId} | |
 |[**attendanceDelete**](#attendancedelete) | **DELETE** /attendance/{id} | |
+|[**attendanceHeatmap**](#attendanceheatmap) | **GET** /attendance/heatmap | |
 |[**attendanceManualAdd**](#attendancemanualadd) | **POST** /attendance/manual | |
 |[**attendanceManualBulkAdd**](#attendancemanualbulkadd) | **POST** /attendance/manual-bulk | |
 |[**attendanceMatrix**](#attendancematrix) | **GET** /attendance/matrix | |
@@ -187,6 +188,63 @@ const { status, data } = await apiInstance.attendanceDelete(
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **attendanceHeatmap**
+> AttendanceHeatmap200Response attendanceHeatmap()
+
+
+### Example
+
+```typescript
+import {
+    AttendanceApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AttendanceApi(configuration);
+
+let subjectId: number; // (default to undefined)
+let minSessions: number; // (optional) (default to 2)
+
+const { status, data } = await apiInstance.attendanceHeatmap(
+    subjectId,
+    minSessions
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **subjectId** | [**number**] |  | defaults to undefined|
+| **minSessions** | [**number**] |  | (optional) defaults to 2|
+
+
+### Return type
+
+**AttendanceHeatmap200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -73,6 +73,11 @@ export class SessionBaseService implements ISessionBaseService {
     const existing = existingResult.value;
     if (existing) {
       existing.qrToken = token; existing.qrExpiresAt = expiresAt; existing.isActive = true; existing.sessionType = sessionType;
+      // This row is being re-opened, so THIS is when the class is happening. `createdAt` still marks
+      // the first open and is left alone; the attendance heatmap (#14) buckets on `lastOpenedAt`,
+      // which is the difference between filing a re-opened session under today and under whatever
+      // day it was first opened. The unique key has no date component, so re-open reuses this row.
+      existing.lastOpenedAt = new Date();
       const ur = await this.sessionRepo.update(existing);
       if (!ur.ok) return ur;
       session = ur.value;

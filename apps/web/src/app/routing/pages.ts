@@ -49,6 +49,7 @@ export const FormsPage = lazyWithNs(() => import("../../pages/assistant/forme/Fo
 export const TodosPage = lazyWithNs(() => import("../../pages/assistant/TodosPage"), ["common"]);
 export const FMAuditPage = lazyWithNs(() => import("../../pages/faculty-manager/FMAuditPage"), ["audit", "common"]);
 export const FMLicensePage = lazyWithNs(() => import("../../pages/faculty-manager/FMLicensePage"), ["common"]);
+export const SettingsPage = lazyWithNs(() => import("../../pages/settings/SettingsPage"), ["settings", "dashboard", "common", "onboarding"]);
 
 export const PublicFormPage = lazyWithNs(() => import("../../pages/public/PublicFormPage"), ["forms"]);
 export const PublicFormResultsPage = lazyWithNs(() => import("../../pages/public/PublicFormResultsPage"), ["forms"]);

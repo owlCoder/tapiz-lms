@@ -5,4 +5,9 @@ export interface QRGenerateResponse {
   qrDataUrl: string;
   expiresAt: string;
   expiresInSeconds: number;
+  /**
+   * Effective rotating-QR cadence in seconds, already resolved by the API as
+   * (subject override ?? global default). Always concrete, never null.
+   */
+  rotateIntervalSeconds: number;
 }

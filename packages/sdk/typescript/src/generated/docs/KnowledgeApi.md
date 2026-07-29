@@ -35,9 +35,13 @@ All URIs are relative to */api*
 |[**knowledgePracticalUpdate**](#knowledgepracticalupdate) | **PATCH** /knowledge/practical/{activityId} | |
 |[**knowledgeQuestionBulkTagsSet**](#knowledgequestionbulktagsset) | **PUT** /knowledge/questions/bulk-tags | |
 |[**knowledgeQuestionTagsSet**](#knowledgequestiontagsset) | **PUT** /knowledge/questions/{questionId}/tags | |
+|[**knowledgeQuizAvailabilityClear**](#knowledgequizavailabilityclear) | **DELETE** /knowledge/quizzes/{quizId}/availability/team/{teamId} | |
+|[**knowledgeQuizAvailabilityList**](#knowledgequizavailabilitylist) | **GET** /knowledge/quizzes/{quizId}/availability | |
+|[**knowledgeQuizAvailabilitySet**](#knowledgequizavailabilityset) | **PUT** /knowledge/quizzes/{quizId}/availability/team/{teamId} | |
 |[**knowledgeQuizCreate**](#knowledgequizcreate) | **POST** /knowledge/quizzes/subject/{subjectId} | |
 |[**knowledgeQuizDelete**](#knowledgequizdelete) | **DELETE** /knowledge/quizzes/{quizId} | |
 |[**knowledgeQuizDetail**](#knowledgequizdetail) | **GET** /knowledge/quizzes/{quizId} | |
+|[**knowledgeQuizMyAvailability**](#knowledgequizmyavailability) | **GET** /knowledge/quizzes/{quizId}/my-availability | |
 |[**knowledgeQuizQuestionStats**](#knowledgequizquestionstats) | **GET** /knowledge/quizzes/{quizId}/question-stats | |
 |[**knowledgeQuizResults**](#knowledgequizresults) | **GET** /knowledge/quizzes/{quizId}/results | |
 |[**knowledgeQuizSyncGrades**](#knowledgequizsyncgrades) | **POST** /knowledge/quizzes/{quizId}/sync-grades | |
@@ -1814,6 +1818,181 @@ const { status, data } = await apiInstance.knowledgeQuestionTagsSet(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **knowledgeQuizAvailabilityClear**
+> DraftDelete200Response knowledgeQuizAvailabilityClear()
+
+
+### Example
+
+```typescript
+import {
+    KnowledgeApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new KnowledgeApi(configuration);
+
+let quizId: number; // (default to undefined)
+let teamId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.knowledgeQuizAvailabilityClear(
+    quizId,
+    teamId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **quizId** | [**number**] |  | defaults to undefined|
+| **teamId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**DraftDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **knowledgeQuizAvailabilityList**
+> KnowledgeQuizAvailabilityList200Response knowledgeQuizAvailabilityList()
+
+
+### Example
+
+```typescript
+import {
+    KnowledgeApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new KnowledgeApi(configuration);
+
+let quizId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.knowledgeQuizAvailabilityList(
+    quizId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **quizId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**KnowledgeQuizAvailabilityList200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **knowledgeQuizAvailabilitySet**
+> KnowledgeQuizAvailabilityList200ResponseOverridesInner knowledgeQuizAvailabilitySet(knowledgeQuizAvailabilitySetRequest)
+
+
+### Example
+
+```typescript
+import {
+    KnowledgeApi,
+    Configuration,
+    KnowledgeQuizAvailabilitySetRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new KnowledgeApi(configuration);
+
+let quizId: number; // (default to undefined)
+let teamId: number; // (default to undefined)
+let knowledgeQuizAvailabilitySetRequest: KnowledgeQuizAvailabilitySetRequest; //
+
+const { status, data } = await apiInstance.knowledgeQuizAvailabilitySet(
+    quizId,
+    teamId,
+    knowledgeQuizAvailabilitySetRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **knowledgeQuizAvailabilitySetRequest** | **KnowledgeQuizAvailabilitySetRequest**|  | |
+| **quizId** | [**number**] |  | defaults to undefined|
+| **teamId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**KnowledgeQuizAvailabilityList200ResponseOverridesInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **knowledgeQuizCreate**
 > KnowledgeQuizUpdate200Response knowledgeQuizCreate(knowledgeQuizCreateRequest)
 
@@ -1976,6 +2155,61 @@ const { status, data } = await apiInstance.knowledgeQuizDetail(
 |**200** | Success |  -  |
 |**400** | Error |  -  |
 |**401** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **knowledgeQuizMyAvailability**
+> KnowledgeQuizMyAvailability200Response knowledgeQuizMyAvailability()
+
+
+### Example
+
+```typescript
+import {
+    KnowledgeApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new KnowledgeApi(configuration);
+
+let quizId: number; // (default to undefined)
+
+const { status, data } = await apiInstance.knowledgeQuizMyAvailability(
+    quizId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **quizId** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**KnowledgeQuizMyAvailability200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
 |**404** | Error |  -  |
 |**500** | Error |  -  |
 

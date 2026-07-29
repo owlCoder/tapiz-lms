@@ -6,7 +6,7 @@ import { QRImagePanel } from "./QRImagePanel";
 import { RollingQRActions } from "./RollingQRActions";
 import { RollingQRHeader } from "./RollingQRHeader";
 import { RollingTokenStrip } from "./RollingTokenStrip";
-import { PREFETCH_MS, ROLL_INTERVAL_MS } from "./constants";
+import { DEFAULT_ROLL_INTERVAL_MS, PREFETCH_MS } from "./constants";
 import type { RollingQRCardProps } from "./types";
 
 export const RollingQRCard = memo(function RollingQRCard({
@@ -39,9 +39,19 @@ export const RollingQRCard = memo(function RollingQRCard({
   const rollCounterRef = useRef<HTMLSpanElement>(null);
   const rollProgressRef = useRef<HTMLDivElement>(null);
 
+  // Roll cadence comes from the subject's setting, resolved server-side and delivered on the
+  // QR payload. Frozen from the initial value like `expiresAt` below: changing a subject's
+  // interval mid-session must not retime a QR that is already on screen, it applies to the
+  // next session. Falls back to the previous fixed cadence if the field is ever absent.
+  const rollIntervalMsRef = useRef<number>(
+    initialRef.current.rotateIntervalSeconds != null
+      ? initialRef.current.rotateIntervalSeconds * 1000
+      : DEFAULT_ROLL_INTERVAL_MS,
+  );
+
   // Rolling timer refs
   const rollingIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const nextRotationTimeRef = useRef<number>(Date.now() + ROLL_INTERVAL_MS);
+  const nextRotationTimeRef = useRef<number>(Date.now() + rollIntervalMsRef.current);
   const rotatingRef = useRef(false);
   rotatingRef.current = rotating;
 
@@ -69,10 +79,10 @@ export const RollingQRCard = memo(function RollingQRCard({
       // Only update the QR image - session expiry stays frozen at creation time
       setCurrent((prev) => ({ ...prev, qrDataUrl: res.data.qrDataUrl }));
       onRotated?.(res.data);
-      nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
+      nextRotationTimeRef.current = Date.now() + rollIntervalMsRef.current;
     } catch {
       setError(t("qrCard.rotateError"));
-      nextRotationTimeRef.current = Date.now() + ROLL_INTERVAL_MS;
+      nextRotationTimeRef.current = Date.now() + rollIntervalMsRef.current;
     } finally {
       setRotating(false);
     }
@@ -166,7 +176,7 @@ export const RollingQRCard = memo(function RollingQRCard({
       const remainingSec = Math.ceil(remainingMs / 1000);
       if (rollCounterRef.current) rollCounterRef.current.textContent = `${remainingSec}s`;
       if (rollProgressRef.current) {
-        const percent = (remainingMs / ROLL_INTERVAL_MS) * 100;
+        const percent = (remainingMs / rollIntervalMsRef.current) * 100;
         rollProgressRef.current.style.width = `${Math.max(0, percent)}%`;
       }
       // Prefetch: start rotating 5 s before the scheduled time so the new

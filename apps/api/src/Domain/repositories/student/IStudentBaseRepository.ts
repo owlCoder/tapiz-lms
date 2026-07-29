@@ -1,6 +1,7 @@
 import { Result } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { Student } from "../../models/Student";
+import { DigestCadence } from "../../models/DigestCadence";
 
 export interface StudentFilterOptions {
   smerOptions: string[];
@@ -59,4 +60,7 @@ export interface IStudentBaseRepository {
   updateFaculty(id: number, universityId: number | null, facultyId: number | null): Promise<Result<void>>;
   findByFaculty(facultyId: number): Promise<Result<Student[]>>;
   findPendingByFaculty(facultyId: number): Promise<Result<Student[]>>;
+  /** Digest cadence (#71) — the student's only email preference. `null` when the student is gone. */
+  getDigestCadence(id: number): Promise<Result<DigestCadence | null>>;
+  setDigestCadence(id: number, cadence: DigestCadence): Promise<Result<void>>;
 }

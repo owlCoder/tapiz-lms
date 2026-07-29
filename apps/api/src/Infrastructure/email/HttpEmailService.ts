@@ -1,8 +1,12 @@
 import type {
+  DigestBatchResult,
+  DigestMailCadence,
   IEmailService,
   SessionSummaryData,
+  StaffDigestRecipient,
   StudentCredentialsBatchResult,
   StudentCredentialsRecipient,
+  StudentDigestRecipient,
   WeeklyDigestData,
 } from "../../Domain/ports/IEmailService";
 
@@ -55,6 +59,50 @@ export class HttpEmailService implements IEmailService {
 
   async sendWeeklyDigest(email: string, data: WeeklyDigestData): Promise<void> {
     await this.post("/api/mail/send-weekly-digest", { to: email, appName: "Tapiz Labs", ...data });
+  }
+
+  /**
+   * Shared reader for the batch routes' `{ sent, failed }` body. A malformed or unparseable body
+   * must not read as "everything delivered" — it counts as a total failure so the caller logs it
+   * rather than silently recording a successful run.
+   */
+  private async readDigestBatchResult(
+    res: Response,
+    recipients: { to: string }[],
+  ): Promise<DigestBatchResult> {
+    const body = (await res.json().catch(() => null)) as DigestBatchResult | null;
+    if (!body || typeof body.sent !== "number") {
+      return { sent: 0, failed: recipients.map((r) => ({ to: r.to, error: "UNKNOWN" })) };
+    }
+    return { sent: body.sent, failed: Array.isArray(body.failed) ? body.failed : [] };
+  }
+
+  async sendStaffDigestBatch(
+    cadence: DigestMailCadence,
+    recipients: StaffDigestRecipient[],
+    preferencesUrl?: string | null,
+  ): Promise<DigestBatchResult> {
+    // A full batch goes over one SMTP connection, so it needs far more than the default 15s —
+    // same budget as the student-credentials batch.
+    const res = await this.post(
+      "/api/mail/send-staff-digest-batch",
+      { cadence, recipients, appName: "Tapiz Labs", preferencesUrl },
+      120_000,
+    );
+    return this.readDigestBatchResult(res, recipients);
+  }
+
+  async sendStudentDigestBatch(
+    cadence: DigestMailCadence,
+    recipients: StudentDigestRecipient[],
+    preferencesUrl?: string | null,
+  ): Promise<DigestBatchResult> {
+    const res = await this.post(
+      "/api/mail/send-student-digest-batch",
+      { cadence, recipients, appName: "Tapiz Labs", preferencesUrl },
+      120_000,
+    );
+    return this.readDigestBatchResult(res, recipients);
   }
 
   async sendStudentCredentialsBatch(

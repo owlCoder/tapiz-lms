@@ -1,7 +1,23 @@
 {
   "close": "Close",
+  "backToSettings": "Back to settings",
   "sidebar": {
     "settings": "Settings"
+  },
+  "page": {
+    "intro": "Manage your account, security, and how Tapiz works for you.",
+    "chooseSection": "Choose a settings category",
+    "security": "Security",
+    "descriptions": {
+      "account": "Personal details, account status, and storage available to your role.",
+      "security": "Protect access with a password, two-step verification, passkeys, and sign-in review.",
+      "appearance": "Adjust the theme and color palette without affecting your content.",
+      "notifications": "Choose useful email reports and reduce unnecessary messages.",
+      "accessibility": "Tune readability, text size, and the amount of motion in the interface.",
+      "language": "Choose the language used for navigation, messages, and controls.",
+      "guide": "Revisit the most important capabilities available to your role.",
+      "about": "Application version, system status, and important legal links."
+    }
   },
   "nav": {
     "account": "Account",
@@ -24,6 +40,7 @@
   "appearance": {
     "title": "Appearance",
     "subtitle": "Theme and color skins",
+    "preferencesTitle": "Theme and palette",
     "themeTitle": "Theme",
     "themeDesc": "Choose between light and dark mode.",
     "light": "Light",
@@ -45,6 +62,8 @@
   "notifications": {
     "title": "Email notifications",
     "description": "Choose which automatic emails you want to receive.",
+    "loadError": "Notification preferences could not be loaded.",
+    "retry": "Try again",
     "sessionSummary": {
       "label": "Session summary",
       "description": "Sent after each session you run, with attendance counts."
@@ -60,7 +79,25 @@
     "assistant": "Teaching Staff",
     "student": "Student"
   },
+  "security": {
+    "signInTitle": "Sign-in methods",
+    "signInDesc": "Manage your password, two-step verification, and passkeys.",
+    "activityTitle": "Sessions and activity",
+    "activityDesc": "Review the devices and locations where your account has been used.",
+    "connectionsTitle": "Sign-in and connections",
+    "connectionsDesc": "Sign in on another device with a QR code and control connected app access."
+  },
+  "language": {
+    "displayTitle": "Interface language",
+    "selectLabel": "Selected language",
+    "current": "Currently selected: {{language}}."
+  },
+  "guide": {
+    "overviewTitle": "Quick overview"
+  },
   "account": {
+    "institutionTitle": "Institution",
+    "institutionDesc": "The faculty and university associated with your account.",
     "security": "Security",
     "changePassword": "Change password",
     "changePasswordDesc": "Update your login password. A strong password is recommended.",
@@ -91,6 +128,9 @@
     "empty": "No connected apps yet.",
     "connectedSince": "Connected since {{date}}",
     "lastUsed": "Last used {{date}}",
+    "accessLabel": "Authorized account access",
+    "connectedDateLabel": "Connected date",
+    "lastUsedLabel": "Last used",
     "revoke": "Revoke",
     "revokeConfirmTitle": "Revoke access?",
     "revokeConfirmDesc": "\"{{clientId}}\" will no longer be able to access your account.",
@@ -126,6 +166,12 @@
     "title": "Edit account data",
     "descAssistant": "Update your first name, last name or email address.",
     "descStudent": "Update your first name, last name or group number.",
+    "identityTitle": "Basic details",
+    "identityDescription": "Your name is shown to teachers, students, and in attendance records.",
+    "contactTitle": "Contact details",
+    "contactDescription": "This email address is used for sign-in and important account notifications.",
+    "studyTitle": "Study details",
+    "studyDescription": "Your group number helps organize classes and may be left empty.",
     "firstName": "First name",
     "firstNamePlaceholder": "Enter first name",
     "lastName": "Last name",
@@ -135,8 +181,10 @@
     "group": "Group (optional)",
     "groupPlaceholder": "e.g. 1",
     "save": "Save changes",
+    "success": "Account details saved.",
     "errors": {
       "nameRequired": "First name and last name are required",
+      "emailInvalid": "Enter a valid email address",
       "groupRange": "Group number must be between 1 and 100",
       "updateError": "Error updating data"
     }
@@ -144,21 +192,30 @@
   "deactivation": {
     "title": "Deactivate account",
     "description": "This action is permanent and cannot be undone. Enter your current password to confirm deactivation.",
+    "confirmationTitle": "Identity confirmation",
+    "confirmationDescription": "Enter your current password twice to prevent accidental account deactivation.",
     "currentPassword": "Current password",
+    "confirmPassword": "Repeat current password",
     "confirm": "Deactivate account",
     "errors": {
       "passwordRequired": "Enter password to confirm",
+      "confirmRequired": "Repeat your current password",
+      "passwordMismatch": "The passwords do not match",
       "deactivateError": "Error deactivating account"
     }
   },
   "password": {
     "title": "Change password",
     "description": "Enter your current password and choose a new one.",
+    "identityDescription": "Confirm that you own this account by entering the password you currently use.",
+    "newDescription": "Use at least 8 characters and avoid passwords you use for other services.",
     "currentPassword": "Current password",
     "newPassword": "New password",
     "minChars": "Minimum 8 characters",
     "confirmPassword": "Confirm new password",
+    "success": "Password changed successfully.",
     "errors": {
+      "currentRequired": "Enter your current password",
       "minLength": "New password must be at least 8 characters",
       "noMatch": "Passwords don't match",
       "changeError": "Error changing password"

@@ -291,10 +291,14 @@
     "platform": "Plateforme",
     "author": "Auteur",
     "lastUpdate": "Dernière mise à jour",
+    "resources": "Ressources et assistance",
+    "resourcesDesc": "Actualités du produit et disponibilité actuelle des services Tapiz.",
+    "legal": "Informations juridiques",
+    "legalDesc": "Conditions régissant l’utilisation de Tapiz LMS et de votre compte.",
     "changelog": "Journal des modifications",
     "statusSystem": "État du système",
     "copyright": "© {{year}} Tapiz Labs · Tous droits réservés",
-    "terms": "conditions d'utilisation"
+    "terms": "Conditions d'utilisation"
   },
   "twoFactor": {
     "label": "Authentification à deux facteurs",
@@ -302,7 +306,13 @@
     "emailActive": "Les codes sont envoyés à votre adresse e-mail enregistrée. Cliquez pour désactiver ou configurer une application d'authentification.",
     "disabled": "Activez la 2FA pour une protection supplémentaire du compte. Options disponibles : e-mail ou application d'authentification.",
     "setupAuthenticator": "Configurer l'authentificateur",
+    "authenticatorActive": "Application d’authentification",
+    "authenticatorActiveDesc": "Les codes temporaires de l’application d’authentification protègent ce compte.",
+    "emailMethod": "Vérification par e-mail",
+    "authenticatorOptionDesc": "Pour une protection renforcée, ajoutez une application d’authentification plutôt que de compter uniquement sur les codes par e-mail.",
     "settings": "Paramètres",
+    "retry": "Réessayer",
+    "errLoad": "L’état de l’authentification à deux facteurs n’a pas pu être chargé.",
     "errToggle": "Erreur lors de la modification des paramètres",
     "errSetup": "Erreur lors du démarrage de la configuration de l'authentificateur",
     "errCode": "Code incorrect ! Vérifiez que l'heure de votre appareil est correcte",
@@ -327,7 +337,28 @@
     "errLabelRequired": "Donnez un nom à cette clé pour la reconnaître plus tard.",
     "errAlreadyRegistered": "Cet appareil possède déjà une clé d'accès pour votre compte.",
     "errRegister": "La clé n'a pas pu être ajoutée. Veuillez réessayer.",
-    "errRemove": "La clé n'a pas pu être supprimée. Veuillez réessayer."
+    "errTimedOut": "La clé d'accès n'a pas été confirmée à temps. Si vous avez scanné le code avec votre téléphone, gardez les deux appareils à proximité et réessayez.",
+    "errSecurity": "Impossible d'ajouter une clé d'accès à cette adresse. Ouvrez Tapiz à son adresse habituelle et réessayez.",
+    "errRemove": "La clé n'a pas pu être supprimée. Veuillez réessayer.",
+    "errLoad": "Impossible de charger les clés d’accès.",
+    "retry": "Réessayer",
+    "wizard": {
+      "stepName": "Nom",
+      "stepPlace": "Emplacement",
+      "stepConfirm": "Confirmation",
+      "next": "Continuer",
+      "back": "Retour",
+      "cancel": "Annuler",
+      "create": "Créer la clé d'accès",
+      "nameHelp": "Donnez un nom à cette clé pour la reconnaître plus tard, par exemple Ordinateur professionnel.",
+      "placeHelp": "Choisissez où cette clé sera enregistrée. Vous pouvez en ajouter plusieurs.",
+      "thisDeviceTitle": "Cet appareil",
+      "thisDeviceDesc": "Utilisez le lecteur d'empreinte, la reconnaissance faciale ou le code PIN de l'appareil actuel.",
+      "phoneTitle": "Téléphone ou tablette",
+      "phoneDesc": "Scannez un code avec votre téléphone. Gardez les deux appareils à proximité, Bluetooth activé, jusqu'à la fin.",
+      "confirmThisDevice": "Votre navigateur va vous demander de confirmer. Suivez ses instructions pour terminer.",
+      "confirmPhone": "Votre navigateur affichera un code à scanner avec votre téléphone. Gardez les deux appareils à proximité et déverrouillés."
+    }
   },
   "signIns": {
     "title": "Connexions récentes",
@@ -337,7 +368,13 @@
     "done": "Terminé",
     "empty": "Aucune connexion enregistrée pour le moment.",
     "unknownDevice": "Appareil inconnu",
-    "newBadge": "Nouveau"
+    "newBadge": "Nouveau",
+    "recognizedDevice": "Appareil déjà utilisé",
+    "timeLabel": "Heure de connexion",
+    "networkLabel": "Réseau",
+    "networkUnavailable": "Réseau indisponible",
+    "error": "Impossible de charger l’historique des connexions.",
+    "retry": "Réessayer"
   },
   "plan": {
     "statusTitle": "Statut de la licence",

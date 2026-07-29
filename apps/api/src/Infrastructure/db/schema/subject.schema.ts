@@ -14,6 +14,13 @@ export const subjects = pgTable("subjects", {
   absenceThreshold:     integer("absenceThreshold").notNull().default(5),
   sessionTypeLimits:    jsonb("sessionTypeLimits").notNull().default({}),
   minAttendancePct:     integer("minAttendancePct"),
+  // Per-subject rotating-QR cadence, in seconds. Nullable on purpose: NULL means "use the
+  // global QR_ROTATE_INTERVAL_SEC default", which is exactly what every existing subject did
+  // before this column existed, so no subject changes cadence on deploy. Only a subject that
+  // explicitly opts into a faster/slower roll stores a number here.
+  // Bounds are enforced in Zod (see Presentation/schemas/subjectSchemas.ts), not by a CHECK,
+  // matching how absenceThreshold/minAttendancePct are handled on this table.
+  qrRotateIntervalSec:  integer("qr_rotate_interval_sec"),
   isActive:             boolean("isActive").notNull().default(true),
   allowSelfEnrollment:  boolean("allowSelfEnrollment").notNull().default(false),
   enrollCode:           varchar("enrollCode", { length: 12 }),
@@ -46,6 +53,17 @@ export const sessions = pgTable("sessions", {
   isActive:      boolean("isActive").notNull().default(true),
   sessionType:   varchar("sessionType", { length: 50 }).notNull().default("Računarske vežbe"),
   createdAt:     timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+  /**
+   * When this session's QR was last opened — the "when class actually happened" signal.
+   *
+   * Distinct from `createdAt` because `uq_sessions_subject_assistant_number_type` keys a session on
+   * (subject, assistant, number, type) with NO date, so re-opening the same numbered session on a
+   * later day REUSES this row and `createdAt` keeps pointing at the first open. Bucketing the
+   * attendance heatmap (#14) on `createdAt` therefore filed a re-opened session under the wrong
+   * weekday/hour. Nullable so existing rows keep their meaning: readers `COALESCE` to `createdAt`,
+   * which for a never-re-opened session is the same instant.
+   */
+  lastOpenedAt:  timestamp("lastOpenedAt", { withTimezone: true }),
   subject_id:    integer("subject_id").notNull().references(() => subjects.id),
   assistant_id:  integer("assistant_id").notNull().references(() => assistants.id),
 }, (t) => [
@@ -55,6 +73,7 @@ export const sessions = pgTable("sessions", {
   index("idx_sessions_subject_type_assistant").on(t.subject_id, t.sessionType, t.assistant_id),
   index("idx_sessions_active_expires").on(t.subject_id, t.isActive, t.qrExpiresAt),
   index("idx_sessions_subject_created_at").on(t.subject_id, t.createdAt),
+  index("idx_sessions_subject_last_opened").on(t.subject_id, t.lastOpenedAt),
   uniqueIndex("uq_sessions_subject_assistant_number_type").on(t.subject_id, t.assistant_id, t.sessionNumber, t.sessionType),
 ]);
 

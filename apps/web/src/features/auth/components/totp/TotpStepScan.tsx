@@ -49,36 +49,40 @@ export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
   };
 
   return (
-    <div className="space-y-4">
-      <div>
-        <div className="flex items-center gap-2 mb-1">
-          <Shield size={18} className="text-primary-300" />
-          <h2 className="text-lg font-bold text-txt-1">{tAuth("login.totpSetup.scanTitle")}</h2>
+    <div>
+      <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_17rem] md:items-start">
+        <div className="min-w-0">
+          <div className="mb-5 flex items-start gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-300/10 text-primary-300"><Shield size={18} /></span>
+            <div>
+              <h4 className="text-lg font-bold text-txt-1">{tAuth("login.totpSetup.scanTitle")}</h4>
+              <p className="mt-1 text-sm leading-relaxed text-txt-2">{tAuth("login.totpSetup.scanInstructionsPre")} <strong>Google Authenticator</strong>, <strong>Authy</strong> {tAuth("login.totpSetup.scanInstructionsPost")}</p>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-border/70 bg-ink-100/55 p-4">
+            <p className="text-xs-plus leading-relaxed text-txt-2">{tAuth("login.totpSetup.manualEntryHint")}</p>
+            <div className="mt-3 flex min-h-11 items-center gap-2 rounded-xl border border-border/70 bg-ink-000/55 px-3">
+              <code className="min-w-0 flex-1 break-all font-mono text-xs text-txt-1">{secret}</code>
+              <button type="button" onClick={copySecret} className="grid size-8 shrink-0 place-items-center rounded-lg text-txt-3 outline-none transition-colors hover:bg-ink-200 hover:text-primary-300 focus-visible:ring-2 focus-visible:ring-primary-300 motion-reduce:transition-none" title={t("common.copy")}>
+                {copied ? <Check size={14} className="text-good" /> : <Copy size={14} />}
+              </button>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-good">{tAuth("login.totpSetup.manualEntryTip")}</p>
+          </div>
         </div>
-        <p className="text-sm text-txt-2">{tAuth("login.totpSetup.scanInstructionsPre")} <strong>Google Authenticator</strong>, <strong>Authy</strong> {tAuth("login.totpSetup.scanInstructionsPost")}</p>
-      </div>
-      <div className="flex justify-center">
-        <div className="p-4 bg-white rounded-2xl shadow-md border border-border/60">
+
+        <div className="mx-auto w-full max-w-[17rem] rounded-2xl border border-border/70 bg-white p-4 shadow-sm">
           {qrDataUrl && !qrError
-            ? <img src={qrDataUrl} alt={tAuth("login.totpSetup.scanAlt")} className="w-48 h-48 rounded-lg" />
-            : <div className="w-48 h-48 bg-ink-100 rounded-xl animate-pulse" />}
+            ? <img src={qrDataUrl} alt={tAuth("login.totpSetup.scanAlt")} className="aspect-square w-full rounded-lg" />
+            : <div className="aspect-square w-full animate-pulse rounded-xl bg-gray-100 motion-reduce:animate-none" />}
         </div>
       </div>
-      <div className="text-sm">
-        <p className="text-txt-2 pl-1 select-none">{tAuth("login.totpSetup.manualEntryHint")}</p>
-        <div className="mt-3 p-3 bg-ink-100 rounded-xl flex items-center gap-2">
-          <code className="flex-1 font-mono text-xs text-txt-1 break-all">{secret}</code>
-          <button onClick={copySecret} className="shrink-0 p-1.5 rounded-lg hover:bg-ink-200 transition-colors" title={t("common.copy")}>
-            {copied ? <Check size={14} className="text-good" /> : <Copy size={14} />}
-          </button>
-        </div>
-        <p className="text-xs text-good pl-1 mt-2">{tAuth("login.totpSetup.manualEntryTip")}</p>
-      </div>
-      <div className="flex gap-2 pt-1">
-        <Button variant="primary" className="w-1/2 sm:w-auto" icon={<ArrowRight size={16} />} onClick={onNext}>{tAuth("login.totpSetup.nextStep")}</Button>
-        <Button variant="secondary" className="w-1/2 sm:w-auto" icon={<X size={16} />} onClick={onCancel}>{t("common.cancel")}</Button>
+
+      <div className="mt-6 flex flex-col-reverse gap-2 border-t border-border/70 pt-4 sm:flex-row sm:justify-end">
+        <Button variant="secondary" className="w-full sm:w-auto sm:min-w-32" icon={<X size={16} />} onClick={onCancel}>{t("common.cancel")}</Button>
+        <Button variant="primary" className="w-full sm:w-auto sm:min-w-40" iconRight={<ArrowRight size={16} />} onClick={onNext}>{tAuth("login.totpSetup.nextStep")}</Button>
       </div>
     </div>
   );
 }
-

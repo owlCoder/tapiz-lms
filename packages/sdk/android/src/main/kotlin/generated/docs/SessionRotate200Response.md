@@ -12,6 +12,7 @@
 | **qrDataUrl** | **kotlin.String** |  |  |
 | **expiresAt** | **kotlin.String** |  |  |
 | **expiresInSeconds** | **kotlin.Int** |  |  |
+| **rotateIntervalSeconds** | **kotlin.Int** |  |  |
 
 
 <a id="SessionType"></a>

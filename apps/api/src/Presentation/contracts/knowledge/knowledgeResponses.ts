@@ -378,3 +378,36 @@ export const duplicateGroupSchema = z.object({
 });
 
 export const duplicateGroupListSchema = z.array(duplicateGroupSchema);
+
+// ── Per-team quiz availability windows (proposal #52) ─────────────────────────
+
+/** One team's override of a quiz's availability window. Both bounds always travel together. */
+export const quizTeamWindowSchema = z.object({
+  teamId: z.int(),
+  teamName: z.string(),
+  opensAt: z.string().nullable(),
+  closesAt: z.string().nullable(),
+  updatedAt: z.string(),
+});
+
+/**
+ * Assistant-facing list. The quiz's global window is returned alongside the overrides on purpose:
+ * an override REPLACES the global window for its team, so showing both is what makes the
+ * precedence visible in the UI instead of something the assistant has to infer.
+ */
+export const quizTeamWindowListSchema = z.object({
+  quizId: z.int(),
+  globalOpensAt: z.string().nullable(),
+  globalClosesAt: z.string().nullable(),
+  overrides: z.array(quizTeamWindowSchema),
+});
+
+/** Student-facing: the one window that actually applies to the caller, and where it came from. */
+export const effectiveQuizWindowSchema = z.object({
+  quizId: z.int(),
+  opensAt: z.string().nullable(),
+  closesAt: z.string().nullable(),
+  source: z.enum(["global", "team"]),
+  teamId: z.int().nullable(),
+  teamName: z.string().nullable(),
+});

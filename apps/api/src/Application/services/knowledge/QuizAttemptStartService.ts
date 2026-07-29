@@ -3,6 +3,8 @@ import { MessageCode } from "../../../shared/errorCode";
 import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
 import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
 import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
+import type { IQuizTeamWindowRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizTeamWindowRepository";
+import { isWithinWindow } from "./QuizAvailabilityService";
 import type { AttemptQuestionDto, QuizAttemptStartDto, QuizDetailDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { QuestionDetailDto } from "../../../Domain/dto/knowledge/QuestionBankDto";
 import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
@@ -24,7 +26,70 @@ export class QuizAttemptStartService {
     private readonly quizReadRepo: IQuizReadRepository,
     private readonly quizAttemptRepo: IQuizAttemptRepository,
     private readonly questionRepo: IQuestionRepository,
+    /**
+     * Per-team availability windows (proposal #52). Optional so unit tests that only exercise
+     * attempt mechanics can construct this service without wiring the whole override stack;
+     * DI (`buildKnowledgeServices`) always supplies it in production. When absent, resolution
+     * falls back to the quiz's global window, which is exactly today's behaviour.
+     */
+    private readonly windowRepo?: IQuizTeamWindowRepository,
   ) {}
+
+  /**
+   * Server-side enforcement of the student's EFFECTIVE window (proposal #52).
+   *
+   * `quiz.status` is derived from the quiz's GLOBAL window only, so it cannot be the gate once a
+   * team can have its own window — a student whose team opens later would pass the global check.
+   * This runs in addition to that check, never instead of it, and the precedence rule it applies
+   * is the one documented on `QuizAvailabilityService`: an override replaces the global window
+   * wholesale for its team; everyone else keeps the global window.
+   *
+   * Enforced here, in the service, rather than in the route or the client — a student calling
+   * `POST /knowledge/quizzes/:id/start` directly hits exactly this path.
+   */
+  private async assertWithinEffectiveWindow(
+    quiz: QuizDetailDto,
+    quizId: number,
+    studentId: number,
+  ): Promise<Result<void>> {
+    const now = new Date();
+
+    // Enforce the global window when no team override *can exist* — i.e. the override stack is not
+    // wired at all (unit tests), or the lookup succeeded and returned no row. The fallback re-checks
+    // the bounds itself rather than trusting `quiz.status`, so it cannot hand out access the global
+    // window would deny.
+    const globalOnly = (): Result<void> => {
+      if (!isWithinWindow(quiz.opensAt, quiz.closesAt, now)) {
+        return quiz.opensAt && now < quiz.opensAt
+          ? ErrCode(MessageCode.QUIZ_NOT_AVAILABLE)
+          : ErrCode(MessageCode.QUIZ_CLOSED);
+      }
+      return Ok(undefined);
+    };
+
+    if (!this.windowRepo) return globalOnly();
+
+    const override = await this.windowRepo.findForStudent(quizId, studentId);
+    // A FAILED lookup is not the same as "no override". Because an override REPLACES the global
+    // window, it can be stricter *or* shifted — a team window of 14–16 against a global 08–10 means
+    // 09:00 is inside the global window and outside the effective one. Falling back to `globalOnly()`
+    // here would therefore fail OPEN for exactly the students the feature exists to gate, handing
+    // out access on a DB blip. With the window unknowable, the only safe answer is to refuse.
+    if (!override.ok) return ErrCode(MessageCode.QUIZ_NOT_AVAILABLE);
+
+    if (override.value) {
+      // Rule 1: the team override replaces BOTH bounds. The global window is not consulted.
+      if (!isWithinWindow(override.value.opensAt, override.value.closesAt, now)) {
+        return override.value.opensAt && now < override.value.opensAt
+          ? ErrCode(MessageCode.QUIZ_NOT_AVAILABLE)
+          : ErrCode(MessageCode.QUIZ_CLOSED);
+      }
+      return Ok(undefined);
+    }
+
+    // Rules 2/3: the student is in no team, or their team has no override row.
+    return globalOnly();
+  }
 
   private static readonly DEFAULT_BANK_DRAW_COUNT = 10;
 
@@ -101,7 +166,16 @@ export class QuizAttemptStartService {
     const quizResult = await this.loadQuiz(quizId);
     if (!quizResult.ok) return quizResult;
     const quiz = quizResult.value;
-    if (quiz.status !== "open") return ErrCode(MessageCode.QUIZ_NOT_AVAILABLE);
+
+    // Availability gate (proposal #52). `quiz.status` is derived from the GLOBAL window only, so
+    // it can no longer be the gate on its own: a team whose window opens later than the global one
+    // would show `status === "open"` and slip through, and a team whose window opens EARLIER would
+    // be wrongly blocked by `status === "draft"`. Both directions are resolved in one place by
+    // `assertWithinEffectiveWindow`, which re-checks the global window itself when the student has
+    // no override — so nothing is loosened for students who are not in an overridden team.
+    const windowCheck = await this.assertWithinEffectiveWindow(quiz, quizId, studentId);
+    if (!windowCheck.ok) return windowCheck;
+
     const isBankMode = quiz.drawMode === "bank";
 
     // Count + active lookup + questions in parallel.

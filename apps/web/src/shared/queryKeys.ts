@@ -26,6 +26,7 @@ export const qk = {
   attendanceStudentStats: (sid: number, page: number, limit: number, search: string | undefined, sortKey: string, sortDir: string, threshold: number) =>
     ["attendances", sid, "student-stats", page, limit, search, sortKey, sortDir, threshold] as const,
   attendanceWeeklyTrend: (sid: number) => ["attendances", sid, "weekly-trend"] as const,
+  attendanceHeatmap: (sid: number, minSessions: number) => ["attendances", sid, "heatmap", minSessions] as const,
   sheets:            (sid: number)    => ["sheets", sid]                      as const,
   sheet:             (id: number)     => ["sheet", id]                        as const,
   scoreSheetDistribution: (sheetId: number, columnId?: number) => ["sheet", sheetId, "distribution", columnId ?? "all"] as const,
@@ -53,6 +54,7 @@ export const qk = {
   quizQuestionStats: (quizId: number)    => ["knowledge", "quizzes", quizId, "question-stats"] as const,
   quizAttemptResult: (attemptId: number) => ["knowledge", "attempts", attemptId, "result"] as const,
   quizMyAttempts:    (quizId: number)    => ["knowledge", "quizzes", quizId, "my-attempts"] as const,
+  quizAvailability:  (quizId: number)    => ["knowledge", "quizzes", quizId, "availability"] as const,
   quizAttemptResultAssistant: (attemptId: number) => ["knowledge", "attempts", attemptId, "result-assistant"] as const,
   // Knowledge - practical
   practicalActivities:  (subjectId: number)   => ["knowledge", "practical", subjectId]             as const,

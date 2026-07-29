@@ -14,6 +14,7 @@ import { RetentionService } from "../../../Application/services/maintenance/Rete
 import { StorageQuotaAlertService } from "../../../Application/services/storage/StorageQuotaAlertService";
 import { StorageQuotaAlertMailClient } from "../../../Application/services/storage/StorageQuotaAlertMailClient";
 import { WeeklyDigestService } from "../../../Application/services/report/WeeklyDigestService";
+import { DigestService } from "../../../Application/services/report/DigestService";
 import { HttpStorageAdminClient } from "../../storage/HttpStorageAdminClient";
 import { buildBillingServices } from "./buildBillingServices";
 import type { InvoiceDunningService } from "../../../Application/services/billing/InvoiceDunningService";
@@ -26,6 +27,7 @@ export interface InfraServices {
   storageQuotaAlertService: StorageQuotaAlertService;
   retentionService: IRetentionService;
   weeklyDigestService: WeeklyDigestService;
+  digestService: DigestService;
 }
 
 /**
@@ -80,6 +82,24 @@ export function buildInfraServices(
 
   const weeklyDigestService = new WeeklyDigestService(r.assistantRepo, reportService, emailService, logger);
 
+  // #71: cadence-aware successor to weeklyDigestService, covering assistants and students. The
+  // in-mail opt-out link points at the app root rather than a deep settings URL: the settings route
+  // is nested under a role segment (`/:role/settings`), and the role is not known at DI time. The
+  // app resolves the signed-in user's own landing screen, so the link works for both audiences and
+  // cannot rot if the role prefixes change. `CLIENT_URL`'s first origin is the same source the
+  // password-reset link already uses.
+  const digestPreferencesUrl = (() => {
+    const origin = (process.env.CLIENT_URL ?? "").split(",").map((s) => s.trim()).find(Boolean);
+    return origin ?? null;
+  })();
+  const digestService = new DigestService(
+    r.digestRepo,
+    reportService,
+    emailService,
+    logger,
+    digestPreferencesUrl,
+  );
+
   return {
     licenseService,
     invoiceService,
@@ -88,5 +108,6 @@ export function buildInfraServices(
     storageQuotaAlertService,
     retentionService,
     weeklyDigestService,
+    digestService,
   };
 }

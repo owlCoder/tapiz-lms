@@ -18,7 +18,8 @@
     "reports": "Reports",
     "compare": "Compare",
     "studentTrend": "Student trends",
-    "weeklyTrend": "Weekly trend"
+    "weeklyTrend": "Weekly trend",
+    "heatmap": "Timetable slots"
   },
   "kpi": {
     "enrolledStudents": "Enrolled students",
@@ -91,6 +92,34 @@
     "gradeCohortCompare": {
       "noData": "No grade distribution data available",
       "tooltip": "{{label}}: {{count}} students"
+    },
+    "heatmap": {
+      "title": "Attendance by timetable slot",
+      "subtitle": "Attendance rate by day of the week and hour, in {{timezone}} time",
+      "retentionNotice": "Covers the current and previous academic year. Earlier years are kept as totals only, without the time of day.",
+      "noData": "Not enough sessions yet to show timetable slots",
+      "allSuppressed": "{{count}} slots are hidden because they have fewer than {{min}} sessions each",
+      "legendLow": "Lower attendance",
+      "legendHigh": "Higher attendance",
+      "legendSuppressed": "Slots with fewer than {{min}} sessions stay blank",
+      "cellTooltip": "{{day}} at {{hour}}:00, {{pct}}% attendance across {{sessions}} sessions ({{attendances}} check-ins)",
+      "emptyCell": "{{day}} at {{hour}}:00, no data",
+      "tableCaption": "Attendance rate per weekday and hour",
+      "dayColumn": "Day of the week",
+      "weekdays": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "csvDay": "Day of week",
+      "csvHour": "Hour",
+      "csvSessions": "Sessions",
+      "csvAttendances": "Attendances",
+      "csvRate": "Attendance %"
     }
   },
   "table": {

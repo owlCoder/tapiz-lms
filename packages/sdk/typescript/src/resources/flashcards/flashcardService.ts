@@ -46,6 +46,54 @@ export interface PublicFlashcardSet {
   cards: { id: number; question: string; answer: string }[];
 }
 
+// ── Published (assistant-curated) sets ───────────────────────────────────────
+
+/** A published set as its owning assistant sees it. `publishedAt: null` means still a draft. */
+export interface PublishedFlashcardSet {
+  id: number;
+  name: string;
+  subjectId: number;
+  subjectName: string;
+  subjectAcademicYear: string;
+  assistantId: number;
+  cardCount: number;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/**
+ * A published set as an enrolled student sees it. Deliberately has no `assistantId`, and
+ * `publishedAt` is non-nullable — a student is only ever shown published sets.
+ */
+export interface StudentPublishedFlashcardSet {
+  id: number;
+  name: string;
+  subjectId: number;
+  subjectName: string;
+  subjectAcademicYear: string;
+  cardCount: number;
+  publishedAt: string;
+}
+
+export interface PublishedFlashcard {
+  id: number;
+  setId: number;
+  question: string;
+  answer: string;
+  position: number;
+}
+
+/** Note the absence of any owner field: the publishing assistant comes from the access token. */
+export interface PublishFromBankPayload {
+  name: string;
+  subjectId: number;
+  questionIds: number[];
+}
+
+/** Mirrors `MAX_PUBLISHED_QUESTIONS` in the API's `PublishedFlashcardService`. */
+export const MAX_PUBLISHED_FLASHCARD_QUESTIONS = 200;
+
 /**
  * Delegates to the generated `FlashcardsApi` client (`client/generatedApi.ts`). Methods return
  * the raw `AxiosResponse` promise (not unwrapped) — consumers call `.then(r => r.data)`
@@ -70,4 +118,30 @@ export const flashcardService = {
 
   /** No-auth public read of a shared set via its share token. */
   getPublicSet: (token: string) => flashcardsApi.publicFlashcardSetGet(token),
+};
+
+/**
+ * Assistant-curated flashcards published to a subject's students.
+ *
+ * Split from `flashcardService` rather than merged into it because the two address different
+ * resources with different roles: `flashcardService` is a student's own private sets, this is
+ * the assistant-owned published ones. Keeping them apart makes it obvious at the call site
+ * which surface a component is touching.
+ */
+export const publishedFlashcardService = {
+  // Assistant surface.
+  /** Every set the calling assistant owns, drafts included. */
+  listMySets: () => flashcardsApi.publishedFlashcardSetList(),
+  /** Publishes selected bank questions as a new DRAFT set; call `setPublished` to release it. */
+  publishFromBank: (bankId: number, payload: PublishFromBankPayload) =>
+    flashcardsApi.publishedFlashcardSetCreate(bankId, payload),
+  listCards: (setId: number) => flashcardsApi.publishedFlashcardSetCards(setId),
+  /** `published: false` retracts the set from students immediately. */
+  setPublished: (setId: number, published: boolean) =>
+    flashcardsApi.publishedFlashcardSetPublish(setId, { published }),
+  deleteSet: (setId: number) => flashcardsApi.publishedFlashcardSetDelete(setId),
+
+  // Student surface (read-only).
+  listForSubject: (subjectId: number) => flashcardsApi.studentPublishedFlashcardSetList(subjectId),
+  listCardsAsStudent: (setId: number) => flashcardsApi.studentPublishedFlashcardCards(setId),
 };

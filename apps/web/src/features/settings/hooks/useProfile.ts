@@ -6,10 +6,13 @@ export function useProfile(isAssistant: boolean, enabled = true) {
   const assistantQuery = useAssistantProfile(enabled && isAssistant);
   const studentQuery   = useStudentProfile(enabled && !isAssistant);
 
-  const { data, isLoading } = isAssistant ? assistantQuery : studentQuery;
+  const activeQuery = isAssistant ? assistantQuery : studentQuery;
+  const { data, isLoading, isError, refetch } = activeQuery;
 
   return {
     profile: (data as AssistantProfile | StudentProfile | undefined) ?? null,
     loading:  isLoading,
+    error: isError,
+    retry: refetch,
   };
 }

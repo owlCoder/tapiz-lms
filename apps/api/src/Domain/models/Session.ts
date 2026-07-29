@@ -11,6 +11,11 @@ export class Session {
   isActive!: boolean;
   sessionType!: SessionType;
   createdAt!: Date;
+  /**
+   * When the QR for this session was last opened. Null on rows written before this column existed;
+   * readers fall back to `createdAt`, which for a session opened once is the same instant.
+   */
+  lastOpenedAt?: Date | null;
   subject!: Subject;
   assistant!: Assistant;
   attendances?: Attendance[];

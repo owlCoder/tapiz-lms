@@ -32,6 +32,7 @@ interface Props {
   studyProgramId: number | null;
   studyPrograms?: StudyProgram[];
   minAttendancePct: number | null;
+  qrRotateIntervalSec: number | null;
   smer?: string;
   loading: boolean;
   onNameChange: (v: string) => void;
@@ -42,6 +43,7 @@ interface Props {
   onWeeklyHoursChange: (v: Record<string, number>) => void;
   onStudyProgramIdChange: (v: number | null) => void;
   onMinAttendancePctChange: (v: number | null) => void;
+  onQrRotateIntervalSecChange: (v: number | null) => void;
   onSmerChange?: (v: string) => void;
   onSubmit: () => void;
   onCancel: () => void;
@@ -55,8 +57,8 @@ interface Props {
 }
 
 export function SubjectForm({
-  isOpen, mode, name, code, academicYear, absenceThreshold, sessionTypeLimits, weeklyHours, studyProgramId, studyPrograms = [], minAttendancePct, smer = "PR", loading,
-  onNameChange, onCodeChange, onAcademicYearChange, onThresholdChange, onLimitsChange, onWeeklyHoursChange, onStudyProgramIdChange, onMinAttendancePctChange, onSmerChange,
+  isOpen, mode, name, code, academicYear, absenceThreshold, sessionTypeLimits, weeklyHours, studyProgramId, studyPrograms = [], minAttendancePct, qrRotateIntervalSec, smer = "PR", loading,
+  onNameChange, onCodeChange, onAcademicYearChange, onThresholdChange, onLimitsChange, onWeeklyHoursChange, onStudyProgramIdChange, onMinAttendancePctChange, onQrRotateIntervalSecChange, onSmerChange,
   onSubmit, onCancel,
   templateSubjects = [], templateSubjectId = null, selectedTemplateAssistantIds = new Set(),
   onApplyTemplate, onToggleTemplateAssistant,
@@ -174,6 +176,18 @@ export function SubjectForm({
               onMinAttendancePctChange(Math.min(100, Math.max(0, Number(raw))));
             }} />
           <p className="text-2xs text-txt-4 mt-1">{t("form.minAttendancePctHint")}</p>
+        </div>
+        {/* Interval rotacije QR koda - pun red, hint objasnjava sta prazno polje znaci */}
+        <div>
+          <label className="label">{t("form.qrRotateIntervalLabel")}</label>
+          <input className="input-field w-full" type="number" min={10} max={300} step={5} placeholder={t("form.qrRotateIntervalPlaceholder")}
+            value={qrRotateIntervalSec ?? ""}
+            onChange={(e) => {
+              const raw = e.target.value;
+              if (raw === "") { onQrRotateIntervalSecChange(null); return; }
+              onQrRotateIntervalSecChange(Math.min(300, Math.max(10, Number(raw))));
+            }} />
+          <p className="text-2xs text-txt-4 mt-1">{t("form.qrRotateIntervalHint")}</p>
         </div>
         {/* Izostanci po tipu nastave */}
         <div>

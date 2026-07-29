@@ -5,10 +5,11 @@ import { useRef, useEffect, useState } from "react";
 import { authService, storeRefreshToken } from "@tapizlabs/sdk/auth";
 import { Button } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
-import { X, Info, Ban } from "@tapizlabs/ui";
+import { X, Info, Lock } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { deactivationSchema, type DeactivationFields } from "../schemas/settingsSchemas";
 import { useApiError } from "../../../shared/hooks/useApiError";
+import { SettingsFormRow } from "./shared/SettingsFormRow";
 
 interface DeactivationFormProps {
   onBack: () => void;
@@ -21,11 +22,11 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
   const [serverError, setServerError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const { register, handleSubmit, formState: { isSubmitting } } = useForm<DeactivationFields>({
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<DeactivationFields>({
     resolver: zodResolver(deactivationSchema),
   });
 
-  const { ref: rhfRef, ...rest } = register("password");
+  const { ref: rhfRef, ...passwordRegistration } = register("password");
 
   useEffect(() => {
     setTimeout(() => inputRef.current?.focus(), 60);
@@ -48,47 +49,79 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
   };
 
   return (
-    <div style={{ animation: "var(--animate-fade-in-up)" }}>
-      <div className="mb-4 flex items-center gap-3 rounded-2xl border border-warn/20 bg-warn/5 p-4 sm:p-5">
-        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-warn/25 bg-warn/8 text-warn">
-          <Ban size={18} />
-        </div>
-        <div>
-          <div className="mb-0.5 font-display text-xs-plus font-bold text-warn">
-            {t("deactivation.title")}
-          </div>
-          <div className="text-xs-plus leading-relaxed text-txt-3">
-            {t("deactivation.description")}
-          </div>
-        </div>
-      </div>
+    <div>
+      <form onSubmit={handleSubmit(onValid)} noValidate>
+        <SettingsFormRow
+          title={t("deactivation.confirmationTitle")}
+          description={t("deactivation.confirmationDescription")}
+          danger
+        >
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="min-w-0">
+              <label htmlFor="deactivation-password" className="mb-1.5 block text-xs font-semibold text-txt-3">
+                {t("deactivation.currentPassword")}
+              </label>
+              <div className="flex min-h-12 items-stretch rounded-xl border border-warn/35 bg-ink-000/65 transition-[border-color,box-shadow] duration-200 focus-within:border-warn/65 focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-warn)_10%,transparent)] motion-reduce:transition-none">
+                <span className="grid w-12 shrink-0 place-items-center text-warn"><Lock size={15} /></span>
+                <input
+                  type="password"
+                  id="deactivation-password"
+                  autoComplete="current-password"
+                  aria-invalid={Boolean(errors.password)}
+                  aria-describedby={serverError || errors.password ? "deactivation-form-error" : undefined}
+                  placeholder="••••••••"
+                  className="input-bare h-12 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-txt-1 outline-none"
+                  disabled={isSubmitting}
+                  ref={(el) => { rhfRef(el); (inputRef as React.MutableRefObject<HTMLInputElement | null>).current = el; }}
+                  {...passwordRegistration}
+                />
+              </div>
+            </div>
 
-      <div className="space-y-3">
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold text-txt-3">
-            {t("deactivation.currentPassword")}
-          </label>
-          <input
-            type="password"
-            placeholder="••••••••"
-            className="input-field h-11 w-full rounded-xl border-warn/35"
-            disabled={isSubmitting}
-            ref={(el) => { rhfRef(el); (inputRef as React.MutableRefObject<HTMLInputElement | null>).current = el; }}
-            {...rest}
+            <div className="min-w-0">
+              <label htmlFor="deactivation-confirm-password" className="mb-1.5 block text-xs font-semibold text-txt-3">
+                {t("deactivation.confirmPassword")}
+              </label>
+              <div className="flex min-h-12 items-stretch rounded-xl border border-warn/35 bg-ink-000/65 transition-[border-color,box-shadow] duration-200 focus-within:border-warn/65 focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-warn)_10%,transparent)] motion-reduce:transition-none">
+                <span className="grid w-12 shrink-0 place-items-center text-warn"><Lock size={15} /></span>
+                <input
+                  type="password"
+                  id="deactivation-confirm-password"
+                  autoComplete="current-password"
+                  aria-invalid={Boolean(errors.confirmPassword)}
+                  aria-describedby={serverError || errors.password || errors.confirmPassword ? "deactivation-form-error" : undefined}
+                  placeholder="••••••••"
+                  className="input-bare h-12 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-txt-1 outline-none"
+                  disabled={isSubmitting}
+                  {...register("confirmPassword")}
+                />
+              </div>
+            </div>
+          </div>
+        </SettingsFormRow>
+
+        <div id="deactivation-form-error">
+          <FormError
+            message={serverError
+              ?? (errors.password
+                ? t("deactivation.errors.passwordRequired")
+                : errors.confirmPassword?.type === "too_small"
+                  ? t("deactivation.errors.confirmRequired")
+                  : errors.confirmPassword
+                    ? t("deactivation.errors.passwordMismatch")
+                    : "")}
           />
         </div>
 
-        <FormError message={serverError ?? ""} />
-
-        <div className="mt-4 flex gap-2 border-t border-border/55 pt-4">
-          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onBack}>
+        <div className="mt-4 flex flex-col-reverse gap-2 border-t border-warn/15 pt-4 sm:flex-row sm:justify-end">
+          <Button type="button" className="w-full sm:w-auto sm:min-w-36" variant="secondary" icon={<X size={14} />} onClick={onBack}>
             {t("common.cancel")}
           </Button>
-          <Button variant="danger" fullWidth loading={isSubmitting} icon={<Info size={14} />} onClick={handleSubmit(onValid)}>
+          <Button type="submit" className="w-full sm:w-auto sm:min-w-44" variant="danger" loading={isSubmitting} icon={<Info size={14} />}>
             {t("deactivation.confirm")}
           </Button>
         </div>
-      </div>
+      </form>
     </div>
   );
 }

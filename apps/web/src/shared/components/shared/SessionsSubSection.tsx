@@ -4,26 +4,23 @@ import { useNamespace } from "../../../i18n/useNamespace";
 import { useAuth } from "../../../features/auth";
 import {
   CurrentSessionCard,
-  LogoutPanel,
-  SecurityIntro,
   formatExpiresIn,
   parseCurrentSession,
-  type LogoutState,
   type SessionInfo,
 } from "./sessions-subsection";
 
 type SessionsSubSectionProps = {
-  onBack: () => void;
+  /** Resolved by the caller, which already covers all four roles. */
+  roleLabel: string;
 };
 
-export function SessionsSubSection({ onBack }: SessionsSubSectionProps) {
+export function SessionsSubSection({ roleLabel }: SessionsSubSectionProps) {
   const { t } = useNamespace("misc");
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const [currentSession] = useState<SessionInfo | null>(() => {
     const token = localStorage.getItem("token");
     return token ? parseCurrentSession(token) : null;
   });
-  const [logoutState, setLogoutState] = useState<LogoutState>("idle");
   const [timeRemaining, setTimeRemaining] = useState("");
 
   useEffect(() => {
@@ -34,28 +31,9 @@ export function SessionsSubSection({ onBack }: SessionsSubSectionProps) {
     return () => clearInterval(id);
   }, [currentSession, t]);
 
-  const handleLogout = async () => {
-    if (logoutState !== "confirming") {
-      setLogoutState("confirming");
-      return;
-    }
-
-    setLogoutState("loading");
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 800));
-      setLogoutState("done");
-      setTimeout(() => logout(), 1500);
-    } catch {
-      setLogoutState("idle");
-    }
-  };
-
   return (
-    <div className="flex flex-col gap-5">
-      <SecurityIntro t={t} />
-      <CurrentSessionCard session={currentSession} timeRemaining={timeRemaining} user={user} t={t} />
-      <LogoutPanel logoutState={logoutState} t={t} onBack={onBack} onLogout={handleLogout} />
+    <div>
+      <CurrentSessionCard session={currentSession} timeRemaining={timeRemaining} user={user} roleLabel={roleLabel} t={t} />
     </div>
   );
 }
-

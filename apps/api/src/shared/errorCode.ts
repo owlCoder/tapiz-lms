@@ -51,6 +51,9 @@ export const MessageCode = {
   QUESTION_BANK_LINK_SAME_SUBJECT: "QUESTION_BANK_LINK_SAME_SUBJECT",
   FLASHCARD_SET_NOT_FOUND_OR_FORBIDDEN: "FLASHCARD_SET_NOT_FOUND_OR_FORBIDDEN",
   FLASHCARD_NOT_FOUND: "FLASHCARD_NOT_FOUND",
+  PUBLISHED_FLASHCARD_SET_NOT_FOUND_OR_FORBIDDEN: "PUBLISHED_FLASHCARD_SET_NOT_FOUND_OR_FORBIDDEN",
+  PUBLISHED_FLASHCARD_NO_QUESTIONS: "PUBLISHED_FLASHCARD_NO_QUESTIONS",
+  MAX_PUBLISHED_FLASHCARDS_EXCEEDED: "MAX_PUBLISHED_FLASHCARDS_EXCEEDED",
 
   // — Resource not found ——————————————————————————————————————————————————
   STUDENT_NOT_FOUND: "STUDENT_NOT_FOUND",
@@ -173,6 +176,7 @@ export const MessageCode = {
   // — Quiz / attempt —————————————————————————————————————————————————————
   QUIZ_NOT_AVAILABLE: "QUIZ_NOT_AVAILABLE",
   QUIZ_CLOSED: "QUIZ_CLOSED",
+  QUIZ_WINDOW_INVALID: "QUIZ_WINDOW_INVALID",
   ATTEMPT_TIME_EXPIRED: "ATTEMPT_TIME_EXPIRED",
   ATTEMPTS_EXHAUSTED: "ATTEMPTS_EXHAUSTED",
   ATTEMPT_NOT_COMPLETED: "ATTEMPT_NOT_COMPLETED",
@@ -372,6 +376,11 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   QUESTION_BANK_LINK_SAME_SUBJECT: 400,
   FLASHCARD_SET_NOT_FOUND_OR_FORBIDDEN: 403,
   FLASHCARD_NOT_FOUND: 404,
+  // 403 rather than 404 on purpose, matching the bank codes above: a student probing set ids
+  // must not be able to tell "this set exists but is a draft" from "no such set".
+  PUBLISHED_FLASHCARD_SET_NOT_FOUND_OR_FORBIDDEN: 403,
+  PUBLISHED_FLASHCARD_NO_QUESTIONS: 400,
+  MAX_PUBLISHED_FLASHCARDS_EXCEEDED: 400,
   // Resource not found
   STUDENT_NOT_FOUND: 404,
   MANAGER_NOT_FOUND: 404,
@@ -492,6 +501,7 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   // Quiz / attempt
   QUIZ_NOT_AVAILABLE: 403,
   QUIZ_CLOSED: 403,
+  QUIZ_WINDOW_INVALID: 400,
   ATTEMPT_TIME_EXPIRED: 403,
   ATTEMPTS_EXHAUSTED: 403,
   ATTEMPT_NOT_COMPLETED: 400,
@@ -667,6 +677,9 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   QUESTION_BANK_LINK_SAME_SUBJECT: "Cannot link a question bank to its own subject",
   FLASHCARD_SET_NOT_FOUND_OR_FORBIDDEN: "Flashcard set not found or no permission",
   FLASHCARD_NOT_FOUND: "Flashcard not found",
+  PUBLISHED_FLASHCARD_SET_NOT_FOUND_OR_FORBIDDEN: "Flashcard set not found or no permission",
+  PUBLISHED_FLASHCARD_NO_QUESTIONS: "Select at least one question to publish",
+  MAX_PUBLISHED_FLASHCARDS_EXCEEDED: "Maximum 200 questions per published set",
   // Resource not found
   STUDENT_NOT_FOUND: "Student not found",
   MANAGER_NOT_FOUND: "Manager not found",
@@ -785,6 +798,7 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   // Quiz / attempt
   QUIZ_NOT_AVAILABLE: "Quiz is not currently available",
   QUIZ_CLOSED: "Quiz is closed",
+  QUIZ_WINDOW_INVALID: "The closing time must be after the opening time",
   ATTEMPT_TIME_EXPIRED: "Attempt time has expired",
   ATTEMPTS_EXHAUSTED: "You have used all attempts for this quiz",
   ATTEMPT_NOT_COMPLETED: "Attempt is not completed",

@@ -14,6 +14,7 @@ import { createFormRouter }           from "../../Presentation/routes/form/formR
 import { createMaterialRouter }       from "../../Presentation/routes/material/materialRoutes";
 import { createPublicMaterialRouter } from "../../Presentation/routes/material/materialPublicRoutes";
 import { createFlashcardRouter }      from "../../Presentation/routes/flashcard/flashcardRoutes";
+import { createPublishedFlashcardRouter } from "../../Presentation/routes/flashcard/publishedFlashcardRoutes";
 import { createPublicFlashcardRouter } from "../../Presentation/routes/flashcard/publicFlashcardRoutes";
 import { createNotificationRouter }   from "../../Presentation/routes/notification/notificationRoutes";
 import { createPostRouter }           from "../../Presentation/routes/post/postRoutes";
@@ -28,6 +29,7 @@ import { createMaintenanceRouter }    from "../../Presentation/routes/system/mai
 import { createRetentionRouter }      from "../../Presentation/routes/system/retentionRoutes";
 import { createStorageQuotaAlertRouter } from "../../Presentation/routes/storage/storageQuotaAlertRoutes";
 import { createWeeklyDigestCronRouter } from "../../Presentation/routes/report/weeklyDigestCronRoutes";
+import { createDigestCronRouter } from "../../Presentation/routes/report/digestCronRoutes";
 import { createKnowledgeRouter }      from "../../Presentation/routes/knowledge/knowledgeRoutes";
 import { createInstitutionRouter }    from "../../Presentation/routes/institution/institutionRoutes";
 import { createAdminRouter }          from "../../Presentation/routes/admin/adminRoutes";
@@ -76,6 +78,7 @@ export interface AppRouters {
   material:       Hono;
   publicMaterial: Hono;
   flashcard:       Hono;
+  publishedFlashcard: Hono;
   publicFlashcard: Hono;
   notification:   Hono;
   post:           Hono;
@@ -90,6 +93,7 @@ export interface AppRouters {
   retention:      Hono;
   storageQuotaAlert: Hono;
   weeklyDigestCron: Hono;
+  digestCron: Hono;
   knowledge:      Hono;
   institution:    Hono;
   admin:          Hono;
@@ -146,6 +150,7 @@ export function buildContainer(db: Db): AppContainer {
     material:       createMaterialRouter(services.materialService, services.materialPublicTokenService, services.materialArchiveService),
     publicMaterial: createPublicMaterialRouter(services.materialPublicTokenService),
     flashcard:       createFlashcardRouter(services.flashcardService),
+    publishedFlashcard: createPublishedFlashcardRouter(services.publishedFlashcardService),
     publicFlashcard: createPublicFlashcardRouter(services.flashcardService),
     notification:   createNotificationRouter(services.notificationService),
     post:           createPostRouter(services.postService, services.postTemplateService),
@@ -160,7 +165,8 @@ export function buildContainer(db: Db): AppContainer {
     retention:      createRetentionRouter(services.retentionService),
     storageQuotaAlert: createStorageQuotaAlertRouter(services.storageQuotaAlertService),
     weeklyDigestCron: createWeeklyDigestCronRouter(services.weeklyDigestService),
-    knowledge:      createKnowledgeRouter(services.quizService, services.bankService, services.practicalService, services.submissionService, services.questionTagService),
+    digestCron: createDigestCronRouter(services.digestService),
+    knowledge:      createKnowledgeRouter(services.quizService, services.bankService, services.practicalService, services.submissionService, services.questionTagService, services.quizAvailabilityService),
     institution:    createInstitutionRouter(services.institutionService, repos.studyProgramRepo, services.auditService),
     admin:          createAdminRouter(services.adminService, services.institutionService, services.auditService),
     departmentQuota: createDepartmentQuotaRouter(services.departmentQuotaService, repos.departmentRepo),

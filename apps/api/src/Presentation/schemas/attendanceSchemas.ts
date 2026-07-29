@@ -10,6 +10,17 @@ export const subjectIdQuerySchema = z.object({
   subjectId: id,
 });
 
+/**
+ * `minSessions` is the suppression threshold: buckets backed by fewer distinct sessions are
+ * omitted from the heatmap instead of being rendered as if they were a trend. Capped at 10 so
+ * a caller cannot ask for a threshold that would blank the whole grid, and floored at 1 (=
+ * "show everything", an explicit opt-out rather than a silently disabled rule).
+ */
+export const attendanceHeatmapQuerySchema = z.object({
+  subjectId: id,
+  minSessions: z.coerce.number().int().min(1).max(10).optional().default(2),
+});
+
 export const allAttendanceQuerySchema = z.object({
   subjectId: id,
   page: z.coerce.number().int().positive().optional().default(1),

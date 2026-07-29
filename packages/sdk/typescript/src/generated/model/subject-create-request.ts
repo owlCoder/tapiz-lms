@@ -22,6 +22,7 @@ export interface SubjectCreateRequest {
     'sessionTypeLimits'?: { [key: string]: number; };
     'weeklyHours'?: { [key: string]: number; };
     'minAttendancePct'?: number | null;
+    'qrRotateIntervalSec'?: number | null;
     'smer'?: string;
     'allowSelfEnrollment'?: boolean;
     'studyProgramId'?: number | null;

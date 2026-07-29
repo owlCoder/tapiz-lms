@@ -24,6 +24,7 @@ interface Props {
   onPdfExport: (bankId: number, bankName: string) => void;
   onDelete: (bankId: number) => void;
   onUnlink: (bankId: number) => void;
+  onPublishFlashcards: (bank: QuestionBankSummaryDto) => void;
 }
 
 export function QuestionBankRow({
@@ -45,6 +46,7 @@ export function QuestionBankRow({
   onPdfExport,
   onDelete,
   onUnlink,
+  onPublishFlashcards,
 }: Props) {
   const { t } = useTranslation("knowledge");
 
@@ -129,6 +131,14 @@ export function QuestionBankRow({
                 label: t("banks.tags.panelTitle"),
                 icon: <Icon.Book size={14} />,
                 onSelect: () => onOpenTags(bank),
+              },
+              {
+                key: "publish-flashcards",
+                label: t("banks.publishFlashcards"),
+                icon: <Icon.Layers size={14} />,
+                // A bank with no questions has nothing to turn into cards.
+                disabled: bank.questionCount === 0,
+                onSelect: () => onPublishFlashcards(bank),
               },
               {
                 key: "rename",

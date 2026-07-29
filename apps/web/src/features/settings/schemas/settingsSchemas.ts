@@ -23,6 +23,10 @@ export const profileAssistantSchema = z.object({
 
 export const deactivationSchema = z.object({
   password: z.string().min(1),
+  confirmPassword: z.string().min(1),
+}).refine(d => d.password === d.confirmPassword, {
+  message: "Passwords do not match",
+  path: ["confirmPassword"],
 });
 
 export type PasswordChangeFields = z.infer<typeof passwordChangeSchema>;

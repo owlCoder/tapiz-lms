@@ -10,6 +10,7 @@ import kotlinx.serialization.Serializable
 import rs.tapizlms.sdk.generated.models.AuthChangePasswordRequest
 import rs.tapizlms.sdk.generated.models.AuthDeactivateStudentAccountRequest
 import rs.tapizlms.sdk.generated.models.AuthGetAdminProfile200Response
+import rs.tapizlms.sdk.generated.models.AuthGetStudentEmailPreferences200Response
 import rs.tapizlms.sdk.generated.models.AuthGetStudentProfile200Response
 import rs.tapizlms.sdk.generated.models.AuthLogin200Response
 import rs.tapizlms.sdk.generated.models.AuthLoginRequest
@@ -20,6 +21,7 @@ import rs.tapizlms.sdk.generated.models.AuthRegisterRequest
 import rs.tapizlms.sdk.generated.models.AuthRequestPasswordResetRequest
 import rs.tapizlms.sdk.generated.models.AuthToggle2faRequest
 import rs.tapizlms.sdk.generated.models.AuthTwoFAStatus200Response
+import rs.tapizlms.sdk.generated.models.AuthUpdateStudentEmailPreferencesRequest
 import rs.tapizlms.sdk.generated.models.AuthUpdateStudentProfileRequest
 import rs.tapizlms.sdk.generated.models.AuthVerify2faRequest
 
@@ -69,6 +71,20 @@ interface AuthApi {
      */
     @GET("auth/admin-profile")
     suspend fun authGetAdminProfile(): Response<AuthGetAdminProfile200Response>
+
+    /**
+     * GET auth/student-email-preferences
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 401: Error
+     *  - 403: Error
+     *
+     * @return [AuthGetStudentEmailPreferences200Response]
+     */
+    @GET("auth/student-email-preferences")
+    suspend fun authGetStudentEmailPreferences(): Response<AuthGetStudentEmailPreferences200Response>
 
     /**
      * GET auth/student-profile
@@ -171,6 +187,22 @@ interface AuthApi {
      */
     @GET("auth/2fa-status")
     suspend fun authTwoFAStatus(): Response<AuthTwoFAStatus200Response>
+
+    /**
+     * PATCH auth/student-email-preferences
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *
+     * @param authUpdateStudentEmailPreferencesRequest 
+     * @return [AuthRegister201Response]
+     */
+    @PATCH("auth/student-email-preferences")
+    suspend fun authUpdateStudentEmailPreferences(@Body authUpdateStudentEmailPreferencesRequest: AuthUpdateStudentEmailPreferencesRequest): Response<AuthRegister201Response>
 
     /**
      * PATCH auth/student-profile

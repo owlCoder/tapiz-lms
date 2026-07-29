@@ -38,6 +38,7 @@ import kotlinx.serialization.Contextual
  * @param sessionTypeLimits 
  * @param weeklyHours 
  * @param minAttendancePct 
+ * @param qrRotateIntervalSec 
  * @param smer 
  * @param allowSelfEnrollment 
  * @param studyProgramId 
@@ -66,6 +67,9 @@ data class SubjectUpdateRequest (
 
     @SerialName(value = "minAttendancePct")
     val minAttendancePct: kotlin.Int? = null,
+
+    @SerialName(value = "qrRotateIntervalSec")
+    val qrRotateIntervalSec: kotlin.Int? = null,
 
     @SerialName(value = "smer")
     val smer: kotlin.String? = null,

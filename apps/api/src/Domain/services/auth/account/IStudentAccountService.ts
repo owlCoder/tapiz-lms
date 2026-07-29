@@ -3,6 +3,7 @@ import { ChangePasswordDto } from "../../../dto/auth/ChangePasswordDto";
 import { RegisterStudentDto } from "../../../dto/auth/RegisterStudentDto";
 import { UpdateStudentProfileDto } from "../../../dto/auth/UpdateStudentProfileDto";
 import { StudentProfileDto } from "../../../dto/common/StudentProfileDto";
+import { StudentEmailPreferencesDto } from "./IAssistantAccountService";
 
 export interface IStudentAccountService {
   register(dto: RegisterStudentDto): Promise<Result<void>>;
@@ -15,4 +16,6 @@ export interface IStudentAccountService {
   approveByFaculty(studentId: number, actorFacultyId: number): Promise<Result<void>>;
   requestPasswordReset(email: string): Promise<Result<void>>;
   confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>>;
+  getEmailPreferences(studentId: number): Promise<Result<StudentEmailPreferencesDto>>;
+  updateEmailPreferences(studentId: number, dto: Partial<StudentEmailPreferencesDto>): Promise<Result<void>>;
 }

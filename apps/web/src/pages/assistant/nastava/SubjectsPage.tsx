@@ -113,6 +113,7 @@ export default function SubjectsPage() {
                   studyProgramId={form.formStudyProgramId}
                   studyPrograms={studyPrograms}
                   minAttendancePct={form.formMinAttendancePct}
+                  qrRotateIntervalSec={form.formQrRotateIntervalSec}
                   smer={form.editingSubject ? (form.editingSubject.smer ?? "") : form.formSmer}
                   loading={form.formLoading}
                   onNameChange={form.setFormName}
@@ -123,6 +124,7 @@ export default function SubjectsPage() {
                   onWeeklyHoursChange={form.setFormWeeklyHours}
                   onStudyProgramIdChange={form.setFormStudyProgramId}
                   onMinAttendancePctChange={form.setFormMinAttendancePct}
+                  onQrRotateIntervalSecChange={form.setFormQrRotateIntervalSec}
                   onSmerChange={form.setFormSmer}
                   templateSubjects={controller.subjects}
                   templateSubjectId={form.templateSubjectId}

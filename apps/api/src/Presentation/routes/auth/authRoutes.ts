@@ -12,6 +12,7 @@ import {
   authContractManifest,
   getAdminProfileContract,
   getAssistantEmailPreferencesContract,
+  getStudentEmailPreferencesContract,
   getAssistantProfileContract,
   getStudentProfileContract,
   loginContract,
@@ -160,6 +161,18 @@ export function createAuthRouter(
 
     authUpdateAssistantEmailPreferences: async (c, { body }) => {
       const result = await svc.updateAssistantEmailPreferences(c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return sendSuccess(c, SuccessCode.PROFILE_UPDATED);
+    },
+
+    authGetStudentEmailPreferences: async (c) => {
+      const result = await svc.getStudentEmailPreferences(c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, getStudentEmailPreferencesContract, 200, result.value);
+    },
+
+    authUpdateStudentEmailPreferences: async (c, { body }) => {
+      const result = await svc.updateStudentEmailPreferences(c.get("user").sub, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return sendSuccess(c, SuccessCode.PROFILE_UPDATED);
     },

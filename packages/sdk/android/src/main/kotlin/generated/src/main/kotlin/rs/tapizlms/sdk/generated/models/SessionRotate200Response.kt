@@ -39,6 +39,7 @@ import kotlinx.serialization.Contextual
  * @param qrDataUrl 
  * @param expiresAt 
  * @param expiresInSeconds 
+ * @param rotateIntervalSeconds 
  */
 @Serializable
 
@@ -66,7 +67,10 @@ data class SessionRotate200Response (
     val expiresAt: kotlin.String,
 
     @SerialName(value = "expiresInSeconds")
-    val expiresInSeconds: kotlin.Int
+    val expiresInSeconds: kotlin.Int,
+
+    @SerialName(value = "rotateIntervalSeconds")
+    val rotateIntervalSeconds: kotlin.Int
 
 ) {
 

@@ -80,9 +80,17 @@ import type { KnowledgeQuestionBulkTagsSetRequest } from '../model';
 // @ts-ignore
 import type { KnowledgeQuestionTagsSetRequest } from '../model';
 // @ts-ignore
+import type { KnowledgeQuizAvailabilityList200Response } from '../model';
+// @ts-ignore
+import type { KnowledgeQuizAvailabilityList200ResponseOverridesInner } from '../model';
+// @ts-ignore
+import type { KnowledgeQuizAvailabilitySetRequest } from '../model';
+// @ts-ignore
 import type { KnowledgeQuizCreateRequest } from '../model';
 // @ts-ignore
 import type { KnowledgeQuizDetail200Response } from '../model';
+// @ts-ignore
+import type { KnowledgeQuizMyAvailability200Response } from '../model';
 // @ts-ignore
 import type { KnowledgeQuizQuestionStats200Response } from '../model';
 // @ts-ignore
@@ -1357,6 +1365,130 @@ export const KnowledgeApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
+         * @param {number} quizId 
+         * @param {number} teamId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        knowledgeQuizAvailabilityClear: async (quizId: number, teamId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'quizId' is not null or undefined
+            assertParamExists('knowledgeQuizAvailabilityClear', 'quizId', quizId)
+            // verify required parameter 'teamId' is not null or undefined
+            assertParamExists('knowledgeQuizAvailabilityClear', 'teamId', teamId)
+            const localVarPath = `/knowledge/quizzes/{quizId}/availability/team/{teamId}`
+                .replace('{quizId}', encodeURIComponent(String(quizId)))
+                .replace('{teamId}', encodeURIComponent(String(teamId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} quizId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        knowledgeQuizAvailabilityList: async (quizId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'quizId' is not null or undefined
+            assertParamExists('knowledgeQuizAvailabilityList', 'quizId', quizId)
+            const localVarPath = `/knowledge/quizzes/{quizId}/availability`
+                .replace('{quizId}', encodeURIComponent(String(quizId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} quizId 
+         * @param {number} teamId 
+         * @param {KnowledgeQuizAvailabilitySetRequest} knowledgeQuizAvailabilitySetRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        knowledgeQuizAvailabilitySet: async (quizId: number, teamId: number, knowledgeQuizAvailabilitySetRequest: KnowledgeQuizAvailabilitySetRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'quizId' is not null or undefined
+            assertParamExists('knowledgeQuizAvailabilitySet', 'quizId', quizId)
+            // verify required parameter 'teamId' is not null or undefined
+            assertParamExists('knowledgeQuizAvailabilitySet', 'teamId', teamId)
+            // verify required parameter 'knowledgeQuizAvailabilitySetRequest' is not null or undefined
+            assertParamExists('knowledgeQuizAvailabilitySet', 'knowledgeQuizAvailabilitySetRequest', knowledgeQuizAvailabilitySetRequest)
+            const localVarPath = `/knowledge/quizzes/{quizId}/availability/team/{teamId}`
+                .replace('{quizId}', encodeURIComponent(String(quizId)))
+                .replace('{teamId}', encodeURIComponent(String(teamId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(knowledgeQuizAvailabilitySetRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {number} subjectId 
          * @param {KnowledgeQuizCreateRequest} knowledgeQuizCreateRequest 
          * @param {*} [options] Override http request option.
@@ -1444,6 +1576,43 @@ export const KnowledgeApiAxiosParamCreator = function (configuration?: Configura
             // verify required parameter 'quizId' is not null or undefined
             assertParamExists('knowledgeQuizDetail', 'quizId', quizId)
             const localVarPath = `/knowledge/quizzes/{quizId}`
+                .replace('{quizId}', encodeURIComponent(String(quizId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} quizId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        knowledgeQuizMyAvailability: async (quizId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'quizId' is not null or undefined
+            assertParamExists('knowledgeQuizMyAvailability', 'quizId', quizId)
+            const localVarPath = `/knowledge/quizzes/{quizId}/my-availability`
                 .replace('{quizId}', encodeURIComponent(String(quizId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -2264,6 +2433,45 @@ export const KnowledgeApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {number} quizId 
+         * @param {number} teamId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async knowledgeQuizAvailabilityClear(quizId: number, teamId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.knowledgeQuizAvailabilityClear(quizId, teamId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.knowledgeQuizAvailabilityClear']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} quizId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async knowledgeQuizAvailabilityList(quizId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeQuizAvailabilityList200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.knowledgeQuizAvailabilityList(quizId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.knowledgeQuizAvailabilityList']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} quizId 
+         * @param {number} teamId 
+         * @param {KnowledgeQuizAvailabilitySetRequest} knowledgeQuizAvailabilitySetRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async knowledgeQuizAvailabilitySet(quizId: number, teamId: number, knowledgeQuizAvailabilitySetRequest: KnowledgeQuizAvailabilitySetRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeQuizAvailabilityList200ResponseOverridesInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.knowledgeQuizAvailabilitySet(quizId, teamId, knowledgeQuizAvailabilitySetRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.knowledgeQuizAvailabilitySet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} subjectId 
          * @param {KnowledgeQuizCreateRequest} knowledgeQuizCreateRequest 
          * @param {*} [options] Override http request option.
@@ -2297,6 +2505,18 @@ export const KnowledgeApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.knowledgeQuizDetail(quizId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.knowledgeQuizDetail']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} quizId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async knowledgeQuizMyAvailability(quizId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<KnowledgeQuizMyAvailability200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.knowledgeQuizMyAvailability(quizId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['KnowledgeApi.knowledgeQuizMyAvailability']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -2734,6 +2954,36 @@ export const KnowledgeApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
+         * @param {number} quizId 
+         * @param {number} teamId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        knowledgeQuizAvailabilityClear(quizId: number, teamId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
+            return localVarFp.knowledgeQuizAvailabilityClear(quizId, teamId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} quizId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        knowledgeQuizAvailabilityList(quizId: number, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeQuizAvailabilityList200Response> {
+            return localVarFp.knowledgeQuizAvailabilityList(quizId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} quizId 
+         * @param {number} teamId 
+         * @param {KnowledgeQuizAvailabilitySetRequest} knowledgeQuizAvailabilitySetRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        knowledgeQuizAvailabilitySet(quizId: number, teamId: number, knowledgeQuizAvailabilitySetRequest: KnowledgeQuizAvailabilitySetRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeQuizAvailabilityList200ResponseOverridesInner> {
+            return localVarFp.knowledgeQuizAvailabilitySet(quizId, teamId, knowledgeQuizAvailabilitySetRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} subjectId 
          * @param {KnowledgeQuizCreateRequest} knowledgeQuizCreateRequest 
          * @param {*} [options] Override http request option.
@@ -2759,6 +3009,15 @@ export const KnowledgeApiFactory = function (configuration?: Configuration, base
          */
         knowledgeQuizDetail(quizId: number, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeQuizDetail200Response> {
             return localVarFp.knowledgeQuizDetail(quizId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} quizId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        knowledgeQuizMyAvailability(quizId: number, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeQuizMyAvailability200Response> {
+            return localVarFp.knowledgeQuizMyAvailability(quizId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -3132,6 +3391,33 @@ export interface KnowledgeApiInterface {
 
     /**
      * 
+     * @param {number} quizId 
+     * @param {number} teamId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    knowledgeQuizAvailabilityClear(quizId: number, teamId: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
+
+    /**
+     * 
+     * @param {number} quizId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    knowledgeQuizAvailabilityList(quizId: number, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeQuizAvailabilityList200Response>;
+
+    /**
+     * 
+     * @param {number} quizId 
+     * @param {number} teamId 
+     * @param {KnowledgeQuizAvailabilitySetRequest} knowledgeQuizAvailabilitySetRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    knowledgeQuizAvailabilitySet(quizId: number, teamId: number, knowledgeQuizAvailabilitySetRequest: KnowledgeQuizAvailabilitySetRequest, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeQuizAvailabilityList200ResponseOverridesInner>;
+
+    /**
+     * 
      * @param {number} subjectId 
      * @param {KnowledgeQuizCreateRequest} knowledgeQuizCreateRequest 
      * @param {*} [options] Override http request option.
@@ -3154,6 +3440,14 @@ export interface KnowledgeApiInterface {
      * @throws {RequiredError}
      */
     knowledgeQuizDetail(quizId: number, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeQuizDetail200Response>;
+
+    /**
+     * 
+     * @param {number} quizId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    knowledgeQuizMyAvailability(quizId: number, options?: RawAxiosRequestConfig): AxiosPromise<KnowledgeQuizMyAvailability200Response>;
 
     /**
      * 
@@ -3578,6 +3872,39 @@ export class KnowledgeApi extends BaseAPI implements KnowledgeApiInterface {
 
     /**
      * 
+     * @param {number} quizId 
+     * @param {number} teamId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public knowledgeQuizAvailabilityClear(quizId: number, teamId: number, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).knowledgeQuizAvailabilityClear(quizId, teamId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} quizId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public knowledgeQuizAvailabilityList(quizId: number, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).knowledgeQuizAvailabilityList(quizId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} quizId 
+     * @param {number} teamId 
+     * @param {KnowledgeQuizAvailabilitySetRequest} knowledgeQuizAvailabilitySetRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public knowledgeQuizAvailabilitySet(quizId: number, teamId: number, knowledgeQuizAvailabilitySetRequest: KnowledgeQuizAvailabilitySetRequest, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).knowledgeQuizAvailabilitySet(quizId, teamId, knowledgeQuizAvailabilitySetRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {number} subjectId 
      * @param {KnowledgeQuizCreateRequest} knowledgeQuizCreateRequest 
      * @param {*} [options] Override http request option.
@@ -3605,6 +3932,16 @@ export class KnowledgeApi extends BaseAPI implements KnowledgeApiInterface {
      */
     public knowledgeQuizDetail(quizId: number, options?: RawAxiosRequestConfig) {
         return KnowledgeApiFp(this.configuration).knowledgeQuizDetail(quizId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} quizId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public knowledgeQuizMyAvailability(quizId: number, options?: RawAxiosRequestConfig) {
+        return KnowledgeApiFp(this.configuration).knowledgeQuizMyAvailability(quizId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

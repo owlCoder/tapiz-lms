@@ -7,6 +7,7 @@ import {
   FlashcardSetDetail,
   FlashcardSetEmptyState,
   FlashcardSetForm,
+  PublishedSetsForStudent,
   useCreateFlashcardSet,
   useDeleteFlashcardSet,
   useFlashcardSets,
@@ -83,6 +84,10 @@ export default function FlashcardsPage() {
         isSubmitting={isCreating}
         error={formError}
       />
+
+      {/* Sets curated by teaching staff, kept below the student's own so the primary action
+          on this page stays "create my own set". */}
+      <PublishedSetsForStudent />
 
       <FlashcardSetDetail set={openSet} onClose={() => setOpenSetId(null)} />
     </div>

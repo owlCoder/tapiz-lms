@@ -28,6 +28,7 @@ export interface SubjectGetAll200ResponseInner {
     'weeklyHours': { [key: string]: number; };
     'studyProgramId': number | null;
     'minAttendancePct': number | null;
+    'qrRotateIntervalSec': number | null;
     'isActive': boolean;
     'allowSelfEnrollment': boolean;
     'enrollCode'?: string | null;

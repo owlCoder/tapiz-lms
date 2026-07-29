@@ -11,8 +11,23 @@ import { cacheKey } from "../../../shared/cacheKey";
 import { getCurrentAcademicYear } from "../../../Domain/utils/academicYear";
 import type { PlanType } from "../../../Domain/types";
 import type { IPlanDefinitionService } from "../../../Domain/services/plan/IPlanDefinitionService";
+import { QR_ROTATE_INTERVAL_MAX_SEC, QR_ROTATE_INTERVAL_MIN_SEC } from "../../../shared/config";
 
 const SUBJECT_TTL = 60;
+
+/**
+ * Defence in depth for the per-subject rotating-QR cadence.
+ *
+ * Zod already rejects out-of-range values at the edge, but the bounds also matter for rows
+ * written before this column existed and for any future non-HTTP caller (import, seed, admin
+ * tooling), so the service re-clamps rather than trusting its input. `null`/`undefined` are
+ * preserved as "no override" — the subject then inherits `QR_ROTATE_INTERVAL_SEC`.
+ */
+function clampQrRotateInterval(value: number | null | undefined): number | null {
+  if (value == null) return null;
+  if (!Number.isFinite(value)) return null;
+  return Math.min(QR_ROTATE_INTERVAL_MAX_SEC, Math.max(QR_ROTATE_INTERVAL_MIN_SEC, Math.round(value)));
+}
 
 function isValidAcademicYear(value: string): boolean {
   const match = value.match(/^(\d{4})\/(\d{4})$/);
@@ -98,6 +113,7 @@ export class SubjectBaseService implements ISubjectBaseService {
       sessionTypeLimits: dto.sessionTypeLimits ?? {},
       weeklyHours: dto.weeklyHours ?? {},
       minAttendancePct: dto.minAttendancePct ?? null,
+      qrRotateIntervalSec: clampQrRotateInterval(dto.qrRotateIntervalSec),
       sortOrder: nextOrder,
       smer,
       studyProgramId: dto.studyProgramId ?? null,
@@ -142,6 +158,11 @@ export class SubjectBaseService implements ISubjectBaseService {
     if (dto.weeklyHours !== undefined) subject.weeklyHours = dto.weeklyHours;
     if (dto.studyProgramId !== undefined) subject.studyProgramId = dto.studyProgramId;
     if (dto.minAttendancePct !== undefined) subject.minAttendancePct = dto.minAttendancePct;
+    // Ownership was already verified above via `subjectAssistantRepo.hasAccess(assistantId, ...)`
+    // using the JWT-scoped assistantId, so reaching here means this assistant may retune the
+    // subject's QR cadence. `null` clears the override and falls back to the global default.
+    if (dto.qrRotateIntervalSec !== undefined)
+      subject.qrRotateIntervalSec = clampQrRotateInterval(dto.qrRotateIntervalSec);
     if (dto.allowSelfEnrollment !== undefined) subject.allowSelfEnrollment = dto.allowSelfEnrollment;
     const updateResult = await this.subjectRepo.update(subject);
     if (updateResult.ok) await invalidatePattern(cacheKey("subjects") + ":*");

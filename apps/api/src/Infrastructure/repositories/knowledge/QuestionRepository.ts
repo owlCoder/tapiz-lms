@@ -195,6 +195,29 @@ export class QuestionRepository implements IQuestionRepository {
     }
   }
 
+  /**
+   * Bank-scoped variant of `findQuestionsByIds`. The `bank_id` predicate is the security
+   * boundary, not an optimization: it is what stops a caller who owns one bank from reading
+   * another bank's questions (and therefore its correct answers) by passing foreign ids.
+   */
+  async findQuestionsByIdsInBank(bankId: number, ids: number[]): Promise<Result<QuestionDetailDto[]>> {
+    if (ids.length === 0) return Ok([]);
+    try {
+      const filtered = await this.db.select().from(questions)
+        .where(and(eq(questions.bank_id, bankId), inArray(questions.id, ids)))
+        .orderBy(asc(questions.position));
+
+      if (filtered.length === 0) return Ok([]);
+
+      // Options are loaded for the surviving questions only, in one query.
+      const optsByQ = await loadOptionsByQuestion(this.db, filtered.map((q) => q.id));
+      return Ok(filtered.map(q => mapQuestionDetailDto(q, optsByQ.get(q.id) ?? [])));
+    } catch (err) {
+      this.logger.error("[QuestionRepository.findQuestionsByIdsInBank]", err);
+      return Err("Greška pri učitavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async findQuestionsPaged(bankId: number, query: PageQuery & { search?: string }): Promise<Result<PageResult<QuestionDetailDto>>> {
     try {
       return Ok(await loadPagedQuestionDetails(this.db, bankId, query));

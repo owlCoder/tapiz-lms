@@ -34,6 +34,50 @@ export const flashcardShareLinkSchema = z.object({
   expiresAt: z.string().nullable(),
 });
 
+// ── Published (assistant-curated) sets — proposal #54 ────────────────────────
+
+/** The owning assistant's view: includes drafts, so `publishedAt` is nullable. */
+export const publishedFlashcardSetSchema = z.object({
+  id: z.int(),
+  name: z.string(),
+  subjectId: z.int(),
+  subjectName: z.string(),
+  subjectAcademicYear: z.string(),
+  assistantId: z.int(),
+  cardCount: z.int(),
+  publishedAt: z.string().nullable(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+export const publishedFlashcardSetListSchema = z.array(publishedFlashcardSetSchema);
+
+/**
+ * The student's view. `assistantId` is deliberately absent and `publishedAt` is required:
+ * a student can only ever be shown a set that is actually published.
+ */
+export const studentPublishedFlashcardSetSchema = z.object({
+  id: z.int(),
+  name: z.string(),
+  subjectId: z.int(),
+  subjectName: z.string(),
+  subjectAcademicYear: z.string(),
+  cardCount: z.int(),
+  publishedAt: z.string(),
+});
+
+export const studentPublishedFlashcardSetListSchema = z.array(studentPublishedFlashcardSetSchema);
+
+export const publishedFlashcardSchema = z.object({
+  id: z.int(),
+  setId: z.int(),
+  question: z.string(),
+  answer: z.string(),
+  position: z.int(),
+});
+
+export const publishedFlashcardListSchema = z.array(publishedFlashcardSchema);
+
 export const publicFlashcardCardSchema = z.object({
   id: z.int(),
   question: z.string(),

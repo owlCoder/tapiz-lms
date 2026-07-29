@@ -4,12 +4,12 @@ import { PlanGate } from "../../../features/plan/PlanGate";
 import { resolveTotalStudents } from "../../../utils/math";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
-import { usePdfActions, AnalyticsKpiRow, AnalyticsOverviewTab, PerformerTable, StudentStatsTable, WeeklyTrendChart, type AnalyticsTab } from "../../../features/analytics";
+import { usePdfActions, AnalyticsKpiRow, AnalyticsOverviewTab, PerformerTable, StudentStatsTable, WeeklyTrendChart, AttendanceHeatmapChart, type AnalyticsTab } from "../../../features/analytics";
 import { downloadCsv } from "../../../features/analytics/utils/exportCsv";
 import { Button, EmptyState } from "@tapizlabs/ui";
 import { Subject } from "../../../shared/models/Subject";
-import { useAttendanceStats, useAttendanceMatrix, useAttendanceWeeklyTrend, useSessions, TypeFilterBar } from "../../../features/attendance";
-import { BarChart, Download, Eye, Table, Printer, Trophy, Compare } from "@tapizlabs/ui";
+import { useAttendanceStats, useAttendanceMatrix, useAttendanceWeeklyTrend, useAttendanceHeatmap, useSessions, TypeFilterBar } from "../../../features/attendance";
+import { BarChart, Download, Eye, Table, Printer, Trophy, Compare, Grid } from "@tapizlabs/ui";
 import type { SessionType } from "../../../constants/SessionTypes";
 import type { AttendanceMatrix } from "../../../shared/models/AttendanceStats";
 import { SkeletonAnalyticsPage } from "../../../shared/components/ui/skeleton/AnalyticsSkeleton";
@@ -34,6 +34,7 @@ export default function AnalyticsPage() {
     { key: "rang" as AnalyticsTab, label: t("tabs.ranking"), icon: Trophy },
     { key: "detalji" as AnalyticsTab, label: t("tabs.table"), icon: Table },
     { key: "trend" as AnalyticsTab, label: t("tabs.weeklyTrend"), icon: Compare },
+    { key: "heatmap" as AnalyticsTab, label: t("tabs.heatmap"), icon: Grid },
   ];
 
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -42,6 +43,7 @@ export default function AnalyticsPage() {
   const { data: statsRaw, isLoading: loadingStats } = useAttendanceStats(subjectId);
   const { data: matrixRaw, isLoading: loadingMatrix } = useAttendanceMatrix(subjectId);
   const { data: weeklyTrend } = useAttendanceWeeklyTrend(activeTab === "trend" ? subjectId : null);
+  const { data: heatmap } = useAttendanceHeatmap(activeTab === "heatmap" ? subjectId : null);
   const { data: sessions = [] } = useSessions(subjectId);
   const loading = loadingStats || loadingMatrix;
 
@@ -238,6 +240,48 @@ export default function AnalyticsPage() {
                 <div className="h-80">
                   {weeklyTrend && <WeeklyTrendChart trend={weeklyTrend} />}
                 </div>
+              </div>
+            )}
+
+            {activeTab === "heatmap" && (
+              <div className="animate-fade-in-up card">
+                <div className="flex items-start justify-between gap-3 mb-5">
+                  <div className="flex items-center gap-3">
+                    <div className="grid size-8 shrink-0 place-items-center rounded-md border border-primary-300/15 bg-tint-lavender text-primary-300">
+                      <Grid size={16} />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-semibold text-txt-1">{t("charts.heatmap.title")}</h3>
+                      <p className="text-xs text-txt-4 mt-0.5">
+                        {t("charts.heatmap.subtitle", { timezone: heatmap?.timezone ?? "" })}
+                      </p>
+                    </div>
+                  </div>
+                  {heatmap && heatmap.cells.length > 0 && (
+                    <Button
+                      variant="secondary"
+                      onClick={() => downloadCsv(
+                        `mapa_termina_${selectedSubject?.code ?? subjectId}.csv`,
+                        [
+                          t("charts.heatmap.csvDay"),
+                          t("charts.heatmap.csvHour"),
+                          t("charts.heatmap.csvSessions"),
+                          t("charts.heatmap.csvAttendances"),
+                          t("charts.heatmap.csvRate"),
+                        ],
+                        heatmap.cells.map((cell) => [cell.dayOfWeek, cell.hour, cell.sessionCount, cell.attendanceCount, cell.attendanceRate]),
+                      )}
+                      icon={<Download size={14} />}
+                      className="whitespace-nowrap"
+                    >
+                      {t("common.exportCsv")}
+                    </Button>
+                  )}
+                </div>
+                {/* Retention is real and visible: raw per-session rows only exist for the current
+                    + previous academic year, so this grid can never be an all-time view. */}
+                <p className="text-xs text-txt-4 mb-4">{t("charts.heatmap.retentionNotice")}</p>
+                {heatmap && <AttendanceHeatmapChart heatmap={heatmap} />}
               </div>
             )}
           </>

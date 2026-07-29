@@ -1,7 +1,23 @@
 {
   "close": "Bezárás",
+  "backToSettings": "Vissza a beállításokhoz",
   "sidebar": {
     "settings": "Beállítások"
+  },
+  "page": {
+    "intro": "Kezelje fiókját, biztonságát és a Tapiz működését.",
+    "chooseSection": "Beállítási kategória kiválasztása",
+    "security": "Biztonság",
+    "descriptions": {
+      "account": "Személyes adatok, fiókállapot és a szerepköréhez elérhető tárhely.",
+      "security": "Védje a hozzáférést jelszóval, kétlépcsős ellenőrzéssel, passkey-kulcsokkal és bejelentkezési előzményekkel.",
+      "appearance": "Állítsa be a témát és a színpalettát a tartalom módosítása nélkül.",
+      "notifications": "Válassza ki a hasznos e-mail jelentéseket.",
+      "accessibility": "Állítsa be az olvashatóságot, a szövegméretet és az animációkat.",
+      "language": "Válassza ki a navigáció és a vezérlők nyelvét.",
+      "guide": "Tekintse át újra a szerepköréhez tartozó legfontosabb funkciókat.",
+      "about": "Alkalmazásverzió, rendszerállapot és jogi hivatkozások."
+    }
   },
   "nav": {
     "account": "Fiók",
@@ -24,6 +40,7 @@
   "appearance": {
     "title": "Megjelenés",
     "subtitle": "Téma és színsémák",
+    "preferencesTitle": "Téma és színpaletta",
     "themeTitle": "Téma",
     "themeDesc": "Válassz világos vagy sötét módot.",
     "light": "Világos",
@@ -45,6 +62,8 @@
   "notifications": {
     "title": "E-mail értesítések",
     "description": "Válaszd ki, mely automatikus e-maileket szeretnéd megkapni.",
+    "loadError": "Az értesítési beállítások nem tölthetők be.",
+    "retry": "Újra",
     "sessionSummary": {
       "label": "Termin összefoglaló",
       "description": "Minden általad vezetett terminó után elküldve, a jelenléti számmal."
@@ -60,7 +79,25 @@
     "assistant": "Oktatói Személyzet",
     "student": "Hallgató"
   },
+  "security": {
+    "signInTitle": "Bejelentkezési módok",
+    "signInDesc": "Kezelje jelszavát, a kétlépcsős ellenőrzést és a hozzáférési kulcsokat.",
+    "activityTitle": "Munkamenetek és aktivitás",
+    "activityDesc": "Tekintse át az eszközöket és helyeket, ahol a fiókját használták.",
+    "connectionsTitle": "Bejelentkezés és kapcsolatok",
+    "connectionsDesc": "Jelentkezzen be másik eszközön QR-kóddal, és kezelje a kapcsolt alkalmazásokat."
+  },
+  "language": {
+    "displayTitle": "Felület nyelve",
+    "selectLabel": "Kiválasztott nyelv",
+    "current": "Jelenleg kiválasztva: {{language}}."
+  },
+  "guide": {
+    "overviewTitle": "Gyors áttekintés"
+  },
   "account": {
+    "institutionTitle": "Intézmény",
+    "institutionDesc": "A fiókjához tartozó kar és egyetem.",
     "security": "Biztonság",
     "changePassword": "Jelszó módosítása",
     "changePasswordDesc": "Frissítse bejelentkezési jelszavát. Erős jelszó ajánlott.",
@@ -91,6 +128,9 @@
     "empty": "Nincsenek csatlakoztatott alkalmazások.",
     "connectedSince": "Csatlakoztatva: {{date}}",
     "lastUsed": "Utoljára használva: {{date}}",
+    "accessLabel": "Engedélyezett fiókhozzáférés",
+    "connectedDateLabel": "Kapcsolódás dátuma",
+    "lastUsedLabel": "Utolsó használat",
     "revoke": "Visszavonás",
     "revokeConfirmTitle": "Visszavonja a hozzáférést?",
     "revokeConfirmDesc": "A(z) \"{{clientId}}\" a továbbiakban nem fér hozzá a fiókjához.",
@@ -126,6 +166,12 @@
     "title": "Fiókadatok szerkesztése",
     "descAssistant": "Frissítse keresztnevét, vezetéknevét vagy e-mail-címét.",
     "descStudent": "Frissítse keresztnevét, vezetéknevét vagy csoportszámát.",
+    "identityTitle": "Alapadatok",
+    "identityDescription": "A neve megjelenik az oktatók, hallgatók és a nyilvántartások számára.",
+    "contactTitle": "Kapcsolattartási adatok",
+    "contactDescription": "Ezt az e-mail-címet használjuk bejelentkezéshez és fontos fiókértesítésekhez.",
+    "studyTitle": "Tanulmányi adatok",
+    "studyDescription": "A csoportszám segíti az órák szervezését, és üresen is hagyható.",
     "firstName": "Keresztnév",
     "firstNamePlaceholder": "Adja meg a keresztnevet",
     "lastName": "Vezetéknév",
@@ -135,8 +181,10 @@
     "group": "Csoport (opcionális)",
     "groupPlaceholder": "pl. 1",
     "save": "Változtatások mentése",
+    "success": "A fiók adatai mentve.",
     "errors": {
       "nameRequired": "A keresztnév és a vezetéknév kötelező",
+      "emailInvalid": "Adjon meg érvényes e-mail-címet",
       "groupRange": "A csoportszámnak 1 és 100 közé kell esnie",
       "updateError": "Hiba az adatok frissítésekor"
     }
@@ -144,21 +192,30 @@
   "deactivation": {
     "title": "Fiók deaktiválása",
     "description": "Ez a művelet végleges és nem vonható vissza. Adja meg jelenlegi jelszavát a deaktiválás megerősítéséhez.",
+    "confirmationTitle": "Személyazonosság megerősítése",
+    "confirmationDescription": "A véletlen deaktiválás elkerüléséhez kétszer adja meg jelenlegi jelszavát.",
     "currentPassword": "Jelenlegi jelszó",
+    "confirmPassword": "Jelenlegi jelszó ismét",
     "confirm": "Fiók deaktiválása",
     "errors": {
       "passwordRequired": "Adja meg a jelszót a megerősítéshez",
+      "confirmRequired": "Ismételje meg a jelenlegi jelszót",
+      "passwordMismatch": "A megadott jelszavak nem egyeznek",
       "deactivateError": "Hiba a fiók deaktiválásakor"
     }
   },
   "password": {
     "title": "Jelszó módosítása",
     "description": "Adja meg jelenlegi jelszavát és válasszon újat.",
+    "identityDescription": "Erősítse meg, hogy Ön a fiók tulajdonosa a jelenlegi jelszó megadásával.",
+    "newDescription": "Használjon legalább 8 karaktert, és kerülje a más szolgáltatásokban használt jelszavakat.",
     "currentPassword": "Jelenlegi jelszó",
     "newPassword": "Új jelszó",
     "minChars": "Legalább 8 karakter",
     "confirmPassword": "Új jelszó megerősítése",
+    "success": "A jelszó sikeresen megváltozott.",
     "errors": {
+      "currentRequired": "Adja meg a jelenlegi jelszót",
       "minLength": "Az új jelszónak legalább 8 karakteresnek kell lennie",
       "noMatch": "A jelszavak nem egyeznek",
       "changeError": "Hiba a jelszó módosításakor"

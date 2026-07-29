@@ -5,6 +5,7 @@ import { QuestionTagRepository } from "../../repositories/knowledge/QuestionTagR
 import { QuizReadRepository } from "../../repositories/knowledge/QuizReadRepository";
 import { QuizWriteRepository } from "../../repositories/knowledge/QuizWriteRepository";
 import { QuizAttemptRepository } from "../../repositories/knowledge/QuizAttemptRepository";
+import { QuizTeamWindowRepository } from "../../repositories/knowledge/QuizTeamWindowRepository";
 import { QuizAttemptLifecycleRepository } from "../../repositories/knowledge/QuizAttemptLifecycleRepository";
 import { QuizAttemptQueryRepository } from "../../repositories/knowledge/QuizAttemptQueryRepository";
 import { PracticalActivityRepository } from "../../repositories/knowledge/PracticalActivityRepository";
@@ -24,6 +25,7 @@ export function buildKnowledgeRepositories(
   | "quizReadRepo"
   | "quizWriteRepo"
   | "quizAttemptRepo"
+  | "quizTeamWindowRepo"
   | "practicalRepo"
 > {
   const quizAttemptDb = repoDb("QuizAttemptRepository");
@@ -40,6 +42,7 @@ export function buildKnowledgeRepositories(
     quizReadRepo: new QuizReadRepository(repoDb("QuizReadRepository"), logger),
     quizWriteRepo: new QuizWriteRepository(repoDb("QuizWriteRepository"), logger),
     quizAttemptRepo: new QuizAttemptRepository(quizAttemptLifecycleRepo, quizAttemptQueryRepo),
+    quizTeamWindowRepo: new QuizTeamWindowRepository(repoDb("QuizTeamWindowRepository"), logger),
     practicalRepo: new PracticalActivityRepository(practicalDb, logger, activityAttachmentRepo, activitySubmissionRepo),
   };
 }

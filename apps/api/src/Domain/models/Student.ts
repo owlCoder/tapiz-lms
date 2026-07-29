@@ -1,4 +1,5 @@
 import { Attendance } from "./Attendance";
+import { DigestCadence } from "./DigestCadence";
 import { StudentSubject } from "./StudentSubject";
 
 export class Student {
@@ -21,6 +22,7 @@ export class Student {
   universityId!: number | null;
   facultyId!: number | null;
   allowDuplicateIndex!: boolean;
+  digestCadence!: DigestCadence;
   attendances?: Attendance[];
   studentSubjects?: StudentSubject[];
 }

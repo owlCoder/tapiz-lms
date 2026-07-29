@@ -12,12 +12,13 @@ import {
   resetStudentPasswordSchema,
   toggle2faSchema,
   updateAssistantEmailPreferencesSchema,
+  updateStudentEmailPreferencesSchema,
   updateAssistantProfileSchema,
   updateStudentProfileSchema,
   verify2faSchema,
 } from "../../schemas/auth/authSchemas";
 import { entityIdParamSchema } from "../../schemas/institutionSchemas";
-import { adminProfileSchema, assistantEmailPreferencesSchema, assistantProfileSchema, loginResultSchema, studentProfileSchema, twoFAStatusSchema } from "./authResponses";
+import { adminProfileSchema, assistantEmailPreferencesSchema, assistantProfileSchema, loginResultSchema, studentEmailPreferencesSchema, studentProfileSchema, twoFAStatusSchema } from "./authResponses";
 
 export const registerContract = defineContract({
   operationId: "authRegister",
@@ -216,6 +217,44 @@ export const getAssistantEmailPreferencesContract = defineContract({
   },
 });
 
+/**
+ * Student digest preference (#71). A separate pair of routes rather than a shared one because the
+ * two audiences carry different preference sets — an assistant also has `sessionSummaryEmailEnabled`,
+ * a student has no per-session mail at all — and the bearer role differs.
+ */
+export const getStudentEmailPreferencesContract = defineContract({
+  operationId: "authGetStudentEmailPreferences",
+  tags: ["auth"],
+  method: "get",
+  path: "/student-email-preferences",
+  security: { type: "bearer", roles: ["student"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: {},
+  responses: {
+    200: { json: studentEmailPreferencesSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+  },
+});
+
+export const updateStudentEmailPreferencesContract = defineContract({
+  operationId: "authUpdateStudentEmailPreferences",
+  tags: ["auth"],
+  method: "patch",
+  path: "/student-email-preferences",
+  security: { type: "bearer", roles: ["student"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { body: updateStudentEmailPreferencesSchema, contentType: "application/json" },
+  responses: {
+    200: { json: successEnvelopeSchema() },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+  },
+});
+
 export const updateAssistantEmailPreferencesContract = defineContract({
   operationId: "authUpdateAssistantEmailPreferences",
   tags: ["auth"],
@@ -378,6 +417,8 @@ export const authContractManifest = defineContractRouter({
     updateAssistantProfileContract,
     getAssistantEmailPreferencesContract,
     updateAssistantEmailPreferencesContract,
+    getStudentEmailPreferencesContract,
+    updateStudentEmailPreferencesContract,
     deactivateAccountContract,
     getStudentProfileContract,
     updateStudentProfileContract,

@@ -291,10 +291,14 @@
     "platform": "Platforma",
     "author": "Autor",
     "lastUpdate": "Poslednje ažuriranje",
+    "resources": "Resursi i podrška",
+    "resourcesDesc": "Novosti o proizvodu i trenutno stanje Tapiz servisa.",
+    "legal": "Pravne informacije",
+    "legalDesc": "Uslovi koji uređuju korišćenje Tapiz LMS-a i vašeg naloga.",
     "changelog": "Istorija izmena",
     "statusSystem": "Status sistema",
     "copyright": "© {{year}} Tapiz Labs · Sva prava zadržana",
-    "terms": "uslovima korišćenja"
+    "terms": "Uslovi korišćenja"
   },
   "twoFactor": {
     "label": "Dvofaktorska autentifikacija",
@@ -302,7 +306,13 @@
     "emailActive": "Kodovi se šalju na registrovani e-mail. Kliknite za isključivanje ili podesite autentifikator aplikaciju.",
     "disabled": "Uključite 2FA za dodatnu zaštitu naloga. Dostupne opcije: e-mail ili autentifikator aplikacija.",
     "setupAuthenticator": "Podešavanje autentifikatora",
+    "authenticatorActive": "Autentifikator aplikacija",
+    "authenticatorActiveDesc": "Vremenski kodovi iz autentifikator aplikacije štite ovaj nalog.",
+    "emailMethod": "Potvrda e-poštom",
+    "authenticatorOptionDesc": "Za snažniju zaštitu dodajte autentifikator aplikaciju umesto oslanjanja samo na e-mail kodove.",
     "settings": "Podešavanja",
+    "retry": "Pokušaj ponovo",
+    "errLoad": "Status dvofaktorske autentifikacije nije moguće učitati.",
     "errToggle": "Greška pri promeni podešavanja",
     "errSetup": "Greška pri pokretanju podešavanja autentifikatora",
     "errCode": "Pogrešan kod! Proverite da li je vreme na uređaju ispravno",
@@ -328,7 +338,28 @@
     "errLabelRequired": "Dajte ključu naziv da biste ga kasnije prepoznali.",
     "errAlreadyRegistered": "Ovaj uređaj već ima pristupni ključ za vaš nalog.",
     "errRegister": "Ključ nije dodat. Pokušajte ponovo.",
-    "errRemove": "Ključ nije uklonjen. Pokušajte ponovo."
+    "errTimedOut": "Pristupni ključ nije potvrđen na vreme. Ako ste kod skenirali telefonom, držite oba uređaja blizu i pokušajte ponovo.",
+    "errSecurity": "Na ovoj adresi nije moguće dodati pristupni ključ. Otvorite Tapiz na uobičajenoj adresi i pokušajte ponovo.",
+    "errRemove": "Ključ nije uklonjen. Pokušajte ponovo.",
+    "errLoad": "Ključeve nije moguće učitati.",
+    "retry": "Pokušaj ponovo",
+    "wizard": {
+      "stepName": "Naziv",
+      "stepPlace": "Gde",
+      "stepConfirm": "Potvrda",
+      "next": "Nastavi",
+      "back": "Nazad",
+      "cancel": "Odustani",
+      "create": "Napravi ključ",
+      "nameHelp": "Dajte ključu naziv da biste ga kasnije prepoznali, na primer Poslovni laptop.",
+      "placeHelp": "Izaberite gde će ključ biti sačuvan. Možete dodati više ključeva.",
+      "thisDeviceTitle": "Ovaj uređaj",
+      "thisDeviceDesc": "Koristite otisak prsta, prepoznavanje lica ili PIN na uređaju koji sada koristite.",
+      "phoneTitle": "Telefon ili tablet",
+      "phoneDesc": "Skenirajte kod telefonom. Držite oba uređaja blizu, uz uključen Bluetooth, dok se ne završi.",
+      "confirmThisDevice": "Pregledač će sada zatražiti potvrdu. Pratite uputstvo da biste završili.",
+      "confirmPhone": "Pregledač će prikazati kod za skeniranje telefonom. Držite oba uređaja blizu i otključana dok se ne završi."
+    }
   },
   "signIns": {
     "title": "Nedavne prijave",
@@ -338,7 +369,13 @@
     "done": "Gotovo",
     "empty": "Još nema zabeleženih prijava.",
     "unknownDevice": "Nepoznat uređaj",
-    "newBadge": "Novo"
+    "newBadge": "Novo",
+    "recognizedDevice": "Ranije korišćen uređaj",
+    "timeLabel": "Vreme prijave",
+    "networkLabel": "Mreža",
+    "networkUnavailable": "Mreža nije dostupna",
+    "error": "Istoriju prijava nije moguće učitati.",
+    "retry": "Pokušaj ponovo"
   },
   "plan": {
     "statusTitle": "Status licence",

@@ -58,6 +58,7 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/notifications", routers.notification);
   app.route("/reports", routers.report);
   app.route("/reports", routers.weeklyDigestCron);
+  app.route("/reports", routers.digestCron);
   app.route("/assistants", routers.assistant);
   app.route("/score-sheets", routers.scoreSheet);
   app.route("/forms", routers.form);
@@ -65,6 +66,7 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/materials", routers.material);
   app.route("/public/materials", routers.publicMaterial);
   app.route("/flashcards", routers.flashcard);
+  app.route("/published-flashcards", routers.publishedFlashcard);
   app.route("/public/flashcard-sets", routers.publicFlashcard);
   app.route("/knowledge", routers.knowledge);
   app.route("/institutions", routers.institution);

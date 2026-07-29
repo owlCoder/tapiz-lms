@@ -1,7 +1,23 @@
 {
   "close": "Fermer",
+  "backToSettings": "Retour aux paramètres",
   "sidebar": {
     "settings": "Paramètres"
+  },
+  "page": {
+    "intro": "Gérez votre compte, votre sécurité et le fonctionnement de Tapiz.",
+    "chooseSection": "Choisir une catégorie de paramètres",
+    "security": "Sécurité",
+    "descriptions": {
+      "account": "Informations personnelles, état du compte et stockage disponible pour votre rôle.",
+      "security": "Protégez l’accès avec un mot de passe, la vérification en deux étapes, des passkeys et l’historique des connexions.",
+      "appearance": "Adaptez le thème et la palette de couleurs sans modifier votre contenu.",
+      "notifications": "Choisissez les rapports utiles par e-mail.",
+      "accessibility": "Réglez la lisibilité, la taille du texte et les animations.",
+      "language": "Choisissez la langue de la navigation, des messages et des contrôles.",
+      "guide": "Revoyez les fonctions les plus importantes disponibles pour votre rôle.",
+      "about": "Version de l’application, état du système et liens juridiques importants."
+    }
   },
   "nav": {
     "account": "Compte",
@@ -24,6 +40,7 @@
   "appearance": {
     "title": "Apparence",
     "subtitle": "Thème et couleurs",
+    "preferencesTitle": "Thème et palette",
     "themeTitle": "Thème",
     "themeDesc": "Choisissez le mode clair ou sombre.",
     "light": "Clair",
@@ -45,6 +62,8 @@
   "notifications": {
     "title": "Notifications par e-mail",
     "description": "Choisissez les e-mails automatiques que vous souhaitez recevoir.",
+    "loadError": "Impossible de charger les préférences de notification.",
+    "retry": "Réessayer",
     "sessionSummary": {
       "label": "Résumé de séance",
       "description": "Envoyé après chaque séance que vous animez, avec le nombre de présences."
@@ -60,7 +79,25 @@
     "assistant": "Personnel enseignant",
     "student": "Étudiant"
   },
+  "security": {
+    "signInTitle": "Méthodes de connexion",
+    "signInDesc": "Gérez votre mot de passe, la vérification en deux étapes et les clés d’accès.",
+    "activityTitle": "Sessions et activité",
+    "activityDesc": "Consultez les appareils et les lieux où votre compte a été utilisé.",
+    "connectionsTitle": "Connexion et applications",
+    "connectionsDesc": "Connectez un autre appareil par QR code et contrôlez les applications associées."
+  },
+  "language": {
+    "displayTitle": "Langue de l’interface",
+    "selectLabel": "Langue sélectionnée",
+    "current": "Langue actuellement sélectionnée : {{language}}."
+  },
+  "guide": {
+    "overviewTitle": "Aperçu rapide"
+  },
   "account": {
+    "institutionTitle": "Établissement",
+    "institutionDesc": "La faculté et l’université associées à votre compte.",
     "security": "Sécurité",
     "changePassword": "Changer le mot de passe",
     "changePasswordDesc": "Mettez à jour votre mot de passe de connexion. Un mot de passe robuste est recommandé.",
@@ -91,6 +128,9 @@
     "empty": "Aucune application connectée.",
     "connectedSince": "Connecté depuis le {{date}}",
     "lastUsed": "Dernière utilisation le {{date}}",
+    "accessLabel": "Accès autorisé au compte",
+    "connectedDateLabel": "Date de connexion",
+    "lastUsedLabel": "Dernière utilisation",
     "revoke": "Révoquer",
     "revokeConfirmTitle": "Révoquer l'accès ?",
     "revokeConfirmDesc": "« {{clientId}} » ne pourra plus accéder à votre compte.",
@@ -126,6 +166,12 @@
     "title": "Modifier les données du compte",
     "descAssistant": "Mettez à jour votre prénom, nom ou adresse e-mail.",
     "descStudent": "Mettez à jour votre prénom, nom ou numéro de groupe.",
+    "identityTitle": "Informations principales",
+    "identityDescription": "Votre nom est visible par les enseignants, les étudiants et dans les registres.",
+    "contactTitle": "Coordonnées",
+    "contactDescription": "Cette adresse e-mail est utilisée pour la connexion et les notifications importantes.",
+    "studyTitle": "Informations d’études",
+    "studyDescription": "Le numéro de groupe aide à organiser les cours et peut rester vide.",
     "firstName": "Prénom",
     "firstNamePlaceholder": "Saisissez le prénom",
     "lastName": "Nom de famille",
@@ -135,8 +181,10 @@
     "group": "Groupe (optionnel)",
     "groupPlaceholder": "ex. 1",
     "save": "Enregistrer les modifications",
+    "success": "Les informations du compte ont été enregistrées.",
     "errors": {
       "nameRequired": "Le prénom et le nom sont obligatoires",
+      "emailInvalid": "Saisissez une adresse e-mail valide",
       "groupRange": "Le numéro de groupe doit être compris entre 1 et 100",
       "updateError": "Erreur lors de la mise à jour des données"
     }
@@ -144,21 +192,30 @@
   "deactivation": {
     "title": "Désactiver le compte",
     "description": "Cette action est permanente et irréversible. Saisissez votre mot de passe actuel pour confirmer la désactivation.",
+    "confirmationTitle": "Confirmation d’identité",
+    "confirmationDescription": "Saisissez deux fois votre mot de passe actuel pour éviter une désactivation accidentelle.",
     "currentPassword": "Mot de passe actuel",
+    "confirmPassword": "Répéter le mot de passe actuel",
     "confirm": "Désactiver le compte",
     "errors": {
       "passwordRequired": "Saisissez le mot de passe pour confirmer",
+      "confirmRequired": "Répétez votre mot de passe actuel",
+      "passwordMismatch": "Les mots de passe ne correspondent pas",
       "deactivateError": "Erreur lors de la désactivation du compte"
     }
   },
   "password": {
     "title": "Changer le mot de passe",
     "description": "Saisissez votre mot de passe actuel et choisissez-en un nouveau.",
+    "identityDescription": "Confirmez que vous êtes propriétaire du compte avec votre mot de passe actuel.",
+    "newDescription": "Utilisez au moins 8 caractères et évitez les mots de passe utilisés sur d’autres services.",
     "currentPassword": "Mot de passe actuel",
     "newPassword": "Nouveau mot de passe",
     "minChars": "Minimum 8 caractères",
     "confirmPassword": "Confirmer le nouveau mot de passe",
+    "success": "Le mot de passe a été modifié.",
     "errors": {
+      "currentRequired": "Saisissez votre mot de passe actuel",
       "minLength": "Le nouveau mot de passe doit contenir au moins 8 caractères",
       "noMatch": "Les mots de passe ne correspondent pas",
       "changeError": "Erreur lors du changement de mot de passe"

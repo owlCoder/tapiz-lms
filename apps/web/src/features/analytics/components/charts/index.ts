@@ -4,4 +4,5 @@ export { CumulativeAttendanceChart } from "./CumulativeAttendanceChart";
 export { DistributionChart } from "./DistributionChart";
 export { TrendChart } from "./TrendChart";
 export { WeeklyTrendChart } from "./WeeklyTrendChart";
+export { AttendanceHeatmapChart } from "./AttendanceHeatmapChart";
 export { GradeHistogramChart } from "./GradeHistogramChart";

@@ -12,6 +12,15 @@ export interface TwoFAStatus {
   method: "email" | "totp";
 }
 
+/**
+ * How often a user wants their emailed digest (#71). `"off"` is a real value, not an absent one —
+ * it is how a user opts out while keeping the rest of their preferences.
+ */
+export type DigestCadence = "off" | "daily" | "weekly";
+
+/** The selectable cadences, in the order a preference control should offer them. */
+export const DIGEST_CADENCES: readonly DigestCadence[] = ["off", "daily", "weekly"];
+
 /** A registered passkey as shown to its owner. Carries no verification material. */
 export interface PasskeyDto {
   id: number;
@@ -108,8 +117,23 @@ export const authService = {
   getAssistantEmailPreferences: () =>
     authApi.authGetAssistantEmailPreferences(),
 
-  updateAssistantEmailPreferences: (data: { sessionSummaryEmailEnabled?: boolean; weeklyDigestEmailEnabled?: boolean }) =>
+  /**
+   * `weeklyDigestEmailEnabled` is deprecated in favour of `digestCadence` (#71) but still accepted;
+   * the API keeps the two in sync, and `digestCadence` wins if both are sent.
+   */
+  updateAssistantEmailPreferences: (data: {
+    sessionSummaryEmailEnabled?: boolean;
+    weeklyDigestEmailEnabled?: boolean;
+    digestCadence?: DigestCadence;
+  }) =>
     authApi.authUpdateAssistantEmailPreferences(data),
+
+  /** Digest cadence (#71) — a student's only email preference. */
+  getStudentEmailPreferences: () =>
+    authApi.authGetStudentEmailPreferences(),
+
+  updateStudentEmailPreferences: (data: { digestCadence?: DigestCadence }) =>
+    authApi.authUpdateStudentEmailPreferences(data),
 
   getAdminProfile: () =>
     authApi.authGetAdminProfile(),

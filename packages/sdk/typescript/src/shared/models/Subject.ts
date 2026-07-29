@@ -12,6 +12,12 @@ export interface Subject {
   studyProgramId: number | null;
   /** Optional minimum-attendance % required to sit the exam. Nullable — most subjects don't set it. */
   minAttendancePct: number | null;
+  /**
+   * Optional rotating-QR cadence in seconds (10..300). Nullable — `null` means the subject
+   * inherits the server's global default, which is what every subject did before this setting
+   * existed.
+   */
+  qrRotateIntervalSec: number | null;
   isActive: boolean;
   allowSelfEnrollment: boolean;
   smer: string;

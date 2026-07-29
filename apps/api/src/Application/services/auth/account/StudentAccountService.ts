@@ -7,6 +7,7 @@ import { UpdateStudentProfileDto } from "../../../../Domain/dto/auth/UpdateStude
 import { StudentProfileDto } from "../../../../Domain/dto/common/StudentProfileDto";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
 import { IStudentAccountService } from "../../../../Domain/services/auth/account/IStudentAccountService";
+import { StudentEmailPreferencesDto } from "../../../../Domain/services/auth/account/IAssistantAccountService";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import type { IStudyProgramRepository } from "../../../../Domain/repositories/institution/IStudyProgramRepository";
 import type { IFacultyRepository } from "../../../../Domain/repositories/institution/IFacultyRepository";
@@ -206,5 +207,21 @@ export class StudentAccountService implements IStudentAccountService {
     const updateResult = await this.studentRepo.update(student);
     if (!updateResult.ok) return updateResult;
     return Ok(undefined);
+  }
+
+  async getEmailPreferences(studentId: number): Promise<Result<StudentEmailPreferencesDto>> {
+    const result = await this.studentRepo.getDigestCadence(studentId);
+    if (!result.ok) return result;
+    if (result.value === null) return ErrCode(MessageCode.USER_NOT_FOUND);
+    return Ok({ digestCadence: result.value });
+  }
+
+  async updateEmailPreferences(
+    studentId: number,
+    dto: Partial<StudentEmailPreferencesDto>,
+  ): Promise<Result<void>> {
+    // A PATCH that names no field is a no-op rather than an error, matching the assistant path.
+    if (dto.digestCadence === undefined) return Ok(undefined);
+    return this.studentRepo.setDigestCadence(studentId, dto.digestCadence);
   }
 }

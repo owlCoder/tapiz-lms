@@ -50,6 +50,20 @@ export function useAttendanceWeeklyTrend(subjectId: number | null) {
   });
 }
 
+/**
+ * Attendance bucketed by weekday/hour. `minSessions` is the server-side suppression threshold
+ * and is part of the query key, so changing it refetches rather than reusing a differently
+ * filtered aggregate.
+ */
+export function useAttendanceHeatmap(subjectId: number | null, minSessions = 2) {
+  return useQuery({
+    queryKey: qk.attendanceHeatmap(subjectId!, minSessions),
+    queryFn: () => attendanceService.getHeatmap(subjectId!, minSessions).then((r) => r.data),
+    enabled: subjectId !== null,
+    staleTime: 5 * 60 * 1000, // matches backend cache TTL
+  });
+}
+
 export function useMyAttendance(subjectId: number | null) {
   return useQuery({
     queryKey: qk.attendanceMy(subjectId!),

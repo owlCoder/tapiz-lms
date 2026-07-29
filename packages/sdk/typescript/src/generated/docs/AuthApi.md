@@ -13,6 +13,7 @@ All URIs are relative to */api*
 |[**authGetAdminProfile**](#authgetadminprofile) | **GET** /auth/admin-profile | |
 |[**authGetAssistantEmailPreferences**](#authgetassistantemailpreferences) | **GET** /auth/assistant-email-preferences | |
 |[**authGetAssistantProfile**](#authgetassistantprofile) | **GET** /auth/assistant-profile | |
+|[**authGetStudentEmailPreferences**](#authgetstudentemailpreferences) | **GET** /auth/student-email-preferences | |
 |[**authGetStudentProfile**](#authgetstudentprofile) | **GET** /auth/student-profile | |
 |[**authLogin**](#authlogin) | **POST** /auth/login | |
 |[**authRefresh**](#authrefresh) | **POST** /auth/refresh | |
@@ -24,6 +25,7 @@ All URIs are relative to */api*
 |[**authTwoFAStatus**](#authtwofastatus) | **GET** /auth/2fa-status | |
 |[**authUpdateAssistantEmailPreferences**](#authupdateassistantemailpreferences) | **PATCH** /auth/assistant-email-preferences | |
 |[**authUpdateAssistantProfile**](#authupdateassistantprofile) | **PATCH** /auth/assistant-profile | |
+|[**authUpdateStudentEmailPreferences**](#authupdatestudentemailpreferences) | **PATCH** /auth/student-email-preferences | |
 |[**authUpdateStudentProfile**](#authupdatestudentprofile) | **PATCH** /auth/student-profile | |
 |[**authVerify2fa**](#authverify2fa) | **POST** /auth/verify-2fa | |
 |[**webauthnDeleteCredential**](#webauthndeletecredential) | **DELETE** /auth/webauthn/credentials/{id} | |
@@ -469,6 +471,51 @@ This endpoint does not have any parameters.
 ### Return type
 
 **AuthGetAssistantProfile200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authGetStudentEmailPreferences**
+> AuthGetStudentEmailPreferences200Response authGetStudentEmailPreferences()
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+const { status, data } = await apiInstance.authGetStudentEmailPreferences();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**AuthGetStudentEmailPreferences200Response**
 
 ### Authorization
 
@@ -1024,6 +1071,60 @@ const { status, data } = await apiInstance.authUpdateAssistantProfile(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **authUpdateAssistantProfileRequest** | **AuthUpdateAssistantProfileRequest**|  | |
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authUpdateStudentEmailPreferences**
+> AuthRegister201Response authUpdateStudentEmailPreferences(authUpdateStudentEmailPreferencesRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthUpdateStudentEmailPreferencesRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authUpdateStudentEmailPreferencesRequest: AuthUpdateStudentEmailPreferencesRequest; //
+
+const { status, data } = await apiInstance.authUpdateStudentEmailPreferences(
+    authUpdateStudentEmailPreferencesRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authUpdateStudentEmailPreferencesRequest** | **AuthUpdateStudentEmailPreferencesRequest**|  | |
 
 
 ### Return type

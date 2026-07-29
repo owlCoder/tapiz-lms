@@ -1,10 +1,10 @@
 // Settings section for assistants: toggle which automatic emails they receive.
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Bell, Switch } from "@tapizlabs/ui";
+import { Button, Calendar, Mail, RefreshCw, Switch, WarningTriangle } from "@tapizlabs/ui";
 import { Skeleton } from "@tapizlabs/ui";
 import { authService } from "@tapizlabs/sdk/auth";
-import { SettingsCard } from "./shared/SettingsCard";
+import { SettingsPageSection } from "./shared/SettingsPageSection";
 
 interface EmailPreferences {
   sessionSummaryEmailEnabled: boolean;
@@ -15,7 +15,7 @@ export function NotificationsSection() {
   const { t } = useNamespace("settings");
   const qc = useQueryClient();
 
-  const { data, isLoading } = useQuery<EmailPreferences>({
+  const { data, isLoading, isError, refetch } = useQuery<EmailPreferences>({
     queryKey: ["auth", "assistant-email-preferences"],
     queryFn: () => authService.getAssistantEmailPreferences().then((r) => r.data),
   });
@@ -34,40 +34,56 @@ export function NotificationsSection() {
   });
 
   return (
-    <SettingsCard>
-      <div className="mb-1 flex items-center gap-2.5">
-        <span className="grid size-9 place-items-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><Bell size={16} /></span>
-        <p className="font-display text-sm-plus font-bold text-txt-1">{t("notifications.title")}</p>
-      </div>
-      <p className="mb-3 text-xs text-txt-3">{t("notifications.description")}</p>
-
+    <div>
+      <SettingsPageSection title={t("notifications.title")} description={t("notifications.description")}>
       {isLoading ? (
-        <div className="space-y-2">
-          <Skeleton className="h-10 w-full rounded-lg" />
-          <Skeleton className="h-10 w-full rounded-lg" />
+        <div className="space-y-2" aria-busy="true">
+          <Skeleton className="h-18 w-full rounded-2xl" />
+          <Skeleton className="h-18 w-full rounded-2xl" />
+        </div>
+      ) : isError ? (
+        <div className="flex items-center gap-3 rounded-xl border border-warn/30 bg-warn/4 px-4 py-4" role="alert">
+          <WarningTriangle size={18} className="shrink-0 text-warn" />
+          <p className="min-w-0 flex-1 text-xs-plus text-txt-3">{t("notifications.loadError")}</p>
+          <Button variant="secondary" size="sm" icon={<RefreshCw size={14} />} onClick={() => refetch()}>
+            {t("notifications.retry")}
+          </Button>
         </div>
       ) : (
-        <div className="space-y-2.5">
-          <div className="rounded-xl border border-border/55 bg-ink-100/48 p-3.5">
-            <Switch
-              label={t("notifications.sessionSummary.label")}
-              description={t("notifications.sessionSummary.description")}
-              checked={data?.sessionSummaryEmailEnabled ?? false}
-              disabled={mutation.isPending}
-              onChange={(checked) => mutation.mutate({ sessionSummaryEmailEnabled: checked })}
-            />
+        <div className="space-y-3">
+          {mutation.isError ? (
+            <div className="flex items-center gap-3 rounded-xl border border-warn/30 bg-warn/5 px-4 py-3" role="alert">
+              <WarningTriangle size={17} className="shrink-0 text-warn" />
+              <p className="text-xs-plus leading-relaxed text-txt-2">
+                {t("notifications.updateError", { defaultValue: "Podešavanje nije sačuvano. Prethodna vrednost je vraćena." })}
+              </p>
+            </div>
+          ) : null}
+          <div className="divide-y divide-border/70 overflow-hidden rounded-2xl border border-border-hi bg-ink-000/55 shadow-sm">
+          <div className="flex min-h-20 items-start gap-3 px-4 py-4 transition-colors duration-150 hover:bg-ink-100/70 motion-reduce:transition-none">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary-300/9 text-primary-300"><Mail size={16} /></span>
+            <div className="min-w-0 flex-1"><Switch
+                label={t("notifications.sessionSummary.label")}
+                description={t("notifications.sessionSummary.description")}
+                checked={data?.sessionSummaryEmailEnabled ?? false}
+                disabled={mutation.isPending}
+                onChange={(checked) => mutation.mutate({ sessionSummaryEmailEnabled: checked })}
+              /></div>
           </div>
-          <div className="rounded-xl border border-border/55 bg-ink-100/48 p-3.5">
-            <Switch
-              label={t("notifications.weeklyDigest.label")}
-              description={t("notifications.weeklyDigest.description")}
-              checked={data?.weeklyDigestEmailEnabled ?? false}
-              disabled={mutation.isPending}
-              onChange={(checked) => mutation.mutate({ weeklyDigestEmailEnabled: checked })}
-            />
+          <div className="flex min-h-20 items-start gap-3 px-4 py-4 transition-colors duration-150 hover:bg-ink-100/70 motion-reduce:transition-none">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary-300/9 text-primary-300"><Calendar size={16} /></span>
+            <div className="min-w-0 flex-1"><Switch
+                label={t("notifications.weeklyDigest.label")}
+                description={t("notifications.weeklyDigest.description")}
+                checked={data?.weeklyDigestEmailEnabled ?? false}
+                disabled={mutation.isPending}
+                onChange={(checked) => mutation.mutate({ weeklyDigestEmailEnabled: checked })}
+              /></div>
+          </div>
           </div>
         </div>
       )}
-    </SettingsCard>
+      </SettingsPageSection>
+    </div>
   );
 }

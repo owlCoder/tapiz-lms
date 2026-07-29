@@ -1,17 +1,12 @@
 import { useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Button, ChevronLeft, ConfirmDialog, Link2, Skeleton, X } from "@tapizlabs/ui";
+import { Button, Calendar, Clock, ConfirmDialog, Link2, RefreshCw, Skeleton, WarningTriangle, X } from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
 import { formatDate } from "../../../utils/date";
 import { useOAuthConnections, useRevokeOAuthConnection } from "../hooks/useOAuthConnections";
-import { SettingsCard } from "./shared/SettingsCard";
 import { EcosystemLogoMark, type LogoMarkVariant } from "../../../shared/components/ui/EcosystemLogoMark";
 import type { OAuthConnectionDto } from "@tapizlabs/sdk/contracts";
-
-interface ConnectedAppsSectionProps {
-  onBack: () => void;
-}
 
 // OAuth `client_id` values are configured server-side (OAUTH_CLIENTS) and don't
 // always match the product's repo/domain name 1:1 (e.g. "tapiz-specgen").
@@ -28,12 +23,25 @@ const CLIENT_ID_TO_LOGO_VARIANT: Record<string, LogoMarkVariant> = {
   "tapiz-vault": "vault",
 };
 
-export function ConnectedAppsSection({ onBack }: ConnectedAppsSectionProps) {
+const CLIENT_ID_TO_NAME: Record<string, string> = {
+  "tapiz-boards": "Tapiz Boards",
+  "tapiz-whiteboard": "Tapiz Whiteboard",
+  "tapiz-specs": "Tapiz Specs",
+  "tapiz-specgen": "Tapiz SpecGen",
+  "tapiz-specsgen": "Tapiz SpecsGen",
+  "tapiz-cloud-status": "Tapiz Cloud Status",
+  "tapiz-playground": "Tapiz Playground",
+  "tapiz-sentinel": "Tapiz Sentinel",
+  "tapiz-pulse": "Tapiz Pulse",
+  "tapiz-vault": "Tapiz Vault",
+};
+
+export function ConnectedAppsSection() {
   const { t } = useNamespace("settings");
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
 
-  const { data: connections, isLoading, isError } = useOAuthConnections();
+  const { data: connections, isLoading, isError, refetch } = useOAuthConnections();
   const { mutate: revoke, isPending: revoking } = useRevokeOAuthConnection();
   const [confirmTarget, setConfirmTarget] = useState<OAuthConnectionDto | null>(null);
 
@@ -52,19 +60,8 @@ export function ConnectedAppsSection({ onBack }: ConnectedAppsSectionProps) {
   };
 
   return (
-    <div className="space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
-      <button
-        type="button"
-        onClick={onBack}
-        className="flex items-center gap-1.5 text-xs font-semibold text-txt-3 transition-colors hover:text-txt-1"
-      >
-        <ChevronLeft size={14} /> {t("connectedApps.back")}
-      </button>
-
-      <SettingsCard>
-        <h3 className="mb-1 font-display text-sm font-bold text-txt-1">{t("connectedApps.title")}</h3>
-        <p className="mb-3 text-xs-plus leading-snug text-txt-3">{t("connectedApps.intro")}</p>
-
+    <div className="space-y-4">
+      <section aria-label={t("connectedApps.title")}>
         {isLoading && (
           <div className="space-y-2">
             {[0, 1].map((i) => <Skeleton key={i} className="h-14 w-full" />)}
@@ -72,45 +69,63 @@ export function ConnectedAppsSection({ onBack }: ConnectedAppsSectionProps) {
         )}
 
         {!isLoading && isError && (
-          <p className="text-xs-plus text-warn">{t("connectedApps.loadError")}</p>
+          <div className="flex items-center gap-3 rounded-xl border border-warn/30 bg-warn/4 px-4 py-4" role="alert">
+            <WarningTriangle size={17} className="text-warn" />
+            <p className="min-w-0 flex-1 text-xs-plus text-txt-3">{t("connectedApps.loadError")}</p>
+            <Button variant="secondary" size="xs" icon={<RefreshCw size={13} />} onClick={() => void refetch()}>
+              {t("notifications.retry")}
+            </Button>
+          </div>
         )}
 
         {!isLoading && !isError && (connections?.length ?? 0) === 0 && (
-          <div className="flex min-h-40 flex-col items-center justify-center rounded-2xl border border-dashed border-border/70 bg-ink-100/38 px-6 py-8 text-center">
-            <span className="mb-3 grid size-11 place-items-center rounded-xl border border-primary-300/20 bg-primary-300/9 text-primary-300"><Link2 size={19} /></span>
+          <div className="flex min-h-40 flex-col items-center justify-center rounded-xl border border-dashed border-border-hi bg-ink-000/35 px-6 py-8 text-center">
+            <span className="mb-3 grid size-10 place-items-center text-primary-300"><Link2 size={19} /></span>
             <p className="max-w-sm text-xs-plus leading-relaxed text-txt-3">{t("connectedApps.empty")}</p>
           </div>
         )}
 
         {!isLoading && !isError && (connections?.length ?? 0) > 0 && (
-          <div className="space-y-2">
+          <ul className="grid gap-3 lg:grid-cols-2">
             {connections!.map((conn) => {
               const logoVariant = CLIENT_ID_TO_LOGO_VARIANT[conn.clientId];
               return (
-              <div
+              <li
                 key={conn.id}
-                className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-100/48 p-3.5"
+                className="flex min-w-0 flex-col rounded-2xl border border-border-hi bg-ink-000/40 p-4 transition-[border-color,background-color] duration-150 hover:border-primary-300/25 hover:bg-ink-000/60 motion-reduce:transition-none"
               >
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary-300/10 text-primary-300 ring-1 ring-inset ring-primary-300/20">
-                  {logoVariant ? <EcosystemLogoMark variant={logoVariant} tone="mono" size={18} /> : <Link2 size={16} />}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="font-display text-sm font-semibold text-txt-1">{conn.clientId}</div>
-                  <div className="mt-0.5 text-xs text-txt-3">
-                    {t("connectedApps.connectedSince", { date: formatDate(conn.createdAt) })}
-                    {" · "}
-                    {t("connectedApps.lastUsed", { date: formatDate(conn.lastUsedAt) })}
+                <div className="flex items-center gap-3">
+                  <div className="grid size-11 shrink-0 place-items-center rounded-xl border border-border/60 bg-ink-100 text-primary-300">
+                    {logoVariant ? <EcosystemLogoMark variant={logoVariant} tone="mono" size={21} /> : <Link2 size={18} />}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="truncate font-display text-sm font-semibold text-txt-1">
+                      {CLIENT_ID_TO_NAME[conn.clientId] ?? conn.clientId}
+                    </div>
+                    <div className="mt-1 text-xs text-txt-3">{t("connectedApps.accessLabel")}</div>
                   </div>
                 </div>
-                <Button variant="secondary" size="sm" icon={<X size={13} />} onClick={() => setConfirmTarget(conn)}>
+                <dl className="mt-4 grid gap-2 border-y border-border/70 py-3 text-xs text-txt-2">
+                    <div className="flex items-center gap-2">
+                      <Calendar size={12} className="text-txt-3" />
+                      <dt className="sr-only">{t("connectedApps.connectedDateLabel")}</dt>
+                      <dd>{t("connectedApps.connectedSince", { date: formatDate(conn.createdAt) })}</dd>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Clock size={12} className="text-txt-3" />
+                      <dt className="sr-only">{t("connectedApps.lastUsedLabel")}</dt>
+                      <dd>{t("connectedApps.lastUsed", { date: formatDate(conn.lastUsedAt) })}</dd>
+                    </div>
+                </dl>
+                <Button className="mt-3 w-full sm:w-auto sm:self-end" variant="secondary" size="sm" icon={<X size={13} />} onClick={() => setConfirmTarget(conn)}>
                   {t("connectedApps.revoke")}
                 </Button>
-              </div>
+              </li>
               );
             })}
-          </div>
+          </ul>
         )}
-      </SettingsCard>
+      </section>
 
       {confirmTarget && (
         <ConfirmDialog

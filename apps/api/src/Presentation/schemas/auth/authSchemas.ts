@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DIGEST_CADENCES } from "../../../Domain/models/DigestCadence";
 
 // Shared password rule. max(72) is the bcrypt byte limit — inputs beyond it are
 // silently truncated by bcrypt, so it must be enforced everywhere a password is set.
@@ -61,7 +62,17 @@ export const updateAssistantProfileSchema = z.object({
 
 export const updateAssistantEmailPreferencesSchema = z.object({
   sessionSummaryEmailEnabled: z.boolean().optional(),
+  /**
+   * @deprecated Superseded by `digestCadence` (#71). Still accepted so an older client keeps
+   * working; the service maps it onto the cadence so the two never disagree.
+   */
   weeklyDigestEmailEnabled: z.boolean().optional(),
+  digestCadence: z.enum(DIGEST_CADENCES).optional(),
+});
+
+/** Students have exactly one email preference today: how often they want their digest. */
+export const updateStudentEmailPreferencesSchema = z.object({
+  digestCadence: z.enum(DIGEST_CADENCES).optional(),
 });
 
 export const updateStudentProfileSchema = z.object({

@@ -91,6 +91,7 @@ import {
   TodosPage,
   FMAuditPage,
   FMLicensePage,
+  SettingsPage,
 } from "./pages";
 
 function protectedElement(requiredRole: "student" | "assistant" | "super_admin" | "faculty_manager", element: ReactNode) {
@@ -153,6 +154,7 @@ export function AppRoutes() {
 
       <Route path="/dashboard" element={<ProtectedLayoutRoute requiredRole="student" />}>
         <Route index element={<StudentDashboard />} />
+        <Route path="settings" element={<SettingsPage />} />
         <Route path="scan" element={<ScanPage />} />
         <Route path="my-qr" element={<MyQrPage />} />
         <Route path="grades" element={<GradesPage />} />
@@ -165,6 +167,7 @@ export function AppRoutes() {
 
       <Route path="/assistant" element={<ProtectedLayoutRoute requiredRole="assistant" />}>
         <Route index element={<AssistantDashboard />} />
+        <Route path="settings" element={<SettingsPage />} />
         <Route path="students" element={<StudentsPage />} />
         <Route path="subjects" element={<SubjectsPage />} />
         <Route path="sessions" element={<SessionsPage />} />
@@ -198,6 +201,7 @@ export function AppRoutes() {
 
       <Route path="/super-admin" element={<ProtectedLayoutRoute requiredRole="super_admin" />}>
         <Route index element={<AdminDashboardPage />} />
+        <Route path="settings" element={<SettingsPage />} />
         <Route path="institutions" element={<AdminInstitutionsPage />} />
         <Route path="assistants" element={<AdminAssistantsPage />} />
         <Route path="students" element={<AdminStudentsPage />} />
@@ -218,6 +222,7 @@ export function AppRoutes() {
 
       <Route path="/faculty-manager" element={<ProtectedLayoutRoute requiredRole="faculty_manager" />}>
         <Route index element={<FMDashboardPage />} />
+        <Route path="settings" element={<SettingsPage />} />
         <Route path="assistants" element={<FMAssistantsPage />} />
         <Route path="students" element={<FMStudentsPage />} />
         <Route path="departments" element={<FMDepartmentsPage />} />

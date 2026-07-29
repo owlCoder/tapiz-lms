@@ -18,7 +18,8 @@
     "reports": "Izveštaji",
     "compare": "Poređenje",
     "studentTrend": "Trend studenata",
-    "weeklyTrend": "Nedeljni trend"
+    "weeklyTrend": "Nedeljni trend",
+    "heatmap": "Termini u rasporedu"
   },
   "kpi": {
     "enrolledStudents": "Upisanih studenata",
@@ -91,6 +92,34 @@
     "gradeCohortCompare": {
       "noData": "Nema dostupnih podataka za raspodelu ocena",
       "tooltip": "{{label}}: {{count}} studenata"
+    },
+    "heatmap": {
+      "title": "Prisustvo po terminima",
+      "subtitle": "Stopa prisustva po danu u nedelji i satu, po vremenu zone {{timezone}}",
+      "retentionNotice": "Obuhvata tekuću i prethodnu akademsku godinu. Ranije godine se čuvaju samo kao ukupni zbirovi, bez podatka o vremenu održavanja.",
+      "noData": "Još uvek nema dovoljno termina za prikaz",
+      "allSuppressed": "Skriveno je {{count}} termina jer imaju manje od {{min}} održanih časova",
+      "legendLow": "Slabija posećenost",
+      "legendHigh": "Bolja posećenost",
+      "legendSuppressed": "Termini sa manje od {{min}} časova ostaju prazni",
+      "cellTooltip": "{{day}} u {{hour}}:00, {{pct}}% prisustva na {{sessions}} termina ({{attendances}} evidentiranih dolazaka)",
+      "emptyCell": "{{day}} u {{hour}}:00, nema podataka",
+      "tableCaption": "Stopa prisustva po danu u nedelji i satu",
+      "dayColumn": "Dan u nedelji",
+      "weekdays": [
+        "Pon",
+        "Uto",
+        "Sre",
+        "Čet",
+        "Pet",
+        "Sub",
+        "Ned"
+      ],
+      "csvDay": "Dan u nedelji",
+      "csvHour": "Sat",
+      "csvSessions": "Termini",
+      "csvAttendances": "Prisustva",
+      "csvRate": "Procenat prisustva"
     }
   },
   "table": {

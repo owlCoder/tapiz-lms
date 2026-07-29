@@ -24,6 +24,9 @@ export default defineConfig(({ mode }) => ({
     dedupe: ["react", "react-dom", "@tiptap/core", "@tiptap/pm"],
   },
   server: {
+    // Bind both IP stacks. Vite's default bind came up IPv6-only ([::1]:5173) here, so
+    // anything resolving "localhost" to IPv4 127.0.0.1 got ECONNREFUSED.
+    host: "0.0.0.0",
     fs: {
       // "../.." covers the tapiz-lms monorepo; "../../../tapiz-design-system" additionally covers the
       // npm-linked sibling repo (local dev only — @tapizlabs/ui resolves through a symlink there,

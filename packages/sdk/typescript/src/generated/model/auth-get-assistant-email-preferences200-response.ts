@@ -17,5 +17,15 @@
 export interface AuthGetAssistantEmailPreferences200Response {
     'sessionSummaryEmailEnabled': boolean;
     'weeklyDigestEmailEnabled': boolean;
+    'digestCadence': AuthGetAssistantEmailPreferences200ResponseDigestCadenceEnum;
 }
+
+export const AuthGetAssistantEmailPreferences200ResponseDigestCadenceEnum = {
+    off: 'off',
+    daily: 'daily',
+    weekly: 'weekly',
+} as const;
+
+export type AuthGetAssistantEmailPreferences200ResponseDigestCadenceEnum = typeof AuthGetAssistantEmailPreferences200ResponseDigestCadenceEnum[keyof typeof AuthGetAssistantEmailPreferences200ResponseDigestCadenceEnum];
+
 

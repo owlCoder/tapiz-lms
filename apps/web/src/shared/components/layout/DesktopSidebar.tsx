@@ -1,6 +1,5 @@
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useLocation } from "react-router-dom";
-import { SettingsDialog } from "../ui/modals/SettingsDialog";
 import { OnboardingWizard } from "../../../features/onboarding";
 import type { NavEntry } from "../../../types/NavItem";
 import type { AuthUser } from "../../../models/auth/AuthUser";
@@ -17,13 +16,10 @@ interface DesktopSidebarProps {
   navItems: NavEntry[];
   collapsed: boolean;
   isStudent: boolean;
-  showSettings: boolean;
   showOnboarding: boolean;
   onToggleCollapse: () => void;
   onSettingsOpen: () => void;
-  onSettingsClose: () => void;
   onOnboardingClose: () => void;
-  onGuideOpen: () => void;
   onWhatsNewOpen: () => void;
   onLogout: () => void;
 }
@@ -33,13 +29,10 @@ export function DesktopSidebar({
   navItems,
   collapsed,
   isStudent,
-  showSettings,
   showOnboarding,
   onToggleCollapse,
   onSettingsOpen,
-  onSettingsClose,
   onOnboardingClose,
-  onGuideOpen,
   onWhatsNewOpen,
   onLogout,
 }: DesktopSidebarProps) {
@@ -49,7 +42,6 @@ export function DesktopSidebar({
 
   return (
     <>
-      {showSettings && <SettingsDialog onClose={onSettingsClose} onGuideOpen={onGuideOpen} />}
       {showOnboarding && <OnboardingWizard open={showOnboarding} onClose={onOnboardingClose} />}
 
       <aside

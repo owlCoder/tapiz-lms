@@ -2,7 +2,7 @@
 import apiClient from "../../client/apiClient";
 import type { ApiSuccessBody } from "../../contracts/success/apiSuccess.types";
 import type { Attendance, MyAttendance } from "../../shared/models/Attendance";
-import type { AttendanceStats, AttendanceMatrix, AttendanceWeeklyTrend, AttendanceSubjectSummary } from "../../shared/models/AttendanceStats";
+import type { AttendanceStats, AttendanceMatrix, AttendanceWeeklyTrend, AttendanceHeatmap, AttendanceSubjectSummary } from "../../shared/models/AttendanceStats";
 import type { PageResult } from "../../types/pagination";
 import type { Row } from "../../shared/types/StatsRow";
 import type { SortKey, SortDir } from "../../shared/types/StatsRow";
@@ -57,6 +57,14 @@ export const attendanceService = {
     apiClient.get<AttendanceMatrix>(`/attendance/matrix?subjectId=${subjectId}`),
   getWeeklyTrend: (subjectId: number) =>
     apiClient.get<AttendanceWeeklyTrend>(`/attendance/weekly-trend?subjectId=${subjectId}`),
+  // Attendance bucketed by weekday/hour. `minSessions` is the suppression threshold: buckets
+  // backed by fewer sessions are omitted server-side rather than shown as a trend (API default 2,
+  // range 1–10).
+  getHeatmap: (subjectId: number, minSessions?: number) => {
+    const params = new URLSearchParams({ subjectId: String(subjectId) });
+    if (minSessions !== undefined) params.set("minSessions", String(minSessions));
+    return apiClient.get<AttendanceHeatmap>(`/attendance/heatmap?${params}`);
+  },
 
   manualAdd: (subjectId: number, studentId: number, sessionId: number) =>
     apiClient.post<Attendance>("/attendance/manual", { subjectId, studentId, sessionId }),

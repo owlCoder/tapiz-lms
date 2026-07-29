@@ -4,8 +4,14 @@ import { MessageCode } from "../../../../shared/errorCode";
 import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto";
 import { UpdateAssistantProfileDto } from "../../../../Domain/dto/auth/UpdateAssistantProfileDto";
 import { AssistantProfileDto } from "../../../../Domain/dto/common/AssistantProfileDto";
-import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
-import { IAssistantAccountService } from "../../../../Domain/services/auth/account/IAssistantAccountService";
+import {
+  AssistantEmailPreferencesUpdate,
+  IAssistantRepository,
+} from "../../../../Domain/repositories/assistant/IAssistantRepository";
+import {
+  AssistantEmailPreferencesDto,
+  IAssistantAccountService,
+} from "../../../../Domain/services/auth/account/IAssistantAccountService";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { runInBackground } from "../../../../Infrastructure/background/backgroundTask";
@@ -58,15 +64,42 @@ export class AssistantAccountService implements IAssistantAccountService {
     return Ok(undefined);
   }
 
-  async getEmailPreferences(assistantId: number): Promise<Result<{ sessionSummaryEmailEnabled: boolean; weeklyDigestEmailEnabled: boolean }>> {
+  async getEmailPreferences(assistantId: number): Promise<Result<AssistantEmailPreferencesDto>> {
     const result = await this.assistantRepo.getEmailPreferences(assistantId);
     if (!result.ok) return result;
     if (!result.value) return ErrCode(MessageCode.ASSISTANT_NOT_FOUND);
     return Ok(result.value);
   }
 
-  async updateEmailPreferences(assistantId: number, dto: { sessionSummaryEmailEnabled?: boolean; weeklyDigestEmailEnabled?: boolean }): Promise<Result<void>> {
-    return this.assistantRepo.updateEmailPreferences(assistantId, dto);
+  /**
+   * Keeps the deprecated `weeklyDigestEmailEnabled` boolean and the `digestCadence` field (#71) in
+   * lockstep, so the two can never disagree while both columns exist.
+   *
+   * `digestCadence` wins when both are sent: it is the richer field, and an older client that only
+   * knows the boolean will never send both. Writing the derived value in the same UPDATE means there
+   * is no window where a reader of either column sees a stale answer.
+   */
+  async updateEmailPreferences(
+    assistantId: number,
+    dto: Partial<AssistantEmailPreferencesDto>,
+  ): Promise<Result<void>> {
+    const patch: AssistantEmailPreferencesUpdate = {};
+    if (dto.sessionSummaryEmailEnabled !== undefined) {
+      patch.sessionSummaryEmailEnabled = dto.sessionSummaryEmailEnabled;
+    }
+
+    if (dto.digestCadence !== undefined) {
+      patch.digestCadence = dto.digestCadence;
+      patch.weeklyDigestEmailEnabled = dto.digestCadence === "weekly";
+    } else if (dto.weeklyDigestEmailEnabled !== undefined) {
+      // Legacy path: a client that only knows the boolean. `true` means the weekly digest it was
+      // asking for; `false` means off entirely, which is what unchecking that box always meant.
+      patch.weeklyDigestEmailEnabled = dto.weeklyDigestEmailEnabled;
+      patch.digestCadence = dto.weeklyDigestEmailEnabled ? "weekly" : "off";
+    }
+
+    if (Object.keys(patch).length === 0) return Ok(undefined);
+    return this.assistantRepo.updateEmailPreferences(assistantId, patch);
   }
 
   async deactivate(assistantId: number, password: string): Promise<Result<void>> {

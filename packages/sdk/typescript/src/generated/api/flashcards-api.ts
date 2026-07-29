@@ -45,6 +45,16 @@ import type { MaterialGetPublicToken200Response } from '../model';
 import type { NewsDelete200Response } from '../model';
 // @ts-ignore
 import type { PublicFlashcardSetGet200Response } from '../model';
+// @ts-ignore
+import type { PublishedFlashcardSetCreateRequest } from '../model';
+// @ts-ignore
+import type { PublishedFlashcardSetList200ResponseInner } from '../model';
+// @ts-ignore
+import type { PublishedFlashcardSetPublishRequest } from '../model';
+// @ts-ignore
+import type { StudentPublishedFlashcardCards200ResponseInner } from '../model';
+// @ts-ignore
+import type { StudentPublishedFlashcardSetList200ResponseInner } from '../model';
 /**
  * FlashcardsApi - axios parameter creator
  */
@@ -515,6 +525,271 @@ export const FlashcardsApiAxiosParamCreator = function (configuration?: Configur
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        publishedFlashcardSetCards: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('publishedFlashcardSetCards', 'id', id)
+            const localVarPath = `/published-flashcards/{id}/cards`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} bankId 
+         * @param {PublishedFlashcardSetCreateRequest} publishedFlashcardSetCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        publishedFlashcardSetCreate: async (bankId: number, publishedFlashcardSetCreateRequest: PublishedFlashcardSetCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'bankId' is not null or undefined
+            assertParamExists('publishedFlashcardSetCreate', 'bankId', bankId)
+            // verify required parameter 'publishedFlashcardSetCreateRequest' is not null or undefined
+            assertParamExists('publishedFlashcardSetCreate', 'publishedFlashcardSetCreateRequest', publishedFlashcardSetCreateRequest)
+            const localVarPath = `/published-flashcards/bank/{bankId}`
+                .replace('{bankId}', encodeURIComponent(String(bankId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(publishedFlashcardSetCreateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        publishedFlashcardSetDelete: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('publishedFlashcardSetDelete', 'id', id)
+            const localVarPath = `/published-flashcards/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        publishedFlashcardSetList: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/published-flashcards/mine`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {PublishedFlashcardSetPublishRequest} publishedFlashcardSetPublishRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        publishedFlashcardSetPublish: async (id: number, publishedFlashcardSetPublishRequest: PublishedFlashcardSetPublishRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('publishedFlashcardSetPublish', 'id', id)
+            // verify required parameter 'publishedFlashcardSetPublishRequest' is not null or undefined
+            assertParamExists('publishedFlashcardSetPublish', 'publishedFlashcardSetPublishRequest', publishedFlashcardSetPublishRequest)
+            const localVarPath = `/published-flashcards/{id}/publish`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(publishedFlashcardSetPublishRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        studentPublishedFlashcardCards: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('studentPublishedFlashcardCards', 'id', id)
+            const localVarPath = `/published-flashcards/study/{id}/cards`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        studentPublishedFlashcardSetList: async (subjectId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'subjectId' is not null or undefined
+            assertParamExists('studentPublishedFlashcardSetList', 'subjectId', subjectId)
+            const localVarPath = `/published-flashcards/subject/{subjectId}`
+                .replace('{subjectId}', encodeURIComponent(String(subjectId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -673,6 +948,91 @@ export const FlashcardsApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['FlashcardsApi.publicFlashcardSetGet']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async publishedFlashcardSetCards(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<StudentPublishedFlashcardCards200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.publishedFlashcardSetCards(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlashcardsApi.publishedFlashcardSetCards']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} bankId 
+         * @param {PublishedFlashcardSetCreateRequest} publishedFlashcardSetCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async publishedFlashcardSetCreate(bankId: number, publishedFlashcardSetCreateRequest: PublishedFlashcardSetCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PublishedFlashcardSetList200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.publishedFlashcardSetCreate(bankId, publishedFlashcardSetCreateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlashcardsApi.publishedFlashcardSetCreate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async publishedFlashcardSetDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.publishedFlashcardSetDelete(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlashcardsApi.publishedFlashcardSetDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async publishedFlashcardSetList(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<PublishedFlashcardSetList200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.publishedFlashcardSetList(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlashcardsApi.publishedFlashcardSetList']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {PublishedFlashcardSetPublishRequest} publishedFlashcardSetPublishRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async publishedFlashcardSetPublish(id: number, publishedFlashcardSetPublishRequest: PublishedFlashcardSetPublishRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PublishedFlashcardSetList200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.publishedFlashcardSetPublish(id, publishedFlashcardSetPublishRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlashcardsApi.publishedFlashcardSetPublish']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async studentPublishedFlashcardCards(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<StudentPublishedFlashcardCards200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.studentPublishedFlashcardCards(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlashcardsApi.studentPublishedFlashcardCards']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async studentPublishedFlashcardSetList(subjectId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<StudentPublishedFlashcardSetList200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.studentPublishedFlashcardSetList(subjectId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FlashcardsApi.studentPublishedFlashcardSetList']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -795,6 +1155,70 @@ export const FlashcardsApiFactory = function (configuration?: Configuration, bas
         publicFlashcardSetGet(token: string, options?: RawAxiosRequestConfig): AxiosPromise<PublicFlashcardSetGet200Response> {
             return localVarFp.publicFlashcardSetGet(token, options).then((request) => request(axios, basePath));
         },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        publishedFlashcardSetCards(id: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<StudentPublishedFlashcardCards200ResponseInner>> {
+            return localVarFp.publishedFlashcardSetCards(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} bankId 
+         * @param {PublishedFlashcardSetCreateRequest} publishedFlashcardSetCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        publishedFlashcardSetCreate(bankId: number, publishedFlashcardSetCreateRequest: PublishedFlashcardSetCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<PublishedFlashcardSetList200ResponseInner> {
+            return localVarFp.publishedFlashcardSetCreate(bankId, publishedFlashcardSetCreateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        publishedFlashcardSetDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+            return localVarFp.publishedFlashcardSetDelete(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        publishedFlashcardSetList(options?: RawAxiosRequestConfig): AxiosPromise<Array<PublishedFlashcardSetList200ResponseInner>> {
+            return localVarFp.publishedFlashcardSetList(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {PublishedFlashcardSetPublishRequest} publishedFlashcardSetPublishRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        publishedFlashcardSetPublish(id: number, publishedFlashcardSetPublishRequest: PublishedFlashcardSetPublishRequest, options?: RawAxiosRequestConfig): AxiosPromise<PublishedFlashcardSetList200ResponseInner> {
+            return localVarFp.publishedFlashcardSetPublish(id, publishedFlashcardSetPublishRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        studentPublishedFlashcardCards(id: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<StudentPublishedFlashcardCards200ResponseInner>> {
+            return localVarFp.studentPublishedFlashcardCards(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} subjectId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        studentPublishedFlashcardSetList(subjectId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<StudentPublishedFlashcardSetList200ResponseInner>> {
+            return localVarFp.studentPublishedFlashcardSetList(subjectId, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -902,6 +1326,63 @@ export interface FlashcardsApiInterface {
      * @throws {RequiredError}
      */
     publicFlashcardSetGet(token: string, options?: RawAxiosRequestConfig): AxiosPromise<PublicFlashcardSetGet200Response>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    publishedFlashcardSetCards(id: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<StudentPublishedFlashcardCards200ResponseInner>>;
+
+    /**
+     * 
+     * @param {number} bankId 
+     * @param {PublishedFlashcardSetCreateRequest} publishedFlashcardSetCreateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    publishedFlashcardSetCreate(bankId: number, publishedFlashcardSetCreateRequest: PublishedFlashcardSetCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<PublishedFlashcardSetList200ResponseInner>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    publishedFlashcardSetDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    publishedFlashcardSetList(options?: RawAxiosRequestConfig): AxiosPromise<Array<PublishedFlashcardSetList200ResponseInner>>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {PublishedFlashcardSetPublishRequest} publishedFlashcardSetPublishRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    publishedFlashcardSetPublish(id: number, publishedFlashcardSetPublishRequest: PublishedFlashcardSetPublishRequest, options?: RawAxiosRequestConfig): AxiosPromise<PublishedFlashcardSetList200ResponseInner>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    studentPublishedFlashcardCards(id: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<StudentPublishedFlashcardCards200ResponseInner>>;
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    studentPublishedFlashcardSetList(subjectId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<StudentPublishedFlashcardSetList200ResponseInner>>;
 
 }
 
@@ -1032,6 +1513,77 @@ export class FlashcardsApi extends BaseAPI implements FlashcardsApiInterface {
      */
     public publicFlashcardSetGet(token: string, options?: RawAxiosRequestConfig) {
         return FlashcardsApiFp(this.configuration).publicFlashcardSetGet(token, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public publishedFlashcardSetCards(id: number, options?: RawAxiosRequestConfig) {
+        return FlashcardsApiFp(this.configuration).publishedFlashcardSetCards(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} bankId 
+     * @param {PublishedFlashcardSetCreateRequest} publishedFlashcardSetCreateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public publishedFlashcardSetCreate(bankId: number, publishedFlashcardSetCreateRequest: PublishedFlashcardSetCreateRequest, options?: RawAxiosRequestConfig) {
+        return FlashcardsApiFp(this.configuration).publishedFlashcardSetCreate(bankId, publishedFlashcardSetCreateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public publishedFlashcardSetDelete(id: number, options?: RawAxiosRequestConfig) {
+        return FlashcardsApiFp(this.configuration).publishedFlashcardSetDelete(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public publishedFlashcardSetList(options?: RawAxiosRequestConfig) {
+        return FlashcardsApiFp(this.configuration).publishedFlashcardSetList(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {PublishedFlashcardSetPublishRequest} publishedFlashcardSetPublishRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public publishedFlashcardSetPublish(id: number, publishedFlashcardSetPublishRequest: PublishedFlashcardSetPublishRequest, options?: RawAxiosRequestConfig) {
+        return FlashcardsApiFp(this.configuration).publishedFlashcardSetPublish(id, publishedFlashcardSetPublishRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public studentPublishedFlashcardCards(id: number, options?: RawAxiosRequestConfig) {
+        return FlashcardsApiFp(this.configuration).studentPublishedFlashcardCards(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} subjectId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public studentPublishedFlashcardSetList(subjectId: number, options?: RawAxiosRequestConfig) {
+        return FlashcardsApiFp(this.configuration).studentPublishedFlashcardSetList(subjectId, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

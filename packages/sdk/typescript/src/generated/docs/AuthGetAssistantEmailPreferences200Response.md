@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **sessionSummaryEmailEnabled** | **boolean** |  | [default to undefined]
 **weeklyDigestEmailEnabled** | **boolean** |  | [default to undefined]
+**digestCadence** | **string** |  | [default to undefined]
 
 ## Example
 
@@ -16,6 +17,7 @@ import { AuthGetAssistantEmailPreferences200Response } from '@tapizlabs/sdk-gene
 const instance: AuthGetAssistantEmailPreferences200Response = {
     sessionSummaryEmailEnabled,
     weeklyDigestEmailEnabled,
+    digestCadence,
 };
 ```
 

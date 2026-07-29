@@ -291,10 +291,14 @@
     "platform": "Platform",
     "author": "Szerző",
     "lastUpdate": "Utolsó frissítés",
+    "resources": "Források és támogatás",
+    "resourcesDesc": "Termékfrissítések és a Tapiz szolgáltatások aktuális állapota.",
+    "legal": "Jogi információk",
+    "legalDesc": "A Tapiz LMS és a fiók használatát szabályozó feltételek.",
     "changelog": "Változásnapló",
     "statusSystem": "Rendszer állapot",
     "copyright": "© {{year}} Tapiz Labs · Minden jog fenntartva",
-    "terms": "felhasználási feltételek"
+    "terms": "Felhasználási feltételek"
   },
   "twoFactor": {
     "label": "Kétfaktoros hitelesítés",
@@ -302,7 +306,13 @@
     "emailActive": "A kódok a regisztrált e-mail címére lesznek küldve. Kattintson a letiltáshoz vagy a hitelesítő alkalmazás beállításához.",
     "disabled": "Kapcsolja be a 2FA-t a fiók további védelméhez. Elérhető opciók: e-mail vagy hitelesítő alkalmazás.",
     "setupAuthenticator": "Hitelesítő beállítása",
+    "authenticatorActive": "Hitelesítő alkalmazás",
+    "authenticatorActiveDesc": "A hitelesítő alkalmazás időalapú kódjai védik ezt a fiókot.",
+    "emailMethod": "E-mailes ellenőrzés",
+    "authenticatorOptionDesc": "Erősebb védelemhez adjon hozzá hitelesítő alkalmazást az e-mailes kódok helyett.",
     "settings": "Beállítások",
+    "retry": "Próbálja újra",
+    "errLoad": "A kétlépcsős hitelesítés állapota nem tölthető be.",
     "errToggle": "Hiba a beállítások módosításakor",
     "errSetup": "Hiba a hitelesítő beállításának indításakor",
     "errCode": "Rossz kód! Ellenőrizze, hogy készüléke ideje helyes-e",
@@ -327,7 +337,28 @@
     "errLabelRequired": "Adjon nevet a kulcsnak, hogy később felismerje.",
     "errAlreadyRegistered": "Ezen az eszközön már van belépési kulcs a fiókjához.",
     "errRegister": "A kulcsot nem sikerült hozzáadni. Kérjük, próbálja újra.",
-    "errRemove": "A kulcsot nem sikerült eltávolítani. Kérjük, próbálja újra."
+    "errTimedOut": "A belépési kulcs megerősítése nem történt meg időben. Ha telefonnal olvasta be a kódot, tartsa a két eszközt egymás közelében, és próbálja újra.",
+    "errSecurity": "Ezen a címen nem lehet belépési kulcsot hozzáadni. Nyissa meg a Tapizt a szokásos címén, és próbálja újra.",
+    "errRemove": "A kulcsot nem sikerült eltávolítani. Kérjük, próbálja újra.",
+    "errLoad": "A jelkulcsok nem tölthetők be.",
+    "retry": "Újra",
+    "wizard": {
+      "stepName": "Név",
+      "stepPlace": "Hol",
+      "stepConfirm": "Megerősítés",
+      "next": "Tovább",
+      "back": "Vissza",
+      "cancel": "Mégse",
+      "create": "Kulcs létrehozása",
+      "nameHelp": "Adjon nevet a kulcsnak, hogy később felismerje, például Munkahelyi laptop.",
+      "placeHelp": "Válassza ki, hol tárolja a rendszer a kulcsot. Több kulcsot is hozzáadhat.",
+      "thisDeviceTitle": "Ez az eszköz",
+      "thisDeviceDesc": "Használja a most használt eszköz ujjlenyomat-olvasóját, arcfelismerését vagy PIN-kódját.",
+      "phoneTitle": "Telefon vagy táblagép",
+      "phoneDesc": "Olvassa be a kódot telefonjával. Tartsa a két eszközt egymás közelében, bekapcsolt Bluetooth mellett.",
+      "confirmThisDevice": "A böngésző most megerősítést kér. Kövesse az utasítást a befejezéshez.",
+      "confirmPhone": "A böngésző kódot jelenít meg, amelyet a telefonjával kell beolvasnia. Tartsa mindkét eszközt közel és feloldva."
+    }
   },
   "signIns": {
     "title": "Legutóbbi bejelentkezések",
@@ -337,7 +368,13 @@
     "done": "Kész",
     "empty": "Még nincs rögzített bejelentkezés.",
     "unknownDevice": "Ismeretlen eszköz",
-    "newBadge": "Új"
+    "newBadge": "Új",
+    "recognizedDevice": "Korábban használt eszköz",
+    "timeLabel": "Bejelentkezés ideje",
+    "networkLabel": "Hálózat",
+    "networkUnavailable": "A hálózat nem érhető el",
+    "error": "A bejelentkezési előzmények nem tölthetők be.",
+    "retry": "Újra"
   },
   "plan": {
     "statusTitle": "Licenc állapot",

@@ -6,6 +6,8 @@ import { PlanDefinitionRepository } from "../../repositories/plan/PlanDefinition
 import { InvoiceRepository } from "../../repositories/billing/InvoiceRepository";
 import { UsageSnapshotRepository } from "../../repositories/billing/UsageSnapshotRepository";
 import { RetentionRepository } from "../../repositories/maintenance/RetentionRepository";
+import { DigestRepository } from "../../repositories/digest/DigestRepository";
+import type { IDigestRepository } from "../../../Domain/repositories/digest/IDigestRepository";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 
 export interface InfraRepositories {
@@ -15,9 +17,10 @@ export interface InfraRepositories {
   invoiceRepo: InvoiceRepository;
   usageSnapshotRepo: UsageSnapshotRepository;
   retentionRepo: IRetentionRepository;
+  digestRepo: IDigestRepository;
 }
 
-/** License / billing / storage-admin / retention repositories — mirrors buildInfraServices.ts's grouping. */
+/** License / billing / storage-admin / retention / digest repositories — mirrors buildInfraServices.ts's grouping. */
 export function buildInfraRepositories(repoDb: (name: string) => Db, logger: ILogger): InfraRepositories {
   return {
     licenseRepo: new LicenseRepository(repoDb("LicenseRepository"), logger),
@@ -26,5 +29,6 @@ export function buildInfraRepositories(repoDb: (name: string) => Db, logger: ILo
     invoiceRepo: new InvoiceRepository(repoDb("InvoiceRepository"), logger),
     usageSnapshotRepo: new UsageSnapshotRepository(repoDb("UsageSnapshotRepository")),
     retentionRepo: new RetentionRepository(repoDb("RetentionRepository")),
+    digestRepo: new DigestRepository(repoDb("DigestRepository")),
   };
 }

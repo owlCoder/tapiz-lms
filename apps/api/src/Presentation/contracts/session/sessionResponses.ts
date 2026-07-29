@@ -32,6 +32,9 @@ export const qrSessionSchema = z.object({
   qrDataUrl: z.string(),
   expiresAt: z.string(),
   expiresInSeconds: z.int(),
+  // Effective roll cadence (subject override ?? global default), already resolved server-side.
+  // Additive field — clients that ignore it keep working unchanged.
+  rotateIntervalSeconds: z.int().min(10).max(300),
 });
 
 export const qrSessionListSchema = z.array(qrSessionSchema);

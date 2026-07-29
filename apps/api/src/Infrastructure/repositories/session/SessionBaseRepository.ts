@@ -114,6 +114,9 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         qrExpiresAt: data.qrExpiresAt!,
         isActive: data.isActive ?? true,
         sessionType: data.sessionType ?? "Racunarske vezbe",
+        // A fresh session is being opened right now, so the two timestamps coincide here. They
+        // diverge on re-open, which is why the heatmap reads this one.
+        lastOpenedAt: data.lastOpenedAt ?? new Date(),
         subject_id: subjectId,
         assistant_id: assistantId,
       };
@@ -133,6 +136,10 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         qrToken: session.qrToken, qrExpiresAt: session.qrExpiresAt,
         isActive: session.isActive, sessionType: session.sessionType,
         sessionNumber: session.sessionNumber,
+        // Only written when the caller set it. `update()` is shared by QR rotation and
+        // deactivation, neither of which is a re-open, and spreading `undefined` here would let
+        // drizzle leave the column untouched for those two while `generateQR` advances it.
+        ...(session.lastOpenedAt ? { lastOpenedAt: session.lastOpenedAt } : {}),
       }).where(eq(sessions.id, session.id));
       return Ok(session);
     } catch {

@@ -8,7 +8,7 @@ import { qk } from "../../../shared/queryKeys";
  * Scoped to the caller's token by the endpoint itself; there is no account parameter to pass.
  */
 export function useSignIns() {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: qk.signIns(),
     queryFn: () => authService.listSignIns().then((r) => r.data),
     // Sign-ins are appended on login, so a short window is enough and this sits behind a row the
@@ -17,5 +17,5 @@ export function useSignIns() {
   });
 
   const signIns: SignInEventDto[] = data ?? [];
-  return { signIns, loading: isLoading };
+  return { signIns, loading: isLoading, error: isError, retry: refetch };
 }

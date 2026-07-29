@@ -8,6 +8,7 @@ import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
+import { PublishFlashcardsPanel } from "../../../flashcards";
 import { BankTagsPanel } from "./BankTagsPanel";
 import { QuestionBankDetail } from "./QuestionBankDetail";
 import {
@@ -56,6 +57,8 @@ export function QuestionBankList({ subjectId }: Props) {
   // Retains the last opened bank so the detail panel stays mounted (and animates
   // out) for one render after closing, instead of unmounting instantly.
   const [panelBank, setPanelBank] = useState<QuestionBankSummaryDto | null>(null);
+  // Bank whose questions are being turned into a student-facing flashcard set.
+  const [publishBank, setPublishBank] = useState<QuestionBankSummaryDto | null>(null);
 
   const page = pageState.subjectId === subjectId ? pageState.page : 1;
 
@@ -230,6 +233,24 @@ export function QuestionBankList({ subjectId }: Props) {
           }}
           onDelete={setDeletingBankId}
           onUnlink={(bankId) => setUnlinkTarget(banks.find((item) => item.id === bankId) ?? null)}
+          onPublishFlashcards={setPublishBank}
+        />
+      )}
+
+      {publishBank && (
+        <PublishFlashcardsPanel
+          // Keyed per bank so each open starts with a clean name/selection, instead of the
+          // panel resetting its own state in an effect.
+          key={publishBank.id}
+          isOpen
+          bankId={publishBank.id}
+          bankName={publishBank.name}
+          subjectId={subjectId}
+          onClose={() => setPublishBank(null)}
+          onPublished={() => {
+            setPublishBank(null);
+            showToast(t("banks.publishFlashcardsSuccess"), true);
+          }}
         />
       )}
 

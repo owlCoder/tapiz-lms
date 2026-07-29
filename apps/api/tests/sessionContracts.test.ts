@@ -31,6 +31,7 @@ const sampleQrSession = {
   qrDataUrl: "data:image/png;base64,abc",
   expiresAt: new Date("2026-01-01T10:00:00.000Z").toISOString(),
   expiresInSeconds: 120,
+  rotateIntervalSeconds: 30,
 };
 
 const sampleSubject = {
@@ -92,6 +93,38 @@ test("sessionRotate: an assistant gets a schema-valid QR payload as 200", async 
   assert.equal(res.status, 200);
   const body = (await res.json()) as { sessionId: number };
   assert.equal(body.sessionId, 1);
+});
+
+test("sessionRotate: the payload carries the resolved per-subject rotate interval", async () => {
+  // The client no longer hardcodes a cadence — it drives its countdown from this field,
+  // which the service resolves as (subject override ?? global default).
+  const app = await buildApp({
+    rotateQR: async () => ({ ok: true, value: { ...sampleQrSession, rotateIntervalSeconds: 15 } }),
+  });
+
+  const res = await app.request("/sessions/rotate/1", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as { rotateIntervalSeconds: number };
+  assert.equal(body.rotateIntervalSeconds, 15);
+});
+
+test("sessionRotate: an out-of-bounds rotate interval is rejected by respond() as 500", async () => {
+  // respond() validates against the contract, so a cadence outside 10..300s can never
+  // reach a client even if a bug produced one upstream.
+  const app = await buildApp({
+    rotateQR: async () => ({ ok: true, value: { ...sampleQrSession, rotateIntervalSeconds: 2 } }),
+  });
+
+  const res = await app.request("/sessions/rotate/1", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 500);
 });
 
 test("sessionRotate: a not-found session surfaces as 404 SLOT_NOT_FOUND", async () => {

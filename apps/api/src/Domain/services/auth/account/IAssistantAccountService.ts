@@ -3,9 +3,18 @@ import { ChangePasswordDto } from "../../../dto/auth/ChangePasswordDto";
 import { UpdateAssistantProfileDto } from "../../../dto/auth/UpdateAssistantProfileDto";
 import { AssistantProfileDto } from "../../../dto/common/AssistantProfileDto";
 
+import { DigestCadence } from "../../../models/DigestCadence";
+
 export interface AssistantEmailPreferencesDto {
   sessionSummaryEmailEnabled: boolean;
+  /** @deprecated Superseded by `digestCadence` (#71); kept in sync by the service until it is dropped. */
   weeklyDigestEmailEnabled: boolean;
+  digestCadence: DigestCadence;
+}
+
+/** Students' only email preference today — no per-session summary mail exists for them. */
+export interface StudentEmailPreferencesDto {
+  digestCadence: DigestCadence;
 }
 
 export interface IAssistantAccountService {

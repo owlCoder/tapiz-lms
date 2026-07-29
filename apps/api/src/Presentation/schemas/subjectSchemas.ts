@@ -2,12 +2,41 @@ import { z } from "zod";
 
 const id = z.coerce.number().int().positive();
 
+/**
+ * Rotating-QR cadence bounds, duplicated from `shared/config.ts`'s
+ * QR_ROTATE_INTERVAL_MIN_SEC / QR_ROTATE_INTERVAL_MAX_SEC rather than imported.
+ *
+ * `shared/config.ts` reads (and hard-requires) env vars at module load, but this file is
+ * pulled into `buildOpenApiDocument.ts`, which must stay runnable standalone with no env /
+ * DB — see apps/api/CLAUDE.md's OpenAPI invariant. The two are kept in sync by
+ * `subjectQrRotateInterval.test.ts`, which asserts the literals match the config exports.
+ */
+const QR_ROTATE_INTERVAL_MIN_SEC = 10;
+const QR_ROTATE_INTERVAL_MAX_SEC = 300;
+
 const sessionTypeLimitsSchema = z.record(z.string(), z.number().int().min(0)).optional();
 
 /** Weekly teaching-load fond ("fond časova"), keyed by TimetableSessionType — hours/week. */
 const weeklyHoursSchema = z.record(z.string(), z.number().int().min(0).max(20)).optional();
 
 const minAttendancePctSchema = z.number().int().min(0).max(100).nullable().optional();
+
+/**
+ * Per-subject rotating-QR cadence, in seconds.
+ *
+ * Bounds mirror `shared/config.ts`'s QR_ROTATE_INTERVAL_MIN_SEC / QR_ROTATE_INTERVAL_MAX_SEC:
+ * below 10s the code can be swapped while a phone camera in a big room is still focusing
+ * (legitimate scans start failing); above 300s it would outlive the session itself
+ * (QR_EXPIRY_SEC default), turning the rolling QR into a static one and defeating its
+ * anti-sharing purpose. `null` clears the override and falls back to the global default.
+ */
+const qrRotateIntervalSecSchema = z
+  .number()
+  .int()
+  .min(QR_ROTATE_INTERVAL_MIN_SEC)
+  .max(QR_ROTATE_INTERVAL_MAX_SEC)
+  .nullable()
+  .optional();
 
 export const createSubjectSchema = z.object({
   name: z.string().min(1).max(100),
@@ -17,6 +46,7 @@ export const createSubjectSchema = z.object({
   sessionTypeLimits: sessionTypeLimitsSchema,
   weeklyHours: weeklyHoursSchema,
   minAttendancePct: minAttendancePctSchema,
+  qrRotateIntervalSec: qrRotateIntervalSecSchema,
   smer: z.string().optional(),
   allowSelfEnrollment: z.boolean().optional(),
   studyProgramId: z.number().int().positive().nullable().optional(),
@@ -36,6 +66,7 @@ export const updateSubjectSchema = z.object({
   sessionTypeLimits: sessionTypeLimitsSchema,
   weeklyHours: weeklyHoursSchema,
   minAttendancePct: minAttendancePctSchema,
+  qrRotateIntervalSec: qrRotateIntervalSecSchema,
   smer: z.string().optional(),
   allowSelfEnrollment: z.boolean().optional(),
   studyProgramId: z.number().int().positive().nullable().optional(),

@@ -36,6 +36,7 @@ function rowToSubject(row: typeof subjects.$inferSelect, assistant?: AssistantSa
   s.absenceThreshold    = row.absenceThreshold;
   s.sessionTypeLimits   = (row.sessionTypeLimits as Record<string, number>) ?? {};
   s.minAttendancePct    = row.minAttendancePct;
+  s.qrRotateIntervalSec = row.qrRotateIntervalSec;
   s.isActive            = row.isActive;
   s.allowSelfEnrollment = row.allowSelfEnrollment;
   s.enrollCode          = row.enrollCode;
@@ -139,6 +140,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         absenceThreshold: data.absenceThreshold ?? 5,
         sessionTypeLimits: data.sessionTypeLimits ?? {},
         minAttendancePct: data.minAttendancePct ?? null,
+        qrRotateIntervalSec: data.qrRotateIntervalSec ?? null,
         isActive: data.isActive ?? true,
         allowSelfEnrollment: data.allowSelfEnrollment ?? false,
         smer: data.smer ?? "PR",
@@ -164,6 +166,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         absenceThreshold: subject.absenceThreshold,
         sessionTypeLimits: subject.sessionTypeLimits,
         minAttendancePct: subject.minAttendancePct,
+        qrRotateIntervalSec: subject.qrRotateIntervalSec,
         isActive: subject.isActive,
         allowSelfEnrollment: subject.allowSelfEnrollment,
         departmentId: subject.departmentId,

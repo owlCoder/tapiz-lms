@@ -1,204 +1,293 @@
-// Settings section for profile info, password change, and account deactivation.
 import { useState } from "react";
+import { jwtDecode } from "jwt-decode";
+import {
+  Ban,
+  Button,
+  Calendar,
+  Check,
+  Clock,
+  Copy,
+  Edit,
+  Faculty,
+  Mail,
+  RefreshCw,
+  Skeleton,
+  StatusBadge,
+  University,
+  WarningTriangle,
+} from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { useAuth } from "../../../features/auth";
-import { Skeleton } from "@tapizlabs/ui";
-import { PasswordChangeForm } from "./PasswordChangeForm";
-import { ProfileCard } from "./SettingsProfileCard";
-import { TwoFactorRow } from "./TwoFactorRow";
-import { PasskeyRow } from "./PasskeyRow";
-import { SignInHistoryRow } from "./SignInHistoryRow";
+import { useAuth } from "../../auth";
+import type {
+  AssistantProfile,
+  FacultyManagerProfile,
+  StudentProfile,
+  SuperAdminProfile,
+} from "../../../types/SettingsDialog";
+import { formatDateTime } from "../../../utils/date";
 import { useProfile } from "../hooks/useProfile";
-import { useFacultyManagerProfile, useAdminProfile } from "../hooks/useProfileQueries";
-import { AssistantProfile, StudentProfile, FacultyManagerProfile, SuperAdminProfile } from "../../../types/SettingsDialog";
-import { Ban, ChevronRight, Edit, Link2, Lock, QrCode, Shield } from "@tapizlabs/ui";
-import { SRow } from "./shared/SRow";
-import { SettingsCard } from "./shared/SettingsCard";
+import { useAdminProfile, useFacultyManagerProfile } from "../hooks/useProfileQueries";
 import { DeactivationForm } from "./DeactivationForm";
-import { SessionsSubSection } from "../../../shared/components/shared/SessionsSubSection";
 import { ProfileEditForm } from "./ProfileEditForm";
-import { QrScannerModal } from "./QrScannerModal";
 import { StorageSettingsSection } from "./StorageSettingsSection";
-import { ConnectedAppsSection } from "./ConnectedAppsSection";
+import { SettingsDisclosure } from "./shared/SettingsDisclosure";
+import { SettingsPageSection } from "./shared/SettingsPageSection";
 
+type ExpandedAccountItem = "profile" | "deactivate" | null;
+
+function getTokenEmail(token?: string): string | undefined {
+  if (!token) return undefined;
+  try {
+    return jwtDecode<{ email?: string }>(token).email;
+  } catch {
+    return undefined;
+  }
+}
 
 export function AccountSection() {
-  const { t } = useNamespace('settings');
+  const { t } = useNamespace("settings");
+  const { t: tDashboard } = useNamespace("dashboard");
+  const { t: tCommon } = useNamespace("common");
   const { user } = useAuth();
+  const [expanded, setExpanded] = useState<ExpandedAccountItem>(null);
+  const [emailCopied, setEmailCopied] = useState(false);
   const isAssistant = user?.role === "assistant";
   const isSuperAdmin = user?.role === "super_admin";
   const isFacultyManager = user?.role === "faculty_manager";
+  const canEditProfile = !isSuperAdmin && !isFacultyManager;
 
-  const { profile, loading: profileLoading } = useProfile(isAssistant, !isSuperAdmin && !isFacultyManager);
-  const { data: fmProfileData, isLoading: fmLoading } = useFacultyManagerProfile(isFacultyManager);
-  const { data: adminProfileData, isLoading: adminLoading } = useAdminProfile(isSuperAdmin);
-
+  const {
+    profile,
+    loading: profileLoading,
+    error: profileError,
+    retry: retryProfile,
+  } = useProfile(isAssistant, canEditProfile);
+  const {
+    data: fmProfileData,
+    isLoading: fmLoading,
+    isError: fmError,
+    refetch: retryFmProfile,
+  } = useFacultyManagerProfile(isFacultyManager);
+  const {
+    data: adminProfileData,
+    isLoading: adminLoading,
+    isError: adminError,
+    refetch: retryAdminProfile,
+  } = useAdminProfile(isSuperAdmin);
   const fmProfile = isFacultyManager ? (fmProfileData as FacultyManagerProfile | undefined) ?? null : null;
   const adminProfile = isSuperAdmin ? (adminProfileData as SuperAdminProfile | undefined) ?? null : null;
-
-  const [pwView, setPwView] = useState<"menu" | "form">("menu");
-  const [deactView, setDeactView] = useState<"menu" | "form">("menu");
-  const [editView, setEditView] = useState(false);
-  const [showSessions, setShowSessions] = useState(false);
-  const [showQrScanner, setShowQrScanner] = useState(false);
-  const [showConnectedApps, setShowConnectedApps] = useState(false);
-
   const isLoading = isSuperAdmin ? adminLoading : isFacultyManager ? fmLoading : profileLoading;
+  const isError = isSuperAdmin ? adminError : isFacultyManager ? fmError : profileError;
+  const retry = isSuperAdmin ? retryAdminProfile : isFacultyManager ? retryFmProfile : retryProfile;
 
   if (isLoading) {
     return (
-      <div className="space-y-4">
-        <div className="flex items-center gap-4 rounded-2xl border border-border/55 bg-ink-200/72 p-5">
-          <Skeleton className="h-14 w-14 shrink-0 rounded-2xl" />
-          <div className="space-y-2 flex-1">
-            <Skeleton className="h-5 w-40" />
-            <Skeleton className="h-4 w-56" />
-            <Skeleton className="h-4 w-24" />
-          </div>
-        </div>
-        {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="flex items-center justify-between rounded-xl border border-border/55 bg-ink-100/48 p-3.5">
-            <div className="space-y-1.5">
-              <Skeleton className="h-3.5 w-24" />
-              <Skeleton className="h-4 w-40" />
-            </div>
-            <Skeleton className="h-8 w-20" />
-          </div>
-        ))}
+      <div className="space-y-7" aria-busy="true">
+        <Skeleton className="h-40 w-full rounded-2xl" />
+        <Skeleton className="h-32 w-full rounded-2xl" />
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="flex min-h-40 items-center gap-3 rounded-2xl border border-warn/30 bg-warn/5 px-5 py-5" role="alert">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-warn/10 text-warn">
+          <WarningTriangle size={18} />
+        </span>
+        <p className="min-w-0 flex-1 text-sm leading-relaxed text-txt-2">
+          {t("profile.loadError", { defaultValue: "Podaci naloga trenutno nisu dostupni. Pokušajte ponovo." })}
+        </p>
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          icon={<RefreshCw size={14} />}
+          onClick={() => void retry()}
+        >
+          {t("notifications.retry")}
+        </Button>
       </div>
     );
   }
 
   const activeProfile = isSuperAdmin ? adminProfile : isFacultyManager ? fmProfile : profile;
   const firstName = activeProfile?.firstName ?? user?.firstName ?? "";
-  const lastName  = activeProfile?.lastName  ?? user?.lastName  ?? "";
+  const lastName = activeProfile?.lastName ?? user?.lastName ?? "";
   const displayName = `${firstName} ${lastName}`.trim() || "-";
-  const displayEmail = activeProfile?.email ?? "-";
+  const displayEmail = activeProfile?.email ?? getTokenEmail(user?.token) ?? "-";
   const initials = `${firstName[0] ?? ""}${lastName[0] ?? ""}`.toUpperCase() || "??";
-  const roleLabel = isSuperAdmin ? t("roles.superAdmin") : isFacultyManager ? t("roles.facultyManager") : isAssistant ? t("roles.assistant") : t("roles.student");
-  const lastLoginAt = isSuperAdmin
-    ? (adminProfile?.lastLoginAt ?? null)
+  const roleLabel = isSuperAdmin
+    ? t("roles.superAdmin")
     : isFacultyManager
-      ? (fmProfile?.lastLoginAt ?? null)
+      ? t("roles.facultyManager")
+      : isAssistant
+        ? t("roles.assistant")
+        : t("roles.student");
+  const lastLoginAt = isSuperAdmin
+    ? adminProfile?.lastLoginAt ?? null
+    : isFacultyManager
+      ? fmProfile?.lastLoginAt ?? null
       : (activeProfile as AssistantProfile | null)?.lastLoginAt ?? null;
-  const createdAt = activeProfile?.createdAt ?? null;
+  const universityName = user?.universityName ?? user?.universityShortName ?? "-";
+  const facultyName = user?.facultyName ?? user?.facultyShortName ?? "-";
+  const facultyInitials = (user?.facultyShortName ?? facultyName)
+    .split(/\s+/)
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 3)
+    .toUpperCase();
 
-  if (pwView === "form") {
-    return <PasswordChangeForm onBack={() => setPwView("menu")} isAssistant={isAssistant} />;
-  }
-
-  if (deactView === "form") {
-    return <DeactivationForm onBack={() => setDeactView("menu")} isAssistant={isAssistant} />;
-  }
-
-  if (showSessions) {
-    return <SessionsSubSection onBack={() => setShowSessions(false)} />;
-  }
-
-  if (showConnectedApps) {
-    return <ConnectedAppsSection onBack={() => setShowConnectedApps(false)} />;
-  }
-
-  if (editView) {
-    return (
-      <ProfileEditForm
-        isAssistant={isAssistant}
-        initialFirstName={profile?.firstName ?? user?.firstName ?? ""}
-        initialLastName={profile?.lastName ?? user?.lastName ?? ""}
-        initialEmail={isAssistant ? (profile?.email ?? "") : undefined}
-        initialGrupa={!isAssistant ? ((profile as StudentProfile | null)?.grupa ?? null) : undefined}
-        onBack={() => setEditView(false)}
-        onSuccess={() => setEditView(false)}
-      />
-    );
-  }
+  const toggle = (item: Exclude<ExpandedAccountItem, null>) =>
+    setExpanded((current) => current === item ? null : item);
 
   return (
-    <div className="space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
-      {}
-      <ProfileCard
-        initials={initials}
-        displayName={displayName}
-        roleLabel={roleLabel}
-        displayEmail={displayEmail}
-        lastLoginAt={lastLoginAt}
-        createdAt={createdAt}
-        isActive={true}
-        isAssistant={isAssistant}
-        showDates={isSuperAdmin || isFacultyManager}
-      />
-
-      {}
-      <SettingsCard>
-        <h3 className="mb-3 font-display text-sm-plus font-bold text-txt-1">
-          {t("account.security")}
-        </h3>
-        <div className="space-y-3">
-          <SRow
-            icon={<Lock size={18} />}
-            label={t("account.changePassword")}
-            desc={t("account.changePasswordDesc")}
-            onClick={() => setPwView("form")}
-            right={<ChevronRight size={14} className="text-txt-3" />}
-          />
-          <SRow
-            icon={<Shield size={18} />}
-            label={t("account.activeSession")}
-            desc={t("account.activeSessionDesc")}
-            onClick={() => setShowSessions(true)}
-            right={<ChevronRight size={14} className="text-txt-3" />}
-          />
-          <TwoFactorRow
-            twoFactorEnabled={(activeProfile as FacultyManagerProfile | SuperAdminProfile | null)?.twoFactorEnabled ?? undefined}
-            twoFactorMethod={(activeProfile as FacultyManagerProfile | SuperAdminProfile | null)?.twoFactorMethod ?? undefined}
-          />
-          <PasskeyRow />
-          <SignInHistoryRow />
-          <SRow
-            icon={<QrCode size={18} />}
-            label={t("account.qrLogin")}
-            desc={t("account.qrLoginDesc")}
-            onClick={() => setShowQrScanner(true)}
-            right={<ChevronRight size={14} className="text-txt-3" />}
-          />
-          <SRow
-            icon={<Link2 size={18} />}
-            label={t("account.connectedApps")}
-            desc={t("account.connectedAppsDesc")}
-            onClick={() => setShowConnectedApps(true)}
-            right={<ChevronRight size={14} className="text-txt-3" />}
-          />
-        </div>
-      </SettingsCard>
-
-      {showQrScanner && <QrScannerModal onClose={() => setShowQrScanner(false)} />}
-
-      {(isSuperAdmin || isFacultyManager) && <StorageSettingsSection />}
-
-      {!isSuperAdmin && !isFacultyManager && (
-        <SettingsCard>
-          <h3 className="mb-3 font-display text-sm-plus font-bold text-txt-1">
-            {t("account.personalData")}
-          </h3>
-          <div className="space-y-3">
-            <SRow
-              icon={<Edit size={18} />}
-              label={t("account.editData")}
-              desc={isAssistant ? t("account.editDataDescAssistant") : t("account.editDataDescStudent")}
-              onClick={() => setEditView(true)}
-              right={<ChevronRight size={14} className="text-txt-3" />}
-            />
-            <SRow
-              icon={<Ban size={18} />}
-              danger
-              label={t("account.deactivate")}
-              desc={t("account.deactivateDesc")}
-              onClick={() => setDeactView("form")}
-              right={<ChevronRight size={14} className="text-txt-3" />}
-            />
+    <div>
+      <SettingsPageSection
+        title={t("account.personalData")}
+        description={isAssistant ? t("profile.descAssistant") : t("page.descriptions.account")}
+      >
+        <div className="overflow-hidden rounded-2xl border border-border-hi bg-ink-000/55 shadow-sm">
+          <div className="flex flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center">
+            <div className="grid size-14 shrink-0 place-items-center rounded-full border border-primary-300/35 bg-primary-300/10 text-sm font-bold text-primary-300">
+              {initials}
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-base font-semibold text-txt-1">{displayName}</div>
+              <div className="mt-1"><StatusBadge variant="active" label={roleLabel} /></div>
+            </div>
           </div>
-        </SettingsCard>
-      )}
+
+          <dl className="divide-y divide-border/70 border-t border-border/70">
+            <div className="grid min-h-14 grid-cols-[minmax(0,1fr)_auto] gap-2 px-5 py-3.5 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-center">
+              <dt className="col-span-2 inline-flex items-center gap-2 text-sm font-medium text-txt-2 sm:col-span-1">
+                <Mail size={14} className="text-primary-300" />
+                {tDashboard("profileCard.email", { defaultValue: "Email" })}
+              </dt>
+              <dd className="min-w-0 truncate text-sm font-semibold text-txt-1">{displayEmail}</dd>
+              <button
+                type="button"
+                className="grid size-8 place-items-center rounded-lg text-txt-3 outline-none transition-colors duration-150 hover:bg-ink-200 hover:text-primary-300 focus-visible:ring-2 focus-visible:ring-primary-300 motion-reduce:transition-none"
+                aria-label={emailCopied
+                  ? tDashboard("profileCard.copied")
+                  : tDashboard("profileCard.copyEmail")}
+                title={emailCopied
+                  ? tDashboard("profileCard.copied")
+                  : tDashboard("profileCard.copyEmail")}
+                onClick={() => {
+                  void navigator.clipboard.writeText(displayEmail).then(() => {
+                    setEmailCopied(true);
+                    window.setTimeout(() => setEmailCopied(false), 1800);
+                  });
+                }}
+              >
+                {emailCopied ? <Check size={14} className="text-good" /> : <Copy size={13} />}
+              </button>
+            </div>
+            <div className="grid min-h-14 gap-1 px-5 py-3.5 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
+              <dt className="inline-flex items-center gap-2 text-sm font-medium text-txt-2">
+                <Clock size={14} className="text-primary-300" />
+                {tDashboard("profileCard.lastLogin")}
+              </dt>
+              <dd className="text-sm font-semibold text-txt-1">{formatDateTime(lastLoginAt)}</dd>
+            </div>
+            {activeProfile?.createdAt ? (
+              <div className="grid min-h-14 gap-1 px-5 py-3.5 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
+                <dt className="inline-flex items-center gap-2 text-sm font-medium text-txt-2">
+                  <Calendar size={14} className="text-primary-300" />
+                  {tDashboard("profileCard.created")}
+                </dt>
+                <dd className="text-sm font-semibold text-txt-1">{formatDateTime(activeProfile.createdAt)}</dd>
+              </div>
+            ) : null}
+          </dl>
+
+          {canEditProfile ? (
+            <div className="border-t border-border/70">
+              <SettingsDisclosure
+                id="account-profile-edit"
+                icon={<Edit size={17} />}
+                title={t("account.editData")}
+                description={isAssistant ? t("account.editDataDescAssistant") : t("account.editDataDescStudent")}
+                open={expanded === "profile"}
+                onToggle={() => toggle("profile")}
+              >
+                <ProfileEditForm
+                  isAssistant={isAssistant}
+                  initialFirstName={profile?.firstName ?? user?.firstName ?? ""}
+                  initialLastName={profile?.lastName ?? user?.lastName ?? ""}
+                  initialEmail={isAssistant ? (profile?.email ?? (displayEmail === "-" ? "" : displayEmail)) : undefined}
+                  initialGrupa={!isAssistant ? (profile as StudentProfile | null)?.grupa ?? null : undefined}
+                  showIntro={false}
+                  onBack={() => setExpanded(null)}
+                  onSuccess={() => setExpanded(null)}
+                />
+              </SettingsDisclosure>
+            </div>
+          ) : null}
+        </div>
+      </SettingsPageSection>
+
+      <SettingsPageSection
+        title={t("account.institutionTitle")}
+        description={t("account.institutionDesc")}
+      >
+        <div className="overflow-hidden rounded-2xl border border-border-hi bg-ink-000/55 shadow-sm">
+          <div className="flex items-center gap-4 px-5 py-5">
+            <div className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-border-hi bg-ink-100">
+              {user?.facultyLogoUrl ? (
+                <img src={user.facultyLogoUrl} alt={facultyName} className="faculty-logo size-full object-contain p-1.5" />
+              ) : (
+                <span className="text-sm font-bold text-primary-300">{facultyInitials || "—"}</span>
+              )}
+            </div>
+            <div className="min-w-0">
+              <div className="truncate text-base font-semibold text-txt-1">{facultyName}</div>
+              <div className="mt-1 truncate text-sm text-txt-2">{universityName}</div>
+            </div>
+          </div>
+          <dl className="divide-y divide-border/70 border-t border-border/70">
+            <div className="grid min-h-14 gap-1 px-5 py-3.5 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
+              <dt className="inline-flex items-center gap-2 text-sm font-medium text-txt-2">
+                <University size={14} className="text-primary-300" />
+                {tCommon("institutionSetup.universityLabel")}
+              </dt>
+              <dd className="text-sm font-semibold text-txt-1">{universityName}</dd>
+            </div>
+            <div className="grid min-h-14 gap-1 px-5 py-3.5 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-4">
+              <dt className="inline-flex items-center gap-2 text-sm font-medium text-txt-2">
+                <Faculty size={14} className="text-primary-300" />
+                {tCommon("institutionSetup.facultyLabel")}
+              </dt>
+              <dd className="text-sm font-semibold text-txt-1">{facultyName}</dd>
+            </div>
+          </dl>
+        </div>
+      </SettingsPageSection>
+
+      {(isSuperAdmin || isFacultyManager) ? <StorageSettingsSection /> : null}
+
+      {canEditProfile ? (
+        <SettingsPageSection
+          title={t("account.deactivate")}
+          description={t("account.deactivateDesc")}
+          danger
+        >
+          <div className="overflow-hidden rounded-xl border border-warn/35 bg-warn/4">
+            <SettingsDisclosure
+              id="account-deactivate"
+              icon={<Ban size={17} />}
+              title={t("account.deactivate")}
+              description={t("deactivation.description")}
+              open={expanded === "deactivate"}
+              onToggle={() => toggle("deactivate")}
+              danger
+            >
+              <DeactivationForm onBack={() => setExpanded(null)} isAssistant={isAssistant} />
+            </SettingsDisclosure>
+          </div>
+        </SettingsPageSection>
+      ) : null}
     </div>
   );
 }
