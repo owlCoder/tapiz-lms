@@ -270,6 +270,12 @@ test("scan: the student session listing does not expose QR tokens", async () => 
   const res = await call("GET", `/sessions/student?subjectId=${subjectId}`, { token });
 
   assert.equal(res.status, 200);
+  // Prove the listing actually returned the session before concluding the token is absent.
+  // Without this, a regression that makes the endpoint return `[]` would pass: an empty body
+  // contains no token, so the leak check would be satisfied by the listing being broken.
+  const sessions = res.body as { id: number }[];
+  assert.ok(Array.isArray(sessions), "the student session listing must return an array");
+  assert.ok(sessions.length > 0, "the seeded live session must be visible to an enrolled student");
   assert.ok(!JSON.stringify(res.body).includes(LIVE_QR_TOKEN), "QR token leaked to a student");
 });
 

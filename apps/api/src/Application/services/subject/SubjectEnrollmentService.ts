@@ -47,15 +47,35 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     return this.subjectEnrollmentRepo.findStudentSubjects(studentId);
   }
 
-  async getSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>> {
+  /**
+   * Confirms the assistant teaches this subject before its roster is read.
+   *
+   * The mutating methods below have always checked this; the read paths did not, so a valid
+   * assistant token plus another faculty's `subjectId` returned that subject's students. Same
+   * check, same error, applied to reads.
+   */
+  private async assertAccess(assistantId: number, subjectId: number): Promise<Result<void>> {
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok) return accessResult;
+    if (!accessResult.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
+    return Ok(undefined);
+  }
+
+  async getSubjectStudents(assistantId: number, subjectId: number): Promise<Result<StudentSubject[]>> {
+    const access = await this.assertAccess(assistantId, subjectId);
+    if (!access.ok) return access;
     return this.subjectEnrollmentRepo.findSubjectStudents(subjectId);
   }
 
-  async getSubjectStudentsPaged(subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<StudentSubject>>> {
+  async getSubjectStudentsPaged(assistantId: number, subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<StudentSubject>>> {
+    const access = await this.assertAccess(assistantId, subjectId);
+    if (!access.ok) return access;
     return this.subjectEnrollmentRepo.findSubjectStudentsPaged(subjectId, query, filters);
   }
 
-  async getAvailableStudents(subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<Student>>> {
+  async getAvailableStudents(assistantId: number, subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<Student>>> {
+    const access = await this.assertAccess(assistantId, subjectId);
+    if (!access.ok) return access;
     return this.subjectEnrollmentRepo.findAvailableStudentsPaged(subjectId, query, filters);
   }
 
@@ -153,11 +173,34 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
   }
 
   async enrollByCode(studentId: number, code: string): Promise<Result<Subject>> {
-    const subjectResult = await this.subjectBaseRepo.findByEnrollCode(code.trim().toUpperCase());
+    const [subjectResult, studentResult] = await Promise.all([
+      this.subjectBaseRepo.findByEnrollCode(code.trim().toUpperCase()),
+      this.studentRepo.findById(studentId),
+    ]);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return ErrCode(MessageCode.INVALID_ENROLL_CODE);
     const subject = subjectResult.value;
     if (!subject.isActive) return ErrCode(MessageCode.SUBJECT_NOT_ACTIVE);
+
+    // A code alone must not cross institutions. Codes are 7 characters and are handed out in
+    // class, so they travel; without this check a code that reaches anyone with an account
+    // enrolls them, and enrolled students appear on the subject's roster and scoresheet.
+    //
+    // A subject has no faculty column, so the owning assistant's faculty places it. When either
+    // side has no faculty the pairing cannot be established and enrollment is refused rather
+    // than assumed safe.
+    if (!studentResult.ok) return studentResult;
+    const studentFacultyId = studentResult.value?.facultyId ?? null;
+    const subjectFacultyId = subject.assistant?.facultyId ?? null;
+    if (
+      studentFacultyId === null
+      || subjectFacultyId === null
+      || studentFacultyId !== subjectFacultyId
+    ) {
+      // Reported as an unknown code, not as "denied": a distinct 403 would confirm that a code
+      // is real, turning the error into an oracle for guessing other faculties' codes.
+      return ErrCode(MessageCode.INVALID_ENROLL_CODE);
+    }
 
     const enrollResult = await this.subjectEnrollmentRepo.enrollStudent(studentId, subject.id);
     if (!enrollResult.ok) return enrollResult;

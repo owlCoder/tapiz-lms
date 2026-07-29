@@ -62,7 +62,7 @@ export function StudentDashboardHero({
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal-400 tz-pulse" />
           </div>
 
-          <h1 className="max-w-2xl font-display text-[clamp(34px,5vw,52px)] font-semibold leading-[1.02] tracking-tight text-txt-1">
+          <h1 className="max-w-2xl font-display text-[clamp(2.125rem,5vw,3.25rem)] font-semibold leading-[1.02] tracking-tight text-txt-1">
             {greeting},{" "}
             <span className="relative isolate inline-block text-primary-300">
               {firstName}

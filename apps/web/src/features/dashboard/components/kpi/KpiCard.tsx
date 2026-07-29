@@ -27,7 +27,7 @@ export function DashboardKpiCard({ label, value, sub, spark, color, trend }: Das
           </span>
         )}
       </div>
-      <div className={`font-display text-[clamp(34px,3.6vw,46px)] font-semibold tracking-tight leading-none mt-4 ${color}`}>
+      <div className={`font-display text-[clamp(2.125rem,3.6vw,2.875rem)] font-semibold tracking-tight leading-none mt-4 ${color}`}>
         {value}
       </div>
       <div className="flex justify-between items-end mt-4 gap-2">

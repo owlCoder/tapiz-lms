@@ -7,9 +7,14 @@ import { StudentAvailabilityFiltersDto } from "../../dto/subject/StudentAvailabi
 
 export interface ISubjectEnrollmentService {
   getStudentSubjects(studentId: number): Promise<Result<Subject[]>>;
-  getSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>>;
-  getSubjectStudentsPaged(subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<StudentSubject>>>;
-  getAvailableStudents(subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<Student>>>;
+  /**
+   * Roster reads. `assistantId` is the caller, checked against the subject before anything is
+   * returned: these expose other students' names and enrolment status, so a `subjectId` from
+   * the request is not on its own permission to read it.
+   */
+  getSubjectStudents(assistantId: number, subjectId: number): Promise<Result<StudentSubject[]>>;
+  getSubjectStudentsPaged(assistantId: number, subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<StudentSubject>>>;
+  getAvailableStudents(assistantId: number, subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<Student>>>;
   getBrowsableSubjects(studentId: number): Promise<Result<Subject[]>>;
   enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>>;
   enrollStudentsBulk(assistantId: number, subjectId: number, studentIds: number[]): Promise<Result<{ enrolled: number[]; duplicates: number[] }>>;

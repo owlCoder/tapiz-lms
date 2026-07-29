@@ -15,7 +15,10 @@ export const UserInitialsAvatar = ({
   const initials = `${firstName?.charAt(0) || ""}${lastName?.charAt(0) || ""}`.toUpperCase();
 
   const dims = { sm: 28, md: 40, lg: 48 }[size];
-  const fontSize = { sm: 11, md: 14, lg: 16 }[size];
+  // rem, not px: the accessibility font-scale setting changes the root font size, which a px
+  // literal ignores. The avatar box keeps fixed pixel dimensions because it sits in fixed
+  // layout slots, but the initials inside it scale with the rest of the interface.
+  const fontSize = { sm: "0.6875rem", md: "0.875rem", lg: "1rem" }[size];
 
   const nameKey = (firstName ?? "") + (lastName ?? "");
   let hash = 0;

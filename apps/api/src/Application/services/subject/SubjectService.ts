@@ -37,9 +37,9 @@ export class SubjectService implements ISubjectService {
   getStorageUsage(requesterId: number, requesterRole: UserRole, subjectId: number): Promise<Result<SubjectStorageUsageDto>> { return this.assistantSvc.getStorageUsage(requesterId, requesterRole, subjectId); }
 
   getStudentSubjects(studentId: number): Promise<Result<Subject[]>> { return this.enrollmentSvc.getStudentSubjects(studentId); }
-  getSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>> { return this.enrollmentSvc.getSubjectStudents(subjectId); }
-  getSubjectStudentsPaged(subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<StudentSubject>>> { return this.enrollmentSvc.getSubjectStudentsPaged(subjectId, query, filters); }
-  getAvailableStudents(subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<Student>>> { return this.enrollmentSvc.getAvailableStudents(subjectId, query, filters); }
+  getSubjectStudents(assistantId: number, subjectId: number): Promise<Result<StudentSubject[]>> { return this.enrollmentSvc.getSubjectStudents(assistantId, subjectId); }
+  getSubjectStudentsPaged(assistantId: number, subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<StudentSubject>>> { return this.enrollmentSvc.getSubjectStudentsPaged(assistantId, subjectId, query, filters); }
+  getAvailableStudents(assistantId: number, subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<Student>>> { return this.enrollmentSvc.getAvailableStudents(assistantId, subjectId, query, filters); }
   getBrowsableSubjects(studentId: number): Promise<Result<Subject[]>> { return this.enrollmentSvc.getBrowsableSubjects(studentId); }
   enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> { return this.enrollmentSvc.enrollStudent(assistantId, subjectId, studentId); }
   enrollStudentsBulk(assistantId: number, subjectId: number, studentIds: number[]): Promise<Result<{ enrolled: number[]; duplicates: number[] }>> { return this.enrollmentSvc.enrollStudentsBulk(assistantId, subjectId, studentIds); }

@@ -127,6 +127,18 @@ test("redact: strips credentials from a connection string", () => {
   );
 });
 
+/**
+ * A password containing `@` must not survive redaction.
+ *
+ * Stopping at the first `@` left the rest of the password in the message the guard prints.
+ */
+test("redact: strips a password that itself contains an @", () => {
+  assert.equal(
+    redact("postgres://u:top@secret@prod-host:5432/db"),
+    "postgres://***@prod-host:5432/db",
+  );
+});
+
 test("redact: leaves a bare host untouched", () => {
   assert.equal(redact("localhost"), "localhost");
 });

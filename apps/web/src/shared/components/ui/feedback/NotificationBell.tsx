@@ -74,7 +74,10 @@ export function NotificationBell({ className = "" }: { className?: string }) {
               right: -6,
               minWidth: 14,
               height: 14,
-              fontSize: 9,
+              // rem, not px: a px literal ignores the accessibility font-scale setting, which
+              // works by changing the root font size. The badge box stays fixed because it is
+              // pinned to the bell icon, but the count inside it scales with everything else.
+              fontSize: "0.5625rem",
               paddingInline: 3,
               borderRadius: 99,
               background: "var(--color-warn)",

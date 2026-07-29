@@ -42,7 +42,7 @@ export function ErrorPageShell({ code, icon, title, subtitle, tag, actions }: Er
           <div
             className="font-display font-extrabold leading-none tracking-tight bg-clip-text text-transparent"
             style={{
-              fontSize: "clamp(72px, 16vw, 120px)",
+              fontSize: "clamp(4.5rem, 16vw, 7.5rem)",
               backgroundImage: "linear-gradient(94deg, var(--color-signal-500) 8%, var(--color-signal-400) 45%, var(--color-primary-300) 96%)",
             }}
           >

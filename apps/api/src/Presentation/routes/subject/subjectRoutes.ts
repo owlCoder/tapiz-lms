@@ -38,6 +38,16 @@ function stripEnrollCode<T extends Subject>(subjects: T[]): T[] {
   return subjects.map(({ enrollCode: _enrollCode, ...rest }) => rest as T);
 }
 
+/**
+ * Roles allowed to see enrollment codes.
+ *
+ * A code is a bearer credential for joining a subject, so it belongs to whoever administers that
+ * subject, not to everyone holding an account. Students receive their codes in class; handing
+ * them the full list would let any student enrol themselves onto subjects they were never given
+ * a code for.
+ */
+const ENROLL_CODE_ROLES = new Set(["assistant", "faculty_manager", "super_admin"]);
+
 export function createSubjectRouter(subjectService: ISubjectService, subjectTemplateService: ISubjectTemplateService): Hono {
   const r = new Hono();
   const svc = subjectService;
@@ -46,11 +56,17 @@ export function createSubjectRouter(subjectService: ISubjectService, subjectTemp
     subjectGetAll: async (c) => {
       const result = await svc.getAll();
       if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return respond(c, subjectGetAllContract, 200, result.value);
+      // Open to every authenticated role, so the codes come off for anyone who does not
+      // administer subjects.
+      const subjects = ENROLL_CODE_ROLES.has(c.get("user").role)
+        ? result.value
+        : stripEnrollCode(result.value);
+      return respond(c, subjectGetAllContract, 200, subjects);
     },
 
     subjectGetAvailableStudents: async (c, { params, query }) => {
       const result = await svc.getAvailableStudents(
+        c.get("user").sub,
         params.subjectId,
         { page: query.page, limit: query.limit },
         { smer: query.smer, enrollmentYear: query.enrollmentYear, search: query.search },
@@ -147,13 +163,13 @@ export function createSubjectRouter(subjectService: ISubjectService, subjectTemp
     },
 
     subjectGetStudents: async (c, { params }) => {
-      const result = await svc.getSubjectStudents(params.id);
+      const result = await svc.getSubjectStudents(c.get("user").sub, params.id);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, subjectGetStudentsContract, 200, result.value);
     },
 
     subjectGetStudentsPaged: async (c, { params, query }) => {
-      const result = await svc.getSubjectStudentsPaged(params.id, { page: query.page, limit: query.limit }, {
+      const result = await svc.getSubjectStudentsPaged(c.get("user").sub, params.id, { page: query.page, limit: query.limit }, {
         smer: query.smer,
         enrollmentYear: query.enrollmentYear,
         search: query.search,

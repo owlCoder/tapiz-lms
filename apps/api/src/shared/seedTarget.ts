@@ -94,7 +94,11 @@ export function checkSeedTarget(env: SeedTargetEnv): SeedTargetVerdict {
  *
  * The guard's error message quotes the target back to the operator so they can see what was
  * rejected, and a `DATABASE_URL` carries a password in that same string.
+ *
+ * Everything up to the LAST `@` before the path is removed. A password may legitimately contain
+ * `@` (it is percent-encoded in a well-formed URL, but not every value in a `.env` is), and
+ * stopping at the first one would leave the remainder of the password in the message.
  */
 export function redact(value: string): string {
-  return value.replace(/\/\/[^@/]*@/, "//***@");
+  return value.replace(/\/\/[^/]*@/, "//***@");
 }

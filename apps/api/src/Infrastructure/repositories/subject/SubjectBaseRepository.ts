@@ -8,15 +8,24 @@ import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode"
 import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 
 // Safe subset — never read passwordHash / totpSecret for display
+//
+// `facultyId` is here for authorization, not display: a subject has no faculty column of its
+// own, so the owning assistant's faculty is what places it in an institution. Enrollment checks
+// need it to tell a student's own faculty's subject from another one's. It does not leak into
+// responses — `subjectAssistantSummarySchema` is a closed object, so `respond()` drops it.
 const ASSISTANT_SAFE_COLS = {
   id: assistants.id,
   firstName: assistants.firstName,
   lastName: assistants.lastName,
   email: assistants.email,
   isActive: assistants.isActive,
+  facultyId: assistants.facultyId,
 };
 
-type AssistantSafe = Pick<typeof assistants.$inferSelect, "id" | "firstName" | "lastName" | "email" | "isActive">;
+type AssistantSafe = Pick<
+  typeof assistants.$inferSelect,
+  "id" | "firstName" | "lastName" | "email" | "isActive" | "facultyId"
+>;
 
 function rowToAssistant(row: AssistantSafe): Assistant {
   return Object.assign(new Assistant(), row);

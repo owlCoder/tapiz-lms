@@ -196,7 +196,6 @@ export const UNTESTED_ROUTE_BASELINE: ReadonlySet<string> = new Set([
   "subjectCreateFromTemplate",
   "subjectEnrollByCode",
   "subjectGetStorageUsage",
-  "subjectGetStudentsPaged",
   "subjectRegenerateEnrollCode",
 
   // institution (4)

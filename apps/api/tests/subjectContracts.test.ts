@@ -87,6 +87,39 @@ test("subjectGetAll: a student also gets a schema-valid 200 (any authenticated r
   assert.equal(res.status, 200);
 });
 
+/**
+ * Enrollment codes are join credentials, and this route is open to every authenticated role.
+ *
+ * Listing them to students was one half of a cross-tenant hole: a student could read every
+ * subject's code here and then present another faculty's code to `enroll-by-code`.
+ */
+test("subjectGetAll: a student never receives enrollment codes", async () => {
+  const withCode = { ...sampleSubject, enrollCode: "ABC2345" };
+  const app = await buildApp({ getAll: async () => ({ ok: true, value: [withCode] }) });
+
+  const res = await app.request("/subjects", {
+    headers: { authorization: `Bearer ${studentToken()}` },
+  });
+  const body = await res.json() as { enrollCode?: string }[];
+
+  assert.equal(res.status, 200);
+  assert.equal(body[0].enrollCode, undefined);
+  assert.ok(!JSON.stringify(body).includes("ABC2345"), "the code must not appear anywhere in the body");
+});
+
+test("subjectGetAll: roles that administer subjects still receive enrollment codes", async () => {
+  const withCode = { ...sampleSubject, enrollCode: "ABC2345" };
+
+  for (const token of [assistantToken(), facultyManagerToken()]) {
+    const app = await buildApp({ getAll: async () => ({ ok: true, value: [withCode] }) });
+    const res = await app.request("/subjects", { headers: { authorization: `Bearer ${token}` } });
+    const body = await res.json() as { enrollCode?: string }[];
+
+    assert.equal(res.status, 200);
+    assert.equal(body[0].enrollCode, "ABC2345");
+  }
+});
+
 test("subjectGetAll: an invalid response shape is rejected, not sent as 200", async () => {
   const app = await buildApp({
     getAll: async () => ({ ok: true, value: [{ ...sampleSubject, id: "x" as never }] }),
@@ -136,7 +169,8 @@ test("subjectGetAvailableStudents: query params/filters are forwarded as-is to t
   });
 
   assert.equal(res.status, 200);
-  const [subjectId, pageQuery, filters] = received;
+  const [assistantId, subjectId, pageQuery, filters] = received;
+  assert.equal(assistantId, 7, "the caller's id from the token leads, for the access check");
   assert.equal(subjectId, 1);
   assert.deepEqual(pageQuery, { page: 2, limit: 5 });
   assert.deepEqual(filters, { smer: "IT", enrollmentYear: 2024, search: "marko" });
@@ -155,7 +189,7 @@ test("subjectGetAvailableStudents: omitted query params default to page=1/limit=
     headers: { authorization: `Bearer ${assistantToken()}` },
   });
 
-  const [, pageQuery] = received;
+  const [, , pageQuery] = received;
   assert.deepEqual(pageQuery, { page: 1, limit: 10 });
 });
 
@@ -521,6 +555,82 @@ test("subjectGetStudents: an assistant gets a schema-valid 200", async () => {
   assert.equal(res.status, 200);
   const body = (await res.json()) as Array<{ student: { firstName: string } }>;
   assert.equal(body[0]?.student.firstName, "M");
+});
+
+/**
+ * The roster reads take the caller's id from the token so the service can check that they teach
+ * the subject. Previously they passed only `subjectId`, so any assistant's token plus another
+ * faculty's subject id returned that subject's students.
+ *
+ * These assert the identity actually reaches the service: without it the service's access check
+ * has nothing to compare and the fix is bypassed.
+ */
+test("roster reads pass the caller's id from the token, not the request", async () => {
+  const cases: {
+    name: string;
+    path: string;
+    build: (capture: (id: number) => void) => Partial<ISubjectService>;
+  }[] = [
+    {
+      name: "subjectGetStudents",
+      path: "/subjects/1/students",
+      build: (capture) => ({
+        getSubjectStudents: async (assistantId) => {
+          capture(assistantId);
+          return { ok: true, value: [] };
+        },
+      }),
+    },
+    {
+      name: "subjectGetStudentsPaged",
+      path: "/subjects/1/students/paged?page=1&limit=10",
+      build: (capture) => ({
+        getSubjectStudentsPaged: async (assistantId) => {
+          capture(assistantId);
+          return { ok: true, value: { data: [], total: 0, page: 1, limit: 10, totalPages: 0 } };
+        },
+      }),
+    },
+    {
+      name: "subjectGetAvailableStudents",
+      path: "/subjects/1/available-students?page=1&limit=10",
+      build: (capture) => ({
+        getAvailableStudents: async (assistantId) => {
+          capture(assistantId);
+          return { ok: true, value: { data: [], total: 0, page: 1, limit: 10, totalPages: 0 } };
+        },
+      }),
+    },
+  ];
+
+  for (const { name, path, build } of cases) {
+    let received: number | undefined;
+    const app = await buildApp(build((id) => { received = id; }));
+
+    const res = await app.request(path, {
+      headers: { authorization: `Bearer ${assistantToken(42)}` },
+    });
+
+    assert.equal(res.status, 200, `${name} should succeed`);
+    assert.equal(received, 42, `${name} must receive the token's subject id`);
+  }
+});
+
+/** A refused access check must surface as an error, not as an empty-but-successful roster. */
+test("roster reads surface a denied access check instead of returning data", async () => {
+  const app = await buildApp({
+    getSubjectStudents: async () => ({
+      ok: false,
+      error: "No access to this subject",
+      statusCode: 403,
+    }),
+  });
+
+  const res = await app.request("/subjects/1/students", {
+    headers: { authorization: `Bearer ${assistantToken(42)}` },
+  });
+
+  assert.equal(res.status, 403);
 });
 
 // ── subjectEnrollStudent ──────────────────────────────────────────────────────
