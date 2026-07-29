@@ -10,3 +10,4 @@ export { resourceBookingNoticeTemplate, resourceBookingNoticeText } from "./temp
 export { timetableChangeNoticeTemplate, timetableChangeNoticeText } from "./templates/timetableChangeNoticeTemplate";
 export { studentCredentialsTemplate, studentCredentialsText } from "./templates/studentCredentialsTemplate";
 export { invoiceReminderTemplate, invoiceReminderText } from "./templates/invoiceReminderTemplate";
+export { newSignInTemplate, newSignInText } from "./templates/newSignInTemplate";
