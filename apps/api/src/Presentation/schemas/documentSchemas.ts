@@ -103,3 +103,21 @@ export const moveFolderSchema = z.object({
   parentId:  z.number().int().positive().nullable().optional(),
   sortOrder: z.number().int().min(0).optional(),
 });
+
+// --- templates (faculty-authored "save as template") ---
+export const createDocumentTemplateSchema = z.object({
+  documentId:  z.number().int().positive(),
+  name:        z.string().min(1).max(200),
+  description: z.string().max(500).optional(),
+});
+
+export const updateDocumentTemplateSchema = z.object({
+  name:        z.string().min(1).max(200).optional(),
+  // Nullable so the description can be cleared, not just changed.
+  description: z.string().max(500).nullable().optional(),
+}).refine((v) => Object.keys(v).length > 0, { message: "Nema izmena" });
+
+export const templateIdParamSchema = z.object({
+  id: z.coerce.number().int().positive(),
+});
+

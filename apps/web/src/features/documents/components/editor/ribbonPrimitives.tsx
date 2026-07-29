@@ -78,6 +78,8 @@ export const IndentDecIcon = ({ size = 15 }: IconProps) => svg(size, <path d="M1
 export const RuleIcon = ({ size = 15 }: IconProps) => svg(size, <path d="M4 12h16" />);
 export const TableIcon = ({ size = 15 }: IconProps) => svg(size, <><rect x="4" y="5" width="16" height="14" rx="1" /><path d="M4 10h16M4 14.5h16M10 5v14M15 5v14" /></>);
 export const ImageIcon = ({ size = 15 }: IconProps) => svg(size, <><rect x="4" y="5" width="16" height="14" rx="1.5" /><circle cx="9" cy="10" r="1.4" /><path d="m5 17 4-4 3 3 3-3 4 4" /></>);
+export const LinkIcon = ({ size = 15 }: IconProps) => svg(size, <><path d="M10.5 13.5a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1.5 1.5" /><path d="M13.5 10.5a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1.5-1.5" /></>);
+export const UnlinkIcon = ({ size = 15 }: IconProps) => svg(size, <><path d="M14.5 9.5l2-2a3.5 3.5 0 0 1 5 5l-2 2" /><path d="M9.5 14.5l-2 2a3.5 3.5 0 0 1-5-5l2-2" /><path d="M3 3l18 18" /></>);
 export const GrowFontIcon = ({ size = 15 }: IconProps) => svg(size, <><path d="M3 17 7 7l4 10M4.3 14h5.4" /><path d="M17 8v8M13 12h8" strokeWidth="1.5" /></>);
 export const ShrinkFontIcon = ({ size = 15 }: IconProps) => svg(size, <><path d="M3 17 7 7l4 10M4.3 14h5.4" /><path d="M13 12h8" strokeWidth="1.5" /></>);
 

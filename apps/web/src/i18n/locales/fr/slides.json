@@ -119,7 +119,20 @@
     "blueprint07Hint": "Appliquer le système visuel complet Blueprint 07 à cette présentation",
     "exportArchive": "Exporter .tapizdeck",
     "exportArchiveBusy": "Exportation...",
-    "exportArchiveHint": "Fichier Tapiz portable avec toutes les images, prêt à être réimporté."
+    "exportArchiveHint": "Fichier Tapiz portable avec toutes les images, prêt à être réimporté.",
+    "alignGroup": "Aligner",
+    "alignLeft": "Aligner à gauche",
+    "alignCenterX": "Centrer horizontalement",
+    "alignRight": "Aligner à droite",
+    "alignTop": "Aligner en haut",
+    "alignCenterY": "Centrer verticalement",
+    "alignBottom": "Aligner en bas",
+    "distributeH": "Répartir horizontalement",
+    "distributeV": "Répartir verticalement",
+    "tableGroup": "Tableau",
+    "addTable": "Tableau",
+    "tableGroupHint": "Lignes et colonnes",
+    "tableSize": "Tableau {{rows}} x {{cols}}"
   },
   "about": {
     "panelTitle": "À propos",
@@ -180,7 +193,8 @@
       "text": "Texte",
       "image": "Image",
       "shape": "Forme",
-      "line": "Ligne"
+      "line": "Ligne",
+      "table": "Tableau"
     },
     "spacingOptions": "Options d'espacement...",
     "spacingDialogTitle": "Espacement du texte",
@@ -383,5 +397,30 @@
     "bringFront": "Mettre au premier plan",
     "sendBack": "Mettre à l'arrière-plan",
     "delete": "Supprimer"
+  },
+  "notes": {
+    "title": "Notes de l'orateur",
+    "hint": "Vous seul les voyez pendant la présentation",
+    "placeholder": "Ajoutez des notes pour cette diapositive...",
+    "expand": "Afficher les notes",
+    "collapse": "Masquer les notes"
+  },
+  "find": {
+    "placeholder": "Rechercher dans la présentation",
+    "counter": "{{index}} sur {{total}}",
+    "noMatches": "Aucun résultat",
+    "next": "Résultat suivant",
+    "previous": "Résultat précédent",
+    "caseSensitive": "Respecter la casse",
+    "replacePlaceholder": "Remplacer par",
+    "replace": "Remplacer",
+    "replaceAll": "Tout remplacer",
+    "close": "Fermer la recherche"
+  },
+  "presence": {
+    "label_one": "{{count}} personne dans cette présentation",
+    "label_other": "{{count}} personnes dans cette présentation",
+    "editingBy": "{{name}} modifie",
+    "viewingBy": "{{name}} consulte"
   }
 }

@@ -387,3 +387,52 @@ html.a11y-reduce-motion .tapiz-doc-context-menu {
   outline: 2px solid var(--color-primary-300);
   outline-offset: 2px;
 }
+
+/* Links in the editing surface. `openOnClick` is off, so this is the only cue that a run is
+   linked; the pointer stays a caret because clicking places the caret rather than navigating. */
+.tapiz-doc-sheet a,
+.tapiz-doc-sheet a:visited {
+  color: var(--color-primary-300);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Hard page break: a labelled dashed divider so the author sees where the PDF page ends.
+   The label comes from a CSS variable set per-locale by `DocumentEditorTiptap`, because a
+   pseudo-element cannot read i18n on its own. */
+.tapiz-doc-sheet [data-page-break] {
+  position: relative;
+  height: 0;
+  margin: 1.25rem 0;
+  border-top: 1px dashed var(--color-border-hi);
+}
+
+.tapiz-doc-sheet [data-page-break]::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 0 0.5rem;
+  transform: translate(-50%, -50%);
+  background: var(--color-ink-100);
+  color: var(--color-txt-4);
+  content: var(--doc-page-break-label, "Page break");
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tapiz-doc-sheet [data-page-break].ProseMirror-selectednode {
+  border-top-color: var(--color-primary-300);
+}
+
+/* Find & replace match highlighting. Decorations, not marks — see `findReplaceExtension`. */
+.tapiz-doc-sheet .tapiz-find-match {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-primary-300) 28%, transparent);
+}
+
+.tapiz-doc-sheet .tapiz-find-match.is-active {
+  background: color-mix(in srgb, var(--color-signal-400) 45%, transparent);
+  box-shadow: 0 0 0 1px var(--color-signal-400);
+}

@@ -1,4 +1,4 @@
-import { and, desc, eq, ilike, inArray, or, sql } from "drizzle-orm";
+import { and, desc, eq, ilike, inArray, isNotNull, isNull, lte, or, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { invoices, invoiceLines, invoiceNumberSeq } from "../../db/schema";
 import type { Invoice, InvoiceLine, InvoiceWithLines, SellerSnapshot } from "../../../Domain/models/Invoice";
@@ -48,6 +48,8 @@ function rowToInvoice(row: InvoiceRow): Invoice {
     voidReason: row.voidReason ?? null,
     voidedAt: row.voidedAt ?? null,
     creditNoteOfId: row.creditNoteOfId ?? null,
+    dunningStage: row.dunningStage ?? 0,
+    dunningLastSentAt: row.dunningLastSentAt ?? null,
     notes: row.notes ?? null,
     issuedBy: row.issuedBy ?? null,
     createdAt: row.createdAt,
@@ -353,6 +355,45 @@ export class InvoiceRepository implements IInvoiceRepository {
     } catch (err) {
       this.logger.error("Greška pri označavanju plaćanja", err);
       return Err("Greška pri označavanju plaćanja", intern);
+    }
+  }
+
+  async findOverdueForDunning(onOrBefore: string, limit: number): Promise<Result<Invoice[]>> {
+    try {
+      const rows = await this.db.select().from(invoices)
+        .where(and(
+          eq(invoices.status, "issued"),
+          isNull(invoices.paidAt),
+          isNotNull(invoices.dueDate),
+          lte(invoices.dueDate, onOrBefore),
+        ))
+        // Oldest first: the most overdue invoice is the one that matters if the limit truncates.
+        .orderBy(invoices.dueDate)
+        .limit(limit);
+      return Ok(rows.map(rowToInvoice));
+    } catch (err) {
+      this.logger.error("Greška pri pretrazi neplaćenih faktura", err);
+      return Err("Greška pri pretrazi neplaćenih faktura", intern);
+    }
+  }
+
+  async advanceDunningStage(id: number, fromStage: number, sentAt: Date): Promise<Result<boolean>> {
+    try {
+      const [row] = await this.db.update(invoices)
+        .set({ dunningStage: fromStage + 1, dunningLastSentAt: sentAt, updatedAt: new Date() })
+        // Conditional on the stage AND on still being unpaid — a payment that lands mid-send
+        // must not be followed by a stage bump that implies another reminder went out.
+        .where(and(
+          eq(invoices.id, id),
+          eq(invoices.dunningStage, fromStage),
+          eq(invoices.status, "issued"),
+          isNull(invoices.paidAt),
+        ))
+        .returning({ id: invoices.id });
+      return Ok(Boolean(row));
+    } catch (err) {
+      this.logger.error("Greška pri evidentiranju opomene", err);
+      return Err("Greška pri evidentiranju opomene", intern);
     }
   }
 

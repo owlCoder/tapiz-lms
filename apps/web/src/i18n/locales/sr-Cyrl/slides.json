@@ -121,7 +121,20 @@
     "blueprint07Hint": "Примени комплетан Blueprint 07 изглед на ову презентацију",
     "exportArchive": "Извези .tapizdeck",
     "exportArchiveBusy": "Извоз у току...",
-    "exportArchiveHint": "Преносиви Тапиз фајл са свим сликама, спреман за поновни увоз."
+    "exportArchiveHint": "Преносиви Тапиз фајл са свим сликама, спреман за поновни увоз.",
+    "alignGroup": "Поравнање",
+    "alignLeft": "Поравнај лево",
+    "alignCenterX": "Центрирај водоравно",
+    "alignRight": "Поравнај десно",
+    "alignTop": "Поравнај на врх",
+    "alignCenterY": "Центрирај усправно",
+    "alignBottom": "Поравнај на дно",
+    "distributeH": "Распореди водоравно",
+    "distributeV": "Распореди усправно",
+    "tableGroup": "Табела",
+    "addTable": "Табела",
+    "tableGroupHint": "Редови и колоне",
+    "tableSize": "Табела {{rows}} x {{cols}}"
   },
   "about": {
     "panelTitle": "О апликацији",
@@ -182,7 +195,8 @@
       "text": "Текст",
       "image": "Слика",
       "shape": "Облик",
-      "line": "Линија"
+      "line": "Линија",
+      "table": "Табела"
     },
     "spacingOptions": "Подешавања размака...",
     "spacingDialogTitle": "Размак текста",
@@ -390,5 +404,31 @@
     "bringFront": "Доведи напред",
     "sendBack": "Пошаљи назад",
     "delete": "Обриши"
+  },
+  "notes": {
+    "title": "Белешке за излагање",
+    "hint": "Само ви их видите током излагања",
+    "placeholder": "Додајте белешке за овај слајд...",
+    "expand": "Прикажи белешке",
+    "collapse": "Сакриј белешке"
+  },
+  "find": {
+    "placeholder": "Претражи презентацију",
+    "counter": "{{index}} од {{total}}",
+    "noMatches": "Нема резултата",
+    "next": "Следећи резултат",
+    "previous": "Претходни резултат",
+    "caseSensitive": "Разликуј велика и мала слова",
+    "replacePlaceholder": "Замени са",
+    "replace": "Замени",
+    "replaceAll": "Замени све",
+    "close": "Затвори претрагу"
+  },
+  "presence": {
+    "label_one": "{{count}} особа у овој презентацији",
+    "label_few": "{{count}} особе у овој презентацији",
+    "label_other": "{{count}} особа у овој презентацији",
+    "editingBy": "{{name}} уређује",
+    "viewingBy": "{{name}} прегледа"
   }
 }

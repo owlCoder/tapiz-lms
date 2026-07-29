@@ -51,6 +51,15 @@ export const MAX_MEDIA_FILES = 200;
 export const MAX_MEDIA_BYTES = 15 * 1024 * 1024;
 
 /** Only formats the editors can actually render; anything else is dropped rather than re-uploaded. */
+/**
+ * Cap on a single bulk export (proposal #181).
+ *
+ * Each item costs a permission check plus its image fetches, and the whole ZIP is built in memory
+ * inside one serverless invocation. 50 keeps the worst case well inside the time and memory budget
+ * while covering any realistic "select all in this subject".
+ */
+export const MAX_BULK_EXPORT_ITEMS = 50;
+
 export const ALLOWED_MEDIA_MIME = ["image/png", "image/jpeg", "image/webp", "image/gif"] as const;
 
 export const manifestSchema = z.object({

@@ -7,6 +7,7 @@ import { TableHeader } from "@tiptap/extension-table-header";
 import { TableCell } from "@tiptap/extension-table-cell";
 import { TextStyle, FontSize, FontFamily, Color } from "@tiptap/extension-text-style";
 import { Highlight } from "@tiptap/extension-highlight";
+import { Link } from "@tiptap/extension-link";
 import { Subscript } from "@tiptap/extension-subscript";
 import { Superscript } from "@tiptap/extension-superscript";
 import { TextAlign } from "@tiptap/extension-text-align";
@@ -14,6 +15,8 @@ import { CharacterCount } from "@tiptap/extension-character-count";
 import { Placeholder } from "@tiptap/extension-placeholder";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Indent } from "./editor/indentExtension";
+import { PageBreak } from "./editor/pageBreakExtension";
+import { FindReplace } from "./editor/findReplaceExtension";
 import { StorageImage, setImageUrlResolver, type ImageUrlResolver } from "./editor/imageExtension";
 import {
   DocumentContextMenu,
@@ -72,9 +75,10 @@ interface Props {
 /**
  * Tiptap editor for the PDF-mapped scope: headings 1–3, bold/italic/underline, sub/superscript,
  * text color, highlight, font size/family, bullet/ordered lists, blockquote, horizontal rule,
- * table, text alignment, indentation, and inline images (JPEG/PNG/WebP, stored by file id — see
- * `imageExtension`). Strike/code/link are intentionally excluded. Every styling option here is
- * whitelisted by the server sanitizer and rendered by the PDF generator so the export stays WYSIWYG.
+ * table, text alignment, indentation, links (http/https/mailto only), hard page breaks, and inline
+ * images (JPEG/PNG/WebP, stored by file id — see `imageExtension`). Strike/code are intentionally
+ * excluded. Every styling option here is whitelisted by the server sanitizer and rendered by the PDF
+ * generator so the export stays WYSIWYG.
  */
 export function DocumentEditorTiptap({ content, editable, header, footer, pageConfig = {}, onChange, onReady, resolveImageUrl }: Props) {
   const { t } = useTranslation("documents");
@@ -96,8 +100,26 @@ export function DocumentEditorTiptap({ content, editable, header, footer, pageCo
       Highlight.configure({ multicolor: true }),
       Subscript,
       Superscript,
+      /*
+       * `autolink` turns a typed URL into a link as you go; `linkOnPaste` does the same for a
+       * pasted one. `openOnClick` stays off so clicking inside the editor places the caret rather
+       * than navigating away mid-edit — the ribbon's "open link" action is how you follow one.
+       *
+       * `protocols` mirrors the server's `ALLOWED_LINK_SCHEMES` whitelist, so the editor cannot
+       * produce an href the sanitizer would silently strip on save. The server remains the real
+       * boundary; this only keeps the two from disagreeing in front of the user.
+       */
+      Link.configure({
+        openOnClick: false,
+        autolink: true,
+        linkOnPaste: true,
+        protocols: ["http", "https", "mailto"],
+        HTMLAttributes: { rel: "noopener noreferrer nofollow", target: "_blank" },
+      }),
       TextAlign.configure({ types: ["heading", "paragraph"] }),
       Indent,
+      PageBreak,
+      FindReplace,
       StorageImage,
       Table.configure({ resizable: false }),
       TableRow,
@@ -214,6 +236,7 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, formatPage 
   zoom: number;
   formatPage: (currentPage: number, pageCount: number) => string;
 }) {
+  const { t } = useTranslation("documents");
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const measureRef = useRef<HTMLDivElement | null>(null);
   const [pageCount, setPageCount] = useState(1);
@@ -273,7 +296,15 @@ function SinglePageSheet({ editor, header, footer, pageConfig, zoom, formatPage 
   const hasFooterContent = !!footer.customText?.trim() || !!footer.showPageNumber;
 
   return (
-    <div className="tapiz-doc-sheet-shell" style={{ "--doc-zoom": zoom, ...resolvePageCssVars(pageConfig) } as React.CSSProperties}>
+    <div
+      className="tapiz-doc-sheet-shell"
+      style={{
+        "--doc-zoom": zoom,
+        // Quoted because the value lands in a CSS `content:` property.
+        "--doc-page-break-label": JSON.stringify(t("layout.pageBreak")),
+        ...resolvePageCssVars(pageConfig),
+      } as React.CSSProperties}
+    >
       <div className="tapiz-doc-sheet">
         {/* Header, content and footer all live inside the single scroll viewport, so the header
             scrolls away with the text instead of staying pinned. The PDF export renders the real

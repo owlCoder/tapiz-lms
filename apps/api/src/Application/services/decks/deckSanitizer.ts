@@ -33,6 +33,19 @@ function sanitizeSlide(slide: Slide): Slide {
 }
 
 function sanitizeElement(element: SlideElement): SlideElement {
-  if (element.type !== "text") return element;
-  return { ...element, content: sanitizeTiptapDoc(element.content, { fontSizeMax: 320 }) };
+  if (element.type === "text") {
+    return { ...element, content: sanitizeTiptapDoc(element.content, { fontSizeMax: 320 }) };
+  }
+  // Every table cell holds a Tiptap document too, so each one needs the same whitelist pass a
+  // text element gets — otherwise a table would be the one way to store unsanitized rich text.
+  if (element.type === "table") {
+    return {
+      ...element,
+      cells: element.cells.map((cell) => ({
+        ...cell,
+        content: sanitizeTiptapDoc(cell.content, { fontSizeMax: 320 }),
+      })),
+    };
+  }
+  return element;
 }

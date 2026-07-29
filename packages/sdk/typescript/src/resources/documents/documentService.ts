@@ -7,6 +7,10 @@ import type {
 import type { DocumentTreeDto } from "../../contracts/documents/models/DocumentTreeDto";
 import type { DocumentLeaseDto, RealtimeTokenDto } from "../../contracts/documents/models/DocumentLeaseDto";
 import type { InlineImageDto, InlineImageUrlDto } from "../../contracts/media/models/InlineImageDto";
+import type {
+  CreateDocumentTemplateDto, DocumentTemplateDetail, DocumentTemplateListItem,
+  UpdateDocumentTemplateDto,
+} from "../../contracts/documents/models/DocumentTemplateDto";
 
 export const documentService = {
   tree: (subjectId: number) =>
@@ -29,6 +33,27 @@ export const documentService = {
 
   move: (id: number, dto: MoveDocumentDto) =>
     apiClient.post<DocumentDto>(`/documents/${id}/move`, dto),
+
+  // --- faculty templates ---
+  //
+  // Scope is implicit: the API derives the faculty from the caller's token, so none of these take
+  // a facultyId and an assistant can only ever reach their own faculty's library.
+
+  listTemplates: () =>
+    apiClient.get<DocumentTemplateListItem[]>("/documents/templates"),
+
+  getTemplate: (id: number) =>
+    apiClient.get<DocumentTemplateDetail>(`/documents/templates/${id}`),
+
+  /** Saves an existing document as a reusable template for the caller's faculty. */
+  createTemplate: (dto: CreateDocumentTemplateDto) =>
+    apiClient.post<DocumentTemplateListItem>("/documents/templates", dto),
+
+  updateTemplate: (id: number, dto: UpdateDocumentTemplateDto) =>
+    apiClient.put<DocumentTemplateListItem>(`/documents/templates/${id}`, dto),
+
+  deleteTemplate: (id: number) =>
+    apiClient.delete(`/documents/templates/${id}`),
 
   // --- inline images ---
 
@@ -60,6 +85,18 @@ export const documentService = {
     const response = await apiClient.get(`/documents/${id}/archive`, { responseType: "blob" });
     const blob = response.data as Blob;
     await downloads.downloadBlob(blob, `${title?.trim() || `dokument-${id}`}.tapizdoc`);
+  },
+
+  /**
+   * Downloads several documents as one ZIP of `.tapizdoc` archives.
+   *
+   * POST despite being a read: the id list would not fit reliably in a query string. Each ZIP entry
+   * is a normal single-document archive, so unzipping gives files the existing import accepts.
+   */
+  async downloadArchiveBulk(ids: number[]): Promise<void> {
+    const { downloads } = getTapizSdkConfig();
+    const response = await apiClient.post("/documents/archive/bulk", { ids }, { responseType: "blob" });
+    await downloads.downloadBlob(response.data as Blob, `dokumenti-${ids.length}.zip`);
   },
 
   /**

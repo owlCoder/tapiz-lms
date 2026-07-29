@@ -96,9 +96,54 @@ const lineElement = z.object({
   endArrow:    z.boolean().optional(),
 }).strict();
 
-const slideElement = z.discriminatedUnion("type", [
+/**
+ * Table grid caps. Deliberately modest: a slide is a projection surface, and a 20x10 grid is
+ * already unreadable at the back of a lecture hall. The cap also bounds the per-element cost of
+ * the Tiptap sanitizer, which runs over every cell.
+ */
+const MAX_TABLE_ROWS = 20;
+const MAX_TABLE_COLUMNS = 10;
+
+const tableCell = z.object({
+  content: tiptapDoc,
+  fill: fillColor.optional(),
+}).strict();
+
+const tableElement = z.object({
+  ...elementBase,
+  type:         z.literal("table"),
+  rows:         z.number().int().min(1).max(MAX_TABLE_ROWS),
+  columns:      z.number().int().min(1).max(MAX_TABLE_COLUMNS),
+  cells:        z.array(tableCell).max(MAX_TABLE_ROWS * MAX_TABLE_COLUMNS),
+  columnWidths: z.array(z.number().min(0.01).max(100)).max(MAX_TABLE_COLUMNS).optional(),
+  headerRow:    z.boolean().optional(),
+  borderColor:  hexColor.optional(),
+  borderWidth:  z.number().min(0).max(32).optional(),
+  cellPadding:  z.number().min(0).max(200).optional(),
+})
+  .strict()
+  // The renderer indexes `cells` as `row * columns + column`, so a grid whose declared size does
+  // not match its cell count would render torn or throw. Rejecting here keeps that impossible.
+  .refine((t) => t.cells.length === t.rows * t.columns, {
+    message: "Broj ćelija mora biti rows × columns",
+    path: ["cells"],
+  })
+  .refine((t) => !t.columnWidths || t.columnWidths.length === t.columns, {
+    message: "columnWidths mora imati tačno `columns` vrednosti",
+    path: ["columnWidths"],
+  });
+
+/*
+ * `discriminatedUnion` cannot take `tableElement`: the two `.refine()` calls above wrap it in a
+ * ZodEffects, which has no discriminator to read. The union is therefore split — the four plain
+ * object schemas keep the fast discriminated path and precise per-type errors, and a table is
+ * matched by its literal `type` before falling back to it.
+ */
+const plainSlideElement = z.discriminatedUnion("type", [
   textElement, imageElement, shapeElement, lineElement,
 ]);
+
+const slideElement = z.union([plainSlideElement, tableElement]);
 
 const slideBackground = z.discriminatedUnion("type", [
   z.object({ type: z.literal("color"), color: hexColor }).strict(),

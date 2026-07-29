@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import type { IDocumentService } from "../../../Domain/services/documents/IDocumentService";
+import type { IDocumentTemplateService } from "../../../Domain/services/documents/IDocumentTemplateService";
 import type { InlineImageService } from "../../../Application/services/media/InlineImageService";
 import type { RealtimeTokenService } from "../../../Application/services/realtime/RealtimeTokenService";
 import { sendError } from "../../middleware/errorHandler";
@@ -12,10 +13,12 @@ import { requireFeature } from "../../middleware/planGuard";
 import { parseParams, checkInlineImageSize, isUuid } from "../../middleware/validate";
 import { documentIdParamSchema } from "../../schemas/documentSchemas";
 import { TapizTransferService, collectFileIds } from "../../../Application/services/transfer/TapizTransferService";
+import { archiveFileName } from "../../../Application/services/transfer/tapizArchive";
 import {
   documentAcquireLeaseContract,
   documentCreateContract,
   documentExportArchiveContract,
+  documentExportArchiveBulkContract,
   documentDeleteContract,
   documentDuplicateContract,
   documentGetByIdContract,
@@ -26,6 +29,11 @@ import {
   documentReleaseLeaseContract,
   documentShareContract,
   documentTreeContract,
+  documentTemplateCreateContract,
+  documentTemplateDeleteContract,
+  documentTemplateGetContract,
+  documentTemplateListContract,
+  documentTemplateUpdateContract,
   documentUnshareContract,
   documentUpdateContract,
   documentsContractManifest,
@@ -36,6 +44,7 @@ export function createDocumentRouter(
   imageService: InlineImageService,
   realtimeTokenService: RealtimeTokenService,
   transferService: TapizTransferService,
+  templateService: IDocumentTemplateService,
 ): Hono {
   const r = new Hono();
 
@@ -70,6 +79,51 @@ export function createDocumentRouter(
       }
     },
 
+    documentExportArchiveBulk: async (c, { body }) => {
+      const assistantId = c.get("user").sub;
+      const entries: { fileName: string; archive: Buffer }[] = [];
+
+      /*
+       * Sequential, not `Promise.all`: each item fetches its own images, and fanning out N of those
+       * at once is exactly the unbounded per-item parallelism the serverless connection budget
+       * cannot absorb (see apps/api/CLAUDE.md). The list is capped at 50, so the wall-clock cost of
+       * doing this in order stays acceptable.
+       */
+      for (const id of body.ids) {
+        const loaded = await documentService.loadForExport(id, assistantId);
+        // One inaccessible id fails the whole export rather than silently returning fewer files
+        // than were asked for: a short ZIP looks like success and hides the missing document.
+        if (!loaded.ok) return sendError(c, loaded.error, loaded.statusCode);
+
+        try {
+          const archive = await transferService.export({
+            kind: "document",
+            subjectId: loaded.value.subjectId,
+            payload: {
+              title: loaded.value.title,
+              content: loaded.value.content,
+              headerConfig: loaded.value.headerConfig,
+              footerConfig: loaded.value.footerConfig,
+              pageConfig: loaded.value.pageConfig,
+            },
+            imageFileIds: collectFileIds(loaded.value.content),
+          });
+          entries.push({ fileName: archiveFileName(loaded.value.title, "document"), archive });
+        } catch {
+          return sendError(c, structuredError(MessageCode.ARCHIVE_FAILED), 500);
+        }
+      }
+
+      try {
+        const bundle = transferService.bundle(entries);
+        c.header("Content-Disposition", `attachment; filename="dokumenti-${entries.length}.zip"`);
+        c.header("Cache-Control", "private, no-store");
+        return respond(c, documentExportArchiveBulkContract, 200, bundle as unknown as BodyInit);
+      } catch {
+        return sendError(c, structuredError(MessageCode.ARCHIVE_FAILED), 500);
+      }
+    },
+
     documentTree: async (c, { params }) => {
       const result = await documentService.getTree(params.subjectId, c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -92,6 +146,51 @@ export function createDocumentRouter(
       const result = await documentService.update(params.id, c.get("user").sub, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, documentUpdateContract, 200, result.value);
+    },
+
+    /*
+     * Faculty templates. Scope comes from the token's `facultyId`, never the request, so the
+     * caller can only ever touch their own faculty's library. An assistant with no faculty gets a
+     * 400 rather than an empty list, matching `activityLogFaculty`'s handling.
+     */
+    documentTemplateList: async (c) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await templateService.list(facultyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentTemplateListContract, 200, result.value);
+    },
+
+    documentTemplateGet: async (c, { params }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await templateService.getById(params.id, facultyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentTemplateGetContract, 200, result.value);
+    },
+
+    documentTemplateCreate: async (c, { body }) => {
+      const user = c.get("user");
+      if (!user.facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await templateService.createFromDocument(body, user.sub, user.facultyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentTemplateCreateContract, 201, result.value);
+    },
+
+    documentTemplateUpdate: async (c, { params, body }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await templateService.update(params.id, body, facultyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentTemplateUpdateContract, 200, result.value);
+    },
+
+    documentTemplateDelete: async (c, { params }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await templateService.remove(params.id, facultyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentTemplateDeleteContract, 200, { ok: true });
     },
 
     documentDelete: async (c, { params }) => {

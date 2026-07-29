@@ -5,11 +5,14 @@ import * as Icon from "@tapizlabs/ui";
 import {
   DOCUMENT_TEMPLATES,
   DOCUMENT_TEMPLATE_CATEGORIES,
+  facultyTemplateOptionId,
   getTemplateBlockCount,
+  isFacultyTemplateOptionId,
   type DocumentTemplate,
   type DocumentTemplateCategory,
   type DocumentTemplateIcon,
 } from "../templates/documentTemplates";
+import { useDocumentTemplates } from "../hooks/useDocumentTemplates";
 
 export interface DocumentCreateTarget {
   subjectId: number;
@@ -84,6 +87,14 @@ export function DocumentTemplateGallery({
       : DOCUMENT_TEMPLATES.filter((template) => template.category === category)),
     [category],
   );
+
+  /*
+   * Faculty templates are only fetched while the gallery is open: most document creates use a
+   * built-in, so there is no reason to hold a request open for a list nobody looked at.
+   */
+  const { data: facultyTemplates = [] } = useDocumentTemplates(open);
+  // Shown only under "all": they carry no category, so a category filter would silently hide them.
+  const showFaculty = category === "all" && facultyTemplates.length > 0;
 
   const trimmed = title.trim();
   const canSubmit = Boolean(trimmed) && subjectId != null && !busy;
@@ -202,10 +213,64 @@ export function DocumentTemplateGallery({
           })}
         </div>
 
+        {showFaculty && (
+          <div className="flex flex-col gap-2">
+            <p className="text-2xs font-semibold uppercase tracking-wide text-txt-4">
+              {t("templates.facultySection")}
+            </p>
+            <div
+              role="radiogroup"
+              aria-label={t("templates.facultySection")}
+              className="grid max-h-48 grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3"
+            >
+              {facultyTemplates.map((template) => {
+                const id = facultyTemplateOptionId(template.id);
+                const active = id === selectedId;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setSelectedId(id)}
+                    onDoubleClick={submit}
+                    className={`flex flex-col items-start gap-2 rounded-xl border p-3 text-left transition-colors ${
+                      active
+                        ? "border-primary-300/45 bg-primary-300/10"
+                        : "border-border/55 bg-ink-200/50 hover:border-border-hi hover:bg-ink-300/60"
+                    }`}
+                  >
+                    <span
+                      className={`flex h-9 w-9 items-center justify-center rounded-lg ${
+                        active ? "bg-primary-300/15 text-primary-300" : "bg-ink-100/70 text-txt-3"
+                      }`}
+                    >
+                      <Icon.Faculty size={17} />
+                    </span>
+                    <span className="flex min-w-0 flex-col">
+                      <span className={`truncate text-xs-plus font-semibold ${active ? "text-txt-1" : "text-txt-2"}`}>
+                        {template.name}
+                      </span>
+                      <span className="mt-0.5 line-clamp-2 text-2xs leading-4 text-txt-4">
+                        {template.description
+                          ?? (template.createdByName
+                            ? t("templates.facultyBy", { name: template.createdByName })
+                            : t("templates.facultyShared"))}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         <p className="text-2xs text-txt-4">
-          {selectedId === "blank"
-            ? t("templates.blankHint")
-            : t("templates.blockHint", { count: getTemplateBlockCount(selectedId) })}
+          {isFacultyTemplateOptionId(selectedId)
+            ? t("templates.facultyHint")
+            : selectedId === "blank"
+              ? t("templates.blankHint")
+              : t("templates.blockHint", { count: getTemplateBlockCount(selectedId) })}
         </p>
 
         <div className="flex justify-end gap-2">

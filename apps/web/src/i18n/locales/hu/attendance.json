@@ -20,7 +20,7 @@
     "deleteTitle": "Jelenlét törlése",
     "deleteDesc": "{{name}} hallgató jelenléte a #{{number}}. foglalkozáson véglegesen törlődik."
   },
-  "exportPdf": "Jelenlét exportálása PDF-be",
+  "exportPdf": "Exportálás",
   "exportDialog": {
     "title": "Jelenlét exportálása PDF-be",
     "scopeLabel": "Mit exportáljon",
@@ -241,5 +241,18 @@
     "Laboratorijske vežbe": "Laboratóriumi gyakorlat",
     "Konsultacije": "Konzultációk",
     "all": "Összes"
+  },
+  "exportMenu": {
+    "records": "Jelenléti nyilvántartás",
+    "rosterSheet": "Üres aláírólap"
+  },
+  "rosterDialog": {
+    "title": "Aláírólap nyomtatása",
+    "hint_one": "Lap {{count}} beiratkozott hallgatónak, kézi aláírásra.",
+    "hint_other": "Lap {{count}} beiratkozott hallgatónak, kézi aláírásra.",
+    "sessionLabel": "Alkalom",
+    "noSession": "Nincs alkalom (üres fejléc)",
+    "confirm": "Lap letöltése",
+    "cancel": "Mégse"
   }
 }

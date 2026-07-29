@@ -5,7 +5,7 @@ import type {
   DeckShareListItem, DeckSharePermission,
 } from "../../contracts/decks/models/DeckDto";
 import type { DeckTreeDto } from "../../contracts/decks/models/DeckTreeDto";
-import type { DeckLeaseDto } from "../../contracts/decks/models/DeckLeaseDto";
+import type { DeckLeaseDto, RealtimeTokenDto } from "../../contracts/decks/models/DeckLeaseDto";
 import type { InlineImageDto, InlineImageUrlDto } from "../../contracts/media/models/InlineImageDto";
 
 export const deckService = {
@@ -61,6 +61,13 @@ export const deckService = {
     await downloads.downloadBlob(blob, `${title?.trim() || `prezentacija-${id}`}.tapizdeck`);
   },
 
+  /** Downloads several decks as one ZIP of `.tapizdeck` archives. See the documents equivalent. */
+  async downloadArchiveBulk(ids: number[]): Promise<void> {
+    const { downloads } = getTapizSdkConfig();
+    const response = await apiClient.post("/decks/archive/bulk", { ids }, { responseType: "blob" });
+    await downloads.downloadBlob(response.data as Blob, `prezentacije-${ids.length}.zip`);
+  },
+
   /**
    * Imports a `.tapizdeck` archive as a NEW deck in the given subject/folder. The destination is
    * passed explicitly rather than read from the file, because an archive from another installation
@@ -104,6 +111,15 @@ export const deckService = {
 
   releaseLease: (id: number, sessionId: string) =>
     apiClient.delete(`/decks/${id}/lease`, { data: { sessionId } }),
+
+  /**
+   * Short-lived Ably token scoped to this deck's presence channel.
+   *
+   * Returned verbatim from Ably and handed straight to its SDK; the API key never reaches the
+   * browser. Callers re-request on expiry rather than caching.
+   */
+  realtimeToken: (id: number) =>
+    apiClient.post<RealtimeTokenDto>(`/decks/${id}/realtime-token`),
 
   // --- shares ---
   getShares: (id: number) =>

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { useTranslation } from "react-i18next";
 
 const MAX = 8;
 
@@ -9,15 +8,19 @@ interface Props {
   anchor: { top: number; left: number };
   onPick: (rows: number, cols: number) => void;
   onClose: () => void;
+  /**
+   * Renders the "R x C" caption. Passed in rather than translated here so the picker stays
+   * namespace-agnostic — Docs and Slides each own their own i18n namespace.
+   */
+  formatSize: (rows: number, cols: number) => string;
 }
 
 /**
  * Word/Docs-style hover grid for choosing table dimensions before insert. Hovering a cell previews
  * the rows × cols selection; clicking confirms. Up to 8×8 from the grid (covers the common cases).
- * Rendered in a portal so the ribbon's horizontal scroll container cannot clip it.
+ * Rendered in a portal so a ribbon's horizontal scroll container cannot clip it.
  */
-export function TableInsertPicker({ anchor, onPick, onClose }: Props) {
-  const { t } = useTranslation("documents");
+export function TableSizePicker({ anchor, onPick, onClose, formatSize }: Props) {
   const [hover, setHover] = useState<{ r: number; c: number }>({ r: 1, c: 1 });
 
   return createPortal(
@@ -42,9 +45,7 @@ export function TableInsertPicker({ anchor, onPick, onClose }: Props) {
           );
         })}
       </div>
-      <p className="mt-1.5 text-center text-xs text-txt-3">
-        {t("editor.tableSize", { rows: hover.r, cols: hover.c })}
-      </p>
+      <p className="mt-1.5 text-center text-xs text-txt-3">{formatSize(hover.r, hover.c)}</p>
     </div>,
     document.body,
   );

@@ -15,16 +15,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DocumentCreate201ResponseContent } from './document-create201-response-content';
+import type { DocumentTemplateGet200ResponseContent } from './document-template-get200-response-content';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DocumentCreate201ResponseFooterConfig } from './document-create201-response-footer-config';
+import type { DocumentTemplateGet200ResponseFooterConfig } from './document-template-get200-response-footer-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DocumentCreate201ResponseHeaderConfig } from './document-create201-response-header-config';
+import type { DocumentTemplateGet200ResponseHeaderConfig } from './document-template-get200-response-header-config';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DocumentCreate201ResponsePageConfig } from './document-create201-response-page-config';
+import type { DocumentTemplateGet200ResponsePageConfig } from './document-template-get200-response-page-config';
 
 export interface DocumentCreate201Response {
     'id': number;
@@ -32,10 +32,10 @@ export interface DocumentCreate201Response {
     'subjectId': number;
     'folderId': number | null;
     'ownerAssistantId': number;
-    'content': DocumentCreate201ResponseContent;
-    'headerConfig': DocumentCreate201ResponseHeaderConfig;
-    'footerConfig': DocumentCreate201ResponseFooterConfig;
-    'pageConfig': DocumentCreate201ResponsePageConfig;
+    'content': DocumentTemplateGet200ResponseContent;
+    'headerConfig': DocumentTemplateGet200ResponseHeaderConfig;
+    'footerConfig': DocumentTemplateGet200ResponseFooterConfig;
+    'pageConfig': DocumentTemplateGet200ResponsePageConfig;
     'sortOrder': number;
     'permission': DocumentCreate201ResponsePermissionEnum;
     'editingByAssistantId': number | null;

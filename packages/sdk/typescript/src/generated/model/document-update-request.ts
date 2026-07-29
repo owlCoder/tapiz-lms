@@ -15,10 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DocumentCreate201ResponsePageConfig } from './document-create201-response-page-config';
+import type { DocumentCreateRequestContent } from './document-create-request-content';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DocumentCreateRequestContent } from './document-create-request-content';
+import type { DocumentTemplateGet200ResponsePageConfig } from './document-template-get200-response-page-config';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { DocumentUpdateRequestFooterConfig } from './document-update-request-footer-config';
@@ -31,7 +31,7 @@ export interface DocumentUpdateRequest {
     'content'?: DocumentCreateRequestContent;
     'headerConfig'?: DocumentUpdateRequestHeaderConfig;
     'footerConfig'?: DocumentUpdateRequestFooterConfig;
-    'pageConfig'?: DocumentCreate201ResponsePageConfig;
+    'pageConfig'?: DocumentTemplateGet200ResponsePageConfig;
     'editingSessionId'?: string;
 }
 

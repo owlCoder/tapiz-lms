@@ -159,7 +159,8 @@
     "zoomOut": "Zoom arrière",
     "zoomReset": "Réinitialiser le zoom",
     "pageOfShort": "{{n}} / {{total}}",
-    "placeholder": "Commencez à taper…"
+    "placeholder": "Commencez à taper…",
+    "groupLinks": "Liens"
   },
   "pdf": {
     "config": "Paramètres",
@@ -239,7 +240,8 @@
     "folderCreated": "Dossier créé.",
     "duplicated": "Document dupliqué.",
     "moved": "Document déplacé.",
-    "deleted": "Supprimé."
+    "deleted": "Supprimé.",
+    "bulkDownloaded": "Téléchargement prêt"
   },
   "errors": {
     "generic": "Une erreur s'est produite."
@@ -294,7 +296,8 @@
     "itemCount_other": "{{count}} éléments",
     "newHere": "Nouveau document ici",
     "newFolderHere": "Nouveau dossier ici",
-    "editedAt": "modifié {{when}}"
+    "editedAt": "modifié {{when}}",
+    "downloadAllHere": "Tout télécharger en ZIP"
   },
   "presence": {
     "label_one": "{{count}} personne dans ce document",
@@ -456,10 +459,48 @@
         "name": "Projet de groupe",
         "description": "Tableau des rôles, plan de travail et avancement."
       }
-    }
+    },
+    "facultySection": "De votre faculté",
+    "facultyBy": "Enregistré par {{name}}",
+    "facultyShared": "Partagé avec votre faculté",
+    "facultyHint": "Part d'un modèle enregistré dans votre faculté.",
+    "saveAs": "Enregistrer comme modèle",
+    "saveAsTitle": "Enregistrer comme modèle",
+    "saveAsDescription": "Vos collègues pourront créer de nouveaux documents à partir de celui-ci.",
+    "saveAsLabel": "Nom du modèle",
+    "saveAsConfirm": "Enregistrer le modèle",
+    "saveAsSuccess": "Modèle enregistré",
+    "saveAsDuplicate": "Un modèle portant ce nom existe déjà."
   },
   "export": {
     "archiveSuccess": "Votre fichier est prêt à être réimporté.",
     "archiveError": "Nous n'avons pas pu créer le fichier. Veuillez réessayer."
+  },
+  "link": {
+    "addTitle": "Ajouter un lien",
+    "editTitle": "Modifier le lien",
+    "subtitle": "Lien sur « {{text}} »",
+    "subtitleEmpty": "L'adresse sera insérée comme texte du lien.",
+    "urlLabel": "Adresse",
+    "urlPlaceholder": "exemple.fr ou mailto:nom@faculte.fr",
+    "invalid": "Saisissez une adresse web ou e-mail valide.",
+    "add": "Ajouter le lien",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "remove": "Supprimer le lien",
+    "open": "Ouvrir le lien"
+  },
+  "find": {
+    "title": "Rechercher",
+    "placeholder": "Rechercher dans le document",
+    "counter": "{{index}} sur {{total}}",
+    "noMatches": "Aucun résultat",
+    "next": "Résultat suivant",
+    "previous": "Résultat précédent",
+    "caseSensitive": "Respecter la casse",
+    "replaceTitle": "Remplacer",
+    "replacePlaceholder": "Remplacer par",
+    "replace": "Remplacer",
+    "replaceAll": "Tout remplacer"
   }
 }

@@ -110,4 +110,15 @@ export interface IInvoiceRepository {
   markVoid(id: number, reason: string): Promise<Result<Invoice | null>>;
   /** Knjižno odobrenje sa sopstvenim brojem (deli sekvencu) — atomično. */
   createCreditNoteInTx(data: CreditNoteData, year: number): Promise<Result<InvoiceWithLines>>;
+  /**
+   * Issued, unpaid invoices whose due date is on or before `onOrBefore` — the candidate set for
+   * dunning reminders. Bounded by `limit` so one cron run cannot fan out unboundedly.
+   */
+  findOverdueForDunning(onOrBefore: string, limit: number): Promise<Result<Invoice[]>>;
+  /**
+   * Advances the dunning stage, conditional on the row still being at `fromStage` and still
+   * unpaid. Returns `Ok(false)` if it was not — two overlapping cron runs (or a payment landing
+   * mid-send) then cannot produce a duplicate reminder.
+   */
+  advanceDunningStage(id: number, fromStage: number, sentAt: Date): Promise<Result<boolean>>;
 }

@@ -20,7 +20,7 @@
     "deleteTitle": "Delete attendance",
     "deleteDesc": "Attendance for student {{name}} for Session #{{number}} will be permanently deleted."
   },
-  "exportPdf": "Export attendance to PDF",
+  "exportPdf": "Export",
   "exportDialog": {
     "title": "Export attendance to PDF",
     "scopeLabel": "What to export",
@@ -241,5 +241,18 @@
     "Laboratorijske vežbe": "Lab Exercises",
     "Konsultacije": "Consultations",
     "all": "All"
+  },
+  "exportMenu": {
+    "records": "Attendance records",
+    "rosterSheet": "Blank sign-in sheet"
+  },
+  "rosterDialog": {
+    "title": "Print sign-in sheet",
+    "hint_one": "Sheet for {{count}} enrolled student, with space to sign by hand.",
+    "hint_other": "Sheet for {{count}} enrolled students, with space to sign by hand.",
+    "sessionLabel": "Session",
+    "noSession": "No session (blank header)",
+    "confirm": "Download sheet",
+    "cancel": "Cancel"
   }
 }

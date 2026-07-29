@@ -1,5 +1,6 @@
 import apiClient from "../../client/apiClient";
-import { adminUserApi, departmentsApi } from "../../client/generatedApi";
+import { adminUserApi, departmentsApi, studentsApi } from "../../client/generatedApi";
+import type { StudentImportCommitDto, StudentImportPreviewDto } from "../../contracts/admin/models/studentImportModels";
 import type { DepartmentQuotaDto, UpsertDepartmentQuotaPayload } from "../../contracts/admin/models/departmentQuotaModels";
 import type { DepartmentUsageRowDto } from "../../contracts/admin/models/departmentUsageModels";
 
@@ -81,6 +82,13 @@ export const adminService = {
     adminUserApi.adminUserActivateStudent(id, { isActive }),
   updateStudentFaculty: (id: number, universityId: number | null, facultyId: number | null) =>
     adminUserApi.adminUserUpdateStudentFaculty(id, { universityId, facultyId }),
+
+  // Roster import (faculty_manager). `preview` is a dry run and writes nothing; `commit` re-reads
+  // the same CSV server-side, so the preview is advisory and never a source of truth for the write.
+  previewStudentImport: (csv: string) =>
+    studentsApi.studentImportPreview({ csv }).then((r) => r.data as unknown as StudentImportPreviewDto),
+  commitStudentImport: (csv: string) =>
+    studentsApi.studentImportCommit({ csv }).then((r) => r.data as unknown as StudentImportCommitDto),
 
   // ── Faculty Managers ──────────────────────────────────────────────────────
   getFacultyManagers: () => adminUserApi.adminUserListManagers(),

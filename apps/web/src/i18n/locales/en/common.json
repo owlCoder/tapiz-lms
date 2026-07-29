@@ -190,7 +190,21 @@
     "recent": "Recent",
     "suggested": "Suggested",
     "navigate": "navigate",
-    "select": "select"
+    "select": "select",
+    "commandsGroup": "Commands",
+    "commands": {
+      "themeDark": "Switch to dark theme",
+      "themeLight": "Switch to light theme",
+      "themeAuto": "Match system theme",
+      "logout": "Sign out",
+      "language": {
+        "sr": "Switch language to Serbian (Latin)",
+        "sr-Cyrl": "Switch language to Serbian (Cyrillic)",
+        "en": "Switch language to English",
+        "fr": "Switch language to French",
+        "hu": "Switch language to Hungarian"
+      }
+    }
   },
   "institutionSetup": {
     "badge": "Tapiz LMS · settings",
@@ -427,5 +441,8 @@
   "finder": {
     "canEdit": "Can edit",
     "viewOnly": "View only"
+  },
+  "undo": {
+    "action": "Undo ({{seconds}})"
   }
 }

@@ -64,6 +64,43 @@ export const documentShares = pgTable("document_shares", {
   ),
 ]);
 
+/**
+ * Faculty-authored document templates, saved from an existing document.
+ *
+ * Complements the built-in templates in the web app's `documentTemplates.ts`, which are hardcoded
+ * starter skeletons shipped with the product. These are user-created and faculty-scoped: an
+ * assistant saves a document they have already written as a reusable starting point for colleagues
+ * at the same faculty.
+ *
+ * `faculty_id` is a plain integer, not a foreign key, matching `assistants.facultyId` — faculties
+ * live in the institution registry (a control-plane domain) while documents are tenant data, and
+ * the tenancy rules forbid new SQL joining across that boundary.
+ */
+export const documentTemplates = pgTable("document_templates", {
+  id:                 serial("id").primaryKey(),
+  faculty_id:         integer("faculty_id").notNull(),
+  name:               varchar("name", { length: 200 }).notNull(),
+  description:        varchar("description", { length: 500 }),
+  content:            jsonb("content").notNull().default(EMPTY_TIPTAP_DOC),
+  /*
+   * Copied from the source document so a template reproduces its page setup, not just its body.
+   * The built-in templates deliberately leave these alone; a saved template is a copy of a real
+   * document, so keeping them preserves what the author actually saw.
+   */
+  header_config:      jsonb("header_config").notNull().default({}),
+  footer_config:      jsonb("footer_config").notNull().default({}),
+  page_config:        jsonb("page_config").notNull().default({}),
+  // Kept on author delete (set null) rather than cascading: a template outlives the person who
+  // wrote it, and deleting a departing colleague's account must not remove the faculty's library.
+  created_by:         integer("created_by").references(() => assistants.id, { onDelete: "set null" }),
+  createdAt:          timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt:          timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("idx_document_templates_faculty").on(t.faculty_id),
+  uniqueIndex("document_templates_faculty_name_unique").on(t.faculty_id, t.name),
+]);
+
 export type DocumentFolderRow = typeof documentFolders.$inferSelect;
 export type DocumentRow       = typeof documents.$inferSelect;
 export type DocumentShareRow  = typeof documentShares.$inferSelect;
+export type DocumentTemplateRow = typeof documentTemplates.$inferSelect;

@@ -1,5 +1,5 @@
 import { memo, useLayoutEffect, useRef, useState } from "react";
-import type { SlideElement, TextElement, ShapeElement, LineElement, ImageElement } from "../../models";
+import type { SlideElement, TextElement, ShapeElement, LineElement, ImageElement, TableElement } from "../../models";
 import { deckFontStack } from "../../templates/deckFonts";
 import { useDeckImageUrl } from "./DeckImageContext";
 
@@ -279,12 +279,73 @@ function ImageContent({ element }: { element: ImageElement }) {
   );
 }
 
+/**
+ * Grid of rich-text cells, laid out with a real `<table>` so cell heights equalize per row for
+ * free. Column widths come from the element's relative weights, normalized here rather than
+ * stored as percentages so resizing the element never has to rewrite them.
+ *
+ * Cell content goes through the same `renderNode` walker as a text element, so marks and
+ * alignment behave identically inside a table and outside it.
+ */
+function TableContent({ element }: { element: TableElement }) {
+  const { rows, columns, cells, headerRow, borderColor, borderWidth, cellPadding } = element;
+  const border = `${borderWidth ?? 2}px solid ${borderColor ?? "#d1d0d3"}`;
+  const padding = cellPadding ?? 12;
+
+  const weights = element.columnWidths?.length === columns
+    ? element.columnWidths
+    : Array.from({ length: columns }, () => 1);
+  const totalWeight = weights.reduce((sum, w) => sum + w, 0) || columns;
+
+  return (
+    <table
+      className="h-full w-full select-none"
+      style={{ borderCollapse: "collapse", tableLayout: "fixed" }}
+    >
+      <colgroup>
+        {weights.map((weight, index) => (
+          <col key={index} style={{ width: `${(weight / totalWeight) * 100}%` }} />
+        ))}
+      </colgroup>
+      <tbody>
+        {Array.from({ length: rows }, (_, row) => (
+          <tr key={row}>
+            {Array.from({ length: columns }, (_, column) => {
+              // Row-major indexing, matching the model's documented invariant. A cell missing
+              // despite the schema's length check renders empty rather than throwing.
+              const cell = cells[row * columns + column];
+              const isHeader = headerRow && row === 0;
+              return (
+                <td
+                  key={column}
+                  style={{
+                    border,
+                    padding,
+                    background: cell?.fill,
+                    fontWeight: isHeader ? 700 : undefined,
+                    verticalAlign: "middle",
+                    overflow: "hidden",
+                  }}
+                >
+                  {(cell?.content?.content ?? []).map((node, index) =>
+                    renderNode(node as TiptapNodeLike, index))}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 export const SlideElementView = memo(function SlideElementView({ element }: SlideElementViewProps) {
   switch (element.type) {
     case "text":  return <TextContent element={element} />;
     case "shape": return <ShapeContent element={element} />;
     case "line":  return <LineContent element={element} />;
     case "image": return <ImageContent element={element} />;
+    case "table": return <TableContent element={element} />;
     default:      return null;
   }
 });

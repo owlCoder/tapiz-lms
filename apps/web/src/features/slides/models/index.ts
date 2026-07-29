@@ -1,6 +1,6 @@
 export type {
   DeckContent, DeckConfig, Slide, SlideElement, SlideBackground,
-  TextElement, ImageElement, ShapeElement, LineElement,
+  TextElement, ImageElement, ShapeElement, LineElement, TableElement, TableCellContent,
   ElementBase, ElementShadow, ElementType, ShapeKind,
 } from "@tapizlabs/sdk/contracts";
 export {

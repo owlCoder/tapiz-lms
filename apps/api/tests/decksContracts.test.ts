@@ -5,6 +5,7 @@ import { Hono } from "hono";
 import type { IDeckService } from "../src/Domain/services/decks/IDeckService";
 import type { IDeckFolderService } from "../src/Domain/services/decks/IDeckFolderService";
 import type { IPlanDefinitionService } from "../src/Domain/services/plan/IPlanDefinitionService";
+import type { RealtimeTokenService } from "../src/Application/services/realtime/RealtimeTokenService";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -22,7 +23,25 @@ function fakePlanDefinitionService(features: string[]): IPlanDefinitionService {
   };
 }
 
-async function buildDeckApp(deckService: Partial<IDeckService>, planFeatures: string[] = ["decks"]) {
+/**
+ * Stands in for the Ably-backed token service so tests never need a key or network. Overridable per
+ * test, to cover the unconfigured-realtime path as well.
+ */
+function fakeRealtimeTokenService(
+  issue: RealtimeTokenService["issueToken"] = async () => ({
+    ok: true,
+    value: { keyName: "test.key", timestamp: 1, nonce: "n", mac: "m" },
+  }),
+): RealtimeTokenService {
+  return { issueToken: issue } as RealtimeTokenService;
+}
+
+async function buildDeckApp(
+  deckService: Partial<IDeckService>,
+  planFeatures: string[] = ["decks"],
+  realtimeTokenService: RealtimeTokenService = fakeRealtimeTokenService(),
+  transferService: unknown = undefined,
+) {
   const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
   const { createDeckRouter } = await import("../src/Presentation/routes/decks/deckRoutes");
   const app = new Hono();
@@ -31,7 +50,16 @@ async function buildDeckApp(deckService: Partial<IDeckService>, planFeatures: st
     c.set("planDefinitionService", fakePlanDefinitionService(planFeatures));
     await next();
   });
-  app.route("/decks", createDeckRouter(deckService as IDeckService));
+  app.route(
+    "/decks",
+    createDeckRouter(
+      deckService as IDeckService,
+      undefined as never,
+      undefined as never,
+      transferService as never,
+      realtimeTokenService,
+    ),
+  );
   return app;
 }
 
@@ -46,6 +74,14 @@ async function buildFolderApp(folderService: Partial<IDeckFolderService>, planFe
   });
   app.route("/deck-folders", createDeckFolderRouter(folderService as IDeckFolderService));
   return app;
+}
+
+
+/** Real transfer service with images stubbed; see the documents test for the rationale. */
+async function realTransferService() {
+  const { TapizTransferService } = await import("../src/Application/services/transfer/TapizTransferService");
+  return new TapizTransferService({ fetchBytes: async () => null } as never,
+    { info() {}, warn() {}, error() {}, debug() {} } as never);
 }
 
 const assistantToken = (sub = 7) => signToken({ sub, email: "assistant@example.com", role: "assistant" });
@@ -582,11 +618,92 @@ test("deckFolderUnshare: a service error surfaces with its mapped status code", 
 
 // --- manifest sanity ---
 
-test("decksContractManifest: 16 routes, assistant-only, 'decks' feature-gated, typescript-only", async () => {
+// --- bulk archive export (proposal #181) ---
+
+const exportableDeck = {
+  title: "Predavanje",
+  subjectId: 5,
+  content: { slides: [] },
+  deckConfig: {},
+};
+
+test("deckExportArchiveBulk: returns a ZIP containing one archive per requested id", async () => {
+  const seen: number[] = [];
+  const app = await buildDeckApp(
+    {
+      loadForArchive: async (id: number) => {
+        seen.push(id);
+        return { ok: true, value: { ...exportableDeck, title: `Prezentacija ${id}` } };
+      },
+    },
+    ["decks"],
+    fakeRealtimeTokenService(),
+    await realTransferService(),
+  );
+
+  const res = await app.request("/decks/archive/bulk", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${assistantToken()}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ ids: [4, 5] }),
+  });
+
+  assert.equal(res.status, 200);
+  assert.deepEqual(seen, [4, 5]);
+
+  const { unzipSync } = await import("fflate");
+  const names = Object.keys(unzipSync(new Uint8Array(await res.arrayBuffer())));
+  assert.equal(names.length, 2);
+  assert.ok(names.every((n) => n.endsWith(".tapizdeck")), `unexpected entries: ${names.join(", ")}`);
+});
+
+test("deckExportArchiveBulk: one inaccessible id fails the whole export", async () => {
+  const app = await buildDeckApp(
+    {
+      loadForArchive: async (id: number) => (id === 5
+        ? { ok: false, error: "Nemate pristup ovoj prezentaciji", statusCode: 403 }
+        : { ok: true, value: exportableDeck }),
+    },
+    ["decks"],
+    fakeRealtimeTokenService(),
+    await realTransferService(),
+  );
+
+  const res = await app.request("/decks/archive/bulk", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${assistantToken()}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ ids: [4, 5] }),
+  });
+
+  assert.equal(res.status, 403);
+});
+
+test("deckExportArchiveBulk: an empty id list is rejected with 400", async () => {
+  const app = await buildDeckApp({}, ["decks"], fakeRealtimeTokenService(), await realTransferService());
+  const res = await app.request("/decks/archive/bulk", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${assistantToken()}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ ids: [] }),
+  });
+  assert.equal(res.status, 400);
+});
+
+test("deckExportArchiveBulk: without a bearer token is rejected with 401", async () => {
+  const app = await buildDeckApp({}, ["decks"], fakeRealtimeTokenService(), await realTransferService());
+  const res = await app.request("/decks/archive/bulk", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ids: [1] }),
+  });
+  assert.equal(res.status, 401);
+});
+
+test("decksContractManifest: 17 routes, assistant-only, 'decks' feature-gated, typescript-only", async () => {
   const { decksContractManifest } = await import("../src/Presentation/contracts/decks/decksContracts");
   // setLock + exportPdf came with deck locking / PDF export; the two "shared with me" badge
-  // routes were dropped when subject membership started granting edit outright.
-  assert.equal(decksContractManifest.routes.length, 16);
+  // routes were dropped when subject membership started granting edit outright. realtimeToken
+  // came with deck presence, mirroring the document one.
+  // 17 deck routes + bulk archive export (#181).
+  assert.equal(decksContractManifest.routes.length, 18);
   for (const route of decksContractManifest.routes) {
     assert.deepEqual(route.security, { type: "bearer", roles: ["assistant"] });
     assert.deepEqual(route.requiredFeatures, ["decks"]);
@@ -602,4 +719,60 @@ test("deckFoldersContractManifest: 6 routes, assistant-only, 'decks' feature-gat
     assert.deepEqual(route.requiredFeatures, ["decks"]);
     assert.deepEqual(route.clientTargets, ["typescript"]);
   }
+});
+
+// --- presence ---
+
+test("deckRealtimeToken: an assistant with deck access gets a token as 200", async () => {
+  const app = await buildDeckApp({ getById: async () => ({ ok: true, value: sampleDeck }) });
+  const res = await app.request("/decks/1/realtime-token", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+  assert.equal(res.status, 200);
+  const body = await res.json() as { keyName: string };
+  assert.equal(body.keyName, "test.key");
+});
+
+test("deckRealtimeToken: without a bearer token is rejected with 401", async () => {
+  const app = await buildDeckApp({ getById: async () => ({ ok: true, value: sampleDeck }) });
+  const res = await app.request("/decks/1/realtime-token", { method: "POST" });
+  assert.equal(res.status, 401);
+});
+
+/*
+ * The token must never be issued for a deck the caller cannot open: the Ably capability is scoped
+ * to that one channel, so this check is the only thing keeping presence private.
+ */
+test("deckRealtimeToken: no access to the deck means no token", async () => {
+  let issued = false;
+  const app = await buildDeckApp(
+    { getById: async () => ({ ok: false, error: "Nema pristupa", statusCode: 403 }) },
+    ["decks"],
+    fakeRealtimeTokenService(async () => {
+      issued = true;
+      return { ok: true, value: { keyName: "test.key", timestamp: 1, nonce: "n", mac: "m" } };
+    }),
+  );
+  const res = await app.request("/decks/1/realtime-token", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+  assert.equal(res.status, 403);
+  assert.equal(issued, false, "a token must not be minted for a deck the caller cannot open");
+});
+
+test("deckRealtimeToken: unconfigured realtime surfaces as 500, not a broken token", async () => {
+  const app = await buildDeckApp(
+    { getById: async () => ({ ok: true, value: sampleDeck }) },
+    ["decks"],
+    fakeRealtimeTokenService(async () => ({
+      ok: false, error: "Realtime nije konfigurisan", statusCode: 500,
+    })),
+  );
+  const res = await app.request("/decks/1/realtime-token", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+  assert.equal(res.status, 500);
 });

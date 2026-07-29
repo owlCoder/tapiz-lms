@@ -72,6 +72,8 @@ Class | Method | HTTP request | Description
 *AdminApi* | [**departmentQuotaGet**](docs/AdminApi.md#departmentquotaget) | **GET** /admin/departments/{departmentId}/quota | 
 *AdminApi* | [**departmentQuotaUpsert**](docs/AdminApi.md#departmentquotaupsert) | **PUT** /admin/departments/{departmentId}/quota | 
 *AdminApi* | [**departmentUsageList**](docs/AdminApi.md#departmentusagelist) | **GET** /admin/faculties/{facultyId}/department-usage | 
+*AdminApi* | [**studentImportCommit**](docs/AdminApi.md#studentimportcommit) | **POST** /admin/students/import/commit | 
+*AdminApi* | [**studentImportPreview**](docs/AdminApi.md#studentimportpreview) | **POST** /admin/students/import/preview | 
 *AdminUserApi* | [**adminUserActivateAssistant**](docs/AdminUserApi.md#adminuseractivateassistant) | **PATCH** /admin/assistants/{id}/activate | 
 *AdminUserApi* | [**adminUserActivateManager**](docs/AdminUserApi.md#adminuseractivatemanager) | **PATCH** /admin/faculty-managers/{id}/activate | 
 *AdminUserApi* | [**adminUserActivateStudent**](docs/AdminUserApi.md#adminuseractivatestudent) | **PATCH** /admin/students/{id}/activate | 
@@ -155,6 +157,7 @@ Class | Method | HTTP request | Description
 *DecksApi* | [**deckDelete**](docs/DecksApi.md#deckdelete) | **DELETE** /decks/{id} | 
 *DecksApi* | [**deckDuplicate**](docs/DecksApi.md#deckduplicate) | **POST** /decks/{id}/duplicate | 
 *DecksApi* | [**deckExportArchive**](docs/DecksApi.md#deckexportarchive) | **GET** /decks/{id}/archive | 
+*DecksApi* | [**deckExportArchiveBulk**](docs/DecksApi.md#deckexportarchivebulk) | **POST** /decks/archive/bulk | 
 *DecksApi* | [**deckExportPdf**](docs/DecksApi.md#deckexportpdf) | **GET** /decks/{id}/pdf | 
 *DecksApi* | [**deckFolderCreate**](docs/DecksApi.md#deckfoldercreate) | **POST** /deck-folders | 
 *DecksApi* | [**deckFolderDelete**](docs/DecksApi.md#deckfolderdelete) | **DELETE** /deck-folders/{id} | 
@@ -165,6 +168,7 @@ Class | Method | HTTP request | Description
 *DecksApi* | [**deckGetById**](docs/DecksApi.md#deckgetbyid) | **GET** /decks/{id} | 
 *DecksApi* | [**deckGetShares**](docs/DecksApi.md#deckgetshares) | **GET** /decks/{id}/shares | 
 *DecksApi* | [**deckMove**](docs/DecksApi.md#deckmove) | **POST** /decks/{id}/move | 
+*DecksApi* | [**deckRealtimeToken**](docs/DecksApi.md#deckrealtimetoken) | **POST** /decks/{id}/realtime-token | 
 *DecksApi* | [**deckRefreshLease**](docs/DecksApi.md#deckrefreshlease) | **PATCH** /decks/{id}/lease | 
 *DecksApi* | [**deckReleaseLease**](docs/DecksApi.md#deckreleaselease) | **DELETE** /decks/{id}/lease | 
 *DecksApi* | [**deckSetLock**](docs/DecksApi.md#decksetlock) | **POST** /decks/{id}/lock | 
@@ -180,6 +184,7 @@ Class | Method | HTTP request | Description
 *DocumentsApi* | [**documentDelete**](docs/DocumentsApi.md#documentdelete) | **DELETE** /documents/{id} | 
 *DocumentsApi* | [**documentDuplicate**](docs/DocumentsApi.md#documentduplicate) | **POST** /documents/{id}/duplicate | 
 *DocumentsApi* | [**documentExportArchive**](docs/DocumentsApi.md#documentexportarchive) | **GET** /documents/{id}/archive | 
+*DocumentsApi* | [**documentExportArchiveBulk**](docs/DocumentsApi.md#documentexportarchivebulk) | **POST** /documents/archive/bulk | 
 *DocumentsApi* | [**documentFolderCreate**](docs/DocumentsApi.md#documentfoldercreate) | **POST** /document-folders | 
 *DocumentsApi* | [**documentFolderDelete**](docs/DocumentsApi.md#documentfolderdelete) | **DELETE** /document-folders/{id} | 
 *DocumentsApi* | [**documentFolderMove**](docs/DocumentsApi.md#documentfoldermove) | **POST** /document-folders/{id}/move | 
@@ -193,6 +198,11 @@ Class | Method | HTTP request | Description
 *DocumentsApi* | [**documentRefreshLease**](docs/DocumentsApi.md#documentrefreshlease) | **PATCH** /documents/{id}/lease | 
 *DocumentsApi* | [**documentReleaseLease**](docs/DocumentsApi.md#documentreleaselease) | **DELETE** /documents/{id}/lease | 
 *DocumentsApi* | [**documentShare**](docs/DocumentsApi.md#documentshare) | **POST** /documents/{id}/shares | 
+*DocumentsApi* | [**documentTemplateCreate**](docs/DocumentsApi.md#documenttemplatecreate) | **POST** /documents/templates | 
+*DocumentsApi* | [**documentTemplateDelete**](docs/DocumentsApi.md#documenttemplatedelete) | **DELETE** /documents/templates/{id} | 
+*DocumentsApi* | [**documentTemplateGet**](docs/DocumentsApi.md#documenttemplateget) | **GET** /documents/templates/{id} | 
+*DocumentsApi* | [**documentTemplateList**](docs/DocumentsApi.md#documenttemplatelist) | **GET** /documents/templates | 
+*DocumentsApi* | [**documentTemplateUpdate**](docs/DocumentsApi.md#documenttemplateupdate) | **PUT** /documents/templates/{id} | 
 *DocumentsApi* | [**documentTree**](docs/DocumentsApi.md#documenttree) | **GET** /documents/subject/{subjectId}/tree | 
 *DocumentsApi* | [**documentUnshare**](docs/DocumentsApi.md#documentunshare) | **DELETE** /documents/{id}/shares/{assistantId} | 
 *DocumentsApi* | [**documentUpdate**](docs/DocumentsApi.md#documentupdate) | **PATCH** /documents/{id} | 
@@ -497,6 +507,8 @@ Class | Method | HTTP request | Description
 *StorageSettingsApi* | [**storageSettingsEnableByos**](docs/StorageSettingsApi.md#storagesettingsenablebyos) | **PUT** /storage-settings/byos | 
 *StudentsApi* | [**studentDelete**](docs/StudentsApi.md#studentdelete) | **DELETE** /students/{id} | 
 *StudentsApi* | [**studentFilterOptions**](docs/StudentsApi.md#studentfilteroptions) | **GET** /students/filter-options | 
+*StudentsApi* | [**studentImportCommit**](docs/StudentsApi.md#studentimportcommit) | **POST** /admin/students/import/commit | 
+*StudentsApi* | [**studentImportPreview**](docs/StudentsApi.md#studentimportpreview) | **POST** /admin/students/import/preview | 
 *StudentsApi* | [**studentList**](docs/StudentsApi.md#studentlist) | **GET** /students | 
 *StudentsApi* | [**studentMe**](docs/StudentsApi.md#studentme) | **GET** /students/me | 
 *StudentsApi* | [**studentPending**](docs/StudentsApi.md#studentpending) | **GET** /students/pending | 
@@ -717,12 +729,15 @@ Class | Method | HTTP request | Description
  - [DeckUpdateRequestSlidesSlidesInnerBackgroundOneOf](docs/DeckUpdateRequestSlidesSlidesInnerBackgroundOneOf.md)
  - [DeckUpdateRequestSlidesSlidesInnerBackgroundOneOf1](docs/DeckUpdateRequestSlidesSlidesInnerBackgroundOneOf1.md)
  - [DeckUpdateRequestSlidesSlidesInnerElementsInner](docs/DeckUpdateRequestSlidesSlidesInnerElementsInner.md)
- - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf.md)
- - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf1](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf1.md)
- - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2.md)
- - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill.md)
- - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf3](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf3.md)
- - [DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf1](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf1.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf1CellsInner](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf1CellsInner.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOf](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOf.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOf1](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOf1.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOf2](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOf2.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOf2Fill](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOf2Fill.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOf3](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOf3.md)
+ - [DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOfShadow](docs/DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOfShadow.md)
  - [DepartmentQuotaGet200Response](docs/DepartmentQuotaGet200Response.md)
  - [DepartmentQuotaUpsertRequest](docs/DepartmentQuotaUpsertRequest.md)
  - [DepartmentUsageList200ResponseInner](docs/DepartmentUsageList200ResponseInner.md)
@@ -730,19 +745,24 @@ Class | Method | HTTP request | Description
  - [DocumentAcquireLease200Response](docs/DocumentAcquireLease200Response.md)
  - [DocumentAcquireLeaseRequest](docs/DocumentAcquireLeaseRequest.md)
  - [DocumentCreate201Response](docs/DocumentCreate201Response.md)
- - [DocumentCreate201ResponseContent](docs/DocumentCreate201ResponseContent.md)
- - [DocumentCreate201ResponseFooterConfig](docs/DocumentCreate201ResponseFooterConfig.md)
- - [DocumentCreate201ResponseHeaderConfig](docs/DocumentCreate201ResponseHeaderConfig.md)
- - [DocumentCreate201ResponsePageConfig](docs/DocumentCreate201ResponsePageConfig.md)
  - [DocumentCreateRequest](docs/DocumentCreateRequest.md)
  - [DocumentCreateRequestContent](docs/DocumentCreateRequestContent.md)
  - [DocumentDuplicateRequest](docs/DocumentDuplicateRequest.md)
+ - [DocumentExportArchiveBulkRequest](docs/DocumentExportArchiveBulkRequest.md)
  - [DocumentFolderCreate201Response](docs/DocumentFolderCreate201Response.md)
  - [DocumentFolderCreateRequest](docs/DocumentFolderCreateRequest.md)
  - [DocumentFolderMoveRequest](docs/DocumentFolderMoveRequest.md)
  - [DocumentFolderUpdateRequest](docs/DocumentFolderUpdateRequest.md)
  - [DocumentMoveRequest](docs/DocumentMoveRequest.md)
  - [DocumentRealtimeToken200Response](docs/DocumentRealtimeToken200Response.md)
+ - [DocumentTemplateCreateRequest](docs/DocumentTemplateCreateRequest.md)
+ - [DocumentTemplateGet200Response](docs/DocumentTemplateGet200Response.md)
+ - [DocumentTemplateGet200ResponseContent](docs/DocumentTemplateGet200ResponseContent.md)
+ - [DocumentTemplateGet200ResponseFooterConfig](docs/DocumentTemplateGet200ResponseFooterConfig.md)
+ - [DocumentTemplateGet200ResponseHeaderConfig](docs/DocumentTemplateGet200ResponseHeaderConfig.md)
+ - [DocumentTemplateGet200ResponsePageConfig](docs/DocumentTemplateGet200ResponsePageConfig.md)
+ - [DocumentTemplateList200ResponseInner](docs/DocumentTemplateList200ResponseInner.md)
+ - [DocumentTemplateUpdateRequest](docs/DocumentTemplateUpdateRequest.md)
  - [DocumentTree200Response](docs/DocumentTree200Response.md)
  - [DocumentTree200ResponseMine](docs/DocumentTree200ResponseMine.md)
  - [DocumentTree200ResponseMineDocumentsInner](docs/DocumentTree200ResponseMineDocumentsInner.md)
@@ -1042,6 +1062,10 @@ Class | Method | HTTP request | Description
  - [StorageSettingsCurrent200Response](docs/StorageSettingsCurrent200Response.md)
  - [StorageSettingsEnableByosRequest](docs/StorageSettingsEnableByosRequest.md)
  - [StudentFilterOptions200Response](docs/StudentFilterOptions200Response.md)
+ - [StudentImportCommit200Response](docs/StudentImportCommit200Response.md)
+ - [StudentImportPreview200Response](docs/StudentImportPreview200Response.md)
+ - [StudentImportPreview200ResponseRowsInner](docs/StudentImportPreview200ResponseRowsInner.md)
+ - [StudentImportPreviewRequest](docs/StudentImportPreviewRequest.md)
  - [StudentList200Response](docs/StudentList200Response.md)
  - [StudentList200ResponseDataInner](docs/StudentList200ResponseDataInner.md)
  - [StudentUpdate200Response](docs/StudentUpdate200Response.md)

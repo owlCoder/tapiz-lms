@@ -121,3 +121,91 @@ test("sanitizeTiptapDoc clamps image width to a sane percentage", () => {
   assert.equal(sanitizedImage({ fileId: IMG_ID, width: 0 })?.attrs?.width, undefined);
   assert.equal(sanitizedImage({ fileId: IMG_ID, width: "wide" })?.attrs?.width, undefined);
 });
+
+function documentWithLink(href: unknown) {
+  return {
+    type: "doc",
+    content: [{
+      type: "paragraph",
+      content: [{
+        type: "text",
+        text: "Uputstvo",
+        marks: [{ type: "link", attrs: { href } }],
+      }],
+    }],
+  };
+}
+
+function sanitizedMarks(href: unknown) {
+  const sanitized = sanitizeTiptapDoc(documentWithLink(href));
+  return sanitized.content[0]?.content?.[0]?.marks;
+}
+
+function sanitizedHref(href: unknown): string | undefined {
+  return sanitizedMarks(href)?.[0]?.attrs?.href as string | undefined;
+}
+
+test("sanitizeTiptapDoc keeps http, https and mailto links", () => {
+  assert.equal(sanitizedHref("https://tapiz.rs/materijali"), "https://tapiz.rs/materijali");
+  assert.equal(sanitizedHref("http://example.com/a?b=1"), "http://example.com/a?b=1");
+  assert.equal(sanitizedHref("mailto:profesor@fakultet.rs"), "mailto:profesor@fakultet.rs");
+});
+
+test("sanitizeTiptapDoc strips script-bearing link schemes", () => {
+  // Each of these executes in the reader's session if it survives to the client.
+  for (const href of [
+    "javascript:alert(1)",
+    "JaVaScRiPt:alert(1)",
+    "  javascript:alert(1)  ",
+    "java\tscript:alert(1)",
+    "data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==",
+    "vbscript:msgbox(1)",
+    "blob:https://example.com/uuid",
+  ]) {
+    assert.equal(sanitizedHref(href), undefined, `expected ${href} to be stripped`);
+  }
+});
+
+test("sanitizeTiptapDoc drops a link mark without a usable href but keeps its text", () => {
+  const sanitized = sanitizeTiptapDoc(documentWithLink("not a url"));
+  const textNode = sanitized.content[0]?.content?.[0];
+  assert.equal(textNode?.text, "Uputstvo");
+  assert.equal(textNode?.marks, undefined);
+});
+
+test("sanitizeTiptapDoc rejects relative and protocol-relative hrefs", () => {
+  assert.equal(sanitizedHref("/materijali/1"), undefined);
+  assert.equal(sanitizedHref("//example.com/x"), undefined);
+});
+
+test("sanitizeTiptapDoc does not persist target or rel from stored content", () => {
+  const sanitized = sanitizeTiptapDoc({
+    type: "doc",
+    content: [{
+      type: "paragraph",
+      content: [{
+        type: "text",
+        text: "Uputstvo",
+        marks: [{
+          type: "link",
+          attrs: { href: "https://tapiz.rs", target: "_self", rel: "opener" },
+        }],
+      }],
+    }],
+  });
+  assert.deepEqual(sanitized.content[0]?.content?.[0]?.marks?.[0]?.attrs, {
+    href: "https://tapiz.rs/",
+  });
+});
+
+test("sanitizeTiptapDoc keeps pageBreak nodes", () => {
+  const sanitized = sanitizeTiptapDoc({
+    type: "doc",
+    content: [
+      { type: "paragraph", content: [{ type: "text", text: "Prva strana" }] },
+      { type: "pageBreak" },
+      { type: "paragraph", content: [{ type: "text", text: "Druga strana" }] },
+    ],
+  });
+  assert.deepEqual(sanitized.content.map((n) => n.type), ["paragraph", "pageBreak", "paragraph"]);
+});

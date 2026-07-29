@@ -190,7 +190,21 @@
     "recent": "Nedavno",
     "suggested": "Preporučeno",
     "navigate": "navigacija",
-    "select": "odaberi"
+    "select": "odaberi",
+    "commandsGroup": "Komande",
+    "commands": {
+      "themeDark": "Pređi na tamnu temu",
+      "themeLight": "Pređi na svetlu temu",
+      "themeAuto": "Prati sistemsku temu",
+      "logout": "Odjavi se",
+      "language": {
+        "sr": "Promeni jezik na srpski (latinica)",
+        "sr-Cyrl": "Promeni jezik na srpski (ćirilica)",
+        "en": "Promeni jezik na engleski",
+        "fr": "Promeni jezik na francuski",
+        "hu": "Promeni jezik na mađarski"
+      }
+    }
   },
   "institutionSetup": {
     "badge": "Tapiz LMS · podešavanje",
@@ -427,5 +441,8 @@
   "finder": {
     "canEdit": "Može da uređuje",
     "viewOnly": "Samo pregled"
+  },
+  "undo": {
+    "action": "Opozovi ({{seconds}})"
   }
 }

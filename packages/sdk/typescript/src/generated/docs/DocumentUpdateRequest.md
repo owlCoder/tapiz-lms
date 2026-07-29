@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **content** | [**DocumentCreateRequestContent**](DocumentCreateRequestContent.md) |  | [optional] [default to undefined]
 **headerConfig** | [**DocumentUpdateRequestHeaderConfig**](DocumentUpdateRequestHeaderConfig.md) |  | [optional] [default to undefined]
 **footerConfig** | [**DocumentUpdateRequestFooterConfig**](DocumentUpdateRequestFooterConfig.md) |  | [optional] [default to undefined]
-**pageConfig** | [**DocumentCreate201ResponsePageConfig**](DocumentCreate201ResponsePageConfig.md) |  | [optional] [default to undefined]
+**pageConfig** | [**DocumentTemplateGet200ResponsePageConfig**](DocumentTemplateGet200ResponsePageConfig.md) |  | [optional] [default to undefined]
 **editingSessionId** | **string** |  | [optional] [default to undefined]
 
 ## Example

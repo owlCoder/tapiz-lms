@@ -40,6 +40,8 @@ import type { DocumentAcquireLease200Response } from '../model';
 // @ts-ignore
 import type { DocumentAcquireLeaseRequest } from '../model';
 // @ts-ignore
+import type { DocumentExportArchiveBulkRequest } from '../model';
+// @ts-ignore
 import type { DocumentFolderCreate201Response } from '../model';
 // @ts-ignore
 import type { DocumentFolderCreateRequest } from '../model';
@@ -49,6 +51,8 @@ import type { DocumentFolderMoveRequest } from '../model';
 import type { DocumentFolderUpdateRequest } from '../model';
 // @ts-ignore
 import type { DocumentMoveRequest } from '../model';
+// @ts-ignore
+import type { DocumentRealtimeToken200Response } from '../model';
 // @ts-ignore
 import type { FormListShares200ResponseInner } from '../model';
 // @ts-ignore
@@ -250,6 +254,44 @@ export const DecksApiAxiosParamCreator = function (configuration?: Configuration
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {DocumentExportArchiveBulkRequest} documentExportArchiveBulkRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deckExportArchiveBulk: async (documentExportArchiveBulkRequest: DocumentExportArchiveBulkRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'documentExportArchiveBulkRequest' is not null or undefined
+            assertParamExists('deckExportArchiveBulk', 'documentExportArchiveBulkRequest', documentExportArchiveBulkRequest)
+            const localVarPath = `/decks/archive/bulk`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/zip,application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(documentExportArchiveBulkRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -654,6 +696,43 @@ export const DecksApiAxiosParamCreator = function (configuration?: Configuration
         /**
          * 
          * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deckRealtimeToken: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deckRealtimeToken', 'id', id)
+            const localVarPath = `/decks/{id}/realtime-token`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
          * @param {DocumentAcquireLeaseRequest} documentAcquireLeaseRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1012,6 +1091,18 @@ export const DecksApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {DocumentExportArchiveBulkRequest} documentExportArchiveBulkRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deckExportArchiveBulk(documentExportArchiveBulkRequest: DocumentExportArchiveBulkRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deckExportArchiveBulk(documentExportArchiveBulkRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DecksApi.deckExportArchiveBulk']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1133,6 +1224,18 @@ export const DecksApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deckMove(id, documentMoveRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DecksApi.deckMove']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deckRealtimeToken(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DocumentRealtimeToken200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deckRealtimeToken(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DecksApi.deckRealtimeToken']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1283,6 +1386,15 @@ export const DecksApiFactory = function (configuration?: Configuration, basePath
         },
         /**
          * 
+         * @param {DocumentExportArchiveBulkRequest} documentExportArchiveBulkRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deckExportArchiveBulk(documentExportArchiveBulkRequest: DocumentExportArchiveBulkRequest, options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.deckExportArchiveBulk(documentExportArchiveBulkRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1375,6 +1487,15 @@ export const DecksApiFactory = function (configuration?: Configuration, basePath
          */
         deckMove(id: number, documentMoveRequest: DocumentMoveRequest, options?: RawAxiosRequestConfig): AxiosPromise<DeckCreate201Response> {
             return localVarFp.deckMove(id, documentMoveRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deckRealtimeToken(id: number, options?: RawAxiosRequestConfig): AxiosPromise<DocumentRealtimeToken200Response> {
+            return localVarFp.deckRealtimeToken(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1496,6 +1617,14 @@ export interface DecksApiInterface {
 
     /**
      * 
+     * @param {DocumentExportArchiveBulkRequest} documentExportArchiveBulkRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    deckExportArchiveBulk(documentExportArchiveBulkRequest: DocumentExportArchiveBulkRequest, options?: RawAxiosRequestConfig): AxiosPromise<File>;
+
+    /**
+     * 
      * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1578,6 +1707,14 @@ export interface DecksApiInterface {
      * @throws {RequiredError}
      */
     deckMove(id: number, documentMoveRequest: DocumentMoveRequest, options?: RawAxiosRequestConfig): AxiosPromise<DeckCreate201Response>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    deckRealtimeToken(id: number, options?: RawAxiosRequestConfig): AxiosPromise<DocumentRealtimeToken200Response>;
 
     /**
      * 
@@ -1701,6 +1838,16 @@ export class DecksApi extends BaseAPI implements DecksApiInterface {
 
     /**
      * 
+     * @param {DocumentExportArchiveBulkRequest} documentExportArchiveBulkRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public deckExportArchiveBulk(documentExportArchiveBulkRequest: DocumentExportArchiveBulkRequest, options?: RawAxiosRequestConfig) {
+        return DecksApiFp(this.configuration).deckExportArchiveBulk(documentExportArchiveBulkRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1802,6 +1949,16 @@ export class DecksApi extends BaseAPI implements DecksApiInterface {
      */
     public deckMove(id: number, documentMoveRequest: DocumentMoveRequest, options?: RawAxiosRequestConfig) {
         return DecksApiFp(this.configuration).deckMove(id, documentMoveRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public deckRealtimeToken(id: number, options?: RawAxiosRequestConfig) {
+        return DecksApiFp(this.configuration).deckRealtimeToken(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

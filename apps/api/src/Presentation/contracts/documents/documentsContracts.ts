@@ -12,12 +12,19 @@ import {
   shareDocumentSchema,
   subjectIdParamSchema,
   updateDocumentSchema,
+  createDocumentTemplateSchema,
+  updateDocumentTemplateSchema,
+  templateIdParamSchema,
 } from "../../schemas/documentSchemas";
+import { bulkArchiveSchema } from "../../schemas/transferSchemas";
 import {
   documentLeaseSchema,
   documentSchema,
   documentShareListSchema,
   documentTreeSchema,
+  documentTemplateDetailSchema,
+  documentTemplateListItemSchema,
+  documentTemplateListSchema,
   okResultSchema,
   realtimeTokenSchema,
 } from "./documentsResponses";
@@ -329,10 +336,152 @@ export const documentExportArchiveContract = defineContract({
   },
 });
 
+/**
+ * Bulk `.tapizdoc` download: several documents as one ZIP of archives (proposal #181).
+ *
+ * POST rather than GET despite being a read: the id list would otherwise ride in a query string,
+ * which has no portable length limit and would break on a large selection. Nothing is mutated.
+ *
+ * Each entry inside the ZIP is a normal single-document archive, so the existing importer reads
+ * them unchanged and bulk export needs no matching bulk import.
+ */
+export const documentExportArchiveBulkContract = defineContract({
+  operationId: "documentExportArchiveBulk",
+  tags: ["documents"],
+  method: "post",
+  path: "/archive/bulk",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { body: bulkArchiveSchema },
+  responses: {
+    200: { binary: true, contentType: "application/zip" },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/*
+ * Faculty-authored templates ("save as template", proposal #171).
+ *
+ * Scope comes from the caller's token `facultyId`, never from the request, so there is no faculty
+ * path segment: an assistant can only ever read or write their own faculty's library.
+ */
+export const documentTemplateListContract = defineContract({
+  operationId: "documentTemplateList",
+  tags: ["documents"],
+  method: "get",
+  path: "/templates",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: documentTemplateListSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentTemplateGetContract = defineContract({
+  operationId: "documentTemplateGet",
+  tags: ["documents"],
+  method: "get",
+  path: "/templates/:id",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { params: templateIdParamSchema },
+  responses: {
+    200: { json: documentTemplateDetailSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentTemplateCreateContract = defineContract({
+  operationId: "documentTemplateCreate",
+  tags: ["documents"],
+  method: "post",
+  path: "/templates",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { body: createDocumentTemplateSchema },
+  responses: {
+    201: { json: documentTemplateListItemSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    // Template names are unique per faculty; the gallery lists by name, so duplicates would be
+    // indistinguishable to whoever picks one.
+    409: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentTemplateUpdateContract = defineContract({
+  operationId: "documentTemplateUpdate",
+  tags: ["documents"],
+  method: "put",
+  path: "/templates/:id",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { params: templateIdParamSchema, body: updateDocumentTemplateSchema },
+  responses: {
+    200: { json: documentTemplateListItemSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    409: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentTemplateDeleteContract = defineContract({
+  operationId: "documentTemplateDelete",
+  tags: ["documents"],
+  method: "delete",
+  path: "/templates/:id",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { params: templateIdParamSchema },
+  responses: {
+    200: { json: okResultSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const documentsContractManifest = defineContractRouter({
   prefix: "/documents",
   routes: [
     documentExportArchiveContract,
+    documentExportArchiveBulkContract,
+    /*
+     * Before the `/:id` routes: Hono matches in registration order, so a later `/templates` would
+     * be swallowed by `/:id` and arrive as a document id of "templates".
+     */
+    documentTemplateListContract,
+    documentTemplateCreateContract,
+    documentTemplateGetContract,
+    documentTemplateUpdateContract,
+    documentTemplateDeleteContract,
     documentTreeContract,
     documentCreateContract,
     documentGetByIdContract,

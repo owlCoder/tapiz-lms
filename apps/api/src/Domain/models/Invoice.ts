@@ -71,6 +71,10 @@ export interface Invoice {
   voidedAt: Date | null;
   creditNoteOfId: number | null;
 
+  /** Number of the last dunning reminder sent (0 = none). See `InvoiceDunningService`. */
+  dunningStage: number;
+  dunningLastSentAt: Date | null;
+
   notes: string | null;
   issuedBy: number | null;
   createdAt: Date;

@@ -9,6 +9,7 @@ All URIs are relative to */api*
 |[**deckDelete**](#deckdelete) | **DELETE** /decks/{id} | |
 |[**deckDuplicate**](#deckduplicate) | **POST** /decks/{id}/duplicate | |
 |[**deckExportArchive**](#deckexportarchive) | **GET** /decks/{id}/archive | |
+|[**deckExportArchiveBulk**](#deckexportarchivebulk) | **POST** /decks/archive/bulk | |
 |[**deckExportPdf**](#deckexportpdf) | **GET** /decks/{id}/pdf | |
 |[**deckFolderCreate**](#deckfoldercreate) | **POST** /deck-folders | |
 |[**deckFolderDelete**](#deckfolderdelete) | **DELETE** /deck-folders/{id} | |
@@ -19,6 +20,7 @@ All URIs are relative to */api*
 |[**deckGetById**](#deckgetbyid) | **GET** /decks/{id} | |
 |[**deckGetShares**](#deckgetshares) | **GET** /decks/{id}/shares | |
 |[**deckMove**](#deckmove) | **POST** /decks/{id}/move | |
+|[**deckRealtimeToken**](#deckrealtimetoken) | **POST** /decks/{id}/realtime-token | |
 |[**deckRefreshLease**](#deckrefreshlease) | **PATCH** /decks/{id}/lease | |
 |[**deckReleaseLease**](#deckreleaselease) | **DELETE** /decks/{id}/lease | |
 |[**deckSetLock**](#decksetlock) | **POST** /decks/{id}/lock | |
@@ -299,6 +301,62 @@ const { status, data } = await apiInstance.deckExportArchive(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/zip, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Binary content |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **deckExportArchiveBulk**
+> File deckExportArchiveBulk(documentExportArchiveBulkRequest)
+
+
+### Example
+
+```typescript
+import {
+    DecksApi,
+    Configuration,
+    DocumentExportArchiveBulkRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new DecksApi(configuration);
+
+let documentExportArchiveBulkRequest: DocumentExportArchiveBulkRequest; //
+
+const { status, data } = await apiInstance.deckExportArchiveBulk(
+    documentExportArchiveBulkRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **documentExportArchiveBulkRequest** | **DocumentExportArchiveBulkRequest**|  | |
+
+
+### Return type
+
+**File**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/zip, application/json
 
 
@@ -881,6 +939,60 @@ const { status, data } = await apiInstance.deckMove(
 |**403** | Error |  -  |
 |**404** | Error |  -  |
 |**423** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **deckRealtimeToken**
+> DocumentRealtimeToken200Response deckRealtimeToken()
+
+
+### Example
+
+```typescript
+import {
+    DecksApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new DecksApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.deckRealtimeToken(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**DocumentRealtimeToken200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

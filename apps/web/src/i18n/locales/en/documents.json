@@ -159,7 +159,8 @@
     "zoomOut": "Zoom out",
     "zoomReset": "Reset zoom",
     "pageOfShort": "{{n}} / {{total}}",
-    "placeholder": "Start typing your document…"
+    "placeholder": "Start typing your document…",
+    "groupLinks": "Links"
   },
   "pdf": {
     "config": "Settings",
@@ -239,7 +240,8 @@
     "folderCreated": "Folder created.",
     "duplicated": "Document duplicated.",
     "moved": "Document moved.",
-    "deleted": "Deleted."
+    "deleted": "Deleted.",
+    "bulkDownloaded": "Download ready"
   },
   "errors": {
     "generic": "Something went wrong."
@@ -294,7 +296,8 @@
     "itemCount_other": "{{count}} items",
     "newHere": "New document here",
     "newFolderHere": "New folder here",
-    "editedAt": "edited {{when}}"
+    "editedAt": "edited {{when}}",
+    "downloadAllHere": "Download all as ZIP"
   },
   "presence": {
     "label_one": "{{count}} person in this document",
@@ -456,10 +459,48 @@
         "name": "Group project",
         "description": "Team roles table, work plan and progress."
       }
-    }
+    },
+    "facultySection": "From your faculty",
+    "facultyBy": "Saved by {{name}}",
+    "facultyShared": "Shared with your faculty",
+    "facultyHint": "Starts from a template saved at your faculty.",
+    "saveAs": "Save as template",
+    "saveAsTitle": "Save as template",
+    "saveAsDescription": "Colleagues at your faculty can start new documents from this one.",
+    "saveAsLabel": "Template name",
+    "saveAsConfirm": "Save template",
+    "saveAsSuccess": "Template saved",
+    "saveAsDuplicate": "A template with this name already exists."
   },
   "export": {
     "archiveSuccess": "Your file is ready to import again.",
     "archiveError": "We could not create the file. Please try again."
+  },
+  "link": {
+    "addTitle": "Add link",
+    "editTitle": "Edit link",
+    "subtitle": "Linking \"{{text}}\"",
+    "subtitleEmpty": "The address will be inserted as the link text.",
+    "urlLabel": "Address",
+    "urlPlaceholder": "example.com or mailto:name@faculty.edu",
+    "invalid": "Enter a valid web or email address.",
+    "add": "Add link",
+    "save": "Save",
+    "cancel": "Cancel",
+    "remove": "Remove link",
+    "open": "Open link"
+  },
+  "find": {
+    "title": "Find",
+    "placeholder": "Find in document",
+    "counter": "{{index}} of {{total}}",
+    "noMatches": "No matches",
+    "next": "Next match",
+    "previous": "Previous match",
+    "caseSensitive": "Match case",
+    "replaceTitle": "Replace",
+    "replacePlaceholder": "Replace with",
+    "replace": "Replace",
+    "replaceAll": "Replace all"
   }
 }

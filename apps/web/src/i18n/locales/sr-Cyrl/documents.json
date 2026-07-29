@@ -159,7 +159,8 @@
     "zoomOut": "Умањи",
     "zoomReset": "Врати увећање",
     "pageOfShort": "{{n}} / {{total}}",
-    "placeholder": "Почните да куцате…"
+    "placeholder": "Почните да куцате…",
+    "groupLinks": "Линкови"
   },
   "pdf": {
     "config": "Подешавања",
@@ -239,7 +240,8 @@
     "folderCreated": "Фолдер креиран.",
     "duplicated": "Документ дуплиран.",
     "moved": "Документ премештен.",
-    "deleted": "Обрисано."
+    "deleted": "Обрисано.",
+    "bulkDownloaded": "Преузимање је спремно"
   },
   "errors": {
     "generic": "Дошло је до грешке."
@@ -297,7 +299,8 @@
     "itemCount_other": "{{count}} ставки",
     "newHere": "Нови документ овде",
     "newFolderHere": "Нови фолдер овде",
-    "editedAt": "измењено {{when}}"
+    "editedAt": "измењено {{when}}",
+    "downloadAllHere": "Преузми све као ZIP"
   },
   "presence": {
     "label_one": "{{count}} особа у документу",
@@ -461,10 +464,48 @@
         "name": "Групни пројекат",
         "description": "Табела задужења, план рада и напредак."
       }
-    }
+    },
+    "facultySection": "Са вашег факултета",
+    "facultyBy": "Сачувао/ла {{name}}",
+    "facultyShared": "Подељено са вашим факултетом",
+    "facultyHint": "Почиње од шаблона сачуваног на вашем факултету.",
+    "saveAs": "Сачувај као шаблон",
+    "saveAsTitle": "Сачувај као шаблон",
+    "saveAsDescription": "Колеге са вашег факултета могу да започну нове документе од овог.",
+    "saveAsLabel": "Назив шаблона",
+    "saveAsConfirm": "Сачувај шаблон",
+    "saveAsSuccess": "Шаблон је сачуван",
+    "saveAsDuplicate": "Шаблон са овим називом већ постоји."
   },
   "export": {
     "archiveSuccess": "Фајл је спреман за поновни увоз.",
     "archiveError": "Нисмо успели да направимо фајл. Покушајте поново."
+  },
+  "link": {
+    "addTitle": "Додај линк",
+    "editTitle": "Измени линк",
+    "subtitle": "Повезује се „{{text}}“",
+    "subtitleEmpty": "Адреса ће бити уметнута као текст линка.",
+    "urlLabel": "Адреса",
+    "urlPlaceholder": "primer.rs или mailto:ime@fakultet.rs",
+    "invalid": "Унесите исправну веб или имејл адресу.",
+    "add": "Додај линк",
+    "save": "Сачувај",
+    "cancel": "Откажи",
+    "remove": "Уклони линк",
+    "open": "Отвори линк"
+  },
+  "find": {
+    "title": "Претрага",
+    "placeholder": "Претражи документ",
+    "counter": "{{index}} од {{total}}",
+    "noMatches": "Нема резултата",
+    "next": "Следећи резултат",
+    "previous": "Претходни резултат",
+    "caseSensitive": "Разликуј велика и мала слова",
+    "replaceTitle": "Замена",
+    "replacePlaceholder": "Замени са",
+    "replace": "Замени",
+    "replaceAll": "Замени све"
   }
 }

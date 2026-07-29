@@ -8,6 +8,7 @@ import { ThemeProvider } from "../../contexts/ThemeContext";
 import { LanguageProvider } from "../../contexts/LanguageContext";
 import { MaintenanceProvider } from "../../contexts/MaintenanceContext";
 import { ToastProvider } from "@tapizlabs/ui";
+import { UndoProvider } from "../../contexts/UndoContext";
 import { queryClient } from "./queryClient";
 
 interface AppProvidersProps {
@@ -24,7 +25,9 @@ export function AppProviders({ children }: AppProvidersProps) {
               <LanguageProvider>
                 <AuthProvider>
                   <MaintenanceProvider>
-                    <ToastProvider>{children}</ToastProvider>
+                    <ToastProvider>
+                      <UndoProvider>{children}</UndoProvider>
+                    </ToastProvider>
                   </MaintenanceProvider>
                 </AuthProvider>
               </LanguageProvider>

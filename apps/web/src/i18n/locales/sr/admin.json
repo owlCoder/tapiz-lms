@@ -532,6 +532,61 @@
         "deleteTitle": "Obrisati nalog {{firstName}} {{lastName}}?",
         "deleteDesc": "Nalog će biti trajno obrisan iz baze. Ova akcija se ne može poništiti.",
         "deleteLabel": "Obriši"
+      },
+      "import": {
+        "open": "Uvezi studente",
+        "title": "Uvoz studenata",
+        "subtitle": "Kreirajte naloge iz spiska",
+        "formatHint": "Otpremite CSV sa jednim studentom po redu. Prvi red mora sadržati nazive kolona ispod; grupa nije obavezna.",
+        "passwordHint": "Svaki student dobija email sa podacima za prijavu i sam postavlja lozinku pri prvom korišćenju.",
+        "chooseFile": "Izaberi fajl",
+        "noFile": "Nije izabran fajl",
+        "preview": "Proveri fajl",
+        "commit": "Kreiraj {{count}} studenata",
+        "cancel": "Otkaži",
+        "close": "Zatvori",
+        "summary": {
+          "total": "{{count}} redova",
+          "create": "{{count}} spremno",
+          "conflicts": "{{count}} već postoji",
+          "errors": "{{count}} zahteva pažnju"
+        },
+        "status": {
+          "create": "Spremno",
+          "error": "Zahteva pažnju"
+        },
+        "table": {
+          "row": "Red",
+          "name": "Ime",
+          "email": "Email",
+          "index": "Indeks",
+          "status": "Rezultat",
+          "empty": "Nema redova za prikaz"
+        },
+        "codes": {
+          "MISSING_FIELD": "Obavezna kolona je prazna",
+          "DUPLICATE_IN_FILE": "Ponavlja se ranije u fajlu",
+          "EMAIL_INVALID": "Neispravna email adresa",
+          "EMAIL_DOMAIN_RESTRICTED": "Email mora završavati na {{domains}}",
+          "INDEX_NOT_A_NUMBER": "Indeks mora biti broj",
+          "INDEX_RANGE_INVALID": "Indeks mora biti između 1 i 300",
+          "ENROLLMENT_YEAR_INVALID": "Godina mora biti između 2012. i {{maxYear}}.",
+          "GROUP_RANGE_INVALID": "Grupa mora biti između 1 i 100",
+          "EMAIL_ALREADY_IN_USE": "Ovaj email već ima nalog",
+          "INDEX_ALREADY_REGISTERED": "Ovaj indeks je već zauzet"
+        },
+        "result": {
+          "created": "Kreirano studenata: {{count}}",
+          "skipped": "Preskočeno redova: {{count}}",
+          "emailsSent": "Poslato email poruka: {{count}}",
+          "emailsFailed": "Neisporučeno poruka: {{count}}. Ti studenti mogu koristiti opciju Zaboravljena lozinka."
+        },
+        "toasts": {
+          "committed": "Kreirano studenata: {{count}}"
+        },
+        "errors": {
+          "generic": "Fajl nije mogao biti obrađen"
+        }
       }
     },
     "license": {
@@ -689,7 +744,12 @@
       "colAvgAttendance": "Prosečno prisustvo",
       "colAvgGrade": "Prosečna prolaznost",
       "unassigned": "Nedodeljeno",
-      "noData": "-"
+      "noData": "-",
+      "colBalance": "Relativno opterećenje",
+      "balanceHigh": "Iznad proseka",
+      "balanceLow": "Ispod proseka",
+      "balanceTypical": "Uobičajeno",
+      "balanceCaption": "U poređenju sa medijanom fakulteta od {{count}} termina."
     },
     "healthScore": {
       "loading": "Izračunavanje ocene stanja...",

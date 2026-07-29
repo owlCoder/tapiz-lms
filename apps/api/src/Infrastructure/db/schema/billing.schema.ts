@@ -60,6 +60,13 @@ export const invoices = billing.table("invoices", {
   // Knjižno odobrenje: ova faktura storni original (deli istu sekvencu brojeva).
   creditNoteOfId:       integer("credit_note_of_id").references((): AnyPgColumn => invoices.id, { onDelete: "set null" }),
 
+  // ── Opomene za neplaćene fakture (dunning) ──
+  // Redni broj poslednje poslate opomene (0 = nijedna). Stage, ne timestamp, jer se opomene
+  // šalju po fiksnom rasporedu i svaka sme da ode tačno jednom — ponovno pokretanje cron-a
+  // ne sme da pošalje isti nivo opomene dvaput.
+  dunningStage:         integer("dunning_stage").notNull().default(0),
+  dunningLastSentAt:    timestamp("dunning_last_sent_at", { withTimezone: true }),
+
   notes:                text("notes"),
   issuedBy:             integer("issued_by").references(() => superAdmins.id, { onDelete: "set null" }),
   createdAt:            timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

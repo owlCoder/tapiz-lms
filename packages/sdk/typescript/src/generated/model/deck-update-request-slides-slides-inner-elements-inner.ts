@@ -15,29 +15,85 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf } from './deck-update-request-slides-slides-inner-elements-inner-one-of';
+import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf } from './deck-update-request-slides-slides-inner-elements-inner-any-of';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf1 } from './deck-update-request-slides-slides-inner-elements-inner-one-of1';
+import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf1 } from './deck-update-request-slides-slides-inner-elements-inner-any-of1';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2 } from './deck-update-request-slides-slides-inner-elements-inner-one-of2';
+import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf1CellsInner } from './deck-update-request-slides-slides-inner-elements-inner-any-of1-cells-inner';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill } from './deck-update-request-slides-slides-inner-elements-inner-one-of2-fill';
+import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOf2Fill } from './deck-update-request-slides-slides-inner-elements-inner-any-of-one-of2-fill';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf3 } from './deck-update-request-slides-slides-inner-elements-inner-one-of3';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow } from './deck-update-request-slides-slides-inner-elements-inner-one-of-shadow';
+import type { DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOfShadow } from './deck-update-request-slides-slides-inner-elements-inner-any-of-one-of-shadow';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { DocumentCreateRequestContent } from './document-create-request-content';
 
-/**
- * @type DeckUpdateRequestSlidesSlidesInnerElementsInner
- */
-export type DeckUpdateRequestSlidesSlidesInnerElementsInner = DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf | DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf1 | DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2 | DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf3;
+export interface DeckUpdateRequestSlidesSlidesInnerElementsInner {
+    'id': string;
+    'x': number;
+    'y': number;
+    'w': number;
+    'h': number;
+    'rotation': number;
+    'z': number;
+    'opacity'?: number;
+    'locked'?: boolean;
+    'shadow'?: DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOfShadow;
+    'type': DeckUpdateRequestSlidesSlidesInnerElementsInnerTypeEnum;
+    'content': DocumentCreateRequestContent;
+    'vAlign'?: DeckUpdateRequestSlidesSlidesInnerElementsInnerVAlignEnum;
+    'lineHeight'?: number;
+    'letterSpacing'?: number;
+    'fileId': string;
+    'fit'?: DeckUpdateRequestSlidesSlidesInnerElementsInnerFitEnum;
+    'alt'?: string;
+    'cornerRadius'?: number;
+    'shape': DeckUpdateRequestSlidesSlidesInnerElementsInnerShapeEnum;
+    'fill'?: DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOf2Fill;
+    'stroke'?: string;
+    'strokeWidth'?: number;
+    'startArrow'?: boolean;
+    'endArrow'?: boolean;
+    'rows': number;
+    'columns': number;
+    'cells': Array<DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf1CellsInner>;
+    'columnWidths'?: Array<number>;
+    'headerRow'?: boolean;
+    'borderColor'?: string;
+    'borderWidth'?: number;
+    'cellPadding'?: number;
+}
+
+export const DeckUpdateRequestSlidesSlidesInnerElementsInnerTypeEnum = {
+    line: 'line',
+    table: 'table',
+} as const;
+
+export type DeckUpdateRequestSlidesSlidesInnerElementsInnerTypeEnum = typeof DeckUpdateRequestSlidesSlidesInnerElementsInnerTypeEnum[keyof typeof DeckUpdateRequestSlidesSlidesInnerElementsInnerTypeEnum];
+export const DeckUpdateRequestSlidesSlidesInnerElementsInnerVAlignEnum = {
+    top: 'top',
+    middle: 'middle',
+    bottom: 'bottom',
+} as const;
+
+export type DeckUpdateRequestSlidesSlidesInnerElementsInnerVAlignEnum = typeof DeckUpdateRequestSlidesSlidesInnerElementsInnerVAlignEnum[keyof typeof DeckUpdateRequestSlidesSlidesInnerElementsInnerVAlignEnum];
+export const DeckUpdateRequestSlidesSlidesInnerElementsInnerFitEnum = {
+    cover: 'cover',
+    contain: 'contain',
+} as const;
+
+export type DeckUpdateRequestSlidesSlidesInnerElementsInnerFitEnum = typeof DeckUpdateRequestSlidesSlidesInnerElementsInnerFitEnum[keyof typeof DeckUpdateRequestSlidesSlidesInnerElementsInnerFitEnum];
+export const DeckUpdateRequestSlidesSlidesInnerElementsInnerShapeEnum = {
+    rect: 'rect',
+    ellipse: 'ellipse',
+    triangle: 'triangle',
+    arrow: 'arrow',
+} as const;
+
+export type DeckUpdateRequestSlidesSlidesInnerElementsInnerShapeEnum = typeof DeckUpdateRequestSlidesSlidesInnerElementsInnerShapeEnum[keyof typeof DeckUpdateRequestSlidesSlidesInnerElementsInnerShapeEnum];
 
 

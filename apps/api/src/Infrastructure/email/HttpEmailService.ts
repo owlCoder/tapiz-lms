@@ -1,4 +1,10 @@
-import type { IEmailService, SessionSummaryData, WeeklyDigestData } from "../../Domain/ports/IEmailService";
+import type {
+  IEmailService,
+  SessionSummaryData,
+  StudentCredentialsBatchResult,
+  StudentCredentialsRecipient,
+  WeeklyDigestData,
+} from "../../Domain/ports/IEmailService";
 
 export interface EmailServiceConfig {
   baseUrl: string;
@@ -15,9 +21,9 @@ export class HttpEmailService implements IEmailService {
     };
   }
 
-  private async post(path: string, body: unknown): Promise<void> {
+  private async post(path: string, body: unknown, timeoutMs = 15_000): Promise<Response> {
     const ctrl = new AbortController();
-    const timeout = setTimeout(() => ctrl.abort(), 15_000);
+    const timeout = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
       const res = await fetch(`${this.config.baseUrl}${path}`, {
         method: "POST",
@@ -29,6 +35,7 @@ export class HttpEmailService implements IEmailService {
         const text = await res.text().catch(() => "");
         throw new Error(`Mail service error ${res.status}: ${text.slice(0, 200)}`);
       }
+      return res;
     } finally {
       clearTimeout(timeout);
     }
@@ -48,5 +55,25 @@ export class HttpEmailService implements IEmailService {
 
   async sendWeeklyDigest(email: string, data: WeeklyDigestData): Promise<void> {
     await this.post("/api/mail/send-weekly-digest", { to: email, appName: "Tapiz Labs", ...data });
+  }
+
+  async sendStudentCredentialsBatch(
+    recipients: StudentCredentialsRecipient[],
+    loginUrl: string,
+    facultyName?: string | null,
+    logoUrl?: string | null,
+  ): Promise<StudentCredentialsBatchResult> {
+    // A full batch is sent over one SMTP connection, so it needs far more than the default 15s.
+    const res = await this.post(
+      "/api/mail/send-student-credentials-batch",
+      { recipients, loginUrl, facultyName, appName: "Tapiz Labs", logoUrl },
+      120_000,
+    );
+    const body = (await res.json().catch(() => null)) as StudentCredentialsBatchResult | null;
+    // A malformed body must not read as "everything delivered".
+    if (!body || typeof body.sent !== "number") {
+      return { sent: 0, failed: recipients.map((r) => ({ to: r.to, error: "UNKNOWN" })) };
+    }
+    return { sent: body.sent, failed: Array.isArray(body.failed) ? body.failed : [] };
   }
 }

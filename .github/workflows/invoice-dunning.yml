@@ -1,0 +1,18 @@
+name: Invoice Dunning Reminders
+
+# Once a day, an hour after the license reminders, so the two mail bursts do not overlap.
+# The endpoint is idempotent per stage, so a retry or a manual run never double-sends.
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+jobs:
+  send-reminders:
+    name: Send Reminders
+    runs-on: ubuntu-latest
+    steps:
+      - name: POST /billing/dunning/run
+        run: |
+          curl -sf --retry 3 --retry-delay 5 -X POST https://api.tapiz.site/api/billing/dunning/run \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET_PROD }}"

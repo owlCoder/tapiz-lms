@@ -149,3 +149,23 @@ export const realtimeTokenSchema = z.object({
   capability: z.string().optional(),
   ttl: z.number().optional(),
 });
+
+/** Mirrors `Domain/dto/documents/DocumentTemplateDto.ts`'s `DocumentTemplateListItem`. */
+export const documentTemplateListItemSchema = z.object({
+  id: z.int(),
+  name: z.string(),
+  description: z.string().nullable(),
+  /** Null when the author's account was removed; `created_by` is ON DELETE SET NULL. */
+  createdByName: z.string().nullable(),
+  createdAt: z.string(),
+});
+
+export const documentTemplateListSchema = z.array(documentTemplateListItemSchema);
+
+/** Mirrors `DocumentTemplateDetail` — the list item plus the body, returned when applying one. */
+export const documentTemplateDetailSchema = documentTemplateListItemSchema.extend({
+  content: tiptapDocSchema,
+  headerConfig: headerConfigSchema,
+  footerConfig: footerConfigSchema,
+  pageConfig: pageConfigSchema,
+});

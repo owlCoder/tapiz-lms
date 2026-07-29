@@ -8,6 +8,7 @@ import {
   AttendanceTable,
   useAttendancePageActions,
   ExportAttendancePdfDialog,
+  PrintRosterDialog,
   type AttendanceExportScope,
   attendanceService,
 } from "../../../features/attendance";
@@ -17,12 +18,12 @@ import { AssistantSubjectTabs } from "../../../shared/components/shared/Assistan
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { EmptyState, Skeleton } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
+import { ActionMenu } from "@tapizlabs/ui";
 import { usePdfExport } from "../../../features/analytics";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiSuccess } from "../../../shared/hooks/useApiSuccess";
 import type { Attendance } from "../../../shared/models/Attendance";
-import { CheckSquare, Pdf, Trash, Calendar, Table } from "@tapizlabs/ui";
+import { CheckSquare, Pdf, Printer, Trash, Calendar, Table } from "@tapizlabs/ui";
 import { SessionType } from "../../../constants/SessionTypes";
 import { SkeletonTable } from "@tapizlabs/ui";
 import { SegmentedTabs } from "@tapizlabs/ui";
@@ -51,9 +52,11 @@ export default function AttendancesPage() {
   const [deleting, setDeleting] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [showExportDialog, setShowExportDialog] = useState(false);
+  const [exportingRoster, setExportingRoster] = useState(false);
+  const [showRosterDialog, setShowRosterDialog] = useState(false);
   const { showToast } = useToast();
   const { resolveApiSuccess } = useApiSuccess();
-  const { exportAttendances } = usePdfExport();
+  const { exportAttendances, exportRosterSheet } = usePdfExport();
   const [serverPage, setServerPage] = useState(1);
   const [filterDate, setFilterDate] = useState<string>("");
   const [filterSessionNumber, setFilterSessionNumber] = useState<number | null>(null);
@@ -136,6 +139,24 @@ export default function AttendancesPage() {
     }
   };
 
+  const handleRosterConfirm = async (sessionId: number | null) => {
+    if (!resolvedSubject) return;
+    setExportingRoster(true);
+    try {
+      const session = sessionId === null ? null : sessions.find((s) => s.id === sessionId) ?? null;
+      await exportRosterSheet(
+        enrolledStudents,
+        resolvedSubject,
+        session && { sessionNumber: session.sessionNumber, sessionType: session.sessionType },
+      );
+      setShowRosterDialog(false);
+    } catch {
+      showToast(t("toasts.pdfError"), false);
+    } finally {
+      setExportingRoster(false);
+    }
+  };
+
   const deferredSearch = useDeferredValue(search);
   // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const filtered = useMemo(() => {
@@ -175,6 +196,15 @@ export default function AttendancesPage() {
           loading={exporting}
           onConfirm={handleExportConfirm}
           onCancel={() => setShowExportDialog(false)}
+        />
+      )}
+      {showRosterDialog && resolvedSubject && (
+        <PrintRosterDialog
+          sessions={sessions}
+          studentCount={enrolledStudents.length}
+          loading={exportingRoster}
+          onConfirm={handleRosterConfirm}
+          onCancel={() => setShowRosterDialog(false)}
         />
       )}
       {confirmDelete && (
@@ -258,16 +288,39 @@ export default function AttendancesPage() {
                     onClearFilters={clearFilters}
                   />
                 </div>
-                {totalItems > 0 && resolvedSubject && (
+                {resolvedSubject && (
                   <div className="shrink-0">
-                    <Button
-                      variant="secondary"
-                      onClick={() => setShowExportDialog(true)}
-                      loading={exporting}
-                      icon={<Pdf size={16} />}
-                    >
-                      {t("exportPdf")}
-                    </Button>
+                    <ActionMenu
+                      label={t("exportPdf")}
+                      icon={<Pdf size={14} />}
+                      buttonVariant="secondary"
+                      buttonClassName="whitespace-nowrap"
+                      menuStyle={{ minWidth: "15rem" }}
+                      items={[
+                        {
+                          key: "attendances",
+                          label: t("exportMenu.records"),
+                          icon: <Pdf size={14} />,
+                          // Nothing recorded yet means nothing to report on.
+                          disabled: totalItems === 0,
+                          loading: exporting,
+                          onSelect: () => setShowExportDialog(true),
+                        },
+                        {
+                          key: "roster",
+                          label: t("exportMenu.rosterSheet"),
+                          icon: <Printer size={14} />,
+                          /*
+                           * Deliberately not gated on `totalItems`: the blank sheet exists for the
+                           * session where scanning failed, so it is needed precisely when no
+                           * attendance has been recorded. It needs only an enrolled roster.
+                           */
+                          disabled: enrolledStudents.length === 0,
+                          loading: exportingRoster,
+                          onSelect: () => setShowRosterDialog(true),
+                        },
+                      ]}
+                    />
                   </div>
                 )}
               </div>

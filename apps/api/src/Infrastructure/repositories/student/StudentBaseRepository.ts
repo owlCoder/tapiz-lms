@@ -6,6 +6,7 @@ import { IStudentBaseRepository, StudentFilterOptions } from "../../../Domain/re
 import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
+import { indexKey } from "../../../shared/studentIdentity";
 
 const PUBLIC_COLS = {
   id: students.id, smer: students.smer, indexNumber: students.indexNumber,
@@ -161,6 +162,63 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       return Ok(rowToStudent(row));
     } catch {
       return Err("Greška pri čuvanju studenta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findExistingIdentities(
+    emails: string[],
+    indexTriples: { smer: string; indexNumber: number; enrollmentYear: number }[],
+  ): Promise<Result<{ emails: Set<string>; indexKeys: Set<string> }>> {
+    try {
+      const foundEmails = new Set<string>();
+      const foundIndexKeys = new Set<string>();
+
+      if (emails.length > 0) {
+        const rows = await this.db
+          .select({ email: students.email })
+          .from(students)
+          .where(inArray(sql`lower(${students.email})`, emails.map((e) => e.toLowerCase())));
+        for (const row of rows) foundEmails.add(row.email.toLowerCase());
+      }
+
+      if (indexTriples.length > 0) {
+        /*
+         * Matched as an OR of triples rather than three separate IN lists: filtering on each
+         * column independently would report a collision for a student who merely shares a smer
+         * with one row and an index with another.
+         */
+        const conditions = indexTriples.map((t) =>
+          and(
+            eq(students.smer, t.smer),
+            eq(students.indexNumber, t.indexNumber),
+            eq(students.enrollmentYear, t.enrollmentYear),
+          ),
+        );
+        const rows = await this.db
+          .select({ smer: students.smer, indexNumber: students.indexNumber, enrollmentYear: students.enrollmentYear })
+          .from(students)
+          .where(or(...conditions));
+        for (const row of rows) {
+          foundIndexKeys.add(indexKey(row.smer, row.indexNumber, row.enrollmentYear));
+        }
+      }
+
+      return Ok({ emails: foundEmails, indexKeys: foundIndexKeys });
+    } catch {
+      return Err("Greška pri pretrazi studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async saveMany(rows: Partial<Student>[]): Promise<Result<Student[]>> {
+    if (rows.length === 0) return Ok([]);
+    try {
+      const inserted = await this.db
+        .insert(students)
+        .values(rows as (typeof students.$inferInsert)[])
+        .returning();
+      return Ok(inserted.map(rowToStudent));
+    } catch {
+      return Err("Greška pri čuvanju studenata", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

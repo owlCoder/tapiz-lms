@@ -9,8 +9,9 @@ import {
 } from "../../../store/command-palette";
 import { useSearch, type SearchResult } from "../hooks/useSearch";
 import { useSearchExtras } from "../hooks/useSearchExtras";
+import { useCommands } from "../hooks/useCommands";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Search, X, Clock, ArrowRight } from "@tapizlabs/ui";
+import { Search, X, Clock, ArrowRight, Zap } from "@tapizlabs/ui";
 import type { NavEntry } from "../../../types/NavItem";
 import { createPortal } from "react-dom";
 
@@ -37,16 +38,19 @@ export function CommandPalette({ navItems }: Props) {
 
   const navResults = useSearch(query, navItems);
   const extraResults = useSearchExtras(query);
+  const commandResults = useCommands(query);
   const results = useMemo(() => {
     if (!query) return [];
     const seen = new Set<string>();
-    return [...navResults, ...extraResults].filter((r) => {
-      const key = r.to + r.label;
+    // Commands last: a query like "s" should surface pages first, since navigating is what the
+    // palette is mostly used for.
+    return [...navResults, ...extraResults, ...commandResults].filter((r) => {
+      const key = r.id ?? r.to + r.label;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
     });
-  }, [query, navResults, extraResults]);
+  }, [query, navResults, extraResults, commandResults]);
 
   // Suggested items when no query - first 5 nav items
   const allFlat = useMemo<SearchResult[]>(() => {
@@ -73,6 +77,13 @@ export function CommandPalette({ navItems }: Props) {
   }, [open]);
 
   const navigate_to = useCallback((item: SearchResult) => {
+    // A command runs in place. It is not added to recents: those are used to re-offer
+    // destinations, and re-offering "switch to dark theme" after you already did is noise.
+    if (item.run) {
+      setOpen(false);
+      item.run();
+      return;
+    }
     if (!item.to) return;
     if (query) addRecent(item.label);
     setOpen(false);
@@ -150,10 +161,15 @@ export function CommandPalette({ navItems }: Props) {
 
           {displayItems.map((item, i) => {
             const isActive = i === activeIdx;
-            const icon = (!query && showRecent) ? <Clock size={14} /> : (item.icon ?? <ArrowRight size={14} />);
+            const icon = (!query && showRecent)
+              ? <Clock size={14} />
+              : item.run
+                ? <Zap size={14} />
+                : (item.icon ?? <ArrowRight size={14} />);
             return (
               <button
-                key={item.to || item.label}
+                key={item.id ?? item.to ?? item.label}
+                type="button"
                 onMouseEnter={() => setActiveIdx(i)}
                 onClick={() => navigate_to(item)}
                 className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${isActive ? "border-primary-300/20 bg-primary-300/8 shadow-sm" : "border-transparent bg-transparent hover:bg-ink-300/50"}`}

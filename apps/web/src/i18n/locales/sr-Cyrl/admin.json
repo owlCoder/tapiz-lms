@@ -532,6 +532,61 @@
         "deleteTitle": "Обрисати налог {{firstName}} {{lastName}}?",
         "deleteDesc": "Налог ће бити трајно обрисан из базе. Ова акција се не може поништити.",
         "deleteLabel": "Обриши"
+      },
+      "import": {
+        "open": "Увези студенте",
+        "title": "Увоз студената",
+        "subtitle": "Креирајте налоге из списка",
+        "formatHint": "Отпремите CSV са једним студентом по реду. Први ред мора садржати називе колона испод; група није обавезна.",
+        "passwordHint": "Сваки студент добија имејл са подацима за пријаву и сам поставља лозинку при првом коришћењу.",
+        "chooseFile": "Изабери фајл",
+        "noFile": "Није изабран фајл",
+        "preview": "Провери фајл",
+        "commit": "Креирај {{count}} студената",
+        "cancel": "Откажи",
+        "close": "Затвори",
+        "summary": {
+          "total": "{{count}} редова",
+          "create": "{{count}} спремно",
+          "conflicts": "{{count}} већ постоји",
+          "errors": "{{count}} захтева пажњу"
+        },
+        "status": {
+          "create": "Спремно",
+          "error": "Захтева пажњу"
+        },
+        "table": {
+          "row": "Ред",
+          "name": "Име",
+          "email": "Имејл",
+          "index": "Индекс",
+          "status": "Резултат",
+          "empty": "Нема редова за приказ"
+        },
+        "codes": {
+          "MISSING_FIELD": "Обавезна колона је празна",
+          "DUPLICATE_IN_FILE": "Понавља се раније у фајлу",
+          "EMAIL_INVALID": "Неисправна имејл адреса",
+          "EMAIL_DOMAIN_RESTRICTED": "Имејл мора завршавати на {{domains}}",
+          "INDEX_NOT_A_NUMBER": "Индекс мора бити број",
+          "INDEX_RANGE_INVALID": "Индекс мора бити између 1 и 300",
+          "ENROLLMENT_YEAR_INVALID": "Година мора бити између 2012. и {{maxYear}}.",
+          "GROUP_RANGE_INVALID": "Група мора бити између 1 и 100",
+          "EMAIL_ALREADY_IN_USE": "Овај имејл већ има налог",
+          "INDEX_ALREADY_REGISTERED": "Овај индекс је већ заузет"
+        },
+        "result": {
+          "created": "Креирано студената: {{count}}",
+          "skipped": "Прескочено редова: {{count}}",
+          "emailsSent": "Послато имејл порука: {{count}}",
+          "emailsFailed": "Неиспоручено порука: {{count}}. Ти студенти могу користити опцију Заборављена лозинка."
+        },
+        "toasts": {
+          "committed": "Креирано студената: {{count}}"
+        },
+        "errors": {
+          "generic": "Фајл није могао бити обрађен"
+        }
       }
     },
     "license": {
@@ -689,7 +744,12 @@
       "colAvgAttendance": "Просечно присуство",
       "colAvgGrade": "Просечна пролазност",
       "unassigned": "Недодељено",
-      "noData": "-"
+      "noData": "-",
+      "colBalance": "Релативно оптерећење",
+      "balanceHigh": "Изнад просека",
+      "balanceLow": "Испод просека",
+      "balanceTypical": "Уобичајено",
+      "balanceCaption": "У поређењу са медијаном факултета од {{count}} термина."
     },
     "healthScore": {
       "activity": "Активност",

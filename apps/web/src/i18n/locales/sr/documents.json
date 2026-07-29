@@ -159,7 +159,8 @@
     "zoomOut": "Umanji",
     "zoomReset": "Vrati uvećanje",
     "pageOfShort": "{{n}} / {{total}}",
-    "placeholder": "Počnite da kucate…"
+    "placeholder": "Počnite da kucate…",
+    "groupLinks": "Linkovi"
   },
   "pdf": {
     "config": "Podešavanja",
@@ -239,7 +240,8 @@
     "folderCreated": "Folder kreiran.",
     "duplicated": "Dokument dupliran.",
     "moved": "Dokument premešten.",
-    "deleted": "Obrisano."
+    "deleted": "Obrisano.",
+    "bulkDownloaded": "Preuzimanje je spremno"
   },
   "errors": {
     "generic": "Došlo je do greške."
@@ -297,7 +299,8 @@
     "itemCount_other": "{{count}} stavki",
     "newHere": "Novi dokument ovde",
     "newFolderHere": "Novi folder ovde",
-    "editedAt": "izmenjeno {{when}}"
+    "editedAt": "izmenjeno {{when}}",
+    "downloadAllHere": "Preuzmi sve kao ZIP"
   },
   "presence": {
     "label_one": "{{count}} osoba u dokumentu",
@@ -461,10 +464,48 @@
         "name": "Grupni projekat",
         "description": "Tabela zaduženja, plan rada i napredak."
       }
-    }
+    },
+    "facultySection": "Sa vašeg fakulteta",
+    "facultyBy": "Sačuvao/la {{name}}",
+    "facultyShared": "Podeljeno sa vašim fakultetom",
+    "facultyHint": "Počinje od šablona sačuvanog na vašem fakultetu.",
+    "saveAs": "Sačuvaj kao šablon",
+    "saveAsTitle": "Sačuvaj kao šablon",
+    "saveAsDescription": "Kolege sa vašeg fakulteta mogu da započnu nove dokumente od ovog.",
+    "saveAsLabel": "Naziv šablona",
+    "saveAsConfirm": "Sačuvaj šablon",
+    "saveAsSuccess": "Šablon je sačuvan",
+    "saveAsDuplicate": "Šablon sa ovim nazivom već postoji."
   },
   "export": {
     "archiveSuccess": "Fajl je spreman za ponovni uvoz.",
     "archiveError": "Nismo uspeli da napravimo fajl. Pokušajte ponovo."
+  },
+  "link": {
+    "addTitle": "Dodaj link",
+    "editTitle": "Izmeni link",
+    "subtitle": "Povezuje se \"{{text}}\"",
+    "subtitleEmpty": "Adresa će biti umetnuta kao tekst linka.",
+    "urlLabel": "Adresa",
+    "urlPlaceholder": "primer.rs ili mailto:ime@fakultet.rs",
+    "invalid": "Unesite ispravnu veb ili imejl adresu.",
+    "add": "Dodaj link",
+    "save": "Sačuvaj",
+    "cancel": "Otkaži",
+    "remove": "Ukloni link",
+    "open": "Otvori link"
+  },
+  "find": {
+    "title": "Pretraga",
+    "placeholder": "Pretraži dokument",
+    "counter": "{{index}} od {{total}}",
+    "noMatches": "Nema rezultata",
+    "next": "Sledeći rezultat",
+    "previous": "Prethodni rezultat",
+    "caseSensitive": "Razlikuj velika i mala slova",
+    "replaceTitle": "Zamena",
+    "replacePlaceholder": "Zameni sa",
+    "replace": "Zameni",
+    "replaceAll": "Zameni sve"
   }
 }

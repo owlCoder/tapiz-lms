@@ -4,9 +4,17 @@ import type { NavEntry } from "../../../types/NavItem";
 
 export interface SearchResult {
   label: string;
+  /** Route to navigate to. Empty for command entries, which carry `run` instead. */
   to: string;
   group?: string;
   icon?: React.ReactNode;
+  /**
+   * Executed instead of navigating. Present only on command entries (#110) — a result with a
+   * `run` performs an action in place and closes the palette rather than changing route.
+   */
+  run?: () => void;
+  /** Stable id for command entries, whose `to` is empty and whose label is translated. */
+  id?: string;
 }
 
 function flattenNav(entries: NavEntry[]): SearchResult[] {

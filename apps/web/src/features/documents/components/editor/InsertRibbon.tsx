@@ -2,8 +2,9 @@ import { useRef, useState } from "react";
 import type { Editor } from "@tiptap/react";
 import { useTranslation } from "react-i18next";
 import { applyCaseTransform, type CaseTransform } from "./caseTransform";
-import { RibbonGroup, RibbonSeparator, ToolbarButton, ToolbarSelect, TableIcon, ImageIcon, RuleIcon } from "./ribbonPrimitives";
-import { TableInsertPicker } from "./TableInsertPicker";
+import * as Icon from "@tapizlabs/ui";
+import { RibbonGroup, RibbonSeparator, ToolbarButton, ToolbarSelect, TableIcon, ImageIcon, RuleIcon, LinkIcon, UnlinkIcon } from "./ribbonPrimitives";
+import { TableSizePicker } from "../../../../shared/components/ui/table/TableSizePicker";
 
 const CASE_TRANSFORMS: CaseTransform[] = ["upper", "lower", "title", "sentence"];
 
@@ -12,9 +13,11 @@ interface Props {
   onImageClick: () => void;
   /** Disables the image button while an upload is in flight. */
   imageUploading?: boolean;
+  /** Opens the link dialog for the current selection. */
+  onLinkClick: () => void;
 }
 
-export function InsertRibbon({ editor, onImageClick, imageUploading }: Props) {
+export function InsertRibbon({ editor, onImageClick, imageUploading, onLinkClick }: Props) {
   const { t } = useTranslation("documents");
   const tableBtnRef = useRef<HTMLButtonElement | null>(null);
   const [tablePickerOpen, setTablePickerOpen] = useState(false);
@@ -44,8 +47,9 @@ export function InsertRibbon({ editor, onImageClick, imageUploading }: Props) {
             <span className="text-[0.5625rem] leading-none">{t("editor.table")}</span>
           </button>
           {tablePickerOpen && (
-            <TableInsertPicker
+            <TableSizePicker
               anchor={tableAnchor}
+              formatSize={(rows, cols) => t("editor.tableSize", { rows, cols })}
               onClose={() => setTablePickerOpen(false)}
               onPick={(rows, cols) => {
                 editor.chain().focus().insertTable({ rows, cols, withHeaderRow: true }).run();
@@ -71,6 +75,39 @@ export function InsertRibbon({ editor, onImageClick, imageUploading }: Props) {
             <span className={imageUploading ? "animate-pulse" : undefined}><ImageIcon size={22} /></span>
             <span className="text-[0.5625rem] leading-none">{t("editor.image")}</span>
           </button>
+        </div>
+      </RibbonGroup>
+
+      <RibbonSeparator />
+
+      {/* Links */}
+      <RibbonGroup label={t("editor.groupLinks")}>
+        <div className="flex h-full items-center gap-1">
+          <ToolbarButton
+            title={editor.isActive("link") ? t("link.editTitle") : t("link.addTitle")}
+            active={editor.isActive("link")}
+            onClick={onLinkClick}
+          >
+            <LinkIcon />
+          </ToolbarButton>
+          <ToolbarButton
+            title={t("link.remove")}
+            disabled={!editor.isActive("link")}
+            onClick={() => editor.chain().focus().unsetLink().run()}
+          >
+            <UnlinkIcon />
+          </ToolbarButton>
+          <ToolbarButton
+            title={t("link.open")}
+            disabled={!editor.isActive("link")}
+            onClick={() => {
+              const href = editor.getAttributes("link").href as string | undefined;
+              // `noopener` matters here: without it the opened tab can navigate this one away.
+              if (href) window.open(href, "_blank", "noopener,noreferrer");
+            }}
+          >
+            <Icon.ExternalLink size={15} />
+          </ToolbarButton>
         </div>
       </RibbonGroup>
 

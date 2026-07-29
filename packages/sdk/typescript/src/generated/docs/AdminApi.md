@@ -23,6 +23,8 @@ All URIs are relative to */api*
 |[**departmentQuotaGet**](#departmentquotaget) | **GET** /admin/departments/{departmentId}/quota | |
 |[**departmentQuotaUpsert**](#departmentquotaupsert) | **PUT** /admin/departments/{departmentId}/quota | |
 |[**departmentUsageList**](#departmentusagelist) | **GET** /admin/faculties/{facultyId}/department-usage | |
+|[**studentImportCommit**](#studentimportcommit) | **POST** /admin/students/import/commit | |
+|[**studentImportPreview**](#studentimportpreview) | **POST** /admin/students/import/preview | |
 
 # **adminInstitutionCreateChair**
 > InstitutionListChairsByDepartment200ResponseInner adminInstitutionCreateChair(adminInstitutionCreateChairRequest)
@@ -1080,6 +1082,116 @@ const { status, data } = await apiInstance.departmentUsageList(
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **studentImportCommit**
+> StudentImportCommit200Response studentImportCommit(studentImportPreviewRequest)
+
+
+### Example
+
+```typescript
+import {
+    AdminApi,
+    Configuration,
+    StudentImportPreviewRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AdminApi(configuration);
+
+let studentImportPreviewRequest: StudentImportPreviewRequest; //
+
+const { status, data } = await apiInstance.studentImportCommit(
+    studentImportPreviewRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **studentImportPreviewRequest** | **StudentImportPreviewRequest**|  | |
+
+
+### Return type
+
+**StudentImportCommit200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **studentImportPreview**
+> StudentImportPreview200Response studentImportPreview(studentImportPreviewRequest)
+
+
+### Example
+
+```typescript
+import {
+    AdminApi,
+    Configuration,
+    StudentImportPreviewRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AdminApi(configuration);
+
+let studentImportPreviewRequest: StudentImportPreviewRequest; //
+
+const { status, data } = await apiInstance.studentImportPreview(
+    studentImportPreviewRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **studentImportPreviewRequest** | **StudentImportPreviewRequest**|  | |
+
+
+### Return type
+
+**StudentImportPreview200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

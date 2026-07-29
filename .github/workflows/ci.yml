@@ -1,0 +1,147 @@
+name: CI
+
+# Runs the checks that were previously local-only (see apps/api/CLAUDE.md and
+# apps/web/CLAUDE.md). Jobs are split so a failure names the layer that broke
+# rather than one opaque red X.
+#
+# Two tiers on purpose:
+#   - `quality` / `api` / `web` gate merges. Every check in them passes on a
+#     clean tree today, so a red build always means "this PR broke something".
+#   - `debt` is informational (continue-on-error). It runs three audits that
+#     already fail at HEAD; gating on them would make CI red on arrival and
+#     train everyone to ignore it. See the job comment for the counts.
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+  workflow_dispatch:
+
+# A new push to the same branch makes the previous run obsolete.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The generated SDK is committed, and Java drives the OpenAPI generator used
+  # by the drift gate; both matter only in `quality`.
+  NODE_VERSION: "24"
+
+jobs:
+  # Contract drift: regenerates the OpenAPI doc + TS/Kotlin SDKs and fails if
+  # the result differs from what is committed. Catches "changed a contract,
+  # forgot to regenerate" — which is exactly how this repo drifted before.
+  quality:
+    name: Contract drift
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      # openapi-generator-cli is a Java tool; without a JDK the generate step
+      # fails with a bare "command not found" that looks unrelated.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - run: npm ci
+
+      - name: Check generated contracts are committed
+        run: npm run generate:contracts:check
+
+  api:
+    name: API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck --workspace=apps/api
+
+      - name: Build
+        run: npm run build --workspace=apps/api
+
+      # 995 tests at time of writing. The suite intentionally asserts that bad
+      # response shapes are rejected, so the log contains ZodError noise on a
+      # fully passing run; trust the exit code, not the presence of "error".
+      - name: Tests
+        run: npm test --workspace=apps/api
+
+  web:
+    name: Web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint --workspace=apps/web
+
+      - name: Typecheck
+        run: npm run typecheck --workspace=apps/web
+
+      - name: Tests
+        run: npm test --workspace=apps/web
+
+      - name: Locale parity
+        run: npm run audit:locales --workspace=apps/web
+
+      - name: Circular dependencies
+        run: npm run audit:cycles --workspace=apps/web
+
+      # `build` runs `tsc -b && vite build` and depends on the SDK being built
+      # first (its own prebuild handles that). Kept last: it is the slowest step
+      # and the least likely to fail on its own once typecheck is green.
+      - name: Build
+        run: npm run build --workspace=apps/web
+
+  # Pre-existing violations, tracked but not gating. Each of these fails at HEAD
+  # today, so they are reported rather than enforced:
+  #   audit:font-scale  — 20 px-sized text declarations (mostly slides.css)
+  #   audit:dead        — 3 orphan modules
+  #   audit:plan-catalog— `boards_unlimited` present in backend, absent in frontend
+  # Fix a category, then move its step up into the `web` job to lock it in.
+  debt:
+    name: Known debt (non-blocking)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci
+
+      - name: Font scale
+        if: always()
+        run: npm run audit:font-scale --workspace=apps/web
+
+      - name: Dead code
+        if: always()
+        run: npm run audit:dead --workspace=apps/web
+
+      - name: Plan catalog parity
+        if: always()
+        run: npm run audit:plan-catalog --workspace=apps/web

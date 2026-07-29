@@ -1273,3 +1273,118 @@ html.a11y-reduce-motion .slides-player-stage,
 html.a11y-reduce-motion .slides-player-overview {
   animation-duration: 1ms !important;
 }
+
+/* --- Speaker notes -------------------------------------------------------
+   Sits between the canvas and the zoom bar. `flex: 0 0 auto` keeps it out of
+   the canvas's flex growth so expanding it shrinks the slide rather than
+   pushing the zoom bar off the bottom. */
+.slides-notes-pane {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-ink-200);
+}
+
+.slides-notes-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  color: var(--color-txt-3);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-align: left;
+  transition: color 0.15s ease;
+}
+
+.slides-notes-header:hover {
+  color: var(--color-txt-1);
+}
+
+/* Collapsed peek at the first line, so a slide with notes is recognisable
+   without expanding the pane. */
+.slides-notes-preview {
+  overflow: hidden;
+  color: var(--color-txt-4);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slides-notes-hint {
+  margin-left: auto;
+  color: var(--color-txt-4);
+  font-weight: 400;
+}
+
+.slides-notes-textarea {
+  min-height: 4.5rem;
+  max-height: 11rem;
+  padding: 0 0.75rem 0.6rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-txt-1);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.slides-notes-textarea::placeholder {
+  color: var(--color-txt-4);
+}
+
+.slides-notes-textarea:focus {
+  outline: 0;
+}
+
+.slides-notes-textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* --- Deck-wide find & replace (Ctrl+F) ----------------------------------- */
+.slides-find-panel {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex: 0 0 auto;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-ink-200);
+}
+
+.slides-find-panel > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 28px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--color-txt-2);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.slides-find-panel > button:hover:not(:disabled) {
+  background: var(--color-ink-300);
+  color: var(--color-txt-1);
+}
+
+.slides-find-panel > button:disabled {
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.slides-find-panel > button.is-active {
+  border-color: color-mix(in srgb, var(--color-primary-300) 25%, transparent);
+  background: color-mix(in srgb, var(--color-primary-300) 12%, transparent);
+  color: var(--color-primary-300);
+}
+
+.slides-find-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--color-border);
+}

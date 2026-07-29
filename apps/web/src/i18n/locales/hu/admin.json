@@ -532,6 +532,61 @@
         "deleteTitle": "Törli {{firstName}} {{lastName}} fiókját?",
         "deleteDesc": "A fiók véglegesen törlődik az adatbázisból. Ez a művelet nem vonható vissza.",
         "deleteLabel": "Törlés"
+      },
+      "import": {
+        "open": "Hallgatók importálása",
+        "title": "Hallgatók importálása",
+        "subtitle": "Fiókok létrehozása névsorból",
+        "formatHint": "Töltsön fel egy CSV fájlt soronként egy hallgatóval. Az első sorban az alábbi oszlopnevek szerepeljenek; a grupa nem kötelező.",
+        "passwordHint": "Minden hallgató e-mailt kap a belépési adatokkal, és az első használatkor saját jelszót állít be.",
+        "chooseFile": "Fájl kiválasztása",
+        "noFile": "Nincs kiválasztott fájl",
+        "preview": "Fájl ellenőrzése",
+        "commit": "{{count}} hallgató létrehozása",
+        "cancel": "Mégse",
+        "close": "Bezárás",
+        "summary": {
+          "total": "{{count}} sor",
+          "create": "{{count}} kész",
+          "conflicts": "{{count}} már létezik",
+          "errors": "{{count}} javítandó"
+        },
+        "status": {
+          "create": "Kész",
+          "error": "Javítandó"
+        },
+        "table": {
+          "row": "Sor",
+          "name": "Név",
+          "email": "E-mail",
+          "index": "Index",
+          "status": "Eredmény",
+          "empty": "Nincs megjeleníthető sor"
+        },
+        "codes": {
+          "MISSING_FIELD": "Egy kötelező oszlop üres",
+          "DUPLICATE_IN_FILE": "Korábban már szerepel a fájlban",
+          "EMAIL_INVALID": "Érvénytelen e-mail cím",
+          "EMAIL_DOMAIN_RESTRICTED": "Az e-mail címnek {{domains}} végződésűnek kell lennie",
+          "INDEX_NOT_A_NUMBER": "Az index csak szám lehet",
+          "INDEX_RANGE_INVALID": "Az index 1 és 300 közötti lehet",
+          "ENROLLMENT_YEAR_INVALID": "Az év 2012 és {{maxYear}} közötti lehet",
+          "GROUP_RANGE_INVALID": "A csoport 1 és 100 közötti lehet",
+          "EMAIL_ALREADY_IN_USE": "Ehhez az e-mail címhez már tartozik fiók",
+          "INDEX_ALREADY_REGISTERED": "Ez az index már foglalt"
+        },
+        "result": {
+          "created": "{{count}} hallgató létrehozva",
+          "skipped": "{{count}} sor kihagyva",
+          "emailsSent": "{{count}} e-mail elküldve",
+          "emailsFailed": "{{count}} e-mailt nem sikerült kézbesíteni. Ezek a hallgatók az Elfelejtett jelszó funkciót használhatják."
+        },
+        "toasts": {
+          "committed": "{{count}} hallgató létrehozva"
+        },
+        "errors": {
+          "generic": "A fájlt nem sikerült feldolgozni"
+        }
       }
     },
     "license": {
@@ -689,7 +744,12 @@
       "colAvgAttendance": "Átl. részvétel",
       "colAvgGrade": "Átl. sikeres arány",
       "unassigned": "Nincs hozzárendelve",
-      "noData": "-"
+      "noData": "-",
+      "colBalance": "Relatív terhelés",
+      "balanceHigh": "Átlag feletti",
+      "balanceLow": "Átlag alatti",
+      "balanceTypical": "Szokásos",
+      "balanceCaption": "A kar {{count}} alkalmas mediánjához viszonyítva."
     },
     "healthScore": {
       "activity": "Aktivitás",

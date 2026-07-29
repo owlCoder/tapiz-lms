@@ -532,6 +532,61 @@
         "deleteTitle": "Supprimer le compte de {{firstName}} {{lastName}} ?",
         "deleteDesc": "Le compte sera définitivement supprimé de la base de données. Cette action est irréversible.",
         "deleteLabel": "Supprimer"
+      },
+      "import": {
+        "open": "Importer des étudiants",
+        "title": "Import d'étudiants",
+        "subtitle": "Créez des comptes à partir d'une liste",
+        "formatHint": "Importez un fichier CSV avec un étudiant par ligne. La première ligne doit contenir les noms de colonnes ci-dessous ; grupa est facultatif.",
+        "passwordHint": "Chaque étudiant reçoit un e-mail avec ses identifiants et choisit son mot de passe à la première connexion.",
+        "chooseFile": "Choisir un fichier",
+        "noFile": "Aucun fichier sélectionné",
+        "preview": "Vérifier le fichier",
+        "commit": "Créer {{count}} étudiants",
+        "cancel": "Annuler",
+        "close": "Fermer",
+        "summary": {
+          "total": "{{count}} lignes",
+          "create": "{{count}} prêtes",
+          "conflicts": "{{count}} déjà existantes",
+          "errors": "{{count}} à corriger"
+        },
+        "status": {
+          "create": "Prêt",
+          "error": "À corriger"
+        },
+        "table": {
+          "row": "Ligne",
+          "name": "Nom",
+          "email": "E-mail",
+          "index": "Numéro",
+          "status": "Résultat",
+          "empty": "Aucune ligne à afficher"
+        },
+        "codes": {
+          "MISSING_FIELD": "Une colonne obligatoire est vide",
+          "DUPLICATE_IN_FILE": "Déjà présent plus haut dans le fichier",
+          "EMAIL_INVALID": "Adresse e-mail non valide",
+          "EMAIL_DOMAIN_RESTRICTED": "L'e-mail doit se terminer par {{domains}}",
+          "INDEX_NOT_A_NUMBER": "Le numéro doit être un nombre",
+          "INDEX_RANGE_INVALID": "Le numéro doit être compris entre 1 et 300",
+          "ENROLLMENT_YEAR_INVALID": "L'année doit être comprise entre 2012 et {{maxYear}}",
+          "GROUP_RANGE_INVALID": "Le groupe doit être compris entre 1 et 100",
+          "EMAIL_ALREADY_IN_USE": "Cet e-mail possède déjà un compte",
+          "INDEX_ALREADY_REGISTERED": "Ce numéro est déjà attribué"
+        },
+        "result": {
+          "created": "{{count}} étudiants créés",
+          "skipped": "{{count}} lignes ignorées",
+          "emailsSent": "{{count}} e-mails envoyés",
+          "emailsFailed": "{{count}} e-mails n'ont pas pu être remis. Ces étudiants peuvent utiliser Mot de passe oublié."
+        },
+        "toasts": {
+          "committed": "{{count}} étudiants créés"
+        },
+        "errors": {
+          "generic": "Le fichier n'a pas pu être traité"
+        }
       }
     },
     "license": {
@@ -689,7 +744,12 @@
       "colAvgAttendance": "Présence moy.",
       "colAvgGrade": "Taux de réussite moy.",
       "unassigned": "Non assigné",
-      "noData": "-"
+      "noData": "-",
+      "colBalance": "Charge relative",
+      "balanceHigh": "Au-dessus de la normale",
+      "balanceLow": "En dessous de la normale",
+      "balanceTypical": "Normale",
+      "balanceCaption": "Par rapport à la médiane de la faculté de {{count}} séances."
     },
     "healthScore": {
       "activity": "Activité",

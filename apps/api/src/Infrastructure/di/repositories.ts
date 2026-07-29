@@ -20,6 +20,7 @@ import { buildFlashcardRepositories } from "./repositories/buildFlashcardReposit
 import { buildDocumentRepositories } from "./repositories/buildDocumentRepositories";
 import { DocumentRepository } from "../repositories/documents/DocumentRepository";
 import { DocumentFolderRepository } from "../repositories/documents/DocumentFolderRepository";
+import { DocumentTemplateRepository } from "../repositories/documents/DocumentTemplateRepository";
 import { buildDeckRepositories } from "./repositories/buildDeckRepositories";
 import { DeckRepository } from "../repositories/decks/DeckRepository";
 import { DeckFolderRepository } from "../repositories/decks/DeckFolderRepository";
@@ -145,6 +146,7 @@ export interface AppRepositories extends PlanningRepositories, InfraRepositories
   activityLogRepo:        IActivityLogRepository;
   documentRepo:           DocumentRepository;
   documentFolderRepo:     DocumentFolderRepository;
+  documentTemplateRepo:   DocumentTemplateRepository;
   deckRepo:               DeckRepository;
   deckFolderRepo:         DeckFolderRepository;
   apiKeyRepo:             ApiKeyRepository;

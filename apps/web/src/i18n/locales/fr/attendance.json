@@ -20,7 +20,7 @@
     "deleteTitle": "Supprimer la présence",
     "deleteDesc": "La présence de l'étudiant {{name}} pour la séance n°{{number}} sera définitivement supprimée."
   },
-  "exportPdf": "Exporter les présences en PDF",
+  "exportPdf": "Exporter",
   "exportDialog": {
     "title": "Exporter les présences en PDF",
     "scopeLabel": "Que faut-il exporter",
@@ -241,5 +241,18 @@
     "Laboratorijske vežbe": "Travaux pratiques",
     "Konsultacije": "Consultations",
     "all": "Tous"
+  },
+  "exportMenu": {
+    "records": "Registre des présences",
+    "rosterSheet": "Feuille d'émargement vierge"
+  },
+  "rosterDialog": {
+    "title": "Imprimer la feuille d'émargement",
+    "hint_one": "Feuille pour {{count}} étudiant inscrit, avec espace pour signer.",
+    "hint_other": "Feuille pour {{count}} étudiants inscrits, avec espace pour signer.",
+    "sessionLabel": "Séance",
+    "noSession": "Sans séance (en-tête vierge)",
+    "confirm": "Télécharger la feuille",
+    "cancel": "Annuler"
   }
 }

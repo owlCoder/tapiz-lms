@@ -16,6 +16,20 @@ export interface IStudentBaseRepository {
   findByEmail(email: string): Promise<Result<Student | null>>;
   findByIndexNumber(smer: string, indexNumber: number, enrollmentYear: number): Promise<Result<Student | null>>;
   save(student: Partial<Student>): Promise<Result<Student>>;
+  /**
+   * Bulk existence check for a roster import: which of these emails and which of these
+   * (smer, indexNumber, enrollmentYear) triples are already taken.
+   *
+   * Deliberately global, not faculty-scoped, because both constraints are global — `email` is
+   * unique across the table and the partial unique index spans all faculties. Two queries total,
+   * regardless of row count, so an import cannot fan out per-row DB calls.
+   */
+  findExistingIdentities(
+    emails: string[],
+    indexTriples: { smer: string; indexNumber: number; enrollmentYear: number }[],
+  ): Promise<Result<{ emails: Set<string>; indexKeys: Set<string> }>>;
+  /** Insert many students in one statement. Used only by the roster import. */
+  saveMany(rows: Partial<Student>[]): Promise<Result<Student[]>>;
   update(student: Student): Promise<Result<Student>>;
   count(): Promise<Result<number>>;
   countActiveByFaculty(facultyId: number): Promise<Result<number>>;

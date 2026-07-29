@@ -119,7 +119,20 @@
     "blueprint07Hint": "Apply the complete Blueprint 07 visual system to this presentation",
     "exportArchive": "Export .tapizdeck",
     "exportArchiveBusy": "Exporting...",
-    "exportArchiveHint": "Portable Tapiz file with all images, ready to import again."
+    "exportArchiveHint": "Portable Tapiz file with all images, ready to import again.",
+    "alignGroup": "Align",
+    "alignLeft": "Align left",
+    "alignCenterX": "Center horizontally",
+    "alignRight": "Align right",
+    "alignTop": "Align top",
+    "alignCenterY": "Center vertically",
+    "alignBottom": "Align bottom",
+    "distributeH": "Distribute horizontally",
+    "distributeV": "Distribute vertically",
+    "tableGroup": "Table",
+    "addTable": "Table",
+    "tableGroupHint": "Rows and columns",
+    "tableSize": "{{rows}} x {{cols}} table"
   },
   "about": {
     "panelTitle": "About",
@@ -180,7 +193,8 @@
       "text": "Text",
       "image": "Image",
       "shape": "Shape",
-      "line": "Line"
+      "line": "Line",
+      "table": "Table"
     },
     "spacingOptions": "Spacing options...",
     "spacingDialogTitle": "Text spacing",
@@ -383,5 +397,30 @@
     "bringFront": "Bring to front",
     "sendBack": "Send to back",
     "delete": "Delete"
+  },
+  "notes": {
+    "title": "Speaker notes",
+    "hint": "Only you see these while presenting",
+    "placeholder": "Add notes for this slide...",
+    "expand": "Show speaker notes",
+    "collapse": "Hide speaker notes"
+  },
+  "find": {
+    "placeholder": "Find in presentation",
+    "counter": "{{index}} of {{total}}",
+    "noMatches": "No matches",
+    "next": "Next match",
+    "previous": "Previous match",
+    "caseSensitive": "Match case",
+    "replacePlaceholder": "Replace with",
+    "replace": "Replace",
+    "replaceAll": "Replace all",
+    "close": "Close search"
+  },
+  "presence": {
+    "label_one": "{{count}} person in this presentation",
+    "label_other": "{{count}} people in this presentation",
+    "editingBy": "{{name}} is editing",
+    "viewingBy": "{{name}} is viewing"
   }
 }

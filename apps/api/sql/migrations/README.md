@@ -53,6 +53,40 @@ This mattered because `AttendanceBaseRepository` reads the table inside a
 `Promise.all` with no feature flag or fallback, and
 `RetentionService.upsertAttendanceSummaries` writes it.
 
+## Pending: `2026-07-29_document_templates.sql`
+
+**Not yet applied to prod.** Creates `document_templates` for the faculty
+"save as template" feature (proposal #171).
+
+Apply it before or together with the deploy that ships the feature:
+`DocumentTemplateRepository` reads and writes the table unconditionally, so the
+template gallery's faculty section errors without it. The file is additive and
+`IF NOT EXISTS` throughout, so applying it early is harmless.
+
+Two deliberate choices, both explained in the file's header: `faculty_id` is a
+bare integer (not an FK) because faculties are control-plane data and documents
+are tenant data, and `created_by` is `ON DELETE SET NULL` so a template survives
+its author's account being removed.
+
+## Pending: `2026-07-29_invoice_dunning.sql`
+
+**Not yet applied to prod.** Adds `dunning_stage` / `dunning_last_sent_at` to
+`billing.invoices` plus a partial index, for overdue-invoice reminders
+(proposal #163).
+
+Apply it before or together with the deploy that ships the feature:
+`InvoiceRepository`'s row mapper reads both columns and
+`findOverdueForDunning`/`advanceDunningStage` query them, so every invoice read
+breaks without it — not just the reminder job. The file is additive and
+`IF NOT EXISTS` throughout, so applying it early is harmless.
+
+`dunning_stage` is a counter rather than a "last reminded at" timestamp on
+purpose: reminders follow a fixed 7/14/30-day schedule and each level must go
+out exactly once, so re-running the cron the same day must be a no-op. The
+service advances the stage conditionally (`WHERE dunning_stage = <expected>
+AND status = 'issued' AND paid_at IS NULL`), which is what makes overlapping
+runs and a payment landing mid-send safe.
+
 ## Gotcha: prod has three schemas
 
 `public`, `billing`, `cron`. The billing tables (`invoices`, `invoice_lines`,

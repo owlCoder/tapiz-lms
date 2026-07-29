@@ -8,7 +8,7 @@ import { useSubjectAssistants } from "../../subjects";
 import { useDocumentLease } from "../hooks/useDocumentLease";
 import { useDocumentPresence } from "../hooks/useDocumentPresence";
 import { useAuth } from "../../auth/hooks/useAuth";
-import { DocumentPresenceBar } from "./DocumentPresenceBar";
+import { PresenceBar } from "../../../shared/components/ui/PresenceBar";
 import { useDocumentAutosave, type DocumentDraft } from "../hooks/useDocumentAutosave";
 import type { TiptapDoc } from "../models/DocumentContent";
 import { EMPTY_DOC } from "../models/DocumentContent";
@@ -22,6 +22,7 @@ import { useToast } from "../../../shared/hooks/useToast";
 import { DocumentEditorTiptap } from "./DocumentEditorTiptap";
 import { SaveStatusIndicator } from "./SaveStatusIndicator";
 import { DocumentPdfConfigPanel } from "./DocumentPdfConfigPanel";
+import { LinkDialog } from "./editor/LinkDialog";
 import { DocumentToolbar } from "./DocumentToolbar";
 import { HelpPanel } from "./editor/HelpPanel";
 import "./editor/documentRibbon.css";
@@ -29,6 +30,7 @@ import { RibbonTabs } from "./editor/RibbonTabs";
 import { type RibbonTab } from "./editor/ribbonTabTypes";
 import { LayoutRibbon } from "./editor/LayoutRibbon";
 import { ReviewPanel } from "./editor/ReviewPanel";
+import { FindReplacePanel } from "./editor/FindReplacePanel";
 import { ReferencesPanel } from "./editor/ReferencesPanel";
 
 interface Props {
@@ -107,6 +109,10 @@ export function DocumentEditor({ documentId, onBack }: Props) {
   const [wordCount, setWordCount] = useState(0);
   const [, setEditorTick] = useState(0);
   const [uploadingImage, setUploadingImage] = useState(false);
+  /** Link dialog: `href`/`text` are snapshotted when it opens, not read live from the selection. */
+  const [linkState, setLinkState] = useState<{ open: boolean; href: string; text: string }>({
+    open: false, href: "", text: "",
+  });
   const [editorFullscreen, setEditorFullscreen] = useState(false);
   const [exportingPdf, setExportingPdf] = useState(false);
   const [exportingArchive, setExportingArchive] = useState(false);
@@ -234,6 +240,39 @@ export function DocumentEditor({ documentId, onBack }: Props) {
     if (!editable) return;
     fileInputRef.current?.click();
   }, [editable]);
+
+  /*
+   * Link dialog. The href is read when opening rather than on every render so the dialog keeps
+   * showing what the user is editing even as the selection shifts underneath it.
+   */
+  const onLinkClick = useCallback(() => {
+    if (!editable || !editorInstance) return;
+    const { from, to } = editorInstance.state.selection;
+    setLinkState({
+      open: true,
+      href: (editorInstance.getAttributes("link").href as string | undefined) ?? "",
+      text: editorInstance.state.doc.textBetween(from, to, " "),
+    });
+  }, [editable, editorInstance]);
+
+  const applyLink = useCallback((href: string) => {
+    if (!editorInstance) return;
+    const { from, to } = editorInstance.state.selection;
+    const chain = editorInstance.chain().focus();
+    // With nothing selected there is no text to carry the mark, so insert the URL as its own
+    // linked text rather than silently doing nothing.
+    if (from === to && !editorInstance.isActive("link")) {
+      chain.insertContent({ type: "text", text: href, marks: [{ type: "link", attrs: { href } }] }).run();
+    } else {
+      chain.extendMarkRange("link").setLink({ href }).run();
+    }
+    setLinkState((state) => ({ ...state, open: false }));
+  }, [editorInstance]);
+
+  const removeLink = useCallback(() => {
+    editorInstance?.chain().focus().extendMarkRange("link").unsetLink().run();
+    setLinkState((state) => ({ ...state, open: false }));
+  }, [editorInstance]);
 
   const onImageSelected = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -491,7 +530,7 @@ export function DocumentEditor({ documentId, onBack }: Props) {
                 {wordCount} {t("review.words").toLowerCase()}
               </span>
             )}
-            <DocumentPresenceBar members={presenceMembers} />
+            <PresenceBar members={presenceMembers} namespace="documents" />
             <ToolButton
               onClick={onDownloadPdf}
               title={exportingPdf ? t("actions.exportPdfBusy") : t("actions.exportPdf")}
@@ -541,10 +580,15 @@ export function DocumentEditor({ documentId, onBack }: Props) {
             activeTab === "references" ? "tapiz-doc-ribbon is-list" : "tapiz-doc-ribbon"
           }`}
         >
-          {activeTab === "review" && <ReviewPanel editor={editorInstance} />}
+          {activeTab === "review" && (
+            <>
+              <ReviewPanel editor={editorInstance} />
+              <FindReplacePanel editor={editorInstance} editable={editorEditable} />
+            </>
+          )}
           {activeTab === "references" && <ReferencesPanel editor={editorInstance} />}
           {(activeTab === "home" || activeTab === "insert") && editorEditable && editorInstance && (
-            <DocumentToolbar editor={editorInstance} onImageClick={onImageClick} mode={activeTab} imageUploading={uploadingImage} />
+            <DocumentToolbar editor={editorInstance} onImageClick={onImageClick} mode={activeTab} imageUploading={uploadingImage} onLinkClick={onLinkClick} />
           )}
           {(activeTab === "header" || activeTab === "footer") && (
             <DocumentPdfConfigPanel
@@ -607,6 +651,15 @@ export function DocumentEditor({ documentId, onBack }: Props) {
           onCancel={() => setConfirmLeave(false)}
         />
       ) : null}
+
+      <LinkDialog
+        isOpen={linkState.open}
+        initialHref={linkState.href}
+        selectedText={linkState.text}
+        onClose={() => setLinkState((state) => ({ ...state, open: false }))}
+        onSubmit={applyLink}
+        onRemove={removeLink}
+      />
 
       <SidePanel
         isOpen={isHelpOpen}

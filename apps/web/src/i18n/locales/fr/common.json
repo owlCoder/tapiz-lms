@@ -190,7 +190,21 @@
     "recent": "Récent",
     "suggested": "Suggéré",
     "navigate": "naviguer",
-    "select": "sélectionner"
+    "select": "sélectionner",
+    "commandsGroup": "Commandes",
+    "commands": {
+      "themeDark": "Passer au thème sombre",
+      "themeLight": "Passer au thème clair",
+      "themeAuto": "Suivre le thème du système",
+      "logout": "Se déconnecter",
+      "language": {
+        "sr": "Changer la langue en serbe (latin)",
+        "sr-Cyrl": "Changer la langue en serbe (cyrillique)",
+        "en": "Changer la langue en anglais",
+        "fr": "Changer la langue en français",
+        "hu": "Changer la langue en hongrois"
+      }
+    }
   },
   "institutionSetup": {
     "badge": "Tapiz LMS · paramètres",
@@ -427,5 +441,8 @@
   "finder": {
     "canEdit": "Modification",
     "viewOnly": "Lecture seule"
+  },
+  "undo": {
+    "action": "Annuler ({{seconds}})"
   }
 }

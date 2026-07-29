@@ -32,6 +32,7 @@ import { createKnowledgeRouter }      from "../../Presentation/routes/knowledge/
 import { createInstitutionRouter }    from "../../Presentation/routes/institution/institutionRoutes";
 import { createAdminRouter }          from "../../Presentation/routes/admin/adminRoutes";
 import { createDepartmentQuotaRouter } from "../../Presentation/routes/admin/departmentQuotaRoutes";
+import { createStudentImportRouter } from "../../Presentation/routes/admin/studentImportRoutes";
 import { createFacultyManagerRouter } from "../../Presentation/routes/faculty-manager/facultyManagerRoutes";
 import { createOAuthRouter }          from "../../Presentation/routes/oauth/oauthRoutes";
 import { createTodoRouter }           from "../../Presentation/routes/todo/todoRoutes";
@@ -93,6 +94,7 @@ export interface AppRouters {
   institution:    Hono;
   admin:          Hono;
   departmentQuota: Hono;
+  studentImport: Hono;
   facultyManager: Hono;
   oauth:          Hono;
   todos:          Hono;
@@ -162,6 +164,7 @@ export function buildContainer(db: Db): AppContainer {
     institution:    createInstitutionRouter(services.institutionService, repos.studyProgramRepo, services.auditService),
     admin:          createAdminRouter(services.adminService, services.institutionService, services.auditService),
     departmentQuota: createDepartmentQuotaRouter(services.departmentQuotaService, repos.departmentRepo),
+    studentImport:  createStudentImportRouter(services.studentImportService),
     facultyManager: createFacultyManagerRouter(services.fmService, services.auditService, services.facultyAnalyticsService),
     oauth:          createOAuthRouter(repos.oauthProfileRepo, repos.oauthGrantRepo),
     todos:          createTodoRouter(services.todoService),
@@ -172,16 +175,16 @@ export function buildContainer(db: Db): AppContainer {
     resourceBooking: createResourceBookingRouter(services.resourceBookingService),
     timetable:       createTimetableRouter(services.timetableService, services.timetablePdfClient),
     activityLog:    createActivityLogRouter(services.activityLogService),
-    documents:      createDocumentRouter(services.documentService, services.inlineImageService, services.realtimeTokenService, services.tapizTransferService),
+    documents:      createDocumentRouter(services.documentService, services.inlineImageService, services.realtimeTokenService, services.tapizTransferService, services.documentTemplateService),
     documentFolders: createDocumentFolderRouter(services.documentFolderService),
-    decks:          createDeckRouter(services.deckService, services.deckPdfClient, services.inlineImageService, services.tapizTransferService),
+    decks:          createDeckRouter(services.deckService, services.deckPdfClient, services.inlineImageService, services.tapizTransferService, services.realtimeTokenService),
     deckFolders:    createDeckFolderRouter(services.deckFolderService),
     plans:           createPlanRouter(services.planDefinitionService),
     adminLicenses:   createAdminLicenseRouter(services.licenseService),
     adminPlans:      createAdminPlanRouter(services.planDefinitionService),
     licenses:        createLicenseRouter(services.licenseService),
     billing:         createBillingRouter(services.invoiceService),
-    billingUsageSnapshotCron: createBillingUsageSnapshotCronRouter(services.invoiceService),
+    billingUsageSnapshotCron: createBillingUsageSnapshotCronRouter(services.invoiceService, services.invoiceDunningService),
     mailbox:         createMailboxRouter(services.mailboxClient),
     storageSettings: createStorageSettingsRouter(services.storageSettingsService),
     exams:           createExamRouter(services.examService),

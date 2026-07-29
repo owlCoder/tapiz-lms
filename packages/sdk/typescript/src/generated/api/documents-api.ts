@@ -34,6 +34,8 @@ import type { DocumentCreateRequest } from '../model';
 // @ts-ignore
 import type { DocumentDuplicateRequest } from '../model';
 // @ts-ignore
+import type { DocumentExportArchiveBulkRequest } from '../model';
+// @ts-ignore
 import type { DocumentFolderCreate201Response } from '../model';
 // @ts-ignore
 import type { DocumentFolderCreateRequest } from '../model';
@@ -45,6 +47,14 @@ import type { DocumentFolderUpdateRequest } from '../model';
 import type { DocumentMoveRequest } from '../model';
 // @ts-ignore
 import type { DocumentRealtimeToken200Response } from '../model';
+// @ts-ignore
+import type { DocumentTemplateCreateRequest } from '../model';
+// @ts-ignore
+import type { DocumentTemplateGet200Response } from '../model';
+// @ts-ignore
+import type { DocumentTemplateList200ResponseInner } from '../model';
+// @ts-ignore
+import type { DocumentTemplateUpdateRequest } from '../model';
 // @ts-ignore
 import type { DocumentTree200Response } from '../model';
 // @ts-ignore
@@ -250,6 +260,44 @@ export const DocumentsApiAxiosParamCreator = function (configuration?: Configura
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {DocumentExportArchiveBulkRequest} documentExportArchiveBulkRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        documentExportArchiveBulk: async (documentExportArchiveBulkRequest: DocumentExportArchiveBulkRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'documentExportArchiveBulkRequest' is not null or undefined
+            assertParamExists('documentExportArchiveBulk', 'documentExportArchiveBulkRequest', documentExportArchiveBulkRequest)
+            const localVarPath = `/documents/archive/bulk`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/zip,application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(documentExportArchiveBulkRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -779,6 +827,193 @@ export const DocumentsApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
+         * @param {DocumentTemplateCreateRequest} documentTemplateCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        documentTemplateCreate: async (documentTemplateCreateRequest: DocumentTemplateCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'documentTemplateCreateRequest' is not null or undefined
+            assertParamExists('documentTemplateCreate', 'documentTemplateCreateRequest', documentTemplateCreateRequest)
+            const localVarPath = `/documents/templates`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(documentTemplateCreateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        documentTemplateDelete: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('documentTemplateDelete', 'id', id)
+            const localVarPath = `/documents/templates/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        documentTemplateGet: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('documentTemplateGet', 'id', id)
+            const localVarPath = `/documents/templates/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        documentTemplateList: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/documents/templates`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {DocumentTemplateUpdateRequest} documentTemplateUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        documentTemplateUpdate: async (id: number, documentTemplateUpdateRequest: DocumentTemplateUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('documentTemplateUpdate', 'id', id)
+            // verify required parameter 'documentTemplateUpdateRequest' is not null or undefined
+            assertParamExists('documentTemplateUpdate', 'documentTemplateUpdateRequest', documentTemplateUpdateRequest)
+            const localVarPath = `/documents/templates/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(documentTemplateUpdateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {number} subjectId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -970,6 +1205,18 @@ export const DocumentsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {DocumentExportArchiveBulkRequest} documentExportArchiveBulkRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async documentExportArchiveBulk(documentExportArchiveBulkRequest: DocumentExportArchiveBulkRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.documentExportArchiveBulk(documentExportArchiveBulkRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentExportArchiveBulk']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {DocumentFolderCreateRequest} documentFolderCreateRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1134,6 +1381,66 @@ export const DocumentsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {DocumentTemplateCreateRequest} documentTemplateCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async documentTemplateCreate(documentTemplateCreateRequest: DocumentTemplateCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DocumentTemplateList200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.documentTemplateCreate(documentTemplateCreateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentTemplateCreate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async documentTemplateDelete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NewsDelete200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.documentTemplateDelete(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentTemplateDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async documentTemplateGet(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DocumentTemplateGet200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.documentTemplateGet(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentTemplateGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async documentTemplateList(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<DocumentTemplateList200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.documentTemplateList(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentTemplateList']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {DocumentTemplateUpdateRequest} documentTemplateUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async documentTemplateUpdate(id: number, documentTemplateUpdateRequest: DocumentTemplateUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DocumentTemplateList200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.documentTemplateUpdate(id, documentTemplateUpdateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DocumentsApi.documentTemplateUpdate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} subjectId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1225,6 +1532,15 @@ export const DocumentsApiFactory = function (configuration?: Configuration, base
          */
         documentExportArchive(id: number, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp.documentExportArchive(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {DocumentExportArchiveBulkRequest} documentExportArchiveBulkRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        documentExportArchiveBulk(documentExportArchiveBulkRequest: DocumentExportArchiveBulkRequest, options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.documentExportArchiveBulk(documentExportArchiveBulkRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1353,6 +1669,51 @@ export const DocumentsApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
+         * @param {DocumentTemplateCreateRequest} documentTemplateCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        documentTemplateCreate(documentTemplateCreateRequest: DocumentTemplateCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<DocumentTemplateList200ResponseInner> {
+            return localVarFp.documentTemplateCreate(documentTemplateCreateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        documentTemplateDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response> {
+            return localVarFp.documentTemplateDelete(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        documentTemplateGet(id: number, options?: RawAxiosRequestConfig): AxiosPromise<DocumentTemplateGet200Response> {
+            return localVarFp.documentTemplateGet(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        documentTemplateList(options?: RawAxiosRequestConfig): AxiosPromise<Array<DocumentTemplateList200ResponseInner>> {
+            return localVarFp.documentTemplateList(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {DocumentTemplateUpdateRequest} documentTemplateUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        documentTemplateUpdate(id: number, documentTemplateUpdateRequest: DocumentTemplateUpdateRequest, options?: RawAxiosRequestConfig): AxiosPromise<DocumentTemplateList200ResponseInner> {
+            return localVarFp.documentTemplateUpdate(id, documentTemplateUpdateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} subjectId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1428,6 +1789,14 @@ export interface DocumentsApiInterface {
      * @throws {RequiredError}
      */
     documentExportArchive(id: number, options?: RawAxiosRequestConfig): AxiosPromise<File>;
+
+    /**
+     * 
+     * @param {DocumentExportArchiveBulkRequest} documentExportArchiveBulkRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    documentExportArchiveBulk(documentExportArchiveBulkRequest: DocumentExportArchiveBulkRequest, options?: RawAxiosRequestConfig): AxiosPromise<File>;
 
     /**
      * 
@@ -1543,6 +1912,46 @@ export interface DocumentsApiInterface {
 
     /**
      * 
+     * @param {DocumentTemplateCreateRequest} documentTemplateCreateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    documentTemplateCreate(documentTemplateCreateRequest: DocumentTemplateCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<DocumentTemplateList200ResponseInner>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    documentTemplateDelete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NewsDelete200Response>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    documentTemplateGet(id: number, options?: RawAxiosRequestConfig): AxiosPromise<DocumentTemplateGet200Response>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    documentTemplateList(options?: RawAxiosRequestConfig): AxiosPromise<Array<DocumentTemplateList200ResponseInner>>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {DocumentTemplateUpdateRequest} documentTemplateUpdateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    documentTemplateUpdate(id: number, documentTemplateUpdateRequest: DocumentTemplateUpdateRequest, options?: RawAxiosRequestConfig): AxiosPromise<DocumentTemplateList200ResponseInner>;
+
+    /**
+     * 
      * @param {number} subjectId 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1623,6 +2032,16 @@ export class DocumentsApi extends BaseAPI implements DocumentsApiInterface {
      */
     public documentExportArchive(id: number, options?: RawAxiosRequestConfig) {
         return DocumentsApiFp(this.configuration).documentExportArchive(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {DocumentExportArchiveBulkRequest} documentExportArchiveBulkRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public documentExportArchiveBulk(documentExportArchiveBulkRequest: DocumentExportArchiveBulkRequest, options?: RawAxiosRequestConfig) {
+        return DocumentsApiFp(this.configuration).documentExportArchiveBulk(documentExportArchiveBulkRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1761,6 +2180,56 @@ export class DocumentsApi extends BaseAPI implements DocumentsApiInterface {
      */
     public documentShare(id: number, formShareRequest: FormShareRequest, options?: RawAxiosRequestConfig) {
         return DocumentsApiFp(this.configuration).documentShare(id, formShareRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {DocumentTemplateCreateRequest} documentTemplateCreateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public documentTemplateCreate(documentTemplateCreateRequest: DocumentTemplateCreateRequest, options?: RawAxiosRequestConfig) {
+        return DocumentsApiFp(this.configuration).documentTemplateCreate(documentTemplateCreateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public documentTemplateDelete(id: number, options?: RawAxiosRequestConfig) {
+        return DocumentsApiFp(this.configuration).documentTemplateDelete(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public documentTemplateGet(id: number, options?: RawAxiosRequestConfig) {
+        return DocumentsApiFp(this.configuration).documentTemplateGet(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public documentTemplateList(options?: RawAxiosRequestConfig) {
+        return DocumentsApiFp(this.configuration).documentTemplateList(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {DocumentTemplateUpdateRequest} documentTemplateUpdateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public documentTemplateUpdate(id: number, documentTemplateUpdateRequest: DocumentTemplateUpdateRequest, options?: RawAxiosRequestConfig) {
+        return DocumentsApiFp(this.configuration).documentTemplateUpdate(id, documentTemplateUpdateRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

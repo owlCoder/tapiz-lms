@@ -5,7 +5,7 @@ import { BaseModal, Button, ConfirmDialog, Input } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 export interface DocumentNameDialogState {
-  mode: "create-document" | "create-folder" | "rename-document" | "rename-folder";
+  mode: "create-document" | "create-folder" | "rename-document" | "rename-folder" | "save-as-template";
   initialValue: string;
 }
 
@@ -45,6 +45,7 @@ export function DocumentNameDialog({ state, busy = false, onCancel, onSubmit }: 
     "create-folder": t("dialogs.createFolderTitle"),
     "rename-document": t("dialogs.renameDocumentTitle"),
     "rename-folder": t("dialogs.renameFolderTitle"),
+    "save-as-template": t("templates.saveAsTitle"),
   };
 
   const labelMap: Record<DocumentNameDialogState["mode"], string> = {
@@ -52,6 +53,7 @@ export function DocumentNameDialog({ state, busy = false, onCancel, onSubmit }: 
     "create-folder": t("dialogs.folderNameLabel"),
     "rename-document": t("dialogs.documentNameLabel"),
     "rename-folder": t("dialogs.folderNameLabel"),
+    "save-as-template": t("templates.saveAsLabel"),
   };
 
   const submitLabelMap: Record<DocumentNameDialogState["mode"], string> = {
@@ -59,6 +61,7 @@ export function DocumentNameDialog({ state, busy = false, onCancel, onSubmit }: 
     "create-folder": t("dialogs.create"),
     "rename-document": t("dialogs.save"),
     "rename-folder": t("dialogs.save"),
+    "save-as-template": t("templates.saveAsConfirm"),
   };
 
   const subtitleMap: Record<DocumentNameDialogState["mode"], string> = {
@@ -66,6 +69,7 @@ export function DocumentNameDialog({ state, busy = false, onCancel, onSubmit }: 
     "create-folder": t("dialogs.createFolderDescription"),
     "rename-document": t("dialogs.renameDocumentDescription"),
     "rename-folder": t("dialogs.renameFolderDescription"),
+    "save-as-template": t("templates.saveAsDescription"),
   };
 
   const iconMap: Record<DocumentNameDialogState["mode"], ReactNode> = {
@@ -73,6 +77,7 @@ export function DocumentNameDialog({ state, busy = false, onCancel, onSubmit }: 
     "create-folder": <Icon.Layers size={18} />,
     "rename-document": <Icon.Edit size={18} />,
     "rename-folder": <Icon.Edit size={18} />,
+    "save-as-template": <Icon.Star size={18} />,
   };
 
   const trimmed = value.trim();

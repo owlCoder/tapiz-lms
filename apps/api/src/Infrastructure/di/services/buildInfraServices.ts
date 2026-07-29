@@ -16,10 +16,12 @@ import { StorageQuotaAlertMailClient } from "../../../Application/services/stora
 import { WeeklyDigestService } from "../../../Application/services/report/WeeklyDigestService";
 import { HttpStorageAdminClient } from "../../storage/HttpStorageAdminClient";
 import { buildBillingServices } from "./buildBillingServices";
+import type { InvoiceDunningService } from "../../../Application/services/billing/InvoiceDunningService";
 
 export interface InfraServices {
   licenseService: ILicenseService;
   invoiceService: IInvoiceService;
+  invoiceDunningService: InvoiceDunningService;
   storageSettingsService: IStorageSettingsService;
   storageQuotaAlertService: StorageQuotaAlertService;
   retentionService: IRetentionService;
@@ -58,7 +60,7 @@ export function buildInfraServices(
     auditService,
   );
 
-  const { invoiceService } = buildBillingServices(r, logger, licenseService, auditService);
+  const { invoiceService, invoiceDunningService } = buildBillingServices(r, logger, licenseService, auditService);
 
   const storageSettingsService = new StorageSettingsService(r.facultyRepo, r.universityRepo, storageAdminClient, logger);
   const retentionService = new RetentionService(r.retentionRepo, logger);
@@ -81,6 +83,7 @@ export function buildInfraServices(
   return {
     licenseService,
     invoiceService,
+    invoiceDunningService,
     storageSettingsService,
     storageQuotaAlertService,
     retentionService,

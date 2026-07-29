@@ -4,6 +4,10 @@ import type { DeckContent, DeckConfig, DeckDto, Slide, SlideElement, ShapeKind }
 import { newId } from "../models/geometry";
 import { useDeckAutosave, useDeckLease, type DeckDraft } from "../hooks";
 import { applyThemeToSlides, createTemplateDeck } from "../templates/deckTemplates";
+import { docFromText, textFormattingOf } from "./textElementFormat";
+
+/** Edge or axis an aligned selection snaps to. `centerX`/`centerY` are the two centring axes. */
+export type ElementAlign = "left" | "centerX" | "right" | "top" | "centerY" | "bottom";
 
 const DEFAULT_TEXT_SIZE = { w: 800, h: 200 };
 const DEFAULT_SHAPE_SIZE = { w: 320, h: 240 };
@@ -473,6 +477,113 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     } as SlideElement);
   }, [addElement, activeIndex]);
 
+  /*
+   * Inserts an empty grid, centred, sized so a default 3x3 lands at a readable scale on the
+   * projection surface rather than as a thumbnail the author has to resize before using.
+   */
+  const addTable = useCallback((rows: number, columns: number) => {
+    const slide = draftRef.current.slides.slides[activeIndex];
+    if (!slide) return;
+
+    const w = Math.min(DECK_CANVAS_WIDTH - 240, Math.max(600, columns * 320));
+    const h = Math.min(DECK_CANVAS_HEIGHT - 240, Math.max(240, rows * 110));
+
+    addElement({
+      id: newId("e"), type: "table", rows, columns,
+      // Row-major and exactly `rows * columns` long — the invariant the schema enforces.
+      cells: Array.from({ length: rows * columns }, () => ({
+        content: { type: "doc" as const, content: [{ type: "paragraph" }] },
+      })),
+      columnWidths: Array.from({ length: columns }, () => 1),
+      headerRow: true,
+      x: Math.round((DECK_CANVAS_WIDTH - w) / 2),
+      y: Math.round((DECK_CANVAS_HEIGHT - h) / 2),
+      w, h, rotation: 0, z: nextZ(slide),
+      borderColor: "#d1d0d3", borderWidth: 2, cellPadding: 12,
+    } as SlideElement);
+  }, [addElement, activeIndex]);
+
+  /*
+   * Writes plain text into one cell, keeping the grid's invariant intact.
+   *
+   * Replacing the cell's whole doc rather than patching it is deliberate: cell editing on the
+   * canvas is single-line plain text, so anything richer would be lost on the next keystroke
+   * anyway. Rich cell content still round-trips untouched when it arrives from a template.
+   */
+  const setTableCellText = useCallback((elementId: string, index: number, text: string) => {
+    mutateSlides(
+      (s) => s.map((slide, i) => (i !== activeIndex ? slide : {
+        ...slide,
+        elements: slide.elements.map((e) => {
+          if (e.id !== elementId || e.type !== "table") return e;
+          if (index < 0 || index >= e.cells.length) return e;
+          const cells = e.cells.map((cell, cellIndex) => (
+            cellIndex === index
+              ? {
+                ...cell,
+                content: {
+                  type: "doc" as const,
+                  content: [text
+                    ? { type: "paragraph", content: [{ type: "text", text }] }
+                    : { type: "paragraph" }],
+                },
+              }
+              : cell
+          ));
+          return { ...e, cells } as SlideElement;
+        }),
+      })),
+      // Keyed per cell so consecutive edits to the same cell coalesce into one undo step.
+      `table-cell:${activeIndex}:${elementId}:${index}`,
+    );
+  }, [mutateSlides, activeIndex]);
+
+  /*
+   * Rewrites the whole text of one element, on any slide.
+   *
+   * Takes an explicit `slideIndex` rather than using `activeIndex` because find & replace walks the
+   * whole deck: "replace all" must be able to touch slides the user is not currently looking at.
+   * Text elements keep their formatting (the doc is rebuilt from the element's own formatting);
+   * table cells go through the same single-paragraph shape `setTableCellText` writes.
+   */
+  const setElementText = useCallback((
+    slideIndex: number,
+    elementId: string,
+    text: string,
+    cellIndex?: number,
+  ) => {
+    mutateSlides(
+      (s) => s.map((slide, i) => (i !== slideIndex ? slide : {
+        ...slide,
+        elements: slide.elements.map((e) => {
+          if (e.id !== elementId || e.locked) return e;
+          if (e.type === "text") {
+            return { ...e, content: docFromText(text, textFormattingOf(e)) } as SlideElement;
+          }
+          if (e.type === "table" && cellIndex !== undefined
+            && cellIndex >= 0 && cellIndex < e.cells.length) {
+            const cells = e.cells.map((cell, index) => (
+              index === cellIndex
+                ? {
+                  ...cell,
+                  content: {
+                    type: "doc" as const,
+                    content: [text
+                      ? { type: "paragraph", content: [{ type: "text", text }] }
+                      : { type: "paragraph" }],
+                  },
+                }
+                : cell
+            ));
+            return { ...e, cells } as SlideElement;
+          }
+          return e;
+        }),
+      })),
+      `replace:${slideIndex}:${elementId}:${cellIndex ?? "-"}`,
+    );
+  }, [mutateSlides]);
+
   const updateElement = useCallback((elementId: string, patch: Partial<SlideElement>) => {
     mutateSlides(
       (s) => s.map((slide, i) => (i !== activeIndex ? slide : {
@@ -614,6 +725,96 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     );
   }, [mutateSlides, activeIndex, selectedIds]);
 
+  /*
+   * Aligns the selection along one edge or axis.
+   *
+   * With two or more elements selected the target is the selection's own bounding box, which is
+   * what every deck editor does: "align left" pulls them to the leftmost element rather than to
+   * the slide. A single element has no bounding box worth aligning to, so it aligns to the canvas
+   * instead - that is the only sensible reading of "centre this" for one block.
+   *
+   * Locked elements are skipped but still count towards the bounds, so aligning around a pinned
+   * element does what it looks like.
+   */
+  const alignSelectedElements = useCallback((edge: ElementAlign) => {
+    const targets = selectedElements.filter((e) => !e.locked);
+    if (!targets.length) return;
+
+    const useCanvas = selectedElements.length < 2;
+    const minX = useCanvas ? 0 : Math.min(...selectedElements.map((e) => e.x));
+    const minY = useCanvas ? 0 : Math.min(...selectedElements.map((e) => e.y));
+    const maxX = useCanvas ? DECK_CANVAS_WIDTH : Math.max(...selectedElements.map((e) => e.x + e.w));
+    const maxY = useCanvas ? DECK_CANVAS_HEIGHT : Math.max(...selectedElements.map((e) => e.y + e.h));
+
+    const moved = new Map<string, { x?: number; y?: number }>();
+    for (const e of targets) {
+      switch (edge) {
+        case "left":    moved.set(e.id, { x: Math.round(minX) }); break;
+        case "right":   moved.set(e.id, { x: Math.round(maxX - e.w) }); break;
+        case "centerX": moved.set(e.id, { x: Math.round((minX + maxX - e.w) / 2) }); break;
+        case "top":     moved.set(e.id, { y: Math.round(minY) }); break;
+        case "bottom":  moved.set(e.id, { y: Math.round(maxY - e.h) }); break;
+        case "centerY": moved.set(e.id, { y: Math.round((minY + maxY - e.h) / 2) }); break;
+      }
+    }
+
+    mutateSlides(
+      (s) => s.map((slide, i) => (i !== activeIndex ? slide : {
+        ...slide,
+        elements: slide.elements.map((e) => {
+          const patch = moved.get(e.id);
+          return patch ? { ...e, ...patch } as SlideElement : e;
+        }),
+      })),
+      `align:${edge}:${activeIndex}`,
+    );
+  }, [mutateSlides, activeIndex, selectedElements]);
+
+  /*
+   * Spreads the selection so the gaps between elements are equal. Needs three elements: with two
+   * there is only one gap and nothing to even out, which is why the toolbar disables it below three.
+   *
+   * The outermost two stay put and everything between them is repositioned, so distributing never
+   * changes how much space the selection occupies. Sorting is by leading edge; ties keep their
+   * relative order because `sort` is stable, so overlapping elements do not jump around.
+   */
+  const distributeSelectedElements = useCallback((axis: "horizontal" | "vertical") => {
+    if (selectedElements.length < 3) return;
+    const horizontal = axis === "horizontal";
+    const ordered = [...selectedElements].sort((a, b) => (horizontal ? a.x - b.x : a.y - b.y));
+
+    const first = ordered[0];
+    const last = ordered[ordered.length - 1];
+    const span = horizontal
+      ? (last.x + last.w) - first.x
+      : (last.y + last.h) - first.y;
+    const totalSize = ordered.reduce((sum, e) => sum + (horizontal ? e.w : e.h), 0);
+    // Negative when the elements overlap more than the span allows; they then stack evenly.
+    const gap = (span - totalSize) / (ordered.length - 1);
+
+    const moved = new Map<string, { x?: number; y?: number }>();
+    let cursor = horizontal ? first.x : first.y;
+    for (const e of ordered) {
+      // The endpoints are anchors, not movers.
+      if (e.id !== first.id && e.id !== last.id && !e.locked) {
+        moved.set(e.id, horizontal ? { x: Math.round(cursor) } : { y: Math.round(cursor) });
+      }
+      cursor += (horizontal ? e.w : e.h) + gap;
+    }
+    if (!moved.size) return;
+
+    mutateSlides(
+      (s) => s.map((slide, i) => (i !== activeIndex ? slide : {
+        ...slide,
+        elements: slide.elements.map((e) => {
+          const patch = moved.get(e.id);
+          return patch ? { ...e, ...patch } as SlideElement : e;
+        }),
+      })),
+      `distribute:${axis}:${activeIndex}`,
+    );
+  }, [mutateSlides, activeIndex, selectedElements]);
+
   /** Deletes every slide in `selectedSlideIds`, always leaving at least one. */
   const deleteSelectedSlides = useCallback(() => {
     if (!selectedSlideIds.length) return;
@@ -652,10 +853,11 @@ export function useDeckEditorManager(deck: DeckDto | null) {
     selectedSlideIds, setSelectedSlideIds, toggleSelectedSlideId,
     selectAllElements, selectAllSlides, clearSelection,
     deleteSelectedElements, moveSelectedElements, deleteSelectedSlides,
+    alignSelectedElements, distributeSelectedElements,
     addSlide, deleteSlide, moveSlide, duplicateSlide, copySlide, cutSlide, pasteSlide,
     slideClipboard,
     setSlideBackground, setAllSlideBackgrounds, setSlideNotes,
-    addText, addShape, addLine, addImage, updateElement, deleteElement, reorderElement, duplicateElement,
+    addText, addShape, addLine, addImage, addTable, setTableCellText, setElementText, updateElement, deleteElement, reorderElement, duplicateElement,
     copySelectedElements, cutSelectedElements, pasteElements,
     applyTemplate,
     undo, redo, beginGesture, endGesture,

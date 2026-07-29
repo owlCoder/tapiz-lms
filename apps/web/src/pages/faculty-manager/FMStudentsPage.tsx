@@ -5,7 +5,8 @@ import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPag
 import { Surface } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { ConfirmDialog } from "@tapizlabs/ui";
-import { UserCheck, UserMinus, Clock, Trash } from "@tapizlabs/ui";
+import { UserCheck, UserMinus, Clock, Trash, FileUpload } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { TableEmptyState } from "../../shared/components/shared/TableEmptyState";
 import { facultyManagerService } from "../../features/facultyManager";
 import { AdminSearchInput } from "../../features/admin";
@@ -13,6 +14,7 @@ import { InfoBanner } from "../../features/admin";
 import { FMStudentTableRow, type FMStudentRow } from "../../features/facultyManager";
 import { FMStudentSkeletonRows } from "../../features/facultyManager";
 import { FMPendingStudentTableRow } from "../../features/facultyManager";
+import { StudentImportDialog } from "../../features/facultyManager";
 import { useToast } from "../../shared/hooks/useToast";
 import { useApiError } from "../../shared/hooks/useApiError";
 import { SegmentedTabs } from "../../shared/components/ui/segmentedTabs";
@@ -29,6 +31,7 @@ export default function FMStudentsPage() {
   const [confirmApprove, setConfirmApprove] = useState<FMStudentRow | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<FMStudentRow | null>(null);
   const [search, setSearch] = useState("");
+  const [importOpen, setImportOpen] = useState(false);
 
   const { data: students = [], isLoading: loadingActive } = useQuery<FMStudentRow[]>({
     queryKey: ["fm", "students"],
@@ -96,6 +99,15 @@ export default function FMStudentsPage() {
             tab === "active"
               ? t("fm.students.subtitle", { count: students.length })
               : t("fm.students.pending.subtitle", { count: pendingStudents.length })
+          }
+          action={
+            // Offered on the active tab only: the pending tab is about approving people who
+            // already registered themselves, which is the opposite direction from an import.
+            tab === "active" ? (
+              <Button variant="primary" icon={<FileUpload size={14} />} onClick={() => setImportOpen(true)}>
+                {t("fm.students.import.open")}
+              </Button>
+            ) : undefined
           }
           aside={<InfoBanner text={tab === "active" ? t("fm.students.info") : t("fm.students.pending.info")} />}
         />
@@ -240,6 +252,9 @@ export default function FMStudentsPage() {
           onCancel={() => setConfirmDelete(null)}
         />
       )}
+
+      {/* Stays mounted so the panel can animate closed. */}
+      <StudentImportDialog isOpen={importOpen} onClose={() => setImportOpen(false)} />
     </>
   );
 }

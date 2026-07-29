@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { TableSizePicker } from "../../../shared/components/ui/table/TableSizePicker";
 import { Input, Select, Slider } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import type {
@@ -11,6 +12,7 @@ import type {
   TextElement,
 } from "../models";
 import type { DeckSaveStatus } from "../hooks";
+import type { ElementAlign } from "./useDeckEditorManager";
 import {
   docFromText,
   textFormattingOf,
@@ -54,16 +56,21 @@ interface SlideToolbarProps {
    * Ctrl+clicking several blocks and picking a size restyles all of them.
    */
   selectedElements?: SlideElement[];
+  /** Live presence cluster, rendered next to the save indicator. */
+  presence?: React.ReactNode;
   onBack: () => void;
   onAddText: () => void;
   onAddShape: (shape: ShapeKind) => void;
   onAddLine: (endArrow?: boolean) => void;
   onAddImage: () => void;
+  onAddTable: (rows: number, columns: number) => void;
   /** True while an image upload is in flight; disables the insert action. */
   imageUploading?: boolean;
   onDeleteElement: () => void;
   onDuplicateElement: () => void;
   onReorder: (direction: "front" | "back") => void;
+  onAlignElements: (edge: ElementAlign) => void;
+  onDistributeElements: (axis: "horizontal" | "vertical") => void;
   onUpdateElement: (elementId: string, patch: Partial<SlideElement>) => void;
   onSlideBackground: (color: string) => void;
   onAllSlideBackgrounds: (color: string) => void;
@@ -93,6 +100,83 @@ interface SlideToolbarProps {
   /** Manual autosave flush, mirroring the Ctrl+S shortcut. */
   onSave: () => void;
 }
+
+/*
+ * Align/distribute glyphs are drawn here rather than imported from `@tapizlabs/ui`: the lucide
+ * re-exports for them were added to the design-system barrel but LMS consumes the published
+ * package, so they only become importable after the next `@tapizlabs/ui` release. Swap these for
+ * `Icon.AlignStartVertical` and friends once that lands.
+ *
+ * Each glyph is a rule (the edge being aligned to) plus two bars sitting against it.
+ */
+function AlignGlyphFor({ edge, size = 15 }: { edge: ElementAlign; size?: number }) {
+  const vertical = edge === "top" || edge === "centerY" || edge === "bottom";
+  // Bar offsets along the axis being aligned, as a fraction of the 24-unit viewBox.
+  const rule = { left: 3, centerX: 12, right: 21, top: 3, centerY: 12, bottom: 21 }[edge];
+  const bars = [
+    { thickness: 5, length: 13 },
+    { thickness: 5, length: 8 },
+  ];
+
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden>
+      {vertical
+        ? <line x1="2" y1={rule} x2="22" y2={rule} />
+        : <line x1={rule} y1="2" x2={rule} y2="22" />}
+      {bars.map(({ thickness, length }, index) => {
+        // Second bar sits below (or right of) the first, both anchored on the rule.
+        const cross = index === 0 ? 6 : 13.5;
+        const start = edge === "centerX" || edge === "centerY"
+          ? rule - length / 2
+          : edge === "right" || edge === "bottom"
+            ? rule - length
+            : rule;
+        return vertical
+          ? <rect key={index} x={cross} y={start} width={thickness} height={length} rx="1" fill="currentColor" stroke="none" />
+          : <rect key={index} x={start} y={cross} width={length} height={thickness} rx="1" fill="currentColor" stroke="none" />;
+      })}
+    </svg>
+  );
+}
+
+function TableGlyph({ size = 15 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="4" y="5" width="16" height="14" rx="1" />
+      <path d="M4 10h16M4 14.5h16M10 5v14M15 5v14" />
+    </svg>
+  );
+}
+
+function DistributeGlyph({ axis, size = 15 }: { axis: "horizontal" | "vertical"; size?: number }) {
+  // Two edge rules with a bar centred between them: the gaps are what gets evened out.
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden>
+      {axis === "horizontal" ? (
+        <>
+          <line x1="3" y1="2" x2="3" y2="22" />
+          <line x1="21" y1="2" x2="21" y2="22" />
+          <rect x="9.5" y="7" width="5" height="10" rx="1" fill="currentColor" stroke="none" />
+        </>
+      ) : (
+        <>
+          <line x1="2" y1="3" x2="22" y2="3" />
+          <line x1="2" y1="21" x2="22" y2="21" />
+          <rect x="7" y="9.5" width="10" height="5" rx="1" fill="currentColor" stroke="none" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+const ALIGN_ACTIONS: { edge: ElementAlign; labelKey: string }[] = [
+  { edge: "left",    labelKey: "toolbar.alignLeft" },
+  { edge: "centerX", labelKey: "toolbar.alignCenterX" },
+  { edge: "right",   labelKey: "toolbar.alignRight" },
+  { edge: "top",     labelKey: "toolbar.alignTop" },
+  { edge: "centerY", labelKey: "toolbar.alignCenterY" },
+  { edge: "bottom",  labelKey: "toolbar.alignBottom" },
+];
 
 const SHAPES: { kind: ShapeKind; Glyph: React.ComponentType<{ size?: number }>; labelKey: string }[] = [
   { kind: "rect", Glyph: Icon.Square, labelKey: "toolbar.rect" },
@@ -331,15 +415,19 @@ export function SlideToolbar({
   saveStatus,
   selected,
   selectedElements,
+  presence,
   onBack,
   onAddText,
   onAddShape,
   onAddLine,
   onAddImage,
+  onAddTable,
   imageUploading,
   onDeleteElement,
   onDuplicateElement,
   onReorder,
+  onAlignElements,
+  onDistributeElements,
   onUpdateElement,
   onSlideBackground,
   onAllSlideBackgrounds,
@@ -367,7 +455,19 @@ export function SlideToolbar({
   const { t } = useTranslation("slides");
   const [activeTab, setActiveTab] = useState<RibbonTab>("home");
   const [spacingDialogOpen, setSpacingDialogOpen] = useState(false);
+  const [tablePickerOpen, setTablePickerOpen] = useState(false);
+  const [tableAnchor, setTableAnchor] = useState<{ top: number; left: number }>({ top: 0, left: 0 });
+  const tableAnchorRef = useRef<HTMLDivElement | null>(null);
+
+  // Measured at open time: the picker is portalled to <body>, so it needs viewport coordinates.
+  const openTablePicker = () => {
+    const rect = tableAnchorRef.current?.getBoundingClientRect();
+    if (rect) setTableAnchor({ top: rect.bottom + 4, left: rect.left });
+    setTablePickerOpen((open) => !open);
+  };
   const textFormatting = selected?.type === "text" ? textFormattingOf(selected) : null;
+  /* Two elements leave a single gap, which is already "even"; distributing needs three. */
+  const canDistribute = (selectedElements?.length ?? 0) >= 3;
   const slideBackground = slide?.background?.type === "color" ? slide.background.color : "#ffffff";
   const currentThemeId = activeThemeId && DECK_TEMPLATES.some((theme) => theme.id === activeThemeId)
     ? activeThemeId
@@ -473,6 +573,7 @@ export function SlideToolbar({
             )}
           </div>
         </div>
+        {presence}
         <span className="mx-1 h-7 w-px bg-border/60" />
         <ToolButton onClick={onUndo} title={`${t("toolbar.undo")} (Ctrl+Z)`} disabled={!editable || !canUndo}>
           <Icon.RotateCcw size={15} />
@@ -566,6 +667,27 @@ export function SlideToolbar({
                   disabled={imageUploading}
                 />
                 <span className="px-1 text-3xs text-txt-4">{t("toolbar.mediaGroupHint")}</span>
+              </RibbonGroup>
+              <RibbonGroup label={t("toolbar.tableGroup")}>
+                <div className="relative flex items-center" ref={tableAnchorRef}>
+                  <RibbonAction
+                    icon={<TableGlyph />}
+                    label={t("toolbar.addTable")}
+                    onClick={openTablePicker}
+                  />
+                  {tablePickerOpen ? (
+                    <TableSizePicker
+                      anchor={tableAnchor}
+                      formatSize={(rows, cols) => t("toolbar.tableSize", { rows, cols })}
+                      onClose={() => setTablePickerOpen(false)}
+                      onPick={(rows, cols) => {
+                        onAddTable(rows, cols);
+                        setTablePickerOpen(false);
+                      }}
+                    />
+                  ) : null}
+                </div>
+                <span className="px-1 text-3xs text-txt-4">{t("toolbar.tableGroupHint")}</span>
               </RibbonGroup>
               <RibbonGroup label={t("toolbar.shapesGroup")}>
                 <div className="grid grid-cols-2 gap-x-1">
@@ -855,6 +977,38 @@ export function SlideToolbar({
                   <MetricInput label="W" value={selected.w} onChange={(w) => onUpdateElement(selected.id, { w })} />
                   <MetricInput label="H" value={selected.h} onChange={(h) => onUpdateElement(selected.id, { h })} />
                 </>
+              </div>
+            ) : <span className="px-1 text-3xs text-txt-4">{t("toolbar.selectHint")}</span>}
+          </RibbonGroup> : null}
+
+          {/* Two or more elements align to the selection's bounding box; a lone element aligns to
+              the slide. Distribute evens out the gaps and needs at least three. */}
+          {editable && activeTab === "format" ? <RibbonGroup label={t("toolbar.alignGroup")}>
+            {selected ? (
+              <div className="grid grid-cols-4 gap-x-1">
+                {ALIGN_ACTIONS.map(({ edge, labelKey }) => (
+                  <ToolButton
+                    key={edge}
+                    onClick={() => onAlignElements(edge)}
+                    title={t(labelKey)}
+                  >
+                    <AlignGlyphFor edge={edge} />
+                  </ToolButton>
+                ))}
+                <ToolButton
+                  onClick={() => onDistributeElements("horizontal")}
+                  title={t("toolbar.distributeH")}
+                  disabled={!canDistribute}
+                >
+                  <DistributeGlyph axis="horizontal" />
+                </ToolButton>
+                <ToolButton
+                  onClick={() => onDistributeElements("vertical")}
+                  title={t("toolbar.distributeV")}
+                  disabled={!canDistribute}
+                >
+                  <DistributeGlyph axis="vertical" />
+                </ToolButton>
               </div>
             ) : <span className="px-1 text-3xs text-txt-4">{t("toolbar.selectHint")}</span>}
           </RibbonGroup> : null}

@@ -15,6 +15,7 @@ import type { ITwoFactorService }        from "../../Domain/services/auth/twofa/
 import type { IFacultyAnalyticsService } from "../../Domain/services/analytics/IFacultyAnalyticsService";
 import type { IDraftService }            from "../../Domain/services/draft/IDraftService";
 import type { IFacultyManagerService }   from "../../Domain/services/facultyManager/IFacultyManagerService";
+import type { IStudentImportService }    from "../../Domain/services/admin/IStudentImportService";
 import type { DepartmentQuotaService } from "../../Application/services/admin/DepartmentQuotaService";
 import type { IFormService }             from "../../Domain/services/form/IFormService";
 import type { IFormStudentService }      from "../../Domain/services/form/IFormStudentService";
@@ -54,6 +55,7 @@ import { buildAdminServices } from "./services/buildAdminServices";
 import { buildDocumentServices } from "./services/buildDocumentServices";
 import type { IDocumentService } from "../../Domain/services/documents/IDocumentService";
 import type { IDocumentFolderService } from "../../Domain/services/documents/IDocumentFolderService";
+import type { IDocumentTemplateService } from "../../Domain/services/documents/IDocumentTemplateService";
 import type { RealtimeTokenService } from "../../Application/services/realtime/RealtimeTokenService";
 import { buildDeckServices } from "./services/buildDeckServices";
 import type { IDeckService } from "../../Domain/services/decks/IDeckService";
@@ -108,6 +110,7 @@ export interface AppServices extends PlanningServices, ApiKeyServices, InfraServ
   adminService:            IAdminService;
   fmService:               IFacultyManagerService;
   departmentQuotaService:  DepartmentQuotaService;
+  studentImportService:    IStudentImportService;
   newsService:             INewsService;
   auditService:            IAuditService;
   draftService:            IDraftService;
@@ -116,6 +119,7 @@ export interface AppServices extends PlanningServices, ApiKeyServices, InfraServ
   activityLogService:      IActivityLogService;
   documentService:         IDocumentService;
   documentFolderService:   IDocumentFolderService;
+  documentTemplateService: IDocumentTemplateService;
   realtimeTokenService:    RealtimeTokenService;
   deckService:             IDeckService;
   deckFolderService:       IDeckFolderService;
@@ -151,7 +155,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const content = buildContentServices(r, logger, storageService, scopeResolver);
   const { subjectTemplateService } = buildSubjectTemplateServices(subject.subjectService, academic.scoreSheetService, content.materialService);
   const knowledge = buildKnowledgeServices(r, logger, storageService, content.activityLogService, scopeResolver);
-  const admin = buildAdminServices(r, logger);
+  const admin = buildAdminServices(r, logger, emailService);
   const documents = buildDocumentServices(r);
   const decks = buildDeckServices(r, logger, storageService, scopeResolver);
   const infra = buildInfraServices(r, logger, content.auditService, admin.reportService, emailService);

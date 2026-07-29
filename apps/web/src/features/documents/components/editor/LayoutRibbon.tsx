@@ -20,7 +20,11 @@ interface Props {
 
 /**
  * Layout ribbon - orientation, page size, margin selects + page-break insert.
- * pageConfig is persisted as jsonb; does NOT yet affect PDF output (follow-up ticket).
+ *
+ * The page-break button inserts a real `pageBreak` node, which the PDF generator turns into a new
+ * page. The orientation/size/margin selects are a different story: `pageConfig` is persisted as
+ * jsonb and drives the on-screen sheet, but is NOT yet passed to the PDF generator, so the export
+ * is always portrait A4 regardless of what is picked here (follow-up ticket).
  */
 export function LayoutRibbon({ pageConfig, editable, editor, onChange }: Props) {
   const { t } = useTranslation("documents");
@@ -96,7 +100,7 @@ export function LayoutRibbon({ pageConfig, editable, editor, onChange }: Props) 
           <ToolbarButton
             title={t("layout.pageBreak")}
             disabled={!editable || !editor}
-            onClick={() => editor?.chain().focus().setHorizontalRule().run()}
+            onClick={() => editor?.chain().focus().setPageBreak().run()}
           >
             <PageBreakIcon />
           </ToolbarButton>

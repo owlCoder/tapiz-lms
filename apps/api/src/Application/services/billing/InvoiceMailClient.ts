@@ -43,4 +43,42 @@ export class InvoiceMailClient {
       clearTimeout(timeout);
     }
   }
+
+  /**
+   * Opomena za neplaćenu fakturu. Bez PDF priloga — kupac je original već dobio pri izdavanju,
+   * pa je opomena kratka poruka, a ne ponovno slanje dokumenta.
+   */
+  async sendReminder(
+    to: string,
+    invoice: Invoice,
+    daysOverdue: number,
+    stage: number,
+  ): Promise<void> {
+    if (!this.isEnabled()) return;
+    const ctrl = new AbortController();
+    const timeout = setTimeout(() => ctrl.abort(), 20_000);
+    try {
+      const res = await fetch(`${this.config.baseUrl}/api/mail/send-invoice-reminder`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-api-secret": this.config.secret },
+        body: JSON.stringify({
+          to,
+          number: invoice.number,
+          buyerName: invoice.buyerLegalName ?? invoice.buyerName,
+          totalMinor: invoice.totalMinor,
+          currency: invoice.currency,
+          dueDate: invoice.dueDate,
+          daysOverdue,
+          stage,
+          appName: "Tapiz Labs",
+        }),
+        signal: ctrl.signal,
+      });
+      if (!res.ok) {
+        throw new Error(`Mail service error ${res.status}: ${(await res.text()).slice(0, 200)}`);
+      }
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
 }

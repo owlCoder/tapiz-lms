@@ -76,6 +76,41 @@ export class TapizTransferService {
   }
 
   /**
+   * Packs several already-built archives into one ZIP for download.
+   *
+   * A ZIP of archives rather than a new multi-item format: each entry stays a valid `.tapizdoc` /
+   * `.tapizdeck` that the existing importer reads unchanged, so bulk export needs no bulk import to
+   * be useful. Unzipping gives back exactly the files a one-by-one export would have produced.
+   *
+   * Names collide often in practice (two subjects each with "Uvod"), so duplicates get a numeric
+   * suffix instead of silently overwriting each other inside the ZIP.
+   */
+  bundle(entries: { fileName: string; archive: Buffer }[]): Buffer {
+    const files: Record<string, Uint8Array> = {};
+    const used = new Set<string>();
+
+    for (const entry of entries) {
+      let name = entry.fileName;
+      if (used.has(name)) {
+        const dot = name.lastIndexOf(".");
+        const stem = dot > 0 ? name.slice(0, dot) : name;
+        const ext = dot > 0 ? name.slice(dot) : "";
+        let suffix = 2;
+        while (used.has(`${stem} (${suffix})${ext}`)) suffix++;
+        name = `${stem} (${suffix})${ext}`;
+      }
+      used.add(name);
+      files[name] = new Uint8Array(entry.archive);
+    }
+
+    /*
+     * `level: 0` (store): every entry is already a compressed ZIP, so re-deflating spends CPU to
+     * save almost nothing. This matters on a serverless invocation with a hard time budget.
+     */
+    return Buffer.from(zipSync(files, { level: 0 }));
+  }
+
+  /**
    * Reads an archive, re-uploads its images into the importer's own storage scope, and returns the
    * payload with every image reference rewritten to the new ids.
    *

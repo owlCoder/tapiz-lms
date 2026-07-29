@@ -57,6 +57,7 @@ import { syllabusContractManifest } from "../contracts/syllabus/syllabusContract
 import { apiKeyContractManifest } from "../contracts/apiKey/apiKeyContracts";
 import { integrationContractManifest } from "../contracts/integration/integrationContracts";
 import { departmentQuotaContractManifest } from "../contracts/admin/departmentQuotaContracts";
+import { studentImportContractManifest } from "../contracts/admin/studentImportContracts";
 import { departmentUsageContractManifest } from "../contracts/admin/departmentUsageContracts";
 import { resourceBookingContractManifest } from "../contracts/resourceBooking/resourceBookingContracts";
 import { timetableContractManifest } from "../contracts/timetable/timetableContracts";
@@ -128,6 +129,7 @@ const MANIFESTS: readonly ContractManifest[] = [
   apiKeyContractManifest,
   integrationContractManifest,
   departmentQuotaContractManifest,
+  studentImportContractManifest,
   departmentUsageContractManifest,
   resourceBookingContractManifest,
   timetableContractManifest,

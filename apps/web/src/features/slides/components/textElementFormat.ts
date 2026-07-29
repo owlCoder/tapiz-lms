@@ -1,4 +1,4 @@
-import type { TextElement } from "../models";
+import type { TableElement, TextElement } from "../models";
 
 export interface TextFormatting {
   color: string;
@@ -18,6 +18,21 @@ export const DEFAULT_TEXT_FORMATTING: TextFormatting = {
 
 export function textOf(element: TextElement): string {
   const paragraphs = Array.isArray(element.content?.content) ? element.content.content : [];
+  return paragraphs
+    .map((paragraph) => {
+      const node = paragraph as { content?: { text?: string }[] };
+      return (node.content ?? []).map((child) => child.text ?? "").join("");
+    })
+    .join("\n");
+}
+
+/**
+ * Plain text of one table cell, addressed row-major. Mirrors `textOf`, but reads the cell's own
+ * Tiptap doc rather than the element's — a table has one doc per cell, not one per element.
+ */
+export function tableCellText(element: TableElement, cellIndex: number): string {
+  const paragraphs = element.cells[cellIndex]?.content?.content;
+  if (!Array.isArray(paragraphs)) return "";
   return paragraphs
     .map((paragraph) => {
       const node = paragraph as { content?: { text?: string }[] };

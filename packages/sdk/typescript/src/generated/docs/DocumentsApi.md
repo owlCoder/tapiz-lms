@@ -9,6 +9,7 @@ All URIs are relative to */api*
 |[**documentDelete**](#documentdelete) | **DELETE** /documents/{id} | |
 |[**documentDuplicate**](#documentduplicate) | **POST** /documents/{id}/duplicate | |
 |[**documentExportArchive**](#documentexportarchive) | **GET** /documents/{id}/archive | |
+|[**documentExportArchiveBulk**](#documentexportarchivebulk) | **POST** /documents/archive/bulk | |
 |[**documentFolderCreate**](#documentfoldercreate) | **POST** /document-folders | |
 |[**documentFolderDelete**](#documentfolderdelete) | **DELETE** /document-folders/{id} | |
 |[**documentFolderMove**](#documentfoldermove) | **POST** /document-folders/{id}/move | |
@@ -22,6 +23,11 @@ All URIs are relative to */api*
 |[**documentRefreshLease**](#documentrefreshlease) | **PATCH** /documents/{id}/lease | |
 |[**documentReleaseLease**](#documentreleaselease) | **DELETE** /documents/{id}/lease | |
 |[**documentShare**](#documentshare) | **POST** /documents/{id}/shares | |
+|[**documentTemplateCreate**](#documenttemplatecreate) | **POST** /documents/templates | |
+|[**documentTemplateDelete**](#documenttemplatedelete) | **DELETE** /documents/templates/{id} | |
+|[**documentTemplateGet**](#documenttemplateget) | **GET** /documents/templates/{id} | |
+|[**documentTemplateList**](#documenttemplatelist) | **GET** /documents/templates | |
+|[**documentTemplateUpdate**](#documenttemplateupdate) | **PUT** /documents/templates/{id} | |
 |[**documentTree**](#documenttree) | **GET** /documents/subject/{subjectId}/tree | |
 |[**documentUnshare**](#documentunshare) | **DELETE** /documents/{id}/shares/{assistantId} | |
 |[**documentUpdate**](#documentupdate) | **PATCH** /documents/{id} | |
@@ -294,6 +300,62 @@ const { status, data } = await apiInstance.documentExportArchive(
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/zip, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Binary content |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **documentExportArchiveBulk**
+> File documentExportArchiveBulk(documentExportArchiveBulkRequest)
+
+
+### Example
+
+```typescript
+import {
+    DocumentsApi,
+    Configuration,
+    DocumentExportArchiveBulkRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new DocumentsApi(configuration);
+
+let documentExportArchiveBulkRequest: DocumentExportArchiveBulkRequest; //
+
+const { status, data } = await apiInstance.documentExportArchiveBulk(
+    documentExportArchiveBulkRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **documentExportArchiveBulkRequest** | **DocumentExportArchiveBulkRequest**|  | |
+
+
+### Return type
+
+**File**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/zip, application/json
 
 
@@ -1050,6 +1112,280 @@ const { status, data } = await apiInstance.documentShare(
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **documentTemplateCreate**
+> DocumentTemplateList200ResponseInner documentTemplateCreate(documentTemplateCreateRequest)
+
+
+### Example
+
+```typescript
+import {
+    DocumentsApi,
+    Configuration,
+    DocumentTemplateCreateRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new DocumentsApi(configuration);
+
+let documentTemplateCreateRequest: DocumentTemplateCreateRequest; //
+
+const { status, data } = await apiInstance.documentTemplateCreate(
+    documentTemplateCreateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **documentTemplateCreateRequest** | **DocumentTemplateCreateRequest**|  | |
+
+
+### Return type
+
+**DocumentTemplateList200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**409** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **documentTemplateDelete**
+> NewsDelete200Response documentTemplateDelete()
+
+
+### Example
+
+```typescript
+import {
+    DocumentsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new DocumentsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.documentTemplateDelete(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**NewsDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **documentTemplateGet**
+> DocumentTemplateGet200Response documentTemplateGet()
+
+
+### Example
+
+```typescript
+import {
+    DocumentsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new DocumentsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.documentTemplateGet(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**DocumentTemplateGet200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **documentTemplateList**
+> Array<DocumentTemplateList200ResponseInner> documentTemplateList()
+
+
+### Example
+
+```typescript
+import {
+    DocumentsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new DocumentsApi(configuration);
+
+const { status, data } = await apiInstance.documentTemplateList();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<DocumentTemplateList200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **documentTemplateUpdate**
+> DocumentTemplateList200ResponseInner documentTemplateUpdate(documentTemplateUpdateRequest)
+
+
+### Example
+
+```typescript
+import {
+    DocumentsApi,
+    Configuration,
+    DocumentTemplateUpdateRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new DocumentsApi(configuration);
+
+let id: number; // (default to undefined)
+let documentTemplateUpdateRequest: DocumentTemplateUpdateRequest; //
+
+const { status, data } = await apiInstance.documentTemplateUpdate(
+    id,
+    documentTemplateUpdateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **documentTemplateUpdateRequest** | **DocumentTemplateUpdateRequest**|  | |
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**DocumentTemplateList200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**409** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

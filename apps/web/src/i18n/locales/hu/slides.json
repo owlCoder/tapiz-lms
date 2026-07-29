@@ -119,7 +119,20 @@
     "blueprint07Hint": "A teljes Blueprint 07 vizuális rendszer alkalmazása erre a prezentációra",
     "exportArchive": "Exportálás .tapizdeck",
     "exportArchiveBusy": "Exportálás...",
-    "exportArchiveHint": "Hordozható Tapiz fájl az összes képpel, újra importálható."
+    "exportArchiveHint": "Hordozható Tapiz fájl az összes képpel, újra importálható.",
+    "alignGroup": "Igazítás",
+    "alignLeft": "Balra igazítás",
+    "alignCenterX": "Vízszintes középre",
+    "alignRight": "Jobbra igazítás",
+    "alignTop": "Felülre igazítás",
+    "alignCenterY": "Függőleges középre",
+    "alignBottom": "Alulra igazítás",
+    "distributeH": "Vízszintes elosztás",
+    "distributeV": "Függőleges elosztás",
+    "tableGroup": "Táblázat",
+    "addTable": "Táblázat",
+    "tableGroupHint": "Sorok és oszlopok",
+    "tableSize": "{{rows}} x {{cols}} táblázat"
   },
   "about": {
     "panelTitle": "Az alkalmazásról",
@@ -180,7 +193,8 @@
       "text": "Szöveg",
       "image": "Kép",
       "shape": "Alakzat",
-      "line": "Vonal"
+      "line": "Vonal",
+      "table": "Táblázat"
     },
     "spacingOptions": "Térköz beállításai...",
     "spacingDialogTitle": "Szöveg térköze",
@@ -383,5 +397,30 @@
     "bringFront": "Előrehozás",
     "sendBack": "Hátraküldés",
     "delete": "Törlés"
+  },
+  "notes": {
+    "title": "Előadói jegyzetek",
+    "hint": "Csak Ön látja őket előadás közben",
+    "placeholder": "Jegyzetek hozzáadása ehhez a diához...",
+    "expand": "Jegyzetek megjelenítése",
+    "collapse": "Jegyzetek elrejtése"
+  },
+  "find": {
+    "placeholder": "Keresés a bemutatóban",
+    "counter": "{{total}} / {{index}}",
+    "noMatches": "Nincs találat",
+    "next": "Következő találat",
+    "previous": "Előző találat",
+    "caseSensitive": "Kis- és nagybetű megkülönböztetése",
+    "replacePlaceholder": "Csere erre",
+    "replace": "Csere",
+    "replaceAll": "Összes cseréje",
+    "close": "Keresés bezárása"
+  },
+  "presence": {
+    "label_one": "{{count}} személy ebben a bemutatóban",
+    "label_other": "{{count}} személy ebben a bemutatóban",
+    "editingBy": "{{name}} szerkeszti",
+    "viewingBy": "{{name}} megtekinti"
   }
 }

@@ -14,6 +14,7 @@ import {
   subjectIdParamSchema,
   updateDeckSchema,
 } from "../../schemas/deckSchemas";
+import { bulkArchiveSchema } from "../../schemas/transferSchemas";
 import {
   deckLeaseSchema,
   deckSchema,
@@ -21,6 +22,7 @@ import {
   deckTreeSchema,
   okResultSchema,
 } from "./decksResponses";
+import { realtimeTokenSchema } from "../documents/documentsResponses";
 
 /**
  * Every deck contract is `typescript`-only by design. The deck body is a `passthrough()`
@@ -217,6 +219,31 @@ export const deckSetLockContract = defineContract({
   },
 });
 
+/**
+ * Presence token for the deck's Ably channel.
+ *
+ * Read access is enough: everyone who may open the deck may see who else is in it, including
+ * view-only collaborators. Editing is still gated by the lease. Mirrors
+ * `documentRealtimeTokenContract`, and reuses its response schema — the payload is Ably's, not ours.
+ */
+export const deckRealtimeTokenContract = defineContract({
+  operationId: "deckRealtimeToken",
+  tags: ["decks"],
+  method: "post",
+  path: "/:id/realtime-token",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["decks"],
+  clientTargets: clients(),
+  request: { params: deckIdParamSchema },
+  responses: {
+    200: { json: realtimeTokenSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 // --- lease ---
 
 export const deckAcquireLeaseContract = defineContract({
@@ -362,10 +389,34 @@ export const deckExportArchiveContract = defineContract({
   },
 });
 
+/**
+ * Bulk `.tapizdeck` download (proposal #181). POST for the same reason as the document variant:
+ * the id list does not belong in a query string.
+ */
+export const deckExportArchiveBulkContract = defineContract({
+  operationId: "deckExportArchiveBulk",
+  tags: ["decks"],
+  method: "post",
+  path: "/archive/bulk",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["decks"],
+  clientTargets: ["typescript"],
+  request: { body: bulkArchiveSchema },
+  responses: {
+    200: { binary: true, contentType: "application/zip" },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const decksContractManifest = defineContractRouter({
   prefix: "/decks",
   routes: [
     deckExportArchiveContract,
+    deckExportArchiveBulkContract,
     deckTreeContract,
     deckCreateContract,
     deckGetByIdContract,
@@ -375,6 +426,7 @@ export const decksContractManifest = defineContractRouter({
     deckExportPdfContract,
     deckMoveContract,
     deckSetLockContract,
+    deckRealtimeTokenContract,
     deckAcquireLeaseContract,
     deckRefreshLeaseContract,
     deckReleaseLeaseContract,

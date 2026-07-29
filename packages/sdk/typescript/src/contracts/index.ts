@@ -5,6 +5,7 @@ export * from "./auth/schemas/authSchemas";
 export * from "./documents/models/DocumentConfig";
 export * from "./documents/models/DocumentContent";
 export * from "./documents/models/DocumentDto";
+export * from "./documents/models/DocumentTemplateDto";
 export * from "./documents/models/DocumentFolderDto";
 export * from "./documents/models/DocumentLeaseDto";
 export * from "./documents/models/DocumentTreeDto";

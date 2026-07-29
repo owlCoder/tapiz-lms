@@ -9,6 +9,25 @@ import { fetchExportBlob, downloadBlob } from "../../../lib/exportApi";
 
 const PDF_API = env.pdfApiUrl;
 
+/** Roster fields the sign-in sheet prints; a structural subset of `Student`. */
+export interface RosterStudent {
+  lastName: string;
+  firstName: string;
+  smer: string;
+  indexNumber: number;
+  enrollmentYear: number;
+}
+
+/**
+ * Session identification for the sheet header. `Session` carries no date field, so `heldAt` is
+ * normally omitted and the sheet prints a blank rule to write the date on.
+ */
+export interface RosterSession {
+  sessionNumber?: number;
+  sessionType?: string;
+  heldAt?: string;
+}
+
 async function callPdfApiBlob(endpoint: string, payload: unknown): Promise<Blob> {
   return fetchExportBlob(`${PDF_API}/api/pdf/${endpoint}`, payload, `pdf-export:${endpoint}`);
 }
@@ -44,6 +63,29 @@ export function usePdfExport() {
     await callPdfApi("attendances", { attendances, subject }, filename);
   }, []);
 
+  /**
+   * Blank sign-in sheet to print before a session, as the fallback when QR scanning is not usable.
+   * Unlike `exportAttendances` this sends the enrolled roster and no attendance data: the sheet is
+   * an empty form, not a report of what was already recorded.
+   */
+  const exportRosterSheet = useCallback(async (
+    students: RosterStudent[],
+    subject: Subject,
+    session: RosterSession | null,
+  ) => {
+    const sessionPart = session?.sessionNumber != null ? `_T${session.sessionNumber}` : "";
+    const filename = `lista_prisustva_${subject.code}${sessionPart}_${new Date().toISOString().slice(0, 10)}.pdf`;
+    await callPdfApi(
+      "roster",
+      {
+        subject: { name: subject.name, code: subject.code },
+        session: session ?? undefined,
+        students,
+      },
+      filename,
+    );
+  }, []);
+
   const exportSessions = useCallback(async (
     sessions: SessionExportRow[],
     subjectName: string,
@@ -57,5 +99,5 @@ export function usePdfExport() {
     );
   }, []);
 
-  return { exportStats, getStatsPdfBlob, exportAttendances, exportSessions };
+  return { exportStats, getStatsPdfBlob, exportAttendances, exportRosterSheet, exportSessions };
 }

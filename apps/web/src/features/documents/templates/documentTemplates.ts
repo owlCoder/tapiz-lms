@@ -671,3 +671,22 @@ export const getDocumentTemplate = (id: string): DocumentTemplate | undefined =>
 /** Blocks in a template's starter body, used to describe it before it is applied. */
 export const getTemplateBlockCount = (id: string): number =>
   getDocumentTemplate(id)?.build().content.length ?? 0;
+
+/*
+ * Faculty templates live in the database, built-ins live in this file, and the gallery offers both
+ * in one picker. These helpers keep the two id spaces apart so a numeric database id can never
+ * collide with a built-in's slug ("blank", "syllabus", ...).
+ */
+const FACULTY_TEMPLATE_PREFIX = "faculty:";
+
+export const facultyTemplateOptionId = (id: number): string => `${FACULTY_TEMPLATE_PREFIX}${id}`;
+
+export const isFacultyTemplateOptionId = (id: string): boolean =>
+  id.startsWith(FACULTY_TEMPLATE_PREFIX);
+
+/** Numeric database id for a faculty option, or null when `id` names a built-in. */
+export const facultyTemplateIdFrom = (id: string): number | null => {
+  if (!isFacultyTemplateOptionId(id)) return null;
+  const parsed = Number(id.slice(FACULTY_TEMPLATE_PREFIX.length));
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
+};

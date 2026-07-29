@@ -17,7 +17,7 @@ export const DECK_CANVAS_HEIGHT = 1080;
 
 export const DECK_CONTENT_VERSION = 1;
 
-export type ElementType = "text" | "image" | "shape" | "line";
+export type ElementType = "text" | "image" | "shape" | "line" | "table";
 
 export type ShapeKind = "rect" | "ellipse" | "triangle" | "arrow";
 
@@ -98,7 +98,40 @@ export interface LineElement extends ElementBase {
   endArrow?: boolean;
 }
 
-export type SlideElement = TextElement | ImageElement | ShapeElement | LineElement;
+/**
+ * A grid of rich-text cells.
+ *
+ * `cells` is row-major and MUST hold exactly `rows * columns` entries; the renderer indexes it as
+ * `cells[row * columns + column]`, so a short array would silently drop the tail of the grid.
+ * Column widths are relative weights rather than pixels, so a table keeps its proportions when the
+ * element is resized — the same reason deck geometry is stored in design pixels, not screen ones.
+ *
+ * Cell content reuses the document Tiptap model and passes through the same `sanitizeTiptapDoc()`
+ * whitelist as `TextElement`, so a cell cannot smuggle in an image node or an unknown mark either.
+ */
+export interface TableCellContent {
+  content: TiptapDoc;
+  /** Cell background; the header/body default applies when unset. */
+  fill?: string;
+}
+
+export interface TableElement extends ElementBase {
+  type: "table";
+  rows: number;
+  columns: number;
+  /** Row-major, length === rows * columns. */
+  cells: TableCellContent[];
+  /** Relative column weights, length === columns. Normalized at render time. */
+  columnWidths?: number[];
+  /** When true the first row is styled as a header. */
+  headerRow?: boolean;
+  borderColor?: string;
+  borderWidth?: number;
+  /** Padding inside every cell, in deck pixels. */
+  cellPadding?: number;
+}
+
+export type SlideElement = TextElement | ImageElement | ShapeElement | LineElement | TableElement;
 
 /** Slide background: a flat color or an image already in storage (same `fileId` rule as ImageElement). */
 export type SlideBackground =

@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **z** | **number** |  | [default to undefined]
 **opacity** | **number** |  | [optional] [default to undefined]
 **locked** | **boolean** |  | [optional] [default to undefined]
-**shadow** | [**DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow**](DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOfShadow.md) |  | [optional] [default to undefined]
+**shadow** | [**DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOfShadow**](DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOfShadow.md) |  | [optional] [default to undefined]
 **type** | **string** |  | [default to undefined]
 **content** | [**DocumentCreateRequestContent**](DocumentCreateRequestContent.md) |  | [default to undefined]
 **vAlign** | **string** |  | [optional] [default to undefined]
@@ -25,11 +25,19 @@ Name | Type | Description | Notes
 **alt** | **string** |  | [optional] [default to undefined]
 **cornerRadius** | **number** |  | [optional] [default to undefined]
 **shape** | **string** |  | [default to undefined]
-**fill** | [**DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill**](DeckUpdateRequestSlidesSlidesInnerElementsInnerOneOf2Fill.md) |  | [optional] [default to undefined]
+**fill** | [**DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOf2Fill**](DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOfOneOf2Fill.md) |  | [optional] [default to undefined]
 **stroke** | **string** |  | [optional] [default to undefined]
 **strokeWidth** | **number** |  | [optional] [default to undefined]
 **startArrow** | **boolean** |  | [optional] [default to undefined]
 **endArrow** | **boolean** |  | [optional] [default to undefined]
+**rows** | **number** |  | [default to undefined]
+**columns** | **number** |  | [default to undefined]
+**cells** | [**Array&lt;DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf1CellsInner&gt;**](DeckUpdateRequestSlidesSlidesInnerElementsInnerAnyOf1CellsInner.md) |  | [default to undefined]
+**columnWidths** | **Array&lt;number&gt;** |  | [optional] [default to undefined]
+**headerRow** | **boolean** |  | [optional] [default to undefined]
+**borderColor** | **string** |  | [optional] [default to undefined]
+**borderWidth** | **number** |  | [optional] [default to undefined]
+**cellPadding** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -62,6 +70,14 @@ const instance: DeckUpdateRequestSlidesSlidesInnerElementsInner = {
     strokeWidth,
     startArrow,
     endArrow,
+    rows,
+    columns,
+    cells,
+    columnWidths,
+    headerRow,
+    borderColor,
+    borderWidth,
+    cellPadding,
 };
 ```
 

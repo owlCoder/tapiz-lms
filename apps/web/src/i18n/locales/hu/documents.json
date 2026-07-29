@@ -159,7 +159,8 @@
     "zoomOut": "Kicsinyítés",
     "zoomReset": "Nagyítás visszaállítása",
     "pageOfShort": "{{n}} / {{total}}",
-    "placeholder": "Kezdjen el gépelni…"
+    "placeholder": "Kezdjen el gépelni…",
+    "groupLinks": "Hivatkozások"
   },
   "pdf": {
     "config": "Beállítások",
@@ -239,7 +240,8 @@
     "folderCreated": "Mappa létrehozva.",
     "duplicated": "Dokumentum duplikálva.",
     "moved": "Dokumentum áthelyezve.",
-    "deleted": "Törölve."
+    "deleted": "Törölve.",
+    "bulkDownloaded": "A letöltés kész"
   },
   "errors": {
     "generic": "Hiba történt."
@@ -294,7 +296,8 @@
     "itemCount_other": "{{count}} elem",
     "newHere": "Új dokumentum itt",
     "newFolderHere": "Új mappa itt",
-    "editedAt": "módosítva {{when}}"
+    "editedAt": "módosítva {{when}}",
+    "downloadAllHere": "Összes letöltése ZIP-ként"
   },
   "presence": {
     "label_one": "{{count}} személy a dokumentumban",
@@ -456,10 +459,48 @@
         "name": "Csoportprojekt",
         "description": "Szerepek táblázata, munkaterv és haladás."
       }
-    }
+    },
+    "facultySection": "A karától",
+    "facultyBy": "Mentette: {{name}}",
+    "facultyShared": "Megosztva a karral",
+    "facultyHint": "A karon mentett sablonból indul.",
+    "saveAs": "Mentés sablonként",
+    "saveAsTitle": "Mentés sablonként",
+    "saveAsDescription": "A kar kollégái ebből a dokumentumból indíthatnak újakat.",
+    "saveAsLabel": "Sablon neve",
+    "saveAsConfirm": "Sablon mentése",
+    "saveAsSuccess": "Sablon mentve",
+    "saveAsDuplicate": "Ilyen nevű sablon már létezik."
   },
   "export": {
     "archiveSuccess": "A fájl készen áll az újbóli importálásra.",
     "archiveError": "Nem sikerült elkészíteni a fájlt. Próbálja újra."
+  },
+  "link": {
+    "addTitle": "Hivatkozás hozzáadása",
+    "editTitle": "Hivatkozás szerkesztése",
+    "subtitle": "Hivatkozás erre: „{{text}}”",
+    "subtitleEmpty": "A cím kerül be a hivatkozás szövegeként.",
+    "urlLabel": "Cím",
+    "urlPlaceholder": "pelda.hu vagy mailto:nev@kar.hu",
+    "invalid": "Adjon meg érvényes webcímet vagy e-mail-címet.",
+    "add": "Hivatkozás hozzáadása",
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "remove": "Hivatkozás eltávolítása",
+    "open": "Hivatkozás megnyitása"
+  },
+  "find": {
+    "title": "Keresés",
+    "placeholder": "Keresés a dokumentumban",
+    "counter": "{{total}} / {{index}}",
+    "noMatches": "Nincs találat",
+    "next": "Következő találat",
+    "previous": "Előző találat",
+    "caseSensitive": "Kis- és nagybetű megkülönböztetése",
+    "replaceTitle": "Csere",
+    "replacePlaceholder": "Csere erre",
+    "replace": "Csere",
+    "replaceAll": "Összes cseréje"
   }
 }

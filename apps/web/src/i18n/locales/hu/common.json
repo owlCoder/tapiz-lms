@@ -190,7 +190,21 @@
     "recent": "Legutóbbi",
     "suggested": "Ajánlott",
     "navigate": "navigálás",
-    "select": "kiválasztás"
+    "select": "kiválasztás",
+    "commandsGroup": "Parancsok",
+    "commands": {
+      "themeDark": "Váltás sötét témára",
+      "themeLight": "Váltás világos témára",
+      "themeAuto": "Rendszertéma követése",
+      "logout": "Kijelentkezés",
+      "language": {
+        "sr": "Nyelv váltása szerbre (latin)",
+        "sr-Cyrl": "Nyelv váltása szerbre (cirill)",
+        "en": "Nyelv váltása angolra",
+        "fr": "Nyelv váltása franciára",
+        "hu": "Nyelv váltása magyarra"
+      }
+    }
   },
   "institutionSetup": {
     "badge": "Tapiz LMS · beállítások",
@@ -427,5 +441,8 @@
   "finder": {
     "canEdit": "Szerkeszthető",
     "viewOnly": "Csak olvasható"
+  },
+  "undo": {
+    "action": "Visszavonás ({{seconds}})"
   }
 }

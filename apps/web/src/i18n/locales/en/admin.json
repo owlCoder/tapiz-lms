@@ -532,6 +532,61 @@
         "deleteTitle": "Delete account for {{firstName}} {{lastName}}?",
         "deleteDesc": "The account will be permanently deleted from the database. This action cannot be undone.",
         "deleteLabel": "Delete"
+      },
+      "import": {
+        "open": "Import students",
+        "title": "Import students",
+        "subtitle": "Create accounts from a roster file",
+        "formatHint": "Upload a CSV with one student per row. The first line must contain the column names below; grupa is optional.",
+        "passwordHint": "Each new student receives an email with sign-in details and sets their own password on first use.",
+        "chooseFile": "Choose file",
+        "noFile": "No file selected",
+        "preview": "Check file",
+        "commit": "Create {{count}} students",
+        "cancel": "Cancel",
+        "close": "Close",
+        "summary": {
+          "total": "{{count}} rows",
+          "create": "{{count}} ready",
+          "conflicts": "{{count}} already exist",
+          "errors": "{{count}} need attention"
+        },
+        "status": {
+          "create": "Ready",
+          "error": "Needs attention"
+        },
+        "table": {
+          "row": "Line",
+          "name": "Name",
+          "email": "Email",
+          "index": "Index",
+          "status": "Result",
+          "empty": "No rows to show"
+        },
+        "codes": {
+          "MISSING_FIELD": "A required column is empty",
+          "DUPLICATE_IN_FILE": "Repeated earlier in this file",
+          "EMAIL_INVALID": "Not a valid email address",
+          "EMAIL_DOMAIN_RESTRICTED": "Email must end in {{domains}}",
+          "INDEX_NOT_A_NUMBER": "Index must be a number",
+          "INDEX_RANGE_INVALID": "Index must be between 1 and 300",
+          "ENROLLMENT_YEAR_INVALID": "Year must be between 2012 and {{maxYear}}",
+          "GROUP_RANGE_INVALID": "Group must be between 1 and 100",
+          "EMAIL_ALREADY_IN_USE": "This email already has an account",
+          "INDEX_ALREADY_REGISTERED": "This index is already taken"
+        },
+        "result": {
+          "created": "{{count}} students created",
+          "skipped": "{{count}} rows skipped",
+          "emailsSent": "{{count}} sign-in emails sent",
+          "emailsFailed": "{{count}} emails could not be delivered. Those students can use Forgot password to get in."
+        },
+        "toasts": {
+          "committed": "{{count}} students created"
+        },
+        "errors": {
+          "generic": "The file could not be processed"
+        }
       }
     },
     "license": {
@@ -689,7 +744,12 @@
       "colAvgAttendance": "Avg. attendance",
       "colAvgGrade": "Avg. pass rate",
       "unassigned": "Unassigned",
-      "noData": "-"
+      "noData": "-",
+      "colBalance": "Relative load",
+      "balanceHigh": "Above typical",
+      "balanceLow": "Below typical",
+      "balanceTypical": "Typical",
+      "balanceCaption": "Compared with the faculty median of {{count}} sessions."
     },
     "healthScore": {
       "loading": "Computing health score...",

@@ -2,7 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ConfirmDialog, InfoBanner, SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
-import { useDeck, useDeckImageResolver, useDeckImages, useDeckLock, useDeckPdfExport, useDecksWorkspaceManager } from "../hooks";
+import { useDeck, useDeckImageResolver, useDeckImages, useDeckLock, useDeckPdfExport, useDeckPresence, useDecksWorkspaceManager } from "../hooks";
+import { useAuth } from "../../auth/hooks/useAuth";
+import { PresenceBar } from "../../../shared/components/ui/PresenceBar";
 import type { Subject } from "../../../shared/models/Subject";
 import type { FinderLocation } from "../../../shared/components/browser";
 import { useSubjectAssistants } from "../../subjects";
@@ -14,6 +16,9 @@ import { DeckShareDialog } from "./DeckShareDialog";
 import { DeckFolderNameDialog } from "./DeckFolderNameDialog";
 import { SlideSorter } from "./SlideSorter";
 import { SlideToolbar } from "./SlideToolbar";
+import { SlideNotesPane } from "./SlideNotesPane";
+import { DeckFindPanel } from "./DeckFindPanel";
+import type { DeckMatch } from "./deckFind";
 import { PresentationMode } from "./PresentationMode";
 import { SlideCanvas } from "./canvas/SlideCanvas";
 import { useDeckEditorManager } from "./useDeckEditorManager";
@@ -34,6 +39,8 @@ interface SlidesWorkspaceProps {
 
 /** Must match `.slides-editor-pane.is-leaving`'s animation duration. */
 const EDITOR_EXIT_MS = 220;
+
+const NOTES_COLLAPSED_KEY = "tapiz.slides.notesCollapsed";
 
 export function SlidesWorkspace({
   subjects,
@@ -77,6 +84,15 @@ export function SlidesWorkspace({
   /* Fullscreen *editing*: the whole workspace (ribbon + filmstrip + canvas)
      goes fullscreen, unlike presenting, which shows only the slide. */
   const [editorFullscreen, setEditorFullscreen] = useState(false);
+  const [findOpen, setFindOpen] = useState(false);
+  /* Speaker-notes pane. Collapsed by default so the canvas keeps its full height for anyone who
+     never writes notes; the choice is remembered across decks and sessions. */
+  const [notesCollapsed, setNotesCollapsed] = useState(
+    () => localStorage.getItem(NOTES_COLLAPSED_KEY) !== "false",
+  );
+  useEffect(() => {
+    localStorage.setItem(NOTES_COLLAPSED_KEY, String(notesCollapsed));
+  }, [notesCollapsed]);
   const workspaceRef = useRef<HTMLDivElement>(null);
   /* Mirrors read by the native wheel listener, which is registered once and so
      cannot close over the current render's values. */
@@ -134,6 +150,13 @@ export function SlidesWorkspace({
   }, [onCreateOpenChange]);
 
   const editor = useDeckEditorManager(deck ?? null);
+
+  const { user } = useAuth();
+  const presenceMembers = useDeckPresence(deckId, {
+    name: [user?.firstName, user?.lastName].filter(Boolean).join(" "),
+    assistantId: user?.sub ?? null,
+    editing: editor.canEdit && editor.leaseState === "held",
+  });
 
   const { showToast } = useToast();
   const qcDecks = useQueryClient();
@@ -336,6 +359,14 @@ export function SlidesWorkspace({
       if (modifier && key === "y") {
         event.preventDefault();
         if (!isTextEditing) redo();
+        return;
+      }
+
+      // Ctrl+F opens deck-wide find, replacing the browser's own find — which would only search
+      // the DOM of the slide currently on screen, not the rest of the deck.
+      if (modifier && key === "f") {
+        event.preventDefault();
+        setFindOpen(true);
         return;
       }
 
@@ -569,6 +600,7 @@ export function SlidesWorkspace({
             saveStatus={editor.saveStatus}
             selected={editor.selectedElement}
             selectedElements={editor.selectedElements}
+            presence={<PresenceBar members={presenceMembers} namespace="slides" />}
             onBack={() => {
               void editor.flush();
               setLeavingEditor(true);
@@ -581,10 +613,13 @@ export function SlidesWorkspace({
             onAddShape={editor.addShape}
             onAddLine={editor.addLine}
             onAddImage={onAddImage}
+            onAddTable={editor.addTable}
             imageUploading={uploadingImage}
             onDeleteElement={() => editor.selectedId && editor.deleteElement(editor.selectedId)}
             onDuplicateElement={() => editor.selectedId && editor.duplicateElement(editor.selectedId)}
             onReorder={(dir) => editor.selectedId && editor.reorderElement(editor.selectedId, dir)}
+            onAlignElements={editor.alignSelectedElements}
+            onDistributeElements={editor.distributeSelectedElements}
             onUpdateElement={editor.updateElement}
             onSlideBackground={editor.setSlideBackground}
             onAllSlideBackgrounds={editor.setAllSlideBackgrounds}
@@ -621,6 +656,21 @@ export function SlidesWorkspace({
             <div className="px-3 pt-2">
               <InfoBanner text={leaseNotice} />
             </div>
+          ) : null}
+
+          {findOpen ? (
+            <DeckFindPanel
+              slides={editor.slides}
+              editable={editor.canEdit}
+              onClose={() => setFindOpen(false)}
+              onGoToMatch={(match: DeckMatch) => {
+                editor.setActiveIndex(match.slideIndex);
+                editor.setSelectedId(match.elementId);
+              }}
+              onReplaceIn={(match, nextText) => {
+                editor.setElementText(match.slideIndex, match.elementId, nextText, match.cellIndex);
+              }}
+            />
           ) : null}
 
           <div className="flex min-h-0 flex-1">
@@ -675,6 +725,7 @@ export function SlidesWorkspace({
                   onToggleSelect={editor.toggleSelectedId}
                   onSelectMany={editor.selectManyIds}
                   onChange={editor.updateElement}
+                  onChangeTableCell={editor.setTableCellText}
                   onCommit={() => { void editor.flush(); }}
                   onGestureStart={editor.beginGesture}
                   onGestureEnd={editor.endGesture}
@@ -683,6 +734,15 @@ export function SlidesWorkspace({
                   onReorderElement={editor.reorderElement}
                 />
               </div>
+
+              <SlideNotesPane
+                notes={editor.activeSlide?.notes}
+                slideId={editor.activeSlide?.id ?? null}
+                editable={editor.canEdit}
+                onChange={editor.setSlideNotes}
+                collapsed={notesCollapsed}
+                onToggleCollapsed={() => setNotesCollapsed((value) => !value)}
+              />
 
               <div className="slides-zoom-bar">
                 <button

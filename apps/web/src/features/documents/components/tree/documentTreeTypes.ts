@@ -8,6 +8,8 @@ export interface DocumentTreeActions {
   onDownloadDocumentPdf?: (doc: DocumentNodeDto) => void;
   onRenameDocument?: (doc: DocumentNodeDto) => void;
   onDuplicateDocument?: (doc: DocumentNodeDto) => void;
+  /** Saves the document as a reusable template for the caller's faculty. */
+  onSaveAsTemplate?: (doc: DocumentNodeDto) => void;
   onDeleteDocument?: (doc: DocumentNodeDto) => void;
   onMoveDocument?: (doc: DocumentNodeDto, targetFolder: FolderNodeDto) => void;
   onMoveDocumentToRoot?: (doc: DocumentNodeDto) => void;

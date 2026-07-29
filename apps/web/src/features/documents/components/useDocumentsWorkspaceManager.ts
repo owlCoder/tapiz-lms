@@ -3,9 +3,11 @@ import { useTranslation } from "react-i18next";
 import { useQueries, useQueryClient } from "@tanstack/react-query";
 import type { Subject } from "../../../shared/models/Subject";
 import { useToast } from "../../../shared/hooks/useToast";
+import { useUndoableAction } from "../../../shared/hooks/useUndoableAction";
 import { createConcurrencyLimiter } from "../../../utils/concurrency";
 import { documentTreeKey } from "../hooks/useDocumentTree";
 import type { DocumentNodeDto, SharePermission } from "../models/DocumentDto";
+import type { TiptapDoc } from "../models/DocumentContent";
 import { mergeDocumentTreeBuckets, type DocumentTreeDto } from "../models/DocumentTreeDto";
 import type { FolderNodeDto } from "../models/DocumentFolderDto";
 import { documentService } from "@tapizlabs/sdk/documents";
@@ -13,7 +15,8 @@ import { downloadDocumentPdf } from "@tapizlabs/sdk/documents";
 import { folderService } from "@tapizlabs/sdk/documents";
 import type { DocumentTreeActions } from "./tree/documentTreeTypes";
 import type { DocumentConfirmDialogState, DocumentNameDialogState } from "./DocumentActionDialogs";
-import { getDocumentTemplate } from "../templates/documentTemplates";
+import { facultyTemplateIdFrom, getDocumentTemplate } from "../templates/documentTemplates";
+import { documentTemplatesKey, fetchDocumentTemplate } from "../hooks/useDocumentTemplates";
 
 /** Share dialog target: a document or a folder, both sharable by the owner. */
 export interface ShareTarget {
@@ -33,6 +36,7 @@ const treeFetchLimiter = createConcurrencyLimiter(4);
 export function useDocumentsWorkspaceManager(subjects: Subject[]) {
   const { t } = useTranslation("documents");
   const { showToast } = useToast();
+  const { runUndoable } = useUndoableAction();
   const qc = useQueryClient();
   const treeQueries = useQueries({
     queries: subjects.map((subject) => ({
@@ -165,12 +169,26 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
       // A folder only exists within its own subject, so choosing a different subject in the gallery
       // drops the folder and files the document at that subject's root.
       const folderId = createTarget?.subjectId === subjectId ? createTarget.folderId : null;
-      const template = getDocumentTemplate(templateId);
+
+      /*
+       * Two template sources: built-ins build their content locally, faculty ones are fetched.
+       * The body is fetched here rather than with the gallery list so opening the picker does not
+       * pull down every saved template's full document.
+       */
+      const facultyId = facultyTemplateIdFrom(templateId);
+      let content: TiptapDoc | undefined;
+      if (facultyId !== null) {
+        content = (await fetchDocumentTemplate(facultyId)).content;
+      } else {
+        const template = getDocumentTemplate(templateId);
+        if (template && templateId !== "blank") content = template.build();
+      }
+
       const created = await documentService.create({
         title,
         subjectId,
         folderId,
-        ...(template && templateId !== "blank" ? { content: template.build() } : {}),
+        ...(content ? { content } : {}),
       });
 
       await invalidate(subjectId);
@@ -223,6 +241,29 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
         await invalidate(subjectId);
         setSelectedId(copy.data.id);
       }, t("toasts.duplicated")),
+    onSaveAsTemplate: (doc: DocumentNodeDto) =>
+      openNameDialog(
+        // Seeded with the document's title: a template is usually named after what it came from.
+        { mode: "save-as-template", initialValue: doc.title },
+        async (name) => {
+          try {
+            await documentService.createTemplate({ documentId: doc.id, name });
+            await qc.invalidateQueries({ queryKey: documentTemplatesKey });
+            showToast(t("templates.saveAsSuccess"), true);
+          } catch (error) {
+            /*
+             * Handled here rather than rethrown: `submitNameDialog` turns any throw into a generic
+             * error toast, so rethrowing would show two. 409 means the faculty already has a
+             * template by this name, which is worth saying plainly.
+             */
+            const status = (error as { response?: { status?: number } }).response?.status;
+            showToast(
+              status === 409 ? t("templates.saveAsDuplicate") : t("errors.generic"),
+              false,
+            );
+          }
+        },
+      ),
     onMoveDocument: (doc: DocumentNodeDto, targetFolder: FolderNodeDto) =>
       run(async () => {
         await documentService.move(doc.id, {
@@ -250,16 +291,28 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
         });
         await invalidate(subjectId);
       }, t("toasts.moved")),
-    onDeleteDocument: (doc: DocumentNodeDto) =>
-      openConfirmDialog(
-        { kind: "delete-document" },
-        async () => {
-          await documentService.delete(doc.id);
-          await invalidate(subjectId);
-          if (selectedId === doc.id) setSelectedId(null);
-          showToast(t("toasts.deleted"), true);
+    /*
+     * Deferred rather than confirmed (proposal #112). The ten-second undo window *is* the safety
+     * net, so a confirm dialog on top of it would be friction that asks the same question twice.
+     * Nothing is sent until the window closes, which matters because the API has no undelete.
+     */
+    onDeleteDocument: (doc: DocumentNodeDto) => {
+      if (selectedId === doc.id) setSelectedId(null);
+      runUndoable({
+        message: t("toasts.deleted"),
+        commit: async () => {
+          try {
+            await documentService.delete(doc.id);
+            await invalidate(subjectId);
+          } catch {
+            // The row is still on screen (nothing was optimistically removed), so a refetch is
+            // enough to put the tree back in agreement with the server.
+            await invalidate(subjectId);
+            showToast(t("errors.generic"), false);
+          }
         },
-      ),
+      });
+    },
     onShareDocument: (doc: DocumentNodeDto) =>
       setShareTarget({ kind: "document", id: doc.id, subjectId, ownerAssistantId: doc.ownerAssistantId }),
     onRenameFolder: (folder: FolderNodeDto) =>
@@ -298,12 +351,21 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
       : folderService.unshare(shareTarget.id, assistantId).then(() => invalidate(shareTarget.subjectId));
   };
 
+  /**
+   * Downloads several documents as one ZIP (proposal #181).
+   *
+   * The archive is built server-side rather than zipping per-document downloads in the browser: the
+   * images each document references live in storage the browser has no direct access to.
+   */
+  const downloadAllHere = (ids: number[]) =>
+    run(() => documentService.downloadArchiveBulk(ids), t("toasts.bulkDownloaded"));
+
   return {
     selectedId: visibleSelectedId, setSelectedId,
     sections,
     isLoading: treeQueries.some((query) => query.isLoading),
     getActions,
-    createDocument, createFolder,
+    createDocument, createFolder, downloadAllHere,
     createTarget, setCreateTarget, submitCreate,
     nameDialog, confirmDialog, dialogBusy,
     closeNameDialog, closeConfirmDialog,

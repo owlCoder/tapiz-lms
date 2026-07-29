@@ -20,7 +20,7 @@
     "deleteTitle": "Brisanje prisustva",
     "deleteDesc": "Prisustvo studenta {{name}} za Termin #{{number}} biće trajno obrisano."
   },
-  "exportPdf": "Izvoz prisustva u PDF",
+  "exportPdf": "Izvoz",
   "exportDialog": {
     "title": "Izvoz prisustva u PDF",
     "scopeLabel": "Šta izvesti",
@@ -241,5 +241,19 @@
     "Laboratorijske vežbe": "Laboratorijske vežbe",
     "Konsultacije": "Konsultacije",
     "all": "Svi"
+  },
+  "exportMenu": {
+    "records": "Evidencija prisustva",
+    "rosterSheet": "Prazna lista za potpis"
+  },
+  "rosterDialog": {
+    "title": "Štampaj listu prisustva",
+    "hint_one": "Lista za {{count}} upisanog studenta, sa prostorom za potpis.",
+    "hint_few": "Lista za {{count}} upisana studenta, sa prostorom za potpis.",
+    "hint_other": "Lista za {{count}} upisanih studenata, sa prostorom za potpis.",
+    "sessionLabel": "Termin",
+    "noSession": "Bez termina (prazno zaglavlje)",
+    "confirm": "Preuzmi listu",
+    "cancel": "Otkaži"
   }
 }

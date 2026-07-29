@@ -3,13 +3,42 @@ import type { TiptapDoc, TiptapNode, TiptapMark } from "../../../Domain/dto/docu
 /** Node/mark whitelist for document content. Anything outside is stripped. */
 const ALLOWED_NODES = new Set([
   "doc", "heading", "paragraph", "bulletList", "orderedList", "listItem",
-  "blockquote", "horizontalRule", "table", "tableRow", "tableHeader", "tableCell",
+  "blockquote", "horizontalRule", "pageBreak", "table", "tableRow", "tableHeader", "tableCell",
   "text", "hardBreak", "image",
 ]);
 
 const ALLOWED_MARKS = new Set([
-  "bold", "italic", "underline", "textStyle", "highlight", "subscript", "superscript",
+  "bold", "italic", "underline", "textStyle", "highlight", "subscript", "superscript", "link",
 ]);
+
+/**
+ * Schemes a link mark may use. `javascript:` and `data:` are the ones that matter: a stored
+ * `javascript:` href is script execution in every reader's session, and `data:text/html` is the
+ * same thing wearing a hat. Allowing only this list (rather than blocking known-bad ones) means a
+ * scheme nobody thought of — `vbscript:`, `blob:`, a future one — is rejected by default.
+ */
+const ALLOWED_LINK_SCHEMES = new Set(["http:", "https:", "mailto:"]);
+const MAX_HREF_LENGTH = 2048;
+
+/**
+ * Validates a link href, returning the normalized absolute URL or `undefined`.
+ *
+ * Parsing with `URL` rather than a regex is deliberate: it resolves the scheme the same way the
+ * browser will, so a payload that hides its scheme behind leading control characters or mixed case
+ * (`java\tscript:`, `JaVaScRiPt:`) cannot pass here and then execute in the client. Protocol-relative
+ * and relative hrefs have no base to resolve against in a stored document, so they are rejected too.
+ */
+function safeHref(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.length > MAX_HREF_LENGTH) return undefined;
+  try {
+    const url = new URL(trimmed);
+    return ALLOWED_LINK_SCHEMES.has(url.protocol) ? url.toString() : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 const ALIGN_VALUES = new Set(["left", "center", "right", "justify"]);
 const MAX_INDENT = 8;
@@ -102,6 +131,14 @@ function sanitizeMarkAttrs(mark: TiptapMark, options: TiptapSanitizeOptions): Ti
     if (fontFamily) attrs.fontFamily = fontFamily;
     // A textStyle mark with no usable attrs carries no meaning — drop it.
     return Object.keys(attrs).length ? { type: "textStyle", attrs } : null;
+  }
+  if (mark.type === "link") {
+    // No href, no link: the mark is dropped and the text it wrapped survives unlinked.
+    const href = safeHref(mark.attrs?.href);
+    if (!href) return null;
+    // `target`/`rel` are not stored — the renderer decides those, so a saved document cannot
+    // dictate how a future client opens it.
+    return { type: "link", attrs: { href } };
   }
   if (mark.type === "highlight") {
     const color = safeColor(mark.attrs?.color);

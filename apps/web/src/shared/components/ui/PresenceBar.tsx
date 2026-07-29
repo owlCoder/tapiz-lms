@@ -1,28 +1,32 @@
 import { useTranslation } from "react-i18next";
 import { Avatar } from "@tapizlabs/ui";
-import type { PresenceMember } from "../hooks/useDocumentPresence";
-import "./editor/documentRibbon.css";
+import type { PresenceMember } from "../../hooks/useRealtimePresence";
 
 interface Props {
   members: PresenceMember[];
+  /**
+   * i18n namespace holding the `presence.*` keys. Docs and Decks each own their own namespace, so
+   * the bar takes it rather than hard-coding one.
+   */
+  namespace: string;
 }
 
 /** Avatars are overlapped, so a busy document stays a fixed-width cluster instead of a long row. */
 const MAX_VISIBLE = 4;
 
 /**
- * Who is in this document right now, as a compact avatar cluster.
+ * Who is in this document/deck right now, as a compact avatar cluster.
  *
  * The editor is marked with a ring rather than a separate list, because "who is here" and "who is
  * typing" are the same question asked twice - one cluster answers both without taking header space.
  * Renders nothing when the user is alone: an avatar of just yourself is noise.
  */
-export function DocumentPresenceBar({ members }: Props) {
-  const { t } = useTranslation("documents");
+export function PresenceBar({ members, namespace }: Props) {
+  const { t } = useTranslation(namespace);
 
   if (members.length <= 1) return null;
 
-  // Editor first, then the rest: the person changing the document is the one worth seeing.
+  // Editor first, then the rest: the person changing the content is the one worth seeing.
   const ordered = [...members].sort((a, b) => Number(b.editing) - Number(a.editing));
   const visible = ordered.slice(0, MAX_VISIBLE);
   const overflow = ordered.length - visible.length;

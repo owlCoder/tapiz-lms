@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { DECK_CANVAS_HEIGHT, DECK_CANVAS_WIDTH } from "@tapizlabs/sdk/contracts";
-import type { Slide, SlideElement, TextElement } from "../../models";
+import type { Slide, SlideElement, TableElement, TextElement } from "../../models";
 import { RESIZE_HANDLES, type ResizeHandle } from "../../models/geometry";
 import { LineHitArea, SlideElementView } from "./SlideElementView";
 import { ElementContextMenu } from "./ElementContextMenu";
 import { useCanvasInteraction } from "./useCanvasInteraction";
-import { docFromText, textFormattingOf, textOf } from "../textElementFormat";
+import { docFromText, tableCellText, textFormattingOf, textOf } from "../textElementFormat";
 import { deckFontStack } from "../../templates/deckFonts";
 
 interface SlideCanvasProps {
@@ -25,6 +25,8 @@ interface SlideCanvasProps {
   /** Replaces the whole element selection at once — used by marquee select. */
   onSelectMany?: (ids: string[]) => void;
   onChange: (elementId: string, patch: Partial<SlideElement>) => void;
+  /** Writes plain text into one table cell, addressed row-major. */
+  onChangeTableCell?: (elementId: string, cellIndex: number, text: string) => void;
   onCommit: () => void;
   /**
    * Pointer-gesture boundaries. A drag, resize or rotate spans many `onChange`
@@ -122,6 +124,117 @@ function InlineTextEditor({
 }
 
 /**
+ * Row-major index of the cell under a pointer event.
+ *
+ * Works in fractions of the element's own box rather than deck units, so it is independent of the
+ * canvas zoom: `getBoundingClientRect()` already reflects the CSS scale, and dividing by it cancels
+ * the scale out. Both axes are clamped, so a click on the element's border resolves to the nearest
+ * real cell instead of an out-of-range index.
+ */
+function cellIndexAt(element: TableElement, event: React.MouseEvent<HTMLDivElement>): number {
+  const rect = event.currentTarget.getBoundingClientRect();
+  if (rect.width === 0 || rect.height === 0) return 0;
+
+  const fx = (event.clientX - rect.left) / rect.width;
+  const fy = (event.clientY - rect.top) / rect.height;
+
+  const { rows, columns } = element;
+  const weights = element.columnWidths?.length === columns
+    ? element.columnWidths
+    : Array.from({ length: columns }, () => 1);
+  const totalWeight = weights.reduce((sum, w) => sum + w, 0) || columns;
+
+  let column = columns - 1;
+  let cursor = 0;
+  for (let c = 0; c < columns; c++) {
+    cursor += weights[c] / totalWeight;
+    if (fx < cursor) { column = c; break; }
+  }
+
+  const row = Math.min(rows - 1, Math.max(0, Math.floor(fy * rows)));
+  return row * columns + Math.min(columns - 1, Math.max(0, column));
+}
+
+/**
+ * Editable overlay for one table cell.
+ *
+ * Positioned over the cell it edits rather than replacing the whole table, so the surrounding grid
+ * stays visible while typing. Geometry is recomputed from the element's column weights, matching
+ * `TableContent`'s layout exactly — the two must agree or the caret lands in the wrong box.
+ */
+function InlineTableCellEditor({
+  element,
+  cellIndex,
+  onChange,
+  onDone,
+}: {
+  element: TableElement;
+  cellIndex: number;
+  onChange: (text: string) => void;
+  onDone: () => void;
+}) {
+  const editorRef = useRef<HTMLDivElement>(null);
+  const initialTextRef = useRef(tableCellText(element, cellIndex));
+
+  const { rows, columns } = element;
+  const row = Math.floor(cellIndex / columns);
+  const column = cellIndex % columns;
+  const padding = element.cellPadding ?? 12;
+
+  const weights = element.columnWidths?.length === columns
+    ? element.columnWidths
+    : Array.from({ length: columns }, () => 1);
+  const totalWeight = weights.reduce((sum, w) => sum + w, 0) || columns;
+
+  const left = weights.slice(0, column).reduce((sum, w) => sum + w, 0) / totalWeight * element.w;
+  const width = (weights[column] / totalWeight) * element.w;
+  const rowHeight = element.h / rows;
+
+  useLayoutEffect(() => {
+    const editor = editorRef.current;
+    if (!editor) return;
+    editor.innerText = initialTextRef.current;
+    editor.focus();
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(editor);
+    range.collapse(false);
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+  }, [element.id, cellIndex]);
+
+  return (
+    <div
+      ref={editorRef}
+      contentEditable
+      suppressContentEditableWarning
+      className="slides-inline-text-editor absolute"
+      style={{
+        left: left + padding,
+        top: row * rowHeight + padding,
+        width: Math.max(1, width - padding * 2),
+        height: Math.max(1, rowHeight - padding * 2),
+        fontWeight: element.headerRow && row === 0 ? 700 : undefined,
+        display: "flex",
+        alignItems: "center",
+        overflow: "hidden",
+      }}
+      onPointerDown={(event) => event.stopPropagation()}
+      onDoubleClick={(event) => event.stopPropagation()}
+      onInput={(event) => onChange(event.currentTarget.innerText.replace(/\r/g, ""))}
+      onBlur={onDone}
+      onKeyDown={(event) => {
+        // Escape and Tab both leave the cell; Tab is how you walk a grid.
+        if (event.key === "Escape" || event.key === "Tab") {
+          event.preventDefault();
+          event.currentTarget.blur();
+        }
+      }}
+    />
+  );
+}
+
+/**
  * The slide surface.
  *
  * The canvas is always laid out at exactly DECK_CANVAS_WIDTH x DECK_CANVAS_HEIGHT and then scaled
@@ -131,13 +244,15 @@ function InlineTextEditor({
  */
 export function SlideCanvas({
   slide, selectedId, selectedIds, editable, zoom = null, onSelect, onToggleSelect,
-  onSelectMany, onChange, onCommit, onGestureStart, onGestureEnd,
+  onSelectMany, onChange, onChangeTableCell, onCommit, onGestureStart, onGestureEnd,
   onDeleteElement, onDuplicateElement, onReorderElement, presenting = false,
 }: SlideCanvasProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const slideRef = useRef<HTMLDivElement>(null);
   const [fitScale, setFitScale] = useState(1);
   const [editingTextId, setEditingTextId] = useState<string | null>(null);
+  /** Table currently being edited, and which cell within it (row-major index). */
+  const [editingCell, setEditingCell] = useState<{ elementId: string; index: number } | null>(null);
   /* Anchor of the element right-click menu, plus the ids it acts on. Captured at
      open time so the menu keeps targeting them even if the selection shifts. */
   const [menu, setMenu] = useState<{ x: number; y: number; ids: string[] } | null>(null);
@@ -330,6 +445,9 @@ export function SlideCanvas({
           const isEditingText = editable
             && element.type === "text"
             && element.id === editingTextId;
+          const isEditingCell = editable
+            && element.type === "table"
+            && editingCell?.elementId === element.id;
           /* A line only accepts pointer events on its stroke (see `LineHitArea`);
              its empty box must let clicks and marquee drags through to whatever
              is behind it. Selection chrome re-enables events on itself. */
@@ -431,10 +549,18 @@ export function SlideCanvas({
               onPointerUp={editable && !presenting ? onPointerUp : undefined}
               onPointerCancel={editable && !presenting ? onPointerUp : undefined}
               onDoubleClick={(event) => {
-                if (presenting || !editable || element.locked || element.type !== "text") return;
-                event.stopPropagation();
-                onSelect(element.id);
-                setEditingTextId(element.id);
+                if (presenting || !editable || element.locked) return;
+                if (element.type === "text") {
+                  event.stopPropagation();
+                  onSelect(element.id);
+                  setEditingTextId(element.id);
+                  return;
+                }
+                if (element.type === "table") {
+                  event.stopPropagation();
+                  onSelect(element.id);
+                  setEditingCell({ elementId: element.id, index: cellIndexAt(element, event) });
+                }
               }}
               /* Locked elements get the menu too — it is the only way to unlock
                  them, so skipping it here would make the lock permanent. */
@@ -452,6 +578,20 @@ export function SlideCanvas({
               ) : (
                 <SlideElementView element={element} />
               )}
+
+              {/* Overlays the rendered grid rather than replacing it, so the rest of the table
+                  stays visible and in place while one cell is being typed into. */}
+              {isEditingCell && element.type === "table" ? (
+                <InlineTableCellEditor
+                  element={element}
+                  cellIndex={editingCell.index}
+                  onChange={(text) => onChangeTableCell?.(element.id, editingCell.index, text)}
+                  onDone={() => {
+                    setEditingCell(null);
+                    onCommit();
+                  }}
+                />
+              ) : null}
 
               {isLine && !presenting ? <LineHitArea element={element} /> : null}
 

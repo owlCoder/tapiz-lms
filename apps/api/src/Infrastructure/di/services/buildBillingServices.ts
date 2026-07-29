@@ -7,6 +7,7 @@ import type { SellerSnapshot } from "../../../Domain/models/Invoice";
 import { InvoiceService } from "../../../Application/services/billing/InvoiceService";
 import { InvoicePdfClient } from "../../../Application/services/billing/InvoicePdfClient";
 import { InvoiceMailClient } from "../../../Application/services/billing/InvoiceMailClient";
+import { InvoiceDunningService } from "../../../Application/services/billing/InvoiceDunningService";
 import { HttpStorageUsageClient } from "../../storage/HttpStorageUsageClient";
 
 /** Podaci prodavca (jedan pravni subjekt) iz env-a; snapshot-uju se na svaku fakturu. */
@@ -28,10 +29,10 @@ function sellerFromEnv(): SellerSnapshot {
 
 export function buildBillingServices(
   r: AppRepositories,
-  _logger: ILogger,
+  logger: ILogger,
   licenseService: ILicenseService,
   auditService: IAuditService,
-): { invoiceService: IInvoiceService } {
+): { invoiceService: IInvoiceService; invoiceDunningService: InvoiceDunningService } {
   const pdfClient = new InvoicePdfClient({
     baseUrl: process.env.PDF_SERVICE_URL ?? "",
     secret: process.env.PDF_SERVICE_SECRET ?? "",
@@ -59,5 +60,6 @@ export function buildBillingServices(
     storageUsageClient,
     r.usageSnapshotRepo,
   );
-  return { invoiceService };
+  const invoiceDunningService = new InvoiceDunningService(r.invoiceRepo, logger, mailClient);
+  return { invoiceService, invoiceDunningService };
 }

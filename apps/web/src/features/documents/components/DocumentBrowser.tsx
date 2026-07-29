@@ -143,6 +143,8 @@ export function DocumentBrowser({ sections, wm, isLoading }: Props) {
           {iconButton(t("pdf.download"), () => actions.onDownloadDocumentPdf?.(doc), <Icon.Download size={13} />)}
           {canEdit && iconButton(t("actions.rename"), () => actions.onRenameDocument?.(doc), <Icon.Edit size={13} />)}
           {canEdit && iconButton(t("actions.duplicate"), () => actions.onDuplicateDocument?.(doc), <Icon.Copy size={13} />)}
+          {/* Any reader may save a copy as a faculty template; the API re-checks read access. */}
+          {iconButton(t("templates.saveAs"), () => actions.onSaveAsTemplate?.(doc), <Icon.Star size={13} />)}
           {owned && iconButton(t("actions.delete"), () => actions.onDeleteDocument?.(doc), <Icon.Trash size={13} />, "danger")}
         </>
       );
@@ -160,6 +162,16 @@ export function DocumentBrowser({ sections, wm, isLoading }: Props) {
     }
 
     return null;
+  };
+
+  /**
+   * Documents directly inside a location. Not recursive: the toolbar acts on what the user can
+   * actually see, so "download all here" cannot silently pull in a subfolder they did not open.
+   */
+  const documentsHere = (current: FinderLocation) => {
+    const section = sections.find(({ subject }) => subject.id === current.subjectId);
+    if (!section) return [];
+    return section.bucket.documents.filter((doc) => (doc.folderId ?? null) === current.folderId);
   };
 
   /*
@@ -181,6 +193,15 @@ export function DocumentBrowser({ sections, wm, isLoading }: Props) {
           t("finder.newFolderHere"),
           () => wm.createFolder(current.subjectId, current.folderId),
           <Icon.FolderPlus size={15} />,
+        )}
+        {/*
+          * Downloads everything in the current folder as one ZIP. Hidden rather than disabled when
+          * there is nothing here: an always-visible download on an empty folder reads as broken.
+          */}
+        {documentsHere(current).length > 0 && iconButton(
+          t("finder.downloadAllHere"),
+          () => wm.downloadAllHere(documentsHere(current).map((doc) => doc.id)),
+          <Icon.Download size={15} />,
         )}
       </>
     );

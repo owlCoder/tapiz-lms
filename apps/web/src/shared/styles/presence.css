@@ -1,0 +1,11 @@
+/*
+ * Halo behind the avatar of whoever holds the edit lease. A second, softer ring outside the solid
+ * `ring-primary-300` one, so the active editor separates from the viewers in the overlapping cluster
+ * without making the cluster any wider. Lives in CSS rather than as an arbitrary Tailwind shadow
+ * value because it needs `color-mix` against a theme token.
+ *
+ * Shared by the Docs and Decks presence bars (`shared/components/ui/PresenceBar`).
+ */
+.tapiz-presence-editing {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-300) 28%, transparent);
+}

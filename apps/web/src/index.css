@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@tapizlabs/ui/theme.css";
 @import "@tapizlabs/ui/tailwind-theme.css";
+@import "./shared/styles/presence.css";
 @import "./css/login-form.css";
 @import "./css/news.css";
 @import "./css/mail.css";

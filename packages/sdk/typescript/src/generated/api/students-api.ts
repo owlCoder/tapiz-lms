@@ -28,6 +28,12 @@ import type { NewsDelete200Response } from '../model';
 // @ts-ignore
 import type { StudentFilterOptions200Response } from '../model';
 // @ts-ignore
+import type { StudentImportCommit200Response } from '../model';
+// @ts-ignore
+import type { StudentImportPreview200Response } from '../model';
+// @ts-ignore
+import type { StudentImportPreviewRequest } from '../model';
+// @ts-ignore
 import type { StudentList200Response } from '../model';
 // @ts-ignore
 import type { StudentList200ResponseDataInner } from '../model';
@@ -104,6 +110,82 @@ export const StudentsApiAxiosParamCreator = function (configuration?: Configurat
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {StudentImportPreviewRequest} studentImportPreviewRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        studentImportCommit: async (studentImportPreviewRequest: StudentImportPreviewRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'studentImportPreviewRequest' is not null or undefined
+            assertParamExists('studentImportCommit', 'studentImportPreviewRequest', studentImportPreviewRequest)
+            const localVarPath = `/admin/students/import/commit`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(studentImportPreviewRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {StudentImportPreviewRequest} studentImportPreviewRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        studentImportPreview: async (studentImportPreviewRequest: StudentImportPreviewRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'studentImportPreviewRequest' is not null or undefined
+            assertParamExists('studentImportPreview', 'studentImportPreviewRequest', studentImportPreviewRequest)
+            const localVarPath = `/admin/students/import/preview`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(studentImportPreviewRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -320,6 +402,30 @@ export const StudentsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {StudentImportPreviewRequest} studentImportPreviewRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async studentImportCommit(studentImportPreviewRequest: StudentImportPreviewRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentImportCommit200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.studentImportCommit(studentImportPreviewRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['StudentsApi.studentImportCommit']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {StudentImportPreviewRequest} studentImportPreviewRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async studentImportPreview(studentImportPreviewRequest: StudentImportPreviewRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentImportPreview200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.studentImportPreview(studentImportPreviewRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['StudentsApi.studentImportPreview']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {number} [page] 
          * @param {number} [limit] 
          * @param {string} [search] 
@@ -399,6 +505,24 @@ export const StudentsApiFactory = function (configuration?: Configuration, baseP
         },
         /**
          * 
+         * @param {StudentImportPreviewRequest} studentImportPreviewRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        studentImportCommit(studentImportPreviewRequest: StudentImportPreviewRequest, options?: RawAxiosRequestConfig): AxiosPromise<StudentImportCommit200Response> {
+            return localVarFp.studentImportCommit(studentImportPreviewRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {StudentImportPreviewRequest} studentImportPreviewRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        studentImportPreview(studentImportPreviewRequest: StudentImportPreviewRequest, options?: RawAxiosRequestConfig): AxiosPromise<StudentImportPreview200Response> {
+            return localVarFp.studentImportPreview(studentImportPreviewRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {number} [page] 
          * @param {number} [limit] 
          * @param {string} [search] 
@@ -462,6 +586,22 @@ export interface StudentsApiInterface {
 
     /**
      * 
+     * @param {StudentImportPreviewRequest} studentImportPreviewRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    studentImportCommit(studentImportPreviewRequest: StudentImportPreviewRequest, options?: RawAxiosRequestConfig): AxiosPromise<StudentImportCommit200Response>;
+
+    /**
+     * 
+     * @param {StudentImportPreviewRequest} studentImportPreviewRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    studentImportPreview(studentImportPreviewRequest: StudentImportPreviewRequest, options?: RawAxiosRequestConfig): AxiosPromise<StudentImportPreview200Response>;
+
+    /**
+     * 
      * @param {number} [page] 
      * @param {number} [limit] 
      * @param {string} [search] 
@@ -520,6 +660,26 @@ export class StudentsApi extends BaseAPI implements StudentsApiInterface {
      */
     public studentFilterOptions(options?: RawAxiosRequestConfig) {
         return StudentsApiFp(this.configuration).studentFilterOptions(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {StudentImportPreviewRequest} studentImportPreviewRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public studentImportCommit(studentImportPreviewRequest: StudentImportPreviewRequest, options?: RawAxiosRequestConfig) {
+        return StudentsApiFp(this.configuration).studentImportCommit(studentImportPreviewRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {StudentImportPreviewRequest} studentImportPreviewRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public studentImportPreview(studentImportPreviewRequest: StudentImportPreviewRequest, options?: RawAxiosRequestConfig) {
+        return StudentsApiFp(this.configuration).studentImportPreview(studentImportPreviewRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

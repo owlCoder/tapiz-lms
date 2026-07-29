@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import type { IDeckService } from "../../../Domain/services/decks/IDeckService";
 import type { DeckPdfClient } from "../../../Application/services/decks/DeckPdfClient";
 import type { InlineImageService } from "../../../Application/services/media/InlineImageService";
+import type { RealtimeTokenService } from "../../../Application/services/realtime/RealtimeTokenService";
 import { sendError } from "../../middleware/errorHandler";
 import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
@@ -17,10 +18,12 @@ import {
   deckDeleteContract,
   deckDuplicateContract,
   deckExportArchiveContract,
+  deckExportArchiveBulkContract,
   deckExportPdfContract,
   deckGetByIdContract,
   deckGetSharesContract,
   deckMoveContract,
+  deckRealtimeTokenContract,
   deckRefreshLeaseContract,
   deckReleaseLeaseContract,
   deckSetLockContract,
@@ -31,12 +34,14 @@ import {
   decksContractManifest,
 } from "../../contracts/decks/decksContracts";
 import { TapizTransferService, collectFileIds } from "../../../Application/services/transfer/TapizTransferService";
+import { archiveFileName } from "../../../Application/services/transfer/tapizArchive";
 
 export function createDeckRouter(
   deckService: IDeckService,
   pdfClient: DeckPdfClient,
   imageService: InlineImageService,
   transferService: TapizTransferService,
+  realtimeTokenService: RealtimeTokenService,
 ): Hono {
   const r = new Hono();
 
@@ -107,6 +112,51 @@ export function createDeckRouter(
      * `.tapizdeck` download - slides plus every image they reference, including slide backgrounds.
      * Filename stays id-based for the same reason as the PDF route above.
      */
+    deckExportArchiveBulk: async (c, { body }) => {
+      const assistantId = c.get("user").sub;
+      const entries: { fileName: string; archive: Buffer }[] = [];
+
+      /*
+       * Sequential for the same reason as the document variant: each deck fetches its own images,
+       * and unbounded per-item parallelism is what the serverless connection budget cannot absorb
+       * (see apps/api/CLAUDE.md).
+       */
+      for (const id of body.ids) {
+        const loaded = await deckService.loadForArchive(id, assistantId);
+        // One inaccessible id fails the whole export: a short ZIP looks like success while
+        // silently omitting a deck the caller asked for.
+        if (!loaded.ok) return sendError(c, loaded.error, loaded.statusCode);
+
+        try {
+          const archive = await transferService.export({
+            kind: "deck",
+            subjectId: loaded.value.subjectId,
+            payload: {
+              title: loaded.value.title,
+              content: loaded.value.content,
+              deckConfig: loaded.value.deckConfig,
+            },
+            imageFileIds: [
+              ...collectFileIds(loaded.value.content),
+              ...collectFileIds(loaded.value.deckConfig),
+            ],
+          });
+          entries.push({ fileName: archiveFileName(loaded.value.title, "deck"), archive });
+        } catch {
+          return sendError(c, structuredError(MessageCode.ARCHIVE_FAILED), 500);
+        }
+      }
+
+      try {
+        const bundle = transferService.bundle(entries);
+        c.header("Content-Disposition", `attachment; filename="prezentacije-${entries.length}.zip"`);
+        c.header("Cache-Control", "private, no-store");
+        return respond(c, deckExportArchiveBulkContract, 200, bundle as unknown as BodyInit);
+      } catch {
+        return sendError(c, structuredError(MessageCode.ARCHIVE_FAILED), 500);
+      }
+    },
+
     deckExportArchive: async (c, { params }) => {
       const loaded = await deckService.loadForArchive(params.id, c.get("user").sub);
       if (!loaded.ok) return sendError(c, loaded.error, loaded.statusCode);
@@ -138,6 +188,20 @@ export function createDeckRouter(
       const result = await deckService.setLock(params.id, c.get("user").sub, body);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, deckSetLockContract, 200, result.value);
+    },
+
+    /*
+     * Presence token. The deck is loaded first so the token is only ever issued for a deck the
+     * caller may actually open - the Ably capability is scoped to that one channel, so this check
+     * is what keeps an assistant out of other decks' presence.
+     */
+    deckRealtimeToken: async (c, { params }) => {
+      const found = await deckService.getById(params.id, c.get("user").sub);
+      if (!found.ok) return sendError(c, found.error, found.statusCode);
+
+      const token = await realtimeTokenService.issueToken(`deck:${params.id}`, c.get("user").sub);
+      if (!token.ok) return sendError(c, token.error, token.statusCode);
+      return respond(c, deckRealtimeTokenContract, 200, token.value);
     },
 
     // --- lease ---
