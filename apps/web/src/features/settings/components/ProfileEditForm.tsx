@@ -151,8 +151,8 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
           <User size={18} />
         </div>
         <div>
-          <div style={{ fontFamily: "var(--font-display)", fontSize: 13, fontWeight: 700, color: "var(--color-txt-1)", marginBottom: 2 }}>{t("profile.title")}</div>
-          <div style={{ fontSize: 13, color: "var(--color-txt-3)", lineHeight: 1.55 }}>{isAssistant ? t("profile.descAssistant") : t("profile.descStudent")}</div>
+          <div className="mb-0.5 font-display text-xs-plus font-bold text-txt-1">{t("profile.title")}</div>
+          <div className="text-xs-plus leading-relaxed text-txt-3">{isAssistant ? t("profile.descAssistant") : t("profile.descStudent")}</div>
         </div>
       </div>
       {isAssistant

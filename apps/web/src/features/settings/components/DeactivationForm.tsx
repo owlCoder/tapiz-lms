@@ -2,7 +2,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRef, useEffect, useState } from "react";
-import { authService } from "@tapizlabs/sdk/auth";
+import { authService, storeRefreshToken } from "@tapizlabs/sdk/auth";
 import { Button } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { X, Info, Ban } from "@tapizlabs/ui";
@@ -38,6 +38,9 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
       else await authService.deactivateStudentAccount(data.password);
       localStorage.removeItem("token");
       localStorage.removeItem("user");
+      // The refresh token outlives the access token, so leaving it behind would keep a working
+      // credential for an account the user just deactivated.
+      storeRefreshToken(null);
       window.location.assign("/login");
     } catch (err: unknown) {
       setServerError(resolveApiError(err, t("deactivation.errors.deactivateError")));
@@ -51,10 +54,10 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
           <Ban size={18} />
         </div>
         <div>
-          <div style={{ fontFamily: "var(--font-display)", fontSize: 13, fontWeight: 700, color: "var(--color-warn)", marginBottom: 2 }}>
+          <div className="mb-0.5 font-display text-xs-plus font-bold text-warn">
             {t("deactivation.title")}
           </div>
-          <div style={{ fontSize: 13, color: "var(--color-txt-3)", lineHeight: 1.55 }}>
+          <div className="text-xs-plus leading-relaxed text-txt-3">
             {t("deactivation.description")}
           </div>
         </div>

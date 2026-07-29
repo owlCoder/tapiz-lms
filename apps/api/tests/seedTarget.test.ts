@@ -74,6 +74,46 @@ test("checkSeedTarget: a dev DATABASE_URL is allowed", () => {
   assert.equal(v.allowed, true);
 });
 
+/**
+ * Only the hostname may vouch for the target.
+ *
+ * Every other field of a connection string can carry the word "dev" without the server being a
+ * dev server. Matching the whole string let `dev` in the username qualify a production host,
+ * which is exactly the bypass this guard exists to prevent.
+ */
+test("checkSeedTarget: 'dev' outside the hostname does not qualify a production host", () => {
+  const prodHost = "pg-odp-ad-sistem.e.aivencloud.com";
+  const cases = [
+    `postgres://dev:pw@${prodHost}:5432/defaultdb`,
+    `postgres://user:dev@${prodHost}:5432/defaultdb`,
+    `postgres://user:pw@${prodHost}:5432/dev`,
+    `postgres://user:pw@${prodHost}:5432/defaultdb?application_name=dev`,
+    `postgres://user:pw@${prodHost}:5432/defaultdb#staging`,
+  ];
+
+  for (const databaseUrl of cases) {
+    assert.equal(
+      checkSeedTarget({ databaseUrl }).allowed,
+      false,
+      `"dev" outside the host must not qualify ${databaseUrl}`,
+    );
+  }
+});
+
+/** The host still decides in the other direction: a dev host stays allowed whatever surrounds it. */
+test("checkSeedTarget: a dev hostname is allowed regardless of the rest of the URL", () => {
+  const v = checkSeedTarget({
+    databaseUrl: "postgres://prod:prod@***REMOVED***:5432/production",
+  });
+  assert.equal(v.allowed, true);
+});
+
+/** A value that is not a parseable URL must not fail open. */
+test("checkSeedTarget: an unparseable connection string is refused", () => {
+  assert.equal(checkSeedTarget({ databaseUrl: "postgres://" }).allowed, false);
+  assert.equal(checkSeedTarget({ databaseUrl: "not a url at all" }).allowed, false);
+});
+
 test("checkSeedTarget: host matching is case-insensitive", () => {
   assert.equal(checkSeedTarget({ dbHost: "PG-TAPIZ-DEV.example.com" }).allowed, true);
   assert.equal(checkSeedTarget({ dbHost: "PG-ODP-AD-SISTEM.example.com" }).allowed, false);

@@ -13,9 +13,16 @@
 --
 -- Additive and IF NOT EXISTS throughout: safe to re-run, cannot affect existing rows.
 --
--- This migration does NOT gate its deploy. `RefreshTokenService` takes the repository as an
--- optional dependency and falls back to the previous stateless behaviour when it is absent, so
--- shipping the code before this runs means "no rotation yet", not "every refresh fails".
+-- APPLY THIS BEFORE DEPLOYING THE CODE THAT USES IT.
+--
+-- `RefreshTokenService` accepts the repository as an optional constructor argument, but DI
+-- (`Infrastructure/di/services/buildAuthServices.ts`) always supplies it, so the stateless
+-- fallback is unreachable in the running application. With the code live and this table absent,
+-- issuing a refresh token INSERTs into a table that does not exist and every student and
+-- assistant login fails with a 500.
+--
+-- The optional argument exists for unit tests, which construct the service without a store.
+-- It is not a production degradation path and must not be relied on as one.
 
 CREATE TABLE IF NOT EXISTS refresh_tokens (
   id          SERIAL PRIMARY KEY,

@@ -25,7 +25,7 @@ const getStoredToken = () => {
  */
 export type SessionEndReason = "expired" | "revoked";
 
-const getStoredRefreshToken = () => {
+export const getStoredRefreshToken = () => {
   const { storage, auth } = getTapizSdkConfig();
   return storage.getItem(auth.refreshTokenStorageKey);
 };

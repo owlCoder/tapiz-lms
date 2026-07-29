@@ -32,6 +32,28 @@ const LOCAL_PATTERN = /localhost|127\.0\.0\.1|\[::1\]|host\.docker\.internal/;
  */
 const DEV_PATTERN = /(?:^|[^a-z])(?:dev|development|staging|test)(?:[^a-z]|$)/;
 
+/**
+ * Reduces a connection string to just its hostname.
+ *
+ * Matching against the whole string is unsafe: every other part of a URL is attacker- or
+ * accident-controlled in a way the host is not. `postgres://dev:pw@prod.aivencloud.com/defaultdb`
+ * contains "dev" in the *username*, so a whole-string match reads a production host as a
+ * developer's own database and lets the seed script delete rows in it. Only the host decides
+ * which server the writes land on, so only the host is allowed to answer the question.
+ *
+ * A bare `DB_HOST` is not a URL and is returned unchanged. An unparseable value is returned
+ * unchanged too, which leaves it to be judged as-is and rejected unless it independently looks
+ * local or dev.
+ */
+function hostOf(raw: string): string {
+  if (!raw.includes("://")) return raw;
+  try {
+    return new URL(raw).hostname;
+  } catch {
+    return raw;
+  }
+}
+
 export function checkSeedTarget(env: SeedTargetEnv): SeedTargetVerdict {
   // NODE_ENV is checked first and unconditionally: if the environment declares itself as
   // production, no host string should be able to argue otherwise.
@@ -51,7 +73,9 @@ export function checkSeedTarget(env: SeedTargetEnv): SeedTargetVerdict {
     };
   }
 
-  const target = raw.toLowerCase();
+  // Only the hostname is examined; credentials, database name and query parameters in a
+  // connection string must never be able to vouch for the server being written to.
+  const target = hostOf(raw).toLowerCase();
   if (!LOCAL_PATTERN.test(target) && !DEV_PATTERN.test(target)) {
     return {
       allowed: false,

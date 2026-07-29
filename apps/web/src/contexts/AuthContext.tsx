@@ -66,6 +66,10 @@ function initAuthState(): AuthUser | null {
   } catch { void 0; }
   localStorage.removeItem("token");
   localStorage.removeItem("user");
+  // Reached when the stored session is missing, expired or unreadable. The refresh token goes
+  // with it: it outlives the access token, so keeping it would leave a live credential behind
+  // for a session the app has just decided it cannot restore.
+  storeRefreshToken(null);
   localStorage.removeItem(FACULTY_LOGO_STORAGE_KEY);
   return null;
 }
