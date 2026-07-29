@@ -84,6 +84,11 @@ export function renderInline(
         doc.setLineWidth(0.3);
         doc.line(cx, ty + 0.8, cx + w, ty + 0.8);
       }
+      // Clickable region over the glyphs. Added per token rather than per run because a run that
+      // wraps is drawn as several tokens on different lines, each needing its own annotation.
+      if (t.run.href && t.text.trim()) {
+        doc.link(cx, ty - size * PT_TO_MM * 0.75, w, size * PT_TO_MM * 1.05, { url: t.run.href });
+      }
       cx += w + (t.text.trim() ? slack : 0);
     }
 

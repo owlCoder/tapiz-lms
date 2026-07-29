@@ -8,6 +8,7 @@ import type {
   DeckShapeElement,
   DeckSlide,
   DeckSlideElement,
+  DeckTableElement,
   DeckTextElement,
 } from "../schemas/deck.schema";
 import {
@@ -88,6 +89,7 @@ function drawElement(doc: jsPDF, element: DeckSlideElement): void {
     case "line":  drawLine(doc, element); break;
     case "text":  drawText(doc, element); break;
     case "image": drawImagePlaceholder(doc, element); break;
+    case "table": drawTable(doc, element); break;
   }
 
   if (needsState) doc.restoreGraphicsState();
@@ -246,6 +248,81 @@ function drawText(doc: jsPDF, element: DeckTextElement): void {
     const baselineY = cursorY + (lineBoxHeight + line.height * 0.72) / 2;
     drawWrappedLine(doc, line, element.x, baselineY, element.w, letterSpacing);
     cursorY += lineBoxHeight;
+  }
+}
+
+/**
+ * Draws a table: cell fills, then grid lines, then each cell's text.
+ *
+ * Cell text reuses `drawText` by synthesizing a text element for the cell's inner box, so a cell
+ * wraps, aligns and styles exactly the way a standalone text box does — there is no second text
+ * layout implementation to keep in step with the first.
+ *
+ * Column widths are relative weights (see the model), normalized here. Rows are equal height:
+ * measuring text to auto-size them would need a wrap pass per cell before anything is drawn, and
+ * a slide table is small enough that equal rows read fine.
+ */
+function drawTable(doc: jsPDF, element: DeckTableElement): void {
+  const { rows, columns, cells } = element;
+  if (rows < 1 || columns < 1) return;
+
+  const padding = element.cellPadding ?? 12;
+  const borderWidth = element.borderWidth ?? 2;
+  const borderRgb = hexToRgb(element.borderColor) ?? [209, 208, 211];
+
+  const weights = element.columnWidths?.length === columns
+    ? element.columnWidths
+    : Array.from({ length: columns }, () => 1);
+  const totalWeight = weights.reduce((sum, w) => sum + w, 0) || columns;
+
+  // Left edge of each column, plus the table's right edge as the final entry.
+  const xs: number[] = [element.x];
+  for (let c = 0; c < columns; c++) {
+    xs.push(xs[c] + (weights[c] / totalWeight) * element.w);
+  }
+  const rowHeight = element.h / rows;
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < columns; c++) {
+      const cell = cells[r * columns + c];
+      const fill = hexToRgb(cell?.fill);
+      if (!fill) continue;
+      doc.setFillColor(...fill);
+      doc.rect(u(xs[c]), u(element.y + r * rowHeight), u(xs[c + 1] - xs[c]), u(rowHeight), "F");
+    }
+  }
+
+  if (borderWidth > 0) {
+    doc.setDrawColor(...borderRgb);
+    doc.setLineWidth(u(borderWidth));
+    for (let r = 0; r <= rows; r++) {
+      const y = u(element.y + r * rowHeight);
+      doc.line(u(element.x), y, u(element.x + element.w), y);
+    }
+    for (let c = 0; c <= columns; c++) {
+      doc.line(u(xs[c]), u(element.y), u(xs[c]), u(element.y + element.h));
+    }
+  }
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < columns; c++) {
+      const cell = cells[r * columns + c];
+      if (!cell) continue;
+      drawText(doc, {
+        ...element,
+        type: "text",
+        content: cell.content,
+        x: xs[c] + padding,
+        y: element.y + r * rowHeight + padding,
+        w: Math.max(1, xs[c + 1] - xs[c] - padding * 2),
+        h: Math.max(1, rowHeight - padding * 2),
+        vAlign: "middle",
+        // Rotation and opacity are already applied to the whole table by `drawElement`; passing
+        // them through here would apply them a second time, per cell.
+        rotation: 0,
+        opacity: 1,
+      } as DeckTextElement);
+    }
   }
 }
 

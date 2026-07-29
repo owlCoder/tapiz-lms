@@ -23,6 +23,8 @@ export interface InlineRun {
   fontSize?: number;
   sub?: boolean;
   sup?: boolean;
+  /** Absolute href of a `link` mark; makes the run clickable and styles it as a link. */
+  href?: string;
 }
 
 export type InheritedStyle = Pick<InlineRun, "bold" | "italic" | "underline" | "color" | "fontSize">;

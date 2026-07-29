@@ -50,12 +50,17 @@ export function collectRuns(node: TiptapNode, inherited: InheritedStyle): Inline
       const types = new Set(marks.map((m) => m.type));
       const textStyle = marks.find((m) => m.type === "textStyle");
       const highlightMark = marks.find((m) => m.type === "highlight");
+      const linkMark = marks.find((m) => m.type === "link");
+      const href = typeof linkMark?.attrs?.href === "string" ? linkMark.attrs.href : undefined;
       runs.push({
         text: n.text,
         bold: style.bold || types.has("bold"),
         italic: style.italic || types.has("italic"),
-        underline: style.underline || types.has("underline"),
-        color: hexToRgb(textStyle?.attrs?.color) ?? style.color,
+        // A link reads as a link on paper too, where the annotation is invisible.
+        underline: style.underline || types.has("underline") || href !== undefined,
+        // An explicit text colour still wins, so deliberately styled links keep their colour.
+        color: hexToRgb(textStyle?.attrs?.color) ?? (href !== undefined ? C.primary300 : style.color),
+        href,
         highlight: highlightMark ? (hexToRgb(highlightMark.attrs?.color) ?? C.amber50) : undefined,
         fontSize: parseFontSizePt(textStyle?.attrs?.fontSize) ?? style.fontSize,
         sub: types.has("subscript"),

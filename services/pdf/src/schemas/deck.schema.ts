@@ -79,8 +79,28 @@ const lineElement = z.object({
   endArrow:    z.boolean().optional(),
 });
 
-const slideElement = z.discriminatedUnion("type", [
-  textElement, imageElement, shapeElement, lineElement,
+/** Mirrors the API's `tableElement`; see `apps/api/src/Presentation/schemas/deckSchemas.ts`. */
+const tableElement = z.object({
+  ...elementBase,
+  type:         z.literal("table"),
+  rows:         z.number().int().min(1).max(20),
+  columns:      z.number().int().min(1).max(10),
+  cells:        z.array(z.object({ content: tiptapDoc, fill: fillColor.optional() })).max(200),
+  columnWidths: z.array(z.number().min(0.01).max(100)).max(10).optional(),
+  headerRow:    z.boolean().optional(),
+  borderColor:  hexColor.optional(),
+  borderWidth:  z.number().min(0).max(32).optional(),
+  cellPadding:  z.number().min(0).max(200).optional(),
+});
+
+/*
+ * Split union rather than one `discriminatedUnion`: a table is validated leniently here (the API
+ * already enforced `cells.length === rows * columns` before persisting), and the renderer treats
+ * a short `cells` array as empty cells rather than failing an export over it.
+ */
+const slideElement = z.union([
+  z.discriminatedUnion("type", [textElement, imageElement, shapeElement, lineElement]),
+  tableElement,
 ]);
 
 const slideBackground = z.discriminatedUnion("type", [
@@ -114,4 +134,5 @@ export type DeckTextElement = z.infer<typeof textElement>;
 export type DeckShapeElement = z.infer<typeof shapeElement>;
 export type DeckLineElement = z.infer<typeof lineElement>;
 export type DeckImageElement = z.infer<typeof imageElement>;
+export type DeckTableElement = z.infer<typeof tableElement>;
 export type DeckSlideBackground = z.infer<typeof slideBackground>;

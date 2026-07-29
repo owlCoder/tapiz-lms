@@ -8,3 +8,5 @@ export { storageQuotaAlertTemplate } from "./templates/storageQuotaAlertTemplate
 export { alertTemplate } from "./templates/alertTemplate";
 export { resourceBookingNoticeTemplate, resourceBookingNoticeText } from "./templates/resourceBookingNoticeTemplate";
 export { timetableChangeNoticeTemplate, timetableChangeNoticeText } from "./templates/timetableChangeNoticeTemplate";
+export { studentCredentialsTemplate, studentCredentialsText } from "./templates/studentCredentialsTemplate";
+export { invoiceReminderTemplate, invoiceReminderText } from "./templates/invoiceReminderTemplate";

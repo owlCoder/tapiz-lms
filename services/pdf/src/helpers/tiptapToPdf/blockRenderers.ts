@@ -96,8 +96,21 @@ function renderTable(cur: Cursor, node: TiptapNode): void {
   cur.y = (after?.finalY ?? cur.y) + PARA_GAP;
 }
 
+/*
+ * Forces the next block onto a fresh page.
+ *
+ * Skipped when the cursor is already at the top of an empty page, so a break that happens to land
+ * on a page boundary (or two in a row) does not emit a blank page.
+ */
+function renderPageBreak(cur: Cursor): void {
+  if (cur.y <= CONTENT_TOP) return;
+  cur.doc.addPage();
+  cur.y = CONTENT_TOP;
+}
+
 export function renderBlock(cur: Cursor, node: TiptapNode): void {
   switch (node.type) {
+    case "pageBreak": renderPageBreak(cur); break;
     case "heading": renderHeading(cur, node); break;
     case "paragraph": renderParagraph(cur, node); break;
     case "bulletList": renderList(cur, node, false); break;

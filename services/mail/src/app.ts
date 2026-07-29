@@ -15,6 +15,8 @@ import { sendInvoiceRouter } from "./routes/sendInvoiceRoute";
 import { sendAlertRouter } from "./routes/sendAlertRoute";
 import { sendResourceBookingNoticeRouter } from "./routes/sendResourceBookingNoticeRoute";
 import { sendTimetableChangeNoticeRouter } from "./routes/sendTimetableChangeNoticeRoute";
+import { sendStudentCredentialsBatchRouter } from "./routes/sendStudentCredentialsBatchRoute";
+import { sendInvoiceReminderRouter } from "./routes/sendInvoiceReminderRoute";
 import { docsHtml } from "./core/docs";
 import { apiKeyAuth } from "./middleware/authMiddleware";
 
@@ -46,6 +48,8 @@ app.route("/api/mail/send-invoice", sendInvoiceRouter);
 app.route("/api/mail/send-alert", sendAlertRouter);
 app.route("/api/mail/send-resource-booking-notice", sendResourceBookingNoticeRouter);
 app.route("/api/mail/send-timetable-change-notice", sendTimetableChangeNoticeRouter);
+app.route("/api/mail/send-student-credentials-batch", sendStudentCredentialsBatchRouter);
+app.route("/api/mail/send-invoice-reminder", sendInvoiceReminderRouter);
 
 // ── Health check ──────────────────────────────────────────────────
 app.get("/api/mail/health", (c) =>
