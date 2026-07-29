@@ -115,7 +115,19 @@ npm run seed:demo:reset
 > `NODE_ENV=production`. Piše naloge sa poznatom lozinkom i briše redove pri `--reset`, pa
 > nikada ne sme da dodirne produkciju.
 
-### 2.5 Pokretanje
+### 2.5 Smoke test (opciono)
+
+Kada API radi i demo podaci su useljeni, možeš da provučeš tri kritična toka — prijava,
+skeniranje QR koda i upis ocene — kroz pravi HTTP:
+
+```bash
+npm run test:e2e
+```
+
+Zahteva pokrenut server i `seed:demo`. Namerno nije deo `npm test`, koji mora da radi bez
+servera i baze. Ako API sluša na drugom portu, prosledi `E2E_BASE_URL`.
+
+### 2.6 Pokretanje
 
 ```bash
 npm install   # ako već nije
