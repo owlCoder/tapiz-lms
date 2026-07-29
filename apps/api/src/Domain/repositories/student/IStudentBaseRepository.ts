@@ -13,6 +13,15 @@ export interface IStudentBaseRepository {
   findFilterOptions(facultyId: number): Promise<Result<StudentFilterOptions>>;
   findById(id: number): Promise<Result<Student>>;
   findByIdFull(id: number): Promise<Result<Student>>;
+
+  /**
+   * Faculty ids for a set of students, as a map keyed by student id.
+   *
+   * For authorization checks over a batch (bulk enrolment). One query for the whole set — a
+   * lookup per student would be an unbounded fan-out against a 20-connection budget. Ids that do
+   * not exist are simply absent from the map, so callers see "no faculty" rather than a match.
+   */
+  findFacultyIdsByIds(ids: number[]): Promise<Result<Map<number, number | null>>>;
   findByEmail(email: string): Promise<Result<Student | null>>;
   findByIndexNumber(smer: string, indexNumber: number, enrollmentYear: number): Promise<Result<Student | null>>;
   save(student: Partial<Student>): Promise<Result<Student>>;

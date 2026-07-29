@@ -7,7 +7,7 @@ import type { MaterialSummaryDto } from "../../../Domain/dto/materials/MaterialS
 import type { MaterialPage } from "../../../Domain/repositories/material/IMaterialRepository";
 import type { CreateMaterialDto } from "../../../Domain/dto/materials/CreateMaterialDto";
 import type { UpdateMaterialDto } from "../../../Domain/dto/materials/UpdateMaterialDto";
-import type { IMaterialBaseService } from "../../../Domain/services/material/IMaterialBaseService";
+import type { IMaterialBaseService, MaterialCaller } from "../../../Domain/services/material/IMaterialBaseService";
 import type { IMaterialAttachmentService } from "../../../Domain/services/material/IMaterialAttachmentService";
 import type { INotificationBaseService } from "../../../Domain/services/notification/INotificationBaseService";
 import type { IActivityLogService } from "../../../Domain/services/activityLog/IActivityLogService";
@@ -22,13 +22,16 @@ export class MaterialService implements IMaterialService {
     private readonly activityLog?: IActivityLogService,
   ) {}
 
-  getBySubject(subjectId: number, page: number, limit: number, visibleOnly = false): Promise<Result<MaterialPage>> {
-    return this.base.getBySubject(subjectId, page, limit, visibleOnly);
+  getBySubject(subjectId: number, caller: MaterialCaller, page: number, limit: number, visibleOnly = false): Promise<Result<MaterialPage>> {
+    return this.base.getBySubject(subjectId, caller, page, limit, visibleOnly);
   }
-  getBySubjectGrouped(subjectId: number, visibleOnly = false): Promise<Result<MaterialSummaryDto[]>> {
-    return this.base.getBySubjectGrouped(subjectId, visibleOnly);
+  getBySubjectGrouped(subjectId: number, caller: MaterialCaller, visibleOnly = false): Promise<Result<MaterialSummaryDto[]>> {
+    return this.base.getBySubjectGrouped(subjectId, caller, visibleOnly);
   }
-  getById(id: number): Promise<Result<MaterialDetailDto>> { return this.base.getById(id); }
+  getById(id: number, caller: MaterialCaller): Promise<Result<MaterialDetailDto>> { return this.base.getById(id, caller); }
+  assertSubjectReadable(subjectId: number, caller: MaterialCaller): Promise<Result<void>> {
+    return this.base.assertSubjectReadable(subjectId, caller);
+  }
 
   async create(assistantId: number, subjectId: number, dto: CreateMaterialDto): Promise<Result<Material>> {
     const result = await this.base.create(assistantId, subjectId, dto);
@@ -62,7 +65,7 @@ export class MaterialService implements IMaterialService {
   reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>> { return this.base.reorderInFolder(assistantId, orderedIds); }
 
   async delete(assistantId: number, id: number): Promise<Result<void>> {
-    const existing = await this.base.getById(id);
+    const existing = await this.base.getById(id, { id: assistantId, role: "assistant" });
     // Must read + delete storage files BEFORE the DB delete below: the DB
     // cascade (material_attachments.material_id → materials.id) removes the
     // attachment rows the moment the material row is deleted, so there would
@@ -81,5 +84,5 @@ export class MaterialService implements IMaterialService {
 
   uploadAttachment(assistantId: number, materialId: number, fileName: string, mimeType: string, buffer: Buffer): Promise<Result<MaterialAttachment>> { return this.attachment.upload(assistantId, materialId, fileName, mimeType, buffer); }
   deleteAttachment(assistantId: number, materialId: number, attachmentId: number): Promise<Result<void>> { return this.attachment.delete(assistantId, materialId, attachmentId); }
-  getAttachmentDownloadUrl(attachmentId: number): Promise<Result<string>> { return this.attachment.getDownloadUrl(attachmentId); }
+  getAttachmentDownloadUrl(attachmentId: number, caller: MaterialCaller): Promise<Result<string>> { return this.attachment.getDownloadUrl(attachmentId, caller); }
 }

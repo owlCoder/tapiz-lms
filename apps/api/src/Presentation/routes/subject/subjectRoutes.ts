@@ -39,14 +39,27 @@ function stripEnrollCode<T extends Subject>(subjects: T[]): T[] {
 }
 
 /**
- * Roles allowed to see enrollment codes.
+ * Removes enrollment codes the caller does not own.
  *
- * A code is a bearer credential for joining a subject, so it belongs to whoever administers that
- * subject, not to everyone holding an account. Students receive their codes in class; handing
- * them the full list would let any student enrol themselves onto subjects they were never given
- * a code for.
+ * A code is a bearer credential for joining a subject, so it belongs to the assistant who teaches
+ * that subject rather than to anyone holding an account of the right type. This listing is global
+ * and unfiltered, so a role check alone is not enough: an assistant would receive every other
+ * faculty's codes and could hand one to a student of that faculty, who would then pass the
+ * faculty match in `enrollByCode`.
+ *
+ * `super_admin` administers the whole installation and legitimately sees all of them.
  */
-const ENROLL_CODE_ROLES = new Set(["assistant", "faculty_manager", "super_admin"]);
+function stripUnownedEnrollCodes<T extends Subject>(
+  subjects: T[],
+  user: { sub: number; role: string },
+): T[] {
+  if (user.role === "super_admin") return subjects;
+  return subjects.map((subject) => {
+    if (user.role === "assistant" && subject.assistant_id === user.sub) return subject;
+    const { enrollCode: _enrollCode, ...rest } = subject;
+    return rest as T;
+  });
+}
 
 export function createSubjectRouter(subjectService: ISubjectService, subjectTemplateService: ISubjectTemplateService): Hono {
   const r = new Hono();
@@ -56,11 +69,9 @@ export function createSubjectRouter(subjectService: ISubjectService, subjectTemp
     subjectGetAll: async (c) => {
       const result = await svc.getAll();
       if (!result.ok) return sendError(c, result.error, result.statusCode);
-      // Open to every authenticated role, so the codes come off for anyone who does not
-      // administer subjects.
-      const subjects = ENROLL_CODE_ROLES.has(c.get("user").role)
-        ? result.value
-        : stripEnrollCode(result.value);
+      // Open to every authenticated role and unfiltered by institution, so each subject keeps its
+      // code only for the assistant who teaches it.
+      const subjects = stripUnownedEnrollCodes(result.value, c.get("user"));
       return respond(c, subjectGetAllContract, 200, subjects);
     },
 

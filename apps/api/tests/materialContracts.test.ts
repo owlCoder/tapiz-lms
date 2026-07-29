@@ -111,7 +111,7 @@ test("materialGetBySubjectGrouped: without a bearer token is rejected with 401",
 test("materialGetBySubjectGrouped: an assistant gets a schema-valid summary array as 200, visibleOnly=false", async () => {
   let receivedVisibleOnly: unknown;
   const app = await buildApp({
-    getBySubjectGrouped: async (_subjectId, visibleOnly) => {
+    getBySubjectGrouped: async (_subjectId, _caller, visibleOnly) => {
       receivedVisibleOnly = visibleOnly;
       return { ok: true, value: [sampleSummary] };
     },
@@ -131,7 +131,7 @@ test("materialGetBySubjectGrouped: an assistant gets a schema-valid summary arra
 test("materialGetBySubjectGrouped: a student request passes visibleOnly=true", async () => {
   let receivedVisibleOnly: unknown;
   const app = await buildApp({
-    getBySubjectGrouped: async (_subjectId, visibleOnly) => {
+    getBySubjectGrouped: async (_subjectId, _caller, visibleOnly) => {
       receivedVisibleOnly = visibleOnly;
       return { ok: true, value: [] };
     },
@@ -160,7 +160,7 @@ test("materialGetBySubjectGrouped: a non-numeric subjectId is rejected with 400"
 test("materialGetBySubject: a schema-valid page is returned as 200 with page/limit forwarded", async () => {
   let received: unknown;
   const app = await buildApp({
-    getBySubject: async (subjectId, page, limit, visibleOnly) => {
+    getBySubject: async (subjectId, _caller, page, limit, visibleOnly) => {
       received = { subjectId, page, limit, visibleOnly };
       return { ok: true, value: { data: [sampleSummary], total: 1, totalPages: 1, page: 2 } };
     },

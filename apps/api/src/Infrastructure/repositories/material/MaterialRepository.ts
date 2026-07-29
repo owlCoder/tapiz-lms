@@ -11,9 +11,17 @@ import type { UpdateMaterialDto } from "../../../Domain/dto/materials/UpdateMate
 import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 
+/**
+ * What a student is allowed to see of a subject's materials.
+ *
+ * `isPublished` is part of it: a material saved as a draft has no `publishAt`, so a window check
+ * alone treats "never scheduled" as "published forever" and shows students work in progress —
+ * including exam material an assistant has not released.
+ */
 function visibleCondition(subjectId: number) {
   return and(
     eq(materials.subject_id, subjectId),
+    eq(materials.isPublished, true),
     sql`(${materials.publishAt} IS NULL OR ${materials.publishAt} <= NOW())`,
     sql`(${materials.expiresAt} IS NULL OR ${materials.expiresAt} > NOW())`,
   );

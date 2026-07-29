@@ -102,7 +102,11 @@ export class SubjectTemplateService implements ISubjectTemplateService {
     // usually change between academic years anyway).
     let copiedMaterialCount = 0;
     if (copyMaterials) {
-      const templateMaterials = await this.materialService.getBySubjectGrouped(templateSubjectId);
+      // Passes the requesting assistant, so cloning can only read a template they actually teach.
+      const templateMaterials = await this.materialService.getBySubjectGrouped(
+        templateSubjectId,
+        { id: assistantId, role: "assistant" },
+      );
       if (templateMaterials.ok) {
         const materialResults = await mapWithConcurrency(templateMaterials.value, CONCURRENCY_LIMIT, (m) =>
           this.materialService.create(assistantId, newSubject.id, {

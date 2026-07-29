@@ -8,25 +8,67 @@ import type { CreateMaterialDto } from "../../../Domain/dto/materials/CreateMate
 import type { UpdateMaterialDto } from "../../../Domain/dto/materials/UpdateMaterialDto";
 import type { IMaterialBaseService } from "../../../Domain/services/material/IMaterialBaseService";
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+import type { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
+import type { MaterialCaller } from "../../../Domain/services/material/IMaterialBaseService";
 
 export class MaterialBaseService implements IMaterialBaseService {
   constructor(
     private readonly materialRepo: IMaterialRepository,
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
+    private readonly subjectEnrollmentRepo: ISubjectEnrollmentRepository,
   ) {}
 
-  getBySubject(subjectId: number, page: number, limit: number, visibleOnly = false): Promise<Result<MaterialPage>> {
+  /**
+   * Confirms the caller has a reason to read a subject's materials at all.
+   *
+   * `subjectId` arrives as a URL parameter, so on its own it is a request, not a permission.
+   * A student must be enrolled; an assistant must teach the subject. Course materials include
+   * unpublished drafts and exam preparation, so the read paths need the same check the write
+   * paths have always had.
+   *
+   * `super_admin` and `faculty_manager` administer institutions rather than individual subjects
+   * and keep their existing reach.
+   */
+  async assertSubjectReadable(
+    subjectId: number,
+    caller: MaterialCaller,
+  ): Promise<Result<void>> {
+    if (caller.role === "super_admin" || caller.role === "faculty_manager") return Ok(undefined);
+
+    if (caller.role === "student") {
+      const enrollment = await this.subjectEnrollmentRepo.findEnrollment(caller.id, subjectId);
+      if (!enrollment.ok) return enrollment;
+      // Reported as "not found", not "denied": a distinct error would confirm that a subject id
+      // exists, and ids are sequential.
+      if (!enrollment.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND);
+      return Ok(undefined);
+    }
+
+    const access = await this.subjectAssistantRepo.hasAccess(caller.id, subjectId);
+    if (!access.ok) return access;
+    if (!access.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND);
+    return Ok(undefined);
+  }
+
+  async getBySubject(subjectId: number, caller: MaterialCaller, page: number, limit: number, visibleOnly = false): Promise<Result<MaterialPage>> {
+    const allowed = await this.assertSubjectReadable(subjectId, caller);
+    if (!allowed.ok) return allowed;
     return this.materialRepo.findBySubject(subjectId, page, limit, visibleOnly);
   }
 
-  getBySubjectGrouped(subjectId: number, visibleOnly = false): Promise<Result<MaterialSummaryDto[]>> {
+  async getBySubjectGrouped(subjectId: number, caller: MaterialCaller, visibleOnly = false): Promise<Result<MaterialSummaryDto[]>> {
+    const allowed = await this.assertSubjectReadable(subjectId, caller);
+    if (!allowed.ok) return allowed;
     return this.materialRepo.findBySubjectGrouped(subjectId, visibleOnly);
   }
 
-  async getById(id: number): Promise<Result<MaterialDetailDto>> {
+  async getById(id: number, caller: MaterialCaller): Promise<Result<MaterialDetailDto>> {
     const result = await this.materialRepo.findById(id);
     if (!result.ok) return result;
     if (!result.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND);
+    // The material names its own subject, so the same check applies here as to a listing.
+    const allowed = await this.assertSubjectReadable(result.value.subject_id, caller);
+    if (!allowed.ok) return allowed;
     return Ok(result.value);
   }
 

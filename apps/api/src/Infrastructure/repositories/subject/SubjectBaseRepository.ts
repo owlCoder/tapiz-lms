@@ -9,23 +9,18 @@ import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 
 // Safe subset — never read passwordHash / totpSecret for display
 //
-// `facultyId` is here for authorization, not display: a subject has no faculty column of its
-// own, so the owning assistant's faculty is what places it in an institution. Enrollment checks
-// need it to tell a student's own faculty's subject from another one's. It does not leak into
-// responses — `subjectAssistantSummarySchema` is a closed object, so `respond()` drops it.
+// Anything added here reaches API responses: `respond()` validates the payload against the
+// contract's schema but sends the original object, so a closed schema does NOT strip extra
+// keys. Authorization data belongs in a dedicated lookup (see `findFacultyIdById`), not here.
 const ASSISTANT_SAFE_COLS = {
   id: assistants.id,
   firstName: assistants.firstName,
   lastName: assistants.lastName,
   email: assistants.email,
   isActive: assistants.isActive,
-  facultyId: assistants.facultyId,
 };
 
-type AssistantSafe = Pick<
-  typeof assistants.$inferSelect,
-  "id" | "firstName" | "lastName" | "email" | "isActive" | "facultyId"
->;
+type AssistantSafe = Pick<typeof assistants.$inferSelect, "id" | "firstName" | "lastName" | "email" | "isActive">;
 
 function rowToAssistant(row: AssistantSafe): Assistant {
   return Object.assign(new Assistant(), row);
@@ -252,6 +247,23 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
       return Ok(undefined);
     } catch {
       return Err("Greška pri čuvanju redosleda predmeta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findFacultyIdById(subjectId: number): Promise<Result<number | null>> {
+    // A subject has no faculty column; the owning assistant's faculty is what places it in an
+    // institution. Kept as its own query rather than a column on the subject model: anything
+    // loaded into that model reaches API responses, and this is authorization data.
+    try {
+      const rows = await this.db
+        .select({ facultyId: assistants.facultyId })
+        .from(subjects)
+        .innerJoin(assistants, eq(subjects.assistant_id, assistants.id))
+        .where(eq(subjects.id, subjectId))
+        .limit(1);
+      return Ok(rows[0]?.facultyId ?? null);
+    } catch {
+      return Err("Greška pri proveri fakulteta predmeta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

@@ -137,7 +137,21 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
       const enrolled = this.db.select({ id: studentSubjects.student_id }).from(studentSubjects)
         .where(eq(studentSubjects.subject_id, subjectId));
 
-      const conditions: SQL[] = [eq(students.isActive, true), eq(students.isApproved, true), not(inArray(students.id, enrolled))];
+      // Candidates are limited to the subject's own faculty, taken from its owning assistant.
+      // Without this the picker offers every active student in the installation, exposing other
+      // faculties' names, index numbers and programmes to any assistant who opens it — and
+      // letting them enrol someone who has no relationship to their institution.
+      const subjectFaculty = this.db.select({ facultyId: assistants.facultyId })
+        .from(subjects)
+        .innerJoin(assistants, eq(subjects.assistant_id, assistants.id))
+        .where(eq(subjects.id, subjectId));
+
+      const conditions: SQL[] = [
+        eq(students.isActive, true),
+        eq(students.isApproved, true),
+        not(inArray(students.id, enrolled)),
+        inArray(students.facultyId, subjectFaculty),
+      ];
       if (smer) conditions.push(eq(students.smer, smer));
       if (enrollmentYear) conditions.push(eq(students.enrollmentYear, enrollmentYear));
       if (search?.trim()) {

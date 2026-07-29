@@ -55,25 +55,39 @@ export function createMaterialRouter(
     },
 
     materialGetBySubjectGrouped: async (c, { params }) => {
-      const result = await materialService.getBySubjectGrouped(params.subjectId, c.get("user").role === "student");
+      const user = c.get("user");
+      const result = await materialService.getBySubjectGrouped(
+        params.subjectId,
+        { id: user.sub, role: user.role },
+        user.role === "student",
+      );
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, materialGetBySubjectGroupedContract, 200, result.value);
     },
 
     materialGetBySubject: async (c, { params, query }) => {
-      const result = await materialService.getBySubject(params.subjectId, query.page, query.limit, c.get("user").role === "student");
+      const user = c.get("user");
+      const result = await materialService.getBySubject(
+        params.subjectId,
+        { id: user.sub, role: user.role },
+        query.page,
+        query.limit,
+        user.role === "student",
+      );
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, materialGetBySubjectContract, 200, result.value);
     },
 
     materialGetAttachmentDownloadUrl: async (c, { params }) => {
-      const result = await materialService.getAttachmentDownloadUrl(params.attachmentId);
+      const user = c.get("user");
+      const result = await materialService.getAttachmentDownloadUrl(params.attachmentId, { id: user.sub, role: user.role });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, materialGetAttachmentDownloadUrlContract, 200, { url: result.value });
     },
 
     materialGetById: async (c, { params }) => {
-      const result = await materialService.getById(params.id);
+      const user = c.get("user");
+      const result = await materialService.getById(params.id, { id: user.sub, role: user.role });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       if (
         c.get("user").role === "student" &&

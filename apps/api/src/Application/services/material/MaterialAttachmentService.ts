@@ -6,6 +6,7 @@ import type { IMaterialRepository } from "../../../Domain/repositories/material/
 import type { IMaterialAttachmentRepository } from "../../../Domain/repositories/material/IMaterialAttachmentRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
 import type { IMaterialAttachmentService } from "../../../Domain/services/material/IMaterialAttachmentService";
+import type { IMaterialSubjectAccess, MaterialCaller } from "../../../Domain/services/material/IMaterialBaseService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
 import { StorageFileNotFoundError } from "../../../Infrastructure/storage/HttpFileStorageService";
@@ -17,6 +18,7 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
     private readonly storage: IFileStorageProvider,
     private readonly logger: ILogger,
     private readonly scopeResolver: SubjectScopeResolver,
+    private readonly subjectAccess: IMaterialSubjectAccess,
   ) {}
 
   async upload(
@@ -90,7 +92,7 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
     return Ok(undefined);
   }
 
-  async getDownloadUrl(attachmentId: number): Promise<Result<string>> {
+  async getDownloadUrl(attachmentId: number, caller: MaterialCaller): Promise<Result<string>> {
     const attachResult = await this.attachmentRepo.findById(attachmentId);
     if (!attachResult.ok) return attachResult;
     if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
@@ -98,6 +100,13 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
     const materialResult = await this.materialRepo.findById(attachResult.value.material_id);
     if (!materialResult.ok) return materialResult;
     if (!materialResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
+
+    // The URL this returns is a signed, credential-free link to the file itself: whoever holds it
+    // can fetch the document. Authorization therefore has to happen here, before it is minted,
+    // and it is the same question the listing asks — may this caller read this subject.
+    const readable = await this.subjectAccess.assertSubjectReadable(materialResult.value.subject_id, caller);
+    if (!readable.ok) return ErrCode(MessageCode.FILE_NOT_FOUND);
+
     const scope = await this.scopeResolver.resolveSubjectScope(materialResult.value.subject_id);
 
     try {

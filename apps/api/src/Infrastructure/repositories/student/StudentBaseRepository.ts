@@ -112,6 +112,19 @@ export class StudentBaseRepository implements IStudentBaseRepository {
     }
   }
 
+  async findFacultyIdsByIds(ids: number[]): Promise<Result<Map<number, number | null>>> {
+    if (ids.length === 0) return Ok(new Map());
+    try {
+      const rows = await this.db
+        .select({ id: students.id, facultyId: students.facultyId })
+        .from(students)
+        .where(inArray(students.id, ids));
+      return Ok(new Map(rows.map((r) => [r.id, r.facultyId ?? null])));
+    } catch {
+      return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async findById(id: number): Promise<Result<Student>> {
     try {
       const rows = await this.db.select({

@@ -61,6 +61,37 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     return Ok(undefined);
   }
 
+  /**
+   * Confirms the students named in a request belong to the subject's faculty.
+   *
+   * Teaching a subject is permission to manage its roster, not permission to reach across
+   * institutions: without this an assistant can post any known student id and place someone from
+   * another faculty onto their subject, where that student then carries its grades. Ids are
+   * sequential integers, so guessing one is not a barrier.
+   *
+   * Refused when either side has no faculty — an unestablished pairing is not a match.
+   */
+  private async assertStudentsInSubjectFaculty(
+    subjectId: number,
+    studentIds: number[],
+  ): Promise<Result<void>> {
+    if (studentIds.length === 0) return Ok(undefined);
+
+    const facultyResult = await this.subjectBaseRepo.findFacultyIdById(subjectId);
+    if (!facultyResult.ok) return facultyResult;
+    const subjectFacultyId = facultyResult.value;
+    if (subjectFacultyId === null) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
+
+    // One query for the whole set: a per-student lookup would be an unbounded fan-out on a bulk
+    // enrolment, which the connection budget does not allow.
+    const facultiesResult = await this.studentRepo.findFacultyIdsByIds(studentIds);
+    if (!facultiesResult.ok) return facultiesResult;
+
+    const outsider = studentIds.some((id) => (facultiesResult.value.get(id) ?? null) !== subjectFacultyId);
+    if (outsider) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
+    return Ok(undefined);
+  }
+
   async getSubjectStudents(assistantId: number, subjectId: number): Promise<Result<StudentSubject[]>> {
     const access = await this.assertAccess(assistantId, subjectId);
     if (!access.ok) return access;
@@ -87,6 +118,8 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
     if (!accessResult.ok || !accessResult.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
+    const facultyCheck = await this.assertStudentsInSubjectFaculty(subjectId, [studentId]);
+    if (!facultyCheck.ok) return facultyCheck;
     const enrollResult = await this.subjectEnrollmentRepo.enrollStudent(studentId, subjectId);
     if (!enrollResult.ok) return enrollResult;
     addEnrolledStudent(studentId, subjectId).catch(() => {});
@@ -102,6 +135,8 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
     if (!accessResult.ok || !accessResult.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
+    const facultyCheck = await this.assertStudentsInSubjectFaculty(subjectId, studentIds);
+    if (!facultyCheck.ok) return facultyCheck;
     const result = await this.subjectEnrollmentRepo.enrollStudentsBulk(studentIds, subjectId);
     if (!result.ok) return result;
     await mapWithConcurrency(result.value.enrolled, 10, id => Promise.all([
@@ -179,28 +214,36 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     ]);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return ErrCode(MessageCode.INVALID_ENROLL_CODE);
+    if (!studentResult.ok) return studentResult;
     const subject = subjectResult.value;
-    if (!subject.isActive) return ErrCode(MessageCode.SUBJECT_NOT_ACTIVE);
 
     // A code alone must not cross institutions. Codes are 7 characters and are handed out in
     // class, so they travel; without this check a code that reaches anyone with an account
     // enrolls them, and enrolled students appear on the subject's roster and scoresheet.
     //
+    // Checked BEFORE `isActive`, and reported as an unknown code rather than a distinct error:
+    // any response that distinguishes "real but inactive" from "no such code" tells the caller
+    // which codes exist, and a 7-character code is short enough for that to matter. Everything
+    // about another faculty's code must look identical to nonsense.
+    //
     // A subject has no faculty column, so the owning assistant's faculty places it. When either
-    // side has no faculty the pairing cannot be established and enrollment is refused rather
+    // side has no faculty the pairing cannot be established and enrolment is refused rather
     // than assumed safe.
-    if (!studentResult.ok) return studentResult;
+    const subjectFacultyResult = await this.subjectBaseRepo.findFacultyIdById(subject.id);
+    if (!subjectFacultyResult.ok) return subjectFacultyResult;
     const studentFacultyId = studentResult.value?.facultyId ?? null;
-    const subjectFacultyId = subject.assistant?.facultyId ?? null;
+    const subjectFacultyId = subjectFacultyResult.value;
     if (
       studentFacultyId === null
       || subjectFacultyId === null
       || studentFacultyId !== subjectFacultyId
     ) {
-      // Reported as an unknown code, not as "denied": a distinct 403 would confirm that a code
-      // is real, turning the error into an oracle for guessing other faculties' codes.
       return ErrCode(MessageCode.INVALID_ENROLL_CODE);
     }
+
+    // Only once the code is known to be the student's own faculty's does the reason for a
+    // refusal become safe to state precisely.
+    if (!subject.isActive) return ErrCode(MessageCode.SUBJECT_NOT_ACTIVE);
 
     const enrollResult = await this.subjectEnrollmentRepo.enrollStudent(studentId, subject.id);
     if (!enrollResult.ok) return enrollResult;

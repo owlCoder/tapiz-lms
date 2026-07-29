@@ -12,6 +12,18 @@ export interface ISubjectBaseRepository {
   findByCode(code: string): Promise<Result<Subject | null>>;
   findByNameCodeYear(name: string, code: string, academicYear: string): Promise<Result<Subject | null>>;
   findByEnrollCode(enrollCode: string): Promise<Result<Subject | null>>;
+
+  /**
+   * The faculty a subject belongs to, via its owning assistant.
+   *
+   * Authorization data, deliberately not a field on the subject model: `respond()` sends the
+   * payload it was given rather than the schema-parsed result, so anything on that model is
+   * visible to every caller of every subject endpoint.
+   *
+   * `null` when the subject does not exist or its assistant has no faculty — callers must treat
+   * that as "cannot establish the pairing" and refuse, not as a match.
+   */
+  findFacultyIdById(subjectId: number): Promise<Result<number | null>>;
   setEnrollCode(subjectId: number, enrollCode: string): Promise<Result<Subject>>;
   save(subject: Partial<Subject>): Promise<Result<Subject>>;
   update(subject: Subject): Promise<Result<Subject>>;

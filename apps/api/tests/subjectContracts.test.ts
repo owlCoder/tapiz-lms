@@ -107,17 +107,50 @@ test("subjectGetAll: a student never receives enrollment codes", async () => {
   assert.ok(!JSON.stringify(body).includes("ABC2345"), "the code must not appear anywhere in the body");
 });
 
-test("subjectGetAll: roles that administer subjects still receive enrollment codes", async () => {
+/**
+ * This listing is global and unfiltered, so owning the subject — not merely holding a role that
+ * teaches — is what earns the code. An assistant who receives another faculty's code can hand it
+ * to a student of that faculty, who then passes the faculty match in `enrollByCode`.
+ */
+test("subjectGetAll: an assistant receives the code only for their own subjects", async () => {
+  const own = { ...sampleSubject, id: 1, assistant_id: 7, enrollCode: "OWN2345" };
+  const other = { ...sampleSubject, id: 2, assistant_id: 99, enrollCode: "OTH2345" };
+  const app = await buildApp({ getAll: async () => ({ ok: true, value: [own, other] }) });
+
+  const res = await app.request("/subjects", {
+    headers: { authorization: `Bearer ${assistantToken(7)}` },
+  });
+  const body = await res.json() as { id: number; enrollCode?: string }[];
+
+  assert.equal(res.status, 200);
+  assert.equal(body.find((s) => s.id === 1)?.enrollCode, "OWN2345");
+  assert.equal(body.find((s) => s.id === 2)?.enrollCode, undefined);
+  assert.ok(!JSON.stringify(body).includes("OTH2345"), "another assistant's code must not appear");
+});
+
+/** A faculty manager administers an institution, not a subject, and is not given codes here. */
+test("subjectGetAll: a faculty manager receives no enrollment codes", async () => {
   const withCode = { ...sampleSubject, enrollCode: "ABC2345" };
+  const app = await buildApp({ getAll: async () => ({ ok: true, value: [withCode] }) });
 
-  for (const token of [assistantToken(), facultyManagerToken()]) {
-    const app = await buildApp({ getAll: async () => ({ ok: true, value: [withCode] }) });
-    const res = await app.request("/subjects", { headers: { authorization: `Bearer ${token}` } });
-    const body = await res.json() as { enrollCode?: string }[];
+  const res = await app.request("/subjects", {
+    headers: { authorization: `Bearer ${facultyManagerToken()}` },
+  });
 
-    assert.equal(res.status, 200);
-    assert.equal(body[0].enrollCode, "ABC2345");
-  }
+  assert.ok(!JSON.stringify(await res.json()).includes("ABC2345"));
+});
+
+/** A super admin administers the whole installation and legitimately sees every code. */
+test("subjectGetAll: a super admin still receives enrollment codes", async () => {
+  const withCode = { ...sampleSubject, assistant_id: 99, enrollCode: "ABC2345" };
+  const app = await buildApp({ getAll: async () => ({ ok: true, value: [withCode] }) });
+
+  const res = await app.request("/subjects", {
+    headers: { authorization: `Bearer ${signToken({ sub: 1, email: "sa@example.com", role: "super_admin", plan: "starter" })}` },
+  });
+  const body = await res.json() as { enrollCode?: string }[];
+
+  assert.equal(body[0].enrollCode, "ABC2345");
 });
 
 test("subjectGetAll: an invalid response shape is rejected, not sent as 200", async () => {

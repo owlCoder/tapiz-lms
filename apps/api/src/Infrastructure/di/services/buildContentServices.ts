@@ -51,9 +51,18 @@ export function buildContentServices(
     activityLogService,
   );
   const postTemplateService = new PostTemplateService(r.postTemplateRepo);
+  // Shared so the attachment service applies exactly the same subject-read rule as the listings
+  // before it mints a signed download URL.
+  const materialBaseService = new MaterialBaseService(
+    r.materialRepo,
+    r.subjectAssistantRepo,
+    r.subjectEnrollmentRepo,
+  );
   const materialService = new MaterialService(
-    new MaterialBaseService(r.materialRepo, r.subjectAssistantRepo),
-    new MaterialAttachmentService(r.materialRepo, r.materialAttachmentRepo, storageService, logger, scopeResolver),
+    materialBaseService,
+    new MaterialAttachmentService(
+      r.materialRepo, r.materialAttachmentRepo, storageService, logger, scopeResolver, materialBaseService,
+    ),
     notificationService,
     activityLogService,
   );
