@@ -21,8 +21,14 @@ import {
 } from "../../contracts/auth/authContracts";
 import { assertLoginResultShape } from "../../contracts/auth/authResponses";
 import { createAuthTotpRouter } from "./authTotpRoutes";
+import { createWebauthnRouter } from "./webauthnRoutes";
+import type { IWebauthnService } from "../../../Domain/services/auth/webauthn/IWebauthnService";
 
-export function createAuthRouter(authService: IAuthService, twoFactorService?: ITwoFactorService): Hono {
+export function createAuthRouter(
+  authService: IAuthService,
+  twoFactorService?: ITwoFactorService,
+  webauthnService?: IWebauthnService,
+): Hono {
   const r = new Hono();
   const svc = authService;
 
@@ -208,6 +214,10 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   // Mount TOTP + QR sub-router
   r.route("/", createAuthTotpRouter(svc, twoFactorService));
+
+  // Passkeys (#155). Optional so a deployment without WebAuthn configuration simply has no
+  // passkey endpoints, rather than failing to boot.
+  if (webauthnService) r.route("/", createWebauthnRouter(webauthnService));
 
   return r;
 }

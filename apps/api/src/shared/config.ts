@@ -37,6 +37,48 @@ export const QUIZ_SUBMIT_FLUSH_INTERVAL_MS = getIntEnv("QUIZ_SUBMIT_FLUSH_INTERV
 // returning well within a Vercel function's time budget for realistic faculty-sized inputs.
 export const TIMETABLE_SOLVER_TIME_LIMIT_MS = getIntEnv("TIMETABLE_SOLVER_TIME_LIMIT_MS", 8000, 500);
 
+/**
+ * WebAuthn / passkeys (#155).
+ *
+ * `WEBAUTHN_RP_ID` is the registrable domain a credential is bound to, and `WEBAUTHN_ORIGINS` the
+ * exact origins allowed to use it. Both are read from the environment and never derived from the
+ * request's Host header: a credential scoped to whatever host the caller claims would let an
+ * attacker-controlled domain mint assertions the real site would then accept.
+ *
+ * The RP ID has no scheme and no port ("tapiz.rs", not "https://tapiz.rs"), and must be either the
+ * origin's own domain or a registrable suffix of it. Localhost is the one exception the spec allows
+ * over plain HTTP, so dev falls back to it.
+ */
+export const WEBAUTHN_RP_ID = process.env.WEBAUTHN_RP_ID ?? (() => {
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Missing required env variable: WEBAUTHN_RP_ID");
+  }
+  return "localhost";
+})();
+
+export const WEBAUTHN_RP_NAME = process.env.WEBAUTHN_RP_NAME ?? "Tapiz LMS";
+
+/**
+ * Comma-separated. Falls back to the CORS allowlist, which is already the set of origins this API
+ * serves a browser UI to, so the two cannot drift apart by accident.
+ */
+export const WEBAUTHN_ORIGINS: string[] = (() => {
+  const explicit = (process.env.WEBAUTHN_ORIGINS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (explicit.length > 0) return explicit;
+  const fromClient = CLIENT_URL.split(",").map((s) => s.trim()).filter(Boolean);
+  if (fromClient.length > 0) return fromClient;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Missing required env variable: WEBAUTHN_ORIGINS (or CLIENT_URL)");
+  }
+  return ["http://localhost:5173"];
+})();
+
+/** Registration/authentication challenges are single-use and short-lived. */
+export const WEBAUTHN_CHALLENGE_TTL_SEC = getIntEnv("WEBAUTHN_CHALLENGE_TTL_SECONDS", 300, 30);
+
+/** A person with more than a handful of keys is a support problem, not a use case. */
+export const WEBAUTHN_MAX_CREDENTIALS = getIntEnv("WEBAUTHN_MAX_CREDENTIALS", 10, 1);
+
 export const ALLOWED_STUDENT_EMAIL_SUFFIXES = (process.env.ALLOWED_STUDENT_EMAIL_SUFFIXES ?? "ac.rs,edu.rs")
   .split(",")
   .map((s) => s.trim().toLowerCase())

@@ -12,6 +12,7 @@ import type { IAttendanceService }       from "../../Domain/services/attendance/
 import type { IAuditService }            from "../../Domain/services/audit/IAuditService";
 import type { IAuthService }             from "../../Domain/services/auth/IAuthService";
 import type { ITwoFactorService }        from "../../Domain/services/auth/twofa/ITwoFactorService";
+import type { IWebauthnService }         from "../../Domain/services/auth/webauthn/IWebauthnService";
 import type { IFacultyAnalyticsService } from "../../Domain/services/analytics/IFacultyAnalyticsService";
 import type { IDraftService }            from "../../Domain/services/draft/IDraftService";
 import type { IFacultyManagerService }   from "../../Domain/services/facultyManager/IFacultyManagerService";
@@ -81,6 +82,7 @@ export interface AppServices extends PlanningServices, ApiKeyServices, InfraServ
   authService:             IAuthService;
   todoService:             ITodoService;
   twoFactorService:        ITwoFactorService;
+  webauthnService:         IWebauthnService;
   assistantService:        IAssistantService;
   studentService:          IStudentBaseService;
   subjectService:          ISubjectService;

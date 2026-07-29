@@ -6,6 +6,7 @@ import { Skeleton } from "@tapizlabs/ui";
 import { PasswordChangeForm } from "./PasswordChangeForm";
 import { ProfileCard } from "./SettingsProfileCard";
 import { TwoFactorRow } from "./TwoFactorRow";
+import { PasskeyRow } from "./PasskeyRow";
 import { useProfile } from "../hooks/useProfile";
 import { useFacultyManagerProfile, useAdminProfile } from "../hooks/useProfileQueries";
 import { AssistantProfile, StudentProfile, FacultyManagerProfile, SuperAdminProfile } from "../../../types/SettingsDialog";
@@ -150,6 +151,7 @@ export function AccountSection() {
             twoFactorEnabled={(activeProfile as FacultyManagerProfile | SuperAdminProfile | null)?.twoFactorEnabled ?? undefined}
             twoFactorMethod={(activeProfile as FacultyManagerProfile | SuperAdminProfile | null)?.twoFactorMethod ?? undefined}
           />
+          <PasskeyRow />
           <SRow
             icon={<QrCode size={18} />}
             label={t("account.qrLogin")}

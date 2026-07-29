@@ -308,6 +308,27 @@
     "errCode": "Wrong code! Check if the time on your device is correct",
     "errDisable": "Error disabling 2FA"
   },
+  "passkeys": {
+    "title": "Passkeys",
+    "loading": "Loading...",
+    "descEmpty": "Sign in with your fingerprint, face, or a security key instead of a password.",
+    "descCount": "{{count}} passkey saved",
+    "descCount_other": "{{count}} passkeys saved",
+    "explainer": "Sign in with your fingerprint, face, or a security key. Passkeys cannot be guessed or reused on a fake site.",
+    "add": "Add passkey",
+    "adding": "Waiting for confirmation...",
+    "done": "Done",
+    "remove": "Remove",
+    "labelPlaceholder": "Name this passkey, for example Work laptop",
+    "lastUsed": "Last used {{date}}",
+    "neverUsed": "Added {{date}}, not used yet",
+    "confirmRemoveTitle": "Remove this passkey?",
+    "confirmRemoveBody": "You will no longer be able to sign in with {{label}}. You can add it again at any time.",
+    "errLabelRequired": "Give this passkey a name so you can recognize it later.",
+    "errAlreadyRegistered": "This device already has a passkey for your account.",
+    "errRegister": "The passkey could not be added. Please try again.",
+    "errRemove": "The passkey could not be removed. Please try again."
+  },
   "plan": {
     "statusTitle": "License status",
     "active": "Active",

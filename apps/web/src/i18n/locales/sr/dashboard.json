@@ -308,6 +308,28 @@
     "errCode": "Pogrešan kod! Proverite da li je vreme na uređaju ispravno",
     "errDisable": "Greška pri isključivanju 2FA"
   },
+  "passkeys": {
+    "title": "Pristupni ključevi",
+    "loading": "Učitavanje...",
+    "descEmpty": "Prijavite se otiskom prsta, licem ili sigurnosnim ključem umesto lozinkom.",
+    "descCount": "{{count}} sačuvan ključ",
+    "descCount_few": "{{count}} sačuvana ključa",
+    "descCount_other": "{{count}} sačuvanih ključeva",
+    "explainer": "Prijavite se otiskom prsta, licem ili sigurnosnim ključem. Pristupni ključ se ne može pogoditi niti upotrebiti na lažnom sajtu.",
+    "add": "Dodaj ključ",
+    "adding": "Čeka se potvrda...",
+    "done": "Gotovo",
+    "remove": "Ukloni",
+    "labelPlaceholder": "Naziv ključa, na primer Poslovni laptop",
+    "lastUsed": "Poslednji put korišćen {{date}}",
+    "neverUsed": "Dodat {{date}}, još nije korišćen",
+    "confirmRemoveTitle": "Ukloniti ovaj ključ?",
+    "confirmRemoveBody": "Više nećete moći da se prijavite pomoću {{label}}. Možete ga ponovo dodati kad god želite.",
+    "errLabelRequired": "Dajte ključu naziv da biste ga kasnije prepoznali.",
+    "errAlreadyRegistered": "Ovaj uređaj već ima pristupni ključ za vaš nalog.",
+    "errRegister": "Ključ nije dodat. Pokušajte ponovo.",
+    "errRemove": "Ključ nije uklonjen. Pokušajte ponovo."
+  },
   "plan": {
     "statusTitle": "Status licence",
     "active": "Aktivna",

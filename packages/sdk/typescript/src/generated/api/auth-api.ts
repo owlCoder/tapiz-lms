@@ -65,6 +65,14 @@ import type { AuthUpdateAssistantProfileRequest } from '../model';
 import type { AuthUpdateStudentProfileRequest } from '../model';
 // @ts-ignore
 import type { AuthVerify2faRequest } from '../model';
+// @ts-ignore
+import type { WebauthnListCredentials200ResponseInner } from '../model';
+// @ts-ignore
+import type { WebauthnLoginFinishRequest } from '../model';
+// @ts-ignore
+import type { WebauthnRegisterBegin200Response } from '../model';
+// @ts-ignore
+import type { WebauthnRegisterFinishRequest } from '../model';
 /**
  * AuthApi - axios parameter creator
  */
@@ -826,6 +834,220 @@ export const AuthApiAxiosParamCreator = function (configuration?: Configuration)
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webauthnDeleteCredential: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('webauthnDeleteCredential', 'id', id)
+            const localVarPath = `/auth/webauthn/credentials/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webauthnListCredentials: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/auth/webauthn/credentials`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {object} body 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webauthnLoginBegin: async (body: object, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'body' is not null or undefined
+            assertParamExists('webauthnLoginBegin', 'body', body)
+            const localVarPath = `/auth/webauthn/login/begin`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(body, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {WebauthnLoginFinishRequest} webauthnLoginFinishRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webauthnLoginFinish: async (webauthnLoginFinishRequest: WebauthnLoginFinishRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'webauthnLoginFinishRequest' is not null or undefined
+            assertParamExists('webauthnLoginFinish', 'webauthnLoginFinishRequest', webauthnLoginFinishRequest)
+            const localVarPath = `/auth/webauthn/login/finish`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(webauthnLoginFinishRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {object} body 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webauthnRegisterBegin: async (body: object, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'body' is not null or undefined
+            assertParamExists('webauthnRegisterBegin', 'body', body)
+            const localVarPath = `/auth/webauthn/register/begin`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(body, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {WebauthnRegisterFinishRequest} webauthnRegisterFinishRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webauthnRegisterFinish: async (webauthnRegisterFinishRequest: WebauthnRegisterFinishRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'webauthnRegisterFinishRequest' is not null or undefined
+            assertParamExists('webauthnRegisterFinish', 'webauthnRegisterFinishRequest', webauthnRegisterFinishRequest)
+            const localVarPath = `/auth/webauthn/register/finish`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(webauthnRegisterFinishRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -1082,6 +1304,77 @@ export const AuthApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['AuthApi.authVerify2fa']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async webauthnDeleteCredential(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthRegister201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.webauthnDeleteCredential(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthApi.webauthnDeleteCredential']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async webauthnListCredentials(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<WebauthnListCredentials200ResponseInner>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.webauthnListCredentials(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthApi.webauthnListCredentials']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {object} body 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async webauthnLoginBegin(body: object, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebauthnRegisterBegin200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.webauthnLoginBegin(body, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthApi.webauthnLoginBegin']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {WebauthnLoginFinishRequest} webauthnLoginFinishRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async webauthnLoginFinish(webauthnLoginFinishRequest: WebauthnLoginFinishRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthLogin200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.webauthnLoginFinish(webauthnLoginFinishRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthApi.webauthnLoginFinish']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {object} body 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async webauthnRegisterBegin(body: object, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebauthnRegisterBegin200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.webauthnRegisterBegin(body, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthApi.webauthnRegisterBegin']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {WebauthnRegisterFinishRequest} webauthnRegisterFinishRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async webauthnRegisterFinish(webauthnRegisterFinishRequest: WebauthnRegisterFinishRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<WebauthnListCredentials200ResponseInner>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.webauthnRegisterFinish(webauthnRegisterFinishRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AuthApi.webauthnRegisterFinish']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -1275,6 +1568,59 @@ export const AuthApiFactory = function (configuration?: Configuration, basePath?
         authVerify2fa(authVerify2faRequest: AuthVerify2faRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthLogin200Response> {
             return localVarFp.authVerify2fa(authVerify2faRequest, options).then((request) => request(axios, basePath));
         },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webauthnDeleteCredential(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthRegister201Response> {
+            return localVarFp.webauthnDeleteCredential(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webauthnListCredentials(options?: RawAxiosRequestConfig): AxiosPromise<Array<WebauthnListCredentials200ResponseInner>> {
+            return localVarFp.webauthnListCredentials(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {object} body 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webauthnLoginBegin(body: object, options?: RawAxiosRequestConfig): AxiosPromise<WebauthnRegisterBegin200Response> {
+            return localVarFp.webauthnLoginBegin(body, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {WebauthnLoginFinishRequest} webauthnLoginFinishRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webauthnLoginFinish(webauthnLoginFinishRequest: WebauthnLoginFinishRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthLogin200Response> {
+            return localVarFp.webauthnLoginFinish(webauthnLoginFinishRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {object} body 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webauthnRegisterBegin(body: object, options?: RawAxiosRequestConfig): AxiosPromise<WebauthnRegisterBegin200Response> {
+            return localVarFp.webauthnRegisterBegin(body, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {WebauthnRegisterFinishRequest} webauthnRegisterFinishRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        webauthnRegisterFinish(webauthnRegisterFinishRequest: WebauthnRegisterFinishRequest, options?: RawAxiosRequestConfig): AxiosPromise<WebauthnListCredentials200ResponseInner> {
+            return localVarFp.webauthnRegisterFinish(webauthnRegisterFinishRequest, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -1444,6 +1790,53 @@ export interface AuthApiInterface {
      * @throws {RequiredError}
      */
     authVerify2fa(authVerify2faRequest: AuthVerify2faRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthLogin200Response>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    webauthnDeleteCredential(id: number, options?: RawAxiosRequestConfig): AxiosPromise<AuthRegister201Response>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    webauthnListCredentials(options?: RawAxiosRequestConfig): AxiosPromise<Array<WebauthnListCredentials200ResponseInner>>;
+
+    /**
+     * 
+     * @param {object} body 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    webauthnLoginBegin(body: object, options?: RawAxiosRequestConfig): AxiosPromise<WebauthnRegisterBegin200Response>;
+
+    /**
+     * 
+     * @param {WebauthnLoginFinishRequest} webauthnLoginFinishRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    webauthnLoginFinish(webauthnLoginFinishRequest: WebauthnLoginFinishRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthLogin200Response>;
+
+    /**
+     * 
+     * @param {object} body 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    webauthnRegisterBegin(body: object, options?: RawAxiosRequestConfig): AxiosPromise<WebauthnRegisterBegin200Response>;
+
+    /**
+     * 
+     * @param {WebauthnRegisterFinishRequest} webauthnRegisterFinishRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    webauthnRegisterFinish(webauthnRegisterFinishRequest: WebauthnRegisterFinishRequest, options?: RawAxiosRequestConfig): AxiosPromise<WebauthnListCredentials200ResponseInner>;
 
 }
 
@@ -1654,6 +2047,65 @@ export class AuthApi extends BaseAPI implements AuthApiInterface {
      */
     public authVerify2fa(authVerify2faRequest: AuthVerify2faRequest, options?: RawAxiosRequestConfig) {
         return AuthApiFp(this.configuration).authVerify2fa(authVerify2faRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public webauthnDeleteCredential(id: number, options?: RawAxiosRequestConfig) {
+        return AuthApiFp(this.configuration).webauthnDeleteCredential(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public webauthnListCredentials(options?: RawAxiosRequestConfig) {
+        return AuthApiFp(this.configuration).webauthnListCredentials(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {object} body 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public webauthnLoginBegin(body: object, options?: RawAxiosRequestConfig) {
+        return AuthApiFp(this.configuration).webauthnLoginBegin(body, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {WebauthnLoginFinishRequest} webauthnLoginFinishRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public webauthnLoginFinish(webauthnLoginFinishRequest: WebauthnLoginFinishRequest, options?: RawAxiosRequestConfig) {
+        return AuthApiFp(this.configuration).webauthnLoginFinish(webauthnLoginFinishRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {object} body 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public webauthnRegisterBegin(body: object, options?: RawAxiosRequestConfig) {
+        return AuthApiFp(this.configuration).webauthnRegisterBegin(body, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {WebauthnRegisterFinishRequest} webauthnRegisterFinishRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public webauthnRegisterFinish(webauthnRegisterFinishRequest: WebauthnRegisterFinishRequest, options?: RawAxiosRequestConfig) {
+        return AuthApiFp(this.configuration).webauthnRegisterFinish(webauthnRegisterFinishRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

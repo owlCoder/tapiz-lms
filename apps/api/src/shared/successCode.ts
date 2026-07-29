@@ -23,6 +23,7 @@ export const SuccessCode = {
   ACCOUNT_DEACTIVATED: "ACCOUNT_DEACTIVATED",
   PASSWORD_RESET_LINK_SENT: "PASSWORD_RESET_LINK_SENT",
   PASSWORD_RESET_SUCCESSFUL: "PASSWORD_RESET_SUCCESSFUL",
+  PASSKEY_REMOVED: "PASSKEY_REMOVED",
 
   // — UI-consumed bulk operations (display the message directly with counts) —
   ATTENDANCES_BULK_ADDED: "ATTENDANCES_BULK_ADDED",
@@ -47,6 +48,7 @@ export const DevHintBySuccessCode: Record<SuccessCode, string> = {
   ACCOUNT_DEACTIVATED: "Account deactivated",
   PASSWORD_RESET_LINK_SENT: "If the email exists, a reset link has been sent",
   PASSWORD_RESET_SUCCESSFUL: "Password reset successfully",
+  PASSKEY_REMOVED: "Passkey removed",
 
   ATTENDANCES_BULK_ADDED: "Bulk attendances added",
   STUDENTS_BULK_ENROLLED: "Students bulk-enrolled",

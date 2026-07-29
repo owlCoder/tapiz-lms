@@ -11,6 +11,7 @@ import { LoginForm, LoginLeftPanel, TwoFactorForm, TotpSetupWizard } from "../..
 import { roleHome } from "../../utils/roleHome";
 import { consumePostLoginRedirect } from "../../features/auth/postLoginRedirect";
 import { useApplySkin } from "../../shared/hooks/useApplySkin";
+import { signInWithPasskey, passkeySupported } from "../../features/settings";
 import type { UserRole } from "../../types/UserRole";
 
 type View = "login" | "2fa" | "totp-setup";
@@ -74,6 +75,27 @@ export default function LoginPage() {
     queryClient.clear();
     navigate(roleHome(role), { replace: true });
     return true;
+  };
+
+  /**
+   * Passkey sign-in (#155). Deliberately does not route through 2FA: a passkey is already two
+   * factors by construction (possession of the authenticator plus the user verification it
+   * performs), so the server returns a full session and there is no second step to run here.
+   */
+  const handlePasskeyLogin = async () => {
+    setLoading(true);
+    setError("");
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("facultyLogoUrl");
+    const result = await signInWithPasskey();
+    if (!result.ok) {
+      // A dismissed system prompt is a normal choice, not a failure worth shouting about.
+      if (!result.cancelled) triggerShake(t("passkeys.signInFailed"));
+      setLoading(false);
+      return;
+    }
+    if (!applyLogin(result.data)) setLoading(false);
   };
 
   const handleLogin = async (email: string, password: string) => {
@@ -203,7 +225,14 @@ export default function LoginPage() {
             />
           )}
           {view === "login" && (
-            <LoginForm loading={loading} error={error} shake={shake} onSubmit={handleLogin} onErrorClear={() => setError("")} />
+            <LoginForm
+              loading={loading}
+              error={error}
+              shake={shake}
+              onSubmit={handleLogin}
+              onErrorClear={() => setError("")}
+              onPasskeyLogin={passkeySupported() ? handlePasskeyLogin : undefined}
+            />
           )}
         </div>
       </div>

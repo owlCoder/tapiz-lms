@@ -308,6 +308,27 @@
     "errCode": "Rossz kód! Ellenőrizze, hogy készüléke ideje helyes-e",
     "errDisable": "Hiba a 2FA letiltásakor"
   },
+  "passkeys": {
+    "title": "Belépési kulcsok",
+    "loading": "Betöltés...",
+    "descEmpty": "Jelentkezzen be ujjlenyomattal, arcfelismeréssel vagy biztonsági kulccsal jelszó helyett.",
+    "descCount": "{{count}} mentett kulcs",
+    "descCount_other": "{{count}} mentett kulcs",
+    "explainer": "Jelentkezzen be ujjlenyomattal, arcfelismeréssel vagy biztonsági kulccsal. A belépési kulcs nem kitalálható és hamis oldalon sem használható.",
+    "add": "Kulcs hozzáadása",
+    "adding": "Várakozás a megerősítésre...",
+    "done": "Kész",
+    "remove": "Eltávolítás",
+    "labelPlaceholder": "Nevezze el a kulcsot, például Munkahelyi laptop",
+    "lastUsed": "Utoljára használva: {{date}}",
+    "neverUsed": "Hozzáadva: {{date}}, még nem használt",
+    "confirmRemoveTitle": "Eltávolítja ezt a kulcsot?",
+    "confirmRemoveBody": "A(z) {{label}} kulccsal többé nem tud bejelentkezni. Bármikor újra hozzáadhatja.",
+    "errLabelRequired": "Adjon nevet a kulcsnak, hogy később felismerje.",
+    "errAlreadyRegistered": "Ezen az eszközön már van belépési kulcs a fiókjához.",
+    "errRegister": "A kulcsot nem sikerült hozzáadni. Kérjük, próbálja újra.",
+    "errRemove": "A kulcsot nem sikerült eltávolítani. Kérjük, próbálja újra."
+  },
   "plan": {
     "statusTitle": "Licenc állapot",
     "active": "Aktív",

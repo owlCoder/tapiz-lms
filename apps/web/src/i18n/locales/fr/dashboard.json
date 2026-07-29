@@ -308,6 +308,27 @@
     "errCode": "Code incorrect ! Vérifiez que l'heure de votre appareil est correcte",
     "errDisable": "Erreur lors de la désactivation de la 2FA"
   },
+  "passkeys": {
+    "title": "Clés d'accès",
+    "loading": "Chargement...",
+    "descEmpty": "Connectez-vous avec votre empreinte, votre visage ou une clé de sécurité au lieu d'un mot de passe.",
+    "descCount": "{{count}} clé enregistrée",
+    "descCount_other": "{{count}} clés enregistrées",
+    "explainer": "Connectez-vous avec votre empreinte, votre visage ou une clé de sécurité. Une clé d'accès ne peut être ni devinée ni utilisée sur un faux site.",
+    "add": "Ajouter une clé",
+    "adding": "En attente de confirmation...",
+    "done": "Terminé",
+    "remove": "Supprimer",
+    "labelPlaceholder": "Nommez cette clé, par exemple Ordinateur professionnel",
+    "lastUsed": "Dernière utilisation le {{date}}",
+    "neverUsed": "Ajoutée le {{date}}, pas encore utilisée",
+    "confirmRemoveTitle": "Supprimer cette clé ?",
+    "confirmRemoveBody": "Vous ne pourrez plus vous connecter avec {{label}}. Vous pouvez l'ajouter à nouveau à tout moment.",
+    "errLabelRequired": "Donnez un nom à cette clé pour la reconnaître plus tard.",
+    "errAlreadyRegistered": "Cet appareil possède déjà une clé d'accès pour votre compte.",
+    "errRegister": "La clé n'a pas pu être ajoutée. Veuillez réessayer.",
+    "errRemove": "La clé n'a pas pu être supprimée. Veuillez réessayer."
+  },
   "plan": {
     "statusTitle": "Statut de la licence",
     "active": "Actif",

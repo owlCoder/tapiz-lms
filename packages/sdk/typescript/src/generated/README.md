@@ -138,6 +138,12 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**authUpdateAssistantProfile**](docs/AuthApi.md#authupdateassistantprofile) | **PATCH** /auth/assistant-profile | 
 *AuthApi* | [**authUpdateStudentProfile**](docs/AuthApi.md#authupdatestudentprofile) | **PATCH** /auth/student-profile | 
 *AuthApi* | [**authVerify2fa**](docs/AuthApi.md#authverify2fa) | **POST** /auth/verify-2fa | 
+*AuthApi* | [**webauthnDeleteCredential**](docs/AuthApi.md#webauthndeletecredential) | **DELETE** /auth/webauthn/credentials/{id} | 
+*AuthApi* | [**webauthnListCredentials**](docs/AuthApi.md#webauthnlistcredentials) | **GET** /auth/webauthn/credentials | 
+*AuthApi* | [**webauthnLoginBegin**](docs/AuthApi.md#webauthnloginbegin) | **POST** /auth/webauthn/login/begin | 
+*AuthApi* | [**webauthnLoginFinish**](docs/AuthApi.md#webauthnloginfinish) | **POST** /auth/webauthn/login/finish | 
+*AuthApi* | [**webauthnRegisterBegin**](docs/AuthApi.md#webauthnregisterbegin) | **POST** /auth/webauthn/register/begin | 
+*AuthApi* | [**webauthnRegisterFinish**](docs/AuthApi.md#webauthnregisterfinish) | **POST** /auth/webauthn/register/finish | 
 *BillingApi* | [**billingAnalytics**](docs/BillingApi.md#billinganalytics) | **GET** /admin/billing/analytics | 
 *BillingApi* | [**billingCostSummary**](docs/BillingApi.md#billingcostsummary) | **GET** /admin/billing/cost-summary | 
 *BillingApi* | [**billingCreateDraft**](docs/BillingApi.md#billingcreatedraft) | **POST** /admin/billing | 
@@ -1127,6 +1133,11 @@ Class | Method | HTTP request | Description
  - [TodoCreateRequest](docs/TodoCreateRequest.md)
  - [TodoList200ResponseInner](docs/TodoList200ResponseInner.md)
  - [TodoUpdateRequest](docs/TodoUpdateRequest.md)
+ - [WebauthnListCredentials200ResponseInner](docs/WebauthnListCredentials200ResponseInner.md)
+ - [WebauthnLoginFinishRequest](docs/WebauthnLoginFinishRequest.md)
+ - [WebauthnRegisterBegin200Response](docs/WebauthnRegisterBegin200Response.md)
+ - [WebauthnRegisterFinishRequest](docs/WebauthnRegisterFinishRequest.md)
+ - [WebauthnRegisterFinishRequestCredential](docs/WebauthnRegisterFinishRequestCredential.md)
 
 
 <a id="documentation-for-authorization"></a>

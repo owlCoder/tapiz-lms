@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { ZodTypeAny } from "zod";
 import type { ContractManifest, ContractSecurity, RouteContract } from "../contracts/defineContract";
 import { authContractManifest } from "../contracts/auth/authContracts";
+import { webauthnContractManifest } from "../contracts/auth/webauthnContracts";
 import { draftContractManifest } from "../contracts/draft/draftContracts";
 import { institutionContractManifest } from "../contracts/institution/institutionContracts";
 import { newsContractManifest } from "../contracts/news/newsContracts";
@@ -74,6 +75,7 @@ import { timetableContractManifest } from "../contracts/timetable/timetableContr
  */
 const MANIFESTS: readonly ContractManifest[] = [
   authContractManifest,
+  webauthnContractManifest,
   draftContractManifest,
   institutionContractManifest,
   newsContractManifest,

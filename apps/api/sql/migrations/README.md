@@ -8,14 +8,30 @@ three schemas (`public`, `billing`, `cron`): no missing columns, no nullability
 drift, and no unexpected missing tables. The only remaining difference from the
 Drizzle schema is the 13 deliberately deferred timetable tables below.
 
-| File | Prod status |
-| --- | --- |
-| `2026-07-26_pre_deploy_prod.sql` | applied |
-| `2026-07-26_timetable_deferred.sql` | **intentionally NOT applied** |
-| `2026-07-27_autosave_bloat_tuning.sql` | applied |
-| `2026-07-27_exam_assigned_slot_at.sql` | applied |
-| `2026-07-28_attendance_summaries.sql` | applied 2026-07-28 |
-| `2026-07-28_drop_shared_seen_columns.sql` | applied 2026-07-28 (prod + dev) |
+| File | Prod status | Dev status |
+| --- | --- | --- |
+| `2026-07-26_pre_deploy_prod.sql` | applied | applied |
+| `2026-07-26_timetable_deferred.sql` | **intentionally NOT applied** | applied (via `drizzle-kit push`) |
+| `2026-07-27_autosave_bloat_tuning.sql` | applied | applied |
+| `2026-07-27_exam_assigned_slot_at.sql` | applied | applied |
+| `2026-07-28_attendance_summaries.sql` | applied 2026-07-28 | applied |
+| `2026-07-28_drop_shared_seen_columns.sql` | applied 2026-07-28 (prod + dev) | applied 2026-07-28 |
+| `2026-07-29_invoice_dunning.sql` | **PENDING — blocks deploy** | applied 2026-07-29 |
+| `2026-07-29_document_templates.sql` | **PENDING** | applied 2026-07-29 |
+| `2026-07-29_webauthn_credentials.sql` | **PENDING** | applied 2026-07-29 |
+
+## Pending on prod: the three 2026-07-29 migrations
+
+All three were applied to **dev only** on 2026-07-29, by explicit decision: prod gets
+them when the current feature batch is finished, not before.
+
+`2026-07-29_invoice_dunning.sql` **gates the deploy.** The invoice row mapper reads
+`dunning_stage` and `dunning_last_sent_at`, so shipping the code without it breaks
+*every* invoice read, not just the reminder cron. Apply it before or with that deploy.
+
+Both are additive and `IF NOT EXISTS` throughout, so applying them to prod is safe to
+re-run and cannot affect existing rows. Existing invoices default to `dunning_stage = 0`,
+which means no historical invoice is retroactively pulled into the reminder schedule.
 
 ## Do not apply: `2026-07-26_timetable_deferred.sql`
 

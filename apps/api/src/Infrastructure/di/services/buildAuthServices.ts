@@ -13,12 +13,13 @@ import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { AppRepositories } from "../repositories";
 import type { AppServices } from "../services";
 import { RefreshTokenService } from "../../../Application/services/auth/token/RefreshTokenService";
+import { WebauthnService } from "../../../Application/services/auth/webauthn/WebauthnService";
 
 export function buildAuthServices(
   r: AppRepositories,
   logger: ILogger,
   emailService: HttpEmailService,
-): Pick<AppServices, "authService" | "twoFactorService"> {
+): Pick<AppServices, "authService" | "twoFactorService" | "webauthnService"> {
   const planService = new PlanService(r.universityRepo, r.facultyRepo);
   const tokenService = new TokenService();
   const totpSetupService = new TotpSetupService(r.studentRepo, r.assistantRepo);
@@ -55,5 +56,17 @@ export function buildAuthServices(
   );
   const authService = new AuthService(studentAccountSvc, assistantAccountSvc, loginService, twoFactorService, adminAuthService, new RefreshTokenService());
 
-  return { authService, twoFactorService };
+  // Reuses the same `tokenBuilder` as password login, so a passkey session is byte-for-byte the
+  // session a password would have produced.
+  const webauthnService = new WebauthnService(
+    r.webauthnCredentialRepo,
+    r.studentRepo,
+    r.assistantRepo,
+    r.superAdminRepo,
+    r.facultyManagerRepo,
+    tokenBuilder,
+    logger,
+  );
+
+  return { authService, twoFactorService, webauthnService };
 }

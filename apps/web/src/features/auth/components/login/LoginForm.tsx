@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { env } from "../../../../lib/env";
 import { Link } from "react-router-dom";
-import { Info, Mail, Eye, EyeOff, ArrowRight, Lock, QrCode } from "@tapizlabs/ui";
+import { Info, Mail, Eye, EyeOff, ArrowRight, Lock, QrCode, Key } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { loginSchema, type LoginFields } from "../../schemas/authSchemas";
@@ -33,9 +33,11 @@ interface LoginFormProps {
   shake: boolean;
   onSubmit: (email: string, password: string) => void;
   onErrorClear: () => void;
+  /** Omitted when the browser has no WebAuthn support, which hides the passkey option entirely. */
+  onPasskeyLogin?: () => void;
 }
 
-export default function LoginForm({ loading, error, shake, onSubmit, onErrorClear }: LoginFormProps) {
+export default function LoginForm({ loading, error, shake, onSubmit, onErrorClear, onPasskeyLogin }: LoginFormProps) {
   const { t } = useNamespace('auth');
   const [showPw, setShowPw] = useState(false);
   const [tab, setTab] = useState<LoginTab>("password");
@@ -166,6 +168,27 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
               </Button>
             </div>
           </form>
+
+          {onPasskeyLogin ? (
+            <div className="login-fade-step step-3 mt-4">
+              <div className="mb-4 flex items-center gap-3" aria-hidden="true">
+                <span className="h-px flex-1 bg-border/60" />
+                <span className="text-xs text-txt-4">{t("login.or", "or")}</span>
+                <span className="h-px flex-1 bg-border/60" />
+              </div>
+              <Button
+                type="button"
+                variant="secondary"
+                fullWidth
+                size="lg"
+                disabled={loading}
+                onClick={onPasskeyLogin}
+                icon={<Key size={15} />}
+              >
+                {t("passkeys.signIn")}
+              </Button>
+            </div>
+          ) : null}
         </div>
       )}
 

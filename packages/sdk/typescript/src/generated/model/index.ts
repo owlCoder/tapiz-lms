@@ -529,3 +529,8 @@ export * from './timetable-update-student-group-request';
 export * from './todo-create-request';
 export * from './todo-list200-response-inner';
 export * from './todo-update-request';
+export * from './webauthn-list-credentials200-response-inner';
+export * from './webauthn-login-finish-request';
+export * from './webauthn-register-begin200-response';
+export * from './webauthn-register-finish-request';
+export * from './webauthn-register-finish-request-credential';

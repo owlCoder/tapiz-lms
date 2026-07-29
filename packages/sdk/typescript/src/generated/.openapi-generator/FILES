@@ -622,6 +622,11 @@ docs/TodoCreateRequest.md
 docs/TodoList200ResponseInner.md
 docs/TodoUpdateRequest.md
 docs/TodosApi.md
+docs/WebauthnListCredentials200ResponseInner.md
+docs/WebauthnLoginFinishRequest.md
+docs/WebauthnRegisterBegin200Response.md
+docs/WebauthnRegisterFinishRequest.md
+docs/WebauthnRegisterFinishRequestCredential.md
 git_push.sh
 index.ts
 model/activity-log-my200-response-data-inner.ts
@@ -1156,6 +1161,11 @@ model/timetable-update-student-group-request.ts
 model/todo-create-request.ts
 model/todo-list200-response-inner.ts
 model/todo-update-request.ts
+model/webauthn-list-credentials200-response-inner.ts
+model/webauthn-login-finish-request.ts
+model/webauthn-register-begin200-response.ts
+model/webauthn-register-finish-request-credential.ts
+model/webauthn-register-finish-request.ts
 package.json
 tsconfig.esm.json
 tsconfig.json

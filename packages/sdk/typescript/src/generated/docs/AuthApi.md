@@ -25,6 +25,12 @@ All URIs are relative to */api*
 |[**authUpdateAssistantProfile**](#authupdateassistantprofile) | **PATCH** /auth/assistant-profile | |
 |[**authUpdateStudentProfile**](#authupdatestudentprofile) | **PATCH** /auth/student-profile | |
 |[**authVerify2fa**](#authverify2fa) | **POST** /auth/verify-2fa | |
+|[**webauthnDeleteCredential**](#webauthndeletecredential) | **DELETE** /auth/webauthn/credentials/{id} | |
+|[**webauthnListCredentials**](#webauthnlistcredentials) | **GET** /auth/webauthn/credentials | |
+|[**webauthnLoginBegin**](#webauthnloginbegin) | **POST** /auth/webauthn/login/begin | |
+|[**webauthnLoginFinish**](#webauthnloginfinish) | **POST** /auth/webauthn/login/finish | |
+|[**webauthnRegisterBegin**](#webauthnregisterbegin) | **POST** /auth/webauthn/register/begin | |
+|[**webauthnRegisterFinish**](#webauthnregisterfinish) | **POST** /auth/webauthn/register/finish | |
 
 # **authApproveStudent**
 > AuthRegister201Response authApproveStudent()
@@ -1102,6 +1108,317 @@ No authorization required
 |**200** | Success |  -  |
 |**400** | Error |  -  |
 |**401** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **webauthnDeleteCredential**
+> AuthRegister201Response webauthnDeleteCredential()
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.webauthnDeleteCredential(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **webauthnListCredentials**
+> Array<WebauthnListCredentials200ResponseInner> webauthnListCredentials()
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+const { status, data } = await apiInstance.webauthnListCredentials();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<WebauthnListCredentials200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **webauthnLoginBegin**
+> WebauthnRegisterBegin200Response webauthnLoginBegin(body)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let body: object; //
+
+const { status, data } = await apiInstance.webauthnLoginBegin(
+    body
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **body** | **object**|  | |
+
+
+### Return type
+
+**WebauthnRegisterBegin200Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **webauthnLoginFinish**
+> AuthLogin200Response webauthnLoginFinish(webauthnLoginFinishRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    WebauthnLoginFinishRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let webauthnLoginFinishRequest: WebauthnLoginFinishRequest; //
+
+const { status, data } = await apiInstance.webauthnLoginFinish(
+    webauthnLoginFinishRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **webauthnLoginFinishRequest** | **WebauthnLoginFinishRequest**|  | |
+
+
+### Return type
+
+**AuthLogin200Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **webauthnRegisterBegin**
+> WebauthnRegisterBegin200Response webauthnRegisterBegin(body)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let body: object; //
+
+const { status, data } = await apiInstance.webauthnRegisterBegin(
+    body
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **body** | **object**|  | |
+
+
+### Return type
+
+**WebauthnRegisterBegin200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**409** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **webauthnRegisterFinish**
+> WebauthnListCredentials200ResponseInner webauthnRegisterFinish(webauthnRegisterFinishRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    WebauthnRegisterFinishRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let webauthnRegisterFinishRequest: WebauthnRegisterFinishRequest; //
+
+const { status, data } = await apiInstance.webauthnRegisterFinish(
+    webauthnRegisterFinishRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **webauthnRegisterFinishRequest** | **WebauthnRegisterFinishRequest**|  | |
+
+
+### Return type
+
+**WebauthnListCredentials200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**409** | Error |  -  |
+|**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

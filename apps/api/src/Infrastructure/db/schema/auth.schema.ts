@@ -1,5 +1,5 @@
 import {
-  pgTable, serial, varchar, integer, boolean, text, timestamp, smallint,
+  pgTable, serial, varchar, integer, boolean, text, timestamp, smallint, bigint,
 } from "drizzle-orm/pg-core";
 
 export const assistants = pgTable("assistants", {
@@ -87,7 +87,49 @@ export const facultyManagers = pgTable("faculty_managers", {
   createdAt:         timestamp("created_at", { withTimezone: true }).defaultNow(),
 });
 
+/**
+ * Passkeys / WebAuthn credentials (#155).
+ *
+ * Keyed by `(userId, role)` rather than a foreign key, because there is no single user table to
+ * point at: an account lives in one of `students`, `assistants`, `super_admins` or
+ * `faculty_managers`. This mirrors `TwoFaIdentity { id, role }`, which the existing 2FA code
+ * already uses to address a user across those four tables.
+ *
+ * The cost of that choice is explicit: the database cannot cascade a delete, so removing an
+ * account leaves its credentials behind. `WebAuthnCredentialRepository.deleteForUser` is the
+ * cleanup path and must be called from the account-deletion flows. An orphan row is inert (it can
+ * never authenticate, since login resolves the account first), but it should still be swept.
+ */
+export const webauthnCredentials = pgTable("webauthn_credentials", {
+  id:           serial("id").primaryKey(),
+  userId:       integer("user_id").notNull(),
+  role:         varchar("role", { length: 20 }).notNull(),
+  /** Base64URL credential ID from the authenticator. Globally unique, hence the unique index. */
+  credentialId: text("credential_id").notNull().unique(),
+  /** Base64URL COSE public key. Verification material only, safe at rest. */
+  publicKey:    text("public_key").notNull(),
+  /**
+   * Signature counter. Authenticators that implement it increment on every assertion, so a value
+   * that fails to advance is the documented signal of a cloned authenticator. Stored as bigint:
+   * the spec allows a full uint32 and some authenticators seed it high.
+   */
+  counter:      bigint("counter", { mode: "number" }).notNull().default(0),
+  /** AAGUID of the authenticator model, kept for support ("which key is this?"). */
+  aaguid:       varchar("aaguid", { length: 36 }),
+  /** User-supplied label, so a person with several keys can tell them apart when revoking one. */
+  label:        varchar("label", { length: 100 }).notNull(),
+  /** `platform` (Face ID, Windows Hello) vs `cross-platform` (a roaming security key). */
+  deviceType:   varchar("device_type", { length: 32 }),
+  /** Whether the credential is synced to a passkey provider rather than bound to one device. */
+  backedUp:     boolean("backed_up").notNull().default(false),
+  /** Transports hint, comma-separated. Improves the browser prompt on subsequent logins. */
+  transports:   text("transports"),
+  createdAt:    timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  lastUsedAt:   timestamp("last_used_at", { withTimezone: true }),
+});
+
 export type AssistantRow     = typeof assistants.$inferSelect;
 export type StudentRow       = typeof students.$inferSelect;
 export type SuperAdminRow    = typeof superAdmins.$inferSelect;
 export type FacultyManagerRow = typeof facultyManagers.$inferSelect;
+export type WebauthnCredentialRow = typeof webauthnCredentials.$inferSelect;

@@ -4,13 +4,16 @@ import { StudentBaseRepository } from "../../repositories/student/StudentBaseRep
 import { SuperAdminRepository } from "../../repositories/SuperAdminRepository";
 import { FacultyManagerRepository } from "../../repositories/FacultyManagerRepository";
 import { LoginCandidateRepository } from "../../repositories/auth/LoginCandidateRepository";
+import { WebauthnCredentialRepository } from "../../repositories/auth/WebauthnCredentialRepository";
 import type { AppRepositories } from "../repositories";
 
 export function buildAuthRepositories(repoDb: (name: string) => Db): Pick<
   AppRepositories,
   "assistantRepo" | "studentRepo" | "superAdminRepo" | "facultyManagerRepo" | "loginCandidateRepo"
+  | "webauthnCredentialRepo"
 > {
   return {
+    webauthnCredentialRepo: new WebauthnCredentialRepository(repoDb("WebauthnCredentialRepository")),
     assistantRepo: new AssistantRepository(repoDb("AssistantRepository")),
     studentRepo: new StudentBaseRepository(repoDb("StudentBaseRepository")),
     superAdminRepo: new SuperAdminRepository(repoDb("SuperAdminRepository")),
