@@ -28,28 +28,41 @@ export class AuthService implements IAuthService {
 
   registerStudent(dto: RegisterStudentDto): Promise<Result<void>> { return this.studentAccountService.register(dto); }
   async login(email: string, password: string): Promise<Result<LoginResult>> {
-    return this.withRefreshToken(await this.loginService.login(email, password));
+    return await this.withRefreshToken(await this.loginService.login(email, password));
   }
   async verify2FA(email: string, code: string): Promise<Result<LoginResult>> {
-    return this.withRefreshToken(await this.loginService.verify2FA(email, code));
+    return await this.withRefreshToken(await this.loginService.verify2FA(email, code));
   }
   async refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>> {
-    return this.withRefreshToken(await this.loginService.refreshToken(userId, role));
+    return await this.withRefreshToken(await this.loginService.refreshToken(userId, role));
   }
 
+  /**
+   * Spends the presented refresh token and issues a replacement.
+   *
+   * A replayed token is reported as invalid to the client, exactly like a malformed one: the
+   * caller learns nothing about whether the token was ever real. The consequential part is the
+   * side effect inside `consume`, which revokes the whole family so the copy the attacker holds
+   * stops working too.
+   */
   async refreshSession(refreshToken: string): Promise<Result<LoginResult>> {
-    const identity = this.refreshTokenService.verify(refreshToken);
-    if (!identity) return ErrCode(MessageCode.REFRESH_TOKEN_INVALID);
-    return this.withRefreshToken(await this.loginService.refreshToken(identity.userId, identity.role));
+    const verified = await this.refreshTokenService.consume(refreshToken);
+    if (!verified.ok) return ErrCode(MessageCode.REFRESH_TOKEN_INVALID);
+    return this.withRefreshToken(
+      await this.loginService.refreshToken(verified.identity.userId, verified.identity.role),
+    );
   }
 
-  private withRefreshToken(result: Result<LoginResult>): Result<LoginResult> {
+  private async withRefreshToken(result: Result<LoginResult>): Promise<Result<LoginResult>> {
     if (!result.ok || !result.value.token) return result;
     const role = result.value.role;
     if (role !== "assistant" && role !== "student") return result;
     return {
       ok: true,
-      value: { ...result.value, refreshToken: this.refreshTokenService.issueForAccessToken(result.value.token, role) },
+      value: {
+        ...result.value,
+        refreshToken: await this.refreshTokenService.issueForAccessToken(result.value.token, role),
+      },
     };
   }
 

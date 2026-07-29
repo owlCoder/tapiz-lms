@@ -20,19 +20,26 @@ Drizzle schema is the 13 deliberately deferred timetable tables below.
 | `2026-07-29_document_templates.sql` | **PENDING** | applied 2026-07-29 |
 | `2026-07-29_webauthn_credentials.sql` | **PENDING** | applied 2026-07-29 |
 | `2026-07-29_login_events.sql` | **PENDING** | applied 2026-07-29 |
+| `2026-07-29_refresh_tokens.sql` | **PENDING** | applied 2026-07-29 |
 
-## Pending on prod: the four 2026-07-29 migrations
+## Pending on prod: the five 2026-07-29 migrations
 
-All four were applied to **dev only** on 2026-07-29, by explicit decision: prod gets
+All five were applied to **dev only** on 2026-07-29, by explicit decision: prod gets
 them when the current feature batch is finished, not before.
 
 `2026-07-29_invoice_dunning.sql` **gates the deploy.** The invoice row mapper reads
 `dunning_stage` and `dunning_last_sent_at`, so shipping the code without it breaks
 *every* invoice read, not just the reminder cron. Apply it before or with that deploy.
 
-All four are additive and `IF NOT EXISTS` throughout, so applying them to prod is safe to
+All five are additive and `IF NOT EXISTS` throughout, so applying them to prod is safe to
 re-run and cannot affect existing rows. Existing invoices default to `dunning_stage = 0`,
 which means no historical invoice is retroactively pulled into the reminder schedule.
+
+`2026-07-29_refresh_tokens.sql` does **not** gate its deploy either. `RefreshTokenService` takes
+the repository as an optional dependency and falls back to the previous stateless behavior when the
+table is absent, so shipping the code first means "no rotation yet", not "every refresh fails".
+Until it is applied, a stolen refresh token stays valid for its full lifetime, which is exactly the
+status quo before #158 rather than a regression.
 
 `2026-07-29_login_events.sql` does **not** gate its deploy. Shipping the code first only
 means an empty history, and an account with no history is never flagged, so the effect is

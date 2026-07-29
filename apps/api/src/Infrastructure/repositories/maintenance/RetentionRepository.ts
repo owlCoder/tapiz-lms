@@ -27,7 +27,7 @@ export class RetentionRepository implements IRetentionRepository {
   }
 
   async countPurgeCandidates(years: string[], defaults: RetentionDefaultMonths): Promise<RetentionCandidateCounts> {
-    const [attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, quizAttemptPayloadsToStrip, loginEvents] = await Promise.all([
+    const [attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, quizAttemptPayloadsToStrip, loginEvents, refreshTokens] = await Promise.all([
       years.length === 0
         ? Promise.resolve(0)
         : this.count(sql`
@@ -74,8 +74,11 @@ export class RetentionRepository implements IRetentionRepository {
         SELECT COUNT(*)::int AS n FROM login_events
         WHERE created_at < NOW() - (${defaults.loginEvents} || ' months')::interval
       `),
+      this.count(sql`
+        SELECT COUNT(*)::int AS n FROM refresh_tokens WHERE expires_at < NOW()
+      `),
     ]);
-    return { attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, quizAttemptPayloadsToStrip, loginEvents };
+    return { attendances, notifications, activityLogs, auditLogs, expiredDrafts, expiredOfficeHoursSlots, quizAttemptPayloadsToStrip, loginEvents, refreshTokens };
   }
 
   async upsertAttendanceSummaries(years: string[]): Promise<number> {
@@ -214,6 +217,19 @@ export class RetentionRepository implements IRetentionRepository {
         SELECT id FROM login_events
         WHERE created_at < NOW() - (${defaultMonths} || ' months')::interval
         LIMIT ${limit}
+      )
+    `);
+    return result.rowCount ?? 0;
+  }
+
+  async deleteExpiredRefreshTokensBatch(limit: number): Promise<number> {
+    // Pruned by `expires_at` rather than by age: an unexpired token is a live credential no
+    // matter how old it is, and deleting it would sign a user out mid-session. Revoked and
+    // already-spent rows are kept until they expire too, because reuse detection needs to see
+    // that a replayed token was spent rather than simply not finding it.
+    const result = await this.db.execute(sql`
+      DELETE FROM refresh_tokens WHERE id IN (
+        SELECT id FROM refresh_tokens WHERE expires_at < NOW() LIMIT ${limit}
       )
     `);
     return result.rowCount ?? 0;

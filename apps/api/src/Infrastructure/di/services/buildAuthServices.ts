@@ -56,7 +56,7 @@ export function buildAuthServices(
     tokenService,
     planService,
   );
-  const authService = new AuthService(studentAccountSvc, assistantAccountSvc, loginService, twoFactorService, adminAuthService, new RefreshTokenService());
+  const authService = new AuthService(studentAccountSvc, assistantAccountSvc, loginService, twoFactorService, adminAuthService, new RefreshTokenService(r.refreshTokenRepo));
 
   // Reuses the same `tokenBuilder` as password login, so a passkey session is byte-for-byte the
   // session a password would have produced.

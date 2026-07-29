@@ -8,6 +8,7 @@ export interface RetentionCandidateCounts {
   expiredOfficeHoursSlots: number;
   quizAttemptPayloadsToStrip: number;
   loginEvents: number;
+  refreshTokens: number;
 }
 
 /**
@@ -27,6 +28,9 @@ export interface RetentionDefaultMonths {
   officeHours: number;
   quizAttemptPayloads: number;
   loginEvents: number;
+  // No `refreshTokens` entry on purpose: refresh tokens are pruned by their own `expires_at`,
+  // not by an age policy. An unexpired token is a live credential regardless of its age, and a
+  // months-based override could delete one that is still in use.
 }
 
 export interface IRetentionRepository {
@@ -55,4 +59,7 @@ export interface IRetentionRepository {
    * single global window applies.
    */
   deleteLoginEventsBatch(defaultMonths: number, limit: number): Promise<number>;
+
+  /** Expired refresh tokens. Pruned by `expires_at`, not by age, since an unexpired token is live. */
+  deleteExpiredRefreshTokensBatch(limit: number): Promise<number>;
 }

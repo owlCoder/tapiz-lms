@@ -88,6 +88,7 @@ export class RetentionService implements IRetentionService {
       officeHoursSlotsDeleted: 0,
       quizAttemptPayloadsStripped: 0,
       loginEventsDeleted: 0,
+      refreshTokensDeleted: 0,
       done: true,
     };
 
@@ -101,6 +102,7 @@ export class RetentionService implements IRetentionService {
       report.officeHoursSlotsDeleted = counts.expiredOfficeHoursSlots;
       report.quizAttemptPayloadsStripped = counts.quizAttemptPayloadsToStrip;
       report.loginEventsDeleted = counts.loginEvents;
+      report.refreshTokensDeleted = counts.refreshTokens;
       return report;
     }
 
@@ -126,7 +128,8 @@ export class RetentionService implements IRetentionService {
       && (await drain(() => this.repo.deleteExpiredDraftsBatch(BATCH_SIZE), (n) => { report.draftsDeleted += n; }))
       && (await drain(() => this.repo.deleteExpiredOfficeHoursSlotsBatch(defaults.officeHours, BATCH_SIZE), (n) => { report.officeHoursSlotsDeleted += n; }))
       && (await drain(() => this.repo.stripQuizAttemptPayloadsBatch(defaults.quizAttemptPayloads, BATCH_SIZE), (n) => { report.quizAttemptPayloadsStripped += n; }))
-      && (await drain(() => this.repo.deleteLoginEventsBatch(defaults.loginEvents, BATCH_SIZE), (n) => { report.loginEventsDeleted += n; }));
+      && (await drain(() => this.repo.deleteLoginEventsBatch(defaults.loginEvents, BATCH_SIZE), (n) => { report.loginEventsDeleted += n; }))
+      && (await drain(() => this.repo.deleteExpiredRefreshTokensBatch(BATCH_SIZE), (n) => { report.refreshTokensDeleted += n; }));
 
     report.done = drained;
     this.logger.info("Retention run finished", report);

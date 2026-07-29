@@ -6,16 +6,18 @@ import { FacultyManagerRepository } from "../../repositories/FacultyManagerRepos
 import { LoginCandidateRepository } from "../../repositories/auth/LoginCandidateRepository";
 import { WebauthnCredentialRepository } from "../../repositories/auth/WebauthnCredentialRepository";
 import { LoginEventRepository } from "../../repositories/auth/LoginEventRepository";
+import { RefreshTokenRepository } from "../../repositories/auth/RefreshTokenRepository";
 import type { AppRepositories } from "../repositories";
 
 export function buildAuthRepositories(repoDb: (name: string) => Db): Pick<
   AppRepositories,
   "assistantRepo" | "studentRepo" | "superAdminRepo" | "facultyManagerRepo" | "loginCandidateRepo"
-  | "webauthnCredentialRepo" | "loginEventRepo"
+  | "webauthnCredentialRepo" | "loginEventRepo" | "refreshTokenRepo"
 > {
   return {
     webauthnCredentialRepo: new WebauthnCredentialRepository(repoDb("WebauthnCredentialRepository")),
     loginEventRepo: new LoginEventRepository(repoDb("LoginEventRepository")),
+    refreshTokenRepo: new RefreshTokenRepository(repoDb("RefreshTokenRepository")),
     assistantRepo: new AssistantRepository(repoDb("AssistantRepository")),
     studentRepo: new StudentBaseRepository(repoDb("StudentBaseRepository")),
     superAdminRepo: new SuperAdminRepository(repoDb("SuperAdminRepository")),

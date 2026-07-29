@@ -168,6 +168,53 @@ export const loginEvents = pgTable("login_events", {
 
 export type LoginEventRow = typeof loginEvents.$inferSelect;
 
+/**
+ * Issued refresh tokens, one row per token, for rotation and reuse detection (#158).
+ *
+ * Refresh tokens were previously stateless JWTs: `RefreshTokenService` minted a `jti` and
+ * never stored it, so a stolen token stayed valid for its full lifetime and nothing could
+ * distinguish a legitimate refresh from a replay of a token that had already been spent.
+ * Detecting that requires remembering which tokens have been issued and which were consumed,
+ * which is what this table is.
+ *
+ * Keyed `(user_id, role)` like `login_events` and `webauthn_credentials`: there is no single
+ * user table to reference, so this cannot be a foreign key.
+ *
+ * Only the token's `jti` is stored, never the token itself. The JWT stays signed and
+ * self-describing; this table records its identity and status, so a leak of this table does
+ * not hand anyone a usable credential.
+ */
+export const refreshTokens = pgTable("refresh_tokens", {
+  id:         serial("id").primaryKey(),
+  /** The JWT's `jti`. Unique because reuse detection is exactly "have I seen this id spent?". */
+  jti:        varchar("jti", { length: 64 }).notNull().unique(),
+  userId:     integer("user_id").notNull(),
+  role:       varchar("role", { length: 20 }).notNull(),
+  /**
+   * The token issued when this one was rotated away. Populating it is what turns a plain
+   * "revoked" flag into a reuse signal: presenting a token that already has a successor means
+   * the token was replayed, not merely expired.
+   */
+  replacedBy: varchar("replaced_by", { length: 64 }),
+  /** Set when the token is spent. A second presentation after this is the reuse case. */
+  usedAt:     timestamp("used_at", { withTimezone: true }),
+  /**
+   * Set when the token is invalidated without being spent, either by an explicit sign-out or
+   * by the family-wide revocation that follows a detected reuse.
+   */
+  revokedAt:  timestamp("revoked_at", { withTimezone: true }),
+  /** Mirrors the JWT `exp`, so retention can prune without decoding tokens. */
+  expiresAt:  timestamp("expires_at", { withTimezone: true }).notNull(),
+  createdAt:  timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  // Family-wide revocation after a detected reuse: every live token for this account.
+  index("idx_refresh_tokens_user").on(t.userId, t.role),
+  // Retention prunes by expiry across all accounts.
+  index("idx_refresh_tokens_expires").on(t.expiresAt),
+]);
+
+export type RefreshTokenRow = typeof refreshTokens.$inferSelect;
+
 export type AssistantRow     = typeof assistants.$inferSelect;
 export type StudentRow       = typeof students.$inferSelect;
 export type SuperAdminRow    = typeof superAdmins.$inferSelect;
