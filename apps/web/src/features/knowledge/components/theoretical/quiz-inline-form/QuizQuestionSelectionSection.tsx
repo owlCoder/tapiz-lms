@@ -1,5 +1,6 @@
 import { Button } from "@tapizlabs/ui";
 import { Checkbox } from "@tapizlabs/ui";
+import { Input, SegmentedTabs, Surface } from "@tapizlabs/ui";
 import { Check, RefreshCw, X } from "@tapizlabs/ui";
 import type { QuestionBankSummaryDto, QuestionTagDto } from "../../../models/QuestionBank";
 import type { QuizFormState } from "./types";
@@ -47,33 +48,29 @@ export function QuizQuestionSelectionSection({
 }: QuizQuestionSelectionSectionProps) {
   return (
     <div>
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setForm((currentForm) => ({ ...currentForm, drawMode: "fixed" }))}
-          className={`border px-3 py-1 text-xs ${
-            form.drawMode === "fixed"
-              ? "border-primary-300 bg-primary-300/10 text-primary-300"
-              : "border-border-hi bg-ink-400 text-txt-3"
-          }`}
-        >
-          {t("quiz.drawModeFixed")}
-        </button>
-        <button
-          type="button"
-          onClick={() => setForm((currentForm) => ({ ...currentForm, drawMode: "bank", drawBankId: currentForm.drawBankId ?? selectedBankId }))}
-          className={`border px-3 py-1 text-xs ${
-            form.drawMode === "bank"
-              ? "border-primary-300 bg-primary-300/10 text-primary-300"
-              : "border-border-hi bg-ink-400 text-txt-3"
-          }`}
-        >
-          {t("quiz.drawModeBank")}
-        </button>
+      <div className="mb-3">
+        <SegmentedTabs
+          activeId={form.drawMode}
+          onChange={(id) => {
+            if (id === "fixed") {
+              setForm((currentForm) => ({ ...currentForm, drawMode: "fixed" }));
+              return;
+            }
+            setForm((currentForm) => ({
+              ...currentForm,
+              drawMode: "bank",
+              drawBankId: currentForm.drawBankId ?? selectedBankId,
+            }));
+          }}
+          items={[
+            { id: "fixed", label: t("quiz.drawModeFixed") },
+            { id: "bank", label: t("quiz.drawModeBank") },
+          ]}
+        />
       </div>
 
       {form.drawMode === "bank" ? (
-        <div className="rounded-xl border border-border bg-ink-300/40 p-3">
+        <Surface radius="lg" padding="sm">
           <label className="mb-2 block text-xs font-semibold text-txt-3">{t("quiz.drawModeBankHint")}</label>
 
           {banks.length === 0 ? (
@@ -81,24 +78,16 @@ export function QuizQuestionSelectionSection({
               {t("quiz.noBanks")}
             </p>
           ) : (
-            <div className="mb-3 flex flex-wrap gap-2">
-              {banks.map((bank) => (
-                <button
-                  key={bank.id}
-                  type="button"
-                  onClick={() => {
-                    onSelectBank(bank.id);
-                    setForm((currentForm) => ({ ...currentForm, drawBankId: bank.id, drawTagIds: [] }));
-                  }}
-                  className={`border px-2 py-1 text-xs ${
-                    form.drawBankId === bank.id
-                      ? "border-primary-300 bg-primary-300/10 text-primary-300"
-                      : "border-border-hi bg-ink-400 text-txt-3"
-                  }`}
-                >
-                  {bank.name}
-                </button>
-              ))}
+            <div className="mb-3">
+              <SegmentedTabs
+                activeId={form.drawBankId != null ? String(form.drawBankId) : ""}
+                onChange={(id) => {
+                  const bankId = Number(id);
+                  onSelectBank(bankId);
+                  setForm((currentForm) => ({ ...currentForm, drawBankId: bankId, drawTagIds: [] }));
+                }}
+                items={banks.map((bank) => ({ id: String(bank.id), label: bank.name }))}
+              />
             </div>
           )}
 
@@ -111,8 +100,8 @@ export function QuizQuestionSelectionSection({
                   return (
                     <label
                       key={tag.id}
-                      className={`flex cursor-pointer items-center gap-1.5 border px-2 py-1 text-xs ${
-                        checked ? "border-primary-300 bg-primary-300/10" : "border-border-hi bg-ink-400"
+                      className={`flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors ${
+                        checked ? "border-primary-300 bg-primary-300/10" : "border-border bg-ink-300"
                       }`}
                     >
                       <Checkbox
@@ -136,16 +125,16 @@ export function QuizQuestionSelectionSection({
 
           <div className="flex items-center gap-2">
             <label className="text-xs text-txt-3">{t("quiz.drawCountLabel")}</label>
-            <input
+            <Input
               type="number"
               min={1}
               value={form.drawCount}
               onChange={(event) => setForm((currentForm) => ({ ...currentForm, drawCount: event.target.value }))}
               placeholder={t("quiz.drawCountPlaceholder")}
-              className="rounded-sm w-20 border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
+              className="w-20"
             />
           </div>
-        </div>
+        </Surface>
       ) : (
         <QuizFixedPoolPicker
           t={t}
@@ -204,21 +193,12 @@ function QuizFixedPoolPicker({
       </label>
 
       {banks.length > 1 && (
-        <div className="mb-3 flex flex-wrap gap-2">
-          {banks.map((bank) => (
-            <button
-              key={bank.id}
-              type="button"
-              onClick={() => onSelectBank(bank.id)}
-              className={`border px-2 py-1 text-xs ${
-                selectedBankId === bank.id
-                  ? "border-primary-300 bg-primary-300/10 text-primary-300"
-                  : "border-border-hi bg-ink-400 text-txt-3"
-              }`}
-            >
-              {bank.name}
-            </button>
-          ))}
+        <div className="mb-3">
+          <SegmentedTabs
+            activeId={selectedBankId != null ? String(selectedBankId) : ""}
+            onChange={(id) => onSelectBank(Number(id))}
+            items={banks.map((bank) => ({ id: String(bank.id), label: bank.name }))}
+          />
         </div>
       )}
 
@@ -229,7 +209,7 @@ function QuizFixedPoolPicker({
       )}
 
       {banks.length > 0 && allQuestionsInBank.length === 0 && (
-        <div className="rounded-xl rounded-lg border border-dashed border-border-hi bg-ink-300/20 px-4 py-6 text-center">
+        <div className="rounded-xl border border-dashed border-border-hi bg-ink-300/20 px-4 py-6 text-center">
           <p className="text-xs font-semibold text-txt-3">{t("quiz.bankQuestions")}</p>
           <p className="mt-2 text-sm text-txt-4">{t("banks.noQuestionsEmpty")}</p>
         </div>
@@ -237,7 +217,7 @@ function QuizFixedPoolPicker({
 
       {allQuestionsInBank.length > 0 && (
         <>
-          <div className="mb-3 rounded-xl border border-border bg-ink-300/40 p-3">
+          <Surface radius="lg" padding="sm" className="mb-3">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-2xs font-semibold text-txt-4">
@@ -254,7 +234,7 @@ function QuizFixedPoolPicker({
               {form.selectedQuestionIds.length > 1 && (
                 <div className="flex items-center gap-2">
                   <label className="text-xs text-txt-3">{t("quiz.drawCountLabel")}</label>
-                  <input
+                  <Input
                     type="number"
                     min={1}
                     max={form.selectedQuestionIds.length}
@@ -263,7 +243,7 @@ function QuizFixedPoolPicker({
                       setForm((currentForm) => ({ ...currentForm, drawCount: event.target.value }))
                     }
                     placeholder={t("quiz.drawCountPlaceholder")}
-                    className="rounded-sm w-20 border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
+                    className="w-20"
                   />
                   <span className="text-xs text-txt-4">
                     {t("quiz.drawCountHint", { total: form.selectedQuestionIds.length })}
@@ -278,7 +258,7 @@ function QuizFixedPoolPicker({
                   {t("quiz.randomDrawInputLabel")}
                 </label>
                 <div className="flex gap-2">
-                  <input
+                  <Input
                     type="number"
                     min={1}
                     max={allQuestionsInBank.length}
@@ -287,7 +267,7 @@ function QuizFixedPoolPicker({
                       setForm((currentForm) => ({ ...currentForm, randomCount: event.target.value }))
                     }
                     placeholder="N"
-                    className="rounded-sm w-1/2 shrink-0 border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
+                    className="w-1/2 shrink-0"
                   />
                   <Button
                     size="xs"
@@ -336,46 +316,29 @@ function QuizFixedPoolPicker({
                 <p className="text-2xs font-semibold text-txt-4">
                   {t("quiz.selectionMode")}
                 </p>
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowTagDistribution(false)}
-                    className={`border px-3 py-1 text-xs ${
-                      !showTagDistribution
-                        ? "border-primary-300 bg-primary-300/10 text-primary-300"
-                        : "border-border-hi bg-ink-400 text-txt-3"
-                    }`}
-                  >
-                    {t("quiz.standardMode")}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowTagDistribution(true)}
-                    className={`border px-3 py-1 text-xs ${
-                      showTagDistribution
-                        ? "border-primary-300 bg-primary-300/10 text-primary-300"
-                        : "border-border-hi bg-ink-400 text-txt-3"
-                    }`}
-                  >
-                    {t("quiz.byTags")}
-                  </button>
-                </div>
+                <SegmentedTabs
+                  activeId={showTagDistribution ? "byTags" : "standard"}
+                  onChange={(id) => setShowTagDistribution(id === "byTags")}
+                  items={[
+                    { id: "standard", label: t("quiz.standardMode") },
+                    { id: "byTags", label: t("quiz.byTags") },
+                  ]}
+                />
               </div>
             )}
-          </div>
+          </Surface>
 
           {showTagDistribution && bankTags.length > 0 && (
-            <div className="mb-2 rounded-xl border border-border bg-ink-300/40 p-3">
+            <Surface radius="lg" padding="sm" className="mb-2">
               <p className="mb-3 text-xs font-semibold text-txt-3">{t("quiz.tagDistribTitle")}</p>
               {bankTags.map((tag) => (
                 <div key={tag.id} className="mb-2 grid grid-cols-[minmax(0,1fr)_72px] items-center gap-3">
                   <span className="text-sm font-semibold" style={{ color: tag.color }}>
                     {tag.name}
                   </span>
-                  <input
+                  <Input
                     type="number"
                     min={0}
-                    className="rounded-sm w-full border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
                     value={tagDistribution[tag.id] ?? ""}
                     onChange={(event) =>
                       setTagDistribution((currentDistribution) => ({
@@ -397,7 +360,7 @@ function QuizFixedPoolPicker({
                   {t("quiz.tagDistribApply")}
                 </Button>
               </div>
-            </div>
+            </Surface>
           )}
 
           <div className="max-h-48 space-y-1 overflow-y-auto">
@@ -406,10 +369,10 @@ function QuizFixedPoolPicker({
               return (
                 <label
                   key={question.id}
-                  className={`flex cursor-pointer items-start gap-2 border px-3 py-2 ${
+                  className={`flex cursor-pointer items-start gap-2 rounded-md border px-3 py-2 transition-colors ${
                     selected
                       ? "border-primary-300 bg-primary-300/10"
-                      : "border-border-hi bg-ink-400"
+                      : "border-border bg-ink-300"
                   }`}
                 >
                   <Checkbox checked={selected} onChange={() => onToggleQuestion(question.id)} />

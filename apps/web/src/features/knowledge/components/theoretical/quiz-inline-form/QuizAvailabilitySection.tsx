@@ -3,6 +3,7 @@ import {
   CalendarCheck,
   FormError,
   InfoBanner,
+  Input,
   Save,
   Spinner,
   Surface,
@@ -88,22 +89,20 @@ export function QuizAvailabilitySection({
                       <label className="mb-1 block text-2xs font-semibold text-txt-3">
                         {t("quiz.opensAt")}
                       </label>
-                      <input
+                      <Input
                         type="datetime-local"
                         value={row.opensAt}
                         onChange={(event) => onChange(row.teamId, "opensAt", event.target.value)}
-                        className="rounded-sm w-full border border-border-hi bg-ink-400 px-2.5 py-1.5 text-xs-plus text-txt-1 outline-none"
                       />
                     </div>
                     <div>
                       <label className="mb-1 block text-2xs font-semibold text-txt-3">
                         {t("quiz.closesAt")}
                       </label>
-                      <input
+                      <Input
                         type="datetime-local"
                         value={row.closesAt}
                         onChange={(event) => onChange(row.teamId, "closesAt", event.target.value)}
-                        className="rounded-sm w-full border border-border-hi bg-ink-400 px-2.5 py-1.5 text-xs-plus text-txt-1 outline-none"
                       />
                     </div>
                   </div>

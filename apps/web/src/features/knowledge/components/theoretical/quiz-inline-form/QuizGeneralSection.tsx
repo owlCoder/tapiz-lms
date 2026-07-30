@@ -1,4 +1,4 @@
-import { Checkbox } from "@tapizlabs/ui";
+import { Input, SegmentedTabs, Surface, Switch } from "@tapizlabs/ui";
 import type { QuizFormState } from "./types";
 
 interface QuizGeneralSectionProps {
@@ -8,186 +8,168 @@ interface QuizGeneralSectionProps {
   mode: "create" | "edit" | "duplicate";
 }
 
-export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectionProps) {
+/** A labelled form control. Keeps the label/field/hint rhythm identical across every row. */
+function Field({
+  label,
+  hint,
+  required,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  required?: boolean;
+  children: React.ReactNode;
+}) {
   return (
-    <>
-      <div>
-        <label className="mb-1.5 block text-xs font-semibold text-txt-3">
-          {t("quiz.titleLabel")}
-        </label>
-        <input
+    <div className="min-w-0">
+      <label className="mb-1.5 flex items-baseline gap-1 text-xs font-semibold text-txt-3">
+        {label}
+        {required ? <span className="text-warn">*</span> : null}
+        {hint ? <span className="font-normal normal-case text-txt-4">{hint}</span> : null}
+      </label>
+      {children}
+    </div>
+  );
+}
+
+export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectionProps) {
+  const patch = (values: Partial<QuizFormState>) =>
+    setForm((currentForm) => ({ ...currentForm, ...values }));
+
+  return (
+    <div className="space-y-4">
+      <Field label={t("quiz.titleLabel")}>
+        <Input
           autoFocus
           value={form.title}
-          onChange={(event) => setForm((currentForm) => ({ ...currentForm, title: event.target.value }))}
-          className="rounded-sm w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
+          onChange={(event) => patch({ title: event.target.value })}
           placeholder={t("quiz.titlePlaceholder")}
         />
-      </div>
+      </Field>
 
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold text-txt-3">
-            {t("quiz.opensAt")} <span className="text-danger">*</span>
-          </label>
-          <input
+      {/* Both bounds are required, so an empty one is marked invalid rather than silently accepted. */}
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field label={t("quiz.opensAt")} required>
+          <Input
             type="datetime-local"
             value={form.opensAt}
-            onChange={(event) => setForm((currentForm) => ({ ...currentForm, opensAt: event.target.value }))}
-            className={`w-full border bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none ${
-              form.opensAt ? "border-border-hi" : "border-danger"
-            }`}
+            invalid={!form.opensAt}
+            onChange={(event) => patch({ opensAt: event.target.value })}
           />
-        </div>
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold text-txt-3">
-            {t("quiz.closesAt")} <span className="text-danger">*</span>
-          </label>
-          <input
+        </Field>
+        <Field label={t("quiz.closesAt")} required>
+          <Input
             type="datetime-local"
             value={form.closesAt}
-            onChange={(event) => setForm((currentForm) => ({ ...currentForm, closesAt: event.target.value }))}
-            className={`w-full border bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none ${
-              form.closesAt ? "border-border-hi" : "border-danger"
-            }`}
+            invalid={!form.closesAt}
+            onChange={(event) => patch({ closesAt: event.target.value })}
           />
-        </div>
+        </Field>
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold text-txt-3">
-            {t("quiz.durationLabel")}
-          </label>
-          <input
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Field label={t("quiz.durationLabel")}>
+          <Input
             type="number"
             min={1}
             value={form.durationMinutes}
-            onChange={(event) =>
-              setForm((currentForm) => ({ ...currentForm, durationMinutes: event.target.value }))
-            }
+            onChange={(event) => patch({ durationMinutes: event.target.value })}
             placeholder={t("quiz.durationPlaceholder")}
-            className="rounded-sm w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
           />
-        </div>
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold text-txt-3">
-            {t("quiz.maxAttemptsLabel")}
-          </label>
-          <input
+        </Field>
+        <Field label={t("quiz.maxAttemptsLabel")}>
+          <Input
             type="number"
             min={1}
             value={form.maxAttempts}
-            onChange={(event) =>
-              setForm((currentForm) => ({ ...currentForm, maxAttempts: event.target.value }))
-            }
-            className="rounded-sm w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
+            onChange={(event) => patch({ maxAttempts: event.target.value })}
           />
-        </div>
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold text-txt-3">
-            {t("quiz.penaltyLabelShort")}{" "}
-            <span className="ml-1 normal-case font-normal text-txt-4">(%)</span>
-          </label>
-          <input
+        </Field>
+        <Field label={t("quiz.penaltyLabelShort")} hint="(%)">
+          <Input
             type="number"
             min={0}
             max={100}
             step={5}
             value={form.penaltyPercent}
-            onChange={(event) =>
-              setForm((currentForm) => ({ ...currentForm, penaltyPercent: event.target.value }))
-            }
+            onChange={(event) => patch({ penaltyPercent: event.target.value })}
             placeholder={t("quiz.penaltyPlaceholder")}
-            className="rounded-sm w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none"
           />
-        </div>
+        </Field>
       </div>
 
-      {/* Opcije kviza */}
-      <div className="flex flex-col gap-3 rounded-xl border border-border bg-ink-300/40 p-3">
-        <p className="text-xs font-semibold text-txt-3">{t("quiz.optionsSection")}</p>
+      {/*
+        Switches rather than checkboxes: each of these takes effect on its own the moment the quiz
+        is saved, so they are settings, not items being picked off a list. Every switch carries its
+        own description instead of a hint that appears only once toggled — an assistant deciding
+        whether to turn something on is exactly the person who needs the explanation, and hiding it
+        until after the decision is backwards.
+      */}
+      <Surface radius="xl" padding="none" className="divide-y divide-border/60 overflow-hidden">
+        <p className="px-4 pt-3.5 pb-2 text-xs font-semibold text-txt-3">{t("quiz.optionsSection")}</p>
 
-        <div className="flex flex-wrap gap-x-5 gap-y-2.5">
-          <Checkbox
+        <div className="px-4 py-3">
+          <Switch
             label={t("quiz.shuffleQuestions")}
+            description={t("quiz.shuffleQuestionsHint")}
             checked={form.shuffleQuestions}
-            onChange={(event) =>
-              setForm((currentForm) => ({ ...currentForm, shuffleQuestions: event.target.checked }))
-            }
+            onChange={(checked) => patch({ shuffleQuestions: checked })}
           />
-          <Checkbox
+        </div>
+        <div className="px-4 py-3">
+          <Switch
             label={t("quiz.shuffleOptions")}
+            description={t("quiz.shuffleOptionsHint")}
             checked={form.shuffleOptions}
-            onChange={(event) =>
-              setForm((currentForm) => ({ ...currentForm, shuffleOptions: event.target.checked }))
-            }
+            onChange={(checked) => patch({ shuffleOptions: checked })}
           />
-          <Checkbox
+        </div>
+        <div className="px-4 py-3">
+          <Switch
             label={t("quiz.showDetailedResults")}
+            description={t("quiz.showDetailedResultsHint")}
             checked={form.showDetailedResults}
-            onChange={(event) =>
-              setForm((currentForm) => ({ ...currentForm, showDetailedResults: event.target.checked }))
-            }
+            onChange={(checked) => patch({ showDetailedResults: checked })}
           />
-          <Checkbox
+        </div>
+        <div className="px-4 py-3">
+          <Switch
             label={t("quiz.isPractice")}
+            description={t("quiz.isPracticeHint")}
             checked={form.isPractice}
-            onChange={(event) =>
-              // Practice quizzes are ungraded, so clear the score-column link here too. The API
-              // enforces this as well; doing it in the form keeps the UI from showing a linked
-              // column that will not be honored.
-              setForm((currentForm) => ({
-                ...currentForm,
-                isPractice: event.target.checked,
-                scoreColumnId: event.target.checked ? null : currentForm.scoreColumnId,
-              }))
-            }
+            // Practice quizzes are ungraded, so clear the score-column link here too. The API
+            // enforces this as well; doing it in the form keeps the UI from showing a linked
+            // column that will not be honored.
+            onChange={(checked) => patch({ isPractice: checked, scoreColumnId: checked ? null : form.scoreColumnId })}
           />
-          <Checkbox
+        </div>
+        <div className="px-4 py-3">
+          <Switch
             label={t("quiz.lockdownMode")}
+            description={t("quiz.lockdownModeHint")}
             checked={form.lockdownMode}
-            onChange={(event) =>
-              setForm((currentForm) => ({ ...currentForm, lockdownMode: event.target.checked }))
-            }
+            onChange={(checked) => patch({ lockdownMode: checked })}
           />
         </div>
 
-        {form.isPractice && (
-          <p className="text-2xs text-txt-3">{t("quiz.isPracticeHint")}</p>
-        )}
-
-        {form.lockdownMode && (
-          <p className="text-2xs text-txt-3">{t("quiz.lockdownModeHint")}</p>
-        )}
-
-        <div className="space-y-2 pt-1">
-          <label className="block text-xs font-semibold text-txt-3">
-            {t("quiz.resultsVisible")}
-          </label>
-          <div className="flex flex-wrap gap-2">
-            {(["submission", "closing"] as const).map((value) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setForm((currentForm) => ({ ...currentForm, showResultsAfter: value }))}
-                className={`border px-3 py-1.5 text-xs ${
-                  form.showResultsAfter === value
-                    ? "border-primary-300 bg-primary-300/10 text-primary-300"
-                    : "border-border-hi bg-ink-400 text-txt-3"
-                }`}
-              >
-                {value === "submission" ? t("quiz.afterSubmission") : t("quiz.afterClosing")}
-              </button>
-            ))}
-          </div>
+        <div className="px-4 py-3.5">
+          <label className="mb-2 block text-xs font-semibold text-txt-3">{t("quiz.resultsVisible")}</label>
+          <SegmentedTabs
+            items={[
+              { id: "submission", label: t("quiz.afterSubmission") },
+              { id: "closing", label: t("quiz.afterClosing") },
+            ]}
+            activeId={form.showResultsAfter}
+            onChange={(id) => patch({ showResultsAfter: id as QuizFormState["showResultsAfter"] })}
+          />
         </div>
-      </div>
+      </Surface>
 
       {mode === "edit" && (
         <p className="text-xs text-txt-4">
           {t("quiz.editedSelected", { count: form.selectedQuestionIds.length })}
         </p>
       )}
-    </>
+    </div>
   );
 }
