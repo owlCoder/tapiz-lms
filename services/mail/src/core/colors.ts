@@ -1,29 +1,29 @@
 // ──────────────────────────────────────────────────────────────────
-//  Color Palette — Brand 2.0 "Ink & Ember"
-//  Mirrors @tapizlabs/ui theme.css tokens (light values; dark values
-//  are applied via @media (prefers-color-scheme: dark) in emailLayout.ts)
+//  Color Palette — Tapiz LMS "Ocean"
+//  Mirrors the @tapizlabs/ui ocean skin. Transactional email has no
+//  per-user skin context, so Ocean is the stable, product-level default.
 // ──────────────────────────────────────────────────────────────────
 
 export const LIGHT = {
-  bgPage: "#f7f6f9",
+  bgPage: "#f5f7fa",
   bgSurface: "#ffffff",
-  bgSurfaceMuted: "#f2f1f5",
-  border: "#e8e7eb",
-  borderHi: "#d1d0d3",
-  textPrimary: "#171321",
-  textSecondary: "#45424d",
-  textMuted: "#74717a",
-  textDisabled: "#a2a1a6",
+  bgSurfaceMuted: "#eef2f7",
+  border: "#e2e8f0",
+  borderHi: "#cbd5e1",
+  textPrimary: "#101725",
+  textSecondary: "#414d61",
+  textMuted: "#6b7789",
+  textDisabled: "#9aa4b5",
 
-  primary: "#7759c2",
-  primaryHover: "#654aa8",
-  primaryDark: "#402e6d",
-  primarySoft: "#f6f3fe",
-  primarySoftBorder: "#e3d6ff",
+  primary: "#2f6ab6",
+  primaryHover: "#265593",
+  primaryDark: "#1e4271",
+  primarySoft: "#eff6ff",
+  primarySoftBorder: "#c6dffd",
   onPrimary: "#ffffff",
 
-  signal: "#e24329",
-  signalSoft: "#fef0e7",
+  signal: "#0f9184",
+  signalSoft: "#e8f8f5",
 
   success: "#327338",
   successSoft: "#eaf5eb",
@@ -34,25 +34,25 @@ export const LIGHT = {
 } as const;
 
 export const DARK = {
-  bgPage: "#0d0b14",
-  bgSurface: "#171321",
-  bgSurfaceMuted: "#1f1c2e",
-  border: "#2a2638",
-  borderHi: "#3d3950",
+  bgPage: "#0a0d15",
+  bgSurface: "#121724",
+  bgSurfaceMuted: "#1a2030",
+  border: "#242b3c",
+  borderHi: "#3a4256",
   textPrimary: "#ffffff",
-  textSecondary: "#d1d0d3",
-  textMuted: "#a2a1a6",
-  textDisabled: "#74717a",
+  textSecondary: "#d0d3da",
+  textMuted: "#a0a6b2",
+  textDisabled: "#707786",
 
-  primary: "#a989f5",
-  primaryHover: "#9877e0",
-  primaryDark: "#2d2050",
-  primarySoft: "#221c33",
-  primarySoftBorder: "#3d3364",
-  onPrimary: "#171321",
+  primary: "#7fb5f2",
+  primaryHover: "#5d9be6",
+  primaryDark: "#152e4f",
+  primarySoft: "#1a2940",
+  primarySoftBorder: "#2f527d",
+  onPrimary: "#0d1c31",
 
-  signal: "#fc6d26",
-  signalSoft: "#2a2118",
+  signal: "#17b3a3",
+  signalSoft: "#112c2b",
 
   success: "#48a651",
   successSoft: "#16261a",
