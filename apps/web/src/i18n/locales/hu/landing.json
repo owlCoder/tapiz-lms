@@ -14,52 +14,52 @@
     "toggleAccessibility": "Akadálymentesítési beállítások"
   },
   "hero": {
-    "eyebrow": "Egyetemeknek és iskoláknak",
-    "badge": "Tapiz LMS karoknak és egyetemeknek",
-    "headlinePrefix": "Az oktatási munka minden napi eleme",
-    "headlineHighlight": "egy helyen.",
-    "headlineSuffix": "Kevesebb táblázat és e-mail. Több idő a hallgatókra.",
-    "description": "A Tapiz LMS egyesíti a jelenlétet, pontozást, tananyagokat, közleményeket, kvízeket és analitikát. Az oktatók egyszerűbben dolgoznak, a hallgatók mindig tudják, mi következik, a kar pedig világos és ellenőrizhető nyilvántartást kap. Az Android alkalmazás gyors műveleteket és útközbeni hozzáférést biztosít az oktatáshoz.",
-    "ctaIntegration": "Így működik",
-    "goToDashboard": "Ugrás az irányítópultra",
-    "createAccount": "Kezdje el",
-    "haveAccount": "Bejelentkezés",
-    "ctaPlayStore": "Szerezd meg a Google Play-en",
+    "eyebrow": "Oktatási intézmények számára",
+    "badge": "Tapiz LMS iskolák, főiskolák és egyetemek számára",
+    "headlinePrefix": "Digitális oktatás,",
+    "headlineHighlight": "egyetlen helyen megszervezve.",
+    "headlineSuffix": "Kevesebb adminisztráció. Több idő a minőségi oktatásra.",
+    "description": "A Tapiz LMS egyetlen összekapcsolt rendszerben egyesíti a kurzuskezelést, a jelenléti nyilvántartást, az értékelést, a tananyagokat, a kommunikációt, a kvízeket és az analitikát. Az oktatók hatékonyabban vezetik kurzusaikat, a hallgatók pontosan látják feladataikat, az intézmények pedig megbízható és ellenőrizhető nyilvántartást kapnak — weben és az Android-alkalmazásban.",
+    "ctaIntegration": "A platform működése",
+    "goToDashboard": "Irányítópult megnyitása",
+    "createAccount": "Ingyenes kezdés",
+    "haveAccount": "Már van fiókom",
+    "ctaPlayStore": "Letöltés a Google Playről",
     "mockup": {
-      "kpiStudents": "Hallgatók",
-      "kpiAttendance": "Jelenlét",
-      "kpiSubjects": "Tantárgyak",
-      "chartLabel": "Heti jelenlét",
-      "rowBadge": "Értékelve",
-      "floatQr": "QR beolvasva",
-      "floatSynced": "Szinkronizálva"
+      "kpiStudents": "Aktív hallgatók",
+      "kpiAttendance": "Jelenléti arány",
+      "kpiSubjects": "Aktív kurzusok",
+      "chartLabel": "Jelenlét a szemeszter során",
+      "rowBadge": "Rögzítve",
+      "floatQr": "Jelenlét megerősítve",
+      "floatSynced": "Adatok szinkronizálva"
     },
     "cards": [
       {
         "stat": "6",
-        "statLabel": "alapvető LMS-munkafolyamat",
-        "title": "Az első órától a fejlődés tiszta áttekintéséig",
-        "body": "Egy munkatér oktatóknak, asszisztenseknek, hallgatóknak és adminisztrációnak.",
+        "statLabel": "összekapcsolt oktatási folyamat",
+        "title": "A kurzustervezéstől a mérhető eredményekig",
+        "body": "Egységes munkatér oktatóknak, tanársegédeknek, hallgatóknak és az adminisztrációnak.",
         "points": [
-          "QR-jelenléti nyilvántartás",
-          "Ponttáblák és jegyek",
-          "Tananyagok, közlemények és értesítések",
-          "Kvízek, űrlapok és analitika"
+          "Gyors és ellenőrizhető QR-jelenléti nyilvántartás",
+          "Központosított pontozás és értékelés",
+          "Tananyagok, közlemények, értesítések és határidők",
+          "Kvízek, űrlapok és valós idejű analitika"
         ],
-        "ctaLabel": "Funkciók megtekintése"
+        "ctaLabel": "Funkciók felfedezése"
       },
       {
         "stat": "1",
-        "statLabel": "fiók a teljes ökoszisztémához",
-        "title": "Kezdje az LMS-szel. Bővítse, amikor szükséges.",
-        "body": "Nincsenek új fiókok, ismétlődő adatbevitel vagy elszigetelt eszközök.",
+        "statLabel": "biztonságos fiók a teljes Tapiz ökoszisztémához",
+        "title": "Egy platform, amely együtt fejlődik az intézménnyel",
+        "body": "Kapcsolja össze a legfontosabb eszközöket duplikált fiókok, ismételt adatbevitel és elszigetelt rendszerek nélkül.",
         "points": [
-          "Egy bejelentkezés a Tapiz Identity segítségével",
-          "Docs, Forms és egyetemi Mail az LMS mellett",
-          "Tapiz Boards és Whiteboard csapatmunkához",
-          "Közös biztonság és hozzáférési jogok"
+          "Egyszeri bejelentkezés a Tapiz Identity segítségével",
+          "Docs, Decks, Forms és egyetemi Mail az LMS mellett",
+          "Boards és Whiteboard a strukturált együttműködéshez",
+          "Közös biztonsági szabályok és hozzáférés-vezérlés"
         ],
-        "ctaLabel": "Intézményi működés megismerése"
+        "ctaLabel": "Intézményi megoldás felfedezése"
       }
     ]
   },

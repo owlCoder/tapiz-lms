@@ -14,52 +14,52 @@
     "toggleAccessibility": "Opcije pristupačnosti"
   },
   "hero": {
-    "eyebrow": "Za fakultete i škole",
-    "badge": "Tapiz LMS za fakultete i univerzitete",
-    "headlinePrefix": "Sve za svakodnevni rad",
-    "headlineHighlight": "nastave na jednom mestu.",
-    "headlineSuffix": "Manje tabela i emaila. Više vremena za studente.",
-    "description": "Tapiz LMS objedinjuje prisustvo, bodovanje, materijale, objave, kvizove i analitiku. Nastavnici rade jednostavnije, studenti uvek znaju šta ih čeka, a fakultet dobija jasnu i proverljivu evidenciju. Android aplikacija omogućava brze akcije i pristup nastavi u pokretu.",
-    "ctaIntegration": "Kako funkcioniše",
-    "goToDashboard": "Idi na kontrolnu tablu",
-    "createAccount": "Započnite",
-    "haveAccount": "Imam nalog",
-    "ctaPlayStore": "Preuzmi sa Google Play-a",
+    "eyebrow": "Za obrazovne ustanove",
+    "badge": "Tapiz LMS za škole, fakultete i univerzitete",
+    "headlinePrefix": "Digitalna nastava,",
+    "headlineHighlight": "organizovana na jednom mestu.",
+    "headlineSuffix": "Manje administracije. Više vremena za kvalitetnu nastavu.",
+    "description": "Tapiz LMS povezuje upravljanje nastavom, evidenciju prisustva, bodovanje, materijale, komunikaciju, kvizove i analitiku u jedinstven sistem. Nastavnici efikasnije vode predmete, studenti imaju jasan pregled obaveza, a ustanove dobijaju pouzdanu i proverljivu evidenciju — na vebu i u Android aplikaciji.",
+    "ctaIntegration": "Pogledajte kako funkcioniše",
+    "goToDashboard": "Otvorite kontrolnu tablu",
+    "createAccount": "Započnite besplatno",
+    "haveAccount": "Već imam nalog",
+    "ctaPlayStore": "Preuzmite na Google Play-u",
     "mockup": {
-      "kpiStudents": "Studenti",
-      "kpiAttendance": "Prisustvo",
-      "kpiSubjects": "Predmeti",
-      "chartLabel": "Nedeljno prisustvo",
-      "rowBadge": "Ocenjeno",
-      "floatQr": "QR skeniran",
-      "floatSynced": "Sinhronizovano"
+      "kpiStudents": "Aktivni studenti",
+      "kpiAttendance": "Stopa prisustva",
+      "kpiSubjects": "Aktivni predmeti",
+      "chartLabel": "Prisustvo tokom semestra",
+      "rowBadge": "Evidentirano",
+      "floatQr": "Prisustvo potvrđeno",
+      "floatSynced": "Podaci sinhronizovani"
     },
     "cards": [
       {
         "stat": "6",
-        "statLabel": "ključnih tokova u LMS-u",
-        "title": "Od prvog časa do jasnog pregleda napretka",
-        "body": "Jedan radni prostor za nastavnike, asistente, studente i administraciju.",
+        "statLabel": "povezanih nastavnih procesa",
+        "title": "Od planiranja nastave do merljivih rezultata",
+        "body": "Jedinstven radni prostor za nastavnike, saradnike, studente i administraciju.",
         "points": [
-          "QR evidencija prisustva",
-          "Bodovne tabele i ocene",
-          "Materijali, objave i obaveštenja",
-          "Kvizovi, forme i analitika"
+          "Brza i proverljiva QR evidencija prisustva",
+          "Centralizovano bodovanje i ocenjivanje",
+          "Materijali, objave, obaveštenja i rokovi",
+          "Kvizovi, forme i analitika u realnom vremenu"
         ],
-        "ctaLabel": "Pogledaj funkcionalnosti"
+        "ctaLabel": "Istražite funkcionalnosti"
       },
       {
         "stat": "1",
-        "statLabel": "nalog za ceo ekosistem",
-        "title": "Počnite sa LMS-om, proširite se kada vam zatreba",
-        "body": "Bez novih naloga, ponovnog unosa podataka ili nepovezanih alata.",
+        "statLabel": "bezbedan nalog za ceo Tapiz ekosistem",
+        "title": "Jedna platforma koja raste sa vašom ustanovom",
+        "body": "Povežite ključne alate bez duplih naloga, ponovnog unosa podataka i nepovezanih sistema.",
         "points": [
-          "Jedinstvena prijava preko Tapiz Identity-ja",
-          "Docs, Forms i univerzitetska Pošta uz LMS",
-          "Tapiz Boards i Whiteboard za timsku saradnju",
-          "Zajednička bezbednost i prava pristupa"
+          "Jedinstvena prijava putem Tapiz Identity-ja",
+          "Docs, Decks, Forms i univerzitetska Pošta uz LMS",
+          "Boards i Whiteboard za strukturisanu timsku saradnju",
+          "Zajednička bezbednosna pravila i kontrola pristupa"
         ],
-        "ctaLabel": "Kako radi za institucije"
+        "ctaLabel": "Pogledajte rešenje za ustanove"
       }
     ]
   },

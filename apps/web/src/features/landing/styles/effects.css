@@ -984,9 +984,7 @@ html.dark .lp-hero-noise {
   }
 }
 
-/* ---------- hero visual: hand-authored flat SVG illustration, plus a
-   handful of floating accent marks around it so the notebook sketch
-   doesn't read as a small, isolated element in a mostly-empty column. ---------- */
+/* ---------- hero visual: a single animated product workflow ---------- */
 
 .lp-hero-visual {
   position: relative;
@@ -1026,108 +1024,290 @@ html.dark .lp-hero-noise {
   overflow: visible;
 }
 
-.lp-hero-illustration [data-draw] {
-  stroke-dasharray: var(--dash, 1200);
-  stroke-dashoffset: var(--dash, 1200);
-  transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.lp-hero.is-loaded .lp-hero-illustration [data-draw] {
-  stroke-dashoffset: 0;
-}
-
-/* ---------- hero illustration: slow endless cursor-clicks-checkbox loop ----------
-   The only motion in the illustration besides the mount-time "draw on"
-   lines: a cursor glides down to the third checkbox, clicks it, holds a
-   beat while it's checked, then glides back out and the checkbox resets —
-   repeating slowly and smoothly forever. Only starts once `.lp-hero.is-loaded`
-   is set (post mount), so it never races the draw-on entrance. */
-.lp-hero-cursor {
-  transform-box: fill-box;
-  transform-origin: 0 0;
+.lp-hero-scene {
   opacity: 0;
-}
-
-.lp-hero.is-loaded .lp-hero-cursor {
-  animation: lpHeroCursorLoop 6s ease-in-out infinite;
-}
-
-@keyframes lpHeroCursorLoop {
-  0% { opacity: 0; transform: translate(106px, 228px) scale(1); }
-  10% { opacity: 1; transform: translate(106px, 228px) scale(1); }
-  28%, 34% { opacity: 1; transform: translate(80px, 266px) scale(1); }
-  31% { transform: translate(80px, 266px) scale(0.85); }
-  55% { opacity: 1; transform: translate(80px, 266px) scale(1); }
-  75% { opacity: 1; transform: translate(106px, 228px) scale(1); }
-  85%, 100% { opacity: 0; transform: translate(106px, 228px) scale(1); }
-}
-
-.lp-hero-check-box {
-  transform-box: fill-box;
+  transform: translateY(8px);
   transform-origin: center;
 }
 
-.lp-hero.is-loaded .lp-hero-check-box {
-  animation: lpHeroCheckLoop 6s ease-in-out infinite;
+.lp-hero.is-loaded .lp-hero-scene,
+.lp-hero.is-loaded .lp-hero-flow-progress,
+.lp-hero.is-loaded .lp-hero-flow-step-core,
+.lp-hero.is-loaded .lp-hero-doc-title,
+.lp-hero.is-loaded .lp-hero-doc-lines rect,
+.lp-hero.is-loaded .lp-hero-doc-callout,
+.lp-hero.is-loaded .lp-hero-type-cursor,
+.lp-hero.is-loaded .lp-hero-deck-bars rect,
+.lp-hero.is-loaded .lp-hero-deck-trend,
+.lp-hero.is-loaded .lp-hero-deck-dot,
+.lp-hero.is-loaded .lp-hero-form-option,
+.lp-hero.is-loaded .lp-hero-form-radio,
+.lp-hero.is-loaded .lp-hero-form-progress,
+.lp-hero.is-loaded .lp-hero-form-submit,
+.lp-hero.is-loaded .lp-hero-insight-line,
+.lp-hero.is-loaded .lp-hero-insight-area,
+.lp-hero.is-loaded .lp-hero-insight-dots,
+.lp-hero.is-loaded .lp-hero-insight-ring {
+  animation-duration: 16s;
+  animation-iteration-count: infinite;
 }
 
-.lp-hero-check-mark {
-  stroke-dasharray: 20;
+.lp-hero.is-loaded .lp-hero-scene-docs { animation-name: lpHeroSceneDocs; }
+.lp-hero.is-loaded .lp-hero-scene-decks { animation-name: lpHeroSceneDecks; }
+.lp-hero.is-loaded .lp-hero-scene-forms { animation-name: lpHeroSceneForms; }
+.lp-hero.is-loaded .lp-hero-scene-insights { animation-name: lpHeroSceneInsights; }
+
+@keyframes lpHeroSceneDocs {
+  0%, 21% { opacity: 1; transform: translateY(0); }
+  24%, 97% { opacity: 0; transform: translateY(-7px); }
+  98%, 100% { opacity: 1; transform: translateY(0); }
 }
 
-.lp-hero.is-loaded .lp-hero-check-mark {
-  animation: lpHeroCheckMarkLoop 6s ease-in-out infinite;
+@keyframes lpHeroSceneDecks {
+  0%, 22% { opacity: 0; transform: translateY(8px); }
+  26%, 46% { opacity: 1; transform: translateY(0); }
+  49%, 100% { opacity: 0; transform: translateY(-7px); }
 }
 
-@keyframes lpHeroCheckLoop {
-  0%, 33% { fill: none; transform: scale(1); }
-  36% { fill: var(--lp-rust); transform: scale(1.16); }
-  40%, 78% { fill: var(--lp-rust); transform: scale(1); }
-  84%, 100% { fill: none; transform: scale(1); }
+@keyframes lpHeroSceneForms {
+  0%, 47% { opacity: 0; transform: translateY(8px); }
+  51%, 71% { opacity: 1; transform: translateY(0); }
+  74%, 100% { opacity: 0; transform: translateY(-7px); }
 }
 
-@keyframes lpHeroCheckMarkLoop {
-  0%, 33% { stroke-dashoffset: 20; stroke: var(--lp-rust); }
-  40%, 78% { stroke-dashoffset: 0; stroke: #ffffff; }
-  84%, 100% { stroke-dashoffset: 20; stroke: var(--lp-rust); }
+@keyframes lpHeroSceneInsights {
+  0%, 72% { opacity: 0; transform: translateY(8px); }
+  76%, 96% { opacity: 1; transform: translateY(0); }
+  99%, 100% { opacity: 0; transform: translateY(-7px); }
 }
 
-/* bar chart: bars grow up from the baseline one at a time, slowly, then
-   reset and repeat — same endless, no-interaction-needed loop as the
-   cursor/checkbox above, timed independently so the two don't feel
-   mechanically synced to each other. */
-.lp-hero-chart-bar {
+/* Docs: title and lines are typed from left to right, then the ready badge lands. */
+.lp-hero-doc-title,
+.lp-hero-doc-lines rect {
+  transform-box: fill-box;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.lp-hero.is-loaded .lp-hero-doc-title { animation-name: lpHeroDocTitle; }
+.lp-hero.is-loaded .lp-hero-doc-lines rect { animation-name: lpHeroDocLine; }
+.lp-hero.is-loaded .lp-hero-doc-lines rect:nth-child(2) { animation-delay: .28s; }
+.lp-hero.is-loaded .lp-hero-doc-lines rect:nth-child(3) { animation-delay: .56s; }
+.lp-hero.is-loaded .lp-hero-doc-lines rect:nth-child(4) { animation-delay: .84s; }
+
+@keyframes lpHeroDocTitle {
+  0%, 2% { transform: scaleX(0); }
+  7%, 100% { transform: scaleX(1); }
+}
+
+@keyframes lpHeroDocLine {
+  0%, 5% { transform: scaleX(0); }
+  11%, 100% { transform: scaleX(1); }
+}
+
+.lp-hero-doc-callout { opacity: 0; transform: translateY(5px); }
+.lp-hero.is-loaded .lp-hero-doc-callout { animation-name: lpHeroDocReady; }
+
+@keyframes lpHeroDocReady {
+  0%, 13% { opacity: 0; transform: translateY(5px); }
+  16%, 22% { opacity: 1; transform: translateY(0); }
+  25%, 100% { opacity: 0; }
+}
+
+.lp-hero-type-cursor { opacity: 0; }
+.lp-hero.is-loaded .lp-hero-type-cursor { animation-name: lpHeroTypeCursor; }
+
+@keyframes lpHeroTypeCursor {
+  0%, 5%, 7%, 9%, 11%, 22% { opacity: 0; }
+  6%, 8%, 10%, 12%, 20% { opacity: 1; }
+  23%, 100% { opacity: 0; }
+}
+
+/* Decks: each column rises in sequence and the trend line is drawn over it. */
+.lp-hero-deck-bars rect {
   transform-box: fill-box;
   transform-origin: bottom;
   transform: scaleY(0);
 }
 
-.lp-hero.is-loaded .lp-hero-chart-bar {
-  animation: lpHeroBarGrow 16s ease-in-out infinite;
-  animation-delay: var(--bar-delay, 0s);
+.lp-hero.is-loaded .lp-hero-deck-bars rect { animation-name: lpHeroDeckBar; }
+.lp-hero.is-loaded .lp-hero-deck-bars rect:nth-child(2) { animation-delay: .18s; }
+.lp-hero.is-loaded .lp-hero-deck-bars rect:nth-child(3) { animation-delay: .36s; }
+.lp-hero.is-loaded .lp-hero-deck-bars rect:nth-child(4) { animation-delay: .54s; }
+
+@keyframes lpHeroDeckBar {
+  0%, 26% { transform: scaleY(0); }
+  34%, 47% { transform: scaleY(1); }
+  50%, 100% { transform: scaleY(0); }
 }
 
-@keyframes lpHeroBarGrow {
-  0% { transform: scaleY(0); }
-  15%, 70% { transform: scaleY(1); }
-  85%, 100% { transform: scaleY(0); }
+.lp-hero-deck-trend {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+}
+
+.lp-hero.is-loaded .lp-hero-deck-trend { animation-name: lpHeroDeckTrend; }
+
+@keyframes lpHeroDeckTrend {
+  0%, 32% { stroke-dashoffset: 180; }
+  39%, 47% { stroke-dashoffset: 0; }
+  50%, 100% { stroke-dashoffset: 180; }
+}
+
+.lp-hero-deck-dot { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.lp-hero.is-loaded .lp-hero-deck-dot { animation-name: lpHeroDeckDot; }
+
+@keyframes lpHeroDeckDot {
+  0%, 38% { opacity: 0; transform: scale(.4); }
+  41%, 47% { opacity: 1; transform: scale(1); }
+  50%, 100% { opacity: 0; }
+}
+
+/* Forms: an answer is selected and submitted. */
+.lp-hero-form-option,
+.lp-hero-form-submit {
+  opacity: 0;
+  transform: translateX(-6px);
+}
+
+.lp-hero.is-loaded .lp-hero-form-option-1 { animation-name: lpHeroFormOptionOne; }
+.lp-hero.is-loaded .lp-hero-form-option-2 { animation-name: lpHeroFormOptionTwo; }
+.lp-hero.is-loaded .lp-hero-form-submit { animation-name: lpHeroFormSubmit; }
+
+@keyframes lpHeroFormOptionOne {
+  0%, 51% { opacity: 0; transform: translateX(-6px); }
+  54%, 72% { opacity: 1; transform: translateX(0); }
+  75%, 100% { opacity: 0; }
+}
+
+@keyframes lpHeroFormOptionTwo {
+  0%, 54% { opacity: 0; transform: translateX(-6px); }
+  57%, 72% { opacity: 1; transform: translateX(0); }
+  75%, 100% { opacity: 0; }
+}
+
+@keyframes lpHeroFormSubmit {
+  0%, 59% { opacity: 0; transform: translateY(5px); }
+  62%, 68% { opacity: 1; transform: translateY(0) scale(1); }
+  69% { opacity: 1; transform: translateY(0) scale(.94); }
+  71%, 72% { opacity: 1; transform: translateY(0) scale(1); }
+  75%, 100% { opacity: 0; }
+}
+
+.lp-hero-form-radio {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: lpHeroFormRadio;
+}
+
+.lp-hero-form-progress {
+  transform-box: fill-box;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.lp-hero.is-loaded .lp-hero-form-progress {
+  animation-name: lpHeroFormProgress;
+}
+
+@keyframes lpHeroFormRadio {
+  0%, 56% { transform: scale(0); }
+  59%, 72% { transform: scale(1); }
+  75%, 100% { transform: scale(0); }
+}
+
+@keyframes lpHeroFormProgress {
+  0%, 52% { transform: scaleX(0); }
+  61%, 72% { transform: scaleX(1); }
+  75%, 100% { transform: scaleX(0); }
+}
+
+/* Insights: the resulting line chart draws itself to close the loop. */
+.lp-hero-insight-line {
+  stroke-dasharray: 215;
+  stroke-dashoffset: 215;
+}
+
+.lp-hero.is-loaded .lp-hero-insight-line { animation-name: lpHeroInsightLine; }
+.lp-hero-insight-area,
+.lp-hero-insight-dots { opacity: 0; }
+.lp-hero.is-loaded .lp-hero-insight-area { animation-name: lpHeroInsightReveal; }
+.lp-hero.is-loaded .lp-hero-insight-dots { animation-name: lpHeroInsightReveal; }
+.lp-hero-insight-ring {
+  stroke-dashoffset: 114;
+}
+.lp-hero.is-loaded .lp-hero-insight-ring { animation-name: lpHeroInsightRing; }
+
+@keyframes lpHeroInsightLine {
+  0%, 77% { stroke-dashoffset: 215; }
+  86%, 97% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 215; }
+}
+
+@keyframes lpHeroInsightReveal {
+  0%, 82% { opacity: 0; }
+  87%, 97% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes lpHeroInsightRing {
+  0%, 77% { stroke-dashoffset: 114; }
+  86%, 97% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 114; }
+}
+
+/* The progress rail makes the order legible, not merely decorative. */
+.lp-hero-flow-progress {
+  stroke-dasharray: 376;
+  stroke-dashoffset: 376;
+}
+
+.lp-hero.is-loaded .lp-hero-flow-progress {
+  animation-name: lpHeroFlowProgress;
+  animation-timing-function: linear;
+}
+
+@keyframes lpHeroFlowProgress {
+  0% { stroke-dashoffset: 376; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.lp-hero-flow-step { color: var(--lp-muted-2); }
+.lp-hero-flow-step-core { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.lp-hero.is-loaded .lp-hero-step-1 .lp-hero-flow-step-core { animation-name: lpHeroStepOne; }
+.lp-hero.is-loaded .lp-hero-step-2 .lp-hero-flow-step-core { animation-name: lpHeroStepTwo; }
+.lp-hero.is-loaded .lp-hero-step-3 .lp-hero-flow-step-core { animation-name: lpHeroStepThree; }
+.lp-hero.is-loaded .lp-hero-step-4 .lp-hero-flow-step-core { animation-name: lpHeroStepFour; }
+
+@keyframes lpHeroStepOne {
+  0%, 22%, 100% { opacity: 1; transform: scale(1); }
+  24%, 98% { opacity: 0; transform: scale(.4); }
+}
+@keyframes lpHeroStepTwo {
+  0%, 23%, 49%, 100% { opacity: 0; transform: scale(.4); }
+  25%, 47% { opacity: 1; transform: scale(1); }
+}
+@keyframes lpHeroStepThree {
+  0%, 48%, 74%, 100% { opacity: 0; transform: scale(.4); }
+  50%, 72% { opacity: 1; transform: scale(1); }
+}
+@keyframes lpHeroStepFour {
+  0%, 73%, 99%, 100% { opacity: 0; transform: scale(.4); }
+  75%, 97% { opacity: 1; transform: scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-hero-cursor,
-  .lp-hero-check-box,
-  .lp-hero-check-mark,
-  .lp-hero-chart-bar {
+  .lp-hero-illustration * {
     animation: none !important;
   }
 
-  .lp-hero-cursor {
-    opacity: 0;
-  }
-
-  .lp-hero-chart-bar {
-    transform: scaleY(1);
-  }
+  .lp-hero-scene { opacity: 0; transform: none; }
+  .lp-hero-scene-docs { opacity: 1; }
+  .lp-hero-doc-title,
+  .lp-hero-doc-lines rect { transform: scaleX(1); }
+  .lp-hero-doc-callout,
+  .lp-hero-flow-step-core { opacity: 1; transform: none; }
+  .lp-hero-flow-progress { stroke-dashoffset: 0; }
 }
 
 /* hero entrance: one-shot fade+rise on mount, no scroll dependency */
@@ -1156,10 +1336,6 @@ html.dark .lp-hero-noise {
     transition: none;
   }
 
-  .lp-hero-illustration [data-draw] {
-    stroke-dashoffset: 0;
-    transition: none;
-  }
 }
 
 @media (max-width: 1023px) {

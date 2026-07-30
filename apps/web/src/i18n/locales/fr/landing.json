@@ -14,52 +14,52 @@
     "toggleAccessibility": "Options d'accessibilité"
   },
   "hero": {
-    "eyebrow": "Pour universités et écoles",
-    "badge": "Tapiz LMS pour les facultés et universités",
-    "headlinePrefix": "Tout le travail quotidien de",
-    "headlineHighlight": "l'enseignement au même endroit.",
-    "headlineSuffix": "Moins de tableurs et d'e-mails. Plus de temps pour les étudiants.",
-    "description": "Tapiz LMS réunit présence, notation, supports, annonces, quiz et analytique. Les enseignants travaillent plus simplement, les étudiants savent toujours ce qui les attend et la faculté dispose d'un suivi clair et vérifiable. L'application Android permet des actions rapides et l'accès aux cours en déplacement.",
-    "ctaIntegration": "Voir comment ça marche",
-    "goToDashboard": "Aller au tableau de bord",
-    "createAccount": "Commencer",
-    "haveAccount": "Se connecter",
-    "ctaPlayStore": "Disponible sur Google Play",
+    "eyebrow": "Conçu pour les établissements d’enseignement",
+    "badge": "Tapiz LMS pour les écoles, facultés et universités",
+    "headlinePrefix": "L’enseignement numérique,",
+    "headlineHighlight": "organisé au même endroit.",
+    "headlineSuffix": "Moins d’administration. Plus de temps pour un enseignement de qualité.",
+    "description": "Tapiz LMS réunit la gestion des cours, le suivi des présences, l’évaluation, les ressources pédagogiques, la communication, les quiz et l’analyse au sein d’un système unifié. Les équipes pédagogiques gèrent leurs cours plus efficacement, les étudiants disposent d’une vision claire de leurs obligations et les établissements bénéficient de données fiables et vérifiables — sur le web comme dans l’application Android.",
+    "ctaIntegration": "Découvrir la plateforme",
+    "goToDashboard": "Ouvrir le tableau de bord",
+    "createAccount": "Commencer gratuitement",
+    "haveAccount": "J’ai déjà un compte",
+    "ctaPlayStore": "Télécharger sur Google Play",
     "mockup": {
-      "kpiStudents": "Étudiants",
-      "kpiAttendance": "Présence",
-      "kpiSubjects": "Matières",
-      "chartLabel": "Présence hebdomadaire",
-      "rowBadge": "Noté",
-      "floatQr": "QR scanné",
-      "floatSynced": "Synchronisé"
+      "kpiStudents": "Étudiants actifs",
+      "kpiAttendance": "Taux de présence",
+      "kpiSubjects": "Cours actifs",
+      "chartLabel": "Présence au cours du semestre",
+      "rowBadge": "Enregistré",
+      "floatQr": "Présence confirmée",
+      "floatSynced": "Données synchronisées"
     },
     "cards": [
       {
         "stat": "6",
-        "statLabel": "flux LMS essentiels",
-        "title": "Du premier cours à une vision claire des progrès",
-        "body": "Un espace de travail pour enseignants, assistants, étudiants et administration.",
+        "statLabel": "processus pédagogiques connectés",
+        "title": "De la planification des cours aux résultats mesurables",
+        "body": "Un espace de travail unifié pour les enseignants, assistants, étudiants et équipes administratives.",
         "points": [
-          "Suivi de présence par QR",
-          "Tableaux de points et notes",
-          "Supports, annonces et notifications",
-          "Quiz, formulaires et analytique"
+          "Suivi des présences par QR, rapide et vérifiable",
+          "Notation et évaluation centralisées",
+          "Ressources, annonces, notifications et échéances",
+          "Quiz, formulaires et analyses en temps réel"
         ],
-        "ctaLabel": "Découvrir les fonctionnalités"
+        "ctaLabel": "Explorer les fonctionnalités"
       },
       {
         "stat": "1",
-        "statLabel": "compte pour tout l'écosystème",
-        "title": "Commencez avec le LMS. Évoluez lorsque nécessaire.",
-        "body": "Pas de nouveaux comptes, de saisie doublée ou d'outils déconnectés.",
+        "statLabel": "compte sécurisé pour tout l’écosystème Tapiz",
+        "title": "Une plateforme qui évolue avec votre établissement",
+        "body": "Connectez vos outils essentiels sans comptes en double, ressaisie de données ni systèmes isolés.",
         "points": [
-          "Une connexion via Tapiz Identity",
-          "Docs, Forms et Mail universitaire avec le LMS",
-          "Tapiz Boards et Whiteboard pour la collaboration",
-          "Sécurité et droits d'accès partagés"
+          "Authentification unique avec Tapiz Identity",
+          "Docs, Decks, Forms et Mail universitaire intégrés au LMS",
+          "Boards et Whiteboard pour une collaboration structurée",
+          "Politiques de sécurité et contrôles d’accès partagés"
         ],
-        "ctaLabel": "Fonctionnement pour les institutions"
+        "ctaLabel": "Découvrir la solution institutionnelle"
       }
     ]
   },
