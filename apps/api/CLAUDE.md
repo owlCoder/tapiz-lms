@@ -4,7 +4,7 @@ TypeScript Hono REST API with Clean Architecture running on **Vercel Serverless*
 
 ## Structure
 
-- `src/Presentation`: Hono routes (thin factories calling `mountContractRouter`), `contracts/` (RouteContract pattern — all domains migrated, 36 and counting), middleware, OpenAPI, request schemas.
+- `src/Presentation`: Hono routes (thin factories calling `mountContractRouter`), `contracts/` (RouteContract pattern — all 40 domains migrated), middleware, OpenAPI, request schemas.
 - `src/Domain`: DTOs, models, ports, repository/service interfaces, domain utils.
 - `src/Application`: service implementations and orchestration.
 - `src/Infrastructure`: db, repositories, cache, config, logging, DI, external adapters.
@@ -40,6 +40,8 @@ No legacy route surface remains except `auth`'s `authTotpRoutes.ts` (TOTP/QR sub
 - For bulk operations, prefer bulk repository/service methods and clear transaction behavior.
 - No `any` for request payloads. Use `z.infer<typeof schema>` or named DTO.
 - Do not change status codes or response shape without checking UI consumers.
+- **A subject is identified by `(code, academic_year, smer)`, never by its name.** The code repeats every academic year (a new row per year is correct) and one subject can run on several smer values. Enforced by `uq_subjects_code_year_smer` and `findByCodeYearSmer`. Renaming a subject is always allowed.
+- **Documents and decks are subject-wide.** Every assistant on a subject gets `edit` on all of its documents and decks; an explicit share row is what *narrows* that (a deliberate `view` share wins). See `documentAccessPolicy`/`deckAccessPolicy` — the listing side must agree with the access check, or items become invisible yet reachable.
 
 ## Vercel Serverless Constraints
 
@@ -78,7 +80,9 @@ Retention policy lives in [`RETENTION.md`](RETENTION.md) — read it before touc
 
 ## Migrations / prod schema state
 
-`sql/migrations/` is applied by hand, so **production is deliberately behind the Drizzle schema**. See [`sql/migrations/README.md`](sql/migrations/README.md) for the per-file applied/not-applied record. Verified 2026-07-28 across all three prod schemas (`public`, `billing`, `cron`): no missing columns, no nullability drift, no unexpected missing tables — the only difference is the 13 deferred timetable tables.
+`sql/migrations/` is applied by hand, so production can sit behind the Drizzle schema between batches. See [`sql/migrations/README.md`](sql/migrations/README.md) for the per-file record. As of **2026-07-30** the whole pending batch is applied (one transaction, row counts compared before/after, JSON backup taken first), so the only remaining difference from the Drizzle schema is the 13 deferred timetable tables.
+
+**Prod can carry constraints the Drizzle schema never declared.** `subjects_name_code_year_unique` lived there for months with no schema counterpart; adding a replacement index does not retire it. Diff `pg_indexes` against the schema when changing a uniqueness rule, and note that a UNIQUE *constraint* needs `ALTER TABLE ... DROP CONSTRAINT` — `DROP INDEX` is refused.
 
 - **Timetable / rooms / resource booking (13 tables — `rooms`, `room_equipment`, `room_availability`, `resources`, `resource_bookings`, `resource_booking_equipment`, `student_groups`, `teacher_availability`, `timetable_versions`, `timetable_entries`, `timetable_entry_instructors`, `timetable_change_requests`, `timetable_version_history`) are intentionally NOT in production.** The feature is disabled in the UI; `sql/migrations/2026-07-26_timetable_deferred.sql` stays unapplied until it ships. This is a decision, not a missing step — do not "fix" it by running the migration. The file is additive and `IF NOT EXISTS` throughout, so it is safe to run when the feature is actually ready.
 - **`attendance_summaries` was missing from prod; fixed 2026-07-28** via `sql/migrations/2026-07-28_attendance_summaries.sql`. Its DDL had lived only in `RETENTION.md` ("DDL for environments") and the `CREATE TABLE` had been skipped while the rest of that block was applied. The migration file is now the canonical source — `RETENTION.md`'s copy documents the retention design, it is not the thing you run.

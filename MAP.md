@@ -6,7 +6,7 @@
 
 | Workspace | Map | Role |
 |---|---|---|
-| `apps/api` | [`apps/api/MAP.md`](apps/api/MAP.md) | Hono REST API, Clean Architecture, Vercel Serverless. All 28 domains are on the contract-first RouteContract pattern (see below). |
+| `apps/api` | [`apps/api/MAP.md`](apps/api/MAP.md) | Hono REST API, Clean Architecture, Vercel Serverless. All 40 domains are on the contract-first RouteContract pattern (see below). |
 | `apps/web` | [`apps/web/MAP.md`](apps/web/MAP.md) | React/Vite SPA, feature-based, all API calls via `@tapizlabs/sdk`. |
 | `apps/android` | [`apps/android/MAP.md`](apps/android/MAP.md) | Kotlin/Compose native client (student + assistant roles). Most domains consume the generated `:sdk-android` Kotlin SDK; `TapizApi.kt` is a small (~160-line) fallback for the remaining unmigrated/excluded endpoints (2FA/TOTP, quiz domain, `licenseCurrentRaw`, `downloadAttachment`, `renameDocument`, student forms) and `AssistantApi` keeps `generateSession`/`invalidateSession` (see codegen gotchas below). |
 | `apps/android-admin` | (no per-app MAP.md yet) | Separate Gradle root (own `settings.gradle.kts`, `rootProject.name = "Tapiz Admin"`) for the admin-facing Kotlin/Compose app, `rs.tapizlabs.lms.admin`. Includes `packages/sdk/android` as `:sdk-android`, same as `apps/android`. On Brand 2.0 "Ink & Ember" + the 8-skin system since 2026-07-12 (`AdminColors` generator + `ThemeStore` skin persistence). |
@@ -14,7 +14,7 @@
 | `packages/sdk/generator` | [`packages/sdk/generator/MAP.md`](packages/sdk/generator/MAP.md) | openapi-generator-cli scripts/configs driving both TS and Kotlin SDK codegen from `apps/api`'s OpenAPI doc. |
 | `packages/sdk/android` | [`packages/sdk/android/MAP.md`](packages/sdk/android/MAP.md) | Real `com.android.library` Gradle module (`:sdk-android`, included from both Android apps' `settings.gradle.kts`) wrapping the generated Kotlin SDK sources. |
 
-## RouteContract pattern (migration complete — all 28 domains)
+## RouteContract pattern (migration complete — all 40 domains)
 
 One contract manifest per domain (`apps/api/src/Presentation/contracts/<domain>/`) drives both live Hono routing (`mountContractRouter`, called inside each domain's `createXyzRouter()` factory) and OpenAPI generation (`buildOpenApiDocument.ts`, manifest-only, zero DB coupling). Both SDKs are generated from that doc: TS via `typescript-axios`, Kotlin via `jvm-retrofit2`+`kotlinx_serialization`; `x-tapiz-clients` (`clientTargets` per contract) filters the Android spec — routes with no Android consumer are `typescript`-only. Response shapes are schema-validated at the contract boundary (`respond()`), and each domain has a `*Contracts.test.ts`. The CI drift gate is `npm run generate:contracts:check`.
 
