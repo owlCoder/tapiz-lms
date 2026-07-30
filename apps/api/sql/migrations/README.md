@@ -24,7 +24,7 @@ Drizzle schema is the 13 deliberately deferred timetable tables below.
 | `2026-07-30_sessions_last_opened_at.sql` | **PENDING — blocks deploy** | applied 2026-07-30 (verified) |
 | `2026-07-30_sessions_created_at_timestamptz.sql` | **PENDING — blocks correct heatmap output** | applied 2026-07-30 (verified) |
 | `2026-07-30_quiz_lockdown_mode.sql` | **PENDING — blocks deploy** | applied 2026-07-30 (verified) |
-| `2026-07-30_subjects_unique_code_year_smer.sql` | **PENDING — safe, prod verified 0 collisions 2026-07-30** | applied 2026-07-30 (after merging dev subject 46 into 1) |
+| `2026-07-30_subjects_unique_code_year_smer.sql` | **PENDING — safe, prod verified 0 collisions 2026-07-30** | applied 2026-07-30 (after merging dev subject 46 into 1; incl. dropping `subjects_name_code_year_unique`) |
 
 ## Pending on prod: `2026-07-30_quiz_lockdown_mode.sql`
 

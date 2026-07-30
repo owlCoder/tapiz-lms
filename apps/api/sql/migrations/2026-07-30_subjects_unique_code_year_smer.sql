@@ -17,6 +17,14 @@
 CREATE UNIQUE INDEX IF NOT EXISTS uq_subjects_code_year_smer
   ON subjects (code, academic_year, smer);
 
+-- Drop the rule this replaces. `subjects_name_code_year_unique` on (name, code, academic_year) is
+-- the old identity and exists on both prod and dev, but not in the Drizzle schema — so it would
+-- otherwise survive forever and keep enforcing the wrong thing. Leaving it in place would also
+-- block a legitimate rename: renaming a subject to a name already used for that code+year would
+-- fail, even though the name no longer identifies a subject.
+-- It is backed by a UNIQUE *constraint*, so DROP INDEX is refused; the constraint owns the index.
+ALTER TABLE subjects DROP CONSTRAINT IF EXISTS subjects_name_code_year_unique;
+
 -- ---------------------------------------------------------------------------
 -- De-duplication helper (NOT run automatically — inspect before executing).
 --
