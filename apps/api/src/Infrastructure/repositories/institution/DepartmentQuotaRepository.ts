@@ -6,8 +6,10 @@ import type {
   IDepartmentQuotaRepository,
   UpsertDepartmentQuotaData,
 } from "../../../Domain/repositories/institution/IDepartmentQuotaRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { repoTry } from "../repoTry";
 
 function rowToAllocation(row: typeof departmentQuotaAllocations.$inferSelect): DepartmentQuotaAllocation {
   return {
@@ -24,30 +26,26 @@ function rowToAllocation(row: typeof departmentQuotaAllocations.$inferSelect): D
 export class DepartmentQuotaRepository implements IDepartmentQuotaRepository {
   constructor(private readonly db: Db) {}
 
-  async findByDepartment(departmentId: number): Promise<Result<DepartmentQuotaAllocation | null>> {
-    try {
+  findByDepartment(departmentId: number): Promise<Result<DepartmentQuotaAllocation | null>> {
+    return repoTry("DepartmentQuotaRepository.findByDepartment", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(departmentQuotaAllocations)
         .where(eq(departmentQuotaAllocations.departmentId, departmentId)).limit(1);
-      return Ok(rows[0] ? rowToAllocation(rows[0]) : null);
-    } catch {
-      return Err("Greška pri učitavanju kvote departmana", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows[0] ? rowToAllocation(rows[0]) : null;
+    });
   }
 
-  async findByFaculty(facultyId: number): Promise<Result<DepartmentQuotaAllocation[]>> {
-    try {
+  findByFaculty(facultyId: number): Promise<Result<DepartmentQuotaAllocation[]>> {
+    return repoTry("DepartmentQuotaRepository.findByFaculty", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select({ allocation: departmentQuotaAllocations })
         .from(departmentQuotaAllocations)
         .innerJoin(departments, eq(departmentQuotaAllocations.departmentId, departments.id))
         .where(eq(departments.facultyId, facultyId));
-      return Ok(rows.map((r) => rowToAllocation(r.allocation)));
-    } catch {
-      return Err("Greška pri učitavanju kvota departmana", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map((r) => rowToAllocation(r.allocation));
+    });
   }
 
-  async upsert(departmentId: number, data: UpsertDepartmentQuotaData): Promise<Result<DepartmentQuotaAllocation>> {
-    try {
+  upsert(departmentId: number, data: UpsertDepartmentQuotaData): Promise<Result<DepartmentQuotaAllocation>> {
+    return repoTry("DepartmentQuotaRepository.upsert", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.insert(departmentQuotaAllocations)
         .values({
           departmentId,
@@ -60,10 +58,8 @@ export class DepartmentQuotaRepository implements IDepartmentQuotaRepository {
           set: { maxStorageBytes: data.maxStorageBytes, maxLicenseSeats: data.maxLicenseSeats, updatedAt: new Date() },
         })
         .returning();
-      return Ok(rowToAllocation(row));
-    } catch {
-      return Err("Greška pri čuvanju kvote departmana", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToAllocation(row);
+    });
   }
 
   async upsertWithValidation(
@@ -102,8 +98,9 @@ export class DepartmentQuotaRepository implements IDepartmentQuotaRepository {
           .returning();
         return Ok(rowToAllocation(row));
       });
-    } catch {
-      return Err("Greška pri čuvanju kvote departmana", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[DepartmentQuotaRepository.upsertWithValidation]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 }

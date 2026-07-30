@@ -4,8 +4,8 @@ import { quizzes, quizQuestions } from "../../db/schema";
 import { Quiz } from "../../../Domain/models/Quiz";
 import type { IQuizWriteRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizWriteRepository";
 import type { CreateQuizDto, UpdateQuizDto } from "../../../Domain/dto/knowledge/QuizDto";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { invalidate } from "../../cache/cacheHelper";
 import { quizDetailKey, quizQuestionsKey } from "../../cache/quizCacheKeys";
@@ -53,7 +53,7 @@ export class QuizWriteRepository implements IQuizWriteRepository {
       return Ok(rowToQuiz(row));
     } catch (err) {
       this.logger.error("[QuizWriteRepository.create]", err);
-      return Err("Greška pri kreiranju kviza", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -100,7 +100,7 @@ export class QuizWriteRepository implements IQuizWriteRepository {
       return Ok(rowToQuiz(row));
     } catch (err) {
       this.logger.error("[QuizWriteRepository.update]", err);
-      return Err("Greška pri ažuriranju kviza", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -113,7 +113,7 @@ export class QuizWriteRepository implements IQuizWriteRepository {
       return Ok((result.rowCount ?? 0) > 0);
     } catch (err) {
       this.logger.error("[QuizWriteRepository.delete]", err);
-      return Err("Greška pri brisanju kviza", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 }

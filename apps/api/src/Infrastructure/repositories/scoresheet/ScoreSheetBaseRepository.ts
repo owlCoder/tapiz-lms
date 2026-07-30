@@ -7,14 +7,16 @@ import { ScoreRow } from "../../../Domain/models/ScoreRow";
 import { ScoreCell } from "../../../Domain/models/ScoreCell";
 import { Subject } from "../../../Domain/models/Subject";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { MessageCode } from "../../../shared/errorCode";
+import { repoTry } from "../repoTry";
 
 export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
   constructor(private readonly db: Db) {}
 
-  async listBySubject(subjectId: number, limit = 50): Promise<Result<ScoreSheet[]>> {
-    try {
+  listBySubject(subjectId: number, limit = 50): Promise<Result<ScoreSheet[]>> {
+    return repoTry("ScoreSheetBaseRepository.listBySubject", MessageCode.INTERNAL_ERROR, async () => {
       // Limit SHEETS, not joined rows. The old query joined columns then applied LIMIT to the
       // flattened sheet×column rows, so sheets with many columns got their columns truncated
       // (e.g. a quiz's linked column missing from the picker).
@@ -31,7 +33,7 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
         s.columns = [];
         sheetMap.set(r.id, s);
       }
-      if (sheetMap.size === 0) return Ok([]);
+      if (sheetMap.size === 0) return [];
 
       const cols = await this.db
         .select()
@@ -42,18 +44,16 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
         sheetMap.get(c.sheet_id)?.columns.push(Object.assign(new ScoreColumn(), c));
       }
 
-      return Ok(Array.from(sheetMap.values()));
-    } catch {
-      return Err("Greška pri učitavanju tabela", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return Array.from(sheetMap.values());
+    });
   }
 
-  async getSheetFull(sheetId: number): Promise<Result<ScoreSheet | null>> {
-    try {
+  getSheetFull(sheetId: number): Promise<Result<ScoreSheet | null>> {
+    return repoTry("ScoreSheetBaseRepository.getSheetFull", MessageCode.INTERNAL_ERROR, async () => {
       const sheetRows = await this.db.select({ sheet: scoreSheets, subject: subjects })
         .from(scoreSheets).leftJoin(subjects, eq(scoreSheets.subject_id, subjects.id))
         .where(eq(scoreSheets.id, sheetId)).limit(1);
-      if (!sheetRows[0]) return Ok(null);
+      if (!sheetRows[0]) return null;
 
       const [cols, rows, cellsResult] = await Promise.all([
         this.db.select().from(scoreColumns).where(eq(scoreColumns.sheet_id, sheetId)).orderBy(asc(scoreColumns.position)),
@@ -85,10 +85,8 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
         });
         return row;
       });
-      return Ok(sheet);
-    } catch {
-      return Err("Greška pri učitavanju tabele", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return sheet;
+    });
   }
 
   async createSheet(data: Partial<ScoreSheet>): Promise<Result<ScoreSheet>> {
@@ -106,35 +104,30 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
         assistant_id: assistantId,
       }).returning();
       return Ok(Object.assign(new ScoreSheet(), row));
-    } catch {
-      return Err("Greška pri kreiranju tabele", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[ScoreSheetBaseRepository.createSheet]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async deleteSheet(sheetId: number): Promise<Result<void>> {
-    try {
+  deleteSheet(sheetId: number): Promise<Result<void>> {
+    return repoTry("ScoreSheetBaseRepository.deleteSheet", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(scoreSheets).where(eq(scoreSheets.id, sheetId));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju tabele", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async renameSheet(sheetId: number, name: string): Promise<Result<void>> {
-    try {
+  renameSheet(sheetId: number, name: string): Promise<Result<void>> {
+    return repoTry("ScoreSheetBaseRepository.renameSheet", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(scoreSheets).set({ name, updatedAt: new Date() }).where(eq(scoreSheets.id, sheetId));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri preimenovanju tabele", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async setLocked(sheetId: number, locked: boolean): Promise<Result<void>> {
-    try {
+  setLocked(sheetId: number, locked: boolean): Promise<Result<void>> {
+    return repoTry("ScoreSheetBaseRepository.setLocked", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(scoreSheets).set({ isLocked: locked, updatedAt: new Date() }).where(eq(scoreSheets.id, sheetId));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri zaključavanju tabele", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

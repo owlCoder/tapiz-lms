@@ -3,9 +3,10 @@ import type { Db } from "../../db/index";
 import { faculties } from "../../db/schema";
 import type { Faculty } from "../../../Domain/models/Faculty";
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
-import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import { repoTry } from "../repoTry";
 
 function rowToFaculty(row: typeof faculties.$inferSelect): Faculty {
   return {
@@ -35,35 +36,29 @@ export class FacultyRepository implements IFacultyRepository {
     private readonly logger: ILogger,
   ) {}
 
-  async findAll(): Promise<Result<Faculty[]>> {
-    try {
+  findAll(): Promise<Result<Faculty[]>> {
+    return repoTry("FacultyRepository.findAll", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(faculties).orderBy(faculties.name);
-      return Ok(rows.map(rowToFaculty));
-    } catch {
-      return Err("Greška pri učitavanju fakulteta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(rowToFaculty);
+    });
   }
 
-  async findById(id: number): Promise<Result<Faculty | null>> {
-    try {
+  findById(id: number): Promise<Result<Faculty | null>> {
+    return repoTry("FacultyRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(faculties).where(eq(faculties.id, id)).limit(1);
-      return Ok(rows[0] ? rowToFaculty(rows[0]) : null);
-    } catch {
-      return Err("Greška pri učitavanju fakulteta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows[0] ? rowToFaculty(rows[0]) : null;
+    });
   }
 
-  async findByUniversity(universityId: number): Promise<Result<Faculty[]>> {
-    try {
+  findByUniversity(universityId: number): Promise<Result<Faculty[]>> {
+    return repoTry("FacultyRepository.findByUniversity", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(faculties).where(eq(faculties.universityId, universityId)).orderBy(faculties.name);
-      return Ok(rows.map(rowToFaculty));
-    } catch {
-      return Err("Greška pri učitavanju fakulteta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(rowToFaculty);
+    });
   }
 
-  async create(data: Omit<Faculty, "id" | "createdAt">): Promise<Result<Faculty>> {
-    try {
+  create(data: Omit<Faculty, "id" | "createdAt">): Promise<Result<Faculty>> {
+    return repoTry("FacultyRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.insert(faculties).values({
         universityId: data.universityId,
         name: data.name,
@@ -78,10 +73,8 @@ export class FacultyRepository implements IFacultyRepository {
         byosStorageEnabled: data.byosStorageEnabled ?? false,
         byosStorageProviderId: data.byosStorageProviderId ?? null,
       }).returning();
-      return Ok(rowToFaculty(row));
-    } catch {
-      return Err("Greška pri kreiranju fakulteta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToFaculty(row);
+    });
   }
 
   async update(id: number, data: Partial<Omit<Faculty, "id" | "createdAt">>): Promise<Result<Faculty>> {
@@ -90,18 +83,16 @@ export class FacultyRepository implements IFacultyRepository {
       if (!row) return ErrCode(MessageCode.FACULTY_NOT_FOUND);
       return Ok(rowToFaculty(row));
     } catch (err) {
-      this.logger.error("Greška pri ažuriranju fakulteta", err);
-      return Err("Greška pri ažuriranju fakulteta", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[FacultyRepository.update]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
-  async delete(id: number): Promise<Result<void>> {
-    try {
+  delete(id: number): Promise<Result<void>> {
+    return repoTry("FacultyRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(faculties).where(eq(faculties.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju fakulteta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }
 

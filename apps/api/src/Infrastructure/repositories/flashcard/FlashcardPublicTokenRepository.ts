@@ -1,10 +1,11 @@
 import { eq } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { flashcardSetPublicTokens } from "../../db/schema";
-import { Result, Ok, Err } from "../../../shared/result";
-import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { IFlashcardPublicTokenRepository } from "../../../Domain/repositories/flashcard/IFlashcardPublicTokenRepository";
 import { FlashcardSetPublicToken } from "../../../Domain/models/FlashcardSetPublicToken";
+import { repoTry } from "../repoTry";
 
 export class FlashcardPublicTokenRepository implements IFlashcardPublicTokenRepository {
   constructor(private readonly db: Db) {}
@@ -19,44 +20,36 @@ export class FlashcardPublicTokenRepository implements IFlashcardPublicTokenRepo
     return m;
   }
 
-  async upsert(setId: number, expiresAt: Date | null): Promise<Result<FlashcardSetPublicToken>> {
-    try {
+  upsert(setId: number, expiresAt: Date | null): Promise<Result<FlashcardSetPublicToken>> {
+    return repoTry("FlashcardPublicTokenRepository.upsert", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(flashcardSetPublicTokens).where(eq(flashcardSetPublicTokens.set_id, setId));
       const [row] = await this.db.insert(flashcardSetPublicTokens)
         .values({ set_id: setId, expires_at: expiresAt })
         .returning();
-      return Ok(this.toModel(row));
-    } catch {
-      return Err("Greška pri kreiranju tokena", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return this.toModel(row);
+    });
   }
 
-  async findBySetId(setId: number): Promise<Result<FlashcardSetPublicToken | null>> {
-    try {
+  findBySetId(setId: number): Promise<Result<FlashcardSetPublicToken | null>> {
+    return repoTry("FlashcardPublicTokenRepository.findBySetId", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(flashcardSetPublicTokens)
         .where(eq(flashcardSetPublicTokens.set_id, setId)).limit(1);
-      return Ok(rows[0] ? this.toModel(rows[0]) : null);
-    } catch {
-      return Err("Greška pri učitavanju tokena", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows[0] ? this.toModel(rows[0]) : null;
+    });
   }
 
-  async findByToken(token: string): Promise<Result<FlashcardSetPublicToken | null>> {
-    try {
+  findByToken(token: string): Promise<Result<FlashcardSetPublicToken | null>> {
+    return repoTry("FlashcardPublicTokenRepository.findByToken", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(flashcardSetPublicTokens)
         .where(eq(flashcardSetPublicTokens.token, token)).limit(1);
-      return Ok(rows[0] ? this.toModel(rows[0]) : null);
-    } catch {
-      return Err("Greška pri učitavanju tokena", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows[0] ? this.toModel(rows[0]) : null;
+    });
   }
 
-  async deleteBySetId(setId: number): Promise<Result<void>> {
-    try {
+  deleteBySetId(setId: number): Promise<Result<void>> {
+    return repoTry("FlashcardPublicTokenRepository.deleteBySetId", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(flashcardSetPublicTokens).where(eq(flashcardSetPublicTokens.set_id, setId));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju tokena", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

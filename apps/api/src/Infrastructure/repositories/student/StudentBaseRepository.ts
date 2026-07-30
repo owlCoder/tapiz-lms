@@ -4,10 +4,12 @@ import { students, studentSubjects, subjectAssistants, assistants } from "../../
 import { Student } from "../../../Domain/models/Student";
 import { DigestCadence, toDigestCadence } from "../../../Domain/models/DigestCadence";
 import { IStudentBaseRepository, StudentFilterOptions } from "../../../Domain/repositories/student/IStudentBaseRepository";
-import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { indexKey } from "../../../shared/studentIdentity";
+import { repoTry } from "../repoTry";
 
 const PUBLIC_COLS = {
   id: students.id, smer: students.smer, indexNumber: students.indexNumber,
@@ -25,18 +27,16 @@ function rowToStudent(row: object): Student {
 export class StudentBaseRepository implements IStudentBaseRepository {
   constructor(private readonly db: Db) {}
 
-  async findAll(): Promise<Result<Student[]>> {
-    try {
+  findAll(): Promise<Result<Student[]>> {
+    return repoTry("StudentBaseRepository.findAll", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select(PUBLIC_COLS).from(students)
         .orderBy(asc(students.indexNumber), asc(students.lastName), asc(students.firstName));
-      return Ok(rows.map(rowToStudent));
-    } catch {
-      return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(rowToStudent);
+    });
   }
 
-  async findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc", universityId?: number, facultyId?: number, approvedOnly = true): Promise<Result<PageResult<Student>>> {
-    try {
+  findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc", universityId?: number, facultyId?: number, approvedOnly = true): Promise<Result<PageResult<Student>>> {
+    return repoTry("StudentBaseRepository.findAllPaged", MessageCode.INTERNAL_ERROR, async () => {
       const conditions: ReturnType<typeof eq>[] = approvedOnly ? [eq(students.isApproved, true)] : [];
       if (universityId) conditions.push(eq(students.universityId, universityId));
       if (facultyId) conditions.push(eq(students.facultyId, facultyId));
@@ -83,14 +83,12 @@ export class StudentBaseRepository implements IStudentBaseRepository {
           .limit(query.limit).offset((query.page - 1) * query.limit),
       ]);
 
-      return Ok({ data: rows.map(rowToStudent), total: Number(total), page: query.page, limit: query.limit, totalPages: Math.ceil(Number(total) / query.limit) });
-    } catch {
-      return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return { data: rows.map(rowToStudent), total: Number(total), page: query.page, limit: query.limit, totalPages: Math.ceil(Number(total) / query.limit) };
+    });
   }
 
-  async findFilterOptions(facultyId: number): Promise<Result<StudentFilterOptions>> {
-    try {
+  findFilterOptions(facultyId: number): Promise<Result<StudentFilterOptions>> {
+    return repoTry("StudentBaseRepository.findFilterOptions", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select({
         smer: students.smer,
         enrollmentYear: students.enrollmentYear,
@@ -107,10 +105,8 @@ export class StudentBaseRepository implements IStudentBaseRepository {
         rows.map((row) => row.enrollmentYear).filter((value): value is number => typeof value === "number"),
       )).sort((a, b) => b - a);
 
-      return Ok({ smerOptions, enrollmentYearOptions });
-    } catch {
-      return Err("Greška pri učitavanju studentskih filter opcija", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return { smerOptions, enrollmentYearOptions };
+    });
   }
 
   async findFacultyIdsByIds(ids: number[]): Promise<Result<Map<number, number | null>>> {
@@ -121,13 +117,14 @@ export class StudentBaseRepository implements IStudentBaseRepository {
         .from(students)
         .where(inArray(students.id, ids));
       return Ok(new Map(rows.map((r) => [r.id, r.facultyId ?? null])));
-    } catch {
-      return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[StudentBaseRepository.findFacultyIdsByIds]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async findById(id: number): Promise<Result<Student>> {
-    try {
+  findById(id: number): Promise<Result<Student>> {
+    return repoTry("StudentBaseRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select({
         id: students.id, smer: students.smer, indexNumber: students.indexNumber,
         enrollmentYear: students.enrollmentYear, lastName: students.lastName,
@@ -135,48 +132,38 @@ export class StudentBaseRepository implements IStudentBaseRepository {
         universityId: students.universityId, facultyId: students.facultyId,
       }).from(students).where(eq(students.id, id)).limit(1);
       if (!rows[0]) return ErrCode(MessageCode.STUDENT_NOT_FOUND);
-      return Ok(rowToStudent(rows[0]));
-    } catch {
-      return Err("Greška pri učitavanju studenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToStudent(rows[0]);
+    });
   }
 
-  async findByIdFull(id: number): Promise<Result<Student>> {
-    try {
+  findByIdFull(id: number): Promise<Result<Student>> {
+    return repoTry("StudentBaseRepository.findByIdFull", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(students).where(eq(students.id, id)).limit(1);
       if (!rows[0]) return ErrCode(MessageCode.STUDENT_NOT_FOUND);
-      return Ok(rowToStudent(rows[0]));
-    } catch {
-      return Err("Greška pri učitavanju studenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToStudent(rows[0]);
+    });
   }
 
-  async findByEmail(email: string): Promise<Result<Student | null>> {
-    try {
+  findByEmail(email: string): Promise<Result<Student | null>> {
+    return repoTry("StudentBaseRepository.findByEmail", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(students).where(eq(students.email, email)).limit(1);
-      return Ok(rows[0] ? rowToStudent(rows[0]) : null);
-    } catch {
-      return Err("Greška pri pretrazi studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows[0] ? rowToStudent(rows[0]) : null;
+    });
   }
 
-  async findByIndexNumber(smer: string, indexNumber: number, enrollmentYear: number): Promise<Result<Student | null>> {
-    try {
+  findByIndexNumber(smer: string, indexNumber: number, enrollmentYear: number): Promise<Result<Student | null>> {
+    return repoTry("StudentBaseRepository.findByIndexNumber", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(students)
         .where(and(eq(students.smer, smer), eq(students.indexNumber, indexNumber), eq(students.enrollmentYear, enrollmentYear))).limit(1);
-      return Ok(rows[0] ? rowToStudent(rows[0]) : null);
-    } catch {
-      return Err("Greška pri pretrazi studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows[0] ? rowToStudent(rows[0]) : null;
+    });
   }
 
-  async save(data: Partial<Student>): Promise<Result<Student>> {
-    try {
+  save(data: Partial<Student>): Promise<Result<Student>> {
+    return repoTry("StudentBaseRepository.save", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.insert(students).values(data as typeof students.$inferInsert).returning();
-      return Ok(rowToStudent(row));
-    } catch {
-      return Err("Greška pri čuvanju studenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToStudent(row);
+    });
   }
 
   async findExistingIdentities(
@@ -218,8 +205,9 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       }
 
       return Ok({ emails: foundEmails, indexKeys: foundIndexKeys });
-    } catch {
-      return Err("Greška pri pretrazi studenata", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[StudentBaseRepository.findExistingIdentities]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
@@ -231,38 +219,33 @@ export class StudentBaseRepository implements IStudentBaseRepository {
         .values(rows as (typeof students.$inferInsert)[])
         .returning();
       return Ok(inserted.map(rowToStudent));
-    } catch {
-      return Err("Greška pri čuvanju studenata", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[StudentBaseRepository.saveMany]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async update(student: Student): Promise<Result<Student>> {
-    try {
+  update(student: Student): Promise<Result<Student>> {
+    return repoTry("StudentBaseRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.update(students).set(student as Partial<typeof students.$inferInsert>)
         .where(eq(students.id, student.id)).returning();
-      return Ok(rowToStudent(row));
-    } catch {
-      return Err("Greška pri ažuriranju studenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToStudent(row);
+    });
   }
 
-  async count(): Promise<Result<number>> {
-    try {
+  count(): Promise<Result<number>> {
+    return repoTry("StudentBaseRepository.count", MessageCode.INTERNAL_ERROR, async () => {
       const [{ total }] = await this.db.select({ total: count() }).from(students);
-      return Ok(Number(total));
-    } catch {
-      return Err("Greška pri brojanju studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return Number(total);
+    });
   }
 
-  async countActiveByFaculty(facultyId: number): Promise<Result<number>> {
-    try {
+  countActiveByFaculty(facultyId: number): Promise<Result<number>> {
+    return repoTry("StudentBaseRepository.countActiveByFaculty", MessageCode.INTERNAL_ERROR, async () => {
       const [{ total }] = await this.db.select({ total: count() }).from(students)
         .where(and(eq(students.facultyId, facultyId), eq(students.isActive, true), eq(students.isApproved, true)));
-      return Ok(Number(total));
-    } catch {
-      return Err("Greška pri brojanju studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return Number(total);
+    });
   }
 
   async countActiveByFaculties(facultyIds: number[]): Promise<Result<Map<number, number>>> {
@@ -279,8 +262,9 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       return Ok(new Map(
         rows.flatMap((r) => (r.facultyId == null ? [] : [[r.facultyId, Number(r.total)] as const])),
       ));
-    } catch {
-      return Err("Greška pri brojanju studenata", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[StudentBaseRepository.countActiveByFaculties]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
@@ -309,27 +293,24 @@ export class StudentBaseRepository implements IStudentBaseRepository {
         result.set(row.departmentId, bySmer);
       }
       return Ok(result);
-    } catch {
-      return Err("Greška pri brojanju studenata po departmanima i smerovima", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[StudentBaseRepository.countActiveByDepartmentsGroupedBySmer]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async setActive(id: number, isActive: boolean): Promise<Result<void>> {
-    try {
+  setActive(id: number, isActive: boolean): Promise<Result<void>> {
+    return repoTry("StudentBaseRepository.setActive", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(students).set({ isActive }).where(eq(students.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju statusa studenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async setApproved(id: number, isApproved: boolean): Promise<Result<void>> {
-    try {
+  setApproved(id: number, isApproved: boolean): Promise<Result<void>> {
+    return repoTry("StudentBaseRepository.setApproved", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(students).set({ isApproved }).where(eq(students.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju odobrenja studenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
   async deleteStudent(id: number): Promise<Result<void>> {
@@ -344,62 +325,52 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       const pgCode = (err as { cause?: { code?: string } })?.cause?.code;
       if (pgCode === "23503")
         return ErrCode(MessageCode.STUDENT_STILL_REFERENCED);
-      return Err("Greška pri brisanju studenta", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 
-  async updateFaculty(id: number, universityId: number | null, facultyId: number | null): Promise<Result<void>> {
-    try {
+  updateFaculty(id: number, universityId: number | null, facultyId: number | null): Promise<Result<void>> {
+    return repoTry("StudentBaseRepository.updateFaculty", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(students).set({ universityId, facultyId }).where(eq(students.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri promeni fakulteta studenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async findByFaculty(facultyId: number): Promise<Result<Student[]>> {
-    try {
+  findByFaculty(facultyId: number): Promise<Result<Student[]>> {
+    return repoTry("StudentBaseRepository.findByFaculty", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select(PUBLIC_COLS).from(students)
         .where(and(eq(students.facultyId, facultyId), eq(students.isActive, true)))
         .orderBy(asc(students.lastName), asc(students.firstName));
-      return Ok(rows.map(rowToStudent));
-    } catch {
-      return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(rowToStudent);
+    });
   }
 
-  async findPendingByFaculty(facultyId: number): Promise<Result<Student[]>> {
-    try {
+  findPendingByFaculty(facultyId: number): Promise<Result<Student[]>> {
+    return repoTry("StudentBaseRepository.findPendingByFaculty", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select(PUBLIC_COLS).from(students)
         .where(and(eq(students.facultyId, facultyId), eq(students.isApproved, false)))
         .orderBy(asc(students.createdAt));
-      return Ok(rows.map(rowToStudent));
-    } catch {
-      return Err("Greška pri učitavanju studenata na čekanju", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(rowToStudent);
+    });
   }
 
-  async getDigestCadence(id: number): Promise<Result<DigestCadence | null>> {
-    try {
+  getDigestCadence(id: number): Promise<Result<DigestCadence | null>> {
+    return repoTry("StudentBaseRepository.getDigestCadence", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ digestCadence: students.digestCadence })
         .from(students).where(eq(students.id, id)).limit(1);
       const row = rows[0];
-      if (!row) return Ok(null);
+      if (!row) return null;
       // Narrowed from the column's plain varchar; anything unexpected reads as 'off' so a stray
       // value results in no mail rather than a throw.
-      return Ok(toDigestCadence(row.digestCadence));
-    } catch {
-      return Err("Greška pri učitavanju podešavanja email obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toDigestCadence(row.digestCadence);
+    });
   }
 
-  async setDigestCadence(id: number, cadence: DigestCadence): Promise<Result<void>> {
-    try {
+  setDigestCadence(id: number, cadence: DigestCadence): Promise<Result<void>> {
+    return repoTry("StudentBaseRepository.setDigestCadence", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(students).set({ digestCadence: cadence }).where(eq(students.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju podešavanja email obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

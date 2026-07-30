@@ -5,8 +5,10 @@ import { ScoreRow } from "../../../Domain/models/ScoreRow";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import { Subject } from "../../../Domain/models/Subject";
 import { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { MessageCode } from "../../../shared/errorCode";
+import { repoTry } from "../repoTry";
 
 export class ScoreRowRepository implements IScoreRowRepository {
   constructor(private readonly db: Db) {}
@@ -25,8 +27,9 @@ export class ScoreRowRepository implements IScoreRowRepository {
         sheet_id: sheetId,
       }).returning();
       return Ok(Object.assign(new ScoreRow(), row));
-    } catch {
-      return Err("Greška pri dodavanju reda", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[ScoreRowRepository.addRow]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
@@ -43,58 +46,51 @@ export class ScoreRowRepository implements IScoreRowRepository {
     try {
       const inserted = await this.db.insert(scoreRows).values(values).returning();
       return Ok(inserted.map((r) => Object.assign(new ScoreRow(), r)));
-    } catch {
-      return Err("Greška pri grupnom dodavanju redova", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[ScoreRowRepository.addRows]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async updateRow(rowId: number, data: Partial<ScoreRow>): Promise<Result<void>> {
-    try {
+  updateRow(rowId: number, data: Partial<ScoreRow>): Promise<Result<void>> {
+    return repoTry("ScoreRowRepository.updateRow", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(scoreRows).set(data as Partial<typeof scoreRows.$inferInsert>).where(eq(scoreRows.id, rowId));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju reda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async deleteRow(rowId: number): Promise<Result<void>> {
-    try {
+  deleteRow(rowId: number): Promise<Result<void>> {
+    return repoTry("ScoreRowRepository.deleteRow", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(scoreRows).where(eq(scoreRows.id, rowId));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju reda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async findRowById(rowId: number): Promise<Result<ScoreRow | null>> {
-    try {
+  findRowById(rowId: number): Promise<Result<ScoreRow | null>> {
+    return repoTry("ScoreRowRepository.findRowById", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select({ row: scoreRows, sheet: scoreSheets, subject: subjects })
         .from(scoreRows)
         .leftJoin(scoreSheets, eq(scoreRows.sheet_id, scoreSheets.id))
         .leftJoin(subjects, eq(scoreSheets.subject_id, subjects.id))
         .where(eq(scoreRows.id, rowId)).limit(1);
-      if (!rows[0]) return Ok(null);
+      if (!rows[0]) return null;
       const row = Object.assign(new ScoreRow(), rows[0].row);
       if (rows[0].sheet) {
         row.sheet = Object.assign(new ScoreSheet(), rows[0].sheet);
         if (rows[0].subject) row.sheet.subject = Object.assign(new Subject(), rows[0].subject);
       }
-      return Ok(row);
-    } catch {
-      return Err("Greška pri učitavanju reda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row;
+    });
   }
 
-  async findRowByStudentAndSheet(studentId: number, sheetId: number): Promise<Result<ScoreRow | null>> {
-    try {
+  findRowByStudentAndSheet(studentId: number, sheetId: number): Promise<Result<ScoreRow | null>> {
+    return repoTry("ScoreRowRepository.findRowByStudentAndSheet", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select({ row: scoreRows })
         .from(scoreRows)
         .where(and(eq(scoreRows.studentId, studentId), eq(scoreRows.sheet_id, sheetId)))
         .limit(1);
-      if (!rows[0]) return Ok(null);
-      return Ok(Object.assign(new ScoreRow(), rows[0].row));
-    } catch {
-      return Err("Greška pri učitavanju reda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      if (!rows[0]) return null;
+      return Object.assign(new ScoreRow(), rows[0].row);
+    });
   }
 }

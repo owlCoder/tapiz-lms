@@ -7,8 +7,8 @@ import type {
   QuizDetailDto,
 } from "../../../Domain/dto/knowledge/QuizDto";
 import type { QuestionDetailDto } from "../../../Domain/dto/knowledge/QuestionBankDto";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { getOrSet } from "../../cache/cacheHelper";
@@ -61,7 +61,7 @@ export class QuizReadRepository implements IQuizReadRepository {
       })));
     } catch (err) {
       this.logger.error("[QuizReadRepository.findBySubject]", err);
-      return Err("Greška pri učitavanju kvizova", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -117,7 +117,7 @@ export class QuizReadRepository implements IQuizReadRepository {
       });
     } catch (err) {
       this.logger.error("[QuizReadRepository.findBySubjectPaged]", err);
-      return Err("Greška pri učitavanju kvizova", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -162,7 +162,7 @@ export class QuizReadRepository implements IQuizReadRepository {
       });
     } catch (err) {
       this.logger.error("[QuizReadRepository.findById]", err);
-      return Err("Greška pri učitavanju kviza", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -196,7 +196,7 @@ export class QuizReadRepository implements IQuizReadRepository {
       return Ok(data);
     } catch (err) {
       this.logger.error("[QuizReadRepository.findQuizQuestionsWithOptions]", err);
-      return Err("Greška pri učitavanju pitanja kviza", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 

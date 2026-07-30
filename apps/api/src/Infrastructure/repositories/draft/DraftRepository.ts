@@ -1,10 +1,12 @@
 import { eq, and, isNull } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { contentDrafts } from "../../db/schema";
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { MessageCode } from "../../../shared/errorCode";
 import type { DraftContent, DraftDto } from "../../../Domain/dto/draft/DraftDto";
 import type { IDraftRepository } from "../../../Domain/repositories/draft/IDraftRepository";
+import { repoTry } from "../repoTry";
 
 export class DraftRepository implements IDraftRepository {
   constructor(private readonly db: Db) {}
@@ -52,8 +54,9 @@ export class DraftRepository implements IDraftRepository {
           .returning();
         return Ok(rowToDto(row));
       }
-    } catch {
-      return Err("Greška pri čuvanju nacrta", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[DraftRepository.upsert]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
@@ -76,8 +79,9 @@ export class DraftRepository implements IDraftRepository {
           );
       const rows = await this.db.select().from(contentDrafts).where(condition).limit(1);
       return Ok(rows[0] ? rowToDto(rows[0]) : null);
-    } catch {
-      return Err("Greška pri učitavanju nacrta", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[DraftRepository.findOne]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
@@ -100,21 +104,20 @@ export class DraftRepository implements IDraftRepository {
           );
       await this.db.delete(contentDrafts).where(condition);
       return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju nacrta", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[DraftRepository.delete]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async listForAssistant(assistantId: number): Promise<Result<DraftDto[]>> {
-    try {
+  listForAssistant(assistantId: number): Promise<Result<DraftDto[]>> {
+    return repoTry("DraftRepository.listForAssistant", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select()
         .from(contentDrafts)
         .where(eq(contentDrafts.assistantId, assistantId));
-      return Ok(rows.map(rowToDto));
-    } catch {
-      return Err("Greška pri učitavanju nacrta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(rowToDto);
+    });
   }
 }
 

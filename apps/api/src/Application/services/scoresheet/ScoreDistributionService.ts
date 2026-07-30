@@ -3,8 +3,8 @@ import { IScoreDistributionRepository, ScoreColumnDefinition } from "../../../Do
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
 import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { ScoreColumnDistribution, ScoreDistribution, ScoreHistogramBucket } from "../../../Domain/dto/scoresheet/ScoreDistribution";
-import { Result, Ok, Err, ErrCode, resultErrorMessage } from "../../../shared/result";
-import { MessageCode, ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode, resultErrorMessage } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { getOrSet } from "../../../Infrastructure/cache/cacheHelper";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 
@@ -62,7 +62,7 @@ export class ScoreDistributionService implements IScoreDistributionService {
       return Ok(distribution);
     } catch (e) {
       this.logger.error("[ScoreDistributionService.getDistribution] failed", { sheetId, columnId, error: e });
-      return Err("Greška pri učitavanju raspodele ocena", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 

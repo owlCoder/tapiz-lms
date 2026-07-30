@@ -9,7 +9,6 @@ export interface SendNotificationDto {
 }
 
 export interface INotificationBaseService {
-  getAll(studentId: number): Promise<Result<Notification[]>>;
   getAllPaged(studentId: number, query: PageQuery): Promise<Result<PageResult<Notification>>>;
   getUnreadCount(studentId: number): Promise<Result<number>>;
   markAllRead(studentId: number): Promise<Result<void>>;

@@ -4,8 +4,9 @@ import { auditLogs, faculties } from "../../db/schema";
 import type { IAuditRepository } from "../../../Domain/repositories/audit/IAuditRepository";
 import type { CreateAuditDto, AuditQueryDto, AuditLogDto } from "../../../Domain/dto/audit/AuditDto";
 import type { PageResult } from "../../../shared/pagination";
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { type Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { repoTry } from "../repoTry";
 
 export class AuditRepository implements IAuditRepository {
   constructor(private readonly db: Db) {}
@@ -40,8 +41,8 @@ export class AuditRepository implements IAuditRepository {
     }
   }
 
-  async findAll(query: AuditQueryDto): Promise<Result<PageResult<AuditLogDto>>> {
-    try {
+  findAll(query: AuditQueryDto): Promise<Result<PageResult<AuditLogDto>>> {
+    return repoTry("AuditRepository.findAll", MessageCode.INTERNAL_ERROR, async () => {
       const { page, limit, universityId, facultyId, action } = query;
       const offset = (page - 1) * limit;
 
@@ -71,16 +72,14 @@ export class AuditRepository implements IAuditRepository {
         .limit(limit)
         .offset(offset);
 
-      return Ok({
+      return {
         data:       rows.map(r => this.map(r)),
         total:      count,
         page,
         limit,
         totalPages: Math.ceil(count / limit),
-      });
-    } catch {
-      return Err("Greška pri učitavanju audit logova", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      };
+    });
   }
 
 }

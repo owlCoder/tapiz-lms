@@ -1,8 +1,8 @@
 import { eq, and, asc, desc, sql, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { forms, formQuestions, formResponses, formShares, assistants } from "../../db/schema";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
-import { StatusByCode, ErrorCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { CreateFormDto } from "../../../Domain/dto/forms/CreateFormDto";
 import { FormDetailDto } from "../../../Domain/dto/forms/FormDetailDto";
 import { FormSummaryDto } from "../../../Domain/dto/forms/FormSummaryDto";
@@ -11,6 +11,7 @@ import { FormShareDto } from "../../../Domain/dto/forms/FormShareDto";
 import { FormPermission, FormSharePermission } from "../../../Domain/dto/forms/FormPermission";
 import { IFormBaseRepository } from "../../../Domain/repositories/form/IFormBaseRepository";
 import { token } from "../../utils/tokenGen";
+import { repoTry } from "../repoTry";
 
 function buildTextArraySql(values: string[]) {
   return sql`ARRAY[${sql.join(values.map((value) => sql`${value}`), sql`, `)}]::text[]`;
@@ -26,8 +27,8 @@ function buildJsonbKeyRemovalSql(keys: string[]) {
 export class FormBaseRepository implements IFormBaseRepository {
   constructor(private readonly db: Db) {}
 
-  async listForAssistant(assistantId: number): Promise<Result<FormSummaryDto[]>> {
-    try {
+  listForAssistant(assistantId: number): Promise<Result<FormSummaryDto[]>> {
+    return repoTry("FormBaseRepository.listForAssistant", MessageCode.INTERNAL_ERROR, async () => {
       // Owned forms plus forms shared with this assistant; permission is "owner" when they
       // created it, otherwise the granted share permission. LEFT JOIN form_shares so each
       // form is returned once with the assistant's effective permission.
@@ -51,19 +52,17 @@ export class FormBaseRepository implements IFormBaseRepository {
         .groupBy(forms.id)
         .orderBy(desc(forms.createdAt));
 
-      return Ok(rows.map(r => {
+      return rows.map(r => {
         const { sharePermission, ...rest } = r;
         const permission: FormPermission =
           r.assistantId === assistantId ? "owner" : (sharePermission as FormPermission);
         return { ...rest, assistantId: rest.assistantId!, permission };
-      }));
-    } catch {
-      return Err("Greška pri učitavanju formi", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      });
+    });
   }
 
-  async create(assistantId: number, dto: CreateFormDto): Promise<Result<{ id: number; publicToken: string }>> {
-    try {
+  create(assistantId: number, dto: CreateFormDto): Promise<Result<{ id: number; publicToken: string }>> {
+    return repoTry("FormBaseRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db.transaction(async (tx) => {
         const [form] = await tx.insert(forms).values({
           title: dto.title,
@@ -90,17 +89,15 @@ export class FormBaseRepository implements IFormBaseRepository {
         }
         return { id: form.id, publicToken: form.publicToken };
       });
-      return Ok(result);
-    } catch {
-      return Err("Greška pri kreiranju forme", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return result;
+    });
   }
 
-  async findByIdForAssistant(formId: number, assistantId: number): Promise<Result<FormDetailDto | null>> {
-    try {
+  findByIdForAssistant(formId: number, assistantId: number): Promise<Result<FormDetailDto | null>> {
+    return repoTry("FormBaseRepository.findByIdForAssistant", MessageCode.INTERNAL_ERROR, async () => {
       const formRows = await this.db.select().from(forms)
         .where(eq(forms.id, formId)).limit(1);
-      if (!formRows[0]) return Ok(null);
+      if (!formRows[0]) return null;
       const form = formRows[0];
 
       // Access if owner or shared. Resolve the effective permission for the DTO.
@@ -110,13 +107,13 @@ export class FormBaseRepository implements IFormBaseRepository {
       } else {
         const shareRows = await this.db.select({ permission: formShares.permission }).from(formShares)
           .where(and(eq(formShares.form_id, formId), eq(formShares.assistant_id, assistantId))).limit(1);
-        if (!shareRows[0]) return Ok(null);
+        if (!shareRows[0]) return null;
         permission = shareRows[0].permission as FormPermission;
       }
 
       const questions = await this.db.select().from(formQuestions)
         .where(eq(formQuestions.formId, formId)).orderBy(asc(formQuestions.position));
-      return Ok({
+      return {
         id: form.id, assistantId: form.assistantId!, title: form.title, description: form.description,
         publicToken: form.publicToken, isActive: form.isActive, isResultsPublic: form.isResultsPublic,
         openAt: form.openAt, closeAt: form.closeAt, createdAt: form.createdAt, updatedAt: form.updatedAt,
@@ -126,10 +123,8 @@ export class FormBaseRepository implements IFormBaseRepository {
           options: (q.options as string[]) ?? [], position: q.position,
           condition: q.condition,
         })),
-      });
-    } catch {
-      return Err("Greška pri učitavanju forme", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      };
+    });
   }
 
   async update(formId: number, assistantId: number, dto: UpdateFormDto): Promise<Result<void>> {
@@ -159,7 +154,7 @@ export class FormBaseRepository implements IFormBaseRepository {
     } catch (e: unknown) {
       if (e instanceof Error && e.message === "NOT_FOUND") return ErrCode(MessageCode.FORM_NOT_FOUND);
       if (e instanceof Error && e.message === "FORBIDDEN") return ErrCode(MessageCode.ACCESS_DENIED);
-      return Err("Greška pri ažuriranju forme", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 
@@ -232,43 +227,37 @@ export class FormBaseRepository implements IFormBaseRepository {
     }
   }
 
-  async delete(formId: number, assistantId: number): Promise<Result<boolean>> {
-    try {
+  delete(formId: number, assistantId: number): Promise<Result<boolean>> {
+    return repoTry("FormBaseRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db.delete(forms).where(and(eq(forms.id, formId), eq(forms.assistantId, assistantId))).returning({ id: forms.id });
-      return Ok(result.length > 0);
-    } catch {
-      return Err("Greška pri brisanju forme", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return result.length > 0;
+    });
   }
 
-  async resolvePermission(formId: number, assistantId: number): Promise<Result<FormPermission | null>> {
-    try {
+  resolvePermission(formId: number, assistantId: number): Promise<Result<FormPermission | null>> {
+    return repoTry("FormBaseRepository.resolvePermission", MessageCode.ACCESS_CHECK_FAILED, async () => {
       const ownerRows = await this.db.select({ assistantId: forms.assistantId }).from(forms)
         .where(eq(forms.id, formId)).limit(1);
-      if (!ownerRows[0]) return Ok(null);
-      if (ownerRows[0].assistantId === assistantId) return Ok("owner");
+      if (!ownerRows[0]) return null;
+      if (ownerRows[0].assistantId === assistantId) return "owner";
       const shareRows = await this.db.select({ permission: formShares.permission }).from(formShares)
         .where(and(eq(formShares.form_id, formId), eq(formShares.assistant_id, assistantId))).limit(1);
-      if (!shareRows[0]) return Ok(null);
-      return Ok(shareRows[0].permission as FormPermission);
-    } catch {
-      return ErrCode(MessageCode.ACCESS_CHECK_FAILED);
-    }
+      if (!shareRows[0]) return null;
+      return shareRows[0].permission as FormPermission;
+    });
   }
 
-  async findOwnership(formId: number): Promise<Result<{ assistantId: number; subjectId: number | null } | null>> {
-    try {
+  findOwnership(formId: number): Promise<Result<{ assistantId: number; subjectId: number | null } | null>> {
+    return repoTry("FormBaseRepository.findOwnership", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select({ assistantId: forms.assistantId, subjectId: forms.subject_id }).from(forms)
         .where(eq(forms.id, formId)).limit(1);
-      if (!rows[0]) return Ok(null);
-      return Ok({ assistantId: rows[0].assistantId!, subjectId: rows[0].subjectId });
-    } catch {
-      return Err("Greška pri proveri forme", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      if (!rows[0]) return null;
+      return { assistantId: rows[0].assistantId!, subjectId: rows[0].subjectId };
+    });
   }
 
-  async findShares(formId: number): Promise<Result<FormShareDto[]>> {
-    try {
+  findShares(formId: number): Promise<Result<FormShareDto[]>> {
+    return repoTry("FormBaseRepository.findShares", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select({
         assistantId: formShares.assistant_id,
         firstName: assistants.firstName,
@@ -280,33 +269,27 @@ export class FormBaseRepository implements IFormBaseRepository {
         .innerJoin(assistants, eq(assistants.id, formShares.assistant_id))
         .where(eq(formShares.form_id, formId))
         .orderBy(asc(assistants.lastName));
-      return Ok(rows.map(r => ({ ...r, permission: r.permission as FormSharePermission })));
-    } catch {
-      return Err("Greška pri učitavanju deljenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(r => ({ ...r, permission: r.permission as FormSharePermission }));
+    });
   }
 
-  async upsertShare(formId: number, assistantId: number, permission: FormSharePermission, sharedBy: number): Promise<Result<void>> {
-    try {
+  upsertShare(formId: number, assistantId: number, permission: FormSharePermission, sharedBy: number): Promise<Result<void>> {
+    return repoTry("FormBaseRepository.upsertShare", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.insert(formShares)
         .values({ form_id: formId, assistant_id: assistantId, permission, shared_by: sharedBy })
         .onConflictDoUpdate({
           target: [formShares.form_id, formShares.assistant_id],
           set: { permission, shared_by: sharedBy },
         });
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri deljenju forme", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async removeShare(formId: number, assistantId: number): Promise<Result<void>> {
-    try {
+  removeShare(formId: number, assistantId: number): Promise<Result<void>> {
+    return repoTry("FormBaseRepository.removeShare", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(formShares)
         .where(and(eq(formShares.form_id, formId), eq(formShares.assistant_id, assistantId)));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri uklanjanju deljenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

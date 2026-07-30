@@ -1,8 +1,8 @@
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { reportError, flushTelemetry } from "../../Infrastructure/logging/telemetry";
-import { AppError } from "../../shared/errors";
 import { getAppLogger } from "../../Infrastructure/logging/appLogger";
+import { runInBackground } from "../../Infrastructure/background/backgroundTask";
 import { isStructuredError, type StructuredError } from "../../shared/result";
 import { DevHintBySuccessCode, type SuccessCode } from "../../shared/successCode";
 
@@ -27,12 +27,9 @@ export async function errorHandler(err: unknown, c: Context): Promise<Response> 
     }
     return c.json({ message: err.message }, err.status);
   }
-  if (err instanceof AppError) {
-    return c.json({ message: err.message }, toErrorStatus(err.statusCode));
-  }
   getAppLogger().error("[errorHandler] Unhandled error", err);
 
-  // Report only genuinely unhandled errors (not the expected HTTPException/AppError
+  // Report only genuinely unhandled errors (not the expected HTTPException
   // control-flow above). Context is request-shape only — never body, tokens or PII.
   // We await capture+flush here because the serverless function freezes after the
   // response is sent, so a fire-and-forget flush would not run (see CLAUDE.md).
@@ -52,17 +49,43 @@ export async function errorHandler(err: unknown, c: Context): Promise<Response> 
 /**
  * Inline helper for early-return error responses inside handlers.
  *
- * Backward-compatible (plan 07): when `error` is a plain string it emits
- * `{ message }` exactly as before. When it's a `StructuredError` (from `ErrCode`)
- * it emits `{ code, params, message }` — `message` stays as an English dev hint
- * so the existing UI sites reading `response.data.message` keep working.
+ * Emits `{ code, params, message }` — the frontend renders user-facing text from `code`;
+ * `message` is an English dev hint for logs and Swagger.
+ *
+ * When the error carries a `cause` (a driver error caught by `repoTry`), it is reported to
+ * Sentinel here — the single point every failed `Result` funnels through, so one request
+ * produces one report no matter how many queries failed inside it. The `cause` itself is
+ * deliberately left out of the response body: it can hold a stack trace or raw driver text.
  */
 export function sendError(c: Context, error: string | StructuredError, statusCode: number): Response {
   const status = toErrorStatus(statusCode);
   if (isStructuredError(error)) {
+    if (error.cause !== undefined) {
+      reportCause(c, error, status);
+    }
     return c.json({ code: error.code, params: error.params, message: error.message }, status);
   }
   return c.json({ message: error }, status);
+}
+
+/**
+ * Reports a caught repository/service error to Sentinel without blocking the response.
+ *
+ * `runInBackground` (Vercel `waitUntil`) is what makes this safe in serverless: the flush
+ * still completes after the response is sent, instead of being lost to the instance freeze
+ * or adding its latency to the request.
+ */
+function reportCause(c: Context, error: StructuredError, status: ReturnType<typeof toErrorStatus>): void {
+  reportError(error.cause, {
+    context: {
+      route: c.req.path,
+      method: c.req.method,
+      status,
+      requestId: c.get("correlationId"),
+      errorCode: error.code,
+    },
+  });
+  runInBackground("sendError telemetry flush", flushTelemetry());
 }
 
 /**

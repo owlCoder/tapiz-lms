@@ -5,8 +5,8 @@ import type { HttpStorageAdminClient } from "../../../Infrastructure/storage/Htt
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { LicenseBoundType } from "../../../Domain/models/License";
 import type { EnableByosStorageDto, StorageSettingsStatusDto } from "../../../Domain/dto/storageSettings/storageSettingsDtos";
-import { Err, Ok, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 
 export class StorageSettingsService implements IStorageSettingsService {
   constructor(
@@ -31,7 +31,7 @@ export class StorageSettingsService implements IStorageSettingsService {
   async getStatus(boundType: LicenseBoundType, boundId: number): Promise<Result<StorageSettingsStatusDto>> {
     const found = await this.findBinding(boundType, boundId);
     if (!found.ok) return found as Result<StorageSettingsStatusDto>;
-    if (!found.value) return Err(boundType === "faculty" ? "Fakultet nije pronađen" : "Univerzitet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!found.value) return ErrCode(boundType === "faculty" ? MessageCode.FACULTY_NOT_FOUND : MessageCode.UNIVERSITY_NOT_FOUND);
     return Ok({
       byosStorageEnabled: found.value.byosStorageEnabled ?? false,
       byosStorageProviderId: found.value.byosStorageProviderId ?? null,
@@ -41,7 +41,7 @@ export class StorageSettingsService implements IStorageSettingsService {
   async enableByosStorage(boundType: LicenseBoundType, boundId: number, input: EnableByosStorageDto): Promise<Result<StorageSettingsStatusDto>> {
     const found = await this.findBinding(boundType, boundId);
     if (!found.ok) return found as Result<StorageSettingsStatusDto>;
-    if (!found.value) return Err(boundType === "faculty" ? "Fakultet nije pronađen" : "Univerzitet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!found.value) return ErrCode(boundType === "faculty" ? MessageCode.FACULTY_NOT_FOUND : MessageCode.UNIVERSITY_NOT_FOUND);
 
     const scope = this.scopeFor(boundType, boundId);
     const providerId = `byos-${boundType}-${boundId}`;
@@ -62,7 +62,7 @@ export class StorageSettingsService implements IStorageSettingsService {
       }
     } catch (err) {
       this.logger.error("[StorageSettingsService.enableByosStorage] storage service call failed", { scope, providerId, error: err });
-      return Err("Nije moguće povezati storage servis. Pokušajte ponovo.", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
 
     const updated = await this.updateBinding(boundType, boundId, { byosStorageEnabled: true, byosStorageProviderId: providerId });
@@ -73,14 +73,14 @@ export class StorageSettingsService implements IStorageSettingsService {
   async disableByosStorage(boundType: LicenseBoundType, boundId: number): Promise<Result<StorageSettingsStatusDto>> {
     const found = await this.findBinding(boundType, boundId);
     if (!found.ok) return found as Result<StorageSettingsStatusDto>;
-    if (!found.value) return Err(boundType === "faculty" ? "Fakultet nije pronađen" : "Univerzitet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!found.value) return ErrCode(boundType === "faculty" ? MessageCode.FACULTY_NOT_FOUND : MessageCode.UNIVERSITY_NOT_FOUND);
 
     const scope = this.scopeFor(boundType, boundId);
     try {
       await this.storageAdminClient.deleteProviderScopeBinding(scope);
     } catch (err) {
       this.logger.error("[StorageSettingsService.disableByosStorage] storage service call failed", { scope, error: err });
-      return Err("Nije moguće ukloniti storage podešavanje. Pokušajte ponovo.", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
 
     // New uploads immediately fall back to the shared provider (getProviderIdForScope's

@@ -1,5 +1,5 @@
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { PracticalActivity } from "../../../Domain/models/PracticalActivity";
 import type { ActivityAttachment } from "../../../Domain/models/ActivityAttachment";
 import type { IPracticalActivityRepository } from "../../../Domain/repositories/knowledge/practical/IPracticalActivityRepository";
@@ -96,7 +96,7 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, scope, `assistant:${assistantId}`, `practical-activities/${activityId}`, true);
     } catch (e) {
       this.logger.error("[PracticalActivityBaseService.uploadAttachment] storage error", { activityId, fileName, error: e });
-      return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
 
     return this.repo.addAttachment(activityId, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
@@ -143,7 +143,7 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
         return ErrCode(MessageCode.FILE_NOT_FOUND);
       }
       this.logger.error("[PracticalActivityBaseService.getAttachmentDownloadUrl] storage error", { attachmentId, error: e });
-      return Err("Greška pri dobijanju download linka",  StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 

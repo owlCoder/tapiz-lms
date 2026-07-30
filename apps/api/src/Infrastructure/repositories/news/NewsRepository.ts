@@ -6,8 +6,9 @@ import { NewsPost } from "../../../Domain/models/NewsPost";
 import type { CreateNewsPostDto } from "../../../Domain/dto/news/CreateNewsPostDto";
 import type { UpdateNewsPostDto } from "../../../Domain/dto/news/UpdateNewsPostDto";
 import type { Result } from "../../../shared/result";
-import { Ok, Err, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { repoTry } from "../repoTry";
 
 function toModel(row: typeof newsPosts.$inferSelect): NewsPost {
   return Object.assign(new NewsPost(), {
@@ -28,31 +29,27 @@ function toModel(row: typeof newsPosts.$inferSelect): NewsPost {
 export class NewsRepository implements INewsRepository {
   constructor(private readonly db: Db) {}
 
-  async listAll(limit = 200): Promise<Result<NewsPost[]>> {
-    try {
+  listAll(limit = 200): Promise<Result<NewsPost[]>> {
+    return repoTry("NewsRepository.listAll", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(newsPosts).orderBy(desc(newsPosts.created_at)).limit(limit);
-      return Ok(rows.map(toModel));
-    } catch {
-      return Err("Greška pri učitavanju vesti", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(toModel);
+    });
   }
 
-  async listPublic(limit = 200): Promise<Result<NewsPost[]>> {
-    try {
+  listPublic(limit = 200): Promise<Result<NewsPost[]>> {
+    return repoTry("NewsRepository.listPublic", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select()
         .from(newsPosts)
         .where(eq(newsPosts.is_published, true))
         .orderBy(desc(newsPosts.published_at), desc(newsPosts.created_at))
         .limit(limit);
-      return Ok(rows.map(toModel));
-    } catch {
-      return Err("Greška pri učitavanju javnih vesti", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(toModel);
+    });
   }
 
-  async create(authorId: number, dto: CreateNewsPostDto): Promise<Result<NewsPost>> {
-    try {
+  create(authorId: number, dto: CreateNewsPostDto): Promise<Result<NewsPost>> {
+    return repoTry("NewsRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const now = new Date();
       const isPublished = dto.published ?? false;
       const [row] = await this.db
@@ -70,14 +67,12 @@ export class NewsRepository implements INewsRepository {
           published_at: isPublished ? now : null,
         })
         .returning();
-      return Ok(toModel(row));
-    } catch {
-      return Err("Greška pri kreiranju vesti", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toModel(row);
+    });
   }
 
-  async update(id: number, dto: UpdateNewsPostDto): Promise<Result<NewsPost>> {
-    try {
+  update(id: number, dto: UpdateNewsPostDto): Promise<Result<NewsPost>> {
+    return repoTry("NewsRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const [existing] = await this.db.select().from(newsPosts).where(eq(newsPosts.id, id)).limit(1);
       if (!existing) return ErrCode(MessageCode.NEWS_NOT_FOUND);
 
@@ -100,19 +95,15 @@ export class NewsRepository implements INewsRepository {
         .where(eq(newsPosts.id, id))
         .returning();
 
-      return Ok(toModel(row));
-    } catch {
-      return Err("Greška pri ažuriranju vesti", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toModel(row);
+    });
   }
 
-  async delete(id: number): Promise<Result<boolean>> {
-    try {
+  delete(id: number): Promise<Result<boolean>> {
+    return repoTry("NewsRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db.delete(newsPosts).where(eq(newsPosts.id, id));
-      return Ok((result.rowCount ?? 0) > 0);
-    } catch {
-      return Err("Greška pri brisanju vesti", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return (result.rowCount ?? 0) > 0;
+    });
   }
 }
 

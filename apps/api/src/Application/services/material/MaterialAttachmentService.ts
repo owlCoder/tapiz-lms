@@ -1,5 +1,5 @@
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { MAX_ATTACHMENT_SIZE, ALLOWED_ATTACHMENT_MIME_TYPES } from "../../../shared/fileUpload";
 import { MaterialAttachment } from "../../../Domain/models/MaterialAttachment";
 import type { IMaterialRepository } from "../../../Domain/repositories/material/IMaterialRepository";
@@ -51,7 +51,7 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, scope, `assistant:${assistantId}`, `materials/${materialId}`, true);
     } catch (e) {
       this.logger.error("[MaterialAttachmentService.upload] storage error", { materialId, fileName, error: e });
-      return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
 
     return this.attachmentRepo.create(materialId, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
@@ -122,7 +122,7 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
         return ErrCode(MessageCode.FILE_NOT_FOUND);
       }
       this.logger.error("[MaterialAttachmentService.getDownloadUrl] storage error", { attachmentId, error: e });
-      return Err("Greška pri dobijanju download linka",  StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 }

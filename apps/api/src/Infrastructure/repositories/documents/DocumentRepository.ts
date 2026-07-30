@@ -6,20 +6,19 @@ import type { IDocumentRepository, LeaseRow } from "../../../Domain/repositories
 import type { DocumentTreeDto } from "../../../Domain/dto/documents/DocumentTreeDto";
 import type { SharePermission } from "../../../Domain/dto/documents/DocumentPermission";
 import type { DocumentShareListItem } from "../../../Domain/dto/documents/DocumentShareDto";
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { MessageCode } from "../../../shared/errorCode";
 import {
-  buildDocumentTree,
-  buildDocumentUpdates,
-  mapDocumentRow,
-  toLeaseRow,
+  buildDocumentTree, buildDocumentUpdates, mapDocumentRow, toLeaseRow
 } from "./documentRepositoryHelpers";
+import { repoTry } from "../repoTry";
 
 export class DocumentRepository implements IDocumentRepository {
   constructor(private readonly db: Db) {}
 
-  async findTreeBySubject(subjectId: number, assistantId: number): Promise<Result<DocumentTreeDto>> {
-    try {
+  findTreeBySubject(subjectId: number, assistantId: number): Promise<Result<DocumentTreeDto>> {
+    return repoTry("DocumentRepository.findTreeBySubject", MessageCode.INTERNAL_ERROR, async () => {
       const [folderRows, docRows, folderShareRows, docShareRows] = await Promise.all([
         this.db.select().from(documentFolders).where(eq(documentFolders.subject_id, subjectId)),
         // Tree view only needs these 6 columns (see buildDocumentTree's docRows param) — the
@@ -59,19 +58,15 @@ export class DocumentRepository implements IDocumentRepository {
           .innerJoin(documents, eq(documentShares.document_id, documents.id))
           .where(and(eq(documentShares.assistant_id, assistantId), eq(documents.subject_id, subjectId))),
       ]);
-      return Ok(buildDocumentTree(subjectId, assistantId, folderRows, docRows, folderShareRows, docShareRows));
-    } catch {
-      return Err("Greška pri učitavanju dokumenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return buildDocumentTree(subjectId, assistantId, folderRows, docRows, folderShareRows, docShareRows);
+    });
   }
 
-  async findById(id: number): Promise<Result<Document | null>> {
-    try {
+  findById(id: number): Promise<Result<Document | null>> {
+    return repoTry("DocumentRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.select().from(documents).where(eq(documents.id, id));
-      return Ok(row ? mapDocumentRow(row) : null);
-    } catch {
-      return Err("Greška pri učitavanju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row ? mapDocumentRow(row) : null;
+    });
   }
 
   async create(params: {
@@ -89,8 +84,9 @@ export class DocumentRepository implements IDocumentRepository {
         ...(params.content !== undefined ? { content: params.content } : {}),
       }).returning();
       return Ok(mapDocumentRow(row));
-    } catch {
-      return Err("Greška pri kreiranju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[DocumentRepository.create]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
@@ -102,8 +98,9 @@ export class DocumentRepository implements IDocumentRepository {
       const [row] = await this.db.update(documents).set(updates).where(eq(documents.id, id)).returning();
       if (!row) return ErrCode(MessageCode.DOCUMENT_NOT_FOUND);
       return Ok(mapDocumentRow(row));
-    } catch {
-      return Err("Greška pri ažuriranju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[DocumentRepository.updateFields]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
@@ -118,18 +115,17 @@ export class DocumentRepository implements IDocumentRepository {
         sql`${documents.editing_expires_at} > now()`,
       )).returning();
       return Ok(row ? mapDocumentRow(row) : null);
-    } catch {
-      return Err("Greška pri ažuriranju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[DocumentRepository.updateWithLease]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async delete(id: number): Promise<Result<void>> {
-    try {
+  delete(id: number): Promise<Result<void>> {
+    return repoTry("DocumentRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(documents).where(eq(documents.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
   async duplicate(source: Document, params: {
@@ -148,13 +144,14 @@ export class DocumentRepository implements IDocumentRepository {
         sort_order: params.sortOrder,
       }).returning();
       return Ok(mapDocumentRow(row));
-    } catch {
-      return Err("Greška pri dupliranju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[DocumentRepository.duplicate]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async move(id: number, params: { subjectId: number; folderId: number | null; sortOrder: number }): Promise<Result<Document>> {
-    try {
+  move(id: number, params: { subjectId: number; folderId: number | null; sortOrder: number }): Promise<Result<Document>> {
+    return repoTry("DocumentRepository.move", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.update(documents).set({
         subject_id: params.subjectId,
         folder_id: params.folderId,
@@ -162,14 +159,12 @@ export class DocumentRepository implements IDocumentRepository {
         updatedAt: new Date(),
       }).where(eq(documents.id, id)).returning();
       if (!row) return ErrCode(MessageCode.DOCUMENT_NOT_FOUND);
-      return Ok(mapDocumentRow(row));
-    } catch {
-      return Err("Greška pri premeštanju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return mapDocumentRow(row);
+    });
   }
 
-  async maxSortOrder(subjectId: number, folderId: number | null): Promise<Result<number>> {
-    try {
+  maxSortOrder(subjectId: number, folderId: number | null): Promise<Result<number>> {
+    return repoTry("DocumentRepository.maxSortOrder", MessageCode.INTERNAL_ERROR, async () => {
       const [r] = await this.db
         .select({ max: sql<number>`COALESCE(MAX(${documents.sort_order}), 0)` })
         .from(documents)
@@ -177,14 +172,12 @@ export class DocumentRepository implements IDocumentRepository {
           eq(documents.subject_id, subjectId),
           folderId === null ? isNull(documents.folder_id) : eq(documents.folder_id, folderId),
         ));
-      return Ok(r?.max ?? 0);
-    } catch {
-      return Err("Greška pri čitanju redosleda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return r?.max ?? 0;
+    });
   }
 
-  async acquireLease(id: number, assistantId: number, sessionId: string, ttlSeconds: number): Promise<Result<LeaseRow | null>> {
-    try {
+  acquireLease(id: number, assistantId: number, sessionId: string, ttlSeconds: number): Promise<Result<LeaseRow | null>> {
+    return repoTry("DocumentRepository.acquireLease", MessageCode.INTERNAL_ERROR, async () => {
       // Single atomic conditional UPDATE (no multi-round-trip transaction — Vercel rule).
       // The lease can be taken when it is free, expired, already this session's, or held by THIS
       // SAME assistant. The last case lets a refresh or the owner's other tab reclaim its own stale
@@ -204,14 +197,12 @@ export class DocumentRepository implements IDocumentRepository {
           eq(documents.editing_by_assistant_id, assistantId),
         ),
       )).returning();
-      return Ok(row ? toLeaseRow(row) : null);
-    } catch {
-      return Err("Greška pri zaključavanju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row ? toLeaseRow(row) : null;
+    });
   }
 
-  async refreshLease(id: number, sessionId: string, ttlSeconds: number): Promise<Result<LeaseRow | null>> {
-    try {
+  refreshLease(id: number, sessionId: string, ttlSeconds: number): Promise<Result<LeaseRow | null>> {
+    return repoTry("DocumentRepository.refreshLease", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.update(documents).set({
         editing_expires_at: sql`now() + (${ttlSeconds} * interval '1 second')`,
       }).where(and(
@@ -219,49 +210,41 @@ export class DocumentRepository implements IDocumentRepository {
         eq(documents.editing_session_id, sessionId),
         sql`${documents.editing_expires_at} > now()`,
       )).returning();
-      return Ok(row ? toLeaseRow(row) : null);
-    } catch {
-      return Err("Greška pri produžavanju zaključavanja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row ? toLeaseRow(row) : null;
+    });
   }
 
-  async releaseLeaseBestEffort(id: number, sessionId: string): Promise<Result<void>> {
-    try {
+  releaseLeaseBestEffort(id: number, sessionId: string): Promise<Result<void>> {
+    return repoTry("DocumentRepository.releaseLeaseBestEffort", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(documents).set({
         editing_session_id: null,
         editing_by_assistant_id: null,
         editing_expires_at: null,
       }).where(and(eq(documents.id, id), eq(documents.editing_session_id, sessionId)));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri otključavanju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async findDocumentShare(documentId: number, assistantId: number): Promise<Result<SharePermission | null>> {
-    try {
+  findDocumentShare(documentId: number, assistantId: number): Promise<Result<SharePermission | null>> {
+    return repoTry("DocumentRepository.findDocumentShare", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.select({ permission: documentShares.permission })
         .from(documentShares)
         .where(and(eq(documentShares.document_id, documentId), eq(documentShares.assistant_id, assistantId)));
-      return Ok(row ? (row.permission as SharePermission) : null);
-    } catch {
-      return Err("Greška pri proveri deljenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row ? (row.permission as SharePermission) : null;
+    });
   }
 
-  async findFolderShareForDocument(folderId: number, assistantId: number): Promise<Result<SharePermission | null>> {
-    try {
+  findFolderShareForDocument(folderId: number, assistantId: number): Promise<Result<SharePermission | null>> {
+    return repoTry("DocumentRepository.findFolderShareForDocument", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.select({ permission: documentShares.permission })
         .from(documentShares)
         .where(and(eq(documentShares.folder_id, folderId), eq(documentShares.assistant_id, assistantId)));
-      return Ok(row ? (row.permission as SharePermission) : null);
-    } catch {
-      return Err("Greška pri proveri deljenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row ? (row.permission as SharePermission) : null;
+    });
   }
 
-  async listDocumentShares(documentId: number): Promise<Result<DocumentShareListItem[]>> {
-    try {
+  listDocumentShares(documentId: number): Promise<Result<DocumentShareListItem[]>> {
+    return repoTry("DocumentRepository.listDocumentShares", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({
           assistantId: assistants.id,
@@ -273,33 +256,27 @@ export class DocumentRepository implements IDocumentRepository {
         .from(documentShares)
         .innerJoin(assistants, eq(assistants.id, documentShares.assistant_id))
         .where(eq(documentShares.document_id, documentId));
-      return Ok(rows.map((r) => ({ ...r, permission: r.permission as SharePermission })));
-    } catch {
-      return Err("Greška pri učitavanju deljenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map((r) => ({ ...r, permission: r.permission as SharePermission }));
+    });
   }
 
-  async upsertDocumentShare(documentId: number, assistantId: number, permission: SharePermission, sharedBy: number): Promise<Result<void>> {
-    try {
+  upsertDocumentShare(documentId: number, assistantId: number, permission: SharePermission, sharedBy: number): Promise<Result<void>> {
+    return repoTry("DocumentRepository.upsertDocumentShare", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.insert(documentShares)
         .values({ document_id: documentId, assistant_id: assistantId, permission, shared_by: sharedBy })
         .onConflictDoUpdate({
           target: [documentShares.document_id, documentShares.assistant_id],
           set: { permission, shared_by: sharedBy },
         });
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri deljenju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async removeDocumentShare(documentId: number, assistantId: number): Promise<Result<void>> {
-    try {
+  removeDocumentShare(documentId: number, assistantId: number): Promise<Result<void>> {
+    return repoTry("DocumentRepository.removeDocumentShare", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(documentShares)
         .where(and(eq(documentShares.document_id, documentId), eq(documentShares.assistant_id, assistantId)));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ukidanju deljenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

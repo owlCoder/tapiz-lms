@@ -1,16 +1,7 @@
 import { and, asc, eq, gt, gte, inArray, isNull, lte, notExists, or, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
-  assistants,
-  quizAttempts,
-  quizzes,
-  scoreCells,
-  scoreColumns,
-  scoreRows,
-  scoreSheets,
-  students,
-  studentSubjects,
-  subjects,
+  assistants, quizAttempts, quizzes, scoreCells, scoreColumns, scoreRows, scoreSheets, students, studentSubjects, subjects
 } from "../../db/schema";
 import type {
   DigestRecipientRow,
@@ -20,8 +11,8 @@ import type {
   StudentDigestRecipientRow,
 } from "../../../Domain/repositories/digest/IDigestRepository";
 import type { DigestRunCadence } from "../../../Domain/models/DigestCadence";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { Result, Ok, ErrCodeFrom } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { getAppLogger } from "../../logging/appLogger";
 
 export class DigestRepository implements IDigestRepository {
@@ -53,7 +44,8 @@ export class DigestRepository implements IDigestRepository {
       return Ok(rows);
     } catch (err) {
       getAppLogger().error("[DigestRepository.findStaffRecipients]", err);
-      return Err("Greška pri učitavanju primalaca izveštaja", StatusByCode[ErrorCode.INTERNAL]);
+      getAppLogger().error("[DigestRepository.findStaffRecipients]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -81,7 +73,8 @@ export class DigestRepository implements IDigestRepository {
       return Ok(rows);
     } catch (err) {
       getAppLogger().error("[DigestRepository.findStudentRecipients]", err);
-      return Err("Greška pri učitavanju primalaca izveštaja", StatusByCode[ErrorCode.INTERNAL]);
+      getAppLogger().error("[DigestRepository.findStudentRecipients]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -145,7 +138,8 @@ export class DigestRepository implements IDigestRepository {
       );
     } catch (err) {
       getAppLogger().error("[DigestRepository.findUpcomingDeadlines]", err);
-      return Err("Greška pri učitavanju rokova", StatusByCode[ErrorCode.INTERNAL]);
+      getAppLogger().error("[DigestRepository.findUpcomingDeadlines]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -217,7 +211,8 @@ export class DigestRepository implements IDigestRepository {
       );
     } catch (err) {
       getAppLogger().error("[DigestRepository.findRecentGrades]", err);
-      return Err("Greška pri učitavanju rezultata", StatusByCode[ErrorCode.INTERNAL]);
+      getAppLogger().error("[DigestRepository.findRecentGrades]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 }

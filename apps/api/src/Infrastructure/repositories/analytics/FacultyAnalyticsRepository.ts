@@ -1,8 +1,8 @@
 import { eq, and, count, gte, lte, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { subjects, quizzes, posts, sessions, assistants, students } from "../../db/schema";
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { type Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type {
   AssistantWorkloadKpi,
   DepartmentComparisonRow,
@@ -12,12 +12,13 @@ import type {
 } from "../../../Domain/dto/analytics/FacultyAnalyticsDto";
 import type { IFacultyAnalyticsRepository } from "../../../Domain/repositories/analytics/IFacultyAnalyticsRepository";
 import { computeHealthScore, toNumberSafe } from "./healthScoreCalculator";
+import { repoTry } from "../repoTry";
 
 export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
   constructor(private readonly db: Db) {}
 
-  async getKpiSummary(facultyId: number, sinceDate: Date): Promise<Result<FacultyKpiSummary>> {
-    try {
+  getKpiSummary(facultyId: number, sinceDate: Date): Promise<Result<FacultyKpiSummary>> {
+    return repoTry("FacultyAnalyticsRepository.getKpiSummary", MessageCode.INTERNAL_ERROR, async () => {
       // 1. Get subjects for this faculty via assistant → facultyId join
       const subjectRows = await this.db
         .select({ id: subjects.id, name: subjects.name })
@@ -26,7 +27,7 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         .where(eq(assistants.facultyId, facultyId));
 
       if (subjectRows.length === 0) {
-        return Ok({ subjectActivity: [], atRiskStudents: [], totalActiveAssistants: 0, totalActiveStudents: 0 });
+        return { subjectActivity: [], atRiskStudents: [], totalActiveAssistants: 0, totalActiveStudents: 0 };
       }
 
       const subjectIds = subjectRows.map(s => s.id);
@@ -93,15 +94,13 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         avgAttendanceRate: null,
       }));
 
-      return Ok({
+      return {
         subjectActivity,
         atRiskStudents:        [],
         totalActiveAssistants: Number(assistantCountRow[0]?.cnt ?? 0),
         totalActiveStudents:   Number(studentCountRow[0]?.cnt ?? 0),
-      });
-    } catch {
-      return Err("Greška pri učitavanju analitike", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      };
+    });
   }
 
   /**
@@ -111,8 +110,8 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
    * hands the raw rows to `computeHealthScore` (`healthScoreCalculator.ts`) for the actual scoring
    * — see that function's doc comment for the weighting/banding rationale.
    */
-  async getHealthScore(facultyId: number, sinceDate: Date): Promise<Result<FacultyHealthScore>> {
-    try {
+  getHealthScore(facultyId: number, sinceDate: Date): Promise<Result<FacultyHealthScore>> {
+    return repoTry("FacultyAnalyticsRepository.getHealthScore", MessageCode.INTERNAL_ERROR, async () => {
       const [attendanceRow, gradesRow, assistantActivityRow, logCountRow, licenseRow] = await Promise.all([
         // Attendance: faculty-wide attended / (enrolled * sessions), sessions created since sinceDate.
         this.db.execute(sql`
@@ -184,17 +183,15 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         `),
       ]);
 
-      return Ok(computeHealthScore({
+      return computeHealthScore({
         attendance: attendanceRow.rows[0] as { attended?: number; possible?: number } | undefined,
         grades: gradesRow.rows[0] as { passed?: number; graded?: number } | undefined,
         assistantActivity: assistantActivityRow.rows[0] as { total?: number; recent?: number } | undefined,
         logCount: logCountRow.rows[0] as { cnt?: number } | undefined,
         license: licenseRow.rows[0] as { subjects_used?: number; max_subjects?: number | null } | undefined,
         sinceDate,
-      }));
-    } catch {
-      return Err("Greška pri učitavanju ocene stanja fakulteta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      });
+    });
   }
 
   /**
@@ -203,8 +200,8 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
    * `subject_assistants`, deduplicated), how many sessions were created across those subjects
    * since `sinceDate`, and how many distinct students are enrolled across them.
    */
-  async getAssistantWorkload(facultyId: number, sinceDate: Date): Promise<Result<AssistantWorkloadKpi[]>> {
-    try {
+  getAssistantWorkload(facultyId: number, sinceDate: Date): Promise<Result<AssistantWorkloadKpi[]>> {
+    return repoTry("FacultyAnalyticsRepository.getAssistantWorkload", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.execute(sql`
         WITH assistant_subjects AS (
           SELECT sub.assistant_id AS assistant_id, sub.id AS subject_id
@@ -241,10 +238,8 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         sessionCount: toNumberSafe(row.session_count),
         studentCount: toNumberSafe(row.student_count),
       }));
-      return Ok(workload);
-    } catch {
-      return Err("Greška pri učitavanju opterećenja asistenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return workload;
+    });
   }
 
   /**
@@ -255,8 +250,8 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
    * A subject's department comes from `subjects.department_id` directly (not via its assistant) —
    * a subject and its assistant can belong to different departments.
    */
-  async getDepartmentComparison(facultyId: number, sinceDate: Date): Promise<Result<DepartmentComparisonRow[]>> {
-    try {
+  getDepartmentComparison(facultyId: number, sinceDate: Date): Promise<Result<DepartmentComparisonRow[]>> {
+    return repoTry("FacultyAnalyticsRepository.getDepartmentComparison", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.execute(sql`
         WITH faculty_departments AS (
           SELECT id, name FROM departments WHERE faculty_id = ${facultyId}
@@ -346,9 +341,7 @@ export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
         avgGrade: row.avg_grade == null ? null : Number(row.avg_grade),
       }));
 
-      return Ok(comparison);
-    } catch {
-      return Err("Greška pri učitavanju poređenja odseka", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return comparison;
+    });
   }
 }

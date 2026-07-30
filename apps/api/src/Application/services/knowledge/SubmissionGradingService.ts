@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { SubmissionFile } from "../../../Domain/models/SubmissionFile";
 import type { IPracticalActivityRepository } from "../../../Domain/repositories/knowledge/practical/IPracticalActivityRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
@@ -64,7 +64,7 @@ export class SubmissionGradingService implements ISubmissionGradingService {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, scope, `student:${studentId}`, `submissions/${activityId}/${studentId}`, false);
     } catch (e) {
       this.logger.error("[SubmissionGradingService.uploadSubmissionFile] storage error", { activityId, studentId, fileName, error: e });
-      return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
 
     return this.repo.addSubmissionFile(submissionResult.value.id, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size, contentHash);
@@ -133,7 +133,7 @@ export class SubmissionGradingService implements ISubmissionGradingService {
         return ErrCode(MessageCode.FILE_NOT_FOUND);
       }
       this.logger.error("[SubmissionGradingService.getSubmissionFileDownloadUrl] storage error", { fileId, error: e });
-      return Err("Greška pri dobijanju download linka",  StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 

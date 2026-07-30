@@ -11,8 +11,10 @@ import type {
 } from "../../../Domain/dto/documents/DocumentTemplateDto";
 import type { TiptapDoc } from "../../../Domain/dto/documents/TiptapContent";
 import type { FooterConfig, HeaderConfig, PageConfig } from "../../../Domain/dto/documents/DocumentConfig";
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { MessageCode } from "../../../shared/errorCode";
+import { repoTry } from "../repoTry";
 
 /** Postgres unique-violation; surfaces as a friendly duplicate-name message rather than a 500. */
 const PG_UNIQUE_VIOLATION = "23505";
@@ -57,8 +59,8 @@ function toListItem(row: ListRow): DocumentTemplateListItem {
 export class DocumentTemplateRepository implements IDocumentTemplateRepository {
   constructor(private readonly db: Db) {}
 
-  async listByFaculty(facultyId: number): Promise<Result<DocumentTemplateListItem[]>> {
-    try {
+  listByFaculty(facultyId: number): Promise<Result<DocumentTemplateListItem[]>> {
+    return repoTry("DocumentTemplateRepository.listByFaculty", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select(LIST_COLUMNS)
         .from(documentTemplates)
@@ -66,14 +68,12 @@ export class DocumentTemplateRepository implements IDocumentTemplateRepository {
         .leftJoin(assistants, eq(documentTemplates.created_by, assistants.id))
         .where(eq(documentTemplates.faculty_id, facultyId))
         .orderBy(desc(documentTemplates.createdAt));
-      return Ok(rows.map(toListItem));
-    } catch {
-      return Err("Greška pri učitavanju šablona", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(toListItem);
+    });
   }
 
-  async findById(id: number, facultyId: number): Promise<Result<DocumentTemplateDetail | null>> {
-    try {
+  findById(id: number, facultyId: number): Promise<Result<DocumentTemplateDetail | null>> {
+    return repoTry("DocumentTemplateRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .select({
           ...LIST_COLUMNS,
@@ -89,17 +89,15 @@ export class DocumentTemplateRepository implements IDocumentTemplateRepository {
         .where(and(eq(documentTemplates.id, id), eq(documentTemplates.faculty_id, facultyId)))
         .limit(1);
 
-      if (!row) return Ok(null);
-      return Ok({
+      if (!row) return null;
+      return {
         ...toListItem(row),
         content: row.content as TiptapDoc,
         headerConfig: row.headerConfig as HeaderConfig,
         footerConfig: row.footerConfig as FooterConfig,
         pageConfig: row.pageConfig as PageConfig,
-      });
-    } catch {
-      return Err("Greška pri učitavanju šablona", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      };
+    });
   }
 
   async create(row: CreateTemplateRow): Promise<Result<DocumentTemplateListItem>> {
@@ -134,9 +132,11 @@ export class DocumentTemplateRepository implements IDocumentTemplateRepository {
       });
     } catch (error) {
       if (isUniqueViolation(error)) {
-        return Err("Šablon sa tim nazivom već postoji", StatusByCode[ErrorCode.CONFLICT]);
+        getAppLogger().error("[DocumentTemplateRepository.create]", error);
+        return ErrCodeFrom(MessageCode.INTERNAL_ERROR, error);
       }
-      return Err("Greška pri čuvanju šablona", StatusByCode[ErrorCode.INTERNAL]);
+      getAppLogger().error("[DocumentTemplateRepository.create]", error);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, error);
     }
   }
 
@@ -171,21 +171,21 @@ export class DocumentTemplateRepository implements IDocumentTemplateRepository {
       });
     } catch (error) {
       if (isUniqueViolation(error)) {
-        return Err("Šablon sa tim nazivom već postoji", StatusByCode[ErrorCode.CONFLICT]);
+        getAppLogger().error("[DocumentTemplateRepository.rename]", error);
+        return ErrCodeFrom(MessageCode.INTERNAL_ERROR, error);
       }
-      return Err("Greška pri izmeni šablona", StatusByCode[ErrorCode.INTERNAL]);
+      getAppLogger().error("[DocumentTemplateRepository.rename]", error);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, error);
     }
   }
 
-  async remove(id: number, facultyId: number): Promise<Result<boolean>> {
-    try {
+  remove(id: number, facultyId: number): Promise<Result<boolean>> {
+    return repoTry("DocumentTemplateRepository.remove", MessageCode.INTERNAL_ERROR, async () => {
       const deleted = await this.db
         .delete(documentTemplates)
         .where(and(eq(documentTemplates.id, id), eq(documentTemplates.faculty_id, facultyId)))
         .returning({ id: documentTemplates.id });
-      return Ok(deleted.length > 0);
-    } catch {
-      return Err("Greška pri brisanju šablona", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return deleted.length > 0;
+    });
   }
 }

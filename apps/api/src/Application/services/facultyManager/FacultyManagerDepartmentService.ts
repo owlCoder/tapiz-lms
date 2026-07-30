@@ -5,8 +5,8 @@ import type { Chair } from "../../../Domain/models/Chair";
 import type { Department } from "../../../Domain/models/Department";
 import type { Subject } from "../../../Domain/models/Subject";
 import type { ChairUpdateDto, DepartmentUpdateDto } from "../../../Domain/dto/facultyManager/FacultyManagerPayloadDto";
-import { Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { ensureFacultyChair, ensureFacultyDepartment } from "./facultyManagerShared";
 
 type SubjectListItem = Pick<Subject, "id" | "name" | "code" | "isActive" | "departmentId" | "assistant_id" | "weeklyHours" | "studyProgramId">;
@@ -20,18 +20,18 @@ export class FacultyManagerDepartmentService {
 
   /** Subjects owned by this faculty, with their current department (or null = "Unassigned"). Optional `studyProgramId` scopes to one program (for the timetable generate-version form's auto-populate). */
   async getSubjects(facultyId: number, studyProgramId?: number): Promise<Result<SubjectListItem[]>> {
-    if (!this.subjectRepo) return Err("Repozitorijum predmeta nije dostupan", StatusByCode[ErrorCode.INTERNAL]);
+    if (!this.subjectRepo) return ErrCode(MessageCode.INTERNAL_ERROR);
     return this.subjectRepo.findByFaculty(facultyId, studyProgramId);
   }
 
   /** Assigns (or clears, when `departmentId` is null) a subject's department link. */
   async assignSubjectDepartment(subjectId: number, facultyId: number, departmentId: number | null): Promise<Result<void>> {
-    if (!this.subjectRepo) return Err("Repozitorijum predmeta nije dostupan", StatusByCode[ErrorCode.INTERNAL]);
+    if (!this.subjectRepo) return ErrCode(MessageCode.INTERNAL_ERROR);
 
     const subjects = await this.subjectRepo.findByFaculty(facultyId);
     if (!subjects.ok) return subjects;
     if (!subjects.value.some((s) => s.id === subjectId)) {
-      return Err("Predmet ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.SUBJECT_DOES_NOT_BELONG);
     }
 
     if (departmentId != null) {
@@ -39,7 +39,6 @@ export class FacultyManagerDepartmentService {
         this.departmentRepo,
         departmentId,
         facultyId,
-        "Departman ne pripada vašem fakultetu",
       );
       if (!department.ok) return department;
     }
@@ -60,7 +59,6 @@ export class FacultyManagerDepartmentService {
       this.departmentRepo,
       id,
       facultyId,
-      "Departman nije pronađen ili ne pripada vašem fakultetu",
     );
     if (!department.ok) return department;
     return this.departmentRepo.update(id, data);
@@ -71,7 +69,6 @@ export class FacultyManagerDepartmentService {
       this.departmentRepo,
       id,
       facultyId,
-      "Departman nije pronađen ili ne pripada vašem fakultetu",
     );
     if (!department.ok) return department;
     return this.departmentRepo.delete(id);
@@ -82,7 +79,6 @@ export class FacultyManagerDepartmentService {
       this.departmentRepo,
       departmentId,
       facultyId,
-      "Departman ne pripada vašem fakultetu",
     );
     if (!department.ok) return department;
     return this.chairRepo.findByDepartment(departmentId);
@@ -93,7 +89,6 @@ export class FacultyManagerDepartmentService {
       this.departmentRepo,
       departmentId,
       facultyId,
-      "Departman ne pripada vašem fakultetu",
     );
     if (!department.ok) return department;
     return this.chairRepo.create({ departmentId, name, shortName: shortName ?? null, isActive: true });
@@ -105,8 +100,6 @@ export class FacultyManagerDepartmentService {
       this.departmentRepo,
       id,
       facultyId,
-      "Katedra nije pronađena",
-      "Katedra ne pripada vašem fakultetu",
     );
     if (!chair.ok) return chair;
     return this.chairRepo.update(id, data);
@@ -118,8 +111,6 @@ export class FacultyManagerDepartmentService {
       this.departmentRepo,
       id,
       facultyId,
-      "Katedra nije pronađena",
-      "Katedra ne pripada vašem fakultetu",
     );
     if (!chair.ok) return chair;
     return this.chairRepo.delete(id);

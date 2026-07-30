@@ -1,16 +1,14 @@
 import { and, asc, eq, inArray, notExists, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
-  projectTeamMembers,
-  projectTeams,
-  students,
-  studentSubjects,
-  type ProjectTeamRow,
+  projectTeamMembers, projectTeams, students, studentSubjects, type ProjectTeamRow
 } from "../../db/schema";
 import type { ITeamRepository } from "../../../Domain/repositories/team/ITeamRepository";
 import type { TeamDto, TeamMemberDto } from "../../../Domain/dto/team/TeamDto";
-import { Ok, Err, ErrCode, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, ErrCode, type Result, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { MessageCode } from "../../../shared/errorCode";
+import { repoTry } from "../repoTry";
 
 function isUniqueViolation(e: unknown): boolean {
   return typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505";
@@ -56,60 +54,50 @@ export class TeamRepository implements ITeamRepository {
     return byTeam;
   }
 
-  async listBySubject(subjectId: number): Promise<Result<TeamDto[]>> {
-    try {
+  listBySubject(subjectId: number): Promise<Result<TeamDto[]>> {
+    return repoTry("TeamRepository.listBySubject", MessageCode.INTERNAL_ERROR, async () => {
       const teams = await this.db.select().from(projectTeams)
         .where(eq(projectTeams.subject_id, subjectId))
         .orderBy(asc(projectTeams.name), asc(projectTeams.id));
       const members = await this.loadMembers(teams.map((t) => t.id));
-      return Ok(teams.map((t) => this.mapTeam(t, members.get(t.id) ?? [])));
-    } catch {
-      return Err("Greška pri učitavanju timova", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return teams.map((t) => this.mapTeam(t, members.get(t.id) ?? []));
+    });
   }
 
-  async getById(teamId: number): Promise<Result<TeamDto>> {
-    try {
+  getById(teamId: number): Promise<Result<TeamDto>> {
+    return repoTry("TeamRepository.getById", MessageCode.INTERNAL_ERROR, async () => {
       const [team] = await this.db.select().from(projectTeams).where(eq(projectTeams.id, teamId));
       if (!team) return ErrCode(MessageCode.TEAM_NOT_FOUND);
       const members = await this.loadMembers([team.id]);
-      return Ok(this.mapTeam(team, members.get(team.id) ?? []));
-    } catch {
-      return Err("Greška pri učitavanju tima", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return this.mapTeam(team, members.get(team.id) ?? []);
+    });
   }
 
-  async create(subjectId: number, name: string, scoreColumnId?: number | null): Promise<Result<TeamDto>> {
-    try {
+  create(subjectId: number, name: string, scoreColumnId?: number | null): Promise<Result<TeamDto>> {
+    return repoTry("TeamRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.insert(projectTeams)
         .values({ subject_id: subjectId, name, scoreColumnId: scoreColumnId ?? null })
         .returning();
-      return Ok(this.mapTeam(row, []));
-    } catch {
-      return Err("Greška pri kreiranju tima", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return this.mapTeam(row, []);
+    });
   }
 
-  async update(teamId: number, data: { name?: string; scoreColumnId?: number | null }): Promise<Result<TeamDto>> {
-    try {
+  update(teamId: number, data: { name?: string; scoreColumnId?: number | null }): Promise<Result<TeamDto>> {
+    return repoTry("TeamRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const values: Partial<typeof projectTeams.$inferInsert> = {};
       if (data.name !== undefined) values.name = data.name;
       if (data.scoreColumnId !== undefined) values.scoreColumnId = data.scoreColumnId;
       const [row] = await this.db.update(projectTeams).set(values).where(eq(projectTeams.id, teamId)).returning();
       if (!row) return ErrCode(MessageCode.TEAM_NOT_FOUND);
       return this.getById(row.id);
-    } catch {
-      return Err("Greška pri izmeni tima", StatusByCode[ErrorCode.INTERNAL]);
-    }
+    });
   }
 
-  async delete(teamId: number): Promise<Result<void>> {
-    try {
+  delete(teamId: number): Promise<Result<void>> {
+    return repoTry("TeamRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(projectTeams).where(eq(projectTeams.id, teamId));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju tima", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
   async addMember(teamId: number, subjectId: number, studentId: number): Promise<Result<boolean>> {
@@ -119,12 +107,13 @@ export class TeamRepository implements ITeamRepository {
       return Ok(true);
     } catch (e) {
       if (isUniqueViolation(e)) return Ok(false);
-      return Err("Greška pri dodavanju člana tima", StatusByCode[ErrorCode.INTERNAL]);
+      getAppLogger().error("[TeamRepository.addMember]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async addMembersBulk(teamId: number, subjectId: number, studentIds: number[]): Promise<Result<{ added: number[]; duplicates: number[] }>> {
-    try {
+  addMembersBulk(teamId: number, subjectId: number, studentIds: number[]): Promise<Result<{ added: number[]; duplicates: number[] }>> {
+    return repoTry("TeamRepository.addMembersBulk", MessageCode.INTERNAL_ERROR, async () => {
       // Three round trips total (enrollment SELECT, dedup SELECT, one multi-row INSERT) instead
       // of a loop of single add-member calls — keeps this serverless-friendly under the Aiven
       // connection limit regardless of how many students are selected. Sequential, not
@@ -147,25 +136,21 @@ export class TeamRepository implements ITeamRepository {
           toInsert.map((studentId) => ({ team_id: teamId, subject_id: subjectId, student_id: studentId })),
         );
       }
-      return Ok({ added: toInsert, duplicates });
-    } catch {
-      return Err("Greška pri dodavanju članova tima", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return { added: toInsert, duplicates };
+    });
   }
 
-  async removeMember(teamId: number, studentId: number): Promise<Result<boolean>> {
-    try {
+  removeMember(teamId: number, studentId: number): Promise<Result<boolean>> {
+    return repoTry("TeamRepository.removeMember", MessageCode.INTERNAL_ERROR, async () => {
       const deleted = await this.db.delete(projectTeamMembers)
         .where(and(eq(projectTeamMembers.team_id, teamId), eq(projectTeamMembers.student_id, studentId)))
         .returning({ id: projectTeamMembers.id });
-      return Ok(deleted.length > 0);
-    } catch {
-      return Err("Greška pri uklanjanju člana tima", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return deleted.length > 0;
+    });
   }
 
-  async listUnassignedStudentIds(subjectId: number): Promise<Result<number[]>> {
-    try {
+  listUnassignedStudentIds(subjectId: number): Promise<Result<number[]>> {
+    return repoTry("TeamRepository.listUnassignedStudentIds", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ studentId: studentSubjects.student_id })
         .from(studentSubjects)
@@ -178,15 +163,13 @@ export class TeamRepository implements ITeamRepository {
             )),
           ),
         ));
-      return Ok(rows.map((r) => r.studentId));
-    } catch {
-      return Err("Greška pri učitavanju neraspoređenih studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map((r) => r.studentId);
+    });
   }
 
-  async createTeamsBulk(subjectId: number, teams: { name: string; studentIds: number[] }[]): Promise<Result<void>> {
-    try {
-      if (teams.length === 0) return Ok(undefined);
+  createTeamsBulk(subjectId: number, teams: { name: string; studentIds: number[] }[]): Promise<Result<void>> {
+    return repoTry("TeamRepository.createTeamsBulk", MessageCode.INTERNAL_ERROR, async () => {
+      if (teams.length === 0) return;
       // Two bulk INSERTs (teams, then members) instead of a multi-round-trip transaction —
       // serverless-friendly; a failure between them leaves empty teams, not corrupt data.
       const createdTeams = await this.db.insert(projectTeams)
@@ -202,14 +185,12 @@ export class TeamRepository implements ITeamRepository {
       if (memberValues.length > 0) {
         await this.db.insert(projectTeamMembers).values(memberValues);
       }
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri raspodeli studenata u timove", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async findTeamForStudent(subjectId: number, studentId: number): Promise<Result<TeamDto | null>> {
-    try {
+  findTeamForStudent(subjectId: number, studentId: number): Promise<Result<TeamDto | null>> {
+    return repoTry("TeamRepository.findTeamForStudent", MessageCode.INTERNAL_ERROR, async () => {
       const [membership] = await this.db
         .select({ teamId: projectTeamMembers.team_id })
         .from(projectTeamMembers)
@@ -217,12 +198,10 @@ export class TeamRepository implements ITeamRepository {
           eq(projectTeamMembers.subject_id, subjectId),
           eq(projectTeamMembers.student_id, studentId),
         ));
-      if (!membership) return Ok(null);
+      if (!membership) return null;
       const team = await this.getById(membership.teamId);
       if (!team.ok) return team;
-      return Ok(team.value);
-    } catch {
-      return Err("Greška pri učitavanju tima", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return team.value;
+    });
   }
 }

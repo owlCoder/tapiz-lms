@@ -2,8 +2,8 @@ import { asc, eq } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { planDefinitions } from "../../db/schema";
 import type { IPlanDefinitionRepository, PlanDefinition, UpdatePlanDefinitionData, CreatePlanDefinitionData } from "../../../Domain/repositories/plan/IPlanDefinitionRepository";
-import { Err, Ok, type Result, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 
 function rowToPlanDefinition(row: typeof planDefinitions.$inferSelect): PlanDefinition {
@@ -26,8 +26,8 @@ export class PlanDefinitionRepository implements IPlanDefinitionRepository {
       const rows = await this.db.select().from(planDefinitions).orderBy(asc(planDefinitions.sortOrder));
       return Ok(rows.map(rowToPlanDefinition));
     } catch (err) {
-      this.logger.error("Greška pri učitavanju planova", err);
-      return Err("Greška pri učitavanju planova", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[PlanDefinitionRepository.findAll]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -36,8 +36,8 @@ export class PlanDefinitionRepository implements IPlanDefinitionRepository {
       const rows = await this.db.select().from(planDefinitions).where(eq(planDefinitions.id, id)).limit(1);
       return Ok(rows[0] ? rowToPlanDefinition(rows[0]) : null);
     } catch (err) {
-      this.logger.error("Greška pri učitavanju plana", err);
-      return Err("Greška pri učitavanju plana", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[PlanDefinitionRepository.findById]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -46,8 +46,8 @@ export class PlanDefinitionRepository implements IPlanDefinitionRepository {
       const rows = await this.db.select().from(planDefinitions).where(eq(planDefinitions.name, name)).limit(1);
       return Ok(rows[0] ? rowToPlanDefinition(rows[0]) : null);
     } catch (err) {
-      this.logger.error("Greška pri učitavanju plana", err);
-      return Err("Greška pri učitavanju plana", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[PlanDefinitionRepository.findByName]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -63,8 +63,8 @@ export class PlanDefinitionRepository implements IPlanDefinitionRepository {
       }).returning();
       return Ok(rowToPlanDefinition(row));
     } catch (err) {
-      this.logger.error("Greška pri kreiranju plana", err);
-      return Err("Greška pri kreiranju plana", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[PlanDefinitionRepository.create]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -81,8 +81,8 @@ export class PlanDefinitionRepository implements IPlanDefinitionRepository {
       if (!row) return ErrCode(MessageCode.PLAN_NOT_FOUND);
       return Ok(rowToPlanDefinition(row));
     } catch (err) {
-      this.logger.error("Greška pri ažuriranju plana", err);
-      return Err("Greška pri ažuriranju plana", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[PlanDefinitionRepository.update]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 }

@@ -1,6 +1,6 @@
 import Ably from "ably";
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { getAppLogger } from "../../../Infrastructure/logging/appLogger";
 
 /**
@@ -45,7 +45,7 @@ export class RealtimeTokenService {
     const rest = getClient();
     if (!rest) {
       // Not an error the user caused: realtime is optional and the editor works without it.
-      return Err("Realtime nije konfigurisan", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.REALTIME_NOT_CONFIGURED);
     }
 
     try {
@@ -58,7 +58,7 @@ export class RealtimeTokenService {
       return Ok(tokenRequest);
     } catch (err) {
       getAppLogger().error("[RealtimeTokenService.issueToken]", err);
-      return Err("Greška pri izdavanju realtime tokena", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 }

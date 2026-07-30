@@ -2,8 +2,9 @@ import { sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { IAttendanceWeeklyTrendRepository } from "../../../Domain/repositories/attendance/IAttendanceWeeklyTrendRepository";
 import { AttendanceWeeklyTrend } from "../../../Domain/dto/attendance/AttendanceWeeklyTrend";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result } from "../../../shared/result";
+import { repoTry } from "../repoTry";
 
 function toNumberSafe(value: unknown): number {
   if (typeof value === "number") return value;
@@ -14,8 +15,8 @@ function toNumberSafe(value: unknown): number {
 export class AttendanceWeeklyTrendRepository implements IAttendanceWeeklyTrendRepository {
   constructor(private readonly db: Db) {}
 
-  async getWeeklyTrend(subjectId: number): Promise<Result<AttendanceWeeklyTrend>> {
-    try {
+  getWeeklyTrend(subjectId: number): Promise<Result<AttendanceWeeklyTrend>> {
+    return repoTry("AttendanceWeeklyTrendRepository.getWeeklyTrend", MessageCode.INTERNAL_ERROR, async () => {
       const subjectResult = await this.db.execute(
         sql`SELECT "academic_year" AS "academicYear" FROM subjects WHERE id = ${subjectId}`,
       );
@@ -61,9 +62,7 @@ export class AttendanceWeeklyTrendRepository implements IAttendanceWeeklyTrendRe
         };
       });
 
-      return Ok({ subjectId, academicYear, weeks });
-    } catch {
-      return Err("Greška pri učitavanju nedeljnog trenda prisustva", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return { subjectId, academicYear, weeks };
+    });
   }
 }

@@ -1,6 +1,6 @@
 import type { INotificationBaseService, SendNotificationDto } from "../../../Domain/services/notification/INotificationBaseService";
 import type { Notification } from "../../../Domain/models/Notification";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { Result, Ok, ErrCode } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
 import { IEnrollmentQueryRepository } from "../../../Domain/repositories/subject/IEnrollmentQueryRepository";
@@ -24,10 +24,6 @@ export class NotificationBaseService implements INotificationBaseService {
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
     private readonly enrollmentChecker: IEnrollmentChecker,
   ) {}
-
-  async getAll(_studentId: number): Promise<Result<Notification[]>> {
-    return Err("Use getAllPaged", 400);
-  }
 
   async getAllPaged(studentId: number, query: PageQuery): Promise<Result<PageResult<Notification>>> {
     return this.notificationRepo.findAllByStudentPaged(studentId, query);
@@ -99,7 +95,7 @@ export class NotificationBaseService implements INotificationBaseService {
 
   async send(assistantId: number, dto: SendNotificationDto): Promise<Result<{ sent: number }>> {
     const access = await this.subjectAssistantRepo.hasAccess(assistantId, dto.subjectId);
-    if (!access.ok) return Err(access.error, access.statusCode);
+    if (!access.ok) return access;
     if (!access.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
 
     // Access to the subject does not imply the *target* belongs to it. A targeted notification is
@@ -108,7 +104,7 @@ export class NotificationBaseService implements INotificationBaseService {
     // student in any university by id.
     if (dto.targetStudentId) {
       const enrolled = await this.enrollmentChecker.isStudentEnrolled(dto.targetStudentId, dto.subjectId);
-      if (!enrolled.ok) return Err(enrolled.error, enrolled.statusCode);
+      if (!enrolled.ok) return enrolled;
       if (!enrolled.value) return ErrCode(MessageCode.NOT_ENROLLED);
     }
 
@@ -120,7 +116,7 @@ export class NotificationBaseService implements INotificationBaseService {
       dto.message,
       dto.targetStudentId ?? null,
     );
-    if (!result.ok) return Err(result.error, result.statusCode);
+    if (!result.ok) return result;
 
     if (dto.targetStudentId) {
       await invalidate(unreadKey(dto.targetStudentId));

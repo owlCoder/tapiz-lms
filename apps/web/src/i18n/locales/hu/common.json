@@ -416,7 +416,18 @@
     "RESOURCE_BOOKING_CONFLICT": "Ez az erőforrás már foglalt az átfedő időszakra.",
     "RESOURCE_BOOKING_ALREADY_PAST": "A kezdési időpont már elmúlt.",
     "RESOURCE_BOOKING_NOT_PENDING": "Ez a foglalás már nem vár jóváhagyásra.",
-    "RESOURCE_BOOKING_GUEST_INCOMPLETE": "A vendégfoglaláshoz név és email cím is szükséges."
+    "RESOURCE_BOOKING_GUEST_INCOMPLETE": "A vendégfoglaláshoz név és email cím is szükséges.",
+    "INTERNAL_ERROR": "Hiba történt nálunk. Kérjük, próbálja újra.",
+    "TEMPLATE_NOT_FOUND": "A sablon nem található.",
+    "CSV_NO_DATA_ROWS": "A fájlnak van fejléce, de nem tartalmaz adatsorokat.",
+    "CSV_EMPTY": "A fájl üres.",
+    "CSV_MISSING_COLUMNS": "A fájlból hiányoznak kötelező oszlopok: {{columns}}",
+    "CSV_TOO_MANY_ROWS": "Egyszerre legfeljebb {{max}} sort importálhat.",
+    "REALTIME_NOT_CONFIGURED": "A közös szerkesztés jelenleg nem érhető el. A módosításai így is mentésre kerülnek.",
+    "EDIT_NOT_ALLOWED": "Ehhez az elemhez csak megtekintési joga van.",
+    "DEPARTMENT_DOES_NOT_BELONG": "Ez a tanszék másik karhoz tartozik.",
+    "NOT_ENOUGH_QUESTIONS_FOR_TAGS": "Nincs elég kérdés a kiválasztott címkeeloszláshoz.",
+    "SCHEDULED_TIME_IN_PAST": "Válasszon jövőbeli kezdési időpontot."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Sikeres regisztráció.",

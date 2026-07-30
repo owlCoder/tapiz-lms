@@ -6,39 +6,37 @@ import { Student } from "../../../Domain/models/Student";
 import { StudentSubject } from "../../../Domain/models/StudentSubject";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { StudentAvailabilityFiltersDto } from "../../../Domain/dto/subject/StudentAvailabilityFiltersDto";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
 import { PageQuery, PageResult } from "../../../shared/pagination";
+import { repoTry } from "../repoTry";
 
 export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository {
   constructor(private readonly db: Db) {}
 
-  async findEnrollment(studentId: number, subjectId: number): Promise<Result<StudentSubject | null>> {
-    try {
+  findEnrollment(studentId: number, subjectId: number): Promise<Result<StudentSubject | null>> {
+    return repoTry("SubjectEnrollmentRepository.findEnrollment", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(studentSubjects)
         .where(and(eq(studentSubjects.student_id, studentId), eq(studentSubjects.subject_id, subjectId))).limit(1);
-      if (!rows[0]) return Ok(null);
+      if (!rows[0]) return null;
       const ss = Object.assign(new StudentSubject(), rows[0]);
-      return Ok(ss);
-    } catch {
-      return Err("Greška pri proveri upisa", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return ss;
+    });
   }
 
-  async findStudentSubjects(studentId: number): Promise<Result<Subject[]>> {
-    try {
+  findStudentSubjects(studentId: number): Promise<Result<Subject[]>> {
+    return repoTry("SubjectEnrollmentRepository.findStudentSubjects", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select({ subject: subjects })
         .from(studentSubjects)
         .innerJoin(subjects, eq(studentSubjects.subject_id, subjects.id))
         .where(eq(studentSubjects.student_id, studentId));
-      return Ok(rows.map(r => Object.assign(new Subject(), r.subject)));
-    } catch {
-      return Err("Greška pri učitavanju predmeta studenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(r => Object.assign(new Subject(), r.subject));
+    });
   }
 
-  async findSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>> {
-    try {
+  findSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>> {
+    return repoTry("SubjectEnrollmentRepository.findSubjectStudents", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select({
         id: studentSubjects.id,
         enrolledAt: studentSubjects.enrolledAt,
@@ -54,7 +52,7 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
         .innerJoin(students, eq(studentSubjects.student_id, students.id))
         .where(eq(studentSubjects.subject_id, subjectId))
         .orderBy(asc(studentSubjects.enrolledAt));
-      return Ok(rows.map(r => {
+      return rows.map(r => {
         const ss = new StudentSubject();
         ss.id = r.id;
         ss.enrolledAt = r.enrolledAt;
@@ -64,10 +62,8 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
         st.firstName = r.studentFirstName; st.grupa = r.studentGrupa ?? null;
         ss.student = st;
         return ss;
-      }));
-    } catch {
-      return Err("Greška pri učitavanju studenata predmeta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      });
+    });
   }
 
   async findSubjectStudentsPaged(
@@ -123,8 +119,9 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
         total: Number(total), page: query.page, limit: query.limit,
         totalPages: Math.ceil(Number(total) / query.limit),
       });
-    } catch {
-      return Err("Greška pri učitavanju studenata predmeta", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[SubjectEnrollmentRepository.findSubjectStudentsPaged]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
@@ -175,13 +172,14 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
         total: Number(total), page: query.page, limit: query.limit,
         totalPages: Math.ceil(Number(total) / query.limit),
       });
-    } catch {
-      return Err("Greška pri učitavanju dostupnih studenata", 500);
+    } catch (e) {
+      getAppLogger().error("[SubjectEnrollmentRepository.findAvailableStudents]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async findBrowsableSubjects(studentId: number, studentSmer: string, facultyId?: number): Promise<Result<Subject[]>> {
-    try {
+  findBrowsableSubjects(studentId: number, studentSmer: string, facultyId?: number): Promise<Result<Subject[]>> {
+    return repoTry("SubjectEnrollmentRepository.findBrowsableSubjects", MessageCode.INTERNAL_ERROR, async () => {
       const enrolled = this.db.select({ id: studentSubjects.subject_id }).from(studentSubjects)
         .where(eq(studentSubjects.student_id, studentId));
 
@@ -200,7 +198,7 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
             inArray(subjects.assistant_id, facultyAssistants),
           ))
           .orderBy(asc(subjects.name));
-        return Ok(rows.map(r => Object.assign(new Subject(), r)));
+        return rows.map(r => Object.assign(new Subject(), r));
       }
 
       // Staro ponašanje za studente bez fakulteta
@@ -212,10 +210,8 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
           eq(subjects.smer, studentSmer),
         ))
         .orderBy(asc(subjects.name));
-      return Ok(rows.map(r => Object.assign(new Subject(), r)));
-    } catch {
-      return Err("Greška pri učitavanju predmeta za upis", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(r => Object.assign(new Subject(), r));
+    });
   }
 
   async enrollStudent(studentId: number, subjectId: number): Promise<Result<StudentSubject>> {
@@ -227,12 +223,12 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
       if (typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505") {
         return ErrCode(MessageCode.STUDENT_ALREADY_ENROLLED);
       }
-      return Err("Greška pri upisu studenta", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 
-  async enrollStudentsBulk(studentIds: number[], subjectId: number): Promise<Result<{ enrolled: number[]; duplicates: number[] }>> {
-    try {
+  enrollStudentsBulk(studentIds: number[], subjectId: number): Promise<Result<{ enrolled: number[]; duplicates: number[] }>> {
+    return repoTry("SubjectEnrollmentRepository.enrollStudentsBulk", MessageCode.INTERNAL_ERROR, async () => {
       const existing = await this.db
         .select({ student_id: studentSubjects.student_id })
         .from(studentSubjects)
@@ -242,18 +238,14 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
       if (toInsert.length > 0) {
         await this.db.insert(studentSubjects).values(toInsert.map(id => ({ student_id: id, subject_id: subjectId })));
       }
-      return Ok({ enrolled: toInsert, duplicates: [...duplicates] });
-    } catch {
-      return Err("Greška pri grupnom upisu studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return { enrolled: toInsert, duplicates: [...duplicates] };
+    });
   }
 
-  async unenrollStudent(studentId: number, subjectId: number): Promise<Result<void>> {
-    try {
+  unenrollStudent(studentId: number, subjectId: number): Promise<Result<void>> {
+    return repoTry("SubjectEnrollmentRepository.unenrollStudent", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(studentSubjects).where(and(eq(studentSubjects.student_id, studentId), eq(studentSubjects.subject_id, subjectId)));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri otpisu studenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

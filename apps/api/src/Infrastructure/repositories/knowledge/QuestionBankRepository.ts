@@ -14,23 +14,16 @@ import type {
   BankDeleteSummaryDto,
   BankAttemptExportRowDto,
 } from "../../../Domain/dto/knowledge/QuestionBankDto";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { rowToBank } from "./questionBankRepositoryShared";
 import {
-  loadBankDetail,
-  loadBankSummariesBySubject,
-  loadPagedBankSummariesBySubject,
+  loadBankDetail, loadBankSummariesBySubject, loadPagedBankSummariesBySubject
 } from "./questionBankReadHelpers";
 import {
-  assistantOwnsBank,
-  deleteBankGraph,
-  hasRecentActiveAttemptsForBank,
-  importQuestionBankGraph,
-  loadAttemptsExport,
-  loadDeleteSummary,
+  assistantOwnsBank, deleteBankGraph, hasRecentActiveAttemptsForBank, importQuestionBankGraph, loadAttemptsExport, loadDeleteSummary
 } from "./questionBankMutationHelpers";
 
 export class QuestionBankRepository implements IQuestionBankReadRepository, IQuestionBankWriteRepository {
@@ -41,7 +34,7 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
       return Ok(await loadBankSummariesBySubject(this.db, subjectId));
     } catch (err) {
       this.logger.error("[QuestionBankRepository.findBySubject]", err);
-      return Err("Greška pri učitavanju banki pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -50,7 +43,7 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
       return Ok(await loadPagedBankSummariesBySubject(this.db, subjectId, query));
     } catch (err) {
       this.logger.error("[QuestionBankRepository.findBySubjectPaged]", err);
-      return Err("Greška pri učitavanju banki pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -59,7 +52,7 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
       return Ok(await loadBankDetail(this.db, id));
     } catch (err) {
       this.logger.error("[QuestionBankRepository.findById]", err);
-      return Err("Greška pri učitavanju banke pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -107,7 +100,7 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
       return Ok(rowToBank(row));
     } catch (err) {
       this.logger.error("[QuestionBankRepository.create]", err);
-      return Err("Greška pri kreiranju banke pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -126,7 +119,7 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
       return Ok(rowToBank(row));
     } catch (err) {
       this.logger.error("[QuestionBankRepository.update]", err);
-      return Err("Greška pri ažuriranju banke pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -141,7 +134,7 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
       return Ok(true);
     } catch (err) {
       this.logger.error("[QuestionBankRepository.delete]", err);
-      return Err("Greška pri brisanju banke pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -150,7 +143,7 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
       return Ok(await importQuestionBankGraph(this.db, dto));
     } catch (err) {
       this.logger.error("[QuestionBankRepository.importBank]", err);
-      return Err("Greška pri uvozu banke pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -159,7 +152,7 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
       return Ok(await loadDeleteSummary(this.db, bankId));
     } catch (err) {
       this.logger.error("[QuestionBankRepository.getDeleteSummary]", err);
-      return Err("Greška pri provjeri pokušaja kviza", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -168,7 +161,7 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
       return Ok(await loadAttemptsExport(this.db, bankId));
     } catch (err) {
       this.logger.error("[QuestionBankRepository.getAttemptsExport]", err);
-      return Err("Greška pri izvozu pokušaja kviza", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -197,7 +190,7 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
       return Ok(undefined);
     } catch (err) {
       this.logger.error("[QuestionBankRepository.linkSubject]", err);
-      return Err("Greška pri povezivanju banke", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -211,7 +204,7 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
       return Ok(undefined);
     } catch (err) {
       this.logger.error("[QuestionBankRepository.unlinkSubject]", err);
-      return Err("Greška pri uklanjanju veze banke", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 }

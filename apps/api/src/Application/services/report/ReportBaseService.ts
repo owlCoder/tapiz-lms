@@ -1,5 +1,5 @@
-import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
-import { Ok, Err, resultErrorMessage, Result } from "../../../shared/result";
+import { Ok, resultErrorMessage, Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { ReportData } from "../../../Domain/dto/reports/ReportDataDto";
 import { IReportQueryRepository } from "../../../Domain/repositories/report/IReportQueryRepository";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
@@ -31,7 +31,7 @@ export class ReportBaseService implements IReportBaseService {
       return Ok(reports);
     } catch (e) {
       this.logger.error("[ReportBaseService.buildReport] failed", { assistantId, periodDays, error: e });
-      return Err("Greška pri generisanju izveštaja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 

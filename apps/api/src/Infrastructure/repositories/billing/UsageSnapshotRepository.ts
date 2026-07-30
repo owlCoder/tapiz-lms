@@ -7,8 +7,10 @@ import type {
   CreateUsageSnapshotData,
   IUsageSnapshotRepository,
 } from "../../../Domain/repositories/billing/IUsageSnapshotRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { repoTry } from "../repoTry";
 
 function rowToSnapshot(row: typeof usageSnapshots.$inferSelect): UsageSnapshot {
   return {
@@ -25,13 +27,11 @@ function rowToSnapshot(row: typeof usageSnapshots.$inferSelect): UsageSnapshot {
 export class UsageSnapshotRepository implements IUsageSnapshotRepository {
   constructor(private readonly db: Db) {}
 
-  async create(data: CreateUsageSnapshotData): Promise<Result<UsageSnapshot>> {
-    try {
+  create(data: CreateUsageSnapshotData): Promise<Result<UsageSnapshot>> {
+    return repoTry("UsageSnapshotRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.insert(usageSnapshots).values(data).returning();
-      return Ok(rowToSnapshot(row));
-    } catch {
-      return Err("Greška pri čuvanju usage snapshot-a", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToSnapshot(row);
+    });
   }
 
   async createMany(rows: CreateUsageSnapshotData[]): Promise<Result<number>> {
@@ -41,20 +41,19 @@ export class UsageSnapshotRepository implements IUsageSnapshotRepository {
       // round-trip per active license, which on a `max: 1` pool approached the 60s function limit.
       const inserted = await this.db.insert(usageSnapshots).values(rows).returning({ id: usageSnapshots.id });
       return Ok(inserted.length);
-    } catch {
-      return Err("Greška pri čuvanju usage snapshot-a", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[UsageSnapshotRepository.createMany]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async findRecent(boundType: LicenseBoundType, boundId: number, limit: number): Promise<Result<UsageSnapshot[]>> {
-    try {
+  findRecent(boundType: LicenseBoundType, boundId: number, limit: number): Promise<Result<UsageSnapshot[]>> {
+    return repoTry("UsageSnapshotRepository.findRecent", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(usageSnapshots)
         .where(and(eq(usageSnapshots.boundType, boundType), eq(usageSnapshots.boundId, boundId)))
         .orderBy(desc(usageSnapshots.capturedAt))
         .limit(limit);
-      return Ok(rows.reverse().map(rowToSnapshot));
-    } catch {
-      return Err("Greška pri učitavanju usage snapshot-a", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.reverse().map(rowToSnapshot);
+    });
   }
 }

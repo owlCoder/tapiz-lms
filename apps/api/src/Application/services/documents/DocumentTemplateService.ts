@@ -9,8 +9,8 @@ import type {
   DocumentTemplateListItem,
   UpdateDocumentTemplateDto,
 } from "../../../Domain/dto/documents/DocumentTemplateDto";
-import { Ok, Err, isErr, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, isErr, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { sanitizeTiptapDoc } from "./tiptapSanitizer";
 import { DocumentAccessPolicy } from "./documentAccessPolicy";
 
@@ -33,7 +33,7 @@ export class DocumentTemplateService implements IDocumentTemplateService {
   async getById(id: number, facultyId: number): Promise<Result<DocumentTemplateDetail>> {
     const found = await this.repo.findById(id, facultyId);
     if (isErr(found)) return found as Result<DocumentTemplateDetail>;
-    if (!found.value) return Err("Šablon nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!found.value) return ErrCode(MessageCode.TEMPLATE_NOT_FOUND);
     return Ok(found.value);
   }
 
@@ -47,11 +47,7 @@ export class DocumentTemplateService implements IDocumentTemplateService {
      * colleague's private document into a faculty-wide template just by guessing its id — the
      * template body is a verbatim copy, so this check is what stops it leaking.
      */
-    const source = await this.accessPolicy.loadWithPermission(
-      dto.documentId,
-      assistantId,
-      "Nemate pristup ovom dokumentu",
-    );
+    const source = await this.accessPolicy.loadDocumentWithPermission(dto.documentId, assistantId);
     if (isErr(source)) return source as Result<DocumentTemplateListItem>;
 
     const { document } = source.value;
@@ -92,14 +88,14 @@ export class DocumentTemplateService implements IDocumentTemplateService {
       ...(description !== undefined ? { description: description ? description : null } : {}),
     });
     if (isErr(updated)) return updated as Result<DocumentTemplateListItem>;
-    if (!updated.value) return Err("Šablon nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!updated.value) return ErrCode(MessageCode.TEMPLATE_NOT_FOUND);
     return Ok(updated.value);
   }
 
   async remove(id: number, facultyId: number): Promise<Result<void>> {
     const removed = await this.repo.remove(id, facultyId);
     if (isErr(removed)) return removed as Result<void>;
-    if (!removed.value) return Err("Šablon nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!removed.value) return ErrCode(MessageCode.TEMPLATE_NOT_FOUND);
     return Ok(undefined);
   }
 }

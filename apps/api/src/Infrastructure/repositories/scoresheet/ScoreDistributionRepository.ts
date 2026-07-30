@@ -1,12 +1,12 @@
 import { sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
-  IScoreDistributionRepository,
-  ScoreColumnDefinition,
-  ScoreCellValueRow,
+  IScoreDistributionRepository, ScoreColumnDefinition, ScoreCellValueRow
 } from "../../../Domain/repositories/scoresheet/IScoreDistributionRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { repoTry } from "../repoTry";
 
 function toNumberSafe(value: unknown): number {
   if (typeof value === "number") return value;
@@ -17,8 +17,8 @@ function toNumberSafe(value: unknown): number {
 export class ScoreDistributionRepository implements IScoreDistributionRepository {
   constructor(private readonly db: Db) {}
 
-  async getColumnsBySheet(sheetId: number): Promise<Result<ScoreColumnDefinition[]>> {
-    try {
+  getColumnsBySheet(sheetId: number): Promise<Result<ScoreColumnDefinition[]>> {
+    return repoTry("ScoreDistributionRepository.getColumnsBySheet", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db.execute(
         sql`SELECT id AS "columnId", name AS "columnName", "maxPoints", "passThreshold"
             FROM score_columns
@@ -31,10 +31,8 @@ export class ScoreDistributionRepository implements IScoreDistributionRepository
         maxPoints: r.maxPoints == null ? null : Number(r.maxPoints),
         passThreshold: r.passThreshold == null ? null : Number(r.passThreshold),
       }));
-      return Ok(columns);
-    } catch {
-      return Err("Greška pri učitavanju kolona tabele", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return columns;
+    });
   }
 
   async getNumericCellValues(sheetId: number, columnIds: number[]): Promise<Result<ScoreCellValueRow[]>> {
@@ -56,20 +54,19 @@ export class ScoreDistributionRepository implements IScoreDistributionRepository
         value: String(r.value ?? ""),
       }));
       return Ok(rows);
-    } catch {
-      return Err("Greška pri učitavanju ocena", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[ScoreDistributionRepository.getNumericCellValues]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async getRowCount(sheetId: number): Promise<Result<number>> {
-    try {
+  getRowCount(sheetId: number): Promise<Result<number>> {
+    return repoTry("ScoreDistributionRepository.getRowCount", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db.execute(
         sql`SELECT COUNT(*)::int AS "rowCount" FROM score_rows WHERE sheet_id = ${sheetId}`,
       );
       const row = result.rows[0] as { rowCount: number } | undefined;
-      return Ok(toNumberSafe(row?.rowCount));
-    } catch {
-      return Err("Greška pri učitavanju broja redova", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toNumberSafe(row?.rowCount);
+    });
   }
 }

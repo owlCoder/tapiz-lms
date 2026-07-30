@@ -2,8 +2,8 @@ import type { IAssistantRepository } from "../../../Domain/repositories/assistan
 import type { IReportBaseService } from "../../../Domain/services/report/IReportBaseService";
 import type { IEmailService } from "../../../Domain/ports/IEmailService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
-import { Result, Ok, Err } from "../../../shared/result";
-import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { mapSettledWithConcurrency } from "../../../shared/mapWithConcurrency";
 
 const DIGEST_PERIOD_DAYS = 7;
@@ -82,7 +82,7 @@ export class WeeklyDigestService {
       return Ok(sent);
     } catch (e) {
       this.logger.error("[WeeklyDigestService.sendDigests] failed", { error: e });
-      return Err("Greška pri slanju nedeljnih izveštaja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 }

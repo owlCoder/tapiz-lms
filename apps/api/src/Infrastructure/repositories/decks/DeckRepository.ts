@@ -6,20 +6,19 @@ import type { IDeckRepository, DeckLeaseRow } from "../../../Domain/repositories
 import type { DeckTreeDto } from "../../../Domain/dto/decks/DeckTreeDto";
 import type { SharePermission } from "../../../Domain/dto/decks/DeckPermission";
 import type { DeckShareListItem } from "../../../Domain/dto/decks/DeckShareDto";
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { MessageCode } from "../../../shared/errorCode";
 import {
-  buildDeckTree,
-  buildDeckUpdates,
-  mapDeckRow,
-  toDeckLeaseRow,
+  buildDeckTree, buildDeckUpdates, mapDeckRow, toDeckLeaseRow
 } from "./deckRepositoryHelpers";
+import { repoTry } from "../repoTry";
 
 export class DeckRepository implements IDeckRepository {
   constructor(private readonly db: Db) {}
 
-  async findTreeBySubject(subjectId: number, assistantId: number): Promise<Result<DeckTreeDto>> {
-    try {
+  findTreeBySubject(subjectId: number, assistantId: number): Promise<Result<DeckTreeDto>> {
+    return repoTry("DeckRepository.findTreeBySubject", MessageCode.INTERNAL_ERROR, async () => {
       const [folderRows, deckRows, folderShareRows, deckShareRows] = await Promise.all([
         this.db.select().from(deckFolders).where(eq(deckFolders.subject_id, subjectId)),
         // The tree never needs slide bodies — only a count for the "N slajdova" label. Computing
@@ -63,19 +62,15 @@ export class DeckRepository implements IDeckRepository {
           .innerJoin(decks, eq(deckShares.deck_id, decks.id))
           .where(and(eq(deckShares.assistant_id, assistantId), eq(decks.subject_id, subjectId))),
       ]);
-      return Ok(buildDeckTree(subjectId, assistantId, folderRows, deckRows, folderShareRows, deckShareRows));
-    } catch {
-      return Err("Greška pri učitavanju prezentacija", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return buildDeckTree(subjectId, assistantId, folderRows, deckRows, folderShareRows, deckShareRows);
+    });
   }
 
-  async findById(id: number): Promise<Result<Deck | null>> {
-    try {
+  findById(id: number): Promise<Result<Deck | null>> {
+    return repoTry("DeckRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.select().from(decks).where(eq(decks.id, id));
-      return Ok(row ? mapDeckRow(row) : null);
-    } catch {
-      return Err("Greška pri učitavanju prezentacije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row ? mapDeckRow(row) : null;
+    });
   }
 
   async create(params: {
@@ -90,8 +85,9 @@ export class DeckRepository implements IDeckRepository {
         sort_order: params.sortOrder,
       }).returning();
       return Ok(mapDeckRow(row));
-    } catch {
-      return Err("Greška pri kreiranju prezentacije", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[DeckRepository.create]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
@@ -108,8 +104,9 @@ export class DeckRepository implements IDeckRepository {
         .returning();
       if (!row) return ErrCode(MessageCode.DECK_LOCKED);
       return Ok(mapDeckRow(row));
-    } catch {
-      return Err("Greška pri ažuriranju prezentacije", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[DeckRepository.updateFields]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
@@ -125,23 +122,22 @@ export class DeckRepository implements IDeckRepository {
         isNull(decks.locked_at),
       )).returning();
       return Ok(row ? mapDeckRow(row) : null);
-    } catch {
-      return Err("Greška pri ažuriranju prezentacije", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[DeckRepository.updateWithLease]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async delete(id: number): Promise<Result<void>> {
-    try {
+  delete(id: number): Promise<Result<void>> {
+    return repoTry("DeckRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       // Deleting is the most destructive change of all, so a lock stops it too: the owner unlocks
       // first, which makes discarding a frozen deck a deliberate two-step action.
       const rows = await this.db.delete(decks)
         .where(and(eq(decks.id, id), isNull(decks.locked_at)))
         .returning({ id: decks.id });
       if (!rows.length) return ErrCode(MessageCode.DECK_LOCKED);
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju prezentacije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
   async duplicate(source: Deck, params: {
@@ -158,13 +154,14 @@ export class DeckRepository implements IDeckRepository {
         sort_order: params.sortOrder,
       }).returning();
       return Ok(mapDeckRow(row));
-    } catch {
-      return Err("Greška pri dupliranju prezentacije", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[DeckRepository.duplicate]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async move(id: number, params: { subjectId: number; folderId: number | null; sortOrder: number }): Promise<Result<Deck>> {
-    try {
+  move(id: number, params: { subjectId: number; folderId: number | null; sortOrder: number }): Promise<Result<Deck>> {
+    return repoTry("DeckRepository.move", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.update(decks).set({
         subject_id: params.subjectId,
         folder_id: params.folderId,
@@ -172,14 +169,12 @@ export class DeckRepository implements IDeckRepository {
         updatedAt: new Date(),
       }).where(and(eq(decks.id, id), isNull(decks.locked_at))).returning();
       if (!row) return ErrCode(MessageCode.DECK_LOCKED);
-      return Ok(mapDeckRow(row));
-    } catch {
-      return Err("Greška pri premeštanju prezentacije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return mapDeckRow(row);
+    });
   }
 
-  async setLock(id: number, locked: boolean, byAssistantId: number): Promise<Result<Deck>> {
-    try {
+  setLock(id: number, locked: boolean, byAssistantId: number): Promise<Result<Deck>> {
+    return repoTry("DeckRepository.setLock", MessageCode.INTERNAL_ERROR, async () => {
       // Locking clears the edit lease in the same statement: whoever was editing loses the right to
       // save immediately, instead of keeping it until their lease happens to expire.
       const [row] = await this.db.update(decks).set(
@@ -195,14 +190,12 @@ export class DeckRepository implements IDeckRepository {
           : { locked_at: null, locked_by_assistant_id: null, updatedAt: new Date() },
       ).where(eq(decks.id, id)).returning();
       if (!row) return ErrCode(MessageCode.DECK_NOT_FOUND);
-      return Ok(mapDeckRow(row));
-    } catch {
-      return Err("Greška pri zaključavanju prezentacije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return mapDeckRow(row);
+    });
   }
 
-  async maxSortOrder(subjectId: number, folderId: number | null): Promise<Result<number>> {
-    try {
+  maxSortOrder(subjectId: number, folderId: number | null): Promise<Result<number>> {
+    return repoTry("DeckRepository.maxSortOrder", MessageCode.INTERNAL_ERROR, async () => {
       const [r] = await this.db
         .select({ max: sql<number>`COALESCE(MAX(${decks.sort_order}), 0)` })
         .from(decks)
@@ -210,14 +203,12 @@ export class DeckRepository implements IDeckRepository {
           eq(decks.subject_id, subjectId),
           folderId === null ? isNull(decks.folder_id) : eq(decks.folder_id, folderId),
         ));
-      return Ok(r?.max ?? 0);
-    } catch {
-      return Err("Greška pri čitanju redosleda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return r?.max ?? 0;
+    });
   }
 
-  async acquireLease(id: number, assistantId: number, sessionId: string, ttlSeconds: number): Promise<Result<DeckLeaseRow | null>> {
-    try {
+  acquireLease(id: number, assistantId: number, sessionId: string, ttlSeconds: number): Promise<Result<DeckLeaseRow | null>> {
+    return repoTry("DeckRepository.acquireLease", MessageCode.INTERNAL_ERROR, async () => {
       // Single atomic conditional UPDATE (no multi-round-trip transaction — Vercel rule).
       // Same rule as documents: the lease can be taken when free, expired, already this session's,
       // or held by THIS SAME assistant (their other tab). A *different* assistant must wait for
@@ -237,14 +228,12 @@ export class DeckRepository implements IDeckRepository {
           eq(decks.editing_by_assistant_id, assistantId),
         ),
       )).returning();
-      return Ok(row ? toDeckLeaseRow(row) : null);
-    } catch {
-      return Err("Greška pri zaključavanju prezentacije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row ? toDeckLeaseRow(row) : null;
+    });
   }
 
-  async refreshLease(id: number, sessionId: string, ttlSeconds: number): Promise<Result<DeckLeaseRow | null>> {
-    try {
+  refreshLease(id: number, sessionId: string, ttlSeconds: number): Promise<Result<DeckLeaseRow | null>> {
+    return repoTry("DeckRepository.refreshLease", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.update(decks).set({
         editing_expires_at: sql`now() + (${ttlSeconds} * interval '1 second')`,
       }).where(and(
@@ -253,34 +242,28 @@ export class DeckRepository implements IDeckRepository {
         sql`${decks.editing_expires_at} > now()`,
         isNull(decks.locked_at),
       )).returning();
-      return Ok(row ? toDeckLeaseRow(row) : null);
-    } catch {
-      return Err("Greška pri produžavanju zaključavanja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row ? toDeckLeaseRow(row) : null;
+    });
   }
 
-  async releaseLeaseBestEffort(id: number, sessionId: string): Promise<Result<void>> {
-    try {
+  releaseLeaseBestEffort(id: number, sessionId: string): Promise<Result<void>> {
+    return repoTry("DeckRepository.releaseLeaseBestEffort", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(decks).set({
         editing_session_id: null,
         editing_by_assistant_id: null,
         editing_expires_at: null,
       }).where(and(eq(decks.id, id), eq(decks.editing_session_id, sessionId)));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri otključavanju prezentacije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async findDeckShare(deckId: number, assistantId: number): Promise<Result<SharePermission | null>> {
-    try {
+  findDeckShare(deckId: number, assistantId: number): Promise<Result<SharePermission | null>> {
+    return repoTry("DeckRepository.findDeckShare", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.select({ permission: deckShares.permission })
         .from(deckShares)
         .where(and(eq(deckShares.deck_id, deckId), eq(deckShares.assistant_id, assistantId)));
-      return Ok(row ? (row.permission as SharePermission) : null);
-    } catch {
-      return Err("Greška pri proveri deljenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row ? (row.permission as SharePermission) : null;
+    });
   }
 
   /**
@@ -292,8 +275,8 @@ export class DeckRepository implements IDeckRepository {
    * Returns the STRONGEST grant found anywhere on the chain, so `edit` on the parent is not
    * downgraded by a `view` on the child.
    */
-  async findFolderShareForDeck(folderId: number, assistantId: number): Promise<Result<SharePermission | null>> {
-    try {
+  findFolderShareForDeck(folderId: number, assistantId: number): Promise<Result<SharePermission | null>> {
+    return repoTry("DeckRepository.findFolderShareForDeck", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.execute(sql`
         WITH RECURSIVE ancestry AS (
           SELECT id, parent_id FROM deck_folders WHERE id = ${folderId}
@@ -310,14 +293,12 @@ export class DeckRepository implements IDeckRepository {
         LIMIT 1
       `);
       const permission = (rows.rows[0] as { permission: string | null } | undefined)?.permission ?? null;
-      return Ok(permission ? (permission as SharePermission) : null);
-    } catch {
-      return Err("Greška pri proveri deljenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return permission ? (permission as SharePermission) : null;
+    });
   }
 
-  async listDeckShares(deckId: number): Promise<Result<DeckShareListItem[]>> {
-    try {
+  listDeckShares(deckId: number): Promise<Result<DeckShareListItem[]>> {
+    return repoTry("DeckRepository.listDeckShares", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({
           assistantId: assistants.id,
@@ -329,14 +310,12 @@ export class DeckRepository implements IDeckRepository {
         .from(deckShares)
         .innerJoin(assistants, eq(assistants.id, deckShares.assistant_id))
         .where(eq(deckShares.deck_id, deckId));
-      return Ok(rows.map((r) => ({ ...r, permission: r.permission as SharePermission })));
-    } catch {
-      return Err("Greška pri učitavanju deljenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map((r) => ({ ...r, permission: r.permission as SharePermission }));
+    });
   }
 
-  async upsertDeckShare(deckId: number, assistantId: number, permission: SharePermission, sharedBy: number): Promise<Result<void>> {
-    try {
+  upsertDeckShare(deckId: number, assistantId: number, permission: SharePermission, sharedBy: number): Promise<Result<void>> {
+    return repoTry("DeckRepository.upsertDeckShare", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.insert(deckShares)
         .values({ deck_id: deckId, assistant_id: assistantId, permission, shared_by: sharedBy })
         .onConflictDoUpdate({
@@ -346,19 +325,15 @@ export class DeckRepository implements IDeckRepository {
           targetWhere: isNotNull(deckShares.deck_id),
           set: { permission, shared_by: sharedBy },
         });
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri deljenju prezentacije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async removeDeckShare(deckId: number, assistantId: number): Promise<Result<void>> {
-    try {
+  removeDeckShare(deckId: number, assistantId: number): Promise<Result<void>> {
+    return repoTry("DeckRepository.removeDeckShare", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(deckShares)
         .where(and(eq(deckShares.deck_id, deckId), eq(deckShares.assistant_id, assistantId)));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ukidanju deljenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

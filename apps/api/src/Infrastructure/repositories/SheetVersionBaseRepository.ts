@@ -1,13 +1,15 @@
 import { eq, desc, asc, inArray } from "drizzle-orm";
 import type { Db } from "../db/index";
-import { Result, Ok, Err } from "../../shared/result";
-import { ErrorCode, StatusByCode } from "../../shared/errorCode";
+import { Result, Ok, ErrCodeFrom } from "../../shared/result";
+import { getAppLogger } from "../logging/appLogger";
+import { MessageCode } from "../../shared/errorCode";
 import { SheetVersion } from "../../Domain/models/SheetVersion";
 import { ISheetVersionBaseRepository } from "../../Domain/repositories/scoresheet/version/ISheetVersionBaseRepository";
 import { CreateSheetVersionDto } from "../../Domain/dto/scoresheet/ScoreSheetPayloadDto";
 import { sheetVersions, assistants } from "../db/schema";
 import { computePatch, applyPatch } from "../utils/jsonPatch";
 import type { Operation } from "fast-json-patch";
+import { repoTry } from "./repoTry";
 
 const ASSISTANT_NAME_COLS = {
   id: assistants.id,
@@ -42,8 +44,8 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
     return applyPatch(parentFull, version.snapshot as Operation[]);
   }
 
-  async save(data: CreateSheetVersionDto): Promise<Result<SheetVersion>> {
-    try {
+  save(data: CreateSheetVersionDto): Promise<Result<SheetVersion>> {
+    return repoTry("SheetVersionBaseRepository.save", MessageCode.INTERNAL_ERROR, async () => {
       const latest = await this.getLatestVersionEntity(data.sheetId);
       let parentVersionId: number | undefined;
       let isFullSnapshot = true;
@@ -69,40 +71,34 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
       const assistantRows = await this.db.select(ASSISTANT_NAME_COLS).from(assistants).where(eq(assistants.id, data.assistantId)).limit(1);
       const v = rowToVersion(row, assistantRows[0]);
       v.snapshot = await this.reconstructFullSnapshot(row);
-      return Ok(v);
-    } catch {
-      return Err("Greška pri čuvanju verzije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return v;
+    });
   }
 
-  async listBySheet(sheetId: number): Promise<Result<SheetVersion[]>> {
-    try {
+  listBySheet(sheetId: number): Promise<Result<SheetVersion[]>> {
+    return repoTry("SheetVersionBaseRepository.listBySheet", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ version: sheetVersions, assistant: ASSISTANT_NAME_COLS })
         .from(sheetVersions)
         .leftJoin(assistants, eq(sheetVersions.assistant_id, assistants.id))
         .where(eq(sheetVersions.sheet_id, sheetId))
         .orderBy(desc(sheetVersions.createdAt));
-      return Ok(rows.map(r => rowToVersion(r.version, r.assistant ?? undefined)));
-    } catch {
-      return Err("Greška pri učitavanju verzija", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(r => rowToVersion(r.version, r.assistant ?? undefined));
+    });
   }
 
-  async findById(versionId: number): Promise<Result<SheetVersion | null>> {
-    try {
+  findById(versionId: number): Promise<Result<SheetVersion | null>> {
+    return repoTry("SheetVersionBaseRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ version: sheetVersions, assistant: assistants })
         .from(sheetVersions)
         .leftJoin(assistants, eq(sheetVersions.assistant_id, assistants.id))
         .where(eq(sheetVersions.id, versionId)).limit(1);
-      if (!rows[0]) return Ok(null);
+      if (!rows[0]) return null;
       const v = rowToVersion(rows[0].version, rows[0].assistant ?? undefined);
       v.snapshot = await this.reconstructFullSnapshot(rows[0].version);
-      return Ok(v);
-    } catch {
-      return Err("Greška pri učitavanju verzije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return v;
+    });
   }
 
   async countBySheet(sheetId: number): Promise<number> {
@@ -114,15 +110,13 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
     }
   }
 
-  async deleteOldest(sheetId: number): Promise<Result<void>> {
-    try {
+  deleteOldest(sheetId: number): Promise<Result<void>> {
+    return repoTry("SheetVersionBaseRepository.deleteOldest", MessageCode.INTERNAL_ERROR, async () => {
       const oldest = await this.db.select({ id: sheetVersions.id }).from(sheetVersions)
         .where(eq(sheetVersions.sheet_id, sheetId)).orderBy(asc(sheetVersions.createdAt)).limit(1);
       if (oldest[0]) await this.db.delete(sheetVersions).where(eq(sheetVersions.id, oldest[0].id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju najstarije verzije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
   async deleteOldestN(sheetId: number, count: number): Promise<Result<void>> {
@@ -135,8 +129,9 @@ export class SheetVersionBaseRepository implements ISheetVersionBaseRepository {
         await this.db.delete(sheetVersions).where(inArray(sheetVersions.id, ids));
       }
       return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju starih verzija", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[SheetVersionBaseRepository.deleteOldestN]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 }

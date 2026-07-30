@@ -5,8 +5,9 @@ import type { IApiKeyRepository, ApiKeyLookupRow } from "../../../Domain/reposit
 import { ApiKey, type ApiKeyScope } from "../../../Domain/models/ApiKey";
 import type { CreateApiKeyDto } from "../../../Domain/dto/apiKey/CreateApiKeyDto";
 import type { Result } from "../../../shared/result";
-import { Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+
+import { MessageCode } from "../../../shared/errorCode";
+import { repoTry } from "../repoTry";
 
 function toModel(row: typeof apiKeys.$inferSelect): ApiKey {
   return Object.assign(new ApiKey(), {
@@ -27,8 +28,8 @@ function toModel(row: typeof apiKeys.$inferSelect): ApiKey {
 export class ApiKeyRepository implements IApiKeyRepository {
   constructor(private readonly db: Db) {}
 
-  async list(scope: { universityId?: number; facultyId?: number }): Promise<Result<ApiKey[]>> {
-    try {
+  list(scope: { universityId?: number; facultyId?: number }): Promise<Result<ApiKey[]>> {
+    return repoTry("ApiKeyRepository.list", MessageCode.INTERNAL_ERROR, async () => {
       const conditions = [];
       if (scope.universityId !== undefined) conditions.push(eq(apiKeys.universityId, scope.universityId));
       if (scope.facultyId !== undefined) conditions.push(eq(apiKeys.facultyId, scope.facultyId));
@@ -38,40 +39,34 @@ export class ApiKeyRepository implements IApiKeyRepository {
         .from(apiKeys)
         .where(conditions.length ? and(...conditions) : undefined)
         .orderBy(desc(apiKeys.createdAt));
-      return Ok(rows.map(toModel));
-    } catch {
-      return Err("Greška pri učitavanju API ključeva", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(toModel);
+    });
   }
 
-  async findById(id: number): Promise<Result<ApiKey | null>> {
-    try {
+  findById(id: number): Promise<Result<ApiKey | null>> {
+    return repoTry("ApiKeyRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.select().from(apiKeys).where(eq(apiKeys.id, id)).limit(1);
-      return Ok(row ? toModel(row) : null);
-    } catch {
-      return Err("Greška pri učitavanju API ključa", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row ? toModel(row) : null;
+    });
   }
 
-  async findByPrefix(keyPrefix: string): Promise<Result<ApiKeyLookupRow | null>> {
-    try {
+  findByPrefix(keyPrefix: string): Promise<Result<ApiKeyLookupRow | null>> {
+    return repoTry("ApiKeyRepository.findByPrefix", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.select().from(apiKeys).where(eq(apiKeys.keyPrefix, keyPrefix)).limit(1);
-      if (!row) return Ok(null);
-      return Ok({
+      if (!row) return null;
+      return {
         id: row.id,
         keyHash: row.keyHash,
         universityId: row.universityId,
         facultyId: row.facultyId,
         scopes: row.scopes,
         revokedAt: row.revokedAt,
-      });
-    } catch {
-      return Err("Greška pri proveri API ključa", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      };
+    });
   }
 
-  async create(createdBy: number, dto: CreateApiKeyDto, keyHash: string, keyPrefix: string): Promise<Result<ApiKey>> {
-    try {
+  create(createdBy: number, dto: CreateApiKeyDto, keyHash: string, keyPrefix: string): Promise<Result<ApiKey>> {
+    return repoTry("ApiKeyRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .insert(apiKeys)
         .values({
@@ -84,33 +79,27 @@ export class ApiKeyRepository implements IApiKeyRepository {
           createdBy,
         })
         .returning();
-      return Ok(toModel(row));
-    } catch {
-      return Err("Greška pri kreiranju API ključa", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toModel(row);
+    });
   }
 
-  async revoke(id: number): Promise<Result<ApiKey | null>> {
-    try {
+  revoke(id: number): Promise<Result<ApiKey | null>> {
+    return repoTry("ApiKeyRepository.revoke", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .update(apiKeys)
         .set({ revokedAt: new Date() })
         .where(eq(apiKeys.id, id))
         .returning();
-      return Ok(row ? toModel(row) : null);
-    } catch {
-      return Err("Greška pri opozivanju API ključa", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row ? toModel(row) : null;
+    });
   }
 
-  async touchLastUsed(id: number): Promise<Result<void>> {
-    try {
+  touchLastUsed(id: number): Promise<Result<void>> {
+    return repoTry("ApiKeyRepository.touchLastUsed", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(apiKeys)
         .set({ lastUsedAt: new Date(), requestCount: sql`${apiKeys.requestCount} + 1` })
         .where(eq(apiKeys.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju API ključa", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

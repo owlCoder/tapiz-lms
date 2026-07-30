@@ -5,10 +5,12 @@ import { Session } from "../../../Domain/models/Session";
 import { Subject } from "../../../Domain/models/Subject";
 import { Assistant } from "../../../Domain/models/Assistant";
 import { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
 import { SessionType } from "../../../Domain/types";
 import { rowToSubject, rowToAssistant } from "../shared/domainRowMappers";
+import { repoTry } from "../repoTry";
 
 function rowToSession(row: typeof sessions.$inferSelect, subject?: Subject, assistant?: Assistant): Session {
   const s = Object.assign(new Session(), row);
@@ -20,8 +22,8 @@ function rowToSession(row: typeof sessions.$inferSelect, subject?: Subject, assi
 export class SessionBaseRepository implements ISessionBaseRepository {
   constructor(private readonly db: Db) {}
 
-  async findActiveBySubject(subjectId: number): Promise<Result<Session[]>> {
-    try {
+  findActiveBySubject(subjectId: number): Promise<Result<Session[]>> {
+    return repoTry("SessionBaseRepository.findActiveBySubject", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ session: sessions, subject: subjects, assistant: assistants })
         .from(sessions)
@@ -29,14 +31,12 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         .leftJoin(assistants, eq(sessions.assistant_id, assistants.id))
         .where(and(eq(sessions.subject_id, subjectId), eq(sessions.isActive, true), gt(sessions.qrExpiresAt, sql`NOW()`)))
         .orderBy(asc(sessions.sessionNumber), asc(sessions.sessionType));
-      return Ok(rows.map(r => rowToSession(r.session, r.subject ? rowToSubject(r.subject) : undefined, r.assistant ? rowToAssistant(r.assistant) : undefined)));
-    } catch {
-      return Err("Greska pri ucitavanju aktivnih termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(r => rowToSession(r.session, r.subject ? rowToSubject(r.subject) : undefined, r.assistant ? rowToAssistant(r.assistant) : undefined));
+    });
   }
 
-  async findAllBySubject(subjectId: number): Promise<Result<Session[]>> {
-    try {
+  findAllBySubject(subjectId: number): Promise<Result<Session[]>> {
+    return repoTry("SessionBaseRepository.findAllBySubject", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ session: sessions, subject: subjects, assistant: assistants })
         .from(sessions)
@@ -44,29 +44,25 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         .leftJoin(assistants, eq(sessions.assistant_id, assistants.id))
         .where(eq(sessions.subject_id, subjectId))
         .orderBy(asc(sessions.sessionNumber), asc(sessions.sessionType));
-      return Ok(rows.map(r => rowToSession(r.session, r.subject ? rowToSubject(r.subject) : undefined, r.assistant ? rowToAssistant(r.assistant) : undefined)));
-    } catch {
-      return Err("Greska pri ucitavanju termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(r => rowToSession(r.session, r.subject ? rowToSubject(r.subject) : undefined, r.assistant ? rowToAssistant(r.assistant) : undefined));
+    });
   }
 
-  async findById(id: number): Promise<Result<Session | null>> {
-    try {
+  findById(id: number): Promise<Result<Session | null>> {
+    return repoTry("SessionBaseRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ session: sessions, subject: subjects, assistant: assistants })
         .from(sessions)
         .leftJoin(subjects, eq(sessions.subject_id, subjects.id))
         .leftJoin(assistants, eq(sessions.assistant_id, assistants.id))
         .where(eq(sessions.id, id)).limit(1);
-      if (!rows[0]) return Ok(null);
-      return Ok(rowToSession(rows[0].session, rows[0].subject ? rowToSubject(rows[0].subject) : undefined, rows[0].assistant ? rowToAssistant(rows[0].assistant) : undefined));
-    } catch {
-      return Err("Greska pri ucitavanju termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      if (!rows[0]) return null;
+      return rowToSession(rows[0].session, rows[0].subject ? rowToSubject(rows[0].subject) : undefined, rows[0].assistant ? rowToAssistant(rows[0].assistant) : undefined);
+    });
   }
 
-  async findByNumberSubjectAssistantAndType(sessionNumber: number, subjectId: number, assistantId: number, sessionType: SessionType): Promise<Result<Session | null>> {
-    try {
+  findByNumberSubjectAssistantAndType(sessionNumber: number, subjectId: number, assistantId: number, sessionType: SessionType): Promise<Result<Session | null>> {
+    return repoTry("SessionBaseRepository.findByNumberSubjectAssistantAndType", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ session: sessions, subject: subjects, assistant: assistants })
         .from(sessions)
@@ -79,15 +75,13 @@ export class SessionBaseRepository implements ISessionBaseRepository {
           eq(sessions.sessionType, sessionType),
         ))
         .limit(1);
-      if (!rows[0]) return Ok(null);
-      return Ok(rowToSession(rows[0].session, rows[0].subject ? rowToSubject(rows[0].subject) : undefined, rows[0].assistant ? rowToAssistant(rows[0].assistant) : undefined));
-    } catch {
-      return Err("Greska pri pretrazi termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      if (!rows[0]) return null;
+      return rowToSession(rows[0].session, rows[0].subject ? rowToSubject(rows[0].subject) : undefined, rows[0].assistant ? rowToAssistant(rows[0].assistant) : undefined);
+    });
   }
 
-  async deactivateByNumberSubjectAssistantAndType(sessionNumber: number, subjectId: number, assistantId: number, sessionType: SessionType): Promise<Result<void>> {
-    try {
+  deactivateByNumberSubjectAssistantAndType(sessionNumber: number, subjectId: number, assistantId: number, sessionType: SessionType): Promise<Result<void>> {
+    return repoTry("SessionBaseRepository.deactivateByNumberSubjectAssistantAndType", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(sessions).set({ isActive: false })
         .where(and(
           eq(sessions.sessionNumber, sessionNumber),
@@ -95,10 +89,8 @@ export class SessionBaseRepository implements ISessionBaseRepository {
           eq(sessions.assistant_id, assistantId),
           eq(sessions.sessionType, sessionType),
         ));
-      return Ok(undefined);
-    } catch {
-      return Err("Greska pri deaktivaciji termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
   async save(data: Partial<Session>): Promise<Result<Session>> {
@@ -125,13 +117,14 @@ export class SessionBaseRepository implements ISessionBaseRepository {
       if (data.subject) result.subject = data.subject;
       if (data.assistant) result.assistant = data.assistant;
       return Ok(result);
-    } catch {
-      return Err("Greska pri cuvanju termina", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[SessionBaseRepository.save]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async update(session: Session): Promise<Result<Session>> {
-    try {
+  update(session: Session): Promise<Result<Session>> {
+    return repoTry("SessionBaseRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(sessions).set({
         qrToken: session.qrToken, qrExpiresAt: session.qrExpiresAt,
         isActive: session.isActive, sessionType: session.sessionType,
@@ -141,27 +134,21 @@ export class SessionBaseRepository implements ISessionBaseRepository {
         // drizzle leave the column untouched for those two while `generateQR` advances it.
         ...(session.lastOpenedAt ? { lastOpenedAt: session.lastOpenedAt } : {}),
       }).where(eq(sessions.id, session.id));
-      return Ok(session);
-    } catch {
-      return Err("Greska pri azuriranju termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return session;
+    });
   }
 
-  async countBySubject(subjectId: number): Promise<Result<number>> {
-    try {
+  countBySubject(subjectId: number): Promise<Result<number>> {
+    return repoTry("SessionBaseRepository.countBySubject", MessageCode.INTERNAL_ERROR, async () => {
       const [{ total }] = await this.db.select({ total: sql<number>`count(*)::int` }).from(sessions).where(eq(sessions.subject_id, subjectId));
-      return Ok(total);
-    } catch {
-      return Err("Greska pri brojanju termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return total;
+    });
   }
 
-  async deleteById(id: number): Promise<Result<void>> {
-    try {
+  deleteById(id: number): Promise<Result<void>> {
+    return repoTry("SessionBaseRepository.deleteById", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(sessions).where(eq(sessions.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greska pri brisanju termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

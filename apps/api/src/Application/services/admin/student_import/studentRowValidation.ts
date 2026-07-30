@@ -5,6 +5,8 @@ import type {
   StudentImportPreviewRow,
   StudentImportRowCode,
 } from "../../../../Domain/dto/admin/StudentImportDto";
+import { structuredError, type StructuredError } from "../../../../shared/result";
+import { MessageCode } from "../../../../shared/errorCode";
 
 /**
  * Accepted header names, lowercased. `grupa` is the only optional column.
@@ -30,16 +32,21 @@ export { indexKey } from "../../../../shared/studentIdentity";
 
 /**
  * Extract data rows from a parsed CSV. Headers are matched case-insensitively in any order.
- * Returns either the rows or a header error message.
+ *
+ * A header problem is returned as a `StructuredError` rather than prose: the missing column
+ * names are the useful part, and as `params.columns` the frontend can render them in the
+ * user's own language instead of the API dictating the wording.
  */
-export function extractStudentRows(csv: string): { rows: RawStudentRow[] } | { headerError: string } {
+export function extractStudentRows(csv: string): { rows: RawStudentRow[] } | { headerError: StructuredError } {
   const records = parseCsv(csv).filter((r) => !(r.length === 1 && r[0].trim() === ""));
-  if (records.length === 0) return { headerError: "CSV je prazan" };
+  if (records.length === 0) return { headerError: structuredError(MessageCode.CSV_EMPTY) };
 
   const header = records[0].map((h) => h.trim().toLowerCase());
   const missing = REQUIRED_HEADERS.filter((name) => !header.includes(name));
   if (missing.length > 0) {
-    return { headerError: `CSV mora imati kolone: ${missing.join(", ")}` };
+    return {
+      headerError: structuredError(MessageCode.CSV_MISSING_COLUMNS, { columns: missing.join(", ") }),
+    };
   }
 
   const rows = records.slice(1).map((cols) => {

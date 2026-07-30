@@ -12,8 +12,8 @@ import type {
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { DIGEST_PERIOD_DAYS, type DigestRunCadence } from "../../../Domain/models/DigestCadence";
 import type { DigestRunResultDto } from "../../../Domain/dto/reports/DigestRunResultDto";
-import { Result, Ok, Err } from "../../../shared/result";
-import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { mapSettledWithConcurrency } from "../../../shared/mapWithConcurrency";
 
 /**
@@ -125,7 +125,7 @@ export class DigestService {
       });
     } catch (e) {
       this.logger.error("[DigestService.sendDigests] failed", { cadence, error: e });
-      return Err("Greška pri slanju izveštaja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 

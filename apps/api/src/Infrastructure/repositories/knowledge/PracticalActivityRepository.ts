@@ -11,18 +11,14 @@ import type {
   MySubmissionDto, CreatePracticalActivityDto, UpdatePracticalActivityDto, GradeSubmissionDto,
   UngradedSubmissionDto,
 } from "../../../Domain/dto/knowledge/PracticalActivityDto";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { rowToActivity } from "./practicalActivityRowMappers";
 import type { IActivityAttachmentRepository } from "../../../Domain/repositories/knowledge/practical/IActivityAttachmentRepository";
 import type { IActivitySubmissionRepository } from "../../../Domain/repositories/knowledge/practical/IActivitySubmissionRepository";
 import {
-  buildCreatePracticalActivityInsert,
-  buildPracticalActivityUpdateValues,
-  hasPracticalActivityAccess,
-  loadPracticalActivityDetail,
-  loadPracticalActivitySummaries,
+  buildCreatePracticalActivityInsert, buildPracticalActivityUpdateValues, hasPracticalActivityAccess, loadPracticalActivityDetail, loadPracticalActivitySummaries
 } from "./practicalActivityRepositoryHelpers";
 
 export class PracticalActivityRepository implements IPracticalActivityRepository {
@@ -40,7 +36,7 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
       return Ok(await loadPracticalActivitySummaries(this.db, subjectId, visibleOnly));
     } catch (err) {
       this.logger.error("[PracticalActivityRepository.findBySubject]", err);
-      return Err("Greška pri učitavanju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -49,7 +45,7 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
       return Ok(await loadPracticalActivityDetail(this.db, id));
     } catch (err) {
       this.logger.error("[PracticalActivityRepository.findById]", err);
-      return Err("Greška pri učitavanju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -62,7 +58,7 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
       return Ok(rowToActivity(row));
     } catch (err) {
       this.logger.error("[PracticalActivityRepository.create]", err);
-      return Err("Greška pri kreiranju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -74,7 +70,7 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
       return Ok(rowToActivity(row));
     } catch (err) {
       this.logger.error("[PracticalActivityRepository.update]", err);
-      return Err("Greška pri ažuriranju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -85,7 +81,7 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
       return Ok((result.rowCount ?? 0) > 0);
     } catch (err) {
       this.logger.error("[PracticalActivityRepository.delete]", err);
-      return Err("Greška pri brisanju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 

@@ -4,8 +4,8 @@ import { licenses, faculties, universities } from "../../db/schema";
 import type { License, LicenseBoundType, LicenseStatus } from "../../../Domain/models/License";
 import type { ILicenseRepository, CreateLicenseData } from "../../../Domain/repositories/license/ILicenseRepository";
 import type { LicenseListQueryDto } from "../../../Domain/dto/license/licenseDtos";
-import { Err, Ok, ErrCode, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, ErrCode, type Result, ErrCodeFrom } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { isPlanType } from "../../../Domain/types";
 
@@ -68,8 +68,8 @@ export class LicenseRepository implements ILicenseRepository {
         r.license.boundType === "faculty" ? r.facultyName : r.license.boundType === "university" ? r.universityName : null,
       )));
     } catch (err) {
-      this.logger.error("Greška pri učitavanju licenci", err);
-      return Err("Greška pri učitavanju licenci", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[LicenseRepository.list]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -78,8 +78,8 @@ export class LicenseRepository implements ILicenseRepository {
       const rows = await this.db.select().from(licenses).where(eq(licenses.id, id)).limit(1);
       return Ok(rows[0] ? rowToLicense(rows[0]) : null);
     } catch (err) {
-      this.logger.error("Greška pri učitavanju licence", err);
-      return Err("Greška pri učitavanju licence", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[LicenseRepository.findById]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -88,8 +88,8 @@ export class LicenseRepository implements ILicenseRepository {
       const rows = await this.db.select().from(licenses).where(eq(licenses.key, key)).limit(1);
       return Ok(rows[0] ? rowToLicense(rows[0]) : null);
     } catch (err) {
-      this.logger.error("Greška pri učitavanju licence", err);
-      return Err("Greška pri učitavanju licence", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[LicenseRepository.findByKey]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -100,8 +100,8 @@ export class LicenseRepository implements ILicenseRepository {
         .orderBy(desc(licenses.activatedAt));
       return Ok(rows.map((r) => rowToLicense(r)));
     } catch (err) {
-      this.logger.error("Greška pri učitavanju aktivnih licenci", err);
-      return Err("Greška pri učitavanju aktivnih licenci", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[LicenseRepository.findActiveForBinding]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -124,8 +124,8 @@ export class LicenseRepository implements ILicenseRepository {
       }).returning();
       return Ok(rowToLicense(row));
     } catch (err) {
-      this.logger.error("Greška pri kreiranju licence", err);
-      return Err("Greška pri kreiranju licence", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[LicenseRepository.create]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -140,8 +140,8 @@ export class LicenseRepository implements ILicenseRepository {
       if (!row) return ErrCode(MessageCode.LICENSE_NOT_FOUND);
       return Ok(rowToLicense(row));
     } catch (err) {
-      this.logger.error("Greška pri ažuriranju licence", err);
-      return Err("Greška pri ažuriranju licence", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[LicenseRepository.update]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -157,8 +157,8 @@ export class LicenseRepository implements ILicenseRepository {
         .returning();
       return Ok(row ? rowToLicense(row) : null);
     } catch (err) {
-      this.logger.error("Greška pri ažuriranju licence", err);
-      return Err("Greška pri ažuriranju licence", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[LicenseRepository.updateIfStatus]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -170,8 +170,8 @@ export class LicenseRepository implements ILicenseRepository {
         .returning();
       return Ok(rows.map((r) => rowToLicense(r)));
     } catch (err) {
-      this.logger.error("Greška pri isteku licenci", err);
-      return Err("Greška pri isteku licenci", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[LicenseRepository.markExpired]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -186,8 +186,8 @@ export class LicenseRepository implements ILicenseRepository {
         ));
       return Ok(rows.map((r) => rowToLicense(r)));
     } catch (err) {
-      this.logger.error("Greška pri učitavanju licenci za podsetnik", err);
-      return Err("Greška pri učitavanju licenci za podsetnik", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[LicenseRepository.findExpiringForReminder]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -197,8 +197,8 @@ export class LicenseRepository implements ILicenseRepository {
       if (!rows[0]) return ErrCode(MessageCode.LICENSE_NOT_FOUND);
       return Ok(undefined);
     } catch (err) {
-      this.logger.error("Greška pri brisanju licence", err);
-      return Err("Greška pri brisanju licence", StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[LicenseRepository.delete]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 }

@@ -1,11 +1,12 @@
 import { eq, and, desc, gte, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { activityLogs, assistants } from "../../db/schema";
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { type Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ActivityAction, ActivityEntity, ActivityLogDto, LogEntryInput } from "../../../Domain/dto/activityLog/ActivityLogDto";
 import type { IActivityLogRepository } from "../../../Domain/repositories/activityLog/IActivityLogRepository";
+import { repoTry } from "../repoTry";
 
 export class ActivityLogRepository implements IActivityLogRepository {
   constructor(private readonly db: Db) {}
@@ -26,8 +27,8 @@ export class ActivityLogRepository implements IActivityLogRepository {
     }
   }
 
-  async getByAssistant(assistantId: number, days = 7, query: PageQuery): Promise<Result<PageResult<ActivityLogDto>>> {
-    try {
+  getByAssistant(assistantId: number, days = 7, query: PageQuery): Promise<Result<PageResult<ActivityLogDto>>> {
+    return repoTry("ActivityLogRepository.getByAssistant", MessageCode.INTERNAL_ERROR, async () => {
       const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
       const offset = (query.page - 1) * query.limit;
       const totalRows = await this.db
@@ -42,20 +43,18 @@ export class ActivityLogRepository implements IActivityLogRepository {
         .orderBy(desc(activityLogs.createdAt))
         .limit(query.limit)
         .offset(offset);
-      return Ok({
+      return {
         data: rows.map(rowToDto),
         total,
         page: query.page,
         limit: query.limit,
         totalPages: Math.max(1, Math.ceil(total / query.limit)),
-      });
-    } catch {
-      return Err("Greška pri učitavanju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      };
+    });
   }
 
-  async getByFaculty(facultyId: number, days = 7, query: PageQuery): Promise<Result<PageResult<ActivityLogDto>>> {
-    try {
+  getByFaculty(facultyId: number, days = 7, query: PageQuery): Promise<Result<PageResult<ActivityLogDto>>> {
+    return repoTry("ActivityLogRepository.getByFaculty", MessageCode.INTERNAL_ERROR, async () => {
       const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
       const offset = (query.page - 1) * query.limit;
       // activity_logs.faculty_id is never populated at write time; join through assistants instead.
@@ -74,16 +73,14 @@ export class ActivityLogRepository implements IActivityLogRepository {
         .orderBy(desc(activityLogs.createdAt))
         .limit(query.limit)
         .offset(offset);
-      return Ok({
+      return {
         data: rows.map((r) => rowToDto(r.log)),
         total,
         page: query.page,
         limit: query.limit,
         totalPages: Math.max(1, Math.ceil(total / query.limit)),
-      });
-    } catch {
-      return Err("Greška pri učitavanju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      };
+    });
   }
 }
 

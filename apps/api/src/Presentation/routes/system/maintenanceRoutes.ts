@@ -11,7 +11,8 @@ import {
 } from "../../contracts/system/systemContracts";
 import { respond } from "../../contracts/respond";
 import { sendError } from "../../middleware/errorHandler";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { structuredError } from "../../../shared/result";
+import { MessageCode, StatusByMessageCode } from "../../../shared/errorCode";
 
 export function createMaintenanceRouter(maintenanceService: IMaintenanceService): Hono {
   const r = new Hono();
@@ -54,7 +55,7 @@ export function createMaintenanceRouter(maintenanceService: IMaintenanceService)
     // POST /api/maintenance/schedule — super_admin only
     maintenanceSchedule: async (c, { body }) => {
       if (body.scheduledStartAt <= Date.now()) {
-        return sendError(c, "Zakazano vreme mora biti u budućnosti", StatusByCode[ErrorCode.VALIDATION]);
+        return sendError(c, structuredError(MessageCode.SCHEDULED_TIME_IN_PAST), StatusByMessageCode[MessageCode.SCHEDULED_TIME_IN_PAST]);
       }
       const user = c.get("user");
       const state = await maintenanceService.schedule(body.scheduledStartAt, body.scheduledDurationMinutes, body.message ?? null, user.sub);

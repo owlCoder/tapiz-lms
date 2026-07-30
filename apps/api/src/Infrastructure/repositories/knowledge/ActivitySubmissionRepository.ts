@@ -6,8 +6,8 @@ import { SubmissionFile } from "../../../Domain/models/SubmissionFile";
 import type { IActivitySubmissionRepository } from "../../../Domain/repositories/knowledge/practical/IActivitySubmissionRepository";
 import type { SubmissionDto, MySubmissionDto, GradeSubmissionDto, UngradedSubmissionDto } from "../../../Domain/dto/knowledge/PracticalActivityDto";
 import { isNull } from "drizzle-orm";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result } from "../../../shared/result";
+import { Ok, type Result, ErrCodeFrom } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { rowToSubmission, rowToFile } from "./practicalActivityRowMappers";
 
@@ -24,7 +24,7 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
       return Ok(rowToSubmission(row));
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.findOrCreateSubmission]", err);
-      return Err("Greška pri kreiranju predaje", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -36,7 +36,7 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
       return Ok(rows[0] ? rowToSubmission(rows[0]) : null);
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.findSubmission]", err);
-      return Err("Greška pri učitavanju predaje", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -46,7 +46,7 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
       return Ok(rows[0] ? rowToSubmission(rows[0]) : null);
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.findSubmissionById]", err);
-      return Err("Greška pri učitavanju predaje", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -56,7 +56,7 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
       return Ok(rowToFile(row));
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.addSubmissionFile]", err);
-      return Err("Greška pri dodavanju fajla", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -95,7 +95,7 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
       return Ok(groups);
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.findDuplicateGroups]", err);
-      return Err("Greška pri proveri sličnosti predaja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -105,7 +105,7 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
       return Ok(undefined);
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.deleteSubmissionFile]", err);
-      return Err("Greška pri brisanju fajla", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -115,7 +115,7 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
       return Ok(rows[0] ? rowToFile(rows[0]) : null);
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.findSubmissionFile]", err);
-      return Err("Greška pri učitavanju fajla", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -125,7 +125,7 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
       return Ok(rows.map(rowToFile));
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.findSubmissionFiles]", err);
-      return Err("Greška pri učitavanju fajlova", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -138,7 +138,7 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
       return Ok(undefined);
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.gradeSubmission]", err);
-      return Err("Greška pri ocenjivanju predaje", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -177,7 +177,7 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
       })));
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.findAllSubmissions]", err);
-      return Err("Greška pri učitavanju predaja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -191,7 +191,7 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
       return Ok(rows.map(rowToFile));
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.findAllSubmissionFilesByActivity]", err);
-      return Err("Greška pri učitavanju fajlova predaja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -224,7 +224,7 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
       });
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.findMySubmission]", err);
-      return Err("Greška pri učitavanju predaje", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -261,7 +261,7 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
       })));
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.findUngradedSubmissionsForAssistant]", err);
-      return Err("Greška pri učitavanju predaja za ocenjivanje", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 }

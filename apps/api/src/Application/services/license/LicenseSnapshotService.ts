@@ -5,8 +5,8 @@ import type { ILicenseRepository } from "../../../Domain/repositories/license/IL
 import type { IPlanDefinitionRepository } from "../../../Domain/repositories/plan/IPlanDefinitionRepository";
 import type { HttpStorageAdminClient } from "../../../Infrastructure/storage/HttpStorageAdminClient";
 import type { ILogger } from "../../../Domain/ports/ILogger";
-import { Err, Ok, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { getLicenseSnapshot, setLicenseSnapshot } from "../../../Infrastructure/cache/licenseCache";
 import { bestLicense, resolveStorageQuotaBytes, type LicenseSnapshotColumns, snapshotFromLicense } from "./licenseShared";
 
@@ -23,7 +23,7 @@ export class LicenseSnapshotService {
   async ensureBinding(boundType: LicenseBoundType, boundId: number): Promise<Result<void>> {
     const res = boundType === "faculty" ? await this.facultyRepo.findById(boundId) : await this.universityRepo.findById(boundId);
     if (!res.ok) return res as Result<void>;
-    if (!res.value) return Err(boundType === "faculty" ? "Fakultet nije pronađen" : "Univerzitet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!res.value) return ErrCode(boundType === "faculty" ? MessageCode.FACULTY_NOT_FOUND : MessageCode.UNIVERSITY_NOT_FOUND);
     return Ok(undefined);
   }
 

@@ -1,5 +1,5 @@
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { MAX_INLINE_IMAGE_SIZE, ALLOWED_INLINE_IMAGE_MIME_TYPES } from "../../../shared/fileUpload";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
 import type { ILogger } from "../../../Domain/ports/ILogger";
@@ -78,7 +78,7 @@ export class InlineImageService {
       this.logger.error("[InlineImageService.upload] storage error", {
         subjectId: params.subjectId, fileName: params.fileName, error: e,
       });
-      return Err("Greška pri upload-u slike", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
 
     // Resolve immediately so the editor can render without a second round-trip.
@@ -89,7 +89,7 @@ export class InlineImageService {
       this.logger.error("[InlineImageService.upload] download-url error", {
         fileId: uploaded.fileId, error: e,
       });
-      return Err("Greška pri upload-u slike", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
 
     return Ok({
@@ -139,7 +139,7 @@ export class InlineImageService {
     } catch (e) {
       if (e instanceof StorageFileNotFoundError) return ErrCode(MessageCode.FILE_NOT_FOUND);
       this.logger.error("[InlineImageService.resolveUrl] storage error", { fileId, subjectId, error: e });
-      return Err("Greška pri učitavanju slike", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 }

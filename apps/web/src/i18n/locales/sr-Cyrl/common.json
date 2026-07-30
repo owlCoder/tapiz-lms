@@ -416,7 +416,18 @@
     "RESOURCE_BOOKING_CONFLICT": "Овај ресурс је већ резервисан за термин који се преклапа.",
     "RESOURCE_BOOKING_ALREADY_PAST": "Време почетка је већ прошло.",
     "RESOURCE_BOOKING_NOT_PENDING": "Ова резервација више није на чекању одобрења.",
-    "RESOURCE_BOOKING_GUEST_INCOMPLETE": "За гостујућу резервацију су потребни и име и имејл госта."
+    "RESOURCE_BOOKING_GUEST_INCOMPLETE": "За гостујућу резервацију су потребни и име и имејл госта.",
+    "INTERNAL_ERROR": "Дошло је до грешке на нашој страни. Покушајте поново.",
+    "TEMPLATE_NOT_FOUND": "Шаблон није пронађен.",
+    "CSV_NO_DATA_ROWS": "Фајл има заглавље, али нема ниједан ред са подацима.",
+    "CSV_EMPTY": "Фајл је празан.",
+    "CSV_MISSING_COLUMNS": "Фајлу недостају обавезне колоне: {{columns}}",
+    "CSV_TOO_MANY_ROWS": "Можете увести највише {{max}} редова одједном.",
+    "REALTIME_NOT_CONFIGURED": "Заједничко уређивање тренутно није доступно. Ваше измене се и даље чувају.",
+    "EDIT_NOT_ALLOWED": "Имате право само на преглед ове ставке.",
+    "DEPARTMENT_DOES_NOT_BELONG": "Овај департман припада другом факултету.",
+    "NOT_ENOUGH_QUESTIONS_FOR_TAGS": "Нема довољно питања за расподелу тагова коју сте изабрали.",
+    "SCHEDULED_TIME_IN_PAST": "Изаберите време почетка у будућности."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Регистрација успешна.",

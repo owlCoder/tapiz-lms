@@ -1,4 +1,4 @@
-import { StatusByCode, ErrorCode, MessageCode } from "../../../../shared/errorCode";
+import { MessageCode, StatusByMessageCode } from "../../../../shared/errorCode";
 import { Err, Ok, Result, ErrCode } from "../../../../shared/result";
 import { IAccessHelper } from "../../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { IBulkGradeImportService } from "../../../../Domain/services/scoresheet/IBulkGradeImportService";
@@ -9,17 +9,12 @@ import { IEnrollmentQueryRepository } from "../../../../Domain/repositories/subj
 import { ScoreSheet } from "../../../../Domain/models/ScoreSheet";
 import { ScoreCellValueDto } from "../../../../Domain/dto/scoresheet/ScoreSheetPayloadDto";
 import {
-  BulkGradeCommitError,
-  BulkGradeCommitResult,
-  BulkGradeCommitRow,
-  BulkGradePreviewResult,
-  BulkGradePreviewRow,
+  BulkGradeCommitError, BulkGradeCommitResult, BulkGradeCommitRow, BulkGradePreviewResult, BulkGradePreviewRow
 } from "../../../../Domain/dto/scoresheet/BulkGradeImportDto";
 import { invalidateMany } from "../../../../Infrastructure/cache/cacheHelper";
 import { cacheKey } from "../../../../shared/cacheKey";
 import {
-  ColumnSpec, RawGradeRow, StudentLookup,
-  extractRows, normalizeIdentifier, validateGradeRows,
+  ColumnSpec, RawGradeRow, StudentLookup, extractRows, normalizeIdentifier, validateGradeRows
 } from "./gradeRowValidation";
 
 /** Loaded context shared by preview and commit (sheet + target column + enrolled lookup). */
@@ -46,7 +41,7 @@ export class BulkGradeImportService implements IBulkGradeImportService {
     const { column, lookup } = ctxResult.value;
 
     const extracted = extractRows(csv);
-    if ("headerError" in extracted) return Err(extracted.headerError, StatusByCode[ErrorCode.VALIDATION]);
+    if ("headerError" in extracted) return Err(extracted.headerError, StatusByMessageCode[extracted.headerError.code]);
 
     const rows = validateGradeRows(extracted.rows, column, lookup);
     return Ok(this.summarizePreview(sheetId, column, rows));

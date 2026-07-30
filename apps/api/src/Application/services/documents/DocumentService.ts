@@ -35,7 +35,7 @@ export class DocumentService implements IDocumentService {
   }
 
   async getById(id: number, assistantId: number): Promise<Result<DocumentDto>> {
-    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovom dokumentu");
+    const found = await this.accessPolicy.loadDocumentWithPermission(id, assistantId);
     if (isErr(found)) return found as Result<DocumentDto>;
     return Ok(toDocumentDto(found.value.document, found.value.permission));
   }
@@ -46,7 +46,7 @@ export class DocumentService implements IDocumentService {
    * unlike decks.
    */
   async authorizeImageUpload(id: number, assistantId: number): Promise<Result<{ subjectId: number }>> {
-    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate dozvolu za izmenu");
+    const found = await this.accessPolicy.loadDocumentWithPermission(id, assistantId, true);
     if (isErr(found)) return found as Result<{ subjectId: number }>;
     if (found.value.permission !== "owner" && found.value.permission !== "edit") {
       return ErrCode(MessageCode.ACCESS_DENIED);
@@ -56,13 +56,13 @@ export class DocumentService implements IDocumentService {
 
   /** View-or-better, matching `getById`: whoever may read the document may render its images. */
   async authorizeImageRead(id: number, assistantId: number): Promise<Result<{ subjectId: number }>> {
-    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovom dokumentu");
+    const found = await this.accessPolicy.loadDocumentWithPermission(id, assistantId);
     if (isErr(found)) return found as Result<{ subjectId: number }>;
     return Ok({ subjectId: found.value.document.subject_id });
   }
 
   async create(assistantId: number, dto: CreateDocumentDto): Promise<Result<DocumentDto>> {
-    const access = await this.accessPolicy.ensureSubjectAccess(assistantId, dto.subjectId, "Nemate pristup ovom predmetu");
+    const access = await this.accessPolicy.ensureSubjectAccess(assistantId, dto.subjectId);
     if (isErr(access)) return access;
 
     const folderId = dto.folderId ?? null;
@@ -99,7 +99,7 @@ export class DocumentService implements IDocumentService {
     footerConfig: unknown;
     pageConfig: unknown;
   }>> {
-    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovom dokumentu");
+    const found = await this.accessPolicy.loadDocumentWithPermission(id, assistantId);
     if (isErr(found)) return found as Result<never>;
     const doc = found.value.document;
     return Ok({
@@ -124,7 +124,7 @@ export class DocumentService implements IDocumentService {
     subjectId: number,
     folderId: number | null,
   ): Promise<Result<void>> {
-    const access = await this.accessPolicy.ensureSubjectAccess(assistantId, subjectId, "Nemate pristup ovom predmetu");
+    const access = await this.accessPolicy.ensureSubjectAccess(assistantId, subjectId);
     if (isErr(access)) return access as Result<void>;
     const folderOk = await this.accessPolicy.validateTargetFolder(folderId, subjectId, assistantId);
     if (isErr(folderOk)) return folderOk as Result<void>;
@@ -174,7 +174,7 @@ export class DocumentService implements IDocumentService {
   }
 
   async update(id: number, assistantId: number, dto: UpdateDocumentDto): Promise<Result<DocumentDto>> {
-    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate dozvolu za izmenu");
+    const found = await this.accessPolicy.loadDocumentWithPermission(id, assistantId, true);
     if (isErr(found)) return found as Result<DocumentDto>;
     if (found.value.permission !== "owner" && found.value.permission !== "edit") {
       return ErrCode(MessageCode.ACCESS_DENIED);
@@ -213,7 +213,7 @@ export class DocumentService implements IDocumentService {
   }
 
   async duplicate(id: number, assistantId: number, dto: DuplicateDocumentDto): Promise<Result<DocumentDto>> {
-    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovom dokumentu");
+    const found = await this.accessPolicy.loadDocumentWithPermission(id, assistantId);
     if (isErr(found)) return found as Result<DocumentDto>;
 
     // Owner keeps the copy in place; a share-EDIT user gets a copy in the subject root as new owner.
@@ -234,7 +234,7 @@ export class DocumentService implements IDocumentService {
   async move(id: number, assistantId: number, dto: MoveDocumentDto): Promise<Result<DocumentDto>> {
     const owned = await this.accessPolicy.loadOwned(id, assistantId);
     if (isErr(owned)) return owned;
-    const access = await this.accessPolicy.ensureSubjectAccess(assistantId, dto.subjectId, "Nemate pristup ciljnom predmetu");
+    const access = await this.accessPolicy.ensureSubjectAccess(assistantId, dto.subjectId);
     if (isErr(access)) return access;
 
     const folderId = dto.folderId ?? null;
@@ -252,7 +252,7 @@ export class DocumentService implements IDocumentService {
   }
 
   async acquireLease(id: number, assistantId: number, dto: AcquireDocumentLeaseDto): Promise<Result<DocumentLeaseDto>> {
-    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate dozvolu za uređivanje");
+    const found = await this.accessPolicy.loadDocumentWithPermission(id, assistantId, true);
     if (isErr(found)) return found as Result<DocumentLeaseDto>;
     if (found.value.permission !== "owner" && found.value.permission !== "edit") {
       return ErrCode(MessageCode.ACCESS_DENIED);

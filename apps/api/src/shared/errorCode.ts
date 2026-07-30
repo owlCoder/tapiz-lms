@@ -1,37 +1,13 @@
-export const ErrorCode = {
-  NOT_FOUND: "NOT_FOUND",
-  CONFLICT: "CONFLICT",
-  VALIDATION: "VALIDATION",
-  UNAUTHORIZED: "UNAUTHORIZED",
-  FORBIDDEN: "FORBIDDEN",
-  GONE: "GONE",
-  INTERNAL: "INTERNAL",
-  PLAN_LIMIT_REACHED: "PLAN_LIMIT_REACHED",
-} as const;
-
-export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
-
-export const StatusByCode: Record<ErrorCode, number> = {
-  NOT_FOUND: 404,
-  CONFLICT: 409,
-  VALIDATION: 400,
-  UNAUTHORIZED: 401,
-  FORBIDDEN: 403,
-  GONE: 410,
-  INTERNAL: 500,
-  PLAN_LIMIT_REACHED: 403,
-};
-
 /**
- * Flat, additive catalog of stable, locale-agnostic error codes (plan 07).
+ * The catalog of stable, locale-agnostic error codes the API emits.
  *
- * The API must never emit user-facing prose. Each `MessageCode` is mapped to an
- * HTTP status via `StatusByMessageCode` and to an English developer hint via
- * `DevHintByMessageCode` (logs/Swagger only — NOT shown to users). The frontend
- * owns all localized text (`errors.<CODE>` i18n namespace).
+ * The API must never emit user-facing prose — `ResultError` is typed to enforce that. Each code
+ * maps to an HTTP status via `StatusByMessageCode` and to an English developer hint via
+ * `DevHintByMessageCode` (logs and Swagger only, never shown to users). The frontend owns all
+ * localized text, resolved from the code through its `errors.<CODE>` i18n namespace.
  *
- * Add new codes here as domains are migrated; keep existing `ErrorCode`/
- * `StatusByCode` untouched (they only carry HTTP status).
+ * When adding a code, add it to all three maps below — `Record<MessageCode, …>` makes a missed
+ * entry a compile error.
  */
 export const MessageCode = {
   // — Phase 1 codes (shared, cross-domain) ————————————————————————————————
@@ -353,6 +329,35 @@ export const MessageCode = {
   TIMETABLE_INSTRUCTOR_NOT_FOUND: "TIMETABLE_INSTRUCTOR_NOT_FOUND",
   TIMETABLE_GROUP_NOT_FOUND: "TIMETABLE_GROUP_NOT_FOUND",
   TIMETABLE_ENTRY_LOCKED: "TIMETABLE_ENTRY_LOCKED",
+
+  /**
+   * A query or storage call threw. Deliberately the only code for the whole catch path:
+   * a failed read is one outcome to the user regardless of which table it touched, and the
+   * frontend has no per-entity load-failure text to render. What identifies the failure for
+   * a developer is the `op` label and `cause` that `repoTry` logs and reports, not the code.
+   */
+  INTERNAL_ERROR: "INTERNAL_ERROR",
+
+  /** A document/post template was not found for this faculty. */
+  TEMPLATE_NOT_FOUND: "TEMPLATE_NOT_FOUND",
+  /** Uploaded CSV parsed, but carried no data rows below the header. */
+  CSV_NO_DATA_ROWS: "CSV_NO_DATA_ROWS",
+  /** Realtime (Ably) is not configured; collaborative editing is unavailable but the editor works. */
+  REALTIME_NOT_CONFIGURED: "REALTIME_NOT_CONFIGURED",
+  /** The caller may read the document/deck but holds only a `view` share, not `edit`. */
+  EDIT_NOT_ALLOWED: "EDIT_NOT_ALLOWED",
+  /** The department exists but belongs to a different faculty than the caller's. */
+  DEPARTMENT_DOES_NOT_BELONG: "DEPARTMENT_DOES_NOT_BELONG",
+  /** Uploaded CSV contained no rows at all. */
+  CSV_EMPTY: "CSV_EMPTY",
+  /** Uploaded CSV is missing required columns. `params.columns` lists them. */
+  CSV_MISSING_COLUMNS: "CSV_MISSING_COLUMNS",
+  /** Import exceeded the per-upload row cap. `params.max` carries the limit. */
+  CSV_TOO_MANY_ROWS: "CSV_TOO_MANY_ROWS",
+  /** A tag-weighted quiz draw asked for more unique questions than the bank can supply. */
+  NOT_ENOUGH_QUESTIONS_FOR_TAGS: "NOT_ENOUGH_QUESTIONS_FOR_TAGS",
+  /** Maintenance was scheduled for a moment that has already passed. */
+  SCHEDULED_TIME_IN_PAST: "SCHEDULED_TIME_IN_PAST",
 } as const;
 
 export type MessageCode = (typeof MessageCode)[keyof typeof MessageCode];
@@ -656,6 +661,17 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   TIMETABLE_INSTRUCTOR_NOT_FOUND: 404,
   TIMETABLE_GROUP_NOT_FOUND: 404,
   TIMETABLE_ENTRY_LOCKED: 409,
+  INTERNAL_ERROR: 500,
+  TEMPLATE_NOT_FOUND: 404,
+  CSV_NO_DATA_ROWS: 400,
+  REALTIME_NOT_CONFIGURED: 503,
+  EDIT_NOT_ALLOWED: 403,
+  DEPARTMENT_DOES_NOT_BELONG: 403,
+  CSV_EMPTY: 400,
+  CSV_MISSING_COLUMNS: 400,
+  CSV_TOO_MANY_ROWS: 400,
+  NOT_ENOUGH_QUESTIONS_FOR_TAGS: 400,
+  SCHEDULED_TIME_IN_PAST: 400,
 };
 
 /** English developer hint per MessageCode — for logs/Swagger only, never shown to users. */
@@ -953,4 +969,15 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   TIMETABLE_INSTRUCTOR_NOT_FOUND: "Instructor not found in this faculty",
   TIMETABLE_GROUP_NOT_FOUND: "Student group not found in this faculty",
   TIMETABLE_ENTRY_LOCKED: "This entry is locked and cannot be changed",
+  INTERNAL_ERROR: "Unexpected server error — see logs for the failing operation and cause",
+  TEMPLATE_NOT_FOUND: "Template not found in this faculty",
+  CSV_NO_DATA_ROWS: "The CSV has a valid header but no data rows",
+  REALTIME_NOT_CONFIGURED: "Realtime collaboration is not configured on this deployment",
+  EDIT_NOT_ALLOWED: "You have view access to this item, but not edit",
+  DEPARTMENT_DOES_NOT_BELONG: "This department belongs to another faculty",
+  CSV_EMPTY: "The uploaded CSV has no rows",
+  CSV_MISSING_COLUMNS: "The CSV is missing required columns (see params.columns)",
+  CSV_TOO_MANY_ROWS: "Too many rows for one import (see params.max)",
+  NOT_ENOUGH_QUESTIONS_FOR_TAGS: "Not enough unique questions to satisfy the requested tag distribution",
+  SCHEDULED_TIME_IN_PAST: "The scheduled start time is in the past",
 };

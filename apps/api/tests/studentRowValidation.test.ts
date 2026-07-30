@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import type {
   ExistingStudentLookup,
 } from "../src/Application/services/admin/student_import/studentRowValidation";
+import { MessageCode } from "../src/shared/errorCode";
 
 /*
  * The validator reads the allowed-domain list from shared config at module load, and that module
@@ -65,7 +66,10 @@ test("extractStudentRows matches headers case-insensitively and in any order", (
 test("extractStudentRows reports which required columns are missing", () => {
   const result = extractStudentRows("firstName,lastName\nMila,Jovic");
   assert.ok("headerError" in result);
-  assert.match(result.headerError, /email/);
+  // The missing column names ride in `params` rather than in a prose sentence, so the frontend
+  // can name them in the user's own language.
+  assert.equal(result.headerError.code, MessageCode.CSV_MISSING_COLUMNS);
+  assert.match(String(result.headerError.params?.columns), /email/);
 });
 
 test("extractStudentRows treats grupa as optional", () => {

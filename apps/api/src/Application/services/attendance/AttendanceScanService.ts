@@ -11,38 +11,16 @@ import type { ScannedStudent, ScanStudentResult } from "../../../Domain/dto/atte
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { SessionType } from "../../../Domain/types";
 import {
-  atomicAssistantScan,
-  atomicScan,
-  FLUSH_THRESHOLD,
-  flushForSession,
-  hasPendingOrCommitted,
-  pendingCountForSession,
+  atomicAssistantScan, atomicScan, FLUSH_THRESHOLD, flushForSession, hasPendingOrCommitted, pendingCountForSession
 } from "../../../Infrastructure/cache/attendanceBuffer";
 import {
-  addEnrolledStudent,
-  cacheAssistantAccess,
-  enrollmentCacheExists,
-  enrollmentSetKey,
-  getSessionMetaCache,
-  getSessionScanCache,
-  isAssistantAccessCached,
-  isEnrolledCached,
-  sessionScanKey,
-  setSessionMetaCache,
-  setSessionScanCache,
-  warmEnrollmentCache,
+  addEnrolledStudent, cacheAssistantAccess, enrollmentCacheExists, enrollmentSetKey, getSessionMetaCache, getSessionScanCache, isAssistantAccessCached, isEnrolledCached, sessionScanKey, setSessionMetaCache, setSessionScanCache, warmEnrollmentCache
 } from "../../../Infrastructure/cache/scanCache";
 import type { Result } from "../../../shared/result";
-import { Err, ErrCode, Ok } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { ErrCode, Ok } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import {
-  attendanceLockedToOtherAssistant,
-  duplicateAttendance,
-  expiredQr,
-  invalidQr,
-  notEnrolled,
-  successScan,
-  successStudentScan,
+  attendanceLockedToOtherAssistant, duplicateAttendance, expiredQr, invalidQr, notEnrolled, successScan, successStudentScan
 } from "./attendanceShared";
 import { verifyStudentQrToken } from "./studentQrToken";
 
@@ -354,7 +332,7 @@ export class AttendanceScanService {
       case "locked_to_other_assistant": return attendanceLockedToOtherAssistant();
       case "ok": return successScan(sessionNumber, new Date());
       default:
-        return Err("Greška pri evidentiranju prisustva", StatusByCode[ErrorCode.INTERNAL]);
+        return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 }

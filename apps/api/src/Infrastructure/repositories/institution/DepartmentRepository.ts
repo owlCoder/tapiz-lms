@@ -3,8 +3,9 @@ import type { Db } from "../../db/index";
 import { departments } from "../../db/schema";
 import type { Department } from "../../../Domain/models/Department";
 import type { IDepartmentRepository } from "../../../Domain/repositories/institution/IDepartmentRepository";
-import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, ErrCode } from "../../../shared/result";
+import { repoTry } from "../repoTry";
 
 function rowToDepartment(row: typeof departments.$inferSelect): Department {
   return {
@@ -20,54 +21,44 @@ function rowToDepartment(row: typeof departments.$inferSelect): Department {
 export class DepartmentRepository implements IDepartmentRepository {
   constructor(private readonly db: Db) {}
 
-  async findByFaculty(facultyId: number): Promise<Result<Department[]>> {
-    try {
+  findByFaculty(facultyId: number): Promise<Result<Department[]>> {
+    return repoTry("DepartmentRepository.findByFaculty", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(departments).where(eq(departments.facultyId, facultyId)).orderBy(departments.name);
-      return Ok(rows.map(rowToDepartment));
-    } catch {
-      return Err("Greška pri učitavanju departmana", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(rowToDepartment);
+    });
   }
 
-  async findById(id: number): Promise<Result<Department | null>> {
-    try {
+  findById(id: number): Promise<Result<Department | null>> {
+    return repoTry("DepartmentRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(departments).where(eq(departments.id, id)).limit(1);
-      return Ok(rows[0] ? rowToDepartment(rows[0]) : null);
-    } catch {
-      return Err("Greška pri učitavanju departmana", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows[0] ? rowToDepartment(rows[0]) : null;
+    });
   }
 
-  async create(data: Omit<Department, "id" | "createdAt">): Promise<Result<Department>> {
-    try {
+  create(data: Omit<Department, "id" | "createdAt">): Promise<Result<Department>> {
+    return repoTry("DepartmentRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.insert(departments).values({
         facultyId: data.facultyId,
         name: data.name,
         shortName: data.shortName,
         isActive: data.isActive ?? true,
       }).returning();
-      return Ok(rowToDepartment(row));
-    } catch {
-      return Err("Greška pri kreiranju departmana", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToDepartment(row);
+    });
   }
 
-  async update(id: number, data: Partial<Omit<Department, "id" | "createdAt">>): Promise<Result<Department>> {
-    try {
+  update(id: number, data: Partial<Omit<Department, "id" | "createdAt">>): Promise<Result<Department>> {
+    return repoTry("DepartmentRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.update(departments).set(data).where(eq(departments.id, id)).returning();
       if (!row) return ErrCode(MessageCode.DEPARTMENT_NOT_FOUND);
-      return Ok(rowToDepartment(row));
-    } catch {
-      return Err("Greška pri ažuriranju departmana", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToDepartment(row);
+    });
   }
 
-  async delete(id: number): Promise<Result<void>> {
-    try {
+  delete(id: number): Promise<Result<void>> {
+    return repoTry("DepartmentRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(departments).where(eq(departments.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju departmana", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

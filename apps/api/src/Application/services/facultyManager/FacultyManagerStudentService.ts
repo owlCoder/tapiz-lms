@@ -15,7 +15,6 @@ export class FacultyManagerStudentService {
       this.studentRepo,
       id,
       facultyId,
-      "Student ne pripada vašem fakultetu",
     );
     if (!student.ok) return student;
     return student;
@@ -30,7 +29,6 @@ export class FacultyManagerStudentService {
       this.studentRepo,
       id,
       facultyId,
-      "Student ne pripada vašem fakultetu",
     );
     if (!student.ok) return student;
     return this.studentRepo.setActive(id, isActive);
@@ -41,7 +39,6 @@ export class FacultyManagerStudentService {
       this.studentRepo,
       id,
       facultyId,
-      "Student ne pripada vašem fakultetu",
     );
     if (!student.ok) return student;
     return this.studentRepo.setApproved(id, true);

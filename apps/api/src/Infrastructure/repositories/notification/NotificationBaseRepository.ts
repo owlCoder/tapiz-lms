@@ -4,9 +4,11 @@ import { notifications, notificationReads, students, subjects, studentSubjects }
 import { Notification, NotificationType } from "../../../Domain/models/Notification";
 import { Subject } from "../../../Domain/models/Subject";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
 import { PageQuery, PageResult } from "../../../shared/pagination";
+import { repoTry } from "../repoTry";
 
 function rowToNotification(
   row: typeof notifications.$inferSelect,
@@ -52,8 +54,8 @@ const enrollmentJoin = (studentId: number) =>
 export class NotificationBaseRepository implements INotificationBaseRepository {
   constructor(private readonly db: Db) {}
 
-  async findAllByStudentPaged(studentId: number, query: PageQuery): Promise<Result<PageResult<Notification>>> {
-    try {
+  findAllByStudentPaged(studentId: number, query: PageQuery): Promise<Result<PageResult<Notification>>> {
+    return repoTry("NotificationBaseRepository.findAllByStudentPaged", MessageCode.INTERNAL_ERROR, async () => {
       const visible = visibleToStudent(studentId);
       const [{ total }] = await this.db
         .select({ total: sql<number>`count(distinct ${notifications.id})::int` })
@@ -82,20 +84,18 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
         .limit(query.limit)
         .offset((query.page - 1) * query.limit);
 
-      return Ok({
+      return {
         data: rows.map((r) => rowToNotification(r.n, r.readAt != null, r.s)),
         total,
         page: query.page,
         limit: query.limit,
         totalPages: Math.ceil(total / query.limit),
-      });
-    } catch {
-      return Err("Greška pri učitavanju notifikacija", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      };
+    });
   }
 
-  async getUnreadCount(studentId: number): Promise<Result<number>> {
-    try {
+  getUnreadCount(studentId: number): Promise<Result<number>> {
+    return repoTry("NotificationBaseRepository.getUnreadCount", MessageCode.INTERNAL_ERROR, async () => {
       const visible = visibleToStudent(studentId);
       const [{ count }] = await this.db
         .select({ count: sql<number>`count(distinct ${notifications.id})::int` })
@@ -109,14 +109,12 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
           ),
         )
         .where(and(visible, isNull(notificationReads.readAt)));
-      return Ok(count);
-    } catch {
-      return Err("Greška pri brojanju notifikacija", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return count;
+    });
   }
 
-  async markAllRead(studentId: number): Promise<Result<void>> {
-    try {
+  markAllRead(studentId: number): Promise<Result<void>> {
+    return repoTry("NotificationBaseRepository.markAllRead", MessageCode.INTERNAL_ERROR, async () => {
       // Single INSERT ... SELECT: mark every visible-unread notification read in one round-trip.
       // Avoids pulling all unread ids into the app (unbounded SELECT) then a second bulk INSERT.
       // DISTINCT guards against the broadcast LEFT JOIN producing duplicate notification ids.
@@ -135,22 +133,18 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
           )
         ON CONFLICT DO NOTHING
       `);
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju notifikacija", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async markOneRead(notificationId: number, studentId: number): Promise<Result<void>> {
-    try {
+  markOneRead(notificationId: number, studentId: number): Promise<Result<void>> {
+    return repoTry("NotificationBaseRepository.markOneRead", MessageCode.INTERNAL_ERROR, async () => {
       await this.db
         .insert(notificationReads)
         .values({ notification_id: notificationId, student_id: studentId })
         .onConflictDoNothing();
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju notifikacije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
   async createBroadcast(
@@ -166,13 +160,14 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
         .values({ assistant_id: assistantId, subject_id: subjectId, type, message, target_student_id: targetStudentId ?? null })
         .returning({ id: notifications.id });
       return Ok({ id: row.id });
-    } catch {
-      return Err("Greška pri kreiranju notifikacije", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[NotificationBaseRepository.createBroadcast]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async existsUnreadForStudent(studentId: number, subjectId: number, type: NotificationType): Promise<Result<boolean>> {
-    try {
+  existsUnreadForStudent(studentId: number, subjectId: number, type: NotificationType): Promise<Result<boolean>> {
+    return repoTry("NotificationBaseRepository.existsUnreadForStudent", MessageCode.INTERNAL_ERROR, async () => {
       const [{ count }] = await this.db
         .select({ count: sql<number>`count(*)::int` })
         .from(notifications)
@@ -194,33 +189,27 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
             isNull(notificationReads.readAt),
           ),
         );
-      return Ok(count > 0);
-    } catch {
-      return Err("Greška pri proveri notifikacija", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return count > 0;
+    });
   }
 
-  async setSnoozedUntil(studentId: number, until: Date | null): Promise<Result<void>> {
-    try {
+  setSnoozedUntil(studentId: number, until: Date | null): Promise<Result<void>> {
+    return repoTry("NotificationBaseRepository.setSnoozedUntil", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(students)
         .set({ notificationsSnoozedUntil: until })
         .where(eq(students.id, studentId));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri odlaganju obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async getSnoozedUntil(studentId: number): Promise<Result<Date | null>> {
-    try {
+  getSnoozedUntil(studentId: number): Promise<Result<Date | null>> {
+    return repoTry("NotificationBaseRepository.getSnoozedUntil", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .select({ until: students.notificationsSnoozedUntil })
         .from(students)
         .where(eq(students.id, studentId))
         .limit(1);
-      return Ok(row?.until ?? null);
-    } catch {
-      return Err("Greška pri učitavanju podešavanja obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row?.until ?? null;
+    });
   }
 }

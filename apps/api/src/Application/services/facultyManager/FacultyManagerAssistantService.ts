@@ -40,8 +40,6 @@ export class FacultyManagerAssistantService {
         this.departmentRepo,
         chairId,
         facultyId,
-        "Katedra nije pronađena",
-        "Katedra ne pripada vašem fakultetu",
       );
       if (!chair.ok) return chair;
     }
@@ -50,7 +48,6 @@ export class FacultyManagerAssistantService {
         this.departmentRepo,
         departmentId,
         facultyId,
-        "Departman ne pripada vašem fakultetu",
       );
       if (!department.ok) return department;
     }
@@ -67,7 +64,6 @@ export class FacultyManagerAssistantService {
       this.assistantRepo,
       id,
       facultyId,
-      "Asistent ne pripada vašem fakultetu",
     );
     if (!assistant.ok) return assistant;
     if (!this.subjectAssistantRepo) return Ok([]);
@@ -79,7 +75,6 @@ export class FacultyManagerAssistantService {
       this.assistantRepo,
       assistantId,
       facultyId,
-      "Asistent ne pripada vašem fakultetu",
     );
     if (!assistant.ok) return assistant;
 
@@ -95,7 +90,6 @@ export class FacultyManagerAssistantService {
       this.assistantRepo,
       id,
       facultyId,
-      "Asistent ne pripada vašem fakultetu",
     );
     if (!assistant.ok) return assistant;
     return assistant;
@@ -110,7 +104,6 @@ export class FacultyManagerAssistantService {
       this.assistantRepo,
       id,
       facultyId,
-      "Asistent ne pripada vašem fakultetu",
     );
     if (!assistant.ok) return assistant;
 
@@ -126,7 +119,6 @@ export class FacultyManagerAssistantService {
       this.assistantRepo,
       id,
       facultyId,
-      "Asistent ne pripada vašem fakultetu",
     );
     if (!assistant.ok) return assistant;
 

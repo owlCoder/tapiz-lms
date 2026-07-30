@@ -1,5 +1,5 @@
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { MAX_ATTACHMENT_SIZE, ALLOWED_ATTACHMENT_MIME_TYPES } from "../../../shared/fileUpload";
 import { PostAttachment } from "../../../Domain/models/PostAttachment";
 import type { IPostRepository } from "../../../Domain/repositories/post/IPostRepository";
@@ -49,7 +49,7 @@ export class PostAttachmentService implements IPostAttachmentService {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, scope, `assistant:${assistantId}`, `posts/${postId}`, true);
     } catch (e) {
       this.logger.error("[PostAttachmentService.upload] storage error", { postId, fileName, error: e });
-      return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
 
     return this.attachmentRepo.create(postId, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
@@ -109,7 +109,7 @@ export class PostAttachmentService implements IPostAttachmentService {
         return ErrCode(MessageCode.FILE_NOT_FOUND);
       }
       this.logger.error("[PostAttachmentService.getDownloadUrl] storage error", { attachmentId, error: e });
-      return Err("Greška pri dobijanju download linka",  StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 }

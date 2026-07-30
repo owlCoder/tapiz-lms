@@ -1,9 +1,10 @@
 import { sql } from "drizzle-orm";
 import type { Db } from "../../../db/index";
-import { Result, Ok, Err } from "../../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../../shared/errorCode";
+import { Result } from "../../../../shared/result";
+import { MessageCode } from "../../../../shared/errorCode";
 import { SubjectWithSheets } from "../../../../Domain/dto/scoresheet/SubjectWithSheets";
 import { IStudentSheetQueryRepository } from "../../../../Domain/repositories/scoresheet/shared/IStudentSheetQueryRepository";
+import { repoTry } from "../../repoTry";
 
 function toNumber(value: unknown): number {
   if (typeof value === "number") return value;
@@ -18,8 +19,8 @@ function toStringSafe(value: unknown): string {
 export class StudentSheetQueryRepository implements IStudentSheetQueryRepository {
   constructor(private readonly db: Db) {}
 
-  async listSubjectsWithSheetsByStudentId(studentId: number): Promise<Result<SubjectWithSheets[]>> {
-    try {
+  listSubjectsWithSheetsByStudentId(studentId: number): Promise<Result<SubjectWithSheets[]>> {
+    return repoTry("StudentSheetQueryRepository.listSubjectsWithSheetsByStudentId", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db.execute(
         sql`SELECT
               s.id as subject_id, s.name as subject_name, s.code, s."absenceThreshold",
@@ -45,9 +46,7 @@ export class StudentSheetQueryRepository implements IStudentSheetQueryRepository
           academicYear: toStringSafe(row.academicYear),
         });
       }
-      return Ok(Array.from(map.values()));
-    } catch {
-      return Err("Greška pri učitavanju tabela za studenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return Array.from(map.values());
+    });
   }
 }

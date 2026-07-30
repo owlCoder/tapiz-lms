@@ -9,8 +9,9 @@ import type { PostAttachmentDto } from "../../../Domain/dto/posts/PostAttachment
 import type { PollDto } from "../../../Domain/dto/posts/PollOptionDto";
 import type { CreatePostDto } from "../../../Domain/dto/posts/CreatePostDto";
 import type { UpdatePostDto } from "../../../Domain/dto/posts/UpdatePostDto";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, ErrCode } from "../../../shared/result";
+import { repoTry } from "../repoTry";
 
 function postVisibleCondition(subjectId: number) {
   return and(
@@ -91,8 +92,8 @@ function extractTextPreview(content: string, maxLen = 150): string {
 export class PostRepository implements IPostRepository {
   constructor(private readonly db: Db) {}
 
-  async findBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number, requesterStudentId: number | null): Promise<Result<PostPage>> {
-    try {
+  findBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number, requesterStudentId: number | null): Promise<Result<PostPage>> {
+    return repoTry("PostRepository.findBySubject", MessageCode.INTERNAL_ERROR, async () => {
       const condition = publishedOnly
         ? postVisibleCondition(subjectId)
         : eq(posts.subject_id, subjectId);
@@ -164,21 +165,19 @@ export class PostRepository implements IPostRepository {
         };
       });
 
-      return Ok({ data, total, totalPages: Math.ceil(total / limit), page });
-    } catch {
-      return Err("Greška pri učitavanju objava", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return { data, total, totalPages: Math.ceil(total / limit), page };
+    });
   }
 
-  async findById(id: number, requesterStudentId: number | null): Promise<Result<PostDetailDto | null>> {
-    try {
+  findById(id: number, requesterStudentId: number | null): Promise<Result<PostDetailDto | null>> {
+    return repoTry("PostRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const [postRows, attachmentRows, pollByPost] = await Promise.all([
         this.db.select().from(posts).where(eq(posts.id, id)).limit(1),
         this.db.select().from(postAttachments).where(eq(postAttachments.post_id, id)),
         loadPolls(this.db, [id], requesterStudentId),
       ]);
 
-      if (!postRows[0]) return Ok(null);
+      if (!postRows[0]) return null;
       const post = postRows[0];
       const poll = pollByPost.get(id);
 
@@ -192,7 +191,7 @@ export class PostRepository implements IPostRepository {
         uploadedAt: a.uploadedAt,
       }));
 
-      return Ok({
+      return {
         id:                 post.id,
         title:              post.title,
         content:            post.content,
@@ -209,14 +208,12 @@ export class PostRepository implements IPostRepository {
         poll:               poll ? { ...poll, closesAt: post.pollClosesAt ?? null } : null,
         createdAt:          post.createdAt,
         updatedAt:          post.updatedAt,
-      });
-    } catch {
-      return Err("Greška pri učitavanju objave", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      };
+    });
   }
 
-  async create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>> {
-    try {
+  create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>> {
+    return repoTry("PostRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .insert(posts)
         .values({
@@ -240,14 +237,12 @@ export class PostRepository implements IPostRepository {
         );
       }
 
-      return Ok(rowToPost(row));
-    } catch {
-      return Err("Greška pri čuvanju objave", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToPost(row);
+    });
   }
 
-  async votePoll(postId: number, studentId: number, optionId: number): Promise<Result<void>> {
-    try {
+  votePoll(postId: number, studentId: number, optionId: number): Promise<Result<void>> {
+    return repoTry("PostRepository.votePoll", MessageCode.INTERNAL_ERROR, async () => {
       const [postRow] = await this.db.select({ pollClosesAt: posts.pollClosesAt }).from(posts).where(eq(posts.id, postId)).limit(1);
       if (!postRow) return ErrCode(MessageCode.POST_NOT_FOUND);
       if (postRow.pollClosesAt && postRow.pollClosesAt <= new Date()) return ErrCode(MessageCode.POLL_CLOSED);
@@ -271,14 +266,12 @@ export class PostRepository implements IPostRepository {
         await tx.update(pollOptions).set({ voteCount: sql`${pollOptions.voteCount} + 1` }).where(eq(pollOptions.id, optionId));
       });
 
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri glasanju", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async update(id: number, assistantId: number, dto: UpdatePostDto): Promise<Result<Post>> {
-    try {
+  update(id: number, assistantId: number, dto: UpdatePostDto): Promise<Result<Post>> {
+    return repoTry("PostRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const values: Partial<typeof posts.$inferInsert> = { updatedAt: new Date() };
       if (dto.title              !== undefined) values.title              = dto.title;
       if (dto.content            !== undefined) values.content            = dto.content;
@@ -299,27 +292,23 @@ export class PostRepository implements IPostRepository {
         .returning();
 
       if (!row) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
-      return Ok(rowToPost(row));
-    } catch {
-      return Err("Greška pri ažuriranju objave", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToPost(row);
+    });
   }
 
-  async delete(id: number, assistantId: number): Promise<Result<boolean>> {
-    try {
+  delete(id: number, assistantId: number): Promise<Result<boolean>> {
+    return repoTry("PostRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db
         .delete(posts)
         .where(and(eq(posts.id, id), eq(posts.assistant_id, assistantId)));
-      return Ok((result.rowCount ?? 0) > 0);
-    } catch {
-      return Err("Greška pri brisanju objave", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return (result.rowCount ?? 0) > 0;
+    });
   }
 
   // Access = the assistant is assigned to the post's subject (owner or co-assistant), so
   // co-assistants can edit/delete shared posts just like the subject owner.
-  async isOwner(id: number, assistantId: number): Promise<Result<boolean>> {
-    try {
+  isOwner(id: number, assistantId: number): Promise<Result<boolean>> {
+    return repoTry("PostRepository.isOwner", MessageCode.ACCESS_CHECK_FAILED, async () => {
       const rows = await this.db.execute(sql`
         SELECT 1 FROM posts p
         WHERE p.id = ${id}
@@ -329,23 +318,19 @@ export class PostRepository implements IPostRepository {
           )
         LIMIT 1
       `);
-      return Ok(rows.rows.length > 0);
-    } catch {
-      return ErrCode(MessageCode.ACCESS_CHECK_FAILED);
-    }
+      return rows.rows.length > 0;
+    });
   }
 
-  async schedule(id: number, assistantId: number, publishAt: Date | null, notifyOnPublish: boolean, publishToAllGroups: boolean): Promise<Result<Post>> {
-    try {
+  schedule(id: number, assistantId: number, publishAt: Date | null, notifyOnPublish: boolean, publishToAllGroups: boolean): Promise<Result<Post>> {
+    return repoTry("PostRepository.schedule", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .update(posts)
         .set({ publishAt, notifyOnPublish, publishToAllGroups, updatedAt: new Date() })
         .where(and(eq(posts.id, id), eq(posts.assistant_id, assistantId)))
         .returning();
       if (!row) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
-      return Ok(rowToPost(row));
-    } catch {
-      return Err("Greška pri zakazivanju objave", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToPost(row);
+    });
   }
 }

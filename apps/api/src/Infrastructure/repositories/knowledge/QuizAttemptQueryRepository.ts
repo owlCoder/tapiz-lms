@@ -5,8 +5,8 @@ import type {
   AttemptAnswerResultDto,
   StudentAttemptRowDto,
 } from "../../../Domain/dto/knowledge/QuizDto";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result } from "../../../shared/result";
+import { Ok, type Result, ErrCodeFrom } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { scoreAnswer } from "./quizAttemptHelpers";
 import type { AttemptFocusEvent } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
@@ -44,7 +44,7 @@ export class QuizAttemptQueryRepository {
       }));
     } catch (err) {
       this.logger.error("[QuizAttemptQueryRepository.findAttemptAnswers]", err);
-      return Err("Greška pri učitavanju odgovora", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -84,7 +84,7 @@ export class QuizAttemptQueryRepository {
       return Ok(map);
     } catch (err) {
       this.logger.error("[QuizAttemptQueryRepository.findAttemptAnswersBatch]", err);
-      return Err("Greška pri učitavanju odgovora", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -123,7 +123,7 @@ export class QuizAttemptQueryRepository {
       })));
     } catch (err) {
       this.logger.error("[QuizAttemptQueryRepository.findSubmissions]", err);
-      return Err("Greška pri učitavanju predaja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 }

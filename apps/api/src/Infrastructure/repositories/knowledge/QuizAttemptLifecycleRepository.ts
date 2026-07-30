@@ -4,31 +4,19 @@ import { quizAttempts, questions } from "../../db/schema";
 import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
 import type { AttemptQuestionDto, SubmitAnswerDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { AttemptFocusEvent } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { rowToAttempt } from "./quizAttemptHelpers";
 import { getValkeyClient } from "../../cache/valkeyClient";
 import {
-  readBufferedSubmission,
-  getBufferedAttemptCount,
-  pendingSubmitKey,
+  readBufferedSubmission, getBufferedAttemptCount, pendingSubmitKey
 } from "../../cache/quizSubmitBuffer";
 import {
-  attemptDraftKey,
-  attemptMetaKey,
-  attemptQuestionsKey,
-  ATTEMPT_META_TTL_DEFAULT_S,
-  AttemptMeta,
-  DRAFT_TTL_S,
-  isDuplicateKeyError,
+  attemptDraftKey, attemptMetaKey, attemptQuestionsKey, ATTEMPT_META_TTL_DEFAULT_S, AttemptMeta, DRAFT_TTL_S, isDuplicateKeyError
 } from "./quizAttemptLifecycleShared";
 import {
-  findAttemptQuestionsWithCache,
-  findAttemptWithCache,
-  appendFocusEvents,
-  saveDraftWithFallback,
-  submitAttemptTransaction,
+  findAttemptQuestionsWithCache, findAttemptWithCache, appendFocusEvents, saveDraftWithFallback, submitAttemptTransaction
 } from "./quizAttemptLifecycleHelpers";
 
 export class QuizAttemptLifecycleRepository {
@@ -47,7 +35,7 @@ export class QuizAttemptLifecycleRepository {
       return Ok(dbCountResult[0].total + bufferedCount);
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.countAttempts]", err);
-      return Err("Greška pri brojanju pokušaja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -74,7 +62,7 @@ export class QuizAttemptLifecycleRepository {
       return Ok(attempt);
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.findActiveAttempt]", err);
-      return Err("Greška pri pretraži aktivnog pokušaja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -107,7 +95,7 @@ export class QuizAttemptLifecycleRepository {
       return Ok(undefined);
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.autoSubmitExpiredAttempt]", err);
-      return Err("Greška pri automatskoj predaji", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -146,7 +134,7 @@ export class QuizAttemptLifecycleRepository {
         return ErrCode(MessageCode.QUIZ_ALREADY_ACTIVE);
       }
       this.logger.error("[QuizAttemptLifecycleRepository.createAttempt]", err);
-      return Err("Greška pri pokretanju kviza", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 
@@ -155,7 +143,7 @@ export class QuizAttemptLifecycleRepository {
       return Ok(await findAttemptWithCache(this.db, attemptId));
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.findAttempt]", err);
-      return Err("Greška pri učitavanju pokušaja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -166,7 +154,7 @@ export class QuizAttemptLifecycleRepository {
       return Ok(questions);
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.findAttemptQuestions]", err);
-      return Err("Greška pri učitavanju pitanja za pokušaj", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -177,7 +165,7 @@ export class QuizAttemptLifecycleRepository {
       return Ok(undefined);
     } catch (dbErr) {
       this.logger.error("[QuizAttemptLifecycleRepository.saveDraft]", dbErr);
-      return Err("Greška pri čuvanju nacrta", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, dbErr);
     }
   }
 
@@ -188,7 +176,7 @@ export class QuizAttemptLifecycleRepository {
       return Ok(undefined);
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.recordFocusEvents]", err);
-      return Err("Greška pri beleženju napuštanja pokušaja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -211,7 +199,7 @@ export class QuizAttemptLifecycleRepository {
       return Ok(undefined);
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.submitAttempt]", err);
-      return Err("Greška pri predaji kviza", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -225,7 +213,7 @@ export class QuizAttemptLifecycleRepository {
       return Ok(rows.map(rowToAttempt));
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.findStudentAttempts]", err);
-      return Err("Greška pri učitavanju pokušaja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 }

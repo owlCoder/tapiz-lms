@@ -1,8 +1,8 @@
 import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { questionTags, questionTagAssignments, questions } from "../../db/schema";
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { IQuestionTagRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionTagRepository";
 import type { QuestionTag } from "../../../Domain/models/QuestionTag";
 import type { ILogger } from "../../../Domain/ports/ILogger";
@@ -19,7 +19,7 @@ export class QuestionTagRepository implements IQuestionTagRepository {
       return Ok(rows.map(toTag));
     } catch (err) {
       this.logger.error("[QuestionTagRepository.listByBank]", err);
-      return Err("Greška pri učitavanju tagova", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -33,7 +33,7 @@ export class QuestionTagRepository implements IQuestionTagRepository {
       return Ok(row?.bankId ?? null);
     } catch (err) {
       this.logger.error("[QuestionTagRepository.findBankIdByTag]", err);
-      return Err("Greška pri učitavanju taga", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -47,7 +47,7 @@ export class QuestionTagRepository implements IQuestionTagRepository {
       return Ok(new Map(rows.map((row) => [row.id, row.bankId])));
     } catch (err) {
       this.logger.error("[QuestionTagRepository.findBankIdsByQuestions]", err);
-      return Err("Greška pri učitavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -82,7 +82,7 @@ export class QuestionTagRepository implements IQuestionTagRepository {
       return Ok(undefined);
     } catch (err) {
       this.logger.error("[QuestionTagRepository.delete]", err);
-      return Err("Greška pri brisanju taga", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -100,7 +100,7 @@ export class QuestionTagRepository implements IQuestionTagRepository {
       return Ok(undefined);
     } catch (err) {
       this.logger.error("[QuestionTagRepository.setBulkQuestionTags]", err);
-      return Err("Greška pri postavljanju tagova", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -113,7 +113,7 @@ export class QuestionTagRepository implements IQuestionTagRepository {
       return Ok(undefined);
     } catch (err) {
       this.logger.error("[QuestionTagRepository.setTagsForQuestion]", err);
-      return Err("Greška pri postavljanju tagova", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -127,7 +127,7 @@ export class QuestionTagRepository implements IQuestionTagRepository {
       return Ok(rows.map(r => Object.assign(Object.create(null), r) as QuestionTag));
     } catch (err) {
       this.logger.error("[QuestionTagRepository.getTagsForQuestion]", err);
-      return Err("Greška pri učitavanju tagova", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -160,7 +160,7 @@ export class QuestionTagRepository implements IQuestionTagRepository {
       return Ok(grouped);
     } catch (err) {
       this.logger.error("[QuestionTagRepository.getTagsForQuestions]", err);
-      return Err("Greška pri učitavanju tagova", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -186,7 +186,7 @@ export class QuestionTagRepository implements IQuestionTagRepository {
       return Ok(rows.map(r => r.id));
     } catch (err) {
       this.logger.error("[QuestionTagRepository.drawRandomByTag]", err);
-      return Err("Greška pri izvlačenju pitanja po tagu", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 }

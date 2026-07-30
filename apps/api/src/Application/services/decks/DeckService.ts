@@ -43,7 +43,7 @@ export class DeckService implements IDeckService {
   }
 
   async getById(id: number, assistantId: number): Promise<Result<DeckDto>> {
-    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovoj prezentaciji");
+    const found = await this.accessPolicy.loadDeckWithPermission(id, assistantId);
     if (isErr(found)) return found as Result<DeckDto>;
     return Ok(toDeckDto(found.value.deck, found.value.permission));
   }
@@ -55,7 +55,7 @@ export class DeckService implements IDeckService {
    * would be a stricter rule than the deck model has anywhere else.
    */
   async getForExport(id: number, assistantId: number): Promise<Result<DeckExportDto>> {
-    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovoj prezentaciji");
+    const found = await this.accessPolicy.loadDeckWithPermission(id, assistantId);
     if (isErr(found)) return found as Result<DeckExportDto>;
     const { deck } = found.value;
     return Ok({
@@ -76,7 +76,7 @@ export class DeckService implements IDeckService {
     content: unknown;
     deckConfig: unknown;
   }>> {
-    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovoj prezentaciji");
+    const found = await this.accessPolicy.loadDeckWithPermission(id, assistantId);
     if (isErr(found)) return found as Result<never>;
     const { deck } = found.value;
     return Ok({
@@ -96,7 +96,7 @@ export class DeckService implements IDeckService {
     subjectId: number,
     folderId: number | null,
   ): Promise<Result<void>> {
-    const access = await this.accessPolicy.ensureSubjectAccess(assistantId, subjectId, "Nemate pristup ovom predmetu");
+    const access = await this.accessPolicy.ensureSubjectAccess(assistantId, subjectId);
     if (isErr(access)) return access as Result<void>;
     const folderOk = await this.accessPolicy.validateTargetFolder(folderId, subjectId, assistantId);
     if (isErr(folderOk)) return folderOk as Result<void>;
@@ -109,7 +109,7 @@ export class DeckService implements IDeckService {
    * not be able to add one, and a frozen deck must not accept new media either.
    */
   async authorizeImageUpload(id: number, assistantId: number): Promise<Result<{ subjectId: number }>> {
-    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate dozvolu za izmenu");
+    const found = await this.accessPolicy.loadDeckWithPermission(id, assistantId, true);
     if (isErr(found)) return found as Result<{ subjectId: number }>;
     if (found.value.permission !== "owner" && found.value.permission !== "edit") {
       return ErrCode(MessageCode.ACCESS_DENIED);
@@ -120,13 +120,13 @@ export class DeckService implements IDeckService {
 
   /** View-or-better, matching `getById`: anyone who may open the deck may render its images. */
   async authorizeImageRead(id: number, assistantId: number): Promise<Result<{ subjectId: number }>> {
-    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovoj prezentaciji");
+    const found = await this.accessPolicy.loadDeckWithPermission(id, assistantId);
     if (isErr(found)) return found as Result<{ subjectId: number }>;
     return Ok({ subjectId: found.value.deck.subject_id });
   }
 
   async create(assistantId: number, dto: CreateDeckDto): Promise<Result<DeckDto>> {
-    const access = await this.accessPolicy.ensureSubjectAccess(assistantId, dto.subjectId, "Nemate pristup ovom predmetu");
+    const access = await this.accessPolicy.ensureSubjectAccess(assistantId, dto.subjectId);
     if (isErr(access)) return access;
 
     const folderId = dto.folderId ?? null;
@@ -176,7 +176,7 @@ export class DeckService implements IDeckService {
   }
 
   async update(id: number, assistantId: number, dto: UpdateDeckDto): Promise<Result<DeckDto>> {
-    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate dozvolu za izmenu");
+    const found = await this.accessPolicy.loadDeckWithPermission(id, assistantId, true);
     if (isErr(found)) return found as Result<DeckDto>;
     if (found.value.permission !== "owner" && found.value.permission !== "edit") {
       return ErrCode(MessageCode.ACCESS_DENIED);
@@ -218,7 +218,7 @@ export class DeckService implements IDeckService {
   }
 
   async duplicate(id: number, assistantId: number, dto: DuplicateDeckDto): Promise<Result<DeckDto>> {
-    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate pristup ovoj prezentaciji");
+    const found = await this.accessPolicy.loadDeckWithPermission(id, assistantId);
     if (isErr(found)) return found as Result<DeckDto>;
 
     // Deliberately allowed on a locked deck: duplicating reads the source and writes a brand-new
@@ -246,7 +246,7 @@ export class DeckService implements IDeckService {
   async move(id: number, assistantId: number, dto: MoveDeckDto): Promise<Result<DeckDto>> {
     const owned = await this.accessPolicy.loadOwnedUnlocked(id, assistantId);
     if (isErr(owned)) return owned;
-    const access = await this.accessPolicy.ensureSubjectAccess(assistantId, dto.subjectId, "Nemate pristup ciljnom predmetu");
+    const access = await this.accessPolicy.ensureSubjectAccess(assistantId, dto.subjectId);
     if (isErr(access)) return access;
 
     const folderId = dto.folderId ?? null;
@@ -264,7 +264,7 @@ export class DeckService implements IDeckService {
   }
 
   async acquireLease(id: number, assistantId: number, dto: AcquireDeckLeaseDto): Promise<Result<DeckLeaseDto>> {
-    const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate dozvolu za uređivanje");
+    const found = await this.accessPolicy.loadDeckWithPermission(id, assistantId, true);
     if (isErr(found)) return found as Result<DeckLeaseDto>;
     if (found.value.permission !== "owner" && found.value.permission !== "edit") {
       return ErrCode(MessageCode.ACCESS_DENIED);

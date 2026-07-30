@@ -8,19 +8,13 @@ import type {
   CreateQuestionDto,
   UpdateQuestionDto,
 } from "../../../Domain/dto/knowledge/QuestionBankDto";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { mapQuestionDetailDto, loadOptionsByQuestion } from "./questionRowMapper";
 import {
-  buildBulkQuestions,
-  hasStartedAttempts,
-  insertQuestionOptions,
-  invalidateQuizCaches,
-  linkedQuizIds,
-  loadPagedQuestionDetails,
-  loadQuestionTags,
+  buildBulkQuestions, hasStartedAttempts, insertQuestionOptions, invalidateQuizCaches, linkedQuizIds, loadPagedQuestionDetails, loadQuestionTags
 } from "./questionRepositoryHelpers";
 
 export class QuestionRepository implements IQuestionRepository {
@@ -50,7 +44,7 @@ export class QuestionRepository implements IQuestionRepository {
       return Ok(mapQuestionDetailDto(qRow, optRows));
     } catch (err) {
       this.logger.error("[QuestionRepository.addQuestion]", err);
-      return Err("Greška pri dodavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -60,7 +54,7 @@ export class QuestionRepository implements IQuestionRepository {
       return Ok(await buildBulkQuestions(this.db, bankId, inputQuestions));
     } catch (err) {
       this.logger.error("[QuestionRepository.addQuestionsBulk]", err);
-      return Err("Greška pri grupnom dodavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -109,7 +103,7 @@ export class QuestionRepository implements IQuestionRepository {
       return Ok(mapQuestionDetailDto(qRow, optRows));
     } catch (err) {
       this.logger.error("[QuestionRepository.updateQuestion]", err);
-      return Err("Greška pri ažuriranju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -126,7 +120,7 @@ export class QuestionRepository implements IQuestionRepository {
       return Ok((result.rowCount ?? 0) > 0);
     } catch (err) {
       this.logger.error("[QuestionRepository.deleteQuestion]", err);
-      return Err("Greška pri brisanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -153,7 +147,7 @@ export class QuestionRepository implements IQuestionRepository {
       })));
     } catch (err) {
       this.logger.error("[QuestionRepository.drawRandom]", err);
-      return Err("Greška pri izvlačenju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -191,7 +185,7 @@ export class QuestionRepository implements IQuestionRepository {
       })));
     } catch (err) {
       this.logger.error("[QuestionRepository.drawByBankAndTags]", err);
-      return Err("Greška pri izvlačenju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -214,7 +208,7 @@ export class QuestionRepository implements IQuestionRepository {
       return Ok(filtered.map(q => mapQuestionDetailDto(q, optsByQ.get(q.id) ?? [])));
     } catch (err) {
       this.logger.error("[QuestionRepository.findQuestionsByIdsInBank]", err);
-      return Err("Greška pri učitavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -223,7 +217,7 @@ export class QuestionRepository implements IQuestionRepository {
       return Ok(await loadPagedQuestionDetails(this.db, bankId, query));
     } catch (err) {
       this.logger.error("[QuestionRepository.findQuestionsPaged]", err);
-      return Err("Greška pri učitavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -240,7 +234,7 @@ export class QuestionRepository implements IQuestionRepository {
       return Ok(filtered.map(q => mapQuestionDetailDto(q, optsByQ.get(q.id) ?? [])));
     } catch (err) {
       this.logger.error("[QuestionRepository.findQuestionsByIds]", err);
-      return Err("Greška pri učitavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 }

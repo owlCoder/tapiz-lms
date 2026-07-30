@@ -6,7 +6,7 @@ import type { IQuestionBankReadRepository } from "../src/Domain/repositories/kno
 import type { IQuestionRepository } from "../src/Domain/repositories/knowledge/bank/IQuestionRepository";
 import type { IQuestionTagRepository } from "../src/Domain/repositories/knowledge/bank/IQuestionTagRepository";
 import { Ok } from "../src/shared/result";
-import { StatusByCode, ErrorCode } from "../src/shared/errorCode";
+import { StatusByMessageCode, MessageCode } from "../src/shared/errorCode";
 
 function makeBankRepo(isOwner: (bankId: number, assistantId: number) => boolean = () => true): IQuestionBankReadRepository {
   return {
@@ -103,8 +103,13 @@ test("drawByDistribution returns validation error when unique quota cannot be sa
 
   assert.equal(result.ok, false);
   if (result.ok) return;
-  assert.equal(result.statusCode, StatusByCode[ErrorCode.VALIDATION]);
-  assert.equal(result.error, "Nema dovoljno jedinstvenih pitanja za traženu raspodelu tagova");
+  assert.equal(result.statusCode, StatusByMessageCode[MessageCode.NOT_ENOUGH_QUESTIONS_FOR_TAGS]);
+  // Asserting the code, not prose: the API no longer emits user-facing text, and a code is
+  // what the frontend actually resolves against its own i18n catalog.
+  assert.equal(
+    typeof result.error === "string" ? result.error : result.error.code,
+    MessageCode.NOT_ENOUGH_QUESTIONS_FOR_TAGS,
+  );
 });
 
 // Tags carry no assistant column, so the only thing standing between an assistant and every

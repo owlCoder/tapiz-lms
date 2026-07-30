@@ -11,8 +11,8 @@ import type { BillingUsageSnapshotDto, UniversityUsageOverviewDto } from "../../
 import type { BillingUsageForecastDto } from "../../../Domain/dto/billing/billingForecastDtos";
 import type { BillingCostSummaryDto } from "../../../Domain/dto/billing/billingCostSummaryDto";
 import type { IInvoiceRepository } from "../../../Domain/repositories/billing/IInvoiceRepository";
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { PLAN_LIMITS } from "../../../Domain/plan/planCatalog";
 import { bestLicense, resolveStorageQuotaBytes } from "../license/licenseShared";
 import { daysUntilQuotaExceeded } from "./usageForecastMath";
@@ -100,7 +100,7 @@ export class BillingUsageService {
   async getUsageSnapshot(boundType: LicenseBoundType, boundId: number): Promise<Result<BillingUsageSnapshotDto>> {
     const binding = boundType === "faculty" ? await this.facultyRepo.findById(boundId) : await this.universityRepo.findById(boundId);
     if (!binding.ok) return binding as Result<BillingUsageSnapshotDto>;
-    if (!binding.value) return Err(boundType === "faculty" ? "Fakultet nije pronađen" : "Univerzitet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!binding.value) return ErrCode(boundType === "faculty" ? MessageCode.FACULTY_NOT_FOUND : MessageCode.UNIVERSITY_NOT_FOUND);
 
     const facultyIds = await this.facultyIdsForBinding(boundType, boundId);
     if (!facultyIds.ok) return facultyIds as Result<BillingUsageSnapshotDto>;

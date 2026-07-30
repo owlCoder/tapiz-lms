@@ -8,8 +8,10 @@ import type { MaterialSummaryDto } from "../../../Domain/dto/materials/MaterialS
 import type { MaterialAttachmentDto } from "../../../Domain/dto/materials/MaterialAttachmentDto";
 import type { CreateMaterialDto } from "../../../Domain/dto/materials/CreateMaterialDto";
 import type { UpdateMaterialDto } from "../../../Domain/dto/materials/UpdateMaterialDto";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { repoTry } from "../repoTry";
 
 /**
  * What a student is allowed to see of a subject's materials.
@@ -66,8 +68,8 @@ async function loadAttachmentsByMaterial(
 export class MaterialRepository implements IMaterialRepository {
   constructor(private readonly db: Db) {}
 
-  async findBySubject(subjectId: number, page: number, limit: number, visibleOnly = false): Promise<Result<MaterialPage>> {
-    try {
+  findBySubject(subjectId: number, page: number, limit: number, visibleOnly = false): Promise<Result<MaterialPage>> {
+    return repoTry("MaterialRepository.findBySubject", MessageCode.INTERNAL_ERROR, async () => {
       const condition = visibleOnly ? visibleCondition(subjectId) : eq(materials.subject_id, subjectId);
 
       const [[{ total }], rows] = await Promise.all([
@@ -105,14 +107,12 @@ export class MaterialRepository implements IMaterialRepository {
         attachments: (attachmentsByMaterial.get(r.id) ?? []).map(mapAttachment),
       }));
 
-      return Ok({ data, total, totalPages: Math.ceil(total / limit), page });
-    } catch {
-      return Err("Greška pri učitavanju materijala", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return { data, total, totalPages: Math.ceil(total / limit), page };
+    });
   }
 
-  async findBySubjectGrouped(subjectId: number, visibleOnly = false): Promise<Result<MaterialSummaryDto[]>> {
-    try {
+  findBySubjectGrouped(subjectId: number, visibleOnly = false): Promise<Result<MaterialSummaryDto[]>> {
+    return repoTry("MaterialRepository.findBySubjectGrouped", MessageCode.INTERNAL_ERROR, async () => {
       const condition = visibleOnly ? visibleCondition(subjectId) : eq(materials.subject_id, subjectId);
 
       const rows = await this.db
@@ -145,21 +145,19 @@ export class MaterialRepository implements IMaterialRepository {
         attachments: (attachmentsByMaterial.get(r.id) ?? []).map(mapAttachment),
       }));
 
-      return Ok(data);
-    } catch {
-      return Err("Greška pri učitavanju materijala", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return data;
+    });
   }
 
-  async findById(id: number): Promise<Result<MaterialDetailDto | null>> {
-    try {
+  findById(id: number): Promise<Result<MaterialDetailDto | null>> {
+    return repoTry("MaterialRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select()
         .from(materials)
         .where(eq(materials.id, id))
         .limit(1);
 
-      if (!rows[0]) return Ok(null);
+      if (!rows[0]) return null;
       const m = rows[0];
 
       const attachmentRows = await this.db
@@ -167,7 +165,7 @@ export class MaterialRepository implements IMaterialRepository {
         .from(materialAttachments)
         .where(eq(materialAttachments.material_id, id));
 
-      return Ok({
+      return {
         id:              m.id,
         title:           m.title,
         description:     m.description,
@@ -184,14 +182,12 @@ export class MaterialRepository implements IMaterialRepository {
         notifyOnPublish: m.notifyOnPublish ?? false,
         createdAt:       m.createdAt,
         updatedAt:       m.updatedAt,
-      });
-    } catch {
-      return Err("Greška pri učitavanju materijala", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      };
+    });
   }
 
-  async create(assistantId: number, subjectId: number, dto: CreateMaterialDto): Promise<Result<Material>> {
-    try {
+  create(assistantId: number, subjectId: number, dto: CreateMaterialDto): Promise<Result<Material>> {
+    return repoTry("MaterialRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .insert(materials)
         .values({
@@ -207,14 +203,12 @@ export class MaterialRepository implements IMaterialRepository {
           notifyOnPublish: dto.notifyOnPublish ?? false,
         })
         .returning();
-      return Ok(rowToMaterial(row));
-    } catch {
-      return Err("Greška pri čuvanju materijala", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToMaterial(row);
+    });
   }
 
-  async update(id: number, assistantId: number, dto: UpdateMaterialDto): Promise<Result<Material>> {
-    try {
+  update(id: number, assistantId: number, dto: UpdateMaterialDto): Promise<Result<Material>> {
+    return repoTry("MaterialRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const values: Partial<typeof materials.$inferInsert> = { updatedAt: new Date() };
       if (dto.title           !== undefined) values.title           = dto.title;
       if (dto.description     !== undefined) values.description     = dto.description;
@@ -234,10 +228,8 @@ export class MaterialRepository implements IMaterialRepository {
         .returning();
 
       if (!row) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
-      return Ok(rowToMaterial(row));
-    } catch {
-      return Err("Greška pri ažuriranju materijala", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToMaterial(row);
+    });
   }
 
   async reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
@@ -254,26 +246,25 @@ export class MaterialRepository implements IMaterialRepository {
         .set({ sortOrder: caseExpr, updatedAt: new Date() })
         .where(and(inArray(materials.id, orderedIds), eq(materials.assistant_id, assistantId)));
       return Ok(undefined);
-    } catch {
-      return Err("Greška pri promeni redosleda", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[MaterialRepository.reorderInFolder]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async delete(id: number, assistantId: number): Promise<Result<boolean>> {
-    try {
+  delete(id: number, assistantId: number): Promise<Result<boolean>> {
+    return repoTry("MaterialRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db
         .delete(materials)
         .where(and(eq(materials.id, id), eq(materials.assistant_id, assistantId)));
-      return Ok((result.rowCount ?? 0) > 0);
-    } catch {
-      return Err("Greška pri brisanju materijala", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return (result.rowCount ?? 0) > 0;
+    });
   }
 
   // Access = the assistant is assigned to the material's subject (owner or co-assistant), so
   // co-assistants can edit/delete/schedule shared materials just like the subject owner.
-  async isOwner(id: number, assistantId: number): Promise<Result<boolean>> {
-    try {
+  isOwner(id: number, assistantId: number): Promise<Result<boolean>> {
+    return repoTry("MaterialRepository.isOwner", MessageCode.ACCESS_CHECK_FAILED, async () => {
       const rows = await this.db.execute(sql`
         SELECT 1 FROM materials m
         WHERE m.id = ${id}
@@ -283,23 +274,19 @@ export class MaterialRepository implements IMaterialRepository {
           )
         LIMIT 1
       `);
-      return Ok(rows.rows.length > 0);
-    } catch {
-      return ErrCode(MessageCode.ACCESS_CHECK_FAILED);
-    }
+      return rows.rows.length > 0;
+    });
   }
 
-  async schedule(id: number, assistantId: number, publishAt: Date | null, notifyOnPublish: boolean): Promise<Result<Material>> {
-    try {
+  schedule(id: number, assistantId: number, publishAt: Date | null, notifyOnPublish: boolean): Promise<Result<Material>> {
+    return repoTry("MaterialRepository.schedule", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .update(materials)
         .set({ publishAt, notifyOnPublish, updatedAt: new Date() })
         .where(and(eq(materials.id, id), eq(materials.assistant_id, assistantId)))
         .returning();
       if (!row) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
-      return Ok(rowToMaterial(row));
-    } catch {
-      return Err("Greška pri zakazivanju materijala", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToMaterial(row);
+    });
   }
 }

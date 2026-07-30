@@ -1,17 +1,11 @@
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
-  roomAvailability,
-  studentGroups,
-  teacherAvailability,
-  timetableChangeRequests,
-  timetableEntries,
-  timetableEntryInstructors,
-  timetableVersionHistory,
-  timetableVersions,
+  roomAvailability, studentGroups, teacherAvailability, timetableChangeRequests, timetableEntries, timetableEntryInstructors, timetableVersionHistory, timetableVersions
 } from "../../db/schema";
-import { Ok, Err, ErrCode, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, ErrCode, type Result, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { MessageCode } from "../../../shared/errorCode";
 import type {
   RoomAvailabilityDto,
   StudentGroupDto,
@@ -35,27 +29,17 @@ import type {
   TimetableVersionInput,
 } from "../../../Domain/repositories/timetable/ITimetableRepository";
 import {
-  loadCollidingEntries,
-  loadEntriesByVersion,
-  loadInstructorsForEntries,
-  loadInstructorsForEntry,
-  replaceEntryInstructors,
-  toChangeRequestDto,
-  toEntryDto,
-  toHistoryDto,
-  toRoomAvailabilityDto,
-  toStudentGroupDto,
-  toTeacherAvailabilityDto,
-  toVersionDto,
+  loadCollidingEntries, loadEntriesByVersion, loadInstructorsForEntries, loadInstructorsForEntry, replaceEntryInstructors, toChangeRequestDto, toEntryDto, toHistoryDto, toRoomAvailabilityDto, toStudentGroupDto, toTeacherAvailabilityDto, toVersionDto
 } from "./timetableRepositoryHelpers";
+import { repoTry } from "../repoTry";
 
 export class TimetableRepository implements ITimetableRepository {
   constructor(private readonly db: Db) {}
 
   // ── Versions ─────────────────────────────────────────────────────────────
 
-  async createVersion(data: TimetableVersionInput): Promise<Result<TimetableVersionDto>> {
-    try {
+  createVersion(data: TimetableVersionInput): Promise<Result<TimetableVersionDto>> {
+    return repoTry("TimetableRepository.createVersion", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .insert(timetableVersions)
         .values({
@@ -69,37 +53,31 @@ export class TimetableRepository implements ITimetableRepository {
           generatedAt: data.generatedAt ?? null,
         })
         .returning();
-      return Ok(toVersionDto(row));
-    } catch {
-      return Err("Greška pri kreiranju verzije rasporeda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toVersionDto(row);
+    });
   }
 
-  async findVersionById(id: number): Promise<Result<TimetableVersionDto>> {
-    try {
+  findVersionById(id: number): Promise<Result<TimetableVersionDto>> {
+    return repoTry("TimetableRepository.findVersionById", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.select().from(timetableVersions).where(eq(timetableVersions.id, id)).limit(1);
       if (!row) return ErrCode(MessageCode.TIMETABLE_VERSION_NOT_FOUND);
-      return Ok(toVersionDto(row));
-    } catch {
-      return Err("Greška pri učitavanju verzije rasporeda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toVersionDto(row);
+    });
   }
 
-  async findVersionsByFaculty(facultyId: number): Promise<Result<TimetableVersionDto[]>> {
-    try {
+  findVersionsByFaculty(facultyId: number): Promise<Result<TimetableVersionDto[]>> {
+    return repoTry("TimetableRepository.findVersionsByFaculty", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select()
         .from(timetableVersions)
         .where(eq(timetableVersions.facultyId, facultyId))
         .orderBy(desc(timetableVersions.createdAt));
-      return Ok(rows.map(toVersionDto));
-    } catch {
-      return Err("Greška pri učitavanju verzija rasporeda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(toVersionDto);
+    });
   }
 
-  async findPublishedVersion(facultyId: number, studyProgramId: number, semester: number, academicYear: string): Promise<Result<TimetableVersionDto | null>> {
-    try {
+  findPublishedVersion(facultyId: number, studyProgramId: number, semester: number, academicYear: string): Promise<Result<TimetableVersionDto | null>> {
+    return repoTry("TimetableRepository.findPublishedVersion", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .select()
         .from(timetableVersions)
@@ -111,14 +89,12 @@ export class TimetableRepository implements ITimetableRepository {
           eq(timetableVersions.status, "published"),
         ))
         .limit(1);
-      return Ok(row ? toVersionDto(row) : null);
-    } catch {
-      return Err("Greška pri učitavanju objavljene verzije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row ? toVersionDto(row) : null;
+    });
   }
 
-  async publishVersion(id: number): Promise<Result<TimetableVersionDto>> {
-    try {
+  publishVersion(id: number): Promise<Result<TimetableVersionDto>> {
+    return repoTry("TimetableRepository.publishVersion", MessageCode.INTERNAL_ERROR, async () => {
       return await this.db.transaction(async (tx): Promise<Result<TimetableVersionDto>> => {
         const [draft] = await tx.select().from(timetableVersions).where(eq(timetableVersions.id, id)).for("update");
         if (!draft) return ErrCode(MessageCode.TIMETABLE_VERSION_NOT_FOUND);
@@ -144,40 +120,34 @@ export class TimetableRepository implements ITimetableRepository {
           .returning();
         return Ok(toVersionDto(row));
       });
-    } catch {
-      return Err("Greška pri objavljivanju verzije rasporeda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+    });
   }
 
-  async archiveVersion(id: number): Promise<Result<TimetableVersionDto>> {
-    try {
+  archiveVersion(id: number): Promise<Result<TimetableVersionDto>> {
+    return repoTry("TimetableRepository.archiveVersion", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .update(timetableVersions)
         .set({ status: "archived" })
         .where(eq(timetableVersions.id, id))
         .returning();
       if (!row) return ErrCode(MessageCode.TIMETABLE_VERSION_NOT_FOUND);
-      return Ok(toVersionDto(row));
-    } catch {
-      return Err("Greška pri arhiviranju verzije rasporeda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toVersionDto(row);
+    });
   }
 
-  async deleteVersion(id: number, facultyId: number): Promise<Result<boolean>> {
-    try {
+  deleteVersion(id: number, facultyId: number): Promise<Result<boolean>> {
+    return repoTry("TimetableRepository.deleteVersion", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db
         .delete(timetableVersions)
         .where(and(eq(timetableVersions.id, id), eq(timetableVersions.facultyId, facultyId)));
-      return Ok((result.rowCount ?? 0) > 0);
-    } catch {
-      return Err("Greška pri brisanju verzije rasporeda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return (result.rowCount ?? 0) > 0;
+    });
   }
 
   // ── Entries ──────────────────────────────────────────────────────────────
 
-  async createEntry(data: TimetableEntryInput): Promise<Result<TimetableEntryDto>> {
-    try {
+  createEntry(data: TimetableEntryInput): Promise<Result<TimetableEntryDto>> {
+    return repoTry("TimetableRepository.createEntry", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .insert(timetableEntries)
         .values({
@@ -195,10 +165,8 @@ export class TimetableRepository implements ITimetableRepository {
         })
         .returning();
       await replaceEntryInstructors(this.db, row.id, data.instructorIds);
-      return Ok(toEntryDto(row, data.instructorIds));
-    } catch {
-      return Err("Greška pri kreiranju termina rasporeda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toEntryDto(row, data.instructorIds);
+    });
   }
 
   /**
@@ -247,32 +215,29 @@ export class TimetableRepository implements ITimetableRepository {
         }
         return Ok(rows.length);
       });
-    } catch {
-      return Err("Greška pri kreiranju termina rasporeda", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[TimetableRepository.createEntriesBulk]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async findEntryById(id: number): Promise<Result<TimetableEntryDto>> {
-    try {
+  findEntryById(id: number): Promise<Result<TimetableEntryDto>> {
+    return repoTry("TimetableRepository.findEntryById", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.select().from(timetableEntries).where(eq(timetableEntries.id, id)).limit(1);
       if (!row) return ErrCode(MessageCode.TIMETABLE_ENTRY_NOT_FOUND);
       const instructorIds = await loadInstructorsForEntry(this.db, id);
-      return Ok(toEntryDto(row, instructorIds));
-    } catch {
-      return Err("Greška pri učitavanju termina rasporeda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toEntryDto(row, instructorIds);
+    });
   }
 
-  async findEntriesByVersion(versionId: number): Promise<Result<TimetableEntryDto[]>> {
-    try {
-      return Ok(await loadEntriesByVersion(this.db, versionId));
-    } catch {
-      return Err("Greška pri učitavanju termina rasporeda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+  findEntriesByVersion(versionId: number): Promise<Result<TimetableEntryDto[]>> {
+    return repoTry("TimetableRepository.findEntriesByVersion", MessageCode.INTERNAL_ERROR, async () => {
+      return await loadEntriesByVersion(this.db, versionId);
+    });
   }
 
-  async findEntriesForInstructor(assistantId: number, versionId: number): Promise<Result<TimetableEntryDto[]>> {
-    try {
+  findEntriesForInstructor(assistantId: number, versionId: number): Promise<Result<TimetableEntryDto[]>> {
+    return repoTry("TimetableRepository.findEntriesForInstructor", MessageCode.INTERNAL_ERROR, async () => {
       // Join on the instructor link table rather than loading the whole version and filtering in
       // JS; `idx_timetable_entry_instructors_assistant_entry` serves this directly. Mirrors
       // `findEntriesForInstructorInFacultyYear` below.
@@ -287,10 +252,8 @@ export class TimetableRepository implements ITimetableRepository {
         .orderBy(asc(timetableEntries.dayOfWeek), asc(timetableEntries.startTime));
       const entryIds = rows.map((r) => r.entry.id);
       const instructorsByEntry = await loadInstructorsForEntries(this.db, entryIds);
-      return Ok(rows.map((r) => toEntryDto(r.entry, instructorsByEntry.get(r.entry.id) ?? [])));
-    } catch {
-      return Err("Greška pri učitavanju ličnog rasporeda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map((r) => toEntryDto(r.entry, instructorsByEntry.get(r.entry.id) ?? []));
+    });
   }
 
   /**
@@ -300,8 +263,8 @@ export class TimetableRepository implements ITimetableRepository {
    * them in one pass instead of requiring the FM's exact (program, semester, year) tuple upfront).
    * One join query, not a per-version loop, to avoid N+1 round trips (apps/api/CLAUDE.md).
    */
-  async findEntriesForInstructorInFacultyYear(assistantId: number, facultyId: number, academicYear: string): Promise<Result<TimetableEntryDto[]>> {
-    try {
+  findEntriesForInstructorInFacultyYear(assistantId: number, facultyId: number, academicYear: string): Promise<Result<TimetableEntryDto[]>> {
+    return repoTry("TimetableRepository.findEntriesForInstructorInFacultyYear", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ entry: timetableEntries })
         .from(timetableEntries)
@@ -316,14 +279,12 @@ export class TimetableRepository implements ITimetableRepository {
         .orderBy(asc(timetableEntries.dayOfWeek), asc(timetableEntries.startTime));
       const entryIds = rows.map((r) => r.entry.id);
       const instructorsByEntry = await loadInstructorsForEntries(this.db, entryIds);
-      return Ok(rows.map((r) => toEntryDto(r.entry, instructorsByEntry.get(r.entry.id) ?? [])));
-    } catch {
-      return Err("Greška pri učitavanju ličnog rasporeda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map((r) => toEntryDto(r.entry, instructorsByEntry.get(r.entry.id) ?? []));
+    });
   }
 
-  async updateEntry(id: number, data: TimetableEntryUpdate): Promise<Result<TimetableEntryDto>> {
-    try {
+  updateEntry(id: number, data: TimetableEntryUpdate): Promise<Result<TimetableEntryDto>> {
+    return repoTry("TimetableRepository.updateEntry", MessageCode.INTERNAL_ERROR, async () => {
       const updates: Partial<typeof timetableEntries.$inferInsert> = { updatedAt: new Date() };
       if (data.subjectId !== undefined) updates.subjectId = data.subjectId;
       if (data.roomId !== undefined) updates.roomId = data.roomId;
@@ -347,31 +308,25 @@ export class TimetableRepository implements ITimetableRepository {
         await replaceEntryInstructors(this.db, id, data.instructorIds);
       }
       const instructorIds = data.instructorIds ?? (await loadInstructorsForEntry(this.db, id));
-      return Ok(toEntryDto(row, instructorIds));
-    } catch {
-      return Err("Greška pri izmeni termina rasporeda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toEntryDto(row, instructorIds);
+    });
   }
 
-  async deleteEntry(id: number): Promise<Result<boolean>> {
-    try {
+  deleteEntry(id: number): Promise<Result<boolean>> {
+    return repoTry("TimetableRepository.deleteEntry", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db.delete(timetableEntries).where(eq(timetableEntries.id, id));
-      return Ok((result.rowCount ?? 0) > 0);
-    } catch {
-      return Err("Greška pri brisanju termina rasporeda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return (result.rowCount ?? 0) > 0;
+    });
   }
 
-  async findCollidingEntries(query: TimetableCollisionQuery): Promise<Result<TimetableEntryDto[]>> {
-    try {
-      return Ok(await loadCollidingEntries(this.db, query));
-    } catch {
-      return Err("Greška pri proveri kolizije termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+  findCollidingEntries(query: TimetableCollisionQuery): Promise<Result<TimetableEntryDto[]>> {
+    return repoTry("TimetableRepository.findCollidingEntries", MessageCode.INTERNAL_ERROR, async () => {
+      return await loadCollidingEntries(this.db, query);
+    });
   }
 
-  async setEntryLock(id: number, locked: boolean, userId: number | null): Promise<Result<TimetableEntryDto>> {
-    try {
+  setEntryLock(id: number, locked: boolean, userId: number | null): Promise<Result<TimetableEntryDto>> {
+    return repoTry("TimetableRepository.setEntryLock", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .update(timetableEntries)
         .set({
@@ -384,16 +339,14 @@ export class TimetableRepository implements ITimetableRepository {
         .returning();
       if (!row) return ErrCode(MessageCode.TIMETABLE_ENTRY_NOT_FOUND);
       const instructorIds = await loadInstructorsForEntry(this.db, id);
-      return Ok(toEntryDto(row, instructorIds));
-    } catch {
-      return Err("Greška pri zaključavanju termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toEntryDto(row, instructorIds);
+    });
   }
 
   // ── Student groups ────────────────────────────────────────────────────────
 
-  async createStudentGroup(data: StudentGroupInput): Promise<Result<StudentGroupDto>> {
-    try {
+  createStudentGroup(data: StudentGroupInput): Promise<Result<StudentGroupDto>> {
+    return repoTry("TimetableRepository.createStudentGroup", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .insert(studentGroups)
         .values({
@@ -404,37 +357,31 @@ export class TimetableRepository implements ITimetableRepository {
           studentCount: data.studentCount ?? null,
         })
         .returning();
-      return Ok(toStudentGroupDto(row));
-    } catch {
-      return Err("Greška pri kreiranju grupe studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toStudentGroupDto(row);
+    });
   }
 
-  async findStudentGroupById(id: number): Promise<Result<StudentGroupDto>> {
-    try {
+  findStudentGroupById(id: number): Promise<Result<StudentGroupDto>> {
+    return repoTry("TimetableRepository.findStudentGroupById", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.select().from(studentGroups).where(eq(studentGroups.id, id)).limit(1);
       if (!row) return ErrCode(MessageCode.TIMETABLE_GROUP_NOT_FOUND);
-      return Ok(toStudentGroupDto(row));
-    } catch {
-      return Err("Greška pri učitavanju grupe studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toStudentGroupDto(row);
+    });
   }
 
-  async findStudentGroupsByFaculty(facultyId: number): Promise<Result<StudentGroupDto[]>> {
-    try {
+  findStudentGroupsByFaculty(facultyId: number): Promise<Result<StudentGroupDto[]>> {
+    return repoTry("TimetableRepository.findStudentGroupsByFaculty", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select()
         .from(studentGroups)
         .where(eq(studentGroups.facultyId, facultyId))
         .orderBy(asc(studentGroups.name));
-      return Ok(rows.map(toStudentGroupDto));
-    } catch {
-      return Err("Greška pri učitavanju grupa studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(toStudentGroupDto);
+    });
   }
 
-  async updateStudentGroup(id: number, data: StudentGroupUpdate): Promise<Result<StudentGroupDto>> {
-    try {
+  updateStudentGroup(id: number, data: StudentGroupUpdate): Promise<Result<StudentGroupDto>> {
+    return repoTry("TimetableRepository.updateStudentGroup", MessageCode.INTERNAL_ERROR, async () => {
       const updates: Partial<typeof studentGroups.$inferInsert> = {};
       if (data.name !== undefined) updates.name = data.name;
       if (data.parentGroupId !== undefined) updates.parentGroupId = data.parentGroupId;
@@ -442,21 +389,17 @@ export class TimetableRepository implements ITimetableRepository {
 
       const [row] = await this.db.update(studentGroups).set(updates).where(eq(studentGroups.id, id)).returning();
       if (!row) return ErrCode(MessageCode.TIMETABLE_GROUP_NOT_FOUND);
-      return Ok(toStudentGroupDto(row));
-    } catch {
-      return Err("Greška pri izmeni grupe studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toStudentGroupDto(row);
+    });
   }
 
-  async deleteStudentGroup(id: number, facultyId: number): Promise<Result<boolean>> {
-    try {
+  deleteStudentGroup(id: number, facultyId: number): Promise<Result<boolean>> {
+    return repoTry("TimetableRepository.deleteStudentGroup", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db
         .delete(studentGroups)
         .where(and(eq(studentGroups.id, id), eq(studentGroups.facultyId, facultyId)));
-      return Ok((result.rowCount ?? 0) > 0);
-    } catch {
-      return Err("Greška pri brisanju grupe studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return (result.rowCount ?? 0) > 0;
+    });
   }
 
   async findGroupHierarchyIds(groupId: number, facultyId: number): Promise<Result<number[]>> {
@@ -513,8 +456,9 @@ export class TimetableRepository implements ITimetableRepository {
       const relations = TimetableRepository.resolveRelations(all, groupId);
       if (!relations) return ErrCode(MessageCode.TIMETABLE_GROUP_NOT_FOUND);
       return Ok(relations);
-    } catch {
-      return Err("Greška pri učitavanju hijerarhije grupa", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[TimetableRepository.findGroupRelations]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
@@ -538,15 +482,16 @@ export class TimetableRepository implements ITimetableRepository {
         if (relations) out.set(groupId, relations);
       }
       return Ok(out);
-    } catch {
-      return Err("Greška pri učitavanju hijerarhije grupa", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[TimetableRepository.findGroupRelationsMany]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
   // ── Teacher / room availability ──────────────────────────────────────────
 
-  async createTeacherAvailability(data: TeacherAvailabilityInput): Promise<Result<TeacherAvailabilityDto>> {
-    try {
+  createTeacherAvailability(data: TeacherAvailabilityInput): Promise<Result<TeacherAvailabilityDto>> {
+    return repoTry("TimetableRepository.createTeacherAvailability", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .insert(teacherAvailability)
         .values({
@@ -557,51 +502,43 @@ export class TimetableRepository implements ITimetableRepository {
           kind: data.kind ?? "unavailable",
         })
         .returning();
-      return Ok(toTeacherAvailabilityDto(row));
-    } catch {
-      return Err("Greška pri kreiranju dostupnosti nastavnika", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toTeacherAvailabilityDto(row);
+    });
   }
 
-  async findTeacherAvailability(assistantId: number): Promise<Result<TeacherAvailabilityDto[]>> {
-    try {
+  findTeacherAvailability(assistantId: number): Promise<Result<TeacherAvailabilityDto[]>> {
+    return repoTry("TimetableRepository.findTeacherAvailability", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select()
         .from(teacherAvailability)
         .where(eq(teacherAvailability.assistantId, assistantId))
         .orderBy(asc(teacherAvailability.dayOfWeek), asc(teacherAvailability.startTime));
-      return Ok(rows.map(toTeacherAvailabilityDto));
-    } catch {
-      return Err("Greška pri učitavanju dostupnosti nastavnika", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(toTeacherAvailabilityDto);
+    });
   }
 
-  async findTeacherAvailabilityForAssistants(assistantIds: number[]): Promise<Result<TeacherAvailabilityDto[]>> {
-    try {
-      if (assistantIds.length === 0) return Ok([]);
+  findTeacherAvailabilityForAssistants(assistantIds: number[]): Promise<Result<TeacherAvailabilityDto[]>> {
+    return repoTry("TimetableRepository.findTeacherAvailabilityForAssistants", MessageCode.INTERNAL_ERROR, async () => {
+      if (assistantIds.length === 0) return [];
       const rows = await this.db
         .select()
         .from(teacherAvailability)
         .where(inArray(teacherAvailability.assistantId, assistantIds));
-      return Ok(rows.map(toTeacherAvailabilityDto));
-    } catch {
-      return Err("Greška pri učitavanju dostupnosti nastavnika", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(toTeacherAvailabilityDto);
+    });
   }
 
-  async deleteTeacherAvailability(id: number, assistantId: number): Promise<Result<boolean>> {
-    try {
+  deleteTeacherAvailability(id: number, assistantId: number): Promise<Result<boolean>> {
+    return repoTry("TimetableRepository.deleteTeacherAvailability", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db
         .delete(teacherAvailability)
         .where(and(eq(teacherAvailability.id, id), eq(teacherAvailability.assistantId, assistantId)));
-      return Ok((result.rowCount ?? 0) > 0);
-    } catch {
-      return Err("Greška pri brisanju dostupnosti nastavnika", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return (result.rowCount ?? 0) > 0;
+    });
   }
 
-  async createRoomAvailability(data: RoomAvailabilityInput): Promise<Result<RoomAvailabilityDto>> {
-    try {
+  createRoomAvailability(data: RoomAvailabilityInput): Promise<Result<RoomAvailabilityDto>> {
+    return repoTry("TimetableRepository.createRoomAvailability", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .insert(roomAvailability)
         .values({
@@ -611,53 +548,45 @@ export class TimetableRepository implements ITimetableRepository {
           endTime: data.endTime,
         })
         .returning();
-      return Ok(toRoomAvailabilityDto(row));
-    } catch {
-      return Err("Greška pri kreiranju dostupnosti sale", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toRoomAvailabilityDto(row);
+    });
   }
 
-  async findRoomAvailability(roomId: number): Promise<Result<RoomAvailabilityDto[]>> {
-    try {
+  findRoomAvailability(roomId: number): Promise<Result<RoomAvailabilityDto[]>> {
+    return repoTry("TimetableRepository.findRoomAvailability", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select()
         .from(roomAvailability)
         .where(eq(roomAvailability.roomId, roomId))
         .orderBy(asc(roomAvailability.dayOfWeek), asc(roomAvailability.startTime));
-      return Ok(rows.map(toRoomAvailabilityDto));
-    } catch {
-      return Err("Greška pri učitavanju dostupnosti sale", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(toRoomAvailabilityDto);
+    });
   }
 
-  async findRoomAvailabilityForRooms(roomIds: number[]): Promise<Result<RoomAvailabilityDto[]>> {
-    try {
-      if (roomIds.length === 0) return Ok([]);
+  findRoomAvailabilityForRooms(roomIds: number[]): Promise<Result<RoomAvailabilityDto[]>> {
+    return repoTry("TimetableRepository.findRoomAvailabilityForRooms", MessageCode.INTERNAL_ERROR, async () => {
+      if (roomIds.length === 0) return [];
       const rows = await this.db
         .select()
         .from(roomAvailability)
         .where(inArray(roomAvailability.roomId, roomIds));
-      return Ok(rows.map(toRoomAvailabilityDto));
-    } catch {
-      return Err("Greška pri učitavanju dostupnosti sale", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(toRoomAvailabilityDto);
+    });
   }
 
-  async deleteRoomAvailability(id: number, roomId: number): Promise<Result<boolean>> {
-    try {
+  deleteRoomAvailability(id: number, roomId: number): Promise<Result<boolean>> {
+    return repoTry("TimetableRepository.deleteRoomAvailability", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db
         .delete(roomAvailability)
         .where(and(eq(roomAvailability.id, id), eq(roomAvailability.roomId, roomId)));
-      return Ok((result.rowCount ?? 0) > 0);
-    } catch {
-      return Err("Greška pri brisanju dostupnosti sale", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return (result.rowCount ?? 0) > 0;
+    });
   }
 
   // ── Change requests ──────────────────────────────────────────────────────
 
-  async createChangeRequest(data: TimetableChangeRequestInput): Promise<Result<TimetableChangeRequestDto>> {
-    try {
+  createChangeRequest(data: TimetableChangeRequestInput): Promise<Result<TimetableChangeRequestDto>> {
+    return repoTry("TimetableRepository.createChangeRequest", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .insert(timetableChangeRequests)
         .values({
@@ -673,24 +602,20 @@ export class TimetableRepository implements ITimetableRepository {
           reason: data.reason ?? "",
         })
         .returning();
-      return Ok(toChangeRequestDto(row));
-    } catch {
-      return Err("Greška pri kreiranju zahteva za izmenu", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toChangeRequestDto(row);
+    });
   }
 
-  async findChangeRequestById(id: number): Promise<Result<TimetableChangeRequestDto>> {
-    try {
+  findChangeRequestById(id: number): Promise<Result<TimetableChangeRequestDto>> {
+    return repoTry("TimetableRepository.findChangeRequestById", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.select().from(timetableChangeRequests).where(eq(timetableChangeRequests.id, id)).limit(1);
       if (!row) return ErrCode(MessageCode.TIMETABLE_CHANGE_REQUEST_NOT_FOUND);
-      return Ok(toChangeRequestDto(row));
-    } catch {
-      return Err("Greška pri učitavanju zahteva za izmenu", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toChangeRequestDto(row);
+    });
   }
 
-  async findPendingChangeRequestsForFaculty(facultyId: number): Promise<Result<TimetableChangeRequestDto[]>> {
-    try {
+  findPendingChangeRequestsForFaculty(facultyId: number): Promise<Result<TimetableChangeRequestDto[]>> {
+    return repoTry("TimetableRepository.findPendingChangeRequestsForFaculty", MessageCode.INTERNAL_ERROR, async () => {
       // No facultyId column on timetable_change_requests — join through entries -> versions.
       const rows = await this.db
         .select({ request: timetableChangeRequests })
@@ -699,64 +624,54 @@ export class TimetableRepository implements ITimetableRepository {
         .innerJoin(timetableVersions, eq(timetableEntries.versionId, timetableVersions.id))
         .where(and(eq(timetableVersions.facultyId, facultyId), eq(timetableChangeRequests.status, "pending")))
         .orderBy(asc(timetableChangeRequests.createdAt));
-      return Ok(rows.map((r) => toChangeRequestDto(r.request)));
-    } catch {
-      return Err("Greška pri učitavanju zahteva na čekanju", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map((r) => toChangeRequestDto(r.request));
+    });
   }
 
-  async findChangeRequestsForUser(userId: number): Promise<Result<TimetableChangeRequestDto[]>> {
-    try {
+  findChangeRequestsForUser(userId: number): Promise<Result<TimetableChangeRequestDto[]>> {
+    return repoTry("TimetableRepository.findChangeRequestsForUser", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select()
         .from(timetableChangeRequests)
         .where(eq(timetableChangeRequests.requestedByUserId, userId))
         .orderBy(desc(timetableChangeRequests.createdAt));
-      return Ok(rows.map(toChangeRequestDto));
-    } catch {
-      return Err("Greška pri učitavanju mojih zahteva", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(toChangeRequestDto);
+    });
   }
 
-  async decideChangeRequest(id: number, status: TimetableChangeStatus, decidedByUserId: number, decisionNote?: string): Promise<Result<TimetableChangeRequestDto>> {
-    try {
+  decideChangeRequest(id: number, status: TimetableChangeStatus, decidedByUserId: number, decisionNote?: string): Promise<Result<TimetableChangeRequestDto>> {
+    return repoTry("TimetableRepository.decideChangeRequest", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .update(timetableChangeRequests)
         .set({ status, decidedByUserId, decidedAt: new Date(), decisionNote: decisionNote ?? "" })
         .where(and(eq(timetableChangeRequests.id, id), eq(timetableChangeRequests.status, "pending")))
         .returning();
       if (!row) return ErrCode(MessageCode.TIMETABLE_CHANGE_REQUEST_NOT_PENDING);
-      return Ok(toChangeRequestDto(row));
-    } catch {
-      return Err("Greška pri obradi zahteva za izmenu", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toChangeRequestDto(row);
+    });
   }
 
   // ── History ──────────────────────────────────────────────────────────────
 
-  async appendHistory(versionId: number, changedByUserId: number | null, changeSummary: string, snapshot: TimetableEntryDto[]): Promise<Result<TimetableVersionHistoryDto>> {
-    try {
+  appendHistory(versionId: number, changedByUserId: number | null, changeSummary: string, snapshot: TimetableEntryDto[]): Promise<Result<TimetableVersionHistoryDto>> {
+    return repoTry("TimetableRepository.appendHistory", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .insert(timetableVersionHistory)
         .values({ versionId, changedByUserId, changeSummary, snapshotJson: snapshot })
         .returning();
-      return Ok(toHistoryDto(row));
-    } catch {
-      return Err("Greška pri upisu istorije rasporeda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toHistoryDto(row);
+    });
   }
 
-  async findHistoryForVersion(versionId: number): Promise<Result<TimetableVersionHistoryDto[]>> {
-    try {
+  findHistoryForVersion(versionId: number): Promise<Result<TimetableVersionHistoryDto[]>> {
+    return repoTry("TimetableRepository.findHistoryForVersion", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select()
         .from(timetableVersionHistory)
         .where(eq(timetableVersionHistory.versionId, versionId))
         .orderBy(desc(timetableVersionHistory.createdAt));
-      return Ok(rows.map(toHistoryDto));
-    } catch {
-      return Err("Greška pri učitavanju istorije rasporeda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(toHistoryDto);
+    });
   }
 }
 

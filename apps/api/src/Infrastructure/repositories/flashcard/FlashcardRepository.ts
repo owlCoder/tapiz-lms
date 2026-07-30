@@ -1,11 +1,12 @@
 import { asc, eq, and, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { flashcards } from "../../db/schema";
-import { Result, Ok, Err } from "../../../shared/result";
-import { StatusByCode, ErrorCode, MessageCode } from "../../../shared/errorCode";
+import { Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { ErrCode } from "../../../shared/result";
 import type { IFlashcardRepository } from "../../../Domain/repositories/flashcard/IFlashcardRepository";
 import type { CreateFlashcardDto, FlashcardDto, UpdateFlashcardDto } from "../../../Domain/dto/flashcard/FlashcardDto";
+import { repoTry } from "../repoTry";
 
 function toDto(row: typeof flashcards.$inferSelect): FlashcardDto {
   return {
@@ -21,19 +22,17 @@ function toDto(row: typeof flashcards.$inferSelect): FlashcardDto {
 export class FlashcardRepository implements IFlashcardRepository {
   constructor(private readonly db: Db) {}
 
-  async listBySet(setId: number): Promise<Result<FlashcardDto[]>> {
-    try {
+  listBySet(setId: number): Promise<Result<FlashcardDto[]>> {
+    return repoTry("FlashcardRepository.listBySet", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(flashcards)
         .where(eq(flashcards.set_id, setId))
         .orderBy(asc(flashcards.position), asc(flashcards.id));
-      return Ok(rows.map(toDto));
-    } catch {
-      return Err("Greška pri učitavanju kartica", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(toDto);
+    });
   }
 
-  async add(setId: number, dto: CreateFlashcardDto): Promise<Result<FlashcardDto>> {
-    try {
+  add(setId: number, dto: CreateFlashcardDto): Promise<Result<FlashcardDto>> {
+    return repoTry("FlashcardRepository.add", MessageCode.INTERNAL_ERROR, async () => {
       const [{ next }] = await this.db
         .select({ next: sql<number>`COALESCE(MAX(${flashcards.position}), -1) + 1` })
         .from(flashcards)
@@ -41,14 +40,12 @@ export class FlashcardRepository implements IFlashcardRepository {
       const [row] = await this.db.insert(flashcards)
         .values({ set_id: setId, question: dto.question, answer: dto.answer, position: next })
         .returning();
-      return Ok(toDto(row));
-    } catch {
-      return Err("Greška pri dodavanju kartice", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toDto(row);
+    });
   }
 
-  async update(cardId: number, setId: number, dto: UpdateFlashcardDto): Promise<Result<FlashcardDto>> {
-    try {
+  update(cardId: number, setId: number, dto: UpdateFlashcardDto): Promise<Result<FlashcardDto>> {
+    return repoTry("FlashcardRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const updates: Partial<typeof flashcards.$inferInsert> = {};
       if (dto.question !== undefined) updates.question = dto.question;
       if (dto.answer !== undefined) updates.answer = dto.answer;
@@ -57,20 +54,16 @@ export class FlashcardRepository implements IFlashcardRepository {
         .where(and(eq(flashcards.id, cardId), eq(flashcards.set_id, setId)))
         .returning();
       if (!row) return ErrCode(MessageCode.FLASHCARD_NOT_FOUND);
-      return Ok(toDto(row));
-    } catch {
-      return Err("Greška pri izmeni kartice", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toDto(row);
+    });
   }
 
-  async delete(cardId: number, setId: number): Promise<Result<boolean>> {
-    try {
+  delete(cardId: number, setId: number): Promise<Result<boolean>> {
+    return repoTry("FlashcardRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       const deleted = await this.db.delete(flashcards)
         .where(and(eq(flashcards.id, cardId), eq(flashcards.set_id, setId)))
         .returning({ id: flashcards.id });
-      return Ok(deleted.length > 0);
-    } catch {
-      return Err("Greška pri brisanju kartice", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return deleted.length > 0;
+    });
   }
 }

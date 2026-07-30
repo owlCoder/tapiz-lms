@@ -2,8 +2,8 @@ import type { License } from "../../../Domain/models/License";
 import type { ILicenseRepository } from "../../../Domain/repositories/license/ILicenseRepository";
 import type { IssueLicenseDto, LicenseActionResultDto, SendLicenseDto } from "../../../Domain/dto/license/licenseDtos";
 import { isPlanType } from "../../../Domain/types";
-import { Err, Ok, ErrCode, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, ErrCode, type Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { LicenseMailClient } from "./LicenseMailClient";
 import { isValidLicenseKeyFormat, makeLicenseKey, normalizeLicenseKey } from "../../../Domain/utils/licenseKey";
 import { addDays } from "./licenseShared";
@@ -50,7 +50,7 @@ export class LicenseIssuanceService {
       });
       if (created.ok) break;
     }
-    if (!created?.ok) return created ?? Err("Licenca nije kreirana", StatusByCode[ErrorCode.INTERNAL]);
+    if (!created?.ok) return created ?? ErrCode(MessageCode.INTERNAL_ERROR);
     await this.auditLogger.log(issuedBy, "license_issued", created.value);
     if (input.sendEmail && created.value.issuedToEmail) {
       await this.mailClient?.sendLicenseKey(created.value.issuedToEmail, created.value);

@@ -2,8 +2,9 @@ import { sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { IAttendanceHeatmapRepository } from "../../../Domain/repositories/attendance/IAttendanceHeatmapRepository";
 import { AttendanceHeatmap, AttendanceHeatmapCell } from "../../../Domain/dto/attendance/AttendanceHeatmap";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result } from "../../../shared/result";
+import { repoTry } from "../repoTry";
 
 /**
  * Fixed display timezone for weekday/hour bucketing.
@@ -50,8 +51,8 @@ interface HeatmapRow {
 export class AttendanceHeatmapRepository implements IAttendanceHeatmapRepository {
   constructor(private readonly db: Db) {}
 
-  async getHeatmap(subjectId: number, minSessions: number): Promise<Result<AttendanceHeatmap>> {
-    try {
+  getHeatmap(subjectId: number, minSessions: number): Promise<Result<AttendanceHeatmap>> {
+    return repoTry("AttendanceHeatmapRepository.getHeatmap", MessageCode.INTERNAL_ERROR, async () => {
       // ONE aggregate query. Serverless connection budget (Aiven free tier, pool max 1 per warm
       // instance) forbids per-slot or per-session fan-out, and bucketing in JS would mean
       // fetching every attendance row for the subject. Everything below is GROUP BY in SQL:
@@ -171,7 +172,7 @@ export class AttendanceHeatmapRepository implements IAttendanceHeatmapRepository
         });
       }
 
-      return Ok({
+      return {
         subjectId,
         academicYear,
         timezone: DISPLAY_TIMEZONE,
@@ -181,9 +182,7 @@ export class AttendanceHeatmapRepository implements IAttendanceHeatmapRepository
         windowStart,
         windowEnd,
         cells,
-      });
-    } catch {
-      return Err("Greška pri učitavanju mape prisustva po terminima", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      };
+    });
   }
 }

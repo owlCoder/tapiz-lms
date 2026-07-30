@@ -416,7 +416,18 @@
     "RESOURCE_BOOKING_CONFLICT": "Cette ressource est déjà réservée pour une période qui se chevauche.",
     "RESOURCE_BOOKING_ALREADY_PAST": "L'heure de début est déjà passée.",
     "RESOURCE_BOOKING_NOT_PENDING": "Cette réservation n'est plus en attente d'approbation.",
-    "RESOURCE_BOOKING_GUEST_INCOMPLETE": "Une réservation invité nécessite un nom et un email."
+    "RESOURCE_BOOKING_GUEST_INCOMPLETE": "Une réservation invité nécessite un nom et un email.",
+    "INTERNAL_ERROR": "Une erreur est survenue de notre côté. Veuillez réessayer.",
+    "TEMPLATE_NOT_FOUND": "Modèle introuvable.",
+    "CSV_NO_DATA_ROWS": "Le fichier contient un en-tête mais aucune ligne de données.",
+    "CSV_EMPTY": "Le fichier est vide.",
+    "CSV_MISSING_COLUMNS": "Il manque des colonnes obligatoires dans le fichier : {{columns}}",
+    "CSV_TOO_MANY_ROWS": "Vous pouvez importer au maximum {{max}} lignes à la fois.",
+    "REALTIME_NOT_CONFIGURED": "La collaboration en direct est indisponible pour le moment. Vos modifications sont tout de même enregistrées.",
+    "EDIT_NOT_ALLOWED": "Vous disposez d'un accès en lecture seule à cet élément.",
+    "DEPARTMENT_DOES_NOT_BELONG": "Ce département appartient à une autre faculté.",
+    "NOT_ENOUGH_QUESTIONS_FOR_TAGS": "Il n'y a pas assez de questions pour la répartition par tags choisie.",
+    "SCHEDULED_TIME_IN_PAST": "Choisissez une heure de début dans le futur."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Inscription réussie.",

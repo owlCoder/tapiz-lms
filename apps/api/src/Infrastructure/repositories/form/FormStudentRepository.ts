@@ -1,13 +1,15 @@
 import { eq, and, asc, desc, isNotNull, lte, gte, or, isNull } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { forms, formQuestions, formResponses } from "../../db/schema";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
-import { StatusByCode, ErrorCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { MessageCode } from "../../../shared/errorCode";
 import { FormGate } from "../../../Domain/dto/forms/FormGate";
 import { StudentFormDetailDto } from "../../../Domain/dto/forms/StudentFormDetailDto";
 import { StudentFormResponseDto } from "../../../Domain/dto/forms/StudentFormResponseDto";
 import { StudentFormSummaryDto } from "../../../Domain/dto/forms/StudentFormSummaryDto";
 import { IFormStudentRepository } from "../../../Domain/repositories/form/IFormStudentRepository";
+import { repoTry } from "../repoTry";
 
 function normalizeAnswers(input: unknown): Record<string, string | string[]> {
   if (!input || typeof input !== "object") return {};
@@ -21,8 +23,8 @@ function normalizeAnswers(input: unknown): Record<string, string | string[]> {
 export class FormStudentRepository implements IFormStudentRepository {
   constructor(private readonly db: Db) {}
 
-  async listOpenForSubject(subjectId: number, studentId: number): Promise<Result<StudentFormSummaryDto[]>> {
-    try {
+  listOpenForSubject(subjectId: number, studentId: number): Promise<Result<StudentFormSummaryDto[]>> {
+    return repoTry("FormStudentRepository.listOpenForSubject", MessageCode.INTERNAL_ERROR, async () => {
       const now = new Date();
       // Active, subject-linked, currently within the open window (null bounds = unbounded).
       const rows = await this.db
@@ -51,7 +53,7 @@ export class FormStudentRepository implements IFormStudentRepository {
         ))
         .orderBy(desc(forms.createdAt));
 
-      return Ok(rows.map(r => ({
+      return rows.map(r => ({
         id: r.id,
         title: r.title,
         description: r.description,
@@ -61,14 +63,12 @@ export class FormStudentRepository implements IFormStudentRepository {
         createdAt: r.createdAt,
         hasResponded: r.responseId != null,
         responseId: r.responseId ?? null,
-      })));
-    } catch {
-      return Err("Greška pri učitavanju formi", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      }));
+    });
   }
 
-  async findForFill(formId: number): Promise<Result<StudentFormDetailDto | null>> {
-    try {
+  findForFill(formId: number): Promise<Result<StudentFormDetailDto | null>> {
+    return repoTry("FormStudentRepository.findForFill", MessageCode.INTERNAL_ERROR, async () => {
       const formRows = await this.db
         .select({
           id: forms.id,
@@ -79,13 +79,13 @@ export class FormStudentRepository implements IFormStudentRepository {
           subjectId: forms.subject_id,
         })
         .from(forms).where(eq(forms.id, formId)).limit(1);
-      if (!formRows[0]) return Ok(null);
+      if (!formRows[0]) return null;
       const form = formRows[0];
 
       const questions = await this.db.select().from(formQuestions)
         .where(eq(formQuestions.formId, form.id)).orderBy(asc(formQuestions.position));
 
-      return Ok({
+      return {
         id: form.id, title: form.title, description: form.description,
         openAt: form.openAt, closeAt: form.closeAt, subjectId: form.subjectId,
         questions: questions.map(q => ({
@@ -93,14 +93,12 @@ export class FormStudentRepository implements IFormStudentRepository {
           options: (q.options as string[]) ?? [], position: q.position,
           condition: q.condition,
         })),
-      });
-    } catch {
-      return Err("Greška pri učitavanju forme", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      };
+    });
   }
 
-  async findMyResponse(formId: number, studentId: number): Promise<Result<StudentFormResponseDto | null>> {
-    try {
+  findMyResponse(formId: number, studentId: number): Promise<Result<StudentFormResponseDto | null>> {
+    return repoTry("FormStudentRepository.findMyResponse", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select()
         .from(formResponses)
         .where(and(
@@ -109,12 +107,10 @@ export class FormStudentRepository implements IFormStudentRepository {
           isNotNull(formResponses.studentId),
         ))
         .limit(1);
-      if (!rows[0]) return Ok(null);
+      if (!rows[0]) return null;
       const r = rows[0];
-      return Ok({ id: r.id, formId: r.formId, answers: normalizeAnswers(r.answers), submittedAt: r.submittedAt });
-    } catch {
-      return Err("Greška pri učitavanju odgovora", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return { id: r.id, formId: r.formId, answers: normalizeAnswers(r.answers), submittedAt: r.submittedAt };
+    });
   }
 
   async insertStudentResponse(
@@ -134,12 +130,13 @@ export class FormStudentRepository implements IFormStudentRepository {
       if (typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505") {
         return ErrCode(MessageCode.FORM_ALREADY_RESPONDED);
       }
-      return Err("Greška pri čuvanju odgovora", StatusByCode[ErrorCode.INTERNAL]);
+      getAppLogger().error("[FormStudentRepository.insertStudentResponse]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async findFormGate(formId: number): Promise<Result<FormGate | null>> {
-    try {
+  findFormGate(formId: number): Promise<Result<FormGate | null>> {
+    return repoTry("FormStudentRepository.findFormGate", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({
           id: forms.id,
@@ -151,9 +148,7 @@ export class FormStudentRepository implements IFormStudentRepository {
         .from(forms)
         .where(eq(forms.id, formId))
         .limit(1);
-      return Ok(rows[0] ?? null);
-    } catch {
-      return Err("Greška pri učitavanju forme", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows[0] ?? null;
+    });
   }
 }

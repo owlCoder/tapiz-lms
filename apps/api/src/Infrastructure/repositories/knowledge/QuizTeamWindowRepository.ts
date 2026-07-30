@@ -6,8 +6,8 @@ import type {
   ResolvedTeamWindow,
 } from "../../../Domain/repositories/knowledge/quiz/IQuizTeamWindowRepository";
 import type { QuizTeamWindowDto } from "../../../Domain/dto/knowledge/QuizTeamWindowDto";
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCodeFrom } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 
 export class QuizTeamWindowRepository implements IQuizTeamWindowRepository {
@@ -30,7 +30,7 @@ export class QuizTeamWindowRepository implements IQuizTeamWindowRepository {
       return Ok(rows);
     } catch (err) {
       this.logger.error("[QuizTeamWindowRepository.listByQuiz]", err);
-      return Err("Greška pri učitavanju termina po timovima", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -66,7 +66,7 @@ export class QuizTeamWindowRepository implements IQuizTeamWindowRepository {
       });
     } catch (err) {
       this.logger.error("[QuizTeamWindowRepository.upsert]", err);
-      return Err("Greška pri čuvanju termina tima", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -79,7 +79,7 @@ export class QuizTeamWindowRepository implements IQuizTeamWindowRepository {
       return Ok(deleted.length > 0);
     } catch (err) {
       this.logger.error("[QuizTeamWindowRepository.remove]", err);
-      return Err("Greška pri brisanju termina tima", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -96,7 +96,7 @@ export class QuizTeamWindowRepository implements IQuizTeamWindowRepository {
       return Ok(rows.length > 0);
     } catch (err) {
       this.logger.error("[QuizTeamWindowRepository.teamBelongsToQuizSubject]", err);
-      return Err("Greška pri proveri tima", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -132,7 +132,7 @@ export class QuizTeamWindowRepository implements IQuizTeamWindowRepository {
       return Ok(rows[0] ?? null);
     } catch (err) {
       this.logger.error("[QuizTeamWindowRepository.findForStudent]", err);
-      return Err("Greška pri učitavanju termina kviza", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 }

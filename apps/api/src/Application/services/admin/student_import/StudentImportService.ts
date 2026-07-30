@@ -1,6 +1,7 @@
 import { randomUUID } from "crypto";
-import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
-import { Err, Ok, Result } from "../../../../shared/result";
+import { StatusByMessageCode, MessageCode } from "../../../../shared/errorCode";
+import { Err, Ok, Result, ErrCode } from "../../../../shared/result";
+
 import { CLIENT_URL } from "../../../../shared/config";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import type { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
@@ -13,10 +14,7 @@ import type {
   StudentImportPreviewRow,
 } from "../../../../Domain/dto/admin/StudentImportDto";
 import {
-  ExistingStudentLookup,
-  RawStudentRow,
-  extractStudentRows,
-  validateStudentRows,
+  ExistingStudentLookup, RawStudentRow, extractStudentRows, validateStudentRows
 } from "./studentRowValidation";
 
 /**
@@ -177,16 +175,13 @@ export class StudentImportService implements IStudentImportService {
   private async validate(csv: string): Promise<Result<StudentImportPreviewRow[]>> {
     const extracted = extractStudentRows(csv);
     if ("headerError" in extracted) {
-      return Err(extracted.headerError, StatusByCode[ErrorCode.VALIDATION]);
+      return Err(extracted.headerError, StatusByMessageCode[extracted.headerError.code]);
     }
     if (extracted.rows.length === 0) {
-      return Err("CSV nema nijedan red sa podacima", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.CSV_NO_DATA_ROWS);
     }
     if (extracted.rows.length > MAX_IMPORT_ROWS) {
-      return Err(
-        `Najviše ${MAX_IMPORT_ROWS} studenata po uvozu`,
-        StatusByCode[ErrorCode.VALIDATION],
-      );
+      return ErrCode(MessageCode.CSV_TOO_MANY_ROWS, { max: MAX_IMPORT_ROWS });
     }
 
     const lookup = await this.loadExisting(extracted.rows);

@@ -29,7 +29,7 @@ import type {
   TimetablePdfRow,
   UpdateStudentGroupInput,
 } from "../../../Domain/services/timetable/ITimetableService";
-import { Err, ErrCode, Ok, type Result } from "../../../shared/result";
+import { ErrCode, Ok, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { TIMETABLE_SOLVER_TIME_LIMIT_MS } from "../../../shared/config";
 import type { ILogger } from "../../../Domain/ports/ILogger";
@@ -577,7 +577,7 @@ export class TimetableService implements ITimetableService {
     const entryResult = await this.repo.findEntryById(requestResult.value.entryId);
     if (!entryResult.ok) return entryResult;
     const versionResult = await this.assertVersionInFaculty(entryResult.value.versionId, facultyId);
-    if (!versionResult.ok) return Err(versionResult.error, versionResult.statusCode);
+    if (!versionResult.ok) return versionResult;
     return { ok: true, value: { request: requestResult.value, entry: entryResult.value } };
   }
 

@@ -4,8 +4,10 @@ import { deckFolders, decks, deckShares } from "../../db/schema";
 import { DeckFolder } from "../../../Domain/models/DeckFolder";
 import type { IDeckFolderRepository } from "../../../Domain/repositories/deckFolder/IDeckFolderRepository";
 import type { SharePermission } from "../../../Domain/dto/decks/DeckPermission";
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { MessageCode } from "../../../shared/errorCode";
+import { repoTry } from "../repoTry";
 
 type DeckFolderRow = typeof deckFolders.$inferSelect;
 
@@ -25,13 +27,11 @@ export class DeckFolderRepository implements IDeckFolderRepository {
     });
   }
 
-  async findById(id: number): Promise<Result<DeckFolder | null>> {
-    try {
+  findById(id: number): Promise<Result<DeckFolder | null>> {
+    return repoTry("DeckFolderRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.select().from(deckFolders).where(eq(deckFolders.id, id));
-      return Ok(row ? this.map(row) : null);
-    } catch {
-      return Err("Greška pri učitavanju foldera", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row ? this.map(row) : null;
+    });
   }
 
   async create(params: {
@@ -46,26 +46,25 @@ export class DeckFolderRepository implements IDeckFolderRepository {
         sort_order: params.sortOrder,
       }).returning();
       return Ok(this.map(row));
-    } catch {
-      return Err("Greška pri kreiranju foldera", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[DeckFolderRepository.create]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async update(id: number, fields: Partial<{ name: string; sortOrder: number }>): Promise<Result<DeckFolder>> {
-    try {
+  update(id: number, fields: Partial<{ name: string; sortOrder: number }>): Promise<Result<DeckFolder>> {
+    return repoTry("DeckFolderRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const updates: Partial<typeof deckFolders.$inferInsert> = { updatedAt: new Date() };
       if (fields.name !== undefined) updates.name = fields.name;
       if (fields.sortOrder !== undefined) updates.sort_order = fields.sortOrder;
       const [row] = await this.db.update(deckFolders).set(updates).where(eq(deckFolders.id, id)).returning();
       if (!row) return ErrCode(MessageCode.FOLDER_NOT_FOUND);
-      return Ok(this.map(row));
-    } catch {
-      return Err("Greška pri ažuriranju foldera", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return this.map(row);
+    });
   }
 
-  async move(id: number, params: { subjectId: number; parentId: number | null; sortOrder: number }): Promise<Result<DeckFolder>> {
-    try {
+  move(id: number, params: { subjectId: number; parentId: number | null; sortOrder: number }): Promise<Result<DeckFolder>> {
+    return repoTry("DeckFolderRepository.move", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.update(deckFolders).set({
         subject_id: params.subjectId,
         parent_id: params.parentId,
@@ -73,14 +72,12 @@ export class DeckFolderRepository implements IDeckFolderRepository {
         updatedAt: new Date(),
       }).where(eq(deckFolders.id, id)).returning();
       if (!row) return ErrCode(MessageCode.FOLDER_NOT_FOUND);
-      return Ok(this.map(row));
-    } catch {
-      return Err("Greška pri premeštanju foldera", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return this.map(row);
+    });
   }
 
-  async deleteAndDetachDecks(id: number): Promise<Result<void>> {
-    try {
+  deleteAndDetachDecks(id: number): Promise<Result<void>> {
+    return repoTry("DeckFolderRepository.deleteAndDetachDecks", MessageCode.INTERNAL_ERROR, async () => {
       // Detach decks in the WHOLE subtree, not just direct children: `deck_folders.parent_id` is
       // ON DELETE CASCADE, so deleting a root folder also removes its subfolders. Matching only
       // `folder_id = id` left subfolder decks to the FK's ON DELETE SET NULL, which moved them to
@@ -97,14 +94,12 @@ export class DeckFolderRepository implements IDeckFolderRepository {
         )`,
       );
       await this.db.delete(deckFolders).where(eq(deckFolders.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju foldera", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async maxSortOrder(subjectId: number, parentId: number | null): Promise<Result<number>> {
-    try {
+  maxSortOrder(subjectId: number, parentId: number | null): Promise<Result<number>> {
+    return repoTry("DeckFolderRepository.maxSortOrder", MessageCode.INTERNAL_ERROR, async () => {
       const [r] = await this.db
         .select({ max: sql<number>`COALESCE(MAX(${deckFolders.sort_order}), 0)` })
         .from(deckFolders)
@@ -112,14 +107,12 @@ export class DeckFolderRepository implements IDeckFolderRepository {
           eq(deckFolders.subject_id, subjectId),
           parentId === null ? isNull(deckFolders.parent_id) : eq(deckFolders.parent_id, parentId),
         ));
-      return Ok(r?.max ?? 0);
-    } catch {
-      return Err("Greška pri čitanju redosleda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return r?.max ?? 0;
+    });
   }
 
-  async upsertFolderShare(folderId: number, assistantId: number, permission: SharePermission, sharedBy: number): Promise<Result<void>> {
-    try {
+  upsertFolderShare(folderId: number, assistantId: number, permission: SharePermission, sharedBy: number): Promise<Result<void>> {
+    return repoTry("DeckFolderRepository.upsertFolderShare", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.insert(deckShares)
         .values({ folder_id: folderId, assistant_id: assistantId, permission, shared_by: sharedBy })
         .onConflictDoUpdate({
@@ -131,19 +124,15 @@ export class DeckFolderRepository implements IDeckFolderRepository {
           targetWhere: isNotNull(deckShares.folder_id),
           set: { permission, shared_by: sharedBy },
         });
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri deljenju foldera", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async removeFolderShare(folderId: number, assistantId: number): Promise<Result<void>> {
-    try {
+  removeFolderShare(folderId: number, assistantId: number): Promise<Result<void>> {
+    return repoTry("DeckFolderRepository.removeFolderShare", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(deckShares)
         .where(and(eq(deckShares.folder_id, folderId), eq(deckShares.assistant_id, assistantId)));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ukidanju deljenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

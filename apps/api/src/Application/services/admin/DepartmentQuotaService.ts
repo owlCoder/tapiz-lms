@@ -30,7 +30,7 @@ export class DepartmentQuotaService {
   ) {}
 
   async getQuota(departmentId: number, facultyId: number): Promise<Result<DepartmentQuotaDto>> {
-    const department = await ensureFacultyDepartment(this.departmentRepo, departmentId, facultyId, "Departman ne pripada vašem fakultetu");
+    const department = await ensureFacultyDepartment(this.departmentRepo, departmentId, facultyId);
     if (!department.ok) return department;
 
     const found = await this.quotaRepo.findByDepartment(departmentId);
@@ -59,7 +59,7 @@ export class DepartmentQuotaService {
   }
 
   async upsertQuota(departmentId: number, facultyId: number, input: UpsertDepartmentQuotaDto, actorId: number): Promise<Result<DepartmentQuotaDto>> {
-    const department = await ensureFacultyDepartment(this.departmentRepo, departmentId, facultyId, "Departman ne pripada vašem fakultetu");
+    const department = await ensureFacultyDepartment(this.departmentRepo, departmentId, facultyId);
     if (!department.ok) return department;
 
     const maxStorageBytes = input.maxStorageBytes ?? null;

@@ -15,7 +15,7 @@ import type {
   IResourceBookingService,
   RequestBookingInput,
 } from "../../../Domain/services/resourceBooking/IResourceBookingService";
-import { Err, ErrCode, type Result } from "../../../shared/result";
+import { ErrCode, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { ResourceBookingMailClient } from "./ResourceBookingMailClient";
@@ -269,7 +269,7 @@ export class ResourceBookingService implements IResourceBookingService {
     if (!bookingResult.ok) return bookingResult;
 
     const targetResult = await this.assertBookingTargetInFaculty(bookingResult.value, facultyId);
-    if (!targetResult.ok) return Err(targetResult.error, targetResult.statusCode);
+    if (!targetResult.ok) return targetResult;
 
     const result = await this.repo.approveBooking(bookingId, orgContext ?? {});
     if (!result.ok) return result;
@@ -291,7 +291,7 @@ export class ResourceBookingService implements IResourceBookingService {
     if (!bookingResult.ok) return bookingResult;
 
     const targetResult = await this.assertBookingTargetInFaculty(bookingResult.value, facultyId);
-    if (!targetResult.ok) return Err(targetResult.error, targetResult.statusCode);
+    if (!targetResult.ok) return targetResult;
 
     const result = await this.repo.rejectBooking(bookingId);
     if (!result.ok) return result;

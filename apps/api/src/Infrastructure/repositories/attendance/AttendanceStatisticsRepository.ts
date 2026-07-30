@@ -2,10 +2,12 @@ import { sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { IAttendanceStatisticsRepository } from "../../../Domain/repositories/attendance/IAttendanceStatisticsRepository";
 import { AttendanceStats, AttendanceMatrix } from "../../../Domain/dto/attendance/AttendanceStats";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { StudentStatsRow } from "../../../Domain/dto/attendance/StudentStatsRow";
+import { repoTry } from "../repoTry";
 
 function toStringSafe(value: unknown): string {
   return value == null ? "" : String(value);
@@ -20,8 +22,8 @@ function toNumberSafe(value: unknown): number {
 export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepository {
   constructor(private readonly db: Db) {}
 
-  async getStatsBySubject(subjectId: number): Promise<Result<AttendanceStats>> {
-    try {
+  getStatsBySubject(subjectId: number): Promise<Result<AttendanceStats>> {
+    return repoTry("AttendanceStatisticsRepository.getStatsBySubject", MessageCode.INTERNAL_ERROR, async () => {
       const [totals, perSession, perStudent] = await Promise.all([
         this.db.execute(
           sql`SELECT
@@ -66,16 +68,14 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
         count: toStringSafe(r.count),
       }));
 
-      return Ok({
+      return {
         totalStudents:    t?.students    ?? 0,
         totalSessions:    t?.sessions    ?? 0,
         totalAttendances: t?.attendances ?? 0,
         perSession: perSessionRows,
         perStudent: perStudentRows,
-      });
-    } catch {
-      return Err("Greška pri učitavanju statistika", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      };
+    });
   }
 
   async getStudentStatsPaged(
@@ -161,13 +161,14 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
         limit: query.limit,
         totalPages: Math.ceil(total / query.limit),
       });
-    } catch {
-      return Err("Greška pri učitavanju statistika studenata", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[AttendanceStatisticsRepository.getStudentStatsPaged]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async getMatrixBySubject(subjectId: number): Promise<Result<AttendanceMatrix>> {
-    try {
+  getMatrixBySubject(subjectId: number): Promise<Result<AttendanceMatrix>> {
+    return repoTry("AttendanceStatisticsRepository.getMatrixBySubject", MessageCode.INTERNAL_ERROR, async () => {
       // Single query: aggregate attendance per student as a JSON map {sessionId: true},
       // and fetch session list in a lateral subquery — avoids 3 round-trips + JS set-building.
       const [sessionResult, matrixResult] = await Promise.all([
@@ -211,9 +212,7 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
         totalCount: toNumberSafe(r.totalCount),
       }));
 
-      return Ok({ sessionNumbers, rows, totalSessions: sessionList.length, enrolledCount: rows.length });
-    } catch {
-      return Err("Greška pri učitavanju matrice prisustva", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return { sessionNumbers, rows, totalSessions: sessionList.length, enrolledCount: rows.length };
+    });
   }
 }

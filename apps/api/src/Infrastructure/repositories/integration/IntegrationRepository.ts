@@ -3,8 +3,9 @@ import type { Db } from "../../db/index";
 import type { IIntegrationRepository, IntegrationScope } from "../../../Domain/repositories/integration/IIntegrationRepository";
 import type { IntegrationGradeDto } from "../../../Domain/dto/integration/IntegrationGradeDto";
 import { Student } from "../../../Domain/models/Student";
-import { Result, Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { repoTry } from "../repoTry";
 
 /** `subject_id`'s owning assistant must belong to the caller's institution — subjects have no
  *  direct facultyId/universityId column, only via the assistant that owns them.
@@ -22,8 +23,8 @@ function scopeCondition(scope: IntegrationScope) {
 export class IntegrationRepository implements IIntegrationRepository {
   constructor(private readonly db: Db) {}
 
-  async getGrades(scope: IntegrationScope, subjectId: number, studentId?: number): Promise<Result<IntegrationGradeDto[]>> {
-    try {
+  getGrades(scope: IntegrationScope, subjectId: number, studentId?: number): Promise<Result<IntegrationGradeDto[]>> {
+    return repoTry("IntegrationRepository.getGrades", MessageCode.INTERNAL_ERROR, async () => {
       const studentFilter = studentId ? sql`AND sr."studentId" = ${studentId}` : sql``;
       const result = await this.db.execute(sql`
         SELECT st.id AS student_id, st."indexNumber" AS student_index, st."firstName" AS student_first_name, st."lastName" AS student_last_name,
@@ -39,7 +40,7 @@ export class IntegrationRepository implements IIntegrationRepository {
         ORDER BY st."lastName", st."firstName", sc.position
       `);
       const rows = result.rows as Array<Record<string, unknown>>;
-      return Ok(rows.map((row) => ({
+      return rows.map((row) => ({
         studentId: Number(row.student_id),
         studentIndexNumber: Number(row.student_index),
         studentFirstName: String(row.student_first_name),
@@ -49,14 +50,12 @@ export class IntegrationRepository implements IIntegrationRepository {
         columnId: Number(row.column_id),
         columnName: String(row.column_name),
         value: row.value == null ? null : String(row.value),
-      })));
-    } catch {
-      return Err("Greška pri učitavanju ocena", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      }));
+    });
   }
 
-  async getStudents(scope: IntegrationScope, subjectId: number): Promise<Result<Student[]>> {
-    try {
+  getStudents(scope: IntegrationScope, subjectId: number): Promise<Result<Student[]>> {
+    return repoTry("IntegrationRepository.getStudents", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db.execute(sql`
         SELECT st.id, st.smer, st."indexNumber", st."enrollmentYear", st."lastName", st."firstName",
                st.email, st."universityId", st."facultyId"
@@ -68,7 +67,7 @@ export class IntegrationRepository implements IIntegrationRepository {
         ORDER BY st."lastName", st."firstName"
       `);
       const rows = result.rows as Array<Record<string, unknown>>;
-      return Ok(rows.map((row) => Object.assign(new Student(), {
+      return rows.map((row) => Object.assign(new Student(), {
         id: Number(row.id),
         smer: String(row.smer),
         indexNumber: Number(row.indexNumber),
@@ -78,9 +77,7 @@ export class IntegrationRepository implements IIntegrationRepository {
         email: String(row.email),
         universityId: row.universityId == null ? null : Number(row.universityId),
         facultyId: row.facultyId == null ? null : Number(row.facultyId),
-      })));
-    } catch {
-      return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      }));
+    });
   }
 }

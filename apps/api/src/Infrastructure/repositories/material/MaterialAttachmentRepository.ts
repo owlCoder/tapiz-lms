@@ -4,8 +4,9 @@ import { materialAttachments } from "../../db/schema";
 import { MaterialAttachment } from "../../../Domain/models/MaterialAttachment";
 import type { IMaterialAttachmentRepository } from "../../../Domain/repositories/material/IMaterialAttachmentRepository";
 import type { MaterialAttachmentDto } from "../../../Domain/dto/materials/MaterialAttachmentDto";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result } from "../../../shared/result";
+import { repoTry } from "../repoTry";
 
 function rowToModel(row: typeof materialAttachments.$inferSelect): MaterialAttachment {
   return Object.assign(new MaterialAttachment(), row);
@@ -14,14 +15,14 @@ function rowToModel(row: typeof materialAttachments.$inferSelect): MaterialAttac
 export class MaterialAttachmentRepository implements IMaterialAttachmentRepository {
   constructor(private readonly db: Db) {}
 
-  async findByMaterial(materialId: number): Promise<Result<MaterialAttachmentDto[]>> {
-    try {
+  findByMaterial(materialId: number): Promise<Result<MaterialAttachmentDto[]>> {
+    return repoTry("MaterialAttachmentRepository.findByMaterial", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select()
         .from(materialAttachments)
         .where(eq(materialAttachments.material_id, materialId));
 
-      return Ok(rows.map(r => ({
+      return rows.map(r => ({
         id:          r.id,
         material_id: r.material_id,
         fileId:      r.fileId,
@@ -29,48 +30,40 @@ export class MaterialAttachmentRepository implements IMaterialAttachmentReposito
         mimeType:    r.mimeType,
         size:        r.size,
         uploadedAt:  r.uploadedAt,
-      })));
-    } catch {
-      return Err("Greška pri učitavanju priloženih fajlova", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      }));
+    });
   }
 
-  async findById(id: number): Promise<Result<MaterialAttachmentDto | null>> {
-    try {
+  findById(id: number): Promise<Result<MaterialAttachmentDto | null>> {
+    return repoTry("MaterialAttachmentRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select()
         .from(materialAttachments)
         .where(eq(materialAttachments.id, id))
         .limit(1);
 
-      if (!rows[0]) return Ok(null);
+      if (!rows[0]) return null;
       const r = rows[0];
-      return Ok({ id: r.id, material_id: r.material_id, fileId: r.fileId, fileName: r.fileName, mimeType: r.mimeType, size: r.size, uploadedAt: r.uploadedAt });
-    } catch {
-      return Err("Greška pri učitavanju fajla", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return { id: r.id, material_id: r.material_id, fileId: r.fileId, fileName: r.fileName, mimeType: r.mimeType, size: r.size, uploadedAt: r.uploadedAt };
+    });
   }
 
-  async create(materialId: number, fileId: string, fileName: string, mimeType: string, size: number): Promise<Result<MaterialAttachment>> {
-    try {
+  create(materialId: number, fileId: string, fileName: string, mimeType: string, size: number): Promise<Result<MaterialAttachment>> {
+    return repoTry("MaterialAttachmentRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .insert(materialAttachments)
         .values({ material_id: materialId, fileId, fileName, mimeType, size })
         .returning();
-      return Ok(rowToModel(row));
-    } catch {
-      return Err("Greška pri čuvanju fajla", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToModel(row);
+    });
   }
 
-  async delete(id: number, materialId: number): Promise<Result<boolean>> {
-    try {
+  delete(id: number, materialId: number): Promise<Result<boolean>> {
+    return repoTry("MaterialAttachmentRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db
         .delete(materialAttachments)
         .where(and(eq(materialAttachments.id, id), eq(materialAttachments.material_id, materialId)));
-      return Ok((result.rowCount ?? 0) > 0);
-    } catch {
-      return Err("Greška pri brisanju fajla", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return (result.rowCount ?? 0) > 0;
+    });
   }
 }

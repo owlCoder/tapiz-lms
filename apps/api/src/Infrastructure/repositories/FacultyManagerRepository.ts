@@ -3,8 +3,9 @@ import type { Db } from "../db/index";
 import { facultyManagers } from "../db/schema";
 import type { FacultyManager } from "../../Domain/models/FacultyManager";
 import type { IFacultyManagerRepository } from "../../Domain/repositories/admin/IFacultyManagerRepository";
-import { ErrorCode, MessageCode, StatusByCode } from "../../shared/errorCode";
-import { Result, Ok, Err, ErrCode } from "../../shared/result";
+import { MessageCode } from "../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../shared/result";
+import { repoTry } from "./repoTry";
 
 function rowToFM(row: typeof facultyManagers.$inferSelect): FacultyManager {
   return {
@@ -27,42 +28,34 @@ function rowToFM(row: typeof facultyManagers.$inferSelect): FacultyManager {
 export class FacultyManagerRepository implements IFacultyManagerRepository {
   constructor(private readonly db: Db) {}
 
-  async findByEmail(email: string): Promise<Result<FacultyManager | null>> {
-    try {
+  findByEmail(email: string): Promise<Result<FacultyManager | null>> {
+    return repoTry("FacultyManagerRepository.findByEmail", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(facultyManagers).where(eq(facultyManagers.email, email)).limit(1);
-      return Ok(rows[0] ? rowToFM(rows[0]) : null);
-    } catch {
-      return Err("Greška pri pretrazi menadžera", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows[0] ? rowToFM(rows[0]) : null;
+    });
   }
 
-  async findById(id: number): Promise<Result<FacultyManager | null>> {
-    try {
+  findById(id: number): Promise<Result<FacultyManager | null>> {
+    return repoTry("FacultyManagerRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(facultyManagers).where(eq(facultyManagers.id, id)).limit(1);
-      return Ok(rows[0] ? rowToFM(rows[0]) : null);
-    } catch {
-      return Err("Greška pri učitavanju menadžera", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows[0] ? rowToFM(rows[0]) : null;
+    });
   }
 
-  async findByFaculty(facultyId: number): Promise<Result<FacultyManager[]>> {
-    try {
+  findByFaculty(facultyId: number): Promise<Result<FacultyManager[]>> {
+    return repoTry("FacultyManagerRepository.findByFaculty", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(facultyManagers)
         .where(eq(facultyManagers.facultyId, facultyId))
         .orderBy(asc(facultyManagers.lastName));
-      return Ok(rows.map(rowToFM));
-    } catch {
-      return Err("Greška pri učitavanju menadžera", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(rowToFM);
+    });
   }
 
-  async findAll(): Promise<Result<FacultyManager[]>> {
-    try {
+  findAll(): Promise<Result<FacultyManager[]>> {
+    return repoTry("FacultyManagerRepository.findAll", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(facultyManagers).orderBy(asc(facultyManagers.lastName));
-      return Ok(rows.map(rowToFM));
-    } catch {
-      return Err("Greška pri učitavanju menadžera", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(rowToFM);
+    });
   }
 
   async create(data: Omit<FacultyManager, "id" | "createdAt" | "lastLoginAt" | "totpSecret" | "totpRecoveryCodes">): Promise<Result<FacultyManager>> {
@@ -82,52 +75,42 @@ export class FacultyManagerRepository implements IFacultyManagerRepository {
       if (typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505") {
         return ErrCode(MessageCode.EMAIL_ALREADY_IN_USE);
       }
-      return Err("Greška pri kreiranju menadžera", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 
-  async update(id: number, data: Partial<Pick<FacultyManager, "firstName" | "lastName" | "email" | "isActive">>): Promise<Result<void>> {
-    try {
+  update(id: number, data: Partial<Pick<FacultyManager, "firstName" | "lastName" | "email" | "isActive">>): Promise<Result<void>> {
+    return repoTry("FacultyManagerRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(facultyManagers).set(data).where(eq(facultyManagers.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju menadžera", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async updateLastLogin(id: number, lastLoginAt: Date): Promise<Result<void>> {
-    try {
+  updateLastLogin(id: number, lastLoginAt: Date): Promise<Result<void>> {
+    return repoTry("FacultyManagerRepository.updateLastLogin", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(facultyManagers).set({ lastLoginAt }).where(eq(facultyManagers.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju poslednje prijave", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async updateTotp(id: number, totpSecret: string, totpRecoveryCodes: string): Promise<Result<void>> {
-    try {
+  updateTotp(id: number, totpSecret: string, totpRecoveryCodes: string): Promise<Result<void>> {
+    return repoTry("FacultyManagerRepository.updateTotp", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(facultyManagers).set({ totpSecret, totpRecoveryCodes }).where(eq(facultyManagers.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju TOTP", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async updatePassword(id: number, passwordHash: string): Promise<Result<void>> {
-    try {
+  updatePassword(id: number, passwordHash: string): Promise<Result<void>> {
+    return repoTry("FacultyManagerRepository.updatePassword", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(facultyManagers).set({ passwordHash }).where(eq(facultyManagers.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri resetovanju lozinke", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async delete(id: number): Promise<Result<void>> {
-    try {
+  delete(id: number): Promise<Result<void>> {
+    return repoTry("FacultyManagerRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(facultyManagers).where(eq(facultyManagers.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju menadžera", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

@@ -1,8 +1,8 @@
 import { and, asc, eq } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { roomEquipment, rooms } from "../../db/schema";
-import { Ok, Err, ErrCode, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { ErrCode, type Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { RoomDto, RoomEquipmentDto } from "../../../Domain/dto/resourceBooking/ResourceBookingDto";
 import type {
   RoomEquipmentInput,
@@ -11,6 +11,7 @@ import type {
   RoomUpdate,
 } from "../../../Domain/repositories/resourceBooking/IResourceBookingRepository";
 import { loadRoomsByFaculty, toRoomDto, toRoomEquipmentDto } from "./resourceBookingRepositoryHelpers";
+import { repoTry } from "../repoTry";
 
 /**
  * Rooms and their fixed equipment inventory (`room_equipment`) — split out of
@@ -21,8 +22,8 @@ import { loadRoomsByFaculty, toRoomDto, toRoomEquipmentDto } from "./resourceBoo
 export class RoomRepository {
   constructor(private readonly db: Db) {}
 
-  async createRoom(data: RoomInput): Promise<Result<RoomDto>> {
-    try {
+  createRoom(data: RoomInput): Promise<Result<RoomDto>> {
+    return repoTry("RoomRepository.createRoom", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .insert(rooms)
         .values({
@@ -33,32 +34,26 @@ export class RoomRepository {
           description: data.description ?? "",
         })
         .returning();
-      return Ok(toRoomDto(row));
-    } catch {
-      return Err("Greška pri kreiranju prostorije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toRoomDto(row);
+    });
   }
 
-  async findRoomsByFaculty(facultyId: number): Promise<Result<RoomDto[]>> {
-    try {
-      return Ok(await loadRoomsByFaculty(this.db, facultyId));
-    } catch {
-      return Err("Greška pri učitavanju prostorija", StatusByCode[ErrorCode.INTERNAL]);
-    }
+  findRoomsByFaculty(facultyId: number): Promise<Result<RoomDto[]>> {
+    return repoTry("RoomRepository.findRoomsByFaculty", MessageCode.INTERNAL_ERROR, async () => {
+      return await loadRoomsByFaculty(this.db, facultyId);
+    });
   }
 
-  async findRoomById(id: number): Promise<Result<RoomDto>> {
-    try {
+  findRoomById(id: number): Promise<Result<RoomDto>> {
+    return repoTry("RoomRepository.findRoomById", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.select().from(rooms).where(eq(rooms.id, id)).limit(1);
       if (!row) return ErrCode(MessageCode.ROOM_NOT_FOUND);
-      return Ok(toRoomDto(row));
-    } catch {
-      return Err("Greška pri učitavanju prostorije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toRoomDto(row);
+    });
   }
 
-  async updateRoom(id: number, facultyId: number, data: RoomUpdate): Promise<Result<RoomDto>> {
-    try {
+  updateRoom(id: number, facultyId: number, data: RoomUpdate): Promise<Result<RoomDto>> {
+    return repoTry("RoomRepository.updateRoom", MessageCode.INTERNAL_ERROR, async () => {
       const updates: Partial<typeof rooms.$inferInsert> = {
         name: data.name,
         roomType: data.roomType,
@@ -73,37 +68,31 @@ export class RoomRepository {
         .where(and(eq(rooms.id, id), eq(rooms.facultyId, facultyId)))
         .returning();
       if (!row) return ErrCode(MessageCode.ROOM_NOT_FOUND);
-      return Ok(toRoomDto(row));
-    } catch {
-      return Err("Greška pri izmeni prostorije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toRoomDto(row);
+    });
   }
 
-  async deleteRoom(id: number, facultyId: number): Promise<Result<boolean>> {
-    try {
+  deleteRoom(id: number, facultyId: number): Promise<Result<boolean>> {
+    return repoTry("RoomRepository.deleteRoom", MessageCode.INTERNAL_ERROR, async () => {
       // Soft delete (deactivate), same reasoning as `deleteResource`: `resource_bookings.room_id`
       // is ON DELETE CASCADE, so a hard delete would silently wipe booking history.
       const result = await this.db
         .update(rooms)
         .set({ isActive: false })
         .where(and(eq(rooms.id, id), eq(rooms.facultyId, facultyId)));
-      return Ok((result.rowCount ?? 0) > 0);
-    } catch {
-      return Err("Greška pri brisanju prostorije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return (result.rowCount ?? 0) > 0;
+    });
   }
 
-  async listRoomEquipment(roomId: number): Promise<Result<RoomEquipmentDto[]>> {
-    try {
+  listRoomEquipment(roomId: number): Promise<Result<RoomEquipmentDto[]>> {
+    return repoTry("RoomRepository.listRoomEquipment", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(roomEquipment).where(eq(roomEquipment.roomId, roomId)).orderBy(asc(roomEquipment.name));
-      return Ok(rows.map(toRoomEquipmentDto));
-    } catch {
-      return Err("Greška pri učitavanju opreme prostorije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(toRoomEquipmentDto);
+    });
   }
 
-  async addRoomEquipment(data: RoomEquipmentInput): Promise<Result<RoomEquipmentDto>> {
-    try {
+  addRoomEquipment(data: RoomEquipmentInput): Promise<Result<RoomEquipmentDto>> {
+    return repoTry("RoomRepository.addRoomEquipment", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .insert(roomEquipment)
         .values({
@@ -113,14 +102,12 @@ export class RoomRepository {
           note: data.note ?? "",
         })
         .returning();
-      return Ok(toRoomEquipmentDto(row));
-    } catch {
-      return Err("Greška pri dodavanju opreme prostorije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toRoomEquipmentDto(row);
+    });
   }
 
-  async updateRoomEquipment(id: number, roomId: number, data: RoomEquipmentUpdate): Promise<Result<RoomEquipmentDto>> {
-    try {
+  updateRoomEquipment(id: number, roomId: number, data: RoomEquipmentUpdate): Promise<Result<RoomEquipmentDto>> {
+    return repoTry("RoomRepository.updateRoomEquipment", MessageCode.INTERNAL_ERROR, async () => {
       const updates: Partial<typeof roomEquipment.$inferInsert> = { name: data.name };
       if (data.quantity !== undefined) updates.quantity = data.quantity;
       if (data.note !== undefined) updates.note = data.note;
@@ -131,20 +118,16 @@ export class RoomRepository {
         .where(and(eq(roomEquipment.id, id), eq(roomEquipment.roomId, roomId)))
         .returning();
       if (!row) return ErrCode(MessageCode.ROOM_EQUIPMENT_NOT_FOUND);
-      return Ok(toRoomEquipmentDto(row));
-    } catch {
-      return Err("Greška pri izmeni opreme prostorije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toRoomEquipmentDto(row);
+    });
   }
 
-  async removeRoomEquipment(id: number, roomId: number): Promise<Result<boolean>> {
-    try {
+  removeRoomEquipment(id: number, roomId: number): Promise<Result<boolean>> {
+    return repoTry("RoomRepository.removeRoomEquipment", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db
         .delete(roomEquipment)
         .where(and(eq(roomEquipment.id, id), eq(roomEquipment.roomId, roomId)));
-      return Ok((result.rowCount ?? 0) > 0);
-    } catch {
-      return Err("Greška pri brisanju opreme prostorije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return (result.rowCount ?? 0) > 0;
+    });
   }
 }

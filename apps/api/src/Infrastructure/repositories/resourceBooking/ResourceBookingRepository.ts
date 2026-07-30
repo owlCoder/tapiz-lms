@@ -1,8 +1,9 @@
 import { and, asc, eq, gt, lt } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { resourceBookingEquipment, resourceBookings, resources, rooms } from "../../db/schema";
-import { Ok, Err, ErrCode, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, ErrCode, type Result, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { MessageCode } from "../../../shared/errorCode";
 import type { ResourceBookingDto, ResourceDto, RoomDto, RoomEquipmentDto } from "../../../Domain/dto/resourceBooking/ResourceBookingDto";
 import type {
   BookingApprovalUpdate,
@@ -17,14 +18,9 @@ import type {
 } from "../../../Domain/repositories/resourceBooking/IResourceBookingRepository";
 import { RoomRepository } from "./RoomRepository";
 import {
-  loadExtraEquipmentForBooking,
-  loadExtraEquipmentForBookings,
-  loadOverlappingBookings,
-  loadResourcesByFaculty,
-  targetConditions,
-  toBookingDto,
-  toResourceDto,
+  loadExtraEquipmentForBooking, loadExtraEquipmentForBookings, loadOverlappingBookings, loadResourcesByFaculty, targetConditions, toBookingDto, toResourceDto
 } from "./resourceBookingRepositoryHelpers";
+import { repoTry } from "../repoTry";
 
 /**
  * Rooms + room-equipment CRUD is delegated to `RoomRepository` (kept in its own file per
@@ -78,8 +74,8 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
 
   // ── Standalone-bookable equipment (`resources`) ─────────────────────────────
 
-  async createResource(data: ResourceInput): Promise<Result<ResourceDto>> {
-    try {
+  createResource(data: ResourceInput): Promise<Result<ResourceDto>> {
+    return repoTry("ResourceBookingRepository.createResource", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .insert(resources)
         .values({
@@ -90,32 +86,26 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
           description: data.description ?? "",
         })
         .returning();
-      return Ok(toResourceDto(row));
-    } catch {
-      return Err("Greška pri kreiranju resursa", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toResourceDto(row);
+    });
   }
 
-  async findResourcesByFaculty(facultyId: number): Promise<Result<ResourceDto[]>> {
-    try {
-      return Ok(await loadResourcesByFaculty(this.db, facultyId));
-    } catch {
-      return Err("Greška pri učitavanju resursa", StatusByCode[ErrorCode.INTERNAL]);
-    }
+  findResourcesByFaculty(facultyId: number): Promise<Result<ResourceDto[]>> {
+    return repoTry("ResourceBookingRepository.findResourcesByFaculty", MessageCode.INTERNAL_ERROR, async () => {
+      return await loadResourcesByFaculty(this.db, facultyId);
+    });
   }
 
-  async findResourceById(id: number): Promise<Result<ResourceDto>> {
-    try {
+  findResourceById(id: number): Promise<Result<ResourceDto>> {
+    return repoTry("ResourceBookingRepository.findResourceById", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.select().from(resources).where(eq(resources.id, id)).limit(1);
       if (!row) return ErrCode(MessageCode.RESOURCE_NOT_FOUND);
-      return Ok(toResourceDto(row));
-    } catch {
-      return Err("Greška pri učitavanju resursa", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toResourceDto(row);
+    });
   }
 
-  async updateResource(id: number, facultyId: number, data: ResourceUpdate): Promise<Result<ResourceDto>> {
-    try {
+  updateResource(id: number, facultyId: number, data: ResourceUpdate): Promise<Result<ResourceDto>> {
+    return repoTry("ResourceBookingRepository.updateResource", MessageCode.INTERNAL_ERROR, async () => {
       const updates: Partial<typeof resources.$inferInsert> = {
         name: data.name,
         equipmentType: data.equipmentType ?? "",
@@ -130,14 +120,12 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
         .where(and(eq(resources.id, id), eq(resources.facultyId, facultyId)))
         .returning();
       if (!row) return ErrCode(MessageCode.RESOURCE_NOT_FOUND);
-      return Ok(toResourceDto(row));
-    } catch {
-      return Err("Greška pri izmeni resursa", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toResourceDto(row);
+    });
   }
 
-  async deleteResource(id: number, facultyId: number): Promise<Result<boolean>> {
-    try {
+  deleteResource(id: number, facultyId: number): Promise<Result<boolean>> {
+    return repoTry("ResourceBookingRepository.deleteResource", MessageCode.INTERNAL_ERROR, async () => {
       // Soft delete (deactivate) rather than a hard DELETE: `resource_bookings.resource_id`
       // is ON DELETE CASCADE, so a hard delete would silently wipe booking history along with
       // the resource. Deactivating keeps history intact and matches `listResourcesForBooking`'s
@@ -146,10 +134,8 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
         .update(resources)
         .set({ isActive: false })
         .where(and(eq(resources.id, id), eq(resources.facultyId, facultyId)));
-      return Ok((result.rowCount ?? 0) > 0);
-    } catch {
-      return Err("Greška pri brisanju resursa", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return (result.rowCount ?? 0) > 0;
+    });
   }
 
   // ── Bookings ─────────────────────────────────────────────────────────────
@@ -162,8 +148,9 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
   ): Promise<Result<ResourceBookingDto[]>> {
     try {
       return Ok(await loadOverlappingBookings(this.db, target, startTime, endTime, excludeBookingId));
-    } catch {
-      return Err("Greška pri proveri termina", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[ResourceBookingRepository.findOverlappingBookings]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
@@ -191,8 +178,8 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
   }
 
   /** Inserts `resource_booking_equipment` rows for a freshly-created booking (no-op if empty). */
-  async createConfirmedBooking(data: ResourceBookingInput): Promise<Result<ResourceBookingDto>> {
-    try {
+  createConfirmedBooking(data: ResourceBookingInput): Promise<Result<ResourceBookingDto>> {
+    return repoTry("ResourceBookingRepository.createConfirmedBooking", MessageCode.INTERNAL_ERROR, async () => {
       const target = data.roomId != null ? { roomId: data.roomId } : { resourceId: data.resourceId! };
       // Short transaction so the overlap check and insert see a consistent snapshot: a bare
       // conditional insert without FOR UPDATE could race under READ COMMITTED and let two
@@ -219,13 +206,11 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
         }
         return Ok(toBookingDto(row, data.extraEquipment ?? []));
       });
-    } catch {
-      return Err("Greška pri kreiranju rezervacije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+    });
   }
 
-  async createPendingBooking(data: ResourceBookingInput): Promise<Result<ResourceBookingDto>> {
-    try {
+  createPendingBooking(data: ResourceBookingInput): Promise<Result<ResourceBookingDto>> {
+    return repoTry("ResourceBookingRepository.createPendingBooking", MessageCode.INTERNAL_ERROR, async () => {
       const target = data.roomId != null ? { roomId: data.roomId } : { resourceId: data.resourceId! };
       // A pending request only needs to be rejected outright if it overlaps an already-CONFIRMED
       // booking (provably taken). It must NOT be blocked by other pending requests — FM resolves
@@ -253,24 +238,20 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
         }
         return Ok(toBookingDto(row, data.extraEquipment ?? []));
       });
-    } catch {
-      return Err("Greška pri kreiranju zahteva za rezervaciju", StatusByCode[ErrorCode.INTERNAL]);
-    }
+    });
   }
 
-  async findBookingById(id: number): Promise<Result<ResourceBookingDto>> {
-    try {
+  findBookingById(id: number): Promise<Result<ResourceBookingDto>> {
+    return repoTry("ResourceBookingRepository.findBookingById", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.select().from(resourceBookings).where(eq(resourceBookings.id, id)).limit(1);
       if (!row) return ErrCode(MessageCode.RESOURCE_BOOKING_NOT_FOUND);
       const extraEquipment = await loadExtraEquipmentForBooking(this.db, id);
-      return Ok(toBookingDto(row, extraEquipment));
-    } catch {
-      return Err("Greška pri učitavanju rezervacije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toBookingDto(row, extraEquipment);
+    });
   }
 
-  async approveBooking(id: number, update: BookingApprovalUpdate): Promise<Result<ResourceBookingDto>> {
-    try {
+  approveBooking(id: number, update: BookingApprovalUpdate): Promise<Result<ResourceBookingDto>> {
+    return repoTry("ResourceBookingRepository.approveBooking", MessageCode.INTERNAL_ERROR, async () => {
       return await this.db.transaction(async (tx): Promise<Result<ResourceBookingDto>> => {
         const [pending] = await tx
           .select()
@@ -312,27 +293,23 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
         const extraEquipment = await loadExtraEquipmentForBooking(tx as unknown as Db, id);
         return Ok(toBookingDto(row, extraEquipment));
       });
-    } catch {
-      return Err("Greška pri odobravanju rezervacije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+    });
   }
 
-  async rejectBooking(id: number): Promise<Result<ResourceBookingDto>> {
-    try {
+  rejectBooking(id: number): Promise<Result<ResourceBookingDto>> {
+    return repoTry("ResourceBookingRepository.rejectBooking", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .update(resourceBookings)
         .set({ status: "rejected", decidedAt: new Date() })
         .where(and(eq(resourceBookings.id, id), eq(resourceBookings.status, "pending")))
         .returning();
       if (!row) return ErrCode(MessageCode.RESOURCE_BOOKING_NOT_PENDING);
-      return Ok(toBookingDto(row));
-    } catch {
-      return Err("Greška pri odbijanju rezervacije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toBookingDto(row);
+    });
   }
 
-  async cancelBooking(id: number, userId: number): Promise<Result<ResourceBookingDto>> {
-    try {
+  cancelBooking(id: number, userId: number): Promise<Result<ResourceBookingDto>> {
+    return repoTry("ResourceBookingRepository.cancelBooking", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .update(resourceBookings)
         .set({ status: "cancelled", cancelledAt: new Date() })
@@ -343,42 +320,36 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
         ))
         .returning();
       if (!row) return ErrCode(MessageCode.RESOURCE_BOOKING_NOT_FOUND);
-      return Ok(toBookingDto(row));
-    } catch {
-      return Err("Greška pri otkazivanju rezervacije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toBookingDto(row);
+    });
   }
 
-  async cancelBookingAsManager(id: number): Promise<Result<ResourceBookingDto>> {
-    try {
+  cancelBookingAsManager(id: number): Promise<Result<ResourceBookingDto>> {
+    return repoTry("ResourceBookingRepository.cancelBookingAsManager", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .update(resourceBookings)
         .set({ status: "cancelled", cancelledAt: new Date() })
         .where(and(eq(resourceBookings.id, id), eq(resourceBookings.status, "confirmed")))
         .returning();
       if (!row) return ErrCode(MessageCode.RESOURCE_BOOKING_NOT_FOUND);
-      return Ok(toBookingDto(row));
-    } catch {
-      return Err("Greška pri otkazivanju rezervacije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toBookingDto(row);
+    });
   }
 
-  async findBookingsForTarget(target: { roomId?: number; resourceId?: number }): Promise<Result<ResourceBookingDto[]>> {
-    try {
+  findBookingsForTarget(target: { roomId?: number; resourceId?: number }): Promise<Result<ResourceBookingDto[]>> {
+    return repoTry("ResourceBookingRepository.findBookingsForTarget", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select()
         .from(resourceBookings)
         .where(and(...targetConditions(target)))
         .orderBy(asc(resourceBookings.startTime));
       const equipmentByBooking = await loadExtraEquipmentForBookings(this.db, rows.map((r) => r.id));
-      return Ok(rows.map((r) => toBookingDto(r, equipmentByBooking.get(r.id) ?? [])));
-    } catch {
-      return Err("Greška pri učitavanju rezervacija", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map((r) => toBookingDto(r, equipmentByBooking.get(r.id) ?? []));
+    });
   }
 
-  async findBookingsForTargetOnDate(target: { roomId?: number; resourceId?: number }, dayStart: Date, dayEnd: Date): Promise<Result<ResourceBookingDto[]>> {
-    try {
+  findBookingsForTargetOnDate(target: { roomId?: number; resourceId?: number }, dayStart: Date, dayEnd: Date): Promise<Result<ResourceBookingDto[]>> {
+    return repoTry("ResourceBookingRepository.findBookingsForTargetOnDate", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select()
         .from(resourceBookings)
@@ -390,18 +361,14 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
         .orderBy(asc(resourceBookings.startTime));
       const equipmentByBooking = await loadExtraEquipmentForBookings(this.db, rows.map((r) => r.id));
       // pending + confirmed only — cancelled/rejected bookings don't occupy the timeline.
-      return Ok(
-        rows
+      return rows
           .map((r) => toBookingDto(r, equipmentByBooking.get(r.id) ?? []))
-          .filter((b) => b.status === "pending" || b.status === "confirmed"),
-      );
-    } catch {
-      return Err("Greška pri učitavanju rezervacija", StatusByCode[ErrorCode.INTERNAL]);
-    }
+          .filter((b) => b.status === "pending" || b.status === "confirmed");
+    });
   }
 
-  async findBookingsForUser(userId: number): Promise<Result<ResourceBookingDto[]>> {
-    try {
+  findBookingsForUser(userId: number): Promise<Result<ResourceBookingDto[]>> {
+    return repoTry("ResourceBookingRepository.findBookingsForUser", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select()
         .from(resourceBookings)
@@ -411,14 +378,12 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
         ))
         .orderBy(asc(resourceBookings.startTime));
       const equipmentByBooking = await loadExtraEquipmentForBookings(this.db, rows.map((r) => r.id));
-      return Ok(rows.map((r) => toBookingDto(r, equipmentByBooking.get(r.id) ?? [])));
-    } catch {
-      return Err("Greška pri učitavanju rezervacija", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map((r) => toBookingDto(r, equipmentByBooking.get(r.id) ?? []));
+    });
   }
 
-  async findPendingBookingsForFaculty(facultyId: number): Promise<Result<ResourceBookingDto[]>> {
-    try {
+  findPendingBookingsForFaculty(facultyId: number): Promise<Result<ResourceBookingDto[]>> {
+    return repoTry("ResourceBookingRepository.findPendingBookingsForFaculty", MessageCode.INTERNAL_ERROR, async () => {
       // No facultyId column on resource_bookings — join through rooms OR resources (whichever
       // is set), each scoped to a single faculty. Pending-queue reads are cold/admin-path, not
       // hot-path, so two separate queries (one per primary-target kind) is acceptable.
@@ -436,9 +401,7 @@ export class ResourceBookingRepository implements IResourceBookingRepository {
 
       const all = [...roomRows, ...resourceRows].map((r) => r.booking).sort((a, b) => a.startTime.getTime() - b.startTime.getTime());
       const equipmentByBooking = await loadExtraEquipmentForBookings(this.db, all.map((r) => r.id));
-      return Ok(all.map((r) => toBookingDto(r, equipmentByBooking.get(r.id) ?? [])));
-    } catch {
-      return Err("Greška pri učitavanju zahteva za rezervaciju", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return all.map((r) => toBookingDto(r, equipmentByBooking.get(r.id) ?? []));
+    });
   }
 }

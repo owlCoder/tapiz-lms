@@ -4,8 +4,8 @@ import { Subject } from "../../../Domain/models/Subject";
 import { SubjectAssistantDto } from "../../../Domain/dto/subject/SubjectAssistantDto";
 import type { SubjectStorageUsageDto } from "../../../Domain/dto/subject/SubjectStorageUsageDto";
 import type { UserRole } from "../../../Domain/types";
-import { MessageCode, ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../shared/result";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import type { HttpStorageUsageClient } from "../../../Infrastructure/storage/HttpStorageUsageClient";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
@@ -63,7 +63,7 @@ export class SubjectAssistantService implements ISubjectAssistantService {
       return Ok(usage);
     } catch (e) {
       this.logger.error("[SubjectAssistantService.getStorageUsage] storage error", { subjectId, error: e });
-      return Err("Greška pri dobijanju iskorišćenosti prostora", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 }

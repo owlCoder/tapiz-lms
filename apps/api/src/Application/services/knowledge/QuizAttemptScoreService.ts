@@ -1,5 +1,5 @@
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
 import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
 import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
@@ -10,10 +10,7 @@ import { toAttemptResultDto } from "./quizScoringHelper";
 import { bufferSubmission } from "../../../Infrastructure/cache/quizSubmitBuffer";
 import { getAppLogger } from "../../../Infrastructure/logging/appLogger";
 import {
-  buildCounterTtlSeconds,
-  getAttemptExpiryDate,
-  getAttemptOrder,
-  scoreAttemptQuestions,
+  buildCounterTtlSeconds, getAttemptExpiryDate, getAttemptOrder, scoreAttemptQuestions
 } from "./quizAttemptHelpers";
 import type { QuizAttemptStartService } from "./QuizAttemptStartService";
 
@@ -41,7 +38,7 @@ export class QuizAttemptScoreService {
     ]);
     if (!quizResult.ok) return quizResult;
     const quiz = quizResult.value;
-    if (!questions) return Err("Greška pri učitavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
+    if (!questions) return ErrCode(MessageCode.INTERNAL_ERROR);
 
     const now = new Date();
     if (quiz.closesAt && now > new Date(quiz.closesAt))

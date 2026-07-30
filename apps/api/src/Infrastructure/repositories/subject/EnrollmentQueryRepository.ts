@@ -1,15 +1,16 @@
 import { sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { IEnrollmentQueryRepository } from "../../../Domain/repositories/subject/IEnrollmentQueryRepository";
-import { Result, Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { EnrolledStudentRow } from "../../../Domain/dto/subject/EnrolledStudentRow";
+import { repoTry } from "../repoTry";
 
 export class EnrollmentQueryRepository implements IEnrollmentQueryRepository {
   constructor(private readonly db: Db) {}
 
-  async findEnrolledStudents(subjectId: number): Promise<Result<EnrolledStudentRow[]>> {
-    try {
+  findEnrolledStudents(subjectId: number): Promise<Result<EnrolledStudentRow[]>> {
+    return repoTry("EnrollmentQueryRepository.findEnrolledStudents", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db.execute(
         sql`SELECT st.id, st."firstName", st."lastName", st."indexNumber", st.smer, st."enrollmentYear"
             FROM student_subjects ss
@@ -17,9 +18,7 @@ export class EnrollmentQueryRepository implements IEnrollmentQueryRepository {
             WHERE ss.subject_id = ${subjectId} AND st."isActive" = true
             ORDER BY st."lastName", st."firstName"`,
       );
-      return Ok(result.rows as unknown as EnrolledStudentRow[]);
-    } catch {
-      return Err("Greška pri učitavanju upisanih studenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return result.rows as unknown as EnrolledStudentRow[];
+    });
   }
 }

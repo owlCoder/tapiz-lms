@@ -5,18 +5,28 @@ import {
 } from "./errorCode";
 
 /**
- * Structured error payload (plan 07). Carries a stable locale-agnostic `code`
- * (+ optional interpolation `params`) plus an English dev-hint `message` (logs/
- * Swagger only). `sendError` detects this shape and emits `{ code, params, message }`.
+ * Structured error payload. Carries a stable locale-agnostic `code` (+ optional interpolation
+ * `params`) plus an English dev-hint `message`. The frontend owns all user-facing text and
+ * renders it from `code`; the API must never emit user-facing prose.
  */
 export interface StructuredError {
   readonly code: MessageCode;
   readonly params?: Record<string, string | number>;
   /** English developer hint — for logs/Swagger, never shown to users. */
   readonly message: string;
+  /**
+   * The underlying thrown error, when this result came from a caught exception.
+   *
+   * Internal only: `sendError` never serializes it, so a stack trace or driver message can
+   * never reach a client. It exists so the original error survives the trip from the
+   * repository up to `errorHandler`, which is the single place that reports to Sentinel —
+   * reporting from each catch site instead would cost one telemetry flush per failed query,
+   * on exactly the requests where the database is already struggling.
+   */
+  readonly cause?: unknown;
 }
 
-/** Extract a plain string from a `ResultError` (the dev-hint message for structured errors). For internal logging / `throw new Error(...)`. */
+/** The dev-hint message behind a `ResultError`, for internal logging / `throw new Error(...)`. */
 export function resultErrorMessage(error: ResultError): string {
   return typeof error === "string" ? error : error.message;
 }
@@ -31,11 +41,15 @@ export function isStructuredError(error: unknown): error is StructuredError {
 }
 
 /**
- * The error channel defaults to `string | StructuredError` so legacy
- * `Err("prose")` and code-carrying `ErrCode(...)` both satisfy `Result<T>`
- * without per-method annotation changes (plan 07, backward-compatible).
+ * Every failed `Result` carries a `MessageCode`, never prose.
+ *
+ * This used to be `string | StructuredError` to let a prose-returning migration run gradually.
+ * Narrowing it is what makes the rule self-enforcing: a new `Err("some message")` is now a
+ * compile error rather than a string that reaches users untranslated, which is how ~600 of them
+ * accumulated in the first place. The frontend renders text from `code`; the API never dictates
+ * user-facing wording.
  */
-export type ResultError = string | StructuredError;
+export type ResultError = StructuredError;
 
 export type Result<T, E = ResultError> =
   | { ok: true; value: T }
@@ -50,10 +64,8 @@ export function Err<E = string>(error: E, statusCode = 500): Result<never, E> {
 }
 
 /**
- * Code-carrying error result (plan 07). Returns a standard `Err` whose error
- * channel is a `StructuredError` and whose `statusCode` comes from the code's
- * `StatusByMessageCode` mapping. Backward-compatible: `sendError` always emits a
- * `message` (the English dev hint) alongside the new `code`/`params`.
+ * Error result carrying a stable `MessageCode`. The HTTP status comes from the code's
+ * `StatusByMessageCode` mapping, so a call site never restates it.
  */
 export function ErrCode(
   code: MessageCode,
@@ -66,10 +78,23 @@ export function ErrCode(
 }
 
 /**
- * Build a bare `StructuredError` for the `sendError` inline-response helper in
- * routes/middleware (plan 07). Same code/params/dev-hint contract as `ErrCode`,
- * but returns the error payload directly (not wrapped in a `Result`) so it can be
- * passed to `sendError(c, structuredError(MessageCode.X), status)`.
+ * `ErrCode` for a caught exception: same code/status, but keeps the original error attached
+ * so `errorHandler` can report it with its real stack trace. Used by `repoTry`.
+ */
+export function ErrCodeFrom(
+  code: MessageCode,
+  cause: unknown,
+  params?: Record<string, string | number>,
+): Result<never, StructuredError> {
+  return Err<StructuredError>(
+    { code, params, message: DevHintByMessageCode[code], cause },
+    StatusByMessageCode[code],
+  );
+}
+
+/**
+ * Bare `StructuredError` for the `sendError` inline-response helper — the same payload
+ * `ErrCode` builds, but unwrapped, for routes and middleware that respond directly.
  */
 export function structuredError(
   code: MessageCode,

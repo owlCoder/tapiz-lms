@@ -1,5 +1,5 @@
-import { StatusByCode, ErrorCode, MessageCode } from "../../../shared/errorCode";
-import { Err, Ok, Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Ok, Result, ErrCode } from "../../../shared/result";
 import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { SheetFullView, SheetRowView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
@@ -76,7 +76,7 @@ export class SheetService implements ISheetService {
     if (!saveResult.ok) return saveResult;
     const fullResult = await this.sheetBaseRepo.getSheetFull(saveResult.value.id);
     if (!fullResult.ok) return fullResult;
-    if (!fullResult.value) return Err("Greška pri učitavanju tabele", StatusByCode[ErrorCode.INTERNAL]);
+    if (!fullResult.value) return ErrCode(MessageCode.INTERNAL_ERROR);
     return Ok(fullResult.value);
   }
 

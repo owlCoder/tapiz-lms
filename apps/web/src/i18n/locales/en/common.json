@@ -416,7 +416,18 @@
     "RESOURCE_BOOKING_CONFLICT": "This resource is already booked for an overlapping time.",
     "RESOURCE_BOOKING_ALREADY_PAST": "The start time has already passed.",
     "RESOURCE_BOOKING_NOT_PENDING": "This booking is no longer pending approval.",
-    "RESOURCE_BOOKING_GUEST_INCOMPLETE": "Guest bookings require both a guest name and email."
+    "RESOURCE_BOOKING_GUEST_INCOMPLETE": "Guest bookings require both a guest name and email.",
+    "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+    "TEMPLATE_NOT_FOUND": "Template not found.",
+    "CSV_NO_DATA_ROWS": "The file has a header but no data rows.",
+    "CSV_EMPTY": "The file is empty.",
+    "CSV_MISSING_COLUMNS": "The file is missing required columns: {{columns}}",
+    "CSV_TOO_MANY_ROWS": "You can import at most {{max}} rows at a time.",
+    "REALTIME_NOT_CONFIGURED": "Live collaboration is unavailable right now. Your changes are still saved.",
+    "EDIT_NOT_ALLOWED": "You have view-only access to this item.",
+    "DEPARTMENT_DOES_NOT_BELONG": "This department belongs to another faculty.",
+    "NOT_ENOUGH_QUESTIONS_FOR_TAGS": "There are not enough questions to match the tag distribution you selected.",
+    "SCHEDULED_TIME_IN_PAST": "Pick a start time in the future."
   },
   "success": {
     "REGISTRATION_SUCCESSFUL": "Registration successful.",

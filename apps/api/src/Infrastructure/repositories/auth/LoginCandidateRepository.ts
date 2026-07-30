@@ -6,8 +6,8 @@ import type { FacultyManager } from "../../../Domain/models/FacultyManager";
 import type { SuperAdmin } from "../../../Domain/models/SuperAdmin";
 import type { LoginCandidates } from "../../../Domain/dto/auth/LoginCandidates";
 import type { ILoginCandidateRepository } from "../../../Domain/repositories/auth/ILoginCandidateRepository";
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCodeFrom } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { getAppLogger } from "../../logging/appLogger";
 
 type UnionRow = {
@@ -137,7 +137,8 @@ export class LoginCandidateRepository implements ILoginCandidateRepository {
       return Ok(candidates);
     } catch (err) {
       getAppLogger().error("[LoginCandidateRepository.findCandidatesByEmail]", err);
-      return Err("Greška pri pretrazi korisnika", StatusByCode[ErrorCode.INTERNAL]);
+      getAppLogger().error("[LoginCandidateRepository.findCandidatesByEmail]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 }

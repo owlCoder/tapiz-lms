@@ -1,5 +1,7 @@
 import { parseCsv } from "../../../../shared/csv";
 import { BulkGradePreviewRow, BulkGradeRowErrorCode } from "../../../../Domain/dto/scoresheet/BulkGradeImportDto";
+import { structuredError, type StructuredError } from "../../../../shared/result";
+import { MessageCode } from "../../../../shared/errorCode";
 
 /** Header name (case-insensitive) for the student identifier column. */
 export const STUDENT_ID_HEADER = "indexNumber";
@@ -35,15 +37,19 @@ export function normalizeIdentifier(raw: string): string {
  * `indexNumber` and `value` columns (case-insensitive, any order). Returns
  * either the typed rows or a header error message.
  */
-export function extractRows(csv: string): { rows: RawGradeRow[] } | { headerError: string } {
+export function extractRows(csv: string): { rows: RawGradeRow[] } | { headerError: StructuredError } {
   const records = parseCsv(csv).filter(r => !(r.length === 1 && r[0].trim() === ""));
-  if (records.length === 0) return { headerError: "CSV je prazan" };
+  if (records.length === 0) return { headerError: structuredError(MessageCode.CSV_EMPTY) };
 
   const header = records[0].map(h => h.trim().toLowerCase());
   const idIdx = header.indexOf(STUDENT_ID_HEADER.toLowerCase());
   const valIdx = header.indexOf(VALUE_HEADER.toLowerCase());
   if (idIdx === -1 || valIdx === -1) {
-    return { headerError: `CSV mora imati kolone '${STUDENT_ID_HEADER}' i '${VALUE_HEADER}'` };
+    const missing = [
+      idIdx === -1 ? STUDENT_ID_HEADER : null,
+      valIdx === -1 ? VALUE_HEADER : null,
+    ].filter(Boolean).join(", ");
+    return { headerError: structuredError(MessageCode.CSV_MISSING_COLUMNS, { columns: missing }) };
   }
 
   const rows: RawGradeRow[] = records.slice(1).map(cols => ({

@@ -3,15 +3,16 @@ import type { Db } from "../../db/index";
 import { subjects, assistants, subjectAssistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, ErrCode } from "../../../shared/result";
 import { SubjectAssistantDto } from "../../../Domain/dto/subject/SubjectAssistantDto";
+import { repoTry } from "../repoTry";
 
 export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepository {
   constructor(private readonly db: Db) {}
 
-  async isAssistantOfStudent(assistantId: number, studentId: number): Promise<Result<boolean>> {
-    try {
+  isAssistantOfStudent(assistantId: number, studentId: number): Promise<Result<boolean>> {
+    return repoTry("SubjectAssistantBaseRepository.isAssistantOfStudent", MessageCode.ACCESS_CHECK_FAILED, async () => {
       const result = await this.db.execute(sql`
         SELECT 1 FROM student_subjects ss
         WHERE ss.student_id = ${studentId}
@@ -21,28 +22,24 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
           )
         LIMIT 1
       `);
-      return Ok(result.rows.length > 0);
-    } catch {
-      return ErrCode(MessageCode.ACCESS_CHECK_FAILED);
-    }
+      return result.rows.length > 0;
+    });
   }
 
-  async hasAccess(assistantId: number, subjectId: number): Promise<Result<boolean>> {
-    try {
+  hasAccess(assistantId: number, subjectId: number): Promise<Result<boolean>> {
+    return repoTry("SubjectAssistantBaseRepository.hasAccess", MessageCode.ACCESS_CHECK_FAILED, async () => {
       const result = await this.db.execute(sql`
         SELECT 1 FROM subjects WHERE id = ${subjectId} AND assistant_id = ${assistantId}
         UNION ALL
         SELECT 1 FROM subject_assistants WHERE subject_id = ${subjectId} AND assistant_id = ${assistantId}
         LIMIT 1
       `);
-      return Ok(result.rows.length > 0);
-    } catch {
-      return ErrCode(MessageCode.ACCESS_CHECK_FAILED);
-    }
+      return result.rows.length > 0;
+    });
   }
 
-  async findBySubject(subjectId: number): Promise<Result<SubjectAssistantDto[]>> {
-    try {
+  findBySubject(subjectId: number): Promise<Result<SubjectAssistantDto[]>> {
+    return repoTry("SubjectAssistantBaseRepository.findBySubject", MessageCode.INTERNAL_ERROR, async () => {
       const subjectRows = await this.db.select({ subject: subjects, owner: assistants })
         .from(subjects).innerJoin(assistants, eq(subjects.assistant_id, assistants.id))
         .where(eq(subjects.id, subjectId)).limit(1);
@@ -61,14 +58,12 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
           result.push({ id: a.id, firstName: a.firstName, lastName: a.lastName, email: a.email, isOwner: false });
         }
       }
-      return Ok(result);
-    } catch {
-      return Err("Greška pri učitavanju asistenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return result;
+    });
   }
 
-  async findSubjectsByAssistant(assistantId: number): Promise<Result<Subject[]>> {
-    try {
+  findSubjectsByAssistant(assistantId: number): Promise<Result<Subject[]>> {
+    return repoTry("SubjectAssistantBaseRepository.findSubjectsByAssistant", MessageCode.INTERNAL_ERROR, async () => {
       const [owned, coRows] = await Promise.all([
         this.db.select().from(subjects)
           .where(and(eq(subjects.assistant_id, assistantId), eq(subjects.isActive, true))),
@@ -82,14 +77,12 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
       for (const { subject } of coRows) {
         if (!seen.has(subject.id)) { seen.add(subject.id); all.push(Object.assign(new Subject(), subject)); }
       }
-      return Ok(all.sort((a, b) => a.name.localeCompare(b.name)));
-    } catch {
-      return Err("Greška pri učitavanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return all.sort((a, b) => a.name.localeCompare(b.name));
+    });
   }
 
-  async assign(subjectId: number, assistantId: number): Promise<Result<void>> {
-    try {
+  assign(subjectId: number, assistantId: number): Promise<Result<void>> {
+    return repoTry("SubjectAssistantBaseRepository.assign", MessageCode.INTERNAL_ERROR, async () => {
       const [subjectRows, assistantRows, existing] = await Promise.all([
         this.db.select({ assistantId: subjects.assistant_id }).from(subjects).where(eq(subjects.id, subjectId)).limit(1),
         this.db.select({ id: assistants.id }).from(assistants).where(eq(assistants.id, assistantId)).limit(1),
@@ -101,18 +94,14 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
       if (!assistantRows[0]) return ErrCode(MessageCode.ASSISTANT_NOT_FOUND);
       if (existing.length > 0) return ErrCode(MessageCode.ASSISTANT_ALREADY_ASSIGNED);
       await this.db.insert(subjectAssistants).values({ subject_id: subjectId, assistant_id: assistantId });
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri dodavanju asistenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async unassign(subjectId: number, assistantId: number): Promise<Result<void>> {
-    try {
+  unassign(subjectId: number, assistantId: number): Promise<Result<void>> {
+    return repoTry("SubjectAssistantBaseRepository.unassign", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(subjectAssistants).where(and(eq(subjectAssistants.subject_id, subjectId), eq(subjectAssistants.assistant_id, assistantId)));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri uklanjanju asistenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

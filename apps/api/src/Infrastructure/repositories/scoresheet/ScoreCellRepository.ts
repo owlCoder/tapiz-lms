@@ -3,24 +3,24 @@ import type { Db } from "../../db/index";
 import { scoreCells } from "../../db/schema";
 import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 import { ScoreCellValueDto } from "../../../Domain/dto/scoresheet/ScoreSheetPayloadDto";
-import { Result, Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { MessageCode } from "../../../shared/errorCode";
+import { repoTry } from "../repoTry";
 
 export class ScoreCellRepository implements IScoreCellRepository {
   constructor(private readonly db: Db) {}
 
-  async upsertCell(rowId: number, columnId: number, value: string): Promise<Result<void>> {
-    try {
+  upsertCell(rowId: number, columnId: number, value: string): Promise<Result<void>> {
+    return repoTry("ScoreCellRepository.upsertCell", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.insert(scoreCells)
         .values({ row_id: rowId, column_id: columnId, value })
         .onConflictDoUpdate({
           target: [scoreCells.row_id, scoreCells.column_id],
           set: { value },
         });
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri čuvanju ćelije", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
   async upsertCells(cells: ScoreCellValueDto[]): Promise<Result<void>> {
@@ -35,8 +35,9 @@ export class ScoreCellRepository implements IScoreCellRepository {
           set: { value: sql`excluded.value` },
         });
       return Ok(undefined);
-    } catch {
-      return Err("Greška pri čuvanju ćelija", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[ScoreCellRepository.upsertCells]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 }

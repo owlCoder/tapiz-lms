@@ -7,8 +7,8 @@ import { AttendanceStats, AttendanceMatrix } from "../../../Domain/dto/attendanc
 import { AttendanceWeeklyTrend } from "../../../Domain/dto/attendance/AttendanceWeeklyTrend";
 import { AttendanceHeatmap } from "../../../Domain/dto/attendance/AttendanceHeatmap";
 import { StudentStatsRow } from "../../../Domain/dto/attendance/StudentStatsRow";
-import { Result, ErrCode, Ok, Err, resultErrorMessage } from "../../../shared/result";
-import { MessageCode, ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, ErrCode, Ok, resultErrorMessage } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { getOrSet } from "../../../Infrastructure/cache/cacheHelper";
 import type { ILogger } from "../../../Domain/ports/ILogger";
@@ -64,7 +64,7 @@ export class AttendanceStatisticsService implements IAttendanceStatisticsService
       return Ok(trend);
     } catch (e) {
       this.logger.error("[AttendanceStatisticsService.getWeeklyTrend] failed", { subjectId, error: e });
-      return Err("Greška pri učitavanju nedeljnog trenda prisustva", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 
@@ -90,7 +90,7 @@ export class AttendanceStatisticsService implements IAttendanceStatisticsService
       return Ok(heatmap);
     } catch (e) {
       this.logger.error("[AttendanceStatisticsService.getHeatmap] failed", { subjectId, error: e });
-      return Err("Greška pri učitavanju mape prisustva po terminima", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 }

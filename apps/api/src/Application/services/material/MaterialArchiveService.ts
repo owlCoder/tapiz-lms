@@ -7,8 +7,8 @@ import type { IFileStorageProvider } from "../../../Domain/ports/IFileStoragePro
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { SubjectScopeResolver } from "../../../Infrastructure/storage/SubjectScopeResolver";
 import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
-import { Ok, Err, ErrCode, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, ErrCode, type Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 
 /** Hard cap for the summed attachment bytes — the whole archive is built in memory. */
 const MAX_ARCHIVE_BYTES = 200 * 1024 * 1024;
@@ -88,7 +88,7 @@ export class MaterialArchiveService implements IMaterialArchiveService {
       });
     } catch (e) {
       this.logger.error("[MaterialArchiveService] storage download failed", { subjectId, error: e });
-      return Err("Greška pri preuzimanju fajlova za arhivu", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
 
     if (Object.keys(files).length === 0) return ErrCode(MessageCode.ARCHIVE_EMPTY);

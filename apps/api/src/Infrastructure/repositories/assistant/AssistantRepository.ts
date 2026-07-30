@@ -4,17 +4,16 @@ import type { Db } from "../../db/index";
 import { assistants } from "../../db/schema";
 import { Assistant } from "../../../Domain/models/Assistant";
 import {
-  AssistantEmailPreferences,
-  AssistantEmailPreferencesUpdate,
-  IAssistantRepository,
+  AssistantEmailPreferences, AssistantEmailPreferencesUpdate, IAssistantRepository
 } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { toDigestCadence } from "../../../Domain/models/DigestCadence";
-import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
 import { AssistantProfileDto } from "../../../Domain/dto/common/AssistantProfileDto";
 import { InstitutionLinkDto } from "../../../Domain/dto/common/InstitutionLinkDto";
 import { getAppLogger } from "../../logging/appLogger";
 import { rowToAssistant } from "../shared/domainRowMappers";
+import { repoTry } from "../repoTry";
 
 export class AssistantRepository implements IAssistantRepository {
   constructor(private readonly db: Db) {}
@@ -25,33 +24,30 @@ export class AssistantRepository implements IAssistantRepository {
       return Ok(rows[0] ? rowToAssistant(rows[0]) : null);
     } catch (err) {
       getAppLogger().error("[AssistantRepository.findByEmail]", err);
-      return Err("Greška pri pretrazi asistenata", StatusByCode[ErrorCode.INTERNAL]);
+      getAppLogger().error("[AssistantRepository.findByEmail]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
-  async findAll(): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email">[]>> {
-    try {
+  findAll(): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email">[]>> {
+    return repoTry("AssistantRepository.findAll", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ id: assistants.id, firstName: assistants.firstName, lastName: assistants.lastName, email: assistants.email })
         .from(assistants)
         .where(eq(assistants.isActive, true))
         .orderBy(asc(assistants.lastName));
-      return Ok(rows);
-    } catch {
-      return Err("Greška pri učitavanju asistenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows;
+    });
   }
 
-  async findWeeklyDigestRecipients(): Promise<Result<Pick<Assistant, "id" | "email">[]>> {
-    try {
+  findWeeklyDigestRecipients(): Promise<Result<Pick<Assistant, "id" | "email">[]>> {
+    return repoTry("AssistantRepository.findWeeklyDigestRecipients", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ id: assistants.id, email: assistants.email })
         .from(assistants)
         .where(and(eq(assistants.isActive, true), eq(assistants.weeklyDigestEmailEnabled, true)));
-      return Ok(rows);
-    } catch {
-      return Err("Greška pri učitavanju primalaca nedeljnog izveštaja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows;
+    });
   }
 
   async findById(id: number): Promise<Result<Assistant>> {
@@ -61,30 +57,27 @@ export class AssistantRepository implements IAssistantRepository {
       return Ok(rowToAssistant(rows[0]));
     } catch (err) {
       getAppLogger().error("[AssistantRepository.findById]", err);
-      return Err("Greška pri učitavanju asistenta", StatusByCode[ErrorCode.INTERNAL]);
+      getAppLogger().error("[AssistantRepository.findById]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
-  async save(data: Partial<Assistant>): Promise<Result<Assistant>> {
-    try {
+  save(data: Partial<Assistant>): Promise<Result<Assistant>> {
+    return repoTry("AssistantRepository.save", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.insert(assistants).values(data as typeof assistants.$inferInsert).returning();
-      return Ok(rowToAssistant(row));
-    } catch {
-      return Err("Greška pri čuvanju asistenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToAssistant(row);
+    });
   }
 
-  async update(assistant: Assistant): Promise<Result<Assistant>> {
-    try {
+  update(assistant: Assistant): Promise<Result<Assistant>> {
+    return repoTry("AssistantRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .update(assistants)
         .set(assistant as Partial<typeof assistants.$inferInsert>)
         .where(eq(assistants.id, assistant.id))
         .returning();
-      return Ok(rowToAssistant(row));
-    } catch {
-      return Err("Greška pri ažuriranju asistenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToAssistant(row);
+    });
   }
 
   async updateLastLogin(id: number, lastLoginAt: Date): Promise<Result<void>> {
@@ -94,30 +87,27 @@ export class AssistantRepository implements IAssistantRepository {
     } catch (err) {
       // Best-effort timestamp; a failure here must not read as a hard error.
       getAppLogger().warn("[AssistantRepository.updateLastLogin]", err);
-      return Err("Greška pri ažuriranju poslednje prijave", StatusByCode[ErrorCode.INTERNAL]);
+      getAppLogger().error("[AssistantRepository.updateLastLogin]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
-  async updateTwoFactor(id: number, enabled: boolean): Promise<Result<void>> {
-    try {
+  updateTwoFactor(id: number, enabled: boolean): Promise<Result<void>> {
+    return repoTry("AssistantRepository.updateTwoFactor", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(assistants).set({ twoFactorEnabled: enabled }).where(eq(assistants.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju 2FA", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async updateEmailPreferences(id: number, data: AssistantEmailPreferencesUpdate): Promise<Result<void>> {
-    try {
+  updateEmailPreferences(id: number, data: AssistantEmailPreferencesUpdate): Promise<Result<void>> {
+    return repoTry("AssistantRepository.updateEmailPreferences", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(assistants).set(data).where(eq(assistants.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju podešavanja email obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async getEmailPreferences(id: number): Promise<Result<AssistantEmailPreferences | null>> {
-    try {
+  getEmailPreferences(id: number): Promise<Result<AssistantEmailPreferences | null>> {
+    return repoTry("AssistantRepository.getEmailPreferences", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({
           sessionSummaryEmailEnabled: assistants.sessionSummaryEmailEnabled,
@@ -126,26 +116,22 @@ export class AssistantRepository implements IAssistantRepository {
         })
         .from(assistants).where(eq(assistants.id, id)).limit(1);
       const row = rows[0];
-      if (!row) return Ok(null);
+      if (!row) return null;
       // `digestCadence` is a plain varchar to Drizzle; narrow it, defaulting anything unexpected to
       // 'off' so a stray value sends no mail rather than throwing.
-      return Ok({ ...row, digestCadence: toDigestCadence(row.digestCadence) });
-    } catch {
-      return Err("Greška pri učitavanju podešavanja email obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return { ...row, digestCadence: toDigestCadence(row.digestCadence) };
+    });
   }
 
-  async deactivate(id: number): Promise<Result<void>> {
-    try {
+  deactivate(id: number): Promise<Result<void>> {
+    return repoTry("AssistantRepository.deactivate", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(assistants).set({ isActive: false }).where(eq(assistants.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri deaktivaciji asistenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async findAllPaged(query: PageQuery, search?: string, universityId?: number, facultyId?: number): Promise<Result<PageResult<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "facultyId" | "universityId">>>> {
-    try {
+  findAllPaged(query: PageQuery, search?: string, universityId?: number, facultyId?: number): Promise<Result<PageResult<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "facultyId" | "universityId">>>> {
+    return repoTry("AssistantRepository.findAllPaged", MessageCode.INTERNAL_ERROR, async () => {
       const conditions: SQL[] = [];
       if (universityId) conditions.push(eq(assistants.universityId, universityId));
       if (facultyId) conditions.push(eq(assistants.facultyId, facultyId));
@@ -174,42 +160,34 @@ export class AssistantRepository implements IAssistantRepository {
           .offset((query.page - 1) * query.limit),
       ]);
 
-      return Ok({ data: rows, total, page: query.page, limit: query.limit, totalPages: Math.ceil(total / query.limit) });
-    } catch {
-      return Err("Greška pri učitavanju asistenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return { data: rows, total, page: query.page, limit: query.limit, totalPages: Math.ceil(total / query.limit) };
+    });
   }
 
-  async findByFaculty(facultyId: number): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "departmentId" | "chairId">[]>> {
-    try {
+  findByFaculty(facultyId: number): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "departmentId" | "chairId">[]>> {
+    return repoTry("AssistantRepository.findByFaculty", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ id: assistants.id, firstName: assistants.firstName, lastName: assistants.lastName, email: assistants.email, isActive: assistants.isActive, departmentId: assistants.departmentId, chairId: assistants.chairId })
         .from(assistants)
         .where(eq(assistants.facultyId, facultyId))
         .orderBy(asc(assistants.lastName));
-      return Ok(rows);
-    } catch {
-      return Err("Greška pri učitavanju asistenata", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows;
+    });
   }
 
-  async updateInstitution(id: number, data: InstitutionLinkDto): Promise<Result<void>> {
-    try {
+  updateInstitution(id: number, data: InstitutionLinkDto): Promise<Result<void>> {
+    return repoTry("AssistantRepository.updateInstitution", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(assistants).set(data).where(eq(assistants.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju institucionalne veze", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async getProfile(id: number): Promise<Result<AssistantProfileDto | null>> {
-    try {
+  getProfile(id: number): Promise<Result<AssistantProfileDto | null>> {
+    return repoTry("AssistantRepository.getProfile", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ email: assistants.email, firstName: assistants.firstName, lastName: assistants.lastName, lastLoginAt: assistants.lastLoginAt, createdAt: assistants.createdAt })
         .from(assistants).where(eq(assistants.id, id)).limit(1);
-      return Ok(rows[0] ?? null);
-    } catch {
-      return Err("Greška pri učitavanju profila", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows[0] ?? null;
+    });
   }
 }

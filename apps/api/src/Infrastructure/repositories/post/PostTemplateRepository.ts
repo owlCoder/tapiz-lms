@@ -4,8 +4,9 @@ import { postTemplates } from "../../db/schema";
 import { PostTemplate } from "../../../Domain/models/PostTemplate";
 import type { IPostTemplateRepository } from "../../../Domain/repositories/post/IPostTemplateRepository";
 import type { CreatePostTemplateDto, UpdatePostTemplateDto } from "../../../Domain/dto/posts/PostTemplateDto";
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { repoTry } from "../repoTry";
 
 export class PostTemplateRepository implements IPostTemplateRepository {
   constructor(private readonly db: Db) {}
@@ -22,19 +23,17 @@ export class PostTemplateRepository implements IPostTemplateRepository {
     });
   }
 
-  async listByAssistant(assistantId: number): Promise<Result<PostTemplate[]>> {
-    try {
+  listByAssistant(assistantId: number): Promise<Result<PostTemplate[]>> {
+    return repoTry("PostTemplateRepository.listByAssistant", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(postTemplates)
         .where(eq(postTemplates.assistant_id, assistantId))
         .orderBy(asc(postTemplates.name));
-      return Ok(rows.map((r) => this.map(r)));
-    } catch {
-      return Err("Greška pri učitavanju šablona", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map((r) => this.map(r));
+    });
   }
 
-  async create(assistantId: number, dto: CreatePostTemplateDto): Promise<Result<PostTemplate>> {
-    try {
+  create(assistantId: number, dto: CreatePostTemplateDto): Promise<Result<PostTemplate>> {
+    return repoTry("PostTemplateRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.insert(postTemplates)
         .values({
           assistant_id: assistantId,
@@ -43,14 +42,12 @@ export class PostTemplateRepository implements IPostTemplateRepository {
           content: dto.content,
         })
         .returning();
-      return Ok(this.map(row));
-    } catch {
-      return Err("Greška pri kreiranju šablona", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return this.map(row);
+    });
   }
 
-  async update(id: number, assistantId: number, dto: UpdatePostTemplateDto): Promise<Result<PostTemplate>> {
-    try {
+  update(id: number, assistantId: number, dto: UpdatePostTemplateDto): Promise<Result<PostTemplate>> {
+    return repoTry("PostTemplateRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const updates: Partial<typeof postTemplates.$inferInsert> = { updatedAt: new Date() };
       if (dto.name    !== undefined) updates.name    = dto.name;
       if (dto.title   !== undefined) updates.title   = dto.title;
@@ -63,19 +60,15 @@ export class PostTemplateRepository implements IPostTemplateRepository {
         .where(and(eq(postTemplates.id, id), eq(postTemplates.assistant_id, assistantId)))
         .returning();
       if (!row) return ErrCode(MessageCode.POST_TEMPLATE_NOT_FOUND);
-      return Ok(this.map(row));
-    } catch {
-      return Err("Greška pri ažuriranju šablona", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return this.map(row);
+    });
   }
 
-  async delete(id: number, assistantId: number): Promise<Result<boolean>> {
-    try {
+  delete(id: number, assistantId: number): Promise<Result<boolean>> {
+    return repoTry("PostTemplateRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db.delete(postTemplates)
         .where(and(eq(postTemplates.id, id), eq(postTemplates.assistant_id, assistantId)));
-      return Ok((result.rowCount ?? 0) > 0);
-    } catch {
-      return Err("Greška pri brisanju šablona", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return (result.rowCount ?? 0) > 0;
+    });
   }
 }

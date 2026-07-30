@@ -5,8 +5,10 @@ import { ScoreColumn } from "../../../Domain/models/ScoreColumn";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import { Subject } from "../../../Domain/models/Subject";
 import { IScoreColumnRepository, NewColumnRow } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { MessageCode } from "../../../shared/errorCode";
+import { repoTry } from "../repoTry";
 
 export class ScoreColumnRepository implements IScoreColumnRepository {
   constructor(private readonly db: Db) {}
@@ -24,8 +26,9 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
         sheet_id: sheetId,
       }).returning();
       return Ok(Object.assign(new ScoreColumn(), row));
-    } catch {
-      return Err("Greška pri dodavanju kolone", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[ScoreColumnRepository.addColumn]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
@@ -45,8 +48,9 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
         })),
       ).returning();
       return Ok(rows.map((row) => Object.assign(new ScoreColumn(), row)));
-    } catch {
-      return Err("Greška pri dodavanju kolona", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[ScoreColumnRepository.addColumns]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
@@ -61,18 +65,17 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
         .set({ formula: caseExpr })
         .where(inArray(scoreColumns.id, entries.map((e) => e.colId)));
       return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju formula", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[ScoreColumnRepository.setFormulas]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async updateColumn(colId: number, updates: Partial<ScoreColumn>): Promise<Result<void>> {
-    try {
+  updateColumn(colId: number, updates: Partial<ScoreColumn>): Promise<Result<void>> {
+    return repoTry("ScoreColumnRepository.updateColumn", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(scoreColumns).set(updates as Partial<typeof scoreColumns.$inferInsert>).where(eq(scoreColumns.id, colId));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju kolone", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
   async reorderColumns(orderedIds: number[]): Promise<Result<void>> {
@@ -86,13 +89,14 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
         .set({ position: caseExpr })
         .where(inArray(scoreColumns.id, orderedIds));
       return Ok(undefined);
-    } catch {
-      return Err("Greška pri redosledu kolona", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[ScoreColumnRepository.reorderColumns]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async deleteColumn(colId: number): Promise<Result<void>> {
-    try {
+  deleteColumn(colId: number): Promise<Result<void>> {
+    return repoTry("ScoreColumnRepository.deleteColumn", MessageCode.INTERNAL_ERROR, async () => {
       // quizzes/practical_activities/project_teams reference scoreColumnId WITHOUT a FK, so
       // deleting the column would leave them pointing at a non-existent column. Clear those
       // pointers in the same transaction so they don't dangle (their grades' cells cascade-delete
@@ -103,28 +107,24 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
         await tx.update(projectTeams).set({ scoreColumnId: null }).where(eq(projectTeams.scoreColumnId, colId));
         await tx.delete(scoreColumns).where(eq(scoreColumns.id, colId));
       });
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju kolone", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async findColumnById(colId: number): Promise<Result<ScoreColumn | null>> {
-    try {
+  findColumnById(colId: number): Promise<Result<ScoreColumn | null>> {
+    return repoTry("ScoreColumnRepository.findColumnById", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select({ col: scoreColumns, sheet: scoreSheets, subject: subjects })
         .from(scoreColumns)
         .leftJoin(scoreSheets, eq(scoreColumns.sheet_id, scoreSheets.id))
         .leftJoin(subjects, eq(scoreSheets.subject_id, subjects.id))
         .where(eq(scoreColumns.id, colId)).limit(1);
-      if (!rows[0]) return Ok(null);
+      if (!rows[0]) return null;
       const col = Object.assign(new ScoreColumn(), rows[0].col);
       if (rows[0].sheet) {
         col.sheet = Object.assign(new ScoreSheet(), rows[0].sheet);
         if (rows[0].subject) col.sheet.subject = Object.assign(new Subject(), rows[0].subject);
       }
-      return Ok(col);
-    } catch {
-      return Err("Greška pri učitavanju kolone", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return col;
+    });
   }
 }

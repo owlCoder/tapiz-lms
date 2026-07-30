@@ -1,28 +1,21 @@
 import { eq, and } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { officeHoursSlots, officeHoursBookings } from "../../db/schema";
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { MessageCode } from "../../../shared/errorCode";
 import type { BookingDto, SlotDto } from "../../../Domain/dto/officeHours/OfficeHoursDto";
 import type { IOfficeHoursRepository, OfficeHoursSlotInput, OfficeHoursSlotUpdate } from "../../../Domain/repositories/officeHours/IOfficeHoursRepository";
 import {
-  buildOfficeHoursSlotInsert,
-  buildOfficeHoursSlotUpdate,
-  ensureAssistantCanUseSubject,
-  getConfirmedBookingCount,
-  isStudentEnrolledInSubject,
-  loadAssistantSlots,
-  loadBookingsForSlot,
-  loadSubjectSlots,
-  rowToBookingDto,
-  toSlotDto,
+  buildOfficeHoursSlotInsert, buildOfficeHoursSlotUpdate, ensureAssistantCanUseSubject, getConfirmedBookingCount, isStudentEnrolledInSubject, loadAssistantSlots, loadBookingsForSlot, loadSubjectSlots, rowToBookingDto, toSlotDto
 } from "./officeHoursRepositoryHelpers";
+import { repoTry } from "../repoTry";
 
 export class OfficeHoursRepository implements IOfficeHoursRepository {
   constructor(private readonly db: Db) {}
 
-  async createSlot(data: OfficeHoursSlotInput): Promise<Result<SlotDto>> {
-    try {
+  createSlot(data: OfficeHoursSlotInput): Promise<Result<SlotDto>> {
+    return repoTry("OfficeHoursRepository.createSlot", MessageCode.INTERNAL_ERROR, async () => {
       if (!await ensureAssistantCanUseSubject(this.db, data.subjectId, data.assistantId)) {
         return ErrCode(MessageCode.ACCESS_DENIED);
       }
@@ -31,34 +24,26 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
         .insert(officeHoursSlots)
         .values(buildOfficeHoursSlotInsert(data))
         .returning();
-      return Ok(toSlotDto(row, 0));
-    } catch {
-      return Err("Greška pri kreiranju termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return toSlotDto(row, 0);
+    });
   }
 
-  async findSlotsByAssistant(assistantId: number, upcoming = true): Promise<Result<SlotDto[]>> {
-    try {
-      return Ok(await loadAssistantSlots(this.db, assistantId, upcoming));
-    } catch {
-      return Err("Greška pri učitavanju termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+  findSlotsByAssistant(assistantId: number, upcoming = true): Promise<Result<SlotDto[]>> {
+    return repoTry("OfficeHoursRepository.findSlotsByAssistant", MessageCode.INTERNAL_ERROR, async () => {
+      return await loadAssistantSlots(this.db, assistantId, upcoming);
+    });
   }
 
-  async findSlotsBySubject(subjectId: number): Promise<Result<SlotDto[]>> {
-    try {
-      return Ok(await loadSubjectSlots(this.db, subjectId));
-    } catch {
-      return Err("Greška pri učitavanju termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+  findSlotsBySubject(subjectId: number): Promise<Result<SlotDto[]>> {
+    return repoTry("OfficeHoursRepository.findSlotsBySubject", MessageCode.INTERNAL_ERROR, async () => {
+      return await loadSubjectSlots(this.db, subjectId);
+    });
   }
 
-  async isStudentEnrolledInSubject(studentId: number, subjectId: number): Promise<Result<boolean>> {
-    try {
-      return Ok(await isStudentEnrolledInSubject(this.db, studentId, subjectId));
-    } catch {
-      return Err("Greška pri proveri upisa na predmet", StatusByCode[ErrorCode.INTERNAL]);
-    }
+  isStudentEnrolledInSubject(studentId: number, subjectId: number): Promise<Result<boolean>> {
+    return repoTry("OfficeHoursRepository.isStudentEnrolledInSubject", MessageCode.INTERNAL_ERROR, async () => {
+      return await isStudentEnrolledInSubject(this.db, studentId, subjectId);
+    });
   }
 
   async updateSlot(
@@ -82,24 +67,23 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
       if (!row) return ErrCode(MessageCode.SLOT_NOT_FOUND);
       const bookingCount = await getConfirmedBookingCount(this.db, id);
       return Ok(toSlotDto(row, bookingCount));
-    } catch {
-      return Err("Greška pri izmeni termina", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[OfficeHoursRepository.updateSlot]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async deleteSlot(id: number, assistantId: number): Promise<Result<boolean>> {
-    try {
+  deleteSlot(id: number, assistantId: number): Promise<Result<boolean>> {
+    return repoTry("OfficeHoursRepository.deleteSlot", MessageCode.INTERNAL_ERROR, async () => {
       const result = await this.db
         .delete(officeHoursSlots)
         .where(and(eq(officeHoursSlots.id, id), eq(officeHoursSlots.assistantId, assistantId)));
-      return Ok((result.rowCount ?? 0) > 0);
-    } catch {
-      return Err("Greška pri brisanju termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return (result.rowCount ?? 0) > 0;
+    });
   }
 
-  async book(studentId: number, slotId: number, note: string): Promise<Result<BookingDto>> {
-    try {
+  book(studentId: number, slotId: number, note: string): Promise<Result<BookingDto>> {
+    return repoTry("OfficeHoursRepository.book", MessageCode.INTERNAL_ERROR, async () => {
       // `maxBookings` is a capacity across *different* students, which the
       // `uq_booking_slot_student` unique index cannot enforce — two students booking the last seat
       // simultaneously would both read the same count and both insert. Locking the slot row
@@ -155,13 +139,11 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
           .returning();
         return Ok(rowToBookingDto(row));
       });
-    } catch {
-      return Err("Greška pri prijavi termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+    });
   }
 
-  async cancelBooking(studentId: number, slotId: number): Promise<Result<void>> {
-    try {
+  cancelBooking(studentId: number, slotId: number): Promise<Result<void>> {
+    return repoTry("OfficeHoursRepository.cancelBooking", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .update(officeHoursBookings)
         .set({ status: "cancelled", cancelledAt: new Date() })
@@ -174,14 +156,12 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
         )
         .returning();
       if (!row) return ErrCode(MessageCode.REGISTRATION_NOT_FOUND);
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri otkazivanju termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async findBookingsForSlot(slotId: number, assistantId: number): Promise<Result<BookingDto[]>> {
-    try {
+  findBookingsForSlot(slotId: number, assistantId: number): Promise<Result<BookingDto[]>> {
+    return repoTry("OfficeHoursRepository.findBookingsForSlot", MessageCode.INTERNAL_ERROR, async () => {
       const slotRows = await this.db
         .select({ assistantId: officeHoursSlots.assistantId })
         .from(officeHoursSlots)
@@ -190,14 +170,12 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
       if (!slotRows[0] || slotRows[0].assistantId !== assistantId) {
         return ErrCode(MessageCode.SLOT_NOT_FOUND);
       }
-      return Ok(await loadBookingsForSlot(this.db, slotId));
-    } catch {
-      return Err("Greška pri učitavanju prijava", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return await loadBookingsForSlot(this.db, slotId);
+    });
   }
 
-  async findBookingsForStudent(studentId: number): Promise<Result<BookingDto[]>> {
-    try {
+  findBookingsForStudent(studentId: number): Promise<Result<BookingDto[]>> {
+    return repoTry("OfficeHoursRepository.findBookingsForStudent", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select()
         .from(officeHoursBookings)
@@ -207,9 +185,7 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
             eq(officeHoursBookings.status, "confirmed"),
           ),
         );
-      return Ok(rows.map(rowToBookingDto));
-    } catch {
-      return Err("Greška pri učitavanju prijava", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(rowToBookingDto);
+    });
   }
 }

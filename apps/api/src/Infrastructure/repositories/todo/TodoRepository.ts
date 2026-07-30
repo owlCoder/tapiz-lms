@@ -4,8 +4,9 @@ import { assistantTodos } from "../../db/schema";
 import { AssistantTodo } from "../../../Domain/models/AssistantTodo";
 import type { ITodoRepository } from "../../../Domain/repositories/todo/ITodoRepository";
 import type { CreateTodoDto, UpdateTodoDto } from "../../../Domain/dto/todos/TodoDto";
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { repoTry } from "../repoTry";
 
 export class TodoRepository implements ITodoRepository {
   constructor(private readonly db: Db) {}
@@ -22,19 +23,17 @@ export class TodoRepository implements ITodoRepository {
     });
   }
 
-  async listByAssistant(assistantId: number): Promise<Result<AssistantTodo[]>> {
-    try {
+  listByAssistant(assistantId: number): Promise<Result<AssistantTodo[]>> {
+    return repoTry("TodoRepository.listByAssistant", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(assistantTodos)
         .where(eq(assistantTodos.assistant_id, assistantId))
         .orderBy(asc(assistantTodos.position), asc(assistantTodos.createdAt));
-      return Ok(rows.map(r => this.map(r)));
-    } catch {
-      return Err("Greška pri učitavanju zadataka", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(r => this.map(r));
+    });
   }
 
-  async create(assistantId: number, dto: CreateTodoDto): Promise<Result<AssistantTodo>> {
-    try {
+  create(assistantId: number, dto: CreateTodoDto): Promise<Result<AssistantTodo>> {
+    return repoTry("TodoRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const [maxPos] = await this.db
         .select({ pos: sql<number>`COALESCE(MAX(position), -1)` })
         .from(assistantTodos)
@@ -43,14 +42,12 @@ export class TodoRepository implements ITodoRepository {
       const [row] = await this.db.insert(assistantTodos)
         .values({ assistant_id: assistantId, content: dto.content, position })
         .returning();
-      return Ok(this.map(row));
-    } catch {
-      return Err("Greška pri kreiranju zadatka", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return this.map(row);
+    });
   }
 
-  async update(id: number, assistantId: number, dto: UpdateTodoDto): Promise<Result<AssistantTodo>> {
-    try {
+  update(id: number, assistantId: number, dto: UpdateTodoDto): Promise<Result<AssistantTodo>> {
+    return repoTry("TodoRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const updates: Partial<typeof assistantTodos.$inferInsert> = { updatedAt: new Date() };
       if (dto.content !== undefined) updates.content = dto.content;
       if (dto.is_done !== undefined) updates.is_done = dto.is_done;
@@ -60,19 +57,15 @@ export class TodoRepository implements ITodoRepository {
         .where(and(eq(assistantTodos.id, id), eq(assistantTodos.assistant_id, assistantId)))
         .returning();
       if (!row) return ErrCode(MessageCode.TASK_NOT_FOUND);
-      return Ok(this.map(row));
-    } catch {
-      return Err("Greška pri ažuriranju zadatka", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return this.map(row);
+    });
   }
 
-  async delete(id: number, assistantId: number): Promise<Result<void>> {
-    try {
+  delete(id: number, assistantId: number): Promise<Result<void>> {
+    return repoTry("TodoRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(assistantTodos)
         .where(and(eq(assistantTodos.id, id), eq(assistantTodos.assistant_id, assistantId)));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju zadatka", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

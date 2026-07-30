@@ -1,9 +1,7 @@
 import { and, asc, eq, gte, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import {
-  examEligibilityConditions, examRegistrations, examSeatAssignments, examTerms,
-  scoreColumns, students, studentSubjects, subjects,
-  type ExamTermRow,
+  examEligibilityConditions, examRegistrations, examSeatAssignments, examTerms, scoreColumns, students, studentSubjects, subjects, type ExamTermRow
 } from "../../db/schema";
 import type { ExamRegisterOutcome, IExamRepository } from "../../../Domain/repositories/exam/IExamRepository";
 import type {
@@ -17,8 +15,10 @@ import type {
   UpdateExamTermDto,
 } from "../../../Domain/dto/exam/ExamDto";
 import type { CompareOp } from "../../../Domain/utils/evalFormula";
-import { Ok, Err, ErrCode, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, ErrCode, type Result, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { MessageCode } from "../../../shared/errorCode";
+import { repoTry } from "../repoTry";
 
 function isUniqueViolation(e: unknown): boolean {
   return typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505";
@@ -54,34 +54,30 @@ export class ExamRepository implements IExamRepository {
     };
   }
 
-  async listTermsBySubject(subjectId: number): Promise<Result<ExamTermDto[]>> {
-    try {
+  listTermsBySubject(subjectId: number): Promise<Result<ExamTermDto[]>> {
+    return repoTry("ExamRepository.listTermsBySubject", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ term: examTerms, registeredCount: registeredCountSql })
         .from(examTerms)
         .where(eq(examTerms.subject_id, subjectId))
         .orderBy(asc(examTerms.examAt));
-      return Ok(rows.map((r) => this.map(r.term, r.registeredCount)));
-    } catch {
-      return Err("Greška pri učitavanju ispitnih rokova", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map((r) => this.map(r.term, r.registeredCount));
+    });
   }
 
-  async getTermById(id: number): Promise<Result<ExamTermDto>> {
-    try {
+  getTermById(id: number): Promise<Result<ExamTermDto>> {
+    return repoTry("ExamRepository.getTermById", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .select({ term: examTerms, registeredCount: registeredCountSql })
         .from(examTerms)
         .where(eq(examTerms.id, id));
       if (!row) return ErrCode(MessageCode.EXAM_TERM_NOT_FOUND);
-      return Ok(this.map(row.term, row.registeredCount));
-    } catch {
-      return Err("Greška pri učitavanju ispitnog roka", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return this.map(row.term, row.registeredCount);
+    });
   }
 
-  async createTerm(subjectId: number, createdBy: number, dto: CreateExamTermDto): Promise<Result<ExamTermDto>> {
-    try {
+  createTerm(subjectId: number, createdBy: number, dto: CreateExamTermDto): Promise<Result<ExamTermDto>> {
+    return repoTry("ExamRepository.createTerm", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.insert(examTerms)
         .values({
           subject_id: subjectId,
@@ -94,14 +90,12 @@ export class ExamRepository implements IExamRepository {
           created_by: createdBy,
         })
         .returning();
-      return Ok(this.map(row, 0));
-    } catch {
-      return Err("Greška pri kreiranju ispitnog roka", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return this.map(row, 0);
+    });
   }
 
-  async updateTerm(id: number, dto: UpdateExamTermDto): Promise<Result<ExamTermDto>> {
-    try {
+  updateTerm(id: number, dto: UpdateExamTermDto): Promise<Result<ExamTermDto>> {
+    return repoTry("ExamRepository.updateTerm", MessageCode.INTERNAL_ERROR, async () => {
       const updates: Partial<typeof examTerms.$inferInsert> = {};
       if (dto.name !== undefined) updates.name = dto.name;
       if (dto.examAt !== undefined) updates.examAt = dto.examAt;
@@ -115,22 +109,18 @@ export class ExamRepository implements IExamRepository {
         .returning();
       if (!row) return ErrCode(MessageCode.EXAM_TERM_NOT_FOUND);
       return this.getTermById(row.id);
-    } catch {
-      return Err("Greška pri ažuriranju ispitnog roka", StatusByCode[ErrorCode.INTERNAL]);
-    }
+    });
   }
 
-  async deleteTerm(id: number): Promise<Result<void>> {
-    try {
+  deleteTerm(id: number): Promise<Result<void>> {
+    return repoTry("ExamRepository.deleteTerm", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(examTerms).where(eq(examTerms.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju ispitnog roka", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async listRegistrations(termId: number): Promise<Result<ExamRegistrationDto[]>> {
-    try {
+  listRegistrations(termId: number): Promise<Result<ExamRegistrationDto[]>> {
+    return repoTry("ExamRepository.listRegistrations", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({
           id: examRegistrations.id,
@@ -147,14 +137,12 @@ export class ExamRepository implements IExamRepository {
         .innerJoin(students, eq(examRegistrations.student_id, students.id))
         .where(eq(examRegistrations.exam_term_id, termId))
         .orderBy(asc(students.lastName), asc(students.firstName));
-      return Ok(rows);
-    } catch {
-      return Err("Greška pri učitavanju prijava", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows;
+    });
   }
 
-  async listUpcomingTermsForStudent(studentId: number): Promise<Result<StudentExamTermDto[]>> {
-    try {
+  listUpcomingTermsForStudent(studentId: number): Promise<Result<StudentExamTermDto[]>> {
+    return repoTry("ExamRepository.listUpcomingTermsForStudent", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({
           term: examTerms,
@@ -177,19 +165,17 @@ export class ExamRepository implements IExamRepository {
         )
         .where(gte(examTerms.examAt, sql`NOW()`))
         .orderBy(asc(examTerms.examAt));
-      return Ok(rows.map((r) => ({
+      return rows.map((r) => ({
         ...this.map(r.term, r.registeredCount),
         subjectName: r.subjectName,
         isRegistered: r.registrationId != null,
         assignedSlotAt: r.assignedSlotAt,
-      })));
-    } catch {
-      return Err("Greška pri učitavanju ispitnih rokova", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      }));
+    });
   }
 
-  async listRegisteredUpcomingTermsForStudent(studentId: number): Promise<Result<ExamTermDto[]>> {
-    try {
+  listRegisteredUpcomingTermsForStudent(studentId: number): Promise<Result<ExamTermDto[]>> {
+    return repoTry("ExamRepository.listRegisteredUpcomingTermsForStudent", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({ term: examTerms, registeredCount: registeredCountSql })
         .from(examTerms)
@@ -199,10 +185,8 @@ export class ExamRepository implements IExamRepository {
         )
         .where(gte(examTerms.examAt, sql`NOW()`))
         .orderBy(asc(examTerms.examAt));
-      return Ok(rows.map((r) => this.map(r.term, r.registeredCount)));
-    } catch {
-      return Err("Greška pri učitavanju prijavljenih ispitnih rokova", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map((r) => this.map(r.term, r.registeredCount));
+    });
   }
 
   async register(termId: number, studentId: number): Promise<Result<ExamRegisterOutcome>> {
@@ -232,37 +216,34 @@ export class ExamRepository implements IExamRepository {
       });
     } catch (e) {
       if (isUniqueViolation(e)) return Ok("duplicate");
-      return Err("Greška pri prijavi ispita", StatusByCode[ErrorCode.INTERNAL]);
+      getAppLogger().error("[ExamRepository.register]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async unregister(termId: number, studentId: number): Promise<Result<boolean>> {
-    try {
+  unregister(termId: number, studentId: number): Promise<Result<boolean>> {
+    return repoTry("ExamRepository.unregister", MessageCode.INTERNAL_ERROR, async () => {
       const deleted = await this.db.delete(examRegistrations)
         .where(and(eq(examRegistrations.exam_term_id, termId), eq(examRegistrations.student_id, studentId)))
         .returning({ id: examRegistrations.id });
-      return Ok(deleted.length > 0);
-    } catch {
-      return Err("Greška pri odjavi ispita", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return deleted.length > 0;
+    });
   }
 
-  async getRegistrationTermId(registrationId: number): Promise<Result<{ termId: number; subjectId: number }>> {
-    try {
+  getRegistrationTermId(registrationId: number): Promise<Result<{ termId: number; subjectId: number }>> {
+    return repoTry("ExamRepository.getRegistrationTermId", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db
         .select({ termId: examTerms.id, subjectId: examTerms.subject_id })
         .from(examRegistrations)
         .innerJoin(examTerms, eq(examRegistrations.exam_term_id, examTerms.id))
         .where(eq(examRegistrations.id, registrationId));
       if (!row) return ErrCode(MessageCode.REGISTRATION_NOT_FOUND);
-      return Ok(row);
-    } catch {
-      return Err("Greška pri učitavanju prijave", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row;
+    });
   }
 
-  async assignSlot(registrationId: number, slotAt: Date | null): Promise<Result<ExamRegistrationDto>> {
-    try {
+  assignSlot(registrationId: number, slotAt: Date | null): Promise<Result<ExamRegistrationDto>> {
+    return repoTry("ExamRepository.assignSlot", MessageCode.INTERNAL_ERROR, async () => {
       const [updated] = await this.db.update(examRegistrations)
         .set({ assignedSlotAt: slotAt })
         .where(eq(examRegistrations.id, registrationId))
@@ -285,14 +266,12 @@ export class ExamRepository implements IExamRepository {
         .innerJoin(students, eq(examRegistrations.student_id, students.id))
         .where(eq(examRegistrations.id, registrationId));
       if (!row) return ErrCode(MessageCode.REGISTRATION_NOT_FOUND);
-      return Ok(row);
-    } catch {
-      return Err("Greška pri dodeli termina", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return row;
+    });
   }
 
-  async listEligibilityConditions(termId: number): Promise<Result<EligibilityConditionDto[]>> {
-    try {
+  listEligibilityConditions(termId: number): Promise<Result<EligibilityConditionDto[]>> {
+    return repoTry("ExamRepository.listEligibilityConditions", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({
           id: examEligibilityConditions.id,
@@ -307,10 +286,8 @@ export class ExamRepository implements IExamRepository {
         .where(eq(examEligibilityConditions.exam_term_id, termId))
         .orderBy(asc(examEligibilityConditions.id));
       // `operator` is VARCHAR(2) in the DB but only ever written through `compareOpSchema`.
-      return Ok(rows.map((r) => ({ ...r, operator: r.operator as CompareOp })));
-    } catch {
-      return Err("Greška pri učitavanju uslova za prijavu", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map((r) => ({ ...r, operator: r.operator as CompareOp }));
+    });
   }
 
   async replaceEligibilityConditions(
@@ -331,13 +308,14 @@ export class ExamRepository implements IExamRepository {
         }
       });
       return this.listEligibilityConditions(termId);
-    } catch {
-      return Err("Greška pri čuvanju uslova za prijavu", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[ExamRepository.replaceEligibilityConditions]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async generateSeating(termId: number): Promise<Result<ExamSeatAssignmentDto[]>> {
-    try {
+  generateSeating(termId: number): Promise<Result<ExamSeatAssignmentDto[]>> {
+    return repoTry("ExamRepository.generateSeating", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.transaction(async (tx) => {
         const registered = await tx
           .select({ studentId: students.id })
@@ -354,13 +332,11 @@ export class ExamRepository implements IExamRepository {
         }
       });
       return this.getSeating(termId);
-    } catch {
-      return Err("Greška pri generisanju rasporeda sedenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+    });
   }
 
-  async getSeating(termId: number): Promise<Result<ExamSeatAssignmentDto[]>> {
-    try {
+  getSeating(termId: number): Promise<Result<ExamSeatAssignmentDto[]>> {
+    return repoTry("ExamRepository.getSeating", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db
         .select({
           studentId: students.id,
@@ -373,9 +349,7 @@ export class ExamRepository implements IExamRepository {
         .innerJoin(students, eq(examSeatAssignments.student_id, students.id))
         .where(eq(examSeatAssignments.exam_term_id, termId))
         .orderBy(asc(examSeatAssignments.seatNumber));
-      return Ok(rows);
-    } catch {
-      return Err("Greška pri učitavanju rasporeda sedenja", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows;
+    });
   }
 }

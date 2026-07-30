@@ -1,5 +1,5 @@
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
 import type { IQuestionTagRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionTagRepository";
 import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
@@ -125,10 +125,7 @@ export class QuestionTagService implements IQuestionTagService {
       const result = await this.tagRepo.drawRandomByTag(tagId, count, Array.from(idSet));
       if (!result.ok) return result;
       if (result.value.length < count) {
-        return Err(
-          "Nema dovoljno jedinstvenih pitanja za traženu raspodelu tagova",
-          StatusByCode[ErrorCode.VALIDATION],
-        );
+        return ErrCode(MessageCode.NOT_ENOUGH_QUESTIONS_FOR_TAGS);
       }
       result.value.forEach((id) => idSet.add(id));
     }

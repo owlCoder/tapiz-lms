@@ -7,8 +7,8 @@ import type {
   RevenueAnalyticsRaw, MonthlyRevenueBucket, RevenueBreakdownRow, SeatUsageRow,
 } from "../../../Domain/repositories/billing/IInvoiceRepository";
 import type { InvoiceListQueryDto } from "../../../Domain/dto/billing/invoiceDtos";
-import { Err, Ok, ErrCode, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, ErrCode, type Result, ErrCodeFrom } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 
 type InvoiceRow = typeof invoices.$inferSelect;
@@ -72,8 +72,6 @@ function rowToLine(row: LineRow): InvoiceLine {
   };
 }
 
-const intern = StatusByCode[ErrorCode.INTERNAL];
-
 /** Buyer/money fields shared by createDraft/updateDraft/createCreditNoteInTx inserts&updates. */
 function buyerAndMoneyFields(data: CreateInvoiceData | CreditNoteData) {
   return {
@@ -121,8 +119,8 @@ export class InvoiceRepository implements IInvoiceRepository {
         .limit(500);
       return Ok(rows.map(rowToInvoice));
     } catch (err) {
-      this.logger.error("Greška pri učitavanju faktura", err);
-      return Err("Greška pri učitavanju faktura", intern);
+      this.logger.error("[InvoiceRepository.list]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -201,8 +199,8 @@ export class InvoiceRepository implements IInvoiceRepository {
         recentPaid: recentRows.map(rowToInvoice),
       });
     } catch (err) {
-      this.logger.error("Greška pri učitavanju analitike prihoda", err);
-      return Err("Greška pri učitavanju analitike prihoda", intern);
+      this.logger.error("[InvoiceRepository.getRevenueAnalytics]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -225,8 +223,8 @@ export class InvoiceRepository implements IInvoiceRepository {
       const row = result.rows[0];
       return Ok({ subjectsUsed: row?.subjects_used ?? 0, maxSubjects: row?.max_subjects ?? null });
     } catch (err) {
-      this.logger.error("Greška pri učitavanju iskorišćenosti licence", err);
-      return Err("Greška pri učitavanju iskorišćenosti licence", intern);
+      this.logger.error("[InvoiceRepository.getFacultySeatUsage]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -235,8 +233,8 @@ export class InvoiceRepository implements IInvoiceRepository {
       const rows = await this.db.select().from(invoices).where(eq(invoices.id, id)).limit(1);
       return Ok(rows[0] ? rowToInvoice(rows[0]) : null);
     } catch (err) {
-      this.logger.error("Greška pri učitavanju fakture", err);
-      return Err("Greška pri učitavanju fakture", intern);
+      this.logger.error("[InvoiceRepository.findById]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -248,8 +246,8 @@ export class InvoiceRepository implements IInvoiceRepository {
         .where(eq(invoiceLines.invoiceId, id)).orderBy(invoiceLines.sortOrder);
       return Ok({ ...rowToInvoice(rows[0]), lines: lineRows.map(rowToLine) });
     } catch (err) {
-      this.logger.error("Greška pri učitavanju fakture", err);
-      return Err("Greška pri učitavanju fakture", intern);
+      this.logger.error("[InvoiceRepository.findByIdWithLines]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -266,8 +264,8 @@ export class InvoiceRepository implements IInvoiceRepository {
       });
       return Ok(result);
     } catch (err) {
-      this.logger.error("Greška pri kreiranju nacrta fakture", err);
-      return Err("Greška pri kreiranju nacrta fakture", intern);
+      this.logger.error("[InvoiceRepository.createDraft]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -288,8 +286,8 @@ export class InvoiceRepository implements IInvoiceRepository {
       if (!result) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
       return Ok(result);
     } catch (err) {
-      this.logger.error("Greška pri izmeni nacrta fakture", err);
-      return Err("Greška pri izmeni nacrta fakture", intern);
+      this.logger.error("[InvoiceRepository.updateDraft]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -315,8 +313,8 @@ export class InvoiceRepository implements IInvoiceRepository {
       if (!row) return Ok(null);
       return Ok(rowToInvoice(row));
     } catch (err) {
-      this.logger.error("Greška pri izdavanju fakture", err);
-      return Err("Greška pri izdavanju fakture", intern);
+      this.logger.error("[InvoiceRepository.issueInTx]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -328,8 +326,8 @@ export class InvoiceRepository implements IInvoiceRepository {
       if (!row) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
       return Ok(rowToInvoice(row));
     } catch (err) {
-      this.logger.error("Greška pri upisu PDF ključa", err);
-      return Err("Greška pri upisu PDF ključa", intern);
+      this.logger.error("[InvoiceRepository.setPdfStorageKey]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -341,8 +339,8 @@ export class InvoiceRepository implements IInvoiceRepository {
       if (!row) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
       return Ok(rowToInvoice(row));
     } catch (err) {
-      this.logger.error("Greška pri vezivanju licence za fakturu", err);
-      return Err("Greška pri vezivanju licence za fakturu", intern);
+      this.logger.error("[InvoiceRepository.setLicenseId]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -353,8 +351,8 @@ export class InvoiceRepository implements IInvoiceRepository {
         .where(and(eq(invoices.id, id), eq(invoices.status, "issued"))).returning();
       return Ok(row ? rowToInvoice(row) : null);
     } catch (err) {
-      this.logger.error("Greška pri označavanju plaćanja", err);
-      return Err("Greška pri označavanju plaćanja", intern);
+      this.logger.error("[InvoiceRepository.markPaid]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -372,8 +370,8 @@ export class InvoiceRepository implements IInvoiceRepository {
         .limit(limit);
       return Ok(rows.map(rowToInvoice));
     } catch (err) {
-      this.logger.error("Greška pri pretrazi neplaćenih faktura", err);
-      return Err("Greška pri pretrazi neplaćenih faktura", intern);
+      this.logger.error("[InvoiceRepository.findOverdueForDunning]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -392,8 +390,8 @@ export class InvoiceRepository implements IInvoiceRepository {
         .returning({ id: invoices.id });
       return Ok(Boolean(row));
     } catch (err) {
-      this.logger.error("Greška pri evidentiranju opomene", err);
-      return Err("Greška pri evidentiranju opomene", intern);
+      this.logger.error("[InvoiceRepository.advanceDunningStage]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -404,8 +402,8 @@ export class InvoiceRepository implements IInvoiceRepository {
         .where(and(eq(invoices.id, id), inArray(invoices.status, ["draft", "issued", "paid"]))).returning();
       return Ok(row ? rowToInvoice(row) : null);
     } catch (err) {
-      this.logger.error("Greška pri storniranju fakture", err);
-      return Err("Greška pri storniranju fakture", intern);
+      this.logger.error("[InvoiceRepository.markVoid]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 
@@ -431,8 +429,8 @@ export class InvoiceRepository implements IInvoiceRepository {
       });
       return Ok(result);
     } catch (err) {
-      this.logger.error("Greška pri kreiranju knjižnog odobrenja", err);
-      return Err("Greška pri kreiranju knjižnog odobrenja", intern);
+      this.logger.error("[InvoiceRepository.createCreditNoteInTx]", err);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, err);
     }
   }
 

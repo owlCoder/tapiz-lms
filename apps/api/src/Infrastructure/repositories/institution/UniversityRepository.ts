@@ -3,8 +3,9 @@ import type { Db } from "../../db/index";
 import { universities } from "../../db/schema";
 import type { University } from "../../../Domain/models/University";
 import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
-import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, ErrCode } from "../../../shared/result";
+import { repoTry } from "../repoTry";
 
 function rowToUniversity(row: typeof universities.$inferSelect): University {
   return {
@@ -35,26 +36,22 @@ function rowToUniversity(row: typeof universities.$inferSelect): University {
 export class UniversityRepository implements IUniversityRepository {
   constructor(private readonly db: Db) {}
 
-  async findAll(): Promise<Result<University[]>> {
-    try {
+  findAll(): Promise<Result<University[]>> {
+    return repoTry("UniversityRepository.findAll", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(universities).orderBy(universities.name);
-      return Ok(rows.map(rowToUniversity));
-    } catch {
-      return Err("Greška pri učitavanju univerziteta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(rowToUniversity);
+    });
   }
 
-  async findById(id: number): Promise<Result<University | null>> {
-    try {
+  findById(id: number): Promise<Result<University | null>> {
+    return repoTry("UniversityRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(universities).where(eq(universities.id, id)).limit(1);
-      return Ok(rows[0] ? rowToUniversity(rows[0]) : null);
-    } catch {
-      return Err("Greška pri učitavanju univerziteta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows[0] ? rowToUniversity(rows[0]) : null;
+    });
   }
 
-  async create(data: Omit<University, "id" | "createdAt">): Promise<Result<University>> {
-    try {
+  create(data: Omit<University, "id" | "createdAt">): Promise<Result<University>> {
+    return repoTry("UniversityRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.insert(universities).values({
         name: data.name,
         shortName: data.shortName,
@@ -67,28 +64,22 @@ export class UniversityRepository implements IUniversityRepository {
         licenseExpiresAt: data.licenseExpiresAt,
         isActive: data.isActive ?? true,
       }).returning();
-      return Ok(rowToUniversity(row));
-    } catch {
-      return Err("Greška pri kreiranju univerziteta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToUniversity(row);
+    });
   }
 
-  async update(id: number, data: Partial<Omit<University, "id" | "createdAt">>): Promise<Result<University>> {
-    try {
+  update(id: number, data: Partial<Omit<University, "id" | "createdAt">>): Promise<Result<University>> {
+    return repoTry("UniversityRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.update(universities).set(data).where(eq(universities.id, id)).returning();
       if (!row) return ErrCode(MessageCode.UNIVERSITY_NOT_FOUND);
-      return Ok(rowToUniversity(row));
-    } catch {
-      return Err("Greška pri ažuriranju univerziteta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToUniversity(row);
+    });
   }
 
-  async delete(id: number): Promise<Result<void>> {
-    try {
+  delete(id: number): Promise<Result<void>> {
+    return repoTry("UniversityRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(universities).where(eq(universities.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju univerziteta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

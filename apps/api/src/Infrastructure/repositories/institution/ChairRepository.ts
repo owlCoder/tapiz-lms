@@ -3,8 +3,9 @@ import type { Db } from "../../db/index";
 import { chairs } from "../../db/schema";
 import type { Chair } from "../../../Domain/models/Chair";
 import type { IChairRepository } from "../../../Domain/repositories/institution/IChairRepository";
-import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, ErrCode } from "../../../shared/result";
+import { repoTry } from "../repoTry";
 
 function rowToChair(row: typeof chairs.$inferSelect): Chair {
   return {
@@ -20,54 +21,44 @@ function rowToChair(row: typeof chairs.$inferSelect): Chair {
 export class ChairRepository implements IChairRepository {
   constructor(private readonly db: Db) {}
 
-  async findByDepartment(departmentId: number): Promise<Result<Chair[]>> {
-    try {
+  findByDepartment(departmentId: number): Promise<Result<Chair[]>> {
+    return repoTry("ChairRepository.findByDepartment", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(chairs).where(eq(chairs.departmentId, departmentId)).orderBy(chairs.name);
-      return Ok(rows.map(rowToChair));
-    } catch {
-      return Err("Greška pri učitavanju katedri", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(rowToChair);
+    });
   }
 
-  async findById(id: number): Promise<Result<Chair | null>> {
-    try {
+  findById(id: number): Promise<Result<Chair | null>> {
+    return repoTry("ChairRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(chairs).where(eq(chairs.id, id)).limit(1);
-      return Ok(rows[0] ? rowToChair(rows[0]) : null);
-    } catch {
-      return Err("Greška pri učitavanju katedre", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows[0] ? rowToChair(rows[0]) : null;
+    });
   }
 
-  async create(data: Omit<Chair, "id" | "createdAt">): Promise<Result<Chair>> {
-    try {
+  create(data: Omit<Chair, "id" | "createdAt">): Promise<Result<Chair>> {
+    return repoTry("ChairRepository.create", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.insert(chairs).values({
         departmentId: data.departmentId,
         name: data.name,
         shortName: data.shortName,
         isActive: data.isActive ?? true,
       }).returning();
-      return Ok(rowToChair(row));
-    } catch {
-      return Err("Greška pri kreiranju katedre", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToChair(row);
+    });
   }
 
-  async update(id: number, data: Partial<Omit<Chair, "id" | "createdAt">>): Promise<Result<Chair>> {
-    try {
+  update(id: number, data: Partial<Omit<Chair, "id" | "createdAt">>): Promise<Result<Chair>> {
+    return repoTry("ChairRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.update(chairs).set(data).where(eq(chairs.id, id)).returning();
       if (!row) return ErrCode(MessageCode.CHAIR_NOT_FOUND);
-      return Ok(rowToChair(row));
-    } catch {
-      return Err("Greška pri ažuriranju katedre", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToChair(row);
+    });
   }
 
-  async delete(id: number): Promise<Result<void>> {
-    try {
+  delete(id: number): Promise<Result<void>> {
+    return repoTry("ChairRepository.delete", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.delete(chairs).where(eq(chairs.id, id));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri brisanju katedre", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 }

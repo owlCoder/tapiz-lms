@@ -1,4 +1,4 @@
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { Result, Ok, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import type { IMaterialRepository } from "../../../Domain/repositories/material/IMaterialRepository";
 import type { IMaterialAttachmentRepository } from "../../../Domain/repositories/material/IMaterialAttachmentRepository";
@@ -93,7 +93,7 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
         fileId: attachment.fileId,
         error: e,
       });
-      return Err("Greška pri preuzimanju fajla", 502);
+      return ErrCode(MessageCode.INTERNAL_ERROR);
     }
   }
 

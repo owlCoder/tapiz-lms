@@ -4,8 +4,10 @@ import { subjects, assistants, subjectAssistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
 import { Assistant } from "../../../Domain/models/Assistant";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode, ErrCodeFrom } from "../../../shared/result";
+import { getAppLogger } from "../../logging/appLogger";
+import { repoTry } from "../repoTry";
 
 // Safe subset — never read passwordHash / totpSecret for display
 //
@@ -52,84 +54,70 @@ function rowToSubject(row: typeof subjects.$inferSelect, assistant?: AssistantSa
 export class SubjectBaseRepository implements ISubjectBaseRepository {
   constructor(private readonly db: Db) {}
 
-  async findAll(): Promise<Result<Subject[]>> {
-    try {
+  findAll(): Promise<Result<Subject[]>> {
+    return repoTry("SubjectBaseRepository.findAll", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select({ subject: subjects, assistant: ASSISTANT_SAFE_COLS })
         .from(subjects).leftJoin(assistants, eq(subjects.assistant_id, assistants.id))
         .orderBy(asc(subjects.name));
-      return Ok(rows.map(r => rowToSubject(r.subject, r.assistant ?? undefined)));
-    } catch {
-      return Err("Greška pri učitavanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(r => rowToSubject(r.subject, r.assistant ?? undefined));
+    });
   }
 
-  async findAllByAssistant(assistantId: number): Promise<Result<Subject[]>> {
-    try {
+  findAllByAssistant(assistantId: number): Promise<Result<Subject[]>> {
+    return repoTry("SubjectBaseRepository.findAllByAssistant", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(subjects)
         .where(and(eq(subjects.assistant_id, assistantId), eq(subjects.isActive, true)))
         .orderBy(asc(subjects.sortOrder), asc(subjects.name));
-      return Ok(rows.map(r => rowToSubject(r)));
-    } catch {
-      return Err("Greška pri učitavanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map(r => rowToSubject(r));
+    });
   }
 
-  async findById(id: number): Promise<Result<Subject | null>> {
-    try {
+  findById(id: number): Promise<Result<Subject | null>> {
+    return repoTry("SubjectBaseRepository.findById", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select({ subject: subjects, assistant: ASSISTANT_SAFE_COLS })
         .from(subjects).leftJoin(assistants, eq(subjects.assistant_id, assistants.id))
         .where(eq(subjects.id, id)).limit(1);
-      if (!rows[0]) return Ok(null);
-      return Ok(rowToSubject(rows[0].subject, rows[0].assistant ?? undefined));
-    } catch {
-      return Err("Greška pri učitavanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      if (!rows[0]) return null;
+      return rowToSubject(rows[0].subject, rows[0].assistant ?? undefined);
+    });
   }
 
-  async findByCode(code: string): Promise<Result<Subject | null>> {
-    try {
+  findByCode(code: string): Promise<Result<Subject | null>> {
+    return repoTry("SubjectBaseRepository.findByCode", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(subjects).where(eq(subjects.code, code)).limit(1);
-      return Ok(rows[0] ? rowToSubject(rows[0]) : null);
-    } catch {
-      return Err("Greška pri pretrazi predmeta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows[0] ? rowToSubject(rows[0]) : null;
+    });
   }
 
-  async findByCodeYearSmer(code: string, academicYear: string, smer: string): Promise<Result<Subject | null>> {
-    try {
+  findByCodeYearSmer(code: string, academicYear: string, smer: string): Promise<Result<Subject | null>> {
+    return repoTry("SubjectBaseRepository.findByCodeYearSmer", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select().from(subjects)
         .where(and(
           eq(subjects.code, code),
           eq(subjects.academicYear, academicYear),
           eq(subjects.smer, smer),
         )).limit(1);
-      return Ok(rows[0] ? rowToSubject(rows[0]) : null);
-    } catch {
-      return Err("Greška pri pretrazi predmeta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows[0] ? rowToSubject(rows[0]) : null;
+    });
   }
 
-  async findByEnrollCode(enrollCode: string): Promise<Result<Subject | null>> {
-    try {
+  findByEnrollCode(enrollCode: string): Promise<Result<Subject | null>> {
+    return repoTry("SubjectBaseRepository.findByEnrollCode", MessageCode.INTERNAL_ERROR, async () => {
       const rows = await this.db.select({ subject: subjects, assistant: ASSISTANT_SAFE_COLS })
         .from(subjects).leftJoin(assistants, eq(subjects.assistant_id, assistants.id))
         .where(eq(subjects.enrollCode, enrollCode)).limit(1);
-      if (!rows[0]) return Ok(null);
-      return Ok(rowToSubject(rows[0].subject, rows[0].assistant ?? undefined));
-    } catch {
-      return Err("Greška pri pretrazi predmeta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      if (!rows[0]) return null;
+      return rowToSubject(rows[0].subject, rows[0].assistant ?? undefined);
+    });
   }
 
-  async setEnrollCode(subjectId: number, enrollCode: string): Promise<Result<Subject>> {
-    try {
+  setEnrollCode(subjectId: number, enrollCode: string): Promise<Result<Subject>> {
+    return repoTry("SubjectBaseRepository.setEnrollCode", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.update(subjects)
         .set({ enrollCode })
         .where(eq(subjects.id, subjectId)).returning();
-      return Ok(rowToSubject(row));
-    } catch {
-      return Err("Greška pri generisanju koda za upis", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rowToSubject(row);
+    });
   }
 
   async save(data: Partial<Subject>): Promise<Result<Subject>> {
@@ -157,13 +145,14 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
       const result = rowToSubject(row);
       if (data.assistant) result.assistant = data.assistant;
       return Ok(result);
-    } catch {
-      return Err("Greška pri čuvanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[SubjectBaseRepository.save]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
-  async update(subject: Subject): Promise<Result<Subject>> {
-    try {
+  update(subject: Subject): Promise<Result<Subject>> {
+    return repoTry("SubjectBaseRepository.update", MessageCode.INTERNAL_ERROR, async () => {
       const [row] = await this.db.update(subjects).set({
         name: subject.name, code: subject.code,
         academicYear: subject.academicYear, sortOrder: subject.sortOrder,
@@ -180,14 +169,12 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
       }).where(eq(subjects.id, subject.id)).returning();
       const result = rowToSubject(row);
       result.assistant = subject.assistant;
-      return Ok(result);
-    } catch {
-      return Err("Greška pri ažuriranju predmeta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return result;
+    });
   }
 
-  async findByFaculty(facultyId: number, studyProgramId?: number): Promise<Result<Pick<Subject, "id" | "name" | "code" | "isActive" | "departmentId" | "assistant_id" | "weeklyHours" | "studyProgramId">[]>> {
-    try {
+  findByFaculty(facultyId: number, studyProgramId?: number): Promise<Result<Pick<Subject, "id" | "name" | "code" | "isActive" | "departmentId" | "assistant_id" | "weeklyHours" | "studyProgramId">[]>> {
+    return repoTry("SubjectBaseRepository.findByFaculty", MessageCode.INTERNAL_ERROR, async () => {
       const conditions = [eq(assistants.facultyId, facultyId)];
       if (studyProgramId != null) conditions.push(eq(subjects.studyProgramId, studyProgramId));
       const rows = await this.db
@@ -201,23 +188,19 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         .innerJoin(assistants, eq(subjects.assistant_id, assistants.id))
         .where(and(...conditions))
         .orderBy(asc(subjects.name));
-      return Ok(rows.map((r) => ({ ...r, weeklyHours: (r.weeklyHours as Record<string, number>) ?? {} })));
-    } catch {
-      return Err("Greška pri učitavanju predmeta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return rows.map((r) => ({ ...r, weeklyHours: (r.weeklyHours as Record<string, number>) ?? {} }));
+    });
   }
 
-  async updateDepartment(subjectId: number, departmentId: number | null): Promise<Result<void>> {
-    try {
+  updateDepartment(subjectId: number, departmentId: number | null): Promise<Result<void>> {
+    return repoTry("SubjectBaseRepository.updateDepartment", MessageCode.INTERNAL_ERROR, async () => {
       await this.db.update(subjects).set({ departmentId }).where(eq(subjects.id, subjectId));
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju predmeta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return;
+    });
   }
 
-  async findInactiveByAssistant(assistantId: number): Promise<Result<Subject[]>> {
-    try {
+  findInactiveByAssistant(assistantId: number): Promise<Result<Subject[]>> {
+    return repoTry("SubjectBaseRepository.findInactiveByAssistant", MessageCode.INTERNAL_ERROR, async () => {
       const [owned, coOwned] = await Promise.all([
         this.db.select({ subject: subjects })
           .from(subjects)
@@ -232,10 +215,8 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
       for (const { subject } of [...owned, ...coOwned]) {
         if (!seen.has(subject.id)) { seen.add(subject.id); results.push(rowToSubject(subject)); }
       }
-      return Ok(results);
-    } catch {
-      return Err("Greška pri učitavanju neaktivnih predmeta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+      return results;
+    });
   }
 
   async reorder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
@@ -252,8 +233,9 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         .set({ sortOrder: caseExpr })
         .where(and(inArray(subjects.id, orderedIds), eq(subjects.assistant_id, assistantId)));
       return Ok(undefined);
-    } catch {
-      return Err("Greška pri čuvanju redosleda predmeta", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[SubjectBaseRepository.reorder]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 
@@ -269,8 +251,9 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         .where(eq(subjects.id, subjectId))
         .limit(1);
       return Ok(rows[0]?.facultyId ?? null);
-    } catch {
-      return Err("Greška pri proveri fakulteta predmeta", StatusByCode[ErrorCode.INTERNAL]);
+    } catch (e) {
+      getAppLogger().error("[SubjectBaseRepository.findFacultyIdById]", e);
+      return ErrCodeFrom(MessageCode.INTERNAL_ERROR, e);
     }
   }
 }
