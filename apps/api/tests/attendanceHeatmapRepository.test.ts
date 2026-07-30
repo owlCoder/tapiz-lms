@@ -88,6 +88,29 @@ test("heatmap SQL: buckets on lastOpenedAt, falling back to createdAt, so a re-o
   assert.doesNotMatch(query, /\(\s*se\."createdAt"\s+AT TIME ZONE/i);
 });
 
+test("heatmap SQL: the bucketed columns are timestamptz in the schema, which is what AT TIME ZONE assumes", async () => {
+  // The oracle the SQL-text tests could not provide. `AT TIME ZONE` means two OPPOSITE things:
+  // on `timestamptz` it converts an instant INTO the zone (what this query wants); on a naive
+  // `timestamp` it interprets a wall time AS that zone and converts it AWAY. The physical column
+  // was `timestamp without time zone` while Drizzle declared `withTimezone: true`, so the shipped
+  // query shifted every row by the UTC offset — a session stored 10:03 was reported in hour 8,
+  // verified against the dev database before `2026-07-30_sessions_created_at_timestamptz.sql`.
+  //
+  // Asserting on the schema declaration is what keeps this honest: the query text can look
+  // perfect while the operand type makes it wrong, and that mismatch is invisible to every other
+  // test in this file.
+  const { sessions } = await import("../src/Infrastructure/db/schema/subject.schema");
+
+  for (const column of ["createdAt", "lastOpenedAt"] as const) {
+    const col = sessions[column];
+    assert.equal(
+      col.getSQLType(),
+      "timestamp with time zone",
+      `sessions.${column} must be timestamptz or AT TIME ZONE bucketing silently shifts every row`,
+    );
+  }
+});
+
 test("heatmap SQL: isodow is used so Monday is 1, not Sunday-zero dow", async () => {
   const { captured } = await runHeatmap([[]]);
 

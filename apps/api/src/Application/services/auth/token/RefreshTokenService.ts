@@ -12,7 +12,17 @@ export type RefreshIdentity = {
 export type RefreshFailure = "invalid" | "expired" | "reused";
 
 export type RefreshVerification =
-  | { ok: true; identity: RefreshIdentity; jti: string }
+  | {
+    ok: true;
+    identity: RefreshIdentity;
+    jti: string;
+    /**
+     * The jti the spent token was recorded as replaced by. The replacement MUST be issued under
+     * this id (pass it to `issue`), otherwise `replaced_by` names a token that was never minted
+     * and the chain it exists to record is fiction.
+     */
+    successorJti?: string;
+  }
   | { ok: false; reason: RefreshFailure; identity?: RefreshIdentity };
 
 const REFRESH_ISSUER = "tapiz-rest-api";
@@ -39,8 +49,11 @@ export class RefreshTokenService {
    * as the response is sent, so a token that was handed out but never recorded would be
    * rejected as unknown on its first use.
    */
-  async issue(identity: RefreshIdentity): Promise<string> {
-    const jti = randomUUID();
+  async issue(identity: RefreshIdentity, jtiOverride?: string): Promise<string> {
+    // `jtiOverride` carries the successor id that `consume` already wrote into the spent token's
+    // `replaced_by`. Minting a fresh id here instead would leave that column pointing at a token
+    // that does not exist in the table, so the rotation chain could not be followed at all.
+    const jti = jtiOverride ?? randomUUID();
     const token = jwt.sign(
       { sub: identity.userId, role: identity.role, tokenUse: "refresh" },
       JWT_REFRESH_SECRET,
@@ -64,14 +77,18 @@ export class RefreshTokenService {
     return token;
   }
 
-  async issueForAccessToken(accessToken: string, role: RefreshIdentity["role"]): Promise<string> {
+  async issueForAccessToken(
+    accessToken: string,
+    role: RefreshIdentity["role"],
+    jtiOverride?: string,
+  ): Promise<string> {
     const payload = jwt.verify(accessToken, JWT_SECRET, { algorithms: ["HS256"] });
     if (typeof payload === "string") throw new Error("Access token has an invalid payload");
     const userId = Number(payload.sub);
     if (!Number.isInteger(userId) || userId <= 0 || payload.role !== role || payload.tokenUse === "refresh") {
       throw new Error("Access token is missing a valid session identity");
     }
-    return this.issue({ userId, role });
+    return this.issue({ userId, role }, jtiOverride);
   }
 
   /**
@@ -121,7 +138,7 @@ export class RefreshTokenService {
       return { ok: false, reason: "reused", identity };
     }
 
-    return { ok: true, identity, jti };
+    return { ok: true, identity, jti, successorJti: successor };
   }
 
   /** Explicit sign-out. Best-effort: an unknown token is already unusable. */

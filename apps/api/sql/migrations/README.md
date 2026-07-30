@@ -21,6 +21,31 @@ Drizzle schema is the 13 deliberately deferred timetable tables below.
 | `2026-07-29_subject_qr_rotate_interval.sql` | **PENDING — blocks deploy** | applied 2026-07-30 (verified) |
 | `2026-07-29_published_flashcard_sets.sql` | **PENDING — blocks the feature, not the deploy** | applied 2026-07-30 (verified) |
 | `2026-07-29_digest_cadence.sql` | **PENDING — blocks the feature, not the deploy** | applied 2026-07-30 (verified) |
+| `2026-07-30_sessions_last_opened_at.sql` | **PENDING — blocks deploy** | applied 2026-07-30 (verified) |
+| `2026-07-30_sessions_created_at_timestamptz.sql` | **PENDING — blocks correct heatmap output** | applied 2026-07-30 (verified) |
+
+## Pending on prod: the two `2026-07-30_sessions_*` files
+
+Both touch `sessions` and ship with the attendance heatmap (#14). Apply them in filename order —
+`last_opened_at` first, then `created_at_timestamptz`.
+
+* **`sessions_last_opened_at.sql` — gates the deploy.** `SessionBaseRepository` selects the whole
+  row and `save()` writes `lastOpenedAt`, so the new code against the old schema fails on every
+  session read and every QR generation. Catalog-only (`ADD COLUMN`, no default, no rewrite).
+* **`sessions_created_at_timestamptz.sql` — does not crash anything, but the feature is wrong
+  without it.** The physical column was `timestamp without time zone` while Drizzle always declared
+  `withTimezone: true`; `AT TIME ZONE` means the opposite thing on the two types, so the heatmap
+  bucketed every session two hours early (three in winter). Measured on dev before applying: a
+  session stored `2026-07-29 10:03:53` was reported in hour 8; after, hour 10.
+
+  Unlike everything else in this table, this one **rewrites the table** (`ALTER COLUMN … TYPE`,
+  ACCESS EXCLUSIVE lock) and **converts data**. It is guarded by a catalog check so it is a no-op
+  on an already-converted database — do not remove that guard, since running the conversion twice
+  would shift every row a second time.
+
+  `subjects."createdAt"` and `attendances."recordedAt"` have the same drift and are deliberately
+  left alone: no code does timezone arithmetic on them, and `attendances` is the largest table in
+  the schema.
 
 ## Pending on prod: `2026-07-29_feature_batch.sql`
 

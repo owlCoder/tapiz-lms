@@ -48,12 +48,19 @@ export class AuthService implements IAuthService {
   async refreshSession(refreshToken: string): Promise<Result<LoginResult>> {
     const verified = await this.refreshTokenService.consume(refreshToken);
     if (!verified.ok) return ErrCode(MessageCode.REFRESH_TOKEN_INVALID);
+    // The replacement is issued under the successor id `consume` already reserved, so the spent
+    // row's `replaced_by` points at a token that actually exists and the rotation chain can be
+    // followed from any link.
     return this.withRefreshToken(
       await this.loginService.refreshToken(verified.identity.userId, verified.identity.role),
+      verified.successorJti,
     );
   }
 
-  private async withRefreshToken(result: Result<LoginResult>): Promise<Result<LoginResult>> {
+  private async withRefreshToken(
+    result: Result<LoginResult>,
+    successorJti?: string,
+  ): Promise<Result<LoginResult>> {
     if (!result.ok || !result.value.token) return result;
     const role = result.value.role;
     if (role !== "assistant" && role !== "student") return result;
@@ -61,7 +68,13 @@ export class AuthService implements IAuthService {
       ok: true,
       value: {
         ...result.value,
-        refreshToken: await this.refreshTokenService.issueForAccessToken(result.value.token, role),
+        refreshToken: await this.refreshTokenService.issueForAccessToken(
+          result.value.token,
+          role,
+          // Absent on login and on the access-token path: those start a chain rather than
+          // continuing one, so they mint a fresh id.
+          successorJti,
+        ),
       },
     };
   }

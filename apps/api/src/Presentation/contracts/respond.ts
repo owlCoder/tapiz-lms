@@ -172,5 +172,12 @@ export function respond<C extends RouteContract, Status extends keyof C["respons
     // server bug, not something the caller should receive as a 200 with broken data.
     return c.json({ message: "Greška na serveru" }, 500);
   }
-  return c.json(serialized as Record<string, unknown>, status as never);
+  // Ship the PARSED payload, not the object that was handed in. Zod strips keys the schema does
+  // not declare, and that stripped copy is the only version guaranteed to match the contract —
+  // returning `serialized` validated the shape and then sent the unfiltered original anyway, so a
+  // closed response schema documented a narrow body while the wide one went over the wire. That is
+  // how `facultyId` reached every subject endpoint (commit db6c48a8e patched the one call site; this
+  // closes the class). Extra keys are never intentional here: a contract that really carries dynamic
+  // keys says so with `.passthrough()` or `z.record()`, both of which parse through untouched.
+  return c.json(result.data as Record<string, unknown>, status as never);
 }
