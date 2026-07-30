@@ -23,6 +23,18 @@ Drizzle schema is the 13 deliberately deferred timetable tables below.
 | `2026-07-29_digest_cadence.sql` | **PENDING — blocks the feature, not the deploy** | applied 2026-07-30 (verified) |
 | `2026-07-30_sessions_last_opened_at.sql` | **PENDING — blocks deploy** | applied 2026-07-30 (verified) |
 | `2026-07-30_sessions_created_at_timestamptz.sql` | **PENDING — blocks correct heatmap output** | applied 2026-07-30 (verified) |
+| `2026-07-30_quiz_lockdown_mode.sql` | **PENDING — blocks deploy** | applied 2026-07-30 (verified) |
+
+## Pending on prod: `2026-07-30_quiz_lockdown_mode.sql`
+
+Lockdown mode (#41): `quizzes."lockdownMode"` plus `quiz_attempts."focusLossCount"`/`"focusEvents"`.
+**Gates the deploy** — the quiz row mapper selects `lockdownMode` and the attempt mapper selects
+both attempt columns, so the new code against the old schema fails on every quiz read and every
+attempt start.
+
+Catalog-only (`ADD COLUMN` with constant defaults, PostgreSQL 11+): no rewrite, no scan, brief lock.
+Every existing quiz defaults to opted out, so nothing changes behaviour until an assistant turns it
+on per quiz.
 
 ## Pending on prod: the two `2026-07-30_sessions_*` files
 
