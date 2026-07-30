@@ -14,7 +14,7 @@ import { DIGEST_PERIOD_DAYS, type DigestRunCadence } from "../../../Domain/model
 import type { DigestRunResultDto } from "../../../Domain/dto/reports/DigestRunResultDto";
 import { Result, Ok, Err } from "../../../shared/result";
 import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
-import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
+import { mapSettledWithConcurrency } from "../../../shared/mapWithConcurrency";
 
 /**
  * Digest cron (#71) — successor to the staff-only, weekly-only `WeeklyDigestService`.
@@ -89,22 +89,6 @@ function chunk<T>(items: T[], size: number): T[][] {
   const out: T[][] = [];
   for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
   return out;
-}
-
-/**
- * Runs `fn` and reports its outcome instead of propagating a rejection, mirroring one slot of
- * `Promise.allSettled`.
- *
- * `mapWithConcurrency` shares `Promise.all` semantics, so a single rejection would abort the page
- * and lose the recipients already built. Capturing the failure here keeps the pre-existing guarantee
- * that one assistant's broken report costs only that assistant their digest.
- */
-async function settle<T>(fn: () => Promise<T>): Promise<PromiseSettledResult<T>> {
-  try {
-    return { status: "fulfilled", value: await fn() };
-  } catch (reason) {
-    return { status: "rejected", reason };
-  }
 }
 
 /** Accumulated send outcome across every page of one audience. */
@@ -246,32 +230,30 @@ export class DigestService {
      * keeps the pool healthy while still overlapping latency, matching `CONCURRENCY_LIMIT` in
      * `SubjectTemplateService` / `MaterialArchiveService`.
      *
-     * `allSettled` semantics are preserved deliberately: each build is wrapped so one assistant's
-     * rejection is captured as that recipient's outcome instead of aborting the page.
+     * `mapSettledWithConcurrency`, not the plain variant: bounding a fan-out with `Promise.all`
+     * semantics would turn one assistant's broken report into a page where nobody gets mail.
      */
-    const built = await mapWithConcurrency(recipients, REPORT_BUILD_CONCURRENCY, async (assistant) =>
-      settle(async () => {
-        const reportResult = await this.reportService.buildReport(assistant.id, periodDays);
-        if (!reportResult.ok) return null;
+    const built = await mapSettledWithConcurrency(recipients, REPORT_BUILD_CONCURRENCY, async (assistant) => {
+      const reportResult = await this.reportService.buildReport(assistant.id, periodDays);
+      if (!reportResult.ok) return null;
 
-        // Only subjects that actually held a session in the period. This is the suppression that
-        // makes a daily cadence tolerable: on a day with no teaching, every subject drops out and
-        // the assistant gets no email.
-        const subjects = reportResult.value.filter((r) => r.totalSessions > 0);
-        if (subjects.length === 0) return null;
+      // Only subjects that actually held a session in the period. This is the suppression that
+      // makes a daily cadence tolerable: on a day with no teaching, every subject drops out and
+      // the assistant gets no email.
+      const subjects = reportResult.value.filter((r) => r.totalSessions > 0);
+      if (subjects.length === 0) return null;
 
-        const payload: StaffDigestRecipient = {
-          to: assistant.email,
-          subjects: subjects.map((s) => ({
-            subjectName: s.subjectName,
-            totalSessions: s.totalSessions,
-            avgAttendancePct: s.avgAttendancePct,
-            studentsAtRiskCount: s.studentsAtRisk.length,
-          })),
-        };
-        return payload;
-      }),
-    );
+      const payload: StaffDigestRecipient = {
+        to: assistant.email,
+        subjects: subjects.map((s) => ({
+          subjectName: s.subjectName,
+          totalSessions: s.totalSessions,
+          avgAttendancePct: s.avgAttendancePct,
+          studentsAtRiskCount: s.studentsAtRisk.length,
+        })),
+      };
+      return payload;
+    });
 
     const payloads: StaffDigestRecipient[] = [];
     built.forEach((outcome, i) => {

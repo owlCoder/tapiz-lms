@@ -4,7 +4,7 @@ import type { IEmailService } from "../../../Domain/ports/IEmailService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { Result, Ok, Err } from "../../../shared/result";
 import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
-import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
+import { mapSettledWithConcurrency } from "../../../shared/mapWithConcurrency";
 
 const DIGEST_PERIOD_DAYS = 7;
 
@@ -44,19 +44,17 @@ export class WeeklyDigestService {
 
       // Each assistant's digest is independent (own report build + own email), so one failure must
       // not cost the rest theirs — but independence is a reason to isolate failures, not a reason to
-      // start every build at once. `mapWithConcurrency` has `Promise.all` semantics, so the outcome
-      // is captured per assistant here to keep the settled behaviour the collection loop below
-      // expects; without this wrapper a single rejection would abort the whole run.
-      const results = await mapWithConcurrency<
-        (typeof assistantsResult.value)[number],
-        PromiseSettledResult<boolean>
-      >(assistantsResult.value, DIGEST_CONCURRENCY, async (assistant) => {
-        try {
+      // start every build at once. The settled variant keeps that isolation: the plain one has
+      // `Promise.all` semantics, so a single rejection would abort the whole run.
+      const results = await mapSettledWithConcurrency(
+        assistantsResult.value,
+        DIGEST_CONCURRENCY,
+        async (assistant) => {
           const reportResult = await this.reportService.buildReport(assistant.id, DIGEST_PERIOD_DAYS);
-          if (!reportResult.ok || reportResult.value.length === 0) return { status: "fulfilled", value: false };
+          if (!reportResult.ok || reportResult.value.length === 0) return false;
 
           const subjects = reportResult.value.filter((r) => r.totalSessions > 0);
-          if (subjects.length === 0) return { status: "fulfilled", value: false };
+          if (subjects.length === 0) return false;
 
           await this.emailService.sendWeeklyDigest(assistant.email, {
             subjects: subjects.map((s) => ({
@@ -66,11 +64,9 @@ export class WeeklyDigestService {
               studentsAtRiskCount: s.studentsAtRisk.length,
             })),
           });
-          return { status: "fulfilled", value: true };
-        } catch (reason) {
-          return { status: "rejected", reason };
-        }
-      });
+          return true;
+        },
+      );
 
       let sent = 0;
       results.forEach((result, i) => {
