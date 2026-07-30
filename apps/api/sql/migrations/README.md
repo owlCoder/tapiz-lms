@@ -3,10 +3,11 @@
 Applied by hand against production. There is no migration-state table, so this
 file is the record of what is and is not in prod.
 
-Last verified against `pg-odp-ad-sistem` (prod) on **2026-07-28**, scanning all
-three schemas (`public`, `billing`, `cron`): no missing columns, no nullability
-drift, and no unexpected missing tables. The only remaining difference from the
-Drizzle schema is the 13 deliberately deferred timetable tables below.
+Last verified against `pg-odp-ad-sistem` (prod) on **2026-07-30**, when the whole
+pending batch below was applied in a single transaction (row counts compared
+before and after — no table lost rows; a full JSON backup was taken first). The
+only remaining difference from the Drizzle schema is the 13 deliberately
+deferred timetable tables below.
 
 | File | Prod status | Dev status |
 | --- | --- | --- |
@@ -16,17 +17,17 @@ Drizzle schema is the 13 deliberately deferred timetable tables below.
 | `2026-07-27_exam_assigned_slot_at.sql` | applied | applied |
 | `2026-07-28_attendance_summaries.sql` | applied 2026-07-28 | applied |
 | `2026-07-28_drop_shared_seen_columns.sql` | applied 2026-07-28 (prod + dev) | applied 2026-07-28 |
-| `2026-07-29_feature_batch.sql` | **PENDING — blocks deploy** | applied 2026-07-29 (verified against dev 2026-07-29) |
-| `2026-07-29_quiz_team_windows.sql` | **PENDING — blocks the feature, not the deploy** | applied 2026-07-30 (verified) |
-| `2026-07-29_subject_qr_rotate_interval.sql` | **PENDING — blocks deploy** | applied 2026-07-30 (verified) |
-| `2026-07-29_published_flashcard_sets.sql` | **PENDING — blocks the feature, not the deploy** | applied 2026-07-30 (verified) |
-| `2026-07-29_digest_cadence.sql` | **PENDING — blocks the feature, not the deploy** | applied 2026-07-30 (verified) |
-| `2026-07-30_sessions_last_opened_at.sql` | **PENDING — blocks deploy** | applied 2026-07-30 (verified) |
-| `2026-07-30_sessions_created_at_timestamptz.sql` | **PENDING — blocks correct heatmap output** | applied 2026-07-30 (verified) |
-| `2026-07-30_quiz_lockdown_mode.sql` | **PENDING — blocks deploy** | applied 2026-07-30 (verified) |
-| `2026-07-30_subjects_unique_code_year_smer.sql` | **PENDING — safe, prod verified 0 collisions 2026-07-30** | applied 2026-07-30 (after merging dev subject 46 into 1; incl. dropping `subjects_name_code_year_unique`) |
+| `2026-07-29_feature_batch.sql` | applied 2026-07-30 | applied 2026-07-29 (verified against dev 2026-07-29) |
+| `2026-07-29_quiz_team_windows.sql` | applied 2026-07-30 | applied 2026-07-30 (verified) |
+| `2026-07-29_subject_qr_rotate_interval.sql` | applied 2026-07-30 | applied 2026-07-30 (verified) |
+| `2026-07-29_published_flashcard_sets.sql` | applied 2026-07-30 | applied 2026-07-30 (verified) |
+| `2026-07-29_digest_cadence.sql` | applied 2026-07-30 | applied 2026-07-30 (verified) |
+| `2026-07-30_sessions_last_opened_at.sql` | applied 2026-07-30 | applied 2026-07-30 (verified) |
+| `2026-07-30_sessions_created_at_timestamptz.sql` | applied (already present, verified 2026-07-30) | applied 2026-07-30 (verified) |
+| `2026-07-30_quiz_lockdown_mode.sql` | applied 2026-07-30 | applied 2026-07-30 (verified) |
+| `2026-07-30_subjects_unique_code_year_smer.sql` | applied 2026-07-30 | applied 2026-07-30 (after merging dev subject 46 into 1; incl. dropping `subjects_name_code_year_unique`) |
 
-## Pending on prod: `2026-07-30_quiz_lockdown_mode.sql`
+## Applied 2026-07-30: `2026-07-30_quiz_lockdown_mode.sql`
 
 Lockdown mode (#41): `quizzes."lockdownMode"` plus `quiz_attempts."focusLossCount"`/`"focusEvents"`.
 **Gates the deploy** — the quiz row mapper selects `lockdownMode` and the attempt mapper selects
@@ -37,7 +38,7 @@ Catalog-only (`ADD COLUMN` with constant defaults, PostgreSQL 11+): no rewrite, 
 Every existing quiz defaults to opted out, so nothing changes behaviour until an assistant turns it
 on per quiz.
 
-## Pending on prod: the two `2026-07-30_sessions_*` files
+## Applied 2026-07-30: the two `2026-07-30_sessions_*` files
 
 Both touch `sessions` and ship with the attendance heatmap (#14). Apply them in filename order —
 `last_opened_at` first, then `created_at_timestamptz`.
@@ -60,15 +61,15 @@ Both touch `sessions` and ship with the attendance heatmap (#14). Apply them in 
   left alone: no code does timezone arithmetic on them, and `attendances` is the largest table in
   the schema.
 
-## Pending on prod: `2026-07-29_feature_batch.sql`
+## Applied 2026-07-30: `2026-07-29_feature_batch.sql`
 
 One file covering #155, #158, #159, #163 and #171. It replaces the five per-feature files
 originally written for this batch (`invoice_dunning`, `document_templates`,
 `webauthn_credentials`, `login_events`, `refresh_tokens`), merged on 2026-07-29 because they
 ship as one deploy and applying a subset leaves the application half-migrated.
 
-Applied to **dev only**, by explicit decision: prod gets it when the current feature batch is
-finished, not before. Dev was verified directly on 2026-07-29 — all four tables and both
+Applied to **prod on 2026-07-30**, together with the rest of the batch, once the feature work was
+finished. Dev was verified directly on 2026-07-29 — all four tables and both
 `billing.invoices` columns are present.
 
 It is additive and `IF NOT EXISTS` throughout, so applying it to prod is safe to re-run and
@@ -93,9 +94,9 @@ The other three sections degrade quietly and do not gate: an absent `login_event
 empty history (which suppresses alerts rather than firing them), and absent
 `webauthn_credentials` / `document_templates` mean those features simply have no rows.
 
-## Pending: `2026-07-29_quiz_team_windows.sql`
+## Applied 2026-07-30: `2026-07-29_quiz_team_windows.sql`
 
-**Not applied to prod or dev.** Adds one table, `quiz_team_windows`, for proposal #52
+**Applied to prod and dev 2026-07-30.** Adds one table, `quiz_team_windows`, for proposal #52
 (per-team quiz availability windows). Additive and `IF NOT EXISTS` throughout — it creates a
 new table plus three indexes, touches no existing table, and changes no existing row.
 
@@ -108,9 +109,9 @@ fails, so quiz start would error. Apply it before or with the code that ships th
 quiz with no override rows behaves exactly as it does today, so there is no behaviour change for
 existing quizzes once applied.
 
-## Pending: `2026-07-29_published_flashcard_sets.sql`
+## Applied 2026-07-30: `2026-07-29_published_flashcard_sets.sql`
 
-**Not applied to prod or dev.** Adds two tables, `published_flashcard_sets` and
+**Applied to prod and dev 2026-07-30.** Adds two tables, `published_flashcard_sets` and
 `published_flashcards`, for proposal #54 (assistants publish curated flashcards to
 a subject's students).
 
@@ -177,9 +178,10 @@ This mattered because `AttendanceBaseRepository` reads the table inside a
 `Promise.all` with no feature flag or fallback, and
 `RetentionService.upsertAttendanceSummaries` writes it.
 
-## Pending: `2026-07-29_document_templates.sql`
+## Applied 2026-07-30 (via `feature_batch`): `2026-07-29_document_templates.sql`
 
-**Not yet applied to prod.** Creates `document_templates` for the faculty
+**Superseded — this standalone file no longer exists; its DDL ships inside
+`2026-07-29_feature_batch.sql`, applied to prod 2026-07-30.** Creates `document_templates` for the faculty
 "save as template" feature (proposal #171).
 
 Apply it before or together with the deploy that ships the feature:
@@ -192,9 +194,10 @@ bare integer (not an FK) because faculties are control-plane data and documents
 are tenant data, and `created_by` is `ON DELETE SET NULL` so a template survives
 its author's account being removed.
 
-## Pending: `2026-07-29_invoice_dunning.sql`
+## Applied 2026-07-30 (via `feature_batch`): `2026-07-29_invoice_dunning.sql`
 
-**Not yet applied to prod.** Adds `dunning_stage` / `dunning_last_sent_at` to
+**Superseded — this standalone file no longer exists; its DDL ships inside
+`2026-07-29_feature_batch.sql`, applied to prod 2026-07-30.** Adds `dunning_stage` / `dunning_last_sent_at` to
 `billing.invoices` plus a partial index, for overdue-invoice reminders
 (proposal #163).
 
@@ -211,7 +214,7 @@ service advances the stage conditionally (`WHERE dunning_stage = <expected>
 AND status = 'issued' AND paid_at IS NULL`), which is what makes overlapping
 runs and a payment landing mid-send safe.
 
-## Pending: `2026-07-29_subject_qr_rotate_interval.sql`
+## Applied 2026-07-30: `2026-07-29_subject_qr_rotate_interval.sql`
 
 **Not yet applied to prod.** Adds a nullable `qr_rotate_interval_sec` to `subjects`,
 making the rotating-QR cadence a per-subject setting instead of a client-side
@@ -234,9 +237,9 @@ by a CHECK constraint — consistent with the neighbouring `absenceThreshold` /
 `minAttendancePct` tuning columns, and it keeps a future bounds change from needing
 a second migration.
 
-## Pending: `2026-07-29_digest_cadence.sql`
+## Applied 2026-07-30: `2026-07-29_digest_cadence.sql`
 
-**Not applied to prod or dev.** Adds one column, `"digestCadence" VARCHAR(10) NOT NULL
+**Applied to prod and dev 2026-07-30.** Adds one column, `"digestCadence" VARCHAR(10) NOT NULL
 DEFAULT 'off'`, to both `assistants` and `students`, plus a CHECK constraint and one
 partial index per table, for proposal #71 (user-configurable digest cadence).
 
