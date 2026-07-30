@@ -38,6 +38,7 @@ export class QuizWriteRepository implements IQuizWriteRepository {
           drawCount:        dto.drawCount ?? null,
           drawMode:         dto.drawMode ?? "fixed",
           isPractice:       dto.isPractice ?? false,
+          lockdownMode:     dto.lockdownMode ?? false,
           drawBankId:       dto.drawBankId ?? null,
           drawTagIds:       dto.drawTagIds ?? null,
         })
@@ -73,6 +74,7 @@ export class QuizWriteRepository implements IQuizWriteRepository {
       if (dto.drawCount        !== undefined) values.drawCount        = dto.drawCount;
       if (dto.drawMode         !== undefined) values.drawMode         = dto.drawMode;
       if (dto.isPractice       !== undefined) values.isPractice       = dto.isPractice;
+      if (dto.lockdownMode     !== undefined) values.lockdownMode     = dto.lockdownMode;
       if (dto.drawBankId       !== undefined) values.drawBankId       = dto.drawBankId;
       if (dto.drawTagIds       !== undefined) values.drawTagIds       = dto.drawTagIds;
 

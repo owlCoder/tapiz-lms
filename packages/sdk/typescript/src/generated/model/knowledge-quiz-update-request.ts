@@ -32,6 +32,7 @@ export interface KnowledgeQuizUpdateRequest {
     'drawBankId'?: number | null;
     'drawTagIds'?: Array<number> | null;
     'isPractice'?: boolean;
+    'lockdownMode'?: boolean;
 }
 
 export const KnowledgeQuizUpdateRequestShowResultsAfterEnum = {

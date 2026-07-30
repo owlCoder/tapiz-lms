@@ -1,6 +1,9 @@
 import { Button } from "@tapizlabs/ui";
 import { Edit, Trash } from "@tapizlabs/ui";
 import { QuestionTagSelector } from "../QuestionTagSelector";
+// Direct path, not the feature barrel: this is a sibling module inside the same feature, and
+// importing through `features/knowledge` would make the barrel depend on its own children.
+import { MathText } from "../../shared/MathText";
 import type { QuestionWithTags } from "./types";
 
 interface QuestionCardProps {
@@ -42,7 +45,7 @@ export function QuestionCard({
             </span>
             <QuestionTagSelector questionTags={question.tags ?? []} />
           </div>
-          <p className="text-base font-medium text-txt-1">{question.text}</p>
+          <MathText as="p" text={question.text} className="text-base font-medium text-txt-1" />
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           <Button
@@ -77,7 +80,7 @@ export function QuestionCard({
                 option.is_correct ? "border-good bg-good" : "border-border-hi"
               } ${question.type === "multiple" ? "rounded-sm" : "rounded-full"}`}
             />
-            <span className={`text-sm ${option.is_correct ? "text-good" : "text-txt-3"}`}>{option.text}</span>
+            <MathText text={option.text} className={`text-sm ${option.is_correct ? "text-good" : "text-txt-3"}`} />
           </div>
         ))}
       </div>

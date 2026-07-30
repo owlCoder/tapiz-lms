@@ -1,0 +1,170 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import type { AttemptFocusEvent, AttemptFocusEventKind } from "../src/Domain/dto/knowledge/AttemptFocusEvent";
+
+process.env.JWT_SECRET = "test-secret";
+
+/**
+ * Lockdown mode (#41) — focus-loss recording.
+ *
+ * The feature's whole value depends on the record being trustworthy and on it never interfering
+ * with the exam, so these tests pin exactly two things:
+ *   1. What the SERVICE controls: timestamps are server-assigned, durations are clamped, batches
+ *      are bounded. A client cannot write fiction into what an assistant reads as evidence.
+ *   2. What the feature must NOT do: no auto-submit, no blocking, no branching on the count.
+ *
+ * The SQL that appends and caps the list is verified separately against a real database (the
+ * `jsonb_agg`/`ORDINALITY` expression cannot be exercised by a fake); here the repository is a spy
+ * so the service's normalisation is visible on its own.
+ */
+
+interface Captured {
+  attemptId?: number;
+  studentId?: number;
+  events?: AttemptFocusEvent[];
+  maxEvents?: number;
+  calls: number;
+}
+
+async function buildService(captured: Captured, recordResult: unknown = { ok: true, value: undefined }) {
+  const { QuizAttemptStartService } = await import(
+    "../src/Application/services/knowledge/QuizAttemptStartService"
+  );
+  return new QuizAttemptStartService(
+    {} as never,
+    {
+      recordFocusEvents: async (attemptId: number, studentId: number, events: AttemptFocusEvent[], maxEvents: number) => {
+        captured.attemptId = attemptId;
+        captured.studentId = studentId;
+        captured.events = events;
+        captured.maxEvents = maxEvents;
+        captured.calls++;
+        return recordResult;
+      },
+    } as never,
+    {} as never,
+  );
+}
+
+const ev = (kind: AttemptFocusEventKind, awayMs?: number | null) => ({ kind, awayMs });
+
+test("focus events: the server assigns `at`, so a client cannot backdate a departure", async () => {
+  // The record may be read as evidence about a specific student. A client-supplied timestamp would
+  // let a departure be placed inside a minute the student was demonstrably present.
+  const captured: Captured = { calls: 0 };
+  const service = await buildService(captured);
+  const before = Date.now();
+
+  await service.recordFocusEvents(10, 3, [
+    { kind: "window-blur", awayMs: 1200, at: "1999-01-01T00:00:00.000Z" } as never,
+  ]);
+
+  const at = Date.parse(captured.events![0].at);
+  assert.ok(at >= before && at <= Date.now(), "timestamp must come from the server clock");
+  assert.notEqual(captured.events![0].at, "1999-01-01T00:00:00.000Z");
+});
+
+test("focus events: successive events in one batch keep a distinct, increasing order", async () => {
+  // An alt-tab burst arrives as one request. Sharing a millisecond would make the list unorderable.
+  const captured: Captured = { calls: 0 };
+  const service = await buildService(captured);
+
+  await service.recordFocusEvents(10, 3, [
+    ev("window-blur", 100), ev("visibility-hidden", 200), ev("fullscreen-exit", 300),
+  ]);
+
+  const times = captured.events!.map((e) => Date.parse(e.at));
+  assert.deepEqual(times, [...times].sort((a, b) => a - b));
+  assert.equal(new Set(times).size, 3, "each event needs its own timestamp");
+});
+
+test("focus events: an implausible awayMs is recorded as unknown rather than as a measurement", async () => {
+  // `awayMs` can only come from the browser, so it is clamped rather than trusted. Storing a
+  // negative or absurd number would read as measured when it is not.
+  const captured: Captured = { calls: 0 };
+  const service = await buildService(captured);
+
+  await service.recordFocusEvents(10, 3, [
+    ev("window-blur", -5),
+    ev("window-blur", Number.NaN),
+    ev("window-blur", 99 * 24 * 60 * 60 * 1000),
+    ev("window-blur", undefined),
+    ev("window-blur", 4500),
+  ]);
+
+  const away = captured.events!.map((e) => e.awayMs);
+  assert.equal(away[0], null, "negative is not a duration");
+  assert.equal(away[1], null, "NaN is not a duration");
+  assert.equal(away[2], 24 * 60 * 60 * 1000, "absurd durations clamp to the one-day bound");
+  assert.equal(away[3], null, "absent means 'had not returned'");
+  assert.equal(away[4], 4500, "a plausible duration is kept exactly");
+});
+
+test("focus events: one request cannot write an unbounded batch", async () => {
+  const captured: Captured = { calls: 0 };
+  const service = await buildService(captured);
+
+  await service.recordFocusEvents(10, 3, Array.from({ length: 500 }, () => ev("window-blur", 10)));
+
+  assert.ok(captured.events!.length <= 20, `a batch must be bounded, got ${captured.events!.length}`);
+});
+
+test("focus events: an empty batch is a no-op that never reaches the database", async () => {
+  // The client flushes on a timer, so empty flushes are normal and must not cost a round trip —
+  // the serverless connection budget is the binding constraint during an exam.
+  const captured: Captured = { calls: 0 };
+  const service = await buildService(captured);
+
+  const result = await service.recordFocusEvents(10, 3, []);
+
+  assert.equal(result.ok, true);
+  assert.equal(captured.calls, 0);
+});
+
+test("focus events: the caller's own student id is passed through, never one from the payload", async () => {
+  // Ownership is enforced in SQL, but it can only be enforced on the id the service forwards.
+  const captured: Captured = { calls: 0 };
+  const service = await buildService(captured);
+
+  await service.recordFocusEvents(10, 42, [ev("window-blur", 10)]);
+
+  assert.equal(captured.studentId, 42);
+  assert.equal(captured.attemptId, 10);
+});
+
+test("focus events: a failed write surfaces as an error instead of a false success", async () => {
+  // A foreign or already-submitted attempt matches no row; that must not read as 'recorded'.
+  const captured: Captured = { calls: 0 };
+  const service = await buildService(captured, { ok: false, error: "nope", statusCode: 404 });
+
+  const result = await service.recordFocusEvents(10, 3, [ev("window-blur", 10)]);
+
+  assert.equal(result.ok, false);
+});
+
+test("lockdown is advisory: no code path branches on focusLossCount", async () => {
+  // The design rule, pinned as a test because it is the feature's whole ethical premise. A browser
+  // cannot tell cheating from an incoming call or a screen reader taking focus, so acting on this
+  // automatically would punish the wrong students. If a future change adds an auto-submit or a
+  // score penalty keyed on this field, this fails and the decision gets made deliberately.
+  const { readFileSync, readdirSync, statSync } = await import("node:fs");
+  const { join } = await import("node:path");
+
+  const offenders: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir)) {
+      const full = join(dir, entry);
+      if (statSync(full).isDirectory()) { walk(full); continue; }
+      if (!full.endsWith(".ts")) continue;
+      const src = readFileSync(full, "utf8");
+      // A comparison or conditional against the counter is what "acting on it" looks like.
+      if (/focusLossCount\s*(>=|<=|>|<|===|!==|==|!=)/.test(src)
+        || /if\s*\([^)]*focusLossCount/.test(src)) {
+        offenders.push(full);
+      }
+    }
+  };
+  walk(join(import.meta.dirname, "..", "src"));
+
+  assert.deepEqual(offenders, [], "focusLossCount must stay advisory — nothing may branch on it");
+});

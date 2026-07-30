@@ -393,6 +393,14 @@
     "errorStart": "Error starting quiz",
     "errorSubmit": "Error submitting quiz",
     "errorTimeExpired": "Time to submit has expired",
-    "errorQuizClosed": "The quiz submission deadline has passed"
+    "errorQuizClosed": "The quiz submission deadline has passed",
+    "lockdown": {
+      "active": "This quiz runs in fullscreen. Leaving it is recorded and visible to your assistant.",
+      "enterPrompt": "This quiz is taken in fullscreen.",
+      "enterAction": "Enter fullscreen",
+      "recorded_one": "{{count}} time away from the quiz was recorded. Carry on, this does not end your attempt.",
+      "recorded_other": "{{count}} times away from the quiz were recorded. Carry on, this does not end your attempt.",
+      "dismiss": "Got it"
+    }
   }
 }

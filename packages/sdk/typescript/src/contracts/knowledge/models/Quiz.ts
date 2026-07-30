@@ -20,6 +20,7 @@ export interface QuizSummaryDto {
   drawMode: QuizDrawMode;
   /** Ungraded self-study: unlimited retries, no grade written to the scoresheet. */
   isPractice: boolean;
+  lockdownMode: boolean;
   createdAt: string;
 }
 
@@ -51,6 +52,8 @@ export interface QuizAttemptStartDto {
   startedAt: string;
   expiresAt: string | null;
   draftAnswers: Record<number, number[]>;
+  /** Lockdown mode (#41): run the attempt fullscreen and report departures. Advisory, never blocks. */
+  lockdownMode: boolean;
 }
 
 export interface AttemptAnswerResultDto {

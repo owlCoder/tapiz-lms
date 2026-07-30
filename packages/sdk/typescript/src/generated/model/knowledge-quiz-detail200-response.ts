@@ -29,6 +29,7 @@ export interface KnowledgeQuizDetail200Response {
     'drawCount': number | null;
     'drawMode': KnowledgeQuizDetail200ResponseDrawModeEnum;
     'isPractice': boolean;
+    'lockdownMode': boolean;
     'createdAt': string;
     'shuffleQuestions': boolean;
     'shuffleOptions': boolean;

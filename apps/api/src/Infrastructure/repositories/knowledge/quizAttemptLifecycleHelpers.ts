@@ -1,7 +1,8 @@
-import { and, asc, eq, inArray, isNull } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { quizAttempts, questions, questionOptions, attemptAnswers } from "../../db/schema";
 import type { AttemptQuestionDto, SubmitAnswerDto } from "../../../Domain/dto/knowledge/QuizDto";
+import type { AttemptFocusEvent } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
 import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
 import { getValkeyClient } from "../../cache/valkeyClient";
 import {
@@ -128,6 +129,51 @@ export async function findAttemptQuestionsWithCache(
 
   valkey.setex(attemptQuestionsKey(attemptId), ATTEMPT_QUESTIONS_TTL_S, JSON.stringify(dto)).catch(() => {});
   return dto;
+}
+
+/**
+ * Appends focus-loss events to an attempt and bumps its counter (#41).
+ *
+ * The whole update is ONE statement built from the row's current values, because the alternative —
+ * read the array, append in JS, write it back — is a lost-update race the moment two events arrive
+ * close together, which is exactly what an alt-tab burst produces. `||` concatenates inside
+ * Postgres, so concurrent appends serialise on the row lock instead of overwriting each other.
+ *
+ * The trailing slice keeps only the newest `maxEvents`; `focusLossCount` is incremented separately
+ * so it stays truthful after the list is capped.
+ *
+ * Ownership and state live in the WHERE clause rather than in a preceding SELECT: a foreign
+ * attempt, or one already submitted, matches no row and reports false. That is one round trip
+ * instead of two on a path that fires during an exam.
+ */
+export async function appendFocusEvents(
+  db: Db,
+  attemptId: number,
+  studentId: number,
+  events: AttemptFocusEvent[],
+  maxEvents: number,
+): Promise<boolean> {
+  const result = await db
+    .update(quizAttempts)
+    .set({
+      focusLossCount: sql`${quizAttempts.focusLossCount} + ${events.length}`,
+      focusEvents: sql`(
+        SELECT COALESCE(jsonb_agg(e ORDER BY idx), '[]'::jsonb)
+        FROM (
+          SELECT e, idx
+          FROM jsonb_array_elements(${quizAttempts.focusEvents} || ${JSON.stringify(events)}::jsonb)
+            WITH ORDINALITY AS t(e, idx)
+          ORDER BY idx DESC
+          LIMIT ${maxEvents}
+        ) kept
+      )`,
+    })
+    .where(and(
+      eq(quizAttempts.id, attemptId),
+      eq(quizAttempts.student_id, studentId),
+      isNull(quizAttempts.submittedAt),
+    ));
+  return (result.rowCount ?? 0) > 0;
 }
 
 export async function saveDraftWithFallback(

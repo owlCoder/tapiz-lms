@@ -1,4 +1,5 @@
 import type { Result } from "../../../shared/result";
+import type { AttemptFocusEventKind } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
 import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
 import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
 import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
@@ -42,6 +43,9 @@ export class QuizAttemptService implements IQuizAttemptService {
 
   saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>> {
     return this.startService.saveDraft(attemptId, studentId, answers);
+  }
+  recordFocusEvents(attemptId: number, studentId: number, events: Array<{ kind: AttemptFocusEventKind; awayMs?: number | null }>): Promise<Result<void>> {
+    return this.startService.recordFocusEvents(attemptId, studentId, events);
   }
 
   submitAttempt(attemptId: number, studentId: number, dto: QuizSubmitDto): Promise<Result<AttemptResultDto>> {

@@ -4,6 +4,7 @@ import { qk } from "../../../../../shared/queryKeys";
 import { quizService } from "@tapizlabs/sdk/knowledge";
 import { Skeleton } from "@tapizlabs/ui";
 import { Check, CheckSquare, X } from "@tapizlabs/ui";
+import { MathText } from "../../shared/MathText";
 
 interface AttemptAnswerPanelProps {
   attemptId: number;
@@ -65,7 +66,7 @@ export function AttemptAnswerPanel({ attemptId, onClose }: AttemptAnswerPanelPro
                       {isCorrect ? <Check size={9} className="text-black" /> : <X size={9} className="text-black" />}
                     </span>
                     <p className="text-xs text-txt-1">
-                      {index + 1}. {answer.questionText}
+                      {index + 1}. <MathText text={answer.questionText} />
                     </p>
                   </div>
                   <span

@@ -7,6 +7,7 @@ import type {
   AttemptAnswerResultDto,
   SubmitAnswerDto,
 } from "../../../Domain/dto/knowledge/QuizDto";
+import type { AttemptFocusEvent } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
 import type { Result } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 
@@ -18,6 +19,7 @@ interface IQuizAttemptLifecycleRepository {
   findAttempt(attemptId: number): Promise<Result<QuizAttempt | null>>;
   findAttemptQuestions(attemptId: number): Promise<Result<AttemptQuestionDto[]>>;
   saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>>;
+  recordFocusEvents(attemptId: number, studentId: number, events: AttemptFocusEvent[], maxEvents: number): Promise<Result<void>>;
   submitAttempt(attemptId: number, studentId: number, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>>;
   findStudentAttempts(quizId: number, studentId: number): Promise<Result<QuizAttempt[]>>;
 }
@@ -62,6 +64,9 @@ export class QuizAttemptRepository implements IQuizAttemptRepository {
   }
   saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>> {
     return this.lifecycle.saveDraft(attemptId, studentId, answers);
+  }
+  recordFocusEvents(attemptId: number, studentId: number, events: AttemptFocusEvent[], maxEvents: number): Promise<Result<void>> {
+    return this.lifecycle.recordFocusEvents(attemptId, studentId, events, maxEvents);
   }
   submitAttempt(attemptId: number, studentId: number, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>> {
     return this.lifecycle.submitAttempt(attemptId, studentId, score, maxScore, answers);

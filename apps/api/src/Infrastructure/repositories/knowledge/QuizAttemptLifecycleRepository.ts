@@ -3,6 +3,7 @@ import type { Db } from "../../db/index";
 import { quizAttempts, questions } from "../../db/schema";
 import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
 import type { AttemptQuestionDto, SubmitAnswerDto } from "../../../Domain/dto/knowledge/QuizDto";
+import type { AttemptFocusEvent } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
 import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
@@ -25,6 +26,7 @@ import {
 import {
   findAttemptQuestionsWithCache,
   findAttemptWithCache,
+  appendFocusEvents,
   saveDraftWithFallback,
   submitAttemptTransaction,
 } from "./quizAttemptLifecycleHelpers";
@@ -176,6 +178,17 @@ export class QuizAttemptLifecycleRepository {
     } catch (dbErr) {
       this.logger.error("[QuizAttemptLifecycleRepository.saveDraft]", dbErr);
       return Err("Greška pri čuvanju nacrta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async recordFocusEvents(attemptId: number, studentId: number, events: AttemptFocusEvent[], maxEvents: number): Promise<Result<void>> {
+    try {
+      const recorded = await appendFocusEvents(this.db, attemptId, studentId, events, maxEvents);
+      if (!recorded) return ErrCode(MessageCode.ATTEMPT_NOT_FOUND_OR_SUBMITTED);
+      return Ok(undefined);
+    } catch (err) {
+      this.logger.error("[QuizAttemptLifecycleRepository.recordFocusEvents]", err);
+      return Err("Greška pri beleženju napuštanja pokušaja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

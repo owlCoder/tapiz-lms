@@ -1,0 +1,42 @@
+/* KaTeX theme integration (#44).
+ *
+ * KaTeX ships opinionated defaults that fight two things this app cares about: the 8 colour skins
+ * and the accessibility font-scale. Both are corrected here rather than per call site.
+ */
+
+/* KaTeX hardcodes `font-size: 1.21em`, which compounds when formulas nest and makes inline math
+ * visibly larger than the sentence around it. 1em keeps a formula the size of its prose; the
+ * relative unit is what keeps it responsive to the root font-size the accessibility setting
+ * changes (a px value here would freeze it, per the project's no-px-for-text rule). */
+.katex {
+  font-size: 1em;
+}
+
+/* Inherit the surrounding text colour so math follows the active skin and light/dark theme instead
+ * of KaTeX's own near-black default, which is unreadable on a dark surface. */
+.katex,
+.katex .mord,
+.katex .mbin,
+.katex .mrel,
+.katex .mopen,
+.katex .mclose,
+.katex .mpunct {
+  color: inherit;
+}
+
+/* Display math gets breathing room but must not inherit the centred block margins into a table cell
+ * or a tight list row, so the spacing is modest and vertical only. */
+.katex-display {
+  margin: 0.75em 0;
+  /* A long formula on a phone must scroll rather than force the whole page wide. */
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.25em;
+}
+
+/* A malformed formula renders as this node. KaTeX colours it #cc0000, which is off-palette and
+ * fails contrast on dark surfaces; the semantic warn token carries the same "this is wrong"
+ * meaning in every skin. */
+.katex-error {
+  color: var(--color-warn);
+}

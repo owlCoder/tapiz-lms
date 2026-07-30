@@ -16,6 +16,8 @@ export interface QuizSummaryDto {
   drawMode: "fixed" | "bank";
   /** Ungraded self-study: unlimited retries, no grade written to the scoresheet. */
   isPractice: boolean;
+  /** Lockdown mode (#41): the attempt runs fullscreen and departures are recorded. Never blocks. */
+  lockdownMode: boolean;
   createdAt: Date;
 }
 
@@ -49,6 +51,7 @@ export interface CreateQuizDto {
   drawBankId?: number | null;
   drawTagIds?: number[] | null;
   isPractice?: boolean;
+  lockdownMode?: boolean;
   questionIds?: number[];
 }
 
@@ -69,6 +72,7 @@ export interface UpdateQuizDto {
   drawBankId?: number | null;
   drawTagIds?: number[] | null;
   isPractice?: boolean;
+  lockdownMode?: boolean;
   questionIds?: number[];
 }
 
@@ -90,6 +94,8 @@ export interface QuizAttemptStartDto {
   startedAt: Date;
   expiresAt: Date | null;
   draftAnswers: Record<number, number[]>;
+  /** Lockdown mode (#41): the client runs the attempt fullscreen and reports departures. */
+  lockdownMode: boolean;
 }
 
 export interface SubmitAnswerDto {

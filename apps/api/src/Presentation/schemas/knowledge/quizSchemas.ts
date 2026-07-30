@@ -24,6 +24,7 @@ export const createQuizBodySchema = z.object({
   drawBankId:       id.nullable().optional(),
   drawTagIds:       z.array(id).nullable().optional(),
   isPractice:       z.boolean().optional(),
+  lockdownMode:     z.boolean().optional(),
 });
 
 export const updateQuizBodySchema = z.object({
@@ -44,6 +45,7 @@ export const updateQuizBodySchema = z.object({
   drawBankId:       id.nullable().optional(),
   drawTagIds:       z.array(id).nullable().optional(),
   isPractice:       z.boolean().optional(),
+  lockdownMode:     z.boolean().optional(),
 }).refine((v) => Object.keys(v).length > 0, { message: "Body ne sme biti prazan" });
 
 export const quizSubmitBodySchema = z.object({
@@ -55,6 +57,24 @@ export const quizSubmitBodySchema = z.object({
 
 export const saveDraftBodySchema = z.object({
   answers: z.record(z.string(), z.array(id)),
+});
+
+/**
+ * Focus-loss events reported by a lockdown-mode attempt (#41).
+ *
+ * `at` is deliberately NOT accepted from the client — the service stamps the time itself, so a
+ * caller cannot write misleading history into what an assistant may read as evidence. `awayMs` has
+ * to come from the browser (only it knows when focus returned) and is clamped in the service, so
+ * the schema only rejects the obviously invalid rather than trying to validate honesty here.
+ */
+export const recordFocusEventsBodySchema = z.object({
+  events: z
+    .array(z.object({
+      kind: z.enum(["fullscreen-exit", "visibility-hidden", "window-blur"]),
+      awayMs: z.number().int().nonnegative().nullable().optional(),
+    }))
+    .min(1)
+    .max(50),
 });
 
 // ── Per-team quiz availability windows (proposal #52) ─────────────────────────

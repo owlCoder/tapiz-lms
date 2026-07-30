@@ -13,7 +13,7 @@ import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
 import { parseParams } from "../../middleware/validate";
 import { parseBody } from "../../middleware/validate";
-import { attemptIdParamSchema, quizSubmitBodySchema, saveDraftBodySchema } from "../../schemas/knowledge/quizSchemas";
+import { attemptIdParamSchema, quizSubmitBodySchema, saveDraftBodySchema, recordFocusEventsBodySchema } from "../../schemas/knowledge/quizSchemas";
 import { flushQuizSubmissions } from "../../../Infrastructure/cache/quizSubmitFlush";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
@@ -63,6 +63,18 @@ export function createKnowledgeRouter(
       if (!isNaN(qId)) answers[qId] = v;
     }
     const result = await quizService.saveDraft(attemptId, c.get("user").sub, answers);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ ok: true }, 200);
+  });
+
+  // Lockdown mode (#41). Sits beside the draft route and shares its shape: student-owned, fired
+  // during a live attempt, and never allowed to fail the attempt itself. Ownership and "still
+  // open" are enforced in the repository's WHERE clause, so a foreign or submitted attempt is a
+  // 404-equivalent rather than a silent write.
+  r.post("/attempts/:attemptId/focus-events", authenticate, authorize("student"), async (c) => {
+    const { attemptId } = parseParams(c, attemptIdParamSchema);
+    const body = await parseBody(c, recordFocusEventsBodySchema);
+    const result = await quizService.recordFocusEvents(attemptId, c.get("user").sub, body.events);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ ok: true }, 200);
   });

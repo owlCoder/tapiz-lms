@@ -7,6 +7,7 @@ import {
   AttemptLoadingState,
   AttemptResultView,
   useCountdown,
+  useLockdownMode,
   useQuizAttemptManager,
 } from "./quiz-attempt";
 
@@ -26,6 +27,13 @@ export default function QuizAttemptPage() {
   });
 
   const remaining = useCountdown(manager.attempt?.expiresAt ?? null, manager.submitAttempt);
+
+  // Lockdown (#41) only runs while an attempt is actually open, so a result screen or an error
+  // does not keep listening for departures.
+  const lockdown = useLockdownMode(
+    manager.phase === "attempt" && (manager.attempt?.lockdownMode ?? false),
+    manager.attempt?.attemptId ?? null,
+  );
 
   const handleBack = useCallback(() => {
     navigate(-1);
@@ -55,6 +63,7 @@ export default function QuizAttemptPage() {
   return (
     <AttemptInProgressView
       attempt={attempt}
+      lockdown={lockdown}
       currentQ={manager.currentQ}
       answers={manager.answers}
       remaining={remaining}

@@ -34,6 +34,7 @@ export interface KnowledgeQuizUpdate200Response {
     'drawBankId': number | null;
     'drawTagIds': Array<number> | null;
     'isPractice': boolean;
+    'lockdownMode': boolean;
     'createdAt': string;
     'updatedAt': string;
 }

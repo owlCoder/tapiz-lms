@@ -1,3 +1,4 @@
+import { MathText } from "../../shared/MathText";
 import type { QuestionDrawDto } from "../../../models/QuestionBank";
 
 interface DrawnQuestionsListProps {
@@ -19,7 +20,7 @@ export function DrawnQuestionsList({ t, drawn }: DrawnQuestionsListProps) {
               {index + 1}.
             </span>
             <div className="flex-1 space-y-2">
-              <p className="text-sm font-medium text-txt-1">{question.text}</p>
+              <MathText as="p" text={question.text} className="text-sm font-medium text-txt-1" />
               {question.tags && question.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
                   {question.tags.map((tag) => (

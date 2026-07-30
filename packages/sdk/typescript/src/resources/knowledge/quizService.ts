@@ -77,6 +77,18 @@ export const quizService = {
   saveDraft: (attemptId: number, answers: Record<number, number[]>) =>
     apiClient.patch<{ ok: boolean }>(`/knowledge/attempts/${attemptId}/draft`, { answers }),
 
+  /**
+   * Reports departures from a lockdown-mode attempt (#41).
+   *
+   * `at` is intentionally not part of the payload — the server stamps each event, so the record
+   * cannot be backdated by a client. Advisory only: the response never affects the attempt.
+   */
+  recordFocusEvents: (
+    attemptId: number,
+    events: { kind: "fullscreen-exit" | "visibility-hidden" | "window-blur"; awayMs?: number | null }[],
+  ) =>
+    apiClient.post<{ ok: boolean }>(`/knowledge/attempts/${attemptId}/focus-events`, { events }),
+
   submit: (attemptId: number, answers: { questionId: number; selectedOptions: number[] }[]) =>
     apiClient.post<AttemptResultDto>(`/knowledge/attempts/${attemptId}/submit`, { answers }),
 

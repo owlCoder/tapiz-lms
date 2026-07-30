@@ -6,9 +6,11 @@ import { AttemptTopBar } from "./AttemptTopBar";
 import { AttemptQuestionNav } from "./AttemptQuestionNav";
 import { AttemptQuestionBody } from "./AttemptQuestionBody";
 import { AttemptBottomNav } from "./AttemptBottomNav";
+import { AttemptLockdownBanner } from "./AttemptLockdownBanner";
 
 export function AttemptInProgressView({
   attempt,
+  lockdown,
   currentQ,
   answers,
   remaining,
@@ -37,6 +39,16 @@ export function AttemptInProgressView({
         submitPending={isSubmitPending}
         onSubmit={onOpenSubmitConfirm}
       />
+
+      {attempt.lockdownMode && (
+        <AttemptLockdownBanner
+          isFullscreen={lockdown.isFullscreen}
+          lossCount={lockdown.lossCount}
+          showWarning={lockdown.showWarning}
+          onDismissWarning={lockdown.dismissWarning}
+          onEnterFullscreen={lockdown.enterFullscreen}
+        />
+      )}
 
       <AttemptQuestionNav
         questions={attempt.questions}

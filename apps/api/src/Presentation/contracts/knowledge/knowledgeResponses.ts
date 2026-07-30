@@ -163,6 +163,11 @@ export const quizSummarySchema = z.object({
   drawCount: z.int().nullable(),
   drawMode: z.enum(["fixed", "bank"]),
   isPractice: z.boolean(),
+  // `.default(false)` mirrors the column (NOT NULL DEFAULT FALSE) rather than the omission being
+  // an error: a quiz row read through a projection that predates this field, or a Valkey-cached
+  // detail written before the deploy, has no value to send and 'not in lockdown' is the correct
+  // reading. Consumers still always receive a boolean.
+  lockdownMode: z.boolean().default(false),
   createdAt: z.string(),
 });
 
@@ -210,6 +215,11 @@ export const quizModelSchema = z.object({
   drawBankId: z.int().nullable(),
   drawTagIds: z.array(z.int()).nullable(),
   isPractice: z.boolean(),
+  // `.default(false)` mirrors the column (NOT NULL DEFAULT FALSE) rather than the omission being
+  // an error: a quiz row read through a projection that predates this field, or a Valkey-cached
+  // detail written before the deploy, has no value to send and 'not in lockdown' is the correct
+  // reading. Consumers still always receive a boolean.
+  lockdownMode: z.boolean().default(false),
   createdAt: z.string(),
   updatedAt: z.string(),
 });

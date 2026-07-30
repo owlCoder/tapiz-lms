@@ -9,6 +9,11 @@
 @import "./css/finder-motion.css";
 @import "./features/landing/styles/effects.css";
 @import "./features/slides/styles/slides.css";
+/* KaTeX (#44) — math typesetting in question text. The stylesheet is ~25KB, but its 20 woff2 font
+   files are referenced only through @font-face, so a browser fetches them the first time a formula
+   actually renders and never for the majority of quizzes that contain no math. */
+@import "katex/dist/katex.min.css";
+@import "./css/math.css";
 
 @source "./**/*.{ts,tsx}";
 /* Design-system components carry their own Tailwind classes (rounded-md,

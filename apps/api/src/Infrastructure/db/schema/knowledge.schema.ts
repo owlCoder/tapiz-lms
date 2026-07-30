@@ -6,6 +6,7 @@ import { sql } from "drizzle-orm";
 import { assistants, students } from "./auth.schema";
 import { subjects } from "./subject.schema";
 import { projectTeams } from "./team.schema";
+import type { AttemptFocusEvent } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
 
 export const questionBanks = pgTable("question_banks", {
   id:           serial("id").primaryKey(),
@@ -76,6 +77,13 @@ export const quizzes = pgTable("quizzes", {
   // QuizAttemptStartService (skips the maxAttempts guard) and QuizCrudService (forces
   // scoreColumnId to null, which is what the submit-buffer already reads to skip grading).
   isPractice:       boolean("isPractice").notNull().default(false),
+  /**
+   * Lockdown mode (#41): the attempt runs fullscreen and leaving it is recorded.
+   *
+   * Off by default so no existing quiz changes behaviour on deploy. It never blocks or auto-submits
+   * — see `quiz_attempts.focusLossCount` for why the signal is advisory.
+   */
+  lockdownMode:     boolean("lockdownMode").notNull().default(false),
   createdAt:        timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   updatedAt:        timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
@@ -103,6 +111,27 @@ export const quizAttempts = pgTable("quiz_attempts", {
   score:         doublePrecision("score"),
   maxScore:      doublePrecision("maxScore"),
   draftAnswers:  jsonb("draftAnswers").default({}),
+  /**
+   * How many times the student left the attempt while lockdown mode was on (#41).
+   *
+   * A COUNTER RATHER THAN A VERDICT: leaving the tab is not proof of cheating. An incoming call, an
+   * OS notification and a screen-reader switch all fire the same browser events, so this is an
+   * advisory signal an assistant interprets, never something the system acts on by itself — the
+   * attempt is never auto-submitted and access is never revoked. That is the difference between
+   * proctoring and surveillance, and it is why nothing in the codebase branches on this value.
+   */
+  focusLossCount: integer("focusLossCount").notNull().default(0),
+  /**
+   * The most recent focus-loss events (`{ at, kind, awayMs }`), newest last, capped in the service.
+   *
+   * The count alone cannot distinguish a notification banner from ten minutes in another window, so
+   * the durations are what make the number readable. Capped and stored inline as JSONB rather than
+   * as rows in their own table: writing one row per event would put an INSERT on the exam hot path
+   * and a JOIN on every result view, and the serverless connection budget (Aiven free tier, pool
+   * max 1 per warm instance) is the binding constraint during an exam when the whole class is
+   * active at once.
+   */
+  focusEvents:   jsonb("focusEvents").$type<AttemptFocusEvent[]>().notNull().default([]),
 }, (t) => [
   index("idx_quiz_attempts_student").on(t.student_id),
   uniqueIndex("uq_quiz_attempt_active").on(t.quiz_id, t.student_id).where(sql`${t.submittedAt} IS NULL`),

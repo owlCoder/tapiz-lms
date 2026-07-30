@@ -393,6 +393,14 @@
     "errorStart": "Greška pri pokretanju kviza",
     "errorSubmit": "Greška pri predaji",
     "errorTimeExpired": "Vreme za predaju je isteklo",
-    "errorQuizClosed": "Rok za predaju kviza je istekao"
+    "errorQuizClosed": "Rok za predaju kviza je istekao",
+    "lockdown": {
+      "active": "Kviz se polaže u režimu punog ekrana. Ako izađete, to se beleži i vidi ga vaš asistent.",
+      "enterPrompt": "Ovaj kviz se polaže u punom ekranu.",
+      "enterAction": "Uključi pun ekran",
+      "recorded_one": "Zabeležen je {{count}} izlazak sa kviza. Nastavite mirno, ovo ne prekida vaš pokušaj.",
+      "recorded_other": "Zabeleženo je {{count}} izlazaka sa kviza. Nastavite mirno, ovo ne prekida vaš pokušaj.",
+      "dismiss": "U redu"
+    }
   }
 }

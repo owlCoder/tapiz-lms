@@ -7,6 +7,7 @@ import type { IQuizTeamWindowRepository } from "../../../Domain/repositories/kno
 import { isWithinWindow } from "./QuizAvailabilityService";
 import type { AttemptQuestionDto, QuizAttemptStartDto, QuizDetailDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { QuestionDetailDto } from "../../../Domain/dto/knowledge/QuestionBankDto";
+import type { AttemptFocusEvent, AttemptFocusEventKind } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
 import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
 import { shuffle } from "./quizScoringHelper";
 import { cacheWithFallback } from "../../../Infrastructure/cache/cacheWithFallback";
@@ -20,6 +21,40 @@ import {
   hasAttemptExpired,
   scoreAttemptQuestions,
 } from "./quizAttemptHelpers";
+
+/**
+ * How many focus events one request may carry (#41).
+ *
+ * The client batches events between flushes, so a burst is legitimate; this only bounds how much a
+ * single call can write. Extra entries are dropped rather than rejected, because failing the whole
+ * request would lose the real events at the front of the batch to protect against the tail.
+ */
+const MAX_FOCUS_EVENTS_PER_REQUEST = 20;
+
+/**
+ * How many events are kept on the attempt row.
+ *
+ * Enough to show a pattern, few enough that the JSONB column cannot grow without bound during a
+ * long exam. `focusLossCount` keeps counting past this, so the cap costs detail and never the
+ * number itself.
+ */
+const MAX_FOCUS_EVENTS_STORED = 50;
+
+/** A day, as an upper bound on a plausible away-duration; anything beyond it is a broken clock. */
+const MAX_AWAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Accepts a client-measured duration only when it is a plausible one.
+ *
+ * Only the browser can know when focus returned, so this value cannot be derived server-side. It
+ * can, however, be checked for sanity: a negative or absurd number is recorded as `null` ("did not
+ * come back / unknown") rather than as a figure an assistant might read as measured.
+ */
+function clampAwayMs(value: number | null | undefined): number | null {
+  if (value === null || value === undefined) return null;
+  if (!Number.isFinite(value) || value < 0) return null;
+  return Math.min(Math.round(value), MAX_AWAY_MS);
+}
 
 export class QuizAttemptStartService {
   constructor(
@@ -162,6 +197,39 @@ export class QuizAttemptStartService {
     return this.quizAttemptRepo.saveDraft(attemptId, studentId, answers);
   }
 
+  /**
+   * Records that a student left a lockdown-mode attempt (#41).
+   *
+   * The timestamp is assigned HERE rather than taken from the request. The client already controls
+   * whether it reports the event at all, so accepting its clock would add nothing but a way to
+   * write misleading history into a record an assistant may later read as evidence — a fabricated
+   * `at` could place a departure inside a minute the student was demonstrably present.
+   * `awayMs` is client-measured (only the browser knows when focus came back) and is therefore
+   * clamped, not trusted: a negative or absurd duration is stored as `null`, which reads as
+   * "unknown", instead of as a number that looks measured.
+   *
+   * Ownership, and the attempt still being open, are enforced in the repository's WHERE clause.
+   */
+  async recordFocusEvents(
+    attemptId: number,
+    studentId: number,
+    events: Array<{ kind: AttemptFocusEventKind; awayMs?: number | null }>,
+  ): Promise<Result<void>> {
+    if (events.length === 0) return Ok(undefined);
+
+    const now = Date.now();
+    const normalized: AttemptFocusEvent[] = events
+      .slice(0, MAX_FOCUS_EVENTS_PER_REQUEST)
+      .map((event, index) => ({
+        // Successive events in one batch would otherwise share a timestamp and lose their order.
+        at: new Date(now + index).toISOString(),
+        kind: event.kind,
+        awayMs: clampAwayMs(event.awayMs),
+      }));
+
+    return this.quizAttemptRepo.recordFocusEvents(attemptId, studentId, normalized, MAX_FOCUS_EVENTS_STORED);
+  }
+
   async startAttempt(quizId: number, studentId: number): Promise<Result<QuizAttemptStartDto>> {
     const quizResult = await this.loadQuiz(quizId);
     if (!quizResult.ok) return quizResult;
@@ -263,6 +331,7 @@ export class QuizAttemptStartService {
         startedAt: active.startedAt,
         expiresAt,
         draftAnswers: active.draftAnswers ?? {},
+        lockdownMode: quiz.lockdownMode ?? false,
       });
     }
 
@@ -323,6 +392,7 @@ export class QuizAttemptStartService {
       startedAt: attempt.startedAt,
       expiresAt,
       draftAnswers: attempt.draftAnswers ?? {},
+      lockdownMode: quiz.lockdownMode ?? false,
     });
   }
 }

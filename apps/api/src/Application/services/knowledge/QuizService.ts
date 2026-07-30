@@ -1,4 +1,5 @@
 import type { Result } from "../../../shared/result";
+import type { AttemptFocusEventKind } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Quiz } from "../../../Domain/models/Quiz";
 import type {
@@ -59,6 +60,7 @@ export class QuizService implements IQuizService {
 
   startAttempt(quizId: number, studentId: number): Promise<Result<QuizAttemptStartDto>> { return this.attempt.startAttempt(quizId, studentId); }
   saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>> { return this.attempt.saveDraft(attemptId, studentId, answers); }
+  recordFocusEvents(attemptId: number, studentId: number, events: Array<{ kind: AttemptFocusEventKind; awayMs?: number | null }>): Promise<Result<void>> { return this.attempt.recordFocusEvents(attemptId, studentId, events); }
   submitAttempt(attemptId: number, studentId: number, dto: QuizSubmitDto): Promise<Result<AttemptResultDto>> { return this.attempt.submitAttempt(attemptId, studentId, dto); }
   getAttemptResult(attemptId: number, studentId: number): Promise<Result<AttemptResultDto>> { return this.attempt.getAttemptResult(attemptId, studentId); }
   getMyAttempts(quizId: number, studentId: number): Promise<Result<AttemptResultDto[]>> { return this.attempt.getMyAttempts(quizId, studentId); }

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { AttemptQuestionDto } from "../../../features/knowledge";
+import { MathText } from "../../../features/knowledge";
 import * as Icon from "@tapizlabs/ui";
 
 interface AttemptQuestionBodyProps {
@@ -31,9 +32,11 @@ export function AttemptQuestionBody({
               label: question.points === 1 ? t("attempt.pointSingular") : t("attempt.pointPlural"),
             })}
           </p>
-          <p className="font-display text-base leading-relaxed text-txt-1">
-            {question.text}
-          </p>
+          <MathText
+            as="p"
+            text={question.text}
+            className="font-display text-base leading-relaxed text-txt-1"
+          />
           <p className="mt-1 text-xs text-txt-4">
             {question.type === "single"
               ? t("attempt.hintSingle")
@@ -70,9 +73,10 @@ export function AttemptQuestionBody({
                 >
                   {selected && <Icon.Check size={10} className="text-black" />}
                 </span>
-                <span className={`text-sm ${selected ? "text-txt-1" : "text-txt-2"}`}>
-                  {option.text}
-                </span>
+                <MathText
+                  text={option.text}
+                  className={`text-sm ${selected ? "text-txt-1" : "text-txt-2"}`}
+                />
               </button>
             );
           })}

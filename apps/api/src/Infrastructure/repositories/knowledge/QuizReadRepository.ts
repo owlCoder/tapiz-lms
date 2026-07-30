@@ -42,6 +42,7 @@ export class QuizReadRepository implements IQuizReadRepository {
           drawCount:        quizzes.drawCount,
           drawMode:         quizzes.drawMode,
           isPractice:       quizzes.isPractice,
+          lockdownMode:     quizzes.lockdownMode,
         })
         .from(quizzes)
         .leftJoin(quizQuestions, eq(quizQuestions.quiz_id, quizzes.id))
@@ -54,6 +55,7 @@ export class QuizReadRepository implements IQuizReadRepository {
         drawCount:        r.drawCount ?? null,
         drawMode:         r.drawMode as "fixed" | "bank",
         isPractice:       r.isPractice,
+        lockdownMode:     r.lockdownMode,
         showResultsAfter: r.showResultsAfter as "submission" | "closing",
         status: getQuizStatus(r.opensAt, r.closesAt),
       })));
@@ -86,6 +88,7 @@ export class QuizReadRepository implements IQuizReadRepository {
             drawCount:        quizzes.drawCount,
             drawMode:         quizzes.drawMode,
           isPractice:       quizzes.isPractice,
+          lockdownMode:     quizzes.lockdownMode,
           })
           .from(quizzes)
           .leftJoin(quizQuestions, eq(quizQuestions.quiz_id, quizzes.id))
@@ -103,6 +106,7 @@ export class QuizReadRepository implements IQuizReadRepository {
           drawCount:        r.drawCount ?? null,
           drawMode:         r.drawMode as "fixed" | "bank",
         isPractice:       r.isPractice,
+        lockdownMode:     r.lockdownMode,
           showResultsAfter: r.showResultsAfter as "submission" | "closing",
           status: getQuizStatus(r.opensAt, r.closesAt),
         })),
@@ -147,6 +151,7 @@ export class QuizReadRepository implements IQuizReadRepository {
         drawCount:        q.drawCount ?? null,
         drawMode:         q.drawMode as "fixed" | "bank",
         isPractice:       q.isPractice,
+        lockdownMode:     q.lockdownMode,
         drawBankId:       q.drawBankId,
         drawTagIds:       (q.drawTagIds as number[] | null) ?? null,
         questionCount:    questionIds.length,

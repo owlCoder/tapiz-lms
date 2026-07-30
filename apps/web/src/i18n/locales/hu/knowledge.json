@@ -393,6 +393,14 @@
     "errorStart": "Hiba a kvíz indításakor",
     "errorSubmit": "Hiba a kvíz beküldésekor",
     "errorTimeExpired": "A beküldési határidő lejárt",
-    "errorQuizClosed": "A kvíz beküldési határideje elmúlt"
+    "errorQuizClosed": "A kvíz beküldési határideje elmúlt",
+    "lockdown": {
+      "active": "Ez a kvíz teljes képernyőn zajlik. A kilépést rögzítjük, és az oktató látja.",
+      "enterPrompt": "Ezt a kvízt teljes képernyőn kell kitölteni.",
+      "enterAction": "Teljes képernyő",
+      "recorded_one": "{{count}} kilépést rögzítettünk. Nyugodtan folytassa, ez nem zárja le a próbálkozását.",
+      "recorded_other": "{{count}} kilépést rögzítettünk. Nyugodtan folytassa, ez nem zárja le a próbálkozását.",
+      "dismiss": "Rendben"
+    }
   }
 }

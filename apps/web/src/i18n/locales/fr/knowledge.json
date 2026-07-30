@@ -393,6 +393,14 @@
     "errorStart": "Erreur lors du démarrage du quiz",
     "errorSubmit": "Erreur lors de la soumission du quiz",
     "errorTimeExpired": "Le délai de soumission a expiré",
-    "errorQuizClosed": "La date limite de soumission du quiz est dépassée"
+    "errorQuizClosed": "La date limite de soumission du quiz est dépassée",
+    "lockdown": {
+      "active": "Ce quiz se déroule en plein écran. Toute sortie est enregistrée et visible par votre assistant.",
+      "enterPrompt": "Ce quiz se passe en plein écran.",
+      "enterAction": "Passer en plein écran",
+      "recorded_one": "{{count}} sortie du quiz a été enregistrée. Continuez, cela ne met pas fin à votre tentative.",
+      "recorded_other": "{{count}} sorties du quiz ont été enregistrées. Continuez, cela ne met pas fin à votre tentative.",
+      "dismiss": "Compris"
+    }
   }
 }

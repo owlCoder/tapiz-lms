@@ -18,6 +18,8 @@ export class Quiz {
   drawBankId!: number | null;
   drawTagIds!: number[] | null;
   isPractice!: boolean;
+  /** Lockdown mode (#41): run the attempt fullscreen and record departures. Advisory only. */
+  lockdownMode!: boolean;
   createdAt!: Date;
   updatedAt!: Date;
 }
