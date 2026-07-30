@@ -3,7 +3,7 @@ import type { IFormService } from "../../../Domain/services/form/IFormService";
 import type { IFormStudentService } from "../../../Domain/services/form/IFormStudentService";
 import { sendError } from "../../middleware/errorHandler";
 import { structuredError } from "../../../shared/result";
-import { MessageCode } from "../../../shared/errorCode";
+import { MessageCode, StatusByMessageCode } from "../../../shared/errorCode";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
 import {
@@ -48,7 +48,9 @@ export function createFormRouter(formService: IFormService, formStudentService: 
         svc.getPublicResponsesData(params.token),
       ]);
       if (!statsResult.ok) return sendError(c, statsResult.error, statsResult.statusCode);
-      if (!statsResult.value) return c.json({ error: "Forma nije pronađena" }, 404);
+      if (!statsResult.value) {
+        return sendError(c, structuredError(MessageCode.FORM_NOT_FOUND), StatusByMessageCode[MessageCode.FORM_NOT_FOUND]);
+      }
       if (!dataResult.ok) return sendError(c, dataResult.error, dataResult.statusCode);
       return respond(c, getPublicFormResultsContract, 200, { stats: statsResult.value, data: dataResult.value ?? null });
     },

@@ -90,7 +90,10 @@ test("formGetPublic: legacy behavior preserved — a null result is sent through
   assert.equal(body, null);
 });
 
-test("formGetPublicResults: a missing form surfaces the legacy ad-hoc 404 body (not the errorEnvelope shape)", async () => {
+test("formGetPublicResults: a missing form answers with the standard error envelope", async () => {
+  // This route used to reply `{ error: "Forma nije pronađena" }` — a shape its own contract does
+  // not declare, carrying Serbian prose the frontend cannot translate. On a public results link,
+  // which is exactly where a wrong or expired token lands, that reached the user untranslated.
   const app = await buildApp({
     getResponseStatsByToken: async () => ({ ok: true, value: null }),
     getPublicResponsesData: async () => ({ ok: true, value: null }),
@@ -99,8 +102,9 @@ test("formGetPublicResults: a missing form surfaces the legacy ad-hoc 404 body (
   const res = await app.request("/forms/public/tok-missing/results");
 
   assert.equal(res.status, 404);
-  const body = (await res.json()) as { error: string };
-  assert.equal(body.error, "Forma nije pronađena");
+  const body = (await res.json()) as { code: string; message: string };
+  assert.equal(body.code, "FORM_NOT_FOUND");
+  assert.equal("error" in body, false);
 });
 
 test("formGetPublicResults: a found form returns stats + data as 200", async () => {
