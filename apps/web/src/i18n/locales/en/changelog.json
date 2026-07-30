@@ -159,5 +159,9 @@
   "v26_4_10_scoresheets": "Score sheets with automatic totals and CSV export",
   "v26_4_10_analytics": "Attendance analytics per subject and student",
   "v26_4_10_roles": "Four user roles - student, assistant, manager, administrator",
-  "v2_260726_android_sync": "The Android app supports timetables and resource booking"
+  "v2_260726_android_sync": "The Android app supports timetables and resource booking",
+  "v2_300726_shared_subject_materials": "Documents and presentations are now shared across everyone teaching a subject. Colleagues see each other's files and can edit them, unless a file is shared as view only.",
+  "v2_300726_dialog_actions": "Dialog buttons now stay in place at the bottom, so you no longer have to scroll to the end of a long dialog to confirm.",
+  "v2_300726_flashcards_labels": "Fixed missing labels on the flashcards tab.",
+  "v2_300726_landing_refresh": "A refreshed look and clearer wording on the home page."
 }

@@ -159,5 +159,9 @@
   "v26_4_10_scoresheets": "Pontlapok automatikus összesítéssel és CSV exporttal",
   "v26_4_10_analytics": "Jelenléti analitika tantárgyanként és hallgatónként",
   "v26_4_10_roles": "Négy felhasználói szerepkör - hallgató, asszisztens, menedzser, adminisztrátor",
-  "v2_260726_android_sync": "Az Android alkalmazás támogatja az órarendet és az erőforrás-foglalást"
+  "v2_260726_android_sync": "Az Android alkalmazás támogatja az órarendet és az erőforrás-foglalást",
+  "v2_300726_shared_subject_materials": "A dokumentumokat és a bemutatókat mostantól közösen használja mindenki, aki az adott tárgyat tanítja. A kollégák látják és szerkeszthetik egymás fájljait, kivéve ha egy fájl csak megtekintésre van megosztva.",
+  "v2_300726_dialog_actions": "A párbeszédablakok gombjai mostantól alul maradnak, így nem kell a végéig görgetni a megerősítéshez.",
+  "v2_300726_flashcards_labels": "Javítottuk a tanulókártyák fülén hiányzó feliratokat.",
+  "v2_300726_landing_refresh": "Frissített megjelenés és érthetőbb szövegek a kezdőlapon."
 }

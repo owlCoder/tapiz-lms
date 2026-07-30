@@ -159,5 +159,9 @@
   "v26_4_10_scoresheets": "Feuilles de scores avec totaux automatiques et export CSV",
   "v26_4_10_analytics": "Analytique de présence par matière et par étudiant",
   "v26_4_10_roles": "Quatre rôles utilisateur - étudiant, assistant, gestionnaire, administrateur",
-  "v2_260726_android_sync": "L'application Android prend en charge les emplois du temps et la réservation de ressources"
+  "v2_260726_android_sync": "L'application Android prend en charge les emplois du temps et la réservation de ressources",
+  "v2_300726_shared_subject_materials": "Les documents et les présentations sont désormais partagés entre toutes les personnes qui enseignent une matière. Chacun voit et peut modifier les fichiers des autres, sauf si un fichier est partagé en lecture seule.",
+  "v2_300726_dialog_actions": "Les boutons des boîtes de dialogue restent maintenant en bas : plus besoin de faire défiler jusqu'au bout pour valider.",
+  "v2_300726_flashcards_labels": "Correction des libellés manquants dans l'onglet des cartes mémoire.",
+  "v2_300726_landing_refresh": "Un design rafraîchi et des textes plus clairs sur la page d'accueil."
 }

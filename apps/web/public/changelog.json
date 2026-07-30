@@ -1,5 +1,29 @@
 [
   {
+    "version": "2.300726-w",
+    "date": "2026-07-30",
+    "tag": "release",
+    "expiryDays": 14,
+    "changes": [
+      {
+        "key": "v2_300726_shared_subject_materials",
+        "type": "fix"
+      },
+      {
+        "key": "v2_300726_dialog_actions",
+        "type": "fix"
+      },
+      {
+        "key": "v2_300726_flashcards_labels",
+        "type": "fix"
+      },
+      {
+        "key": "v2_300726_landing_refresh",
+        "type": "improved"
+      }
+    ]
+  },
+  {
     "version": "2.280726-w",
     "date": "2026-07-28",
     "tag": "release",
