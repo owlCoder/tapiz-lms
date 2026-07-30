@@ -35,6 +35,48 @@ export class AttendanceScanService {
     private readonly subjectEnrollmentRepo: ISubjectEnrollmentRepository,
   ) {}
 
+  /**
+   * Runs the atomic scan for a session whose subject is already known.
+   *
+   * Returns the script's verdict, or `null` when the caller must fall back to the DB path —
+   * either the session key was gone (`no_session`) or enrollment was refused before the script
+   * could run, in which case `refusal` carries the response to return as-is.
+   *
+   * The enrollment warm-up is not an optimization. The Lua script reads SISMEMBER on the
+   * enrollment set, so a missing key (TTL expiry, eviction, or a subject never warmed on this
+   * instance) makes SISMEMBER return 0, which the script reports as `not_enrolled` — locking out
+   * genuinely enrolled students. Warming first and telling the script whether the set is
+   * authoritative is what prevents that. When warming fails the script cannot enforce enrollment
+   * at all, so it is checked against the DB here rather than letting an unenrolled scan through.
+   */
+  private async tryAtomicScan(
+    entry: { sessionId: number; studentId: number; tokenAtScan: string; recordedAt: string },
+    token: string,
+    nowSeconds: number,
+    session: { subjectId: number; sessionType: SessionType; assistantId: number },
+  ): Promise<{ result: string } | { refusal: Result<ScanResult> } | null> {
+    const enrollmentReady = await this.ensureEnrollmentWarm(session.subjectId);
+    if (!enrollmentReady) {
+      const enrolled = await this.enrollmentChecker.isStudentEnrolled(entry.studentId, session.subjectId);
+      if (!enrolled.ok) return { refusal: enrolled };
+      if (!enrolled.value) return { refusal: notEnrolled() };
+    }
+
+    const result = await atomicScan({
+      entry,
+      token,
+      sessionScanKey: sessionScanKey(entry.sessionId),
+      enrollmentKey: enrollmentSetKey(session.subjectId),
+      enrollmentKeyPopulated: enrollmentReady,
+      nowSeconds,
+      subjectId: session.subjectId,
+      sessionType: session.sessionType,
+      assistantId: session.assistantId,
+    });
+
+    return result === "no_session" ? null : { result };
+  }
+
   async scan(studentId: number, dto: ScanQRDto): Promise<Result<ScanResult>> {
     if (!dto.sessionId || !dto.token) return invalidQr();
 
@@ -45,36 +87,17 @@ export class AttendanceScanService {
     let cachedSession = await getSessionScanCache(dto.sessionId).catch(() => null);
     try {
       if (cachedSession) {
-        // The Lua script reads SISMEMBER on the enrollment set; a missing key (TTL expiry, eviction,
-        // or a subject never warmed on this instance) makes SISMEMBER return 0, which the script
-        // reports as `not_enrolled` — locking out genuinely enrolled students. Warm it first and
-        // tell the script whether the set is actually authoritative, as `scanStudent` does.
-        const enrollmentReady = await this.ensureEnrollmentWarm(cachedSession.subjectId);
-        if (!enrollmentReady) {
-          // Warming failed, so the script below cannot enforce enrollment — check it against the DB
-          // here rather than letting an unenrolled scan through.
-          const enrolledResult = await this.enrollmentChecker.isStudentEnrolled(studentId, cachedSession.subjectId);
-          if (!enrolledResult.ok) return enrolledResult;
-          if (!enrolledResult.value) return notEnrolled();
-        }
-        const result = await atomicScan({
-          entry,
-          token: dto.token,
-          sessionScanKey: sessionScanKey(dto.sessionId),
-          enrollmentKey: enrollmentSetKey(cachedSession.subjectId),
-          enrollmentKeyPopulated: enrollmentReady,
-          nowSeconds,
-          subjectId: cachedSession.subjectId,
-          sessionType: cachedSession.sessionType,
-          assistantId: cachedSession.assistantId,
-        });
-        if (result !== "no_session") {
-          if (result === "ok") {
+        const scanned = await this.tryAtomicScan(entry, dto.token, nowSeconds, cachedSession);
+        if (scanned && "refusal" in scanned) return scanned.refusal;
+        if (scanned) {
+          if (scanned.result === "ok") {
+            // Fire-and-forget: launched before the response and only a threshold-triggered flush,
+            // so a dropped call costs nothing but a slightly later flush.
             pendingCountForSession(dto.sessionId)
               .then((count) => { if (count >= FLUSH_THRESHOLD) flushForSession(dto.sessionId).catch(() => {}); })
               .catch(() => {});
           }
-          return this.handleAtomicResult(result, cachedSession.sessionNumber);
+          return this.handleAtomicResult(scanned.result, cachedSession.sessionNumber);
         }
         cachedSession = null;
       }
@@ -119,29 +142,11 @@ export class AttendanceScanService {
 
     if (subjectId !== undefined && assistantId !== undefined && sessionType !== undefined) {
       try {
-        // Same missing-key hazard as the fast path above: only let the script enforce enrollment
-        // when the set is genuinely populated. When warming fails, verify against the DB first —
-        // the script writes the pending row itself, so enrollment must be settled before it runs.
-        const enrollmentReady = await this.ensureEnrollmentWarm(subjectId);
-        if (!enrollmentReady) {
-          const enrolledResult = await this.enrollmentChecker.isStudentEnrolled(studentId, subjectId);
-          if (!enrolledResult.ok) return enrolledResult;
-          if (!enrolledResult.value) return notEnrolled();
-        }
-        const result = await atomicScan({
-          entry,
-          token: dto.token,
-          sessionScanKey: sessionScanKey(dto.sessionId),
-          enrollmentKey: enrollmentSetKey(subjectId),
-          enrollmentKeyPopulated: enrollmentReady,
-          nowSeconds,
-          subjectId,
-          sessionType,
-          assistantId,
-        });
-        if (result !== "no_session") {
-          return this.handleAtomicResult(result, sessionNumber);
-        }
+        // Retry the atomic path now that the session is known: the first attempt was skipped or
+        // hit `no_session` because the session key was not cached, which the DB read above fixed.
+        const scanned = await this.tryAtomicScan(entry, dto.token, nowSeconds, { subjectId, sessionType, assistantId });
+        if (scanned && "refusal" in scanned) return scanned.refusal;
+        if (scanned) return this.handleAtomicResult(scanned.result, sessionNumber);
       } catch (e) {
         this.logger.warn("[AttendanceBaseService.scan] atomicScan retry failed, falling through to DB enrollment check", { sessionId: dto.sessionId, studentId, error: e });
       }
