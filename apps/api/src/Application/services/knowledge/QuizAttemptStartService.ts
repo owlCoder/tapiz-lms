@@ -248,6 +248,134 @@ export class QuizAttemptStartService {
     );
   }
 
+  /**
+   * The question set an EXISTING attempt was built from.
+   *
+   * Always driven by the attempt's own snapshotted `questionOrder`, never by a fresh read of what
+   * the quiz contains now: a bank-mode draw is per-attempt, so re-drawing here would show a
+   * student a different paper than the one they are part-way through answering.
+   */
+  private async questionsForExistingAttempt(
+    quiz: QuizDetailDto,
+    quizId: number,
+    questionOrder: number[],
+    fixedPool: QuestionDetailDto[] | null,
+  ): Promise<Result<QuestionDetailDto[]>> {
+    if (quiz.drawMode === "bank") return this.questionRepo.findQuestionsByIds(questionOrder);
+    if (fixedPool) return Ok(fixedPool);
+    return this.quizReadRepo.findQuizQuestionsWithOptions(quizId);
+  }
+
+  /**
+   * Closes out an attempt whose duration has run out, as if the student had submitted it.
+   *
+   * Scoring from the saved draft is the accurate outcome — the student's answers exist, they just
+   * never pressed submit — so score-0 is only the fallback for when scoring cannot be trusted:
+   * either it threw, or a parallel flush already committed this attempt and rescoring it would
+   * double-write. Both are non-fatal, which is why the catch swallows rather than propagates: a
+   * student re-opening an expired quiz must still get a fresh attempt.
+   */
+  private async closeExpiredAttempt(
+    quiz: QuizDetailDto,
+    quizId: number,
+    studentId: number,
+    active: QuizAttempt,
+    fixedPool: QuestionDetailDto[] | null,
+  ): Promise<Result<void>> {
+    let scoredFromDraft = false;
+    try {
+      if (!(await isSubmissionCommitted(active.id))) {
+        const { questionOrder } = getAttemptOrder(active);
+        const questions = await this.questionsForExistingAttempt(quiz, quizId, questionOrder, fixedPool);
+        const { totalScore, maxScore, answers } = scoreAttemptQuestions(
+          quiz,
+          questions.ok ? questions.value : [],
+          questionOrder,
+          buildDraftSubmitDto(active.draftAnswers as Record<number, number[]> | null),
+        );
+        const counterTtlSeconds = 72 * 3600;
+        await bufferSubmission(
+          {
+            attemptId:     active.id,
+            studentId,
+            quizId,
+            score:         totalScore,
+            maxScore,
+            answers,
+            scoreColumnId: quiz.scoreColumnId ?? null,
+            submittedAt:   new Date().toISOString(),
+          },
+          counterTtlSeconds,
+        );
+        scoredFromDraft = true;
+      }
+    } catch {
+      getAppLogger().warn("[QuizAttemptStartService.closeExpiredAttempt] draft scoring failed, falling back to score-0");
+    }
+
+    if (!scoredFromDraft) {
+      const expireResult = await this.quizAttemptRepo.autoSubmitExpiredAttempt(active.id);
+      if (!expireResult.ok) return expireResult;
+    }
+    return Ok(undefined);
+  }
+
+  /** The question pool a NEW attempt draws from: fresh from the bank, or the quiz's fixed set. */
+  private async questionsForNewAttempt(
+    quiz: QuizDetailDto,
+    quizId: number,
+    fixedPool: QuestionDetailDto[] | null,
+  ): Promise<Result<QuestionDetailDto[]>> {
+    if (quiz.drawMode === "bank") return this.drawBankQuestions(quiz);
+    if (fixedPool) return Ok(fixedPool);
+    return this.quizReadRepo.findQuizQuestionsWithOptions(quizId);
+  }
+
+  /**
+   * Picks and orders the questions for a new attempt, per that attempt.
+   *
+   * `drawCount` samples the pool only in fixed mode — bank mode already drew exactly `drawCount`
+   * questions from the bank, so sampling again would narrow the paper a second time.
+   */
+  private buildAttemptOrder(quiz: QuizDetailDto, questions: QuestionDetailDto[]): {
+    questionOrder: number[];
+    optionOrders: Record<number, number[]>;
+  } {
+    const pool = quiz.drawMode !== "bank" && quiz.drawCount && quiz.drawCount < questions.length
+      ? shuffle(questions.map(q => q.id)).slice(0, quiz.drawCount)
+      : questions.map(q => q.id);
+
+    const optionOrders: Record<number, number[]> = {};
+    for (const q of questions) {
+      optionOrders[q.id] = quiz.shuffleOptions ? shuffle(q.options.map(o => o.id)) : q.options.map(o => o.id);
+    }
+
+    return { questionOrder: quiz.shuffleQuestions ? shuffle(pool) : pool, optionOrders };
+  }
+
+  private buildStartDto(
+    quiz: QuizDetailDto,
+    quizId: number,
+    attemptId: number,
+    startedAt: Date,
+    questions: QuestionDetailDto[],
+    questionOrder: number[],
+    optionOrders: Record<number, number[]>,
+    draftAnswers: Record<number, number[]>,
+  ): QuizAttemptStartDto {
+    return {
+      attemptId,
+      quizId,
+      title: quiz.title,
+      durationMinutes: quiz.durationMinutes,
+      questions: this.buildAttemptQuestions(questions, questionOrder, optionOrders),
+      startedAt,
+      expiresAt: getAttemptExpiryDate(startedAt, quiz.durationMinutes),
+      draftAnswers,
+      lockdownMode: quiz.lockdownMode ?? false,
+    };
+  }
+
   async startAttempt(quizId: number, studentId: number): Promise<Result<QuizAttemptStartDto>> {
     const quizResult = await this.loadQuiz(quizId);
     if (!quizResult.ok) return quizResult;
@@ -262,155 +390,80 @@ export class QuizAttemptStartService {
     const windowCheck = await this.assertWithinEffectiveWindow(quiz, quizId, studentId);
     if (!windowCheck.ok) return windowCheck;
 
-    const isBankMode = quiz.drawMode === "bank";
-
     // Count + active lookup + questions in parallel.
     // Questions are loaded eagerly because we need them if the active attempt is expired
     // (to score from draft) — the Valkey cache makes this a cheap read in the common case.
     // Bank-mode quizzes never use the fixed-pool questions cache (see drawBankQuestions).
-    const [countResult, activeResult, questionsEager] = await Promise.all([
+    const [countResult, activeResult, fixedPool] = await Promise.all([
       this.quizAttemptRepo.countAttempts(quizId, studentId),
       this.quizAttemptRepo.findActiveAttempt(quizId, studentId),
-      isBankMode ? Promise.resolve(null) : this.cachedQuestions(quizId),
+      quiz.drawMode === "bank" ? Promise.resolve(null) : this.cachedQuestions(quizId),
     ]);
     if (!activeResult.ok) return activeResult;
 
-    // If the active attempt has run past its duration, score it from the student's saved draft
-    // and buffer it — same path as a real submission. Falls back to score-0 only if scoring fails
-    // or the attempt was already committed by a parallel flush.
     let active = activeResult.value;
     if (active && hasAttemptExpired(active.startedAt, quiz.durationMinutes)) {
-        let scoredFromDraft = false;
-        try {
-          const alreadyDone = await isSubmissionCommitted(active.id);
-          if (!alreadyDone) {
-            const { questionOrder } = getAttemptOrder(active);
-            // Bank-mode has no fixed pool to rescore from — rebuild strictly from this
-            // attempt's own snapshotted question ids (same snapshot fixed-mode uses too).
-            const questionsForScoring = isBankMode
-              ? await this.questionRepo.findQuestionsByIds(questionOrder).then((r) => (r.ok ? r.value : []))
-              : questionsEager ?? [];
-            const { totalScore, maxScore, answers } = scoreAttemptQuestions(
-              quiz,
-              questionsForScoring,
-              questionOrder,
-              buildDraftSubmitDto(active.draftAnswers as Record<number, number[]> | null),
-            );
-            const counterTtlSeconds = 72 * 3600;
-            await bufferSubmission(
-              {
-                attemptId:     active.id,
-                studentId,
-                quizId,
-                score:         totalScore,
-                maxScore,
-                answers,
-                scoreColumnId: quiz.scoreColumnId ?? null,
-                submittedAt:   new Date().toISOString(),
-              },
-              counterTtlSeconds,
-            );
-            scoredFromDraft = true;
-          }
-        } catch {
-          getAppLogger().warn("[QuizAttemptStartService.startAttempt] draft scoring failed, falling back to score-0");
-        }
-        if (!scoredFromDraft) {
-          const expireResult = await this.quizAttemptRepo.autoSubmitExpiredAttempt(active.id);
-          if (!expireResult.ok) return expireResult;
-        }
-        active = null;
+      const closed = await this.closeExpiredAttempt(quiz, quizId, studentId, active, fixedPool);
+      if (!closed.ok) return closed;
+      active = null;
     }
 
-    // Resume existing active attempt — avoids duplicate key on re-open or double-tap.
-    // Build student-safe DTO from cached quiz questions instead of issuing another DB read.
+    // Resume the open attempt rather than starting a second one — a re-open or double-tap would
+    // otherwise hit the duplicate key.
     if (active) {
       const { questionOrder, optionOrders } = getAttemptOrder(active);
-      let resumeQuestions: QuestionDetailDto[];
-      if (isBankMode) {
-        // Bank-mode has no fixed pool — rebuild strictly from this attempt's own snapshotted ids.
-        const r = await this.questionRepo.findQuestionsByIds(questionOrder);
-        if (!r.ok) return r;
-        resumeQuestions = r.value;
-      } else if (questionsEager) {
-        resumeQuestions = questionsEager;
-      } else {
-        const r = await this.quizReadRepo.findQuizQuestionsWithOptions(quizId);
-        if (!r.ok) return r;
-        resumeQuestions = r.value;
-      }
-      const expiresAt = getAttemptExpiryDate(active.startedAt, quiz.durationMinutes);
-      return Ok({
-        attemptId: active.id,
-        quizId,
-        title: quiz.title,
-        durationMinutes: quiz.durationMinutes,
-        questions: this.buildAttemptQuestions(resumeQuestions, questionOrder, optionOrders),
-        startedAt: active.startedAt,
-        expiresAt,
-        draftAnswers: active.draftAnswers ?? {},
-        lockdownMode: quiz.lockdownMode ?? false,
-      });
+      const questions = await this.questionsForExistingAttempt(quiz, quizId, questionOrder, fixedPool);
+      if (!questions.ok) return questions;
+      return Ok(this.buildStartDto(
+        quiz, quizId, active.id, active.startedAt,
+        questions.value, questionOrder, optionOrders, active.draftAnswers ?? {},
+      ));
     }
 
     if (!countResult.ok) return countResult;
     // Practice quizzes are self-study — retries are the point, so the attempt cap doesn't apply.
     if (!quiz.isPractice && countResult.value >= quiz.maxAttempts) return ErrCode(MessageCode.ATTEMPTS_EXHAUSTED);
 
-    let questions: QuestionDetailDto[];
-    if (isBankMode) {
-      const drawResult = await this.drawBankQuestions(quiz);
-      if (!drawResult.ok) return drawResult;
-      questions = drawResult.value;
-    } else if (questionsEager) {
-      questions = questionsEager;
-    } else {
-      const r = await this.quizReadRepo.findQuizQuestionsWithOptions(quizId);
-      if (!r.ok) return r;
-      questions = r.value;
-    }
+    const questions = await this.questionsForNewAttempt(quiz, quizId, fixedPool);
+    if (!questions.ok) return questions;
+    const { questionOrder, optionOrders } = this.buildAttemptOrder(quiz, questions.value);
 
-    // If drawCount is set, randomly sample that many questions from the pool per attempt.
-    // (Bank mode already drew exactly `count` questions from the bank, so the pool is used as-is.)
-    const pool = !isBankMode && quiz.drawCount && quiz.drawCount < questions.length
-      ? shuffle(questions.map(q => q.id)).slice(0, quiz.drawCount)
-      : questions.map(q => q.id);
-    const questionOrder = quiz.shuffleQuestions ? shuffle(pool) : pool;
-    const optionOrders: Record<number, number[]> = {};
-    for (const q of questions) {
-      optionOrders[q.id] = quiz.shuffleOptions ? shuffle(q.options.map(o => o.id)) : q.options.map(o => o.id);
-    }
+    const attempt = await this.createAttemptHandlingRace(
+      quizId, studentId, questionOrder, optionOrders, quiz.durationMinutes,
+    );
+    if (!attempt.ok) return attempt;
 
-    const createResult = await this.quizAttemptRepo.createAttempt(quizId, studentId, questionOrder, optionOrders, quiz.durationMinutes);
-    let attempt: QuizAttempt;
-    if (!createResult.ok) {
-      // Concurrent start (double-tap, React strict mode) — another request won the insert race.
-      // Recover by resuming the attempt that was just created.
-      if (createResult.statusCode === 409) {
-        const raced = await this.quizAttemptRepo.findActiveAttempt(quizId, studentId);
-        if (raced.ok && raced.value) { attempt = raced.value; }
-        else return createResult;
-      } else {
-        return createResult;
-      }
-    } else {
-      attempt = createResult.value;
-    }
+    return Ok(this.buildStartDto(
+      quiz, quizId, attempt.value.id, attempt.value.startedAt, questions.value,
+      // The row wins over the locally computed order: on a lost insert race the surviving attempt
+      // is the other request's, and the student must see the paper that was actually stored.
+      (attempt.value.questionOrder as number[]) ?? questionOrder,
+      (attempt.value.optionOrders as Record<number, number[]>) ?? optionOrders,
+      attempt.value.draftAnswers ?? {},
+    ));
+  }
 
-    const finalQuestionOrder = (attempt.questionOrder as number[]) ?? questionOrder;
-    const finalOptionOrders = (attempt.optionOrders as Record<number, number[]>) ?? optionOrders;
-    const expiresAt = getAttemptExpiryDate(attempt.startedAt, quiz.durationMinutes);
+  /**
+   * Creates the attempt, treating a 409 as "someone else already created it".
+   *
+   * A double-tap or React strict-mode double-render sends two starts; the unique index means one
+   * loses. Losing the race is not an error for the student — the attempt they need exists, so it
+   * is resumed instead of surfaced as a conflict.
+   */
+  private async createAttemptHandlingRace(
+    quizId: number,
+    studentId: number,
+    questionOrder: number[],
+    optionOrders: Record<number, number[]>,
+    durationMinutes: number | null,
+  ): Promise<Result<QuizAttempt>> {
+    const created = await this.quizAttemptRepo.createAttempt(
+      quizId, studentId, questionOrder, optionOrders, durationMinutes,
+    );
+    if (created.ok) return created;
+    if (created.statusCode !== 409) return created;
 
-    return Ok({
-      attemptId: attempt.id,
-      quizId,
-      title: quiz.title,
-      durationMinutes: quiz.durationMinutes,
-      questions: this.buildAttemptQuestions(questions, finalQuestionOrder, finalOptionOrders),
-      startedAt: attempt.startedAt,
-      expiresAt,
-      draftAnswers: attempt.draftAnswers ?? {},
-      lockdownMode: quiz.lockdownMode ?? false,
-    });
+    const raced = await this.quizAttemptRepo.findActiveAttempt(quizId, studentId);
+    return raced.ok && raced.value ? Ok(raced.value) : created;
   }
 }
