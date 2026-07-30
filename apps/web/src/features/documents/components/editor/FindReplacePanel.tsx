@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Input } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { findReplacePluginKey } from "./findReplaceExtension";
-import { RibbonGroup, Row, ToolbarButton } from "./ribbonPrimitives";
+import { RibbonActionButton, RibbonGroup, RibbonSeparator, Row, ToolbarButton } from "./ribbonPrimitives";
 
 interface Props {
   editor: Editor | null;
@@ -43,6 +43,7 @@ export function FindReplacePanel({ editor, editable }: Props) {
 
   return (
     <>
+      <RibbonSeparator />
       <RibbonGroup label={t("find.title")}>
         <Row>
           <Input
@@ -89,6 +90,8 @@ export function FindReplacePanel({ editor, editable }: Props) {
       </RibbonGroup>
 
       {editable ? (
+        <>
+        <RibbonSeparator />
         <RibbonGroup label={t("find.replaceTitle")}>
           <Row>
             <Input
@@ -97,22 +100,25 @@ export function FindReplacePanel({ editor, editable }: Props) {
               onChange={(event) => setReplacement(event.target.value)}
               className="h-8 w-44 text-xs"
             />
-            <ToolbarButton
+            <RibbonActionButton
               title={t("find.replace")}
+              label={t("find.replace")}
               disabled={total === 0 || active < 0}
               onClick={() => editor.commands.replaceActive(replacement)}
             >
-              <span className="px-1 text-2xs font-medium">{t("find.replace")}</span>
-            </ToolbarButton>
-            <ToolbarButton
+              <Icon.Repeat size={14} />
+            </RibbonActionButton>
+            <RibbonActionButton
               title={t("find.replaceAll")}
+              label={t("find.replaceAll")}
               disabled={total === 0}
               onClick={() => editor.commands.replaceAllMatches(replacement)}
             >
-              <span className="px-1 text-2xs font-medium">{t("find.replaceAll")}</span>
-            </ToolbarButton>
+              <Icon.Repeat size={14} className="rotate-180" />
+            </RibbonActionButton>
           </Row>
         </RibbonGroup>
+        </>
       ) : null}
     </>
   );

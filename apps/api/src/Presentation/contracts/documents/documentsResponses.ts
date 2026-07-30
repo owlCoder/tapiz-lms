@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** `subject` = implicit read-only access from teaching the subject; see DocumentPermission.ts. */
+/** `subject` is accepted for backwards compatibility; current subject membership resolves to edit. */
 const permission = z.enum(["owner", "edit", "view", "subject"]);
 const sharePermission = z.enum(["view", "edit"]);
 

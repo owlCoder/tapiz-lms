@@ -43,6 +43,11 @@ export const subjects = pgTable("subjects", {
   index("idx_subjects_assistant_active").on(t.assistant_id, t.isActive),
   index("idx_subjects_sort_order").on(t.assistant_id, t.sortOrder),
   uniqueIndex("uq_subjects_enroll_code").on(t.enrollCode),
+  // Subject identity. The code repeats every academic year (a new row per year is correct) and one
+  // subject may run on several smer values, so all three are needed. `name` is excluded on purpose:
+  // it is free text, and including it let "ODP" and "Osnove distribuiranog programiranja" coexist
+  // for the same code+year, which is what produced the duplicate this index now prevents.
+  uniqueIndex("uq_subjects_code_year_smer").on(t.code, t.academicYear, t.smer),
 ]);
 
 export const sessions = pgTable("sessions", {

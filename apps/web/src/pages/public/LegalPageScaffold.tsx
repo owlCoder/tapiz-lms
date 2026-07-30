@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import { LandingNavbarShell } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
@@ -48,6 +49,10 @@ export function LegalPageScaffold({
   const { theme, setTheme } = useTheme();
   const { t } = useTranslation("common");
   const { t: tLanding } = useTranslation("landing");
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [canonical]);
 
   return (
     <>

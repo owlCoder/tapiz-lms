@@ -1,55 +1,41 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Button, FieldLabel, Layers, Select, Skeleton, University } from "@tapizlabs/ui";
-import { useEnrolledSubjects } from "../../subjects/hooks/useSubjectQueries";
+import { ArrowRight, Button, Layers, Skeleton, University } from "@tapizlabs/ui";
 import { usePublishedSetsForSubject, useStudentPublishedFlashcards } from "../hooks/usePublishedFlashcards";
 import { FlashcardStudyMode } from "./FlashcardStudyMode";
+
+interface PublishedSetsForStudentProps {
+  /**
+   * Controlled by the page, because the subject picker that drives it lives in the PageHeader
+   * `aside` slot rather than inside this section.
+   */
+  subjectId: number | null;
+}
 
 /**
  * Sets an assistant has published to one of the student's subjects. Read-only by design: there
  * is no edit or delete affordance here, because these sets belong to the teaching staff who
  * curated them.
  */
-export function PublishedSetsForStudent() {
+export function PublishedSetsForStudent({ subjectId }: PublishedSetsForStudentProps) {
   const { t } = useTranslation("flashcards");
-  const { data: subjects = [] } = useEnrolledSubjects();
-  const [subjectId, setSubjectId] = useState<number | "">("");
   const [studySetId, setStudySetId] = useState<number | null>(null);
 
-  const effectiveSubjectId = subjectId === "" ? null : Number(subjectId);
-  const { data: sets = [], isLoading } = usePublishedSetsForSubject(effectiveSubjectId);
+  const { data: sets = [], isLoading } = usePublishedSetsForSubject(subjectId);
   const { data: cards = [] } = useStudentPublishedFlashcards(studySetId);
 
+  // A set only belongs to the selected subject, so switching subjects must not leave the study
+  // overlay open on a set that is no longer listed.
   const studySet = sets.find((set) => set.id === studySetId) ?? null;
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 className="text-base font-semibold text-txt-1">{t("fromTeachers.title")}</h2>
-          <p className="mt-1 text-sm text-txt-4">{t("fromTeachers.subtitle")}</p>
-        </div>
-        <div className="space-y-1.5 sm:w-64">
-          <FieldLabel htmlFor="published-sets-subject">{t("fromTeachers.subjectLabel")}</FieldLabel>
-          <Select
-            id="published-sets-subject"
-            value={String(subjectId)}
-            onChange={(event) => {
-              setSubjectId(event.target.value === "" ? "" : Number(event.target.value));
-              setStudySetId(null);
-            }}
-          >
-            <option value="">{t("fromTeachers.subjectPlaceholder")}</option>
-            {subjects.map((subject) => (
-              <option key={subject.id} value={subject.id}>
-                {subject.name}
-              </option>
-            ))}
-          </Select>
-        </div>
+      <div>
+        <h2 className="text-base font-semibold text-txt-1">{t("fromTeachers.title")}</h2>
+        <p className="mt-1 text-sm text-txt-4">{t("fromTeachers.subtitle")}</p>
       </div>
 
-      {effectiveSubjectId === null ? (
+      {subjectId === null ? (
         <div className="rounded-2xl border border-dashed border-border-hi py-12 text-center">
           <University aria-hidden="true" className="mx-auto mb-3 h-8 w-8 text-primary-300 opacity-40" />
           <p className="text-sm text-txt-3">{t("fromTeachers.pickSubject")}</p>

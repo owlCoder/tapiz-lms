@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Button, ConfirmDialog, Eye, Layers, Trash } from "@tapizlabs/ui";
+import { ArrowRight, Button, ConfirmDialog, Eye, EyeOff, Layers, Trash } from "@tapizlabs/ui";
 import type { PublishedFlashcardSet } from "@tapizlabs/sdk/flashcards";
 
 interface PublishedFlashcardSetCardProps {
@@ -77,11 +77,23 @@ export function PublishedFlashcardSetCard({
           {t("published.review")}
         </Button>
         {isPublished ? (
-          <Button variant="secondary" size="sm" loading={isUpdating} onClick={() => setConfirmRetract(true)}>
+          <Button
+            variant="secondary"
+            size="sm"
+            loading={isUpdating}
+            icon={<EyeOff size={13} />}
+            onClick={() => setConfirmRetract(true)}
+          >
             {t("published.retract")}
           </Button>
         ) : (
-          <Button variant="secondary" size="sm" loading={isUpdating} onClick={() => onTogglePublished(true)}>
+          <Button
+            variant="secondary"
+            size="sm"
+            loading={isUpdating}
+            icon={<Eye size={13} />}
+            onClick={() => onTogglePublished(true)}
+          >
             {t("published.release")}
           </Button>
         )}

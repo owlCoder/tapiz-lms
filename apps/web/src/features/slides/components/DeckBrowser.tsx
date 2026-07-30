@@ -27,8 +27,7 @@ interface Props {
 const isOwned = (permission: DeckPermission) => permission === "owner";
 
 const badgeFor = (permission: DeckPermission) => {
-  if (permission === "owner") return null;
-  return permission === "edit" ? ("canEdit" as const) : ("viewOnly" as const);
+  return permission === "view" ? ("viewOnly" as const) : null;
 };
 
 /**

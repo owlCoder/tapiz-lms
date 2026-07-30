@@ -35,18 +35,34 @@
   },
   "status": {
     "label": "// system status",
+    "kicker": "Tapiz LMS · live",
+    "navLabel": "Status",
+    "title": "Clear status, no guesswork.",
+    "intro": "We check the LMS components that matter here. When there is an issue or maintenance, we publish what is affected and when to expect another update.",
     "loading": "Loading…",
+    "checking": "Checking the connection to key services.",
     "unavailable": "Unavailable",
     "someDown": "One or more services unavailable.",
     "allOk": "All systems operational.",
+    "overallDescription": "The application and database are responding to readiness checks.",
+    "checkedAt": "Last checked: {{value}}",
     "path": "/status",
     "operational": "Operational",
     "app": "Application",
+    "appDescription": "The web application, sign-in, and essential teaching workflows.",
     "database": "Database",
+    "databaseDescription": "Reading and storing LMS records, settings, and operational data.",
     "fullStatusLink": "All Tapiz services status →",
     "sections": {
-      "services": "Services"
-    }
+      "services": "Services",
+      "componentsKicker": "Components",
+      "components": "What we are checking now"
+    },
+    "componentsIntro": "This view reports on the health of the key components currently used by Tapiz LMS.",
+    "maintenanceTitle": "Maintenance without surprises",
+    "maintenanceDescription": "We announce planned work and larger changes in advance whenever practical. Urgent security work can be shorter and require a faster response.",
+    "incidentsTitle": "Incidents and history",
+    "incidentsDescription": "Open the central status page for a fuller view of Tapiz products, past events, and notifications."
   },
   "attendance": {
     "status": {

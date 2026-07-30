@@ -15,8 +15,8 @@ export interface DocumentTreeDto {
 /**
  * Flattens the API's `mine`/`shared` split into the single per-subject tree the UI now shows.
  *
- * The split stopped being meaningful once every assistant teaching a subject gained the implicit
- * read-only `subject` grant: both buckets describe the same subject, so they are shown as one tree
+ * The split stopped being meaningful once every assistant teaching a subject gained subject-wide
+ * edit access: both buckets describe the same subject, so they are shown as one tree
  * and each row's own `permission` decides what the user may do. The buckets can overlap (a folder
  * can be both owned and shared), hence the dedupe by id, with the `mine` entry winning because its
  * permission is the stronger one.

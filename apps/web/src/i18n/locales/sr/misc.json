@@ -35,18 +35,34 @@
   },
   "status": {
     "label": "// status sistema",
+    "kicker": "Tapiz LMS · uživo",
+    "navLabel": "Status",
+    "title": "Jasan status, bez nagađanja.",
+    "intro": "Ovde proveravamo ključne LMS komponente. Kada postoji problem ili održavanje, objavljujemo šta je pogođeno i kada je dostupno novo obaveštenje.",
     "loading": "Učitavanje…",
+    "checking": "Proveravamo vezu sa ključnim servisima.",
     "unavailable": "Nedostupno",
     "someDown": "Jedan ili više servisa nedostupno.",
     "allOk": "Svi sistemi rade normalno.",
+    "overallDescription": "Aplikacija i baza podataka odgovaraju na proveru spremnosti.",
+    "checkedAt": "Poslednja provera: {{value}}",
     "path": "/status",
     "operational": "Radi normalno",
     "app": "Aplikacija",
+    "appDescription": "Web aplikacija, prijava i osnovni nastavni tokovi.",
     "database": "Baza podataka",
+    "databaseDescription": "Čuvanje i čitanje LMS podataka, evidencija i podešavanja.",
     "fullStatusLink": "Status svih Tapiz servisa →",
     "sections": {
-      "services": "Servisi"
-    }
+      "services": "Servisi",
+      "componentsKicker": "Komponente",
+      "components": "Šta trenutno proveravamo"
+    },
+    "componentsIntro": "Ovaj pregled prikazuje zdravlje ključnih komponenti koje Tapiz LMS koristi u ovom trenutku.",
+    "maintenanceTitle": "Održavanje bez iznenađenja",
+    "maintenanceDescription": "Planirani radovi i veće promene objavljuju se unapred kada je to moguće. Hitne bezbednosne intervencije mogu biti kraće i zahtevati brzu reakciju.",
+    "incidentsTitle": "Incidenti i istorija",
+    "incidentsDescription": "Za detaljniji pregled svih Tapiz proizvoda, prethodnih događaja i obaveštenja otvorite centralnu status stranicu."
   },
   "attendance": {
     "status": {

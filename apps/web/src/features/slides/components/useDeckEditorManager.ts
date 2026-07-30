@@ -74,7 +74,9 @@ export function useDeckEditorManager(deck: DeckDto | null) {
    * rendered from `deck.locked` rather than from a lease error.
    */
   const isLocked = deck?.locked === true;
-  const canEditDeck = !isLocked && (deck?.permission === "owner" || deck?.permission === "edit");
+  const canEditDeck = !isLocked && (
+    deck?.permission === "owner" || deck?.permission === "edit" || deck?.permission === "subject"
+  );
   const { state: leaseState, sessionId, canEdit } = useDeckLease(deck?.id ?? null, canEditDeck);
 
   const [draft, setDraft] = useState<DeckDraft>(() => ({

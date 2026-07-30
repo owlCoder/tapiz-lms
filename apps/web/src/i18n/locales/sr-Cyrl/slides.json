@@ -138,21 +138,23 @@
   },
   "about": {
     "panelTitle": "О апликацији",
-    "panelSubtitle": "Основни подаци и релевантне информације",
+    "panelSubtitle": "Верзија, могућности и технички детаљи",
     "appName": "Tapiz Decks",
     "badge": "Презентације",
     "close": "Затвори",
-    "release": "v{{version}} · LMS {{core}}",
-    "description": "Визуелни едитор презентација уграђен у Tapiz LMS, намењен брзом креирању слајдова и пројекцији преко целог екрана.",
-    "versionLabel": "Верзија",
+    "release": "v{{version}}",
+    "description": "Осмислите, уредите и одржите презентацију без напуштања свог Tapiz радног простора.",
+    "versionLabel": "Decks верзија",
     "editorLabel": "Едитор",
     "editorValue": "Canvas 1920 × 1080",
     "platformLabel": "Платформа",
-    "coreLabel": "LMS језгро",
+    "coreLabel": "Tapiz core",
+    "detailsTitle": "Детаљи",
     "aboutTitle": "О Tapiz Decks",
-    "aboutBody": "Tapiz Decks комбинује директно уређивање на слајду, теме, вишекратне визуелне ефекте и presenter режим у једном радном простору.",
+    "aboutBody": "Визуелни едитор за предавања, одбране и интерне презентације — са слајдовима, темама, елементима и режимом за излагање на једном месту.",
+    "shortcutsBadge": "Бржи рад",
     "shortcutsTitle": "Пречице",
-    "shortcutsBody": "Ctrl+Z/Y опозива и понавља измену, Ctrl+D дуплира слајд, Ctrl+C/X/V копира, исеца и лепи, а стрелице мењају слајд током презентације."
+    "shortcutsBody": "Ctrl+Z/Y враћа и понавља измену, Ctrl+D дуплира слајд, Ctrl+C/X/V ради са елементима, а стрелице воде презентацију."
   },
   "inspector": {
     "slideTitle": "Слајд",
@@ -303,9 +305,17 @@
     "deckSubject": "Предмет"
   },
   "workspace": {
+    "kicker": "Производ Tapiz Labs-а",
     "startTitle": "Направите презентацију која се памти",
     "noDeckSelected": "Изаберите постојећу презентацију или почните од једне од 30 пажљиво дизајнираних тема.",
     "create": "Нова презентација",
+    "themesIncluded": "30 дизајнираних тема",
+    "canvasIncluded": "16:9 платно",
+    "exportIncluded": "PDF и преносиви фајл",
+    "featuredThemes": "Издвојене теме",
+    "featuredThemesHint": "Прегледајте стил, а детаље изаберите у галерији.",
+    "exploreThemes": "Погледај све теме",
+    "previewTheme": "Отвори галерију",
     "replaceConfirm": "Ово ће заменити све постојеће слајдове са {{count}} почетних слајдова. Наставити?",
     "ungroupedYear": "Без школске године"
   },

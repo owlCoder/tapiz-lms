@@ -136,21 +136,23 @@
   },
   "about": {
     "panelTitle": "About",
-    "panelSubtitle": "Essential details and relevant information",
+    "panelSubtitle": "Version, capabilities and technical details",
     "appName": "Tapiz Decks",
     "badge": "Presentations",
     "close": "Close",
-    "release": "v{{version}} · LMS {{core}}",
-    "description": "A visual presentation editor built into Tapiz LMS, for quickly creating slides and projecting them full screen.",
-    "versionLabel": "Version",
+    "release": "v{{version}}",
+    "description": "Design, refine and deliver a presentation without leaving your Tapiz workspace.",
+    "versionLabel": "Decks version",
     "editorLabel": "Editor",
     "editorValue": "Canvas 1920 × 1080",
     "platformLabel": "Platform",
-    "coreLabel": "LMS core",
+    "coreLabel": "Tapiz core",
+    "detailsTitle": "Details",
     "aboutTitle": "About Tapiz Decks",
-    "aboutBody": "Tapiz Decks combines direct slide editing, themes, reusable visual effects and presenter mode in one workspace.",
+    "aboutBody": "A visual editor for lectures, defenses and internal presentations — with slides, themes, elements and presenter mode in one place.",
+    "shortcutsBadge": "Work faster",
     "shortcutsTitle": "Shortcuts",
-    "shortcutsBody": "Ctrl+Z/Y undoes and redoes changes, Ctrl+D duplicates a slide, Ctrl+C/X/V copies, cuts and pastes, while arrow keys navigate during a presentation."
+    "shortcutsBody": "Ctrl+Z/Y undoes and redoes, Ctrl+D duplicates a slide, Ctrl+C/X/V works with elements, and arrow keys drive the presentation."
   },
   "inspector": {
     "slideTitle": "Slide",
@@ -299,9 +301,17 @@
     "deckSubject": "Subject"
   },
   "workspace": {
+    "kicker": "A Tapiz Labs Product",
     "startTitle": "Create a presentation people remember",
     "noDeckSelected": "Select an existing presentation or start with one of 30 carefully designed themes.",
     "create": "New presentation",
+    "themesIncluded": "30 designed themes",
+    "canvasIncluded": "16:9 canvas",
+    "exportIncluded": "PDF and portable file",
+    "featuredThemes": "Featured themes",
+    "featuredThemesHint": "Preview the style, then choose every detail in the gallery.",
+    "exploreThemes": "Explore all themes",
+    "previewTheme": "Open gallery",
     "replaceConfirm": "This will replace all existing slides with {{count}} starter slides. Continue?",
     "ungroupedYear": "No academic year"
   },

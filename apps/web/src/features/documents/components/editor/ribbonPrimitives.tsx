@@ -32,6 +32,69 @@ export function ToolbarButton({ active, disabled, onClick, title, children }: To
   );
 }
 
+/** Prominent command used as the visual anchor of a ribbon group. */
+export function LargeToolbarButton({
+  active,
+  disabled,
+  onClick,
+  title,
+  label,
+  children,
+  buttonRef,
+}: ToolbarButtonProps & {
+  label: string;
+  buttonRef?: React.Ref<HTMLButtonElement>;
+}) {
+  return (
+    <button
+      ref={buttonRef}
+      type="button"
+      title={title}
+      onClick={onClick}
+      disabled={disabled}
+      className={`flex h-14 min-w-14 flex-col items-center justify-center gap-1 rounded-xl border px-2 text-txt-1 transition-colors ${
+        disabled
+          ? "cursor-not-allowed border-border/40 bg-ink-300/45 opacity-60"
+          : active
+            ? "border-primary-300/30 bg-primary-300/12 text-primary-300"
+            : "border-border/55 bg-ink-300/80 hover:bg-ink-400"
+      }`}
+    >
+      <span className="inline-flex h-6 items-center justify-center">{children}</span>
+      <span className="max-w-22 truncate text-[0.5625rem] leading-none">{label}</span>
+    </button>
+  );
+}
+
+/** Secondary ribbon command with a readable label, for actions that were too terse as bare icons. */
+export function RibbonActionButton({
+  active,
+  disabled,
+  onClick,
+  title,
+  label,
+  children,
+}: ToolbarButtonProps & { label: string }) {
+  return (
+    <button
+      type="button"
+      title={title}
+      onClick={onClick}
+      disabled={disabled}
+      className={`flex h-7 items-center gap-1.5 rounded-lg border px-2 text-3xs font-medium transition-colors ${
+        disabled
+          ? "cursor-not-allowed border-transparent text-txt-4"
+          : active
+            ? "border-primary-300/25 bg-primary-300/12 text-primary-300"
+            : "border-transparent text-txt-2 hover:bg-ink-300/90"
+      }`}
+    >
+      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center">{children}</span>
+      <span className="whitespace-nowrap">{label}</span>
+    </button>
+  );
+}
+
 /** A vertical group: top rows of controls + centered group label. */
 export function RibbonGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (

@@ -114,6 +114,24 @@ export function DocumentTemplateGallery({
       subtitle={t("templates.subtitle")}
       icon={<Icon.FileText size={18} />}
       size="xl"
+      footer={
+        <>
+          <Button type="button" variant="ghost" size="sm" icon={<Icon.X size={14} />} onClick={onClose}>
+            {t("actions.cancel")}
+          </Button>
+          <Button
+            type="button"
+            variant="primary"
+            size="sm"
+            icon={<Icon.Plus size={14} />}
+            loading={busy}
+            disabled={!canSubmit}
+            onClick={submit}
+          >
+            {t("dialogs.create")}
+          </Button>
+        </>
+      }
     >
       <form
         className="flex flex-col gap-4 p-1"
@@ -273,21 +291,9 @@ export function DocumentTemplateGallery({
               : t("templates.blockHint", { count: getTemplateBlockCount(selectedId) })}
         </p>
 
-        <div className="flex justify-end gap-2">
-          <Button type="button" variant="ghost" size="sm" icon={<Icon.X size={14} />} onClick={onClose}>
-            {t("actions.cancel")}
-          </Button>
-          <Button
-            type="submit"
-            variant="primary"
-            size="sm"
-            icon={<Icon.Plus size={14} />}
-            loading={busy}
-            disabled={!canSubmit}
-          >
-            {t("dialogs.create")}
-          </Button>
-        </div>
+        {/* A hidden submit keeps Enter-in-the-title-field working now that the visible submit
+            button lives in the modal's pinned footer, outside this form. */}
+        <button type="submit" className="hidden" tabIndex={-1} aria-hidden="true" />
       </form>
     </BaseModal>
   );

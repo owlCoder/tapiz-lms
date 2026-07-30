@@ -24,8 +24,7 @@ interface Props {
 const isOwned = (node: { permission: DocumentNodeDto["permission"] }) => node.permission === "owner";
 
 const badgeFor = (permission: DocumentNodeDto["permission"]) => {
-  if (permission === "owner") return null;
-  return permission === "edit" ? ("canEdit" as const) : ("viewOnly" as const);
+  return permission === "view" ? ("viewOnly" as const) : null;
 };
 
 /**
@@ -137,7 +136,7 @@ export function DocumentBrowser({ sections, wm, isLoading }: Props) {
       const doc = findDoc(entry.id);
       if (!doc) return null;
       const owned = isOwned(doc);
-      const canEdit = owned || doc.permission === "edit";
+      const canEdit = owned || doc.permission === "edit" || doc.permission === "subject";
       return (
         <>
           {iconButton(t("pdf.download"), () => actions.onDownloadDocumentPdf?.(doc), <Icon.Download size={13} />)}

@@ -26,9 +26,8 @@ interface DeckShareDialogProps {
  *
  * Mirrors the documents `ShareDialog` deliberately: same SidePanel composition, same two-step
  * (pick member, pick permission) flow, so the two tools read as one product. The reason a share
- * still exists now that every subject assistant can *see* a deck is that visibility and write
- * access are different things — an implicit `subject` grant is read-only, and `edit` can only come
- * from a row created here.
+ * still exists now that every subject assistant can edit a deck is that a deliberate `view` row
+ * created here can restrict a member to presentation-only access.
  */
 export function DeckShareDialog({
   open,

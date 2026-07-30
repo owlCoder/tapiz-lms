@@ -4,8 +4,8 @@ import type { HeaderConfig, FooterConfig, PageConfig } from "./DocumentConfig";
 /**
  * Effective permission of the current user on a document. owner > edit > view > subject.
  *
- * `subject` is the implicit read-only grant every assistant teaching the document's subject gets
- * when no share row exists — distinct from a deliberate `view` share, and never a write permission.
+ * `subject` is retained for compatibility with older API responses. Current APIs resolve subject
+ * membership to `edit`; only a deliberate `view` share is read-only.
  */
 export type DocumentPermission = "owner" | "edit" | "view" | "subject";
 export type SharePermission = "view" | "edit";

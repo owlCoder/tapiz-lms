@@ -95,10 +95,14 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
     }
   }
 
-  async findByNameCodeYear(name: string, code: string, academicYear: string): Promise<Result<Subject | null>> {
+  async findByCodeYearSmer(code: string, academicYear: string, smer: string): Promise<Result<Subject | null>> {
     try {
       const rows = await this.db.select().from(subjects)
-        .where(and(eq(subjects.name, name), eq(subjects.code, code), eq(subjects.academicYear, academicYear))).limit(1);
+        .where(and(
+          eq(subjects.code, code),
+          eq(subjects.academicYear, academicYear),
+          eq(subjects.smer, smer),
+        )).limit(1);
       return Ok(rows[0] ? rowToSubject(rows[0]) : null);
     } catch {
       return Err("Greška pri pretrazi predmeta", StatusByCode[ErrorCode.INTERNAL]);

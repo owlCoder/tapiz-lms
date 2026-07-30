@@ -84,9 +84,11 @@ export class SubjectBaseService implements ISubjectBaseService {
 
     const name = dto.name.trim();
     const code = dto.code.trim().toUpperCase();
+    // Resolved before the duplicate check, because smer is part of subject identity.
+    const smer = dto.smer?.trim().toUpperCase() || "PR";
 
     const [existingResult, assistantResult, allResult] = await Promise.all([
-      this.subjectRepo.findByNameCodeYear(name, code, academicYear),
+      this.subjectRepo.findByCodeYearSmer(code, academicYear, smer),
       this.assistantRepo.findById(assistantId),
       this.subjectRepo.findAllByAssistant(assistantId),
     ]);
@@ -102,8 +104,6 @@ export class SubjectBaseService implements ISubjectBaseService {
       return ErrCode(MessageCode.PLAN_SUBJECTS_LIMIT_REACHED, { count: maxSubjects });
 
     const nextOrder = allSubjects.length;
-
-    const smer = dto.smer?.trim().toUpperCase() || "PR";
 
     const saveResult = await this.subjectRepo.save({
       name,
@@ -142,9 +142,15 @@ export class SubjectBaseService implements ISubjectBaseService {
     if (dto.academicYear && !isValidAcademicYear(newYear))
       return ErrCode(MessageCode.INVALID_ACADEMIC_YEAR_FORMAT);
 
-    const keyChanged = newName !== subject.name || newCode !== subject.code || newYear !== subject.academicYear;
+    const newSmer = dto.smer?.trim().toUpperCase() ?? subject.smer;
+
+    // Renaming alone is always allowed — the name is not part of subject identity, so only a
+    // change to code/year/smer can collide with another subject.
+    const keyChanged = newCode !== subject.code
+      || newYear !== subject.academicYear
+      || newSmer !== subject.smer;
     if (keyChanged) {
-      const existingResult = await this.subjectRepo.findByNameCodeYear(newName, newCode, newYear);
+      const existingResult = await this.subjectRepo.findByCodeYearSmer(newCode, newYear, newSmer);
       if (!existingResult.ok) return existingResult;
       if (existingResult.value && existingResult.value.id !== subjectId)
         return ErrCode(MessageCode.SUBJECT_ALREADY_EXISTS);
@@ -153,6 +159,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     subject.name = newName;
     subject.code = newCode;
     subject.academicYear = newYear;
+    subject.smer = newSmer;
     if (dto.absenceThreshold !== undefined) subject.absenceThreshold = dto.absenceThreshold;
     if (dto.sessionTypeLimits !== undefined) subject.sessionTypeLimits = dto.sessionTypeLimits;
     if (dto.weeklyHours !== undefined) subject.weeklyHours = dto.weeklyHours;

@@ -49,6 +49,8 @@ interface SlideToolbarProps {
   deckTitle: string;
   slide: Slide | null;
   editable: boolean;
+  /** Explicit view share. Lease contention and a locked deck are not view permissions. */
+  viewOnly: boolean;
   saveStatus: DeckSaveStatus;
   selected: SlideElement | null;
   /**
@@ -412,6 +414,7 @@ export function SlideToolbar({
   deckTitle,
   slide,
   editable,
+  viewOnly,
   saveStatus,
   selected,
   selectedElements,
@@ -531,6 +534,11 @@ export function SlideToolbar({
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-1.5">
             <span className="truncate text-sm font-semibold text-txt-1">{deckTitle}</span>
+            {viewOnly ? (
+              <span className="shrink-0 rounded-md border border-border/55 bg-ink-300/55 px-1.5 py-0.5 text-3xs font-semibold text-txt-3">
+                {t("access.viewOnly")}
+              </span>
+            ) : null}
             {/* Single lock affordance for the whole editor: states the deck is frozen and,
                 for the owner, is the way to unfreeze it. Non-owners get the same badge as
                 a plain, non-interactive marker. */}
@@ -560,18 +568,18 @@ export function SlideToolbar({
               )
             ) : null}
           </div>
-          <div className="mt-0.5 flex items-center gap-1.5">
-            <span className={`h-1.5 w-1.5 rounded-full ${
-              saveStatus === "saved" ? "bg-emerald-400"
-                : saveStatus === "conflict" ? "bg-signal-400"
-                : "bg-amber-400"
-            }`} />
-            {editable ? <SaveIndicator status={saveStatus} /> : (
-              <span className="text-2xs text-txt-4">
-                {locked ? t("lock.statusHint") : t("lease.readOnly")}
-              </span>
-            )}
-          </div>
+          {editable ? (
+            <div className="mt-0.5 flex items-center gap-1.5">
+              <span className={`h-1.5 w-1.5 rounded-full ${
+                saveStatus === "saved" ? "bg-emerald-400"
+                  : saveStatus === "conflict" ? "bg-signal-400"
+                  : "bg-amber-400"
+              }`} />
+              <SaveIndicator status={saveStatus} />
+            </div>
+          ) : locked ? (
+            <div className="mt-0.5 text-2xs text-txt-4">{t("lock.statusHint")}</div>
+          ) : null}
         </div>
         {presence}
         <span className="mx-1 h-7 w-px bg-border/60" />
@@ -649,7 +657,12 @@ export function SlideToolbar({
           {/* Keyed by tab so each switch remounts and replays the entrance animation; the ribbon's
               fixed height keeps the canvas below from moving while it plays. */}
           <div key={activeTab} className="slides-ribbon slides-ribbon-panel bg-ink-200/55">
-          {editable && activeTab === "insert" ? (
+          <div
+            className={`slides-ribbon-edit-controls${!editable ? " is-disabled" : ""}`}
+            inert={!editable}
+            aria-disabled={!editable}
+          >
+          {activeTab === "insert" ? (
             <>
               <RibbonGroup label={t("toolbar.textGroup")}>
                 <RibbonAction
@@ -719,7 +732,7 @@ export function SlideToolbar({
             </>
           ) : null}
 
-          {editable && activeTab === "home" ? <RibbonGroup label={t("toolbar.styleGroup")} className="slides-ribbon-style-group">
+          {activeTab === "home" ? <RibbonGroup label={t("toolbar.styleGroup")} className="slides-ribbon-style-group">
             <div className="flex items-center gap-1.5">
               <TapizColorPicker
                 value={selected?.type === "text"
@@ -836,7 +849,7 @@ export function SlideToolbar({
             </div>
           </RibbonGroup> : null}
 
-          {editable && activeTab === "appearance" ? (
+          {activeTab === "appearance" ? (
             <>
             <RibbonGroup label={t("toolbar.backgroundGroup")}>
               <div className="flex items-center gap-2">
@@ -899,7 +912,7 @@ export function SlideToolbar({
           {/* Shadow lives on `ElementBase`, and corner rounding now applies to images as
               well as rectangles, so this group serves both. Ellipses and triangles have no
               meaningful corner radius, so the slider is omitted for them. */}
-          {editable && activeTab === "format" && (selected?.type === "shape" || selected?.type === "image") ? (
+          {activeTab === "format" && (selected?.type === "shape" || selected?.type === "image") ? (
             <RibbonGroup label={t("toolbar.effectsGroup")}>
               <div className="flex items-center gap-2">
                 <ToolButton
@@ -968,7 +981,7 @@ export function SlideToolbar({
             </RibbonGroup>
           ) : null}
 
-          {editable && activeTab === "format" ? <RibbonGroup label={t("toolbar.positionGroup")}>
+          {activeTab === "format" ? <RibbonGroup label={t("toolbar.positionGroup")}>
             {selected ? (
               <div className="grid grid-cols-2 gap-x-3 gap-y-1">
                 <>
@@ -983,7 +996,7 @@ export function SlideToolbar({
 
           {/* Two or more elements align to the selection's bounding box; a lone element aligns to
               the slide. Distribute evens out the gaps and needs at least three. */}
-          {editable && activeTab === "format" ? <RibbonGroup label={t("toolbar.alignGroup")}>
+          {activeTab === "format" ? <RibbonGroup label={t("toolbar.alignGroup")}>
             {selected ? (
               <div className="grid grid-cols-4 gap-x-1">
                 {ALIGN_ACTIONS.map(({ edge, labelKey }) => (
@@ -1013,7 +1026,7 @@ export function SlideToolbar({
             ) : <span className="px-1 text-3xs text-txt-4">{t("toolbar.selectHint")}</span>}
           </RibbonGroup> : null}
 
-          {editable && activeTab === "format" ? <RibbonGroup label={t("toolbar.transformGroup")}>
+          {activeTab === "format" ? <RibbonGroup label={t("toolbar.transformGroup")}>
             {selected ? (
               <>
                 <CompactSlider
@@ -1036,7 +1049,7 @@ export function SlideToolbar({
             ) : <span className="px-1 text-3xs text-txt-4">{t("toolbar.selectHint")}</span>}
           </RibbonGroup> : null}
 
-          {editable && activeTab === "home" ? <RibbonGroup label={t("toolbar.arrangeGroup")}>
+          {activeTab === "home" ? <RibbonGroup label={t("toolbar.arrangeGroup")}>
             <div className="grid grid-cols-2 gap-x-1">
               <RibbonAction
                 icon={<Icon.Copy size={15} />}
@@ -1065,24 +1078,7 @@ export function SlideToolbar({
               />
             </div>
           </RibbonGroup> : null}
-
-          {/* Locked decks say so once, on the title badge above. Only the lease-based
-              read-only case still needs explaining here, since its cause is not obvious. */}
-          {!editable && !locked && activeTab !== "review" ? (
-            <RibbonGroup label={t("toolbar.readOnlyGroup")}>
-              <div className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-300/55 px-3 py-2">
-                <Icon.Lock size={17} className="text-txt-4" />
-                <div>
-                  <strong className="block text-xs font-semibold text-txt-2">
-                    {t("toolbar.readOnlyTitle")}
-                  </strong>
-                  <span className="block text-3xs text-txt-4">
-                    {t("toolbar.readOnlyHint")}
-                  </span>
-                </div>
-              </div>
-            </RibbonGroup>
-          ) : null}
+          </div>
 
           {activeTab === "review" ? (
             <RibbonGroup label={t("toolbar.startSlideShowGroup")} className="slides-review-command-group">

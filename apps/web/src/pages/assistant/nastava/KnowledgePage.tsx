@@ -17,7 +17,9 @@ import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 type KnowledgeTab = "banks" | "quizzes" | "practical" | "examDraw" | "flashcards";
 
 export default function KnowledgePage() {
-  const { t } = useNamespace("knowledge");
+  // "flashcards" is loaded alongside "knowledge" because the Kartice tab renders
+  // PublishedFlashcardSetList, which translates against that namespace.
+  const { t } = useNamespace(["knowledge", "flashcards"]);
   const [searchParams, setSearchParams] = useSearchParams();
   const TABS: { id: KnowledgeTab; label: string; icon: React.ReactNode }[] = [
     { id: "banks",    label: t("tabs.banks"),    icon: <Icon.Book size={14} /> },

@@ -38,7 +38,7 @@ function countSentences(editor: Editor): number {
 
 function StatCell({ label, value }: { label: string; value: number }) {
   return (
-    <div className="flex flex-col items-center gap-0.5 px-3">
+    <div className="flex min-w-18 flex-col items-center gap-0.5 rounded-xl border border-border/45 bg-ink-300/55 px-3 py-2">
       <span className="text-base font-semibold tabular-nums text-txt-1">
         {value.toLocaleString()}
       </span>
@@ -87,7 +87,7 @@ export function ReviewPanel({ editor }: Props) {
       <RibbonSeparator />
       <RibbonGroup label={t("review.readingTitle")}>
         <Row>
-          <div className="flex flex-col items-center gap-0.5 px-3">
+          <div className="flex min-w-28 flex-col items-center gap-0.5 rounded-xl border border-primary-300/15 bg-primary-300/8 px-4 py-2">
             <span className="text-base font-semibold tabular-nums text-txt-1">
               {t("review.readingMinutes", { count: readingMinutes })}
             </span>

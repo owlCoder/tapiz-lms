@@ -86,7 +86,8 @@ export function DocumentEditor({ documentId, onBack }: Props) {
   const { showToast } = useToast();
   const { data: doc, isLoading } = useDocument(documentId);
 
-  const canEditPermission = doc?.permission === "owner" || doc?.permission === "edit";
+  const canEditPermission =
+    doc?.permission === "owner" || doc?.permission === "edit" || doc?.permission === "subject";
   const { state: leaseState, sessionId, canEdit } = useDocumentLease(documentId, !!canEditPermission);
 
   const { user } = useAuth();
@@ -406,8 +407,8 @@ export function DocumentEditor({ documentId, onBack }: Props) {
   /*
    * Reason shown in the status pill when editing is blocked. Only transient lease reasons belong
    * here: naming the current holder is what makes the pill actionable instead of a bare "locked".
-   * Permanent read-only grants (`view` share, implicit `subject` access) are conveyed by the
-   * disabled editor itself and would otherwise sit in the pill as a permanent false alarm.
+   * The only permanent read-only grant is an explicit `view` share. Subject access is editable;
+   * the legacy `subject` value is treated as editable above for compatibility with older APIs.
    */
   const readOnlyNotice = (() => {
     if (!doc || !canEditPermission) return null;
@@ -489,12 +490,19 @@ export function DocumentEditor({ documentId, onBack }: Props) {
                 className="w-56 min-w-0 rounded-lg border border-primary-300/35 bg-ink-200/70 px-2 py-1 text-sm text-txt-1 outline-none"
               />
             ) : (
-              <div
-                className={`min-w-0 truncate text-sm font-semibold text-txt-1 ${editorEditable ? "cursor-text" : "cursor-default"}`}
-                onDoubleClick={onTitleDoubleClick}
-                title={doc.title}
-              >
-                {doc.title}
+              <div className="flex min-w-0 items-center gap-2">
+                <div
+                  className={`min-w-0 truncate text-sm font-semibold text-txt-1 ${editorEditable ? "cursor-text" : "cursor-default"}`}
+                  onDoubleClick={onTitleDoubleClick}
+                  title={doc.title}
+                >
+                  {doc.title}
+                </div>
+                {doc.permission === "view" ? (
+                  <span className="shrink-0 rounded-md border border-border/55 bg-ink-300/55 px-1.5 py-0.5 text-3xs font-semibold text-txt-3">
+                    {t("access.viewOnlyShort")}
+                  </span>
+                ) : null}
               </div>
             )}
             <div className="mt-0.5 flex items-center gap-1.5">
@@ -576,9 +584,7 @@ export function DocumentEditor({ documentId, onBack }: Props) {
       <div className="flex min-h-0 flex-1 flex-col">
         <div
           key={activeTab}
-          className={`tapiz-doc-ribbon-panel shrink-0 border-b border-border/45 bg-ink-200/55 ${
-            activeTab === "references" ? "tapiz-doc-ribbon is-list" : "tapiz-doc-ribbon"
-          }`}
+          className="tapiz-doc-ribbon-panel tapiz-doc-ribbon shrink-0 border-b border-border/45 bg-ink-200/55"
         >
           {activeTab === "review" && (
             <>

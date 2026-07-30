@@ -107,12 +107,6 @@ export function LayoutRibbon({ pageConfig, editable, editor, onChange }: Props) 
         </Row>
       </RibbonGroup>
 
-      <div className="flex max-w-55 items-center px-3">
-        <p className="text-2xs leading-4 text-txt-4">
-          {t("layout.previewNote")}
-        </p>
-      </div>
-
       <div className="ml-auto flex items-center px-3">
         <span className="rounded-full border border-border bg-ink-300 px-2.5 py-0.5 text-xs text-txt-3">
           {configSummary}

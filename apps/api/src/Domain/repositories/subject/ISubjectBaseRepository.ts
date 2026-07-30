@@ -10,7 +10,13 @@ export interface ISubjectBaseRepository {
   updateDepartment(subjectId: number, departmentId: number | null): Promise<Result<void>>;
   findById(id: number): Promise<Result<Subject | null>>;
   findByCode(code: string): Promise<Result<Subject | null>>;
-  findByNameCodeYear(name: string, code: string, academicYear: string): Promise<Result<Subject | null>>;
+  /**
+   * Subject identity is `(code, academicYear, smer)` — the code repeats every academic year, and
+   * one subject can legitimately run on several smer values. `name` is deliberately NOT part of
+   * this: it is free text, so "ODP" and "Osnove distribuiranog programiranja" would otherwise both
+   * be creatable for the same code and year.
+   */
+  findByCodeYearSmer(code: string, academicYear: string, smer: string): Promise<Result<Subject | null>>;
   findByEnrollCode(enrollCode: string): Promise<Result<Subject | null>>;
 
   /**

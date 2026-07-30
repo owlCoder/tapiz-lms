@@ -138,21 +138,23 @@
   },
   "about": {
     "panelTitle": "O aplikaciji",
-    "panelSubtitle": "Osnovni podaci i relevantne informacije",
+    "panelSubtitle": "Verzija, mogućnosti i tehnički detalji",
     "appName": "Tapiz Decks",
     "badge": "Prezentacije",
     "close": "Zatvori",
-    "release": "v{{version}} · LMS {{core}}",
-    "description": "Vizuelni editor prezentacija ugrađen u Tapiz LMS, namenjen brzom kreiranju slajdova i projekciji preko celog ekrana.",
-    "versionLabel": "Verzija",
+    "release": "v{{version}}",
+    "description": "Osmislite, uredite i održite prezentaciju bez napuštanja svog Tapiz radnog prostora.",
+    "versionLabel": "Decks verzija",
     "editorLabel": "Editor",
     "editorValue": "Canvas 1920 × 1080",
     "platformLabel": "Platforma",
-    "coreLabel": "LMS jezgro",
+    "coreLabel": "Tapiz core",
+    "detailsTitle": "Detalji",
     "aboutTitle": "O Tapiz Decks",
-    "aboutBody": "Tapiz Decks kombinuje direktno uređivanje na slajdu, teme, višekratne vizuelne efekte i presenter režim u jednom radnom prostoru.",
+    "aboutBody": "Vizuelni editor za predavanja, odbrane i interne prezentacije — sa slajdovima, temama, elementima i režimom za izlaganje na jednom mestu.",
+    "shortcutsBadge": "Brži rad",
     "shortcutsTitle": "Prečice",
-    "shortcutsBody": "Ctrl+Z/Y opoziva i ponavlja izmenu, Ctrl+D duplira slajd, Ctrl+C/X/V kopira, iseca i lepi, a strelice menjaju slajd tokom prezentacije."
+    "shortcutsBody": "Ctrl+Z/Y vraća i ponavlja izmenu, Ctrl+D duplira slajd, Ctrl+C/X/V radi sa elementima, a strelice vode prezentaciju."
   },
   "inspector": {
     "slideTitle": "Slajd",
@@ -303,9 +305,17 @@
     "deckSubject": "Predmet"
   },
   "workspace": {
+    "kicker": "Proizvod Tapiz Labs-a",
     "startTitle": "Napravite prezentaciju koja se pamti",
     "noDeckSelected": "Izaberite postojeću prezentaciju ili počnite od jedne od 30 pažljivo dizajniranih tema.",
     "create": "Nova prezentacija",
+    "themesIncluded": "30 dizajniranih tema",
+    "canvasIncluded": "16:9 platno",
+    "exportIncluded": "PDF i prenosivi fajl",
+    "featuredThemes": "Izdvojene teme",
+    "featuredThemesHint": "Pregledajte stil, a detalje izaberite u galeriji.",
+    "exploreThemes": "Pogledaj sve teme",
+    "previewTheme": "Otvori galeriju",
     "replaceConfirm": "Ovo će zameniti sve postojeće slajdove sa {{count}} početnih slajdova. Nastaviti?",
     "ungroupedYear": "Bez školske godine"
   },

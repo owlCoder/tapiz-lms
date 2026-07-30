@@ -136,21 +136,23 @@
   },
   "about": {
     "panelTitle": "À propos",
-    "panelSubtitle": "Données essentielles et informations pertinentes",
+    "panelSubtitle": "Version, fonctionnalités et détails techniques",
     "appName": "Tapiz Decks",
     "badge": "Présentations",
     "close": "Fermer",
-    "release": "v{{version}} · LMS {{core}}",
-    "description": "Un éditeur de présentations intégré à Tapiz LMS, pour créer rapidement des diapositives et les projeter en plein écran.",
-    "versionLabel": "Version",
+    "release": "v{{version}}",
+    "description": "Concevez, affinez et présentez sans quitter votre espace de travail Tapiz.",
+    "versionLabel": "Version Decks",
     "editorLabel": "Éditeur",
     "editorValue": "Canvas 1920 × 1080",
     "platformLabel": "Plateforme",
-    "coreLabel": "Noyau LMS",
+    "coreLabel": "Tapiz core",
+    "detailsTitle": "Détails",
     "aboutTitle": "À propos de Tapiz Decks",
-    "aboutBody": "Tapiz Decks réunit l’édition directe, les thèmes, les effets visuels réutilisables et le mode présentateur.",
+    "aboutBody": "Un éditeur visuel pour les cours, soutenances et présentations internes, avec diapositives, thèmes, éléments et mode présentateur.",
+    "shortcutsBadge": "Travail rapide",
     "shortcutsTitle": "Raccourcis",
-    "shortcutsBody": "Ctrl+Z/Y annule et rétablit les modifications, Ctrl+D duplique une diapositive, Ctrl+C/X/V copie, coupe et colle, et les flèches naviguent pendant la présentation."
+    "shortcutsBody": "Ctrl+Z/Y annule et rétablit, Ctrl+D duplique une diapositive, Ctrl+C/X/V agit sur les éléments et les flèches pilotent la présentation."
   },
   "inspector": {
     "slideTitle": "Diapositive",
@@ -299,9 +301,17 @@
     "deckSubject": "Matière"
   },
   "workspace": {
+    "kicker": "Un produit Tapiz Labs",
     "startTitle": "Créez une présentation mémorable",
     "noDeckSelected": "Choisissez une présentation ou commencez avec l'un des 30 thèmes.",
     "create": "Nouvelle présentation",
+    "themesIncluded": "30 thèmes conçus",
+    "canvasIncluded": "Format 16:9",
+    "exportIncluded": "PDF et fichier portable",
+    "featuredThemes": "Thèmes à la une",
+    "featuredThemesHint": "Prévisualisez le style, puis choisissez les détails dans la galerie.",
+    "exploreThemes": "Voir tous les thèmes",
+    "previewTheme": "Ouvrir la galerie",
     "replaceConfirm": "Toutes les diapositives seront remplacées par {{count}} diapositives de départ. Continuer ?",
     "ungroupedYear": "Sans année universitaire"
   },

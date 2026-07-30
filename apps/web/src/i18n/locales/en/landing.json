@@ -363,7 +363,7 @@
     "privacyTitle": "Privacy Policy",
     "termsTitle": "Terms of Service",
     "legalPrefix": "Tapiz · legal",
-    "lastUpdated": "Last updated: June 8, 2026.",
+    "lastUpdated": "Last updated and effective: July 30, 2026.",
     "aria": {
       "productLinks": "Footer product links",
       "ecosystemLinks": "Footer ecosystem links",
@@ -467,7 +467,7 @@
         "text": "Tapiz Labs may update these terms when any product changes, new features are introduced, regulations change or security procedures are improved. Material changes will be announced through the application, email or public notice.\n\nA user or institution may stop using any product according to its plan, agreement and data export rules. For questions about these terms, an account or an institutional agreement, contact the official Tapiz Labs support channel."
       }
     ],
-    "legalIntro": "These documents explain how the Tapiz ecosystem processes data, how the platform may be used and which obligations apply to users, teams and institutions.",
+    "legalIntro": "Detailed rules for Tapiz LMS covering data processing, academic records, user rights, security, content, availability and institutional responsibilities.",
     "backToLanding": "Back to landing",
     "copyright": "© 2026 Tapiz Labs | All rights reserved."
   }

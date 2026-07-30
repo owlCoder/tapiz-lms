@@ -14,6 +14,7 @@
 | `notifications` (+ `notification_reads` via cascade) | 12 months | Batched delete by `createdAt` |
 | `activity_logs` | 12 months | Batched delete by `created_at` |
 | `audit_logs` | 12 months (aligned with the other operational logs; was 24) | Batched delete by `created_at` |
+| `login_events` | 6 months (not overridable) | Batched delete by `created_at` |
 | `content_drafts` | Own `expires_at` (7-day TTL on write) | Batched delete — the purge the schema comment always promised |
 | `office_hours_slots` (+ `office_hours_bookings` via cascade) | 12 months after `starts_at` | Batched delete — past slots have no ongoing value once the term has aged out |
 | `quiz_attempts` in-progress JSON (`draftAnswers`, `questionOrder`, `optionOrders`) | Cleared 12 months after `submittedAt` | Batched `UPDATE` to `'{}'`/`'[]'` — **never** touches `score`/`maxScore` |
@@ -75,6 +76,15 @@ than an urgent one, but it grows with *students × practice quizzes × retries* 
 Not implemented yet because it needs a product decision on what a student should still be able to
 review. Options, cheapest first: delete practice attempts older than N months; or keep only the
 most recent N attempts per (student, quiz). Either fits the existing batched-delete pattern.
+
+Why `login_events` is 6 months and **not shorter**: these rows are read on the login path to
+decide whether a sign-in is familiar, and that comparison looks back
+`FAMILIAR_WINDOW_DAYS = 90` (`LoginAnomalyService.ts`). Any retention below 90 days silently
+breaks the detection itself — a device used only during an exam period would age out of the
+table and then trigger a false "new device" alert on its next legitimate use. 90 days is
+therefore a hard floor, not a preference; 6 months keeps that floor while also giving the
+account UI a usable sign-in history. It is deliberately **not** in the per-university override
+set: the value is coupled to a detection constant, not to a compliance preference.
 
 Why attendance purges by **closed academic year** and not a rolling 365 days: a rolling
 window would eat October rows of the *previous* year mid-appeal/retake season. The job keeps

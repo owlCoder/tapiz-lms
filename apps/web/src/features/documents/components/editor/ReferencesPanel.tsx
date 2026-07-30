@@ -1,6 +1,8 @@
 import { useEffect, useReducer } from "react";
 import type { Editor } from "@tiptap/react";
 import { useTranslation } from "react-i18next";
+import * as Icon from "@tapizlabs/ui";
+import { RibbonGroup, RibbonSeparator } from "./ribbonPrimitives";
 
 interface HeadingEntry {
   pos: number;
@@ -37,51 +39,56 @@ export function ReferencesPanel({ editor }: Props) {
 
   const headings = collectHeadings(editor);
 
-  /*
-   * Outer chrome (height, border, background, scrolling) belongs to the ribbon wrapper in
-   * `DocumentEditor`, so this tab is exactly as tall as every other one.
-   *
-   * The entries are laid out in columns rather than one long list: the ribbon is a wide, short strip,
-   * so a vertical list would show two headings and hide the rest behind a scroll.
-   */
   return (
     <>
-      <div className="mb-1.5 flex items-baseline gap-2">
-        <span className="text-2xs font-semibold uppercase tracking-[0.08em] text-txt-4">
-          {t("references.toc")}
-        </span>
-        {headings.length > 0 ? (
-          <span className="text-2xs text-txt-4">
-            {t("references.headingCount", { count: headings.length })}
-          </span>
-        ) : null}
-      </div>
-      {headings.length === 0 ? (
-        <p className="text-xs text-txt-4">{t("references.empty")}</p>
-      ) : (
-        <ul className="flex flex-col flex-wrap gap-x-6 gap-y-0.5" style={{ maxHeight: "3.75rem" }}>
-          {headings.map((h) => (
-            <li key={h.pos} className="min-w-0 max-w-64">
-              <button
-                type="button"
-                title={t("references.goTo")}
-                onClick={() =>
-                  editor.chain().focus().setTextSelection(h.pos).scrollIntoView().run()
-                }
-                className={`block w-full truncate rounded-sm py-0.5 pr-2 text-left text-xs transition-colors hover:text-primary-300 ${
-                  h.level === 1
-                    ? "pl-0 font-semibold text-txt-1"
-                    : h.level === 2
-                      ? "pl-3 text-txt-2"
-                      : "pl-6 text-txt-3"
-                }`}
-              >
-                {h.text || t("references.untitled")}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+      <RibbonGroup label={t("references.toc")}>
+        <div className="flex h-full items-center gap-3">
+          <div className="grid size-14 shrink-0 place-items-center rounded-xl border border-primary-300/18 bg-primary-300/8 text-primary-300">
+            <Icon.FileText size={24} />
+          </div>
+          <div className="min-w-28">
+            <div className="text-lg font-semibold tabular-nums text-txt-1">{headings.length}</div>
+            <div className="text-2xs leading-4 text-txt-4">
+              {t("references.headingCount", { count: headings.length })}
+            </div>
+          </div>
+        </div>
+      </RibbonGroup>
+      <RibbonSeparator />
+      <RibbonGroup label={t("references.structure")}>
+        {headings.length === 0 ? (
+          <div className="flex h-full min-w-72 items-center rounded-xl border border-dashed border-border/70 bg-ink-300/35 px-4 text-xs text-txt-4">
+            {t("references.empty")}
+          </div>
+        ) : (
+          <ul className="flex h-full items-center gap-2">
+            {headings.map((h) => (
+              <li key={h.pos} className="min-w-0">
+                <button
+                  type="button"
+                  title={t("references.goTo")}
+                  onClick={() =>
+                    editor.chain().focus().setTextSelection(h.pos).scrollIntoView().run()
+                  }
+                  className="group flex h-14 w-44 items-center gap-2 rounded-xl border border-border/50 bg-ink-300/55 px-3 text-left transition-colors hover:border-primary-300/25 hover:bg-ink-400"
+                >
+                  <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-ink-100/60 text-3xs font-bold text-primary-300">
+                    H{h.level}
+                  </span>
+                  <span className="min-w-0">
+                    <span className={`block truncate text-xs ${h.level === 1 ? "font-semibold text-txt-1" : "text-txt-2"}`}>
+                      {h.text || t("references.untitled")}
+                    </span>
+                    <span className="mt-0.5 block text-3xs text-txt-4 group-hover:text-primary-300">
+                      {t("references.goTo")}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </RibbonGroup>
     </>
   );
 }

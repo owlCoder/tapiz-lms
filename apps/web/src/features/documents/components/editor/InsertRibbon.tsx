@@ -3,7 +3,10 @@ import type { Editor } from "@tiptap/react";
 import { useTranslation } from "react-i18next";
 import { applyCaseTransform, type CaseTransform } from "./caseTransform";
 import * as Icon from "@tapizlabs/ui";
-import { RibbonGroup, RibbonSeparator, ToolbarButton, ToolbarSelect, TableIcon, ImageIcon, RuleIcon, LinkIcon, UnlinkIcon } from "./ribbonPrimitives";
+import {
+  LargeToolbarButton, RibbonActionButton, RibbonGroup, RibbonSeparator, Row,
+  ToolbarSelect, TableIcon, ImageIcon, RuleIcon, LinkIcon, UnlinkIcon,
+} from "./ribbonPrimitives";
 import { TableSizePicker } from "../../../../shared/components/ui/table/TableSizePicker";
 
 const CASE_TRANSFORMS: CaseTransform[] = ["upper", "lower", "title", "sentence"];
@@ -34,18 +37,15 @@ export function InsertRibbon({ editor, onImageClick, imageUploading, onLinkClick
       {/* Tables */}
       <RibbonGroup label={t("editor.table")}>
         <div className="relative flex h-full items-center">
-          <button
-            ref={tableBtnRef}
-            type="button"
+          <LargeToolbarButton
+            buttonRef={tableBtnRef}
             title={t("editor.table")}
             onClick={openTablePicker}
-            className={`flex h-14 w-13 flex-col items-center justify-center gap-1 rounded-xl border border-border/55 text-txt-1 transition-colors ${
-              tablePickerOpen ? "bg-ink-400" : "bg-ink-300 hover:bg-ink-400"
-            }`}
+            active={tablePickerOpen}
+            label={t("editor.table")}
           >
             <TableIcon size={22} />
-            <span className="text-[0.5625rem] leading-none">{t("editor.table")}</span>
-          </button>
+          </LargeToolbarButton>
           {tablePickerOpen && (
             <TableSizePicker
               anchor={tableAnchor}
@@ -65,16 +65,14 @@ export function InsertRibbon({ editor, onImageClick, imageUploading, onLinkClick
       {/* Illustrations */}
       <RibbonGroup label={t("editor.image")}>
         <div className="flex h-full items-center">
-          <button
-            type="button"
+          <LargeToolbarButton
             title={t("editor.image")}
             onClick={onImageClick}
             disabled={imageUploading}
-            className="flex h-14 w-13 flex-col items-center justify-center gap-1 rounded-xl border border-border/55 bg-ink-300 text-txt-1 transition-colors hover:bg-ink-400 disabled:cursor-not-allowed disabled:opacity-60"
+            label={t("editor.image")}
           >
             <span className={imageUploading ? "animate-pulse" : undefined}><ImageIcon size={22} /></span>
-            <span className="text-[0.5625rem] leading-none">{t("editor.image")}</span>
-          </button>
+          </LargeToolbarButton>
         </div>
       </RibbonGroup>
 
@@ -82,51 +80,66 @@ export function InsertRibbon({ editor, onImageClick, imageUploading, onLinkClick
 
       {/* Links */}
       <RibbonGroup label={t("editor.groupLinks")}>
-        <div className="flex h-full items-center gap-1">
-          <ToolbarButton
+        <div className="flex h-full items-center gap-1.5">
+          <LargeToolbarButton
             title={editor.isActive("link") ? t("link.editTitle") : t("link.addTitle")}
             active={editor.isActive("link")}
             onClick={onLinkClick}
+            label={editor.isActive("link") ? t("link.editTitle") : t("link.addTitle")}
           >
-            <LinkIcon />
-          </ToolbarButton>
-          <ToolbarButton
-            title={t("link.remove")}
-            disabled={!editor.isActive("link")}
-            onClick={() => editor.chain().focus().unsetLink().run()}
-          >
-            <UnlinkIcon />
-          </ToolbarButton>
-          <ToolbarButton
-            title={t("link.open")}
-            disabled={!editor.isActive("link")}
-            onClick={() => {
-              const href = editor.getAttributes("link").href as string | undefined;
-              // `noopener` matters here: without it the opened tab can navigate this one away.
-              if (href) window.open(href, "_blank", "noopener,noreferrer");
-            }}
-          >
-            <Icon.ExternalLink size={15} />
-          </ToolbarButton>
+            <LinkIcon size={22} />
+          </LargeToolbarButton>
+          <div className="flex flex-col justify-center gap-0.5">
+            <RibbonActionButton
+              title={t("link.remove")}
+              label={t("link.remove")}
+              disabled={!editor.isActive("link")}
+              onClick={() => editor.chain().focus().unsetLink().run()}
+            >
+              <UnlinkIcon size={14} />
+            </RibbonActionButton>
+            <RibbonActionButton
+              title={t("link.open")}
+              label={t("link.open")}
+              disabled={!editor.isActive("link")}
+              onClick={() => {
+                const href = editor.getAttributes("link").href as string | undefined;
+                if (href) window.open(href, "_blank", "noopener,noreferrer");
+              }}
+            >
+              <Icon.ExternalLink size={14} />
+            </RibbonActionButton>
+          </div>
         </div>
       </RibbonGroup>
 
       <RibbonSeparator />
 
-      {/* Text tools */}
+      {/* Page elements */}
       <RibbonGroup label={t("editor.groupText")}>
-        <div className="flex h-full items-center gap-1">
-          <ToolbarButton title={t("editor.horizontalRule")} onClick={() => editor.chain().focus().setHorizontalRule().run()}><RuleIcon /></ToolbarButton>
+        <div className="flex h-full items-center gap-1.5">
+          <LargeToolbarButton
+            title={t("editor.horizontalRule")}
+            label={t("editor.horizontalRule")}
+            onClick={() => editor.chain().focus().setHorizontalRule().run()}
+          >
+            <RuleIcon size={22} />
+          </LargeToolbarButton>
+          <div className="flex flex-col justify-center gap-1">
+            <Row>
+              <span className="w-16 text-3xs font-medium text-txt-4">{t("editor.case")}</span>
+            </Row>
           <ToolbarSelect
             title={t("editor.caseTransform")}
             value={""}
-            width={120}
+              width={150}
             onChange={(v) => { if (v) applyCaseTransform(editor, v as CaseTransform); }}
             options={[
               { value: "", label: t("editor.case") },
               ...CASE_TRANSFORMS.map((c) => ({ value: c, label: t(`editor.case_${c}`) })),
             ]}
           />
+          </div>
         </div>
       </RibbonGroup>
     </>

@@ -136,21 +136,23 @@
   },
   "about": {
     "panelTitle": "Az alkalmazásról",
-    "panelSubtitle": "Alapadatok és releváns információk",
+    "panelSubtitle": "Verzió, funkciók és technikai részletek",
     "appName": "Tapiz Decks",
     "badge": "Prezentációk",
     "close": "Bezárás",
-    "release": "v{{version}} · LMS {{core}}",
-    "description": "A Tapiz LMS-be épített vizuális prezentációszerkesztő diák gyors készítéséhez és teljes képernyős vetítéséhez.",
-    "versionLabel": "Verzió",
+    "release": "v{{version}}",
+    "description": "Tervezzen, finomítson és adjon elő anélkül, hogy elhagyná a Tapiz munkaterületét.",
+    "versionLabel": "Decks verzió",
     "editorLabel": "Szerkesztő",
     "editorValue": "Canvas 1920 × 1080",
     "platformLabel": "Platform",
-    "coreLabel": "LMS-mag",
+    "coreLabel": "Tapiz core",
+    "detailsTitle": "Részletek",
     "aboutTitle": "A Tapiz Decks névjegye",
-    "aboutBody": "A Tapiz Decks egy munkaterületen egyesíti a közvetlen szerkesztést, a témákat, az újrafelhasználható effekteket és az előadói módot.",
+    "aboutBody": "Vizuális szerkesztő előadásokhoz, védésekhez és belső prezentációkhoz, diákkal, témákkal, elemekkel és előadói móddal.",
+    "shortcutsBadge": "Gyorsabb munka",
     "shortcutsTitle": "Gyorsbillentyűk",
-    "shortcutsBody": "A Ctrl+Z/Y visszavonja és megismétli a módosítást, a Ctrl+D diát duplikál, a Ctrl+C/X/V másol, kivág és beilleszt, a nyilak pedig navigálnak bemutató közben."
+    "shortcutsBody": "A Ctrl+Z/Y visszavon és ismétel, a Ctrl+D diát duplikál, a Ctrl+C/X/V elemekkel dolgozik, a nyilak pedig vezérlik a bemutatót."
   },
   "inspector": {
     "slideTitle": "Dia",
@@ -299,9 +301,17 @@
     "deckSubject": "Tantárgy"
   },
   "workspace": {
+    "kicker": "A Tapiz Labs terméke",
     "startTitle": "Készítsen emlékezetes prezentációt",
     "noDeckSelected": "Válasszon prezentációt, vagy kezdjen a 30 téma egyikével.",
     "create": "Új prezentáció",
+    "themesIncluded": "30 megtervezett téma",
+    "canvasIncluded": "16:9 vászon",
+    "exportIncluded": "PDF és hordozható fájl",
+    "featuredThemes": "Kiemelt témák",
+    "featuredThemesHint": "Tekintse meg a stílust, majd válassza ki a részleteket a galériában.",
+    "exploreThemes": "Összes téma",
+    "previewTheme": "Galéria megnyitása",
     "replaceConfirm": "Ez az összes diát {{count}} kezdő diára cseréli. Folytatja?",
     "ungroupedYear": "Tanév nélkül"
   },

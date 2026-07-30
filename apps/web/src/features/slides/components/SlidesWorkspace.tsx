@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog, InfoBanner, SidePanel } from "@tapizlabs/ui";
+import { ConfirmDialog, SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useDeck, useDeckImageResolver, useDeckImages, useDeckLock, useDeckPdfExport, useDeckPresence, useDecksWorkspaceManager } from "../hooks";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { PresenceBar } from "../../../shared/components/ui/PresenceBar";
 import type { Subject } from "../../../shared/models/Subject";
 import type { FinderLocation } from "../../../shared/components/browser";
-import { useSubjectAssistants } from "../../subjects";
 import { DeckImageProvider } from "./canvas/DeckImageContext";
 import { INLINE_IMAGE_ACCEPT } from "../../../shared/hooks/useInlineImages";
 import { useToast } from "../../../shared/hooks/useToast";
@@ -25,6 +24,7 @@ import { useDeckEditorManager } from "./useDeckEditorManager";
 import { TemplateGallery } from "./TemplateGallery";
 import { DECK_TEMPLATES, getTemplateSlideCount } from "../templates/deckTemplates";
 import { DecksHelpPanel } from "./DecksHelpPanel";
+import { DecksEmptyState } from "./DecksEmptyState";
 import { useArchiveImport, TAPIZ_DECK_ACCEPT } from "../../../shared/hooks/useArchiveImport";
 import { deckService } from "@tapizlabs/sdk/decks";
 import { deckTreeKey } from "../hooks";
@@ -121,19 +121,6 @@ export function SlidesWorkspace({
   // Only the owner may lock or unlock; an edit share sees the state but gets no control.
   const isOwner = deck?.permission === "owner";
 
-  /*
-   * Names for the read-only notices. Reuses the subject-assistants query the share dialog already
-   * loads (5 min staleTime, so this is a cache hit in practice) instead of widening the deck
-   * response with owner/lease-holder names that only these two strings need.
-   */
-  const { data: subjectAssistants = [] } = useSubjectAssistants(activeSubjectId);
-  const nameOf = (assistantId: number | null | undefined): string | null => {
-    if (assistantId == null) return null;
-    const member = subjectAssistants.find((m) => m.id === assistantId);
-    return member ? `${member.firstName} ${member.lastName}` : null;
-  };
-  const ownerName = nameOf(deck?.ownerAssistantId);
-  const leaseHolderName = nameOf(deck?.editingByAssistantId);
   const [unlockConfirmOpen, setUnlockConfirmOpen] = useState(false);
 
   /*
@@ -478,27 +465,6 @@ export function SlidesWorkspace({
     void editor.flush();
   }, [deck, editor, pendingTemplate]);
 
-  /*
-   * A locked deck is already announced by the toolbar's lock badge, which doubles as the
-   * owner's unlock control, so it deliberately renders no banner: three separate notices for
-   * one state was noise. Lease states keep theirs, because nothing else in the UI explains
-   * why an editable deck suddenly went read-only.
-   */
-  const leaseNotice =
-    editor.isLocked ? null
-    : editor.leaseState === "denied" ? t("lease.denied", { name: leaseHolderName ?? t("lease.someone") })
-    : editor.leaseState === "lost" ? t("lease.lost")
-    /*
-     * `subject` is the implicit grant every assistant on the subject gets, so unlike a deliberate
-     * `view` share the reader may not know why they cannot edit, or who can let them. Naming the
-     * owner turns a dead end into an action ("ask them"), which is why this case is split out
-     * rather than folded into the generic read-only string.
-     */
-    : deck?.permission === "subject"
-      ? ownerName ? t("lease.subjectReadOnlyBy", { name: ownerName }) : t("lease.subjectReadOnly")
-    : deck?.permission === "view" ? t("lease.readOnly")
-    : null;
-
   return (
     <DeckImageProvider value={resolveDeckImageUrl}>
     <div
@@ -539,64 +505,22 @@ export function SlidesWorkspace({
       ) : null}
 
       {!deck ? (
-        <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-ink-100 p-8">
-          <div className="relative w-full max-w-3xl rounded-3xl border border-border/70 bg-ink-200/72 p-8 text-center shadow-xl">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-300/10 text-primary-300">
-              <Icon.Presentation size={25} />
-            </span>
-            <h2 className="mt-5 text-2xl font-semibold text-txt-1">{t("workspace.startTitle")}</h2>
-            <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-txt-3">
-              {t("workspace.noDeckSelected")}
-            </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => startCreate()}
-                className="btn-primary flex h-11 items-center gap-2 px-5 text-sm"
-              >
-                <Icon.Plus size={16} />
-                {t("workspace.create")}
-              </button>
-              {/* Imports into the first subject, the same fallback the create button uses. */}
-              <button
-                type="button"
-                onClick={importer.pick}
-                disabled={importer.importing}
-                className="btn-secondary flex h-11 items-center gap-2 px-5 text-sm disabled:pointer-events-none disabled:opacity-50"
-              >
-                {importer.importing
-                  ? <Icon.RefreshCw size={16} className="animate-spin" />
-                  : <Icon.Upload size={16} />}
-                {importer.importing ? t("actions.importArchiveBusy") : t("actions.importArchive")}
-              </button>
-              <input {...importer.inputProps} accept={TAPIZ_DECK_ACCEPT} />
-            </div>
-
-            <div className="mt-8 grid grid-cols-3 gap-3 text-left">
-              {DECK_TEMPLATES.slice(0, 3).map((template) => (
-                <button
-                  key={template.id}
-                  type="button"
-                  onClick={() => startCreate()}
-                  className="rounded-xl border border-border/60 bg-ink-200/60 p-3 transition hover:-translate-y-0.5 hover:border-border-hi"
-                >
-                  <span className="flex gap-1.5">
-                    {[template.palette.surface, template.palette.soft, template.palette.accent, template.palette.secondary].map((color) => (
-                      <span key={color} className="h-4 flex-1 rounded-sm" style={{ background: color }} />
-                    ))}
-                  </span>
-                  <span className="mt-2 block text-xs font-semibold text-txt-1">{template.name}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
+        <>
+          <DecksEmptyState
+            templates={DECK_TEMPLATES}
+            importing={importer.importing}
+            onCreate={startCreate}
+            onImport={importer.pick}
+          />
+          <input {...importer.inputProps} accept={TAPIZ_DECK_ACCEPT} />
+        </>
       ) : (
         <div className={`slides-editor-pane flex min-w-0 flex-1 flex-col${leavingEditor ? " is-leaving" : ""}`}>
           <SlideToolbar
             deckTitle={deck.title}
             slide={editor.activeSlide}
             editable={editor.canEdit}
+            viewOnly={deck.permission === "view"}
             saveStatus={editor.saveStatus}
             selected={editor.selectedElement}
             selectedElements={editor.selectedElements}
@@ -651,12 +575,6 @@ export function SlidesWorkspace({
             onRedo={editor.redo}
             onSave={() => { void flush(); }}
           />
-
-          {leaseNotice ? (
-            <div className="px-3 pt-2">
-              <InfoBanner text={leaseNotice} />
-            </div>
-          ) : null}
 
           {findOpen ? (
             <DeckFindPanel
@@ -735,15 +653,6 @@ export function SlidesWorkspace({
                 />
               </div>
 
-              <SlideNotesPane
-                notes={editor.activeSlide?.notes}
-                slideId={editor.activeSlide?.id ?? null}
-                editable={editor.canEdit}
-                onChange={editor.setSlideNotes}
-                collapsed={notesCollapsed}
-                onToggleCollapsed={() => setNotesCollapsed((value) => !value)}
-              />
-
               <div className="slides-zoom-bar">
                 <button
                   type="button"
@@ -770,6 +679,15 @@ export function SlidesWorkspace({
                   <Icon.Plus size={15} />
                 </button>
               </div>
+
+              <SlideNotesPane
+                notes={editor.activeSlide?.notes}
+                slideId={editor.activeSlide?.id ?? null}
+                editable={editor.canEdit}
+                onChange={editor.setSlideNotes}
+                collapsed={notesCollapsed}
+                onToggleCollapsed={() => setNotesCollapsed((value) => !value)}
+              />
             </div>
 
           </div>

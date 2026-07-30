@@ -14,6 +14,16 @@
   },
   "emptySelection": "Írjon olyan dokumentumot, amit érdemes megosztani",
   "emptySelectionHint": "Nyisson meg egy meglévő dokumentumot a tantárgyaiból, vagy kezdjen újat egy üres oldalon.",
+  "emptyState": {
+    "kicker": "A Tapiz Labs terméke",
+    "templatesIncluded": "Oktatási és munka sablonok",
+    "structureIncluded": "Címek, táblázatok és listák",
+    "exportIncluded": "PDF és hordozható fájl",
+    "featuredTemplates": "Kezdjen világos szerkezettel",
+    "featuredTemplatesHint": "Válasszon kiindulópontot, majd alakítsa a tartalmat a szerkesztőben.",
+    "exploreTemplates": "Összes sablon",
+    "openGallery": "Galéria megnyitása"
+  },
   "loading": "Betöltés...",
   "notFound": "A dokumentum nem található.",
   "titlePlaceholder": "Dokumentum címe",
@@ -260,8 +270,7 @@
     "pageBreak": "Oldaltörés",
     "groupPage": "Oldal",
     "groupMargins": "Margók",
-    "groupInsert": "Beszúr",
-    "previewNote": "Az elrendezési beállítások tükröződnek a szerkesztő előnézetében. A PDF-export egy jövőbeli frissítésben követi."
+    "groupInsert": "Beszúr"
   },
   "review": {
     "words": "Szavak",

@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { ThemedPageHeader as PageHeader } from "@/shared/components/ui/ThemedPageHeader";
 import { Button, Layers, Plus, Skeleton } from "@tapizlabs/ui";
+import { SubjectPicker } from "../../../shared/components/shared/SubjectPicker";
 import {
   FlashcardSetCard,
   FlashcardSetDetail,
@@ -12,19 +13,26 @@ import {
   useDeleteFlashcardSet,
   useFlashcardSets,
 } from "../../../features/flashcards";
+import { useEnrolledSubjects } from "../../../features/subjects";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useApiError } from "../../../shared/hooks/useApiError";
 
 export default function FlashcardsPage() {
-  const { t } = useTranslation("flashcards");
+  const { t } = useNamespace("flashcards");
   const { showToast } = useToast();
   const { resolveApiError } = useApiError();
   const { data: sets = [], isLoading } = useFlashcardSets();
   const { mutate: createSet, isPending: isCreating } = useCreateFlashcardSet();
   const { mutate: deleteSet } = useDeleteFlashcardSet();
+  const { data: subjects = [] } = useEnrolledSubjects();
   const [showForm, setShowForm] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [openSetId, setOpenSetId] = useState<number | null>(null);
+  // Drives the "Od vaših asistenata" section below; the picker itself sits in the PageHeader.
+  // Null until the student picks one, then resolved against the first enrolled subject the same
+  // way the assistant subject pages do it.
+  const [publishedSubjectId, setPublishedSubjectId] = useState<number | null>(null);
+  const resolvedSubjectId = publishedSubjectId ?? subjects[0]?.id ?? null;
 
   const openSet = sets.find((s) => s.id === openSetId) ?? null;
 
@@ -53,6 +61,15 @@ export default function FlashcardsPage() {
           <Button variant="primary" icon={<Plus size={14} />} onClick={() => setShowForm(true)}>
             {t("page.create")}
           </Button>
+        }
+        aside={
+          subjects.length > 0 ? (
+            <SubjectPicker
+              subjects={subjects}
+              selectedId={resolvedSubjectId}
+              onSelect={setPublishedSubjectId}
+            />
+          ) : null
         }
       />
 
@@ -87,7 +104,7 @@ export default function FlashcardsPage() {
 
       {/* Sets curated by teaching staff, kept below the student's own so the primary action
           on this page stays "create my own set". */}
-      <PublishedSetsForStudent />
+      <PublishedSetsForStudent subjectId={resolvedSubjectId} />
 
       <FlashcardSetDetail set={openSet} onClose={() => setOpenSetId(null)} />
     </div>

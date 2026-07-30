@@ -12,6 +12,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { documentTreeKey } from "../hooks/useDocumentTree";
 import { DocumentDeleteDialog, DocumentNameDialog } from "./DocumentActionDialogs";
 import { DocumentTemplateGallery } from "./DocumentTemplateGallery";
+import { DocsEmptyState } from "./DocsEmptyState";
 import { useDocumentsWorkspaceManager } from "./useDocumentsWorkspaceManager";
 import "./documentsWorkspace.css";
 
@@ -93,44 +94,16 @@ export function DocumentsWorkspace({ subjects, createRequest = 0 }: Props) {
           />
         </div>
       ) : (
-        <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-ink-100 p-8">
-          <div className="relative w-full max-w-3xl rounded-3xl border border-border/70 bg-ink-200/72 p-8 text-center shadow-xl">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-300/10 text-primary-300">
-              <Icon.FileText size={25} />
-            </span>
-            <h2 className="mt-5 text-2xl font-semibold text-txt-1">{t("emptySelection")}</h2>
-            <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-txt-3">
-              {t("emptySelectionHint")}
-            </p>
-            {/* Opens the gallery, which asks for the template, name and destination subject. */}
-            {firstSubjectId != null ? (
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => wm.createDocument(null, null)}
-                  className="btn-primary flex h-11 items-center gap-2 px-5 text-sm"
-                >
-                  <Icon.Plus size={16} />
-                  {t("actions.newDocument")}
-                </button>
-                {/* Imports into the first subject: the empty state names no destination, and this
-                    is the same fallback the create button above uses. */}
-                <button
-                  type="button"
-                  onClick={importer.pick}
-                  disabled={importer.importing}
-                  className="btn-secondary flex h-11 items-center gap-2 px-5 text-sm disabled:pointer-events-none disabled:opacity-50"
-                >
-                  {importer.importing
-                    ? <Icon.RefreshCw size={16} className="animate-spin" />
-                    : <Icon.Upload size={16} />}
-                  {importer.importing ? t("actions.importArchiveBusy") : t("actions.importArchive")}
-                </button>
-                <input {...importer.inputProps} accept={TAPIZ_DOC_ACCEPT} />
-              </div>
-            ) : null}
-          </div>
-        </div>
+        firstSubjectId != null ? (
+          <>
+            <DocsEmptyState
+              importing={importer.importing}
+              onCreate={() => wm.createDocument(null, null)}
+              onImport={importer.pick}
+            />
+            <input {...importer.inputProps} accept={TAPIZ_DOC_ACCEPT} />
+          </>
+        ) : null
       )}
 
       {wm.shareTarget && (
