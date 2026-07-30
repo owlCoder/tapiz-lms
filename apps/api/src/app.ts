@@ -154,6 +154,10 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
 // and the Vercel serverless handler. No-op when TELEMETRY_URL is unset. Loads the
 // ESM-only SDK via dynamic import; we don't await it here, the error handler
 // guards on the SDK being ready.
+//
+// On Vercel `api/index.ts` has already called `bootstrapTelemetry()` before this
+// module was imported (so that a top-level throw above is still reportable); this
+// call covers the standalone Node server entrypoint, and is idempotent otherwise.
 void initTelemetry();
 
 const app = new Hono().basePath("/api");

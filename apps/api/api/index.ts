@@ -2,18 +2,63 @@ import "dotenv/config";
 
 import type { IncomingMessage, ServerResponse } from "http";
 import { Readable } from "stream";
-import { app } from "../src/app";
+import type { Hono } from "hono";
+import { bootstrapTelemetry, reportBootFailure } from "../src/Infrastructure/logging/bootstrapTelemetry";
+
+// Start telemetry before the application module is touched. `../src/app` is loaded
+// lazily below rather than with a static import so that a top-level throw during its
+// evaluation (e.g. a missing required env var in shared/config.ts) is catchable here
+// instead of killing this module too — that failure mode is why the API could return
+// 500 on every route without a single event reaching Sentinel.
+void bootstrapTelemetry();
 
 export const config = {
   runtime: "nodejs",
   api: { bodyParser: false },
 };
 
-export default async function handler(req: IncomingMessage, res: ServerResponse) {
-  return bridge(req, res);
+let appPromise: Promise<Hono> | null = null;
+
+/** Loads the Hono app once per instance. Rejections are handled by the caller. */
+function loadApp(): Promise<Hono> {
+  appPromise ??= import("../src/app.js").then((mod) => mod.app);
+  return appPromise;
 }
 
-async function bridge(req: IncomingMessage, res: ServerResponse): Promise<void> {
+/**
+ * A boot crash repeats on every cold start, so an unguarded capture would flood
+ * Sentinel with one duplicate per invocation. Report the first occurrence per
+ * instance; the SDK's own fingerprinting groups whatever still gets through.
+ */
+let bootFailureReported = false;
+
+export default async function handler(req: IncomingMessage, res: ServerResponse) {
+  let app: Hono;
+  try {
+    app = await loadApp();
+  } catch (error) {
+    // Retry the import on the next invocation — the failure may be environmental
+    // (a missing env var fixed in the dashboard) rather than a permanent code fault.
+    appPromise = null;
+
+    if (!bootFailureReported) {
+      bootFailureReported = true;
+      await reportBootFailure(error, {
+        context: { route: req.url ?? "unknown", method: req.method ?? "unknown", status: 503 },
+      });
+    }
+
+    res.writeHead(503, { "content-type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify({
+      error: { code: "SERVICE_UNAVAILABLE", message: "Servis trenutno nije dostupan." },
+    }));
+    return;
+  }
+
+  return bridge(app, req, res);
+}
+
+async function bridge(app: Hono, req: IncomingMessage, res: ServerResponse): Promise<void> {
   const proto = (req.headers["x-forwarded-proto"] as string) ?? "https";
   const host = req.headers.host ?? "localhost";
   const url = `${proto}://${host}${req.url}`;
