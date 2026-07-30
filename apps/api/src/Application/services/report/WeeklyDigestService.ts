@@ -4,8 +4,22 @@ import type { IEmailService } from "../../../Domain/ports/IEmailService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { Result, Ok, Err } from "../../../shared/result";
 import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
 
 const DIGEST_PERIOD_DAYS = 7;
+
+/**
+ * Concurrent digests in flight. Matches `REPORT_BUILD_CONCURRENCY` in `DigestService`, which
+ * replaced the same unbounded pattern: each iteration is a cold per-assistant report build issuing
+ * ~3 queries against a pool of `max: 1`, so an unbounded fan-out here competes for the same
+ * 20-connection tier that live traffic uses.
+ *
+ * This service is worse than its successor in one respect and it is worth naming: it has no paging,
+ * so the fan-out was over EVERY recipient at once rather than over a 500-row page, and each slot
+ * also holds an SMTP send. It survives only as the manual fallback behind
+ * `/reports/weekly-digest/run` while `digest-weekly.yml` proves itself in production.
+ */
+const DIGEST_CONCURRENCY = 5;
 
 /**
  * Weekly digest cron: reuses `ReportBaseService.buildReport` (same data already shown in the
@@ -28,16 +42,21 @@ export class WeeklyDigestService {
       const assistantsResult = await this.assistantRepo.findWeeklyDigestRecipients();
       if (!assistantsResult.ok) return assistantsResult;
 
-      // Promise.allSettled instead of a sequential for-await: each assistant's digest is
-      // independent (own report build + own email), so isolating one failure no longer has
-      // to serialize every other assistant behind it.
-      const results = await Promise.allSettled(
-        assistantsResult.value.map(async (assistant) => {
+      // Each assistant's digest is independent (own report build + own email), so one failure must
+      // not cost the rest theirs — but independence is a reason to isolate failures, not a reason to
+      // start every build at once. `mapWithConcurrency` has `Promise.all` semantics, so the outcome
+      // is captured per assistant here to keep the settled behaviour the collection loop below
+      // expects; without this wrapper a single rejection would abort the whole run.
+      const results = await mapWithConcurrency<
+        (typeof assistantsResult.value)[number],
+        PromiseSettledResult<boolean>
+      >(assistantsResult.value, DIGEST_CONCURRENCY, async (assistant) => {
+        try {
           const reportResult = await this.reportService.buildReport(assistant.id, DIGEST_PERIOD_DAYS);
-          if (!reportResult.ok || reportResult.value.length === 0) return false;
+          if (!reportResult.ok || reportResult.value.length === 0) return { status: "fulfilled", value: false };
 
           const subjects = reportResult.value.filter((r) => r.totalSessions > 0);
-          if (subjects.length === 0) return false;
+          if (subjects.length === 0) return { status: "fulfilled", value: false };
 
           await this.emailService.sendWeeklyDigest(assistant.email, {
             subjects: subjects.map((s) => ({
@@ -47,9 +66,11 @@ export class WeeklyDigestService {
               studentsAtRiskCount: s.studentsAtRisk.length,
             })),
           });
-          return true;
-        }),
-      );
+          return { status: "fulfilled", value: true };
+        } catch (reason) {
+          return { status: "rejected", reason };
+        }
+      });
 
       let sent = 0;
       results.forEach((result, i) => {

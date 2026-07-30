@@ -14,6 +14,7 @@ import { DIGEST_PERIOD_DAYS, type DigestRunCadence } from "../../../Domain/model
 import type { DigestRunResultDto } from "../../../Domain/dto/reports/DigestRunResultDto";
 import { Result, Ok, Err } from "../../../shared/result";
 import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
 
 /**
  * Digest cron (#71) — successor to the staff-only, weekly-only `WeeklyDigestService`.
@@ -76,10 +77,34 @@ const DEADLINE_WINDOW_DAYS: Record<DigestRunCadence, number> = {
   weekly: 7,
 };
 
+/**
+ * Concurrent report builds per page. Each build is a cold cache miss issuing ~3 queries, so this is
+ * the real ceiling on connections this cron holds: the pool is `max: 1` per warm instance against a
+ * 20-connection tier shared with live request traffic, and the digest is background work that must
+ * never be the reason a student's scan or login cannot get a connection.
+ */
+const REPORT_BUILD_CONCURRENCY = 5;
+
 function chunk<T>(items: T[], size: number): T[][] {
   const out: T[][] = [];
   for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
   return out;
+}
+
+/**
+ * Runs `fn` and reports its outcome instead of propagating a rejection, mirroring one slot of
+ * `Promise.allSettled`.
+ *
+ * `mapWithConcurrency` shares `Promise.all` semantics, so a single rejection would abort the page
+ * and lose the recipients already built. Capturing the failure here keeps the pre-existing guarantee
+ * that one assistant's broken report costs only that assistant their digest.
+ */
+async function settle<T>(fn: () => Promise<T>): Promise<PromiseSettledResult<T>> {
+  try {
+    return { status: "fulfilled", value: await fn() };
+  } catch (reason) {
+    return { status: "rejected", reason };
+  }
 }
 
 /** Accumulated send outcome across every page of one audience. */
@@ -207,11 +232,25 @@ export class DigestService {
     const periodDays = DIGEST_PERIOD_DAYS[cadence];
 
     /*
-     * `Promise.allSettled`, preserving the property the weekly-only version had: each report build
-     * is independent, so one assistant's failure neither blocks nor serializes the rest.
+     * Bounded fan-out, NOT `Promise.allSettled` over the whole page.
+     *
+     * `buildReport` caches per assistant (`report:<id>:<days>`), so a page of distinct recipients is
+     * a page of distinct keys: singleflight collapses nothing and every one is a cold miss issuing
+     * ~3 queries. At `RECIPIENT_PAGE_SIZE = 500` that was ~1500 queries in flight from a single
+     * invocation, against a `pg` Pool with `max: 1` and a 20-connection tier ceiling shared with
+     * live traffic — and `sendDigests` runs both audiences at once, so it doubled up.
+     *
+     * Fully sequential would be safe but does not fit the budget: `vercel.json` caps the function at
+     * `maxDuration: 60`, and one page alone is 500 x ~3 serial round-trips. At even 30ms a query that
+     * is ~45s for the first page of one audience, before the walk's remaining pages. A small window
+     * keeps the pool healthy while still overlapping latency, matching `CONCURRENCY_LIMIT` in
+     * `SubjectTemplateService` / `MaterialArchiveService`.
+     *
+     * `allSettled` semantics are preserved deliberately: each build is wrapped so one assistant's
+     * rejection is captured as that recipient's outcome instead of aborting the page.
      */
-    const built = await Promise.allSettled(
-      recipients.map(async (assistant) => {
+    const built = await mapWithConcurrency(recipients, REPORT_BUILD_CONCURRENCY, async (assistant) =>
+      settle(async () => {
         const reportResult = await this.reportService.buildReport(assistant.id, periodDays);
         if (!reportResult.ok) return null;
 

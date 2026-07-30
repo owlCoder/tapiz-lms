@@ -345,6 +345,101 @@ test("sendDigests: one assistant's failed report build does not cost the others 
   assert.deepEqual(rec, ["fine@example.test"]);
 });
 
+// ── Report-build fan-out (DB connection pressure) ───────────────────────────────────────────────
+
+test("sendDigests: report builds are bounded, not one in-flight per recipient", async () => {
+  /*
+   * The regression this guards: the page was fanned out with `Promise.allSettled`, so a full page
+   * put 500 report builds in flight at once. Each is a distinct per-assistant cache key, hence a
+   * cold miss issuing ~3 queries — ~1500 concurrent queries from one invocation against a `pg` Pool
+   * with `max: 1` on a 20-connection tier. This asserts the observed peak, so reverting to the
+   * unbounded version fails here rather than only in production.
+   */
+  const pageSize = 500;
+  const staff = Array.from({ length: pageSize }, (_, i) => ({ id: i + 1, email: `a${i + 1}@example.test` }));
+
+  let inFlight = 0;
+  let maxInFlight = 0;
+  const repo: IDigestRepository = {
+    findStaffRecipients: async (_c, limit, afterId) =>
+      Ok(staff.filter((r) => afterId === undefined || r.id > afterId).slice(0, limit)),
+    findStudentRecipients: async () => Ok([]),
+    findUpcomingDeadlines: async () => Ok([]),
+    findRecentGrades: async () => Ok([]),
+  };
+  const reportService = {
+    buildReport: async () => {
+      inFlight++;
+      maxInFlight = Math.max(maxInFlight, inFlight);
+      // Yield across a macrotask so every caller that *could* overlap actually does; a bare
+      // `await Promise.resolve()` would let a sequential loop masquerade as concurrent.
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      inFlight--;
+      return Ok([reportRow()]);
+    },
+  };
+  const emailService = {
+    sendStaffDigestBatch: async (_c: DigestRunCadence, batch: StaffDigestRecipient[]) => ({ sent: batch.length, failed: [] }),
+    sendStudentDigestBatch: async () => ({ sent: 0, failed: [] }),
+  };
+  const logger = { info: () => {}, warn: () => {}, error: () => {}, debug: () => {} };
+
+  const { DigestService } = await import("../src/Application/services/report/DigestService");
+  const service = new DigestService(repo, reportService as never, emailService as never, logger as never, null);
+
+  const result = await service.sendDigests("weekly");
+
+  assert.equal(result.ok, true);
+  assert.equal((result as { ok: true; value: { staffSent: number } }).value.staffSent, pageSize);
+  assert.ok(
+    maxInFlight <= 5,
+    `report builds must stay within the concurrency limit; observed ${maxInFlight} in flight at once`,
+  );
+  // Guards the opposite mistake: a fully sequential rewrite would leave the 60s `maxDuration`
+  // budget unmet at 500 recipients per page.
+  assert.ok(maxInFlight > 1, `builds must still overlap; observed ${maxInFlight}`);
+});
+
+test("sendDigests: a rejected report build inside the bounded walk does not lose the rest of the page", async () => {
+  // `mapWithConcurrency` has `Promise.all` semantics, so an unwrapped rejection would abort the
+  // whole page. Failure must stay scoped to the one recipient, as it was under `allSettled`.
+  const mailed: string[] = [];
+  const staff = Array.from({ length: 20 }, (_, i) => ({ id: i + 1, email: `a${i + 1}@example.test` }));
+  const repo: IDigestRepository = {
+    findStaffRecipients: async () => Ok(staff),
+    findStudentRecipients: async () => Ok([]),
+    findUpcomingDeadlines: async () => Ok([]),
+    findRecentGrades: async () => Ok([]),
+  };
+  const reportService = {
+    // Several failures spread across the page, so at least one lands mid-flight rather than last.
+    buildReport: async (id: number) => {
+      if (id % 5 === 0) throw new Error("report build exploded");
+      return Ok([reportRow()]);
+    },
+  };
+  const emailService = {
+    sendStaffDigestBatch: async (_c: DigestRunCadence, batch: StaffDigestRecipient[]) => {
+      mailed.push(...batch.map((b) => b.to));
+      return { sent: batch.length, failed: [] };
+    },
+    sendStudentDigestBatch: async () => ({ sent: 0, failed: [] }),
+  };
+  const logger = { info: () => {}, warn: () => {}, error: () => {}, debug: () => {} };
+
+  const { DigestService } = await import("../src/Application/services/report/DigestService");
+  const service = new DigestService(repo, reportService as never, emailService as never, logger as never, null);
+
+  const result = await service.sendDigests("weekly");
+
+  assert.equal(result.ok, true);
+  // 4 of 20 threw; the other 16 must still have been mailed.
+  assert.equal(mailed.length, 16);
+  assert.ok(!mailed.includes("a5@example.test"), "the failing recipient is dropped");
+  assert.ok(mailed.includes("a6@example.test"), "a recipient after a failure is still served");
+  assert.ok(mailed.includes("a19@example.test"), "the tail of the page survives an earlier failure");
+});
+
 test("sendDigests: recipients are requested in bounded pages, so one page cannot grow unbounded", async () => {
   const { service, rec } = await buildService({ staff: [{ id: 1, email: "a@example.test" }] });
 
