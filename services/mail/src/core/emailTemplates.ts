@@ -2,6 +2,8 @@ export { twoFactorTemplate } from "./templates/twoFactorTemplate";
 export { passwordResetTemplate } from "./templates/passwordResetTemplate";
 export { sessionSummaryTemplate } from "./templates/sessionSummaryTemplate";
 export { weeklyDigestTemplate } from "./templates/weeklyDigestTemplate";
+export { staffDigestTemplate, staffDigestText } from "./templates/staffDigestTemplate";
+export { studentDigestTemplate, studentDigestText } from "./templates/studentDigestTemplate";
 export { licenseKeyTemplate } from "./templates/licenseEmailTemplate";
 export { licenseExpiryReminderTemplate } from "./templates/licenseExpiryReminderTemplate";
 export { storageQuotaAlertTemplate } from "./templates/storageQuotaAlertTemplate";

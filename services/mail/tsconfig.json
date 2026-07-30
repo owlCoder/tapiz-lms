@@ -12,5 +12,7 @@
     "resolveJsonModule": true
   },
   "include": ["src/**/*", "api/**/*"],
-  "exclude": ["node_modules", "dist"]
+  // Tests are typechecked by `npm run typecheck` (which uses tsconfig.test.json) but never emitted:
+  // `dist/` is the deployed artifact and must not carry the suite or its fake transporter.
+  "exclude": ["node_modules", "dist", "src/**/*.test.ts", "src/test"]
 }

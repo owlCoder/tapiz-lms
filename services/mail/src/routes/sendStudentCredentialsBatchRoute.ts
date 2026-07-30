@@ -6,6 +6,7 @@ import { EMAIL_REGEX, URL_REGEX } from "../core/constants";
 import { getSmtpFrom, getTransporter } from "../core/mailer";
 import type { SendStudentCredentialsBatchBody } from "../models/SendStudentCredentialsBatchBody";
 import { parseJsonBody } from "../utils/requestBody";
+import { createSendThrottle } from "../utils/sendThrottle";
 import { smtpErrorMessage } from "../utils/smtpErrorUtil";
 
 export const sendStudentCredentialsBatchRouter = new Hono();
@@ -40,9 +41,31 @@ sendStudentCredentialsBatchRouter.post("/", async (c) => {
     if (!recipient?.to || !EMAIL_REGEX.test(recipient.to)) {
       return c.json({ error: "Invalid email format", details: recipient?.to ?? "" }, 400);
     }
-    if (!recipient.firstName || !recipient.temporaryPassword) {
+    if (!recipient.firstName) {
       return c.json(
-        { error: "Missing required fields", details: "firstName and temporaryPassword are required" },
+        { error: "Missing required fields", details: "firstName is required" },
+        400,
+      );
+    }
+    /*
+     * Two accepted keys during the rollout (see SendStudentCredentialsBatchBody for the removal
+     * order). `setPasswordLink` is the new name and is always a URL, so it is validated as one.
+     * `temporaryPassword` currently carries a URL too, but an older caller may still send a real
+     * password under it — validating that key as a URL would reject those sends, so it is only
+     * checked for presence.
+     */
+    if (recipient.setPasswordLink !== undefined && !URL_REGEX.test(recipient.setPasswordLink)) {
+      return c.json(
+        { error: "Invalid set-password link", details: recipient.to },
+        400,
+      );
+    }
+    if (!recipient.setPasswordLink && !recipient.temporaryPassword) {
+      return c.json(
+        {
+          error: "Missing required fields",
+          details: "either setPasswordLink or temporaryPassword is required",
+        },
         400,
       );
     }
@@ -60,17 +83,23 @@ sendStudentCredentialsBatchRouter.post("/", async (c) => {
    * concurrent sends at it is how the server starts refusing them. A slow batch is fine — the
    * caller already treats this as a background step.
    */
+  const throttle = createSendThrottle();
+
   for (const recipient of recipients) {
+    // Paced so a full roster import does not arrive as one burst; no-op before the first send.
+    await throttle();
+
     const credentials = {
       firstName: recipient.firstName,
       email: recipient.to,
-      temporaryPassword: recipient.temporaryPassword,
+      // Presence of one of the two was enforced above, so this is always a string here.
+      setPasswordLink: (recipient.setPasswordLink ?? recipient.temporaryPassword) as string,
     };
     try {
       await transporter.sendMail({
         from,
         to: recipient.to,
-        subject: `${name} — Podaci za prijavu`,
+        subject: `${name} · Postavite lozinku za svoj nalog`,
         html: studentCredentialsTemplate(credentials, loginUrl, facultyName, name, logoUrl),
         text: studentCredentialsText(credentials, loginUrl, facultyName, name),
       } as SMTPTransport.Options);
