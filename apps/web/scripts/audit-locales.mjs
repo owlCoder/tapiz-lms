@@ -78,6 +78,30 @@ function collectPluralGroups(value, prefix, groups) {
   }
 }
 
+/**
+ * Every `MessageCode` the API can emit must have an `errors.<CODE>` translation.
+ *
+ * Without this check a new backend code passes every existing audit and still reaches users as
+ * the API's English dev-hint, because `useApiError` falls back to `body.message` — so the failure
+ * mode is English text inside a translated UI, not a visibly broken key. The plural/mojibake
+ * checks above only compare locale files against each other and cannot see that gap.
+ *
+ * Read from `errorCode.ts` by regex rather than by importing it: this script is plain Node with
+ * no TS pipeline, and the catalog is a flat `const` object literal.
+ */
+function apiMessageCodes() {
+  const catalog = join(process.cwd(), "..", "api", "src", "shared", "errorCode.ts");
+  let source;
+  try {
+    source = readFileSync(catalog, "utf8");
+  } catch {
+    return null; // API workspace not checked out — skip rather than fail the web build.
+  }
+  const body = /export const MessageCode = \{([\s\S]*?)\n\} as const;/.exec(source);
+  if (!body) return null;
+  return new Set([...body[1].matchAll(/^\s+([A-Z][A-Z0-9_]*):/gm)].map((m) => m[1]));
+}
+
 const files = walk(root);
 let normalizedCount = 0;
 let pluralGroupsChecked = 0;
@@ -167,9 +191,27 @@ for (const file of files) {
   }
 }
 
+const codes = apiMessageCodes();
+let codesChecked = 0;
+if (codes) {
+  // Checked against the source locale only. The locale files are compared with each other by the
+  // rest of this audit, so a code present here and missing in `sr` is already caught there.
+  const sourceFile = join(root, "en", "common.json");
+  const translated = new Set(Object.keys(JSON.parse(readFileSync(sourceFile, "utf8")).errors ?? {}));
+  const untranslated = [...codes].filter((code) => !translated.has(code)).sort();
+  codesChecked = codes.size;
+  if (untranslated.length) {
+    issues.push(
+      `${sourceFile}: ${untranslated.length} API MessageCode(s) have no errors.* translation, ` +
+        `so they reach users as the API's English dev-hint: ${untranslated.join(", ")}`,
+    );
+  }
+}
+
 console.log(`Locale files checked: ${files.length}`);
 console.log(`Files normalized: ${normalizedCount}`);
 console.log(`Plural key groups checked: ${pluralGroupsChecked}`);
+console.log(`API MessageCodes checked: ${codesChecked}`);
 if (warnings.length) {
   console.log(`Warnings (${warnings.length}, non-blocking):`);
   for (const warning of warnings) console.log(`- ${warning}`);
