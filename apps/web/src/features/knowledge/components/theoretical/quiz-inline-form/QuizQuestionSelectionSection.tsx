@@ -1,6 +1,6 @@
 import { Button } from "@tapizlabs/ui";
 import { Checkbox } from "@tapizlabs/ui";
-import { Input, SegmentedTabs, Select, Surface } from "@tapizlabs/ui";
+import { Input, SegmentedTabs, Select, Surface, Switch } from "@tapizlabs/ui";
 import { Check, ClipboardCheck, Layers, RefreshCw, X } from "@tapizlabs/ui";
 import type { QuestionBankSummaryDto, QuestionTagDto } from "../../../models/QuestionBank";
 import type { QuizFormState } from "./types";
@@ -235,41 +235,31 @@ function QuizFixedPoolPicker({
       {allQuestionsInBank.length > 0 && (
         <>
           <Surface radius="lg" padding="sm" className="mb-3">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <p className="text-2xs font-semibold text-txt-4">
-                  {t("quiz.bankQuestions")}
-                </p>
-                <p className="text-xs text-txt-3">
-                  {t("quiz.selectedCount", {
-                    selected: form.selectedQuestionIds.length,
-                    total: allQuestionsInBank.length,
-                  })}
-                </p>
+            {/*
+              The count leads, because it is the one thing an assistant checks before saving. It was
+              previously a quiet second line under a section label, reading as "250 / 251" with no
+              indication which number was which.
+            */}
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <p className="text-sm font-semibold text-txt-1">
+                {t("quiz.selectedCount", {
+                  selected: form.selectedQuestionIds.length,
+                  total: allQuestionsInBank.length,
+                })}
+              </p>
+              {/* Select all / clear sit beside the count they change, not under an "Actions"
+                  heading. Two buttons are not a section. */}
+              <div className="flex items-center gap-1">
+                <Button size="xs" variant="ghost" icon={<Check size={11} />} onClick={onSelectAllQuestions}>
+                  {t("quiz.selectAll")}
+                </Button>
+                <Button size="xs" variant="ghost" icon={<X size={11} />} onClick={onClearSelectedQuestions}>
+                  {t("quiz.clearAll")}
+                </Button>
               </div>
-
-              {form.selectedQuestionIds.length > 1 && (
-                <div className="flex items-center gap-2">
-                  <label className="text-xs text-txt-3">{t("quiz.drawCountLabel")}</label>
-                  <Input
-                    type="number"
-                    min={1}
-                    max={form.selectedQuestionIds.length}
-                    value={form.drawCount}
-                    onChange={(event) =>
-                      setForm((currentForm) => ({ ...currentForm, drawCount: event.target.value }))
-                    }
-                    placeholder={t("quiz.drawCountPlaceholder")}
-                    className="w-20"
-                  />
-                  <span className="text-xs text-txt-4">
-                    {t("quiz.drawCountHint", { total: form.selectedQuestionIds.length })}
-                  </span>
-                </div>
-              )}
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               <div className="space-y-1.5">
                 <label className="block text-2xs font-semibold text-txt-4">
                   {t("quiz.randomDrawInputLabel")}
@@ -284,62 +274,56 @@ function QuizFixedPoolPicker({
                       setForm((currentForm) => ({ ...currentForm, randomCount: event.target.value }))
                     }
                     placeholder="N"
-                    className="w-1/2 shrink-0"
+                    className="w-24 shrink-0"
                   />
                   <Button
-                    size="xs"
+                    size="sm"
                     variant="secondary"
-                    fullWidth
-                    icon={<RefreshCw size={11} />}
+                    icon={<RefreshCw size={12} />}
                     onClick={onSelectRandom}
-                    className="w-1/2 justify-start"
                   >
                     {t("quiz.randomDraw")}
                   </Button>
                 </div>
               </div>
 
-              <div className="space-y-1.5">
-                <p className="text-2xs font-semibold text-txt-4">
-                  {t("quiz.actions")}
-                </p>
-                <div className="flex gap-2">
-                  <Button
-                    size="xs"
-                    variant="secondary"
-                    fullWidth
-                    icon={<Check size={11} />}
-                    onClick={onSelectAllQuestions}
-                    className="w-1/2 justify-start"
-                  >
-                    {t("quiz.selectAll")}
-                  </Button>
-                  <Button
-                    size="xs"
-                    variant="secondary"
-                    fullWidth
-                    icon={<X size={11} />}
-                    onClick={onClearSelectedQuestions}
-                    className="w-1/2 justify-start"
-                  >
-                    {t("quiz.clearAll")}
-                  </Button>
+              {/* Only meaningful once more than one question is selected: it narrows the selected
+                  pool to a per-student subset. */}
+              {form.selectedQuestionIds.length > 1 && (
+                <div className="space-y-1.5">
+                  <label className="block text-2xs font-semibold text-txt-4">
+                    {t("quiz.drawCountLabel")}
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <Input
+                      type="number"
+                      min={1}
+                      max={form.selectedQuestionIds.length}
+                      value={form.drawCount}
+                      onChange={(event) =>
+                        setForm((currentForm) => ({ ...currentForm, drawCount: event.target.value }))
+                      }
+                      placeholder={t("quiz.drawCountPlaceholder")}
+                      className="w-24 shrink-0"
+                    />
+                    <span className="text-xs text-txt-4">
+                      {t("quiz.drawCountHint", { total: form.selectedQuestionIds.length })}
+                    </span>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
 
+            {/* A switch: the two modes are on/off for one behaviour, and the off state is simply
+                picking questions by hand. Naming the mode being turned on says more than two
+                labels the assistant has to compare. */}
             {bankTags.length > 0 && (
-              <div className="mt-3 space-y-1.5">
-                <p className="text-2xs font-semibold text-txt-4">
-                  {t("quiz.selectionMode")}
-                </p>
-                <SegmentedTabs
-                  activeId={showTagDistribution ? "byTags" : "standard"}
-                  onChange={(id) => setShowTagDistribution(id === "byTags")}
-                  items={[
-                    { id: "standard", label: t("quiz.standardMode") },
-                    { id: "byTags", label: t("quiz.byTags") },
-                  ]}
+              <div className="mt-3 border-t border-border/50 pt-3">
+                <Switch
+                  label={t("quiz.byTags")}
+                  description={t("quiz.byTagsHint")}
+                  checked={showTagDistribution}
+                  onChange={setShowTagDistribution}
                 />
               </div>
             )}
@@ -380,22 +364,28 @@ function QuizFixedPoolPicker({
             </Surface>
           )}
 
-          <div className="max-h-48 space-y-1 overflow-y-auto">
+          {/* Taller than the old 48: a 250-question bank through a ~4-row window is a lot of
+              scrolling to confirm a selection. */}
+          <div className="max-h-80 space-y-1 overflow-y-auto pr-1">
             {allQuestionsInBank.map((question) => {
               const selected = form.selectedQuestionIds.includes(question.id);
               return (
                 <label
                   key={question.id}
-                  className={`flex cursor-pointer items-start gap-2 rounded-md border px-3 py-2 transition-colors ${
+                  className={`flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2 transition-colors ${
                     selected
-                      ? "border-primary-300 bg-primary-300/10"
-                      : "border-border bg-ink-300"
+                      ? "border-primary-300/50 bg-primary-300/8"
+                      : "border-transparent bg-ink-300/60 hover:bg-ink-100/70"
                   }`}
                 >
                   <Checkbox checked={selected} onChange={() => onToggleQuestion(question.id)} />
-                  <span className="text-xs text-txt-2">
-                    {question.text.length > 80 ? `${question.text.slice(0, 80)}...` : question.text}
-                    <span className="ml-1 text-txt-4">({question.points} bod.)</span>
+                  <span className="min-w-0 flex-1 text-xs leading-relaxed text-txt-2">
+                    {/* Wraps to two lines instead of being sliced at 80 characters, which cut two
+                        similarly-worded questions down to the same visible text. */}
+                    <span className="line-clamp-2">{question.text}</span>
+                    <span className="mt-0.5 block text-2xs text-txt-4">
+                      {t("quiz.questionPoints", { count: question.points })}
+                    </span>
                   </span>
                 </label>
               );

@@ -203,7 +203,7 @@
     "shuffleOptionsHint": "A válaszok sorrendje kérdésenként minden hallgatónál eltér.",
     "showDetailedResults": "Részletes válaszáttekintés megjelenítése a hallgatónak",
     "showDetailedResultsHint": "A hallgató látja, mely válaszok helyesek és melyek nem, nem csak a pontszámot.",
-    "resultsVisible": "Eredmények láthatók",
+    "resultsVisible": "Eredmények megjelenítése beadás után",
     "afterSubmission": "Azonnal beküldés után",
     "afterClosing": "Kvíz zárásakor",
     "bankQuestions": "Kérdések a bankból",
@@ -277,6 +277,7 @@
       "suspectTitle": "Gyanús kérdésmegfogalmazás"
     },
     "byTags": "Címkék szerint",
+    "byTagsHint": "Adja meg, hány kérdés kerüljön ki címkénként, ahelyett hogy egyenként választaná ki őket.",
     "tagDistribTitle": "Kiegyensúlyozott kiválasztás címkék szerint",
     "tagDistribApply": "Kérdések húzása",
     "resultsSubtitle": "Kvíz eredmények",
@@ -309,7 +310,11 @@
     },
     "lockdownMode": "Teljes képernyős mód",
     "lockdownModeHint": "A hallgatók teljes képernyőn töltik ki a kvízt. A kilépést rögzítjük, és az eredményeknél megjelenik. A próbálkozás soha nem szakad meg.",
-    "focusLossHint": "Kilépések száma. Tájékoztató jellegű, nem bizonyíték csalásra."
+    "focusLossHint": "Kilépések száma. Tájékoztató jellegű, nem bizonyíték csalásra.",
+    "questionPoints_one": "{{count}} pont",
+    "questionPoints_other": "{{count}} pont",
+    "resultsVisibleOnHint": "A hallgató a beadás pillanatában látja az eredményét.",
+    "resultsVisibleOffHint": "Az eredmények rejtve maradnak, amíg a kvíz mindenki számára le nem zárul."
   },
   "practical": {
     "downloadError": "Hiba a fájl letöltésekor",

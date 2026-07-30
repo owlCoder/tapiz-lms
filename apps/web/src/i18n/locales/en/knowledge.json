@@ -203,7 +203,7 @@
     "shuffleOptionsHint": "The answers under each question are ordered differently for every student.",
     "showDetailedResults": "Show student detailed answer review",
     "showDetailedResultsHint": "Students see which answers they got right and which they missed, not just the score.",
-    "resultsVisible": "Results visible",
+    "resultsVisible": "Show results right after submitting",
     "afterSubmission": "Right after submission",
     "afterClosing": "When quiz closes",
     "bankQuestions": "Questions from bank",
@@ -277,6 +277,7 @@
       "suspectBadge": "suspect"
     },
     "byTags": "By tags",
+    "byTagsHint": "Set how many questions to draw from each tag instead of picking them one by one.",
     "tagDistribTitle": "Balanced selection by tags",
     "tagDistribApply": "Draw questions",
     "resultsSubtitle": "Quiz results",
@@ -309,7 +310,11 @@
     },
     "lockdownMode": "Fullscreen mode",
     "lockdownModeHint": "Students take the quiz fullscreen. Leaving is recorded and shown with the results. The attempt is never interrupted.",
-    "focusLossHint": "Times away from the quiz. Informational, not proof of cheating."
+    "focusLossHint": "Times away from the quiz. Informational, not proof of cheating.",
+    "questionPoints_one": "{{count}} point",
+    "questionPoints_other": "{{count}} points",
+    "resultsVisibleOnHint": "A student sees their score as soon as they hand the quiz in.",
+    "resultsVisibleOffHint": "Scores stay hidden until the quiz closes for everyone."
   },
   "practical": {
     "downloadError": "Error downloading file",

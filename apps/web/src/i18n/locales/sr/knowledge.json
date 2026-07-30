@@ -205,7 +205,7 @@
     "shuffleOptionsHint": "Odgovori ispod svakog pitanja drugačije su poređani za svakog studenta.",
     "showDetailedResults": "Prikaži studentu detaljan pregled odgovora",
     "showDetailedResultsHint": "Student vidi koje je odgovore pogodio, a koje promašio, ne samo broj poena.",
-    "resultsVisible": "Rezultati vidljivi",
+    "resultsVisible": "Prikaži rezultate odmah po predaji",
     "afterSubmission": "Odmah po predaji",
     "afterClosing": "Kada se kviz zatvori",
     "bankQuestions": "Pitanja iz banke",
@@ -280,6 +280,7 @@
       "suspectBadge": "sumnjivo"
     },
     "byTags": "Po tagovima",
+    "byTagsHint": "Odredite koliko se pitanja izvlači iz svakog taga umesto da ih birate jedno po jedno.",
     "tagDistribTitle": "Balansirani izbor po tagovima",
     "tagDistribApply": "Izvlačenje pitanja",
     "resultsSubtitle": "Rezultati kviza",
@@ -312,7 +313,12 @@
     },
     "lockdownMode": "Režim punog ekrana",
     "lockdownModeHint": "Studenti polažu u punom ekranu. Izlasci se beleže i vidite ih uz rezultate. Pokušaj se ne prekida.",
-    "focusLossHint": "Broj izlazaka sa kviza. Informativno, nije dokaz prepisivanja."
+    "focusLossHint": "Broj izlazaka sa kviza. Informativno, nije dokaz prepisivanja.",
+    "questionPoints_one": "{{count}} bod",
+    "questionPoints_few": "{{count}} boda",
+    "questionPoints_other": "{{count}} bodova",
+    "resultsVisibleOnHint": "Student vidi svoj rezultat čim preda kviz.",
+    "resultsVisibleOffHint": "Rezultati ostaju skriveni dok se kviz ne zatvori za sve."
   },
   "practical": {
     "downloadError": "Greška pri preuzimanju fajla",

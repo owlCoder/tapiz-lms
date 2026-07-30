@@ -203,7 +203,7 @@
     "shuffleOptionsHint": "Les réponses sous chaque question sont classées différemment pour chaque étudiant.",
     "showDetailedResults": "Afficher à l'étudiant un aperçu détaillé des réponses",
     "showDetailedResultsHint": "L'étudiant voit quelles réponses sont justes et lesquelles sont fausses, pas seulement la note.",
-    "resultsVisible": "Résultats visibles",
+    "resultsVisible": "Afficher les résultats dès la remise",
     "afterSubmission": "Immédiatement après soumission",
     "afterClosing": "À la fermeture du quiz",
     "bankQuestions": "Questions de la banque",
@@ -277,6 +277,7 @@
       "suspectTitle": "Formulation de question suspecte"
     },
     "byTags": "Par étiquettes",
+    "byTagsHint": "Définissez combien de questions tirer de chaque étiquette au lieu de les choisir une par une.",
     "tagDistribTitle": "Sélection équilibrée par étiquettes",
     "tagDistribApply": "Tirer les questions",
     "resultsSubtitle": "Résultats du quiz",
@@ -309,7 +310,11 @@
     },
     "lockdownMode": "Mode plein écran",
     "lockdownModeHint": "Les étudiants passent le quiz en plein écran. Les sorties sont enregistrées et affichées avec les résultats. La tentative n'est jamais interrompue.",
-    "focusLossHint": "Sorties du quiz. À titre indicatif, ce n'est pas une preuve de tricherie."
+    "focusLossHint": "Sorties du quiz. À titre indicatif, ce n'est pas une preuve de tricherie.",
+    "questionPoints_one": "{{count}} point",
+    "questionPoints_other": "{{count}} points",
+    "resultsVisibleOnHint": "L'étudiant voit sa note dès qu'il rend le quiz.",
+    "resultsVisibleOffHint": "Les notes restent masquées jusqu'à la fermeture du quiz pour tous."
   },
   "practical": {
     "downloadError": "Erreur lors du téléchargement du fichier",

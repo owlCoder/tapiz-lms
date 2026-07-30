@@ -1,4 +1,4 @@
-import { Input, SegmentedTabs, Surface, Switch } from "@tapizlabs/ui";
+import { Input, Surface, Switch } from "@tapizlabs/ui";
 import type { QuizFormState } from "./types";
 
 interface QuizGeneralSectionProps {
@@ -152,15 +152,23 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
           />
         </div>
 
-        <div className="px-4 py-3.5">
-          <label className="mb-2 block text-xs font-semibold text-txt-3">{t("quiz.resultsVisible")}</label>
-          <SegmentedTabs
-            items={[
-              { id: "submission", label: t("quiz.afterSubmission") },
-              { id: "closing", label: t("quiz.afterClosing") },
-            ]}
-            activeId={form.showResultsAfter}
-            onChange={(id) => patch({ showResultsAfter: id as QuizFormState["showResultsAfter"] })}
+        {/*
+          A switch, not two segments. There are only ever two values, and framing it as "show the
+          results as soon as a student submits" makes the off state say what it actually does
+          (hold them until the quiz closes) instead of making the assistant compare two labels.
+          It also sits among five other switches, so a lone segmented control read as a different
+          kind of setting than it is.
+        */}
+        <div className="px-4 py-3">
+          <Switch
+            label={t("quiz.resultsVisible")}
+            description={
+              form.showResultsAfter === "submission"
+                ? t("quiz.resultsVisibleOnHint")
+                : t("quiz.resultsVisibleOffHint")
+            }
+            checked={form.showResultsAfter === "submission"}
+            onChange={(checked) => patch({ showResultsAfter: checked ? "submission" : "closing" })}
           />
         </div>
       </Surface>
