@@ -28,7 +28,7 @@ export interface StructuredError {
 
 /** The dev-hint message behind a `ResultError`, for internal logging / `throw new Error(...)`. */
 export function resultErrorMessage(error: ResultError): string {
-  return typeof error === "string" ? error : error.message;
+  return error.message;
 }
 
 export function isStructuredError(error: unknown): error is StructuredError {
@@ -43,11 +43,9 @@ export function isStructuredError(error: unknown): error is StructuredError {
 /**
  * Every failed `Result` carries a `MessageCode`, never prose.
  *
- * This used to be `string | StructuredError` to let a prose-returning migration run gradually.
- * Narrowing it is what makes the rule self-enforcing: a new `Err("some message")` is now a
- * compile error rather than a string that reaches users untranslated, which is how ~600 of them
- * accumulated in the first place. The frontend renders text from `code`; the API never dictates
- * user-facing wording.
+ * Deliberately NOT widened to `string | StructuredError`: keeping it narrow is what makes a stray
+ * `Err("some message")` a compile error instead of a string that reaches users untranslated. The
+ * frontend renders text from `code`; the API never dictates user-facing wording.
  */
 export type ResultError = StructuredError;
 

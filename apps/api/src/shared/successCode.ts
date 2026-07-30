@@ -1,7 +1,7 @@
 /**
  * Flat, additive catalog of stable, locale-agnostic SUCCESS codes.
  *
- * Mirrors the error i18n system (`errorCode.ts`, plan 07): the API must never
+ * Mirrors the error i18n system (`errorCode.ts`): the API must never
  * emit user-facing prose, including for success toasts that the UI displays.
  * Each `SuccessCode` maps to an English developer hint via `DevHintBySuccessCode`
  * (logs/Swagger only — NOT shown to users). The frontend owns all localized text

@@ -5,11 +5,11 @@ import { getAppLogger } from "../logging/appLogger";
 /**
  * Runs a repository query and converts a thrown driver error into a `Result`.
  *
- * Exists because ~450 catch blocks in this layer discarded the error entirely (`catch {}`),
- * which left production incidents with nothing to go on: a connection-pool exhaustion, a
- * constraint violation and a malformed-row crash all surfaced as the same opaque failure.
+ * Use this rather than a hand-written try/catch: a bare `catch {}` here discards the only
+ * evidence an incident leaves behind, making a connection-pool exhaustion, a constraint
+ * violation and a malformed-row crash all surface as the same opaque failure.
  *
- * Two things are preserved that a bare catch threw away:
+ * Two things are preserved that a bare catch throws away:
  *  - the error is logged through pino, so it carries the request's `correlationId`;
  *  - the original error is attached as `cause`, so `errorHandler` can report it to Sentinel
  *    with a real stack trace. Reporting happens there, once per request, rather than here —

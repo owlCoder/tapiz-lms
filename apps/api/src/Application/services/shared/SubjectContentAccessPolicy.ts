@@ -45,9 +45,8 @@ export function strongestPermission(
  * Access rules shared by documents and decks.
  *
  * These two domains have the same sharing model — owner, explicit share rows, inherited folder
- * shares, and subject membership — and previously carried two byte-identical copies of it. One
- * copy matters here beyond tidiness: this is authorization, so a fix applied to only one of the
- * pair would leave the other exploitable.
+ * shares, and subject membership. Keeping one copy matters here beyond tidiness: this is
+ * authorization, so a fix applied to only one of a duplicated pair leaves the other exploitable.
  *
  * `notFound` is the per-entity code so a missing deck and a missing document still read
  * differently to the client; everything else is genuinely identical.
