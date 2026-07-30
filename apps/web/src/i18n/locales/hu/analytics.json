@@ -96,7 +96,7 @@
     "heatmap": {
       "title": "Jelenlét órarendi sávonként",
       "subtitle": "Jelenléti arány a hét napja és óra szerint, {{timezone}} idő szerint",
-      "retentionNotice": "A jelenlegi és az előző tanévet fedi le. A korábbi évek csak összesítve maradnak meg, a napszak nélkül.",
+      "retentionNotice": "Ennek a tárgynak a tanévét fedi le. A korábbi évek csak összesítve maradnak meg, a napszak nélkül.",
       "noData": "Még nincs elég foglalkozás a sávok megjelenítéséhez",
       "allSuppressed": "{{count}} sáv rejtve van, mert kevesebb mint {{min}} foglalkozás tartozik hozzájuk",
       "legendLow": "Alacsonyabb jelenlét",

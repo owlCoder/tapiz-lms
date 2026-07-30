@@ -96,7 +96,7 @@
     "heatmap": {
       "title": "Présence par créneau horaire",
       "subtitle": "Taux de présence par jour de la semaine et par heure, à l'heure de {{timezone}}",
-      "retentionNotice": "Couvre l'année académique en cours et la précédente. Les années antérieures ne sont conservées qu'en totaux, sans l'horaire.",
+      "retentionNotice": "Couvre l'année académique de cette matière. Les années antérieures ne sont conservées qu'en totaux, sans l'horaire.",
       "noData": "Pas encore assez de séances pour afficher les créneaux",
       "allSuppressed": "{{count}} créneaux sont masqués car ils comptent moins de {{min}} séances chacun",
       "legendLow": "Présence plus faible",

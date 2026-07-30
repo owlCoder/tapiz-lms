@@ -96,7 +96,7 @@
     "heatmap": {
       "title": "Prisustvo po terminima",
       "subtitle": "Stopa prisustva po danu u nedelji i satu, po vremenu zone {{timezone}}",
-      "retentionNotice": "Obuhvata tekuću i prethodnu akademsku godinu. Ranije godine se čuvaju samo kao ukupni zbirovi, bez podatka o vremenu održavanja.",
+      "retentionNotice": "Obuhvata akademsku godinu ovog predmeta. Ranije godine se čuvaju samo kao ukupni zbirovi, bez podatka o vremenu održavanja.",
       "noData": "Još uvek nema dovoljno termina za prikaz",
       "allSuppressed": "Skriveno je {{count}} termina jer imaju manje od {{min}} održanih časova",
       "legendLow": "Slabija posećenost",

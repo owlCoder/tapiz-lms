@@ -96,7 +96,7 @@
     "heatmap": {
       "title": "Attendance by timetable slot",
       "subtitle": "Attendance rate by day of the week and hour, in {{timezone}} time",
-      "retentionNotice": "Covers the current and previous academic year. Earlier years are kept as totals only, without the time of day.",
+      "retentionNotice": "Covers this subject's academic year. Earlier years are kept as totals only, without the time of day.",
       "noData": "Not enough sessions yet to show timetable slots",
       "allSuppressed": "{{count}} slots are hidden because they have fewer than {{min}} sessions each",
       "legendLow": "Lower attendance",
