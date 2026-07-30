@@ -286,6 +286,8 @@
     "statsStudents": "Étudiants",
     "statsAvg": "Moyenne",
     "statsMaxPoints": "Max. points",
+    "distributionDataset": "Étudiants",
+    "distributionTooltip": "{{count}} étudiants",
     "distributionTitle": "Distribution des scores",
     "submissionsTitle": "Soumissions étudiantes",
     "goToBanks": "Banques de questions",

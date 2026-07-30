@@ -1,5 +1,5 @@
 // Assistant page that generates and displays a session check-in QR code.
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { useActiveSessions } from "../../../features/attendance";
@@ -41,6 +41,7 @@ export default function QRPage() {
   const [sessionType, setSessionType]     = useState<SessionType>("Računarske vežbe");
   const [loading, setLoading]             = useState(false);
   const [error, setError]                 = useState<string | null>(null);
+  const setupCardRef = useRef<HTMLDivElement>(null);
   const { data: rawSubjects = [], isLoading: loadingSubjects } = useMySubjects();
   const subjects = useMemo(
     () => [...rawSubjects].filter((subject) => subject.isActive !== false).sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)),
@@ -128,94 +129,96 @@ export default function QRPage() {
         ) : subjects.length === 0 ? (
           <EmptyState size="large" icon={<QrCode size={24} />} message={t("qr.page.noSubjects")} />
         ) : (
-          <Surface radius="xl" padding="none" className="relative isolate overflow-hidden animate-fade-in-up">
-            <QrCode aria-hidden="true" className="pointer-events-none absolute -bottom-14 -left-10 -z-10 size-40 -rotate-12 text-primary-300 opacity-[0.045]" />
-            <div className="grid min-h-72 grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.75fr)]">
-              <div className="p-6 lg:p-7">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-primary-300/20 bg-primary-300/8 text-primary-300">
-                    <QrCode size={20} />
-                  </span>
-                  <div className="min-w-0">
-                    <h2 className="font-display text-lg font-semibold text-txt-1">{t("qr.page.setupTitle")}</h2>
-                    <p className="mt-1 text-sm text-txt-3">{t("qr.page.setupDescription")}</p>
-                  </div>
-                </div>
-
-                <div className="mt-6 grid grid-cols-1 items-end gap-4 md:grid-cols-2">
-                  <label className="space-y-1.5">
-                    <span className="text-sm font-medium text-txt-2">{t("qr.page.subjectLabel")}</span>
-                    <Select
-                      className="w-full"
-                      value={effectiveSubjectId ?? ""}
-                      onChange={(event) => setSubjectId(event.target.value ? Number(event.target.value) : null)}
-                    >
-                      {subjects.map((subject) => (
-                        <option key={subject.id} value={subject.id}>
-                          {subject.name} {subject.academicYear}
-                        </option>
-                      ))}
-                    </Select>
-                  </label>
-
-                  <label className="space-y-1.5">
-                    <span className="text-sm font-medium text-txt-2">{t("qr.page.typeLabel")}</span>
-                    <Select
-                      className="w-full"
-                      value={sessionType}
-                      onChange={(event) => setSessionType(event.target.value as SessionType)}
-                    >
-                      {SESSION_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
-                    </Select>
-                  </label>
-
-                  <label className="space-y-1.5">
-                    <span className="text-sm font-medium text-txt-2">{t("qr.page.numberLabel")}</span>
-                    <Input
-                      id="qr-session-number"
-                      type="number"
-                      min="1"
-                      className="w-full"
-                      placeholder={t("qr.page.numberPlaceholder")}
-                      value={sessionNumber}
-                      onChange={(event) => setSessionNumber(event.target.value)}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter") void handleGenerate();
-                      }}
-                    />
-                  </label>
-
-                  <Button
-                    variant="primary"
-                    fullWidth
-                    size="md"
-                    onClick={() => void handleGenerate()}
-                    loading={loading}
-                    icon={<QrCode size={15} />}
-                  >
-                    {loading ? t("qr.page.creating") : t("qr.page.createBtn")}
-                  </Button>
-                </div>
-                <div className="mt-3"><FormError message={error ?? ""} /></div>
-              </div>
-
-              <aside className="relative border-t border-border/55 bg-ink-200/58 p-5 lg:border-l lg:border-t-0">
-                <QrCode aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 size-32 rotate-12 text-primary-300 opacity-[0.045]" />
-                <h3 className="relative font-display text-sm font-semibold text-txt-1">{t("qr.page.stepsTitle")}</h3>
-                <div className="relative mt-4 grid gap-3">
-                  {QR_SETUP_STEP_ICONS.map((StepIcon, index) => (
-                    <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-100/38 px-3 py-3">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-300/8 text-primary-300">
-                        <StepIcon size={15} />
-                      </span>
-                      <span className="text-sm font-medium text-txt-2">{t(`qr.page.steps.${index + 1}`)}</span>
-                      <span className="ml-auto text-xs tabular-nums text-txt-4">0{index + 1}</span>
+          <div ref={setupCardRef} className="scroll-mt-24">
+            <Surface radius="xl" padding="none" className="relative isolate overflow-hidden animate-fade-in-up">
+              <QrCode aria-hidden="true" className="pointer-events-none absolute -bottom-14 -left-10 -z-10 size-40 -rotate-12 text-primary-300 opacity-[0.045]" />
+              <div className="grid min-h-72 grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.75fr)]">
+                <div className="p-6 lg:p-7">
+                  <div className="flex items-center gap-3">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-primary-300/20 bg-primary-300/8 text-primary-300">
+                      <QrCode size={20} />
+                    </span>
+                    <div className="min-w-0">
+                      <h2 className="font-display text-lg font-semibold text-txt-1">{t("qr.page.setupTitle")}</h2>
+                      <p className="mt-1 text-sm text-txt-3">{t("qr.page.setupDescription")}</p>
                     </div>
-                  ))}
+                  </div>
+
+                  <div className="mt-6 grid grid-cols-1 items-end gap-4 md:grid-cols-2">
+                    <label className="space-y-1.5">
+                      <span className="text-sm font-medium text-txt-2">{t("qr.page.subjectLabel")}</span>
+                      <Select
+                        className="w-full"
+                        value={effectiveSubjectId ?? ""}
+                        onChange={(event) => setSubjectId(event.target.value ? Number(event.target.value) : null)}
+                      >
+                        {subjects.map((subject) => (
+                          <option key={subject.id} value={subject.id}>
+                            {subject.name} {subject.academicYear}
+                          </option>
+                        ))}
+                      </Select>
+                    </label>
+
+                    <label className="space-y-1.5">
+                      <span className="text-sm font-medium text-txt-2">{t("qr.page.typeLabel")}</span>
+                      <Select
+                        className="w-full"
+                        value={sessionType}
+                        onChange={(event) => setSessionType(event.target.value as SessionType)}
+                      >
+                        {SESSION_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
+                      </Select>
+                    </label>
+
+                    <label className="space-y-1.5">
+                      <span className="text-sm font-medium text-txt-2">{t("qr.page.numberLabel")}</span>
+                      <Input
+                        id="qr-session-number"
+                        type="number"
+                        min="1"
+                        className="w-full"
+                        placeholder={t("qr.page.numberPlaceholder")}
+                        value={sessionNumber}
+                        onChange={(event) => setSessionNumber(event.target.value)}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter") void handleGenerate();
+                        }}
+                      />
+                    </label>
+
+                    <Button
+                      variant="primary"
+                      fullWidth
+                      size="md"
+                      onClick={() => void handleGenerate()}
+                      loading={loading}
+                      icon={<QrCode size={15} />}
+                    >
+                      {loading ? t("qr.page.creating") : t("qr.page.createBtn")}
+                    </Button>
+                  </div>
+                  <div className="mt-3"><FormError message={error ?? ""} /></div>
                 </div>
-              </aside>
-            </div>
-          </Surface>
+
+                <aside className="relative border-t border-border/55 bg-ink-200/58 p-5 lg:border-l lg:border-t-0">
+                  <QrCode aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 size-32 rotate-12 text-primary-300 opacity-[0.045]" />
+                  <h3 className="relative font-display text-sm font-semibold text-txt-1">{t("qr.page.stepsTitle")}</h3>
+                  <div className="relative mt-4 grid gap-3">
+                    {QR_SETUP_STEP_ICONS.map((StepIcon, index) => (
+                      <div key={index} className="flex items-center gap-3 rounded-xl border border-border/55 bg-ink-100/38 px-3 py-3">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-300/8 text-primary-300">
+                          <StepIcon size={15} />
+                        </span>
+                        <span className="text-sm font-medium text-txt-2">{t(`qr.page.steps.${index + 1}`)}</span>
+                        <span className="ml-auto text-xs tabular-nums text-txt-4">0{index + 1}</span>
+                      </div>
+                    ))}
+                  </div>
+                </aside>
+              </div>
+            </Surface>
+          </div>
         )}
 
         {effectiveSubjectId && loadingActive && (
@@ -263,8 +266,8 @@ export default function QRPage() {
                 size="md"
                 icon={<QrCode size={15} />}
                 onClick={() => {
+                  setupCardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
                   const input = document.getElementById("qr-session-number") as HTMLInputElement | null;
-                  input?.scrollIntoView({ behavior: "smooth", block: "center" });
                   input?.focus({ preventScroll: true });
                 }}
               >

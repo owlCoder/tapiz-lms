@@ -289,6 +289,8 @@
     "statsStudents": "Студената",
     "statsAvg": "Просек",
     "statsMaxPoints": "Макс. бодова",
+    "distributionDataset": "Студената",
+    "distributionTooltip": "{{count}} студената",
     "distributionTitle": "Расподела поена",
     "submissionsTitle": "Предаје студената",
     "goToBanks": "Банке питања",

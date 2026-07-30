@@ -286,6 +286,8 @@
     "statsStudents": "Hallgató",
     "statsAvg": "Átlag",
     "statsMaxPoints": "Max. pont",
+    "distributionDataset": "Hallgatók",
+    "distributionTooltip": "{{count}} hallgató",
     "distributionTitle": "Pontszám-eloszlás",
     "submissionsTitle": "Hallgatói beküldések",
     "goToBanks": "Kérdésbankok",

@@ -2,13 +2,14 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
-import { BarChart, FileText } from "@tapizlabs/ui";
+import { BarChart, FileText, Surface } from "@tapizlabs/ui";
 import { quizService } from "@tapizlabs/sdk/knowledge";
 import type { QuizStatus } from "../../models/Quiz";
 import { QuizQuestionStats } from "./QuizQuestionStats";
 import {
   DistributionChart,
   QuizResultsSkeleton,
+  QuizResultsStats,
   SubmissionsTable,
   groupByStudent,
 } from "./quiz-results";
@@ -54,7 +55,7 @@ export function QuizResults({ quizId, quizTitle, quizStatus, inPanel = false }: 
   return (
     <div className={inPanel ? "space-y-4" : "space-y-6"}>
       {inPanel ? (
-        <div className="rounded-xl border border-border bg-ink-200 px-4 py-3">
+        <Surface radius="xl" padding="sm" bordered>
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-xs font-semibold text-txt-3">{t("quiz.resultsSubtitle")}</p>
             {isLive && (
@@ -68,9 +69,9 @@ export function QuizResults({ quizId, quizTitle, quizStatus, inPanel = false }: 
             {quizTitle}
             {isLive && lastUpdatedLabel && <span className="ml-2 text-txt-3">{lastUpdatedLabel}</span>}
           </p>
-        </div>
+        </Surface>
       ) : (
-        <div className="flex items-start gap-3 rounded-xl border border-border bg-ink-200 px-4 py-3.5">
+        <Surface radius="xl" padding="md" bordered className="flex items-start gap-3">
           <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary-300/10 text-primary-300 ring-1 ring-inset ring-primary-300/20">
             <FileText size={18} />
           </div>
@@ -89,7 +90,7 @@ export function QuizResults({ quizId, quizTitle, quizStatus, inPanel = false }: 
               {isLive && lastUpdatedLabel && <span className="ml-2 text-txt-3">{lastUpdatedLabel}</span>}
             </p>
           </div>
-        </div>
+        </Surface>
       )}
 
       <div className={`${segmentedTabContainerClass} grid grid-cols-2`}>
@@ -112,18 +113,13 @@ export function QuizResults({ quizId, quizTitle, quizStatus, inPanel = false }: 
 
       {activeTab === "submissions" && (
         <>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {[
+          <QuizResultsStats
+            stats={[
               { label: t("quiz.statsStudents"), value: groups.length },
               { label: t("quiz.statsAvg"), value: data.avgScore !== null ? data.avgScore.toFixed(1) : "-" },
               { label: t("quiz.statsMaxPoints"), value: data.maxPossible },
-            ].map((stat) => (
-              <div key={stat.label} className="rounded-xl border border-border bg-ink-200 px-4 py-4 text-center">
-                <p className="font-display text-3xl font-bold tabular-nums text-primary-300">{stat.value}</p>
-                <p className="mt-1.5 text-2xs font-semibold text-txt-4">{stat.label}</p>
-              </div>
-            ))}
-          </div>
+            ]}
+          />
 
           {data.totalSubmissions > 0 && (
             <DistributionChart distribution={data.distribution} title={t("quiz.distributionTitle")} />

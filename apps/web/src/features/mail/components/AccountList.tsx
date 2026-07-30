@@ -65,9 +65,11 @@ export function AccountList({ accounts, selectedAccountId, onSelect, onAddAccoun
                     >
                       {initials(account)}
                     </span>
-                    <span className="flex min-w-0 flex-col items-start">
-                      <span className="truncate font-medium">{account.displayName || account.email}</span>
-                      <span className="truncate text-xs text-txt-3">{account.email}</span>
+                    <span className="flex min-w-0 flex-1 flex-col items-start">
+                      <span className="w-full truncate font-medium">{account.displayName || account.email}</span>
+                      <span className="w-full truncate text-xs text-txt-3" title={account.email}>
+                        {account.email}
+                      </span>
                     </span>
                   </button>
                   {account.status === "reauth_needed" ? (

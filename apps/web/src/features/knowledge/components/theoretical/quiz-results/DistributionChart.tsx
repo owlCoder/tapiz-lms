@@ -1,5 +1,8 @@
 import { Bar } from "react-chartjs-2";
+import { useTranslation } from "react-i18next";
+import { BarChart, Surface } from "@tapizlabs/ui";
 import "../../../../../lib/chartSetup";
+import { getPrimary, getCssVar } from "../../../../../utils/theme";
 
 interface DistributionChartProps {
   distribution: Array<{ range: string; count: number }>;
@@ -7,47 +10,63 @@ interface DistributionChartProps {
 }
 
 export function DistributionChart({ distribution, title }: DistributionChartProps) {
-  const tickColor =
-    getComputedStyle(document.documentElement).getPropertyValue("--color-txt-4").trim() || "#888";
-  const gridColor =
-    getComputedStyle(document.documentElement).getPropertyValue("--color-border-hi").trim() ||
-    "rgba(255,255,255,0.08)";
+  const { t } = useTranslation("knowledge");
+  const axisColor = getCssVar("--color-txt-3");
+  const gridColor = getCssVar("--color-border");
+  const barColor = getPrimary(700);
+  const maxCount = Math.max(...distribution.map((item) => item.count), 1);
 
   return (
-    <div className="rounded-xl border border-border bg-ink-200 p-4">
-      <p className="mb-3 text-2xs font-semibold text-txt-4">{title}</p>
-      <div className="h-40">
+    <Surface radius="xl" padding="md" bordered>
+      <div className="mb-3 flex items-center gap-2">
+        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-primary-300/10 text-primary-300 ring-1 ring-inset ring-primary-300/20">
+          <BarChart size={14} />
+        </span>
+        <p className="text-xs-plus font-semibold text-txt-2">{title}</p>
+      </div>
+
+      <div className="h-44">
         <Bar
           data={{
             labels: distribution.map((item) => item.range),
             datasets: [
               {
-                label: "Broj studenata",
+                label: t("quiz.distributionDataset"),
                 data: distribution.map((item) => item.count),
-                backgroundColor: "color-mix(in srgb, var(--color-primary-300) 30%, transparent)",
-                borderColor: "color-mix(in srgb, var(--color-primary-300) 80%, transparent)",
-                borderWidth: 1,
+                backgroundColor: barColor,
+                borderRadius: 6,
+                maxBarThickness: 56,
               },
             ],
           }}
           options={{
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => ` ${t("quiz.distributionTooltip", { count: ctx.parsed.y })}`,
+                },
+              },
+            },
             scales: {
               y: {
                 beginAtZero: true,
-                ticks: { stepSize: 1, color: tickColor },
+                max: maxCount + 1,
+                ticks: { precision: 0, color: axisColor, font: { size: 10 } },
                 grid: { color: gridColor },
+                border: { display: false },
               },
               x: {
-                ticks: { color: tickColor },
+                ticks: { color: axisColor, font: { size: 10 } },
                 grid: { display: false },
+                border: { color: gridColor },
               },
             },
           }}
         />
       </div>
-    </div>
+    </Surface>
   );
 }
