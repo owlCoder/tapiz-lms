@@ -15,6 +15,27 @@ interface SubmissionsTableProps {
   t: (key: string, options?: Record<string, unknown>) => string;
 }
 
+/**
+ * Lockdown departures (#41), as a badge rather than a column: a column would squeeze the table on
+ * every quiz while only lockdown quizzes ever carry a value, and a clean attempt should look
+ * exactly like an attempt on a normal quiz.
+ *
+ * Deliberately neutral wording and a warn (not danger) tone — leaving a tab is not proof of
+ * anything, and the UI must not present a number as a verdict.
+ */
+function renderFocusBadge(count: number, t: SubmissionsTableProps["t"]) {
+  if (count <= 0) return null;
+  return (
+    <span
+      title={t("quiz.focusLossHint")}
+      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-warn/25 bg-warn/10 px-1.5 py-0.5 text-2xs font-bold text-warn"
+    >
+      <Eye size={10} />
+      {count}
+    </span>
+  );
+}
+
 export function SubmissionsTable({
   groups,
   expandedStudentId,
@@ -59,16 +80,12 @@ export function SubmissionsTable({
         //
         // Deliberately neutral wording and a warn (not danger) tone: the number is not evidence of
         // cheating, and the UI must not present it as a verdict.
-        const focusLosses = group.best.focusLossCount ?? 0;
-        const focusBadge = focusLosses > 0 ? (
-          <span
-            title={t("quiz.focusLossHint")}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-warn/25 bg-warn/10 px-1.5 py-0.5 text-2xs font-bold text-warn"
-          >
-            <Eye size={10} />
-            {focusLosses}
-          </span>
-        ) : null;
+        // Summed across EVERY attempt, not read off `best`. `groupByStudent` picks `best` by score,
+        // so a student who left seven times on a 9/10 attempt and stayed put on a later 10/10 one
+        // would have had `best.focusLossCount === 0` and no badge at all — the record would exist
+        // in the database and be invisible in the only place anyone looks at it.
+        const focusLosses = group.attempts.reduce((sum, a) => sum + (a.focusLossCount ?? 0), 0);
+        const focusBadge = renderFocusBadge(focusLosses, t);
 
         const reviewButton =
           !hasMultipleAttempts && group.best.submittedAt ? (
@@ -177,7 +194,10 @@ export function SubmissionsTable({
                         }`}
                       >
                         <span className="block h-full border-l-2 border-primary-300/35" />
-                        <span className="pl-2 text-txt-3">{t("quiz.attemptNumber", { n: attemptIndex + 1 })}</span>
+                        <span className="flex min-w-0 items-center gap-1.5 pl-2 text-txt-3">
+                          {t("quiz.attemptNumber", { n: attemptIndex + 1 })}
+                          {renderFocusBadge(attempt.focusLossCount ?? 0, t)}
+                        </span>
                         <span />
                         <span className="text-txt-2">{attemptPoints}</span>
                         <span className="font-semibold text-good">{attemptPercent}</span>
@@ -192,7 +212,10 @@ export function SubmissionsTable({
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-txt-3">{t("quiz.attemptNumber", { n: attemptIndex + 1 })}</span>
+                          <span className="flex min-w-0 items-center gap-1.5 text-txt-3">
+                            {t("quiz.attemptNumber", { n: attemptIndex + 1 })}
+                            {renderFocusBadge(attempt.focusLossCount ?? 0, t)}
+                          </span>
                           {attemptReview}
                         </div>
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-2xs">
