@@ -3,6 +3,7 @@
     "title": "Forme",
     "subtitle": "{{count}} formi · Kreirajte ankete i prikupljajte odgovore",
     "subtitle_one": "{{count}} forma · Kreirajte ankete i prikupljajte odgovore",
+    "subtitle_few": "{{count}} forme · Kreirajte ankete i prikupljajte odgovore",
     "subtitle_other": "{{count}} formi · Kreirajte ankete i prikupljajte odgovore",
     "info": "Kreirajte ankete i upitnike koje studenti popunjavaju putem javnog linka. Forma mora biti aktivna da bi studenti mogli da je popune - neaktivne forme ne prihvataju nove odgovore.",
     "backToForms": "Nazad na forme",

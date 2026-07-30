@@ -46,7 +46,24 @@ function cellTextClass(rate: number): string {
 }
 
 export function AttendanceHeatmapChart({ heatmap }: Props) {
-  const { t } = useNamespace("analytics");
+  const { t, i18n } = useNamespace("analytics");
+
+  // The grid renders only the weekdays and hours that were actually taught, so nothing in it says
+  // WHICH calendar period is on screen. `retentionNotice` above the chart is a fixed sentence about
+  // the retention policy, not the observed span, and `academicYear` is subject metadata. Without
+  // this line a user cannot tell a full-year grid from one covering a single fortnight.
+  //
+  // The server accumulates these bounds only over buckets that survived suppression, so this
+  // caption always describes the cells that are visible, never the hidden ones.
+  const dateRange = useMemo(() => {
+    if (!heatmap.windowStart || !heatmap.windowEnd) return null;
+    const format = (iso: string) => {
+      const parsed = new Date(`${iso}T00:00:00`);
+      if (Number.isNaN(parsed.getTime())) return iso;
+      return parsed.toLocaleDateString(i18n.language, { day: "2-digit", month: "2-digit", year: "numeric" });
+    };
+    return t("charts.heatmap.dateRange", { from: format(heatmap.windowStart), to: format(heatmap.windowEnd) });
+  }, [heatmap.windowStart, heatmap.windowEnd, i18n.language, t]);
 
   // Index cells by "day:hour" once, and derive the hour range actually taught so the grid does
   // not render 24 mostly-empty columns for a subject that only ever meets between 08:00 and 20:00.
@@ -156,6 +173,7 @@ export function AttendanceHeatmapChart({ heatmap }: Props) {
         <span className="text-2xs text-txt-4">
           {t("charts.heatmap.legendSuppressed", { min: heatmap.minSessions })}
         </span>
+        {dateRange && <span className="text-2xs text-txt-4">{dateRange}</span>}
       </div>
     </div>
   );

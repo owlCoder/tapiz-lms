@@ -61,16 +61,26 @@
   },
   "notifications": {
     "title": "Email obaveštenja",
-    "description": "Izaberite koje automatske mejlove želite da primate.",
+    "description": "Izaberite koje automatske poruke želite da primate.",
     "loadError": "Podešavanja obaveštenja nije moguće učitati.",
     "retry": "Pokušaj ponovo",
     "sessionSummary": {
       "label": "Izveštaj termina",
       "description": "Šalje se posle svake sesije koju vodiš, sa brojem prisutnih."
     },
-    "weeklyDigest": {
-      "label": "Nedeljni izveštaj",
-      "description": "Nedeljni rezime prisustva za sve vaše predmete."
+    "updateError": "Podešavanje nije sačuvano. Prethodna vrednost je vraćena.",
+    "digest": {
+      "label": "Sažetak na mejl",
+      "option": {
+        "off": "Ne šalji",
+        "daily": "Svakog dana",
+        "weekly": "Svake nedelje"
+      },
+      "hint": {
+        "off": "Nećete primati sažetak na mejl.",
+        "daily": "Kratka jutarnja poruka, stiže samo kada nešto traži vašu pažnju.",
+        "weekly": "Pregled protekle nedelje, stiže svakog ponedeljka ujutru."
+      }
     }
   },
   "roles": {

@@ -47,7 +47,6 @@
     "active": "Active",
     "inactive": "Inactive",
     "responses_one": "{{count}} response",
-    "responses_few": "{{count}} responses",
     "responses_other": "{{count}} responses",
     "from": "from",
     "to": "to",

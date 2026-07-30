@@ -63,8 +63,7 @@
     "btnEdit": "Modifier",
     "btnActivate": "Activer",
     "btnDeactivate": "Désactiver",
-    "btnDelete": "Supprimer",
-    "responses_few": "{{count}} réponses"
+    "btnDelete": "Supprimer"
   },
   "deleteDialog": {
     "title": "Supprimer le formulaire",

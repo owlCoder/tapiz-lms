@@ -33,6 +33,7 @@
     "send": "Pošalji",
     "close": "Zatvori",
     "studentLabel_one": "student",
+    "studentLabel_few": "studenta",
     "studentLabel_other": "studenata"
   }
 }

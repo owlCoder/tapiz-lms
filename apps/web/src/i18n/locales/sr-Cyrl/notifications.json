@@ -33,6 +33,7 @@
     "send": "Пошаљи",
     "close": "Затвори",
     "studentLabel_one": "студент",
+    "studentLabel_few": "студента",
     "studentLabel_other": "студената"
   }
 }

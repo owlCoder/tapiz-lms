@@ -22,6 +22,7 @@ interface Captured {
   attemptId?: number;
   studentId?: number;
   events?: AttemptFocusEvent[];
+  countIncrement?: number;
   maxEvents?: number;
   calls: number;
 }
@@ -33,10 +34,17 @@ async function buildService(captured: Captured, recordResult: unknown = { ok: tr
   return new QuizAttemptStartService(
     {} as never,
     {
-      recordFocusEvents: async (attemptId: number, studentId: number, events: AttemptFocusEvent[], maxEvents: number) => {
+      recordFocusEvents: async (
+        attemptId: number,
+        studentId: number,
+        events: AttemptFocusEvent[],
+        countIncrement: number,
+        maxEvents: number,
+      ) => {
         captured.attemptId = attemptId;
         captured.studentId = studentId;
         captured.events = events;
+        captured.countIncrement = countIncrement;
         captured.maxEvents = maxEvents;
         captured.calls++;
         return recordResult;
@@ -107,6 +115,54 @@ test("focus events: one request cannot write an unbounded batch", async () => {
   await service.recordFocusEvents(10, 3, Array.from({ length: 500 }, () => ev("window-blur", 10)));
 
   assert.ok(captured.events!.length <= 20, `a batch must be bounded, got ${captured.events!.length}`);
+});
+
+test("focus events: the counter counts departures reported, not the events that survived the cap", async () => {
+  // The bug this pins: the increment used to be derived from the POST-cap array, so a student who
+  // left 50 times had it recorded as 20. The stored list is deliberately capped (the JSONB column
+  // cannot grow without bound during an exam) but the COUNT is what an assistant reads as evidence
+  // about a named student, and an undercount is the wrong direction to fail. The two numbers are
+  // therefore decoupled: the list may be trimmed, the count may not.
+  const captured: Captured = { calls: 0 };
+  const service = await buildService(captured);
+
+  // The route schema admits up to 50 events per request, which is more than the list keeps.
+  await service.recordFocusEvents(10, 3, Array.from({ length: 50 }, () => ev("window-blur", 10)));
+
+  assert.equal(captured.countIncrement, 50, "every reported departure must be counted");
+  assert.ok(
+    captured.events!.length < captured.countIncrement!,
+    "this case is only meaningful while the list is actually capped below the batch size",
+  );
+});
+
+test("focus events: an ordinary batch counts exactly once per event", async () => {
+  // The decoupling must not overshoot either — under the cap, count and list agree.
+  const captured: Captured = { calls: 0 };
+  const service = await buildService(captured);
+
+  await service.recordFocusEvents(10, 3, [ev("window-blur", 10), ev("fullscreen-exit", 20)]);
+
+  assert.equal(captured.countIncrement, 2);
+  assert.equal(captured.events!.length, 2);
+});
+
+test("focus events: an over-long batch keeps its NEWEST events, matching how the row is capped", async () => {
+  // The SQL append keeps the newest (`ORDER BY idx DESC LIMIT`) and the column documents itself as
+  // "most recent events". The service must trim the same end, or a long burst would store its
+  // oldest events and then be re-capped by recency against entries that no longer exist.
+  const captured: Captured = { calls: 0 };
+  const service = await buildService(captured);
+
+  // Distinguishable head and tail: the first 40 are blurs, the last 10 are fullscreen exits.
+  await service.recordFocusEvents(10, 3, [
+    ...Array.from({ length: 40 }, () => ev("window-blur", 10)),
+    ...Array.from({ length: 10 }, () => ev("fullscreen-exit", 20)),
+  ]);
+
+  const kinds = captured.events!.map((e) => e.kind);
+  assert.equal(kinds.filter((k) => k === "fullscreen-exit").length, 10, "the tail of the burst must survive");
+  assert.equal(captured.countIncrement, 50, "trimming detail must not change the count");
 });
 
 test("focus events: an empty batch is a no-op that never reaches the database", async () => {

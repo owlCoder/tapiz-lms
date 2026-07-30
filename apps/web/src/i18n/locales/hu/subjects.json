@@ -344,7 +344,6 @@
       "undo": "Visszavonás (Ctrl+Z)",
       "redo": "Újra (Ctrl+Y)"
     },
-    "count_few": "{{count}} bejegyzés",
     "pin": "Rögzítés felülre",
     "unpin": "Rögzítés feloldása",
     "pinned": "Rögzítve",
@@ -371,8 +370,7 @@
     "dragTooltip": "Húzza át az átrendezéshez",
     "hiddenSubjects_one": "+{{count}} rejtett tárgy",
     "hiddenSubjects_other": "+{{count}} rejtett tárgy",
-    "upgradeForAccess": "Frissítsen a teljes hozzáférésért",
-    "hiddenSubjects_few": "+{{count}} rejtett tantárgy"
+    "upgradeForAccess": "Frissítsen a teljes hozzáférésért"
   },
   "card": {
     "inactive": "inaktív",
@@ -478,9 +476,7 @@
       "saveEdit": "Módosítások mentése",
       "savingEdit": "Mentés...",
       "updateError": "Nem sikerült módosítani a konzultációs időpontot."
-    },
-    "attendeesSubtitle_few": "{{count}} megerősített foglalás erre az idősávra",
-    "count_few": "{{count}} idősáv"
+    }
   },
   "studentsPage": {
     "title": "Regisztrált hallgatók",

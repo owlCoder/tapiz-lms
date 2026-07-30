@@ -19,10 +19,16 @@ export interface IQuizAttemptRepository {
   /**
    * Appends focus-loss events and bumps the counter (#41), keeping only the newest `maxEvents`.
    *
+   * `countIncrement` is passed separately from `events.length` because the two answer different
+   * questions: the array is the capped sample kept for detail, the increment is how many departures
+   * were genuinely reported. Tying the counter to the surviving array would silently undercount
+   * exactly when a student left most often — the wrong direction to fail for a number an assistant
+   * may read as evidence.
+   *
    * Ownership and "not yet submitted" are enforced inside the statement, so a foreign or finished
    * attempt reports `ATTEMPT_NOT_FOUND_OR_SUBMITTED` rather than being recorded against.
    */
-  recordFocusEvents(attemptId: number, studentId: number, events: AttemptFocusEvent[], maxEvents: number): Promise<Result<void>>;
+  recordFocusEvents(attemptId: number, studentId: number, events: AttemptFocusEvent[], countIncrement: number, maxEvents: number): Promise<Result<void>>;
   submitAttempt(attemptId: number, studentId: number, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>>;
   findAttemptAnswers(attemptId: number): Promise<Result<AttemptAnswerResultDto[]>>;
   findAttemptAnswersBatch(attemptIds: number[]): Promise<Result<Map<number, AttemptAnswerResultDto[]>>>;

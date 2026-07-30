@@ -181,9 +181,9 @@ export class QuizAttemptLifecycleRepository {
     }
   }
 
-  async recordFocusEvents(attemptId: number, studentId: number, events: AttemptFocusEvent[], maxEvents: number): Promise<Result<void>> {
+  async recordFocusEvents(attemptId: number, studentId: number, events: AttemptFocusEvent[], countIncrement: number, maxEvents: number): Promise<Result<void>> {
     try {
-      const recorded = await appendFocusEvents(this.db, attemptId, studentId, events, maxEvents);
+      const recorded = await appendFocusEvents(this.db, attemptId, studentId, events, countIncrement, maxEvents);
       if (!recorded) return ErrCode(MessageCode.ATTEMPT_NOT_FOUND_OR_SUBMITTED);
       return Ok(undefined);
     } catch (err) {

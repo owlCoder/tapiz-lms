@@ -80,6 +80,7 @@
     "nameLabel": "Naziv seta",
     "namePlaceholder": "npr. Priprema za kolokvijum",
     "selectedCount": "Izabrano {{count}} pitanje",
+    "selectedCount_few": "Izabrana {{count}} pitanja",
     "selectedCount_other": "Izabrano {{count}} pitanja",
     "selectPage": "Izaberi ovu stranu",
     "capReached": "U jednom setu možete objaviti najviše {{max}} pitanja.",

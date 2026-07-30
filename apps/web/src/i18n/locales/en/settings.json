@@ -68,9 +68,19 @@
       "label": "Session summary",
       "description": "Sent after each session you run, with attendance counts."
     },
-    "weeklyDigest": {
-      "label": "Weekly digest",
-      "description": "A weekly summary of attendance across all your subjects."
+    "updateError": "That setting was not saved. The previous value has been restored.",
+    "digest": {
+      "label": "Summary email",
+      "option": {
+        "off": "Do not send",
+        "daily": "Daily",
+        "weekly": "Weekly"
+      },
+      "hint": {
+        "off": "You will not receive a summary email.",
+        "daily": "A short morning note, sent only when something needs your attention.",
+        "weekly": "A roundup of the past week, sent every Monday morning."
+      }
     }
   },
   "roles": {

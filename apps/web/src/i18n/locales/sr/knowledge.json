@@ -59,6 +59,7 @@
     "cancel": "Odustani",
     "empty": "Nema banki pitanja.",
     "questions_one": "{{count}} pitanje",
+    "questions_few": "{{count}} pitanja",
     "questions_other": "{{count}} pitanja",
     "newQuestion": "Novo pitanje",
     "addQuestion": "Dodaj pitanje",
@@ -170,6 +171,7 @@
     "noAttempts": "Niste rešavali ovaj kviz.",
     "bestScore": "Najbolji rezultat:",
     "attempts_one": "{{count}} pokušaj",
+    "attempts_few": "{{count}} pokušaja",
     "attempts_other": "{{count}} pokušaja",
     "attemptNumber": "Pokušaj {{n}}",
     "noAnswers": "Odgovori nisu dostupni (kviz još nije zatvoren ili rezultati nisu javni).",
@@ -267,6 +269,7 @@
       "discrimPoor": "Slabo / proveriti",
       "empty": "Nema dovoljno podataka za statistiku pitanja.",
       "suspect_one": "{{count}} pitanje ima sumnjiv kvalitet - proverite formulaciju.",
+      "suspect_few": "{{count}} pitanja imaju sumnjiv kvalitet - proverite formulaciju.",
       "suspect_other": "{{count}} pitanja imaju sumnjiv kvalitet - proverite formulaciju.",
       "colSuspect": "Kvalitet",
       "suspectTitle": "Sumnjiva formulacija pitanja",
@@ -402,6 +405,7 @@
       "enterPrompt": "Ovaj kviz se polaže u punom ekranu.",
       "enterAction": "Uključi pun ekran",
       "recorded_one": "Zabeležen je {{count}} izlazak sa kviza. Nastavite mirno, ovo ne prekida vaš pokušaj.",
+      "recorded_few": "Zabeležena su {{count}} izlaska sa kviza. Nastavite mirno, ovo ne prekida vaš pokušaj.",
       "recorded_other": "Zabeleženo je {{count}} izlazaka sa kviza. Nastavite mirno, ovo ne prekida vaš pokušaj.",
       "dismiss": "U redu"
     }

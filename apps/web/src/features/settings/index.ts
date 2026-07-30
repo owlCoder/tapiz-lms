@@ -3,4 +3,5 @@ export { AboutSection, AccountSection, SecuritySection, AppearanceSection, Notif
 export { useProfile, useAssistantProfile, useStudentProfile, useFacultyManagerProfile, useAdminProfile, useUpdateStudentProfile, useUpdateAssistantProfile, usePasskeys, signInWithPasskey, passkeySupported, useSignIns } from "./hooks";
 export type { PasswordChangeFields, ProfileStudentFields, ProfileAssistantFields, DeactivationFields } from "./models";
 export { passwordChangeSchema, profileStudentSchema, profileAssistantSchema, deactivationSchema } from "./schemas";
+export { canSetEmailPreferences } from "./emailPreferenceAccess";
 export { authService } from "@tapizlabs/sdk/auth";

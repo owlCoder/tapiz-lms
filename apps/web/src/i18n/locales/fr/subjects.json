@@ -344,7 +344,6 @@
       "undo": "Annuler (Ctrl+Z)",
       "redo": "Rétablir (Ctrl+Y)"
     },
-    "count_few": "{{count}} annonces",
     "pin": "Épingler en haut",
     "unpin": "Retirer du haut",
     "pinned": "Épinglé",
@@ -411,8 +410,7 @@
     "dragTooltip": "Glisser pour réorganiser",
     "hiddenSubjects_one": "+{{count}} matière masquée",
     "hiddenSubjects_other": "+{{count}} matières masquées",
-    "upgradeForAccess": "Améliorez pour un accès complet",
-    "hiddenSubjects_few": "+{{count}} matières masquées"
+    "upgradeForAccess": "Améliorez pour un accès complet"
   },
   "card": {
     "inactive": "inactive",
@@ -518,9 +516,7 @@
       "saveEdit": "Enregistrer les modifications",
       "savingEdit": "Enregistrement...",
       "updateError": "Échec de la modification du créneau de consultation."
-    },
-    "attendeesSubtitle_few": "{{count}} réservations confirmées pour ce créneau",
-    "count_few": "{{count}} créneaux"
+    }
   },
   "studentsPage": {
     "title": "Étudiants inscrits",

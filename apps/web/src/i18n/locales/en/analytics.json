@@ -102,6 +102,7 @@
       "legendLow": "Lower attendance",
       "legendHigh": "Higher attendance",
       "legendSuppressed": "Slots with fewer than {{min}} sessions stay blank",
+      "dateRange": "Showing sessions from {{from}} to {{to}}",
       "cellTooltip": "{{day}} at {{hour}}:00, {{pct}}% attendance across {{sessions}} sessions ({{attendances}} check-ins)",
       "emptyCell": "{{day}} at {{hour}}:00, no data",
       "tableCaption": "Attendance rate per weekday and hour",

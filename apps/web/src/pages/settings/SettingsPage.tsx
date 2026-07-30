@@ -24,6 +24,7 @@ import {
   AccessibilitySection,
   AccountSection,
   AppearanceSection,
+  canSetEmailPreferences,
   GuideSection,
   LanguageSection,
   NotificationsSection,
@@ -146,9 +147,9 @@ export default function SettingsPage() {
         content: <AboutSection />,
       },
   ];
-  const sections = user?.role !== "assistant"
-    ? entries.filter((entry) => entry.id !== "notifications")
-    : entries;
+  const sections = canSetEmailPreferences(user?.role)
+    ? entries
+    : entries.filter((entry) => entry.id !== "notifications");
 
   const active = sections.find((section) => section.id === activeId) ?? sections[0];
   const activeIndex = sections.findIndex((section) => section.id === active?.id);

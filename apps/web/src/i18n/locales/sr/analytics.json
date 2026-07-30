@@ -102,6 +102,7 @@
       "legendLow": "Slabija posećenost",
       "legendHigh": "Bolja posećenost",
       "legendSuppressed": "Termini sa manje od {{min}} časova ostaju prazni",
+      "dateRange": "Prikazani su termini od {{from}} do {{to}}",
       "cellTooltip": "{{day}} u {{hour}}:00, {{pct}}% prisustva na {{sessions}} termina ({{attendances}} evidentiranih dolazaka)",
       "emptyCell": "{{day}} u {{hour}}:00, nema podataka",
       "tableCaption": "Stopa prisustva po danu u nedelji i satu",
@@ -220,11 +221,13 @@
     "expandAll": "Proširi sve",
     "atRiskAlert": "{{count}} studenata je na ivici praga ili prekoračilo dozvoljeni broj izostanaka!",
     "atRiskAlert_one": "{{count}} student je na ivici praga ili prekoračio dozvoljeni broj izostanaka!",
+    "atRiskAlert_few": "{{count}} studenta su na ivici praga ili prekoračila dozvoljeni broj izostanaka!",
     "atRiskAlert_other": "{{count}} studenata je na ivici praga ili prekoračilo dozvoljeni broj izostanaka!",
     "atRiskSub": "Predmeti sa rizičnim studentima su automatski prikazani ispod.",
     "emptyType": "Nema podataka za tip termina \"{{type}}\".",
     "emptyPeriod": "Nemate predmeta za ovaj period.",
     "countType_one": "{{count}} predmet za \"{{type}}\"",
+    "countType_few": "{{count}} predmeta za \"{{type}}\"",
     "countType_other": "{{count}} predmeta za \"{{type}}\""
   },
   "reportCard": {

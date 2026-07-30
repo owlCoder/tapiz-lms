@@ -80,6 +80,7 @@
     "nameLabel": "Назив сета",
     "namePlaceholder": "нпр. Припрема за колоквијум",
     "selectedCount": "Изабрано {{count}} питање",
+    "selectedCount_few": "Изабрана {{count}} питања",
     "selectedCount_other": "Изабрано {{count}} питања",
     "selectPage": "Изабери ову страну",
     "capReached": "У једном сету можете објавити највише {{max}} питања.",

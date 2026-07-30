@@ -102,6 +102,7 @@
       "legendLow": "Alacsonyabb jelenlét",
       "legendHigh": "Magasabb jelenlét",
       "legendSuppressed": "A {{min}} foglalkozásnál kevesebbet számláló sávok üresen maradnak",
+      "dateRange": "A {{from}} és {{to}} közötti foglalkozások láthatók",
       "cellTooltip": "{{day}} {{hour}}:00, {{pct}}% jelenlét {{sessions}} foglalkozáson ({{attendances}} regisztrált érkezés)",
       "emptyCell": "{{day}} {{hour}}:00, nincs adat",
       "tableCaption": "Jelenléti arány a hét napja és óra szerint",

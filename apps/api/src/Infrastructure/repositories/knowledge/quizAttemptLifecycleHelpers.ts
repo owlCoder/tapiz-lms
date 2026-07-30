@@ -139,8 +139,10 @@ export async function findAttemptQuestionsWithCache(
  * close together, which is exactly what an alt-tab burst produces. `||` concatenates inside
  * Postgres, so concurrent appends serialise on the row lock instead of overwriting each other.
  *
- * The trailing slice keeps only the newest `maxEvents`; `focusLossCount` is incremented separately
- * so it stays truthful after the list is capped.
+ * The trailing slice keeps only the newest `maxEvents`; `focusLossCount` advances by the caller's
+ * `countIncrement` rather than by `events.length`, so capping the list costs detail and never the
+ * number. Those two are NOT interchangeable: `events` is already a capped sample by the time it
+ * gets here, so counting it would undercount a long burst.
  *
  * Ownership and state live in the WHERE clause rather than in a preceding SELECT: a foreign
  * attempt, or one already submitted, matches no row and reports false. That is one round trip
@@ -151,12 +153,13 @@ export async function appendFocusEvents(
   attemptId: number,
   studentId: number,
   events: AttemptFocusEvent[],
+  countIncrement: number,
   maxEvents: number,
 ): Promise<boolean> {
   const result = await db
     .update(quizAttempts)
     .set({
-      focusLossCount: sql`${quizAttempts.focusLossCount} + ${events.length}`,
+      focusLossCount: sql`${quizAttempts.focusLossCount} + ${countIncrement}`,
       focusEvents: sql`(
         SELECT COALESCE(jsonb_agg(e ORDER BY idx), '[]'::jsonb)
         FROM (

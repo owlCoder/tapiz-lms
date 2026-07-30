@@ -181,15 +181,20 @@ test("heatmap: a cell reports attendance RATE against sessions x enrolled, not a
 });
 
 test("heatmap: a bucket below the minimum session count is suppressed, not rendered as a rate", async () => {
+  // FIXTURE NOTE: the suppressed bucket deliberately spans STRICTLY WIDER than the kept one on
+  // both ends (2025-10-01..2026-06-30 vs 2026-03-01..2026-03-15). An earlier version of this
+  // fixture gave both rows the same windowStart, so a min/max accumulated before the suppression
+  // guard produced the identical answer as one accumulated after it, and the assertions below
+  // could not tell the two implementations apart.
   const { result } = await runHeatmap([
     [
       {
         dayOfWeek: 1, hour: 8, sessionCount: 1, attendanceCount: 30, enrolledCount: 30,
-        academicYear: "2025/2026", windowStart: "2026-01-19", windowEnd: "2026-01-19",
+        academicYear: "2025/2026", windowStart: "2025-10-01", windowEnd: "2026-06-30",
       },
       {
-        dayOfWeek: 1, hour: 10, sessionCount: 2, attendanceCount: 30, enrolledCount: 30,
-        academicYear: "2025/2026", windowStart: "2026-01-19", windowEnd: "2026-02-02",
+        dayOfWeek: 1, hour: 10, sessionCount: 5, attendanceCount: 30, enrolledCount: 30,
+        academicYear: "2025/2026", windowStart: "2026-03-01", windowEnd: "2026-03-15",
       },
     ],
   ]);
@@ -197,6 +202,31 @@ test("heatmap: a bucket below the minimum session count is suppressed, not rende
   assert.ok(result.ok);
   assert.equal(result.value.suppressedCells, 1);
   assert.deepEqual(result.value.cells.map((c) => c.hour), [10]);
+
+  // The window describes the grid that was RENDERED. A suppressed bucket must not widen it:
+  // otherwise the caption claims a full academic year while one March slot is on screen, and the
+  // range re-leaks the small-N activity `minSessions` just withheld.
+  assert.equal(result.value.windowStart, "2026-03-01", "a suppressed bucket must not pull the range earlier");
+  assert.equal(result.value.windowEnd, "2026-03-15", "a suppressed bucket must not pull the range later");
+});
+
+test("heatmap: when every bucket is suppressed the window is null, not the span of hidden data", async () => {
+  // The boundary case of the rule above. With nothing rendered there is no grid for a range to
+  // caption, so reporting one would describe data the guard deliberately withheld.
+  const { result } = await runHeatmap([
+    [
+      {
+        dayOfWeek: 2, hour: 9, sessionCount: 1, attendanceCount: 12, enrolledCount: 30,
+        academicYear: "2025/2026", windowStart: "2025-11-04", windowEnd: "2025-11-04",
+      },
+    ],
+  ]);
+
+  assert.ok(result.ok);
+  assert.equal(result.value.suppressedCells, 1);
+  assert.deepEqual(result.value.cells, []);
+  assert.equal(result.value.windowStart, null);
+  assert.equal(result.value.windowEnd, null);
 });
 
 test("heatmap: zero enrolled students yields rate 0 rather than a divide-by-zero", async () => {

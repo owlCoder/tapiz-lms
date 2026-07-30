@@ -128,16 +128,30 @@ export class AttendanceHeatmapRepository implements IAttendanceHeatmapRepository
       const cells: AttendanceHeatmapCell[] = [];
 
       for (const row of rows) {
-        const rowStart = row.windowStart == null ? null : String(row.windowStart);
-        const rowEnd = row.windowEnd == null ? null : String(row.windowEnd);
-        if (rowStart && (windowStart === null || rowStart < windowStart)) windowStart = rowStart;
-        if (rowEnd && (windowEnd === null || rowEnd > windowEnd)) windowEnd = rowEnd;
-
         const sessionCount = toNumberSafe(row.sessionCount);
         if (sessionCount < minSessions) {
           suppressedCells++;
           continue;
         }
+
+        // WINDOW ACCUMULATION MUST FOLLOW THE SUPPRESSION GUARD, NOT PRECEDE IT.
+        // Two reasons, and the first is the one that bites:
+        //
+        // 1. Honesty. The window is the caption for the grid the user actually sees. Widening it
+        //    with buckets that were dropped produced a grid showing a single March slot under a
+        //    range claiming October-to-June, i.e. a caption describing data that is not on screen.
+        //
+        // 2. Privacy. `minSessions` exists precisely so a small-N bucket is not disclosed. A range
+        //    stretched by a suppressed bucket re-leaks what the guard just withheld: that activity
+        //    occurred outside the rendered span. Suppression that survives in an aggregate is not
+        //    suppression.
+        //
+        // Consequence, and it is intended: when every bucket is suppressed, both bounds stay null
+        // rather than describing an invisible grid.
+        const rowStart = row.windowStart == null ? null : String(row.windowStart);
+        const rowEnd = row.windowEnd == null ? null : String(row.windowEnd);
+        if (rowStart && (windowStart === null || rowStart < windowStart)) windowStart = rowStart;
+        if (rowEnd && (windowEnd === null || rowEnd > windowEnd)) windowEnd = rowEnd;
 
         const attendanceCount = toNumberSafe(row.attendanceCount);
         // DENOMINATOR: expected scans = sessions in this bucket x students enrolled in the

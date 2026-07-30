@@ -63,8 +63,7 @@
     "btnEdit": "Szerkesztés",
     "btnActivate": "Aktiválás",
     "btnDeactivate": "Deaktiválás",
-    "btnDelete": "Törlés",
-    "responses_few": "{{count}} válasz"
+    "btnDelete": "Törlés"
   },
   "deleteDialog": {
     "title": "Űrlap törlése",

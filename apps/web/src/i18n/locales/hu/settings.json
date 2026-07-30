@@ -61,16 +61,26 @@
   },
   "notifications": {
     "title": "E-mail értesítések",
-    "description": "Válaszd ki, mely automatikus e-maileket szeretnéd megkapni.",
+    "description": "Válassza ki, mely automatikus leveleket szeretné megkapni.",
     "loadError": "Az értesítési beállítások nem tölthetők be.",
     "retry": "Újra",
     "sessionSummary": {
       "label": "Termin összefoglaló",
       "description": "Minden általad vezetett terminó után elküldve, a jelenléti számmal."
     },
-    "weeklyDigest": {
-      "label": "Heti összefoglaló",
-      "description": "Heti összefoglaló a jelenlétről minden tantárgyadhoz."
+    "updateError": "A beállítás nem mentődött el. A korábbi érték visszaállt.",
+    "digest": {
+      "label": "Összefoglaló e-mail",
+      "option": {
+        "off": "Ne küldjön",
+        "daily": "Naponta",
+        "weekly": "Hetente"
+      },
+      "hint": {
+        "off": "Nem fog összefoglaló e-mailt kapni.",
+        "daily": "Rövid reggeli üzenet, csak akkor érkezik, ha valami figyelmet igényel.",
+        "weekly": "Az elmúlt hét összegzése, minden hétfő reggel érkezik."
+      }
     }
   },
   "roles": {

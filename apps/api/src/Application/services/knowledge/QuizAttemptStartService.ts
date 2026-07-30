@@ -23,11 +23,12 @@ import {
 } from "./quizAttemptHelpers";
 
 /**
- * How many focus events one request may carry (#41).
+ * How many focus events one request may write to the STORED LIST (#41).
  *
- * The client batches events between flushes, so a burst is legitimate; this only bounds how much a
- * single call can write. Extra entries are dropped rather than rejected, because failing the whole
- * request would lose the real events at the front of the batch to protect against the tail.
+ * The client batches events between flushes, so a burst is legitimate; this only bounds how much
+ * detail a single call can write. Extra entries are dropped from the list rather than rejected,
+ * because failing the whole request would lose the real events to protect against the tail — and
+ * the reported COUNT is passed separately, so dropping detail never costs the number itself.
  */
 const MAX_FOCUS_EVENTS_PER_REQUEST = 20;
 
@@ -209,6 +210,12 @@ export class QuizAttemptStartService {
    * "unknown", instead of as a number that looks measured.
    *
    * Ownership, and the attempt still being open, are enforced in the repository's WHERE clause.
+   *
+   * The COUNT and the STORED LIST are deliberately decoupled. The list is capped so the JSONB
+   * column cannot grow without bound, but the count is what an assistant reads as evidence about a
+   * specific student, so it must reflect every departure the client actually reported. Deriving the
+   * increment from the post-cap array (as this once did) made a 50-event batch land as 20 — an
+   * undercount, which is the wrong direction to fail when the number is read as evidence.
    */
   async recordFocusEvents(
     attemptId: number,
@@ -219,7 +226,11 @@ export class QuizAttemptStartService {
 
     const now = Date.now();
     const normalized: AttemptFocusEvent[] = events
-      .slice(0, MAX_FOCUS_EVENTS_PER_REQUEST)
+      // Keep the NEWEST of an over-long batch, not the oldest. The SQL append caps the row the same
+      // way (`ORDER BY idx DESC LIMIT`), and the column documents itself as "most recent events";
+      // trimming the head here would have the two caps disagree, so a long burst would store its
+      // oldest 20 and then be capped again by recency against events that no longer exist.
+      .slice(-MAX_FOCUS_EVENTS_PER_REQUEST)
       .map((event, index) => ({
         // Successive events in one batch would otherwise share a timestamp and lose their order.
         at: new Date(now + index).toISOString(),
@@ -227,7 +238,14 @@ export class QuizAttemptStartService {
         awayMs: clampAwayMs(event.awayMs),
       }));
 
-    return this.quizAttemptRepo.recordFocusEvents(attemptId, studentId, normalized, MAX_FOCUS_EVENTS_STORED);
+    return this.quizAttemptRepo.recordFocusEvents(
+      attemptId,
+      studentId,
+      normalized,
+      // The true number reported, independent of how many survived the batch cap above.
+      events.length,
+      MAX_FOCUS_EVENTS_STORED,
+    );
   }
 
   async startAttempt(quizId: number, studentId: number): Promise<Result<QuizAttemptStartDto>> {

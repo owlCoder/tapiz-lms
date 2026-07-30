@@ -61,16 +61,26 @@
   },
   "notifications": {
     "title": "Notifications par e-mail",
-    "description": "Choisissez les e-mails automatiques que vous souhaitez recevoir.",
+    "description": "Choisissez les messages automatiques que vous souhaitez recevoir.",
     "loadError": "Impossible de charger les préférences de notification.",
     "retry": "Réessayer",
     "sessionSummary": {
       "label": "Résumé de séance",
       "description": "Envoyé après chaque séance que vous animez, avec le nombre de présences."
     },
-    "weeklyDigest": {
-      "label": "Résumé hebdomadaire",
-      "description": "Un résumé hebdomadaire de la présence pour toutes vos matières."
+    "updateError": "Ce réglage n'a pas été enregistré. La valeur précédente a été rétablie.",
+    "digest": {
+      "label": "E-mail de synthèse",
+      "option": {
+        "off": "Ne pas envoyer",
+        "daily": "Chaque jour",
+        "weekly": "Chaque semaine"
+      },
+      "hint": {
+        "off": "Vous ne recevrez pas d'e-mail de synthèse.",
+        "daily": "Un bref message matinal, envoyé uniquement lorsque quelque chose requiert votre attention.",
+        "weekly": "Un récapitulatif de la semaine écoulée, envoyé chaque lundi matin."
+      }
     }
   },
   "roles": {
