@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **maxScore** | **number** |  | [default to undefined]
 **submittedAt** | **string** |  | [default to undefined]
 **startedAt** | **string** |  | [default to undefined]
+**focusLossCount** | **number** |  | [default to 0]
+**focusEvents** | [**Array&lt;KnowledgeQuizResults200ResponseSubmissionsInnerFocusEventsInner&gt;**](KnowledgeQuizResults200ResponseSubmissionsInnerFocusEventsInner.md) |  | [default to undefined]
 
 ## Example
 
@@ -32,6 +34,8 @@ const instance: KnowledgeQuizResults200ResponseSubmissionsInner = {
     maxScore,
     submittedAt,
     startedAt,
+    focusLossCount,
+    focusEvents,
 };
 ```
 

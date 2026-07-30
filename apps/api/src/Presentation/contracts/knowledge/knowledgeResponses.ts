@@ -235,6 +235,17 @@ const studentAttemptRowSchema = z.object({
   maxScore: z.number().nullable(),
   submittedAt: z.string().nullable(),
   startedAt: z.string(),
+  // Lockdown (#41). Defaulted rather than required for the same reason as `lockdownMode`: an
+  // attempt row written before this deploy has no value to send, and 0 / [] is the correct
+  // reading of its absence — the student simply never left a locked-down attempt.
+  focusLossCount: z.int().default(0),
+  focusEvents: z
+    .array(z.object({
+      at: z.string(),
+      kind: z.enum(["fullscreen-exit", "visibility-hidden", "window-blur"]),
+      awayMs: z.int().nullable(),
+    }))
+    .default([]),
 });
 
 export const quizResultsSummarySchema = z.object({

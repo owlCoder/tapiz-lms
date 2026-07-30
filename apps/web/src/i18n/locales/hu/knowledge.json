@@ -302,7 +302,10 @@
       "usingQuizWindow": "A kvízt követi",
       "saveWindow": "Időpont mentése",
       "useQuizWindow": "Kvíz követése"
-    }
+    },
+    "lockdownMode": "Teljes képernyős mód",
+    "lockdownModeHint": "A hallgatók teljes képernyőn töltik ki a kvízt. A kilépést rögzítjük, és az eredményeknél megjelenik. A próbálkozás soha nem szakad meg.",
+    "focusLossHint": "Kilépések száma. Tájékoztató jellegű, nem bizonyíték csalásra."
   },
   "practical": {
     "downloadError": "Hiba a fájl letöltésekor",

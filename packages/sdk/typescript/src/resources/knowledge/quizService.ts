@@ -39,6 +39,8 @@ export const quizService = {
     drawTagIds?: number[] | null;
     /** Ungraded self-study: unlimited retries; the API also clears any scoreColumnId. */
     isPractice?: boolean;
+    /** Lockdown mode (#41): run attempts fullscreen and record departures. Advisory only. */
+    lockdownMode?: boolean;
   }) => apiClient.post<QuizDetailDto>(`/knowledge/quizzes/subject/${subjectId}`, data),
 
   update: (quizId: number, data: Partial<{
@@ -59,6 +61,7 @@ export const quizService = {
     drawBankId: number | null;
     drawTagIds: number[] | null;
     isPractice: boolean;
+    lockdownMode: boolean;
   }>) => apiClient.patch<QuizDetailDto>(`/knowledge/quizzes/${quizId}`, data),
 
   delete: (quizId: number) =>

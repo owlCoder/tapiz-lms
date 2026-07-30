@@ -302,7 +302,10 @@
       "usingQuizWindow": "Prati kviz",
       "saveWindow": "Sačuvaj termin",
       "useQuizWindow": "Prati kviz"
-    }
+    },
+    "lockdownMode": "Režim punog ekrana",
+    "lockdownModeHint": "Studenti polažu u punom ekranu. Izlasci se beleže i vidite ih uz rezultate. Pokušaj se ne prekida.",
+    "focusLossHint": "Broj izlazaka sa kviza. Informativno, nije dokaz prepisivanja."
   },
   "practical": {
     "downloadError": "Greška pri preuzimanju fajla",

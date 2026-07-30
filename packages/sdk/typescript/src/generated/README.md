@@ -922,6 +922,7 @@ Class | Method | HTTP request | Description
  - [KnowledgeQuizResults200Response](docs/KnowledgeQuizResults200Response.md)
  - [KnowledgeQuizResults200ResponseDistributionInner](docs/KnowledgeQuizResults200ResponseDistributionInner.md)
  - [KnowledgeQuizResults200ResponseSubmissionsInner](docs/KnowledgeQuizResults200ResponseSubmissionsInner.md)
+ - [KnowledgeQuizResults200ResponseSubmissionsInnerFocusEventsInner](docs/KnowledgeQuizResults200ResponseSubmissionsInnerFocusEventsInner.md)
  - [KnowledgeQuizSyncGrades200Response](docs/KnowledgeQuizSyncGrades200Response.md)
  - [KnowledgeQuizUpdate200Response](docs/KnowledgeQuizUpdate200Response.md)
  - [KnowledgeQuizUpdateRequest](docs/KnowledgeQuizUpdateRequest.md)

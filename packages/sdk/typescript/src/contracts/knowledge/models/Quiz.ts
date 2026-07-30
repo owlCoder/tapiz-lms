@@ -75,6 +75,14 @@ export interface AttemptResultDto {
   answers?: AttemptAnswerResultDto[];
 }
 
+/** One recorded departure from a lockdown-mode attempt (#41). */
+export interface AttemptFocusEvent {
+  at: string;
+  kind: "fullscreen-exit" | "visibility-hidden" | "window-blur";
+  /** Milliseconds away, or null when the student had not returned when this was recorded. */
+  awayMs: number | null;
+}
+
 export interface StudentAttemptRowDto {
   attemptId: number;
   studentId: number;
@@ -86,6 +94,9 @@ export interface StudentAttemptRowDto {
   maxScore: number | null;
   submittedAt: string | null;
   startedAt: string;
+  /** Lockdown mode (#41). Advisory: an assistant reads these and decides. */
+  focusLossCount: number;
+  focusEvents: AttemptFocusEvent[];
 }
 
 export interface QuizResultsSummaryDto {

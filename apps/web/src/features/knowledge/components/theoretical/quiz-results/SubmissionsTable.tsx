@@ -1,4 +1,4 @@
-import { ChevronRight, FileText } from "@tapizlabs/ui";
+import { ChevronRight, Eye, FileText } from "@tapizlabs/ui";
 import { AttemptAnswerPanel } from "./AttemptAnswerPanel";
 import { formatAttemptDate, formatScorePercent } from "./utils";
 import type { StudentGroup } from "./types";
@@ -52,6 +52,24 @@ export function SubmissionsTable({
           ? t("quiz.attemptsCount", { count: group.attempts.length })
           : formatAttemptDate(group.best.submittedAt);
 
+        // Lockdown (#41). Rendered as a badge next to the name rather than as an eighth column: a
+        // dedicated column would squeeze the table on EVERY quiz, while only lockdown quizzes ever
+        // have a value here. Shown only when there is something to show, so a clean attempt on a
+        // locked-down quiz looks exactly like an attempt on a normal one.
+        //
+        // Deliberately neutral wording and a warn (not danger) tone: the number is not evidence of
+        // cheating, and the UI must not present it as a verdict.
+        const focusLosses = group.best.focusLossCount ?? 0;
+        const focusBadge = focusLosses > 0 ? (
+          <span
+            title={t("quiz.focusLossHint")}
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-warn/25 bg-warn/10 px-1.5 py-0.5 text-2xs font-bold text-warn"
+          >
+            <Eye size={10} />
+            {focusLosses}
+          </span>
+        ) : null;
+
         const reviewButton =
           !hasMultipleAttempts && group.best.submittedAt ? (
             <button
@@ -83,7 +101,10 @@ export function SubmissionsTable({
                   />
                 )}
               </span>
-              <span className="truncate font-semibold text-txt-1">{group.studentName}</span>
+              <span className="flex min-w-0 items-center gap-1.5">
+                <span className="truncate font-semibold text-txt-1">{group.studentName}</span>
+                {focusBadge}
+              </span>
               <span className="inline-flex w-fit whitespace-nowrap rounded-full border border-primary-300/25 bg-primary-300/10 px-1.5 py-0.5 text-2xs font-bold text-primary-300">
                 {group.indexLabel}
               </span>
@@ -109,6 +130,7 @@ export function SubmissionsTable({
                     />
                   )}
                   <span className="truncate font-semibold text-txt-1">{group.studentName}</span>
+                  {focusBadge}
                 </span>
                 {reviewButton}
               </div>

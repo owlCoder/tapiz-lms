@@ -168,3 +168,26 @@ test("lockdown is advisory: no code path branches on focusLossCount", async () =
 
   assert.deepEqual(offenders, [], "focusLossCount must stay advisory — nothing may branch on it");
 });
+
+test("lockdown: what is recorded actually reaches the assistant's results view", async () => {
+  // The gap this closes: the columns were written and read by nothing, so an assistant could turn
+  // lockdown on and never see a single recorded departure. A feature that collects data nobody can
+  // read is worse than no feature, because it implies oversight that does not exist.
+  const { readFileSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const read = (p: string) => readFileSync(join(import.meta.dirname, "..", p), "utf8");
+
+  // Repository selects them...
+  const repo = read("src/Infrastructure/repositories/knowledge/QuizAttemptQueryRepository.ts");
+  assert.match(repo, /focusLossCount:\s*quizAttempts\.focusLossCount/, "the submissions query must select the counter");
+  assert.match(repo, /focusEvents:\s*quizAttempts\.focusEvents/, "the submissions query must select the events");
+
+  // ...the DTO carries them...
+  const dto = read("src/Domain/dto/knowledge/QuizDto.ts");
+  assert.match(dto, /StudentAttemptRowDto[\s\S]*?focusLossCount: number;/, "the assistant-facing row DTO must carry the counter");
+
+  // ...and the response schema lets them through `respond()`, which strips undeclared keys.
+  const schema = read("src/Presentation/contracts/knowledge/knowledgeResponses.ts");
+  assert.match(schema, /focusLossCount: z\.int\(\)\.default\(0\)/, "the response schema must declare the counter or respond() strips it");
+  assert.match(schema, /focusEvents: z[\s\S]{0,400}?\.default\(\[\]\)/, "the response schema must declare the events");
+});

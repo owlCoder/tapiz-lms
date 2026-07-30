@@ -26,6 +26,7 @@ function createEmptyForm(): QuizFormState {
     drawBankId: null,
     drawTagIds: [],
     isPractice: false,
+    lockdownMode: false,
   };
 }
 
@@ -49,6 +50,7 @@ function formFromDetail(detail: QuizDetailDto, titlePrefix = ""): QuizFormState 
     drawBankId: detail.drawBankId,
     drawTagIds: detail.drawTagIds ?? [],
     isPractice: detail.isPractice ?? false,
+    lockdownMode: detail.lockdownMode ?? false,
   };
 }
 

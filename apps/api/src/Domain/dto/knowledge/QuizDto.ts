@@ -1,4 +1,5 @@
 import type { QuestionOptionDto } from "./QuestionBankDto";
+import type { AttemptFocusEvent } from "./AttemptFocusEvent";
 
 export interface QuizSummaryDto {
   id: number;
@@ -147,4 +148,10 @@ export interface StudentAttemptRowDto {
   maxScore: number | null;
   submittedAt: Date | null;
   startedAt: Date;
+  /**
+   * Lockdown mode (#41). Advisory: an assistant reads these and decides. Nothing derived from
+   * them affects the score, and a non-lockdown quiz simply reports 0 and an empty list.
+   */
+  focusLossCount: number;
+  focusEvents: AttemptFocusEvent[];
 }

@@ -302,7 +302,10 @@
       "usingQuizWindow": "Follows the quiz",
       "saveWindow": "Save schedule",
       "useQuizWindow": "Follow the quiz"
-    }
+    },
+    "lockdownMode": "Fullscreen mode",
+    "lockdownModeHint": "Students take the quiz fullscreen. Leaving is recorded and shown with the results. The attempt is never interrupted.",
+    "focusLossHint": "Times away from the quiz. Informational, not proof of cheating."
   },
   "practical": {
     "downloadError": "Error downloading file",

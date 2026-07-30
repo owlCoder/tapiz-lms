@@ -303,6 +303,7 @@ export * from './knowledge-quiz-question-stats200-response-questions-inner';
 export * from './knowledge-quiz-results200-response';
 export * from './knowledge-quiz-results200-response-distribution-inner';
 export * from './knowledge-quiz-results200-response-submissions-inner';
+export * from './knowledge-quiz-results200-response-submissions-inner-focus-events-inner';
 export * from './knowledge-quiz-sync-grades200-response';
 export * from './knowledge-quiz-update200-response';
 export * from './knowledge-quiz-update-request';

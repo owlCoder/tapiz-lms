@@ -373,6 +373,7 @@ docs/KnowledgeQuizQuestionStats200ResponseQuestionsInner.md
 docs/KnowledgeQuizResults200Response.md
 docs/KnowledgeQuizResults200ResponseDistributionInner.md
 docs/KnowledgeQuizResults200ResponseSubmissionsInner.md
+docs/KnowledgeQuizResults200ResponseSubmissionsInnerFocusEventsInner.md
 docs/KnowledgeQuizSyncGrades200Response.md
 docs/KnowledgeQuizUpdate200Response.md
 docs/KnowledgeQuizUpdateRequest.md
@@ -947,6 +948,7 @@ model/knowledge-quiz-my-availability200-response.ts
 model/knowledge-quiz-question-stats200-response-questions-inner.ts
 model/knowledge-quiz-question-stats200-response.ts
 model/knowledge-quiz-results200-response-distribution-inner.ts
+model/knowledge-quiz-results200-response-submissions-inner-focus-events-inner.ts
 model/knowledge-quiz-results200-response-submissions-inner.ts
 model/knowledge-quiz-results200-response.ts
 model/knowledge-quiz-sync-grades200-response.ts

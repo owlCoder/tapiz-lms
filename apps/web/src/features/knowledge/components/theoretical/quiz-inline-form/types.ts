@@ -23,6 +23,7 @@ export interface QuizFormState {
   drawBankId: number | null;
   drawTagIds: number[];
   isPractice: boolean;
+  lockdownMode: boolean;
 }
 
 export interface QuizInlineFormProps {

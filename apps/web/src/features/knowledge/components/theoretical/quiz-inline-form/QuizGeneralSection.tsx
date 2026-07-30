@@ -143,10 +143,21 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
               }))
             }
           />
+          <Checkbox
+            label={t("quiz.lockdownMode")}
+            checked={form.lockdownMode}
+            onChange={(event) =>
+              setForm((currentForm) => ({ ...currentForm, lockdownMode: event.target.checked }))
+            }
+          />
         </div>
 
         {form.isPractice && (
           <p className="text-2xs text-txt-3">{t("quiz.isPracticeHint")}</p>
+        )}
+
+        {form.lockdownMode && (
+          <p className="text-2xs text-txt-3">{t("quiz.lockdownModeHint")}</p>
         )}
 
         <div className="space-y-2 pt-1">

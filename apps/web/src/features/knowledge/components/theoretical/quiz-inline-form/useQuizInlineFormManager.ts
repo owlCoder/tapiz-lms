@@ -59,6 +59,7 @@ export function useQuizInlineFormManager({
         drawBankId: form.drawMode === "bank" ? form.drawBankId : undefined,
         drawTagIds: form.drawMode === "bank" ? form.drawTagIds : undefined,
         isPractice: form.isPractice,
+        lockdownMode: form.lockdownMode,
       }),
     onSuccess: () => {
       onCreated();
@@ -86,6 +87,7 @@ export function useQuizInlineFormManager({
         drawBankId: form.drawMode === "bank" ? form.drawBankId : null,
         drawTagIds: form.drawMode === "bank" ? form.drawTagIds : null,
         isPractice: form.isPractice,
+        lockdownMode: form.lockdownMode,
       }),
     onSuccess: () => {
       onCreated();

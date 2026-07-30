@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { KnowledgeQuizResults200ResponseSubmissionsInnerFocusEventsInner } from './knowledge-quiz-results200-response-submissions-inner-focus-events-inner';
 
 export interface KnowledgeQuizResults200ResponseSubmissionsInner {
     'attemptId': number;
@@ -25,5 +28,7 @@ export interface KnowledgeQuizResults200ResponseSubmissionsInner {
     'maxScore': number | null;
     'submittedAt': string | null;
     'startedAt': string;
+    'focusLossCount': number;
+    'focusEvents': Array<KnowledgeQuizResults200ResponseSubmissionsInnerFocusEventsInner>;
 }
 

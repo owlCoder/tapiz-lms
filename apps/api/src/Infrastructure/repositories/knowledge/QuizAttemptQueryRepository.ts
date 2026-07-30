@@ -9,6 +9,7 @@ import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { scoreAnswer } from "./quizAttemptHelpers";
+import type { AttemptFocusEvent } from "../../../Domain/dto/knowledge/AttemptFocusEvent";
 
 export class QuizAttemptQueryRepository {
   constructor(private readonly db: Db, private readonly logger: ILogger) {}
@@ -97,6 +98,8 @@ export class QuizAttemptQueryRepository {
           maxScore:       quizAttempts.maxScore,
           submittedAt:    quizAttempts.submittedAt,
           startedAt:      quizAttempts.startedAt,
+          focusLossCount: quizAttempts.focusLossCount,
+          focusEvents:    quizAttempts.focusEvents,
           firstName:      students.firstName,
           lastName:       students.lastName,
           indexNumber:    students.indexNumber,
@@ -113,6 +116,10 @@ export class QuizAttemptQueryRepository {
         studentName: `${r.firstName} ${r.lastName}`,
         indexNumber: String(r.indexNumber), smer: r.smer, enrollmentYear: r.enrollmentYear,
         score: r.score, maxScore: r.maxScore, submittedAt: r.submittedAt, startedAt: r.startedAt,
+        // Lockdown (#41). Same projection, no extra query: the whole point of storing these on the
+        // attempt row was that reading them costs nothing beyond what this select already does.
+        focusLossCount: r.focusLossCount ?? 0,
+        focusEvents: (r.focusEvents as AttemptFocusEvent[]) ?? [],
       })));
     } catch (err) {
       this.logger.error("[QuizAttemptQueryRepository.findSubmissions]", err);
