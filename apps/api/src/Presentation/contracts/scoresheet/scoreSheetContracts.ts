@@ -1,7 +1,7 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 export { scoreSheetDistributionContract } from "./scoresheetDistributionContract";
 import { scoreSheetDistributionContract } from "./scoresheetDistributionContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   addColumnSchema, addRowSchema, columnIdParamSchema, copyColumnsSchema, reorderColumnsSchema,
   renameSheetSchema, rowIdParamSchema, scoreSheetListQuerySchema, setCellSchema, sheetIdParamSchema,
@@ -26,12 +26,9 @@ export const scoreSheetStudentSubjectsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: subjectWithSheetsListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const scoreSheetStudentSheetContract = defineContract({
@@ -43,14 +40,9 @@ export const scoreSheetStudentSheetContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: studentSheetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: studentSheetViewSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Assistant: sheet list / CRUD ──────────────────────────────────────────────────────────────
@@ -65,14 +57,9 @@ export const scoreSheetListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: scoreSheetListQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: scoreSheetListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const scoreSheetGetContract = defineContract({
@@ -84,14 +71,9 @@ export const scoreSheetGetContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: sheetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: sheetFullViewSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const scoreSheetCreateContract = defineContract({
@@ -103,14 +85,9 @@ export const scoreSheetCreateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createSheetSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: scoreSheetCreatedSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const scoreSheetRenameContract = defineContract({
@@ -122,14 +99,9 @@ export const scoreSheetRenameContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: renameSheetSchema, contentType: "application/json", params: sheetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const scoreSheetDeleteContract = defineContract({
@@ -141,14 +113,9 @@ export const scoreSheetDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: sheetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const scoreSheetLockContract = defineContract({
@@ -160,14 +127,9 @@ export const scoreSheetLockContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: sheetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const scoreSheetUnlockContract = defineContract({
@@ -179,14 +141,9 @@ export const scoreSheetUnlockContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: sheetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Assistant: columns ───────────────────────────────────────────────────────────────────────
@@ -200,15 +157,9 @@ export const scoreSheetAddColumnContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: addColumnSchema, contentType: "application/json", params: sheetIdParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: scoreColumnSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 423, 500]),
 });
 
 export const scoreSheetCopyColumnsContract = defineContract({
@@ -220,15 +171,9 @@ export const scoreSheetCopyColumnsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: copyColumnsSchema, contentType: "application/json", params: sheetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: copyColumnsResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 423, 500]),
 });
 
 export const scoreSheetReorderColumnsContract = defineContract({
@@ -240,15 +185,9 @@ export const scoreSheetReorderColumnsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: reorderColumnsSchema, contentType: "application/json", params: sheetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 423, 500]),
 });
 
 export const scoreSheetUpdateColumnContract = defineContract({
@@ -260,15 +199,9 @@ export const scoreSheetUpdateColumnContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateColumnSchema, contentType: "application/json", params: columnIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 423, 500]),
 });
 
 export const scoreSheetDeleteColumnContract = defineContract({
@@ -280,15 +213,9 @@ export const scoreSheetDeleteColumnContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: columnIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 423, 500]),
 });
 
 // ── Assistant: rows ───────────────────────────────────────────────────────────────────────────
@@ -302,15 +229,9 @@ export const scoreSheetAddRowContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: addRowSchema, contentType: "application/json", params: sheetIdParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: scoreRowSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 423, 500]),
 });
 
 export const scoreSheetUpdateRowContract = defineContract({
@@ -322,15 +243,9 @@ export const scoreSheetUpdateRowContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateRowSchema, contentType: "application/json", params: rowIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 423, 500]),
 });
 
 export const scoreSheetDeleteRowContract = defineContract({
@@ -342,15 +257,9 @@ export const scoreSheetDeleteRowContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: rowIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 423, 500]),
 });
 
 // ── Assistant: cells ──────────────────────────────────────────────────────────────────────────
@@ -365,15 +274,9 @@ export const scoreSheetSetCellContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: setCellSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 423, 500]),
 });
 
 // ── Assistant: enrollment / transfer ────────────────────────────────────────────────────────
@@ -387,14 +290,9 @@ export const scoreSheetImportStudentsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: sheetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: importStudentsResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const scoreSheetTransferContract = defineContract({
@@ -406,14 +304,9 @@ export const scoreSheetTransferContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: transferSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: transferResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const scoreSheetContractManifest = defineContractRouter({

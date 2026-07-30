@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { loginEventListSchema } from "./loginEventResponses";
 
 /**
@@ -21,11 +21,9 @@ export const authSignInHistoryContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: loginEventListSchema },
-    401: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 500]),
 });
 
 export const loginEventContractManifest = defineContractRouter({

@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   assignSlotSchema,
   createExamTermSchema,
@@ -30,13 +30,9 @@ export const examTermListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examSubjectIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: examTermListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const examTermCreateContract = defineContract({
@@ -48,13 +44,9 @@ export const examTermCreateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createExamTermSchema, contentType: "application/json", params: examSubjectIdParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: examTermSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const examTermUpdateContract = defineContract({
@@ -66,14 +58,9 @@ export const examTermUpdateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateExamTermSchema, contentType: "application/json", params: examTermIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: examTermSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const examTermDeleteContract = defineContract({
@@ -85,14 +72,9 @@ export const examTermDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examTermIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: examOkResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const examRegistrationListContract = defineContract({
@@ -104,14 +86,9 @@ export const examRegistrationListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examTermIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: examRegistrationListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const examMyTermsContract = defineContract({
@@ -123,12 +100,9 @@ export const examMyTermsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: studentExamTermListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 /**
@@ -144,15 +118,9 @@ export const examRegisterContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: examRegisterSchema, contentType: "application/json", params: examTermIdParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: examOkResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const examUnregisterContract = defineContract({
@@ -164,15 +132,9 @@ export const examUnregisterContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examTermIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: examOkResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const examAssignSlotContract = defineContract({
@@ -184,14 +146,9 @@ export const examAssignSlotContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: assignSlotSchema, contentType: "application/json", params: examRegistrationIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: examRegistrationSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const examEligibilityListContract = defineContract({
@@ -203,14 +160,9 @@ export const examEligibilityListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examTermIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: eligibilityConditionListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /** Replace-all semantics: the payload is the term's full new condition list (same precedent as `randomizeTeams`). */
@@ -223,14 +175,9 @@ export const examEligibilitySetContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: setEligibilityConditionsSchema, contentType: "application/json", params: examTermIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: eligibilityConditionListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const examSeatingGenerateContract = defineContract({
@@ -242,15 +189,9 @@ export const examSeatingGenerateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examTermIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: examSeatingChartSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const examSeatingListContract = defineContract({
@@ -262,14 +203,9 @@ export const examSeatingListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: examTermIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: examSeatingChartSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const examContractManifest = defineContractRouter({

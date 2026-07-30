@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   createScoresheetVersionBodySchema, scoresheetVersionIdParamSchema, scoresheetVersionQuerySchema,
 } from "../../schemas/scoresheet/scoresheetVersionSchemas";
@@ -17,14 +17,9 @@ export const scoresheetVersionCreateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createScoresheetVersionBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: sheetVersionSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const scoresheetVersionListContract = defineContract({
@@ -36,14 +31,9 @@ export const scoresheetVersionListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { query: scoresheetVersionQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: sheetVersionListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // Explicit `VERSION_NOT_FOUND` 404 mirrors the legacy handler's manual
@@ -58,14 +48,9 @@ export const scoresheetVersionGetContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: scoresheetVersionIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: sheetVersionSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const scoresheetVersionContractManifest = defineContractRouter({

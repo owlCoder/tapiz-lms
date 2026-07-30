@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   createFolderSchema,
   folderIdParamSchema,
@@ -19,13 +19,9 @@ export const documentFolderCreateContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { body: createFolderSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: documentFolderSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const documentFolderUpdateContract = defineContract({
@@ -37,14 +33,9 @@ export const documentFolderUpdateContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript", "android"],
   request: { params: folderIdParamSchema, body: updateFolderSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: documentFolderSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const documentFolderMoveContract = defineContract({
@@ -56,14 +47,9 @@ export const documentFolderMoveContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: folderIdParamSchema, body: moveFolderSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: documentFolderSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const documentFolderDeleteContract = defineContract({
@@ -75,14 +61,9 @@ export const documentFolderDeleteContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript", "android"],
   request: { params: folderIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const documentFolderShareContract = defineContract({
@@ -94,14 +75,9 @@ export const documentFolderShareContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: folderIdParamSchema, body: shareFolderSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const documentFolderUnshareContract = defineContract({
@@ -113,14 +89,9 @@ export const documentFolderUnshareContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: folderShareParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const documentFoldersContractManifest = defineContractRouter({

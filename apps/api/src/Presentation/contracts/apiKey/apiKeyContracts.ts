@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { apiKeyIdParamSchema, apiKeyListQuerySchema, createApiKeySchema } from "../../schemas/apiKey/apiKeySchemas";
 import { apiKeyCreatedSchema, apiKeyListSchema, apiKeySchema } from "./apiKeyResponses";
 
@@ -15,12 +15,9 @@ export const apiKeyListContract = defineContract({
   requiredFeatures: ["api_keys"],
   clientTargets: ["typescript"],
   request: { query: apiKeyListQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: apiKeyListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const apiKeyCreateContract = defineContract({
@@ -32,13 +29,9 @@ export const apiKeyCreateContract = defineContract({
   requiredFeatures: ["api_keys"],
   clientTargets: ["typescript"],
   request: { body: createApiKeySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: apiKeyCreatedSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const apiKeyRevokeContract = defineContract({
@@ -50,15 +43,9 @@ export const apiKeyRevokeContract = defineContract({
   requiredFeatures: ["api_keys"],
   clientTargets: ["typescript"],
   request: { params: apiKeyIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: apiKeySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const apiKeyContractManifest = defineContractRouter({

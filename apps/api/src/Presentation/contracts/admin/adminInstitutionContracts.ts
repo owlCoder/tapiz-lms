@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { errorEnvelopeSchema, withErrors } from "../envelopes";
 import {
   chairSchema,
   departmentSchema,
@@ -39,13 +39,9 @@ export const adminInstitutionCreateUniversityContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createUniversityBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: universitySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const adminInstitutionUpdateUniversityContract = defineContract({
@@ -57,14 +53,9 @@ export const adminInstitutionUpdateUniversityContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema, body: updateUniversityBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: universitySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**
@@ -97,14 +88,9 @@ export const adminInstitutionDeleteUniversityContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: adminInstitutionMessageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Faculties (adminFacultyManagementRoutes.ts) ─────────────────────────────────
@@ -118,13 +104,9 @@ export const adminInstitutionCreateFacultyContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createFacultyBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: facultySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const adminInstitutionUpdateFacultyContract = defineContract({
@@ -136,14 +118,9 @@ export const adminInstitutionUpdateFacultyContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema, body: updateFacultyBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: facultySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /** Mirrors the legacy handler: same retired-license 410 as the university equivalent above. */
@@ -173,14 +150,9 @@ export const adminInstitutionDeleteFacultyContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: adminInstitutionMessageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Departments (adminDepartmentManagementRoutes.ts) ────────────────────────────
@@ -194,13 +166,9 @@ export const adminInstitutionListDepartmentsByFacultyContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: facultyIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: departmentSchema.array() },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const adminInstitutionCreateDepartmentContract = defineContract({
@@ -212,13 +180,9 @@ export const adminInstitutionCreateDepartmentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createDepartmentBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: departmentSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const adminInstitutionUpdateDepartmentContract = defineContract({
@@ -230,14 +194,9 @@ export const adminInstitutionUpdateDepartmentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema, body: updateDepartmentBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: departmentSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const adminInstitutionDeleteDepartmentContract = defineContract({
@@ -249,14 +208,9 @@ export const adminInstitutionDeleteDepartmentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: adminInstitutionMessageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Chairs (adminChairManagementRoutes.ts) ──────────────────────────────────────
@@ -270,13 +224,9 @@ export const adminInstitutionListChairsByDepartmentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: departmentIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: chairSchema.array() },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const adminInstitutionCreateChairContract = defineContract({
@@ -288,13 +238,9 @@ export const adminInstitutionCreateChairContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createChairBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: chairSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const adminInstitutionUpdateChairContract = defineContract({
@@ -306,14 +252,9 @@ export const adminInstitutionUpdateChairContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema, body: updateChairBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: chairSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const adminInstitutionDeleteChairContract = defineContract({
@@ -325,14 +266,9 @@ export const adminInstitutionDeleteChairContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: adminInstitutionMessageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**

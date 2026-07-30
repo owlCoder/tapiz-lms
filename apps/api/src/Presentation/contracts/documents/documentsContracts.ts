@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   acquireLeaseSchema,
   createDocumentSchema,
@@ -38,13 +38,9 @@ export const documentTreeContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: documentTreeSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const documentCreateContract = defineContract({
@@ -56,13 +52,9 @@ export const documentCreateContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { body: createDocumentSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: documentSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const documentGetByIdContract = defineContract({
@@ -74,14 +66,9 @@ export const documentGetByIdContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: documentSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const documentUpdateContract = defineContract({
@@ -101,14 +88,9 @@ export const documentUpdateContract = defineContract({
   // generated client is blocked until this is revisited.
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema, body: updateDocumentSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: documentSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const documentDeleteContract = defineContract({
@@ -120,14 +102,9 @@ export const documentDeleteContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript", "android"],
   request: { params: documentIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const documentDuplicateContract = defineContract({
@@ -139,14 +116,9 @@ export const documentDuplicateContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema, body: duplicateDocumentSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: documentSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const documentMoveContract = defineContract({
@@ -158,14 +130,9 @@ export const documentMoveContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema, body: moveDocumentSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: documentSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // --- lease ---
@@ -179,14 +146,9 @@ export const documentAcquireLeaseContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema, body: acquireLeaseSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: documentLeaseSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const documentRefreshLeaseContract = defineContract({
@@ -198,14 +160,9 @@ export const documentRefreshLeaseContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema, body: refreshLeaseSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: documentLeaseSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const documentReleaseLeaseContract = defineContract({
@@ -217,14 +174,9 @@ export const documentReleaseLeaseContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema, body: releaseLeaseSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**
@@ -242,13 +194,9 @@ export const documentRealtimeTokenContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: realtimeTokenSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 // --- shares ---
@@ -262,14 +210,9 @@ export const documentGetSharesContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: documentShareListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const documentShareContract = defineContract({
@@ -281,14 +224,9 @@ export const documentShareContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema, body: shareDocumentSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const documentUnshareContract = defineContract({
@@ -300,14 +238,9 @@ export const documentUnshareContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentShareParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**
@@ -326,14 +259,9 @@ export const documentExportArchiveContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: documentIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { binary: true, contentType: "application/zip" },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**
@@ -354,14 +282,9 @@ export const documentExportArchiveBulkContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { body: bulkArchiveSchema },
-  responses: {
+  responses: withErrors({
     200: { binary: true, contentType: "application/zip" },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /*
@@ -379,13 +302,9 @@ export const documentTemplateListContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: documentTemplateListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const documentTemplateGetContract = defineContract({
@@ -397,14 +316,9 @@ export const documentTemplateGetContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: templateIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: documentTemplateDetailSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const documentTemplateCreateContract = defineContract({
@@ -416,17 +330,11 @@ export const documentTemplateCreateContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { body: createDocumentTemplateSchema },
-  responses: {
+  responses: withErrors({
     201: { json: documentTemplateListItemSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
     // Template names are unique per faculty; the gallery lists by name, so duplicates would be
-    // indistinguishable to whoever picks one.
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+    // indistinguishable to whoever picks one.,
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const documentTemplateUpdateContract = defineContract({
@@ -438,15 +346,9 @@ export const documentTemplateUpdateContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: templateIdParamSchema, body: updateDocumentTemplateSchema },
-  responses: {
+  responses: withErrors({
     200: { json: documentTemplateListItemSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const documentTemplateDeleteContract = defineContract({
@@ -458,14 +360,9 @@ export const documentTemplateDeleteContract = defineContract({
   requiredFeatures: ["documents"],
   clientTargets: ["typescript"],
   request: { params: templateIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const documentsContractManifest = defineContractRouter({

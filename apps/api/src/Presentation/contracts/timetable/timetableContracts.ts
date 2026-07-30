@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   assistantIdParamSchema,
   changeRequestIdParamSchema,
@@ -60,12 +60,9 @@ export const listVersionsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: timetableVersionListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const generateVersionContract = defineContract({
@@ -77,15 +74,11 @@ export const generateVersionContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: generateVersionBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     // 200 (not 201) even on the "generated" branch — the union covers both outcomes and neither
     // is a sub-resource creation failure; "infeasible" is a normal, successful response shape.
     200: { json: generateVersionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const publishVersionContract = defineContract({
@@ -97,15 +90,9 @@ export const publishVersionContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: versionIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: timetableVersionSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const deleteVersionContract = defineContract({
@@ -117,14 +104,9 @@ export const deleteVersionContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: versionIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const getVersionHistoryContract = defineContract({
@@ -136,13 +118,9 @@ export const getVersionHistoryContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: versionIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: timetableVersionHistoryListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 /** Streams the version's timetable as a PDF (rendered on-demand via `tapiz-services/pdf`). */
@@ -157,13 +135,9 @@ export const getVersionPdfContract = defineContract({
   // via a hand-written OkHttp call, not the generated Retrofit client.
   clientTargets: ["typescript"],
   request: { params: versionIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { binary: true, contentType: "application/pdf" },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 // ── Entries (faculty manager CRUD within a version) ─────────────────────────
@@ -177,13 +151,9 @@ export const listEntriesContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: versionIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: timetableEntryListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 export const createEntryContract = defineContract({
@@ -195,15 +165,9 @@ export const createEntryContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createEntryBodySchema, contentType: "application/json", params: versionIdParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: timetableEntrySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const updateEntryContract = defineContract({
@@ -215,15 +179,9 @@ export const updateEntryContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: updateEntryBodySchema, contentType: "application/json", params: entryIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: timetableEntrySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const deleteEntryContract = defineContract({
@@ -235,13 +193,9 @@ export const deleteEntryContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entryIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 export const lockEntryContract = defineContract({
@@ -253,13 +207,9 @@ export const lockEntryContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entryIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: timetableEntrySchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 export const unlockEntryContract = defineContract({
@@ -271,13 +221,9 @@ export const unlockEntryContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entryIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: timetableEntrySchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 /** Pre-save conflict check for the manual-edit UI — same rule as updateEntry's collision check, exposed read-only. */
@@ -290,14 +236,9 @@ export const checkEntryConflictsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: entryIdParamSchema, query: conflictCheckQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: conflictCheckResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Student groups (hierarchy for MILP group-conflict constraints) ─────────
@@ -311,12 +252,9 @@ export const listStudentGroupsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: studentGroupListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const createStudentGroupContract = defineContract({
@@ -328,13 +266,9 @@ export const createStudentGroupContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createStudentGroupBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: studentGroupSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const updateStudentGroupContract = defineContract({
@@ -346,14 +280,9 @@ export const updateStudentGroupContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: updateStudentGroupBodySchema, contentType: "application/json", params: groupIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: studentGroupSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const deleteStudentGroupContract = defineContract({
@@ -365,13 +294,9 @@ export const deleteStudentGroupContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: groupIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 // ── Teacher availability (MILP candidate pruning) ───────────────────────────
@@ -385,12 +310,9 @@ export const listTeacherAvailabilityContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: assistantIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: teacherAvailabilityListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const createTeacherAvailabilityContract = defineContract({
@@ -402,13 +324,9 @@ export const createTeacherAvailabilityContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createTeacherAvailabilityBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: teacherAvailabilitySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const deleteTeacherAvailabilityContract = defineContract({
@@ -420,13 +338,9 @@ export const deleteTeacherAvailabilityContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: teacherAvailabilityIdParamSchema.extend({ assistantId: assistantIdParamSchema.shape.assistantId }) },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 // ── Room availability (MILP candidate pruning) ──────────────────────────────
@@ -440,12 +354,9 @@ export const listRoomAvailabilityContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: roomIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: roomAvailabilityListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const createRoomAvailabilityContract = defineContract({
@@ -457,13 +368,9 @@ export const createRoomAvailabilityContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createRoomAvailabilityBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: roomAvailabilitySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const deleteRoomAvailabilityContract = defineContract({
@@ -475,13 +382,9 @@ export const deleteRoomAvailabilityContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: roomAvailabilityIdParamSchema.extend({ roomId: roomIdParamSchema.shape.roomId }) },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 // ── Personal (assistant) view ───────────────────────────────────────────────
@@ -495,16 +398,11 @@ export const myTimetableContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: myTimetableQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: timetableEntryWithNamesListSchema },
     /** Conditional GET: the caller's `If-None-Match` still matches, so the body is not re-sent. */
     304: { empty: true },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /** Zero-click default for "My Timetable" — entries across every published version in the
@@ -519,15 +417,11 @@ export const myTimetableForYearContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: myTimetableForYearQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: timetableEntryWithNamesListSchema },
     /** Conditional GET: the caller's `If-None-Match` still matches, so the body is not re-sent. */
     304: { empty: true },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 // ── Change requests ──────────────────────────────────────────────────────────
@@ -542,14 +436,9 @@ export const submitChangeRequestContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: submitChangeRequestBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: timetableChangeRequestSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const myChangeRequestsContract = defineContract({
@@ -561,12 +450,9 @@ export const myChangeRequestsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: timetableChangeRequestListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 /** FM approval tab: pending change requests across the faculty's timetable entries. */
@@ -579,12 +465,9 @@ export const listPendingChangeRequestsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: timetableChangeRequestListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 /** FM-only: applies the proposed change (after re-running collision check), writes history, emails the requester. */
@@ -597,15 +480,9 @@ export const approveChangeRequestContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: decideChangeRequestBodySchema, contentType: "application/json", params: changeRequestIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: timetableChangeRequestSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 /** FM-only: rejects with an optional note, emails the requester. */
@@ -618,15 +495,9 @@ export const rejectChangeRequestContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: decideChangeRequestBodySchema, contentType: "application/json", params: changeRequestIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: timetableChangeRequestSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const timetableContractManifest = defineContractRouter({

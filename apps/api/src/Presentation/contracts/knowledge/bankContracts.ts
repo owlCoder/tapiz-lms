@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   bankIdParamSchema,
   bankNameBodySchema,
@@ -46,13 +46,9 @@ export const banksBySubjectContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: subjectIdParamSchema, query: pageQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: questionBankPagedSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const bankDeleteSummaryContract = defineContract({
@@ -64,14 +60,9 @@ export const bankDeleteSummaryContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: bankDeleteSummarySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const bankAttemptsExportContract = defineContract({
@@ -83,14 +74,9 @@ export const bankAttemptsExportContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: bankAttemptExportListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const bankDetailContract = defineContract({
@@ -102,14 +88,9 @@ export const bankDetailContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: questionBankDetailSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const bankQuestionsPagedContract = defineContract({
@@ -121,14 +102,9 @@ export const bankQuestionsPagedContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema, query: questionsPageQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: questionDetailPagedSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const bankDrawRandomContract = defineContract({
@@ -140,14 +116,9 @@ export const bankDrawRandomContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema, query: drawRandomQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: questionDrawListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const bankImportContract = defineContract({
@@ -159,13 +130,9 @@ export const bankImportContract = defineContract({
   requiredFeatures: ["quizzes"],
   clientTargets: ["typescript"],
   request: { params: subjectIdParamSchema, body: importBankBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: importBankResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const bankCreateContract = defineContract({
@@ -177,13 +144,9 @@ export const bankCreateContract = defineContract({
   requiredFeatures: ["quizzes"],
   clientTargets: ["typescript"],
   request: { params: subjectIdParamSchema, body: bankNameBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: questionBankModelSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const bankUpdateContract = defineContract({
@@ -195,14 +158,9 @@ export const bankUpdateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema, body: bankNameBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: questionBankModelSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const bankDeleteContract = defineContract({
@@ -214,14 +172,9 @@ export const bankDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const bankLinkSubjectContract = defineContract({
@@ -233,15 +186,9 @@ export const bankLinkSubjectContract = defineContract({
   requiredFeatures: ["quizzes"],
   clientTargets: ["typescript"],
   request: { params: bankSubjectParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const bankUnlinkSubjectContract = defineContract({
@@ -253,13 +200,9 @@ export const bankUnlinkSubjectContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankSubjectParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 // ── Questions ──────────────────────────────────────────────────────────────
@@ -273,14 +216,9 @@ export const bankQuestionCreateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema, body: createQuestionBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: questionDetailSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const bankQuestionBulkCreateContract = defineContract({
@@ -292,14 +230,9 @@ export const bankQuestionBulkCreateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema, body: bulkQuestionsBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: questionDetailListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const bankQuestionUpdateContract = defineContract({
@@ -315,14 +248,9 @@ export const bankQuestionUpdateContract = defineContract({
     body: updateQuestionBodySchema,
     contentType: "application/json",
   },
-  responses: {
+  responses: withErrors({
     200: { json: questionDetailSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const bankQuestionDeleteContract = defineContract({
@@ -334,14 +262,9 @@ export const bankQuestionDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankQuestionIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Tags (mounted under /banks/:bankId/tags, optional — only when tagService is provided) ──
@@ -355,14 +278,9 @@ export const bankTagsListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: questionTagListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const bankTagCreateContract = defineContract({
@@ -374,14 +292,9 @@ export const bankTagCreateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema, body: createTagBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: questionTagSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const bankDrawByDistributionContract = defineContract({
@@ -393,14 +306,9 @@ export const bankDrawByDistributionContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: bankIdParamSchema, body: drawByDistributionBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: questionDrawListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { errorEnvelopeSchema, withErrors } from "../envelopes";
 import { departmentIdParamSchema, facultyIdParamSchema, universityIdParamSchema } from "../../schemas/institutionSchemas";
 import { chairSchema, departmentSchema, facultySchema, studyProgramSchema, universitySchema } from "./institutionResponses";
 
@@ -42,11 +42,9 @@ export const listDepartmentsByFacultyContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: facultyIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: z.array(departmentSchema) },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401]),
 });
 
 export const listChairsByDepartmentContract = defineContract({
@@ -58,11 +56,9 @@ export const listChairsByDepartmentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: departmentIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: z.array(chairSchema) },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401]),
 });
 
 export const listStudyProgramsByFacultyContract = defineContract({
@@ -74,11 +70,9 @@ export const listStudyProgramsByFacultyContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: facultyIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: z.array(studyProgramSchema) },
-    400: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 500]),
 });
 
 export const institutionContractManifest = defineContractRouter({

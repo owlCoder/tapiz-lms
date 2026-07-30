@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { auditQuerySchema } from "../../schemas/auditSchemas";
 import { auditPageSchema } from "./auditResponses";
 
@@ -12,13 +12,9 @@ export const auditGetAllContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: auditQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: auditPageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const auditGetForFacultyContract = defineContract({
@@ -30,13 +26,9 @@ export const auditGetForFacultyContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { query: auditQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: auditPageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const auditContractManifest = defineContractRouter({

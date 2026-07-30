@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   createMailboxAccountBodySchema,
   mailboxAccountIdParamSchema,
@@ -48,12 +48,9 @@ export const mailboxPresetsContract = defineContract({
   requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: mailboxPresetsResultSchema },
-    401: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-    502: { json: errorEnvelopeSchema },
-  },
+  }, [401, 500, 502]),
 });
 
 export const mailboxCreateAccountContract = defineContract({
@@ -65,13 +62,9 @@ export const mailboxCreateAccountContract = defineContract({
   requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { body: createMailboxAccountBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: mailboxAccountResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-    502: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 500, 502]),
 });
 
 export const mailboxListAccountsContract = defineContract({
@@ -83,12 +76,9 @@ export const mailboxListAccountsContract = defineContract({
   requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: mailboxAccountListResultSchema },
-    401: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-    502: { json: errorEnvelopeSchema },
-  },
+  }, [401, 500, 502]),
 });
 
 export const mailboxDeleteAccountContract = defineContract({
@@ -100,13 +90,9 @@ export const mailboxDeleteAccountContract = defineContract({
   requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { params: mailboxAccountIdParamSchema },
-  responses: {
+  responses: withErrors({
     204: { empty: true },
-    401: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-    502: { json: errorEnvelopeSchema },
-  },
+  }, [401, 404, 500, 502]),
 });
 
 export const mailboxTestConnectionContract = defineContract({
@@ -118,14 +104,9 @@ export const mailboxTestConnectionContract = defineContract({
   requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { body: mailboxTestConnectionBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: mailboxTestConnectionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-    502: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 404, 500, 502]),
 });
 
 export const mailboxListFoldersContract = defineContract({
@@ -137,14 +118,9 @@ export const mailboxListFoldersContract = defineContract({
   requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { query: mailboxAccountIdQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: mailboxFolderListResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-    502: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500, 502]),
 });
 
 export const mailboxSyncContract = defineContract({
@@ -156,15 +132,9 @@ export const mailboxSyncContract = defineContract({
   requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { body: mailboxSyncBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: mailboxSyncResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-    502: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500, 502]),
 });
 
 export const mailboxListMessagesContract = defineContract({
@@ -176,14 +146,9 @@ export const mailboxListMessagesContract = defineContract({
   requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { query: mailboxListMessagesQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: mailboxMessageListResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-    502: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500, 502]),
 });
 
 export const mailboxGetMessageBodyContract = defineContract({
@@ -195,14 +160,9 @@ export const mailboxGetMessageBodyContract = defineContract({
   requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { params: mailboxUidParamSchema, query: mailboxMessageRefQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: mailboxMessageBodyResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-    502: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500, 502]),
 });
 
 export const mailboxGetAttachmentContract = defineContract({
@@ -214,14 +174,9 @@ export const mailboxGetAttachmentContract = defineContract({
   requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { params: mailboxAttachmentParamSchema, query: mailboxMessageRefQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { binary: true },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-    502: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500, 502]),
 });
 
 export const mailboxSetFlagsContract = defineContract({
@@ -233,15 +188,9 @@ export const mailboxSetFlagsContract = defineContract({
   requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { params: mailboxUidParamSchema, query: mailboxMessageRefQuerySchema, body: mailboxSetFlagsBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: mailboxSuccessResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-    502: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500, 502]),
 });
 
 export const mailboxDeleteMessageContract = defineContract({
@@ -253,14 +202,9 @@ export const mailboxDeleteMessageContract = defineContract({
   requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { params: mailboxUidParamSchema, query: mailboxDeleteMessageQuerySchema },
-  responses: {
+  responses: withErrors({
     204: { empty: true },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-    502: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500, 502]),
 });
 
 export const mailboxSendContract = defineContract({
@@ -272,15 +216,9 @@ export const mailboxSendContract = defineContract({
   requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { body: mailboxSendBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: mailboxSendResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-    502: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500, 502]),
 });
 
 export const mailboxContractManifest = defineContractRouter({

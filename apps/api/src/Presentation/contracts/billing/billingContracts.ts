@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   billingUsageParamSchema, createInvoiceDraftSchema, invoiceIdParamSchema, invoiceListQuerySchema,
   markInvoicePaidSchema, voidInvoiceSchema,
@@ -27,13 +27,9 @@ export const billingListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: invoiceListQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: invoiceListResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const billingCreateDraftContract = defineContract({
@@ -45,13 +41,9 @@ export const billingCreateDraftContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createInvoiceDraftSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: invoiceActionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 /**
@@ -68,13 +60,9 @@ export const billingAnalyticsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: z.object({ months: z.coerce.number().int().min(1).max(36).optional() }) },
-  responses: {
+  responses: withErrors({
     200: { json: billingAnalyticsResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const billingUsageOverviewContract = defineContract({
@@ -86,12 +74,9 @@ export const billingUsageOverviewContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: billingUsageOverviewListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 /**
@@ -107,14 +92,9 @@ export const billingUsageContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: billingUsageParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: billingUsageSnapshotSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**
@@ -130,14 +110,9 @@ export const billingUsageForecastContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: billingUsageParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: billingUsageForecastSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**
@@ -156,14 +131,9 @@ export const billingCostSummaryContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: billingCostSummarySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const billingGetContract = defineContract({
@@ -175,14 +145,9 @@ export const billingGetContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: invoiceIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: invoiceWithLinesSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const billingUpdateDraftContract = defineContract({
@@ -194,15 +159,9 @@ export const billingUpdateDraftContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: invoiceIdParamSchema, body: createInvoiceDraftSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: invoiceActionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const billingIssueContract = defineContract({
@@ -214,15 +173,9 @@ export const billingIssueContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: invoiceIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: invoiceActionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const billingMarkPaidContract = defineContract({
@@ -234,15 +187,9 @@ export const billingMarkPaidContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: invoiceIdParamSchema, body: markInvoicePaidSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: invoiceActionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const billingVoidContract = defineContract({
@@ -254,14 +201,9 @@ export const billingVoidContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: invoiceIdParamSchema, body: voidInvoiceSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: invoiceActionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const billingRegeneratePdfContract = defineContract({
@@ -273,15 +215,9 @@ export const billingRegeneratePdfContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: invoiceIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: invoiceSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 /**
@@ -302,15 +238,9 @@ export const billingPdfContract = defineContract({
   // (binary streaming with an Authorization header) rather than the generated Retrofit client.
   clientTargets: ["typescript"],
   request: { params: invoiceIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { binary: true, contentType: "application/pdf" },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const billingContractManifest = defineContractRouter({

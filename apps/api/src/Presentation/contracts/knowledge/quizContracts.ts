@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   createQuizBodySchema,
   quizIdParamSchema,
@@ -49,13 +49,9 @@ export const quizDetailContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: quizDetailSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 404, 500]),
 });
 
 export const quizCreateContract = defineContract({
@@ -67,13 +63,9 @@ export const quizCreateContract = defineContract({
   requiredFeatures: ["quizzes"],
   clientTargets: ["typescript"],
   request: { params: subjectIdParamSchema, body: createQuizBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: quizModelSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const quizUpdateContract = defineContract({
@@ -85,14 +77,9 @@ export const quizUpdateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema, body: updateQuizBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: quizModelSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const quizDeleteContract = defineContract({
@@ -104,14 +91,9 @@ export const quizDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const quizResultsContract = defineContract({
@@ -123,14 +105,9 @@ export const quizResultsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: quizResultsSummarySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const quizSyncGradesContract = defineContract({
@@ -142,14 +119,9 @@ export const quizSyncGradesContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: syncGradesResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const quizQuestionStatsContract = defineContract({
@@ -161,14 +133,9 @@ export const quizQuestionStatsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: questionStatsSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Per-team availability windows (proposal #52) ──────────────────────────────
@@ -190,14 +157,9 @@ export const quizAvailabilityListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: quizTeamWindowListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const quizAvailabilitySetContract = defineContract({
@@ -209,14 +171,9 @@ export const quizAvailabilitySetContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizTeamWindowParamSchema, body: setQuizTeamWindowBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: quizTeamWindowSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const quizAvailabilityClearContract = defineContract({
@@ -228,14 +185,9 @@ export const quizAvailabilityClearContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizTeamWindowParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**
@@ -252,14 +204,9 @@ export const quizMyAvailabilityContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: quizIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: effectiveQuizWindowSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**

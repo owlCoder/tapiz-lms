@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   integrationGradesExportQuerySchema, integrationGradesQuerySchema, integrationStudentsQuerySchema,
 } from "../../schemas/integration/integrationSchemas";
@@ -17,13 +17,9 @@ export const integrationGradesContract = defineContract({
   requiredFeatures: [],
   clientTargets: [],
   request: { query: integrationGradesQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: integrationGradeListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 /**
@@ -42,13 +38,9 @@ export const integrationGradesExportContract = defineContract({
   requiredFeatures: [],
   clientTargets: [],
   request: { query: integrationGradesExportQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { binary: true, contentType: "text/csv; charset=utf-8" },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const integrationStudentsContract = defineContract({
@@ -60,13 +52,9 @@ export const integrationStudentsContract = defineContract({
   requiredFeatures: [],
   clientTargets: [],
   request: { query: integrationStudentsQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: integrationStudentListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const integrationContractManifest = defineContractRouter({

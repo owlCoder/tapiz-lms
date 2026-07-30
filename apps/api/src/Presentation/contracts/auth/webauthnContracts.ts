@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema, successEnvelopeSchema } from "../envelopes";
+import { errorEnvelopeSchema, successEnvelopeSchema, withErrors } from "../envelopes";
 import {
   webauthnLoginFinishSchema,
   webauthnRegisterFinishSchema,
@@ -32,11 +32,9 @@ export const webauthnListCredentialsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: webauthnCredentialListSchema },
-    401: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 500]),
 });
 
 export const webauthnRegisterBeginContract = defineContract({
@@ -48,12 +46,9 @@ export const webauthnRegisterBeginContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: z.object({}), contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: webauthnOptionsSchema },
-    401: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 409, 500]),
 });
 
 export const webauthnRegisterFinishContract = defineContract({
@@ -65,13 +60,9 @@ export const webauthnRegisterFinishContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: webauthnRegisterFinishSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: webauthnCredentialSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 409, 500]),
 });
 
 export const webauthnLoginBeginContract = defineContract({
@@ -98,12 +89,9 @@ export const webauthnLoginFinishContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: webauthnLoginFinishSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: loginResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 500]),
 });
 
 export const webauthnDeleteCredentialContract = defineContract({
@@ -115,12 +103,9 @@ export const webauthnDeleteCredentialContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: webauthnCredentialIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: successEnvelopeSchema() },
-    401: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 404, 500]),
 });
 
 export const webauthnContractManifest = defineContractRouter({

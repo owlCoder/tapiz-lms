@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { monthlyReportResultSchema, weeklyReportResultSchema } from "./reportResponses";
 
 export const reportWeeklyContract = defineContract({
@@ -11,12 +11,9 @@ export const reportWeeklyContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: weeklyReportResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const reportMonthlyContract = defineContract({
@@ -28,12 +25,9 @@ export const reportMonthlyContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: monthlyReportResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const reportContractManifest = defineContractRouter({

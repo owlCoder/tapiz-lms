@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { studentImportSchema } from "../../schemas/admin/studentImportSchemas";
 import { studentImportCommitSchema, studentImportPreviewSchema } from "./studentImportResponses";
 
@@ -19,13 +19,9 @@ export const studentImportPreviewContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: studentImportSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: studentImportPreviewSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const studentImportCommitContract = defineContract({
@@ -37,13 +33,9 @@ export const studentImportCommitContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: studentImportSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: studentImportCommitSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const studentImportContractManifest = defineContractRouter({

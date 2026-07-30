@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { saveDraftBodySchema, entityIdQuerySchema } from "../../schemas/draftSchemas";
 import { draftDeleteResultSchema, draftListResultSchema, draftOrNullSchema, draftSchema } from "./draftResponses";
 
@@ -22,12 +22,9 @@ export const listDraftsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: draftListResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const saveDraftContract = defineContract({
@@ -39,13 +36,9 @@ export const saveDraftContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: saveDraftBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: draftSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const getDraftContract = defineContract({
@@ -57,13 +50,9 @@ export const getDraftContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: entityTypeParamSchema, query: entityIdQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: draftOrNullSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const deleteDraftContract = defineContract({
@@ -75,13 +64,9 @@ export const deleteDraftContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: entityTypeParamSchema, query: entityIdQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: draftDeleteResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const draftContractManifest = defineContractRouter({

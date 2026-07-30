@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   activityFileIdParamSchema,
   activityIdParamSchema,
@@ -39,14 +39,9 @@ export const submissionsListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: activityIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: submissionListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**
@@ -64,12 +59,9 @@ export const gradingQueueContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: gradingQueueSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const mySubmissionContract = defineContract({
@@ -81,14 +73,9 @@ export const mySubmissionContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: activityIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: mySubmissionOrNullSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const submissionFileDeleteContract = defineContract({
@@ -100,14 +87,9 @@ export const submissionFileDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: activityFileIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const submissionFileDownloadContract = defineContract({
@@ -119,14 +101,9 @@ export const submissionFileDownloadContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: fileIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: downloadUrlSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /** AntiCheat: exact-hash duplicate groups within one activity's submissions — assistant/owner-only, never exposed to students. */
@@ -139,14 +116,9 @@ export const duplicateGroupsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: activityIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: duplicateGroupListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const submissionGradeContract = defineContract({
@@ -158,14 +130,9 @@ export const submissionGradeContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: submissionIdParamSchema, body: gradeSubmissionBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**

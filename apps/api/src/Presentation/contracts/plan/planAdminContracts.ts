@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { errorEnvelopeSchema, withErrors } from "../envelopes";
 import { FEATURE_KEYS } from "../../../Domain/types";
 import { planDefinitionListSchema, planDefinitionSchema } from "./planAdminResponses";
 
@@ -39,12 +39,9 @@ export const planAdminListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: planDefinitionListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 /** Kept as a plain `{ message }` 404 body — not `errorEnvelopeSchema` — mirroring the legacy `c.json({ message: ... }, 404)`. */
@@ -76,13 +73,9 @@ export const planAdminCreateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createPlanBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: planDefinitionSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const planAdminUpdateContract = defineContract({
@@ -94,13 +87,9 @@ export const planAdminUpdateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: planIdParamSchema, body: updatePlanBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: planDefinitionSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const planAdminContractManifest = defineContractRouter({

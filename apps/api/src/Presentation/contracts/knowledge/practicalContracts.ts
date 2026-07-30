@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   activityAttachmentIdParamSchema,
   activityIdParamSchema,
@@ -38,12 +38,9 @@ export const practicalBySubjectContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: subjectIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: practicalActivitySummaryListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 500]),
 });
 
 export const practicalDetailContract = defineContract({
@@ -55,13 +52,9 @@ export const practicalDetailContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: activityIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: practicalActivityDetailSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 404, 500]),
 });
 
 export const practicalCreateContract = defineContract({
@@ -73,13 +66,9 @@ export const practicalCreateContract = defineContract({
   requiredFeatures: ["practical_activities"],
   clientTargets: ["typescript"],
   request: { params: subjectIdParamSchema, body: createPracticalBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: practicalActivityModelSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const practicalUpdateContract = defineContract({
@@ -91,14 +80,9 @@ export const practicalUpdateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: activityIdParamSchema, body: updatePracticalBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: practicalActivityModelSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const practicalDeleteContract = defineContract({
@@ -110,14 +94,9 @@ export const practicalDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: activityIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const practicalAttachmentDeleteContract = defineContract({
@@ -129,14 +108,9 @@ export const practicalAttachmentDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: activityAttachmentIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const practicalAttachmentDownloadContract = defineContract({
@@ -148,13 +122,9 @@ export const practicalAttachmentDownloadContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: attachmentIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: downloadUrlSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 404, 500]),
 });
 
 /**

@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { studentIdParamSchema, studentListQuerySchema, updateStudentBodySchema } from "../../schemas/studentSchemas";
 import { studentFilterOptionsSchema, studentFullSchema, studentPageSchema, studentPublicListSchema, studentPublicSchema, okResultSchema } from "./studentResponses";
 
@@ -12,13 +12,9 @@ export const studentFilterOptionsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: studentFilterOptionsSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const studentListContract = defineContract({
@@ -30,12 +26,9 @@ export const studentListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: studentListQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: studentPageSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const studentPendingContract = defineContract({
@@ -47,13 +40,9 @@ export const studentPendingContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: studentPublicListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const studentMeContract = defineContract({
@@ -65,13 +54,9 @@ export const studentMeContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: studentPublicSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 export const studentUpdateContract = defineContract({
@@ -83,14 +68,9 @@ export const studentUpdateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateStudentBodySchema, contentType: "application/json", params: studentIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: studentFullSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const studentDeleteContract = defineContract({
@@ -102,15 +82,9 @@ export const studentDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: studentIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const studentContractManifest = defineContractRouter({

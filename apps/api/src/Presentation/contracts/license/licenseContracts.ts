@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { fmActivateLicenseSchema } from "../../schemas/licenseSchemas";
 import { licenseActivateResultSchema, licenseCurrentResultSchema } from "./licenseResponses";
 
@@ -12,14 +12,9 @@ export const licenseCurrentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: licenseCurrentResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const licenseActivateContract = defineContract({
@@ -31,14 +26,9 @@ export const licenseActivateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: fmActivateLicenseSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: licenseActivateResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const licenseContractManifest = defineContractRouter({

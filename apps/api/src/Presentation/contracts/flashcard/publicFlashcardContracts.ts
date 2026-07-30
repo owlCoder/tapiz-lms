@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { flashcardPublicTokenParamSchema } from "../../schemas/flashcardSchemas";
 import { publicFlashcardSetSchema } from "./flashcardResponses";
 
@@ -13,13 +13,9 @@ export const publicFlashcardSetGetContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: flashcardPublicTokenParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: publicFlashcardSetSchema },
-    400: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    410: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 404, 410, 500]),
 });
 
 export const publicFlashcardContractManifest = defineContractRouter({

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema, successEnvelopeSchema } from "../envelopes";
+import { successEnvelopeSchema, withErrors } from "../envelopes";
 import {
   createSubjectSchema, createSubjectFromTemplateSchema, updateSubjectSchema, reorderSchema,
   enrollStudentSchema, enrollStudentsBulkSchema, addAssistantSchema, enrollByCodeSchema,
@@ -23,12 +23,9 @@ export const subjectGetAllContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: subjectListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const subjectGetAvailableStudentsContract = defineContract({
@@ -40,13 +37,9 @@ export const subjectGetAvailableStudentsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema, query: availableStudentsQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: availableStudentsPageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const subjectGetMyContract = defineContract({
@@ -58,12 +51,9 @@ export const subjectGetMyContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: subjectListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const subjectGetMyInactiveContract = defineContract({
@@ -75,12 +65,9 @@ export const subjectGetMyInactiveContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: subjectListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const subjectGetEnrolledContract = defineContract({
@@ -92,12 +79,9 @@ export const subjectGetEnrolledContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: subjectListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const subjectGetBrowsableContract = defineContract({
@@ -109,13 +93,9 @@ export const subjectGetBrowsableContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: subjectListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 export const subjectSelfEnrollContract = defineContract({
@@ -127,15 +107,9 @@ export const subjectSelfEnrollContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: subjectMessageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const subjectSelfUnenrollContract = defineContract({
@@ -147,14 +121,9 @@ export const subjectSelfUnenrollContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: subjectMessageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const subjectEnrollByCodeContract = defineContract({
@@ -166,15 +135,9 @@ export const subjectEnrollByCodeContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: enrollByCodeSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: subjectMessageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const subjectRegenerateEnrollCodeContract = defineContract({
@@ -186,13 +149,9 @@ export const subjectRegenerateEnrollCodeContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: subjectEnrollCodeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 export const subjectCreateContract = defineContract({
@@ -204,15 +163,9 @@ export const subjectCreateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createSubjectSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: subjectSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const subjectCreateFromTemplateContract = defineContract({
@@ -224,15 +177,9 @@ export const subjectCreateFromTemplateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createSubjectFromTemplateSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: subjectFromTemplateResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const subjectReorderContract = defineContract({
@@ -244,13 +191,9 @@ export const subjectReorderContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: reorderSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: subjectMessageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const subjectActivateContract = defineContract({
@@ -262,15 +205,9 @@ export const subjectActivateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: subjectMessageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const subjectUpdateContract = defineContract({
@@ -282,15 +219,9 @@ export const subjectUpdateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: updateSubjectSchema, contentType: "application/json", params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: subjectSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const subjectDeactivateContract = defineContract({
@@ -302,14 +233,9 @@ export const subjectDeactivateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: subjectMessageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const subjectGetStudentsContract = defineContract({
@@ -321,12 +247,9 @@ export const subjectGetStudentsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: subjectStudentEnrollmentListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const subjectGetStudentsPagedContract = defineContract({
@@ -338,12 +261,9 @@ export const subjectGetStudentsPagedContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: idParamSchema, query: enrolledStudentsQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: enrolledStudentsPageSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const subjectEnrollStudentContract = defineContract({
@@ -355,15 +275,9 @@ export const subjectEnrollStudentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: enrollStudentSchema, contentType: "application/json", params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: subjectMessageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const subjectEnrollStudentsBulkContract = defineContract({
@@ -375,14 +289,9 @@ export const subjectEnrollStudentsBulkContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: enrollStudentsBulkSchema, contentType: "application/json", params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: successEnvelopeSchema({ enrolled: z.number(), duplicates: z.number() }) },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const subjectUnenrollStudentContract = defineContract({
@@ -394,14 +303,9 @@ export const subjectUnenrollStudentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: subjectStudentParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: subjectMessageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const subjectGetAssistantsContract = defineContract({
@@ -413,12 +317,9 @@ export const subjectGetAssistantsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: subjectAssistantDtoListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const subjectAddAssistantContract = defineContract({
@@ -430,15 +331,9 @@ export const subjectAddAssistantContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: addAssistantSchema, contentType: "application/json", params: idParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: subjectMessageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const subjectRemoveAssistantContract = defineContract({
@@ -450,14 +345,9 @@ export const subjectRemoveAssistantContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: subjectAssistantParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: subjectMessageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const subjectGetStorageUsageContract = defineContract({
@@ -471,13 +361,9 @@ export const subjectGetStorageUsageContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: subjectStorageUsageSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 export const subjectContractManifest = defineContractRouter({

@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { oauthAuthorizeBodySchema, oauthConnectionIdParamSchema } from "../../schemas/oauth/oauthSchemas";
 import {
   oauthAuthorizeResultSchema,
@@ -89,11 +89,9 @@ export const oauthConnectionListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: oauthConnectionListSchema },
-    401: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 500]),
 });
 
 /** Revokes one of the current user's own grants — scoped by ownership inside the handler, not just the id. */
@@ -106,12 +104,9 @@ export const oauthConnectionRevokeContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: oauthConnectionIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: oauthOkResultSchema },
-    401: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 404, 500]),
 });
 
 export const oauthContractManifest = defineContractRouter({

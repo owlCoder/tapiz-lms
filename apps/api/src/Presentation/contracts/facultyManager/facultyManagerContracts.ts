@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { errorEnvelopeSchema, withErrors } from "../envelopes";
 import {
   activateSchema,
   assignAssistantSchema,
@@ -331,12 +331,10 @@ export const fmUpdateAssistantContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: idParamSchema, body: updateAssistantSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: messageOnlyResultSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
     ...commonErrorResponses,
-  },
+  }, [404, 409]),
 });
 
 export const fmActivateAssistantContract = defineContract({

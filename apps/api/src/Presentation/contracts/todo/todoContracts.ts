@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { createTodoSchema, todoIdParamSchema, updateTodoSchema } from "../../schemas/todoSchemas";
 import { todoDeleteResultSchema, todoListResultSchema, todoSchema } from "./todoResponses";
 
@@ -12,12 +12,9 @@ export const listTodosContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: todoListResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const createTodoContract = defineContract({
@@ -29,13 +26,9 @@ export const createTodoContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createTodoSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: todoSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const updateTodoContract = defineContract({
@@ -47,14 +40,9 @@ export const updateTodoContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: updateTodoSchema, contentType: "application/json", params: todoIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: todoSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const deleteTodoContract = defineContract({
@@ -66,13 +54,9 @@ export const deleteTodoContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: todoIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: todoDeleteResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const todoContractManifest = defineContractRouter({

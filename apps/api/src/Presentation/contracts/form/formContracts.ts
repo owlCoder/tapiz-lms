@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   createFormSchema,
   formIdParamSchema,
@@ -39,12 +39,9 @@ export const getPublicFormContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: tokenParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: formDetailOrNullSchema },
-    400: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 404, 500]),
 });
 
 export const getPublicFormResultsContract = defineContract({
@@ -56,12 +53,9 @@ export const getPublicFormResultsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: tokenParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: publicFormResultsSchema },
-    400: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 404, 500]),
 });
 
 export const submitPublicFormContract = defineContract({
@@ -73,13 +67,9 @@ export const submitPublicFormContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: submitResponseSchema, contentType: "application/json", params: tokenParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: formMessageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 403, 404, 500]),
 });
 
 // ── Student routes (subject-linked forms) ────────────────────────────────────
@@ -93,13 +83,9 @@ export const listOpenFormsForSubjectContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: formSubjectParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: studentFormSummaryListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const getStudentFormViewContract = defineContract({
@@ -115,13 +101,9 @@ export const getStudentFormViewContract = defineContract({
   // gone — options are now `string[]` — but migrating the student routes is out of scope here.)
   clientTargets: ["typescript"],
   request: { params: formIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: studentFormDetailSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const getMyFormResponseContract = defineContract({
@@ -138,13 +120,9 @@ export const getMyFormResponseContract = defineContract({
   // until this is revisited.
   clientTargets: ["typescript"],
   request: { params: formIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: studentFormResponseOrNullSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const submitFormAsStudentContract = defineContract({
@@ -164,13 +142,9 @@ export const submitFormAsStudentContract = defineContract({
   // revisited.
   clientTargets: ["typescript"],
   request: { body: submitResponseSchema, contentType: "application/json", params: formIdParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: submitAuthResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 // ── Assistant routes (feature-gated: requires the "forms" plan feature) ──────
@@ -184,12 +158,9 @@ export const listFormsForAssistantContract = defineContract({
   requiredFeatures: ["forms"],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: formSummaryListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const createFormContract = defineContract({
@@ -201,13 +172,9 @@ export const createFormContract = defineContract({
   requiredFeatures: ["forms"],
   clientTargets: ["typescript", "android"],
   request: { body: createFormSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: createFormResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const getFormForAssistantContract = defineContract({
@@ -219,13 +186,9 @@ export const getFormForAssistantContract = defineContract({
   requiredFeatures: ["forms"],
   clientTargets: ["typescript", "android"],
   request: { params: formIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: formDetailSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const updateFormContract = defineContract({
@@ -237,13 +200,9 @@ export const updateFormContract = defineContract({
   requiredFeatures: ["forms"],
   clientTargets: ["typescript", "android"],
   request: { body: updateFormSchema, contentType: "application/json", params: formIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: formMessageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const deleteFormContract = defineContract({
@@ -255,13 +214,9 @@ export const deleteFormContract = defineContract({
   requiredFeatures: ["forms"],
   clientTargets: ["typescript", "android"],
   request: { params: formIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: formMessageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const getFormResponsesContract = defineContract({
@@ -277,13 +232,9 @@ export const getFormResponsesContract = defineContract({
   // raw responses via the hand-written TapizApi with a tolerant JsonElement model instead.
   clientTargets: ["typescript"],
   request: { params: formIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: formResponsesDataOrNullSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const getFormResponseStatsContract = defineContract({
@@ -295,13 +246,9 @@ export const getFormResponseStatsContract = defineContract({
   requiredFeatures: ["forms"],
   clientTargets: ["typescript", "android"],
   request: { params: formIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: formResponseStatsOrNullSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const updateFormResponseContract = defineContract({
@@ -313,13 +260,9 @@ export const updateFormResponseContract = defineContract({
   requiredFeatures: ["forms"],
   clientTargets: ["typescript"],
   request: { body: updateResponseSchema, contentType: "application/json", params: responseIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: formMessageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const deleteFormResponseContract = defineContract({
@@ -331,13 +274,9 @@ export const deleteFormResponseContract = defineContract({
   requiredFeatures: ["forms"],
   clientTargets: ["typescript"],
   request: { params: responseIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: formMessageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 // ── Shares (owner only) ───────────────────────────────────────────────────────
@@ -351,13 +290,9 @@ export const listFormSharesContract = defineContract({
   requiredFeatures: ["forms"],
   clientTargets: ["typescript"],
   request: { params: formIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: formShareListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const shareFormContract = defineContract({
@@ -369,13 +304,9 @@ export const shareFormContract = defineContract({
   requiredFeatures: ["forms"],
   clientTargets: ["typescript"],
   request: { body: shareFormSchema, contentType: "application/json", params: formIdParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: formMessageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const unshareFormContract = defineContract({
@@ -387,13 +318,9 @@ export const unshareFormContract = defineContract({
   requiredFeatures: ["forms"],
   clientTargets: ["typescript"],
   request: { params: formShareAssistantParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: formMessageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const formContractManifest = defineContractRouter({

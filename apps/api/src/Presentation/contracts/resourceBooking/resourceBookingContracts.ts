@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   addRoomEquipmentBodySchema,
   approveBookingBodySchema,
@@ -46,13 +46,9 @@ export const createRoomContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createRoomBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: roomSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const listRoomsContract = defineContract({
@@ -64,12 +60,9 @@ export const listRoomsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: roomListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const updateRoomContract = defineContract({
@@ -81,14 +74,9 @@ export const updateRoomContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: updateRoomBodySchema, contentType: "application/json", params: roomIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: roomSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const deleteRoomContract = defineContract({
@@ -100,14 +88,9 @@ export const deleteRoomContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: roomIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Room equipment (fixed inventory, faculty manager) ──────────────────────
@@ -121,13 +104,9 @@ export const listRoomEquipmentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: roomIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: roomEquipmentListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 export const addRoomEquipmentContract = defineContract({
@@ -139,14 +118,9 @@ export const addRoomEquipmentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: addRoomEquipmentBodySchema, contentType: "application/json", params: roomIdParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: roomEquipmentSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const updateRoomEquipmentContract = defineContract({
@@ -158,14 +132,9 @@ export const updateRoomEquipmentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: updateRoomEquipmentBodySchema, contentType: "application/json", params: roomEquipmentIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: roomEquipmentSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const removeRoomEquipmentContract = defineContract({
@@ -177,14 +146,9 @@ export const removeRoomEquipmentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: roomEquipmentIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Standalone-bookable equipment inventory (faculty manager) ──────────────
@@ -198,13 +162,9 @@ export const createResourceContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createResourceBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: resourceSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const listResourcesContract = defineContract({
@@ -216,12 +176,9 @@ export const listResourcesContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: resourceListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const updateResourceContract = defineContract({
@@ -233,14 +190,9 @@ export const updateResourceContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: updateResourceBodySchema, contentType: "application/json", params: resourceIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: resourceSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const deleteResourceContract = defineContract({
@@ -252,14 +204,9 @@ export const deleteResourceContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: resourceIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Booking (assistant + faculty manager) ─────────────────────────────────────
@@ -273,12 +220,9 @@ export const listBookableRoomsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: roomListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const listBookableResourcesContract = defineContract({
@@ -290,12 +234,9 @@ export const listBookableResourcesContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: resourceListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 /** Read-only room equipment lookup for the booking flow (a room's fixed inventory shown alongside the picker). */
@@ -308,13 +249,9 @@ export const getRoomEquipmentForBookingContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: roomIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: roomEquipmentListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 export const getRoomBookingsContract = defineContract({
@@ -326,14 +263,9 @@ export const getRoomBookingsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: roomIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: resourceBookingListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /** Day-scoped occupancy for the timeline view: same room, filtered to `?date=YYYY-MM-DD`. */
@@ -346,14 +278,9 @@ export const getRoomBookingsForDateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: roomIdParamSchema, query: bookingsForDateQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: resourceBookingListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const getResourceBookingsContract = defineContract({
@@ -365,14 +292,9 @@ export const getResourceBookingsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: resourceIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: resourceBookingListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /** Day-scoped occupancy for the timeline view: same resource, filtered to `?date=YYYY-MM-DD`. */
@@ -385,14 +307,9 @@ export const getResourceBookingsForDateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: resourceIdParamSchema, query: bookingsForDateQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: resourceBookingListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /** FM-only: direct booking, confirmed immediately. Guest fields make it a guest booking. Targets exactly one of roomId/resourceId. */
@@ -405,15 +322,9 @@ export const createBookingContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createBookingBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: resourceBookingSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 /** Assistant-only: submits a pending request, rejected outright (409) if it overlaps a confirmed booking. */
@@ -426,15 +337,9 @@ export const requestBookingContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: requestBookingBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: resourceBookingSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 /** FM-only: pending -> confirmed, optionally overriding org-context. Emails the requesting assistant. */
@@ -447,15 +352,9 @@ export const approveBookingContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: approveBookingBodySchema, contentType: "application/json", params: bookingIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: resourceBookingSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 /** FM-only: pending -> rejected. Emails the booking's contact. */
@@ -468,15 +367,9 @@ export const rejectBookingContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: bookingIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: resourceBookingSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 /** Assistant cancels their own confirmed booking, or FM cancels any booking on their faculty's room/resource. */
@@ -489,14 +382,9 @@ export const cancelBookingContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: bookingIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const myBookingsContract = defineContract({
@@ -508,12 +396,9 @@ export const myBookingsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: resourceBookingListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 /** FM approval tab: pending assistant requests across the faculty's rooms and resources. */
@@ -526,12 +411,9 @@ export const listPendingBookingsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: resourceBookingListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const resourceBookingContractManifest = defineContractRouter({

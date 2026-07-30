@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { departmentUsageListSchema } from "./departmentUsageResponses";
 
 /** Faculty manager (own faculty, enforced in the handler) or super_admin (any faculty). */
@@ -19,14 +19,9 @@ export const departmentUsageListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: departmentUsageParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: departmentUsageListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const departmentUsageContractManifest = defineContractRouter({

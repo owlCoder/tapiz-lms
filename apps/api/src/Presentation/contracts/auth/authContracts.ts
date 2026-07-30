@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema, successEnvelopeSchema } from "../envelopes";
+import { errorEnvelopeSchema, successEnvelopeSchema, withErrors } from "../envelopes";
 import {
   changePasswordSchema,
   confirmPasswordResetSchema,
@@ -29,11 +29,9 @@ export const registerContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: registerStudentSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: successEnvelopeSchema() },
-    400: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-  },
+  }, [400, 409]),
 });
 
 export const loginContract = defineContract({
@@ -60,11 +58,9 @@ export const verify2faContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: verify2faSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: loginResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401]),
 });
 
 export const twoFAStatusContract = defineContract({
@@ -76,11 +72,9 @@ export const twoFAStatusContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: twoFAStatusSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403]),
 });
 
 export const toggle2faContract = defineContract({
@@ -92,12 +86,9 @@ export const toggle2faContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: toggle2faSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: successEnvelopeSchema() },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403]),
 });
 
 export const resetStudentPasswordContract = defineContract({
@@ -109,12 +100,9 @@ export const resetStudentPasswordContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: resetStudentPasswordSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: successEnvelopeSchema({ temporaryPassword: z.string() }) },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403]),
 });
 
 export const approveStudentContract = defineContract({
@@ -126,12 +114,9 @@ export const approveStudentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: entityIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: successEnvelopeSchema() },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403]),
 });
 
 export const changePasswordContract = defineContract({
@@ -143,12 +128,9 @@ export const changePasswordContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: changePasswordSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: successEnvelopeSchema() },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403]),
 });
 
 export const changePasswordAssistantContract = defineContract({
@@ -160,12 +142,9 @@ export const changePasswordAssistantContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: changePasswordSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: successEnvelopeSchema() },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403]),
 });
 
 export const getAssistantProfileContract = defineContract({
@@ -177,11 +156,9 @@ export const getAssistantProfileContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: assistantProfileSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403]),
 });
 
 export const updateAssistantProfileContract = defineContract({
@@ -193,12 +170,9 @@ export const updateAssistantProfileContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateAssistantProfileSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: successEnvelopeSchema() },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403]),
 });
 
 export const getAssistantEmailPreferencesContract = defineContract({
@@ -210,11 +184,9 @@ export const getAssistantEmailPreferencesContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: assistantEmailPreferencesSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403]),
 });
 
 /**
@@ -231,11 +203,9 @@ export const getStudentEmailPreferencesContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: studentEmailPreferencesSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403]),
 });
 
 export const updateStudentEmailPreferencesContract = defineContract({
@@ -247,12 +217,9 @@ export const updateStudentEmailPreferencesContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: updateStudentEmailPreferencesSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: successEnvelopeSchema() },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403]),
 });
 
 export const updateAssistantEmailPreferencesContract = defineContract({
@@ -264,12 +231,9 @@ export const updateAssistantEmailPreferencesContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateAssistantEmailPreferencesSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: successEnvelopeSchema() },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403]),
 });
 
 export const deactivateAccountContract = defineContract({
@@ -281,12 +245,9 @@ export const deactivateAccountContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: deactivateSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: successEnvelopeSchema() },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403]),
 });
 
 export const getStudentProfileContract = defineContract({
@@ -298,11 +259,9 @@ export const getStudentProfileContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: studentProfileSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403]),
 });
 
 export const updateStudentProfileContract = defineContract({
@@ -314,12 +273,9 @@ export const updateStudentProfileContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: updateStudentProfileSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: successEnvelopeSchema() },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403]),
 });
 
 export const deactivateStudentAccountContract = defineContract({
@@ -331,12 +287,9 @@ export const deactivateStudentAccountContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: deactivateSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: successEnvelopeSchema() },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403]),
 });
 
 export const refreshContract = defineContract({
@@ -348,11 +301,9 @@ export const refreshContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: refreshSessionSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: loginResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403]),
 });
 
 export const getAdminProfileContract = defineContract({
@@ -364,11 +315,9 @@ export const getAdminProfileContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: adminProfileSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403]),
 });
 
 export const requestPasswordResetContract = defineContract({

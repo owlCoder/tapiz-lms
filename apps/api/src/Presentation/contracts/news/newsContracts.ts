@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { errorEnvelopeSchema, withErrors } from "../envelopes";
 import { createNewsSchema, newsIdParamSchema, updateNewsSchema } from "../../schemas/newsSchemas";
 import { newsDeleteResultSchema, newsPostSchema } from "./newsResponses";
 
@@ -28,12 +28,9 @@ export const listAllNewsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: z.array(newsPostSchema) },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const createNewsContract = defineContract({
@@ -45,13 +42,9 @@ export const createNewsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createNewsSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: newsPostSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const updateNewsContract = defineContract({
@@ -63,14 +56,9 @@ export const updateNewsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: newsIdParamSchema, body: updateNewsSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: newsPostSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const deleteNewsContract = defineContract({
@@ -82,14 +70,9 @@ export const deleteNewsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: newsIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: newsDeleteResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const newsContractManifest = defineContractRouter({

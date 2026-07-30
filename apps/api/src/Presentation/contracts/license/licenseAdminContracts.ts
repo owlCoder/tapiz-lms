@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   activateLicenseSchema, extendLicenseSchema, issueLicenseSchema, licenseIdParamSchema,
   licenseListQuerySchema, revokeLicenseSchema, sendLicenseSchema,
@@ -18,13 +18,9 @@ export const licenseAdminListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: licenseListQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: licenseListResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const licenseAdminIssueContract = defineContract({
@@ -36,13 +32,9 @@ export const licenseAdminIssueContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: issueLicenseSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: licenseActionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 /**
@@ -59,14 +51,9 @@ export const licenseAdminActivateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: activateLicenseSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: licenseActionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const licenseAdminGetContract = defineContract({
@@ -78,14 +65,9 @@ export const licenseAdminGetContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: licenseIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: licenseSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const licenseAdminSendContract = defineContract({
@@ -97,14 +79,9 @@ export const licenseAdminSendContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: licenseIdParamSchema, body: sendLicenseSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: licenseActionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const licenseAdminRevokeContract = defineContract({
@@ -116,14 +93,9 @@ export const licenseAdminRevokeContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: licenseIdParamSchema, body: revokeLicenseSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: licenseActionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const licenseAdminDeactivateContract = defineContract({
@@ -135,14 +107,9 @@ export const licenseAdminDeactivateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: licenseIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: licenseActionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const licenseAdminReactivateContract = defineContract({
@@ -154,14 +121,9 @@ export const licenseAdminReactivateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: licenseIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: licenseActionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const licenseAdminExtendContract = defineContract({
@@ -173,14 +135,9 @@ export const licenseAdminExtendContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: licenseIdParamSchema, body: extendLicenseSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: licenseActionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const licenseAdminUpgradeContract = defineContract({
@@ -192,14 +149,9 @@ export const licenseAdminUpgradeContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: licenseIdParamSchema, body: issueLicenseSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: licenseActionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const licenseAdminDeleteContract = defineContract({
@@ -211,15 +163,9 @@ export const licenseAdminDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: licenseIdParamSchema },
-  responses: {
+  responses: withErrors({
     204: { empty: true },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 /**

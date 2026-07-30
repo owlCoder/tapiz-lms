@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { bulkGradeCommitSchema } from "../../schemas/scoresheet/scoreSheetSchemas";
 import { bulkGradeCommitResultSchema, bulkGradePreviewResultSchema } from "./scoreSheetResponses";
 
@@ -24,17 +24,9 @@ export const bulkGradeImportPreviewContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { contentType: "multipart/form-data" },
-  responses: {
+  responses: withErrors({
     200: { json: bulkGradePreviewResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    413: { json: errorEnvelopeSchema },
-    415: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 413, 415, 423, 500]),
 });
 
 export const bulkGradeImportCommitContract = defineContract({
@@ -46,15 +38,9 @@ export const bulkGradeImportCommitContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: bulkGradeCommitSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: bulkGradeCommitResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 423, 500]),
 });
 
 export const bulkGradeImportContractManifest = defineContractRouter({

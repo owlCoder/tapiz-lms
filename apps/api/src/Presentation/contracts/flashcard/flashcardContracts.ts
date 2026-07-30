@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   createFlashcardBodySchema,
   createFlashcardSetBodySchema,
@@ -29,12 +29,9 @@ export const flashcardSetListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: flashcardSetListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const flashcardSetCreateContract = defineContract({
@@ -46,13 +43,9 @@ export const flashcardSetCreateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createFlashcardSetBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: flashcardSetSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const flashcardSetUpdateContract = defineContract({
@@ -64,13 +57,9 @@ export const flashcardSetUpdateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateFlashcardSetBodySchema, contentType: "application/json", params: flashcardSetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: flashcardSetSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const flashcardSetDeleteContract = defineContract({
@@ -82,12 +71,9 @@ export const flashcardSetDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: flashcardSetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: flashcardOkResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const flashcardListContract = defineContract({
@@ -99,12 +85,9 @@ export const flashcardListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: flashcardSetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: flashcardListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const flashcardCreateContract = defineContract({
@@ -116,13 +99,9 @@ export const flashcardCreateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createFlashcardBodySchema, contentType: "application/json", params: flashcardSetIdParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: flashcardSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const flashcardUpdateContract = defineContract({
@@ -134,14 +113,9 @@ export const flashcardUpdateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateFlashcardBodySchema, contentType: "application/json", params: flashcardIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: flashcardSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const flashcardDeleteContract = defineContract({
@@ -153,13 +127,9 @@ export const flashcardDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: flashcardIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: flashcardOkResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 export const flashcardShareLinkGetContract = defineContract({
@@ -171,12 +141,9 @@ export const flashcardShareLinkGetContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: flashcardSetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: flashcardShareLinkSchema.nullable() },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const flashcardShareLinkCreateContract = defineContract({
@@ -188,13 +155,9 @@ export const flashcardShareLinkCreateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createFlashcardShareLinkBodySchema, contentType: "application/json", params: flashcardSetIdParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: flashcardShareLinkSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const flashcardShareLinkRevokeContract = defineContract({
@@ -206,12 +169,9 @@ export const flashcardShareLinkRevokeContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: flashcardSetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: flashcardOkResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const flashcardContractManifest = defineContractRouter({

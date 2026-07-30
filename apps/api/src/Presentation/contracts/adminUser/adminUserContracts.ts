@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { facultySchema, universitySchema } from "../institution/institutionResponses";
 import {
   activateSchema,
@@ -42,12 +42,9 @@ export const adminUserListManagersContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: facultyManagerListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const adminUserGetManagersByFacultyContract = defineContract({
@@ -59,13 +56,9 @@ export const adminUserGetManagersByFacultyContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: facultyIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: facultyManagerListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const adminUserCreateManagerContract = defineContract({
@@ -77,13 +70,9 @@ export const adminUserCreateManagerContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createFacultyManagerSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: facultyManagerSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const adminUserUpdateManagerContract = defineContract({
@@ -95,14 +84,9 @@ export const adminUserUpdateManagerContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: updateFacultyManagerSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**
@@ -119,14 +103,9 @@ export const adminUserActivateManagerContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: activateSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const adminUserResetManagerPasswordContract = defineContract({
@@ -138,14 +117,9 @@ export const adminUserResetManagerPasswordContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: resetFacultyManagerPasswordResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const adminUserDeleteManagerContract = defineContract({
@@ -157,14 +131,9 @@ export const adminUserDeleteManagerContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Assistants (adminAssistantRoutes.ts) ────────────────────────────────────
@@ -178,13 +147,9 @@ export const adminUserListAssistantsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: pagedEntityQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: assistantPageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const adminUserGetAssistantContract = defineContract({
@@ -196,14 +161,9 @@ export const adminUserGetAssistantContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: assistantSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const adminUserUpdateAssistantInstitutionContract = defineContract({
@@ -215,14 +175,9 @@ export const adminUserUpdateAssistantInstitutionContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: updateInstitutionSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const adminUserActivateAssistantContract = defineContract({
@@ -234,14 +189,9 @@ export const adminUserActivateAssistantContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: activateSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Students (adminStudentRoutes.ts) ────────────────────────────────────────
@@ -255,13 +205,9 @@ export const adminUserListStudentsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: studentPagedQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: studentPageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const adminUserActivateStudentContract = defineContract({
@@ -273,14 +219,9 @@ export const adminUserActivateStudentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: activateSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const adminUserUpdateStudentFacultyContract = defineContract({
@@ -292,14 +233,9 @@ export const adminUserUpdateStudentFacultyContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: updateStudentFacultySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Faculty logo (adminFacultyLogoRoutes.ts) ────────────────────────────────
@@ -313,14 +249,9 @@ export const adminUserUploadFacultyLogoContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: uploadFacultyLogoSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: facultySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const adminUserDeleteFacultyLogoContract = defineContract({
@@ -332,14 +263,9 @@ export const adminUserDeleteFacultyLogoContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: facultySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Universities & faculties (adminUniversityRoutes.ts) ─────────────────────
@@ -359,12 +285,9 @@ export const adminUserListUniversitiesContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: z.array(universitySchema) },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const adminUserGetUniversityContract = defineContract({
@@ -376,13 +299,9 @@ export const adminUserGetUniversityContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: universitySchema.nullable() },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const adminUserCreateUniversityContract = defineContract({
@@ -394,13 +313,9 @@ export const adminUserCreateUniversityContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: createUniversitySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: universitySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const adminUserUpdateUniversityContract = defineContract({
@@ -412,14 +327,9 @@ export const adminUserUpdateUniversityContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema, body: updateUniversitySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: universitySchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const adminUserDeleteUniversityContract = defineContract({
@@ -431,14 +341,9 @@ export const adminUserDeleteUniversityContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: idParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const adminUserListFacultiesContract = defineContract({
@@ -450,13 +355,9 @@ export const adminUserListFacultiesContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: facultiesByUniversityQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: z.array(facultySchema) },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 /**

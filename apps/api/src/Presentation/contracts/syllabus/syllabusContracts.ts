@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   createSyllabusWeekSchema,
   syllabusSubjectIdParamSchema,
@@ -17,13 +17,9 @@ export const syllabusListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: syllabusSubjectIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: syllabusWeekListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const syllabusCreateContract = defineContract({
@@ -35,14 +31,9 @@ export const syllabusCreateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createSyllabusWeekSchema, contentType: "application/json", params: syllabusSubjectIdParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: syllabusWeekSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 409, 500]),
 });
 
 export const syllabusUpdateContract = defineContract({
@@ -54,15 +45,9 @@ export const syllabusUpdateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateSyllabusWeekSchema, contentType: "application/json", params: syllabusWeekIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: syllabusWeekSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const syllabusDeleteContract = defineContract({
@@ -74,14 +59,9 @@ export const syllabusDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: syllabusWeekIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: syllabusDeleteResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const syllabusContractManifest = defineContractRouter({

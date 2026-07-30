@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { generateSessionSchema, invalidateSessionSchema, sessionIdParamSchema, subjectIdQuerySchema } from "../../schemas/sessionSchemas";
 import {
   messageResultSchema,
@@ -20,14 +20,9 @@ export const rotateSessionContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: sessionIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: qrSessionSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const generateSessionContract = defineContract({
@@ -43,14 +38,9 @@ export const generateSessionContract = defineContract({
   // keeps calling this through the hand-written AssistantApi (see AssistantAttendanceRepository.kt).
   clientTargets: ["typescript"],
   request: { body: generateSessionSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: qrSessionSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const activeSessionsContract = defineContract({
@@ -62,14 +52,9 @@ export const activeSessionsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: subjectIdQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: qrSessionListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const sessionListContract = defineContract({
@@ -81,14 +66,9 @@ export const sessionListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: subjectIdQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: sessionListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const deleteSessionContract = defineContract({
@@ -100,14 +80,9 @@ export const deleteSessionContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: sessionIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const invalidateSessionContract = defineContract({
@@ -122,14 +97,9 @@ export const invalidateSessionContract = defineContract({
   // calling this through the hand-written AssistantApi.
   clientTargets: ["typescript"],
   request: { body: invalidateSessionSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // ── Student routes ────────────────────────────────────────────────────────────
@@ -143,13 +113,9 @@ export const studentSessionsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: subjectIdQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: studentSessionListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const sessionContractManifest = defineContractRouter({

@@ -1,5 +1,5 @@
 import { defineContract } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { attendanceHeatmapQuerySchema } from "../../schemas/attendanceSchemas";
 import { attendanceHeatmapSchema } from "./attendanceResponses";
 
@@ -14,11 +14,7 @@ export const attendanceHeatmapContract = defineContract({
   // assistant desktop analytics view with no Android consumer today. Keep TS-only until one lands.
   clientTargets: ["typescript"],
   request: { query: attendanceHeatmapQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: attendanceHeatmapSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });

@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   attachmentIdParamSchema,
   createMaterialBodySchema,
@@ -42,14 +42,9 @@ export const materialGetBySubjectGroupedContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: subjectIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: materialSummaryListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const materialGetBySubjectContract = defineContract({
@@ -61,14 +56,9 @@ export const materialGetBySubjectContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: subjectIdParamSchema, query: materialListQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: materialPageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**
@@ -86,14 +76,9 @@ export const materialGetAttachmentDownloadUrlContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: attachmentIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: materialDownloadUrlSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const materialGetByIdContract = defineContract({
@@ -105,14 +90,9 @@ export const materialGetByIdContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: materialIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: materialDetailSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const materialCreateContract = defineContract({
@@ -124,14 +104,9 @@ export const materialCreateContract = defineContract({
   requiredFeatures: ["materials"],
   clientTargets: ["typescript"],
   request: { params: subjectIdParamSchema, body: createMaterialBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: materialSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const materialUpdateContract = defineContract({
@@ -143,14 +118,9 @@ export const materialUpdateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: materialIdParamSchema, body: updateMaterialBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: materialSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const materialReorderContract = defineContract({
@@ -162,14 +132,9 @@ export const materialReorderContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: reorderMaterialsBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: materialMessageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const materialScheduleContract = defineContract({
@@ -181,14 +146,9 @@ export const materialScheduleContract = defineContract({
   requiredFeatures: ["materials"],
   clientTargets: ["typescript"],
   request: { params: materialIdParamSchema, body: scheduleMaterialBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: materialSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const materialDeleteContract = defineContract({
@@ -200,14 +160,9 @@ export const materialDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: materialIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: materialMessageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const materialDeleteAttachmentContract = defineContract({
@@ -219,14 +174,9 @@ export const materialDeleteAttachmentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: materialIdParamSchema.merge(attachmentIdParamSchema) },
-  responses: {
+  responses: withErrors({
     200: { json: materialMessageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const materialCreatePublicTokenContract = defineContract({
@@ -238,14 +188,9 @@ export const materialCreatePublicTokenContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: materialIdParamSchema, body: createMaterialPublicTokenBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: materialPublicTokenSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const materialGetPublicTokenContract = defineContract({
@@ -257,14 +202,9 @@ export const materialGetPublicTokenContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: materialIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: materialPublicTokenOrNullSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const materialRevokePublicTokenContract = defineContract({
@@ -276,14 +216,9 @@ export const materialRevokePublicTokenContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: materialIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: materialMessageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**
@@ -299,14 +234,9 @@ export const materialDownloadArchiveContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: subjectIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { binary: true, contentType: "application/zip" },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const materialContractManifest = defineContractRouter({
@@ -342,12 +272,9 @@ export const publicMaterialGetContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: materialPublicTokenParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: publicMaterialSchema },
-    400: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 404, 500]),
 });
 
 /**
@@ -364,13 +291,10 @@ export const publicMaterialDownloadContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: materialPublicTokenParamSchema.merge(attachmentIdParamSchema) },
-  responses: {
+  responses: withErrors({
     200: { binary: true },
     304: { empty: true },
-    400: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 404, 500]),
 });
 
 export const publicMaterialContractManifest = defineContractRouter({

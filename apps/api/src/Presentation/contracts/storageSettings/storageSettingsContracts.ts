@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { enableByosStorageSchema } from "../../schemas/storageSettingsSchemas";
 import { storageSettingsStatusResultSchema } from "./storageSettingsResponses";
 
@@ -15,13 +15,9 @@ export const storageSettingsCurrentContract = defineContract({
   requiredFeatures: ["byos_storage"],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: storageSettingsStatusResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 export const storageSettingsEnableByosContract = defineContract({
@@ -33,14 +29,9 @@ export const storageSettingsEnableByosContract = defineContract({
   requiredFeatures: ["byos_storage"],
   clientTargets: ["typescript"],
   request: { body: enableByosStorageSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: storageSettingsStatusResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const storageSettingsDisableByosContract = defineContract({
@@ -52,13 +43,9 @@ export const storageSettingsDisableByosContract = defineContract({
   requiredFeatures: ["byos_storage"],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: storageSettingsStatusResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 export const storageSettingsContractManifest = defineContractRouter({

@@ -5,7 +5,7 @@ import { attendanceHeatmapContract } from "./attendanceHeatmapContract";
 export { attendanceHeatmapContract } from "./attendanceHeatmapContract";
 import { myAllAttendanceContract } from "./attendanceMyAllContract";
 export { myAllAttendanceContract } from "./attendanceMyAllContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   allAttendanceQuerySchema,
   attendanceIdParamSchema,
@@ -43,14 +43,9 @@ export const scanAttendanceContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: scanAttendanceBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: scanResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const myAttendanceContract = defineContract({
@@ -62,13 +57,9 @@ export const myAttendanceContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: subjectIdQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: myAttendanceResponseSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 /**
@@ -84,12 +75,9 @@ export const myQrTokenContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: studentQrTokenResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 // ── Assistant routes ──────────────────────────────────────────────────────────
@@ -108,15 +96,9 @@ export const scanStudentContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: scanStudentBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: scanStudentResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const attendanceBySessionContract = defineContract({
@@ -128,13 +110,9 @@ export const attendanceBySessionContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: sessionIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: attendanceWithStudentListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const allAttendanceContract = defineContract({
@@ -150,13 +128,9 @@ export const allAttendanceContract = defineContract({
   // committing to an Android client surface nobody uses.
   clientTargets: ["typescript"],
   request: { query: allAttendanceQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: attendancePageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const attendanceStatsContract = defineContract({
@@ -168,13 +142,9 @@ export const attendanceStatsContract = defineContract({
   requiredFeatures: ["analytics"],
   clientTargets: ["typescript", "android"],
   request: { query: subjectIdQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: attendanceStatsSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const studentStatsContract = defineContract({
@@ -189,13 +159,9 @@ export const studentStatsContract = defineContract({
   // site). Keep TS-only until a real consumer lands.
   clientTargets: ["typescript"],
   request: { query: attendanceStudentStatsQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: studentStatsPageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const attendanceMatrixContract = defineContract({
@@ -209,13 +175,9 @@ export const attendanceMatrixContract = defineContract({
   // same stale doc mention as student-stats, no Kotlin call site). Keep TS-only.
   clientTargets: ["typescript"],
   request: { query: subjectIdQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: attendanceMatrixSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const manualAttendanceContract = defineContract({
@@ -236,14 +198,9 @@ export const manualAttendanceContract = defineContract({
   // client is blocked until this is revisited.
   clientTargets: ["typescript"],
   request: { body: manualAttendanceBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: manualAttendanceResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const manualBulkAttendanceContract = defineContract({
@@ -255,14 +212,9 @@ export const manualBulkAttendanceContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: manualBulkAttendanceBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: manualBulkAttendanceResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const deleteAttendanceContract = defineContract({
@@ -274,14 +226,9 @@ export const deleteAttendanceContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: attendanceIdParamSchema, query: subjectIdQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: deleteAttendanceMessageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const attendanceContractManifest = defineContractRouter({

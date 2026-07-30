@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { activityLogQuerySchema } from "../../schemas/activityLogSchemas";
 import { activityLogPageSchema } from "./activityLogResponses";
 
@@ -12,13 +12,9 @@ export const myActivityLogContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: activityLogQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: activityLogPageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const facultyActivityLogContract = defineContract({
@@ -30,13 +26,9 @@ export const facultyActivityLogContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { query: activityLogQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: activityLogPageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const activityLogContractManifest = defineContractRouter({

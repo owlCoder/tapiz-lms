@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter, type ContractClientTarget } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   acquireDeckLeaseSchema,
   createDeckSchema,
@@ -43,13 +43,9 @@ export const deckTreeContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: subjectIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: deckTreeSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const deckCreateContract = defineContract({
@@ -61,14 +57,9 @@ export const deckCreateContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { body: createDeckSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: deckSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const deckGetByIdContract = defineContract({
@@ -80,14 +71,9 @@ export const deckGetByIdContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: deckSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const deckUpdateContract = defineContract({
@@ -99,16 +85,9 @@ export const deckUpdateContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: updateDeckSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: deckSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 423, 500]),
 });
 
 export const deckDeleteContract = defineContract({
@@ -120,15 +99,9 @@ export const deckDeleteContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 423, 500]),
 });
 
 export const deckDuplicateContract = defineContract({
@@ -140,14 +113,9 @@ export const deckDuplicateContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: duplicateDeckSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: deckSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**
@@ -165,14 +133,9 @@ export const deckExportPdfContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { binary: true, contentType: "application/pdf" },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const deckMoveContract = defineContract({
@@ -184,15 +147,9 @@ export const deckMoveContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: moveDeckSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: deckSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 423, 500]),
 });
 
 /**
@@ -209,14 +166,9 @@ export const deckSetLockContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: setDeckLockSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: deckSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**
@@ -235,13 +187,9 @@ export const deckRealtimeTokenContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: realtimeTokenSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 404, 500]),
 });
 
 // --- lease ---
@@ -255,16 +203,9 @@ export const deckAcquireLeaseContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: acquireDeckLeaseSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: deckLeaseSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 423, 500]),
 });
 
 export const deckRefreshLeaseContract = defineContract({
@@ -276,16 +217,9 @@ export const deckRefreshLeaseContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: refreshDeckLeaseSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: deckLeaseSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    423: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 423, 500]),
 });
 
 export const deckReleaseLeaseContract = defineContract({
@@ -297,14 +231,9 @@ export const deckReleaseLeaseContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: releaseDeckLeaseSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 // --- shares ---
@@ -318,14 +247,9 @@ export const deckGetSharesContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: deckShareListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const deckShareContract = defineContract({
@@ -337,14 +261,9 @@ export const deckShareContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema, body: shareDeckSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     201: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const deckUnshareContract = defineContract({
@@ -356,14 +275,9 @@ export const deckUnshareContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckShareParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: okResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**
@@ -379,14 +293,9 @@ export const deckExportArchiveContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: clients(),
   request: { params: deckIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { binary: true, contentType: "application/zip" },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**
@@ -402,14 +311,9 @@ export const deckExportArchiveBulkContract = defineContract({
   requiredFeatures: ["decks"],
   clientTargets: ["typescript"],
   request: { body: bulkArchiveSchema },
-  responses: {
+  responses: withErrors({
     200: { binary: true, contentType: "application/zip" },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const decksContractManifest = defineContractRouter({

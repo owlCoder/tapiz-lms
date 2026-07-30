@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { updateInstitutionSchema } from "../../schemas/admin/adminSchemas";
 import { assistantListSchema, updateInstitutionResultSchema } from "./assistantResponses";
 
@@ -12,12 +12,9 @@ export const assistantGetAllContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: assistantListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const assistantUpdateMyInstitutionContract = defineContract({
@@ -29,13 +26,9 @@ export const assistantUpdateMyInstitutionContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateInstitutionSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: updateInstitutionResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const assistantContractManifest = defineContractRouter({

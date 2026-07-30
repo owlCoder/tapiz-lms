@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { maintenanceScheduleBodySchema, maintenanceStartBodySchema } from "../../schemas/maintenanceSchemas";
 import {
   healthFullResultSchema,
@@ -33,12 +33,9 @@ export const healthFullContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: healthFullResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const healthLiveContract = defineContract({
@@ -104,13 +101,9 @@ export const maintenanceStartContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: maintenanceStartBodySchema },
-  responses: {
+  responses: withErrors({
     201: { json: maintenanceStateResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const maintenanceStopContract = defineContract({
@@ -122,12 +115,9 @@ export const maintenanceStopContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: maintenanceStoppedResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 /**
@@ -145,13 +135,9 @@ export const maintenanceScheduleContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { body: maintenanceScheduleBodySchema },
-  responses: {
+  responses: withErrors({
     201: { json: maintenanceScheduledResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const maintenanceCancelScheduleContract = defineContract({
@@ -163,12 +149,9 @@ export const maintenanceCancelScheduleContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: maintenanceScheduleCancelledResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const maintenanceContractManifest = defineContractRouter({

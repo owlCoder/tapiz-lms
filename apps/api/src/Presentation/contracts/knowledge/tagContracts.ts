@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   bulkSetQuestionTagsBodySchema,
   questionIdParamSchema,
@@ -20,14 +20,9 @@ export const tagUpdateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: tagIdParamSchema, body: updateTagBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: questionTagSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const tagDeleteContract = defineContract({
@@ -39,14 +34,9 @@ export const tagDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: tagIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const questionBulkTagsSetContract = defineContract({
@@ -58,13 +48,9 @@ export const questionBulkTagsSetContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: bulkSetQuestionTagsBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const questionTagsSetContract = defineContract({
@@ -76,14 +62,9 @@ export const questionTagsSetContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: questionIdParamSchema, body: setQuestionTagsBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: messageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 /**

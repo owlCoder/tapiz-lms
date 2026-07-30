@@ -1,5 +1,5 @@
 import { defineContract } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { columnIdOptionalQuerySchema, sheetIdParamSchema } from "../../schemas/scoresheet/scoreSheetSchemas";
 import { scoreDistributionSchema } from "./scoreSheetResponses";
 
@@ -12,12 +12,7 @@ export const scoreSheetDistributionContract = defineContract({
   requiredFeatures: ["analytics"],
   clientTargets: ["typescript"],
   request: { params: sheetIdParamSchema, query: columnIdOptionalQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: scoreDistributionSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });

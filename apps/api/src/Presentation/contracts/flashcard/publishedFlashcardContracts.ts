@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   publishFromBankBodySchema,
   publishedBankIdParamSchema,
@@ -43,12 +43,9 @@ export const publishedFlashcardSetListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: publishedFlashcardSetListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const publishedFlashcardSetCreateContract = defineContract({
@@ -60,13 +57,9 @@ export const publishedFlashcardSetCreateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: publishFromBankBodySchema, contentType: "application/json", params: publishedBankIdParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: publishedFlashcardSetSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const publishedFlashcardSetCardsContract = defineContract({
@@ -78,12 +71,9 @@ export const publishedFlashcardSetCardsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: publishedSetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: publishedFlashcardListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const publishedFlashcardSetPublishContract = defineContract({
@@ -95,13 +85,9 @@ export const publishedFlashcardSetPublishContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: setPublishedBodySchema, contentType: "application/json", params: publishedSetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: publishedFlashcardSetSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const publishedFlashcardSetDeleteContract = defineContract({
@@ -113,12 +99,9 @@ export const publishedFlashcardSetDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: publishedSetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: flashcardOkResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 // ── Student surface: reads only ──────────────────────────────────────────────
@@ -132,12 +115,9 @@ export const studentPublishedFlashcardSetListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: publishedSubjectIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: studentPublishedFlashcardSetListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 /**
@@ -154,12 +134,9 @@ export const studentPublishedFlashcardCardsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: publishedSetIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: publishedFlashcardListSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 /*

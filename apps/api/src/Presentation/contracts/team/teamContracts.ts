@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import {
   addTeamMemberSchema,
   addTeamMembersBulkSchema,
@@ -21,13 +21,9 @@ export const teamListContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: teamSubjectIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: teamListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const teamCreateContract = defineContract({
@@ -39,13 +35,9 @@ export const teamCreateContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: createTeamSchema, contentType: "application/json", params: teamSubjectIdParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: teamSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const teamRandomizeContract = defineContract({
@@ -57,13 +49,9 @@ export const teamRandomizeContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: randomizeTeamsSchema, contentType: "application/json", params: teamSubjectIdParamSchema },
-  responses: {
+  responses: withErrors({
     201: { json: teamListSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const teamMyTeamContract = defineContract({
@@ -75,13 +63,9 @@ export const teamMyTeamContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: teamSubjectIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: myTeamResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const teamRenameContract = defineContract({
@@ -93,14 +77,9 @@ export const teamRenameContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: updateTeamSchema, contentType: "application/json", params: teamIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: teamSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const teamDeleteContract = defineContract({
@@ -112,14 +91,9 @@ export const teamDeleteContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: teamIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: teamOkResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const teamAddMemberContract = defineContract({
@@ -131,15 +105,9 @@ export const teamAddMemberContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: addTeamMemberSchema, contentType: "application/json", params: teamIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: teamSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const teamAddMembersBulkContract = defineContract({
@@ -151,14 +119,9 @@ export const teamAddMembersBulkContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: addTeamMembersBulkSchema, contentType: "application/json", params: teamIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: teamAddMembersBulkResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const teamRemoveMemberContract = defineContract({
@@ -170,14 +133,9 @@ export const teamRemoveMemberContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: teamMemberParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: teamSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const teamContractManifest = defineContractRouter({

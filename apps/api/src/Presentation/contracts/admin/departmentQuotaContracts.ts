@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { departmentQuotaParamSchema, upsertDepartmentQuotaSchema } from "../../schemas/admin/departmentQuotaSchemas";
 import { departmentQuotaSchema } from "./departmentQuotaResponses";
 
@@ -15,14 +15,9 @@ export const departmentQuotaGetContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: departmentQuotaParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: departmentQuotaSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 500]),
 });
 
 export const departmentQuotaUpsertContract = defineContract({
@@ -34,15 +29,9 @@ export const departmentQuotaUpsertContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { params: departmentQuotaParamSchema, body: upsertDepartmentQuotaSchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: departmentQuotaSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    404: { json: errorEnvelopeSchema },
-    409: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 404, 409, 500]),
 });
 
 export const departmentQuotaContractManifest = defineContractRouter({

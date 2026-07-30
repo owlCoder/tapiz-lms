@@ -1,5 +1,5 @@
 import { defineContract, defineContractRouter } from "../defineContract";
-import { errorEnvelopeSchema } from "../envelopes";
+import { withErrors } from "../envelopes";
 import { notificationIdParamSchema, notificationListQuerySchema, sendNotificationBodySchema, setNotificationSnoozeBodySchema } from "../../schemas/notificationSchemas";
 import {
   notificationMessageResultSchema,
@@ -18,13 +18,9 @@ export const listNotificationsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { query: notificationListQuerySchema },
-  responses: {
+  responses: withErrors({
     200: { json: notificationPageSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const unreadCountNotificationsContract = defineContract({
@@ -36,12 +32,9 @@ export const unreadCountNotificationsContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: unreadCountResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const markAllNotificationsReadContract = defineContract({
@@ -53,12 +46,9 @@ export const markAllNotificationsReadContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: notificationMessageResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const markOneNotificationReadContract = defineContract({
@@ -70,13 +60,9 @@ export const markOneNotificationReadContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript", "android"],
   request: { params: notificationIdParamSchema },
-  responses: {
+  responses: withErrors({
     200: { json: notificationMessageResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const sendNotificationContract = defineContract({
@@ -88,13 +74,9 @@ export const sendNotificationContract = defineContract({
   requiredFeatures: ["notifications"],
   clientTargets: ["typescript"],
   request: { body: sendNotificationBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: sendNotificationResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const getNotificationSnoozeContract = defineContract({
@@ -106,12 +88,9 @@ export const getNotificationSnoozeContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: {},
-  responses: {
+  responses: withErrors({
     200: { json: notificationSnoozeResultSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [401, 403, 500]),
 });
 
 export const setNotificationSnoozeContract = defineContract({
@@ -123,13 +102,9 @@ export const setNotificationSnoozeContract = defineContract({
   requiredFeatures: [],
   clientTargets: ["typescript"],
   request: { body: setNotificationSnoozeBodySchema, contentType: "application/json" },
-  responses: {
+  responses: withErrors({
     200: { json: notificationSnoozeResultSchema },
-    400: { json: errorEnvelopeSchema },
-    401: { json: errorEnvelopeSchema },
-    403: { json: errorEnvelopeSchema },
-    500: { json: errorEnvelopeSchema },
-  },
+  }, [400, 401, 403, 500]),
 });
 
 export const notificationContractManifest = defineContractRouter({
