@@ -211,6 +211,7 @@
     "bankQuestions": "Питања из банке",
     "editedSelected": "({{count}} изабрано - измените по потреби)",
     "noBanks": "Нема банки питања. Најпре креирајте банку питања.",
+    "bankPickerPlaceholder": "Изаберите банку питања",
     "randomDraw": "Насумично извлачење",
     "randomDrawInputLabel": "Број питања за насумично извлачење",
     "selectAll": "Изаберите све",

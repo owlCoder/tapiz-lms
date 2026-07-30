@@ -209,6 +209,7 @@
     "bankQuestions": "Questions from bank",
     "editedSelected": "({{count}} selected - edit as needed)",
     "noBanks": "No question banks. Create a question bank first.",
+    "bankPickerPlaceholder": "Choose a question bank",
     "randomDraw": "Random draw",
     "randomDrawInputLabel": "Number of questions for random draw",
     "selectAll": "Select all",

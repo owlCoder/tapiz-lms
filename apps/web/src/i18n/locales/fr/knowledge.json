@@ -209,6 +209,7 @@
     "bankQuestions": "Questions de la banque",
     "editedSelected": "({{count}} sélectionnées - modifiez si nécessaire)",
     "noBanks": "Aucune banque de questions. Créez une banque de questions d'abord.",
+    "bankPickerPlaceholder": "Choisissez une banque de questions",
     "randomDraw": "Tirage aléatoire",
     "randomDrawInputLabel": "Nombre de questions pour le tirage aléatoire",
     "selectAll": "Tout sélectionner",

@@ -36,6 +36,22 @@ function renderFocusBadge(count: number, t: SubmissionsTableProps["t"]) {
   );
 }
 
+/**
+ * Colour the percentage by what it says.
+ *
+ * Every score used to render in `text-good`, so a 0% was as green as a 100% — the colour carried no
+ * information and actively misread as "fine" on a failing attempt. The thresholds match the passing
+ * mark used elsewhere in grading (50%), with a middle band so a bare pass is not styled as a
+ * success.
+ */
+function scoreToneClass(score: number | null, maxScore: number | null): string {
+  if (score === null || !maxScore) return "text-txt-4";
+  const pct = (score / maxScore) * 100;
+  if (pct >= 75) return "text-good";
+  if (pct >= 50) return "text-txt-1";
+  return "text-warn";
+}
+
 export function SubmissionsTable({
   groups,
   expandedStudentId,
@@ -126,7 +142,7 @@ export function SubmissionsTable({
                 {group.indexLabel}
               </span>
               <span className="text-txt-1">{points}</span>
-              <span className="font-semibold text-good">{percent}</span>
+              <span className={`font-semibold ${scoreToneClass(group.best.score, group.best.maxScore)}`}>{percent}</span>
               <span className={hasMultipleAttempts ? "text-primary-300" : "text-txt-3"}>{metaRight}</span>
               {reviewButton ?? <span />}
             </div>
@@ -156,7 +172,7 @@ export function SubmissionsTable({
               </span>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-2xs">
                 <span className="text-txt-1">{points}</span>
-                <span className="font-semibold text-good">{percent}</span>
+                <span className={`font-semibold ${scoreToneClass(group.best.score, group.best.maxScore)}`}>{percent}</span>
                 <span className={hasMultipleAttempts ? "text-primary-300" : "text-txt-3"}>{metaRight}</span>
               </div>
             </div>
@@ -200,7 +216,7 @@ export function SubmissionsTable({
                         </span>
                         <span />
                         <span className="text-txt-2">{attemptPoints}</span>
-                        <span className="font-semibold text-good">{attemptPercent}</span>
+                        <span className={`font-semibold ${scoreToneClass(attempt.score, attempt.maxScore)}`}>{attemptPercent}</span>
                         <span className="text-txt-4">{formatAttemptDate(attempt.submittedAt)}</span>
                         {attemptReview ?? <span />}
                       </div>
@@ -220,7 +236,7 @@ export function SubmissionsTable({
                         </div>
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-2xs">
                           <span className="text-txt-2">{attemptPoints}</span>
-                          <span className="font-semibold text-good">{attemptPercent}</span>
+                          <span className={`font-semibold ${scoreToneClass(attempt.score, attempt.maxScore)}`}>{attemptPercent}</span>
                           <span className="text-txt-4">{formatAttemptDate(attempt.submittedAt)}</span>
                         </div>
                       </div>

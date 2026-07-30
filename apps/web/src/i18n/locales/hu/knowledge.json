@@ -209,6 +209,7 @@
     "bankQuestions": "Kérdések a bankból",
     "editedSelected": "({{count}} kiválasztva - szerkeszthető)",
     "noBanks": "Nincs kérdésbank. Először hozzon létre egyet.",
+    "bankPickerPlaceholder": "Válasszon kérdésbankot",
     "randomDraw": "Véletlenszerű húzás",
     "randomDrawInputLabel": "Kérdések száma a véletlenszerű húzáshoz",
     "selectAll": "Összes kiválasztása",

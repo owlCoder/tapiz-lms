@@ -1,7 +1,7 @@
 import { Button } from "@tapizlabs/ui";
 import { Checkbox } from "@tapizlabs/ui";
-import { Input, SegmentedTabs, Surface } from "@tapizlabs/ui";
-import { Check, RefreshCw, X } from "@tapizlabs/ui";
+import { Input, SegmentedTabs, Select, Surface } from "@tapizlabs/ui";
+import { Check, ClipboardCheck, Layers, RefreshCw, X } from "@tapizlabs/ui";
 import type { QuestionBankSummaryDto, QuestionTagDto } from "../../../models/QuestionBank";
 import type { QuizFormState } from "./types";
 
@@ -63,8 +63,8 @@ export function QuizQuestionSelectionSection({
             }));
           }}
           items={[
-            { id: "fixed", label: t("quiz.drawModeFixed") },
-            { id: "bank", label: t("quiz.drawModeBank") },
+            { id: "fixed", label: t("quiz.drawModeFixed"), icon: <ClipboardCheck size={14} /> },
+            { id: "bank", label: t("quiz.drawModeBank"), icon: <Layers size={14} /> },
           ]}
         />
       </div>
@@ -78,16 +78,26 @@ export function QuizQuestionSelectionSection({
               {t("quiz.noBanks")}
             </p>
           ) : (
+            // A dropdown, not SegmentedTabs: the number of banks is data, not a fixed set of modes.
+            // Segments lay out side by side and wrap once they run out of room, so a subject with
+            // ten banks turns this into a multi-row wall of buttons that pushes the rest of the
+            // form off screen. A select stays one control at any bank count.
             <div className="mb-3">
-              <SegmentedTabs
-                activeId={form.drawBankId != null ? String(form.drawBankId) : ""}
-                onChange={(id) => {
-                  const bankId = Number(id);
+              <Select
+                value={form.drawBankId != null ? String(form.drawBankId) : ""}
+                onChange={(event) => {
+                  const bankId = Number(event.target.value);
                   onSelectBank(bankId);
                   setForm((currentForm) => ({ ...currentForm, drawBankId: bankId, drawTagIds: [] }));
                 }}
-                items={banks.map((bank) => ({ id: String(bank.id), label: bank.name }))}
-              />
+              >
+                {form.drawBankId == null ? <option value="">{t("quiz.bankPickerPlaceholder")}</option> : null}
+                {banks.map((bank) => (
+                  <option key={bank.id} value={bank.id}>
+                    {bank.name}
+                  </option>
+                ))}
+              </Select>
             </div>
           )}
 
@@ -192,13 +202,20 @@ function QuizFixedPoolPicker({
         )}
       </label>
 
+      {/* Same reasoning as the bank-mode picker: bank count is data, so it gets a select. */}
       {banks.length > 1 && (
         <div className="mb-3">
-          <SegmentedTabs
-            activeId={selectedBankId != null ? String(selectedBankId) : ""}
-            onChange={(id) => onSelectBank(Number(id))}
-            items={banks.map((bank) => ({ id: String(bank.id), label: bank.name }))}
-          />
+          <Select
+            value={selectedBankId != null ? String(selectedBankId) : ""}
+            onChange={(event) => onSelectBank(Number(event.target.value))}
+          >
+            {selectedBankId == null ? <option value="">{t("quiz.bankPickerPlaceholder")}</option> : null}
+            {banks.map((bank) => (
+              <option key={bank.id} value={bank.id}>
+                {bank.name}
+              </option>
+            ))}
+          </Select>
         </div>
       )}
 

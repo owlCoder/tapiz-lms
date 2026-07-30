@@ -1,4 +1,4 @@
-import { Plus } from "@tapizlabs/ui";
+import { Plus, Surface } from "@tapizlabs/ui";
 import { NewScoreColumnForm } from "../../../../scoresheet";
 import type { QuizFormState, ScoreColumnOption } from "./types";
 
@@ -12,9 +12,44 @@ interface QuizScoreColumnSectionProps {
   setShowNewColumnForm: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-function trimLabel(value: string, max = 12) {
-  if (value.length <= max) return value;
-  return `${value.slice(0, max)}...`;
+/**
+ * One selectable score column.
+ *
+ * A real `<input type="radio">` rather than a hand-drawn square: the options are mutually exclusive,
+ * and the previous markup drew them as squares, which reads as a checkbox and so implies several can
+ * be picked at once. Using the native input also brings arrow-key navigation within the group and
+ * announces the choice to a screen reader, neither of which a styled `<div>` does.
+ */
+function ScoreColumnRow({
+  selected,
+  label,
+  meta,
+  onSelect,
+}: {
+  selected: boolean;
+  label: string;
+  meta?: string;
+  onSelect: () => void;
+}) {
+  return (
+    <label
+      className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 transition-colors ${
+        selected ? "border-primary-300/50 bg-primary-300/8" : "border-transparent hover:bg-ink-100/60"
+      }`}
+    >
+      <input
+        type="radio"
+        name="quiz-score-column"
+        checked={selected}
+        onChange={onSelect}
+        className="size-4 shrink-0 accent-primary-300"
+      />
+      <span className="min-w-0 flex-1 truncate text-sm text-txt-1">
+        {label}
+        {meta ? <span className="ml-2 text-xs text-txt-4">{meta}</span> : null}
+      </span>
+    </label>
+  );
 }
 
 export function QuizScoreColumnSection({
@@ -26,9 +61,14 @@ export function QuizScoreColumnSection({
   showNewColumnForm,
   setShowNewColumnForm,
 }: QuizScoreColumnSectionProps) {
+  const select = (scoreColumnId: number | null) => {
+    setForm((currentForm) => ({ ...currentForm, scoreColumnId }));
+    setShowNewColumnForm(false);
+  };
+
   return (
-    <div className="rounded-xl border border-border bg-ink-300/40 p-3">
-      <label className="mb-3 block text-xs font-semibold text-txt-3">
+    <Surface radius="xl" padding="sm">
+      <label className="mb-2 block text-xs font-semibold text-txt-3">
         {t("quiz.scoreColumn")}{" "}
         <span className="normal-case font-normal text-txt-4">{t("quiz.scoreColumnOptional")}</span>
       </label>
@@ -36,80 +76,48 @@ export function QuizScoreColumnSection({
       {sheets.length === 0 ? (
         <p className="py-2 text-xs text-txt-4">{t("quiz.noSheets")}</p>
       ) : (
-        <div className="space-y-2">
-          <button
-            type="button"
-            onClick={() => {
-              setForm((currentForm) => ({ ...currentForm, scoreColumnId: null }));
-              setShowNewColumnForm(false);
-            }}
-            className="flex w-full items-center gap-3 py-1 text-left transition-colors"
-          >
-            <div
-              className={`flex h-4 w-4 items-center justify-center border ${
-                form.scoreColumnId === null ? "border-primary-300" : "border-border-hi"
-              }`}
-            >
-              <div className={`h-2 w-2 ${form.scoreColumnId === null ? "bg-primary-300" : "bg-transparent"}`} />
-            </div>
-            <div>
-              <p className={`text-sm ${form.scoreColumnId === null ? "text-primary-300" : "text-txt-2"}`}>
-                {t("quiz.noScoreColumn")}
-              </p>
-            </div>
-          </button>
+        <div className="space-y-0.5">
+          <ScoreColumnRow
+            selected={form.scoreColumnId === null}
+            label={t("quiz.noScoreColumn")}
+            onSelect={() => select(null)}
+          />
 
-          {scoreColumns.map((column) => {
-            return (
-              <button
-                key={column.id}
-                type="button"
-                onClick={() => {
-                  setForm((currentForm) => ({ ...currentForm, scoreColumnId: column.id }));
-                  setShowNewColumnForm(false);
-                }}
-                className="flex w-full items-center gap-3 py-1 text-left transition-colors"
-              >
-                <div
-                  className={`flex h-4 w-4 items-center justify-center border ${
-                    form.scoreColumnId === column.id ? "border-primary-300" : "border-border-hi"
-                  }`}
-                >
-                  <div className={`h-2 w-2 ${form.scoreColumnId === column.id ? "bg-primary-300" : "bg-transparent"}`} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className={`truncate text-sm ${form.scoreColumnId === column.id ? "text-primary-300" : "text-txt-2"}`}>
-                    {trimLabel(column.name)}
-                    <span className="ml-2 text-xs text-txt-4">
-                      {column.sheetName}
-                      {column.maxPoints != null ? ` • ${column.maxPoints}` : ""}
-                    </span>
-                  </p>
-                </div>
-              </button>
-            );
-          })}
+          {scoreColumns.map((column) => (
+            <ScoreColumnRow
+              key={column.id}
+              selected={form.scoreColumnId === column.id}
+              // Full name, truncated by CSS rather than sliced at 12 characters. The old cut turned
+              // "Dodatni poeni" into "Dodatni poen..." even with room to spare, and two columns
+              // sharing a prefix became indistinguishable at exactly the moment the choice matters.
+              label={column.name}
+              meta={`${column.sheetName}${column.maxPoints != null ? ` • ${column.maxPoints}` : ""}`}
+              onSelect={() => select(column.id)}
+            />
+          ))}
 
           {!showNewColumnForm ? (
             <button
               type="button"
-              className="flex items-center gap-1.5 pt-1 text-xs text-primary-300"
+              className="mt-1 flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-primary-300"
               onClick={() => setShowNewColumnForm(true)}
             >
-              <Plus size={11} /> {t("quiz.newColumn")}
+              <Plus size={12} /> {t("quiz.newColumn")}
             </button>
           ) : (
-            <NewScoreColumnForm
-              sheets={sheets}
-              onCreated={(columnId) => {
-                setForm((currentForm) => ({ ...currentForm, scoreColumnId: columnId }));
-                setShowNewColumnForm(false);
-              }}
-              onCancel={() => setShowNewColumnForm(false)}
-            />
+            <div className="pt-1">
+              <NewScoreColumnForm
+                sheets={sheets}
+                onCreated={(columnId) => {
+                  setForm((currentForm) => ({ ...currentForm, scoreColumnId: columnId }));
+                  setShowNewColumnForm(false);
+                }}
+                onCancel={() => setShowNewColumnForm(false)}
+              />
+            </div>
           )}
         </div>
       )}
-    </div>
+    </Surface>
   );
 }
